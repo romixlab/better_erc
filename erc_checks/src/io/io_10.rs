@@ -1,6 +1,7 @@
 //! `IO-10` Input driven only from a connector
 
 use super::{outside_pins, undriven_inputs};
+use crate::board_facts::{Damage, Fact, FactRules, Follows, leads_to_host};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -23,9 +24,24 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost(
+        "the host board is there and drives the input whenever this board has power",
+    ),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "at an input that a connector to the host carries",
+        "the host board drives the input, and this board has no power without it",
+    )],
+};
+
 impl Check for Io10 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// An IO-1 net (inputs nothing on the board drives) with a connector pin on it or one series element away
@@ -51,6 +67,7 @@ impl Check for Io10 {
                         b.net(net).name,
                         pin_list(cx, &connectors)
                     ))
+                    .follows(Fact::HostBoard, leads_to_host(cx, net))
                     .fix("a pull to the inactive level on this board; ESD protection at the connector")
                     .build(),
             );

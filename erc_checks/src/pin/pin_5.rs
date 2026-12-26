@@ -2,6 +2,7 @@
 
 use super::power_input::{InputKind, PowerInput, loads, power_inputs};
 use super::{designators, pin_list};
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::{net_parts, part_nets};
@@ -28,9 +29,22 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("the host board keeps the voltage it hands out in range"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "at a power input on a connector to the host",
+        "the clamp or overvoltage switch is on the host board",
+    )],
+};
+
 impl Check for Pin5 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Each power input but a battery, with every net its supply gets to before a converter: no TVS, zener or other
@@ -150,6 +164,7 @@ fn unclamped(cx: &Ctx, input: &PowerInput) -> Finding {
             b.net(port.net).name,
             designators(cx, parts),
         ))
+        .follows(Fact::HostBoard, cx.host_connectors().contains(&port.part))
         .fix("a TVS from the input to ground at the connector, its standoff voltage above the highest input (PIN-8) and its clamping voltage below what the parts behind it stand (PIN-9)")
         .build()
 }

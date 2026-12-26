@@ -5,7 +5,9 @@
 //! notifications. Small structs of its own, only the properties used here.
 
 use super::{Render, Report, Status};
+use crate::board_facts::TonedDown;
 use crate::catalogue::{catalogue, detail};
+use crate::engine::FACTS_NOTE;
 use crate::finding::{BaselineState, Confidence, Finding, FindingRef};
 use crate::meta::Severity;
 use serde::Serialize;
@@ -185,6 +187,9 @@ pub struct ResultProperties {
     /// The severity by itself, where a consequence raised the level
     #[serde(skip_serializing_if = "Option::is_none")]
     pub own_severity: Option<Severity>,
+    /// The facts about the board that lowered the level ([`Finding::toned_down`])
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub toned_down: Option<TonedDown>,
     /// The result that names its cause ([`Finding::folded_into`])
     #[serde(skip_serializing_if = "Option::is_none")]
     pub folded_into: Option<FindingRef>,
@@ -280,6 +285,13 @@ impl Report {
                 level: "note",
                 message: Text { text },
             }))
+            .chain(self.fact_lines().map(|text| Notification {
+                descriptor: Descriptor {
+                    id: "board-facts".to_owned(),
+                },
+                level: "note",
+                message: Text { text },
+            }))
             .collect();
         Log {
             schema: SCHEMA,
@@ -304,6 +316,13 @@ impl Report {
                 results,
             }],
         }
+    }
+
+    /// How many findings the facts about the board lowered, and which facts the design contradicts (CFG-15)
+    fn fact_lines(&self) -> impl Iterator<Item = String> {
+        let notes = self.notes.iter().filter(|n| n.kind == FACTS_NOTE);
+        let notes = notes.map(|n| format!("{}: {}", n.at, n.message));
+        self.summary.toned_down_text().into_iter().chain(notes)
     }
 
     /// [`Report::to_sarif_log`] as pretty JSON
@@ -368,6 +387,9 @@ fn result(
     if !subjects.is_empty() {
         text = format!("{text} ({})", subjects.join(", "));
     }
+    if let Some(toned) = &f.toned_down {
+        text = format!("{text} ({})", toned.text());
+    }
     SarifResult {
         rule_id: f.check.clone(),
         rule_index,
@@ -415,6 +437,7 @@ fn result(
                 .collect(),
             fix: f.fix.clone(),
             own_severity: f.own_severity,
+            toned_down: f.toned_down.clone(),
             folded_into: f.folded_into.clone(),
         },
     }

@@ -166,7 +166,7 @@ fn is_reference(cx: &Ctx, connector: PartId, net: NetId) -> bool {
 }
 
 /// The connectors that carry the data and the clock line of a part's debug port
-fn debug_connectors(cx: &Ctx) -> BTreeSet<PartId> {
+pub(crate) fn debug_connectors(cx: &Ctx) -> BTreeSet<PartId> {
     let b = cx.board();
     let mut out = BTreeSet::new();
     for target in programmable(cx) {

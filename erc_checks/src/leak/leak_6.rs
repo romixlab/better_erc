@@ -1,5 +1,6 @@
 //! `LEAK-6` Pull-up on a line held low in sleep
 
+use crate::board_facts::{Budget, Damage, Fact, FactRules, Follows};
 use crate::io::{drives, net_pulls};
 use crate::meta::*;
 use crate::project_file::nets::{SleepLevel, toml_key};
@@ -37,6 +38,18 @@ static META: CheckMeta = CheckMeta {
         doc: "the current one pull resistor may carry while the product sleeps",
         choices: &[],
     }],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("nothing on the board is stressed: the energy is what is lost"),
+    follows: &[Follows::budget(
+        Budget {
+            param: "max_current",
+            very_low: 5e-6,
+            unlimited: Some(500e-6),
+        },
+        "how much a board may lose at rest depends on what supplies it",
+    )],
 };
 
 /// A net with its voltage, and what that is from
@@ -80,7 +93,8 @@ fn judge(cx: &Ctx, net: NetId, sleep: SleepLevel, pull: &Pull) -> Option<Finding
         SleepLevel::High => high_level(cx, net),
     }?;
     let amperes = from.volts / ohms;
-    if amperes <= cx.param(&META, "max_current") {
+    let allowed = cx.budget(&META, "max_current", pull.part);
+    if amperes <= allowed.reported {
         return None;
     }
     let (kind, other_way) = match sleep {
@@ -116,9 +130,10 @@ fn judge(cx: &Ctx, net: NetId, sleep: SleepLevel, pull: &Pull) -> Option<Finding
             )
             .fact(
                 "max_current",
-                format_si(cx.param(&META, "max_current"), Unit::Ampere),
-                cx.param_source(&META, "max_current"),
+                format_si(allowed.value, Unit::Ampere),
+                allowed.source,
             )
+            .follows(Fact::Supply, amperes <= allowed.value)
             .input("resistance", ohms)
             .fix(format!(
                 "a higher resistance, a pull {other_way} instead, or firmware that leaves the line at the level of its pull"
@@ -130,6 +145,10 @@ fn judge(cx: &Ctx, net: NetId, sleep: SleepLevel, pull: &Pull) -> Option<Finding
 impl Check for Leak6 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// The nets with a stated `sleep` level: each pull resistor to the opposite level, with the current that the

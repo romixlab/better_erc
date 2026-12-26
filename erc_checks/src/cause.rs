@@ -262,6 +262,7 @@ mod tests {
             waiver: None,
             short_id: String::new(),
             own_severity: None,
+            toned_down: None,
             folded_into: None,
             linked_own: false,
             identity: crate::link::Identity::default(),

@@ -2,6 +2,7 @@
 
 use super::order_codes;
 use super::written_value::is_not_fitted;
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
@@ -26,6 +27,14 @@ static META: CheckMeta = CheckMeta {
         doc: "when more than this share of the passives to buy has no MPN, those are one finding for the board",
         choices: &[],
     }],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("a missing part number stops an order, and no board"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "the parts of a few boards are picked by hand",
+    )],
 };
 
 /// Parts nobody buys by MPN: test points, fiducials, mounting holes, net ties, the pads of a Tag-Connect cable; and
@@ -92,6 +101,10 @@ fn most_passives(
 impl Check for Bom14 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Fitted parts in the BOM without an MPN (a placeholder such as `TBD` is none), one finding per value of a class;

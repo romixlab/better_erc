@@ -1,10 +1,12 @@
 //! `BOM-3` Mixed part sizes or mounting types on one board
 
 use super::bom_14::never_bought;
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
+use crate::project_file::stated_facts::Mounting;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
-use erc_analysis::package::Package;
+use erc_analysis::package::{Mount, Package};
 use erc_model::class::ConnectorKind;
 use erc_model::layout::Side;
 use erc_model::{PartClass, PartId, natural_cmp};
@@ -28,6 +30,61 @@ static META: CheckMeta = CheckMeta {
         choices: &[],
     }],
 };
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("every part works mounted the way it is"),
+    follows: &[
+        Follows::toned_where(
+            Fact::Study,
+            "for a mix, not for a part mounted another way than `mounting` states",
+            "a few boards are made, and soldered by hand",
+        ),
+        Follows::toned_where(
+            Fact::Mounting,
+            "for the mix of through-hole and surface mount parts; a part mounted another way than stated is a finding of its own that keeps the severity",
+            "the way of mounting is decided",
+        ),
+    ],
+};
+
+/// The fitted parts somebody places, with their packages: no test points, net ties, bare pads or parts out of the BOM
+fn placed(cx: &Ctx) -> Vec<(PartId, Package)> {
+    cx.view()
+        .fitted_components()
+        .filter(|p| cx.view().in_bom(*p) && !never_bought(cx, *p))
+        .filter_map(|p| Some((p, Package::of(cx.board(), p)?)))
+        .collect()
+}
+
+/// The placed parts mounted another way than `intent.mounting` states; none when it is not set
+pub(crate) fn mounted_otherwise(cx: &Ctx) -> Vec<PartId> {
+    let Some(stated) = cx.config().intent.mounting else {
+        return Vec::new();
+    };
+    let is_odd = |part: PartId, mount: Mount| match stated {
+        Mounting::Smd => mount == Mount::Tht,
+        Mounting::SmdThtConnectors => mount == Mount::Tht && !cx.classes().get(part).is_connector(),
+        Mounting::Tht => mount == Mount::Smd,
+    };
+    let placed = placed(cx).into_iter();
+    let odd = placed.filter(|(p, package)| package.mount.is_some_and(|m| is_odd(*p, m)));
+    let mut odd: Vec<PartId> = odd.map(|(p, _)| p).collect();
+    let name = |p: &PartId| &cx.board().part(*p).designator;
+    odd.sort_by(|a, c| natural_cmp(name(a), name(c)));
+    odd
+}
+
+/// The aspects that the same parts stand out in: the parts, the messages, the fixes and the aspects
+type Merged<'f> = (Vec<PartId>, Vec<String>, Vec<&'f str>, Vec<Aspect>);
+
+/// What a finding is about
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Aspect {
+    /// Parts mounted another way than the project states
+    Stated,
+    Mount,
+    Other,
+}
 
 /// A connector whose family is a choice (headers, wire-to-board, terminal blocks), not set by its function (USB,
 /// HDMI, RJ45, card sockets, coax)
@@ -68,24 +125,38 @@ impl Check for Bom3 {
         &META
     }
 
+    fn fact_rules(&self) -> FactRules {
+        FACTS
+    }
+
     /// Over the fitted parts somebody places (no test points, net ties, bare pads or parts out of the BOM): the
     /// minority mount type (THT among SMD), the minority chip case sizes, the minority connector families among the
     /// connectors whose family is a choice, and the minority board side when the board file was read. One finding
-    /// for each of the four.
+    /// for each of the four, and one for the parts mounted another way than the project states.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
         let share = cx.param(&META, "minority");
-        let parts: Vec<(PartId, Package)> = cx
-            .view()
-            .fitted_components()
-            .filter(|p| cx.view().in_bom(*p) && !never_bought(cx, *p))
-            .filter_map(|p| Some((p, Package::of(b, p)?)))
-            .collect();
+        let parts = placed(cx);
         // Per aspect (mount, case size, connector family, side): the parts of its minority groups, what they are, the
         // fix
-        let mut found: Vec<(Vec<PartId>, String, &'static str)> = Vec::new();
-        let mut report = |groups: BTreeMap<String, Vec<PartId>>, what: &str, fix: &'static str| {
+        let mut found: Vec<(Vec<PartId>, String, &'static str, Aspect)> = Vec::new();
+        let odd = mounted_otherwise(cx);
+        if !odd.is_empty() {
+            let stated = cx.config().intent.fact_text("mounting");
+            let message = format!(
+                "{} {} mounted another way than the project file states ({})",
+                designators(cx, odd.iter().copied()),
+                if odd.len() == 1 { "is" } else { "are" },
+                stated.unwrap_or_default(),
+            );
+            let fix = "a part of the stated mounting, or the way it is made now in intent.mounting";
+            found.push((odd, message, fix, Aspect::Stated));
+        }
+        let mut report = |groups: BTreeMap<String, Vec<PartId>>,
+                          what: &str,
+                          fix: &'static str,
+                          aspect: Aspect| {
             let total: usize = groups.values().map(Vec::len).sum();
             if groups.len() < 2 {
                 return;
@@ -120,7 +191,7 @@ impl Check for Bom3 {
             }
             minor.sort_by(|a, c| natural_cmp(&b.part(*a).designator, &b.part(*c).designator));
             let message = format!("{} among {major_n} {major}", and_list(&listed));
-            found.push((minor, message, fix));
+            found.push((minor, message, fix, aspect));
         };
         let mut mounts: BTreeMap<String, Vec<PartId>> = BTreeMap::new();
         let mut sizes: BTreeMap<String, Vec<PartId>> = BTreeMap::new();
@@ -148,38 +219,45 @@ impl Check for Bom3 {
             mounts,
             "parts",
             "pick an SMD (or through-hole) twin where one exists; if the mix stays, plan the extra soldering step",
+            Aspect::Mount,
         );
         report(
             sizes,
             "parts in case",
             "move them to the common case size unless a power, voltage or DC-bias rating needs it",
+            Aspect::Other,
         );
         report(
             families,
             "connectors of the family",
             "use the board's common connector family where the mating side allows",
+            Aspect::Other,
         );
         report(
             sides,
             "parts on the",
             "move them to the other side where layout allows, or plan the second reflow pass",
+            Aspect::Other,
         );
         // One finding per set of parts: a THT header that is also the odd connector family is one finding
-        let mut merged: Vec<(Vec<PartId>, Vec<String>, Vec<&str>)> = Vec::new();
-        for (ps, message, fix) in found {
+        let mut merged: Vec<Merged> = Vec::new();
+        for (ps, message, fix, aspect) in found {
             match merged.iter_mut().find(|m| m.0 == ps) {
                 Some(m) => {
                     m.1.push(message);
                     m.2.push(fix);
+                    m.3.push(aspect);
                 }
-                None => merged.push((ps, vec![message], vec![fix])),
+                None => merged.push((ps, vec![message], vec![fix], vec![aspect])),
             }
         }
         merged
             .into_iter()
-            .map(|(ps, messages, fixes)| {
+            .map(|(ps, messages, fixes, aspects)| {
                 cx.finding(&META)
                     .parts(ps)
+                    .follows(Fact::Study, !aspects.contains(&Aspect::Stated))
+                    .follows(Fact::Mounting, aspects == [Aspect::Mount])
                     .message(messages.join("; "))
                     .fact("minority", share, cx.param_source(&META, "minority"))
                     .fix(fixes.join("; "))

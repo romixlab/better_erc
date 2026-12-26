@@ -1,6 +1,7 @@
 //! What a check is: the [`Check`] trait, its [`CheckMeta`] (catalogue id, severity, tier, scope, declared data
 //! [`Need`]s, overlaps, thresholds) and the static registry every check file adds itself to.
 
+use crate::board_facts::FactRules;
 use crate::ctx::Ctx;
 use crate::finding::Finding;
 use serde::{Deserialize, Serialize};
@@ -400,6 +401,12 @@ pub trait Check: Sync {
 
     /// The findings on the context's board; only called when every need is available
     fn run(&self, cx: &Ctx) -> Vec<Finding>;
+
+    /// Which facts about the board it follows, what each does, and whether its findings can mean damage (CFG-15). A
+    /// check that says nothing can report damage: its findings have one severity on every kind of board.
+    fn fact_rules(&self) -> FactRules {
+        FactRules::NONE
+    }
 }
 
 #[cfg(test)]

@@ -10,6 +10,7 @@
 
 use super::blocks::{self, BlockDef};
 use super::nets::{NetVoltage, toml_key};
+use super::stated_facts::{StatedFacts, Word};
 use super::states::{self, StateDef};
 use super::waiver::{Waiver, day};
 use super::{ProjectFile, ProjectFileError};
@@ -50,6 +51,9 @@ pub enum Edit {
     },
     /// Give a block of the block diagram another name; its place in the file, its comments and all it says stay
     RenameBlock { from: String, to: String },
+    /// State what kind of board this is (CFG-15); a fact that is `None` is taken back, and what else `[intent]` says
+    /// stays
+    Facts(StatedFacts),
     /// Link another design to connectors of this one, or change where a link goes
     Link(Link),
 }
@@ -174,6 +178,7 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
             Edit::State { name, state } => editor.state(name, state.as_ref())?,
             Edit::Block { name, block } => editor.block(name, block.as_ref())?,
             Edit::RenameBlock { from, to } => editor.rename_block(from, to)?,
+            Edit::Facts(facts) => editor.facts(facts)?,
             Edit::Link(link) => editor.link(link)?,
         }
     }
@@ -401,6 +406,38 @@ impl Editor<'_> {
         }
         if let Some(named) = self.item(&[blocks::TABLE]) {
             rename_key(named, from, to);
+        }
+        Ok(())
+    }
+
+    fn facts(&mut self, facts: &StatedFacts) -> Result<(), EditError> {
+        const TABLE: &str = "intent";
+        if facts.is_empty() && self.item(&[TABLE]).is_none() {
+            return Ok(());
+        }
+        let not_a_list = self.form(&key_path(&[TABLE, "power"]));
+        let table = self.table(&[TABLE])?;
+        let word = |name: Option<&'static str>| name.map(Value::from);
+        set_or_remove(table, "stage", word(facts.stage.map(Word::name)));
+        set_or_remove(table, "host_board", facts.host_board.map(Value::from));
+        match &facts.power {
+            None => {
+                table.remove("power");
+            }
+            Some(sources) => {
+                let list = table
+                    .entry("power")
+                    .or_insert_with(|| Item::Value(Array::new().into()))
+                    .as_array_mut()
+                    .ok_or(not_a_list)?;
+                let names = sources.iter().map(|s| s.name().to_owned()).collect();
+                keep_names(list, &names);
+            }
+        }
+        set_or_remove(table, "leakage", word(facts.leakage.map(Word::name)));
+        set_or_remove(table, "mounting", word(facts.mounting.map(Word::name)));
+        if table.is_empty() {
+            self.remove(&[], TABLE);
         }
         Ok(())
     }

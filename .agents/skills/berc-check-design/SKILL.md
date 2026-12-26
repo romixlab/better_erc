@@ -279,7 +279,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
 | `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/project-file/#name-the-blocks-of-the-diagram) |
-| `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
+| `[intent]` | [what kind of board it is](https://berc.vhrd.tech/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
 | `[checks]` | checks to skip, severities and thresholds |
@@ -316,6 +316,8 @@ min_pull_up = 2200
 A threshold given on the command line with `--set ID.NAME=VALUE` wins over the file. A check ID the catalogue does not have is a warning in the report.
 
 <!-- berc:from-end -->
+
+Before you waive a group of findings that are only true of another kind of board, state under `[intent]` what this board is: `stage`, `host_board`, `power`, `leakage` and `mounting`. The checks that follow a fact then report one severity lower and name it. State only what the person says or the design shows, never a fact chosen to quieten the report. A finding that can mean damage keeps its severity.
 
 Every table and key, with examples: [references/project-file.md](references/project-file.md).
 
@@ -373,4 +375,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 CFG-15 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->

@@ -1,6 +1,7 @@
 //! `CLK-7` No capacitor on a reset input
 
 use super::active_low_reset_nets;
+use crate::board_facts::{Damage, Fact, FactRules, Follows, leads_to_host};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -19,9 +20,22 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("the host board filters the line"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "on a reset that a connector to the host carries",
+        "the capacitor is on the host board, beside what drives the line",
+    )],
+};
+
 impl Check for Clk7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// An active-low reset net (reset inputs by name, [`super::is_active_low`]) with no fitted capacitor to a
@@ -41,6 +55,7 @@ impl Check for Clk7 {
                         pin_list(cx, &pins),
                         b.net(net).name
                     ))
+                    .follows(Fact::HostBoard, leads_to_host(cx, net))
                     .fix("10-100 nF to ground (1 µF where a power-up delay is wanted), within what the drivers can pull low")
                     .build(),
             );

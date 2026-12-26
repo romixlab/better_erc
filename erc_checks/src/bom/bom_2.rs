@@ -1,5 +1,6 @@
 //! `BOM-2` Capacitor with an odd voltage, size or dielectric
 
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::component::dielectric::covers;
 use crate::component::{fitted_sorted, working_voltage};
 use crate::meta::*;
@@ -39,6 +40,14 @@ static META: CheckMeta = CheckMeta {
     }],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("both parts fit where they are"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "a few boards are made, so the count of different parts costs little",
+    )],
+};
+
 /// How many parts the message names
 const NAMED_MAX: usize = 6;
 
@@ -74,6 +83,10 @@ impl Rated<'_> {
 impl Check for Bom2 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// The ceramic capacitors of each value and case: where more than half of them, and `usual_min` at least, have one

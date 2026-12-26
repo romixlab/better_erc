@@ -11,6 +11,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `[intent]` states the board's stage, host board, power, leakage and mounting; checks tone findings down by them (CFG-15).
+- Reports and the app count the findings each fact lowers, and note facts that the design contradicts (CFG-15).
+- The leakage checks take their budget from `leakage` and `power`; `BOM-3` reports parts mounted another way than stated (CFG-15).
+- The page of each check says which facts about the board it follows, and why (CFG-15).
+- The tab menu of a project opens a dialog for the facts about the board (CFG-15).
+
 ## [0.30.0] - 2026-12-26
 
 ### Added

@@ -239,6 +239,9 @@ fn tags(f: &Finding, st: &Styles) -> String {
     if let Some(own) = f.own_severity {
         write!(out, " ({} by itself)", own.name()).unwrap();
     }
+    if let Some(toned) = &f.toned_down {
+        write!(out, " ({})", toned.text()).unwrap();
+    }
     if f.baseline == Some(BaselineState::New) {
         write!(out, " {}[new]{}", st.new.render(), st.new.render_reset()).unwrap();
     }

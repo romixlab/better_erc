@@ -15,6 +15,7 @@
 //! through the importer registry, runs the checks, compares with a baseline and decides the exit code as data. The
 //! report renders as JSON, text, SARIF 2.1 and Markdown ([`report`]).
 
+pub mod board_facts;
 mod boot;
 pub mod catalogue;
 pub mod cause;
@@ -87,6 +88,7 @@ mod text;
 mod usb;
 mod wire;
 
+pub use board_facts::{Damage, Effect, Fact, FactRules, Follows, TonedDown};
 pub use catalogue::{
     CheckInfo, CheckState, Explanation, ListedCheck, RunState, explain, list, list_for,
 };
