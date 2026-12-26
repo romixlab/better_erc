@@ -28,7 +28,6 @@ abs_max = { volts = 6.0 }
 vih = { of_supply = 0.7 }
 vil = { of_supply = 0.3 }
 when_open = "allowed"
-pull = { side = "up", doc = "SLLSFG2 p. 3" }
 fail_safe = true
 doc = "SLLSFG2 table 6.1 p. 4, table 6.8 p. 7, pull-up p. 3"
 
@@ -36,3 +35,56 @@ doc = "SLLSFG2 table 6.1 p. 4, table 6.8 p. 7, pull-up p. 3"
 names = ["CANH", "CANL"]
 abs_max = { volts = 58.0 }
 doc = "SLLSFG2 table 6.1 p. 4"
+
+[[part.pin]]
+names = ["RXD", "GND"]
+doc = "SLLSFG2 p. 3"
+
+# Inside: the pull-ups, which conduct nothing without VIO, the two transistors of the bus and the input resistors
+[part.circuit]
+pins = ["VCC", "VIO", "GND", "TXD", "STB", "CANH", "CANL"]
+nodes = ["BIAS", "DRIVE_H", "DRIVE_L"]
+undervoltage = { VCC = { typ = 4.2, max = 4.4 }, VIO = { typ = 1.56, max = 1.65 }, doc = "SLLSFG2 p. 5, rising" }
+[[part.circuit.repeat]]
+names = { IN = ["TXD", "STB"] }
+[[part.circuit.repeat.resistor]]
+name = "PULL_UP"
+between = ["IN", "VIO"]
+on = { powered = ["VIO"] }
+doc = "SLLSFG2 pin functions p. 3, leakage without supply p. 7"
+[[part.circuit.repeat]]
+names = { BUS = ["CANH", "CANL"] }
+[[part.circuit.repeat.resistor]]
+name = "RIN"
+between = ["BUS", "BIAS"]
+ohms = { min = 20e3, max = 45e3, doc = "SLLSFG2 table 6.8 p. 6" }
+doc = "SLLSFG2 section 8.3.2 p. 15, table 6.8 p. 6"
+[[part.circuit.part]]
+name = "BIAS_UNIT"
+part = "the bias of the bus, half of VCC or ground"
+pins = { SUPPLY = "VCC", OUT = "BIAS", GND = "GND" }
+doc = "SLLSFG2 section 8.3.2 p. 15, figure 13 p. 16"
+[[part.circuit.diode]]
+from = "VCC"
+to = "DRIVE_H"
+from_figure = true
+doc = "SLLSFG2 section 8.2 p. 14"
+[[part.circuit.switch]]
+name = "HIGH_SIDE"
+between = ["DRIVE_H", "CANH"]
+on = { low = ["TXD", "STB"], powered = ["VCC", "VIO"] }
+off = "blocks"
+from_figure = true
+doc = "SLLSFG2 section 8.2 p. 14, dominant state section 8.3.2 p. 15, leakage without supply p. 6"
+[[part.circuit.diode]]
+from = "CANL"
+to = "DRIVE_L"
+from_figure = true
+doc = "SLLSFG2 section 8.2 p. 14"
+[[part.circuit.switch]]
+name = "LOW_SIDE"
+between = ["DRIVE_L", "GND"]
+on = { low = ["TXD", "STB"], powered = ["VCC", "VIO"] }
+off = "blocks"
+from_figure = true
+doc = "SLLSFG2 section 8.2 p. 14, dominant state section 8.3.2 p. 15, leakage without supply p. 6"

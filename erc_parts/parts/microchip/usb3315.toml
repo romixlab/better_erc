@@ -49,6 +49,10 @@ abs_max = { above_supply = 0.7 }
 operating_max = { of_supply = 1.0 }
 doc = "USB3315-2.1 table 3.1 p. 12, table 3.2 p. 13"
 
+[[part.pin]]
+names = ["GND"]
+doc = "USB3315-2.1 table 2.1 p. 11, the flag"
+
 [[part.required]]
 pins = ["RBIAS"]
 kind = "resistor"
@@ -74,3 +78,95 @@ doc = "USB3315-2.1 table 2.1 p. 11"
 first = ["VDD1.8"]
 then = ["VDDIO"]
 doc = "USB3315-2.1 section 5.5.3 p. 26; VDDIO stays below 0.7 V while VDD1.8 is off, table 3.1 p. 12"
+
+# Inside: the pulls and terminations of the USB and ULPI pins, and the regulator from VBAT. A register switches most of
+# them: the inner nodes are its bits, or the signals of table 5.1. What a pin has after reset stands before the rest.
+[part.circuit]
+pins = [
+    "VBAT", "VBUS", "VDD3.3", "VDDIO", "GND", "ID", "DP", "DM", "RESETB", "STP",
+    "DATA[0]", "DATA[1]", "DATA[2]", "DATA[3]", "DATA[4]", "DATA[5]", "DATA[6]", "DATA[7]",
+]
+nodes = [
+    "RPD_DP_EN", "RPD_DM_EN", "RPU_DP_EN", "RPU_DM_EN", "HSTERM_EN", "ChargerPullupEnableDP", "ChargerPullupEnableDM",
+    "IdPullup", "IdGndDrv", "ChargeVbus", "DischargeVbus",
+]
+[[part.circuit.part]]
+name = "LDO"
+part = "the 3.3 V regulator"
+pins = { IN = "VBAT", OUT = "VDD3.3" }
+doc = "USB3315-2.1 section 5.5 p. 25"
+[[part.circuit.resistor]]
+name = "RSTP"
+between = ["STP", "VDDIO"]
+ohms = { min = 51e3, typ = 60e3, max = 65e3, doc = "USB3315-2.1 table 4.4 p. 16" }
+on = { high = ["RESETB"] }
+doc = "USB3315-2.1 section 6.2.6.3 p. 48, on after reset until InterfaceProtectDisable is set"
+[[part.circuit.repeat]]
+names = { D = ["DATA[0]", "DATA[1]", "DATA[2]", "DATA[3]", "DATA[4]", "DATA[5]", "DATA[6]", "DATA[7]"] }
+[[part.circuit.repeat.resistor]]
+name = "RDATA_PD"
+between = ["D", "GND"]
+ohms = { min = 55e3, typ = 67e3, max = 79e3, doc = "USB3315-2.1 table 4.4 p. 16" }
+on = { high = ["RESETB"] }
+doc = "USB3315-2.1 table 4.4 p. 16, in synchronous mode, the mode after reset; section 6.2.6.3 p. 48"
+[[part.circuit.resistor]]
+name = "RVB"
+between = ["VBUS", "GND"]
+ohms = { min = 40e3, typ = 75e3, max = 100e3, doc = "USB3315-2.1 table 4.7 p. 19" }
+doc = "USB3315-2.1 section 5.6.2.5 p. 33"
+[[part.circuit.resistor]]
+name = "RVPD"
+between = ["VBUS", "GND"]
+ohms = { min = 656.0, typ = 850.0, max = 1100.0, doc = "USB3315-2.1 table 4.7 p. 19" }
+on = { high = ["DischargeVbus"] }
+doc = "USB3315-2.1 section 5.6.2.4 p. 33"
+[[part.circuit.resistor]]
+name = "RVPU"
+between = ["VBUS", "VDD3.3"]
+ohms = { min = 281.0, typ = 340.0, max = 450.0, doc = "USB3315-2.1 table 4.7 p. 18" }
+on = { high = ["ChargeVbus"] }
+doc = "USB3315-2.1 section 5.6.2.4 p. 33"
+[[part.circuit.resistor]]
+name = "RIDW"
+between = ["ID", "VDD3.3"]
+ohms = { min = 1e6, doc = "USB3315-2.1 figure 5.8 p. 29" }
+doc = "USB3315-2.1 section 5.6.1 p. 29, weak pull-up RIDW, keeps ID at a known level"
+[[part.circuit.resistor]]
+name = "RID"
+between = ["ID", "VDD3.3"]
+ohms = { min = 80e3, typ = 100e3, max = 120e3, doc = "USB3315-2.1 table 4.7 p. 19" }
+on = { high = ["IdPullup"] }
+doc = "USB3315-2.1 section 5.6.1 p. 29"
+[[part.circuit.resistor]]
+name = "RIDPD"
+between = ["ID", "GND"]
+ohms = { max = 1000.0, doc = "USB3315-2.1 table 4.7 p. 19" }
+on = { high = ["IdGndDrv"] }
+doc = "USB3315-2.1 table 4.7 p. 19"
+[[part.circuit.repeat]]
+names = { D = ["DP", "DM"], RPD_EN = ["RPD_DP_EN", "RPD_DM_EN"], RPU_EN = ["RPU_DP_EN", "RPU_DM_EN"], CHARGER = [
+  "ChargerPullupEnableDP", "ChargerPullupEnableDM"] }
+[[part.circuit.repeat.resistor]]
+name = "RPD"
+between = ["D", "GND"]
+ohms = { min = 14.25e3, typ = 16.9e3, max = 20e3, doc = "USB3315-2.1 table 4.5 p. 17" }
+on = { high = ["RPD_EN"] }
+doc = "USB3315-2.1 table 5.1 p. 21"
+[[part.circuit.repeat.resistor]]
+name = "HSTERM"
+between = ["D", "GND"]
+ohms = { min = 40.5, typ = 45.0, max = 49.5, doc = "USB3315-2.1 table 4.5 p. 16" }
+on = { high = ["HSTERM_EN"] }
+doc = "USB3315-2.1 table 5.1 p. 21"
+[[part.circuit.repeat.resistor]]
+name = "RPU"
+between = ["D", "VDD3.3"]
+ohms = { min = 900.0, max = 3090.0, doc = "USB3315-2.1 table 4.5 p. 16 for an idle bus, p. 17 while receiving" }
+on = { high = ["RPU_EN"] }
+doc = "USB3315-2.1 table 5.1 p. 21"
+[[part.circuit.repeat.resistor]]
+name = "RCD"
+between = ["D", "VDD3.3"]
+ohms = { min = 128e3, typ = 170e3, max = 212e3, doc = "USB3315-2.1 table 4.5 p. 17" }
+on = { high = ["RESETB", "CHARGER"] }
+doc = "USB3315-2.1 table 5.6 p. 34"
