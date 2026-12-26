@@ -246,6 +246,8 @@ struct Seen<'r> {
     outer: BTreeSet<ObjectId>,
     /// The same in the order of the circuit's pins
     order: Vec<ObjectId>,
+    /// A connected pin of the symbol has no name of the circuit: it may be one that the circuit has under another name
+    has_unclaimed: bool,
 }
 
 /// The edges of a part by its circuit; `None` when no pin of the symbol has a name of the circuit
@@ -313,6 +315,8 @@ impl<'r> Seen<'r> {
         if claimed.is_empty() {
             return None;
         }
+        let mut of_part = of_part.iter();
+        let has_unclaimed = of_part.any(|id| pin(id).net.is_some() && !claimed.contains(id));
         let mut pins: BTreeMap<ObjectId, Vec<PinId>> = BTreeMap::new();
         let mut outer = BTreeSet::new();
         let mut order = Vec::new();
@@ -342,6 +346,7 @@ impl<'r> Seen<'r> {
             pins,
             outer,
             order,
+            has_unclaimed,
         })
     }
 
@@ -380,6 +385,10 @@ impl<'r> Seen<'r> {
 
     /// The ends of ways whose pin the symbol does not have, so that the way is no edge
     fn missing(&self, ways: &[Way]) -> Vec<Stop> {
+        // Every connected pin has its place in the circuit: the entry is of a family, and this one has fewer channels
+        if !self.has_unclaimed {
+            return Vec::new();
+        }
         let mut out: BTreeMap<ObjectId, Stop> = BTreeMap::new();
         for way in ways {
             for (node, other) in [(way.a, way.b), (way.b, way.a)] {

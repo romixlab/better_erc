@@ -12,13 +12,14 @@ pub use circuit::is_circuit_file;
 
 use crate::mpn::{mpn_entries, mpns};
 use erc_model::PartId;
+use erc_model::part_circuit::PartCircuit;
 use erc_model::part_data::PartEntry;
 use erc_model::view::View;
 use file::Entry;
 pub use pattern::Pattern;
 use std::collections::BTreeMap;
 use std::fmt;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 /// Which field of a figure is always given
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -907,6 +908,34 @@ pub fn builtin_circuits() -> Vec<&'static str> {
     names
 }
 
+/// An entry of a part file that holds a circuit
+#[derive(Clone, Debug, PartialEq)]
+pub struct CircuitEntry {
+    pub name: String,
+    pub file: String,
+    pub circuit: Arc<PartCircuit>,
+}
+
+/// The entries that hold a circuit, sorted by name: the project's laid over the built-in ones, as for a board. With the
+/// mistakes in the project's files, whose entries are left out.
+pub fn circuits_of(project: &ProjectParts) -> (Vec<CircuitEntry>, Vec<PartFileError>) {
+    let mut errors = Vec::new();
+    let own = project_entries(project, &mut errors);
+    let database = Database::new(&own, &builtin().0);
+    let entries = database.own.iter().chain(database.builtin.iter().copied());
+    let mut out: Vec<CircuitEntry> = entries
+        .filter_map(|entry| {
+            Some(CircuitEntry {
+                name: entry.name.clone(),
+                file: entry.file.clone(),
+                circuit: Arc::clone(entry.data.circuit.as_ref()?),
+            })
+        })
+        .collect();
+    out.sort_by(|a, b| a.name.cmp(&b.name));
+    (out, errors)
+}
+
 /// The entry of each part number, `None` for one that no entry or several match: for a part that names several, of
 /// which [`BoardParts`] keeps the first
 pub fn entries_of(project: &ProjectParts, numbers: &[&str]) -> Vec<Option<PartEntry>> {
@@ -1186,6 +1215,18 @@ mod tests {
         assert!(!found("EX100B", &["Example Semi", "Other Maker"]));
         assert!(!found("EX100B", &["EX"]), "too short to tell");
         assert!(!found("EX200", &[]));
+    }
+
+    #[test]
+    fn a_project_entry_takes_the_circuit_of_the_embedded_one_away() {
+        let (all, errors) = circuits_of(&BTreeMap::new());
+        assert_eq!(errors, []);
+        assert!(all.iter().any(|c| c.name == "TXS0102"));
+        let text = "[[part]]\nname = \"TXS0102\"\nmatch = [\"TXS0102*\"]\n".to_owned();
+        let (own, errors) = circuits_of(&BTreeMap::from([("a.toml".to_owned(), text)]));
+        assert_eq!(errors, []);
+        assert!(own.iter().all(|c| c.name != "TXS0102"));
+        assert_eq!(own.len() + 1, all.len());
     }
 
     #[test]

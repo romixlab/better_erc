@@ -19,12 +19,12 @@ mod words;
 
 pub use channels::TransistorPins;
 pub use circuit_pulls::{CircuitPull, circuit_pulls, pulled_to};
+pub use pin_text::{Same, same_pin};
 
 use crate::class::PartClasses;
 use crate::power::Power;
 use erc_model::part_data::{InnerPull, Level, McuPins, PartEntry, ResetState, WhenOpen};
 use erc_model::{Fact, NetId, PartId, PinId, View};
-use pin_text::{Same, same_pin};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

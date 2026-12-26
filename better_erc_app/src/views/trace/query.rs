@@ -1,6 +1,7 @@
 //! What the view asks, as plain data with the names to show: the way of a signal from a net or a pin to its ends or
 //! that of a rail's power, and the nets and pins a trace can start from.
 
+use super::circuit::Inside;
 use super::follow;
 use super::rail::RailTrace;
 use crate::session::Query;
@@ -119,8 +120,8 @@ pub struct Through {
     pub class: Option<String>,
     pub value: Option<String>,
     pub effect: Effect,
-    /// The way inside the part and when it is closed, where a part file holds its circuit
-    pub inside: Option<String>,
+    /// The way inside the part, where a part file holds its circuit
+    pub inside: Option<Inside>,
     /// The rails that supply it
     pub rails: Vec<Rail>,
 }

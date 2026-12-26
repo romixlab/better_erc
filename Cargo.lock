@@ -651,6 +651,8 @@ version = "0.29.0"
 dependencies = [
  "base64 0.22.1",
  "better_erc",
+ "circuit_draw",
+ "circuit_model",
  "clap",
  "clap_complete",
  "eframe",
@@ -1037,6 +1039,7 @@ version = "0.29.0"
 dependencies = [
  "circuit_model",
  "erc_model",
+ "erc_parts",
  "paint_list",
 ]
 

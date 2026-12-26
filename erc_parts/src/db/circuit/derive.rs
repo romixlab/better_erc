@@ -247,6 +247,9 @@ impl<'c> Facts<'c> {
         let ohms = resistor.ohms.as_ref();
         let ohms = ohms.and_then(|ohms| self.circuit.figure(object, &ohms.limits));
         let pins = self.at(pin).to_vec();
+        // What an inner node switches, such as a register bit, is no pull that the part always has
+        let mut nodes = on.high.iter().chain(&on.low);
+        let is_by_pins = nodes.all(|node| !self.at(node).is_empty());
         if !on.unpowered.is_empty() {
             if down {
                 self.rd_seen.extend(&pins);
@@ -257,7 +260,7 @@ impl<'c> Facts<'c> {
             }
         } else if down && self.discharges(on, pin) {
             self.discharge.extend(ohms.filter(|_| !pins.is_empty()));
-        } else if on.joined.is_empty() {
+        } else if on.joined.is_empty() && is_by_pins {
             let side = if up { PullSide::Up } else { PullSide::Down };
             let doc = object.doc.clone();
             let pull = InnerPull { side, ohms, doc };
