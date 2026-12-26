@@ -43,4 +43,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a positive feedback resistor for a few mV of hysteresis (SBOA313), or a comparator with built-in hysteresis
 ```
 
+ANA-12 also fires on the test schematics of other checks: `rail-19_analog_rail`.
+
 <!-- berc:generated-end -->
