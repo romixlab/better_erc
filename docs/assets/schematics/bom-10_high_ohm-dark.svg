@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="253.34mm" height="21.80mm" viewBox="2421 1659 25334 2180" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#9A9A9A;text-anchor:middle}.c{fill:#ECECEC;text-anchor:middle}.d{fill:#D0D0D0;text-anchor:middle}.e{fill:#ECECEC}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="d">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="e">GND</text>
+<text x="0" y="-36" class="b">1</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="4174" y="191" class="d">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-55" y="-36" class="b">2</text>
+</g>
+</g>
+<g id="d">
+<path class="a" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="191" class="d">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-55" y="-36" class="b">2</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M7800 3254v127M22200 3254v127M12600 3254v127m4800-127v127M3000 3254v127M26492 2238h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m-13638 0v127"/>
+<use href="#a" x="7800" y="2746"/>
+<use href="#b" x="22200" y="3381"/>
+<use href="#a" x="22200" y="2746"/>
+<use href="#a" x="12600" y="2746"/>
+<use href="#b" x="17400" y="3381"/>
+<use href="#a" x="17400" y="2746"/>
+<use href="#b" x="12600" y="3381"/>
+<use href="#b" x="7800" y="3381"/>
+<use href="#a" x="3000" y="2746"/>
+<use href="#b" x="3000" y="3381"/>
+<use href="#a" x="3000" y="2746"/>
+<use href="#c" x="3000" y="3254"/>
+<use href="#a" x="7800" y="2746"/>
+<use href="#c" x="7800" y="3254"/>
+<use href="#a" x="17400" y="2746"/>
+<use href="#d" x="17400" y="3254"/>
+<use href="#a" x="12600" y="2746"/>
+<use href="#a" x="22200" y="2746"/>
+<use href="#d" x="22200" y="3254"/>
+<g transform="scale(1.15 1)">
+<text x="7030" y="2814" class="c">R2</text>
+<text x="7143" y="3014" class="d">250M</text>
+<text x="19552" y="2814" class="c">R5</text>
+<text x="19560" y="3014" class="d">5M</text>
+<text x="11204" y="2814" class="c">R3</text>
+<text x="11265" y="3014" class="d">50M</text>
+<text x="15378" y="2814" class="c">R4</text>
+<text x="15431" y="3014" class="d">4G8</text>
+<text x="2857" y="2814" class="c">R1</text>
+<text x="2857" y="3014" class="d">5G</text>
+<text x="23081" y="2302" class="e">Pin_1</text>
+<text x="22926" y="2202" class="b">1</text>
+<text x="23081" y="2556" class="e">Pin_2</text>
+<text x="22926" y="2456" class="b">2</text>
+<text x="23081" y="2810" class="e">Pin_3</text>
+<text x="22926" y="2710" class="b">3</text>
+<text x="23081" y="3064" class="e">Pin_4</text>
+<text x="22926" y="2964" class="b">4</text>
+<text x="23081" y="3317" class="e">Pin_5</text>
+<text x="22926" y="3218" class="b">5</text>
+<text x="23713" y="2814" class="c">J1</text>
+<text x="23703" y="3014" class="d">IN</text>
+<text x="2609" y="2648" class="c">IN_1</text>
+<text x="22816" y="3029" class="c">IN_4</text>
+<text x="6783" y="2648" class="c">IN_2</text>
+<text x="15130" y="2648" class="c">IN_4</text>
+<text x="10957" y="2648" class="c">IN_3</text>
+<text x="22816" y="2775" class="c">IN_3</text>
+<text x="19304" y="2648" class="c">IN_5</text>
+<text x="22816" y="3283" class="c">IN_5</text>
+<text x="22816" y="2521" class="c">IN_2</text>
+<text x="22816" y="2267" class="c">IN_1</text>
+<text x="2609" y="3445" class="d">GND</text>
+<text x="2857" y="2814" class="c">R1</text>
+<text x="2857" y="3014" class="d">5G</text>
+<text x="7030" y="2814" class="c">R2</text>
+<text x="7143" y="3014" class="d">250M</text>
+<text x="15378" y="2814" class="c">R4</text>
+<text x="15431" y="3014" class="d">4G8</text>
+<text x="11204" y="2814" class="c">R3</text>
+<text x="11265" y="3014" class="d">50M</text>
+<text x="19552" y="2814" class="c">R5</text>
+<text x="19560" y="3014" class="d">5M</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-2884" y="7764" class="b">2</text>
+<text x="-2884" y="22164" class="b">2</text>
+<text x="-2884" y="12564" class="b">2</text>
+<text x="-2884" y="17364" class="b">2</text>
+<text x="-2884" y="2964" class="b">2</text>
+<text x="-2896" y="3064" class="e">GND</text>
+<text x="-2940" y="2964" class="b">1</text>
+<text x="-2896" y="7864" class="e">GND</text>
+<text x="-2940" y="7764" class="b">1</text>
+<text x="-2896" y="12664" class="e">GND</text>
+<text x="-2940" y="12564" class="b">1</text>
+<text x="-2896" y="17464" class="e">GND</text>
+<text x="-2940" y="17364" class="b">1</text>
+<text x="-2884" y="12564" class="b">2</text>
+<text x="-2896" y="22264" class="e">GND</text>
+<text x="-2940" y="22164" class="b">1</text>
+</g>
+</svg>

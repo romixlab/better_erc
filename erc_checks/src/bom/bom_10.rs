@@ -21,14 +21,32 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses, Need::Values],
     overlaps: &[],
-    params: &[Param {
-        name: "max_shunt",
-        default: 1.0,
-        unit: "ohm",
-        doc: "a resistor below this value is a current shunt, sold in round values (5 mΩ) too: it is held to no E-series",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "max_shunt",
+            default: 1.0,
+            unit: "ohm",
+            doc: "a resistor below this value is a current shunt, sold in round values (5 mΩ) too: it is held to no E-series",
+            choices: &[],
+        },
+        Param {
+            name: "min_high_ohm",
+            default: 50e6,
+            unit: "ohm",
+            doc: "a resistor from this value on is a high-ohm part, sold in round values (250 MΩ, 5 GΩ) too: one digit, or 2.5, before the zeros is right",
+            choices: &[],
+        },
+    ],
 };
+
+/// Whether a value is 1 to 9 or 2.5 times a power of ten: the values that high-ohm resistors are sold in beside those
+/// of the E-series (`50M`, `250M`, `5G`)
+fn is_round(value: f64) -> bool {
+    let text = format!("{value:.6e}");
+    let mantissa = text.split('e').next().unwrap_or_default();
+    let digits = mantissa.trim_end_matches('0').trim_end_matches('.');
+    digits.len() == 1 || digits == "2.5"
+}
 
 /// What is odd about a value's notation
 fn describe(w: &ValueWarning, class: &str) -> String {
@@ -94,7 +112,9 @@ impl Bom10 {
             .map(|w| describe(w, class.name()))
             .collect();
         let shunt = class.is_resistor() && value < cx.param(&META, "max_shunt");
-        if v.series_applies() && v.series.is_none() && !shunt {
+        let high_ohm =
+            class.is_resistor() && value >= cx.param(&META, "min_high_ohm") && is_round(value);
+        if v.series_applies() && v.series.is_none() && !shunt && !high_ohm {
             let nearest: Vec<String> = [ESeries::E24, ESeries::E96]
                 .into_iter()
                 .filter_map(|s| {
@@ -121,7 +141,8 @@ impl Check for Bom10 {
     }
 
     /// Resistors, capacitors and inductors: a value that does not read in the class's unit, odd notation, or a
-    /// value in no E-series (E3..E192), which a shunt may have. One finding per value text of a class
+    /// value in no E-series (E3..E192), which a shunt may have, and a high-ohm resistor when it is round. One finding
+    /// per value text of a class
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let classes = cx.classes();
         let mut found: BTreeMap<(&str, &str, Odd), Vec<PartId>> = BTreeMap::new();
@@ -189,6 +210,26 @@ mod tests {
                 "BOM-10:part R7"
             ]
         );
+    }
+
+    /// `5G`, `250M` and `50M` are values of high-ohm series. R4 `4G8` is no round value, R5 `5M` is an ordinary
+    /// resistor
+    #[test]
+    fn high_ohm_resistors() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Bom10, "bom-10_high_ohm"),
+            ["BOM-10:part R4", "BOM-10:part R5"]
+        );
+    }
+
+    #[test]
+    fn round_values() {
+        for value in [50e6, 250e6, 0.3e9, 1e9, 5e9, 2.5e9] {
+            assert!(super::is_round(value), "{value}");
+        }
+        for value in [4.8e9, 55e6, 5.05e9, 1.25e9] {
+            assert!(!super::is_round(value), "{value}");
+        }
     }
 
     /// The value of L1 is its order code, R1 has a name for two order codes: both fine. L2 names another part's

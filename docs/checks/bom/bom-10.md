@@ -18,7 +18,7 @@
 
 **Example.** `5k` written for 5.1 kΩ (5.00 kΩ is in no E series, E96 has 4.99 kΩ), `10K` vs `10k` mixed, `2.2 K` with a space.
 
-**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series. The parts of a class with one value text are one finding. A value that is the part's own order code is right, and so is a name (`RID_BOM`) on a part with order codes, which say what is fitted. A KiCad expression (`@{5/20*1000}`) is not worked out; it is reported as info, as no check knows that value.
+**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. A resistor from `min_high_ohm` (50 MΩ, a chosen value) on is a high-ohm part, sold in round values such as 250 MΩ and 5 GΩ too: 1 to 9 or 2.5 times a power of ten is right there. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series. The parts of a class with one value text are one finding. A value that is the part's own order code is right, and so is a name (`RID_BOM`) on a part with order codes, which say what is fitted. A KiCad expression (`@{5/20*1000}`) is not worked out; it is reported as info, as no check knows that value.
 
 **Fix.** One notation across the project (`4k7`, `100n`); values from the series the parts come from.
 
@@ -33,10 +33,31 @@ Set them in the project file under `[checks."BOM-10"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `BOM-10.max_shunt` | 1 ohm | a resistor below this value is a current shunt, sold in round values (5 mΩ) too: it is held to no E-series |
+| `BOM-10.min_high_ohm` | 50000000 ohm | a resistor from this value on is a high-ohm part, sold in round values (250 MΩ, 5 GΩ) too: one digit, or 2.5, before the zeros is right |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-10` reports on it.
+
+### `bom-10_high_ohm`
+
+<div class="berc-sheet" markdown>
+![The test schematic bom-10_high_ohm](../../assets/schematics/bom-10_high_ohm.svg#only-light){ width="2027" }
+![The test schematic bom-10_high_ohm](../../assets/schematics/bom-10_high_ohm-dark.svg#only-dark){ width="2027" }
+</div>
+
+```text
+  warning    BOM-10 #5vr    R4: `4G8` 4.8 GΩ is in no E-series (nearest E24 4.7 GΩ, E96 4.75 GΩ)
+                            part R4
+                            class = resistor (derived class from the library symbol)
+                            Value = 4G8 (sch bom-10_high_ohm.kicad_sch)
+                            fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
+  warning    BOM-10 #1q0    R5: `5M` 5 MΩ is in no E-series (nearest E24 5.1 MΩ, E96 4.99 MΩ)
+                            part R5
+                            class = resistor (derived class from the library symbol)
+                            Value = 5M (sch bom-10_high_ohm.kicad_sch)
+                            fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
+```
 
 ### `bom-10_order_codes`
 

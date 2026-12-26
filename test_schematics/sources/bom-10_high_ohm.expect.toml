@@ -1,0 +1,25 @@
+# What better_erc finds on bom-10_high_ohm.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R4"]
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bom-10_high_ohm"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
