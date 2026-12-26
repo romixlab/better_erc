@@ -3,10 +3,227 @@ SLRS027T = "Texas Instruments ULN2002A, ULN2003A, ULN2003AI, ULN2004A, SLRS027T,
 
 [[part]]
 name = "ULN2003A"
-match = ["ULN2002A*", "ULN2003A*", "ULN2004A*", "ULQ2003A*", "ULQ2004A*"]
+match = ["ULN2003A*", "ULN2004A*", "ULQ2003A*", "ULQ2004A*"]
 
 [[part.pin]]
 names = ["1C", "2C", "3C", "4C", "5C", "6C", "7C", "O1", "O2", "O3", "O4", "O5", "O6", "O7"]
 abs_max = { volts = 50.0 }
 current_max = 0.5
 doc = "SLRS027T section 5.1 p. 4, peak collector current"
+
+[[part.pin]]
+names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "COM", "E", "GND"]
+doc = "SLRS027T section 4 p. 3"
+
+# Inside: seven Darlington transistors with a diode from each output to COM. A symbol may call the inputs I1 to I7, the
+# outputs O1 to O7 and the emitter pin GND.
+[part.circuit]
+pins = [
+    "1B", "2B", "3B", "4B", "5B", "6B", "7B", "1C", "2C", "3C", "4C", "5C", "6C", "7C", "COM", "E",
+    "I1", "I2", "I3", "I4", "I5", "I6", "I7", "O1", "O2", "O3", "O4", "O5", "O6", "O7", "GND",
+]
+nodes = [
+    "BASE1", "BASE2", "BASE3", "BASE4", "BASE5", "BASE6", "BASE7", "MID1", "MID2", "MID3", "MID4", "MID5", "MID6",
+    "MID7",
+]
+[[part.circuit.pin]]
+name = "I1"
+node = "1B"
+[[part.circuit.pin]]
+name = "I2"
+node = "2B"
+[[part.circuit.pin]]
+name = "I3"
+node = "3B"
+[[part.circuit.pin]]
+name = "I4"
+node = "4B"
+[[part.circuit.pin]]
+name = "I5"
+node = "5B"
+[[part.circuit.pin]]
+name = "I6"
+node = "6B"
+[[part.circuit.pin]]
+name = "I7"
+node = "7B"
+[[part.circuit.pin]]
+name = "O1"
+node = "1C"
+[[part.circuit.pin]]
+name = "O2"
+node = "2C"
+[[part.circuit.pin]]
+name = "O3"
+node = "3C"
+[[part.circuit.pin]]
+name = "O4"
+node = "4C"
+[[part.circuit.pin]]
+name = "O5"
+node = "5C"
+[[part.circuit.pin]]
+name = "O6"
+node = "6C"
+[[part.circuit.pin]]
+name = "O7"
+node = "7C"
+[[part.circuit.pin]]
+name = "GND"
+node = "E"
+[[part.circuit.repeat]]
+names = { B = ["1B", "2B", "3B", "4B", "5B", "6B", "7B"], C = ["1C", "2C", "3C", "4C", "5C", "6C", "7C"], BASE = [
+  "BASE1", "BASE2", "BASE3", "BASE4", "BASE5", "BASE6", "BASE7"], MID = ["MID1", "MID2", "MID3", "MID4", "MID5",
+  "MID6", "MID7"] }
+[[part.circuit.repeat.switch]]
+name = "DARLINGTON"
+between = ["C", "E"]
+on = { high = ["B"] }
+off = { diode_from = "E" }
+doc = "SLRS027T sections 7.1 and 7.2 p. 14, parasitic diode section 7.2 p. 14"
+[[part.circuit.repeat.diode]]
+name = "CLAMP"
+from = "C"
+to = "COM"
+volts = { typ = 1.7, max = 2.0, doc = "SLRS027T VF p. 5, at 350 mA" }
+doc = "SLRS027T section 7.3 p. 15"
+[[part.circuit.repeat.diode]]
+name = "INPUT_DIODE"
+from = "E"
+to = "B"
+doc = "SLRS027T section 7.3 p. 15, block diagrams p. 14"
+[[part.circuit.repeat.resistor]]
+name = "RB"
+between = ["B", "BASE"]
+ohms = { expr = "rb" }
+doc = "SLRS027T section 7.2 p. 14, nominal"
+[[part.circuit.repeat.resistor]]
+name = "R1"
+between = ["BASE", "MID"]
+ohms = { typ = 7.2e3, doc = "SLRS027T section 7.2 p. 14, nominal" }
+doc = "SLRS027T section 7.3 p. 15"
+[[part.circuit.repeat.resistor]]
+name = "R2"
+between = ["MID", "E"]
+ohms = { typ = 3e3, doc = "SLRS027T section 7.2 p. 14, nominal" }
+doc = "SLRS027T section 7.3 p. 15"
+[[part.circuit.parameter]]
+name = "rb"
+value = { typ = 2.7e3, doc = "SLRS027T section 7.2 p. 14, figure 7-2" }
+
+[[part.variant]]
+match = ["ULN2004A*", "ULQ2004A*"]
+values.rb = { typ = 10.5e3, doc = "SLRS027T section 7.2 p. 14, figure 7-3" }
+
+[[part]]
+name = "ULN2002A"
+match = ["ULN2002A*"]
+
+[[part.pin]]
+names = ["1C", "2C", "3C", "4C", "5C", "6C", "7C", "O1", "O2", "O3", "O4", "O5", "O6", "O7"]
+abs_max = { volts = 50.0 }
+current_max = 0.5
+doc = "SLRS027T section 5.1 p. 4, peak collector current"
+
+[[part.pin]]
+names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "COM", "E", "GND"]
+doc = "SLRS027T section 4 p. 3"
+
+# Inside: as the ULN2003A, with a Zener diode before the base resistor
+[part.circuit]
+pins = [
+    "1B", "2B", "3B", "4B", "5B", "6B", "7B", "1C", "2C", "3C", "4C", "5C", "6C", "7C", "COM", "E",
+    "I1", "I2", "I3", "I4", "I5", "I6", "I7", "O1", "O2", "O3", "O4", "O5", "O6", "O7", "GND",
+]
+nodes = [
+    "BASE1", "BASE2", "BASE3", "BASE4", "BASE5", "BASE6", "BASE7", "MID1", "MID2", "MID3", "MID4", "MID5", "MID6",
+    "MID7",
+    "ZENER1", "ZENER2", "ZENER3", "ZENER4", "ZENER5", "ZENER6", "ZENER7",
+]
+[[part.circuit.pin]]
+name = "I1"
+node = "1B"
+[[part.circuit.pin]]
+name = "I2"
+node = "2B"
+[[part.circuit.pin]]
+name = "I3"
+node = "3B"
+[[part.circuit.pin]]
+name = "I4"
+node = "4B"
+[[part.circuit.pin]]
+name = "I5"
+node = "5B"
+[[part.circuit.pin]]
+name = "I6"
+node = "6B"
+[[part.circuit.pin]]
+name = "I7"
+node = "7B"
+[[part.circuit.pin]]
+name = "O1"
+node = "1C"
+[[part.circuit.pin]]
+name = "O2"
+node = "2C"
+[[part.circuit.pin]]
+name = "O3"
+node = "3C"
+[[part.circuit.pin]]
+name = "O4"
+node = "4C"
+[[part.circuit.pin]]
+name = "O5"
+node = "5C"
+[[part.circuit.pin]]
+name = "O6"
+node = "6C"
+[[part.circuit.pin]]
+name = "O7"
+node = "7C"
+[[part.circuit.pin]]
+name = "GND"
+node = "E"
+[[part.circuit.repeat]]
+names = { B = ["1B", "2B", "3B", "4B", "5B", "6B", "7B"], C = ["1C", "2C", "3C", "4C", "5C", "6C", "7C"], BASE = [
+  "BASE1", "BASE2", "BASE3", "BASE4", "BASE5", "BASE6", "BASE7"], MID = ["MID1", "MID2", "MID3", "MID4", "MID5",
+  "MID6", "MID7"], ZENER = ["ZENER1", "ZENER2", "ZENER3", "ZENER4", "ZENER5", "ZENER6", "ZENER7"] }
+[[part.circuit.repeat.switch]]
+name = "DARLINGTON"
+between = ["C", "E"]
+on = { high = ["B"] }
+off = { diode_from = "E" }
+doc = "SLRS027T sections 7.1 and 7.2 p. 14, parasitic diode section 7.2 p. 14"
+[[part.circuit.repeat.diode]]
+name = "CLAMP"
+from = "C"
+to = "COM"
+volts = { typ = 1.7, max = 2.0, doc = "SLRS027T VF p. 5, at 350 mA" }
+doc = "SLRS027T section 7.3 p. 15"
+[[part.circuit.repeat.diode]]
+name = "INPUT_DIODE"
+from = "E"
+to = "B"
+doc = "SLRS027T section 7.3 p. 15, block diagrams p. 14"
+[[part.circuit.repeat.clamp]]
+name = "INPUT_ZENER"
+from = "ZENER"
+to = "B"
+volts = { typ = 7.0, doc = "SLRS027T section 7.2 p. 14, figure 7-1" }
+doc = "SLRS027T section 7.2 p. 14, text p. 1"
+[[part.circuit.repeat.resistor]]
+name = "RB"
+between = ["ZENER", "BASE"]
+ohms = { typ = 10.5e3, doc = "SLRS027T section 7.2 p. 14, figure 7-1" }
+doc = "SLRS027T section 7.2 p. 14, nominal"
+[[part.circuit.repeat.resistor]]
+name = "R1"
+between = ["BASE", "MID"]
+ohms = { typ = 7.2e3, doc = "SLRS027T section 7.2 p. 14, nominal" }
+doc = "SLRS027T section 7.3 p. 15"
+[[part.circuit.repeat.resistor]]
+name = "R2"
+between = ["MID", "E"]
+ohms = { typ = 3e3, doc = "SLRS027T section 7.2 p. 14, nominal" }
+doc = "SLRS027T section 7.3 p. 15"

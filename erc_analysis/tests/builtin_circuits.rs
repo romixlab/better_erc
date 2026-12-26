@@ -17,6 +17,8 @@ use std::fmt::Write;
 const DRIVEN: &str =
     "whether an output is joined to its supply or to ground follows from the signal";
 
+const REGISTER: &str = "a register switches it, which no pin shows";
+
 /// Part and element, with why its stop, or its condition that is not known, is right. A way of several elements is named
 /// by all of them: `switch S1 and resistor R2`. The name without a number stands for every copy of a repeat.
 const STOPS: &[(&str, &str, &str)] = &[
@@ -47,7 +49,26 @@ const STOPS: &[(&str, &str, &str)] = &[
     ("TXU0204", "gate to A", DRIVEN),
     ("TXU0304", "gate to B", DRIVEN),
     ("TXU0304", "gate to A", DRIVEN),
+    ("TCAN1044V", "part BIAS_UNIT", "a source, no contact"),
+    ("TPD12S016", "gate HPD", DRIVEN),
+    ("TPD12S016", "gate to A", DRIVEN),
+    ("TPD12S016", "gate to B", DRIVEN),
+    ("TPD12S016", "part LDO", "a regulator, no contact"),
+    ("USB3315", "part LDO", "a regulator, no contact"),
+    ("USB3315", "resistor HSTERM", REGISTER),
+    ("USB3315", "resistor RCD", REGISTER),
+    ("USB3315", "resistor RIDPD", REGISTER),
+    ("USB3315", "resistor RPD", REGISTER),
+    ("USB3315", "resistor RPU", REGISTER),
+    ("USB3315", "resistor RVPU", REGISTER),
 ];
+
+/// Whether an element of a part is in the list, or a way of several, by all of them or by one of them alone
+fn is_listed(part: &str, names: &str) -> bool {
+    let names = without_numbers(names);
+    let mut listed = STOPS.iter().filter(|(p, _, _)| *p == part);
+    listed.any(|(_, e, _)| *e == names || names.split(" and ").any(|name| name == *e))
+}
 
 /// A netlist with one part, each pin on a net of its own
 fn netlist(name: &str, pins: &[String]) -> String {
@@ -116,19 +137,15 @@ fn every_builtin_circuit_becomes_edges() {
         if graph.inner.edges.is_empty() {
             wrong.push(format!("{name}: no edge"));
         }
-        let is_listed = |element: &str| {
-            let element = without_numbers(element);
-            let mut listed = STOPS.iter();
-            listed.any(|(part, e, _)| (*part, *e) == (name, element.as_str()))
-        };
         for stop in &graph.inner.stopped {
-            if !is_listed(&stop.element.name) {
-                wrong.push(format!("{name}: {}: {}", stop.element.name, stop.why));
+            let element = stop.element.name.as_str();
+            if !is_listed(name, element) {
+                wrong.push(format!("{name}: {element}: {}", stop.why));
             }
         }
         for inner in graph.inner.edges.values() {
             if let Some(why) = inner.when.not_known()
-                && !is_listed(&inner.names())
+                && !is_listed(name, &inner.names())
             {
                 wrong.push(format!("{name}: {}: {why}", inner.names()));
             }
@@ -167,6 +184,8 @@ fn ways(name: &str) -> BTreeSet<String> {
                     When::High(p) => format!("{} high", pin(*p)),
                     When::Low(p) => format!("{} low", pin(*p)),
                     When::Powered(p) => format!("{} powered", pin(*p)),
+                    When::Unpowered(p) => format!("{} unpowered", pin(*p)),
+                    When::NotKnown(why) => format!("not known: {why}"),
                     other => format!("{other:?}"),
                 });
             });
@@ -277,4 +296,141 @@ fn a_translator_with_fixed_directions_drives_only_its_outputs() {
         }
         assert_eq!(ways(name), expected, "{name}");
     }
+}
+
+/// The part has each of these ways, beside others
+fn has_ways(name: &str, expected: &[&str]) {
+    let found = ways(name);
+    let missing: Vec<&&str> = expected.iter().filter(|w| !found.contains(**w)).collect();
+    assert!(missing.is_empty(), "{name}: {missing:#?} not in {found:#?}");
+}
+
+#[test]
+fn a_port_protector_opens_its_lines_and_shows_rd_without_supply() {
+    // DS40644 p. 5 for the resistances, tables 1 and 2 p. 11 for the states
+    let expected = set(&[
+        "CC1C - CC1S 0.35 ohm: VSYS powered",
+        "CC2C - CC2S 0.35 ohm: VSYS powered",
+        "CC1S > CC1C: always, from a figure",
+        "CC2S > CC2C: always, from a figure",
+        "CC1C - GND pull 5100 ohm: VSYS unpowered",
+        "CC2C - GND pull 5100 ohm: VSYS unpowered",
+        "SBU1C - SBU1S 5 ohm: VSYS powered",
+        "SBU2C - SBU2S 5 ohm: VSYS powered",
+        "SBU1S > SBU1C: always, from a figure",
+        "SBU2S > SBU2C: always, from a figure",
+    ]);
+    assert_eq!(ways("DPO2036"), expected);
+}
+
+#[test]
+fn the_pulls_of_an_hdmi_companion_follow_its_control_pins() {
+    // SLLSE96F table 6.5 p. 7 and p. 8 for the resistances, table 1 p. 17 for the states
+    has_ways(
+        "TPD12S016",
+        &[
+            "5V_OUT - VCC5V: CT_HPD high, VCC5V powered, VCCA powered",
+            "SCL_A - VCCA pull 10000 ohm: CT_HPD high, VCC5V powered, VCCA powered",
+            "CEC_A - VCCA pull 10000 ohm: CT_HPD high, VCC5V powered, VCCA powered",
+            "5V_OUT - SDA_B pull 1750 ohm: CT_HPD high, VCC5V powered, VCCA powered",
+            "GND - HPD_B pull 11000 ohm: always",
+            "GND - LS_OE pull 470000 ohm: always, from a figure",
+        ],
+    );
+}
+
+#[test]
+fn a_usb_transceiver_tells_its_fixed_pulls_from_those_of_a_register() {
+    // USB3315-2.1 tables 4.4 p. 16 and 4.7 p. 18 and p. 19
+    has_ways(
+        "USB3315",
+        &[
+            "STP - VDDIO pull 60000 ohm: RESETB high",
+            "DATA[0] - GND pull 67000 ohm: RESETB high",
+            "GND - VBUS pull: always",
+            "ID - VDD3.3 pull: always",
+            "VBUS - VDD3.3 pull 340 ohm: not known: what drives ChargeVbus",
+        ],
+    );
+}
+
+#[test]
+fn a_cmos_amplifier_conducts_to_both_rails() {
+    // SBOS833R p. 14 and p. 34, SBOS839N p. 10 and p. 26, SBOS923I p. 5 and p. 20
+    for name in ["TLV900x", "TLV906x", "LMV3xxA"] {
+        has_ways(
+            name,
+            &[
+                "+ > V+: always",
+                "V- > +: always",
+                "IN2- > V+: always",
+                "V- > IN2-: always",
+                "OUT1 > V+: always",
+                "V- > OUT1: always",
+            ],
+        );
+    }
+    // SBOS833R p. 27: only this family pulls its shutdown pin up
+    has_ways("TLV900x", &["SHDN - V+ pull: always"]);
+}
+
+#[test]
+fn the_inputs_of_an_lm358_conduct_to_the_negative_rail_only() {
+    // DocID2163 p. 5 note 2
+    let inputs = ["+", "-", "In1+", "In1-", "In2+", "In2-"];
+    let rails = ["Vcc-", "V-"];
+    let expected = rails
+        .iter()
+        .flat_map(|rail| inputs.map(|input| format!("{rail} > {input}: always")));
+    assert_eq!(ways("LM358"), expected.collect::<BTreeSet<String>>());
+}
+
+#[test]
+fn a_current_sense_amplifier_joins_its_inputs_to_output_and_reference() {
+    // SBOS793H p. 22, the figure p. 16 shows which input goes where
+    let mut expected = set(&["- - OUT pull: always", "+ - REF pull: always"]);
+    for n in ["", "1", "2", "3", "4"] {
+        expected.insert(format!("IN-{n} - OUT{n} pull: always"));
+        expected.insert(format!("IN+{n} - REF{n} pull: always"));
+    }
+    assert_eq!(ways("INA181"), expected);
+}
+
+#[test]
+fn a_can_transceiver_pulls_up_only_with_its_supply() {
+    // SLLSFG2 p. 3 and p. 7 for the pull-ups, p. 14 for the bus
+    let dominant = "STB low, TXD low, VCC powered, VIO powered, from a figure";
+    let expected = set(&[
+        "TXD - VIO pull: VIO powered".to_owned(),
+        "STB - VIO pull: VIO powered".to_owned(),
+        "CANH - CANL pull: always".to_owned(),
+        format!("VCC > CANH: {dominant}"),
+        format!("CANL > GND: {dominant}"),
+    ]);
+    assert_eq!(ways("TCAN1044V"), expected);
+}
+
+#[test]
+fn a_darlington_array_has_the_input_resistor_of_its_variant() {
+    // SLRS027T p. 14: the resistors from the input to the emitter in series
+    for (name, input) in [("ULN2003A", 12_900), ("ULN2004A", 20_700)] {
+        has_ways(
+            name,
+            &[
+                "1C - E: 1B high",
+                "GND - O7: 7B high",
+                "E > 1C: always",
+                "1C > COM: always",
+                "E > 1B: always",
+                &format!("1B - E pull {input} ohm: always"),
+            ],
+        );
+    }
+    let zener = ways("ULN2002A");
+    assert!(zener.contains("1C > COM: always"), "{zener:#?}");
+    let has_pull = zener.iter().any(|w| w.contains("pull"));
+    assert!(
+        !has_pull,
+        "a Zener diode is before the resistor: {zener:#?}"
+    );
 }
