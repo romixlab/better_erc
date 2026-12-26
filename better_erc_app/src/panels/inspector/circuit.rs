@@ -4,17 +4,22 @@
 use super::parts::long_list;
 use crate::draw;
 use crate::session::{Focus, Request};
-use crate::views::circuit::picture;
+use crate::views::circuit::picture::{self, Place};
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{CircuitFacts, NoCircuit, WayFact, WayState};
 use egui::{Label, Ui};
-use ve_theme::{Tone, UiExt};
+use ve_theme::{ActionButton, Tone, UiExt};
 
-const HELP: &str = "The ways between the pins inside the chip, as its part file describes them";
+const HELP: &str = "What is inside the chip, as its part file describes it";
+const WAYS_HELP: &str = "The ways between the pins inside the chip, each with its condition";
 
-/// The section; `None` for a part that is no chip shows nothing
+const OPEN_HELP: &str =
+    "Shows the circuit in a tile of its own, which follows the selected chip and the state shown";
+
+/// The section of `item`; `None` for a part that is no chip shows nothing
 pub(super) fn section(
     ui: &mut Ui,
-    focus: &Focus,
+    (focus, item): (&Focus, &ItemRef),
     known: Option<&Result<CircuitFacts, NoCircuit>>,
     out: &mut Vec<Request>,
 ) {
@@ -27,11 +32,18 @@ pub(super) fn section(
             return;
         }
     };
+    // Not in the list: a chip with many channels has so many ways that their list starts folded
+    if let Some(of) = &circuit.picture {
+        ui.section_header("Circuit", HELP);
+        picture::show(ui, &circuit.entry, of, Place::Panel, |ui| {
+            let button = ActionButton::new("Open large", OPEN_HELP);
+            if ui.add(button).clicked() {
+                out.push(Request::OpenCircuit(item.clone()));
+            }
+        });
+    }
     let count = circuit.ways.len() + circuit.stopped.len();
-    long_list("Circuit", count, HELP).show(ui, |ui| {
-        if let Some(of) = &circuit.picture {
-            picture::show(ui, &circuit.entry, of);
-        }
+    long_list("Ways inside", count, WAYS_HELP).show(ui, |ui| {
         for way in &circuit.ways {
             show_way(ui, focus, way, &circuit.order_codes, out);
         }

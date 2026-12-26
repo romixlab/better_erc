@@ -143,9 +143,11 @@ Where the trace passes through a chip whose circuit is known, the step names the
 
 ## Look inside a chip
 
-The way through a load switch or a level translator depends on what the chip does at that moment. Select a chip, and the "Circuit" section of the inspector shows a picture of its inside and lists every way between two of its pins. Select a single pin to see only the ways at that pin and at other pins on its net, without the picture.
+The way through a load switch or a level translator depends on what the chip does at that moment. Select a chip, and the "Circuit" section of the inspector shows a picture of its inside. The list "Ways inside" below it has every way between two of its pins. Select a single pin to see only the ways at that pin and at other pins on its net, without the picture.
 
-Drag the picture to move it, and use Ctrl with the wheel, or a pinch, to zoom. A double click or "Fit" shows the whole circuit again. Equal channels are drawn once: click their header to draw each of them. Hover over an element to see its name and what it does in the state shown. Each element has its own state, so an open way shows which of its contacts is open.
+The picture is laid out for the width of the inspector, so that its text is readable without zooming. "Open large" shows it in a tile of its own, "Chip circuit". The tile follows the state shown and the selected chip. While something without a known circuit is selected, it keeps the last chip.
+
+Drag the picture to move it, and use Ctrl with the wheel, or a pinch, to zoom; in the tile the wheel zooms alone. A double click or "Fit" shows the whole circuit again. Equal channels are drawn once for each state they are in, with how many they are and their pins. Click their header to draw each of them. Hover over an element to see its name and what it does in the state shown. Each element has its own state, so an open way shows which of its contacts is open.
 
 Each way shows its two pins, its elements, and its condition. For a diode, the first pin is the one that the current enters. A badge says what the way does in [the state shown](#choose-a-state):
 

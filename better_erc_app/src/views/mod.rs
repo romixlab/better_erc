@@ -23,6 +23,7 @@ pub use boards::{BoardsFilter, BoardsQuery, BoardsView};
 pub use buses::{BusesFilter, BusesQuery, BusesView};
 pub use calc::{CalcQuery, CalcView};
 pub(crate) use calc::{Sections, members};
+pub use circuit::CircuitView;
 pub use compare::{
     CompareFilter, CompareFindingsQuery, CompareQuery, CompareView, FindingRows, RowChange,
 };

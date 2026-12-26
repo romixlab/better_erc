@@ -11,7 +11,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- "Open large" shows the circuit of a chip in a tile of its own that follows the selection and the state (VIEW-64).
+
 ### Changed
+
+- The circuit in the inspector is laid out for the panel's width, readable without zooming (VIEW-63, VIEW-64).
+- Equal channels of a chip are drawn once for each state, with their count and pins (VIEW-63).
 
 - A drawing higher than the window is drawn only where it shows, so its height has no limit (VIEW-54).
 

@@ -5,11 +5,11 @@ use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{Item, ItemRef, Nth};
 use better_erc_app::BetterErcApp;
 use better_erc_app::session::{Request, StateChange};
-use better_erc_app::views::PartsView;
+use better_erc_app::views::{CircuitView, PartsView};
 use egui::Key;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use ve_app::Layout;
 
 const DESIGN: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
@@ -18,6 +18,9 @@ const LINKED: &str = "i2c-1_pull_ups_on_linked_board/i2c-1_pull_ups_on_linked_bo
 fn parts_view() -> Layout {
     Layout::tabs_of(vec![Box::<PartsView>::default()])
 }
+
+/// High enough for the whole picture of a chip
+const HIGH: egui::Vec2 = egui::vec2(1300.0, 1300.0);
 
 fn open(design: &str) -> Harness<'static, BetterErcApp> {
     open_path(schematic(design))
@@ -70,11 +73,12 @@ fn a_part_shows_its_facts_pins_and_findings() {
 #[test]
 fn a_chip_shows_the_picture_of_its_circuit_and_why_a_way_is_open() {
     let mut h = open("bkf-10_translator_pull_ups");
+    h.set_size(HIGH);
     let chip = item(&h, None, part("U2"));
     let project = chip.project.clone();
     select(&mut h, vec![chip]);
     // Two channels, each of a transistor and two pull-ups
-    h.get_by_label("Circuit (6)");
+    h.get_by_label("Ways inside (6)");
     h.get_by_label("Circuit inside TXS0102");
     assert_eq!(h.query_all_by_label("conducts").count(), 6);
     assert!(h.query_all_by_label_contains("SCES640L p. 16").count() >= 2);
@@ -86,6 +90,9 @@ fn a_chip_shows_the_picture_of_its_circuit_and_why_a_way_is_open() {
     h.get_by_label("2 channels, each drawn").click_accesskit();
     settle(&mut h);
     h.get_by_label("2 channels, drawn once");
+    // As wide as the panel, with its text at the size of small text everywhere: no smaller to fit it in
+    let picture = h.get_by_label("Circuit inside TXS0102").rect();
+    assert!(picture.height() > 1.5 * picture.width(), "{picture:?}");
 
     let off = StateChange::Named("Off".to_owned());
     h.state().session().apply([Request::State(project, off)]);
@@ -93,6 +100,97 @@ fn a_chip_shows_the_picture_of_its_circuit_and_why_a_way_is_open() {
     assert!(h.query_by_label("conducts").is_none());
     let why = h.query_all_by_label_contains("VCCA has no supply");
     assert!(why.count() >= 2, "a channel needs both supplies");
+}
+
+/// The design with a chip of eight switches: five are on and three are off
+fn eight_channels() -> Harness<'static, BetterErcApp> {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/channels");
+    let mut h = open_path(dir.join("channels.kicad_sch"));
+    h.set_size(HIGH);
+    let chip = item(&h, None, part("U1"));
+    select(&mut h, vec![chip]);
+    h
+}
+
+#[test]
+fn a_chip_with_many_channels_has_each_state_drawn_once() {
+    let mut h = eight_channels();
+    h.get_by_label("Circuit inside OCTSW8");
+    h.get_by_label("8 channels, drawn once for each state");
+    h.snapshot("inspector_circuit_channels");
+    h.get_by_label("8 channels, drawn once for each state")
+        .click_accesskit();
+    settle(&mut h);
+    h.get_by_label("8 channels, each drawn");
+    h.snapshot("inspector_circuit_channels_open");
+}
+
+#[test]
+fn a_circuit_too_high_for_its_tile_starts_at_the_top_with_its_names_readable() {
+    let mut h = eight_channels();
+    h.get_by_label("Open large").click();
+    settle(&mut h);
+    let folded = "8 channels, drawn once for each state";
+    let left = |n: &egui_kittest::Node<'_>| n.rect().left();
+    let in_tile = h
+        .get_all_by_label(folded)
+        .min_by(|a, b| left(a).total_cmp(&left(b)));
+    in_tile.unwrap().click_accesskit();
+    settle(&mut h);
+    // The inspector keeps its own
+    h.get_by_label(folded);
+    h.get_by_label("8 channels, each drawn");
+    h.snapshot("circuit_tile_high");
+}
+
+#[test]
+fn the_circuit_of_a_chip_opens_large_and_follows_the_state() {
+    let mut h = open("bkf-10_translator_pull_ups");
+    let chip = item(&h, None, part("U2"));
+    let project = chip.project.clone();
+    select(&mut h, vec![chip]);
+    let pictures = |h: &Harness<'static, BetterErcApp>| {
+        let all = h.query_all_by_label("Circuit inside TXS0102");
+        let mut widths: Vec<f32> = all.map(|n| n.rect().width()).collect();
+        widths.sort_by(f32::total_cmp);
+        widths
+    };
+    let small = pictures(&h);
+    assert_eq!(small.len(), 1);
+    h.get_by_label("Open large").click();
+    settle(&mut h);
+    let both = pictures(&h);
+    assert_eq!(both.len(), 2);
+    assert!(both[1] > 1.5 * small[0], "{both:?}");
+    h.snapshot("circuit_tile");
+    // Again: the open tile comes forward, no second one
+    h.get_by_label("Open large").click();
+    settle(&mut h);
+    assert_eq!(pictures(&h).len(), 2);
+
+    let off = StateChange::Named("Off".to_owned());
+    h.state().session().apply([Request::State(project, off)]);
+    settle(&mut h);
+    h.snapshot("circuit_tile_off");
+
+    // A part without a circuit keeps the chip in the tile, another chip takes its place
+    let connector = item(&h, None, part("J2"));
+    select(&mut h, vec![connector]);
+    assert_eq!(pictures(&h).len(), 1);
+}
+
+#[test]
+fn a_circuit_tile_without_a_chip_says_what_to_select() {
+    let layout = || Layout::tabs_of(vec![Box::<CircuitView>::default()]);
+    let mut options = options(vec![schematic(DESIGN)], layout);
+    options.shell = options.shell.slot_panels(false, true);
+    let mut h = app(options);
+    let none = "No chip with a known circuit";
+    h.get_by_label_contains(none);
+    // One without a circuit changes nothing
+    let part = item(&h, None, part("U5"));
+    select(&mut h, vec![part]);
+    h.get_by_label_contains(none);
 }
 
 #[test]

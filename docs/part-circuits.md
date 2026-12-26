@@ -318,7 +318,7 @@ A circuit also decides the voltages of the power states. A pass gate passes no m
 
 ### Read the picture
 
-The picture shows the chip as a box with its pins on the edge, on the same sides as in the symbol of the sheet. Each way between two pins has a row. Supplies are at the top and grounds at the bottom, so a pull-up goes up from its row and a clamp to ground goes down.
+The picture shows the chip as a box with its pins on the edge, on the same sides as in the symbol of the sheet. Each way between two pins has a row. Supplies are at the top and grounds at the bottom, so a pull-up goes up from its row and a clamp to ground goes down. In the inspector and in a narrow tile, a pull-up or a clamp has a row of its own, with the sign of its supply or ground at the end.
 
 | In the picture | Meaning |
 |---|---|
@@ -331,7 +331,7 @@ The picture shows the chip as a box with its pins on the edge, on the same sides
 
 An element that is on no way between two pins also has a question mark. A gate that only drives a switch is such an element: the picture marks it, although better_erc follows the condition through it. The list of ways below the picture says when the switch is closed.
 
-The name and the value of an element are above it, and its condition and its limits are below it. The channels of a `repeat` are drawn once, under a header that names them all. A repeat is drawn channel by channel if something outside it joins only one of its channels.
+The name and the value of an element are above it, and its condition and its limits are below it. The channels of a `repeat` are drawn once, under a header that names them all. If they are in different states, they are drawn once for each state, with how many channels that is and their pins. A repeat is drawn channel by channel if something outside it joins only one of its channels.
 
 An element without a symbol of its own, such as a transistor, is a box with the names of its terminals.
 
