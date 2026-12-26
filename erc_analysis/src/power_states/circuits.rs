@@ -181,6 +181,17 @@ impl Feed {
         }
     }
 
+    /// Every pin that drives a control of it, also one that does not switch it by itself
+    pub fn drivers(&self) -> BTreeSet<PinId> {
+        let mut out = BTreeSet::new();
+        self.each_control(&mut |_, control| {
+            if let Control::Driven { driver, .. } = &control.value {
+                out.insert(*driver);
+            }
+        });
+        out
+    }
+
     /// Whether this pin switches it off by itself
     pub fn is_switched_by(&self, driver: PinId) -> bool {
         match &self.terms {

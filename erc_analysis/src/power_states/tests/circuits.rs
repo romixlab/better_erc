@@ -334,6 +334,7 @@ fn either_of_two_enables_switches_off() {
             .states
             .state("t".to_owned(), causes, &volts, &b.tree, b.graph());
         let feed = b.states.driven(driver).next().unwrap();
+        assert_eq!(feed.drivers(), BTreeSet::from([pin("U3"), pin("U4")]));
         let held = b.states.held_by(feed, &state);
         assert!(
             matches!(held, Control::Driven { driver: by, .. } if *by == driver),
