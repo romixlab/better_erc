@@ -35,5 +35,7 @@ other views both ways. A double click on a block shows its part on the sheet.
 
 Missing:
 
-- fewer lines at the functions level: a design with 80 blocks or more is a web of single signals
+- fewer lines at the functions level with every sheet unfolded: a design with 80 blocks or more is a web, folded sheets are
+  what makes it readable
+- the dimming around a selection without a new layout: it is part of the diagram that `ve_diagram` compares
 - a mark on a block that opens it

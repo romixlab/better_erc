@@ -30,6 +30,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - An edit of an inline table keeps the comment at the end of the project file (VIEW-62).
+- An edit that removes an entry keeps the comments that are not about it, also with Windows line ends (CFG-12).
 
 ## [0.28.0] - 2026-12-26
 
