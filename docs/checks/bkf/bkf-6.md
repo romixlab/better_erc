@@ -8,17 +8,21 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Per-part knowledge of internal paths between supply pins.
+**Looks at.** The power states of the board, and the diodes, switches, and resistors between two supply pins in [the circuit of a chip](../../part-circuits.md).
 
-**What it catches.** Paths inside a part between two of its supply or IO domains that the datasheet documents beyond plain IO protection diodes: supply ordering rules, internal diodes between VCCA and VCCB, a VIO that powers part of the core, a battery pin that feeds the main supply.
+**What it catches.** A chip that feeds one of its supplies from another one while that supply is off. The way is a diode between VCCA and VCCB, a switch between a battery pin and the main supply, or a resistor between two supplies.
 
-**Why it matters.** These are written in a datasheet's power-supply or layout section in prose, not in a table, so they are invisible to a generic check. When the board breaks such a rule, the part feeds one supply from the other or starts in an undefined state, and the failure looks like a part fault.
+**Why it matters.** The datasheet describes such a path in the text of its power-supply section, not in a table of limits. A supply that is switched off then stays at a voltage in between, and every other part on that rail is half powered. The chip itself can start in an undefined state, and the failure looks like a fault of the part.
 
-**Example.** A TXS0102 requires VCCA ≤ VCCB and asks for OE to be held low until both rails are stable. Wired the other way round (VCCA = 3.3 V, VCCB = 1.8 V, because the MCU happened to sit on the A side), the part is outside its rules and nothing in the netlist says so.
+**Example.** A chip has a diode from its IO supply to its core supply. The board switches the core supply off to save power and keeps the IO supply on. The diode then holds the core rail at the IO voltage less a diode drop, and the microcontroller on the core rail never resets.
 
-**How to check.** Part rules in the database (`CFG-5`), each a condition on the supply nets of that part; better_erc can list parts with several supply domains as candidates, the rule itself comes from reading the datasheet.
+**How to check.** Take each chip with a known circuit and each way in it between two rails. Look for a power state in which one rail is on, the other is off, and the way is not surely open. The finding names the state. It is an estimate if it is not known whether the way conducts, or if only a block diagram shows it. A switch or a resistor counts unless its known resistance lets no more than `off_current_max` (100 µA) through.
 
-**Fix.** Wire the part as its datasheet requires; where it cannot be, isolate the domain or sequence the rails.
+Other checks judge some of these ways, so that one cause gives one finding. Load switches, transistors, and buck converters belong to [`BKF-4`](bkf-4.md), linear regulators to [`BKF-5`](bkf-5.md), and a diode that conducts while both supplies are on to [`SHORT-9`](../short/short-9.md). Nothing is reported when only the chip itself and capacitors are on the rail that is off.
+
+Not seen: a chip without a circuit, and a rule on the order of the supplies that a datasheet states without a path. Read the power-supply section for these. An example is the TXS0102, which requires VCCA ≤ VCCB.
+
+**Fix.** Switch both supplies together, keep the supply that feeds the other one from being on alone, or put a switch that blocks both ways into the supply that is fed.
 
 **References.** TXS0102 §8.3 "Power Supply Recommendations" (VCCA ≤ VCCB, OE held low until both supplies are stable).
 

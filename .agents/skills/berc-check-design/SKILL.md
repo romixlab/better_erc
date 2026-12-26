@@ -290,7 +290,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
-Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
+Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project). Such a file can also hold the circuit inside a chip: which pins it joins, when, and through what. Write it by [The inside of a chip](https://berc.vhrd.tech/part-circuits/), with the datasheet page for every element. What the datasheet does not state stays out, because a guess can hide a real back-feed.
 
 The sections below take them one at a time.
 
