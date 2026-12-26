@@ -27,6 +27,7 @@ const BATTERY_SIGNALS_MAX: usize = 3;
 /// - one that a linked board is on: the parts on both sides are judged
 /// - one that a cable or plug from outside goes into, by its kind or the project file, and an antenna's
 /// - one for a battery, and one for a debug probe
+/// - one that the project file says carries a passive part (`own_supply = false`), such as a sensor element
 /// - one that brings no power in, where another does: a sensor, or a board below this one
 pub(crate) fn host_connectors(cx: &Ctx) -> BTreeSet<PartId> {
     let config = cx.config();
@@ -48,7 +49,12 @@ pub(crate) fn host_connectors(cx: &Ctx) -> BTreeSet<PartId> {
             == PartClass::Connector {
                 kind: Some(ConnectorKind::Coax),
             };
+        let is_passive = config
+            .connectors
+            .get(designator)
+            .is_some_and(|c| c.own_supply == Some(false));
         !linked.contains(designator)
+            && !is_passive
             && super::linked_intent(&config.linked_intents, designator).is_none()
             && !is_antenna
             && !external(cx, part)

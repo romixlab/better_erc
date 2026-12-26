@@ -108,6 +108,18 @@ fn a_connector_with_a_cable_is_not_the_one_to_the_host() {
 }
 
 #[test]
+fn a_connector_with_a_passive_part_is_not_the_one_to_the_host() {
+    let stated = |own: bool| {
+        let table = |j: &str| format!("[connectors.{j}]\nown_supply = {own}\n");
+        format!("{HOST}{}{}{}", table("J1"), table("J2"), table("J3"))
+    };
+    let passive = run(INPUTS, "IO-10", &stated(false));
+    all_are(&passive, Severity::Warning, &[]);
+    let supplied = run(INPUTS, "IO-10", &stated(true));
+    all_are(&supplied, Severity::Suggestion, &["host_board = true"]);
+}
+
+#[test]
 fn very_low_leakage_on_a_battery_tones_down_a_missing_led() {
     let by = ["power = [\"battery\"] and leakage = \"very_low\""];
     all_are(&run(LEDS, "DBG-4", LOW_BATTERY), Severity::Info, &by);

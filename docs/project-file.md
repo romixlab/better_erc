@@ -142,7 +142,7 @@ No key has a default, and a key that is not set changes nothing. The page of eac
 - **`[checks]` wins.** A severity or a limit that you set for a check holds, whatever the facts say.
 - **Each linked board has its own facts**, in its own project file. The connector that a linked board plugs into is judged with the real parts on both sides, so `host_board` does nothing there.
 
-The checks have to guess which connectors go to the host. They leave out USB, HDMI, Ethernet, barrel, D-sub, card and coaxial connectors, terminal blocks, connectors with a cable or `hot_plug` under `[connectors]`, battery connectors, and connectors for a debug probe. When one or more of the connectors that remain bring power in, only those count, so a connector for a sensor or for a board below this one is left out too.
+The checks have to guess which connectors go to the host. They leave out USB, HDMI, Ethernet, barrel, D-sub, card and coaxial connectors, terminal blocks, connectors with a cable, `hot_plug`, or `own_supply = false` (a passive part) under `[connectors]`, battery connectors, and connectors for a debug probe. When one or more of the connectors that remain bring power in, only those count, so a connector for a sensor or for a board below this one is left out too.
 
 When the design contradicts a fact, the notes of the report say so. Examples are `mounting = "smd"` on a board with through-hole parts, and `host_board = true` on a board with no connector that can go to a host.
 
