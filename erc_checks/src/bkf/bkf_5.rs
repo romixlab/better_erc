@@ -164,13 +164,51 @@ mod tests {
         let circuit = "[[part.circuit.switch]]\nbetween = [\"IN\", \"OUT\"]\non = { high = [\"EN\"] }\n\
                        off = \"blocks\"\ndoc = \"D p. 2\"\n";
         assert_eq!(live_output(&super::Bkf5, circuit), []);
-        // A diode beside it does not block. With its enable at the input it would count as an ideal diode.
+        // A diode beside it does not block, whatever the enable is tied to: the input, the output, a pin
         let both = format!("{circuit}{DIODE}");
-        let found = one(enabled_by("/EN", &super::Bkf5, &both));
-        assert!(
-            format!("{:?}", found.facts).contains("D p. 2"),
-            "{found:#?}"
+        for enable in ["+5V_A", "+3V3_A", "/EN"] {
+            let found = one(enabled_by(enable, &super::Bkf5, &both));
+            let facts = format!("{:?}", found.facts);
+            assert!(facts.contains("D p. 2"), "{enable}: {found:#?}");
+            assert!(!is_estimate(&found), "{enable}: {found:#?}");
+        }
+    }
+
+    #[test]
+    fn the_diode_of_a_tlv702_is_one_finding() {
+        // SLVSAG6D section 7.3.1 p. 11: the body diode from OUT to IN
+        let rows: [Row; 5] = [
+            port!("J1", "+5V_A"),
+            port!("J2", "+5V_B"),
+            (
+                "D1",
+                "Device:D_Schottky",
+                "SS34",
+                &[("K", P, "+3V3_A"), ("A", P, "+5V_B")],
+            ),
+            (
+                "U1",
+                "Regulator_Linear:TLV70233_SOT23-5",
+                "TLV70233DBVR",
+                &[
+                    ("IN", "power_in", "+5V_A"),
+                    ("GND", "power_in", "GND"),
+                    ("EN", "input", "+5V_A"),
+                    ("NC", "no_connect", "NC"),
+                    ("OUT", "power_out", "+3V3_A"),
+                ],
+            ),
+            mcu!("U2", "+3V3_A", "/A"),
+        ];
+        let by = |check: &'static dyn Check| found(check, &rows, &without(1), "");
+        let ldo = one(by(&super::Bkf5));
+        assert_eq!(
+            ldo.fingerprint_names(),
+            "BKF-5:net +3V3_A|net +5V_A|part U1"
         );
+        assert!(format!("{:?}", ldo.facts).contains("p. 11"), "{ldo:#?}");
+        assert_eq!(by(&crate::bkf::bkf_4::Bkf4), []);
+        assert_eq!(by(&crate::bkf::bkf_6::Bkf6), []);
     }
 
     #[test]

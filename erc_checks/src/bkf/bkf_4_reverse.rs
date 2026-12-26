@@ -5,7 +5,7 @@ use crate::losses::rail_of;
 use crate::meta::CheckMeta;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
-use erc_analysis::power_states::OffWhile;
+use erc_analysis::power_states::{OffWhile, PowerStates};
 use erc_model::part_data::Behaviour;
 use erc_model::{Fact, NetId, PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeSet;
@@ -14,6 +14,7 @@ use std::collections::BTreeSet;
 const NAMED_MAX: usize = 4;
 
 /// A rail that is fed while it is off
+#[derive(Clone)]
 pub(crate) struct Backfed {
     pub why: Fact<OffWhile>,
     /// The parts that take power from it then
@@ -23,7 +24,16 @@ pub(crate) struct Backfed {
 /// Whether `off` can be off while `on` is on, with something on it besides `through` that takes power. A net with
 /// capacitors and the input of a regulator alone may be fed: nothing on it runs.
 pub(crate) fn backfed(cx: &Ctx, through: PartId, off: NetId, on: NetId) -> Option<Backfed> {
-    let states = cx.power_states();
+    backfed_in(cx, cx.power_states(), through, (on, off))
+}
+
+/// [`backfed`] with other power states than those of the board
+pub(super) fn backfed_in(
+    cx: &Ctx,
+    states: &PowerStates,
+    through: PartId,
+    (on, off): (NetId, NetId),
+) -> Option<Backfed> {
     let why = states.off_while(off, on)?;
     let nets: BTreeSet<NetId> = rail_of(cx, off, Some(through))
         .into_iter()

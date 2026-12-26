@@ -4,11 +4,15 @@
 //! Each way between two supplies of a part has one check that judges it ([`judge`]), so that one cause gives one finding.
 //! A way that may conduct, though nobody knows it, is kept with the reason: its finding is an estimate.
 
+use super::bkf_4_reverse::{Backfed, backfed_in};
 use crate::Ctx;
 use crate::conn::circuit_protect::graph;
 use erc_analysis::conduction::Edge;
 use erc_analysis::conduction::inner::{InnerEdge, Kind, Stopped};
-use erc_analysis::power_states::{ALL_ON, Conducts, OffWhile, PowerState};
+use erc_analysis::feed::SourceKind;
+use erc_analysis::power_states::{
+    ALL_ON, Conducts, Feed, OffWhile, PowerSource, PowerState, PowerStates,
+};
 use erc_analysis::power_tree::ConverterKind;
 use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::BTreeSet;
@@ -29,15 +33,20 @@ impl InnerWay<'_> {
         let Conducts::NotKnown(why) = &self.conducts else {
             return self.inner.source();
         };
-        let mut docs: Vec<&str> = self.inner.elements.iter().map(|e| e.doc.as_str()).collect();
-        docs.dedup();
         Provenance::Assumed {
             rule: format!(
                 "it conducts, which is not known: {} ({})",
                 why.text(cx.board()),
-                docs.join(", ")
+                self.docs()
             ),
         }
+    }
+
+    /// The pages of its elements
+    pub fn docs(&self) -> String {
+        let mut docs: Vec<&str> = self.inner.elements.iter().map(|e| e.doc.as_str()).collect();
+        docs.dedup();
+        docs.join(", ")
     }
 
     /// Whether the datasheet says that it is there, and the state that it conducts
@@ -133,10 +142,19 @@ pub(crate) fn passing<'c>(
     for state in states_of(cx, why) {
         let mut ways = inner_ways(cx, nets, state);
         ways.retain(wanted);
+        found.push((state, ways));
+    }
+    surest(cx, found)
+}
+
+/// The state that says most of those with a way, by the ways in each; `None` without any way
+fn surest<'c>(
+    cx: &Ctx,
+    mut found: Vec<(&'c PowerState, Vec<InnerWay<'c>>)>,
+) -> Option<Passing<'c>> {
+    found.retain(|(_, ways)| !ways.is_empty());
+    for (_, ways) in &mut found {
         ways.sort_by_key(|way| !way.is_sure());
-        if !ways.is_empty() {
-            found.push((state, ways));
-        }
     }
     let names: BTreeSet<&str> = found.iter().map(|(state, _)| state.name.as_str()).collect();
     let states = listed(cx, &names);
@@ -148,6 +166,100 @@ pub(crate) fn passing<'c>(
         state: &state.name,
         states,
     })
+}
+
+/// The `switches` of circuits ([`InnerEdge`] by its index) that stay closed when `off` loses its own source, and so hold
+/// it up from `on`. Both nets need a source beside these switches.
+///
+/// In the power states of the board such a rail counts as on, or the switch as open because it waits for the supply that
+/// it holds up itself. So the states are worked out without the switches, and then each switch is asked with `off` up. One
+/// that a pin drives is left out: the pin can open it, and the state of the pin is a choice of the design.
+pub(crate) fn held_up<'c>(
+    cx: &'c Ctx,
+    switches: &BTreeSet<usize>,
+    (on, off): (NetId, NetId),
+) -> Option<(Backfed, Passing<'c>)> {
+    let states = cx.power_states();
+    let conduction = cx.conduction();
+    let part_of = |i: usize| conduction.edges.get(i).map(|edge| edge.part);
+    let is_between = |feed: &Feed| [(on, off), (off, on)].contains(&(feed.from, feed.to));
+    let stays = |part: PartId| {
+        let own = |f: &&Feed| f.part == part && is_between(f);
+        let mut own = states.feeds.iter().filter(own).peekable();
+        own.peek().is_some() && own.all(|f| f.drivers().is_empty())
+    };
+    let switches = switches.iter().copied();
+    let switches: Vec<usize> = switches
+        .filter(|i| part_of(*i).is_some_and(stays))
+        .collect();
+    let parts: BTreeSet<PartId> = switches.iter().filter_map(|i| part_of(*i)).collect();
+    let is_own = |feed: &Feed| parts.contains(&feed.part) && is_between(feed);
+    // Most load switches are the only supply of their output: no need to work out anything for them
+    let is_fed = |net: NetId| {
+        !states.has_origin(net)
+            || states.sources.iter().any(|s| s.nets.contains(&net))
+            || states.feeds.iter().any(|f| f.to == net && !is_own(f))
+    };
+    if !is_fed(on) || !is_fed(off) {
+        return None;
+    }
+    let mut without = states.clone();
+    without.feeds.retain(|f| !is_own(f));
+    if !again(cx, &without, states.resting()?, off).is_on(off) {
+        return None;
+    }
+    let worked_out = states.states.iter();
+    let worked_out = worked_out.map(|s| again(cx, &without, s, off)).collect();
+    without.states = worked_out;
+    let mut fed = backfed_in(cx, &without, *parts.first()?, (on, off))?;
+    fed.takers.retain(|part| !parts.contains(part));
+    if fed.takers.is_empty() {
+        return None;
+    }
+
+    let mut held = without.clone();
+    held.sources.push(PowerSource {
+        part: *parts.first()?,
+        kind: SourceKind::LoadSwitch,
+        nets: BTreeSet::from([off]),
+    });
+    let is_told = |name: &str| name == fed.why.value.state;
+    let both = states.states.iter().zip(&without.states);
+    let mut both: Vec<_> = both
+        .filter(|(s, alone)| is_told(&s.name) || (alone.is_on(on) && alone.is_off(off)))
+        .collect();
+    both.sort_by_key(|(s, _)| !is_told(&s.name));
+    let found = both.into_iter().map(|(state, _)| {
+        let up = again(cx, &held, state, off);
+        let ways = switches.iter().filter_map(|i| {
+            let conducts = held.conducts(graph(cx), *i, &up);
+            (conducts != Conducts::No).then_some(InnerWay {
+                part: part_of(*i)?,
+                inner: conduction.inner.edges.get(i)?,
+                conducts,
+            })
+        });
+        (state, ways.collect())
+    });
+    let passing = surest(cx, found.collect())?;
+    passing.narrow(&mut fed.why.value);
+    Some((fed, passing))
+}
+
+/// A state of the board worked out again with the feeds and sources of `states`, and the voltages of all rails but
+/// `except`, whose own may come through what is looked at
+fn again(cx: &Ctx, states: &PowerStates, state: &PowerState, except: NetId) -> PowerState {
+    let rails = cx.power().rails.keys().filter(|net| **net != except);
+    let volts = rails.filter_map(|net| Some((*net, state.voltage(*net)?)));
+    let mut out = states.state(
+        state.name.clone(),
+        state.causes.clone(),
+        &volts.collect(),
+        cx.power_tree(),
+        graph(cx),
+    );
+    out.source.clone_from(&state.source);
+    out
 }
 
 /// The names of these states as [`OffWhile::states`] has them: in the order of the listed states, and none when the state

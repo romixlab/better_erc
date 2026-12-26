@@ -1,13 +1,15 @@
 //! `BKF-6` Backfeed through a structure inside an IC
 
 use super::bkf_1::OFF_CURRENT_MAX;
-use super::bkf_4_reverse::{backfed, finding};
-use super::circuit_paths::{InnerWay, Judge, judge, passing};
+use super::bkf_4_reverse::{Backfed, backfed, finding};
+use super::circuit_paths::{InnerWay, Judge, Passing, held_up, judge, passing};
 use crate::meta::*;
 use crate::short::short_9::forward_biased;
 use crate::text::designators;
-use crate::{Ctx, Finding};
+use crate::{Confidence, Ctx, Finding};
+use erc_analysis::conduction::Edge;
 use erc_analysis::conduction::inner::{InnerEdge, Kind};
+use erc_analysis::pins::PinUse;
 use erc_model::{NetId, PartId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -41,20 +43,48 @@ impl Check for Bkf6 {
     }
 
     /// The parts whose circuit joins two of their supplies by a diode, a switch or a resistor, with the one supply on
-    /// while the other is off and something else on the latter: one finding for each pair of rails. The switches of
-    /// `BKF-4` and the regulators of `BKF-5` are left out, and so is a diode that conducts with both supplies on, which
-    /// is `SHORT-9`'s.
+    /// while the other is off and something else on the latter, or by a switch that stays closed and holds the one up
+    /// from the other: one finding for each pair of rails. The switches of `BKF-4` and the regulators of `BKF-5` are
+    /// left out, and so are a diode that conducts with both supplies on, which is `SHORT-9`'s, and the clamp diode of a
+    /// signal pin on a rail, which is `BKF-7`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        joined(cx)
-            .into_iter()
-            .filter_map(|((on, off), parts)| through(cx, (on, off), &parts))
-            .collect()
+        let found = joined(cx).into_iter().filter_map(|((on, off), ways)| {
+            through(cx, (on, off), &ways.parts).or_else(|| {
+                let (fed, held) = held_up(cx, &ways.switches, (on, off))?;
+                report(cx, fed, &held)
+            })
+        });
+        let mut found: Vec<Finding> = found.collect();
+        // What passes both ways is one cause, whichever rail is off
+        found.sort_by_key(|f| f.confidence == Confidence::Estimate);
+        let mut seen = BTreeSet::new();
+        found.retain(|f| seen.insert(f.fingerprint_names().to_owned()));
+        found
     }
 }
 
-/// The parts with a way between two rails, by the net that a current comes from and the one it goes to
-fn joined(cx: &Ctx) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
-    let mut out: BTreeMap<(NetId, NetId), BTreeSet<PartId>> = BTreeMap::new();
+/// What joins two rails
+#[derive(Default)]
+struct Ways {
+    parts: BTreeSet<PartId>,
+    /// The switches among them, as indices into the edges of the conduction graph
+    switches: BTreeSet<usize>,
+}
+
+/// Whether a way goes from supply to supply, and not from a signal pin that is tied to a rail. A pin of no known use may
+/// be a supply. A switch may also be that of two signal terminals with a rail on each, which no other check judges.
+fn is_of_supplies(cx: &Ctx, edge: &Edge, inner: &InnerEdge) -> bool {
+    let mut pins = [edge.pins.0, edge.pins.1].into_iter();
+    pins.all(|pin| match cx.pins().what(pin) {
+        None | Some(PinUse::Supply | PinUse::PowerOutput | PinUse::InternalSupply) => true,
+        Some(PinUse::Channel) => inner.kind == Kind::Contact,
+        Some(_) => false,
+    })
+}
+
+/// The ways between two rails, by the net that a current comes from and the one it goes to
+fn joined(cx: &Ctx) -> BTreeMap<(NetId, NetId), Ways> {
+    let mut out: BTreeMap<(NetId, NetId), Ways> = BTreeMap::new();
     let conduction = cx.conduction();
     for (i, inner) in &conduction.inner.edges {
         let edge = &conduction.edges[*i];
@@ -62,23 +92,35 @@ fn joined(cx: &Ctx) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
             && cx.power().is_rail(edge.a)
             && cx.power().is_rail(edge.b)
             && matches!(inner.kind, Kind::Contact | Kind::Resistor | Kind::Diode)
+            && is_of_supplies(cx, edge, inner)
             && judge(cx, edge) == Judge::Structure
             && forward_biased(cx, edge).is_none();
         if !is_judged {
             continue;
         }
-        out.entry((edge.a, edge.b)).or_default().insert(edge.part);
+        let mut nets = vec![(edge.a, edge.b)];
         if inner.kind != Kind::Diode {
-            out.entry((edge.b, edge.a)).or_default().insert(edge.part);
+            nets.push((edge.b, edge.a));
+        }
+        for nets in nets {
+            let ways = out.entry(nets).or_default();
+            ways.parts.insert(edge.part);
+            if inner.kind == Kind::Contact {
+                ways.switches.insert(*i);
+            }
         }
     }
     out
 }
 
 fn through(cx: &Ctx, (on, off): (NetId, NetId), parts: &BTreeSet<PartId>) -> Option<Finding> {
-    let mut fed = backfed(cx, *parts.first()?, off, on)?;
+    let fed = backfed(cx, *parts.first()?, off, on)?;
     let is_own = |w: &InnerWay| parts.contains(&w.part) && feeds(cx, on, w.inner);
     let inner = passing(cx, (on, off), &fed.why.value, &is_own)?;
+    report(cx, fed, &inner)
+}
+
+fn report(cx: &Ctx, mut fed: Backfed, inner: &Passing) -> Option<Finding> {
     // What is sure is not mixed with what is not: one finding has one certainty
     let is_sure = inner.ways.first()?.is_sure();
     let ways: Vec<&InnerWay> = inner
@@ -136,6 +178,16 @@ mod tests {
     }
 
     fn between(a: &str, b: &str, circuit: &str, absent: u8) -> Vec<Finding> {
+        with_enable("GND", (a, b), circuit, &without(absent))
+    }
+
+    /// The same with `OE` on the net `enable`: U2 drives `/A`
+    fn with_enable(
+        enable: &str,
+        (a, b): (&str, &str),
+        circuit: &str,
+        project: &str,
+    ) -> Vec<Finding> {
         let rows: [Row; 5] = [
             port!("J1", a),
             port!("J2", b),
@@ -146,7 +198,7 @@ mod tests {
                 &[
                     ("VCCA", "power_in", a),
                     ("VCCB", "power_in", b),
-                    ("OE", "input", "GND"),
+                    ("OE", "input", enable),
                     ("GND", "power_in", "GND"),
                 ],
             ),
@@ -154,7 +206,7 @@ mod tests {
             mcu!("U3", b, "/B"),
         ];
         let file = own(&["VCCA", "VCCB", "OE", "GND"], "", circuit);
-        found(&super::Bkf6, &rows, &without(absent), &file)
+        found(&super::Bkf6, &rows, project, &file)
     }
 
     const DIODE: &str =
@@ -231,5 +283,69 @@ mod tests {
     fn a_diode_that_conducts_with_both_supplies_on_is_another_checks() {
         // 5 V on the anode and 3.3 V on the cathode: SHORT-9
         assert_eq!(between("+5V_A", "+3V3_B", DIODE, 2), []);
+    }
+
+    /// A switch between the supplies that is on with OE low
+    const CLOSED: &str = "[[part.circuit.switch]]\nname = \"S\"\nbetween = [\"VCCA\", \"VCCB\"]\n\
+                          on = { low = [\"OE\"] }\noff = \"blocks\"\ndoc = \"D p. 2\"\n";
+
+    #[test]
+    fn a_switch_that_stays_closed_joins_two_sources() {
+        // OE is tied to ground, so both rails count as on while one of the ports is there
+        for absent in [1, 2] {
+            let found = one(two_supplies(CLOSED, absent));
+            assert_eq!(found.fingerprint_names(), FED);
+            assert!(
+                found
+                    .message
+                    .contains("the switch between two supplies inside U1"),
+                "{}",
+                found.message
+            );
+            assert!(!is_estimate(&found), "{found:#?}");
+        }
+        // It passes both ways: with a state for each port it is still one cause
+        let both = format!("{}{}", without(1), without(2));
+        one(with_enable("GND", ("+5V_A", "+5V_B"), CLOSED, &both));
+    }
+
+    #[test]
+    fn a_switch_that_a_pin_can_open_is_meant_that_way() {
+        let driven = with_enable("/A", ("+5V_A", "+5V_B"), CLOSED, &without(2));
+        assert_eq!(driven, []);
+    }
+
+    #[test]
+    fn a_switch_to_a_rail_without_a_source_of_its_own_is_its_supply() {
+        let rows: [Row; 4] = [
+            port!("J1", "+5V_A"),
+            (
+                "U1",
+                "Interface:OWN1",
+                "OWN1",
+                &[
+                    ("VCCA", "power_in", "+5V_A"),
+                    ("VCCB", "power_in", "+5V_B"),
+                    ("OE", "input", "GND"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            mcu!("U2", "+5V_A", "/A"),
+            mcu!("U3", "+5V_B", "/B"),
+        ];
+        let file = own(&["VCCA", "VCCB", "OE", "GND"], "", CLOSED);
+        assert_eq!(found(&super::Bkf6, &rows, &without(1), &file), []);
+    }
+
+    #[test]
+    fn the_clamp_diode_of_a_strapped_pin_is_another_checks() {
+        // OE is tied to +5V_A, and its diode to VCCB is BKF-7's
+        let clamp = "[[part.circuit.diode]]\nfrom = \"OE\"\nto = \"VCCB\"\ndoc = \"D p. 2\"\n";
+        let nets = ("+5V_A", "+5V_B");
+        assert_eq!(with_enable("+5V_A", nets, clamp, &without(2)), []);
+        // A resistor from it is no way between two supplies either
+        let pull = "[[part.circuit.resistor]]\nbetween = [\"OE\", \"VCCB\"]\nohms = { typ = 1000.0 }\n\
+                    doc = \"D p. 3\"\n";
+        assert_eq!(with_enable("+5V_A", nets, pull, &without(2)), []);
     }
 }
