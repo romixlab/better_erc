@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - RAIL-19 no longer counts supply pins of op-amps, voltage references and other purely analog ICs as digital (RAIL-19).
+- ANA-22 accepts a bias capacitor to the supply when the amplifier's other input follows that supply too (ANA-22).
 
 ## [0.30.0] - 2026-12-26
 

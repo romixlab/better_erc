@@ -20,6 +20,8 @@
 
 **How to check.** Two resistors between a rail and ground (`NET-5`) whose midpoint drives an op-amp input (directly or through a resistor) with no capacitor from that midpoint to ground.
 
+A capacitor to the divider's own supply is right where the signal follows that supply too: the amplifier's other input hangs on the same rail by a resistor and has none to ground, such as the load resistor of a transistor in front of it. The supply's noise is then on both inputs, and the amplifier rejects it. With any other signal such a capacitor puts the noise on the bias, and the check reports it.
+
 **Fix.** A capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference shared by several stages.
 
 **References.** Kitchin, "Preserving power-supply rejection (PSR) when amplifiers are referenced from the supply rail using voltage dividers" (Figure 10), "Decoupling single-supply op-amp circuits" (Figures 12, 13); MT-035 "Circuit design considerations for single-supply systems".
@@ -41,6 +43,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   suggestion ANA-22 #dak    bias divider R1 and R2 on /BIAS feeds U1 with no capacitor to ground: the supply's noise rides on the bias
                             net /BIAS, part R1, part R2
                             related: part U1
+                            fix: a capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference
+```
+
+### `ana-22_bias_to_supply`
+
+<div class="berc-sheet" markdown>
+![The test schematic ana-22_bias_to_supply](../../assets/schematics/ana-22_bias_to_supply.svg#only-light){ width="2886" }
+![The test schematic ana-22_bias_to_supply](../../assets/schematics/ana-22_bias_to_supply-dark.svg#only-dark){ width="2886" }
+</div>
+
+```text
+  suggestion ANA-22 #sa7    bias divider R5 and R6 on /BIAS_2 feeds U2 with no capacitor to ground: the supply's noise rides on the bias
+                            net /BIAS_2, part R5, part R6
+                            related: part U2
+                            fix: a capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference
+  suggestion ANA-22 #avf    bias divider R13 and R14 on /BIAS_4 feeds U4 with no capacitor to ground: the supply's noise rides on the bias
+                            net /BIAS_4, part R13, part R14
+                            related: part U4
+                            fix: a capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference
+  suggestion ANA-22 #fpb    bias divider R15 and R16 on /SENSE_4 feeds U4 with no capacitor to ground: the supply's noise rides on the bias
+                            net /SENSE_4, part R15, part R16
+                            related: part U4
                             fix: a capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference
 ```
 

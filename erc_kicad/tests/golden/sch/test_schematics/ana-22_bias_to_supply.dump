@@ -1,0 +1,516 @@
+board ana-22_bias_to_supply
+label / local BIAS_1 at 78,33.81 net /BIAS_1
+label / local BIAS_1 at 126,26.19 net /BIAS_1
+label / local BIAS_1 at 174,26.19 net /BIAS_1
+label / local BIAS_1 at 222,26.19 net /BIAS_1
+label / local BIAS_2 at 22.38,77.46 net /BIAS_2
+label / local BIAS_2 at 78,83.81 net /BIAS_2
+label / local BIAS_2 at 126,76.19 net /BIAS_2
+label / local BIAS_2 at 174,76.19 net /BIAS_2
+label / local BIAS_3 at 30,126.19 net /BIAS_3
+label / local BIAS_3 at 78,126.19 net /BIAS_3
+label / local BIAS_3 at 126,126.19 net /BIAS_3
+label / local BIAS_3 at 366,83.81 net /BIAS_3
+label / local BIAS_4 at 166.38,127.46 net /BIAS_4
+label / local BIAS_4 at 222,133.81 net /BIAS_4
+label / local BIAS_4 at 270,126.19 net /BIAS_4
+label / local BIAS_4 at 318,126.19 net /BIAS_4
+label / local BIN_1 at 22.38,27.46 net /BIN_1
+label / local BIN_1 at 222,33.81 net /BIN_1
+label / local BIN_3 at 126,133.81 net /BIN_3
+label / local BIN_3 at 310.38,77.46 net /BIN_3
+label / local FB_2 at 22.38,80 net /FB_2
+label / local FB_2 at 222,76.19 net /FB_2
+label / local FB_2 at 270,83.81 net /FB_2
+label / local IN1 at 70.38,172.38 net /IN1
+label / local IN1 at 310.38,22.38 net /IN1
+label / local LOAD_1 at 22.38,30 net /LOAD_1
+label / local LOAD_1 at 270,33.81 net /LOAD_1
+label / local LOAD_1 at 310.38,27.46 net /LOAD_1
+label / local OUT1 at 22.38,22.38 net /OUT1
+label / local OUT1 at 70.38,174.92 net /OUT1
+label / local OUT2 at 22.38,72.38 net /OUT2
+label / local OUT2 at 70.38,177.46 net /OUT2
+label / local OUT2 at 270,76.19 net /OUT2
+label / local OUT3 at 70.38,180 net /OUT3
+label / local OUT3 at 310.38,72.38 net /OUT3
+label / local OUT3 at 310.38,80 net /OUT3
+label / local OUT4 at 70.38,182.54 net /OUT4
+label / local OUT4 at 166.38,122.38 net /OUT4
+label / local SENSE_4 at 30,176.19 net /SENSE_4
+label / local SENSE_4 at 166.38,130 net /SENSE_4
+label / local SENSE_4 at 366,133.81 net /SENSE_4
+label / local TAIL_1 at 310.38,24.92 net /TAIL_1
+label / local TAIL_1 at 366,26.19 net /TAIL_1
+label / power +5V at 22.38,32.54 net +5V
+label / power +5V at 22.38,82.54 net +5V
+label / power +5V at 78,26.19 net +5V
+label / power +5V at 78,76.19 net +5V
+label / power +5V at 166.38,132.54 net +5V
+label / power +5V at 174,33.81 net +5V
+label / power +5V at 174,83.81 net +5V
+label / power +5V at 222,126.19 net +5V
+label / power +5V at 270,26.19 net +5V
+label / power +5V at 310.38,82.54 net +5V
+label / power +5V at 318,133.81 net +5V
+label / power +5V at 366,76.19 net +5V
+label / power +5V at 366,126.19 net +5V
+label / power GND at 22.38,24.92 net GND
+label / power GND at 22.38,74.92 net GND
+label / power GND at 30,133.81 net GND
+label / power GND at 30,183.81 net GND
+label / power GND at 70.38,185.08 net GND
+label / power GND at 78,133.81 net GND
+label / power GND at 126,33.81 net GND
+label / power GND at 126,83.81 net GND
+label / power GND at 166.38,124.92 net GND
+label / power GND at 222,83.81 net GND
+label / power GND at 270,133.81 net GND
+label / power GND at 310.38,74.92 net GND
+label / power GND at 366,33.81 net GND
+net +5V class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net +5V kind power
+net /BIAS_1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIAS_1 kind named
+net /BIAS_2 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIAS_2 kind named
+net /BIAS_3 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIAS_3 kind named
+net /BIAS_4 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIAS_4 kind named
+net /BIN_1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIN_1 kind named
+net /BIN_3 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /BIN_3 kind named
+net /FB_2 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /FB_2 kind named
+net /IN1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /IN1 kind named
+net /LOAD_1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /LOAD_1 kind named
+net /OUT1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /OUT1 kind named
+net /OUT2 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /OUT2 kind named
+net /OUT3 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /OUT3 kind named
+net /OUT4 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /OUT4 kind named
+net /SENSE_4 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /SENSE_4 kind named
+net /TAIL_1 class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net /TAIL_1 kind named
+net GND class = Default @ sch ana-22_bias_to_supply.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1u @ sch ana-22_bias_to_supply.kicad_sch
+part C1 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part C1 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part C1 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C1 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000026 line 149 at 174,30 rot 0
+part C1 value = text 1u @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch ana-22_bias_to_supply.kicad_sch
+part C2 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part C2 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part C2 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C2 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000081 line 279 at 174,80 rot 0
+part C2 value = text 1u @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch ana-22_bias_to_supply.kicad_sch
+part C3 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part C3 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part C3 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C3 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000123 line 381 at 78,130 rot 0
+part C3 value = text 1u @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch ana-22_bias_to_supply.kicad_sch
+part C4 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part C4 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part C4 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C4 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000159 line 467 at 318,130 rot 0
+part C4 value = text 1u @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part J1 field Value = IO @ sch ana-22_bias_to_supply.kicad_sch
+part J1 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part J1 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part J1 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part J1 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000177 line 515 at 78,180 rot 0
+part J1 value = text IO @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part Q1 field Value = 2N7002 @ sch ana-22_bias_to_supply.kicad_sch
+part Q1 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part Q1 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part Q1 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part Q1 lib Transistor_FET:Q_NMOS_GSD sheet / symbol Transistor_FET:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000043 line 191 at 318,30 rot 0
+part Q1 value = text 2N7002 @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R1 field Value = 47k @ sch ana-22_bias_to_supply.kicad_sch
+part R1 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R1 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R1 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R1 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000014 line 117 at 78,30 rot 0
+part R1 value = text 47k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R2 field Value = 200k @ sch ana-22_bias_to_supply.kicad_sch
+part R2 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R2 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R2 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R2 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000020 line 133 at 126,30 rot 0
+part R2 value = text 200k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch ana-22_bias_to_supply.kicad_sch
+part R3 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R3 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R3 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R3 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000037 line 175 at 270,30 rot 0
+part R3 value = text 10k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R4 field Value = 22k @ sch ana-22_bias_to_supply.kicad_sch
+part R4 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R4 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R4 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R4 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000050 line 203 at 366,30 rot 0
+part R4 value = text 22k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R5 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R5 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R5 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R5 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R5 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000069 line 247 at 78,80 rot 0
+part R5 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R6 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R6 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R6 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R6 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000075 line 263 at 126,80 rot 0
+part R6 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch ana-22_bias_to_supply.kicad_sch
+part R7 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R7 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R7 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R7 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000087 line 295 at 222,80 rot 0
+part R7 value = text 10k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R8 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R8 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R8 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R8 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R8 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000093 line 311 at 270,80 rot 0
+part R8 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R9 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R9 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R9 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R9 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R9 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000111 line 349 at 366,80 rot 0
+part R9 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R10 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R10 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R10 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R10 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R10 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000117 line 365 at 30,130 rot 0
+part R10 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch ana-22_bias_to_supply.kicad_sch
+part R11 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R11 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R11 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R11 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000129 line 397 at 126,130 rot 0
+part R11 value = text 10k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch ana-22_bias_to_supply.kicad_sch
+part R12 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R12 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R12 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R12 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000032 line 165 at 222,30 rot 0
+part R12 value = text 10k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R13 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R13 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R13 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R13 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R13 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000147 line 435 at 222,130 rot 0
+part R13 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R14 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R14 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R14 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R14 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R14 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000153 line 451 at 270,130 rot 0
+part R14 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R15 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R15 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R15 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R15 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R15 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000165 line 483 at 366,130 rot 0
+part R15 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part R16 field Value = 100k @ sch ana-22_bias_to_supply.kicad_sch
+part R16 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part R16 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part R16 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R16 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000171 line 499 at 30,180 rot 0
+part R16 value = text 100k @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part U1 field Value = OPA340NA @ sch ana-22_bias_to_supply.kicad_sch
+part U1 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part U1 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U1 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U1 lib Amplifier_Operational:OPA340NA sheet / symbol Amplifier_Operational:OPA340NA
+part U1 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000001 line 89 at 30,30 rot 0
+part U1 value = text OPA340NA @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part U2 field Value = OPA340NA @ sch ana-22_bias_to_supply.kicad_sch
+part U2 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part U2 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U2 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U2 lib Amplifier_Operational:OPA340NA sheet / symbol Amplifier_Operational:OPA340NA
+part U2 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000056 line 219 at 30,80 rot 0
+part U2 value = text OPA340NA @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part U3 field Value = OPA340NA @ sch ana-22_bias_to_supply.kicad_sch
+part U3 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part U3 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part U3 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U3 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U3 lib Amplifier_Operational:OPA340NA sheet / symbol Amplifier_Operational:OPA340NA
+part U3 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000098 line 321 at 318,80 rot 0
+part U3 value = text OPA340NA @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+part U4 field Value = OPA340NA @ sch ana-22_bias_to_supply.kicad_sch
+part U4 flag dnp = no @ sch ana-22_bias_to_supply.kicad_sch
+part U4 flag exclude_from_sim = no @ sch ana-22_bias_to_supply.kicad_sch
+part U4 flag in_bom = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U4 flag on_board = yes @ sch ana-22_bias_to_supply.kicad_sch
+part U4 lib Amplifier_Operational:OPA340NA sheet / symbol Amplifier_Operational:OPA340NA
+part U4 unit 1 sheet / uuid a2200002-0000-4000-8000-000000000134 line 407 at 174,130 rot 0
+part U4 value = text OPA340NA @ sch ana-22_bias_to_supply.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /BIAS_1
+pin C1 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C1 2 name "" unit 1 net +5V
+pin C1 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C2 1 name "" unit 1 net /BIAS_2
+pin C2 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C2 2 name "" unit 1 net +5V
+pin C2 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C3 1 name "" unit 1 net /BIAS_3
+pin C3 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C4 1 name "" unit 1 net /BIAS_4
+pin C4 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin C4 2 name "" unit 1 net +5V
+pin C4 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /IN1
+pin J1 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /OUT1
+pin J1 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /OUT2
+pin J1 3 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /OUT3
+pin J1 4 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /OUT4
+pin J1 5 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin J1 6 name Pin_6 unit 1 net GND
+pin J1 6 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin Q1 1 name G unit 1 net /IN1
+pin Q1 1 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin Q1 2 name S unit 1 net /TAIL_1
+pin Q1 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin Q1 3 name D unit 1 net /LOAD_1
+pin Q1 3 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R1 2 name "" unit 1 net /BIAS_1
+pin R1 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R2 1 name "" unit 1 net /BIAS_1
+pin R2 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R3 1 name "" unit 1 net +5V
+pin R3 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R3 2 name "" unit 1 net /LOAD_1
+pin R3 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R4 1 name "" unit 1 net /TAIL_1
+pin R4 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R5 1 name "" unit 1 net +5V
+pin R5 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R5 2 name "" unit 1 net /BIAS_2
+pin R5 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R6 1 name "" unit 1 net /BIAS_2
+pin R6 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R7 1 name "" unit 1 net /FB_2
+pin R7 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R8 1 name "" unit 1 net /OUT2
+pin R8 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R8 2 name "" unit 1 net /FB_2
+pin R8 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R9 1 name "" unit 1 net +5V
+pin R9 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R9 2 name "" unit 1 net /BIAS_3
+pin R9 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R10 1 name "" unit 1 net /BIAS_3
+pin R10 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R11 1 name "" unit 1 net /BIAS_3
+pin R11 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R11 2 name "" unit 1 net /BIN_3
+pin R11 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R12 1 name "" unit 1 net /BIAS_1
+pin R12 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R12 2 name "" unit 1 net /BIN_1
+pin R12 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R13 1 name "" unit 1 net +5V
+pin R13 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R13 2 name "" unit 1 net /BIAS_4
+pin R13 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R14 1 name "" unit 1 net /BIAS_4
+pin R14 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R14 2 name "" unit 1 net GND
+pin R14 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R15 1 name "" unit 1 net +5V
+pin R15 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R15 2 name "" unit 1 net /SENSE_4
+pin R15 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R16 1 name "" unit 1 net /SENSE_4
+pin R16 1 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin R16 2 name "" unit 1 net GND
+pin R16 2 type = passive @ sch ana-22_bias_to_supply.kicad_sch
+pin U1 1 name "" unit 1 net /OUT1
+pin U1 1 type = output @ sch ana-22_bias_to_supply.kicad_sch
+pin U1 2 name V- unit 1 net GND
+pin U1 2 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U1 3 name + unit 1 net /BIN_1
+pin U1 3 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U1 4 name - unit 1 net /LOAD_1
+pin U1 4 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U1 5 name V+ unit 1 net +5V
+pin U1 5 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U2 1 name "" unit 1 net /OUT2
+pin U2 1 type = output @ sch ana-22_bias_to_supply.kicad_sch
+pin U2 2 name V- unit 1 net GND
+pin U2 2 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U2 3 name + unit 1 net /BIAS_2
+pin U2 3 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U2 4 name - unit 1 net /FB_2
+pin U2 4 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U2 5 name V+ unit 1 net +5V
+pin U2 5 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U3 1 name "" unit 1 net /OUT3
+pin U3 1 type = output @ sch ana-22_bias_to_supply.kicad_sch
+pin U3 2 name V- unit 1 net GND
+pin U3 2 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U3 3 name + unit 1 net /BIN_3
+pin U3 3 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U3 4 name - unit 1 net /OUT3
+pin U3 4 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U3 5 name V+ unit 1 net +5V
+pin U3 5 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U4 1 name "" unit 1 net /OUT4
+pin U4 1 type = output @ sch ana-22_bias_to_supply.kicad_sch
+pin U4 2 name V- unit 1 net GND
+pin U4 2 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+pin U4 3 name + unit 1 net /BIAS_4
+pin U4 3 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U4 4 name - unit 1 net /SENSE_4
+pin U4 4 type = input @ sch ana-22_bias_to_supply.kicad_sch
+pin U4 5 name V+ unit 1 net +5V
+pin U4 5 type = power_in @ sch ana-22_bias_to_supply.kicad_sch
+sheet / name "" file ana-22_bias_to_supply.kicad_sch uuid /
+source file ana-22_bias_to_supply.kicad_sch
+source tool kicad
+source version 8.0
+symbol Amplifier_Operational:OPA340NA description "Single rail-to-rail CMOS operational amplifier"
+symbol Amplifier_Operational:OPA340NA field Description "Single rail-to-rail CMOS operational amplifier"
+symbol Amplifier_Operational:OPA340NA field Reference U
+symbol Amplifier_Operational:OPA340NA field Value OPA340NA
+symbol Amplifier_Operational:OPA340NA hash e4c9f8b9d6a98e61
+symbol Amplifier_Operational:OPA340NA pin 1 unit 1 body 1 name "" type output style line
+symbol Amplifier_Operational:OPA340NA pin 2 unit 1 body 1 name V- type power_in style line
+symbol Amplifier_Operational:OPA340NA pin 3 unit 1 body 1 name + type input style line
+symbol Amplifier_Operational:OPA340NA pin 4 unit 1 body 1 name - type input style line
+symbol Amplifier_Operational:OPA340NA pin 5 unit 1 body 1 name V+ type power_in style line
+symbol Amplifier_Operational:OPA340NA units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 9cd57c4c2703a5c9
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Transistor_FET:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Transistor_FET:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Transistor_FET:Q_NMOS_GSD field Reference Q
+symbol Transistor_FET:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Transistor_FET:Q_NMOS_GSD hash a348024831e04be8
+symbol Transistor_FET:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:Q_NMOS_GSD units 1
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

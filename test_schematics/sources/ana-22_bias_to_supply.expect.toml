@@ -1,0 +1,75 @@
+# What better_erc finds on ana-22_bias_to_supply.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "ANA-10"
+subjects = ["part U1", "pin U1.1", "pin U1.4"]
+
+[[finding]]
+check = "ANA-10"
+subjects = ["part U4", "pin U4.1", "pin U4.4"]
+
+[[finding]]
+check = "ANA-22"
+subjects = ["net /BIAS_2", "part R5", "part R6"]
+
+[[finding]]
+check = "ANA-22"
+subjects = ["net /BIAS_4", "part R13", "part R14"]
+
+[[finding]]
+check = "ANA-22"
+subjects = ["net /SENSE_4", "part R15", "part R16"]
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R10", "part R11", "part R12", "part R13", "part R14", "part R15", "part R16", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-22_bias_to_supply"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1", "pin Q1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /IN1", "part Q1"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board ana-22_bias_to_supply"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
