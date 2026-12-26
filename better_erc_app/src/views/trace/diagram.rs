@@ -2,6 +2,7 @@
 //! reads the trace and the focus, and returns what the person asked for as requests.
 
 use super::query::{Contact, Direction, Effect, End, EndSupply, Rail, Side, Through, Trace, Way};
+use crate::draw;
 use crate::session::{Focus, Request};
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Supply;
@@ -135,7 +136,7 @@ impl Canvas {
             out.push(Request::Hover(items.to_vec()));
         }
         let (id, target) = target(shown.clicked)?;
-        let is_double = is_double(ui, &mut self.clicked, id);
+        let is_double = draw::is_double(ui, &mut self.clicked, Some(id.clone()));
         if is_double && let Some(row) = row_at(ui, &self.view, shown.response.rect, id) {
             let mut rails = rails.iter();
             if let Some((_, _, items)) = rails.find(|(node, at, _)| node == id && *at == row)
@@ -162,16 +163,6 @@ impl Canvas {
             Target::Group => None,
         }
     }
-}
-
-/// Whether this click on a node is the second of a double click; `clicked` keeps the node clicked last
-pub(in crate::views) fn is_double(ui: &Ui, clicked: &mut Option<NodeId>, id: &NodeId) -> bool {
-    let is_second = clicked.replace(id.clone()).as_ref() == Some(id);
-    is_second
-        && ui.input(|i| {
-            i.pointer
-                .button_double_clicked(egui::PointerButton::Primary)
-        })
 }
 
 /// The row of an open node under the pointer. The nodes of a trace have no ports, so their rows start under the title.

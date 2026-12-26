@@ -3,7 +3,7 @@
 
 use crate::states::snapshot;
 use crate::workspace::Selection;
-use crate::workspace::query::{Block, BlockDiagram, BlockId, BlockOptions};
+use crate::workspace::query::{Block, BlockDiagram, BlockOptions};
 use crate::workspace::states::ProjectState;
 use erc_checks::{CheckError, Project};
 use serde::{Deserialize, Serialize};
@@ -27,18 +27,39 @@ pub struct BlocksReport {
     pub diagram: BlockDiagram,
 }
 
-/// No block of the diagram has this id or title, or several have the title
+/// A block that cannot be opened
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct NoSuchBlock {
-    pub name: String,
-    /// The titles there are, or the ids to choose from
-    pub known: Vec<String>,
+pub enum NoSuchBlock {
+    /// No block of the diagram has this id or title, or several have the title
+    NotOne {
+        name: String,
+        /// The titles of the blocks that open, or the ids to choose from
+        known: Vec<String>,
+    },
+    /// The block holds nothing but what it shows
+    HoldsNothing {
+        name: String,
+        /// The titles of the blocks that open
+        known: Vec<String>,
+    },
 }
 
 impl fmt::Display for NoSuchBlock {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let known = self.known.join(", ");
-        write!(f, "{} names no single block; there are: {known}", self.name)
+        let known = match self {
+            Self::NotOne { name, known } => {
+                write!(f, "{name} names no single block")?;
+                known
+            }
+            Self::HoldsNothing { name, known } => {
+                write!(f, "{name} holds nothing more to show")?;
+                known
+            }
+        };
+        match known.as_slice() {
+            [] => write!(f, "; no block of this diagram opens"),
+            known => write!(f, "; these open: {}", known.join(", ")),
+        }
     }
 }
 
@@ -71,7 +92,7 @@ impl Blocks {
     ///
     /// # Errors
     ///
-    /// A name fits no block, or more than one.
+    /// A name fits no block or more than one, or the block holds nothing more to show.
     pub fn opened(
         &self,
         mut options: BlockOptions,
@@ -80,25 +101,25 @@ impl Blocks {
         for name in names {
             let diagram = self.diagram(&options);
             let fits = |b: &&Block| b.id.as_str() == name || b.title == *name;
-            let ids: Vec<&BlockId> = { &diagram.blocks }
-                .iter()
-                .filter(fits)
-                .map(|b| &b.id)
-                .collect();
-            match ids.as_slice() {
-                [id] => options.open.insert(BlockId::clone(id)),
+            let found: Vec<&Block> = diagram.blocks.iter().filter(fits).collect();
+            let known = || {
+                let open = diagram.blocks.iter().filter(|b| b.can_open);
+                open.map(|b| b.title.clone()).collect()
+            };
+            let name = name.clone();
+            match found.as_slice() {
+                [block] if block.can_open => options.open.insert(block.id.clone()),
+                [_] => {
+                    let known = known();
+                    return Err(NoSuchBlock::HoldsNothing { name, known });
+                }
                 [] => {
-                    let known = diagram.blocks.iter().map(|b| b.title.clone());
-                    return Err(NoSuchBlock {
-                        name: name.clone(),
-                        known: known.collect(),
-                    });
+                    let known = known();
+                    return Err(NoSuchBlock::NotOne { name, known });
                 }
                 several => {
-                    return Err(NoSuchBlock {
-                        name: name.clone(),
-                        known: several.iter().map(ToString::to_string).collect(),
-                    });
+                    let known = several.iter().map(|b| b.id.to_string()).collect();
+                    return Err(NoSuchBlock::NotOne { name, known });
                 }
             };
         }

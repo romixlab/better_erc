@@ -17,8 +17,10 @@
 //! | The page's filter in a view's toolbar | [`Filtered::chip`] |
 //! | The rows a filter leaves, without filtering in every frame | [`Shown`] |
 //! | To scroll to what another view selected | [`Follow`] |
+//! | Whether a click is the second of a double click | [`is_double`] |
 
 mod all;
+mod click;
 mod content;
 mod group;
 mod list;
@@ -30,6 +32,7 @@ mod source;
 mod supply;
 
 pub use all::{ALL, All};
+pub use click::is_double;
 pub use content::content;
 pub use group::{Filtered, Group, GroupCount, PanelRow};
 pub use list::{Follow, Shown};

@@ -34,6 +34,7 @@ nav = [
         { "Footprint review" = "footprint-review.md" },
         { "Reviewing footprints in berc-footprints" = "footprint-review-app.md" },
         { "Probe access" = "probe-access.md" },
+        { "Block diagram" = "blocks.md" },
         { "Where a net goes" = "net-lookup.md" },
         { "Calculations" = "calculations.md" },
     ] },

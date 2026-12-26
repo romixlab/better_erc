@@ -33,9 +33,10 @@ berc blocks [OPTIONS] [PROJECT]
 - `--open <BLOCK>`: Open this block into what it holds, by its title or its id in the JSON; repeatable, an outer block first
 - `--variant <V>`: The variant whose fitted parts count
 - `--supplies`: Show supplies as lines between blocks too, not only with each block; JSON always has them
+- `--harnesses`: List every harness with its nets below the blocks; JSON always has them
 - `--format <FORMAT>`: How to show it (`text`, `json`); default `text`
 
-A harness is the nets that travel together between two blocks: an interface, a bus by name, or the other signals. Supplies are listed with each block. The project file (berc.toml) can name blocks of its own in [blocks].
+A harness is the nets that travel together between two blocks: an interface, a bus by name, or the other signals. Each block is shown with its line, its supplies (makes, takes) and the blocks it is connected to. The project file (berc.toml) can name blocks of its own in [blocks].
 
 Exit codes: 0 shown, 2 usage or read error, or a block the diagram does not have.
 
@@ -43,6 +44,7 @@ Exit codes: 0 shown, 2 usage or read error, or a block the diagram does not have
 berc blocks hw/board
 berc blocks hw/board --level functions
 berc blocks hw/board --open MCU --open Power
+berc blocks hw/board --harnesses
 berc blocks --format json | jq '.harnesses[] | {name, a, b}'
 ```
 

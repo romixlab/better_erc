@@ -19,7 +19,9 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
-use toml_edit::{Array, ArrayOfTables, DocumentMut, InlineTable, Item, Table, TableLike, Value};
+use toml_edit::{
+    Array, ArrayOfTables, DocumentMut, InlineTable, Item, Key, Table, TableLike, Value,
+};
 
 /// One change to a project file
 #[derive(Clone, Debug, PartialEq)]
@@ -46,6 +48,8 @@ pub enum Edit {
         name: String,
         block: Option<BlockDef>,
     },
+    /// Give a block of the block diagram another name; its place in the file, its comments and all it says stay
+    RenameBlock { from: String, to: String },
     /// Link another design to connectors of this one, or change where a link goes
     Link(Link),
 }
@@ -93,6 +97,8 @@ pub enum EditError {
     Changed { file: String },
     /// What the edit removes is not in the file
     NotThere { file: String, what: String },
+    /// What the edit would name so is in the file already
+    Taken { file: String, what: String },
     /// The file writes this key in a form the edit cannot change
     Form { file: String, key: String },
     /// The file would be wrong with the edit
@@ -117,6 +123,7 @@ impl fmt::Display for EditError {
                 write!(f, "{file} changed since it was read; it was left as it is")
             }
             EditError::NotThere { file, what } => write!(f, "{file} has no {what}"),
+            EditError::Taken { file, what } => write!(f, "{file} has a {what} already"),
             EditError::Form { file, key } => {
                 write!(
                     f,
@@ -138,14 +145,19 @@ impl std::error::Error for EditError {
             EditError::Unusable(e) | EditError::Invalid(e) => Some(e),
             EditError::Syntax { error, .. } => Some(error.as_ref()),
             EditError::Write { error, .. } => Some(error),
-            EditError::Changed { .. } | EditError::NotThere { .. } | EditError::Form { .. } => None,
+            EditError::Changed { .. }
+            | EditError::NotThere { .. }
+            | EditError::Taken { .. }
+            | EditError::Form { .. } => None,
         }
     }
 }
 
 /// The text of the project file `file` after `edits`, all of them or none; `text` is empty for a new file
 pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError> {
-    let doc = text
+    // The document gives new lines without the carriage return, and comments are looked at line by line
+    let has_returns = text.contains("\r\n");
+    let doc = { text.replace("\r\n", "\n") }
         .parse::<DocumentMut>()
         .map_err(|error| EditError::Syntax {
             file: file.to_owned(),
@@ -161,13 +173,13 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
             Edit::NetVoltage { net, voltage } => editor.net_voltage(net, *voltage)?,
             Edit::State { name, state } => editor.state(name, state.as_ref())?,
             Edit::Block { name, block } => editor.block(name, block.as_ref())?,
+            Edit::RenameBlock { from, to } => editor.rename_block(from, to)?,
             Edit::Link(link) => editor.link(link)?,
         }
     }
     let mut out = editor.doc.to_string();
-    if text.contains("\r\n") {
-        // The document gives new lines without the carriage return
-        out = out.replace("\r\n", "\n").replace('\n', "\r\n");
+    if has_returns {
+        out = out.replace('\n', "\r\n");
     }
     ProjectFile::parse(file, &out).map_err(EditError::Invalid)?;
     Ok(out)
@@ -369,6 +381,30 @@ impl Editor<'_> {
         Ok(())
     }
 
+    fn rename_block(&mut self, from: &str, to: &str) -> Result<(), EditError> {
+        let form = self.form(&key_path(&[blocks::TABLE, from]));
+        let taken = EditError::Taken {
+            file: self.file.to_owned(),
+            what: format!("block {to}"),
+        };
+        let not_there = self.not_there(format!("block {from}"));
+        let Some(named) = self.existing(&[blocks::TABLE]) else {
+            return Err(not_there);
+        };
+        if named.contains_key(to) {
+            return Err(taken);
+        }
+        match named.get(from) {
+            None => return Err(not_there),
+            Some(block) if !block.is_table_like() => return Err(form),
+            Some(_) => {}
+        }
+        if let Some(named) = self.item(&[blocks::TABLE]) {
+            rename_key(named, from, to);
+        }
+        Ok(())
+    }
+
     fn link(&mut self, link: &Link) -> Result<(), EditError> {
         let entry = self.table(&["internals", &link.name])?;
         for kind in [LinkedKind::Project, LinkedKind::Schematic] {
@@ -391,7 +427,7 @@ impl Editor<'_> {
     fn table(&mut self, path: &[&str]) -> Result<&mut dyn TableLike, EditError> {
         let form = self.form(&key_path(path));
         let mut fresh = Table::new();
-        if self.existing(path).is_none() {
+        if self.existing(path).is_none() && !self.is_in_inline(path) {
             self.at_the_end(&mut fresh);
         }
         let mut at = self.doc.as_item_mut();
@@ -417,19 +453,43 @@ impl Editor<'_> {
         at.as_table_like_mut().ok_or(form)
     }
 
-    fn existing(&mut self, path: &[&str]) -> Option<&mut dyn TableLike> {
+    /// Whether what is at `path` stands, or would stand, in an inline table: it has no place of its own in the file
+    fn is_in_inline(&self, path: &[&str]) -> bool {
+        let mut at = self.doc.as_item();
+        for key in path {
+            if at.is_inline_table() {
+                return true;
+            }
+            match at.as_table_like().and_then(|t| t.get(key)) {
+                Some(next) => at = next,
+                None => return false,
+            }
+        }
+        false
+    }
+
+    fn item(&mut self, path: &[&str]) -> Option<&mut Item> {
         let mut at = self.doc.as_item_mut();
         for key in path {
             at = at.as_table_like_mut()?.get_mut(key)?;
         }
-        at.as_table_like_mut()
+        Some(at)
+    }
+
+    fn existing(&mut self, path: &[&str]) -> Option<&mut dyn TableLike> {
+        self.item(path)?.as_table_like_mut()
     }
 
     /// Removes `key` of the table at `path`; `false` when it is not there
     fn remove(&mut self, path: &[&str], key: &str) -> bool {
         let removed = self.existing(path).and_then(|t| t.remove(key));
         if let Some(Item::Table(table)) = &removed {
-            self.keep_comments(table);
+            // The last first: each puts its own above those below it
+            let mut tables = tables(table);
+            tables.sort_by_key(|t| std::cmp::Reverse(t.position()));
+            for table in tables {
+                self.keep_comments(table);
+            }
         }
         removed.is_some()
     }
@@ -530,9 +590,49 @@ fn at_position(table: &mut Table, position: isize) -> Option<&mut Table> {
     })
 }
 
-/// Sets a value, with the spaces and the comment around the one that is there
+/// Gives a key of a table another name; its place among the others and the comments around it stay
+fn rename_key(table: &mut Item, from: &str, to: &str) {
+    let named = |key: Key| match key.get() == from {
+        true => Key::new(to)
+            .with_leaf_decor(key.leaf_decor().clone())
+            .with_dotted_decor(key.dotted_decor().clone()),
+        false => key,
+    };
+    // A table takes a new key at its end only, so every entry goes in again
+    let Some(entries) = table.as_table_like() else {
+        return;
+    };
+    let keys: Vec<String> = entries.iter().map(|(key, _)| key.to_owned()).collect();
+    for key in keys {
+        match table {
+            Item::Table(table) => {
+                if let Some((key, item)) = table.remove_entry(&key) {
+                    table.insert_formatted(&named(key), item);
+                }
+            }
+            Item::Value(Value::InlineTable(table)) => {
+                if let Some((key, value)) = table.remove_entry(&key) {
+                    table.insert_formatted(&named(key), value);
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Whether both are the same text or the same yes or no, however they are written
+fn is_same(old: &Value, new: &Value) -> bool {
+    match (old, new) {
+        (Value::String(old), Value::String(new)) => old.value() == new.value(),
+        (Value::Boolean(old), Value::Boolean(new)) => old.value() == new.value(),
+        _ => false,
+    }
+}
+
+/// Sets a value, with the spaces and the comment around the one that is there; the same value stays as it is written
 fn set(table: &mut dyn TableLike, key: &str, mut value: Value) {
     match table.get_mut(key) {
+        Some(Item::Value(old)) if is_same(old, &value) => {}
         Some(Item::Value(old)) => {
             *value.decor_mut() = old.decor().clone();
             *old = value;

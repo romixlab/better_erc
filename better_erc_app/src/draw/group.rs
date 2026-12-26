@@ -121,10 +121,14 @@ impl<F: GroupFilter> Filtered<'_, F> {
 
     /// Shows everything on the page again, for the button of a view that has no row left
     pub fn clear(&self, out: &mut Vec<Request>) {
-        if let Some(filter) = self.current {
-            let page = filter.clone().into().page();
-            out.push(Request::ClearFilter(self.scope.clone(), page));
-        }
+        let Some(filter) = self.current else { return };
+        out.push(match filter.cleared() {
+            Some(rest) => Request::Filter(self.scope.clone(), rest.into()),
+            None => {
+                let page = filter.clone().into().page();
+                Request::ClearFilter(self.scope.clone(), page)
+            }
+        });
     }
 }
 

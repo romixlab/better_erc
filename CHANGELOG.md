@@ -13,10 +13,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
-- Blocks page: the design as sheets, functions or parts with the harnesses between them, across linked boards (VIEW-9).
-- The nets between two blocks are one harness, and the inspector lists them with both ends (VIEW-61).
-- The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
-- `berc blocks` gives the block diagram of a design as text or JSON (TOOL-31).
 - Part files hold the circuit inside a chip: switches, resistors, diodes and clamps, each with its page (VIEW-15).
 - Checks and power states follow the ways inside a chip, each with its condition (NET-33, NET-34).
 - The inspector lists the ways inside a chip and whether each conducts in the state shown (VIEW-64).
@@ -28,6 +24,29 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - BKF-4 finds the body diode of a load switch whose part file holds its circuit (BKF-4).
 - SEQ-10 takes far less time on boards with many switches (SEQ-10).
 - USB-20 asks the circuit of a port protector whether it shows Rd without a supply (USB-20).
+
+## [0.29.0] - 2026-12-26
+
+### Added
+
+- Blocks page: the design as sheets, functions or parts with the harnesses between them, across linked boards (VIEW-9).
+- The nets between two blocks are one harness, and the inspector lists them with both ends (VIEW-61).
+- The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
+- `berc blocks` gives the block diagram of a design as text or JSON (TOOL-31).
+- The Blocks page names, changes, hides, and deletes blocks of the project file (VIEW-62).
+- A linked board brings the named blocks of its own project file into the diagram (VIEW-62).
+- Block diagram: supply and protection parts go to the block they serve, equal channels show once with a count (VIEW-9).
+- Each block says what it is: interfaces, volts, rated current, and what connectors bring in (VIEW-9).
+- Blocks page: sheets are frames that fold, minor harnesses show with the selection, keys move between blocks (VIEW-9).
+- A harness keeps its interface name through series parts, level shifters and isolators; pairs have names (VIEW-61).
+- The inspector shows a harness of one net, both nets of a link, and signal levels (VIEW-61).
+- The text of `berc blocks` groups blocks by kind; `--harnesses` lists every harness with its nets (TOOL-31).
+- The book has a page about the block diagram (VIEW-9, TOOL-31).
+
+### Fixed
+
+- An edit of an inline table keeps the comment at the end of the project file (VIEW-62).
+- An edit that removes an entry keeps the comments that are not about it, also with Windows line ends (CFG-12).
 
 ## [0.28.0] - 2026-12-26
 

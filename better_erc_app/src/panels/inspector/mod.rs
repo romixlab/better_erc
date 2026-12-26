@@ -95,7 +95,11 @@ fn one(
     out: &mut Vec<Request>,
 ) {
     match &detail.what {
-        What::Net(net, more) => net::show(ui, focus, net, more, out),
+        What::Net(net, more) => {
+            net::show(ui, focus, net, more, out);
+            parts::gap(ui);
+            harness::show(ui, (session, focus), out);
+        }
         What::Part(part, more) => {
             part::show(ui, focus, part, more, out);
             if more.facts.as_ref().is_some_and(|f| f.has_roles) {
