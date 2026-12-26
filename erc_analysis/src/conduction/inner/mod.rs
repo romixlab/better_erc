@@ -265,11 +265,15 @@ pub(super) fn reduce(reader: &Reader, circuit: &PartCircuit) -> Option<Reduced> 
         element: stop.element,
         why: stop.why,
     });
+    let contacts = found.iter().filter(|way| way.edge.kind == Kind::Contact);
+    let contacts: BTreeSet<_> = contacts
+        .flat_map(|way| [(way.a, way.b), (way.b, way.a)])
+        .collect();
     Some(Reduced {
         stopped: stopped.collect(),
         channels: found
             .into_iter()
-            .flat_map(|way| seen.channels(way))
+            .flat_map(|way| seen.channels(way, &contacts))
             .collect(),
     })
 }
@@ -413,17 +417,43 @@ impl<'r> Seen<'r> {
         out
     }
 
-    /// A way as channels between the part's pins, one for each pair of nets
-    fn channels(&self, way: Way) -> Vec<(Channel, InnerEdge)> {
+    /// A way as channels between the part's pins, one for each pair of nets; `contacts` are the nodes that a contact is
+    /// between
+    fn channels(
+        &self,
+        way: Way,
+        contacts: &BTreeSet<(ObjectId, ObjectId)>,
+    ) -> Vec<(Channel, InnerEdge)> {
+        let has_contact = contacts.contains(&(way.a, way.b));
         let at = |node| self.pins.get(&node).map_or(&[][..], Vec::as_slice);
         let mut out = Vec::new();
         for a in at(way.a) {
             for b in at(way.b) {
-                let element = self.element(&way.edge, *a, *b);
+                let element = match self.element(&way.edge, *a, *b) {
+                    Element::BodyDiode if !has_contact && self.protects_input(*a, *b) => {
+                        Element::Inner
+                    }
+                    element => element,
+                };
                 out.push(((element, *a, *b), way.edge.clone()));
             }
         }
         out
+    }
+
+    /// Whether a diode between two pins protects a signal pin against a supply or a ground: no signal and no supply is
+    /// meant to pass it
+    fn protects_input(&self, a: PinId, b: PinId) -> bool {
+        use crate::pins::PinUse::{ExposedPad, Ground, InternalSupply, PowerOutput, Supply};
+        let is_supply = |pin: PinId| match self.reader.pins.what(pin) {
+            Some(Ground | Supply | InternalSupply | PowerOutput | ExposedPad) => true,
+            Some(_) => false,
+            None => {
+                let net = self.reader.view.board.pin(pin).net;
+                net.is_some_and(|net| self.reader.power.is_power_net(net))
+            }
+        };
+        is_supply(a) != is_supply(b)
     }
 
     /// How the callers that know no circuits see a way
@@ -431,7 +461,18 @@ impl<'r> Seen<'r> {
         let net = |pin| self.reader.view.board.pin(pin).net;
         let is =
             |test: &dyn Fn(erc_model::NetId) -> bool| [a, b].into_iter().filter_map(net).any(test);
-        let to_ground = is(&|n| self.reader.power.is_ground(n));
+        // A channel of a switch that the board ties to ground is no switch to ground
+        let is_channel = |pin| {
+            use crate::pins::PinUse::{AnalogInput, AnalogOutput, Channel, Data, Gpio, Sense};
+            let what = self.reader.pins.what(pin);
+            matches!(
+                what,
+                Some(AnalogInput | AnalogOutput | Channel | Data | Gpio | Sense)
+            )
+        };
+        let is_ground =
+            |pin| net(pin).is_some_and(|n| self.reader.power.is_ground(n)) && !is_channel(pin);
+        let to_ground = is_ground(a) || is_ground(b);
         let to_power = is(&|n| self.reader.power.is_power_net(n));
         match edge.kind {
             Kind::Buffer { .. } => Element::Buffered,

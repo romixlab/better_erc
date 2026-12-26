@@ -433,6 +433,12 @@ doc = "D p. 4"
                     ("GND", "power_in", "GND"),
                 ],
             ),
+            (
+                "C1",
+                "Device:C",
+                "10u",
+                &[("1", P, "+20V"), ("2", P, "GND")],
+            ),
         ]);
         let mut opts = crate::RunOptions::default();
         opts.config.part_files = [("own.toml".to_owned(), own)].into();

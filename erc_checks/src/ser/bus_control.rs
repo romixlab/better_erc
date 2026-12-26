@@ -86,7 +86,9 @@ fn leads_on(cx: &Ctx, edge: &Edge) -> bool {
         | Element::Fuse
         | Element::Capacitor(_)
         | Element::Clamp
-        | Element::Coupled => false,
+        | Element::Coupled
+        // The pin of the chip tells whether it sets the level
+        | Element::Inner => false,
         _ => true,
     }
 }

@@ -204,7 +204,7 @@ fn is_fed(cx: &Ctx, connector: PartId, net: NetId) -> bool {
         let mut edges = cx
             .conduction()
             .edges_at(net)
-            .filter(|e| e.part == part)
+            .filter(|e| e.part == part && e.element != Element::Inner)
             .peekable();
         edges.peek().is_none()
             || edges.any(|e| {

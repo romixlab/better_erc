@@ -182,7 +182,7 @@ impl Placer<'_> {
                     }
                 }
                 Row::Line { net } => out[*net].push((row, 0)),
-                Row::Header(_) | Row::Stub { .. } | Row::Between(_) => {}
+                Row::Header(_) | Row::Stub | Row::Between(_) => {}
             }
         }
         out
@@ -328,7 +328,7 @@ impl Placer<'_> {
                     let rooms = elements.iter().map(|e| self.upright(*e, None));
                     rooms.map(|r| r.left + r.right).sum()
                 }
-                Row::Element { .. } | Row::Line { .. } | Row::Stub { .. } => 0.0,
+                Row::Element { .. } | Row::Line { .. } | Row::Stub => 0.0,
             };
             width = width.max(own + 2.0 * MARGIN);
         }
@@ -371,7 +371,7 @@ impl Placer<'_> {
                 };
                 (BOX_TOP + sign(false), height - BOX_TOP + sign(true) + notes)
             }
-            Row::Line { .. } | Row::Stub { .. } => (GAP, GAP),
+            Row::Line { .. } | Row::Stub => (GAP, GAP),
             Row::Between(elements) => {
                 let heights = elements.iter().map(|e| self.upright(*e, None).height);
                 let half = heights.fold(0.0, f64::max) / 2.0 + SIGN;
@@ -501,7 +501,7 @@ impl Placer<'_> {
                         x += room.left + room.right;
                     }
                 }
-                Row::Line { .. } | Row::Stub { .. } => {}
+                Row::Line { .. } | Row::Stub => {}
             }
         }
     }
@@ -716,7 +716,7 @@ impl Placer<'_> {
                         to: at,
                     });
                 }
-                Row::Header(_) | Row::Stub { .. } | Row::Between(_) => {}
+                Row::Header(_) | Row::Stub | Row::Between(_) => {}
             }
         }
         for span in &mut spans {
@@ -759,7 +759,7 @@ impl Placer<'_> {
                 Side::Right => (self.size.width, -STUB, 1.0, Align::Start),
                 _ => (0.0, STUB, -1.0, Align::End),
             };
-            if matches!(self.plan.rows[*row], Row::Stub { .. }) {
+            if matches!(self.plan.rows[*row], Row::Stub) {
                 self.wire(*net, (x, y), (x + inside, y));
             }
             let label = self.label(*net).to_owned();

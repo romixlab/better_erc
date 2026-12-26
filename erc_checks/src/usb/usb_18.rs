@@ -448,6 +448,7 @@ mod tests {
                 ],
             ),
             ("C1", "Device:C", "10u", &[("1", P, "+5V"), ("2", P, "GND")]),
+            ("C2", "Device:C", "10u", &[("1", P, vbus), ("2", P, "GND")]),
         ]);
         let report = crate::run_with(&[&super::Usb18], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings;

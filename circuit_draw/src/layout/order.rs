@@ -31,7 +31,7 @@ pub(super) enum Row {
     /// A line of one node for its pin or for what hangs on it
     Line { net: usize },
     /// A pin that no element joins
-    Stub { net: usize },
+    Stub,
     /// Elements between two signs
     Between(Vec<usize>),
 }
@@ -417,7 +417,7 @@ impl Rows<'_> {
         let row = self.plan.rows.len();
         if touches.is_empty() && taps.is_empty() {
             if let Some(side) = side {
-                self.plan.rows.push(Row::Stub { net });
+                self.plan.rows.push(Row::Stub);
                 self.plan.exits.insert(net, (row, 0, side));
             }
             return;

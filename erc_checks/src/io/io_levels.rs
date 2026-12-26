@@ -82,7 +82,8 @@ pub(crate) fn control(cx: &Ctx, net: NetId, readers: &[PinId]) -> Control {
 /// Whether a channel at `net` may set its level from a net outside `nets`
 fn leads_on(edge: &Edge, net: NetId, nets: &[NetId]) -> bool {
     match edge.element {
-        Element::Capacitor(_) | Element::Coupled | Element::Clamp => false,
+        // The pin of a chip tells whether it sets the level, not a way inside
+        Element::Capacitor(_) | Element::Coupled | Element::Clamp | Element::Inner => false,
         Element::Resistor(_)
         | Element::Inductor
         | Element::Ferrite

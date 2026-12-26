@@ -252,24 +252,34 @@ mod tests {
 
     #[test]
     fn the_part_data_tells_the_coil() {
-        // K2 has the pins 1 and 12 of its coil in the part data, its symbol names and draws nothing
-        let report = crate::testing::report_with(
-            &super::Drv9,
-            "rate-18_load_current",
-            &RunOptions::default(),
-        );
-        let known: Vec<_> = report
-            .findings
-            .iter()
-            .filter(|f| f.severity == Severity::Error)
-            .collect();
-        assert!(
-            known
-                .iter()
-                .any(|f| f.fingerprint == "DRV-9:net /K2_LOW|part K2"),
-            "{:#?}",
-            report.findings
-        );
+        // The pins 1 and 12 of the coil are in the part data, the symbol names and draws nothing. Without them the
+        // finding would be a warning. The common pin of the driver's clamp diodes is open.
+        const P: &str = "passive";
+        let nets = [
+            "+5V", "/NC2", "/A", "/B", "/C", "/NC6", "/NC7", "/D", "/E", "/F", "/NC11",
+        ];
+        let mut pins: Vec<_> = nets.iter().map(|net| ("~", P, *net)).collect();
+        pins.push(("~", P, "/COIL"));
+        let design = crate::testing::netlist(&[
+            ("K1", "Relay:OWN", "EE2-5NU-L", &pins),
+            (
+                "U1",
+                "Transistor_Array:ULN2003A",
+                "ULN2003A",
+                &[
+                    ("1B", "input", "/ON"),
+                    ("1C", "open_collector", "/COIL"),
+                    ("COM", P, "/OPEN"),
+                    ("E", "power_in", "GND"),
+                ],
+            ),
+        ]);
+        let report = run_with(&[&super::Drv9], &design, &RunOptions::default()).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:#?}", report.findings);
+        };
+        assert_eq!(found.fingerprint, "DRV-9:net /COIL|part K1");
+        assert_eq!(found.severity, Severity::Error);
     }
 
     /// A relay from +12V whose coil the driver OWNDRV switches to ground, with the common cathode of its diodes on `com`;

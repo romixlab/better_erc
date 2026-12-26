@@ -9,7 +9,7 @@ use crate::Ctx;
 use crate::finding::FindingBuilder;
 use crate::lvl::level_links::Network;
 use erc_analysis::analog::{AmpUnit, amp_supplies};
-use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::conduction::{Edge, Element, inner};
 use erc_analysis::graph::net_pins;
 use erc_analysis::power_tree::VoltageBy;
 use erc_analysis::value::format_si;
@@ -78,19 +78,29 @@ pub(super) fn dc_level(
     Some(DcLevel { volts, ohms, rails })
 }
 
+/// Whether an edge is a diode or clamp at the input of a chip, which conducts only outside its supplies
+pub(super) fn is_protection(cx: &Ctx, edge: &Edge) -> bool {
+    edge.element == Element::Inner
+        && cx
+            .conduction()
+            .inner_of(edge)
+            .is_some_and(|(_, inner)| matches!(inner.kind, inner::Kind::Diode | inner::Kind::Clamp))
+}
+
 /// Whether nothing but resistors, capacitors and ICs is on the nets
 fn is_settled(cx: &Ctx, nets: &[NetId]) -> bool {
     let b = cx.board();
     let passes = |edge: &Edge| {
-        matches!(
-            edge.element,
-            Element::Resistor(_)
-                | Element::Capacitor(_)
-                | Element::Inductor
-                | Element::Ferrite
-                | Element::Short
-                | Element::Fuse
-        )
+        is_protection(cx, edge)
+            || matches!(
+                edge.element,
+                Element::Resistor(_)
+                    | Element::Capacitor(_)
+                    | Element::Inductor
+                    | Element::Ferrite
+                    | Element::Short
+                    | Element::Fuse
+            )
     };
     nets.iter()
         .flat_map(|net| cx.conduction().edges_at(*net))

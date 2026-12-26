@@ -63,7 +63,7 @@ pub enum Element {
     /// A winding pair of a transformer, coupled for AC. A common-mode choke has none: a signal stays on its line.
     Coupled,
     /// Another way inside a chip, which [`Conduction::inner`] describes: a resistor to a supply or one that is switched,
-    /// a transistor to ground, a diode behind a switch. No mode passes it.
+    /// a transistor to ground, a diode behind a switch, one that protects an input. No mode passes it.
     Inner,
 }
 
