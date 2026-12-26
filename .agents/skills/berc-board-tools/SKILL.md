@@ -344,7 +344,7 @@ berc usage
 
 ## A circuit from a netlist or a schematic
 
-<!-- berc:covers IMP-22 -->
+<!-- berc:covers IMP-22 TOOL-32 -->
 
 The text form names every device, its terminals and its values. `docs/circuit-format.md` describes it.
 

@@ -51,9 +51,9 @@ doc = "SCES640L p. 16, off p. 17, Ioff p. 6"
 between = ["A", "VCCA"]
 ohms = { typ = 10e3, doc = "SCES640L p. 17" }
 on = { high = ["OE"], powered = ["VCCA"] }
-doc = "SCES640L section 7.3.5 p. 17"
+doc = "SCES640L section 7.3.5 p. 17, off with OE low"
 [[part.circuit.repeat.resistor]]
 between = ["B", "VCCB"]
 ohms = { typ = 10e3, doc = "SCES640L p. 17" }
 on = { high = ["OE"], powered = ["VCCB"] }
-doc = "SCES640L section 7.3.5 p. 17"
+doc = "SCES640L section 7.3.5 p. 17, off with OE low"
