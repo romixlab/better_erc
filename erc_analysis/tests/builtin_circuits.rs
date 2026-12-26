@@ -45,6 +45,7 @@ const STOPS: &[(&str, &str, &str)] = &[
     ("SN74LXC8T245", "gate to A", DRIVEN),
     ("TXU0101", "gate to B", DRIVEN),
     ("TXU0104", "gate to B", DRIVEN),
+    ("TXUN0104", "gate to B", DRIVEN),
     ("TXU0204", "gate to B", DRIVEN),
     ("TXU0204", "gate to A", DRIVEN),
     ("TXU0304", "gate to B", DRIVEN),
@@ -267,28 +268,37 @@ fn a_translator_with_a_direction_pin_drives_either_way() {
 
 #[test]
 fn a_translator_with_fixed_directions_drives_only_its_outputs() {
-    // The function tables: SCES940A p. 22, SCES937B p. 24, SCES936A p. 23, SCES935A p. 23
-    let parts: [(&str, &[(&str, &str)]); 4] = [
-        ("TXU0101", &[("A", "BY")]),
+    // The function tables: SCES940A p. 22, SCES937B p. 24 (OE of the TXUN0104 is active low),
+    // SCES936A p. 23, SCES935A p. 23
+    let parts: [(&str, &str, &[(&str, &str)]); 5] = [
+        ("TXU0101", "high", &[("A", "BY")]),
         (
             "TXU0104",
+            "high",
+            &[("A1", "B1Y"), ("A2", "B2Y"), ("A3", "B3Y"), ("A4", "B4Y")],
+        ),
+        (
+            "TXUN0104",
+            "low",
             &[("A1", "B1Y"), ("A2", "B2Y"), ("A3", "B3Y"), ("A4", "B4Y")],
         ),
         (
             "TXU0204",
+            "high",
             &[("A1", "B1Y"), ("A2", "B2Y"), ("B3", "A3Y"), ("B4", "A4Y")],
         ),
         (
             "TXU0304",
+            "high",
             &[("A1", "B1Y"), ("A2", "B2Y"), ("A3", "B3Y"), ("B4", "A4Y")],
         ),
     ];
-    for (name, channels) in parts {
+    for (name, enable, channels) in parts {
         let mut expected = set(&["GND - OE pull 5000000 ohm: always"]);
         expected.extend(clamped(&["OE"]));
         for (input, output) in channels {
             expected.insert(format!(
-                "{input} drives {output}: OE high, VCCA powered, VCCB powered"
+                "{input} drives {output}: OE {enable}, VCCA powered, VCCB powered"
             ));
             let (first, second) = if *input <= "GND" {
                 (*input, "GND")
