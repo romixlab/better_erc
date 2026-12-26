@@ -26,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - BKF-4 finds the body diode of a load switch whose part file holds its circuit (BKF-4).
+- SEQ-10 takes far less time on boards with many switches (SEQ-10).
 - USB-20 asks the circuit of a port protector whether it shows Rd without a supply (USB-20).
 
 ## [0.28.0] - 2026-12-26

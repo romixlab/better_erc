@@ -7,7 +7,8 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::power_states::{ALL_ON, Cause, Level, PowerState};
 use erc_model::{NetId, PartId, Subject, natural_cmp};
-use std::collections::{BTreeMap, BTreeSet};
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 pub struct Seq10;
 
@@ -137,6 +138,11 @@ fn enough(all: &[SwitchKey], is_off: impl Fn(&SwitchSet) -> bool) -> Option<Swit
     if !is_off(&left) {
         return None;
     }
+    // One that does it alone, which is the usual case, ends the search
+    let mut alone = all.iter().map(|key| SwitchSet::from([key.clone()]));
+    if let Some(one) = alone.find(&is_off) {
+        return Some(one);
+    }
     for key in all {
         let mut fewer = left.clone();
         fewer.remove(key);
@@ -154,6 +160,18 @@ fn together(cx: &Ctx, nets: &[NetId]) -> Vec<Together> {
     let switches = cx.switchboard();
     let volts = BTreeMap::new();
     let state = |set: &SwitchSet| switches.state(String::new(), set, &volts);
+    // The rails ask for much the same sets
+    let seen: RefCell<HashMap<SwitchSet, PowerState>> = RefCell::default();
+    let is_off_with = |set: &SwitchSet, net: NetId| {
+        let mut seen = seen.borrow_mut();
+        if let Some(known) = seen.get(set) {
+            return known.is_off(net);
+        }
+        let found = state(set);
+        let is_off = found.is_off(net);
+        seen.insert(set.clone(), found);
+        is_off
+    };
     let usual = state(&SwitchSet::new());
     let of_kind = |kind| -> Vec<SwitchKey> {
         let keys = switches.keys().into_iter();
@@ -163,7 +181,7 @@ fn together(cx: &Ctx, nets: &[NetId]) -> Vec<Together> {
     let both: Vec<SwitchKey> = sources.iter().chain(&supplies).cloned().collect();
     let mut sets: BTreeMap<SwitchSet, Vec<NetId>> = BTreeMap::new();
     for net in nets.iter().filter(|net| !usual.is_off(**net)) {
-        let is_off = |set: &SwitchSet| state(set).is_off(*net);
+        let is_off = |set: &SwitchSet| is_off_with(set, *net);
         let by_supplies = enough(&supplies, is_off).or_else(|| enough(&both, is_off));
         let found: BTreeSet<SwitchSet> = enough(&sources, is_off)
             .into_iter()
