@@ -242,3 +242,44 @@ values.ron = { typ = 0.05, doc = "DS1 p. 4" }
     let (_, found) = read_with(&wrong, &[]);
     assert!(found[0].contains("variant[0].values.rno"), "{found:?}");
 }
+
+#[test]
+fn the_examples_of_the_docs_load() {
+    let page = include_str!("../../../../docs/part-circuits.md");
+    let blocks: Vec<&str> = page
+        .split("```toml\n")
+        .skip(1)
+        .filter_map(|b| b.split("```").next())
+        .collect();
+    let [whole, repeat, rest, named] = blocks[..] else {
+        panic!("four examples: {}", blocks.len());
+    };
+    let load = |text: &str| {
+        let mut errors = Vec::new();
+        let entries = read("own.toml", text, &|_| Some(NAMED), &mut errors);
+        assert!(errors.is_empty(), "{errors:?}\n{text}");
+        assert!(entries.iter().all(|e| e.data.circuit.is_some()), "{text}");
+        assert_eq!(entries.len(), 1);
+    };
+    load(whole);
+    load(&format!("{whole}{rest}"));
+    let pins = r#"names = ["IN", "OUT", "EN", "GND"#;
+    let more = whole.replace(
+        pins,
+        &format!(r#"{pins}", "A1", "A2", "B1", "B2", "OE", "VCCA", "VCCB"#),
+    );
+    load(&format!("{more}{repeat}"));
+    let docs = "[docs]\nDS1 = \"Example EX200, Rev. A\"\n";
+    let pin = "[[part.pin]]\nnames = [\"IN\", \"OUT\", \"EN\"]\ndoc = \"DS1 p. 3\"\n";
+    load(&format!("{docs}{named}{pin}"));
+}
+
+/// A circuit file in its text form
+const NAMED: &str = r#"
+[[part]]
+name = "EX200"
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+on = { high = ["EN"] }
+doc = "DS1 p. 5"
+"#;

@@ -1,0 +1,125 @@
+# The inside of a chip
+
+A load switch, a level translator, and a port protector all join two pins of a chip, but only under a condition. The pin names do not say which one. If a part file holds the circuit inside the chip, better_erc knows which pins are joined, when, and through what. It uses this to find a current that flows back into a rail, a pull-up that is missing while the board is off, and the next step of a signal trace.
+
+This page is for anyone who adds a circuit to a part file. [The part database](part-database.md) describes the rest of the file.
+
+## A first circuit
+
+This load switch joins `IN` and `OUT` while `EN` is high. When it is off, one diode from `OUT` to `IN` remains.
+
+```toml
+[docs]
+DS1 = "Example EX100, Rev. A"
+
+[[part]]
+name = "EX100"
+match = ["EX100*"]
+
+[[part.pin]]
+names = ["IN", "OUT", "EN", "GND"]
+doc = "DS1 p. 3"
+
+[part.circuit]
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+ohms = { typ = 0.02, max = 0.03, doc = "DS1 p. 5" }
+on = { high = ["EN"] }
+off = { diode_from = "OUT" }
+doc = "DS1 p. 8"
+```
+
+Every element needs a `doc`, the page that states it. A fact that you read only from a block diagram gets `from_figure = true`. Such an element counts as an estimate, and so does every finding that rests on it.
+
+## The elements
+
+| Element | Keys | Meaning |
+|---|---|---|
+| `switch` | `between`, `ohms`, `on`, `off`, `opens_above`, `passes_up_to` | A contact between two nodes |
+| `resistor` | `between`, `ohms`, `on` | An internal pull-up, pull-down, or discharge resistor |
+| `diode` | `from`, `to`, `volts` | Conducts from the first node to the second |
+| `clamp` | `from`, `to`, `volts` | Conducts only above its voltage |
+
+These are the short forms of [the circuit format](circuit-format.md). A part file can use every other device of that format too.
+
+### When a switch is closed
+
+`on` lists what has to hold. All of its keys have to hold together.
+
+| Key | Holds while |
+|---|---|
+| `high`, `low` | These pins are high, or low |
+| `powered` | All of these pins have their supply |
+| `powered_any` | One of these pins has its supply |
+| `unpowered` | These pins have no supply |
+| `joined` | These pins are connected outside the chip |
+
+### What remains when a switch is open
+
+`off = "blocks"` states that nothing passes in either direction. `off = { diode_from = "OUT" }` states that a diode from `OUT` to the other node remains. If the datasheet says neither, leave `off` out.
+
+### Channels that repeat
+
+Write equal channels once with `repeat`. The names of each list go together, first with first and second with second.
+
+```toml
+[[part.circuit.repeat]]
+names = { A = ["A1", "A2"], B = ["B1", "B2"] }
+[[part.circuit.repeat.switch]]
+between = ["A", "B"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+passes_up_to = "VCCA"
+doc = "DS1 p. 16"
+```
+
+### Nodes inside the chip
+
+If all nodes are pins, you do not have to list them. If the circuit has a node that is not a pin, list both: `pins = ["IN", "OUT"]` and `nodes = ["MID"]`. An inner node is never a net of the board.
+
+## A fact is written once
+
+A circuit replaces the keys that say the same. The loader refuses an entry that states a fact in both places.
+
+| Key of the entry | Follows from |
+|---|---|
+| `pull` of a pin | A resistor from the pin to a supply or a ground; the key is refused for every pin of the entry |
+| `fail_safe` of a pin | A diode from the pin to a supply: the pin is not fail-safe |
+| `dead_battery_rd` of a pin | A resistor to ground that is there without a supply |
+| `reverse_blocked`, `load_disconnect` | What remains when the switch is open |
+| `figures.output_discharge` | The resistor from the output to ground while the switch is open |
+
+`rest` is the only exception. It states when two nodes are joined, for a chip whose elements do not say it. It may repeat what an element says:
+
+```toml
+[[part.circuit.rest]]
+between = ["IN", "OUT"]
+closed = { high = ["EN"] }
+otherwise = "blocks"
+doc = "DS1 p. 8"
+```
+
+## What is not known
+
+Write down what the datasheet says, and leave out the rest. A missing element means that nobody knows it, never that it is not there.
+
+better_erc follows a condition from a pin. It cannot follow every element yet: a buffer or a gate that drives a switch, another part inside the circuit, and a `scripted` part whose script did not run. Such an element makes the answer "not known", and the inspector names it. No check concludes that a way is open because of it.
+
+## Look at a circuit
+
+- `berc circuit part AOZ1375DI` prints the circuit of a part, and `berc circuit part --list` names the parts that have one.
+- The inspector of the app lists the ways inside the selected chip, and whether each one conducts in the state shown.
+- The signal trace names the element that each step through a chip takes.
+
+## Circuits of one project
+
+The `parts/` directory of a project can hold part files with a circuit. An entry can also name a circuit file that is beside the part file, either a `.circuit` file or its text form, whose name ends with `.circuit.toml`:
+
+```toml
+[[part]]
+name = "EX200"
+match = ["EX200*"]
+circuit = "ex200.circuit"
+```
+
+The first circuit of the file is the inside of the part. The others are building blocks that it uses.

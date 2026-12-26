@@ -744,9 +744,13 @@ then = ["VDDIO"]
 doc = "DS1234 section 5.5 p. 26"
 ```
 
+## The circuit inside
+
+A part file can also hold the switches, resistors, and diodes between the pins of a chip, in `[part.circuit]`. The checks then know which pins the chip joins, and when. [The inside of a chip](part-circuits.md) describes it.
+
 ## Variants
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 ## Patterns
 

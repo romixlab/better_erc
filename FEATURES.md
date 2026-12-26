@@ -69,6 +69,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [NET-29 States of the product](features/net/NET-29-product-states.md): States as sets of switches: linked boards detached, sources absent, supplies off; the checks run in the listed ones.
 - ✅ [NET-31 Links from a linked board](features/net/NET-31-links-from-a-linked-board.md): [parts."adapter/J1"] in the host's project file links the board behind a linked board, to any depth.
 - ✅ [NET-32 Circuits as data](features/net/NET-32-circuits-as-data.md): Circuits as typed objects with a text form and a file that keeps every edit (`berc circuit`).
+- 🚧 [NET-33 Circuits of parts as edges](features/net/NET-33-circuits-as-edges.md): The circuit inside a chip as edges between its pins, with condition, resistance and diode direction.
+- 🚧 [NET-34 Power states and voltages through circuits](features/net/NET-34-supplies-through-circuits.md): Whether a way inside a chip conducts in a state of the board, and the voltage that comes through it.
+- 🚧 [NET-35 Scripts of circuits](features/net/NET-35-scripts-of-circuits.md): A script says which pins of a chip are joined in each state, worked out once as a table under limits.
+- 🚧 [NET-36 Pulls from circuits](features/net/NET-36-pulls-from-circuits.md): The internal pulls of a pin from the circuit of its chip, with the condition they are there on.
 
 ## Checks and diagnostics (`DIAG`)
 
@@ -657,6 +661,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TEST-5 Bring-up bus without test points](features/test/TEST-5-bring-up-line-without.md): Bring-up line (UART, SWD, I2C, SPI) with no test point or header pin.
 - ✅ [TEST-6 Clock, reset or enable net without a test point](features/test/TEST-6-clock-reset-or-enable-net.md): Clock, reset or enable net without a test point.
 - 🚧 [TEST-7 Test point too small or too close for its probe](features/test/TEST-7-test-points-too-small-or.md): Test point too small or too close for its probe.
+- ✅ [TEST-8 Comparison of edges and findings](features/test/TEST-8-lost-edges-and-findings.md): A test fails when an edge of a test schematic is lost without a reason in the list of lost ones.
 
 ## Checks: BOM hygiene (`BOM`)
 
@@ -881,7 +886,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-12 Interface list](features/view/VIEW-12-interface-list.md): Buses view, Other interfaces page: SPI, UART, CAN, USB, SWD and more, each with its parts, nets and what told it.
 - 🚧 [VIEW-13 Schematic viewer](features/view/VIEW-13-schematic-viewer.md): The Sheets page of the app draws each sheet of a schematic from its geometry, with the tree of sheets in its panel.
 - ✅ [VIEW-14 Power state view](features/view/VIEW-14-power-state-view.md): Power state view: a click turns a switch, what goes down is grey with the reason on hover.
-- 📋 [VIEW-15 Parasitics](features/view/VIEW-15-parasitics.md): Parasitics and internal circuitry (transformers, transistors, passives, IC pins).
+- 🚧 [VIEW-15 The inside of a chip](features/view/VIEW-15-parasitics.md): A part file holds the circuit inside a chip, and the checks, the trace and the inspector use it.
 - 📋 [VIEW-16 Alterations](features/view/VIEW-16-alterations.md): Alterations: parts recognised as MCUs, pins converted to tristate, changes from config files.
 - 🚧 [VIEW-17 Pedantic review mode](features/view/VIEW-17-pedantic-review-mode.md): Pedantic review mode: each net with its interface, approve or reject, comments by audience.
 - 📋 [VIEW-18 Net highlight in KiCad](features/view/VIEW-18-net-highlight-in-kicad.md): Highlight the selected net in KiCad, or in the browser for Altium 365.
@@ -927,6 +932,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-60 Facts about what is under the pointer](features/view/VIEW-60-hover-card.md): The tooltip of a sheet's item has a card with the facts that matter about it.
 - 🚧 [VIEW-61 Harnesses between blocks](features/view/VIEW-61-harnesses.md): The nets between two blocks as one line with its name and count: interfaces, buses, supplies, links, other signals.
 - 🚧 [VIEW-62 Blocks of the project file](features/view/VIEW-62-blocks-of-the-project-file.md): `[blocks]` in the project file names a block with its parts or sheets, kind and text, or hides one ([docs/project-file.md](docs/project-file.md)).
+- 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a picture between its pins, solid, open or not known in the state shown.
+- 🚧 [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The ways inside a chip in the inspector, with condition, page and whether each conducts.
+- 🚧 [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes and when that is closed.
 
 ## App (`APP`)
 
@@ -973,6 +981,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TOOL-29 Calculations on the command line](features/tool/TOOL-29-berc-calc.md): `berc calc`: what the circuits of a design do in figures with tolerances and sources, as text, JSON or Markdown ([docs/calculations.md](docs/calculations.md)).
 - ✅ [TOOL-30 Agent skills from one source](features/tool/TOOL-30-generated-agent-skills.md): The agent skills in `.agents/skills`, written from the command definitions, the checks and the book ([docs/development.md](docs/development.md)).
 - 🚧 [TOOL-31 Block diagram on the command line](features/tool/TOOL-31-berc-blocks.md): `berc blocks`: the block diagram of a design as text or JSON, the same as on the Blocks page of the app.
+- ✅ [TOOL-32 berc circuit part](features/tool/TOOL-32-berc-circuit-part.md): `berc circuit part` prints the circuit inside a part, and lists the parts that have one.
 
 ## Code generation (`GEN`)
 

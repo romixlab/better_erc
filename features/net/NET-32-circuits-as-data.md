@@ -21,6 +21,6 @@ the text form and the comparison by meaning; `circuit_tape` the file on `ww_tape
 schematic with its hierarchical labels as the pins, and its whole drawing: wires with their node, junctions, symbols that
 devices share, every unit, texts and figures. Format: [docs/circuit-format.md](../../docs/circuit-format.md).
 
-Missing: checks and part data do not use circuits yet; groups and pictures of a
+Missing: groups and pictures of a
 KiCad sheet are not kept; no merge of two files;
-no engine for scripted parts.
+no engine for scripted parts (NET-35).

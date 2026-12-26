@@ -46,6 +46,7 @@ nav = [
         { "The circuit format" = "circuit-format.md" },
         { "Signal levels" = "signal-levels.md" },
         { "Part database" = "part-database.md" },
+        { "The inside of a chip" = "part-circuits.md" },
         { "What an order code says" = "part-series.md" },
         { "Developing better_erc" = "development.md" },
     ] },
