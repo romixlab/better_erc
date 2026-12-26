@@ -23,7 +23,8 @@ pub(super) fn section(
     let circuit = match known {
         Ok(circuit) => circuit,
         Err(why) => {
-            ui.muted_label(without(why));
+            let (says, would_hold) = without(why);
+            ui.muted_label(says).on_hover_text(would_hold);
             return;
         }
     };
@@ -45,13 +46,23 @@ pub(super) fn section(
     });
 }
 
-/// That there is no circuit, for who reads a board: how to describe one is in the book
-fn without(why: &NoCircuit) -> &'static str {
+/// That there is no circuit, for who reads a board, and for the hover text which file would hold it
+fn without(why: &NoCircuit) -> (&'static str, String) {
+    const NOT_KNOWN: &str = "The circuit inside is not known.";
     match why {
-        NoCircuit::Entry { .. } | NoCircuit::NoEntry => "The circuit inside is not known.",
-        NoCircuit::OtherPins { .. } => {
-            "The circuit inside is not known: the described one has other pins."
-        }
+        NoCircuit::Entry { file, entry } => (
+            NOT_KNOWN,
+            format!("[part.circuit] of {entry} in {file} would hold it."),
+        ),
+        NoCircuit::NoEntry => (
+            NOT_KNOWN,
+            "No part file has an entry for this part. An entry with a [part.circuit] would hold it."
+                .to_owned(),
+        ),
+        NoCircuit::OtherPins { file, entry } => (
+            "The circuit inside is not known: the described one has other pins.",
+            format!("[part.circuit] of {entry} in {file} names no pin of the symbol."),
+        ),
     }
 }
 

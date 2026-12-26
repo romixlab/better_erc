@@ -11,7 +11,7 @@ use erc_model::geometry::Dir;
 use erc_model::part_circuit::PartCircuit;
 use erc_model::{PartId, PinId, Subject};
 use erc_parts::mpn::mpn_entries;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// The circuit of a part, or of one of its pins
@@ -36,7 +36,11 @@ pub struct CircuitPicture {
     /// The side of the symbol that each pin of the circuit is on, by its name in the circuit. A pin that the sheet does
     /// not draw is not in it.
     pub sides: BTreeMap<String, Dir>,
-    /// What each element does, by its id in [`PartCircuit::flat`]. Of an element that is not in it nothing is known.
+    /// The pins of the circuit that the part has, by their names in the circuit: one circuit may describe several
+    /// packages
+    pub pins: BTreeSet<String>,
+    /// What each element does by its own condition, by its id in [`PartCircuit::flat`]: a switch may be open while a
+    /// current passes through its body diode. Of an element that is not in it nothing is known.
     pub elements: BTreeMap<u64, WayState>,
 }
 
@@ -106,12 +110,14 @@ impl Selection {
             _ => None,
         };
         let pins = (own(first)?, own(second)?);
-        // The circuit of another state numbers its edges in its own way
+        // The circuit of another state numbers its edges and pins in its own way, so neither the index nor the condition
+        // can be compared. Pins have one way of each kind and direction.
         let conduction = &on.circuit.analyses.conduction;
         let mut edges = conduction.inner.edges.iter();
         edges.find_map(|(i, known)| {
             let edge = conduction.edges.get(*i)?;
-            let is_it = edge.pins == pins && known.elements == inner.elements;
+            let is_it =
+                edge.pins == pins && known.kind == inner.kind && known.elements == inner.elements;
             is_it.then(|| on.way(*i, edge, known))
         })
     }
@@ -149,7 +155,13 @@ impl On<'_> {
         let picture = pin.is_none().then(|| CircuitPicture {
             circuit: Arc::clone(circuit),
             sides: self.sides(part, circuit),
-            elements: elements(circuit, &ways),
+            pins: conduction
+                .inner
+                .found
+                .get(&part)
+                .cloned()
+                .unwrap_or_default(),
+            elements: self.elements(part),
         });
         let stopped = conduction.inner.stopped.iter();
         let stopped = stopped.filter(|s| s.part == part && is_shown(&s.pins));
@@ -170,7 +182,6 @@ impl On<'_> {
 
     /// One way: the edge at `index` of the conduction graph, with what the circuit says of it
     fn way(&self, index: usize, edge: &Edge, inner: &InnerEdge) -> WayFact {
-        let board = self.circuit.on();
         let conducts =
             self.circuit
                 .analyses
@@ -185,15 +196,33 @@ impl On<'_> {
         WayFact {
             pins: (self.pin(edge.pins.0), self.pin(edge.pins.1)),
             text: inner.words(&|pin| self.pin_label(pin)),
-            conducts: match conducts {
-                Conducts::Yes => WayState::Closed,
-                Conducts::No => WayState::Open(self.why_open(&inner.when)),
-                Conducts::NotKnown(why) => WayState::NotKnown(why.text(board)),
-            },
+            conducts: self.way_state(conducts, &inner.when),
             doc: docs.join(", "),
             is_from_figure: inner.is_from_figure(),
             objects: inner.elements.iter().map(|e| e.object).collect(),
         }
+    }
+
+    fn way_state(&self, conducts: Conducts, when: &When) -> WayState {
+        match conducts {
+            Conducts::Yes => WayState::Closed,
+            Conducts::No => WayState::Open(self.why_open(when)),
+            Conducts::NotKnown(why) => WayState::NotKnown(why.text(self.circuit.on())),
+        }
+    }
+
+    /// What each element of a part's circuit does by its own condition. A way does not tell it: several contacts in a
+    /// row, ways side by side and a contact with its body diode are one way or share one.
+    fn elements(&self, part: PartId) -> BTreeMap<u64, WayState> {
+        let analyses = &self.circuit.analyses;
+        let own = analyses.conduction.inner.conditions.get(&part);
+        let states = own.into_iter().flatten().map(|(id, when)| {
+            let holds = analyses
+                .power_states
+                .holds(self.graph(), when, &self.levels.power);
+            (*id, self.way_state(holds, when))
+        });
+        states.collect()
     }
 
     fn graph(&self) -> Graph<'_> {
@@ -278,35 +307,4 @@ impl On<'_> {
         })
         .collect()
     }
-}
-
-/// What each element does, by all ways of its part. One that is on a way that conducts, conducts. On a way that is open
-/// at one of several contacts, the circuit does not say at which.
-fn elements(circuit: &PartCircuit, ways: &[WayFact]) -> BTreeMap<u64, WayState> {
-    let is_contact = |id: &u64| {
-        let mut objects = circuit.flat().objects.iter();
-        let object = objects.find(|o| o.id.0 == *id);
-        object.is_some_and(|o| matches!(o.body.word(), "switch" | "fet" | "bjt"))
-    };
-    let mut out: BTreeMap<u64, WayState> = BTreeMap::new();
-    for way in ways {
-        let has_many = way.objects.iter().filter(|id| is_contact(id)).count() > 1;
-        for id in &way.objects {
-            let does = match &way.conducts {
-                WayState::Open(_) if has_many && is_contact(id) => {
-                    WayState::NotKnown("one of several contacts in a row is open".to_owned())
-                }
-                does => does.clone(),
-            };
-            let is_stronger = match (out.get(id), &does) {
-                (None, _) | (_, WayState::Closed) => true,
-                (Some(WayState::Open(_)), WayState::NotKnown(_)) => true,
-                (Some(_), _) => false,
-            };
-            if is_stronger {
-                out.insert(*id, does);
-            }
-        }
-    }
-    out
 }

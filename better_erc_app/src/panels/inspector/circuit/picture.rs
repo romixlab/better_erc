@@ -40,7 +40,7 @@ struct Kept {
 
 impl Kept {
     fn new(of: &CircuitPicture, colours: Colours, open: BTreeSet<ObjectId>) -> Kept {
-        let layout = circuit_draw::layout_open(&of.circuit, &sides(of), &open);
+        let layout = circuit_draw::layout_open(&of.circuit, &sides(of), Some(&of.pins), &open);
         let fonts = [PLEX_SANS, PLEX_SANS_BOLD, PLEX_MONO];
         let mut fonts =
             Typesetter::new(fonts, LINE_PITCH).expect("the app has its fonts in the binary");
@@ -61,7 +61,7 @@ impl Kept {
         let Some(mut kept) = same else {
             return Kept::new(of, colours, BTreeSet::new());
         };
-        if kept.of.sides != of.sides || kept.colours != colours {
+        if kept.of.sides != of.sides || kept.of.pins != of.pins || kept.colours != colours {
             let canvas = kept.canvas;
             return Kept {
                 canvas,
@@ -189,7 +189,7 @@ fn element_words(of: &CircuitPicture, placed: &Placed) -> Vec<String> {
             Some(WayState::Closed) => format!("{name}: conducts in the state shown"),
             Some(WayState::Open(why)) => format!("{name}: open, {why}"),
             Some(WayState::NotKnown(why)) => format!("{name}: not known, {why}"),
-            None => format!("{name}: not known, no way between two pins goes through it"),
+            None => format!("{name}: not known, the circuit does not say when it conducts"),
         }
     };
     placed.objects.iter().map(line).collect()
