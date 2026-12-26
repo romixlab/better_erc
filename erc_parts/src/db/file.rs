@@ -5,6 +5,7 @@ use super::circuit::Source;
 use super::pattern::Pattern;
 use super::pin_merge;
 use super::{Bound, FIGURES, PartFileError};
+use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
@@ -184,7 +185,8 @@ impl Entry {
         later.data.get_or_init(|| {
             let named = |circuit: &str| (later.named)(&self.file, circuit);
             // A test reads every built-in file whole, so that none has a mistake here
-            let entries = read(&self.file, later.text, &named, &mut Vec::new());
+            let file = (self.file.as_str(), Origin::BuiltIn);
+            let entries = read(file, later.text, &named, &mut Vec::new());
             let whole = entries.into_iter().find(|e| e.name == self.name);
             whole.map_or_else(|| self.data.clone(), |e| e.data)
         })
@@ -234,9 +236,10 @@ impl Entry {
 }
 
 /// Reads one file: its good entries, and an error for each entry or key that is not. `named` gives the text of a circuit
-/// file by the name that an entry has for it.
+/// file by the name that an entry has for it. The origin says whether its scripts run: only a caller that takes the text
+/// from this program itself says that it is built in.
 pub fn read<'t>(
-    file: &str,
+    file: (&str, Origin),
     text: &'t str,
     named: &dyn Fn(&str) -> Option<&'t str>,
     errors: &mut Vec<PartFileError>,
@@ -257,7 +260,7 @@ pub fn read_builtin(
 ) -> Vec<Entry> {
     let mut with_circuit: Vec<String> = Vec::new();
     let found = RefCell::new(&mut with_circuit);
-    let mut entries = read_with(file, text, errors, &|parts| {
+    let mut entries = read_with((file, Origin::BuiltIn), text, errors, &|parts| {
         let own = parts.iter().filter(|part| part.get("circuit").is_some());
         let names = own.filter_map(|part| part.get("name").and_then(Value::as_str));
         found.borrow_mut().extend(names.map(str::to_owned));
@@ -277,7 +280,7 @@ pub fn read_builtin(
 
 /// Reads one file with the circuits that `circuits` finds for its `[[part]]` tables; without any they are left out
 fn read_with<'a, 't: 'a>(
-    file: &str,
+    (file, origin): (&str, Origin),
     text: &str,
     errors: &mut Vec<PartFileError>,
     circuits: &dyn Fn(&[Value]) -> Option<Source<'a, 't>>,
@@ -345,6 +348,7 @@ fn read_with<'a, 't: 'a>(
         }
         let mut problems = Problems {
             docs: &docs,
+            origin,
             found: Vec::new(),
         };
         let mut entry = problems.entry(file, part, &pin_tables);
@@ -369,6 +373,7 @@ fn one_line(e: &toml::de::Error) -> String {
 /// What is wrong with an entry, by key
 pub(super) struct Problems<'a> {
     docs: &'a BTreeMap<String, String>,
+    pub(super) origin: Origin,
     found: Vec<(String, String)>,
 }
 
@@ -1169,7 +1174,7 @@ mod tests {
     use super::*;
 
     fn read(file: &str, text: &str, errors: &mut Vec<PartFileError>) -> Vec<Entry> {
-        super::read(file, text, &|_| None, errors)
+        super::read((file, Origin::Project), text, &|_| None, errors)
     }
 
     use erc_model::part_data::{DetectSwitch, SenseLeg};

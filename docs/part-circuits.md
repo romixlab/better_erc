@@ -256,6 +256,48 @@ otherwise = "blocks"
 doc = "DS1 p. 8"
 ```
 
+### A script for a table of states
+
+A multiplexer has one decoder and many switches, and the datasheet gives them as one table. A `scripted` part says that table as a short script in [Rhai](https://rhai.rs), instead of a switch with its own condition for each row:
+
+```toml
+[[part.circuit.scripted]]
+name = "MUX"
+pins = { S1 = "S1", S2 = "S2", D = "D", A0 = "A0", VDD = "VDD" }
+script = '''
+fn reads() { #{ A0: "level", VDD: "supply" } }
+fn rest(pin) {
+    if pin.VDD == "unpowered" {
+        return #{ D: #{ S1: "unknown", S2: "unknown" } };
+    }
+    let is_second = pin.A0 == "high";
+    #{ D: #{
+        S1: if is_second { "open" } else { "closed" },
+        S2: if is_second { "closed" } else { "open" },
+    } }
+}
+'''
+doc = "DS1 p. 9"
+```
+
+- `reads()` names the pins that decide. A `"level"` is `"high"` or `"low"`, a `"supply"` is `"powered"` or `"unpowered"`.
+- `rest(pin)` gets one state of these pins and says for pairs of pins whether they are `"closed"`, `"open"` or `"unknown"`.
+- A pair that `rest` names in some states only is not known in the others.
+- A script gives no resistance, so the ways through it have none.
+
+better_erc asks `rest` about every state once, when it reads the part file, and keeps the answers as a table. No check runs a script. If a level is not known on the board, better_erc works out what follows from the answers for both levels.
+
+| Limit | Value |
+|---|---|
+| Steps of all runs of one script | 1,000,000 |
+| States of the pins that `reads` names | 256, which is eight pins |
+| Pairs of pins that one run tells of | 128 |
+| Answers in the table: states times pairs | 8192 |
+
+A script that reaches a limit gives no table. What it would say is then not known, and the reason names the limit.
+
+Only the scripts in the part files built into better_erc run. A script has no access to files, the network or a clock, but its memory has no limit as a whole. A script in a part file of your project is therefore refused: the entry stays, and the inspector shows the part as not known with this reason.
+
 ## What is not known
 
 Write down what the datasheet says, and leave out the rest. A missing element means that nobody knows it, never that it is not there.
@@ -265,7 +307,8 @@ better_erc cannot follow every element. These make the answer "not known", and t
 - A comparator, an operational amplifier, or a latch that decides whether a switch is closed. It decides by a voltage, or by what happened before.
 - The output stage of a gate that drives a pin. The signal is followed, but not the current from the supply of the gate.
 - A `part` that has no circuit, or whose pins are not all joined.
-- A `scripted` part. No script runs yet: the text is kept, and the part joins nothing that better_erc knows of. Describe such a chip with a `rest` if its states are simple.
+- A `scripted` part in a part file of your project. [Its script does not run](#a-script-for-a-table-of-states). Describe such a chip with a `rest` or a switch for each state.
+- A `scripted` part whose script reaches a limit or has an error. The inspector shows the reason.
 - Two clamps against each other, or a clamp against a diode.
 - A switch without `off`. While it is open, a diode in either direction may remain.
 - A switch that a voltage or a current works, instead of the level of a pin.

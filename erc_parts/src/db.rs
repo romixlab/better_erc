@@ -11,6 +11,7 @@ mod pin_merge;
 pub use circuit::is_circuit_file;
 
 use crate::mpn::{mpn_entries, mpns};
+use circuit_script::Origin;
 use erc_model::PartId;
 use erc_model::part_circuit::PartCircuit;
 use erc_model::part_data::PartEntry;
@@ -891,7 +892,7 @@ fn project_entries(project: &ProjectParts, errors: &mut Vec<PartFileError>) -> V
     let named = |circuit: &str| project.get(circuit).map(String::as_str);
     let files = project.iter().filter(|(name, _)| !is_circuit_file(name));
     for (name, text) in files {
-        for entry in file::read(name, text, &named, errors) {
+        for entry in file::read((name, Origin::Project), text, &named, errors) {
             match out.iter().find(|e| e.name == entry.name) {
                 Some(first) => errors.push(PartFileError {
                     file: entry.file,
@@ -1111,7 +1112,12 @@ mod tests {
     fn entry(name: &str, pattern: &str) -> Entry {
         let text = format!("[[part]]\nname = \"{name}\"\nmatch = [\"{pattern}\"]\n");
         let mut errors = Vec::new();
-        let mut entries = file::read("test.toml", &text, &|_| None, &mut errors);
+        let mut entries = file::read(
+            ("test.toml", Origin::Project),
+            &text,
+            &|_| None,
+            &mut errors,
+        );
         assert_eq!(errors, []);
         entries.remove(0)
     }
@@ -1141,7 +1147,7 @@ mod tests {
             if is_circuit_file(name) {
                 continue;
             }
-            let whole = file::read(&file, text, &named, &mut errors);
+            let whole = file::read((&file, Origin::BuiltIn), text, &named, &mut errors);
             let errors: Vec<String> = errors.iter().map(ToString::to_string).collect();
             assert_eq!(errors, Vec::<String>::new());
             for entry in whole {

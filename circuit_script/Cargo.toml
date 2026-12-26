@@ -12,3 +12,5 @@ publish = false
 [dependencies]
 circuit_model = { path = "../circuit_model" }
 erc_model = { path = "../erc_model" }
+# Rhai with limits, and no files, network or clock: Scopewright runs its scripts with the same engine
+sw_script_engine = { git = "https://github.com/romixlab/scopewright", rev = "36cd2199387d58dc5b2b49f4d34f56e45a64baa8" }

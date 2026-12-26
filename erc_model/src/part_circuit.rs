@@ -27,6 +27,8 @@ pub enum PinState {
     Low,
     /// Nothing says the level
     Unknown,
+    /// The pin has its supply
+    Powered,
     /// The pin has no supply
     Unpowered,
 }

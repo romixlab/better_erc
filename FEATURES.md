@@ -934,7 +934,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-61 Harnesses between blocks](features/view/VIEW-61-harnesses.md): The nets between two blocks as one line with its name and count: interfaces, buses, supplies, links, other signals.
 - 🚧 [VIEW-62 Blocks of the project file](features/view/VIEW-62-blocks-of-the-project-file.md): `[blocks]` in the project file names a block with its parts or sheets, kind and text, or hides one ([docs/project-file.md](docs/project-file.md)).
 - 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a schematic between its pins, solid, open or not known in the state shown.
-- ✅ [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
+- 🚧 [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
 - ✅ [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes, when that is closed, whether it conducts now, and the page.
 
 ## App (`APP`)
