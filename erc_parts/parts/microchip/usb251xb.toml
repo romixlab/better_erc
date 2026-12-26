@@ -31,7 +31,7 @@ polarity_swap = true
 doc = "DS00001692E section 5.1.29 p. 29"
 
 [[part.pin]]
-names = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4"]
+names = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4", "PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
 pull = { side = "down", doc = "DS00001692E table 3-2 p. 12" }
 strap = {}
 doc = "DS00001692E table 3-2 p. 12, buffer type IPD p. 16"
@@ -86,3 +86,26 @@ when = { bus_without_held_reset = { bus = ["SDA", "SCL"], reset = "RESET_N" } }
 effect = "while its supply rises it pulls the bus low for a moment, which can upset the state of the other parts there"
 fix = "RESET_N held low through power-up: 100 kΩ to 3.3 V with 220 nF to ground, or a controller that drives it"
 doc = "DS80000627D module 3 p. 3"
+
+[[part]]
+name = "USB2514"
+match = ["USB2514*"]
+
+[[part.pin]]
+names = ["PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
+pull = { side = "down", doc = "DS00001692E table 3-2 p. 12, the USB2514B replaces it pin for pin, table 1-1 p. 5" }
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
+
+[[part.pin]]
+names = ["OCS_N1", "OCS_N2", "OCS_N3", "OCS_N4"]
+pull = { side = "up", doc = "DS00001692E table 3-2 p. 12, the USB2514B replaces it pin for pin, table 1-1 p. 5" }
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
+
+[[part]]
+name = "USB2512/2513"
+match = ["USB2512*", "USB2513*"]
+
+[[part.pin]]
+names = ["OCS_N1", "OCS_N2", "OCS_N3"]
+pull = { side = "up", doc = "DS00001692E table 3-2 p. 12, the B version replaces it pin for pin, table 1-1 p. 5" }
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
