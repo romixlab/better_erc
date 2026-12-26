@@ -1,19 +1,24 @@
-//! Where each pin and element stands. A row for each element, from the top in the order of the circuit; a pin is at its
-//! side of the box, and at the height of the first element it joins.
+//! Where everything of a circuit stands.
+//!
+//! A row for each way between two pins, in the order of the circuit; a pull or a clamp hangs on its row, up to the sign of
+//! its supply or down to that of its ground. Between two columns of elements is a channel for the lines that join rows,
+//! so no line runs through an element. The channels of a repeat are drawn once, under a header that names them all.
 
-use circuit_model::circuit::Object;
-use circuit_model::id::{ObjectId, Ref};
-use circuit_model::kinds::{Body, Target};
+mod gather;
+mod order;
+mod place;
+mod values;
+
+use circuit_model::id::ObjectId;
 use erc_model::part_circuit::PartCircuit;
-use paint_list::kurbo::{Point, Rect, Size};
-use std::collections::BTreeMap;
+use paint_list::Align;
+use paint_list::kurbo::{Line, Point, Rect};
+use std::collections::{BTreeMap, BTreeSet};
 
-/// The height of a row, in the units of a sheet: millimetres
-const ROW: f64 = 5.08;
-/// The width of the box
-const WIDTH: f64 = 50.8;
-/// The size of an element
-const ELEMENT: Size = Size::new(7.62, 2.54);
+/// The font size of the texts, millimetres
+pub(crate) const FONT: f64 = 1.8;
+/// From one line of text to the next
+const LINE: f64 = 2.2;
 
 /// A side of the box
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -24,18 +29,30 @@ pub enum Side {
     Bottom,
 }
 
-/// The side of each pin by name, as the sheet's symbol has it. One without a side goes left.
+/// The side of each pin by name, as the sheet's symbol has it. A pin without one goes where its circuit reads best:
+/// across from the pin it is joined with.
 pub type Sides = BTreeMap<String, Side>;
 
-/// The places of a circuit's pins and elements
+/// The places of a circuit's pins and elements, in millimetres with y down. The frame starts at the origin; the names
+/// of the pins stand outside of it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Layout {
     pub frame: Rect,
     pub pins: Vec<PinPlace>,
     pub elements: Vec<Placed>,
+    pub wires: Vec<Wire>,
+    /// Where lines of one node meet
+    pub dots: Vec<Point>,
+    /// The signs of supplies and grounds
+    pub rails: Vec<Rail>,
+    /// The headers of the repeats
+    pub folds: Vec<Fold>,
+    pub texts: Vec<Text>,
+    /// Elements that join no node, so that they have no place
+    pub left_out: Vec<ObjectId>,
 }
 
-/// A pin at the edge of the box
+/// A pin at the edge of the box. Pins of one node, and those that a folded repeat draws once, share a place.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PinPlace {
     pub name: String,
@@ -47,138 +64,135 @@ pub struct PinPlace {
 /// An element in the box
 #[derive(Clone, Debug, PartialEq)]
 pub struct Placed {
-    /// Its id in [`PartCircuit::flat`]
+    /// Its id in [`PartCircuit::flat`]; that of the first channel where a folded repeat draws several
     pub object: ObjectId,
+    /// The ids in every channel that it stands for, itself first
+    pub objects: Vec<ObjectId>,
     pub rect: Rect,
-    /// The nodes that its terminals join
+    /// The nodes that its terminals join, in every channel that it stands for
     pub nodes: Vec<ObjectId>,
+    pub symbol: Symbol,
+    /// The first and the last point of a symbol with two terminals: a switch from `a` to `b`, a diode from its anode to
+    /// its cathode
+    pub ends: (Point, Point),
 }
 
-/// The nodes of an element; none for what is no element
-fn nodes(object: &Object) -> Vec<ObjectId> {
-    let is_element = !object.body.is_drawing()
-        && !matches!(
-            object.body,
-            Body::Pin(_) | Body::Node(_) | Body::Parameter(_)
-        );
-    let mut out = Vec::new();
-    if is_element {
-        object.body.clone().refs(&mut |target, r| {
-            if matches!(target, Target::Terminal(_)) {
-                out.extend(Ref::id(r));
-            }
-        });
+/// How an element is drawn
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Symbol {
+    Contact(Remains),
+    Resistor,
+    Capacitor,
+    Inductor,
+    Diode,
+    /// Conducts against its arrow above its voltage
+    Clamp,
+    /// A box with its terminals by name
+    Block,
+}
+
+/// What is left of a switch while it is off
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Remains {
+    /// Nothing passes: two opposed diodes
+    Blocks,
+    /// A diode from the first end to the second
+    DiodeFromFirst,
+    DiodeFromSecond,
+    /// The datasheet does not say
+    NotStated,
+}
+
+/// A straight line of a node
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Wire {
+    pub node: ObjectId,
+    pub line: Line,
+}
+
+/// The sign of a supply or a ground at the end of a line
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Rail {
+    pub node: ObjectId,
+    pub at: Point,
+    pub is_ground: bool,
+    /// Whether it stands above the line's end, as a supply does
+    pub is_up: bool,
+}
+
+/// The header of a repeat
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fold {
+    /// The repeat's id in [`PartCircuit::drawn`]
+    pub repeat: ObjectId,
+    pub channels: usize,
+    pub rect: Rect,
+    pub is_open: bool,
+    /// False where something outside of the repeat joins only one of its channels, so that all of them are drawn
+    pub can_fold: bool,
+}
+
+/// What a text is
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TextRole {
+    /// The name of a pin, a node or an element, or its value
+    Name,
+    /// A condition or a limit
+    Note,
+}
+
+/// One line of text
+#[derive(Clone, Debug, PartialEq)]
+pub struct Text {
+    pub text: String,
+    /// On its baseline, at the end that `align` names
+    pub at: Point,
+    pub align: Align,
+    pub role: TextRole,
+    /// The room it has
+    pub width: f64,
+}
+
+impl Text {
+    /// The box that it stays in
+    pub fn rect(&self) -> Rect {
+        let left = match self.align {
+            Align::Start => 0.0,
+            Align::Middle => self.width / 2.0,
+            Align::End => self.width,
+        };
+        let x = self.at.x - left;
+        Rect::new(
+            x,
+            self.at.y - 0.8 * FONT,
+            x + self.width,
+            self.at.y + 0.25 * FONT,
+        )
     }
-    out
 }
 
-/// Places a circuit. The same circuit and sides always give the same places.
+impl Layout {
+    /// The box around everything, the names outside of the frame too
+    pub fn bounds(&self) -> Rect {
+        let texts = self.texts.iter().map(Text::rect);
+        texts.fold(self.frame, |all, r| all.union(r))
+    }
+}
+
+/// About how wide a text is: a little more than most fonts need
+fn width_of(text: &str) -> f64 {
+    text.chars().count() as f64 * FONT * 0.62
+}
+
+/// Places a circuit, each repeat drawn once where that is possible. The same circuit and sides always give the same
+/// places.
 pub fn layout(circuit: &PartCircuit, sides: &Sides) -> Layout {
-    let objects = circuit.flat().objects.iter();
-    let rows = objects
-        .map(|o| (o.id, nodes(o)))
-        .filter(|(_, n)| !n.is_empty());
-    let elements: Vec<Placed> = rows
-        .enumerate()
-        .map(|(row, (object, nodes))| Placed {
-            object,
-            rect: Rect::from_center_size((WIDTH / 2.0, ROW * (row as f64 + 1.0)), ELEMENT),
-            nodes,
-        })
-        .collect();
-    let mut taken: BTreeMap<Side, usize> = BTreeMap::new();
-    let mut pins = Vec::new();
-    for (object, pin) in circuit.flat().pins() {
-        let Some(node) = pin.node.id() else { continue };
-        let side = sides.get(&object.name).copied().unwrap_or(Side::Left);
-        let nth = taken.entry(side).or_default();
-        *nth += 1;
-        pins.push((object.name.clone(), side, *nth as f64 * ROW, node));
-    }
-    let upright = |side: &Side| matches!(side, Side::Left | Side::Right);
-    let most = |test: &dyn Fn(&Side) -> bool| {
-        let counts = taken.iter().filter(|(side, _)| test(side));
-        counts.map(|(_, n)| *n).max().unwrap_or_default()
-    };
-    let height = (elements.len().max(most(&upright)) as f64 + 1.0) * ROW;
-    let width = WIDTH.max((most(&|s| !upright(s)) as f64 + 1.0) * ROW);
-    let at = |side, along| match side {
-        Side::Left => Point::new(0.0, along),
-        Side::Right => Point::new(width, along),
-        Side::Top => Point::new(along, 0.0),
-        Side::Bottom => Point::new(along, height),
-    };
-    Layout {
-        frame: Rect::new(0.0, 0.0, width, height),
-        pins: pins
-            .into_iter()
-            .map(|(name, side, along, node)| PinPlace {
-                name,
-                side,
-                at: at(side, along),
-                node,
-            })
-            .collect(),
-        elements,
-    }
+    layout_open(circuit, sides, &BTreeSet::new())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use circuit_model::text;
-
-    fn load_switch() -> PartCircuit {
-        let text = "[[part]]\nname = \"X\"\n[[part.circuit.switch]]\nbetween = [\"IN\", \"OUT\"]\non = { high = [\"EN\"] }\n\
-                    off = \"blocks\"\ndoc = \"D p. 1\"\n[[part.circuit.resistor]]\nbetween = [\"OUT\", \"GND\"]\n\
-                    ohms = { typ = 100.0 }\ndoc = \"D p. 1\"\n";
-        let library = text::read(text).unwrap().library;
-        let circuit = library.circuits.into_iter().next().unwrap();
-        PartCircuit::new(circuit, BTreeMap::new()).unwrap()
-    }
-
-    #[test]
-    fn every_pin_and_element_has_a_place_of_its_own() {
-        let sides = Sides::from([
-            ("OUT".to_owned(), Side::Right),
-            ("GND".to_owned(), Side::Bottom),
-        ]);
-        let found = layout(&load_switch(), &sides);
-        assert_eq!(found, layout(&load_switch(), &sides));
-        assert_eq!(found.elements.len(), 2);
-        assert!(
-            found
-                .elements
-                .iter()
-                .all(|e| found.frame.contains_rect(e.rect))
-        );
-        assert_eq!(
-            found.elements[0]
-                .rect
-                .intersect(found.elements[1].rect)
-                .area(),
-            0.0
-        );
-        let mut places: Vec<(String, Side)> = found
-            .pins
-            .iter()
-            .map(|p| (p.name.clone(), p.side))
-            .collect();
-        places.sort();
-        let expected = [
-            ("EN", Side::Left),
-            ("GND", Side::Bottom),
-            ("IN", Side::Left),
-            ("OUT", Side::Right),
-        ];
-        assert_eq!(places, expected.map(|(name, side)| (name.to_owned(), side)));
-        let mut at: Vec<_> = found
-            .pins
-            .iter()
-            .map(|p| (p.at.x.to_bits(), p.at.y.to_bits()))
-            .collect();
-        at.sort_unstable();
-        at.dedup();
-        assert_eq!(at.len(), 4);
-    }
+/// Places a circuit with every channel of the repeats in `open` drawn, which are ids of [`PartCircuit::drawn`]
+pub fn layout_open(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<ObjectId>) -> Layout {
+    let gathered = gather::gather(circuit, sides, open);
+    let plan = order::order(&gathered);
+    place::place(&gathered, &plan)
 }
