@@ -18,7 +18,9 @@
 
 **How to check.** Take each chip with a known circuit and each way in it between two rails. Look for a power state in which one rail is on, the other is off, and the way is not surely open. The finding names the state. It is an estimate if it is not known whether the way conducts, or if only a block diagram shows it. A switch or a resistor counts unless its known resistance lets no more than `off_current_max` (100 µA) through.
 
-Other checks judge some of these ways, so that one cause gives one finding. Load switches, transistors, and buck converters belong to [`BKF-4`](bkf-4.md), linear regulators to [`BKF-5`](bkf-5.md), and a diode that conducts while both supplies are on to [`SHORT-9`](../short/short-9.md). Nothing is reported when only the chip itself and capacitors are on the rail that is off.
+A switch can also stay closed in every state, because its control pin is tied to a rail or a ground. If each of the two rails has a source of its own, the switch joins these sources, and one holds the other rail up. This is reported although both rails are on then. A switch that a pin of another part can open is not reported in this case: it is meant to join the rails, and the design decides when.
+
+Other checks judge some of these ways, so that one cause gives one finding. Load switches, transistors, and buck converters belong to [`BKF-4`](bkf-4.md), linear regulators to [`BKF-5`](bkf-5.md), a diode that conducts while both supplies are on to [`SHORT-9`](../short/short-9.md), and the clamp diode of a signal pin that is tied to a rail to [`BKF-7`](bkf-7.md). Nothing is reported when only the chip itself and capacitors are on the rail that is off.
 
 Not seen: a chip without a circuit, and a rule on the order of the supplies that a datasheet states without a path. Read the power-supply section for these. An example is the TXS0102, which requires VCCA ≤ VCCB.
 
