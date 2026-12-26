@@ -85,7 +85,7 @@ pub(crate) fn show(
             ui.muted_label("Its board is taken off in the state now: All on shows its ratings.");
         }
     }
-    circuit::section(ui, focus, more.circuit.as_ref(), out);
+    circuit::section(ui, (focus, &part.row.part.item), more.circuit.as_ref(), out);
     long_list("Pins", part.pins.len(), "The part's pins and their nets").show(ui, |ui| {
         for pin in &part.pins {
             part_pin(ui, focus, pin, more.volts.get(&pin.item), out);

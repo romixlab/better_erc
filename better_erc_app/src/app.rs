@@ -5,6 +5,7 @@ use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
 use crate::panels::{Inspector, ProjectTabs};
 use crate::session::{self, Focus, Request, Session, SessionOptions};
+use crate::views::CircuitView;
 use crate::views::states::{self, SELECTOR, Selector};
 use better_erc::workspace::{self, ItemRef};
 use std::collections::BTreeSet;
@@ -23,6 +24,8 @@ const OPEN_NETLISTS: &str = "file.open_netlists";
 const RELOAD: &str = "file.reload";
 const CLOSE: &str = "file.close";
 
+/// How much of the page the circuit of a chip gets beside its open tiles
+const CIRCUIT_SHARE: f32 = 0.5;
 const NOTHING_OPEN: &str = "No project is open";
 
 /// Bumped when the saved layout of an older version no longer fits
@@ -316,6 +319,11 @@ impl eframe::App for BetterErcApp {
         }
         if let Some(page) = self.session.take_page() {
             self.shell.chrome_mut().pick_place(page.key());
+        }
+        if let Some(chip) = self.session.take_circuit() {
+            let view = Box::new(CircuitView::of(chip));
+            let side = ve_app::Side::Right;
+            self.shell.open_widget_beside(view, side, CIRCUIT_SHARE);
         }
         if self.session.take_open_files() {
             self.picker.open_files();

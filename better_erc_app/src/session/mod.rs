@@ -42,7 +42,9 @@ use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
 use better_erc::kicad::settings;
 use better_erc::workspace::states::ProjectState;
-use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
+use better_erc::workspace::{
+    Events, ItemRef, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions,
+};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError, Weak};
@@ -109,6 +111,8 @@ struct Inner {
     open_files: Mutex<bool>,
     /// The page an agent asked for
     page: Mutex<Option<Page>>,
+    /// The chip whose circuit a view asked for in a tile
+    circuit: Mutex<Option<ItemRef>>,
     /// A page with a panel shows it, not the list of pages
     page_panel: Mutex<bool>,
     /// Wakes the window, once there is one; the shell keeps its context
@@ -154,6 +158,7 @@ impl Session {
             library: options.library,
             open_files: Mutex::default(),
             page: Mutex::default(),
+            circuit: Mutex::default(),
             page_panel: Mutex::new(true),
             repainter: OnceLock::new(),
             bridge: Arc::default(),

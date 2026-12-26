@@ -3,13 +3,13 @@
 use crate::compositor::Showing;
 use crate::meter::keep_sight;
 use egui::emath::GuiRounding;
-use egui::{Id, Painter, PointerButton, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
+use egui::{Id, Painter, PointerButton, Pos2, Rect, Response, Ui, Vec2, vec2};
 use paint_list::kurbo::{self, Affine, Point};
 use paint_list::{Color, Layer, View};
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
-/// The room around the drawing when it is fitted, screen points
+/// The room around the drawing when it is fitted, screen points; a canvas may have its own
 const FIT_MARGIN: f32 = 24.0;
 /// The turn of the wheel that zooms by `e`, screen points
 const SCROLL: f32 = 200.0;
@@ -30,6 +30,8 @@ pub struct Canvas {
     /// World units in a screen point at zoom 1
     unit: f64,
     zooms: RangeInclusive<f64>,
+    /// The room around the drawing when it is fitted, screen points
+    margin: f32,
     centre: Point,
     zoom: f64,
     /// Shows the whole drawing, also when the canvas or the drawing gets another size
@@ -43,14 +45,45 @@ impl Canvas {
         Canvas {
             unit,
             zooms,
+            margin: FIT_MARGIN,
             centre: Point::ZERO,
             zoom: 1.0,
             is_fitted: true,
         }
     }
 
+    /// The same canvas with this room on each side of a fitted drawing, screen points
+    #[must_use]
+    pub fn with_margin(self, margin: f32) -> Canvas {
+        Canvas { margin, ..self }
+    }
+
     pub fn zoom(&self) -> f64 {
         self.zoom
+    }
+
+    /// Whether it shows the whole drawing, whatever its size
+    pub fn is_fitted(&self) -> bool {
+        self.is_fitted
+    }
+
+    /// Shows the drawing from its top at this zoom: in the middle, or from its left where it is wider than the canvas.
+    /// `bounds` is the whole drawing, `size` the canvas's on the screen.
+    pub fn read(&mut self, zoom: f64, bounds: kurbo::Rect, size: Vec2) {
+        self.zoom = zoom.clamp(*self.zooms.start(), *self.zooms.end());
+        self.is_fitted = false;
+        let half = kurbo::Vec2::new(size.x.into(), size.y.into()) * (self.points() / 2.0);
+        let margin = f64::from(self.margin) * self.points();
+        let from_left = bounds.x0 - margin + half.x;
+        self.centre = Point::new(
+            bounds.center().x.min(from_left),
+            bounds.y0 - margin + half.y,
+        );
+    }
+
+    /// The zoom at which a canvas of this size shows all of `bounds`
+    pub fn fitting(&self, bounds: kurbo::Rect, size: Vec2) -> f64 {
+        self.zoom_for(bounds, size)
     }
 
     /// Shows the whole drawing until the person pans or zooms
@@ -146,7 +179,7 @@ impl Canvas {
 
     /// The largest zoom that shows all of a box
     fn zoom_for(&self, bounds: kurbo::Rect, size: Vec2) -> f64 {
-        let room = (size - Vec2::splat(2.0 * FIT_MARGIN)).max(Vec2::splat(1.0));
+        let room = (size - Vec2::splat(2.0 * self.margin)).max(Vec2::splat(1.0));
         let across = f64::from(room.x) * self.unit / bounds.width().max(self.unit);
         let down = f64::from(room.y) * self.unit / bounds.height().max(self.unit);
         across
@@ -199,9 +232,15 @@ impl Sight {
 
     /// What a layer is drawn with
     pub fn view(&self) -> View {
+        self.view_in(self.rect)
+    }
+
+    /// What a layer is drawn with where only `seen` of the canvas is on the screen
+    fn view_in(&self, seen: Rect) -> View {
         let scale = f64::from(self.pixels_per_point) / self.world_per_point;
-        let size = self.rect.size() * self.pixels_per_point;
-        let middle = kurbo::Vec2::new(f64::from(size.x) / 2.0, f64::from(size.y) / 2.0);
+        let size = seen.size() * self.pixels_per_point;
+        let middle = (self.rect.center() - seen.min) * self.pixels_per_point;
+        let middle = kurbo::Vec2::new(middle.x.into(), middle.y.into());
         let transform = Affine::translate(middle)
             * Affine::scale(scale)
             * Affine::translate(-self.centre.to_vec2());
@@ -210,9 +249,19 @@ impl Sight {
         View::new((pixels(size.x), pixels(size.y)), transform)
     }
 
+    /// The part of the canvas in `clip`, out to whole pixels
+    fn seen(&self, clip: Rect) -> Rect {
+        let pixels = self.pixels_per_point;
+        let clip = self.rect.intersect(clip);
+        let min = (clip.min * pixels).floor() / pixels;
+        let max = (clip.max * pixels).ceil() / pixels;
+        Rect::from_min_max(min, max).intersect(self.rect)
+    }
+
     /// Puts a layer into the picture, over what the painter has already. `name` is the layer's place in this canvas:
     /// it keeps its texture under it from frame to frame. Give the lowest layer the canvas's ground and the others
-    /// [`Color::TRANSPARENT`].
+    /// [`Color::TRANSPARENT`]. Only what the painter's clip rectangle lets through is drawn, so a canvas in a scrolled
+    /// panel may be higher than any texture.
     pub fn paint(
         &self,
         painter: &Painter,
@@ -223,18 +272,22 @@ impl Sight {
         if layer.items().is_empty() && background == Color::TRANSPARENT {
             return;
         }
-        let origin = pos2(self.rect.min.x, self.rect.min.y) * self.pixels_per_point;
+        let seen = self.seen(painter.clip_rect());
+        if !seen.is_positive() {
+            return;
+        }
+        let origin = seen.min * self.pixels_per_point;
         let showing = Showing {
             key: (self.id, name),
             layer: Arc::clone(layer),
-            view: self.view(),
+            view: self.view_in(seen),
             background,
             origin: [origin.x.round() as i32, origin.y.round() as i32],
             pass: self.pass,
         };
-        let callback = egui_wgpu::Callback::new_paint_callback(self.rect, showing);
+        let callback = egui_wgpu::Callback::new_paint_callback(seen, showing);
         painter
-            .with_clip_rect(self.rect.intersect(painter.clip_rect()))
+            .with_clip_rect(seen.intersect(painter.clip_rect()))
             .add(callback);
     }
 }
@@ -242,6 +295,7 @@ impl Sight {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use egui::pos2;
 
     /// A thousand units a point
     fn canvas() -> Canvas {
@@ -282,6 +336,46 @@ mod tests {
         let on_screen = (sight.to_screen(place) - sight.rect.min) * 2.0;
         let pixel = view.transform * place;
         assert_eq!((pixel.x as f32, pixel.y as f32), (on_screen.x, on_screen.y));
+    }
+
+    #[test]
+    fn a_canvas_partly_on_the_screen_has_its_pixels_in_the_same_places() {
+        let sight = sight(&canvas());
+        let clip = Rect::from_min_max(pos2(0.0, 300.2), pos2(900.0, 500.0));
+        let seen = sight.seen(clip);
+        assert_eq!(
+            seen,
+            Rect::from_min_max(pos2(200.0, 300.0), pos2(900.0, 500.0))
+        );
+        let view = sight.view_in(seen);
+        assert_eq!((view.width, view.height), (1400, 400));
+        let place = Point::new(-3000.0, 7000.0);
+        let on_screen = (sight.to_screen(place) - seen.min) * 2.0;
+        let pixel = view.transform * place;
+        assert_eq!((pixel.x as f32, pixel.y as f32), (on_screen.x, on_screen.y));
+        let beside = Rect::from_min_max(pos2(0.0, 0.0), pos2(100.0, 100.0));
+        assert!(!sight.seen(beside).is_positive());
+    }
+
+    #[test]
+    fn a_canvas_can_have_its_own_margin() {
+        let mut canvas = canvas().with_margin(0.0);
+        canvas.reveal(WIDE, WIDE, vec2(952.0, 652.0));
+        assert_eq!(canvas.zoom(), 1.0);
+    }
+
+    #[test]
+    fn a_reading_starts_at_the_top_and_at_the_left_of_a_wide_drawing() {
+        let mut canvas = canvas().with_margin(10.0);
+        let size = vec2(1000.0, 700.0);
+        let high = kurbo::Rect::new(0.0, 0.0, 200_000.0, 9e6);
+        canvas.read(2.0, high, size);
+        assert!(!canvas.is_fitted());
+        let at = sight(&canvas).to_screen(Point::new(100_000.0, 0.0)) - pos2(200.0, 100.0);
+        assert_eq!(at, vec2(500.0, 10.0));
+        canvas.read(2.0, high.scale_from_origin(10.0), size);
+        let at = sight(&canvas).to_screen(Point::ZERO) - pos2(200.0, 100.0);
+        assert_eq!(at, vec2(10.0, 10.0));
     }
 
     #[test]

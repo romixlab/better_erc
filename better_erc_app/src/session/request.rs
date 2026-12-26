@@ -48,6 +48,8 @@ pub enum Request {
     Refuse(String),
     /// Show a page
     ShowPage(Page),
+    /// Show the circuit inside this chip in a tile of its own
+    OpenCircuit(ItemRef),
     /// Show the dialog that opens design files
     OpenFiles,
     /// Read a project again
@@ -93,6 +95,7 @@ impl Session {
                 Request::Review(project, edits) => self.review(&project, edits),
                 Request::Refuse(why) => self.say(Message::new(Tone::Warn, why)),
                 Request::ShowPage(page) => *lock(&self.0.page) = Some(page),
+                Request::OpenCircuit(chip) => *lock(&self.0.circuit) = Some(chip),
                 Request::OpenFiles => *lock(&self.0.open_files) = true,
                 Request::Reload(project) => {
                     self.workspace().reload(&project);
@@ -108,6 +111,11 @@ impl Session {
     /// Whether a view asked for the dialog that opens files since the last call
     pub(crate) fn take_open_files(&self) -> bool {
         std::mem::take(&mut *lock(&self.0.open_files))
+    }
+
+    /// The chip whose circuit was asked for in a tile since the last call
+    pub(crate) fn take_circuit(&self) -> Option<ItemRef> {
+        lock(&self.0.circuit).take()
     }
 
     /// The page that was asked for since the last call

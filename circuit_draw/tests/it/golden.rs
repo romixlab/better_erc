@@ -1,10 +1,8 @@
 //! The example chips as pictures. After a wanted change, `BLESS=1 cargo test -p circuit_draw --test it` writes them
 //! again; look at each before it is committed.
 
-use super::builtin;
-use circuit_draw::{
-    Colours, ElementState, Layout, Sides, Symbol, TextRole, layout, layout_open, picture,
-};
+use super::{builtin, folded, opened};
+use circuit_draw::{Colours, ElementState, Layout, Look, Sides, Symbol, TextRole, layout, picture};
 use circuit_model::id::ObjectId;
 use circuit_model::kinds::Body;
 use paint_list::kurbo::{BezPath, PathEl, Point};
@@ -132,7 +130,7 @@ fn states(
 
 #[test]
 fn a_load_switch_that_is_on() {
-    let layout = layout(&builtin("AOZ1375DI"), &Sides::new());
+    let layout = folded(&builtin("AOZ1375DI"), &Sides::new());
     check("aoz1375di", &layout, &|_| ElementState::Conducts);
 }
 
@@ -142,13 +140,57 @@ fn a_translator_that_is_off_with_its_channels_open() {
     let repeats = circuit.drawn().objects.iter();
     let repeats = repeats.filter(|o| matches!(o.body, Body::Repeat(_)));
     let open = repeats.map(|o| o.id).collect();
-    let layout = layout_open(&circuit, &Sides::new(), None, &open);
+    let layout = opened(&circuit, &Sides::new(), &open);
     check("txs0102", &layout, &|_| ElementState::Open);
 }
 
 #[test]
 fn a_port_protector_with_pulls_that_are_not_known() {
-    let layout = layout(&builtin("TPD6S300A"), &Sides::new());
+    let layout = folded(&builtin("TPD6S300A"), &Sides::new());
     let state = states(&layout, ElementState::Open, ElementState::NotKnown);
     check("tpd6s300a", &layout, &state);
+}
+
+/// About a side panel at the size of small text, millimetres
+const NARROW: f64 = 36.0;
+
+#[test]
+fn a_translator_in_a_narrow_panel() {
+    let look = Look {
+        width: Some(NARROW),
+        ..Look::default()
+    };
+    let layout = layout(&builtin("TXS0102"), &look);
+    check("txs0102_narrow", &layout, &|_| ElementState::Conducts);
+}
+
+#[test]
+fn a_part_with_gates_in_a_narrow_panel() {
+    let look = Look {
+        width: Some(NARROW),
+        ..Look::default()
+    };
+    let layout = layout(&builtin("SN74LXC8T245"), &look);
+    let state = states(&layout, ElementState::Open, ElementState::Conducts);
+    check("sn74lxc8t245_narrow", &layout, &state);
+}
+
+/// Two of seven drivers are off
+#[test]
+fn channels_in_two_states_in_a_narrow_panel() {
+    let circuit = builtin("ULN2003A");
+    let objects = circuit.flat().objects.iter();
+    let drivers = objects.filter(|o| matches!(o.body, Body::Switch(_)));
+    let off: BTreeSet<ObjectId> = drivers.map(|o| o.id).skip(2).take(2).collect();
+    assert_eq!(off.len(), 2);
+    let state = |id: ObjectId| match off.contains(&id) {
+        true => ElementState::Open,
+        false => ElementState::Conducts,
+    };
+    let look = Look {
+        width: Some(NARROW),
+        state: Some(&state),
+        ..Look::default()
+    };
+    check("uln2003a_narrow", &layout(&circuit, &look), &state);
 }
