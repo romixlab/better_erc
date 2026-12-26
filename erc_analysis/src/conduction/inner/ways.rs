@@ -1,7 +1,6 @@
 //! Links joined to ways: every path from pin to pin through inner nodes is one edge.
 
-use super::elements::Link;
-use super::{ElementRef, InnerEdge, Kind, OpensAbove, Seen, Stop, Way, When};
+use super::{ElementRef, InnerEdge, Kind, OpensAbove, Role, Seen, Stop, Way, When};
 use circuit_model::id::ObjectId;
 use erc_model::PinId;
 use erc_model::part_data::Figure;
@@ -18,12 +17,12 @@ const STEPS_MAX: usize = 20_000;
 
 /// The links at each node
 pub(super) struct Reach<'l> {
-    at: BTreeMap<ObjectId, Vec<&'l Link>>,
+    at: BTreeMap<ObjectId, Vec<&'l Way>>,
 }
 
 impl<'l> Reach<'l> {
-    pub fn new(links: &'l [Link]) -> Reach<'l> {
-        let mut at: BTreeMap<ObjectId, Vec<&Link>> = BTreeMap::new();
+    pub fn new(links: &'l [Way]) -> Reach<'l> {
+        let mut at: BTreeMap<ObjectId, Vec<&Way>> = BTreeMap::new();
         for link in links {
             at.entry(link.a).or_default().push(link);
             at.entry(link.b).or_default().push(link);
@@ -31,7 +30,7 @@ impl<'l> Reach<'l> {
         Reach { at }
     }
 
-    fn at(&self, node: ObjectId) -> &[&'l Link] {
+    fn at(&self, node: ObjectId) -> &[&'l Way] {
         self.at.get(&node).map_or(&[], Vec::as_slice)
     }
 
@@ -51,19 +50,19 @@ impl<'l> Reach<'l> {
     }
 }
 
-fn far(link: &Link, node: ObjectId) -> ObjectId {
+fn far(link: &Way, node: ObjectId) -> ObjectId {
     if link.a == node { link.b } else { link.a }
 }
 
 /// Every way between two nodes with pins. Ways side by side of one kind and direction are one that conducts when any
 /// does. A path that is too long is a stop. Where there are too many, the search ends with one stop for all nodes it has
 /// not searched to their end.
-pub(super) fn ways(seen: &Seen, links: &[Link], stops: &mut Vec<Stop>) -> Vec<Way> {
+pub(super) fn ways(seen: &Seen, links: &[Way], stops: &mut Vec<Stop>) -> Vec<Way> {
     let reach = Reach::new(links);
     let mut out: Vec<Way> = Vec::new();
     let mut steps = 0;
     for (i, start) in seen.order.iter().enumerate() {
-        let mut open: Vec<(ObjectId, Vec<&Link>)> = vec![(*start, Vec::new())];
+        let mut open: Vec<(ObjectId, Vec<&Way>)> = vec![(*start, Vec::new())];
         while let Some((node, path)) = open.pop() {
             if node != *start && seen.outer.contains(&node) {
                 // Each path is found from both ends, and kept from the first
@@ -111,7 +110,7 @@ pub(super) fn ways(seen: &Seen, links: &[Link], stops: &mut Vec<Stop>) -> Vec<Wa
 fn unsearched(
     reach: &Reach,
     left: impl Iterator<Item = ObjectId>,
-    last: Option<&Link>,
+    last: Option<&Way>,
 ) -> Option<Stop> {
     let nodes: Vec<ObjectId> = left.filter(|node| !reach.at(*node).is_empty()).collect();
     let first = nodes.first().and_then(|node| reach.at(*node).first());
@@ -126,7 +125,7 @@ fn unsearched(
 /// What the links of a path are together
 enum Joined {
     Way(Way),
-    /// Diodes or buffers against each other: nothing passes at any voltage
+    /// Diodes or buffers against each other, or a gate and its own supply: nothing passes at any voltage
     Nothing,
     Stop(Stop),
 }
@@ -141,7 +140,7 @@ struct Directions {
 }
 
 impl Directions {
-    fn of(start: ObjectId, path: &[&Link]) -> Directions {
+    fn of(start: ObjectId, path: &[&Way]) -> Directions {
         let mut out = Directions::default();
         let mut node = start;
         for link in path {
@@ -185,10 +184,15 @@ impl Directions {
 }
 
 /// The links of a path together
-fn join(start: ObjectId, end: ObjectId, path: &[&Link]) -> Joined {
+fn join(start: ObjectId, end: ObjectId, path: &[&Way]) -> Joined {
     let has = |kind| path.iter().any(|l| l.edge.kind == kind);
     let (kind, is_against) = match Directions::of(start, path).kind() {
-        Ok(Some((Kind::Contact, _))) if !has(Kind::Contact) => (Kind::Resistor, false),
+        // With one of its switches open a way is a resistor, and no contact
+        Ok(Some((Kind::Contact, _)))
+            if !has(Kind::Contact) || path.iter().any(|l| matches!(l.role, Role::Leak)) =>
+        {
+            (Kind::Resistor, false)
+        }
         Ok(Some(found)) => found,
         Ok(None) => return Joined::Nothing,
         Err(why) => {
@@ -203,6 +207,15 @@ fn join(start: ObjectId, end: ObjectId, path: &[&Link]) -> Joined {
             });
         }
     };
+    // A pull-up at the output of a gate leads to the supply of the gate, which is nothing that it drives
+    if matches!(kind, Kind::Buffer { .. }) {
+        let driven = if is_against { start } else { end };
+        let is_own =
+            |l: &&Way| matches!(&l.role, Role::Gate(supplies) if supplies.contains(&driven));
+        if path.iter().any(is_own) {
+            return Joined::Nothing;
+        }
+    }
     let edges = || path.iter().map(|l| &l.edge);
     let mut elements: Vec<ElementRef> = edges().flat_map(|e| e.elements.clone()).collect();
     let (mut a, mut b) = (start, end);
@@ -245,7 +258,12 @@ fn join(start: ObjectId, end: ObjectId, path: &[&Link]) -> Joined {
         has_other_limit: edges().any(|e| e.has_other_limit),
         elements,
     };
-    Joined::Way(Way { a, b, edge })
+    Joined::Way(Way {
+        a,
+        b,
+        edge,
+        role: Role::Main,
+    })
 }
 
 /// The figures of a series together, where each element has one
@@ -267,7 +285,7 @@ fn sum<'f>(parts: impl Iterator<Item = Option<&'f Figure>>) -> Option<Figure> {
     })
 }
 
-fn union<T: Clone + PartialEq>(all: &mut Vec<T>, more: &[T]) {
+pub(super) fn union<T: Clone + PartialEq>(all: &mut Vec<T>, more: &[T]) {
     for one in more {
         if !all.contains(one) {
             all.push(one.clone());
@@ -284,8 +302,9 @@ fn keep_common<T: PartialEq>(own: &mut Vec<T>, other: &[T]) -> bool {
 
 /// Adds a way that the search from `start` found, or lays it beside one of its kind and direction. Two buffers that
 /// drive against each other are one channel, whose direction a pin chooses: it begins at `start`. Of two side by side
-/// the whole has only the figures and limits that both have: where one opens, the other may stay closed.
-fn add(out: &mut Vec<Way>, start: ObjectId, mut way: Way) {
+/// the whole has only the voltages and limits that both have: where one opens, the other may stay closed. It has no
+/// resistance, which depends on how many of them conduct, unless one is a short at all times.
+pub(super) fn add(out: &mut Vec<Way>, start: ObjectId, mut way: Way) {
     let is_directed = matches!(way.edge.kind, Kind::Diode | Kind::Clamp);
     let is_buffer = |way: &Way| matches!(way.edge.kind, Kind::Buffer { .. });
     let same = out.iter_mut().find(|w| {
@@ -302,11 +321,17 @@ fn add(out: &mut Vec<Way>, start: ObjectId, mut way: Way) {
         same.edge.kind = Kind::Buffer { both_ways: true };
     }
     let (edge, more) = (&mut same.edge, way.edge);
-    let when = std::mem::replace(&mut edge.when, When::Always);
-    edge.when = When::any([when, more.when]);
-    if edge.ohms != more.ohms {
+    let is_short = |edge: &InnerEdge| {
+        let ohms = edge.ohms.as_ref().and_then(|ohms| ohms.typ);
+        edge.when == When::Always && ohms == Some(0.0)
+    };
+    if is_short(&more) {
+        edge.ohms = more.ohms;
+    } else if !is_short(edge) {
         edge.ohms = None;
     }
+    let when = std::mem::replace(&mut edge.when, When::Always);
+    edge.when = When::any([when, more.when]);
     if edge.volts != more.volts {
         edge.volts = None;
     }

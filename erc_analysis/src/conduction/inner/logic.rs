@@ -66,7 +66,8 @@ impl Seen<'_> {
             return When::NotKnown(format!("the level of {name}, behind too many gates"));
         }
         follow.nodes.push(id);
-        let when = self.driven(&element_of(object), gate, high, follow);
+        let is_pulled = self.is_pulled_elsewhere(id, gate);
+        let when = self.driven((&element_of(object), gate), high, is_pulled, follow);
         follow.nodes.pop();
         when
     }
@@ -117,9 +118,31 @@ impl Seen<'_> {
         resistors > 0
     }
 
-    /// When a gate puts its output `high`, or low. Without its supply an output is not high; whether it is low then, or
-    /// at no level, nobody says.
-    fn driven(&self, element: &ElementRef, gate: &Gate, high: bool, follow: &mut Follow) -> When {
+    /// Whether something at the output `node` of a gate may hold a level there while the gate has no supply: not a pull
+    /// to the supply or the ground of the gate, nor a capacitor
+    fn is_pulled_elsewhere(&self, node: ObjectId, gate: &Gate) -> bool {
+        let own = [gate.supply.as_ref(), gate.ground.as_ref()];
+        let objects = &self.circuit.flat().objects;
+        let mut others = objects.iter().filter(|o| may_drive(o, node));
+        others.any(|other| match &other.body {
+            Body::Capacitor(_) => false,
+            Body::Resistor(r) => {
+                let far = if r.a.id() == Some(node) { &r.b } else { &r.a };
+                !own.contains(&Some(far))
+            }
+            _ => true,
+        })
+    }
+
+    /// When a gate puts its output `high`, or low. Without its supply an output is not high, unless it `is_pulled` by
+    /// something else; whether it is low then, or at no level, nobody says.
+    fn driven(
+        &self,
+        (element, gate): (&ElementRef, &Gate),
+        high: bool,
+        is_pulled: bool,
+        follow: &mut Follow,
+    ) -> When {
         let supply = match gate.supply.as_ref().map(|r| self.pin(r)) {
             None => return self.decided(element, gate, high, follow),
             Some(Err(why)) => {
@@ -135,7 +158,7 @@ impl Seen<'_> {
         let logic = self.decided(element, gate, high, follow);
         follow.powered.pop();
         let with_supply = When::all([logic, When::Powered(supply)]);
-        if high {
+        if high && !is_pulled {
             return with_supply;
         }
         let why = format!("the output of the {} without its supply", element.name);
