@@ -1,7 +1,7 @@
 //! The voltage that comes through a way of a part's circuit (NET-34): a closed contact passes it, a pass gate up to its
 //! limit, a protector up to the voltage it opens above, and a diode gives an upper bound only.
 
-use super::{Conducts, Graph, PowerState, PowerStates, Unsure};
+use super::{Conducts, Graph, Level, PowerState, PowerStates, Unsure};
 use crate::conduction::inner::{Inner, InnerEdge, Kind, OpensAbove};
 use crate::conduction::{Conduction, Edge, Element};
 use crate::power_tree::Span;
@@ -98,9 +98,13 @@ impl PowerStates {
         Carried::AtMost(limits.fold(volts, f64::min))
     }
 
-    /// The voltage of a net that is on in a state: the one given for the state, else the one with everything on
+    /// The voltage of a net that is on in a state: the one given for the state, else the one with everything on where
+    /// that still holds
     fn volts_on(&self, net: NetId, state: &PowerState) -> Option<Span> {
-        let usual = || self.rails.get(&net).copied();
+        let usual = || {
+            let usual = self.rails.get(&net).copied();
+            usual.filter(|_| state.has_usual_voltage(net))
+        };
         state
             .is_on(net)
             .then(|| state.voltage(net).or_else(usual))
@@ -154,9 +158,9 @@ impl PowerStates {
 
 /// Above which voltage a way opens
 struct Threshold {
-    /// Below it the way stays closed
+    /// Below it the way stays closed; without a lowest figure it is never sure to be
     low: Option<f64>,
-    /// Above it the way is open
+    /// Above it the way is open; without a highest figure it is never sure to be
     high: Option<f64>,
     /// Not so where a resistor chooses one of several, and which one is not known: the ends are those of them all
     is_chosen: bool,
@@ -165,8 +169,8 @@ struct Threshold {
 /// The voltage a way opens above; `None` without a figure
 fn threshold(graph: Graph, limit: &OpensAbove) -> Option<Threshold> {
     let of = |figure: &Figure| Threshold {
-        low: figure.min.or(figure.typ),
-        high: figure.max.or(figure.typ),
+        low: figure.min,
+        high: figure.max,
         is_chosen: true,
     };
     if limit.table.is_empty() {
@@ -248,30 +252,41 @@ fn pair(a: NetId, b: NetId) -> (NetId, NetId) {
 }
 
 impl PowerStates {
-    /// Whether every way between two nets that is closed in a state may have opened at a voltage of the span
-    pub(super) fn may_open(
+    /// What a protector between two nets leaves of a voltage of the span: nothing where every way that conducts in the
+    /// state is surely open at it, not known where one may be. `None` where none opens.
+    pub(super) fn opened(
         &self,
         (graph, between): (Graph, &Between),
         (from, to): (NetId, NetId),
         state: &PowerState,
         span: Span,
-    ) -> bool {
-        let ways = between.alone(from, to).iter();
-        let mut closed = ways
-            .filter(|way| self.conducts(graph, **way, state) == Conducts::Yes)
-            .peekable();
-        closed.peek().is_some()
-            && closed.all(|way| {
-                let inner = &graph.conduction.inner.edges[way];
-                let at = |volts| self.carried(graph, *way, state, (from, volts));
-                let stays =
-                    |c: Option<Carried>| matches!(c, Some(Carried::Volts(_) | Carried::AtMost(_)));
-                !inner.opens_above.is_empty() && !(stays(at(span.min)) && stays(at(span.max)))
-            })
+    ) -> Option<Level> {
+        let mut most = Level::Off;
+        let mut is_by_voltage = false;
+        for way in between.alone(from, to) {
+            let inner = &graph.conduction.inner.edges[way];
+            let is_against = inner.kind == Kind::Diode && graph.conduction.edges[*way].a != from;
+            if is_against || self.conducts(graph, *way, state) == Conducts::No {
+                continue;
+            }
+            let at = |volts| self.carried(graph, *way, state, (from, volts));
+            let stays =
+                |c: &Option<Carried>| matches!(c, Some(Carried::Volts(_) | Carried::AtMost(_)));
+            let (low, high) = (at(span.min), at(span.max));
+            let level = match &low {
+                Some(Carried::Nothing) => Level::Off,
+                low if stays(low) && stays(&high) => Level::On,
+                _ => Level::Unknown,
+            };
+            is_by_voltage |= level < Level::On && !inner.opens_above.is_empty();
+            most = most.max(level);
+        }
+        (is_by_voltage && most < Level::On).then_some(most)
     }
 
     /// What arrives at `to` of a rail's voltage in a state; `None` where every way between the two is open. All of it
-    /// may arrive where no circuit is between them, or what one does is not known.
+    /// may arrive where no circuit is between them, or what one does is not known. An upper bound says nothing of the
+    /// least voltage, which is then 0 V.
     pub(super) fn arrives(
         &self,
         (graph, between): (Graph, &Between),
@@ -283,18 +298,29 @@ impl PowerStates {
         if ways.is_empty() {
             return Some(span);
         }
-        let highest = ways.iter().filter_map(|way| {
+        let mut highest: Option<f64> = None;
+        let mut is_whole = false;
+        for way in ways {
             let carried = |volts| self.carried(graph, *way, state, (from, volts));
-            match (carried(span.min)?, carried(span.max)?) {
-                (Carried::Nothing, _) => None,
-                (_, Carried::AtMost(volts)) => Some(volts),
+            let most = match (carried(span.min), carried(span.max)) {
+                (None | Some(Carried::Nothing), _) | (_, None) => continue,
+                (Some(Carried::Volts(_)), Some(Carried::Volts(most))) => {
+                    is_whole = true;
+                    most
+                }
+                (_, Some(Carried::AtMost(most))) => most,
                 // It may open within the span, and passes what is below
-                (_, Carried::Volts(_) | Carried::NotKnown(_) | Carried::Nothing) => Some(span.max),
-            }
-        });
-        let highest = highest.reduce(f64::max)?;
+                _ => span.max,
+            };
+            highest = Some(highest.map_or(most, |other| other.max(most)));
+        }
+        let highest = highest?;
         Some(Span {
-            min: span.min.min(highest),
+            min: if is_whole {
+                span.min
+            } else {
+                span.min.min(0.0)
+            },
             nominal: span.nominal.min(highest),
             max: highest,
         })

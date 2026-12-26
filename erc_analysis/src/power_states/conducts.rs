@@ -1,7 +1,7 @@
 //! Whether an edge of the conduction graph conducts in a power state (NET-34): yes, no, or not known with the reason.
 
 use super::{Control, Level, PowerState, PowerStates, evaluate::Setting, pin_label};
-use crate::conduction::inner::When;
+use crate::conduction::inner::{Kind, When};
 use crate::conduction::{Conduction, Edge, Element};
 use crate::power::Power;
 use erc_model::{Board, NetId, PinId};
@@ -131,7 +131,11 @@ impl PowerStates {
     pub fn holds(&self, graph: Graph, when: &When, state: &PowerState) -> Conducts {
         let supply = |pin: &PinId, wanted: Level| {
             let net = graph.board.pin(*pin).net;
-            match net.and_then(|net| state.level(net)) {
+            let level = |net| match state.level(net) {
+                None if graph.power.is_ground(net) => Some(Level::Off),
+                level => level,
+            };
+            match net.and_then(level) {
                 None | Some(Level::Unknown) => Conducts::NotKnown(Unsure::Supply(*pin)),
                 Some(level) if level == wanted => Conducts::Yes,
                 Some(_) => Conducts::No,
@@ -207,18 +211,17 @@ fn link(graph: Graph, edge: &Edge) -> Link {
         Element::Short | Element::Resistor(Some(0.0)) => Link::Sure,
         Element::Resistor(Some(ohms)) if to_power && ohms >= PULL_OHMS_MIN => Link::No,
         Element::Resistor(_) | Element::Inductor | Element::Ferrite | Element::Fuse => Link::Unsure,
-        Element::Diode
-        | Element::Zener
-        | Element::BodyDiode
-        | Element::Transistor { .. }
-        | Element::Switch
-        | Element::PassGate
-            if !to_power =>
-        {
-            Link::Unsure
-        }
+        // A closed jumper to ground joins as well as one between two signals
+        Element::Transistor { .. } | Element::Switch | Element::PassGate => Link::Unsure,
+        Element::Inner if is_contact(graph, edge) => Link::Unsure,
+        Element::Diode | Element::Zener | Element::BodyDiode if !to_power => Link::Unsure,
         _ => Link::No,
     }
+}
+
+fn is_contact(graph: Graph, edge: &Edge) -> bool {
+    let inner = graph.conduction.inner_of(edge);
+    inner.is_some_and(|(_, inner)| inner.kind == Kind::Contact)
 }
 
 /// Whether pins are joined outside their part: on one net, or over links without a resistance. A pull to a supply joins

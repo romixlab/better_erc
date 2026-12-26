@@ -224,6 +224,7 @@ impl On<'_> {
             states: Vec::new(),
             causes,
             switches,
+            opened: Vec::new(),
         };
         (off.reason(self.circuit.on()), items)
     }

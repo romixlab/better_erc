@@ -10,12 +10,15 @@ use super::{
 use crate::conduction::Edge;
 use crate::conduction::inner::{InnerEdge, Kind, When};
 use crate::power_tree::ConverterKind;
-use erc_model::{Fact, NetId, PartId, PinId, Provenance};
+use erc_model::{Fact, NetId, NetKind, PartId, PinId, Provenance};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The levels of the pins that conditions of circuits name: when each is high, or low
 pub(super) type Lines = BTreeMap<(PinId, bool), Fact<Control>>;
+
+/// Why it is not known whether a supply is there
+const NO_KNOWN_SOURCE: &str = "a supply that decides has no known source";
 
 /// A condition that decides a feed, with every pin and supply in it
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -119,10 +122,9 @@ impl Term {
     /// Whether a supply is there is not known for a net that no power is known to reach
     pub(super) fn followed(self, live: &BTreeSet<NetId>) -> Term {
         self.with(&|term| match term {
-            Term::Supply { net, .. } if !live.contains(&net) => Term::constant(
-                Control::Unknown,
-                "a supply that decides has no known source",
-            ),
+            Term::Supply { net, .. } if !live.contains(&net) => {
+                Term::constant(Control::Unknown, NO_KNOWN_SOURCE)
+            }
             term => term,
         })
     }
@@ -207,8 +209,11 @@ impl Feed {
         out
     }
 
-    /// Leaves out the supplies that no power is known to reach, where no state can tell that they are off
-    pub(super) fn follow(&mut self, live: &BTreeSet<NetId>) {
+    /// Leaves out the supplies that no power is known to reach, where no state can tell that they are off. A switch of a
+    /// circuit needs them: whether it is on is then not known.
+    pub(super) fn follow(&mut self, live: &BTreeSet<NetId>, is_circuit: bool) {
+        let mut needed = self.bias.iter().filter(|b| b.is_required);
+        let is_unknown = is_circuit && needed.any(|b| !b.rails.is_subset(live));
         self.bias = self.bias.take().and_then(|b| b.followed(live));
         if let Some(terms) = self.terms.take() {
             let terms = terms.followed(live);
@@ -218,6 +223,21 @@ impl Feed {
                 self.control.source = estimate;
             }
             self.terms = Some(terms);
+        }
+        if !is_unknown {
+            return;
+        }
+        let own = self.terms.take().unwrap_or_else(|| Term::Level {
+            pin: self.enable,
+            control: self.control.clone(),
+        });
+        let supply = Term::constant(Control::Unknown, NO_KNOWN_SOURCE);
+        match Term::all([own, supply]) {
+            Term::Level { control, .. } => self.control = control,
+            whole => {
+                (self.enable, self.control) = first(&whole);
+                self.terms = Some(whole);
+            }
         }
     }
 }
@@ -294,49 +314,59 @@ impl Sources<'_> {
             }
             // The diode that is left while the contact is open
             let beside = diodes.get(&edge.part).into_iter().flatten();
-            let diodes: Vec<_> = beside
-                .filter(|(diode, _)| {
-                    [(edge.a, edge.b), (edge.b, edge.a)].contains(&(diode.a, diode.b))
-                })
-                .collect();
-            let way = match diodes.as_slice() {
-                [] => Way::Both,
-                [(diode, inner)] if inner.when == When::Always => Way::Body(diode.a),
-                _ => Way::Open,
-            };
+            let diodes = beside.filter(|(diode, _)| {
+                [(edge.a, edge.b), (edge.b, edge.a)].contains(&(diode.a, diode.b))
+            });
+            let diodes = diodes.map(|(diode, inner)| self.diode(diode, inner));
+            let way = Way::Circuit(diodes.collect());
             let mut terms = Terms {
-                estimate: if inner.is_from_figure() {
-                    Some(inner.source())
-                } else if diodes.iter().any(|(_, inner)| inner.is_from_figure()) {
-                    Some(Provenance::Assumed {
-                        rule: "a block diagram shows the body diode".to_owned(),
-                    })
-                } else {
-                    None
-                },
+                estimate: inner.is_from_figure().then(|| inner.source()),
                 ..Terms::default()
             };
             self.take(&inner.when, [edge.a, edge.b], &mut terms);
             let Decided {
-                enable,
-                control,
-                terms: whole,
+                enable, control, ..
             } = terms.decided(None);
             out.push(Passage {
                 part: edge.part,
                 a: edge.a,
                 b: edge.b,
                 enable,
-                bias: Some(Bias {
-                    rails: std::mem::take(&mut terms.powered),
-                    is_required: true,
-                }),
+                bias: terms.bias(),
                 control,
                 way,
-                terms: whole.map(|_| terms),
+                terms: Some(terms),
             });
         }
         out
+    }
+
+    /// A diode beside a contact
+    fn diode(self, edge: &Edge, inner: &InnerEdge) -> Diode {
+        let mut terms = Terms {
+            estimate: inner.is_from_figure().then(|| Provenance::Assumed {
+                rule: "a block diagram shows the body diode".to_owned(),
+            }),
+            ..Terms::default()
+        };
+        let is_always = inner.when == When::Always;
+        if is_always {
+            let along = Term::constant(Control::Always, "through the body diode");
+            terms.whole.push(along);
+        } else {
+            self.take(&inner.when, [edge.a, edge.b], &mut terms);
+        }
+        let mut own = self.tree.of_part(edge.part);
+        Diode {
+            from: edge.a,
+            is_always,
+            is_forward: own.any(|c| {
+                let is_input = c.power_input == Some(edge.a) || c.inputs.contains(&edge.a);
+                is_input && c.output == Some(edge.b)
+            }),
+            bias: terms.bias(),
+            terms,
+        }
     }
 
     fn is_load_switch(self, part: PartId) -> bool {
@@ -347,7 +377,12 @@ impl Sources<'_> {
     /// Adds a condition of a switch between `ends`, of which each part has to hold
     fn take(self, when: &When, ends: [NetId; 2], out: &mut Terms) {
         match when {
-            When::Powered(pin) => out.powered.extend(self.view.board.pin(*pin).net),
+            When::Powered(pin) => match self.view.board.pin(*pin).net {
+                Some(net) if self.carries(net) => {
+                    out.powered.insert(net);
+                }
+                _ => out.whole.push(self.term(when)),
+            },
             When::All(terms) => terms.iter().for_each(|term| self.take(term, ends, out)),
             // Power goes in at one of these pins, so one has its supply
             When::Any(terms) if self.is_any_end(terms, ends) => {}
@@ -369,8 +404,15 @@ impl Sources<'_> {
 
     fn term(self, when: &When) -> Term {
         let supply = |pin: &PinId, on: bool| match self.view.board.pin(*pin).net {
-            Some(net) => Term::Supply { net, on },
-            None => {
+            Some(net) if self.power.is_ground(net) => {
+                let control = if on { Control::Never } else { Control::Always };
+                let label = pin_label(self.view.board, *pin);
+                Term::constant(control, &format!("{label} is on ground"))
+            }
+            Some(net) if self.view.board.net(net).kind != NetKind::Unconnected => {
+                Term::Supply { net, on }
+            }
+            _ => {
                 let label = pin_label(self.view.board, *pin);
                 Term::constant(Control::Unknown, &format!("{label} is not connected"))
             }
@@ -427,6 +469,18 @@ impl Sources<'_> {
     }
 }
 
+/// A diode between the ends of a contact, which may conduct while the contact is open
+pub(super) struct Diode {
+    /// Its anode
+    pub from: NetId,
+    /// No condition is on it
+    pub is_always: bool,
+    /// It conducts from the input to the output that the pins of the part name
+    pub is_forward: bool,
+    pub bias: Option<Bias>,
+    pub terms: Terms,
+}
+
 /// A condition taken apart for a passage: each of its parts has to hold
 #[derive(Clone, Default)]
 pub(super) struct Terms {
@@ -446,6 +500,14 @@ pub(super) struct Decided {
 }
 
 impl Terms {
+    /// The supplies that have to be there
+    fn bias(&self) -> Option<Bias> {
+        (!self.powered.is_empty()).then(|| Bias {
+            rails: self.powered.clone(),
+            is_required: true,
+        })
+    }
+
     /// What decides a feed from this end, or without an end what decides the switch
     pub(super) fn decided(&self, from: Option<NetId>) -> Decided {
         let terms = self.whole.iter().cloned();

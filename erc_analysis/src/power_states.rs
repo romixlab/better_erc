@@ -38,7 +38,7 @@ use crate::power_tree::{PowerTree, Span};
 pub use circuits::Term;
 use erc_model::system::primary_name;
 use erc_model::{Board, Fact, NetId, PartId, PinId, Provenance, View};
-use evaluate::Setting;
+use evaluate::{Opened, Setting};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -147,6 +147,10 @@ pub struct PowerState {
     levels: BTreeMap<NetId, Level>,
     /// The voltages the project gives for this state, and those of the rails they are passed on to
     volts: BTreeMap<NetId, Span>,
+    /// Where a protector has opened at these voltages, or may have
+    opened: Opened,
+    /// The nets that a voltage of this state does not reach, or not surely: the one with everything on is not theirs
+    lost: BTreeSet<NetId>,
 }
 
 impl PowerState {
@@ -168,6 +172,18 @@ impl PowerState {
     pub fn voltage(&self, net: NetId) -> Option<Span> {
         self.volts.get(&net).copied()
     }
+
+    /// Whether the part of a feed has opened by itself at the voltage of this state: [`Level::Off`] for one that has,
+    /// [`Level::Unknown`] for one that may have
+    pub fn opened(&self, feed: &Feed) -> Option<Level> {
+        self.opened.get(&(feed.from, feed.to)).copied()
+    }
+
+    /// Whether a net without a voltage of its own in this state ([`PowerState::voltage`]) has the one with everything
+    /// on. Not so behind a protector that opened at the voltage in front of it.
+    pub fn has_usual_voltage(&self, net: NetId) -> bool {
+        !self.lost.contains(&net)
+    }
 }
 
 /// Why one rail is off while another is on
@@ -185,6 +201,8 @@ pub struct OffWhile {
     pub causes: Vec<Cause>,
     /// The parts the causes switch off
     pub switches: Vec<Switched>,
+    /// The parts that open by themselves at the voltage of the state
+    pub opened: Vec<PartId>,
 }
 
 /// A part that a driver switches off
@@ -201,11 +219,11 @@ impl OffWhile {
     /// The reason as a phrase that follows "off when": `U1.12 (PA3) switches off U5.3 (EN)`, `J1 is absent`
     pub fn reason(&self, board: &Board) -> String {
         // On only while another supply is absent
-        if self.causes.is_empty() {
+        if self.causes.is_empty() && self.opened.is_empty() {
             return "every supply is present".to_owned();
         }
         let name = |part: PartId| board.part(part).designator.as_str();
-        let phrases: Vec<String> = self
+        let mut phrases: Vec<String> = self
             .causes
             .iter()
             .map(|cause| match cause {
@@ -239,6 +257,8 @@ impl OffWhile {
                 Cause::Unclear(part) => format!("{} is off, if it can be", name(*part)),
             })
             .collect();
+        let opened = self.opened.iter();
+        phrases.extend(opened.map(|part| format!("{} opens at the voltage", name(*part))));
         phrases.join(" and ")
     }
 
@@ -252,6 +272,7 @@ impl OffWhile {
                 Cause::Stated(_) => None,
             })
             .chain(self.switches.iter().map(|s| s.part))
+            .chain(self.opened.iter().copied())
             .collect()
     }
 
@@ -526,13 +547,15 @@ impl PowerStates {
 
     /// The answer of a state with the causes it can do without left out
     fn explained(&self, state: &PowerState, off: NetId, on: NetId, guess: bool) -> Fact<OffWhile> {
-        let live: BTreeSet<NetId> = state.volts.keys().copied().collect();
+        let stated = state.volts.keys().copied();
+        let live: BTreeSet<NetId> = stated.filter(|net| state.is_on(*net)).collect();
         let mut causes = state.causes.clone();
         for cause in &state.causes {
             let mut fewer = causes.clone();
             fewer.remove(cause);
             let levels = self.levels(Setting {
                 live: &live,
+                opened: &state.opened,
                 ..Setting::of(&fewer, guess)
             });
             let at = |net: NetId| levels.get(&net).copied();
@@ -543,11 +566,13 @@ impl PowerStates {
         let behind = self.behind(off);
         let setting = Setting {
             live: &live,
+            opened: &state.opened,
             ..Setting::of(&causes, guess)
         };
         let levels = self.levels(setting);
         let mut estimate = guess;
         let mut switches: Vec<Switched> = Vec::new();
+        let mut opened: BTreeSet<PartId> = BTreeSet::new();
         // A state without a cause: the rail is on only while its driver is at the other level
         let resting = causes.is_empty();
         let mut named = causes.clone();
@@ -556,6 +581,11 @@ impl PowerStates {
                 continue;
             }
             estimate |= feed.control.source.is_estimate();
+            // At this voltage it is open, whatever its enable does
+            if state.opened(feed) == Some(Level::Off) {
+                opened.insert(feed.part);
+                continue;
+            }
             feed.each_control(&mut |enable, control| {
                 let Control::Driven { driver, .. } = &control.value else {
                     return;
@@ -593,6 +623,7 @@ impl PowerStates {
             states: Vec::new(),
             causes: named.into_iter().collect(),
             switches,
+            opened: opened.into_iter().collect(),
         };
         let rule = format!("power state `{}`", state.name);
         Fact::new(
@@ -624,7 +655,10 @@ impl PowerStates {
                         feed,
                         &state.levels,
                         &state.levels,
-                        Setting::of(&state.causes, guess),
+                        Setting {
+                            opened: &state.opened,
+                            ..Setting::of(&state.causes, guess)
+                        },
                     ) == Level::On
                     && seen.insert(feed.from)
                 {

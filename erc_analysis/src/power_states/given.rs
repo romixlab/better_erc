@@ -6,7 +6,7 @@
 //! whether it is on, the voltage does. It does not switch on what the state switches off.
 
 use super::circuit_volts::Between;
-use super::evaluate::{ROUNDS_MAX, Setting, Step};
+use super::evaluate::{Opened, ROUNDS_MAX, Setting, Step};
 use super::{ALL_ON, Cause, Graph, Level, OFF, PowerState, PowerStates};
 use crate::power_tree::{PowerTree, Span, VoltageBy};
 use erc_model::{NetId, Provenance};
@@ -82,33 +82,48 @@ impl PowerStates {
             source: None,
             levels,
             volts: BTreeMap::new(),
+            opened: Opened::new(),
+            lost: BTreeSet::new(),
         };
-        let opened = self.pass_on(volts, &mut state, tree, graph);
-        if !opened.is_empty() {
-            // What the project gives a voltage has power, whatever a protector before it does
-            let is_on = |net: &NetId| state.levels.get(net) != Some(&Level::Off);
-            let live: BTreeSet<NetId> = volts.keys().copied().filter(is_on).collect();
+        // What the project gives a voltage has power, whatever a protector before it does
+        let is_on = |net: &NetId| state.levels.get(net) != Some(&Level::Off);
+        let live: BTreeSet<NetId> = volts.keys().copied().filter(is_on).collect();
+        // A protector that opens takes rails down, and its limit may be one of them
+        for round in 1..=ROUNDS_MAX {
+            let opened = self.pass_on(volts, &mut state, tree, graph);
+            if opened == state.opened {
+                break;
+            }
+            state.opened = if round == ROUNDS_MAX {
+                in_doubt(&opened, &state.opened)
+            } else {
+                opened
+            };
             state.levels = self.levels(Setting {
                 live: &live,
-                opened: &opened,
+                opened: &state.opened,
                 ..Setting::of(&state.causes, guess)
             });
-            self.pass_on(volts, &mut state, tree, graph);
         }
+        // A rail that is off since the last look has no voltage
+        let levels = &state.levels;
+        state
+            .volts
+            .retain(|net, _| levels.get(net) != Some(&Level::Off));
         state
     }
 
     /// Gives a state its voltages: those stated for it, also of the rails that take theirs from one of them through a
     /// link or a load switch. A switch with a circuit passes what it lets through in the state. Gives where a protector
-    /// may open at the voltage.
+    /// opens at the voltage, or may.
     fn pass_on(
         &self,
         stated: &BTreeMap<NetId, Span>,
         state: &mut PowerState,
         tree: &PowerTree,
         graph: Graph,
-    ) -> BTreeSet<Step> {
-        let mut opened = BTreeSet::new();
+    ) -> Opened {
+        let mut opened = Opened::new();
         if stated.is_empty() {
             return opened;
         }
@@ -118,14 +133,16 @@ impl PowerStates {
             .filter_map(|net| from_stated(*net, stated, tree))
             .collect();
         let between = Between::new(graph.conduction);
+        state.lost.clear();
         state.volts = stated.clone();
         state
             .volts
             .retain(|net, _| state.levels.get(net) != Some(&Level::Off));
         // The limit of a switch may be a rail that takes its own voltage from a stated one, so again until they agree
-        for _ in 0..ROUNDS_MAX {
+        for round in 1..=ROUNDS_MAX {
             let mut volts = stated.clone();
-            opened.clear();
+            let mut lost = BTreeSet::new();
+            let mut now = Opened::new();
             for way in &ways {
                 let stated = way.first().and_then(|net| stated.get(net));
                 let (Some(stated), Some(last)) = (stated, way.last()) else {
@@ -133,18 +150,35 @@ impl PowerStates {
                 };
                 let span = way.windows(2).try_fold(*stated, |span, step| {
                     let step = (step[0], step[1]);
-                    if self.may_open((graph, &between), step, state, span) {
-                        opened.insert(step);
+                    if let Some(level) = self.opened((graph, &between), step, state, span) {
+                        now.insert(step, level);
                     }
                     self.arrives((graph, &between), step, state, span)
                 });
-                if let Some(span) = span {
-                    volts.insert(*last, span);
+                match span {
+                    Some(span) => {
+                        volts.insert(*last, span);
+                    }
+                    None => {
+                        lost.insert(*last);
+                    }
                 }
             }
             volts.retain(|net, _| state.levels.get(net) != Some(&Level::Off));
-            let is_settled = between.is_empty() || volts == state.volts;
+            let is_settled =
+                between.is_empty() || (volts == state.volts && lost == state.lost && now == opened);
+            if !is_settled && round == ROUNDS_MAX {
+                // Switches that open and close each other: no voltage holds, and none is certain
+                let nets = volts.keys().chain(state.volts.keys());
+                let differs = |net: &NetId| volts.get(net) != state.volts.get(net);
+                let differing: BTreeSet<NetId> = nets.copied().filter(differs).collect();
+                volts.retain(|net, _| !differing.contains(net));
+                lost.extend(state.lost.iter().copied().chain(differing));
+                now = in_doubt(&now, &opened);
+            }
             state.volts = volts;
+            state.lost = lost;
+            opened = now;
             if is_settled {
                 break;
             }
@@ -199,6 +233,16 @@ impl PowerStates {
         }
         left.into_iter().collect()
     }
+}
+
+/// What two rounds say of the protectors, not known where they differ
+fn in_doubt(now: &Opened, before: &Opened) -> Opened {
+    let steps = now.keys().chain(before.keys());
+    let level = |step: &Step| match (now.get(step), before.get(step)) {
+        (Some(now), Some(before)) if now == before => *now,
+        _ => Level::Unknown,
+    };
+    steps.map(|step| (*step, level(step))).collect()
 }
 
 /// The rails from one with a stated voltage to `net`, each of which passes it to the next; `None` where none does
