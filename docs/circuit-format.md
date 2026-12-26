@@ -40,7 +40,7 @@ A library holds circuits, and a circuit holds objects. Every object has an id, m
 | `part` | A part or another circuit of the library, used as a whole |
 | `scripted` | A part that a Rhai script describes; the script is stored as text; [The inside of a chip](part-circuits.md#what-is-not-known) says what a checker makes of it |
 | `repeat` | Objects that exist once for each channel but are written once |
-| `rest` | A statement about when two nodes are joined, for a checker that does not reduce the circuit |
+| `rest` | A statement about when two nodes are joined, for a chip whose elements do not say it |
 | `wire`, `junction`, `no_connect`, `label` | The drawn connections, each with the node it belongs to |
 | `symbol` | A drawn symbol, which many objects share |
 | `unit` | A further symbol of a part that has several, or a symbol that stands for no device |

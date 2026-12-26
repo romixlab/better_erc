@@ -153,7 +153,7 @@ Each way shows its two pins, its elements, and its condition. For a diode, the f
 - **open**: no current passes. The line below says what keeps the way open, such as `EN is not high`.
 - **not known**: the line below names the reason. The way may conduct, so treat it as a possible path.
 
-Each way names the page of the datasheet that states it. A click on it opens the datasheet from the mx3 library, at its first page. A way that only a block diagram shows is marked as an estimate.
+Each way names the page of the datasheet that states it. If a field of the part names an order code, a click on the page opens the datasheet from the mx3 library, at its first page. Without an order code, the page is plain text. A way that only a block diagram shows is marked as an estimate.
 
 A line that starts with "Not known:" names an element that better_erc cannot follow. Nothing is concluded from it. The last line names the part file that holds the circuit.
 
