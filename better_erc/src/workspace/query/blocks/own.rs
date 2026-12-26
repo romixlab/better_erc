@@ -101,7 +101,7 @@ impl<'s> Own<'s> {
     ) {
         let design = &boards.selected.snapshot.design;
         let own_boards = boards.selected.snapshot.own_boards;
-        let mut named = Vec::new();
+        let mut named: Vec<NamedSheet<'_>> = Vec::new();
         for (name, def) in blocks {
             let own_name = OwnName { board: None, name };
             let table = format!("{TABLE}.{}", toml_key(name));
@@ -125,19 +125,24 @@ impl<'s> Own<'s> {
                 }
             }
             for key in &def.sheets {
-                let found = match sheet_place(design, key) {
-                    Some((Some(board), path)) => sheets.has(board, path).then_some((board, path)),
+                let (boards, path, has_board) = match sheet_place(design, key) {
+                    Some((Some(board), path)) => (vec![board], path, true),
                     Some((None, path)) => {
                         let own = (0..own_boards).map(BoardId::from_index);
-                        let on: Vec<BoardId> = own.filter(|b| sheets.has(*b, path)).collect();
-                        named.extend(on.iter().skip(1).map(|b| (own_name, *b, path)));
-                        on.first().map(|b| (*b, path))
+                        (own.collect(), path, false)
                     }
-                    None => None,
+                    None => (Vec::new(), "", false),
                 };
-                match found {
-                    Some((board, path)) => named.push((own_name, board, path)),
-                    None => self.notes.push(format!("{table}: no sheet {key}")),
+                let on = boards.into_iter().filter(|b| sheets.has(*b, path));
+                let before = named.len();
+                named.extend(on.map(|board| NamedSheet {
+                    own: own_name,
+                    board,
+                    path,
+                    has_board,
+                }));
+                if named.len() == before {
+                    self.notes.push(format!("{table}: no sheet {key}"));
                 }
             }
             let block = OwnBlock {
@@ -164,7 +169,7 @@ impl<'s> Own<'s> {
         held: &BTreeMap<At, OwnName<'s>>,
     ) {
         let board = boards.board(linked.board);
-        let mut named = Vec::new();
+        let mut named: Vec<NamedSheet<'_>> = Vec::new();
         let mut found: BTreeMap<OwnName<'s>, OwnBlock<'s>> = BTreeMap::new();
         for &(name, def) in blocks {
             let own_name = OwnName {
@@ -189,7 +194,12 @@ impl<'s> Own<'s> {
             }
             for path in def.sheets.iter().filter(|p| is_own_sheet(p)) {
                 match sheets.has(linked.board, path) {
-                    true => named.push((own_name, linked.board, path.as_str())),
+                    true => named.push(NamedSheet {
+                        own: own_name,
+                        board: linked.board,
+                        path,
+                        has_board: true,
+                    }),
                     false => {
                         let note = format!("{table}: {} has no sheet {path}", linked.name);
                         self.notes.push(note);
@@ -286,6 +296,15 @@ impl Linked<'_> {
     }
 }
 
+/// A sheet that a block names
+struct NamedSheet<'s> {
+    own: OwnName<'s>,
+    board: BoardId,
+    path: &'s str,
+    /// Whether the entry names the board: without it, the path is of every own board that has the sheet
+    has_board: bool,
+}
+
 /// Every sheet of the design by its path on its board, with the parts on it itself where the board is in the diagram
 struct Sheets(BTreeMap<BoardId, Vec<(String, Vec<At>)>>);
 
@@ -317,21 +336,51 @@ impl Sheets {
     }
 
     /// The parts of each block by the sheets it names, those below them too: a sheet goes to the block that names the
-    /// nearest one
-    fn shared_out<'s>(
-        &self,
-        named: &[(OwnName<'s>, BoardId, &str)],
-    ) -> BTreeMap<OwnName<'s>, BTreeSet<At>> {
+    /// nearest one, and of two that name the same one to that with the board in its path
+    fn shared_out<'s>(&self, named: &[NamedSheet<'s>]) -> BTreeMap<OwnName<'s>, BTreeSet<At>> {
         let mut out: BTreeMap<OwnName<'s>, BTreeSet<At>> = BTreeMap::new();
         for (board, sheets) in &self.0 {
-            let here: Vec<_> = named.iter().filter(|(_, on, _)| on == board).collect();
+            let here: Vec<_> = named.iter().filter(|n| n.board == *board).collect();
             for (own, parts) in sheets {
-                let above = here.iter().filter(|(.., path)| own.starts_with(*path));
-                if let Some((name, ..)) = above.max_by_key(|(.., path)| path.len()) {
-                    out.entry(*name).or_default().extend(parts);
+                let above = here.iter().filter(|n| own.starts_with(n.path));
+                let nearest = above.max_by_key(|n| (n.path.len(), n.has_board));
+                if let Some(nearest) = nearest {
+                    out.entry(nearest.own).or_default().extend(parts);
                 }
             }
         }
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use erc_model::PartId;
+
+    #[test]
+    fn a_sheet_goes_to_the_block_that_names_its_board() {
+        let (first, second) = (BoardId::from_index(0), BoardId::from_index(1));
+        let on = |board: BoardId| vec![("/MCU/".to_owned(), vec![(board, PartId::from_index(0))])];
+        let sheets = Sheets([(first, on(first)), (second, on(second))].into());
+        let own = |name| OwnName { board: None, name };
+        let every = |board| NamedSheet {
+            own: own("Z"),
+            board,
+            path: "/MCU/",
+            has_board: false,
+        };
+        let one = NamedSheet {
+            own: own("A"),
+            has_board: true,
+            ..every(second)
+        };
+        let out = sheets.shared_out(&[one, every(first), every(second)]);
+        let boards = |name| {
+            let parts = out.get(&own(name)).into_iter().flatten();
+            parts.map(|(board, _)| *board).collect::<Vec<_>>()
+        };
+        assert_eq!(boards("A"), [second]);
+        assert_eq!(boards("Z"), [first]);
     }
 }

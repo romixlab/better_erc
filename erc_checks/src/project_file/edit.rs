@@ -19,7 +19,9 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
-use toml_edit::{Array, ArrayOfTables, DocumentMut, InlineTable, Item, Table, TableLike, Value};
+use toml_edit::{
+    Array, ArrayOfTables, DocumentMut, InlineTable, Item, Key, Table, TableLike, Value,
+};
 
 /// One change to a project file
 #[derive(Clone, Debug, PartialEq)]
@@ -153,7 +155,9 @@ impl std::error::Error for EditError {
 
 /// The text of the project file `file` after `edits`, all of them or none; `text` is empty for a new file
 pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError> {
-    let doc = text
+    // The document gives new lines without the carriage return, and comments are looked at line by line
+    let has_returns = text.contains("\r\n");
+    let doc = { text.replace("\r\n", "\n") }
         .parse::<DocumentMut>()
         .map_err(|error| EditError::Syntax {
             file: file.to_owned(),
@@ -174,9 +178,8 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
         }
     }
     let mut out = editor.doc.to_string();
-    if text.contains("\r\n") {
-        // The document gives new lines without the carriage return
-        out = out.replace("\r\n", "\n").replace('\n', "\r\n");
+    if has_returns {
+        out = out.replace('\n', "\r\n");
     }
     ProjectFile::parse(file, &out).map_err(EditError::Invalid)?;
     Ok(out)
@@ -391,14 +394,14 @@ impl Editor<'_> {
         if named.contains_key(to) {
             return Err(taken);
         }
-        let Some(block) = named.remove(from) else {
-            return Err(not_there);
-        };
-        if !block.is_table_like() {
-            return Err(form);
+        match named.get(from) {
+            None => return Err(not_there),
+            Some(block) if !block.is_table_like() => return Err(form),
+            Some(_) => {}
         }
-        // Each table keeps its place in the file by itself
-        named.insert(to, block);
+        if let Some(named) = self.item(&[blocks::TABLE]) {
+            rename_key(named, from, to);
+        }
         Ok(())
     }
 
@@ -465,19 +468,28 @@ impl Editor<'_> {
         false
     }
 
-    fn existing(&mut self, path: &[&str]) -> Option<&mut dyn TableLike> {
+    fn item(&mut self, path: &[&str]) -> Option<&mut Item> {
         let mut at = self.doc.as_item_mut();
         for key in path {
             at = at.as_table_like_mut()?.get_mut(key)?;
         }
-        at.as_table_like_mut()
+        Some(at)
+    }
+
+    fn existing(&mut self, path: &[&str]) -> Option<&mut dyn TableLike> {
+        self.item(path)?.as_table_like_mut()
     }
 
     /// Removes `key` of the table at `path`; `false` when it is not there
     fn remove(&mut self, path: &[&str], key: &str) -> bool {
         let removed = self.existing(path).and_then(|t| t.remove(key));
         if let Some(Item::Table(table)) = &removed {
-            self.keep_comments(table);
+            // The last first: each puts its own above those below it
+            let mut tables = tables(table);
+            tables.sort_by_key(|t| std::cmp::Reverse(t.position()));
+            for table in tables {
+                self.keep_comments(table);
+            }
         }
         removed.is_some()
     }
@@ -578,9 +590,49 @@ fn at_position(table: &mut Table, position: isize) -> Option<&mut Table> {
     })
 }
 
-/// Sets a value, with the spaces and the comment around the one that is there
+/// Gives a key of a table another name; its place among the others and the comments around it stay
+fn rename_key(table: &mut Item, from: &str, to: &str) {
+    let named = |key: Key| match key.get() == from {
+        true => Key::new(to)
+            .with_leaf_decor(key.leaf_decor().clone())
+            .with_dotted_decor(key.dotted_decor().clone()),
+        false => key,
+    };
+    // A table takes a new key at its end only, so every entry goes in again
+    let Some(entries) = table.as_table_like() else {
+        return;
+    };
+    let keys: Vec<String> = entries.iter().map(|(key, _)| key.to_owned()).collect();
+    for key in keys {
+        match table {
+            Item::Table(table) => {
+                if let Some((key, item)) = table.remove_entry(&key) {
+                    table.insert_formatted(&named(key), item);
+                }
+            }
+            Item::Value(Value::InlineTable(table)) => {
+                if let Some((key, value)) = table.remove_entry(&key) {
+                    table.insert_formatted(&named(key), value);
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Whether both are the same text or the same yes or no, however they are written
+fn is_same(old: &Value, new: &Value) -> bool {
+    match (old, new) {
+        (Value::String(old), Value::String(new)) => old.value() == new.value(),
+        (Value::Boolean(old), Value::Boolean(new)) => old.value() == new.value(),
+        _ => false,
+    }
+}
+
+/// Sets a value, with the spaces and the comment around the one that is there; the same value stays as it is written
 fn set(table: &mut dyn TableLike, key: &str, mut value: Value) {
     match table.get_mut(key) {
+        Some(Item::Value(old)) if is_same(old, &value) => {}
         Some(Item::Value(old)) => {
             *value.decor_mut() = old.decor().clone();
             *old = value;

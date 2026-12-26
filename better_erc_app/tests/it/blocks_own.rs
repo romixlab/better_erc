@@ -1,6 +1,6 @@
 //! The controls of the Blocks page that name, change, hide and delete a block of the project file (VIEW-62).
 
-use crate::support::{app, copy_with, options, settle, settle_until};
+use crate::support::{app, copy_with, options, painted, settle, settle_until};
 use better_erc::checks::project_file::blocks::{BlockDef, BlockKind};
 use better_erc::workspace::query::{BlockDiagram, BlockOptions};
 use better_erc::workspace::{ItemRef, Snapshot};
@@ -15,6 +15,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 use ve_app::Layout;
+use ve_theme::icons::ph;
 
 /// Four sheets with a bus between them
 const SHEETS: &str = "wire-16_bus_members/wire-16_bus_members";
@@ -304,4 +305,70 @@ fn a_block_of_a_linked_board_is_changed_in_the_hosts_file() {
     let mut own = diagram(&h).blocks.into_iter();
     let own = own.find(|b| b.own_name.as_deref() == Some("sensor/Expander"));
     assert_eq!(own.unwrap().text.as_deref(), Some("Reads the buttons"));
+}
+
+/// The part that the project's file names is not written a second time
+#[test]
+fn a_block_of_a_linked_board_is_hidden_without_the_parts_of_other_blocks() {
+    let host =
+        format!("{LINK}[blocks.Reader.parts.\"sensor/U1\"]\n[blocks.Reader.parts.\"sensor/R2\"]\n");
+    let (path, _) = copy_with(LINKED, "blocks-own-shared", &host);
+    let sensor = path.parent().unwrap().join("boards/sensor.berc.toml");
+    let of_sensor =
+        "[blocks.Expander.parts.U1]\n[blocks.Expander.parts.R1]\n[blocks.One.parts.R2]\n";
+    std::fs::write(&sensor, of_sensor).unwrap();
+    let mut h = open(path);
+    assert!(is_off(&h, "Hide sensor/One"), "it holds nothing");
+    click(&mut h, "Hide sensor/Expander");
+    settle_until(&mut h, "the reload", |h| blocks(h).len() == 2);
+    let block = blocks(&h).remove("sensor/Expander").unwrap();
+    assert!(block.hide);
+    assert_eq!(block.parts.keys().collect::<Vec<_>>(), ["sensor/R1"]);
+}
+
+/// Without Enter, which would set the text first
+#[test]
+fn one_click_on_save_takes_the_text_that_is_being_typed() {
+    let (mut h, _) = sheets("typed", TWO);
+    click(&mut h, "Edit Storage…");
+    h.get_by_label(TEXT_FIELD).focus();
+    h.run();
+    h.get_by_label(TEXT_FIELD).type_text("!");
+    h.run();
+    h.get_by_label("Save").click();
+    settle_until(&mut h, "the reload", |h| {
+        blocks(h)["Storage"].text.as_deref() == Some("Keeps the log!")
+    });
+    assert_eq!(h.query_all_by_label("Save").count(), 0);
+}
+
+#[test]
+fn a_typed_name_that_is_taken_is_not_saved() {
+    let (mut h, file) = sheets("typed-taken", TWO);
+    click(&mut h, "Edit Storage…");
+    h.get_by_label(NAME_FIELD).focus();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+    h.run();
+    h.get_by_label(NAME_FIELD).type_text("Bus");
+    h.run();
+    h.get_by_label("Save").click();
+    settle(&mut h);
+    h.get_by_label("The project file has a block Bus already");
+    assert!(is_off(&h, "Save"));
+    assert_eq!(std::fs::read_to_string(file).unwrap(), TWO);
+}
+
+/// A block without a kind of its own has the icon of the kind that its parts give it
+#[test]
+fn a_named_block_has_the_icon_that_its_parts_give_it() {
+    const DESIGN: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
+    let controllers = |test: &str, text: &str| {
+        let (path, _) = copy_with(DESIGN, &format!("blocks-own-{test}"), text);
+        let icons = painted(&open(path)).into_iter();
+        icons.filter(|t| t.text() == ph::CPU).count()
+    };
+    let without = controllers("icon-none", "");
+    let with = controllers("icon", "[blocks.Brain.parts.U2]\n");
+    assert_eq!(with, without + 1);
 }

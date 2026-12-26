@@ -14,7 +14,7 @@ use better_erc::checks::project_file::blocks::{
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::model::system::designator;
 use better_erc::model::{BoardId, PartId, SheetId, Subject, natural_cmp};
-use better_erc::workspace::query::{BlockDiagram, BlockKind, LeftoverReason, Named};
+use better_erc::workspace::query::{Block, BlockDiagram, BlockKind, LeftoverReason, Named};
 use better_erc::workspace::{Item, ItemRef, ProjectName, Snapshot};
 use egui::{Align, Button, Context, Id, Key, Layout, Modifiers, ScrollArea, Ui};
 use egui::{WidgetInfo, WidgetType};
@@ -22,13 +22,15 @@ use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use ve_theme::icons::ph;
-use ve_theme::props::TextField;
+use ve_theme::props::{TextField, TextFieldResponse};
 use ve_theme::{ActionButton, ConfirmButton, Dialog, DialogOutcome, Tone, UiExt};
 
 const WIDTH: f32 = 460.0;
 const LIST_HEIGHT_MAX: f32 = 280.0;
 
 const WRITING: &str = "The project file is being written: wait until the design is read again";
+const HOLDS_NOTHING: &str =
+    "It holds nothing: its parts and sheets are in other blocks of the project file";
 const NOTHING_SELECTED: &str = "Select a block, a sheet or parts first";
 
 /// The named blocks of the diagrams' projects with their controls
@@ -145,9 +147,15 @@ impl<'a> Known<'a> {
                 if file.config.blocks.contains_key(&name) {
                     continue;
                 }
+                let mut def = def.of_linked(&board.name);
+                // Those of the project's file go first
+                def.parts
+                    .retain(|key, _| !known.held.contains_key(key.as_str()));
+                def.sheets
+                    .retain(|key| !known.held.contains_key(key.as_str()));
                 known.entries.push(Entry {
                     name: Cow::Owned(name),
-                    def: Cow::Owned(def.of_linked(&board.name)),
+                    def: Cow::Owned(def),
                     file: Some(config.file.as_deref().unwrap_or_default()),
                 });
             }
@@ -163,10 +171,15 @@ impl<'a> Known<'a> {
         self.entries.iter().find(|e| e.name == name)
     }
 
+    /// The named block in the diagram; `None` for a hidden one and one without a part there
+    fn drawn(&self, name: &str) -> Option<&'a Block> {
+        let mut blocks = self.diagram.blocks.iter();
+        blocks.find(|b| b.own_name.as_deref() == Some(name))
+    }
+
     /// The parts of a named block on the boards shown, also of a hidden one
     fn parts(&self, name: &str) -> Vec<&'a Named> {
-        let mut blocks = self.diagram.blocks.iter();
-        if let Some(block) = blocks.find(|b| b.own_name.as_deref() == Some(name)) {
+        if let Some(block) = self.drawn(name) {
             return block.parts.iter().collect();
         }
         let hidden = self.diagram.leftovers.iter().filter(
@@ -192,9 +205,26 @@ impl<'a> Known<'a> {
         (sent == Some(self.snapshot.generation)).then(|| WRITING.to_owned())
     }
 
+    /// What is selected, looked up again only for another selection or load
+    fn picked(&self, ctx: &Context, focus: &Focus) -> Arc<Picked> {
+        type Kept = (Arc<BTreeSet<ItemRef>>, u64, Arc<Picked>);
+        let id = Id::new(("block picked", self.project()));
+        let generation = self.snapshot.generation;
+        if let Some((selection, of, picked)) = ctx.data(|d| d.get_temp::<Kept>(id))
+            && Arc::ptr_eq(&selection, &focus.selection)
+            && of == generation
+        {
+            return picked;
+        }
+        let picked = Arc::new(Picked::of(self.snapshot, focus));
+        let kept: Kept = (focus.selection.clone(), generation, picked.clone());
+        ctx.data_mut(|d| d.insert_temp(id, kept));
+        picked
+    }
+
     /// Draws the blocks and the button for a new one; the block to write in the dialog, when a person asks for it
     fn show(&self, ui: &mut Ui, focus: &Focus, out: &mut Vec<Request>) -> Option<Draft> {
-        let picked = Picked::of(self.snapshot, focus);
+        let picked = self.picked(ui.ctx(), focus);
         if self.entries.is_empty() {
             ui.muted_label(
                 "The project file names no block yet: select parts or a block, and name them.",
@@ -246,7 +276,11 @@ impl<'a> Known<'a> {
             ),
         };
         let hide = ActionButton::icon(icon, format!("{verb} {name}"), help);
-        if ui.add(hide.disabled_because(is_writing.clone())).clicked() {
+        let is_empty = entry.def.parts.is_empty() && entry.def.sheets.is_empty();
+        let why_not = is_writing
+            .clone()
+            .or_else(|| (is_empty && !entry.def.hide).then(|| HOLDS_NOTHING.to_owned()));
+        if ui.add(hide.disabled_because(why_not)).clicked() {
             wanted = Some(BlockDef {
                 hide: !entry.def.hide,
                 ..entry.def.clone().into_owned()
@@ -286,7 +320,8 @@ impl<'a> Known<'a> {
     /// The block's name, to select its parts
     fn row(&self, ui: &mut Ui, focus: &Focus, entry: &Entry<'_>, out: &mut Vec<Request>) {
         let parts = self.parts(&entry.name);
-        let kind = entry.def.kind.unwrap_or(BlockKind::Other);
+        let by_parts = || self.drawn(&entry.name).map(|b| b.kind);
+        let kind = entry.def.kind.or_else(by_parts).unwrap_or(BlockKind::Other);
         let row = PanelRow {
             icon: match entry.def.hide {
                 true => ph::EYE_SLASH.into(),
@@ -527,6 +562,27 @@ struct Draft {
     file: Option<String>,
     /// Tells the fields of this dialog apart from those of the dialogs before it, which may keep a text
     opening: u64,
+    /// Save was asked for while a field had a text that is not set yet: it is saved once the field has given it
+    is_saving: bool,
+}
+
+/// What a field of the dialog did
+#[derive(Default)]
+struct Typed {
+    /// The field with a text that may not be set yet
+    in_field: Option<Id>,
+    /// Escape took the text back
+    is_taken_back: bool,
+}
+
+impl Typed {
+    fn of(field: &TextFieldResponse) -> Typed {
+        let response = &field.response;
+        Typed {
+            in_field: response.has_focus().then_some(response.id),
+            is_taken_back: field.taken_back,
+        }
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -549,6 +605,7 @@ impl Draft {
             given: None,
             file: None,
             opening: 0,
+            is_saving: false,
         }
     }
 
@@ -563,6 +620,7 @@ impl Draft {
             name,
             def,
             opening: 0,
+            is_saving: false,
         }
     }
 
@@ -575,11 +633,12 @@ impl Draft {
         };
         let stale = known.why_writing(ctx).or_else(|| self.stale(known));
         let mut is_removed = false;
+        let mut in_field = None;
         let dialog = Dialog::new(("block", self.opening), title).width(WIDTH);
         let asked = dialog.show(ctx, |ui, answers| {
-            let mut is_taken_back = self.name_field(ui, known);
-            is_taken_back |= self.text_field(ui);
-            if is_taken_back {
+            let (name, text) = (self.name_field(ui, known), self.text_field(ui));
+            in_field = name.in_field.or(text.in_field);
+            if name.is_taken_back || text.is_taken_back {
                 // The dialog would close on the Escape that took a text back
                 ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
             }
@@ -601,18 +660,58 @@ impl Draft {
             answers.button(cancel, Answer::Cancel);
             let save = ActionButton::new("Save", "Writes the block to the project file");
             // Not primary: Enter sets a field, and would save with it
-            let save = save.disabled_because(stale.clone().or_else(|| self.problem(known)));
+            // A text in a field may be the change that is missing: the click that leaves the field saves it too
+            let problem = || self.problem(known).filter(|_| in_field.is_none());
+            let save = save.disabled_because(stale.clone().or_else(problem));
             answers.button(save, Answer::Save);
         });
         let edits = match asked {
             _ if is_removed => self.delete(),
+            Some(DialogOutcome::Answer(Answer::Save)) => {
+                return self.save(ctx, known, in_field, out);
+            }
+            None if self.is_saving && stale.is_none() => {
+                return self.save(ctx, known, in_field, out);
+            }
             None => return Some(self),
-            Some(DialogOutcome::Answer(Answer::Save)) => self.edits(),
             Some(DialogOutcome::Answer(Answer::Cancel) | DialogOutcome::Dismissed) => return None,
         };
+        self.send(ctx, known, edits, out)
+    }
+
+    /// Asks for the edits, which answers the dialog
+    fn send(
+        self,
+        ctx: &Context,
+        known: &Known<'_>,
+        edits: Vec<Edit>,
+        out: &mut Vec<Request>,
+    ) -> Option<Draft> {
         ctx.data_mut(|d| d.insert_temp(known.sent(), known.snapshot.generation));
         out.push(Request::Edit(self.project, edits));
         None
+    }
+
+    /// Saves the block, after the field that still has the keyboard has set its text; the dialog stays when that text
+    /// is a problem
+    fn save(
+        mut self,
+        ctx: &Context,
+        known: &Known<'_>,
+        in_field: Option<Id>,
+        out: &mut Vec<Request>,
+    ) -> Option<Draft> {
+        self.is_saving = in_field.is_some();
+        if let Some(field) = in_field {
+            ctx.memory_mut(|m| m.surrender_focus(field));
+            ctx.request_repaint();
+            return Some(self);
+        }
+        if self.problem(known).is_some() {
+            return Some(self);
+        }
+        let edits = self.edits();
+        self.send(ctx, known, edits, out)
     }
 
     /// The name the block has in the project's file
@@ -664,8 +763,8 @@ impl Draft {
         }
     }
 
-    /// Draws the field of the name; whether Escape took its text back
-    fn name_field(&mut self, ui: &mut Ui, known: &Known<'_>) -> bool {
+    /// Draws the field of the name
+    fn name_field(&mut self, ui: &mut Ui, known: &Known<'_>) -> Typed {
         let fixed = self.file.as_ref().map(|file| {
             format!("{file}, a linked board's own project file, names it: the project file changes it by that name")
         });
@@ -677,17 +776,18 @@ impl Draft {
             .disabled_because(fixed)
             .trim()
             .show(ui);
+        let typed = Typed::of(&field);
         if let Some(name) = field.committed {
             self.name = name;
         }
         if let Some(why) = self.name_problem(known) {
             ui.label(why);
         }
-        field.taken_back
+        typed
     }
 
-    /// Draws the field of the text; whether Escape took its text back
-    fn text_field(&mut self, ui: &mut Ui) -> bool {
+    /// Draws the field of the text
+    fn text_field(&mut self, ui: &mut Ui) -> Typed {
         let field = TextField::new(self.def.text.as_deref().unwrap_or_default())
             .id_salt(("block text", self.opening))
             .label("What the block does")
@@ -695,10 +795,11 @@ impl Draft {
             .tooltip("Optional: a line under the title of the block")
             .trim()
             .show(ui);
+        let typed = Typed::of(&field);
         if let Some(text) = field.committed {
             self.def.text = (!text.is_empty()).then_some(text);
         }
-        field.taken_back
+        typed
     }
 
     fn kinds(&mut self, ui: &mut Ui) {
