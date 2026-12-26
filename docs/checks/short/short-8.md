@@ -36,6 +36,16 @@ Set them in the project file under `[checks."SHORT-8"]`, or for one run with `--
 |---|---|---|
 | `SHORT-8.min_limit_resistance` | 1 ohm | a series resistor above this limits the current of a short; one up to it does not |
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `host_board = true` | one severity lower where the connector to the host is the source | the fuse is on the host board, ahead of the connector |
+
+Why this hides no damage: the host board limits the current it hands out.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SHORT-8` reports on it.

@@ -26,6 +26,17 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | the few boards of a study are reworked by hand, without a place for the part |
+| `leakage = "very_low"` with a `battery` in `power` | one severity lower | a pull that is fitted there takes current at rest |
+
+Why this hides no damage: the enable is driven as it is, with or without a place for a pull.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-7` reports on it.

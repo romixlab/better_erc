@@ -18,7 +18,7 @@
 
 **Example.** A CR2032 (≈ 220 mAh) board measuring its own cell through 100 kΩ / 100 kΩ: 15 µA at 3 V, about 1.7 years of the cell spent on the divider alone, before the MCU does anything.
 
-**How to check.** Find the battery rails as `LEAK-5` does (`NET-5`). From each, follow two or more fitted resistors in series, at most `max_chain`, to a ground. The divider is a measurement when a tap, or a net one series part away, has a pin named as an ADC input (`ADC1`, `AIN3`) or an IO pin of an MCU that is no reset or enable. Report it when its total resistance is below `min_resistance` (1 MΩ, a chosen value: 4.2 µA from a full Li-ion cell); the current is stated when the rail's voltage is known, from its name or the project file (`CFG-2`). A transistor or switch in the chain keeps the check quiet. A divider that also draws more than `LEAK-1` allows gets one finding: this one, naming `LEAK-1` and with its severity.
+**How to check.** Find the battery rails as `LEAK-5` does (`NET-5`). From each, follow two or more fitted resistors in series, at most `max_chain`, to a ground. The divider is a measurement when a tap, or a net one series part away, has a pin named as an ADC input (`ADC1`, `AIN3`) or an IO pin of an MCU that is no reset or enable. Report it when its total resistance is below `min_resistance` (1 MΩ, a chosen value: 4.2 µA from a full Li-ion cell; 10 MΩ when `[intent]` states `leakage = "very_low"`); the current is stated when the rail's voltage is known, from its name or the project file (`CFG-2`). A transistor or switch in the chain keeps the check quiet. A divider that also draws more than `LEAK-1` allows gets one finding: this one, naming `LEAK-1` and with its severity.
 
 **Fix.** Switch the top of the divider with a PMOS (driven by a small NMOS from a GPIO), or the bottom with an NMOS where the ADC input can tolerate the full voltage when off; or go to 1-10 MΩ with a capacitor at the tap sized for the ADC's sampling charge.
 
@@ -34,6 +34,16 @@ Set them in the project file under `[checks."LEAK-7"]`, or for one run with `--s
 |---|---|---|
 | `LEAK-7.min_resistance` | 1000000 ohm | the total resistance from which a divider may stay on the battery |
 | `LEAK-7.max_chain` | 3 | the most resistors in series followed from a battery rail to a ground |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `leakage`, else `power` | `min_resistance` with `very_low`: 10000000 ohm | how much a battery may lose at rest depends on how long it has to last |
+
+Why this hides no damage: nothing on the board is stressed: the energy is what is lost.
 
 ## Test schematics
 
