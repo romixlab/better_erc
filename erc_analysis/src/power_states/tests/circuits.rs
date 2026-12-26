@@ -553,3 +553,49 @@ fn a_body_diode_conducts_without_the_supply_of_the_part() {
     let b = own_board(&pins, &rows, &file);
     assert_eq!(b.with(&[b.absent("BT1")], "+5V_SW"), Some(Level::On));
 }
+
+#[test]
+fn a_pull_to_a_supply_joins_no_pins() {
+    // U1.1 on one net, U1.2 on another, and what is between them
+    let joined = |one: &str, other: &str, between: &[Row]| {
+        let pins = [("X1", P, one), ("X2", P, other), ("GND", "power_in", "GND")];
+        let mut rows: Vec<Row> = vec![("U1", "Test:CHIP", "CHIP", "IC", &pins)];
+        rows.extend_from_slice(between);
+        let b = Bench::with_parts(&rows, &[]);
+        let part = b.board.part_by_designator("U1").unwrap();
+        conducts::joined(b.graph(), &b.board.part(part).pins[..2])
+    };
+    let is_not_known = |answer: Conducts| matches!(answer, Conducts::NotKnown(_));
+    assert_eq!(joined("/CC", "/CC", &[]), Conducts::Yes);
+    assert_eq!(joined("/CC", "/G", &[]), Conducts::No);
+    assert_eq!(
+        joined("/CC", "/G", &[two!("R1", "Device:R", "0", "/CC", "/G")]),
+        Conducts::Yes
+    );
+    // A fixed Rd on the line, with the gate of the other one on ground
+    assert_eq!(
+        joined(
+            "/CC",
+            "GND",
+            &[two!("R1", "Device:R", "5.1k", "/CC", "GND")]
+        ),
+        Conducts::No
+    );
+    // Each pulled down by itself
+    let both = [
+        two!("R1", "Device:R", "5.1k", "/CC", "GND"),
+        two!("R2", "Device:R", "10k", "/G", "GND"),
+    ];
+    assert_eq!(joined("/CC", "/G", &both), Conducts::No);
+    // A small resistor to ground is no pull, and one between two signals may join them
+    assert!(is_not_known(joined(
+        "/CC",
+        "GND",
+        &[two!("R1", "Device:R", "10", "/CC", "GND")]
+    )));
+    assert!(is_not_known(joined(
+        "/CC",
+        "/G",
+        &[two!("R1", "Device:R", "10k", "/CC", "/G")]
+    )));
+}
