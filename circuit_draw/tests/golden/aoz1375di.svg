@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6.46 -1 76.46 37.78" font-family="sans-serif" font-size="1.8">
+<path d="M0 0L63.54 0L63.54 35.78L0 35.78Z" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 10.78L6.35 10.78" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M6.35 10.78L27.96 10.78" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M35.58 10.78L57.19 10.78" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M57.19 10.78L63.54 10.78" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 25.62L2.54 25.62" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 29.43L2.54 29.43" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M27.96 10.78L30.17 10.78M33.37 10.78L35.58 10.78M30.17 10.78L33.37 10.78M30.17 10.43L30.17 11.13M33.37 10.43L33.37 11.13" fill="none" stroke="#00823c" stroke-width="0.25"/>
+<path d="M29.17 10.78L29.17 13.08L34.37 13.08L34.37 10.78M29.97 12.38L29.97 13.78L31.37 13.08ZM31.37 12.38L31.37 13.78M33.57 12.38L33.57 13.78L32.17 13.08ZM32.17 12.38L32.17 13.78" fill="none" stroke="#282828" stroke-width="0.25"/>
+<text x="31.77" y="6.83" text-anchor="middle" fill="#282828">17.8 mΩ</text>
+<text x="31.77" y="15.72" text-anchor="middle" fill="#828282">while EN is high</text>
+<text x="31.77" y="17.92" text-anchor="middle" fill="#828282">while VINT or VBUS is powered</text>
+<text x="31.77" y="20.12" text-anchor="middle" fill="#828282">opens above 6.4 V to 24 V at VINT or VBUS</text>
+<text x="31.77" y="22.32" text-anchor="middle" fill="#828282">set by POVP</text>
+<text x="-1" y="11.32" text-anchor="end" fill="#282828">VINT</text>
+<text x="64.54" y="11.32" text-anchor="start" fill="#282828">VBUS</text>
+<text x="-1" y="26.16" text-anchor="end" fill="#282828">EN</text>
+<text x="-1" y="29.97" text-anchor="end" fill="#282828">POVP</text>
+</svg>
