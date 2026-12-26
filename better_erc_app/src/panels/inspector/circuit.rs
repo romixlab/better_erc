@@ -1,11 +1,10 @@
 //! The "Circuit" section of a chip and of a pin (VIEW-64): the picture of the chip, and the ways inside it, each with its
 //! condition, its page and whether it conducts now.
 
-mod picture;
-
 use super::parts::long_list;
 use crate::draw;
 use crate::session::{Focus, Request};
+use crate::views::circuit::picture;
 use better_erc::workspace::query::{CircuitFacts, NoCircuit, WayFact, WayState};
 use egui::{Label, Ui};
 use ve_theme::{Tone, UiExt};

@@ -77,7 +77,7 @@ impl Kept {
 }
 
 /// The picture of the circuit inside `part`, as wide as the panel
-pub(super) fn show(ui: &mut Ui, part: &str, of: &CircuitPicture) {
+pub(crate) fn show(ui: &mut Ui, part: &str, of: &CircuitPicture) {
     let id = ui.id().with("circuit picture");
     let kept = ui.data(|d| d.get_temp::<Kept>(id));
     let mut kept = Kept::follow(kept, of, colours(ui));

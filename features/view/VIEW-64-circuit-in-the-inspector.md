@@ -6,7 +6,7 @@ summary: "The picture and the ways inside a chip in the inspector, with conditio
 code:
   - better_erc/src/workspace/query/facts/circuit.rs
   - better_erc_app/src/panels/inspector/circuit.rs
-  - better_erc_app/src/panels/inspector/circuit/picture.rs
+  - better_erc_app/src/views/circuit/picture.rs
 related:
   - VIEW-15
   - VIEW-63

@@ -5,6 +5,7 @@ pub(crate) mod blocks;
 pub(crate) mod boards;
 pub(crate) mod buses;
 mod calc;
+pub(crate) mod circuit;
 pub(crate) mod compare;
 pub(crate) mod findings;
 pub(crate) mod mcu;
