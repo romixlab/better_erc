@@ -158,6 +158,10 @@ EX100 = "Example Semi EX100, Rev. 1"
 name = "EX100"
 match = ["EX100*"]
 
+[[part.pin]]
+names = ["IN", "OUT", "EN"]
+doc = "EX100 p. 1"
+
 [[part.circuit.switch]]
 between = ["IN", "OUT"]
 on = { high = ["EN"] }

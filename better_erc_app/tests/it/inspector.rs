@@ -61,6 +61,10 @@ fn a_part_shows_its_facts_pins_and_findings() {
     h.get_by_label("The circuit inside is not known.");
     assert!(h.query_by_label_contains("part.circuit").is_none());
     h.snapshot("inspector_part");
+    // The hover text says where one would be
+    h.get_by_label("The circuit inside is not known.").hover();
+    settle(&mut h);
+    h.get_by_label_contains("[part.circuit]");
 }
 
 #[test]
