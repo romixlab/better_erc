@@ -12,3 +12,21 @@ in_footroom = { max = 0.0, doc = "DocID2163 table 2 p. 6" }
 in_headroom = { min = 1.5, max = 2.0, doc = "DocID2163 table 2 p. 6, 1.5 V at 25 °C, 2 V over temperature" }
 out_footroom = { typ = 0.005, max = 0.02, doc = "DocID2163 table 3 p. 8, 10 kΩ to the negative supply" }
 out_headroom = { min = 1.5, max = 2.0, doc = "DocID2163 table 3 p. 8, 2 kΩ at 5 V, 1.5 V at 25 °C, 2 V over temperature" }
+
+[[part.pin]]
+names = ["+", "-", "In1+", "In1-", "In2+", "In2-", "Vcc-", "V-"]
+doc = "DocID2163 p. 4"
+
+# Inside: the inputs conduct to the negative supply only. The datasheet states no diode to the positive supply, and none
+# at the outputs. A symbol may call the negative supply V-.
+[part.circuit]
+pins = ["+", "-", "In1+", "In1-", "In2+", "In2-", "Vcc-", "V-"]
+[[part.circuit.pin]]
+name = "V-"
+node = "Vcc-"
+[[part.circuit.repeat]]
+names = { INPUT = ["+", "-", "In1+", "In1-", "In2+", "In2-"] }
+[[part.circuit.repeat.diode]]
+from = "Vcc-"
+to = "INPUT"
+doc = "DocID2163 table 1 note 2 p. 5"
