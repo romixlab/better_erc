@@ -12,7 +12,12 @@ current_max = 0.5
 doc = "SLRS027T section 5.1 p. 4, peak collector current"
 
 [[part.pin]]
-names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "COM", "E", "GND"]
+names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7"]
+abs_max = { volts = 30.0 }
+doc = "SLRS027T section 4 p. 3, maximum section 5.1 p. 4"
+
+[[part.pin]]
+names = ["COM", "E", "GND"]
 doc = "SLRS027T section 4 p. 3"
 
 # Inside: seven Darlington transistors with a diode from each output to COM. A symbol may call the inputs I1 to I7, the
@@ -126,7 +131,12 @@ current_max = 0.5
 doc = "SLRS027T section 5.1 p. 4, peak collector current"
 
 [[part.pin]]
-names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "COM", "E", "GND"]
+names = ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "I1", "I2", "I3", "I4", "I5", "I6", "I7"]
+abs_max = { volts = 30.0 }
+doc = "SLRS027T section 4 p. 3, maximum section 5.1 p. 4"
+
+[[part.pin]]
+names = ["COM", "E", "GND"]
 doc = "SLRS027T section 4 p. 3"
 
 # Inside: as the ULN2003A, with a Zener diode before the base resistor

@@ -280,6 +280,7 @@ fn channel(cx: &Circuit, edge: &Edge, contact: &Known) -> Option<Channel> {
     let part = edge.part;
     let name = cx.part_name(part);
     Some(match edge.element {
+        Element::Resistor(_) if cx.is_inside_chip(edge) => return None,
         Element::Resistor(_) => fixed(resistor(cx, part)),
         Element::Inductor | Element::Ferrite => fixed(winding(cx, part)),
         Element::Short => {

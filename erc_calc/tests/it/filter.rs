@@ -1,5 +1,6 @@
 //! Filters (RPT-9) and dividers with a capacitor (RPT-7)
 
+use crate::sense_amplifier;
 use erc_calc::test_support::{Bench, Pin, close, figure, numbers, reason};
 use erc_calc::{Answer, Entry, Item, Value};
 
@@ -507,4 +508,30 @@ fn a_filter_between_two_pins_that_may_drive_has_no_direction() {
     assert!(answer.entries.is_empty(), "{:?}", titles(&answer));
     let has = |note: &String| note.contains("which way");
     assert!(answer.notes.iter().any(has), "{:?}", answer.notes);
+}
+
+#[test]
+fn a_resistor_inside_an_amplifier_is_no_part_of_the_filter_at_its_input() {
+    // 10 Ω in each line and 1 µF between them, as SBOS793H section 8.1.3 draws the input filter
+    let bench = Bench::new()
+        .resistor("R1", "10m", ["/SH_P", "/SH_N"])
+        .resistor("R2", "10", ["/SH_P", "/P"])
+        .resistor("R3", "10", ["/SH_N", "/N"])
+        .capacitor("C1", "1u", ["/P", "/N"]);
+    let bench = sense_amplifier(bench, "U1", ["/N", "/OUT"]);
+    let answer = low_pass_behind(bench).build().run("filter", &[]);
+    let pair = titled(&answer, "/P and /N from /SH_P and /SH_N");
+    // 1 / (2π · 20 Ω · 1 µF)
+    assert!((nominal(pair, "Corner") / 7957.747155 - 1.0).abs() < 1e-6);
+    // The output drives the filter behind it
+    let single = titled(&answer, "/ADC from /OUT");
+    assert!((nominal(single, "Corner") / CORNER - 1.0).abs() < 1e-6);
+}
+
+/// 1 kΩ and 100 nF from `/OUT` to the pin of a converter
+fn low_pass_behind(bench: Bench) -> Bench {
+    bench
+        .resistor("R9", "1k", ["/OUT", "/ADC"])
+        .capacitor("C9", "100n", ["/ADC", "GND"])
+        .part("U9", "Test:ADC", "ADC", &[Pin::input("1", "AIN0", "/ADC")])
 }

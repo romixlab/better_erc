@@ -36,14 +36,47 @@ operating_max = { volts = 2.0 }
 doc = "USB3315-2.1 table 3.1 p. 12, table 3.2 p. 13"
 
 [[part.pin]]
-names = ["ID", "DP", "DM"]
+names = ["ID"]
 supply = "VDD3.3"
 abs_max = { volts = 6.0 }
 operating_max = { of_supply = 1.0 }
 doc = "USB3315-2.1 table 3.1 p. 12, table 3.2 p. 13"
 
 [[part.pin]]
-names = ["RESETB", "STP", "DIR", "NXT", "DATA[0]", "DATA[1]", "DATA[2]", "DATA[3]", "DATA[4]", "DATA[5]", "DATA[6]", "DATA[7]"]
+names = ["DP", "DM"]
+supply = "VDD3.3"
+abs_max = { volts = 6.0 }
+operating_max = { of_supply = 1.0 }
+reset = "pull_down"
+doc = "USB3315-2.1 table 3.1 p. 12, table 3.2 p. 13, after reset table 5.1 p. 21 and section 7.1.1.7 p. 56"
+
+[[part.pin]]
+names = ["CPEN"]
+supply = "VDD3.3"
+abs_max = { volts = 6.0 }
+reset = "low"
+doc = "USB3315-2.1 table 2.1 p. 10, table 3.1 p. 12"
+
+[[part.pin]]
+names = ["RESETB"]
+supply = "VDDIO"
+abs_max = { above_supply = 0.7 }
+operating_max = { of_supply = 1.0 }
+when_open = "forbidden"
+doc = "USB3315-2.1 table 3.1 p. 12, table 3.2 p. 13, no pull-down and always driven section 5.5.2 p. 26"
+
+[[part.pin]]
+names = ["CLKOUT", "REFCLK"]
+supply = "VDDIO"
+abs_max = { above_supply = 0.7 }
+doc = "USB3315-2.1 table 2.1 p. 10 and p. 11, table 3.1 p. 12"
+
+[[part.pin]]
+# The table of the pins has DATA[0], the figure of the package DATA0
+names = [
+    "STP", "DIR", "NXT", "DATA[0]", "DATA[1]", "DATA[2]", "DATA[3]", "DATA[4]", "DATA[5]", "DATA[6]", "DATA[7]",
+    "DATA0", "DATA1", "DATA2", "DATA3", "DATA4", "DATA5", "DATA6", "DATA7",
+]
 supply = "VDDIO"
 abs_max = { above_supply = 0.7 }
 operating_max = { of_supply = 1.0 }
@@ -81,15 +114,42 @@ doc = "USB3315-2.1 section 5.5.3 p. 26; VDDIO stays below 0.7 V while VDD1.8 is 
 
 # Inside: the pulls and terminations of the USB and ULPI pins, and the regulator from VBAT. A register switches most of
 # them: the inner nodes are its bits, or the signals of table 5.1. What a pin has after reset stands before the rest.
+# RIDW has no condition: table 4.7 gives it for IdPullup = 0, and with IdPullup = 1 the smaller RID is there. The 330 kΩ
+# pull-up of ID in the headset audio mode is left out: p. 51 does not say to which supply it goes.
 [part.circuit]
 pins = [
     "VBAT", "VBUS", "VDD3.3", "VDDIO", "GND", "ID", "DP", "DM", "RESETB", "STP",
     "DATA[0]", "DATA[1]", "DATA[2]", "DATA[3]", "DATA[4]", "DATA[5]", "DATA[6]", "DATA[7]",
+    "DATA0", "DATA1", "DATA2", "DATA3", "DATA4", "DATA5", "DATA6", "DATA7",
 ]
 nodes = [
     "RPD_DP_EN", "RPD_DM_EN", "RPU_DP_EN", "RPU_DM_EN", "HSTERM_EN", "ChargerPullupEnableDP", "ChargerPullupEnableDM",
     "IdPullup", "IdGndDrv", "ChargeVbus", "DischargeVbus",
 ]
+[[part.circuit.pin]]
+name = "DATA0"
+node = "DATA[0]"
+[[part.circuit.pin]]
+name = "DATA1"
+node = "DATA[1]"
+[[part.circuit.pin]]
+name = "DATA2"
+node = "DATA[2]"
+[[part.circuit.pin]]
+name = "DATA3"
+node = "DATA[3]"
+[[part.circuit.pin]]
+name = "DATA4"
+node = "DATA[4]"
+[[part.circuit.pin]]
+name = "DATA5"
+node = "DATA[5]"
+[[part.circuit.pin]]
+name = "DATA6"
+node = "DATA[6]"
+[[part.circuit.pin]]
+name = "DATA7"
+node = "DATA[7]"
 [[part.circuit.part]]
 name = "LDO"
 part = "the 3.3 V regulator"

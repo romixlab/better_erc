@@ -37,19 +37,32 @@ abs_max = { volts = 58.0 }
 doc = "SLLSFG2 table 6.1 p. 4"
 
 [[part.pin]]
-names = ["RXD", "GND"]
+names = ["RXD"]
+supply = "VIO"
+abs_max = { volts = 6.0 }
+fail_safe = true
+doc = "SLLSFG2 table 6.1 p. 4, high-impedance without supply p. 3, leakage then table 6.8 p. 7"
+
+[[part.pin]]
+names = ["GND"]
 doc = "SLLSFG2 p. 3"
 
 # Inside: the pull-ups, which conduct nothing without VIO, the two transistors of the bus and the input resistors
 [part.circuit]
 pins = ["VCC", "VIO", "GND", "TXD", "STB", "CANH", "CANL"]
 nodes = ["BIAS", "DRIVE_H", "DRIVE_L"]
-undervoltage = { VCC = { typ = 4.2, max = 4.4 }, VIO = { typ = 1.56, max = 1.65 }, doc = "SLLSFG2 p. 5, rising" }
-[[part.circuit.repeat]]
-names = { IN = ["TXD", "STB"] }
-[[part.circuit.repeat.resistor]]
-name = "PULL_UP"
-between = ["IN", "VIO"]
+# The lowest value is that of a falling supply, the others are those of a rising one
+undervoltage = { VCC = { min = 3.5, typ = 4.2, max = 4.4 }, VIO = { min = 1.4, typ = 1.56, max = 1.65 }, doc = "SLLSFG2 table 6.6 p. 5" }
+[[part.circuit.resistor]]
+name = "PULL_UP_TXD"
+between = ["TXD", "VIO"]
+ohms = { min = 27.5e3, typ = 55e3, max = 275e3, doc = "SLLSFG2 table 6.8 p. 7, 5.5 V over IIL of 200, 100 and 20 µA" }
+on = { powered = ["VIO"] }
+doc = "SLLSFG2 pin functions p. 3, leakage without supply p. 7"
+[[part.circuit.resistor]]
+name = "PULL_UP_STB"
+between = ["STB", "VIO"]
+ohms = { min = 275e3, max = 2.75e6, doc = "SLLSFG2 table 6.8 p. 7, 5.5 V over IIL of 20 and 2 µA" }
 on = { powered = ["VIO"] }
 doc = "SLLSFG2 pin functions p. 3, leakage without supply p. 7"
 [[part.circuit.repeat]]
@@ -58,7 +71,8 @@ names = { BUS = ["CANH", "CANL"] }
 name = "RIN"
 between = ["BUS", "BIAS"]
 ohms = { min = 20e3, max = 45e3, doc = "SLLSFG2 table 6.8 p. 6" }
-doc = "SLLSFG2 section 8.3.2 p. 15, table 6.8 p. 6"
+on = { powered = ["VIO"] }
+doc = "SLLSFG2 section 8.3.2 p. 15, table 6.8 p. 6, high impedance without VIO table 2 p. 18"
 [[part.circuit.part]]
 name = "BIAS_UNIT"
 part = "the bias of the bus, half of VCC or ground"

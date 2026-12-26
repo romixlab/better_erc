@@ -15,7 +15,16 @@ out_headroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half 
 [[part.pin]]
 names = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"]
 supply = "V+"
-doc = "SBOS839N section 5 p. 5 to p. 9"
+abs_max = { above_supply = 0.5 }
+doc = "SBOS839N section 5 p. 5 to p. 9, maximum section 6.1 p. 10"
+
+[[part.pin]]
+names = ["SHDN", "SHDN1", "SHDN2", "SHDN12", "SHDN34"]
+supply = "V+"
+vih = { volts = 1.2 }
+vil = { volts = 0.2 }
+when_open = "forbidden"
+doc = "SBOS839N section 5 p. 5 to p. 9, section 7.3.5 p. 23, levels against V-, no internal pull-up"
 
 [[part.pin]]
 names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "V+", "V-"]

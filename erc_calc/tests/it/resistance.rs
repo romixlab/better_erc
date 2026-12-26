@@ -1,5 +1,6 @@
 //! Resistance between nets (RPT-12)
 
+use crate::sense_amplifier;
 use erc_calc::test_support::{Bench, Built, Pin, close, figure, numbers, reason};
 use erc_calc::{Cell, Entry, Item, Value};
 
@@ -470,4 +471,11 @@ fn a_bussed_array_counts_each_element_on_a_net() {
     );
     let entry = between(&array("/B"), "/A", "/B");
     close(found(&entry, "Resistance"), [500.0; 3]);
+}
+
+#[test]
+fn a_resistor_inside_a_chip_is_no_way() {
+    let bench = sense_amplifier(Bench::new(), "U1", ["/N", "/OUT"]);
+    let notes = none_between(&bench.build(), "/N", "/OUT");
+    assert!(!notes.is_empty());
 }

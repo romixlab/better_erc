@@ -7,7 +7,7 @@ use erc_analysis::conduction::{Conduction, Element};
 use erc_analysis::pins::Pins;
 use erc_analysis::power::Power;
 use erc_analysis::value::Values;
-use erc_model::part_data::McuPins;
+use erc_model::part_data::{Level, McuPins, OutputType, PinData, ResetState, WhenOpen};
 use erc_model::{Board, PinId};
 use erc_parts::db::{BoardParts, ProjectParts, builtin_circuits, entries_of};
 use std::collections::BTreeSet;
@@ -50,6 +50,11 @@ const STOPS: &[(&str, &str, &str)] = &[
     ("TXU0204", "gate to A", DRIVEN),
     ("TXU0304", "gate to B", DRIVEN),
     ("TXU0304", "gate to A", DRIVEN),
+    (
+        "INA181",
+        "switch OUTPUT_OFF",
+        "what the output does with a supply is the amplifier's, not in the circuit",
+    ),
     ("TCAN1044V", "part BIAS_UNIT", "a source, no contact"),
     ("TPD12S016", "gate HPD", DRIVEN),
     ("TPD12S016", "gate to A", DRIVEN),
@@ -343,7 +348,7 @@ fn the_pulls_of_an_hdmi_companion_follow_its_control_pins() {
     has_ways(
         "TPD12S016",
         &[
-            "5V_OUT - VCC5V: CT_HPD high, VCC5V powered, VCCA powered",
+            "5V_OUT - VCC5V 0.64 ohm: CT_HPD high, VCC5V powered, VCCA powered",
             "SCL_A - VCCA pull 10000 ohm: CT_HPD high, VCC5V powered, VCCA powered",
             "CEC_A - VCCA pull 10000 ohm: CT_HPD high, VCC5V powered, VCCA powered",
             "5V_OUT - SDA_B pull 1750 ohm: CT_HPD high, VCC5V powered, VCCA powered",
@@ -361,6 +366,7 @@ fn a_usb_transceiver_tells_its_fixed_pulls_from_those_of_a_register() {
         &[
             "STP - VDDIO pull 60000 ohm: RESETB high",
             "DATA[0] - GND pull 67000 ohm: RESETB high",
+            "DATA0 - GND pull 67000 ohm: RESETB high",
             "GND - VBUS pull: always",
             "ID - VDD3.3 pull: always",
             "VBUS - VDD3.3 pull 340 ohm: not known: what drives ChargeVbus",
@@ -401,23 +407,32 @@ fn the_inputs_of_an_lm358_conduct_to_the_negative_rail_only() {
 
 #[test]
 fn a_current_sense_amplifier_joins_its_inputs_to_output_and_reference() {
-    // SBOS793H p. 22, the figure p. 16 shows which input goes where
+    // SBOS793H p. 22, the figure p. 16 shows which input goes where. Without a supply the output is a path to ground;
+    // whether the output stage has diodes the datasheet does not say.
     let mut expected = set(&["- - OUT pull: always", "+ - REF pull: always"]);
-    for n in ["", "1", "2", "3", "4"] {
+    for (n, copy) in ["", "1", "2", "3", "4"].into_iter().zip(1..) {
         expected.insert(format!("IN-{n} - OUT{n} pull: always"));
         expected.insert(format!("IN+{n} - REF{n} pull: always"));
+        expected.insert(format!("GND - OUT{n}: VS unpowered"));
+        for diode in [format!("GND > OUT{n}"), format!("OUT{n} > GND")] {
+            let switch = format!("the switch OUTPUT_OFF[{copy}]");
+            expected.insert(format!(
+                "{diode}: not known: what {switch} does while it is off"
+            ));
+        }
     }
     assert_eq!(ways("INA181"), expected);
 }
 
 #[test]
 fn a_can_transceiver_pulls_up_only_with_its_supply() {
-    // SLLSFG2 p. 3 and p. 7 for the pull-ups, p. 14 for the bus
+    // SLLSFG2 p. 3 and p. 7 for the pull-ups, p. 14 for the bus, table 2 p. 18 for the bus without VIO. The current of
+    // STB has no typical value.
     let dominant = "STB low, TXD low, VCC powered, VIO powered, from a figure";
     let expected = set(&[
-        "TXD - VIO pull: VIO powered".to_owned(),
+        "TXD - VIO pull 55000 ohm: VIO powered".to_owned(),
         "STB - VIO pull: VIO powered".to_owned(),
-        "CANH - CANL pull: always".to_owned(),
+        "CANH - CANL pull: VIO powered".to_owned(),
         format!("VCC > CANH: {dominant}"),
         format!("CANL > GND: {dominant}"),
     ]);
@@ -447,4 +462,45 @@ fn a_darlington_array_has_the_input_resistor_of_its_variant() {
         !has_pull,
         "a Zener diode is before the resistor: {zener:#?}"
     );
+}
+
+/// What the entry says of one pin
+fn pin_data(part: &str, pin: &str) -> PinData {
+    let entry = entries_of(&ProjectParts::new(), &[part]).pop().flatten();
+    let entry = entry.unwrap_or_else(|| panic!("no entry for {part}"));
+    let mut pins = entry.data.pins.into_iter();
+    let found = pins.find(|p| p.names.iter().any(|n| n == pin));
+    found.unwrap_or_else(|| panic!("{part} has no pin {pin}"))
+}
+
+#[test]
+fn control_pins_without_a_pull_must_not_be_left_open() {
+    // SBOS839N section 7.3.5 p. 23, USB3315-2.1 section 5.5.2 p. 26
+    for (part, pin) in [("TLV9062S", "SHDN1"), ("USB3315", "RESETB")] {
+        let data = pin_data(part, pin);
+        assert_eq!(data.when_open, Some(WhenOpen::Forbidden), "{part} {pin}");
+        assert_eq!(data.pull, None, "{part} {pin}");
+    }
+}
+
+#[test]
+fn a_usb_transceiver_starts_with_its_pull_downs_and_vbus_off() {
+    // USB3315-2.1 table 5.1 p. 21 and p. 56 for the lines, p. 10 for CPEN
+    let states = ["DP", "DM", "CPEN"].map(|pin| pin_data("USB3315", pin).reset);
+    let down = Some(ResetState::PullDown);
+    assert_eq!(states, [down, down, Some(ResetState::Low)]);
+}
+
+#[test]
+fn a_port_protector_takes_more_at_the_connector_than_behind_it() {
+    // DS40644 p. 4, and p. 2 for the open drain
+    let max = |pin| pin_data("DPO2036", pin).abs_max;
+    for pin in ["CC1C", "CC2C", "SBU1C", "SBU2C"] {
+        assert_eq!(max(pin), Some(Level::Volts(24.0)), "{pin}");
+    }
+    for pin in ["CC1S", "CC2S", "SBU1S", "SBU2S", "VSYS", "FAULTB"] {
+        assert_eq!(max(pin), Some(Level::Volts(6.0)), "{pin}");
+    }
+    let fault = pin_data("DPO2036", "FAULTB");
+    assert_eq!(fault.output, Some(OutputType::OpenDrain));
 }
