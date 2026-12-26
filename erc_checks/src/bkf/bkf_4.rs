@@ -141,9 +141,8 @@ fn is_load_switch(cx: &Ctx, edge: &Edge, inner: &InnerEdge) -> bool {
     if is_backwards && stated.is_some_and(|s| !s.is || inner.is_from_figure()) {
         return false;
     }
-    let is_supply = is_backwards
-        || is_forwards
-        || (cx.power().is_rail(edge.a) && cx.power().is_rail(edge.b));
+    let is_supply =
+        is_backwards || is_forwards || (cx.power().is_rail(edge.a) && cx.power().is_rail(edge.b));
     is_supply && judge(cx, edge) == Judge::Switch
 }
 
@@ -290,6 +289,9 @@ mod tests {
         assert_eq!(found.fingerprint_names(), FED);
         assert!(is_estimate(&found), "{found:#?}");
         let facts = format!("{:?}", found.facts);
-        assert!(facts.contains("what the switch S does while it is off"), "{facts}");
+        assert!(
+            facts.contains("what the switch S does while it is off"),
+            "{facts}"
+        );
     }
 }

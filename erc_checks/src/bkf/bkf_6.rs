@@ -166,13 +166,16 @@ mod tests {
         let found = one(two_supplies(DIODE, 2));
         assert_eq!(found.fingerprint_names(), FED);
         assert!(
-            found.message.contains(
-                "+5V_A feeds +5V_B through the diode between two supplies inside U1"
-            ),
+            found
+                .message
+                .contains("+5V_A feeds +5V_B through the diode between two supplies inside U1"),
             "{}",
             found.message
         );
-        assert!(format!("{:?}", found.facts).contains("D p. 2"), "{found:#?}");
+        assert!(
+            format!("{:?}", found.facts).contains("D p. 2"),
+            "{found:#?}"
+        );
         assert!(!is_estimate(&found), "{found:#?}");
         // Against the diode nothing goes
         assert_eq!(two_supplies(DIODE, 1), []);
@@ -200,7 +203,9 @@ mod tests {
     fn a_resistor_that_passes_next_to_nothing_is_left_out() {
         // 5 V over 1 MΩ are 5 µA, and logic with Ioff may leak 100 µA
         let resistor = |ohms: &str| {
-            format!("[[part.circuit.resistor]]\nbetween = [\"VCCA\", \"VCCB\"]\n{ohms}\ndoc = \"D p. 3\"\n")
+            format!(
+                "[[part.circuit.resistor]]\nbetween = [\"VCCA\", \"VCCB\"]\n{ohms}\ndoc = \"D p. 3\"\n"
+            )
         };
         assert_eq!(two_supplies(&resistor("ohms = { typ = 1e6 }"), 2), []);
         // Without a figure nobody knows that it is small
@@ -210,7 +215,9 @@ mod tests {
     #[test]
     fn a_switch_counts_only_while_it_may_be_closed() {
         let switch = |rest: &str| {
-            format!("[[part.circuit.switch]]\nname = \"S\"\nbetween = [\"VCCA\", \"VCCB\"]\n{rest}\ndoc = \"D p. 2\"\n")
+            format!(
+                "[[part.circuit.switch]]\nname = \"S\"\nbetween = [\"VCCA\", \"VCCB\"]\n{rest}\ndoc = \"D p. 2\"\n"
+            )
         };
         // OE is tied to ground
         let blocks = switch("on = { high = [\"OE\"] }\noff = \"blocks\"");

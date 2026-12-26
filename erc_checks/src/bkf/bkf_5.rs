@@ -142,8 +142,7 @@ mod tests {
         found(check, &rows, &without(1), &file)
     }
 
-    const DIODE: &str =
-        "[[part.circuit.diode]]\nfrom = \"OUT\"\nto = \"IN\"\ndoc = \"D p. 2\"\n";
+    const DIODE: &str = "[[part.circuit.diode]]\nfrom = \"OUT\"\nto = \"IN\"\ndoc = \"D p. 2\"\n";
 
     #[test]
     fn the_diode_of_the_circuit_is_the_source() {
@@ -168,7 +167,10 @@ mod tests {
         // A diode beside it does not block. With its enable at the input it would count as an ideal diode.
         let both = format!("{circuit}{DIODE}");
         let found = one(enabled_by("/EN", &super::Bkf5, &both));
-        assert!(format!("{:?}", found.facts).contains("D p. 2"), "{found:#?}");
+        assert!(
+            format!("{:?}", found.facts).contains("D p. 2"),
+            "{found:#?}"
+        );
     }
 
     #[test]
@@ -177,7 +179,10 @@ mod tests {
                          on = { low = [\"EN\"] }\ndoc = \"D p. 2\"\n";
         let found = one(live_output(&super::Bkf5, discharge));
         let facts = format!("{:?}", found.facts);
-        assert!(is_estimate(&found) && facts.contains(super::ASSUMED), "{facts}");
+        assert!(
+            is_estimate(&found) && facts.contains(super::ASSUMED),
+            "{facts}"
+        );
     }
 
     #[test]

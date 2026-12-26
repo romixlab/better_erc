@@ -11,6 +11,7 @@ use erc_analysis::conduction::inner::{InnerEdge, Kind, Stopped};
 use erc_analysis::power_states::{ALL_ON, Conducts, OffWhile, PowerState};
 use erc_analysis::power_tree::ConverterKind;
 use erc_model::{NetId, PartClass, PartId, Provenance};
+use std::collections::BTreeSet;
 
 /// A way through a part
 #[derive(Clone, Debug, PartialEq)]
@@ -28,12 +29,7 @@ impl InnerWay<'_> {
         let Conducts::NotKnown(why) = &self.conducts else {
             return self.inner.source();
         };
-        let mut docs: Vec<&str> = self
-            .inner
-            .elements
-            .iter()
-            .map(|e| e.doc.as_str())
-            .collect();
+        let mut docs: Vec<&str> = self.inner.elements.iter().map(|e| e.doc.as_str()).collect();
         docs.dedup();
         Provenance::Assumed {
             rule: format!(
@@ -102,11 +98,16 @@ impl Passing<'_> {
 
     /// The state as the end of a phrase, where it is not the one whose reason `why` gives
     pub fn in_state(&self, why: &OffWhile) -> String {
-        if self.state == why.state {
-            String::new()
-        } else {
-            format!(" in the state `{}`", self.state)
-        }
+        in_state(self.state, why)
+    }
+}
+
+/// `state` as the end of a phrase, where it is not the one whose reason `why` gives
+pub(crate) fn in_state(state: &str, why: &OffWhile) -> String {
+    if state == why.state {
+        String::new()
+    } else {
+        format!(" in the state `{state}`")
     }
 }
 
@@ -137,17 +138,8 @@ pub(crate) fn passing<'c>(
             found.push((state, ways));
         }
     }
-    let names = || found.iter().map(|(state, _)| state.name.clone());
-    let states = if names().any(|name| name == ALL_ON) {
-        Vec::new()
-    } else {
-        // In the order of the listed states
-        let listed = cx.power_states().states.iter().map(|s| &s.name);
-        listed
-            .filter(|name| names().any(|n| n == **name))
-            .cloned()
-            .collect()
-    };
+    let names: BTreeSet<&str> = found.iter().map(|(state, _)| state.name.as_str()).collect();
+    let states = listed(cx, &names);
     let is_sure = |ways: &[InnerWay]| ways.iter().any(InnerWay::is_sure);
     let best = found.iter().position(|(_, ways)| is_sure(ways));
     let (state, ways) = found.into_iter().nth(best.unwrap_or(0))?;
@@ -158,14 +150,25 @@ pub(crate) fn passing<'c>(
     })
 }
 
+/// The names of these states as [`OffWhile::states`] has them: in the order of the listed states, and none when the state
+/// with everything on is among them
+pub(crate) fn listed(cx: &Ctx, names: &BTreeSet<&str>) -> Vec<String> {
+    if names.contains(ALL_ON) {
+        return Vec::new();
+    }
+    let all = cx.power_states().states.iter().map(|s| &s.name);
+    all.filter(|name| names.contains(name.as_str()))
+        .cloned()
+        .collect()
+}
+
 /// Whether the circuit of `part` states that its switch between two nets blocks while it is off. Only for nets that
 /// [`passing`] found no way between: an element that is not in the circuit is not known, so its absence says nothing.
 pub(crate) fn is_known_blocked(cx: &Ctx, part: PartId, (a, b): (NetId, NetId)) -> bool {
     let conduction = cx.conduction();
     let inner = &conduction.inner;
-    let is_between = |edge: &Edge| {
-        edge.part == part && [(a, b), (b, a)].contains(&(edge.a, edge.b))
-    };
+    let is_between =
+        |edge: &Edge| edge.part == part && [(a, b), (b, a)].contains(&(edge.a, edge.b));
     let has_switch = inner.edges.iter().any(|(i, inner)| {
         inner.kind == Kind::Contact
             && !inner.is_from_figure()
@@ -191,10 +194,7 @@ pub(crate) enum Judge {
 }
 
 pub(crate) fn judge(cx: &Ctx, edge: &Edge) -> Judge {
-    let ends = [
-        (Some(edge.a), Some(edge.b)),
-        (Some(edge.b), Some(edge.a)),
-    ];
+    let ends = [(Some(edge.a), Some(edge.b)), (Some(edge.b), Some(edge.a))];
     let mut own = cx.power_tree().of_part(edge.part);
     let between = own.find(|c| ends.contains(&(c.power_input, c.output)));
     let class = cx.classes().get(edge.part);
