@@ -299,9 +299,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - 🚧 [BKF-1 Rail back-powered through an IO pin](features/bkf/BKF-1-power-backfeed-through-io.md): An output drives inputs of a part whose supply is off, and feeds it through their clamp diodes.
 - 🚧 [BKF-2 Line between two power domains feeds the one that is off](features/bkf/BKF-2-general-case-io-across-two.md): Lines across two power domains feed the one that is off, whichever side drives.
-- 🚧 [BKF-3 Backfeed through a MOSFET body diode in a translator](features/bkf/BKF-3-backfeed-through-a-mosfet-body.md): A pass-transistor translator whose body diodes feed the high side's rail while it is off.
+- 🚧 [BKF-3 Backfeed through a MOSFET body diode in a translator](features/bkf/BKF-3-backfeed-through-a-mosfet-body.md): A pass-transistor or pass-gate translator that feeds the rail of one side while it is off.
 - 🚧 [BKF-4 Backfeed through the MOSFETs of a DC-DC converter](features/bkf/BKF-4-backfeed-through-mosfets-in-dc.md): Backfeed through the MOSFETs of a DC-DC converter.
 - 🚧 [BKF-5 Backfeed through an LDO](features/bkf/BKF-5-backfeed-through-ldos.md): Backfeed through an LDO.
+- 🚧 [BKF-6 Backfeed through a structure inside an IC](features/bkf/BKF-6-backfeed-inside-an-ic.md): A diode, switch or resistor inside a chip that feeds one of its supplies from another while that one is off.
 - ✅ [BKF-7 Part powered through its IO or I2C lines](features/bkf/BKF-7-power-through-io-or-i2c.md): Part fed through a signal pin while its supply is off.
 - ✅ [BKF-8 I2C device on a rail that can be off](features/bkf/BKF-8-i2c-device-on-a-rail.md): I2C device on a rail that can be off.
 - 🚧 [BKF-9 Connector pin can feed an unpowered board](features/bkf/BKF-9-connector-pins-an-external-device.md): Connector pins through which a device with its own supply feeds this board while it is off.
@@ -932,9 +933,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-60 Facts about what is under the pointer](features/view/VIEW-60-hover-card.md): The tooltip of a sheet's item has a card with the facts that matter about it.
 - 🚧 [VIEW-61 Harnesses between blocks](features/view/VIEW-61-harnesses.md): The nets between two blocks as one line with its name and count: interfaces, buses, supplies, links, other signals.
 - 🚧 [VIEW-62 Blocks of the project file](features/view/VIEW-62-blocks-of-the-project-file.md): `[blocks]` in the project file names a block with its parts or sheets, kind and text, or hides one ([docs/project-file.md](docs/project-file.md)).
-- 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a picture between its pins, solid, open or not known in the state shown.
-- 🚧 [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The ways inside a chip in the inspector, with condition, page and whether each conducts.
-- 🚧 [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes and when that is closed.
+- 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a schematic between its pins, solid, open or not known in the state shown.
+- ✅ [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
+- ✅ [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes, when that is closed, whether it conducts now, and the page.
 
 ## App (`APP`)
 

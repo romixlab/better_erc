@@ -69,7 +69,7 @@ Of the 652 checks in the catalogue, better_erc runs 632. By status: 412 done, 22
 | [BAT - Batteries and chargers](checks/bat/index.md) | 6 | 1 | 0 | 7 | 85 % |
 | [SHORT - Shorts and net collisions](checks/short/index.md) | 9 | 3 | 0 | 12 | 75 % |
 | [WIRE - Connectivity hygiene](checks/wire/index.md) | 18 | 0 | 0 | 18 | 100 % |
-| [BKF - Backfeed between power domains](checks/bkf/index.md) | 4 | 7 | 1 | 12 | 33 % |
+| [BKF - Backfeed between power domains](checks/bkf/index.md) | 4 | 8 | 0 | 12 | 33 % |
 | [LEAK - Leakage and low power](checks/leak/index.md) | 5 | 2 | 0 | 7 | 71 % |
 | [LVL - Logic levels and IO banks](checks/lvl/index.md) | 11 | 3 | 1 | 15 | 73 % |
 | [IO - Default states and pulls](checks/io/index.md) | 14 | 2 | 2 | 18 | 77 % |
@@ -268,7 +268,7 @@ Of the 652 checks in the catalogue, better_erc runs 632. By status: 412 done, 22
 - <a id="bkf-3" class="berc-in-progress"></a>🛑 `BKF-3` Backfeed through a MOSFET body diode in a translator · impl: hard (NET-8, NET-4, NET-10) · [📖](checks/bkf/bkf-3.md) <!-- CHK-4 -->
 - <a id="bkf-4" class="berc-in-progress"></a>🛑 `BKF-4` Backfeed through the MOSFETs of a DC-DC converter · impl: hard (NET-8, NET-5) · [📖](checks/bkf/bkf-4.md) <!-- CHK-123 -->
 - <a id="bkf-5" class="berc-in-progress"></a>⚠️ `BKF-5` Backfeed through an LDO · impl: hard (NET-8, NET-5) · [📖](checks/bkf/bkf-5.md) <!-- CHK-124 -->
-- <a id="bkf-6" class="berc-planned"></a>⚠️ `BKF-6` Backfeed through a structure inside an IC · impl: judgement (CFG-5) · [📖](checks/bkf/bkf-6.md) <!-- CHK-125 -->
+- <a id="bkf-6" class="berc-in-progress"></a>⚠️ `BKF-6` Backfeed through a structure inside an IC · impl: hard (NET-33, NET-34) · [📖](checks/bkf/bkf-6.md) <!-- CHK-125 -->
 - <a id="bkf-7" class="berc-done"></a>⚠️ `BKF-7` Part powered through its IO or I2C lines · impl: hard (NET-8, NET-10) · [📖](checks/bkf/bkf-7.md) <!-- CHK-177 -->
 - <a id="bkf-8" class="berc-done"></a>⚠️ `BKF-8` I2C device on a rail that can be off · impl: hard (NET-8, NET-4) · [📖](checks/bkf/bkf-8.md) <!-- CHK-19 -->
 - <a id="bkf-9" class="berc-in-progress"></a>🛑 `BKF-9` Connector pin can feed an unpowered board · impl: hard (NET-10, NET-7, CFG-2) · [📖](checks/bkf/bkf-9.md) <!-- 21 Oct 2026 -->
