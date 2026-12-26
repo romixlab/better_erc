@@ -16,7 +16,6 @@ names = ["A"]
 abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "allowed"
-pull = { side = "down", doc = "SCES940A p. 1" }
 fail_safe = true
 doc = "SCES940A table 5.1 p. 4, table 5.3 p. 5, power-down current p. 7"
 
@@ -25,3 +24,51 @@ names = ["OE"]
 abs_max = { volts = 6.5 }
 when_open = "allowed"
 doc = "SCES940A table 5.1 p. 4, open pin p. 19"
+
+[[part.pin]]
+names = ["BY"]
+abs_max = { volts = 6.5 }
+doc = "SCES940A table 5.1 p. 4, high-impedance or power-off state"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES940A p. 3"
+
+# Inside: a buffer for each channel, all on by OE. An output is off without both supplies.
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "OE", "A", "BY"]
+nodes = ["TO_BY"]
+[[part.circuit.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["A"]
+output = "TO_BY"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES940A table 7-1 p. 22, block diagram p. 19"
+[[part.circuit.switch]]
+name = "to B, output"
+between = ["TO_BY", "BY"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES940A table 7-1 p. 22, off without a supply p. 20, Ioff p. 7"
+[[part.circuit.resistor]]
+between = ["A", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES940A section 7.3.1.1 p. 20"
+[[part.circuit.diode]]
+from = "GND"
+to = "A"
+doc = "SCES940A figure 7-2 p. 22, IIK and IOK p. 4"
+[[part.circuit.diode]]
+from = "GND"
+to = "BY"
+doc = "SCES940A figure 7-2 p. 22, IIK and IOK p. 4"
+[[part.circuit.resistor]]
+between = ["OE", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES940A section 7.3.1.1 p. 20, control inputs note 3 p. 5"
+[[part.circuit.diode]]
+from = "GND"
+to = "OE"
+doc = "SCES940A figure 7-2 p. 22, IIK and IOK p. 4"

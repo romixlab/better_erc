@@ -17,3 +17,51 @@ abs_max = { volts = 7.0 }
 operating_max = { volts = 5.5 }
 leakage = 5e-6
 doc = "SDLS972B table 5.1 p. 5, table 5.3 p. 5, IIH p. 6"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SDLS972B p. 3"
+
+# Inside: a pass transistor for each channel, and one more between the reference pins that sets the gate voltage. All
+# gates are at EN. The diodes to ground are those of the transistors.
+[[part.circuit.repeat]]
+names = { A = ["A1", "A2"], B = ["B1", "B2"] }
+[[part.circuit.repeat.switch]]
+between = ["A", "B"]
+ohms = { typ = 9.0, doc = "SDLS972B ron p. 6, at 1.8 V and 15 mA, Vref_A 3.3 V, Vref_B and EN 5 V" }
+on = { high = ["EN"] }
+off = "blocks"
+passes_up_to = "Vref_A"
+doc = "SDLS972B p. 13, off table 7-1 p. 10"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "A"
+volts = { max = 1.2 }
+doc = "SDLS972B VIK p. 6, IIK with note 2 p. 5"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "B"
+volts = { max = 1.2 }
+doc = "SDLS972B VIK p. 6, IIK with note 2 p. 5"
+[[part.circuit.switch]]
+name = "bias"
+between = ["Vref_B", "Vref_A"]
+on = { high = ["EN"] }
+off = "blocks"
+from_figure = true
+doc = "SDLS972B figure 8-2 p. 13"
+[[part.circuit.diode]]
+from = "GND"
+to = "EN"
+volts = { max = 1.2 }
+doc = "SDLS972B VIK p. 6, IIK with note 2 p. 5"
+[[part.circuit.diode]]
+from = "GND"
+to = "Vref_A"
+from_figure = true
+doc = "SDLS972B figure 8-2 p. 13, bulk at ground"
+[[part.circuit.diode]]
+from = "GND"
+to = "Vref_B"
+from_figure = true
+doc = "SDLS972B figure 8-2 p. 13, bulk at ground"
