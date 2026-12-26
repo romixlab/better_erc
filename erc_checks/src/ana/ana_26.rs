@@ -1,13 +1,15 @@
 //! `ANA-26` Signal beyond the supply of an analog switch or mux
 
 use super::supply_span::{net_range, span_text, tolerant};
+use crate::conn::circuit_protect::inner_at;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::inner::{InnerEdge, Kind, When};
 use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
 use erc_model::{Board, EcadPinType, NetId, PartClass, PartId, PinId, Provenance, Unit};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Ana26;
 
@@ -23,6 +25,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::RailVoltages,
+        Need::Conduction,
     ],
     overlaps: &[],
     params: &[Param {
@@ -245,6 +248,69 @@ fn supply(cx: &Ctx, part: PartId) -> Option<(f64, f64, Vec<NetId>)> {
     (hi > 0.0).then_some((lo, hi, nets))
 }
 
+/// The pins at the ends of the contacts in a switch's circuit: its channels, whatever their names
+fn circuit_channels(cx: &Ctx, part: PartId) -> BTreeSet<PinId> {
+    let conduction = cx.conduction();
+    if !conduction.inner.parts.contains(&part) {
+        return BTreeSet::new();
+    }
+    let b = cx.board();
+    let contacts = conduction.inner.edges.iter();
+    contacts
+        .filter(|(_, inner)| inner.kind == Kind::Contact)
+        .map(|(i, _)| &conduction.edges[*i])
+        .filter(|edge| edge.part == part)
+        .flat_map(|edge| [edge.pins.0, edge.pins.1])
+        .filter(|pin| !supply_pin(b, *pin))
+        .collect()
+}
+
+/// A diode in a switch's circuit between a channel and a supply pin
+struct Steer<'c> {
+    supply: NetId,
+    volts: f64,
+    inner: &'c InnerEdge,
+}
+
+/// The diodes by which a channel net of a switch drives a supply, and by which a supply holds it up, by the circuit: the
+/// supply that conducts first of each. `None` where the circuit has none, which does not say that there is none.
+fn steers<'c>(cx: &'c Ctx, part: PartId, net: NetId) -> (Option<Steer<'c>>, Option<Steer<'c>>) {
+    let b = cx.board();
+    let power = cx.power();
+    let mut up: Option<Steer> = None;
+    let mut down: Option<Steer> = None;
+    for (edge, inner) in inner_at(cx, net) {
+        if edge.part != part || inner.when != When::Always {
+            continue;
+        }
+        // A clamp conducts from its anode as a diode does
+        let is_up = edge.a == net && inner.kind == Kind::Diode;
+        let is_down = edge.b == net && matches!(inner.kind, Kind::Diode | Kind::Clamp);
+        let supply = edge.far(net);
+        if !(is_up || is_down) || !supply_pin(b, edge.pin_at(supply)) {
+            continue;
+        }
+        let volts = if power.is_ground(supply) {
+            0.0
+        } else if let Some(volts) = power.volts(supply) {
+            volts
+        } else {
+            continue;
+        };
+        let steer = Steer {
+            supply,
+            volts,
+            inner,
+        };
+        if is_up && up.as_ref().is_none_or(|first| volts < first.volts) {
+            up = Some(steer);
+        } else if is_down && down.as_ref().is_none_or(|first| volts > first.volts) {
+            down = Some(steer);
+        }
+    }
+    (up, down)
+}
+
 impl Check for Ana26 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -252,7 +318,9 @@ impl Check for Ana26 {
 
     /// Each fitted analog switch or multiplexer with a supply of known voltage: a channel pin (COM, NO, NC, S, D,
     /// Y, Z, D+) that sees a voltage ([`seen`]) beyond the lowest or highest supply by more than `margin`;
-    /// a tolerant part (see [`TOLERANT`]) only below its lowest supply
+    /// a tolerant part (see [`TOLERANT`]) only below its lowest supply. Where the circuit of the part is known, the
+    /// ends of its contacts are the channels too, and a diode in it from a channel to a supply says which supply counts,
+    /// also for a part that calls itself tolerant.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let margin = cx.param(&META, "margin");
@@ -265,6 +333,7 @@ impl Check for Ana26 {
             let Some((lo, hi, supplies)) = supply(cx, part) else {
                 continue;
             };
+            let channels = circuit_channels(cx, part);
             let mut by_net: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
             for pin in &b.part(part).pins {
                 let p = b.pin(*pin);
@@ -279,20 +348,26 @@ impl Check for Ana26 {
                             | EcadPinType::NoConnect
                     )
                 );
-                if let Some(net) = p
-                    .net
-                    .filter(|_| !control && !p.no_connect && channel_name(&p.name))
-                {
+                let is_channel = channels.contains(pin) || !control && channel_name(&p.name);
+                if let Some(net) = p.net.filter(|_| is_channel && !p.no_connect) {
                     by_net.entry(net).or_default().push(*pin);
                 }
             }
             let tolerant = tolerant(b, part, TOLERANT);
             let u = &b.part(part).designator;
-            let supply_text = format!("{} ({})", span_text(lo, hi), net_names(cx, &supplies));
             for (net, pins) in by_net {
+                let (up, down) = steers(cx, part, net);
+                let highest = up.as_ref().map_or(hi, |steer| steer.volts);
+                let lowest = down.as_ref().map_or(lo, |steer| steer.volts);
+                // The supplies of the whole part, but where a diode leads to one of them the channel has that one
+                let mut nets = supplies.clone();
+                if let Some(steer) = up.as_ref().filter(|steer| steer.volts < hi) {
+                    nets = vec![steer.supply];
+                }
+                let supply_text = format!("{} ({})", span_text(lowest, highest), net_names(cx, &nets));
                 for s in seen(cx, net) {
-                    let over = !tolerant && s.hi > hi + margin;
-                    let under = s.lo < lo - margin;
+                    let over = (!tolerant || up.is_some()) && s.hi > highest + margin;
+                    let under = s.lo < lowest - margin;
                     if !over && !under {
                         continue;
                     }
@@ -330,6 +405,14 @@ impl Check for Ana26 {
                             pin_list(cx, &pins),
                             span_text(s.lo, s.hi),
                         ));
+                    let ways = [(&up, over), (&down, under)].into_iter();
+                    for steer in ways.filter_map(|(steer, is_on)| steer.as_ref().filter(|_| is_on)) {
+                        f = f.fact(
+                            format!("way to {}", b.net(steer.supply).name),
+                            steer.inner.words(&|pin| b.pin_name(pin)),
+                            steer.inner.source(),
+                        );
+                    }
                     for volts in s.sources {
                         f = f.fact(
                             format!("voltage of {}", b.net(volts.net).name),
@@ -401,6 +484,83 @@ mod tests {
                 "ANA-26:net /NO_1|part U1|pin U1.5"
             ]
         );
+    }
+
+    /// The switch OWNSW between I0 on `signal` and COM, with a diode from I0 to each of these pins; VCC has 5 V and VIO
+    /// 1.8 V
+    fn own_switch(signal: &str, diodes: &[&str]) -> Vec<String> {
+        const P: &str = "passive";
+        let mut own = r#"
+[docs]
+D = "Test part, Rev. A"
+[[part]]
+name = "OWNSW"
+match = ["OWNSW*"]
+[[part.pin]]
+names = ["I0", "COM", "EN", "VCC", "VIO", "GND"]
+doc = "D p. 1"
+[part.circuit]
+[[part.circuit.switch]]
+between = ["I0", "COM"]
+on = { high = ["EN"] }
+off = "blocks"
+doc = "D p. 2"
+"#
+        .to_owned();
+        for to in diodes {
+            own += &format!("[[part.circuit.diode]]\nfrom = \"I0\"\nto = \"{to}\"\ndoc = \"D p. 3\"\n");
+        }
+        let design = crate::testing::netlist(&[
+            (
+                "U1",
+                "Analog_Switch:OWNSW",
+                "OWNSW",
+                &[
+                    ("I0", P, signal),
+                    ("COM", P, "/COM"),
+                    ("EN", "input", "/EN"),
+                    ("VCC", "power_in", "+5V"),
+                    ("VIO", "power_in", "+1V8"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "U2",
+                "Interface:OTHER",
+                "OTHER",
+                &[
+                    ("VDD", "power_in", signal),
+                    ("OUT", "output", "/EN"),
+                    ("IN", "input", "/COM"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+        ]);
+        let mut opts = crate::RunOptions::default();
+        opts.config.part_files = [("own.toml".to_owned(), own)].into();
+        let report = crate::run_with(&[&super::Ana26], &design, &opts).unwrap();
+        let found = report.findings.iter();
+        found
+            .map(|f| format!("{}: {}", f.fingerprint_names(), f.message))
+            .collect()
+    }
+
+    #[test]
+    fn the_circuit_names_the_channels_and_their_diodes() {
+        // I0 is a channel by the contact at it: 3.3 V is within the supplies, 12 V is above them
+        assert_eq!(own_switch("+3V3", &[]), Vec::<String>::new());
+        let found = own_switch("+12V", &["VCC"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("ANA-26:net +12V|part U1|pin U1.1: "), "{found}");
+        // The diode to VIO conducts at 3.3 V
+        let found = own_switch("+3V3", &["VCC", "VIO"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("ANA-26:net +3V3|part U1|pin U1.1: "), "{found}");
+        assert!(found.contains("(+1V8)"), "{found}");
     }
 
     #[test]
