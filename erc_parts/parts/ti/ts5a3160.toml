@@ -23,3 +23,21 @@ abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "forbidden"
 doc = "SCDS216E tables 6.1 and 6.3 p. 4, unused inputs p. 5"
+
+[[part.pin]]
+names = ["V+"]
+doc = "SCDS216E p. 3"
+
+# Inside: a change-over switch. It makes before it breaks: NO and NC are joined for up to 15 ns at 5 V (p. 6, p. 18).
+[[part.circuit.switch]]
+between = ["COM", "NC"]
+ohms = { typ = 0.8, max = 15.0, doc = "SCDS216E peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { low = ["IN"], powered = ["V+"] }
+off = "blocks"
+doc = "SCDS216E table 1 p. 18, isolation without supply p. 1, leakage p. 5"
+[[part.circuit.switch]]
+between = ["COM", "NO"]
+ohms = { typ = 0.8, max = 15.0, doc = "SCDS216E peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN"], powered = ["V+"] }
+off = "blocks"
+doc = "SCDS216E table 1 p. 18, isolation without supply p. 1, leakage p. 5"
