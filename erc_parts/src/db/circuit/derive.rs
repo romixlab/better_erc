@@ -4,7 +4,7 @@
 
 use circuit_model::circuit::Object;
 use circuit_model::id::{ObjectId, Ref};
-use circuit_model::kinds::{Body, Resistor};
+use circuit_model::kinds::{Body, Resistor, Switch, Target};
 use circuit_model::value::{Condition, Off};
 use erc_model::part_circuit::PartCircuit;
 use erc_model::part_data::{Behaviour, InnerPull, PartData, PinData, PullSide};
@@ -16,6 +16,12 @@ const DISCHARGE: &str = "output_discharge";
 fn is_ground(name: &str) -> bool {
     let name = name.to_ascii_uppercase();
     name.contains("GND") || name.starts_with("VSS")
+}
+
+/// Whether two lists name the same node
+fn shares(one: &[Ref], other: &[Ref]) -> bool {
+    let mut one = one.iter().filter_map(Ref::id);
+    one.any(|node| other.iter().any(|r| r.id() == Some(node)))
 }
 
 /// Fills in what follows from `circuit`. Gives the key and the message of each fact that `data` states as well.
@@ -47,12 +53,19 @@ pub fn fill(circuit: &PartCircuit, data: &mut PartData) -> Vec<(String, String)>
             twice(format!("pin.{name}.fail_safe"), "a diode of the circuit");
         }
     }
+    let load_disconnect = found.load_disconnect();
     let stated = [
-        ("reverse_blocked", data.reverse_blocked.is_some()),
-        ("load_disconnect", data.load_disconnect.is_some()),
+        (
+            "reverse_blocked",
+            data.reverse_blocked.is_some() && found.has_switch,
+        ),
+        (
+            "load_disconnect",
+            data.load_disconnect.is_some() && load_disconnect.is_some(),
+        ),
     ];
-    for (key, is_stated) in stated {
-        if is_stated && found.has_switch {
+    for (key, is_twice) in stated {
+        if is_twice {
             twice(key.to_owned(), "the switch of the circuit");
         }
     }
@@ -71,6 +84,9 @@ pub fn fill(circuit: &PartCircuit, data: &mut PartData) -> Vec<(String, String)>
     }
     if data.reverse_blocked.is_none() && !found.has_diode {
         data.reverse_blocked = found.blocks.map(|doc| Behaviour { is: true, doc });
+    }
+    if load_disconnect.is_some() {
+        data.load_disconnect = load_disconnect;
     }
     let (pulls, rd, to_supply) = (found.pulls, found.rd, found.to_supply);
     for (pin, pull) in pulls {
@@ -174,6 +190,11 @@ impl<'c> Facts<'c> {
         node.id().is_some_and(|id| self.supplies.contains(&id))
     }
 
+    /// Whether it is a pin of the part and no ground
+    fn passes(&self, node: &Ref) -> bool {
+        !self.at(node).is_empty() && !self.is_ground(node)
+    }
+
     fn element(&mut self, object: &'c Object) {
         if object.from_figure {
             return;
@@ -181,8 +202,7 @@ impl<'c> Facts<'c> {
         match &object.body {
             Body::Switch(switch) => {
                 // A switch at ground or inside the part carries no power through it
-                let passes = |node| !self.at(node).is_empty() && !self.is_ground(node);
-                if !passes(&switch.a) || !passes(&switch.b) {
+                if !self.passes(&switch.a) || !self.passes(&switch.b) {
                     return;
                 }
                 match &switch.off {
@@ -228,12 +248,105 @@ impl<'c> Facts<'c> {
         if closes.is_empty() {
             return !on.low.is_empty();
         }
-        let shares = |one: &[Ref], other: &[Ref]| {
-            let mut one = one.iter().filter_map(Ref::id);
-            one.any(|pin| other.iter().any(|r| r.id() == Some(pin)))
-        };
         let mut closes = closes.into_iter();
         closes.any(|c| shares(&c.high, &on.low) || shares(&c.low, &on.high))
+    }
+
+    /// Whether a boost converter cuts its output off from its input while it is disabled. `None` where no switch is
+    /// surely its rectifier, or what is left of the way while it is disabled is not clear.
+    fn load_disconnect(&self) -> Option<Behaviour> {
+        let mut found: Option<Behaviour> = None;
+        for object in &self.circuit.flat().objects {
+            let Body::Switch(switch) = &object.body else {
+                continue;
+            };
+            for (node, output) in [(&switch.a, &switch.b), (&switch.b, &switch.a)] {
+                let Some(is) = self.rectifier_blocks(object, switch, (node, output)) else {
+                    continue;
+                };
+                // One diode is enough to join them
+                if found.as_ref().is_none_or(|found| found.is && !is) {
+                    let doc = object.doc.clone();
+                    found = Some(Behaviour { is, doc });
+                }
+            }
+        }
+        found
+    }
+
+    /// What a switch from the switching node of a boost converter to its output leaves of the way while the converter
+    /// is disabled: `true` for nothing, `false` for a diode. The switching node is a pin with a switch to ground. A
+    /// switch to a supply of the part may be the high side of a buck converter, so it says nothing.
+    fn rectifier_blocks(
+        &self,
+        object: &Object,
+        switch: &Switch,
+        (node, output): (&Ref, &Ref),
+    ) -> Option<bool> {
+        let is_rectifier = !object.from_figure
+            && self.passes(node)
+            && self.passes(output)
+            && !self.is_supply(output);
+        if !is_rectifier {
+            return None;
+        }
+        let objects = self.circuit.flat().objects.iter();
+        let mut low_sides = objects
+            .filter(|o| !o.from_figure)
+            .filter_map(|o| match &o.body {
+                Body::Switch(s) => Some(s),
+                _ => None,
+            })
+            .filter(|s| {
+                let ends = [(&s.a, &s.b), (&s.b, &s.a)];
+                ends.iter()
+                    .any(|(a, b)| a.id() == node.id() && self.is_ground(b))
+            })
+            .peekable();
+        low_sides.peek()?;
+        match &switch.off {
+            Some(Off::DiodeFrom { from, from_figure }) => {
+                (!from_figure && from.id() == node.id()).then_some(false)
+            }
+            // Open while the converter is disabled only if a pin that lets the low side work has to let it close too
+            Some(Off::Blocks) => {
+                let on = switch.on.as_ref()?;
+                let is_enabled = low_sides
+                    .filter_map(|s| s.on.as_ref())
+                    .any(|low| self.share_a_pin(on, low));
+                (is_enabled && !self.has_other_way(object, output)).then_some(true)
+            }
+            None => None,
+        }
+    }
+
+    /// Whether two conditions ask for the same level of the same pin
+    fn share_a_pin(&self, one: &Condition, other: &Condition) -> bool {
+        let pins = |list: &[Ref]| -> Vec<Ref> {
+            let list = list.iter().filter(|r| !self.at(r).is_empty());
+            list.cloned().collect()
+        };
+        shares(&pins(&one.high), &other.high) || shares(&pins(&one.low), &other.low)
+    }
+
+    /// Whether anything but `object` joins `node` to something other than ground
+    fn has_other_way(&self, object: &Object, node: &Ref) -> bool {
+        let objects = self.circuit.flat().objects.iter();
+        let mut others = objects.filter(|o| o.id != object.id);
+        others.any(|other| {
+            let (mut is_at_node, mut goes_on) = (false, false);
+            other.body.clone().refs(&mut |target, r| {
+                if !matches!(target, Target::Terminal(_)) {
+                    return;
+                }
+                if r.id() == node.id() {
+                    is_at_node = true;
+                } else {
+                    goes_on |= !self.is_ground(r);
+                }
+            });
+            is_at_node && goes_on
+        })
     }
 
     /// A resistor from the pins at `pin` to a supply or to ground

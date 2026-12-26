@@ -7,8 +7,8 @@ match = ["Raspberry_Pi_CM4*", "CM4*"]
 
 [[part.pin]]
 names = ["GLOBAL_EN"]
-pull = { side = "up", ohms = { typ = 100e3, doc = "RP-008168-DS-4 p. 20, pin 99" }, doc = "RP-008168-DS-4 p. 27, pulled up to +5V on the module" }
-doc = "RP-008168-DS-4 p. 20, p. 27"
+pull = { side = "up", ohms = { typ = 100e3, doc = "RP-008168-DS-4 p. 20, pin 99" }, doc = "RP-008168-DS-4 p. 20, pin 99, pulled up to +5V on the module" }
+doc = "RP-008168-DS-4 p. 20, pin 99"
 
 [[part.pin]]
 names = ["EEPROM_nWP", "EEPROM_WP"]

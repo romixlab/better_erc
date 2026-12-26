@@ -104,6 +104,82 @@ fn a_fact_is_written_once() {
     );
 }
 
+/// A boost converter with its low side and `rectifier`, the rest of the switch from SW to OUT; `more` is beside them
+fn boost(rectifier: &str, more: &str) -> String {
+    format!(
+        r#"
+[[part.pin]]
+names = ["IN", "SW", "OUT", "EN", "GND"]
+doc = "DS1 p. 3"
+[[part.circuit.switch]]
+between = ["SW", "GND"]
+on = {{ high = ["EN"], powered = ["IN"] }}
+doc = "DS1 p. 4"
+[[part.circuit.switch]]
+between = ["SW", "OUT"]
+{rectifier}
+doc = "DS1 p. 5"
+{more}"#
+    )
+}
+
+const ENABLED: &str = "on = { high = [\"EN\"] }\noff = \"blocks\"";
+const DISCONNECT: &str = "load_disconnect = { is = true, doc = \"DS1 p. 9\" }\n";
+
+#[test]
+fn the_rectifier_of_a_boost_says_whether_it_disconnects_its_load() {
+    let found = |text: &str| data(text).load_disconnect.map(|b| (b.is, b.doc));
+    let page = |is: bool| Some((is, "DS1 p. 5".to_owned()));
+    assert_eq!(found(&boost(ENABLED, "")), page(true));
+    let diode = "on = { high = [\"EN\"] }\noff = { diode_from = \"SW\" }";
+    assert_eq!(found(&boost(diode, "")), page(false));
+    // The load switch has no switching node
+    assert_eq!(found(&format!("{PINS}{SWITCH}")), None);
+    let twice = errors(&format!("{DISCONNECT}{}", boost(ENABLED, "")));
+    assert_eq!(
+        twice,
+        [
+            "own.toml: part.EX1.load_disconnect: the switch of the circuit says it already: a fact is written once"
+        ]
+    );
+}
+
+/// Where the circuit does not say it, the entry may
+#[test]
+fn an_unclear_rectifier_leaves_the_statement_to_the_entry() {
+    let bypass = r#"
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+on = { low = ["EN"] }
+off = "blocks"
+doc = "DS1 p. 6"
+"#;
+    let unclear = [
+        // Closed while the converter is disabled
+        boost("on = { low = [\"EN\"] }\noff = \"blocks\"", ""),
+        // Nobody says what is left while it is open
+        boost("on = { high = [\"EN\"] }", ""),
+        boost(
+            "on = { high = [\"EN\"] }\noff = { diode_from = \"SW\", from_figure = true }",
+            "",
+        ),
+        // Another way to the output
+        boost(ENABLED, bypass),
+        // OUT is a supply of the part, as the input of a buck converter is
+        boost(
+            "on = { high = [\"EN\"], powered = [\"OUT\"] }\noff = \"blocks\"",
+            "",
+        ),
+        format!("{PINS}{SWITCH}"),
+    ];
+    for text in unclear {
+        assert_eq!(data(&text).load_disconnect, None, "{text}");
+        let stated = data(&format!("{DISCONNECT}{text}")).load_disconnect;
+        let stated = stated.map(|b| (b.is, b.doc));
+        assert_eq!(stated, Some((true, "DS1 p. 9".to_owned())), "{text}");
+    }
+}
+
 #[test]
 fn rest_may_say_what_the_elements_say() {
     let rest = r#"
