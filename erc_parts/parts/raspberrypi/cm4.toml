@@ -11,6 +11,6 @@ pull = { side = "up", ohms = { typ = 100e3, doc = "RP-008168-DS-4 p. 20, pin 99"
 doc = "RP-008168-DS-4 p. 20, p. 27"
 
 [[part.pin]]
-names = ["EEPROM_nWP"]
+names = ["EEPROM_nWP", "EEPROM_WP"]
 pull = { side = "up", ohms = { typ = 100e3, doc = "RP-008168-DS-4 p. 17, pin 20" }, doc = "RP-008168-DS-4 p. 17, pulled up to CM4_3.3V on the module" }
 doc = "RP-008168-DS-4 p. 17"

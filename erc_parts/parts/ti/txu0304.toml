@@ -33,7 +33,8 @@ doc = "SCES935A table 6-1 p. 4"
 [[part.pin]]
 names = ["B1Y", "B2Y", "B3Y", "A4Y"]
 abs_max = { volts = 6.5 }
-doc = "SCES935A table 7.1 p. 5, high-impedance or power-off state"
+fail_safe = true
+doc = "SCES935A table 7.1 p. 5, high-impedance or power-off state, power-down current p. 8, text p. 21"
 
 [[part.pin]]
 names = ["GND"]

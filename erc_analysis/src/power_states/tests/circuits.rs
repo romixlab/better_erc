@@ -542,6 +542,16 @@ fn a_given_voltage_passes_a_switch_and_stops_at_an_open_one() {
     assert_eq!(volts("low", "+5V_B"), Some(4.5));
     // Whether it is open is not known, so all of it may arrive
     assert_eq!(volts("between", "+5V_B"), Some(6.0));
+    // A rail behind a protector that opens, or may, is not surely on
+    let level = |state: &str, net: &str| {
+        let state = b.state(state);
+        (state.is_on(b.net(net)), state.is_off(b.net(net)))
+    };
+    for state in ["high", "between"] {
+        assert_eq!(level(state, "+5V_B"), (false, false), "{state}");
+        assert_eq!(level(state, "+5V_A"), (true, false), "{state}");
+    }
+    assert_eq!(level("low", "+5V_B"), (true, false));
 }
 
 #[test]

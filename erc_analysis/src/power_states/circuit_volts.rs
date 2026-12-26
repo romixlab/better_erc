@@ -248,6 +248,28 @@ fn pair(a: NetId, b: NetId) -> (NetId, NetId) {
 }
 
 impl PowerStates {
+    /// Whether every way between two nets that is closed in a state may have opened at a voltage of the span
+    pub(super) fn may_open(
+        &self,
+        (graph, between): (Graph, &Between),
+        (from, to): (NetId, NetId),
+        state: &PowerState,
+        span: Span,
+    ) -> bool {
+        let ways = between.alone(from, to).iter();
+        let mut closed = ways
+            .filter(|way| self.conducts(graph, **way, state) == Conducts::Yes)
+            .peekable();
+        closed.peek().is_some()
+            && closed.all(|way| {
+                let inner = &graph.conduction.inner.edges[way];
+                let at = |volts| self.carried(graph, *way, state, (from, volts));
+                let stays =
+                    |c: Option<Carried>| matches!(c, Some(Carried::Volts(_) | Carried::AtMost(_)));
+                !inner.opens_above.is_empty() && !(stays(at(span.min)) && stays(at(span.max)))
+            })
+    }
+
     /// What arrives at `to` of a rail's voltage in a state; `None` where every way between the two is open. All of it
     /// may arrive where no circuit is between them, or what one does is not known.
     pub(super) fn arrives(

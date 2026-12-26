@@ -48,6 +48,7 @@ name = "bias"
 between = ["Vref_B", "Vref_A"]
 on = { high = ["EN"] }
 off = "blocks"
+passes_up_to = "EN"
 from_figure = true
 doc = "SDLS972B figure 8-2 p. 13"
 [[part.circuit.diode]]

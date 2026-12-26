@@ -532,9 +532,8 @@ impl PowerStates {
             let mut fewer = causes.clone();
             fewer.remove(cause);
             let levels = self.levels(Setting {
-                causes: &fewer,
                 live: &live,
-                guess,
+                ..Setting::of(&fewer, guess)
             });
             let at = |net: NetId| levels.get(&net).copied();
             if at(off) == Some(Level::Off) && at(on) == Some(Level::On) {
@@ -543,9 +542,8 @@ impl PowerStates {
         }
         let behind = self.behind(off);
         let setting = Setting {
-            causes: &causes,
             live: &live,
-            guess,
+            ..Setting::of(&causes, guess)
         };
         let levels = self.levels(setting);
         let mut estimate = guess;

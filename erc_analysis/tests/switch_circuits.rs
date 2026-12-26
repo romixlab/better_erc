@@ -104,6 +104,10 @@ fn signal_switches_close_by_their_truth_tables() {
             "1D--D-: OE low, S low, VCC powered",
             "2D+-D+: OE low, S high, VCC powered",
             "2D--D-: OE low, S high, VCC powered",
+            "D+-D1+: OE low, S low, VCC powered",
+            "D--D1-: OE low, S low, VCC powered",
+            "D+-D2+: OE low, S high, VCC powered",
+            "D--D2-: OE low, S high, VCC powered",
         ])
     );
     // SCDS339B table 1 p. 11

@@ -19,7 +19,7 @@ vil = { of_supply = 0.25 }
 doc = "SCDS277C tables 5.1 and 5.3 p. 4"
 
 [[part.pin]]
-names = ["1D+", "1D-", "2D+", "2D-", "D+", "D-"]
+names = ["1D+", "1D-", "2D+", "2D-", "D+", "D-", "D1+", "D1-", "D2+", "D2-"]
 abs_max = { volts = 7.0 }
 operating_max = { volts = 5.5 }
 doc = "SCDS277C tables 5.1 and 5.3 p. 4"
@@ -28,7 +28,22 @@ doc = "SCDS277C tables 5.1 and 5.3 p. 4"
 names = ["VCC"]
 doc = "SCDS277C table 4-1 p. 3"
 
-# Inside: a transistor for each line, with a charge pump at its gate
+# Inside: a transistor for each line, with a charge pump at its gate. Some symbols put the number of the port behind the
+# letter.
+[part.circuit]
+pins = ["1D+", "1D-", "2D+", "2D-", "D+", "D-", "D1+", "D1-", "D2+", "D2-", "S", "OE", "VCC"]
+[[part.circuit.pin]]
+name = "D1+"
+node = "1D+"
+[[part.circuit.pin]]
+name = "D1-"
+node = "1D-"
+[[part.circuit.pin]]
+name = "D2+"
+node = "2D+"
+[[part.circuit.pin]]
+name = "D2-"
+node = "2D-"
 [[part.circuit.repeat]]
 names = { D = ["D+", "D-"], D1 = ["1D+", "1D-"], D2 = ["2D+", "2D-"] }
 [[part.circuit.repeat.switch]]

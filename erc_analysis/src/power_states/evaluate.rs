@@ -16,6 +16,12 @@ pub(super) type Levels = BTreeMap<NetId, Level>;
 /// No net
 static NO_NETS: BTreeSet<NetId> = BTreeSet::new();
 
+/// No feed
+static NO_STEPS: BTreeSet<Step> = BTreeSet::new();
+
+/// The nets that power passes between, from the first to the second
+pub(super) type Step = (NetId, NetId);
+
 /// What a state is worked out for
 #[derive(Clone, Copy)]
 pub(super) struct Setting<'a> {
@@ -23,6 +29,8 @@ pub(super) struct Setting<'a> {
     pub causes: &'a BTreeSet<Cause>,
     /// The nets that have power as the project says, though nothing shows where it comes from
     pub live: &'a BTreeSet<NetId>,
+    /// Where a protector may have opened at the voltage of the state
+    pub opened: &'a BTreeSet<Step>,
     /// Takes everything unknown as on, but for the parts the causes name
     pub guess: bool,
 }
@@ -32,6 +40,7 @@ impl<'a> Setting<'a> {
         Self {
             causes,
             live: &NO_NETS,
+            opened: &NO_STEPS,
             guess,
         }
     }
@@ -105,6 +114,7 @@ impl PowerStates {
         let Setting {
             causes,
             live,
+            opened,
             guess,
         } = setting;
         let mut levels: Levels = self
@@ -164,7 +174,10 @@ impl PowerStates {
                 if from <= to || causes.contains(&Cause::Stated(feed.to)) {
                     continue;
                 }
-                let level = from.min(self.condition(feed, &levels, before, setting));
+                let mut level = from.min(self.condition(feed, &levels, before, setting));
+                if opened.contains(&(feed.from, feed.to)) {
+                    level = level.min(unclear);
+                }
                 if level > to {
                     levels.insert(feed.to, level);
                     open.push(feed.to);

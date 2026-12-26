@@ -216,7 +216,7 @@ fn a_pass_gate_translator_joins_its_channels_and_its_references() {
     let mut expected = set(&[
         "A1 - B1 9 ohm up to Vref_A: EN high",
         "A2 - B2 9 ohm up to Vref_A: EN high",
-        "Vref_A - Vref_B: EN high, from a figure",
+        "Vref_A - Vref_B up to EN: EN high, from a figure",
         "GND > Vref_A: always, from a figure",
         "GND > Vref_B: always, from a figure",
     ]);

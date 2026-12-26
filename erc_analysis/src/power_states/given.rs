@@ -6,7 +6,7 @@
 //! whether it is on, the voltage does. It does not switch on what the state switches off.
 
 use super::circuit_volts::Between;
-use super::evaluate::{ROUNDS_MAX, Setting};
+use super::evaluate::{ROUNDS_MAX, Setting, Step};
 use super::{ALL_ON, Cause, Graph, Level, OFF, PowerState, PowerStates};
 use crate::power_tree::{PowerTree, Span, VoltageBy};
 use erc_model::{NetId, Provenance};
@@ -83,21 +83,34 @@ impl PowerStates {
             levels,
             volts: BTreeMap::new(),
         };
-        self.pass_on(volts, &mut state, tree, graph);
+        let opened = self.pass_on(volts, &mut state, tree, graph);
+        if !opened.is_empty() {
+            // What the project gives a voltage has power, whatever a protector before it does
+            let is_on = |net: &NetId| state.levels.get(net) != Some(&Level::Off);
+            let live: BTreeSet<NetId> = volts.keys().copied().filter(is_on).collect();
+            state.levels = self.levels(Setting {
+                live: &live,
+                opened: &opened,
+                ..Setting::of(&state.causes, guess)
+            });
+            self.pass_on(volts, &mut state, tree, graph);
+        }
         state
     }
 
     /// Gives a state its voltages: those stated for it, also of the rails that take theirs from one of them through a
-    /// link or a load switch. A switch with a circuit passes what it lets through in the state.
+    /// link or a load switch. A switch with a circuit passes what it lets through in the state. Gives where a protector
+    /// may open at the voltage.
     fn pass_on(
         &self,
         stated: &BTreeMap<NetId, Span>,
         state: &mut PowerState,
         tree: &PowerTree,
         graph: Graph,
-    ) {
+    ) -> BTreeSet<Step> {
+        let mut opened = BTreeSet::new();
         if stated.is_empty() {
-            return;
+            return opened;
         }
         let ways: Vec<Vec<NetId>> = tree
             .voltages
@@ -112,13 +125,18 @@ impl PowerStates {
         // The limit of a switch may be a rail that takes its own voltage from a stated one, so again until they agree
         for _ in 0..ROUNDS_MAX {
             let mut volts = stated.clone();
+            opened.clear();
             for way in &ways {
                 let stated = way.first().and_then(|net| stated.get(net));
                 let (Some(stated), Some(last)) = (stated, way.last()) else {
                     continue;
                 };
                 let span = way.windows(2).try_fold(*stated, |span, step| {
-                    self.arrives((graph, &between), (step[0], step[1]), state, span)
+                    let step = (step[0], step[1]);
+                    if self.may_open((graph, &between), step, state, span) {
+                        opened.insert(step);
+                    }
+                    self.arrives((graph, &between), step, state, span)
                 });
                 if let Some(span) = span {
                     volts.insert(*last, span);
@@ -128,9 +146,10 @@ impl PowerStates {
             let is_settled = between.is_empty() || volts == state.volts;
             state.volts = volts;
             if is_settled {
-                return;
+                break;
             }
         }
+        opened
     }
 
     /// The causes that take a net off by themselves, else the fewest that do it together; none for a net that is off
