@@ -24,7 +24,7 @@ pub fn harness_color(kind: HarnessKind, tokens: &Tokens) -> Color32 {
     let kinds = &tokens.colors.kinds;
     match kind {
         HarnessKind::I2c => kinds.sideband,
-        HarnessKind::Interface(_) => kinds.data,
+        HarnessKind::Interface(_) | HarnessKind::Pair => kinds.data,
         HarnessKind::Bus => kinds.contract,
         HarnessKind::Signals => tokens.colors.text_muted,
         HarnessKind::Supply => kinds.power,

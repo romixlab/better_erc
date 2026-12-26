@@ -1,8 +1,14 @@
 //! The whole design as black boxes with the harnesses between them (VIEW-9, VIEW-61). `query.rs` has what is asked,
-//! `diagram.rs` the canvas, `panel.rs` the page's panel with the level and what is shown. The boxes and lines
-//! themselves are drawn by the crate `erc_diagram`.
+//! `diagram.rs` the canvas with `keys.rs` for its keys and `minor.rs` for the harnesses that show with the selection,
+//! `doors.rs` what opens and closes, `panel.rs` the page's panel with the level and what is shown, `own.rs` the
+//! controls for the blocks of the project file (VIEW-62). The boxes and lines themselves are drawn by the crate
+//! `erc_diagram`.
 
 mod diagram;
+mod doors;
+mod keys;
+mod minor;
+mod own;
 pub(crate) mod panel;
 mod query;
 
@@ -15,6 +21,7 @@ use crate::views::power::export;
 use better_erc::workspace::Scope;
 use better_erc::workspace::query::BlockDiagram;
 use diagram::Canvas;
+use doors::Doors;
 use std::sync::Arc;
 use ve_app::prelude::*;
 use ve_theme::{ActionButton, EmptyState};
@@ -65,7 +72,7 @@ impl Widget for BlocksView {
                 (&projects, &scope),
                 (WHAT, &blocks),
                 &mut out,
-                |ui, diagrams, out| self.show(ui, (&focus, &filter), diagrams, out),
+                |ui, diagrams, out| self.show(ui, &focus, (&scope, &filter), diagrams, out),
             );
         });
         session.apply(out);
@@ -74,7 +81,9 @@ impl Widget for BlocksView {
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
             about: "The open designs as blocks with the harnesses between them. A click on a block or a line selects \
-                    its parts or nets, a double click on a block shows it on its sheet."
+                    its parts or nets, a double click on a block shows it on its sheet. With the pointer on the \
+                    diagram the arrows go from block to block, Enter opens one, Escape closes it, and F shows the \
+                    whole diagram."
                 .into(),
             ..FrameSpec::default()
         }
@@ -85,20 +94,25 @@ impl BlocksView {
     fn show(
         &mut self,
         ui: &mut Ui,
-        (focus, filter): (&Focus, &BlocksFilter),
+        focus: &Focus,
+        (scope, filter): (&Scope, &BlocksFilter),
         diagrams: &Arc<Vec<BlockDiagram>>,
         out: &mut Vec<Request>,
     ) {
         if diagrams.iter().all(|d| d.blocks.is_empty()) {
+            self.canvas.forget();
             let _nothing_to_click = EmptyState::new("No blocks")
                 .text("The boards in scope have no sheet, IC or connector. The panel lists the parts and why.")
                 .show(ui);
             return;
         }
-        self.canvas.show(ui, focus, (diagrams, &filter.shown), out);
+        if let Some(wanted) = self.canvas.show(ui, focus, (diagrams, filter), out) {
+            panel::ask(scope, wanted, out);
+        }
     }
 
-    /// The buttons that open the block clicked last into what it holds, and close it or the one it is in
+    /// The buttons that open the marked block into what it holds, and close it or the one it is in; the same for a
+    /// sheet and its box
     fn open_and_close(
         &self,
         ui: &mut Ui,
@@ -106,48 +120,31 @@ impl BlocksView {
         diagrams: &[BlockDiagram],
         out: &mut Vec<Request>,
     ) {
-        let picked = self.canvas.picked(diagrams);
-        let block = picked.and_then(|(diagram, id)| diagram.block(id));
-        let opens = block.filter(|b| b.can_open && !b.is_open).map(|b| &b.id);
-        let closes = block.and_then(|b| match b.is_open {
-            true => Some(&b.id),
-            false => b.parent.as_ref(),
-        });
-        // What the level itself opens does not close
-        let closes = closes.filter(|id| filter.open.contains(*id));
-        let why_not_open = match block {
-            None => "Click a block first",
-            Some(b) if b.is_open => "The block is open",
-            Some(_) => "The block holds nothing more",
-        };
-        let why_not_closed = match block {
-            None => "Click an open block or one inside it first",
-            Some(_) => "The block is in no block that was opened",
-        };
-        let open = ActionButton::new("Open block", "Show in place what the block holds")
-            .disabled_because(opens.is_none().then_some(why_not_open));
-        if ui.add(open).clicked()
-            && let Some(id) = opens
-        {
-            let mut wanted = filter.clone();
-            wanted.open.insert(id.clone());
-            panel::ask(scope, wanted, out);
-        }
-        let close = ActionButton::new("Close block", "Show the open block as one box again")
-            .disabled_because(closes.is_none().then_some(why_not_closed));
-        if ui.add(close).clicked()
-            && let Some(id) = closes
-        {
-            let mut wanted = filter.clone();
-            wanted.open.remove(id);
-            panel::ask(scope, wanted, out);
+        let Doors { opens, closes } = Doors::of(self.canvas.picked(), diagrams, filter);
+        let open = "Show in place what the block or the sheet holds";
+        let close = "Show the open block or the sheet as one box again";
+        for (label, key, help, wanted) in [
+            ("Open block", "Enter", open, opens),
+            ("Close block", "Esc", close, closes),
+        ] {
+            let button = ActionButton::new(label, help)
+                .key(key)
+                .disabled_because(wanted.as_ref().err().copied());
+            if ui.add(button).clicked()
+                && let Ok(wanted) = wanted
+            {
+                panel::ask(scope, wanted, out);
+            }
         }
     }
 
     fn save_button(&self, ui: &mut Ui, session: &Session, diagrams: &[BlockDiagram]) {
         let missing = (!self.canvas.is_drawn()).then_some("There is no diagram yet");
-        let button = ActionButton::new("Save SVG…", "Save the diagram as it is shown to a file")
-            .disabled_because(missing);
+        let button = ActionButton::new(
+            "Save SVG…",
+            "Save the diagram to a file, with its open blocks and folded sheets",
+        )
+        .disabled_because(missing);
         if ui.add(button).clicked()
             && let Some(svg) = self.canvas.to_svg()
         {

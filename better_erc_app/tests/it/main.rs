@@ -3,6 +3,9 @@
 mod agent;
 mod agent_door;
 mod blocks;
+mod blocks_inspector;
+mod blocks_own;
+mod blocks_page;
 mod boards;
 mod buses;
 mod calc;

@@ -172,6 +172,8 @@ pub enum LeftoverReason {
     TestPoint,
     /// It is on supplies and grounds only, and nothing says whom it serves
     OnlySupplies,
+    /// These ICs on its sheet take its rail, and none of them is nearer
+    EquallyNear(Vec<String>),
     /// None of its pins is on a net with another part
     Unconnected,
     /// No IC or connector is found that it serves
@@ -188,6 +190,9 @@ impl fmt::Display for LeftoverReason {
             LeftoverReason::NotFitted => f.write_str("not fitted"),
             LeftoverReason::TestPoint => f.write_str("test point"),
             LeftoverReason::OnlySupplies => f.write_str("on supplies only"),
+            LeftoverReason::EquallyNear(ics) => {
+                write!(f, "between {}: none is nearer", ics.join(", "))
+            }
             LeftoverReason::Unconnected => f.write_str("not connected"),
             LeftoverReason::ServesNothing => f.write_str("no IC or connector it serves"),
             LeftoverReason::Hidden(block) => {
@@ -220,16 +225,19 @@ pub struct Harness {
     pub name: String,
     pub flow: HarnessFlow,
     pub lines: Vec<HarnessLine>,
+    /// A single plain signal that no analysis names: the page can leave it out until its block is selected
+    pub is_minor: bool,
 }
 
 impl Harness {
-    /// How many signals it carries; for supplies, how many of them
+    /// How many signals it carries, a differential pair as one; for supplies, how many of them
     pub fn count(&self) -> usize {
-        let signals = self.lines.iter().filter(|l| !l.carries.is_power()).count();
-        if signals == 0 {
-            self.lines.len()
-        } else {
-            signals
+        let signals = self.lines.iter().filter(|l| !l.carries.is_power());
+        let (halves, single): (Vec<_>, Vec<_>) = signals.partition(|l| l.pair.is_some());
+        let pairs: BTreeSet<_> = halves.iter().map(|l| &l.pair).collect();
+        match single.len() + pairs.len() {
+            0 => self.lines.len(),
+            signals => signals,
         }
     }
 
@@ -247,6 +255,8 @@ pub enum HarnessKind {
     I2c,
     /// An interface the analyses know
     Interface(InterfaceKind),
+    /// Differential pairs that are on no known interface
+    Pair,
     /// Nets of one name with a run of numbers
     Bus,
     /// The other signals between two blocks
@@ -262,6 +272,7 @@ impl HarnessKind {
         match self {
             HarnessKind::I2c => "I2C",
             HarnessKind::Interface(kind) => kind.name(),
+            HarnessKind::Pair => "Differential pair",
             HarnessKind::Bus => "Bus",
             HarnessKind::Signals => "Signals",
             HarnessKind::Supply => "Supply",
@@ -293,12 +304,18 @@ pub struct HarnessLine {
     pub members: Vec<ItemRef>,
     /// What it does on its interface (`SCK`)
     pub signal: Option<String>,
+    /// The differential pair it is a half of; the two halves have the same text
+    pub pair: Option<String>,
     pub carries: NetPower,
     pub flow: HarnessFlow,
     /// Its pins in block `a`
     pub a: Vec<Named>,
     /// Its pins in block `b`
     pub b: Vec<Named>,
+    /// The levels its pins in block `a` signal at, V, the lowest first; empty when not known
+    pub a_volts: Vec<f64>,
+    /// The levels its pins in block `b` signal at, V, the lowest first; empty when not known
+    pub b_volts: Vec<f64>,
 }
 
 /// A part by its board

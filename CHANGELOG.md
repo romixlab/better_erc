@@ -17,6 +17,20 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The nets between two blocks are one harness, and the inspector lists them with both ends (VIEW-61).
 - The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
 - `berc blocks` gives the block diagram of a design as text or JSON (TOOL-31).
+- The Blocks page names, changes, hides, and deletes blocks of the project file (VIEW-62).
+- A linked board brings the named blocks of its own project file into the diagram (VIEW-62).
+- Block diagram: supply and protection parts go to the block they serve, equal channels show once with a count (VIEW-9).
+- Each block says what it is: interfaces, volts, rated current, and what connectors bring in (VIEW-9).
+- Blocks page: sheets are frames that fold, minor harnesses show with the selection, keys move between blocks (VIEW-9).
+- A harness keeps its interface name through series parts, level shifters and isolators; pairs have names (VIEW-61).
+- The inspector shows a harness of one net, both nets of a link, and signal levels (VIEW-61).
+- The text of `berc blocks` groups blocks by kind; `--harnesses` lists every harness with its nets (TOOL-31).
+- The book has a page about the block diagram (VIEW-9, TOOL-31).
+
+### Fixed
+
+- An edit of an inline table keeps the comment at the end of the project file (VIEW-62).
+- An edit that removes an entry keeps the comments that are not about it, also with Windows line ends (CFG-12).
 
 ## [0.28.0] - 2026-12-26
 
