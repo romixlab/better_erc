@@ -6,6 +6,7 @@
 //! a CMOS input) is marked assumed, so a finding that rests on it is an estimate.
 
 mod channels;
+mod circuit_pulls;
 mod context;
 mod family;
 mod grammar;
@@ -17,6 +18,7 @@ mod tests;
 mod words;
 
 pub use channels::TransistorPins;
+pub use circuit_pulls::{CircuitPull, circuit_pulls};
 
 use crate::class::PartClasses;
 use crate::power::Power;

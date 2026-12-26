@@ -22,7 +22,7 @@ use crate::value::Values;
 use erc_model::part_circuit::PartCircuit;
 use erc_model::part_data::PartEntry;
 use erc_model::{Board, NetId, PartClass, PartId, PinId, View};
-use inner::{Inner, Stopped};
+use inner::{Inner, InnerEdge, Stopped};
 use reader::{Channel, Reader};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -281,6 +281,16 @@ impl Conduction {
         self.inner.stopped.extend(reduced.stopped);
         self.inner.parts.insert(reader.part);
         true
+    }
+
+    /// What a circuit says of an edge of this graph, with the edge's index; `None` for one that no circuit gave
+    pub fn inner_of(&self, edge: &Edge) -> Option<(usize, &InnerEdge)> {
+        if !self.inner.parts.contains(&edge.part) {
+            return None;
+        }
+        let mut own = self.inner.edges.iter();
+        let (i, inner) = own.find(|(i, _)| self.edges[**i] == *edge)?;
+        Some((*i, inner))
     }
 
     /// The edge that joins two pins of a part by its circuit, or an element that may

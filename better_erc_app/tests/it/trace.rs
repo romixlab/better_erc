@@ -469,3 +469,10 @@ fn a_divider_is_one_side_of_its_tap() {
     h.get_by_label_contains("1 net,");
     h.snapshot("trace_divider");
 }
+
+#[test]
+fn a_step_through_a_chip_says_when_the_way_inside_is_closed() {
+    let mut h = trace("bkf-10_translator_pull_ups", "net:/IO_1", trace_view);
+    h.get_by_label_contains("2 nets,");
+    h.snapshot("trace_inside_a_chip");
+}

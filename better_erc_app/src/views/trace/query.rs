@@ -119,6 +119,8 @@ pub struct Through {
     pub class: Option<String>,
     pub value: Option<String>,
     pub effect: Effect,
+    /// The way inside the part and when it is closed, where a part file holds its circuit
+    pub inside: Option<String>,
     /// The rails that supply it
     pub rails: Vec<Rail>,
 }

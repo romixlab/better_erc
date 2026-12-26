@@ -1,6 +1,8 @@
 //! What the app's inspector asks about one item: a part, a pin, a net, a sheet and the drawn things.
 
-use better_erc::workspace::query::{DrawnFacts, NetFacts, PullSide, SheetFacts};
+use better_erc::workspace::query::{
+    DrawnFacts, NetFacts, NoCircuit, PullSide, SheetFacts, WayState,
+};
 use better_erc::workspace::{
     DrawnKind, Item, ItemRef, Nth, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions,
 };
@@ -189,4 +191,32 @@ fn a_label_has_its_other_places_and_a_text_the_parts_it_names() {
     let texts = drawn(&on, "draw-57_repeated_circuit", DrawnKind::Text);
     let named: Vec<Vec<&str>> = texts.iter().map(|(_, d)| names(&d.mentions)).collect();
     assert!(named.contains(&vec!["R204", "C202"]), "{named:?}");
+}
+
+#[test]
+fn a_chip_and_its_pins_have_the_ways_inside() {
+    let on = design("bkf-10_translator_pull_ups");
+    let shifter = || Nth::first("U2");
+    let facts = |it: Item| on.circuit_facts(&item(&on, it)).expect("on the board");
+    let circuit = facts(Item::Part(shifter())).expect("its part file has a circuit");
+    assert_eq!(circuit.entry, "TXS0102");
+    assert_eq!(circuit.stopped, Vec::<String>::new());
+    assert!(circuit.ways.iter().all(|w| !w.doc.is_empty()));
+    assert!(circuit.ways.iter().all(|w| w.conducts == WayState::Closed));
+
+    // A pin has only the ways that end at its net
+    let pin = Item::Pin {
+        part: shifter(),
+        pin: Nth::first("1"),
+    };
+    let own = facts(pin).expect("the same circuit").ways;
+    assert!(!own.is_empty() && own.len() < circuit.ways.len(), "{own:?}");
+    assert!(own.iter().all(|w| circuit.ways.contains(w)));
+
+    let without =
+        design(SENSORS).circuit_facts(&item(&design(SENSORS), Item::Part(Nth::first("U5"))));
+    let Some(Err(NoCircuit::Entry { entry, .. })) = without else {
+        panic!("an entry without a circuit: {without:?}");
+    };
+    assert_eq!(entry, "TCA6408A");
 }

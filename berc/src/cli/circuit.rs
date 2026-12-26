@@ -1,5 +1,7 @@
 //! `berc circuit`: schematics of any source as one representation, shown as text and written to a file.
 
+mod part;
+
 use super::{error, remark};
 use better_erc::model::{Files, ReadError};
 use circuit_model::{Library, text};
@@ -33,6 +35,9 @@ pub(super) enum CircuitCommand {
         #[arg(long)]
         no_drawing: bool,
     },
+    /// Print the circuit inside a part, as its built-in part file holds it
+    #[command(after_help = part::AFTER_HELP)]
+    Part(part::PartArgs),
     /// Write a circuit as a circuit file (.circuit) or in the text form (.toml)
     ///
     /// A circuit file that is there gets the changes as one more edit, and what it was stays readable. Any other file
@@ -75,6 +80,7 @@ pub(super) fn circuit(command: &CircuitCommand) -> ExitCode {
             edit,
             no_drawing,
         } => show(source, *edit, !no_drawing),
+        CircuitCommand::Part(args) => part::show(args),
         CircuitCommand::Convert { source, to, force } => convert(source, to, *force),
     };
     match done {

@@ -25,6 +25,7 @@ pub(crate) mod usb_vbus;
 pub(crate) mod usb_vbus_ports;
 
 use crate::Ctx;
+use crate::conn::circuit_protect::protectors;
 use crate::text::designators;
 use erc_analysis::access::series_neighbours;
 use erc_analysis::connector::{TypeCPin, is_plug, type_c_pins};
@@ -250,6 +251,16 @@ pub(crate) fn behind_protector(cx: &Ctx, pin: PinId) -> Vec<NetId> {
     let p = b.pin(pin);
     if !cx.fitted(p.part) || !cx.classes().get(p.part).is_ic() {
         return Vec::new();
+    }
+    // A circuit says more than the names, for the lines that watch a voltage; the supply switch of a port does too
+    let by_circuit = p.net.filter(|net| !cx.power().is_power_net(*net));
+    let by_circuit = by_circuit.into_iter().flat_map(|net| protectors(cx, net));
+    let by_circuit: Vec<NetId> = by_circuit
+        .filter(|protector| protector.part == p.part)
+        .map(|protector| protector.far)
+        .collect();
+    if !by_circuit.is_empty() {
+        return by_circuit;
     }
     let others = other_sides(&p.name);
     b.part(p.part)

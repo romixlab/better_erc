@@ -133,3 +133,16 @@ fn a_cut_circuit_file_says_what_is_lost() {
     let (code, _, e) = run(&["circuit", "show", &file]);
     assert!(matches!(code, Some(1 | 2)) && !e.is_empty(), "{code:?} {e}");
 }
+
+#[test]
+fn a_part_prints_the_circuit_of_its_part_file() {
+    let (code, text, _) = run(&["circuit", "part", "AOZ1375DI-01"]);
+    assert_eq!(code, Some(0));
+    assert!(text.contains("[[part.circuit.switch]]"), "{text}");
+    let (code, names, _) = run(&["circuit", "part", "--list"]);
+    assert_eq!(code, Some(0));
+    assert!(names.lines().any(|l| l == "TXS0102"), "{names}");
+    let (code, _, notes) = run(&["circuit", "part", "LP2985"]);
+    assert_eq!(code, Some(2));
+    assert!(notes.contains("[part.circuit] in "), "{notes}");
+}

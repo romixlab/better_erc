@@ -19,6 +19,7 @@
 //! On a board that a linked one was taken off (NET-29, [`Board::open`]) every state has the open connectors absent: what
 //! came through them is off. Only the states the project names are listed there.
 
+mod circuit_volts;
 mod circuits;
 mod conducts;
 mod control;
@@ -40,6 +41,7 @@ use evaluate::Setting;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
+pub use circuit_volts::Carried;
 pub use conducts::{Conducts, Graph, Unsure};
 pub use given::GivenState;
 

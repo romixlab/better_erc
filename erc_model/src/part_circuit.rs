@@ -5,7 +5,7 @@
 use crate::part_data::Figure;
 use circuit_model::circuit::{Circuit, ModelError, Object};
 use circuit_model::id::{ObjectId, Ref};
-use circuit_model::kinds::Body;
+use circuit_model::kinds::{Body, Scripted};
 use circuit_model::value::{Limits, Quantity};
 use std::collections::BTreeMap;
 
@@ -15,6 +15,46 @@ pub struct PartCircuit {
     drawn: Circuit,
     flat: Circuit,
     nested: BTreeMap<String, Circuit>,
+    scripts: BTreeMap<ObjectId, Result<ScriptTable, String>>,
+}
+
+/// The state of a pin that a script is asked about
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum PinState {
+    High,
+    Low,
+    /// Nothing says the level
+    Unknown,
+    /// The pin has no supply
+    Unpowered,
+}
+
+/// What a script says of two pins
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ScriptAnswer {
+    Closed,
+    Open,
+    Unknown,
+}
+
+/// What a script answers in every state of the pins it reads. It is worked out once, when the part file is read, so
+/// that no analysis runs a script.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ScriptTable {
+    /// The names of the pins it reads
+    pub pins: Vec<String>,
+    /// The pins it tells of, two by two
+    pub pairs: Vec<(String, String)>,
+    pub rows: Vec<ScriptRow>,
+}
+
+/// One state of the pins
+#[derive(Clone, Debug, PartialEq)]
+pub struct ScriptRow {
+    /// In the order of [`ScriptTable::pins`]
+    pub states: Vec<PinState>,
+    /// In the order of [`ScriptTable::pairs`]
+    pub answers: Vec<ScriptAnswer>,
 }
 
 impl PartCircuit {
@@ -31,6 +71,7 @@ impl PartCircuit {
             flat: drawn.unrolled()?,
             drawn,
             nested,
+            scripts: BTreeMap::new(),
         })
     }
 
@@ -47,6 +88,33 @@ impl PartCircuit {
     /// The circuits that its nested parts name ([`circuit_model::kinds::Part::circuit`]), by name
     pub fn nested(&self) -> &BTreeMap<String, Circuit> {
         &self.nested
+    }
+
+    /// The circuit with what `run` gives for each `scripted` part of it: the table of its answers, or why there is none
+    #[must_use]
+    pub fn with_scripts(
+        mut self,
+        run: &dyn Fn(&Scripted) -> Result<ScriptTable, String>,
+    ) -> PartCircuit {
+        let scripted = self.flat.objects.iter().filter_map(|o| match &o.body {
+            Body::Scripted(scripted) => Some((o.id, run(scripted))),
+            _ => None,
+        });
+        self.scripts = scripted.collect();
+        self
+    }
+
+    /// What the script of a `scripted` part answers.
+    ///
+    /// # Errors
+    ///
+    /// Why there is no table.
+    pub fn script(&self, object: ObjectId) -> Result<&ScriptTable, &str> {
+        match self.scripts.get(&object) {
+            Some(Ok(table)) => Ok(table),
+            Some(Err(why)) => Err(why),
+            None => Err("its script is not run"),
+        }
     }
 
     /// The name of the node or device that a reference finds

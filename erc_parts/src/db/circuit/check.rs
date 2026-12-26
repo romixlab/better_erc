@@ -23,7 +23,10 @@ impl Problems<'_> {
             self.sources(circuit);
         }
         let circuit = match PartCircuit::new(found.circuit, found.nested) {
-            Ok(circuit) => circuit,
+            Ok(circuit) => circuit.with_scripts(&|scripted| {
+                circuit_script::table(scripted, &circuit_script::Limits::default())
+                    .map_err(|e| e.to_string())
+            }),
             Err(e) => return self.add("circuit", e.to_string()),
         };
         let known: BTreeSet<&str> = circuit.parameters().collect();

@@ -374,6 +374,27 @@ berc circuit show loadswitch.kicad_sch --no-drawing
 
 <!-- berc:from-end -->
 
+<!-- berc:from command circuit part -->
+
+Print the circuit inside a part, as its built-in part file holds it.
+
+```sh
+berc circuit part [OPTIONS] [NAME]
+```
+
+- `[NAME]`: The part number or the name of the entry
+- `--list`: List the parts with a circuit
+
+Exit codes: 0 done, 2 no such part, or a part without a circuit.
+
+```sh
+berc circuit part AOZ1375DI
+berc circuit part TXS0102DCUR
+berc circuit part --list
+```
+
+<!-- berc:from-end -->
+
 <!-- berc:from command circuit convert -->
 
 Write a circuit as a circuit file (.circuit) or in the text form (.toml).

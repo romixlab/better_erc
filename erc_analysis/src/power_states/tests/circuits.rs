@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::conduction::inner::Kind;
+use erc_model::part_data::PullSide;
 
 const P: &str = "passive";
 
@@ -166,4 +167,63 @@ fn a_driver_that_no_state_sets_is_named() {
         why.text(&b.board),
         "U3.3 (PA0) drives it, and no power state says at which level"
     );
+}
+
+#[test]
+fn a_closed_switch_passes_the_voltage_and_a_diode_at_most_it() {
+    let pins = aoz("+5V", "/OUT", "/EN");
+    let file = own("{ diode_from = \"VBUS\" }", "high = [\"EN\"]");
+    let rows: [Row; 3] = [
+        usb!("J1", "+5V"),
+        two!("R1", "Device:R", "10k", "/EN", "GND"),
+        mcu!("U3", "+5V", "/EN"),
+    ];
+    let b = own_board(&pins, &rows, &file);
+    let graph = Graph {
+        board: &b.board,
+        power: &b.power,
+        conduction: &b.conduction,
+    };
+    let carried = |state: &str, kind: Kind, from: &str| {
+        let state = b.states.states.iter().find(|s| s.name == state).unwrap();
+        let mut own = b.conduction.inner.edges.iter();
+        let (i, _) = own.find(|(_, inner)| inner.kind == kind).unwrap();
+        b.states
+            .carried(graph, *i, state, (b.net(from), 5.0))
+            .unwrap()
+    };
+    assert_eq!(carried(ALL_ON, Kind::Contact, "+5V"), Carried::Volts(5.0));
+    assert_eq!(carried(OFF, Kind::Contact, "+5V"), Carried::Nothing);
+    assert_eq!(carried(OFF, Kind::Diode, "/OUT"), Carried::AtMost(5.0));
+    assert_eq!(carried(OFF, Kind::Diode, "+5V"), Carried::Nothing);
+}
+
+#[test]
+fn a_translator_has_its_pull_ups_with_their_condition() {
+    let pins = [
+        ("A1", "bidirectional", "/A"),
+        ("B1", "bidirectional", "/B"),
+        ("VCCA", "power_in", "+1V8"),
+        ("VCCB", "power_in", "+3V3"),
+        ("OE", "input", "/OE"),
+        ("GND", "power_in", "GND"),
+    ];
+    let row = ("U1", "Logic:TXS0102", "TXS0102", "Translator", &pins[..]);
+    let b = Bench::with_parts(&[row], &[]);
+    let part = b.board.part_by_designator("U1").unwrap();
+    let pulls = |nth: usize| {
+        let pin = b.board.part(part).pins[nth];
+        crate::pins::circuit_pulls(&b.board, &b.power, &b.conduction, pin)
+    };
+    let [pull] = pulls(0)[..] else {
+        panic!("one pull-up: {:?}", pulls(0));
+    };
+    assert_eq!((pull.side, pull.to), (PullSide::Up, b.net("+1V8")));
+    assert_eq!(pull.inner.ohms.as_ref().unwrap().typ, Some(10e3));
+    let name = |pin: PinId| b.board.pin(pin).name.clone();
+    assert_eq!(
+        pull.inner.when.words(&name),
+        "OE is high and VCCA has its supply"
+    );
+    assert_eq!(pulls(4), []);
 }

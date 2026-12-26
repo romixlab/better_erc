@@ -418,6 +418,11 @@ fn through(id: &str, part: &Through) -> Node {
         |v| Row::new("value", v),
     );
     node = node.row(value).row(effect_row(&part.effect));
+    if let Some(inside) = &part.inside {
+        // The row cuts a long text
+        let help = format!("{inside}, as the part file describes the chip");
+        node = node.row(Row::new("inside", inside.as_str()).tooltip(help));
+    }
     if part.has_more_pins {
         node = node.row(Row::new(
             "pins",

@@ -12,7 +12,7 @@
 //! | Calculations | [`Selection::calculate`] |
 //! | Blocks | [`Selection::blocks`] |
 //! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
-//! | One item in full | [`Selection::part_facts`], [`Selection::pin_facts`], [`Selection::net_facts`], [`Selection::sheet_facts`], [`Selection::drawn_facts`] |
+//! | One item in full | [`Selection::part_facts`], [`Selection::pin_facts`], [`Selection::circuit_facts`], [`Selection::net_facts`], [`Selection::sheet_facts`], [`Selection::drawn_facts`] |
 //!
 //! Linked boards are asked as one circuit: a net that runs over a connector is one row with its members, and a level
 //! is that of the state of the product chosen for the project (NET-29): a detached board's items are in no circuit then. Every item comes as a [`Named`] or an [`ItemRef`] of its own board.
@@ -42,9 +42,10 @@ pub use blocks::{
 pub use calc::CalcItem;
 pub use drawn::DrawnDetail;
 pub use facts::{
-    BusFacts, BusMember, DrawnFacts, DriverFact, LabelFacts, LabelPlace, LineFacts, LineLevel,
-    LogicLevels, NetFacts, OnBoard, OutputLevel, PageFacts, PartFacts, PinFacts, PinSupply,
-    PullFact, PullSide, Rating, RoleFact, SeriesFact, SheetFacts, SheetPinFacts,
+    BusFacts, BusMember, CircuitFacts, DrawnFacts, DriverFact, LabelFacts, LabelPlace, LineFacts,
+    LineLevel, LogicLevels, NetFacts, NoCircuit, OnBoard, OutputLevel, PageFacts, PartFacts,
+    PinFacts, PinSupply, PullFact, PullSide, Rating, RoleFact, SeriesFact, SheetFacts,
+    SheetPinFacts, WayFact, WayState,
 };
 pub use findings::{
     BlockMember, FindingBlock, FindingFilter, FindingGroup, FindingRow, GroupBy, Waived, arrange,

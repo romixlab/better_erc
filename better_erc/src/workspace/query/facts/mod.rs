@@ -2,6 +2,7 @@
 //! and pulls of a net, what a drawn thing shows. Each query is about one item, for a panel that shows it in full.
 
 mod bus;
+mod circuit;
 mod drawn;
 mod logic;
 mod mention;
@@ -11,6 +12,7 @@ mod pin;
 mod sheet;
 
 pub use bus::{BusFacts, BusMember};
+pub use circuit::{CircuitFacts, NoCircuit, WayFact, WayState};
 pub use drawn::{DrawnFacts, LabelFacts, LabelPlace, LineFacts};
 pub use logic::{LogicLevels, OutputLevel};
 pub use net::{DriverFact, LineLevel, NetFacts, PullFact, PullSide, SeriesFact};

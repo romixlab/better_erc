@@ -1,5 +1,6 @@
 //! The details of a pin.
 
+use super::circuit;
 use super::part::{NO_POWER, pin_volts, why_no_net};
 use super::parts::{
     NO_NAME, NOT_WRITTEN, facts, gap, known, long_list, name_or_dash, source, stated_by, supply,
@@ -81,6 +82,10 @@ pub(crate) fn show(
     signal::states(ui, &known.states);
     functions(ui, known, pin);
     signal::levels(ui, focus, &known.levels, out);
+    // A pin whose part has no circuit says nothing of it: the part does
+    if let Some(Ok(_)) = &more.circuit {
+        circuit::section(ui, focus, more.circuit.as_ref(), out);
+    }
 }
 
 /// Whether a pin takes or gives a signal, so that levels and limits say something of it

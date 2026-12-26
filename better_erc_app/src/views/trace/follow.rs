@@ -1,6 +1,7 @@
 //! The walk over the conduction graph (NET-10) of a circuit: breadth first from the start, one wire for each board's
 //! part of a net, so that a pair of mated connectors is a step like any other.
 
+use super::circuit;
 use super::names::{Mates, Names, mates, pin_named, stated};
 use super::query::{
     Contact, Direction, Effect, End, EndSupply, Rail, Side, Step, Through, Trace, TraceQuery,
@@ -340,6 +341,7 @@ impl<'a> Walk<'a> {
             class: self.names.class(edge.part),
             value: self.value_at(edge),
             effect: self.effect(edge, (near, board)),
+            inside: circuit::words(b, &self.circuit.analyses.conduction, edge),
             rails: rails.into_iter().map(|r| self.rail(r, board)).collect(),
         }
     }

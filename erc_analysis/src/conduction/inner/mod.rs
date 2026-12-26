@@ -12,6 +12,7 @@ mod rest;
 #[cfg(test)]
 mod tests;
 mod ways;
+mod words;
 
 use super::Element;
 use super::reader::{Channel, Reader};

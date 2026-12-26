@@ -4,6 +4,7 @@
 //! for a trace from a rail, `names.rs` the names on each board, `panel.rs` the page's panel and `listed.rs` the nets in
 //! it.
 
+mod circuit;
 mod diagram;
 mod find;
 mod follow;

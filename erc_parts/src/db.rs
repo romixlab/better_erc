@@ -898,6 +898,15 @@ fn project_entries(project: &ProjectParts, errors: &mut Vec<PartFileError>) -> V
     out
 }
 
+/// The names of the built-in entries that hold a circuit, sorted
+pub fn builtin_circuits() -> Vec<&'static str> {
+    let entries = builtin().0.iter();
+    let own = entries.filter(|e| e.data.circuit.is_some());
+    let mut names: Vec<&str> = own.map(|e| e.name.as_str()).collect();
+    names.sort_unstable();
+    names
+}
+
 /// The entry of each part number, `None` for one that no entry or several match: for a part that names several, of
 /// which [`BoardParts`] keeps the first
 pub fn entries_of(project: &ProjectParts, numbers: &[&str]) -> Vec<Option<PartEntry>> {
