@@ -270,9 +270,8 @@ pub fn known(word: &str, low: bool) -> Option<PinUse> {
         "BST" | "BTST" | "CBOOT" | "RBOOT" => PinUse::Bootstrap,
         "VCAP" | "INTVCC" | "REGOUT" | "VREGOUT" | "CRFILT" | "PLLFILT" | "REGCAP" | "DCAP"
         | "VDDCR" | "VCOMH" => PinUse::InternalSupply,
-        "REF" | "VREF" | "VREFP" | "VREFN" | "AREF" | "REFIN" | "REFOUT" | "VREF+" | "VREF-" => {
-            PinUse::Reference
-        }
+        "REF" | "VREF" | "VREFP" | "VREFN" | "REFP" | "REFN" | "AREF" | "REFIN" | "REFOUT"
+        | "VREF+" | "VREF-" => PinUse::Reference,
         "SENSE" | "SNS" | "VSENSE" | "ISENSE" | "ISNS" | "ISP" | "ISN" | "VBUSDET" | "SRP"
         | "SRN" | "CSP" => PinUse::Sense,
         "NTC" | "THERM" | "THM" => PinUse::Thermistor,

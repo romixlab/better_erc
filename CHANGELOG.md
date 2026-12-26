@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - RAIL-19 no longer counts supply pins of op-amps, voltage references and other purely analog ICs as digital (RAIL-19).
 - ANA-22 accepts a bias capacitor to the supply when the amplifier's other input follows that supply too (ANA-22).
 - BOM-10 accepts round values of high-ohm resistors, such as 250 MΩ and 5 GΩ (BOM-10).
+- LVL-7 asks for no supply on analog, reference and capacitor pins (LVL-7).
 
 ## [0.30.0] - 2026-12-26
 
