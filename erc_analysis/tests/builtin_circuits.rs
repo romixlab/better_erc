@@ -139,6 +139,10 @@ fn every_builtin_circuit_becomes_edges() {
         }
         for stop in &graph.inner.stopped {
             let element = stop.element.name.as_str();
+            // This board has every name of a pin as a pin of its own
+            if stop.why == "the chip joins them" {
+                continue;
+            }
             if !is_listed(name, element) {
                 wrong.push(format!("{name}: {element}: {}", stop.why));
             }

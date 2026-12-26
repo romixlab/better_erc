@@ -1,8 +1,18 @@
 //! Circuits of part files reduced to edges, on boards that each hold one part.
 
 use super::*;
-use crate::conduction::Between;
+use crate::class::PartClasses;
+use crate::conduction::{Between, Conduction};
+use crate::pins::Pins;
+use crate::power::Power;
 use crate::power_states::tests::{Bench, Row};
+use crate::value::Values;
+use circuit_model::kinds::Body;
+use erc_model::Board;
+use erc_model::part_circuit::{PinState, ScriptAnswer, ScriptRow, ScriptTable};
+use erc_model::part_data::McuPins;
+use erc_parts::db::BoardParts;
+use std::sync::Arc;
 
 const P: &str = "passive";
 
@@ -11,13 +21,17 @@ fn shown(value: &str, pins: &[(&str, &str, &str)], files: &[(&str, &str)]) -> Ve
     let lib = format!("Test:{value}");
     let row: Row = ("U1", &lib, value, "IC", pins);
     let b = Bench::with_parts(&[row], files);
-    let name = |pin: PinId| b.board.pin(pin).name.clone();
-    let inner = &b.conduction.inner;
+    lines(&b.board, &b.conduction)
+}
+
+fn lines(board: &Board, conduction: &Conduction) -> Vec<String> {
+    let name = |pin: PinId| board.pin(pin).name.clone();
+    let inner = &conduction.inner;
     let mut out: Vec<String> = inner
         .edges
         .iter()
         .map(|(i, inner)| {
-            let e = &b.conduction.edges[*i];
+            let e = &conduction.edges[*i];
             let (a, b) = (name(e.pins.0), name(e.pins.1));
             let ohms = inner.ohms.as_ref().and_then(|o| o.typ);
             let ohms = ohms.map_or(String::new(), |o| format!(" {o} ohm"));
@@ -637,4 +651,376 @@ fn clamps_and_diodes_in_series() {
     );
     assert_eq!(volts(&(diode(there) + &diode(on))), Some(1.0));
     assert_eq!(own(&(diode(there) + &diode(off))), Vec::<String>::new());
+}
+
+/// The lines of [`own`] in the order of the alphabet
+fn sorted(circuit: &str) -> Vec<String> {
+    let mut found = own(circuit);
+    found.sort();
+    found
+}
+
+/// What the reduction makes of a circuit after a change that no part file can state
+fn changed(circuit: &str, change: &dyn Fn(&PartCircuit) -> PartCircuit) -> Vec<String> {
+    let board = own_bench(circuit).board;
+    let view = board.view(None);
+    let files = [("own.toml".to_owned(), file(circuit))];
+    let mut data = BoardParts::of(view, &files.into_iter().collect()).entries;
+    for entry in data.values_mut() {
+        let circuit = entry.data.circuit.as_deref().map(change);
+        entry.data.circuit = circuit.map(Arc::new);
+    }
+    let classes = PartClasses::of(&board);
+    let values = Values::of(view, &classes);
+    let power = Power::of(view, &classes, &values);
+    let pins = Pins::of(view, &classes, &power, &data, &McuPins::default());
+    let graph = Conduction::with_circuits(view, &classes, &values, &power, &pins, &data);
+    lines(&board, &graph)
+}
+
+fn rest(ends: [&str; 2], on: &str, more: &str) -> String {
+    format!(
+        "[[part.circuit.rest]]\nbetween = {ends:?}\nclosed = {{ high = [\"{on}\"] }}\n{more}\ndoc = \"D p. 6\"\n"
+    )
+}
+
+fn resistor(ends: [&str; 2], ohms: f64) -> String {
+    format!(
+        "[[part.circuit.resistor]]\nname = \"R\"\nbetween = {ends:?}\nohms = {{ typ = {ohms:?} }}\ndoc = \"D p. 2\"\n"
+    )
+}
+
+const BLOCKS: &str = "otherwise = \"blocks\"";
+
+#[test]
+fn a_rest_at_an_inner_node_is_in_series_with_the_elements() {
+    assert_eq!(
+        own(&(rest(["A", "mid"], "G", BLOCKS) + &resistor(["mid", "B"], 3.0))),
+        ["A -> B Contact PassGate [rest and resistor R] G high"]
+    );
+    let diode = rest(["A", "mid"], "G", "otherwise = { diode_from = \"mid\" }");
+    assert_eq!(
+        sorted(&(diode + &resistor(["mid", "B"], 3.0))),
+        [
+            "A -> B Contact PassGate [rest and resistor R] G high",
+            "B -> A Diode BodyDiode [resistor R and rest] always",
+        ]
+    );
+}
+
+#[test]
+fn a_rest_gives_the_condition_that_is_not_known_and_adds_to_one_that_is() {
+    let stated = rest(["A", "B"], "C", BLOCKS);
+    let with = |on: &str| own(&(switch("S", ["A", "B"], on, "") + &stated));
+    assert_eq!(
+        with("C"),
+        ["A -> B Contact PassGate [switch S] C high"],
+        "it repeats the switch"
+    );
+    assert_eq!(
+        with("G"),
+        ["A -> B Contact PassGate [switch S and rest] (G high or C high)"]
+    );
+    // Nothing drives `en`
+    assert_eq!(
+        with("en"),
+        ["A -> B Contact PassGate [switch S and rest] C high"]
+    );
+    let two = switch("S1", ["A", "mid"], "en", "") + &switch("S2", ["mid", "B"], "G", "");
+    assert_eq!(
+        own(&(two + &stated)),
+        ["A -> B Contact PassGate [switch S1 and switch S2 and rest] C high"]
+    );
+    assert_eq!(
+        own(&(stated + &rest(["A", "B"], "D", BLOCKS))),
+        ["A -> B Contact PassGate [rest and rest] (C high or D high)"]
+    );
+}
+
+#[test]
+fn a_rest_without_otherwise_leaves_diodes_that_are_not_known() {
+    let left = "not known: what the rest does while it is off";
+    assert_eq!(
+        sorted(&rest(["A", "B"], "G", "")),
+        [
+            "A -> B Contact PassGate [rest] G high".to_owned(),
+            format!("A -> B Diode Inner [rest] {left}"),
+            format!("B -> A Diode Inner [rest] {left}"),
+        ]
+    );
+    // What it states of the open state stands for what the switch leaves out
+    let open = switch("S", ["A", "B"], "G", "").replace("off = \"blocks\"\n", "");
+    assert_eq!(own(&open).len(), 3);
+    assert_eq!(
+        own(&(open.clone() + &rest(["A", "B"], "G", BLOCKS))),
+        ["A -> B Contact PassGate [switch S] G high"]
+    );
+    let diode = rest(["A", "B"], "G", "otherwise = { diode_from = \"B\" }");
+    assert_eq!(
+        sorted(&(open + &diode)),
+        [
+            "A -> B Contact PassGate [switch S] G high",
+            "B -> A Diode BodyDiode [rest] always",
+        ]
+    );
+}
+
+#[test]
+fn the_contact_of_a_script_is_in_series_and_beside_others() {
+    // E closes X to Y, and says nothing else
+    let table = ScriptTable {
+        pins: vec!["E".to_owned()],
+        pairs: vec![("X".to_owned(), "Y".to_owned())],
+        rows: [
+            (PinState::High, ScriptAnswer::Closed),
+            (PinState::Low, ScriptAnswer::Open),
+            (PinState::Unknown, ScriptAnswer::Unknown),
+            (PinState::Unpowered, ScriptAnswer::Open),
+        ]
+        .map(|(state, answer)| ScriptRow {
+            states: vec![state],
+            answers: vec![answer],
+        })
+        .into(),
+    };
+    let run = |circuit: &str| {
+        let scripted = "[[part.circuit.scripted]]\nname = \"K\"\npins = { X = \"A\", Y = \"mid\", E = \"G\" }\n\
+             script = \"fn rest(pin) { #{} }\"\ndoc = \"D p. 7\"\n";
+        let whole = format!("{circuit}{scripted}{}", resistor(["mid", "B"], 3.0));
+        changed(&whole, &|circuit| {
+            circuit.clone().with_scripts(&|_| Ok(table.clone()))
+        })
+    };
+    assert_eq!(
+        run(""),
+        ["A -> B Contact PassGate [scripted K and resistor R] G high"]
+    );
+    let beside = run(&switch("S", ["A", "mid"], "C", ""));
+    let [one] = beside.as_slice() else {
+        panic!("one way: {beside:?}");
+    };
+    for part in [
+        "A -> B Contact PassGate",
+        "scripted K",
+        "switch S",
+        "C high",
+        "G high",
+        " or ",
+    ] {
+        assert!(one.contains(part), "{part} is not in {one}");
+    }
+}
+
+#[test]
+fn the_junctions_of_a_bipolar_transistor_are_diodes() {
+    let of = |polarity: &str| {
+        sorted(&format!(
+            "[[part.circuit.bjt]]\nname = \"Q\"\npolarity = \"{polarity}\"\ncollector = \"A\"\nbase = \"G\"\n\
+             emitter = \"B\"\ndoc = \"D p. 2\"\n"
+        ))
+    };
+    assert_eq!(
+        of("npn"),
+        [
+            "A -> B Contact PassGate [bjt Q] G high",
+            "G -> A Diode BodyDiode [bjt Q] always",
+            "G -> B Diode BodyDiode [bjt Q] always",
+        ]
+    );
+    assert_eq!(
+        of("pnp"),
+        [
+            "A -> B Contact PassGate [bjt Q] G low",
+            "A -> G Diode BodyDiode [bjt Q] always",
+            "B -> G Diode BodyDiode [bjt Q] always",
+        ]
+    );
+}
+
+fn fet(channel: &str, build: &str) -> String {
+    format!(
+        "[[part.circuit.fet]]\nname = \"M\"\nchannel = \"{channel}\"\nbuild = \"{build}\"\ndrain = \"A\"\n\
+         gate = \"G\"\nsource = \"B\"\ndoc = \"D p. 2\"\n"
+    )
+}
+
+#[test]
+fn the_gate_of_a_junction_transistor_is_a_diode_to_both_ends() {
+    let contact =
+        "A -> B Contact PassGate [fet M] not known: the fet M conducts without a gate voltage";
+    assert_eq!(
+        sorted(&fet("n", "junction")),
+        [
+            contact,
+            "G -> A Diode BodyDiode [fet M] always",
+            "G -> B Diode BodyDiode [fet M] always",
+        ]
+    );
+    assert_eq!(
+        sorted(&fet("p", "junction")),
+        [
+            contact,
+            "A -> G Diode BodyDiode [fet M] always",
+            "B -> G Diode BodyDiode [fet M] always",
+        ]
+    );
+}
+
+#[test]
+fn an_element_of_an_unknown_kind_may_join_all_pins() {
+    let found = changed("", &|circuit| {
+        let mut drawn = circuit.drawn().clone();
+        let mut object = Object::new(Body::Unknown {
+            kind: "memristor".to_owned(),
+            class: 999,
+        });
+        object.id = ObjectId::derived(&["memristor"]);
+        drawn.objects.push(object);
+        PartCircuit::new(drawn, circuit.nested().clone()).unwrap()
+    });
+    assert_eq!(
+        found,
+        ["stop memristor at A,B,C,D,G: this version does not know its kind"]
+    );
+}
+
+#[test]
+fn an_open_switch_leaves_its_resistance() {
+    let leaky = |name: &str, ends, on: &str| switch(name, ends, on, "off_ohms = { typ = 1e6 }");
+    assert_eq!(
+        sorted(&leaky("S", ["A", "B"], "G")),
+        [
+            "A -> B Contact PassGate [switch S] G high",
+            "A -> B Resistor Resistor(Some(1000000.0)) 1000000 ohm [switch S] always",
+        ]
+    );
+    // One open switch of two in series leaves a resistor, and no contact
+    let found = sorted(&(leaky("S1", ["A", "mid"], "G") + &leaky("S2", ["mid", "B"], "C")));
+    let [contact, resistor] = found.as_slice() else {
+        panic!("a contact and a resistor: {found:?}");
+    };
+    assert_eq!(
+        contact,
+        "A -> B Contact PassGate [switch S1 and switch S2] (G high and C high)"
+    );
+    assert!(
+        resistor.starts_with("A -> B Resistor Resistor(None) [") && resistor.ends_with(" always"),
+        "{resistor}"
+    );
+}
+
+/// The contact of a circuit on a symbol with these pins, each with its net
+fn contact(pins: &[(&str, &str)], circuit: &str) -> InnerEdge {
+    let pins: Vec<(&str, &str, &str)> = pins.iter().map(|(name, net)| (*name, P, *net)).collect();
+    let row: Row = ("U1", "Test:OWN1", "OWN1", "IC", &pins);
+    let b = Bench::with_parts(&[row], &[("own.toml", &file(circuit))]);
+    let mut edges = b.conduction.inner.edges.into_values();
+    edges.find(|e| e.kind == Kind::Contact).expect("a contact")
+}
+
+#[test]
+fn a_limit_whose_pin_the_symbol_lacks_is_another_limit() {
+    let whole = [
+        ("A", "/A"),
+        ("B", "/B"),
+        ("C", "/C"),
+        ("D", "/D"),
+        ("G", "/G"),
+    ];
+    let without = [("A", "/A"), ("B", "/B"), ("G", "/G")];
+    let watched =
+        "opens_above = { pins = [\"A\", \"C\"], volts = { typ = 6.0 }, doc = \"D p. 3\" }";
+    let chosen = "[part.circuit.switch.opens_above]\npins = [\"A\"]\nset_by = \"D\"\n\
+                  volts = [{ ohms = 20e3, typ = 6.0 }]\ndoc = \"D p. 3\"";
+    for more in [watched, chosen] {
+        let circuit = switch("S", ["A", "B"], "G", more);
+        assert!(!contact(&whole, &circuit).has_other_limit, "{more}");
+        assert!(contact(&without, &circuit).has_other_limit, "{more}");
+    }
+}
+
+#[test]
+fn an_n_channel_between_two_lines_passes_less_than_its_gate_voltage() {
+    let lines = [("A", "/A"), ("B", "/B"), ("G", "/G")];
+    let to_ground = [("A", "/A"), ("B", "GND"), ("G", "/G")];
+    let (n, p) = (fet("n", "enhancement"), fet("p", "enhancement"));
+    assert!(contact(&lines, &n).has_other_limit);
+    assert!(!contact(&to_ground, &n).has_other_limit);
+    assert!(!contact(&lines, &p).has_other_limit);
+}
+
+#[test]
+fn ways_side_by_side_have_no_resistance_unless_one_is_a_short() {
+    let two = |one: f64, other: f64| {
+        let found = own(&(resistor(["A", "B"], one) + &resistor(["A", "B"], other)));
+        assert_eq!(found.len(), 1, "{found:?}");
+        found[0].clone()
+    };
+    // Two of 5 ohm are 2.5 ohm
+    assert!(two(5.0, 5.0).starts_with("A -> B Resistor Resistor(None) ["));
+    for short in [two(0.0, 5.0), two(5.0, 0.0)] {
+        assert!(short.contains(" 0 ohm "), "{short}");
+    }
+}
+
+#[test]
+fn a_gate_does_not_drive_its_own_supply() {
+    let inverter = gate("I", "not", &["A"], "mid", Some("D"));
+    assert_eq!(
+        own(&(inverter + &resistor(["mid", "D"], 1000.0))),
+        Vec::<String>::new()
+    );
+}
+
+#[test]
+fn a_pull_up_to_another_supply_may_make_an_output_high() {
+    let inverter = gate("I", "not", &["G"], "en", Some("D"));
+    let circuit = switch("S", ["A", "B"], "en", "") + &inverter;
+    let with = |supply: &str| own(&(circuit.clone() + &resistor(["en", supply], 1000.0)));
+    let own_supply = "A -> B Contact PassGate [switch S] (G low and D powered)".to_owned();
+    assert_eq!(with("D"), [own_supply]);
+    let other = "A -> B Contact PassGate [switch S] ((G low and D powered) or (D unpowered and not known: the output \
+                 of the gate I without its supply))"
+        .to_owned();
+    let found = with("C");
+    assert!(found.contains(&other), "{found:?}");
+}
+
+#[test]
+fn pins_of_one_node_on_different_nets_are_joined_by_the_chip() {
+    // C and D are two pins of one node
+    let text = file("[[part.circuit.pin]]\nname = \"D\"\nnode = \"C\"\n").replace(
+        "pins = [\"A\", \"B\", \"C\", \"D\", \"G\"]",
+        "pins = [\"A\", \"B\", \"C\", \"G\"]",
+    );
+    let on = |pins: &[(&str, &str, &str)]| shown("OWN1", pins, &[("own.toml", &text)]);
+    let found = on(&[("C", P, "/C"), ("D", P, "/D")]);
+    let [stop] = found.as_slice() else {
+        panic!("one stop: {found:?}");
+    };
+    assert!(stop.starts_with("stop pin "), "{stop}");
+    assert!(stop.ends_with(" at C,D: the chip joins them"), "{stop}");
+    assert_eq!(on(&[("C", P, "/C"), ("D", P, "/C")]), Vec::<String>::new());
+    assert_eq!(on(&[("C", P, "/C")]), Vec::<String>::new());
+}
+
+#[test]
+fn each_element_has_a_condition_of_its_own() {
+    // The switch and its diode; a resistor that is on no way; a rest
+    let circuit = switch("S", ["A", "B"], "G", "")
+        .replace("off = \"blocks\"", "off = { diode_from = \"B\" }")
+        + &resistor(["C", "mid"], 3.0)
+        + &rest(["C", "D"], "A", BLOCKS);
+    let b = own_bench(&circuit);
+    let part = b.board.part_by_designator("U1").unwrap();
+    let name = |pin: PinId| b.board.pin(pin).name.clone();
+    let conditions = b.conduction.inner.conditions[&part].values();
+    let mut conditions: Vec<String> = conditions.map(|when| text(when, &name)).collect();
+    conditions.sort();
+    assert_eq!(conditions, ["A high", "G high", "always"]);
+    let found: Vec<&str> = b.conduction.inner.found[&part]
+        .iter()
+        .map(String::as_str)
+        .collect();
+    assert_eq!(found, ["A", "B", "C", "D", "G"]);
 }
