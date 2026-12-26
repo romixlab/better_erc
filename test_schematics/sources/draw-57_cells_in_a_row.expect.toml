@@ -218,30 +218,6 @@ subjects = ["item R34.1 pin", "part R34", "sheet /"]
 also = ["DRAW-52"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /CH1_C", "part R13", "part R14", "part R15"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /CH1_OUT", "part R13", "part R14", "part R15"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /CH2_C", "part R23", "part R24", "part R25"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /CH2_OUT", "part R23", "part R24", "part R25"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /CH3_C", "part R33", "part R34", "part R35"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /CH3_OUT", "part R33", "part R34", "part R35"]
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part C11", "part C21", "part C31"]
 

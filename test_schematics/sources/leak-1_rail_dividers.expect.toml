@@ -66,10 +66,6 @@ check = "IO-11"
 subjects = ["net /DIV_EN", "part Q1"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /VSENSE", "part R3", "part R4"]
-
-[[finding]]
 check = "LEAK-1"
 subjects = ["net +3V3", "part R1", "part R2"]
 

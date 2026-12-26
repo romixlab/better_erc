@@ -21,6 +21,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - ANA-22 accepts a bias capacitor to the supply when the amplifier's other input follows that supply too (ANA-22).
 - BOM-10 accepts round values of high-ohm resistors, such as 250 MΩ and 5 GΩ (BOM-10).
 - LVL-7 asks for no supply on analog, reference and capacitor pins (LVL-7).
+- IO-16 no longer reports a divider that no logic input reads, such as a bias voltage (IO-16).
 
 ## [0.30.0] - 2026-12-26
 

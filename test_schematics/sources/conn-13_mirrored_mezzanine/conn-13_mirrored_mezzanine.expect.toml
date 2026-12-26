@@ -53,13 +53,8 @@ check = "DBG-4"
 subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /PWM = fan/PWM", "part R4", "part fan/R1"]
-
-[[finding]]
 check = "LEAK-1"
 subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/GND", "part R4", "part fan/R1"]
-cause = "IO-16"
 
 [[finding]]
 check = "NAME-7"

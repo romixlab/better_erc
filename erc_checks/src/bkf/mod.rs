@@ -1,7 +1,7 @@
 //! `BKF` - backfeed: supplies that feed each other, or a board that is off, on the feeds of [`erc_analysis::feed`]
 
 mod bkf_1;
-mod bkf_10;
+pub(crate) mod bkf_10;
 mod bkf_11;
 mod bkf_12;
 mod bkf_2;
