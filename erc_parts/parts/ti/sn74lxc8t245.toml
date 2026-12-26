@@ -27,6 +27,11 @@ when_open = "allowed"
 doc = "SCES916A table 6.1 p. 4, table 6.3 p. 5"
 
 [[part.pin]]
+names = ["PAD"]
+when_open = "allowed"
+doc = "SCES916A table 5-1 p. 3"
+
+[[part.pin]]
 names = ["GND"]
 doc = "SCES916A p. 3"
 
