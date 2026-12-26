@@ -7,4 +7,4 @@ code:
   - erc_checks/src/io/io_1.rs
 ---
 
-Quiet when a part on the net has a pull inside: by part data, part internals or the known-parts table. IO-6 and IO-10 read the same nets.
+Quiet when a part on the net has a pull inside: by the part database or part internals. IO-6 and IO-10 read the same nets.
