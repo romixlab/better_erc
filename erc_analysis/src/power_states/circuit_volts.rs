@@ -34,7 +34,9 @@ impl PowerStates {
             Conducts::NotKnown(why) => return Some(Carried::NotKnown(why)),
             Conducts::Yes => {}
         }
-        let has_limit = inner.passes_up_to.is_some() || inner.opens_above.is_some();
+        let has_limit = !inner.passes_up_to.is_empty()
+            || !inner.opens_above.is_empty()
+            || inner.has_other_limit;
         Some(match inner.kind {
             Kind::Diode if own.a != from => Carried::Nothing,
             Kind::Diode => Carried::AtMost(volts),

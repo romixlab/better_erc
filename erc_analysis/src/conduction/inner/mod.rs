@@ -56,9 +56,15 @@ pub struct InnerEdge {
     pub ohms: Option<Figure>,
     /// The forward voltage of a diode, the voltage of a clamp
     pub volts: Option<Figure>,
-    /// A pass gate passes signals only up to about the supply of this pin
-    pub passes_up_to: Option<PinId>,
-    pub opens_above: Option<OpensAbove>,
+    /// The whole way passes signals only up to about the supply of each of these pins. Empty: no such limit is known
+    /// for the whole way, so the full voltage may pass.
+    pub passes_up_to: Vec<PinId>,
+    /// The whole way opens above each of these. Empty: nothing is known to open it, so it may stay closed at any
+    /// voltage.
+    pub opens_above: Vec<OpensAbove>,
+    /// A limit of voltage is known that is not in the two lists: only some of the ways side by side have it, or the
+    /// symbol does not have its pin. Less than the full voltage may pass.
+    pub has_other_limit: bool,
     /// The elements on the way, from `a` to `b`
     pub elements: Vec<ElementRef>,
 }

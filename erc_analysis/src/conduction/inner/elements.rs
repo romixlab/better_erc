@@ -109,8 +109,9 @@ pub(super) fn plain(kind: Kind, when: When, element: ElementRef) -> InnerEdge {
         when,
         ohms: None,
         volts: None,
-        passes_up_to: None,
-        opens_above: None,
+        passes_up_to: Vec::new(),
+        opens_above: Vec::new(),
+        has_other_limit: false,
         elements: vec![element],
     }
 }
@@ -133,19 +134,25 @@ impl Seen<'_> {
         } else {
             self.condition(switch.on.as_ref())
         };
+        let passes_up_to = switch.passes_up_to.as_ref().map(|r| self.pin(r));
         let edge = InnerEdge {
+            has_other_limit: matches!(passes_up_to, Some(Err(_))),
             ohms: self.figure(object, switch.ohms.as_ref().map(|q| &q.limits)),
-            passes_up_to: switch.passes_up_to.as_ref().and_then(|r| self.pin(r).ok()),
-            opens_above: switch.opens_above.as_ref().map(|o| OpensAbove {
-                pins: o.pins.iter().filter_map(|r| self.pin(r).ok()).collect(),
-                volts: self.limit(object, o, o.volts.as_ref()),
-                set_by: o.set_by.as_ref().and_then(|r| self.pin(r).ok()),
-                table: o
-                    .table
-                    .iter()
-                    .filter_map(|row| Some((row.ohms, self.limit(object, o, Some(&row.volts))?)))
-                    .collect(),
-            }),
+            passes_up_to: passes_up_to.into_iter().flatten().collect(),
+            opens_above: Vec::from_iter(switch.opens_above.as_ref().map(|o| {
+                OpensAbove {
+                    pins: o.pins.iter().filter_map(|r| self.pin(r).ok()).collect(),
+                    volts: self.limit(object, o, o.volts.as_ref()),
+                    set_by: o.set_by.as_ref().and_then(|r| self.pin(r).ok()),
+                    table: o
+                        .table
+                        .iter()
+                        .filter_map(|row| {
+                            Some((row.ohms, self.limit(object, o, Some(&row.volts))?))
+                        })
+                        .collect(),
+                }
+            })),
             ..plain(Kind::Contact, when, element.clone())
         };
         push(out, &switch.a, &switch.b, edge);

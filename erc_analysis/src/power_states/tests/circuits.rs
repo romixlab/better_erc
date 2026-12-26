@@ -227,3 +227,31 @@ fn a_translator_has_its_pull_ups_with_their_condition() {
     );
     assert_eq!(pulls(4), []);
 }
+
+#[test]
+fn a_limit_of_one_of_two_switches_leaves_the_voltage_open() {
+    let pins = aoz("+5V", "/OUT", "/EN");
+    let plain = own("\"blocks\"", "powered = [\"VINT\"]");
+    let limited = "[[part.circuit.switch]]\nname = \"S2\"\nbetween = [\"VINT\", \"VBUS\"]\n\
+                   on = { powered = [\"VINT\"] }\noff = \"blocks\"\n\
+                   opens_above = { pins = [\"VINT\"], volts = { typ = 6.0 }, doc = \"D p. 3\" }\ndoc = \"D p. 2\"\n";
+    let carried = |file: &str| {
+        let b = own_board(&pins, &[usb!("J1", "+5V")], file);
+        let graph = Graph {
+            board: &b.board,
+            power: &b.power,
+            conduction: &b.conduction,
+        };
+        let edges: Vec<usize> = b.conduction.inner.edges.keys().copied().collect();
+        let [edge] = edges[..] else {
+            panic!("one way: {edges:?}");
+        };
+        let state = b.states.states.iter().find(|s| s.name == ALL_ON).unwrap();
+        b.states.carried(graph, edge, state, (b.net("+5V"), 5.0))
+    };
+    assert_eq!(carried(&plain), Some(Carried::Volts(5.0)));
+    assert_eq!(
+        carried(&(plain.clone() + limited)),
+        Some(Carried::AtMost(5.0))
+    );
+}

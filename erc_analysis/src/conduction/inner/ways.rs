@@ -1,8 +1,9 @@
 //! Links joined to ways: every path from pin to pin through inner nodes is one edge.
 
 use super::elements::Link;
-use super::{ElementRef, InnerEdge, Kind, Seen, Stop, Way, When};
+use super::{ElementRef, InnerEdge, Kind, OpensAbove, Seen, Stop, Way, When};
 use circuit_model::id::ObjectId;
+use erc_model::PinId;
 use erc_model::part_data::Figure;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -52,7 +53,8 @@ fn far(link: &Link, node: ObjectId) -> ObjectId {
 }
 
 /// Every way between two nodes with pins. Ways side by side of one kind and direction are one that conducts when any
-/// does. A path that is too long, or one of too many, is a stop.
+/// does. A path that is too long is a stop. Where there are too many, the search ends with one stop for all nodes it has
+/// not searched to their end.
 pub(super) fn ways(seen: &Seen, links: &[Link], stops: &mut Vec<Stop>) -> Vec<Way> {
     let reach = Reach::new(links);
     let mut out: Vec<Way> = Vec::new();
@@ -70,18 +72,19 @@ pub(super) fn ways(seen: &Seen, links: &[Link], stops: &mut Vec<Stop>) -> Vec<Wa
                 continue;
             }
             steps += 1;
-            if path.len() == ELEMENTS_MAX || steps > STEPS_MAX || out.len() > WAYS_MAX {
-                let last = path.last().or(reach.at(node).first());
-                let element = last.and_then(|l| l.edge.elements.first());
+            if steps > STEPS_MAX || out.len() > WAYS_MAX {
+                let left = seen.order[i..].iter().copied();
+                stops.extend(unsearched(&reach, left, path.last().copied()));
+                return out;
+            }
+            if path.len() == ELEMENTS_MAX {
+                let element = path.last().and_then(|l| l.edge.elements.first());
                 stops.extend(element.map(|element| Stop {
                     element: element.clone(),
-                    why: "the ways through it are too long or too many to follow".to_owned(),
+                    why: "the ways through it are too long to follow".to_owned(),
                     nodes: vec![*start, node],
                 }));
-                if path.len() == ELEMENTS_MAX {
-                    continue;
-                }
-                return out;
+                continue;
             }
             for link in reach.at(node) {
                 let next = far(link, node);
@@ -96,6 +99,23 @@ pub(super) fn ways(seen: &Seen, links: &[Link], stops: &mut Vec<Stop>) -> Vec<Wa
         }
     }
     out
+}
+
+/// The stop of a search that ended early, at the link `last`: whether any two of the nodes `left` conduct is not known.
+/// A node without links joins nothing, searched or not.
+fn unsearched(
+    reach: &Reach,
+    left: impl Iterator<Item = ObjectId>,
+    last: Option<&Link>,
+) -> Option<Stop> {
+    let nodes: Vec<ObjectId> = left.filter(|node| !reach.at(*node).is_empty()).collect();
+    let first = nodes.first().and_then(|node| reach.at(*node).first());
+    let element = last.or(first.copied())?.edge.elements.first()?;
+    Some(Stop {
+        element: element.clone(),
+        why: "the part has too many ways to follow them all".to_owned(),
+        nodes,
+    })
 }
 
 /// The links of a path as one edge; `None` when diodes against each other block it
@@ -132,14 +152,21 @@ fn join(start: ObjectId, end: ObjectId, path: &[&Link]) -> Option<Way> {
         std::mem::swap(&mut a, &mut b);
         elements.reverse();
     }
-    // A limit of one element is one of the way
+    // Each limit of an element in series is one of the way
+    let mut passes_up_to: Vec<PinId> = Vec::new();
+    let mut opens_above: Vec<OpensAbove> = Vec::new();
+    for edge in edges() {
+        union(&mut passes_up_to, &edge.passes_up_to);
+        union(&mut opens_above, &edge.opens_above);
+    }
     let edge = InnerEdge {
         kind,
         when: When::all(edges().map(|e| e.when.clone())),
         ohms: sum(edges().map(|e| e.ohms.as_ref()), kind),
         volts: edges().find_map(|e| e.volts.clone()),
-        passes_up_to: edges().find_map(|e| e.passes_up_to),
-        opens_above: edges().find_map(|e| e.opens_above.clone()),
+        passes_up_to,
+        opens_above,
+        has_other_limit: edges().any(|e| e.has_other_limit),
         elements,
     };
     Some(Way { a, b, edge })
@@ -167,7 +194,23 @@ fn sum<'f>(parts: impl Iterator<Item = Option<&'f Figure>>, kind: Kind) -> Optio
     })
 }
 
-/// Adds a way, or lays it beside one of its kind and direction
+fn union<T: Clone + PartialEq>(all: &mut Vec<T>, more: &[T]) {
+    for one in more {
+        if !all.contains(one) {
+            all.push(one.clone());
+        }
+    }
+}
+
+/// Keeps what `other` has too; whether one of the two had more
+fn keep_common<T: PartialEq>(own: &mut Vec<T>, other: &[T]) -> bool {
+    let before = own.len();
+    own.retain(|one| other.contains(one));
+    own.len() < before || own.len() < other.len()
+}
+
+/// Adds a way, or lays it beside one of its kind and direction. Of two side by side the whole has only the figures and
+/// limits that both have: where one opens, the other may stay closed.
 fn add(out: &mut Vec<Way>, way: Way) {
     let is_directed = matches!(way.edge.kind, Kind::Diode | Kind::Clamp);
     let same = out.iter_mut().find(|w| {
@@ -183,9 +226,11 @@ fn add(out: &mut Vec<Way>, way: Way) {
     if edge.ohms != more.ohms {
         edge.ohms = None;
     }
-    for element in more.elements {
-        if !edge.elements.contains(&element) {
-            edge.elements.push(element);
-        }
+    if edge.volts != more.volts {
+        edge.volts = None;
     }
+    let passes_differ = keep_common(&mut edge.passes_up_to, &more.passes_up_to);
+    let opens_differ = keep_common(&mut edge.opens_above, &more.opens_above);
+    edge.has_other_limit |= more.has_other_limit || passes_differ || opens_differ;
+    union(&mut edge.elements, &more.elements);
 }

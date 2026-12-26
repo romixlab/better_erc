@@ -35,9 +35,9 @@ pub(crate) fn protectors<'c>(cx: &'c Ctx, line: NetId) -> Vec<Protector<'c>> {
     edges
         .filter_map(|(i, inner)| {
             let edge = conduction.edges.get(*i)?;
-            let opens_above = inner.opens_above.as_ref()?;
-            let mut watched = opens_above.pins.iter();
-            (edge.a == line || edge.b == line).then(|| Protector {
+            let mut watched = inner.opens_above.iter().flat_map(|o| &o.pins);
+            let is_protector = !inner.opens_above.is_empty();
+            (is_protector && (edge.a == line || edge.b == line)).then(|| Protector {
                 part: edge.part,
                 far: edge.far(line),
                 is_watching: watched.any(|pin| b.pin(*pin).net == Some(line)),
