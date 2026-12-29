@@ -222,6 +222,12 @@ fn by_position(config: &Config) -> BTreeSet<&str> {
         .collect()
 }
 
+/// A part on a header of an instance, and how their pins pair
+struct Mated {
+    part: (BoardId, PartId),
+    map: LinkMap,
+}
+
 /// The design while its boards are linked
 struct Linker<'c> {
     out: Design,
@@ -229,7 +235,7 @@ struct Linker<'c> {
     /// The board of each instance
     boards: BTreeMap<String, BoardId>,
     /// The parts each header of an instance is linked to, with how their pins pair
-    headers: BTreeMap<(String, String), Vec<((BoardId, PartId), LinkMap)>>,
+    headers: BTreeMap<(String, String), Vec<Mated>>,
     notes: Vec<String>,
 }
 
@@ -272,12 +278,12 @@ impl Linker<'_> {
         };
         let end = (f.instance.clone(), f.header.clone());
         let others = self.headers.get(&end).into_iter().flatten();
-        let mut taken = others.filter(|(_, other)| !names_other_pins(other, &map));
-        if let Some((other, _)) = taken.next() {
+        let mut taken = others.filter(|other| !names_other_pins(&other.map, &map));
+        if let Some(other) = taken.next() {
             self.notes.push(format!(
                 "{}: {} is also {}:{}; name the instances ({}@A:{h}, {}@B:{h}), or give each part a map to pins of its own, not linked",
                 f.origin,
-                name_of(&self.out, *other),
+                name_of(&self.out, other.part),
                 f.instance,
                 f.header,
                 f.name,
@@ -290,7 +296,10 @@ impl Linker<'_> {
             return;
         };
         let linked = self.headers.entry(end).or_default();
-        linked.push((f.from, map.clone()));
+        linked.push(Mated {
+            part: f.from,
+            map: map.clone(),
+        });
         self.out.links.push(BoardLink {
             a: f.from,
             b: (id, header),
