@@ -345,6 +345,7 @@ macro_rules! pmos {
 
 // Behind the macros, which are only known below them
 mod circuits;
+mod ways;
 
 fn fixture() -> Bench {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/analyses");

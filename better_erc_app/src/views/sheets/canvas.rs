@@ -6,7 +6,7 @@ use super::events::{self, Press};
 use super::facts::FactsQuery;
 use super::hit::SheetHits;
 use super::inks::paint;
-use super::layers::{Layers, Showing};
+use super::layers::{Layers, Powered, Showing};
 use super::reveal::Reveal;
 use super::scene::SheetScene;
 use super::snaps::SheetSnaps;
@@ -104,6 +104,7 @@ impl Canvas {
         let painter = ui.painter_at(rect);
         sight.paint(&painter, "sheet", &scene.picture, paint(scene.inks.ground));
         let changed = changes.marks().cloned();
+        let powered = Powered::of(ui.ctx(), (session, scope), &sheet.item);
         let showing = Showing {
             session,
             scope,
@@ -112,6 +113,7 @@ impl Canvas {
             marks: &marks,
             changes: changed.as_ref(),
             preview: &self.toolbar.tool().preview(),
+            powered: &powered,
         };
         self.layers.paint(&painter, &sight, &showing);
 
@@ -144,9 +146,10 @@ impl Canvas {
             let changed = changed.iter().zip(at);
             let changed = changed.flat_map(|(c, at)| c.at((at, reach), &under));
             let changed: Vec<&Change> = changed.collect();
-            let why = hit
-                .as_ref()
-                .and_then(|h| super::layers::reason(session, scope, &h.items));
+            let why = hit.as_ref().and_then(|h| {
+                let of_part = super::layers::reason(session, scope, &h.items);
+                of_part.or_else(|| powered.words(&h.items))
+            });
             let known = hit.as_ref().filter(|h| !h.items.is_empty());
             let facts = known.and_then(|h| {
                 let about = FactsQuery(h.items.to_vec());

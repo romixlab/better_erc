@@ -28,6 +28,7 @@ mod given;
 mod network;
 #[cfg(test)]
 pub(crate) mod tests;
+mod ways;
 
 use crate::class::PartClasses;
 use crate::conduction::Conduction;
@@ -45,6 +46,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 pub use circuit_volts::Carried;
 pub use conducts::{Conducts, Graph, Unsure};
 pub use given::GivenState;
+pub use ways::{Origins, PowerWays};
 
 /// The name of the state with every source present and every switch on
 pub const ALL_ON: &str = "All on";
