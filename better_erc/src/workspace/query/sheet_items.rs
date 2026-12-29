@@ -250,15 +250,7 @@ pub(super) fn of(
 ) -> Vec<SheetItem> {
     let b = selected.snapshot.design.board(board);
     let scene = Scene::of(b, geometry);
-    let place = Place {
-        selected,
-        board,
-        sheet,
-        geometry,
-        parts: parts_on(b, sheet),
-        labels: nets_by_label(b, sheet),
-        none: Arc::new([]),
-    };
+    let place = Place::new(selected, (board, sheet), geometry);
     let nets: Vec<Net> = scene.ties.iter().map(|t| place.net_of(t)).collect();
     let mut wires = geometry.wires.iter();
     let mut buses = geometry.buses.iter();
@@ -342,7 +334,7 @@ struct Net {
 }
 
 /// One sheet of a board, to find what its drawing stands for
-struct Place<'a> {
+pub(super) struct Place<'a> {
     selected: &'a Selected,
     board: BoardId,
     sheet: SheetId,
@@ -355,6 +347,25 @@ struct Place<'a> {
 /// How far the dot of a junction and the cross of a no-connect flag reach from their middle, nanometres
 const JUNCTION: i64 = 457_200;
 const NO_CONNECT: i64 = 609_600;
+
+impl<'a> Place<'a> {
+    pub(super) fn new(
+        selected: &'a Selected,
+        (board, sheet): (BoardId, SheetId),
+        geometry: &'a SheetGeometry,
+    ) -> Self {
+        let b = selected.snapshot.design.board(board);
+        Self {
+            selected,
+            board,
+            sheet,
+            geometry,
+            parts: parts_on(b, sheet),
+            labels: nets_by_label(b, sheet),
+            none: Arc::new([]),
+        }
+    }
+}
 
 impl Place<'_> {
     /// A drawn thing of this sheet by its name
@@ -455,7 +466,7 @@ impl Place<'_> {
         out
     }
 
-    fn design_board(&self) -> &Board {
+    pub(super) fn design_board(&self) -> &Board {
         self.selected.snapshot.design.board(self.board)
     }
 
@@ -465,7 +476,7 @@ impl Place<'_> {
     }
 
     /// The design's pins behind a drawn one: several for a stacked pin
-    fn pins(&self, at: PinRef) -> Vec<PinId> {
+    pub(super) fn pins(&self, at: PinRef) -> Vec<PinId> {
         let Some(part) = self.part(at.symbol) else {
             return Vec::new();
         };
@@ -475,7 +486,8 @@ impl Place<'_> {
         pins.collect()
     }
 
-    fn net_of(&self, tie: &Tie) -> Net {
+    /// The net that joined wires are; `None` where the design knows none
+    pub(super) fn net_id(&self, tie: &Tie) -> Option<NetId> {
         let b = self.design_board();
         let g = self.geometry;
         let by_pin = tie.pins.iter().flat_map(|p| self.pins(*p));
@@ -484,16 +496,20 @@ impl Place<'_> {
         let sheet_pins = tie.sheet_pins.iter();
         let at_sheet_pins = sheet_pins.map(|p| g.sheets[p.sheet].pins[p.pin].at);
         let mut named = at_labels.chain(at_sheet_pins).chain(at_pins);
-        let net = { by_pin }
+        { by_pin }
             .find_map(|p| b.pin(p).net)
-            .or_else(|| named.find_map(|at| self.labels.get(&at).copied()));
+            .or_else(|| named.find_map(|at| self.labels.get(&at).copied()))
+    }
+
+    fn net_of(&self, tie: &Tie) -> Net {
+        let net = self.net_id(tie);
         Net {
-            name: net.map(|n| b.net(n).name.clone()),
+            name: net.map(|n| self.design_board().net(n).name.clone()),
             members: net.map_or(self.none.clone(), |n| self.members(n)),
         }
     }
 
-    fn members(&self, net: NetId) -> Arc<[ItemRef]> {
+    pub(super) fn members(&self, net: NetId) -> Arc<[ItemRef]> {
         let snapshot = &self.selected.snapshot;
         let own = [(self.board, net)];
         let circuit = snapshot.circuit(self.board);
@@ -504,7 +520,7 @@ impl Place<'_> {
     }
 
     /// The sheet a sheet symbol stands for in this place
-    fn child(&self, symbol: &DrawnSheet) -> Option<SheetId> {
+    pub(super) fn child(&self, symbol: &DrawnSheet) -> Option<SheetId> {
         let b = self.design_board();
         let inside = || {
             let sheets = b.sheets.iter().enumerate();

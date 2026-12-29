@@ -11,7 +11,7 @@
 //! | I2C | [`Selection::i2c`] |
 //! | Calculations | [`Selection::calculate`] |
 //! | Blocks | [`Selection::blocks`] |
-//! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
+//! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`], with the way power takes on it: [`Selection::sheet_power`] |
 //! | One item in full | [`Selection::part_facts`], [`Selection::pin_facts`], [`Selection::circuit_facts`], [`Selection::net_facts`], [`Selection::sheet_facts`], [`Selection::drawn_facts`] |
 //!
 //! Linked boards are asked as one circuit: a net that runs over a connector is one row with its members, and a level
@@ -31,6 +31,7 @@ mod outline;
 mod parts;
 mod power;
 mod sheet_items;
+mod sheet_power;
 mod sheets;
 mod states;
 mod supply;
@@ -56,6 +57,7 @@ pub use nets::{NetDetail, NetPin, NetRow};
 pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
 pub use power::{ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, RailRow};
 pub use sheet_items::{DrawnItem, Pick, Room, SheetItem};
+pub use sheet_power::{PoweredWires, Run, SheetPower};
 pub(in crate::workspace) use sheets::Drawings;
 pub use sheets::{SheetDrawing, SheetRow, SheetTree};
 pub use states::NetInState;
