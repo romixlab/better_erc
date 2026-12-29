@@ -6,7 +6,7 @@ use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions, SheetTheme};
 use better_erc_app::views::NetsView;
-use better_erc_app::{AppOptions, BetterErcApp, shell_options};
+use better_erc_app::{AppOptions, BetterErcApp, PuckOptions, shell_options};
 use egui::{Context, FontFamily, FontId, Galley, Shape};
 use egui_kittest::Harness;
 use std::collections::{BTreeSet, HashMap};
@@ -137,6 +137,8 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
             },
         },
         paths,
+        // Neither the spacenavd nor the mapping of this PC
+        puck: PuckOptions::none(),
         guard: None,
     }
 }

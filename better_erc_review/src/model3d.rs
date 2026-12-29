@@ -979,7 +979,7 @@ impl FootprintReview {
         let first = self.rt.model.first.as_ref().map(|p| p.item);
         let has_scene = self.rt.model.loaded.as_ref().is_some_and(|l| l.shown > 0);
         let nav = (!self.rt.puck.settings.calibrating())
-            .then(|| self.rt.puck.settings.mapping().apply(&self.rt.puck.axes));
+            .then(|| self.rt.puck.settings.mapping().apply(&self.rt.puck.device.axes()));
         let (resp, hovered, clicked) = if has_scene {
             let view = self.model_view(&ctx);
             view.marks = marks;

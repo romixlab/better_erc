@@ -173,6 +173,22 @@ A click selects anything drawn: a part, a pin, a net, also a text, a table cell,
 
 The Move tool moves the fields of a symbol, such as its reference, in the `.kicad_sch` file. It is off until you turn on "Tools that change sheets" in the settings. Each change is written at once, and "Undo" takes it back. The app does not write a sheet while KiCad has it open.
 
+## Move the drawings with a 3D mouse
+
+A 3Dconnexion device moves and zooms the sheets, the circuit of a chip, and the diagrams of the Blocks, Power, Boards, Buses, and Trace pages. On Linux the app reads it through [spacenavd](https://spacenav.sourceforge.net/), the free driver. Install the package of your distribution and enable its service.
+
+The puck moves the drawing under the pointer, or the last one that the pointer was on. It stays with that drawing until you let go. Pull the puck towards you to zoom in at the pointer, and push it away to zoom out. A twist does nothing.
+
+| Button | A tap | Held |
+|---|---|---|
+| Left | goes back | a pie menu with the most used pages |
+| Right | goes forward | a pie menu with "Fit", the tools of the page, and the panels |
+| Both | nothing | a pie menu with the other pages |
+
+Move the pointer out across the circle of the menu to do the action there. An action that cannot be used now is muted, and the menu gives the reason.
+
+The page "3D mouse" of the settings says whether the device is there, or why not. "Calibrate…" on that page finds which way the puck reads and which button is which. The file `spacemouse.toml` holds the mapping, and every app that reads the device through the same library uses it.
+
 ## Compare with an older revision
 
 The Compare page shows what changed in the design since another revision: the nets, the parts, and the lines of the bill of materials (BOM). Use it before you order boards again, to see that only the intended changes are in.

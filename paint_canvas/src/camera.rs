@@ -110,6 +110,23 @@ impl Canvas {
         kurbo::Rect::from_points(centre - half, centre + half).contains_rect(target)
     }
 
+    /// Moves the drawing by `pan` screen points and then makes it larger by `factor` around the screen position `at`,
+    /// for a device that egui does not know, such as a 3D mouse. Call it before [`Canvas::look`]. `bounds` is the whole
+    /// drawing, `rect` the canvas on the screen. Without a motion a fitted canvas stays fitted.
+    pub fn steer(
+        &mut self,
+        pan: Vec2,
+        (factor, at): (f64, Pos2),
+        (bounds, rect): (kurbo::Rect, Rect),
+    ) {
+        if pan == Vec2::ZERO && factor == 1.0 {
+            return;
+        }
+        (self.centre, self.zoom) = self.place(bounds, rect.size());
+        self.pan_by(pan);
+        self.zoom_at(at - rect.center(), factor);
+    }
+
     /// Moves the camera by what the person did to `response`, and looks. `bounds` is the whole drawing.
     pub fn look(
         &mut self,
@@ -124,9 +141,7 @@ impl Canvas {
         let is_panned = response.dragged_by(PointerButton::Middle)
             || (pan_with == PanWith::AnyDrag && response.dragged_by(PointerButton::Primary));
         if is_panned {
-            let by = response.drag_delta();
-            self.centre -= kurbo::Vec2::new(by.x.into(), by.y.into()) * self.points();
-            self.is_fitted = false;
+            self.pan_by(response.drag_delta());
         }
         (self.centre, self.zoom) = self.place(bounds, rect.size());
         let sight = Sight {
@@ -152,6 +167,12 @@ impl Canvas {
             self.zoom_at(at - rect.center(), factor);
             ui.ctx().input_mut(|i| i.smooth_scroll_delta = Vec2::ZERO);
         }
+    }
+
+    /// Moves the drawing by these screen points
+    fn pan_by(&mut self, by: Vec2) {
+        self.centre -= kurbo::Vec2::new(by.x.into(), by.y.into()) * self.points();
+        self.is_fitted = false;
     }
 
     /// Zooms so that what is `at` this far from the middle of the canvas stays there
@@ -386,6 +407,39 @@ mod tests {
         canvas.zoom_at(pointer - sight(&canvas).rect.center(), 3.0);
         assert_eq!(canvas.zoom(), 3.0);
         assert!(sight(&canvas).to_world(pointer).distance(before) < 1e-6);
+    }
+
+    #[test]
+    fn a_steered_drawing_moves_by_screen_points_at_every_zoom() {
+        let rect = sight(&canvas()).rect;
+        let place = Point::new(9000.0, -4000.0);
+        for zoom in [0.25, 1.0, 8.0] {
+            let mut canvas = canvas();
+            canvas.zoom_at(Vec2::ZERO, zoom);
+            let before = sight(&canvas).to_screen(place);
+            canvas.steer(vec2(30.0, -20.0), (1.0, rect.center()), (PAPER, rect));
+            let by = sight(&canvas).to_screen(place) - before;
+            assert!((by - vec2(30.0, -20.0)).length() < 0.01, "{by:?} at {zoom}");
+            assert_eq!(canvas.zoom(), zoom);
+        }
+    }
+
+    #[test]
+    fn a_steered_zoom_starts_from_the_fitted_place_and_keeps_what_is_at_the_position() {
+        let rect = sight(&canvas()).rect;
+        let at = pos2(450.0, 320.0);
+        // It has not looked yet
+        let mut canvas = canvas();
+        canvas.steer(Vec2::ZERO, (1.0, at), (WIDE, rect));
+        assert!(canvas.is_fitted(), "nothing moved it");
+        canvas.steer(Vec2::ZERO, (2.0, at), (WIDE, rect));
+        assert!(!canvas.is_fitted());
+        assert_eq!(canvas.zoom(), 2.0);
+        // Fitted at zoom 1, the middle of the drawing was in the middle of the canvas
+        let from_middle = at - rect.center();
+        let from_middle = kurbo::Vec2::new(from_middle.x.into(), from_middle.y.into()) * 1000.0;
+        let under = sight(&canvas).to_world(at);
+        assert!(under.distance(WIDE.center() + from_middle) < 1e-6, "{under:?}");
     }
 
     #[test]

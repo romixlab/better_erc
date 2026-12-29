@@ -951,7 +951,7 @@ impl FootprintReview {
         r.rt.mpn_docs.lookup = Some(Arc::new(|_: &[String]| Ok(Vec::new())));
         r.rt.mpn_docs.fetch = Some(Arc::new(|_: &str| Err("no library in tests".into())));
         // Not this computer's SpaceMouse or settings file
-        r.rt.puck.socket = None;
+        r.rt.puck.device = erc_puck::Device::default();
         r.rt.settings_file = None;
         r.rt.watch_files = false;
         #[cfg(test)]

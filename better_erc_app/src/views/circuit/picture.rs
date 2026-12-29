@@ -267,6 +267,7 @@ fn canvas(
     let scroll = (place == Place::Panel)
         .then(|| ui.input_mut(|i| std::mem::take(&mut i.smooth_scroll_delta)));
     let bounds = kept.layout.bounds();
+    crate::puck::move_canvas(ui, &response, &mut kept.canvas, bounds);
     let sight = kept.canvas.look(ui, &response, bounds, PanWith::AnyDrag);
     if let Some(scroll) = scroll {
         ui.input_mut(|i| i.smooth_scroll_delta = scroll);

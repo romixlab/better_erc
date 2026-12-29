@@ -147,6 +147,8 @@ impl Canvas {
             bring(view, area, target, least);
             ui.ctx().request_repaint();
         }
+        // The strands are drawn already, with the camera of this frame
+        crate::puck::move_diagram(ui, &response.response, view);
         let on_line = line_under(&response, &strands);
         self.pointer(ui, &response, on_line, out);
         wanted

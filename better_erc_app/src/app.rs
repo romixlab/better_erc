@@ -4,6 +4,7 @@ use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
 use crate::panels::{FactsDialog, Inspector, ProjectTabs};
+use crate::puck::{Puck, PuckOptions};
 use crate::session::{self, Focus, Request, Session, SessionOptions, Way};
 use crate::views::CircuitView;
 use crate::views::states::{self, SELECTOR, Selector};
@@ -49,6 +50,8 @@ pub struct AppOptions {
     pub session: SessionOptions,
     /// Designs to open beside those of the last session
     pub paths: Vec<PathBuf>,
+    /// The 3D mouse
+    pub puck: PuckOptions,
     /// Finished when the first frame is drawn
     pub guard: Option<StartupGuard>,
 }
@@ -59,6 +62,7 @@ impl Default for AppOptions {
             shell: shell_options(),
             session: SessionOptions::default(),
             paths: Vec::new(),
+            puck: PuckOptions::default(),
             guard: None,
         }
     }
@@ -147,6 +151,7 @@ pub struct BetterErcApp {
     inspector: Inspector,
     facts: FactsDialog,
     selector: Selector,
+    puck: Puck,
     guard: Option<StartupGuard>,
 }
 
@@ -201,6 +206,7 @@ impl BetterErcApp {
             inspector: Inspector::default(),
             facts: FactsDialog::default(),
             selector: Selector::default(),
+            puck: Puck::new(options.puck),
             guard: options.guard,
         }
     }
@@ -213,6 +219,16 @@ impl BetterErcApp {
     /// What the views share
     pub fn session(&self) -> &Session {
         &self.session
+    }
+
+    /// The 3D mouse
+    pub fn puck(&self) -> &Puck {
+        &self.puck
+    }
+
+    /// The 3D mouse, for a test that waits for its events
+    pub fn puck_mut(&mut self) -> &mut Puck {
+        &mut self.puck
     }
 
     /// The menus follow the open projects
@@ -315,8 +331,12 @@ impl eframe::App for BetterErcApp {
         let mut asked = Vec::new();
         let mut switched = Vec::new();
         let ctx = ui.ctx().clone();
+        self.puck.begin(&ctx);
         let mut slots = Slots::new()
-            .settings(|s| crate::views::sheets::settings(s, &ctx))
+            .settings(|s| {
+                crate::views::sheets::settings(s, &ctx);
+                self.puck.settings(s);
+            })
             .documents(tabs.strip())
             .bottom_content(SELECTOR, |ui| {
                 self.selector.show(ui, session, &mut switched);
@@ -354,6 +374,7 @@ impl eframe::App for BetterErcApp {
         for fired in &out.fired {
             self.run(fired);
         }
+        self.puck.end(&ctx, self.shell.actions_mut());
         if out.bottom.clicked.as_deref() == Some(SELECTED) {
             // Each turn of the action goes one on: from the rail to hidden, from hidden to open
             let turns = match self.shell.chrome().right_panel_state().shown {

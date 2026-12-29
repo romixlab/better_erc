@@ -26,6 +26,7 @@ mod panels;
 mod parts;
 mod power;
 mod projects;
+mod puck;
 mod review;
 mod sheets;
 mod states;
