@@ -199,6 +199,18 @@ map = { "1" = "4", "2" = "3", "3" = "2", "4" = "1" }
 
 A table pairs only the pins it names; the other pins of both connectors stay unconnected.
 
+Several parts can link to one connector when each has a table and no pin of the connector is in two of them. Test needles on a pin header are linked this way while the breakout has no layout:
+
+```toml
+[parts."breakout/TP1"]
+internals = "dut:J1"
+map = { "1" = "7" }
+
+[parts."breakout/TP2"]
+internals = "dut:J1"
+map = { "1" = "8" }
+```
+
 ### Connectors that mate more than one way
 
 Some connectors fit their partner in more than one orientation. A USB Type-C plug goes in either way up, and a pin header without a key goes onto its socket either way round. Name the connector family with `mate` on the host part, instead of `map`, and better_erc checks the boards in every orientation:
