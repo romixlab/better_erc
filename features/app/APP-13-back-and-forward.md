@@ -20,7 +20,7 @@ the action is disabled and says why.
 - A place whose project is closed, or whose selected items, sheet or trace start are gone, is skipped. Of a selection
   that is partly gone the rest comes back.
 - A text field keeps *Alt+Left* and *Alt+Right*, and so does the terminal of the Agent page while it has the keyboard.
-  The buttons of the mouse work there too.
+  The buttons of the mouse work there too. A click in the list of the Trace page puts the keyboard into its field.
 
 Missing: the filter of a view whose scope picker shows another project than the tab in front, the entry of the
 Calculations page, and the mouse buttons over a view in a window of its own.
