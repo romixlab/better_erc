@@ -20,7 +20,8 @@ related: [VIEW-9, VIEW-10, NET-29]
 
 A harness is an interface that the analyses know (SPI, I2C, UART, USB, CAN, SWD), a bus by its names, the supplies, or
 the rest as "N signals". Its direction is given where the pins say it. A net between more than two blocks goes out from
-its controller or driver. A connector pair of two linked boards is a harness too.
+its controller or driver. A connector pair of two linked boards is a harness too. Links of one contact each, as the
+needles of a fixture, are one harness per two blocks, named by what they carry.
 
 Supplies are tags on the blocks; a switch in the panel draws them as lines.
 

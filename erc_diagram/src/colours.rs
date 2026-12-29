@@ -28,6 +28,6 @@ pub fn harness_color(kind: HarnessKind, tokens: &Tokens) -> Color32 {
         HarnessKind::Bus => kinds.contract,
         HarnessKind::Signals => tokens.colors.text_muted,
         HarnessKind::Supply => kinds.power,
-        HarnessKind::Link => kinds.header,
+        HarnessKind::Link | HarnessKind::Contacts => kinds.header,
     }
 }

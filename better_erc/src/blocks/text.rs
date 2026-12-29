@@ -225,9 +225,13 @@ impl BlocksReport {
         };
         let nets = harness.lines.iter().map(|line| {
             let net = base(&line.net.name);
-            match &line.signal {
+            let text = match &line.signal {
                 Some(signal) if signal != net => format!("{signal}={net}"),
                 _ => net.to_owned(),
+            };
+            match harness.kind {
+                HarnessKind::Contacts => format!("{text} ({})", line.touching()),
+                _ => text,
             }
         });
         let nets: Vec<String> = nets.collect();

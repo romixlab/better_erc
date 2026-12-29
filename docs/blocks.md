@@ -55,8 +55,11 @@ A harness is the group of nets that run together between two blocks. An SPI bus 
 | Signals | The remaining nets between the two blocks |
 | Supply | The supply rails that both blocks use |
 | Board link | The nets that cross from one board to another through a connector |
+| Contacts | The nets that cross between two boards through single contacts, such as the needles of a test fixture |
 
 Almost every block is on a supply, so lines for the supplies would hide the rest of the diagram. For this reason the supplies are named on each block, and their lines are hidden until you ask for them.
+
+A test fixture touches a board with many needles, and each needle is a part of its own. All needles between the same two blocks are one harness, named by what they carry, for example `SWD, 3 signals`. The list of its nets says which needle touches which pin. No setting is needed for this: every link that joins a single pin counts as a contact.
 
 A net that joins more than two blocks is drawn from the block that controls or drives it to each of the others.
 
