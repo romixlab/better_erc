@@ -355,9 +355,15 @@ fn a_controller_does_not_read_the_enable_behind_its_own_resistor() {
     assert_ne!(debug.flow, to_brain);
 }
 
+/// Not [`HEADER`]: the parts of one symbol have its pins, and the header of the supply has two
+const HEADER_7: [&str; 3] = [
+    "Connector_Generic:Conn_01x07",
+    "Conn_01x07",
+    "Generic connector",
+];
 const NEEDLE: [&str; 3] = ["Connector:TestPoint", "Needle", "test point"];
 
-/// A fixture whose needles TP1 to TP6 stand on the pins of the header J1 of a board with a controller, with the maps
+/// A fixture whose needles TP1 to TP7 stand on the pins of the header J1 of a board with a controller, with the maps
 /// for the first `count` needles
 fn needles(test: &str, count: usize) -> BlockDiagram {
     const NETS: [&str; 7] = ["SWDIO", "SWCLK", "AUX1", "AUX2", "SPARE", "GND", "GND"];
@@ -367,14 +373,14 @@ fn needles(test: &str, count: usize) -> BlockDiagram {
     let mut board = supply();
     board.push(mcu((50.8, 50.8), &ports.collect::<Vec<_>>()));
     let pins = NETS.map(|net| ("Pin", "passive", net));
-    board.push(part("J1", HEADER, (152.4, 50.8), &pins));
+    board.push(part("J1", HEADER_7, (152.4, 50.8), &pins));
     std::fs::write(dir.join("dut.kicad_sch"), sheet(&board)).unwrap();
 
     let mut fixture = Vec::new();
     let mut table = "[internals.dut]\nschematic = \"dut.kicad_sch\"\n".to_owned();
     // A connector of the fixture that the needles go to
     let far = NETS.map(|net| ("Pin", "passive", net));
-    fixture.push(part("J9", HEADER, (152.4, 50.8), &far));
+    fixture.push(part("J9", HEADER_7, (152.4, 50.8), &far));
     for (i, net) in NETS.iter().enumerate().take(count) {
         let name = format!("TP{}", i + 1);
         let at = (50.8, 50.8 + 12.7 * i as f64);
