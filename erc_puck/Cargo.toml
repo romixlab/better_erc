@@ -1,0 +1,18 @@
+[package]
+name = "erc_puck"
+description = "The 3D mouse of the better_erc apps: spacenavd's client, which counts the puck as at rest while the window is not in front"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[features]
+# `Device::wait_for`: a test waits until an event of its fake spacenavd is there for the next frame
+test-support = []
+
+[dependencies]
+egui = { version = "0.36", default-features = false }
+ve_spacemouse = { git = "https://github.com/vhrdtech/vhrd_egui" }
