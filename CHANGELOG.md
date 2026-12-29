@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- Blocks: all needles of a fixture between two blocks are one line, named by what they carry (VIEW-61).
+
 ## [0.33.0] - 2026-12-29
 
 ### Added

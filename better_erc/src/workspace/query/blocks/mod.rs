@@ -264,6 +264,8 @@ pub enum HarnessKind {
     Supply,
     /// A connector pair of two linked boards
     Link,
+    /// Contacts of two linked boards that are a part each, as the needles of a fixture
+    Contacts,
 }
 
 impl HarnessKind {
@@ -277,6 +279,7 @@ impl HarnessKind {
             HarnessKind::Signals => "Signals",
             HarnessKind::Supply => "Supply",
             HarnessKind::Link => "Board link",
+            HarnessKind::Contacts => "Contacts",
         }
     }
 }
@@ -316,6 +319,17 @@ pub struct HarnessLine {
     pub a_volts: Vec<f64>,
     /// The levels its pins in block `b` signal at, V, the lowest first; empty when not known
     pub b_volts: Vec<f64>,
+}
+
+impl HarnessLine {
+    /// The pins that touch, for a net over [contacts](HarnessKind::Contacts): `TP3.1 to J2.4`
+    pub fn touching(&self) -> String {
+        let names = |pins: &[Named]| {
+            let names: Vec<&str> = pins.iter().map(|p| p.name.as_str()).collect();
+            names.join(", ")
+        };
+        format!("{} to {}", names(&self.a), names(&self.b))
+    }
 }
 
 /// A part by its board

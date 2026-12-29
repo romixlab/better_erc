@@ -111,9 +111,13 @@ pub(crate) fn line_tooltip(line: &Line<'_>, diagram: &BlockDiagram) -> String {
 fn nets(harness: &Harness) -> impl Iterator<Item = String> {
     harness.lines.iter().map(|line| {
         let net = bare(&line.net.name);
-        match &line.signal {
+        let text = match &line.signal {
             Some(signal) if signal != net => format!("{signal}: {net}"),
             _ => net.to_owned(),
+        };
+        match harness.kind {
+            HarnessKind::Contacts => format!("{text} ({})", line.touching()),
+            _ => text,
         }
     })
 }

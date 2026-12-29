@@ -10,6 +10,7 @@ use better_erc::workspace::query::{
 };
 use better_erc::workspace::{OpenSpec, Scope};
 use std::collections::BTreeSet;
+use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 const UART: HarnessKind = HarnessKind::Interface(InterfaceKind::Uart);
@@ -352,4 +353,71 @@ fn a_controller_does_not_read_the_enable_behind_its_own_resistor() {
         false => HarnessFlow::AToB,
     };
     assert_ne!(debug.flow, to_brain);
+}
+
+const NEEDLE: [&str; 3] = ["Connector:TestPoint", "Needle", "test point"];
+
+/// A fixture whose needles TP1 to TP6 stand on the pins of the header J1 of a board with a controller, with the maps
+/// for the first `count` needles
+fn needles(test: &str, count: usize) -> BlockDiagram {
+    const NETS: [&str; 7] = ["SWDIO", "SWCLK", "AUX1", "AUX2", "SPARE", "GND", "GND"];
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("blocks-harness-{test}"));
+    std::fs::create_dir_all(&dir).unwrap();
+    let ports = NETS[..5].iter().map(|n| (*n).to_owned());
+    let mut board = supply();
+    board.push(mcu((50.8, 50.8), &ports.collect::<Vec<_>>()));
+    let pins = NETS.map(|net| ("Pin", "passive", net));
+    board.push(part("J1", HEADER, (152.4, 50.8), &pins));
+    std::fs::write(dir.join("dut.kicad_sch"), sheet(&board)).unwrap();
+
+    let mut fixture = Vec::new();
+    let mut table = "[internals.dut]\nschematic = \"dut.kicad_sch\"\n".to_owned();
+    // A connector of the fixture that the needles go to
+    let far = NETS.map(|net| ("Pin", "passive", net));
+    fixture.push(part("J9", HEADER, (152.4, 50.8), &far));
+    for (i, net) in NETS.iter().enumerate().take(count) {
+        let name = format!("TP{}", i + 1);
+        let at = (50.8, 50.8 + 12.7 * i as f64);
+        fixture.push(part(name.as_str(), NEEDLE, at, &[("1", "passive", net)]));
+        let _ = writeln!(
+            table,
+            "[parts.{name}]\ninternals = \"dut:J1\"\nmap = {{ \"100\" = \"{}\" }}",
+            100 + i
+        );
+    }
+    let main = dir.join("fixture.kicad_sch");
+    std::fs::write(&main, sheet(&fixture)).unwrap();
+    std::fs::write(main.with_extension("berc.toml"), table).unwrap();
+    diagram(&main, Level::Sheets)
+}
+
+#[test]
+fn needles_between_two_blocks_are_one_harness() {
+    let diagram = needles("needles", 7);
+    assert_eq!(names(&diagram, HarnessKind::Link), BTreeSet::new());
+    let of_contacts = |h: &&Harness| h.kind == HarnessKind::Contacts;
+    let contacts: Vec<&Harness> = diagram.harnesses.iter().filter(of_contacts).collect();
+    let [contacts] = contacts[..] else {
+        panic!("one harness: {:?}", names(&diagram, HarnessKind::Contacts));
+    };
+    assert_eq!(contacts.name, "SWD, 3 signals");
+    // Interfaces first, then the ground with the pins of both its needles, then the other signals
+    let nets: Vec<&str> = contacts.lines.iter().map(|l| l.net.name.as_str()).collect();
+    assert_eq!(nets, ["SWCLK", "SWDIO", "GND", "AUX1", "AUX2", "SPARE"]);
+    let ground = &contacts.lines[2];
+    assert_eq!([ground.a.len(), ground.b.len()], [2, 2]);
+    let text = contacts.lines[3].touching();
+    let ends: BTreeSet<&str> = text.split(" to ").collect();
+    assert_eq!(ends, BTreeSet::from(["J1.102", "TP3.100"]));
+}
+
+#[test]
+fn one_needle_keeps_the_names_of_its_parts() {
+    let diagram = needles("needle", 1);
+    assert_eq!(names(&diagram, HarnessKind::Contacts), BTreeSet::new());
+    let link = names(&diagram, HarnessKind::Link);
+    let [name] = link.iter().copied().collect::<Vec<_>>()[..] else {
+        panic!("one link: {link:?}");
+    };
+    assert!(name.contains("TP1") && name.contains("J1"), "{name}");
 }

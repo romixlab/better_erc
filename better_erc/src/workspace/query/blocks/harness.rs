@@ -1,6 +1,6 @@
 //! The nets between two blocks as one line (VIEW-61): interfaces the analyses know, differential pairs, buses by name,
 //! what control pins do, the supplies, and the other signals together. A connector pair of two linked boards is a
-//! harness too.
+//! harness too, and so are all contacts of their own (the needles of a fixture) between the same two blocks.
 //!
 //! A net that reaches more than two blocks runs from one of them, the host of its interface or the driver, to each
 //! other one: a line between every two would hide what is on it.
@@ -18,7 +18,9 @@ use crate::workspace::query::Named;
 use erc_analysis::bundle::{Flow, Relation, bus_name, key};
 use erc_analysis::buses::InterfaceKind;
 use erc_analysis::names::base;
-use erc_model::{BoardId, BoardLink, EcadPinType, NetId, PartId, PinId, Subject, natural_cmp};
+use erc_model::{
+    BoardId, BoardLink, Design, EcadPinType, NetId, PartId, PinId, Subject, natural_cmp,
+};
 use known::{Control, Group, Index, Known};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -28,6 +30,8 @@ const BUS_NETS_MIN: usize = 3;
 const BUS_RUNS_MAX: usize = 2;
 /// The most interfaces or pairs a harness names one by one; more are counted by kind
 const NAMES_MAX: usize = 3;
+/// The least links of one contact between two blocks that are one harness; a single one has the names of its parts
+const CONTACTS_MIN: usize = 2;
 
 /// The blocks at the ends of a harness, its kind and its name
 type Place = (usize, usize, HarnessKind, String);
@@ -51,6 +55,26 @@ struct Over {
 }
 
 type Bundles = BTreeMap<Place, Bundle>;
+
+impl Bundle {
+    /// Adds a line; several contacts on one net, as those for a ground, are one line with the pins of them all
+    fn add(&mut self, line: HarnessLine, kind: HarnessKind) {
+        let is_same = |l: &&mut HarnessLine| l.net == line.net && l.far == line.far;
+        match self.lines.iter_mut().find(is_same) {
+            Some(same) if kind == HarnessKind::Contacts => {
+                same.flow = together([same.flow, line.flow].into_iter());
+                same.a.extend(line.a);
+                same.b.extend(line.b);
+            }
+            _ => self.lines.push(line),
+        }
+    }
+}
+
+/// Whether a link joins one pin with one pin: a needle on a test point, or on one pin of a connector
+fn is_contact(link: &BoardLink, design: &Design) -> bool {
+    link.pairs(design).len() == 1
+}
 
 /// The blocks and the boards with what is known of the nets of each circuit
 struct Nets<'a> {
@@ -106,8 +130,9 @@ pub(super) fn harnesses(boards: &Boards<'_>, reduced: &Reduced<'_>) -> Vec<Harne
         nets.on_board(*board, &mut bundles);
     }
     let mut bundles = with_buses(bundles);
+    let contacts = nets.contacts();
     for link in &boards.selected.snapshot.design.links {
-        nets.linked(link, &mut bundles);
+        nets.linked(link, &contacts, &mut bundles);
     }
     let id = |at: usize| reduced.drafts[at].id.clone();
     bundles
@@ -119,6 +144,9 @@ pub(super) fn harnesses(boards: &Boards<'_>, reduced: &Reduced<'_>) -> Vec<Harne
 fn harness((a, b): (BlockId, BlockId), kind: HarnessKind, name: &str, bundle: Bundle) -> Harness {
     let mut lines = bundle.lines;
     lines.sort_by(|x, y| natural_cmp(&x.net.name, &y.net.name));
+    if kind == HarnessKind::Contacts {
+        lines.sort_by(|x, y| (rank(x), &x.signal).cmp(&(rank(y), &y.signal)));
+    }
     let is_minor =
         matches!((kind, &lines[..]), (HarnessKind::Signals, [one]) if one.signal.is_none());
     Harness {
@@ -130,6 +158,16 @@ fn harness((a, b): (BlockId, BlockId), kind: HarnessKind, name: &str, bundle: Bu
         flow: together(lines.iter().map(|l| l.flow)),
         lines,
         is_minor,
+    }
+}
+
+/// Where a net stands among those of contacts: interfaces first, then supplies, then the other signals
+fn rank(line: &HarnessLine) -> u8 {
+    match (&line.signal, line.carries) {
+        (Some(_), _) => 0,
+        (None, NetPower::Rail { .. }) => 1,
+        (None, NetPower::Ground) => 2,
+        (None, NetPower::Signal) => 3,
     }
 }
 
@@ -156,8 +194,9 @@ fn title(
                 format!("{} signals", lines.len())
             }
         }
-        (HarnessKind::Bus, _) => short_bus(lines).unwrap_or_else(|| name.to_owned()),
+        (HarnessKind::Bus, _) => short_bus(lines.iter()).unwrap_or_else(|| name.to_owned()),
         (HarnessKind::Link, _) => link_title(name, over),
+        (HarnessKind::Contacts, _) => contacts_title(lines, over),
         (HarnessKind::I2c | HarnessKind::Interface(_) | HarnessKind::Pair, _) => {
             let signals = lines.iter().filter_map(|l| l.signal.as_deref());
             several(
@@ -306,7 +345,7 @@ fn run(stem: &str, mut numbers: Vec<u32>) -> String {
 }
 
 /// The name of a bus, whose nets have one stem; the lines have the full names
-fn short_bus(lines: &[HarnessLine]) -> Option<String> {
+fn short_bus<'l>(lines: impl Iterator<Item = &'l HarnessLine>) -> Option<String> {
     let mut numbers = Vec::new();
     let mut stem = None;
     for line in lines {
@@ -341,13 +380,55 @@ fn bus_title(stem: &str, numbers: Vec<u32>) -> String {
 
 /// A connector pair with the interfaces that run over it
 fn link_title(name: &str, over: &BTreeMap<(HarnessKind, String), Over>) -> String {
+    match over_title(over) {
+        Some(what) => format!("{name}: {what}"),
+        None => name.to_owned(),
+    }
+}
+
+/// Contacts by what they carry: the interfaces, the supplies, the buses and how many other signals
+fn contacts_title(lines: &[HarnessLine], over: &BTreeMap<(HarnessKind, String), Over>) -> String {
+    let mut words: Vec<String> = over_title(over).into_iter().collect();
+    let of_rank = |wanted: u8| lines.iter().filter(move |l| rank(l) == wanted);
+    let rails: Vec<&HarnessLine> = of_rank(1).collect();
+    match rails[..] {
+        [] => {}
+        [one] => words.push(base(&one.net.name).to_owned()),
+        _ => words.push(format!("{} supplies", rails.len())),
+    }
+    let mut runs: BTreeMap<Option<String>, Vec<&HarnessLine>> = BTreeMap::new();
+    for line in of_rank(3) {
+        let stem = key(Relation::Index, base(&line.net.name));
+        runs.entry(stem).or_default().push(line);
+    }
+    let mut others: Vec<&HarnessLine> = Vec::new();
+    for (stem, lines) in runs {
+        let is_bus = stem.is_some() && lines.len() >= BUS_NETS_MIN;
+        match short_bus(lines.iter().copied()).filter(|_| is_bus) {
+            Some(bus) => words.push(bus),
+            None => others.extend(lines),
+        }
+    }
+    match others[..] {
+        [] => {}
+        [one] => words.push(base(&one.net.name).to_owned()),
+        _ => words.push(format!("{} signals", others.len())),
+    }
+    if words.is_empty() {
+        words.extend(of_rank(2).take(1).map(|l| base(&l.net.name).to_owned()));
+    }
+    words.join(", ")
+}
+
+/// The interfaces that run over links, none when there are none
+fn over_title(over: &BTreeMap<(HarnessKind, String), Over>) -> Option<String> {
     let titles = over.iter().map(|((kind, name), over)| {
         let title = interface_title(*kind, name, over.signals.iter().map(String::as_str));
         several(*kind, name, over.groups.len(), title)
     });
     let titles: BTreeSet<String> = titles.collect();
     if titles.is_empty() {
-        return name.to_owned();
+        return None;
     }
     let what = if titles.len() > NAMES_MAX {
         let kinds = over.iter().flat_map(|((kind, _), over)| {
@@ -358,7 +439,7 @@ fn link_title(name: &str, over: &BTreeMap<(HarnessKind, String), Over>) -> Strin
     } else {
         titles.into_iter().collect::<Vec<_>>().join(", ")
     };
-    format!("{name}: {what}")
+    Some(what)
 }
 
 /// The pins of a net in one block
@@ -724,17 +805,36 @@ impl Nets<'_> {
         volts
     }
 
-    /// A connector pair of two boards as a harness, with every net that goes over it
-    fn linked(&self, link: &BoardLink, bundles: &mut Bundles) {
-        let boards = self.boards;
+    /// The blocks at the ends of a link; none when one is not drawn, or when a block of the project file holds both
+    /// connectors
+    fn link_blocks(&self, link: &BoardLink) -> Option<(usize, usize)> {
         let block = |at: &At| self.reduced.shown.get(at).copied();
-        let (Some(host), Some(far)) = (block(&link.a), block(&link.b)) else {
+        let (host, far) = (block(&link.a)?, block(&link.b)?);
+        (host != far).then_some((host, far))
+    }
+
+    /// The blocks, the lower first, with several links between them that join one contact each
+    fn contacts(&self) -> BTreeSet<(usize, usize)> {
+        let design = &self.boards.selected.snapshot.design;
+        let mut counts: BTreeMap<(usize, usize), usize> = BTreeMap::new();
+        for link in &design.links {
+            if let Some((host, far)) = self.link_blocks(link)
+                && is_contact(link, design)
+            {
+                *counts.entry((host.min(far), host.max(far))).or_default() += 1;
+            }
+        }
+        let several = counts.into_iter().filter(|(_, n)| *n >= CONTACTS_MIN);
+        several.map(|(blocks, _)| blocks).collect()
+    }
+
+    /// A connector pair of two boards as a harness, with every net that goes over it; one of the `contacts` between
+    /// two blocks goes to the harness of them all
+    fn linked(&self, link: &BoardLink, contacts: &BTreeSet<(usize, usize)>, bundles: &mut Bundles) {
+        let boards = self.boards;
+        let Some((host, far)) = self.link_blocks(link) else {
             return;
         };
-        // A block of the project file that holds both connectors
-        if host == far {
-            return;
-        }
         let design = &boards.selected.snapshot.design;
         let (circuit, index) = self.on(link.a.0);
         let mut by_nets: BTreeMap<(NetId, NetId), [Vec<PinId>; 2]> = BTreeMap::new();
@@ -786,11 +886,17 @@ impl Nets<'_> {
             [link.a, link.b]
         };
         let name = |(board, part): At| design.board(board).part(part).designator.clone();
-        let name = format!("{} to {}", name(a), name(b));
+        let blocks = (host.min(far), host.max(far));
+        let (kind, name) = if contacts.contains(&blocks) && is_contact(link, design) {
+            (HarnessKind::Contacts, String::new())
+        } else {
+            (HarnessKind::Link, format!("{} to {}", name(a), name(b)))
+        };
         if !bundle.lines.is_empty() {
-            let place = (host.min(far), host.max(far), HarnessKind::Link, name);
-            let there = bundles.entry(place).or_default();
-            there.lines.extend(bundle.lines);
+            let there = bundles.entry((blocks.0, blocks.1, kind, name)).or_default();
+            for line in bundle.lines {
+                there.add(line, kind);
+            }
             for (interface, over) in bundle.over {
                 let all = there.over.entry(interface).or_default();
                 all.signals.extend(over.signals);
