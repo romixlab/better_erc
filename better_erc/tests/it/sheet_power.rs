@@ -8,6 +8,7 @@ use better_erc::workspace::query::{PoweredWires, SheetPower};
 use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{Item, ItemRef, OpenSpec, ProjectName, Scope, Selection, Workspace};
 use erc_model::Pt;
+use erc_model::geometry::Segment;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
@@ -88,7 +89,7 @@ fn ways(power: &SheetPower, net: &str) -> BTreeSet<Way> {
 }
 
 /// The ways along a line through these points
-fn along(points: &[At]) -> impl Iterator<Item = Way> {
+fn along(points: &[At]) -> impl Iterator<Item = Way> + '_ {
     points.windows(2).map(|p| (p[0], p[1]))
 }
 
@@ -97,10 +98,11 @@ const INTO_D2: Way = ((4572, 8890), (4826, 8890));
 
 #[test]
 fn the_nets_that_are_on_in_doubt_and_off_differ() {
-    let on = without(&[]);
-    let [is_on, in_doubt] = nets(&power(&on, ROOT)).map(|n| n.into_iter().collect::<Vec<_>>());
-    assert_eq!(is_on, ["+3V3", "+5V", "+5V_AUX", "+VSYS"]);
-    assert_eq!(in_doubt, ["+1V8"], "nothing is known to bring it up");
+    let root = power(&without(&[]), ROOT);
+    let [is_on, in_doubt] = nets(&root);
+    assert_eq!(is_on, BTreeSet::from(["+3V3", "+5V", "+5V_AUX", "+VSYS"]));
+    let doubt = BTreeSet::from(["+1V8"]);
+    assert_eq!(in_doubt, doubt, "nothing is known to bring it up");
 
     let on = without(&["source:J1"]);
     let root = power(&on, ROOT);
@@ -145,8 +147,8 @@ fn charge_goes_from_the_port_to_what_takes_it() {
 #[test]
 fn on_another_sheet_charge_comes_from_the_label_and_the_power_symbol() {
     let loads = power(&without(&[]), LOADS);
-    let expected = along(&[(2540, 4826), (5080, 4826), (5334, 4826)]);
-    assert_eq!(ways(&loads, "+3V3"), expected.collect());
+    let expected: BTreeSet<Way> = along(&[(2540, 4826), (5080, 4826), (5334, 4826)]).collect();
+    assert_eq!(ways(&loads, "+3V3"), expected);
     let wires = loads.wires.iter().find(|w| net_of(w) == "+3V3").unwrap();
     let before: Vec<i64> = wires.runs.iter().map(|r| r.before).collect();
     let far = before.iter().max();
@@ -160,19 +162,20 @@ fn a_loop_glows_and_does_not_move() {
     expected.extend(along(&[(5080, 10160), (6096, 10160), (6350, 10160)]));
     assert_eq!(ways(&loads, "+5V"), expected);
     let wires = loads.wires.iter().find(|w| net_of(w) == "+5V").unwrap();
-    let is_top = |l: &&erc_model::geometry::Segment| at(l.a).1 == 9398 && at(l.b).1 == 9398;
+    let is_top = |l: &&Segment| at(l.a).1 == 9398 && at(l.b).1 == 9398;
     assert_eq!(wires.lines.iter().filter(is_top).count(), 1);
 }
 
 #[test]
 fn between_two_sources_nothing_moves_until_one_is_gone() {
-    let behind = || along(&[(6604, 10160), (7112, 10160), (7620, 10160), (7874, 10160)]);
+    let behind: BTreeSet<Way> =
+        along(&[(6604, 10160), (7112, 10160), (7620, 10160), (7874, 10160)]).collect();
     let both = power(&without(&[]), ROOT);
-    assert_eq!(ways(&both, "+VSYS"), behind().collect());
+    assert_eq!(ways(&both, "+VSYS"), behind);
 
     let one = power(&without(&["source:J2"]), ROOT);
     let from_d2 = [(5080, 8890), (5334, 8890), (6604, 8890), (6604, 10160)];
-    let expected: BTreeSet<Way> = along(&from_d2).chain(behind()).collect();
+    let expected: BTreeSet<Way> = along(&from_d2).chain(behind).collect();
     assert_eq!(ways(&one, "+VSYS"), expected);
     assert!(!nets(&one)[0].contains("+5V_AUX"));
 }
