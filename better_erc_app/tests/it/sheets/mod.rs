@@ -7,6 +7,7 @@ mod drawn;
 mod editing;
 mod findings;
 mod follow;
+mod glow;
 mod net;
 mod page;
 mod power;
@@ -45,6 +46,8 @@ fn page(path: PathBuf) -> App {
     let mut options = options(vec![path], sheets_view);
     options.shell = options.shell.slot_panels(true, false);
     let mut h = app(options);
+    // Dots that move would be somewhere else in each picture
+    glow::set_flow(&h, false);
     h.get_by_label("Sheets").click();
     settle(&mut h);
     h

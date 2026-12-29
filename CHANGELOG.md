@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Nets with power glow on the Sheets page, and charge moves along their wires from source to loads (VIEW-66).
+
 ## [0.32.0] - 2026-12-26
 
 ### Added

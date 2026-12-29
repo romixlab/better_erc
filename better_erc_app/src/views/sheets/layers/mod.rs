@@ -1,14 +1,18 @@
 //! What lies over a sheet, a layer and a file each. The sheet's own picture is not drawn again when one of them
 //! changes.
 //!
-//! The order from the back to the front is that of [`Layers::paint`]: what has no power, what changed, the selected net,
-//! the findings, the selection, the hover, and what the tool in use is about to do.
+//! The order from the back to the front is that of [`Layers::paint`]: the glow of the nets with power and the charge that
+//! moves along them, what has no power, what changed, the selected net, the findings, the selection, the hover, and what
+//! the tool in use is about to do.
 
 mod changes;
+mod charge;
 mod findings;
+mod glow;
 mod hover;
 mod net;
 mod power;
+mod powered;
 mod preview;
 mod selection;
 
@@ -25,6 +29,8 @@ use paint_list::kurbo::{BezPath, Rect, Shape};
 use paint_list::{Color, Item, Layer, Stroke};
 use std::sync::Arc;
 
+pub(super) use powered::{Powered, settings};
+
 /// What the layers are made of in this frame
 pub(super) struct Showing<'a> {
     /// To ask for what a layer needs beside the rest: an answer goes into the layer's key
@@ -36,6 +42,8 @@ pub(super) struct Showing<'a> {
     /// What changed on the sheet; `None` while that is not shown or not known
     pub(super) changes: Option<&'a Arc<SheetMarks>>,
     pub(super) preview: &'a Preview,
+    /// The nets with power
+    pub(super) powered: &'a Powered,
 }
 
 /// A layer over the sheet
@@ -78,6 +86,7 @@ impl<O: Overlay> Kept<O> {
 /// All the layers over a sheet
 #[derive(Default)]
 pub(super) struct Layers {
+    glow: Kept<glow::Glow>,
     power: Kept<power::Power>,
     changes: Kept<changes::Changes>,
     net: Kept<net::SelectedNet>,
@@ -89,6 +98,8 @@ pub(super) struct Layers {
 
 impl Layers {
     pub(super) fn paint(&mut self, painter: &Painter, sight: &Sight, on: &Showing<'_>) {
+        self.glow.paint(painter, sight, on);
+        charge::paint(painter, sight, on);
         self.power.paint(painter, sight, on);
         self.changes.paint(painter, sight, on);
         self.net.paint(painter, sight, on);

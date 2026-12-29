@@ -18,6 +18,10 @@ pub(super) const REPEATED: &str = "draw-57_repeated_circuit/draw-57_repeated_cir
 /// One sheet with parts of many shapes: chips, resistors, power symbols; the root has the same name
 pub(super) const PARTS: &str = "i2c-2_multiple_pull_ups";
 
+/// A port with a regulator behind it, a second supply, a rail in doubt and a sheet with a loop, all with wires; from the
+/// folder of this crate
+pub(super) const CHARGE: &str = "../better_erc/tests/fixtures/charge/charge.kicad_sch";
+
 /// The colours of a theme
 pub(super) fn inks(theme: egui::Theme) -> Inks {
     Inks::from_tokens(&Tokens::for_theme(theme), theme == egui::Theme::Dark)

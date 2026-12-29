@@ -9,6 +9,7 @@
 //! | Pan, zoom, fit, and what is drawn in a frame | `canvas.rs` |
 //! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
+//! | The glow and the moving charge of nets with power (VIEW-66) | `layers/powered.rs`, `glow.rs`, `charge.rs` |
 //! | What the pointer does | `events.rs`, `hit.rs`, `snaps.rs`, `toolbar.rs`, and the tools of `better_erc::edit` |
 //! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs` with `again.rs`, `editing.rs` |
 
@@ -51,6 +52,7 @@ use canvas::Canvas;
 use changes::Switch;
 use colours::SheetColours;
 use egui::UiBuilder;
+use layers::Powered;
 use scene::SceneQuery;
 use ve_app::prelude::*;
 use ve_theme::props::notice;
@@ -60,6 +62,7 @@ use ve_theme::{EmptyState, Tone, UiExt};
 /// The pages of the Settings window about the sheets
 pub(crate) fn settings(s: &mut SettingsUi<'_>, ctx: &egui::Context) {
     colours::settings(s, ctx);
+    layers::settings(s, ctx);
     editing::settings(s, ctx);
 }
 
@@ -206,6 +209,10 @@ impl SheetsView {
             notice(ui, Tone::Warn, why);
         }
         if let Some(why) = layers::failure(session, scope) {
+            notice(ui, Tone::Crit, why);
+        }
+        let powered = Powered::of(ui.ctx(), (session, scope), &sheet.sheet.item);
+        if let Some(why) = powered.failure {
             notice(ui, Tone::Crit, why);
         }
         let known = changes::known(session, &sheet.sheet.item.project);
