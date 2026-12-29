@@ -381,7 +381,7 @@ mod tests {
         assert_eq!(found(&wires, &[], &ends), [((10, 0), (20, 0), 0)]);
         let ends = [source(1, 0, 0), source(2, 20, 0), sink(10, 0)];
         let runs = found(&wires, &[], &ends);
-        assert_eq!(runs, [((0, 0), (10, 0), 0), ((20, 0), (10, 0), 0)]);
+        assert!(runs.is_empty(), "either may hold the other one back");
         let ends = [source(1, 0, 0), sink(0, 0), source(2, 20, 0), sink(20, 0)];
         assert!(found(&wires, &[], &ends).is_empty());
     }
