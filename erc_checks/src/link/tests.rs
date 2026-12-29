@@ -339,13 +339,14 @@ fn parts_share_a_header_when_their_maps_name_different_pins() {
             let settings = config.parts.get_mut(part).expect("in the case");
             settings.map = Some(LinkMap::Table(vec![("1".into(), far.into())]));
         }
-        apply(&design, &config)
+        let (linked, notes) = apply(&design, &config);
+        (ends(&linked), notes)
     };
     let (linked, notes) = with("2");
     assert!(notes.is_empty(), "{notes:?}");
-    assert_eq!(ends(&linked), ["J1 - dut/J1", "J2 - dut/J1"]);
+    assert_eq!(linked, ["J1 - dut/J1", "J2 - dut/J1"]);
     let (linked, notes) = with("1");
-    assert_eq!(ends(&linked), ["J1 - dut/J1"]);
+    assert_eq!(linked, ["J1 - dut/J1"]);
     assert_eq!(notes.len(), 1, "{notes:?}");
 }
 
