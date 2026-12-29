@@ -11,7 +11,8 @@ use ve_theme::UiExt;
 /// Shows the name of an item and what it is, or the text of a finding, at the pointer once it rests. There is none while
 /// a button is held: an open tooltip would follow a drag and name all it passes.
 ///
-/// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply.
+/// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply. For a net it is what its
+/// glow says.
 /// `changes` are those since the older revision that are marked there, also where only the older sheet had something.
 /// `facts` are those about the item, `None` until they are known.
 pub(super) fn show(
@@ -31,7 +32,7 @@ pub(super) fn show(
             if let Some(about) = about(hit) {
                 ui.muted_label(about);
             }
-            if let Some(why) = power.filter(|_| hit.target == Target::Part) {
+            if let Some(why) = power.filter(|_| matches!(hit.target, Target::Part | Target::Net)) {
                 ui.add(Label::new(why).wrap());
             }
             if let Some(facts) = facts {

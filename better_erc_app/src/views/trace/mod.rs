@@ -234,7 +234,12 @@ impl Widget for TraceView {
         let session = Session::of(cx);
         let focus = session.focus();
         self.follow_panel(&session, &focus);
+        if focus.is_return {
+            // The place in the history has its own start
+            self.seen = focus.selection.clone();
+        }
         self.follow_selection(&focus);
+        let followed = self.start.clone();
         let projects = session.workspace().projects();
         // A signal crosses boards whatever the scope of the lists beside it
         let scope = match &self.start {
@@ -288,6 +293,10 @@ impl Widget for TraceView {
         if out.iter().any(Request::selects) {
             self.seen = session.focus().selection;
         }
+        if self.start != followed {
+            session.note_step();
+        }
+        session.set_trace_start(self.start.as_ref());
     }
 
     fn frame_spec(&self) -> FrameSpec {

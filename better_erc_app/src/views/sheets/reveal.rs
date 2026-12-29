@@ -53,6 +53,14 @@ impl Reveal {
         }
     }
 
+    /// The canvas looks at `sheet` as it did at this place of the history: the selection moves it nowhere
+    pub(super) fn is_return(&mut self, sheet: &ItemRef, focus: &Focus) {
+        self.selected = focus.selected;
+        self.done = [sheet.clone()].into();
+        self.shown = Some(sheet.clone());
+        self.is_own = false;
+    }
+
     /// The selection was made on this sheet: there is no need to go to it
     pub(super) fn is_own(&mut self) {
         self.is_own = true;
@@ -119,5 +127,10 @@ mod tests {
         // The same net selected again on another page moves this sheet too
         assert!(goes(&mut reveal, here, &nth(2)));
         assert!(!goes(&mut reveal, here, &nth(2)), "it went twice");
+
+        // A step of the history has a look of its own
+        reveal.is_return(&here.drawing.sheet.item, &nth(3));
+        assert!(!goes(&mut reveal, here, &nth(3)), "it left its look");
+        assert!(goes(&mut reveal, there, &nth(3)));
     }
 }

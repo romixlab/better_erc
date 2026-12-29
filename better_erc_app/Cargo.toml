@@ -50,6 +50,9 @@ png = "0.18"
 # Today, for the drawing sheet of a schematic
 jiff = { version = "0.2", default-features = false, features = ["std", "tz-system"] }
 
+# The 3D mouse behind spacenavd, as in the footprint app
+erc_puck = { path = "../erc_puck" }
+
 # The shell: bars, side panels, tiles of registered widgets, the settings, about and debug windows
 ve_app = { git = "https://github.com/vhrdtech/vhrd_egui" }
 ve_basics = { git = "https://github.com/vhrdtech/vhrd_egui" }
@@ -62,6 +65,8 @@ ve_device = { git = "https://github.com/vhrdtech/vhrd_egui" }
 ve_graph = { git = "https://github.com/vhrdtech/vhrd_egui" }
 # The window options: no vsync on Wayland, where a hidden window would block the event loop
 ve_native = { git = "https://github.com/vhrdtech/vhrd_egui", default-features = false, features = ["wgpu"] }
+# The mapping, the pie menus and the settings of the 3D mouse
+ve_spacemouse = { git = "https://github.com/vhrdtech/vhrd_egui" }
 ve_theme = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["serde"] }
 # The agent's terminal: the program in a pseudoterminal, and its screen
 ve_pty = { git = "https://github.com/vhrdtech/vhrd_egui" }
@@ -80,6 +85,7 @@ rustix = { version = "1", features = ["process"] }
 paint_vello = { path = "../paint_vello", features = ["cpu"] }
 image = { version = "0.25", default-features = false }
 tempfile = "3"
+erc_puck = { path = "../erc_puck", features = ["test-support"] }
 # A drawing sheet template embedded in a schematic, as KiCad writes it
 base64 = "0.22"
 ruzstd = { version = "0.9", default-features = false }

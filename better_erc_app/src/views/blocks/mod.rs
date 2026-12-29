@@ -16,6 +16,7 @@ pub use panel::BlocksFilter;
 pub use query::BlocksQuery;
 
 use crate::draw::{self, Filtered};
+use crate::puck;
 use crate::session::{Focus, Request, Session, ViewScope};
 use crate::views::power::export;
 use better_erc::workspace::Scope;
@@ -24,6 +25,7 @@ use diagram::Canvas;
 use doors::Doors;
 use std::sync::Arc;
 use ve_app::prelude::*;
+use ve_theme::icons::ph;
 use ve_theme::{ActionButton, EmptyState};
 
 /// What the answer is called in the texts of the empty and loading states
@@ -108,6 +110,18 @@ impl BlocksView {
         }
         if let Some(wanted) = self.canvas.show(ui, focus, (diagrams, filter), out) {
             panel::ask(scope, wanted, out);
+        }
+        let Doors { opens, closes } = Doors::of(self.canvas.picked(), diagrams, filter);
+        for (name, icon, wanted) in [
+            ("Open block", ph::FOLDER_OPEN, opens),
+            ("Close block", ph::FOLDER, closes),
+        ] {
+            let off = wanted.as_ref().err().copied();
+            if puck::offer(ui, (name, icon), off)
+                && let Ok(wanted) = wanted
+            {
+                panel::ask(scope, wanted, out);
+            }
         }
     }
 

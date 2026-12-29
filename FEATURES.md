@@ -937,6 +937,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a schematic between its pins, solid, open or not known in the state shown.
 - 🚧 [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
 - ✅ [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes, when that is closed, whether it conducts now, and the page.
+- ✅ [VIEW-66 Glow of nets with power](features/view/VIEW-66-powered-net-glow.md): Nets that are on glow on the Sheets page, and charge moves along their wires from the source to the loads.
+- 🚧 [VIEW-67 3D mouse in the app](features/view/VIEW-67-spacemouse-in-the-app.md): A 3D mouse moves and zooms the sheets, circuits and diagrams; its buttons open pie menus.
 
 ## App (`APP`)
 
@@ -952,6 +954,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [APP-10 Edits from the app](features/app/APP-10-edits-from-the-app.md): The project file changed from the app: net voltages, waivers, power states and links between open projects.
 - 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
 - 🚧 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.
+- ✅ [APP-13 Back and forward](features/app/APP-13-back-and-forward.md): *Go back* and *Go forward* step through the pages, projects, sheets, selections, filters and trace starts, also with the side buttons of the mouse.
 
 ## Tools (`TOOL`)
 

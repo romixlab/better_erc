@@ -1,5 +1,6 @@
 //! The panel of the Trace page: every net, to start a trace from.
 
+use crate::history::click_with;
 use crate::support::{app, options, schematic, settle};
 use better_erc::lookup::NetPower;
 use better_erc::workspace::query::NetRow;
@@ -8,7 +9,7 @@ use better_erc_app::BetterErcApp;
 use better_erc_app::session::Request;
 use better_erc_app::views::TraceView;
 use egui::accesskit::{Role, Toggled};
-use egui::{Event, Key, Modifiers, MouseWheelUnit, TouchPhase, vec2};
+use egui::{Event, Key, Modifiers, MouseWheelUnit, PointerButton, TouchPhase, vec2};
 use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::{Harness, Node};
 use ve_app::Layout;
@@ -216,6 +217,22 @@ fn a_click_leaves_the_list_where_it_is() {
     settle(&mut h);
     assert_eq!(current(&h), std::slice::from_ref(&label));
     assert_eq!(row(&h, &label).rect().top(), top, "the list did not move");
+}
+
+#[test]
+fn go_back_and_forward_lead_to_the_start_before_and_after() {
+    let mut h = page(&[DESIGN]);
+    for net in ["/SCL_5V", "/SCL_3V3"] {
+        row(&h, net).click();
+        settle(&mut h);
+    }
+    let mut step = |button, net: &str| {
+        click_with(&mut h, button);
+        assert_eq!(current(&h), [net]);
+        assert_eq!(selected_net(&h).as_deref(), Some(net));
+    };
+    step(PointerButton::Extra1, "/SCL_5V");
+    step(PointerButton::Extra2, "/SCL_3V3");
 }
 
 #[test]

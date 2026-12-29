@@ -8,6 +8,7 @@
 //! | What a page is filtered by | [`Session::filters`] |
 //! | To change something | [`Session::apply`] with [`Request`]s |
 //! | The projects and their state | [`Session::workspace`] |
+//! | The steps back and forward | `history.rs` |
 
 mod answers;
 mod bridge;
@@ -15,6 +16,7 @@ mod calc;
 mod datasheet;
 mod edit;
 mod focus;
+mod history;
 mod page_filters;
 mod request;
 mod saved;
@@ -28,6 +30,7 @@ pub(crate) use bridge::{Bar, reload_asked};
 pub use calc::CalcEntry;
 pub use datasheet::LibraryCommand;
 pub use focus::{Focus, ViewScope};
+pub(crate) use history::Way;
 pub use page_filters::{FilteredPage, GroupFilter, PageFilter, PageFilters};
 pub use request::Request;
 pub use saved::SavedProject;
@@ -104,6 +107,8 @@ struct Inner {
     sheet_files: SheetFiles,
     agents: Agents,
     trace: Mutex<trace::State>,
+    /// Where the person was
+    history: Mutex<history::State>,
     /// The calculation a view asked for
     calc: Mutex<Option<CalcEntry>>,
     library: LibraryCommand,
@@ -154,6 +159,7 @@ impl Session {
             sheet_files: SheetFiles::default(),
             agents: Agents::new(options.agent),
             trace: Mutex::default(),
+            history: Mutex::default(),
             calc: Mutex::default(),
             library: options.library,
             open_files: Mutex::default(),
@@ -197,6 +203,7 @@ impl Session {
     /// Opens the design at `path`, with the `others` of a design whose files were picked one by one; it loads on the
     /// workspace's threads
     pub fn open(&self, path: PathBuf, others: Vec<PathBuf>) -> ProjectName {
+        self.note_step();
         self.reopen(SavedProject {
             path,
             others,

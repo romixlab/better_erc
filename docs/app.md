@@ -169,9 +169,27 @@ A click selects anything drawn: a part, a pin, a net, also a text, a table cell,
 
 - Each finding has a mark at the items it is about. The text shows under the pointer, and a click selects the items.
 - A part without power in the state now is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
+- A net that is on in the state now glows. One for which the app cannot tell has a dashed line, and one that is off has nothing.
+- Dots move along the wires of a net that is on, from its source to its loads. Their speed says nothing about the current. Where the way is not known, as in a loop or between two sources, the net glows and nothing moves. "Power on the sheets" in the settings turns the glow and the movement off, each on its own.
 - A double click on a pin of a linked connector opens the other board with the paired pin selected.
 
 The Move tool moves the fields of a symbol, such as its reference, in the `.kicad_sch` file. It is off until you turn on "Tools that change sheets" in the settings. Each change is written at once, and "Undo" takes it back. The app does not write a sheet while KiCad has it open.
+
+## Move the drawings with a 3D mouse
+
+A 3Dconnexion device moves and zooms the sheets, the circuit of a chip, and the diagrams of the Blocks, Power, Boards, Buses, and Trace pages. On Linux the app reads it through [spacenavd](https://spacenav.sourceforge.net/), the free driver. Install the package of your distribution and enable its service.
+
+The puck moves the drawing under the pointer, or the last one that the pointer was on. It stays with that drawing until you let go. Pull the puck towards you to zoom in at the pointer, and push it away to zoom out. A twist does nothing.
+
+| Button | A tap | Held |
+|---|---|---|
+| Left | goes back | a pie menu with the most used pages |
+| Right | goes forward | a pie menu with "Fit", the tools of the page, and the panels |
+| Both | nothing | a pie menu with the other pages |
+
+Move the pointer out across the circle of the menu to do the action there. An action that cannot be used now is muted, and the menu gives the reason.
+
+The page "3D mouse" of the settings says whether the device is there, or why not. "Calibrate…" on that page finds which way the puck reads and which button is which. The file `spacemouse.toml` holds the mapping, and every app that reads the device through the same library uses it.
 
 ## Compare with an older revision
 

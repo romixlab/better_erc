@@ -22,6 +22,7 @@ mod review;
 mod revision;
 mod revision_findings;
 mod revision_report;
+mod sheet_power;
 mod sheets;
 mod states;
 mod workspace;

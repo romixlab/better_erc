@@ -4,7 +4,8 @@ use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
 use crate::panels::{FactsDialog, Inspector, ProjectTabs};
-use crate::session::{self, Focus, Request, Session, SessionOptions};
+use crate::puck::{Puck, PuckOptions};
+use crate::session::{self, Focus, Request, Session, SessionOptions, Way};
 use crate::views::CircuitView;
 use crate::views::states::{self, SELECTOR, Selector};
 use better_erc::workspace::{self, ItemRef};
@@ -23,6 +24,14 @@ const OPEN_FOLDER: &str = "file.open_folder";
 const OPEN_NETLISTS: &str = "file.open_netlists";
 const RELOAD: &str = "file.reload";
 const CLOSE: &str = "file.close";
+const BACK: &str = "go.back";
+const FORWARD: &str = "go.forward";
+
+/// The actions that step through the history, each with its button on the side of a mouse
+const STEPS: [(&str, Way, egui::PointerButton); 2] = [
+    (BACK, Way::Back, egui::PointerButton::Extra1),
+    (FORWARD, Way::Forward, egui::PointerButton::Extra2),
+];
 
 /// How much of the page the circuit of a chip gets beside its open tiles
 const CIRCUIT_SHARE: f32 = 0.5;
@@ -41,6 +50,8 @@ pub struct AppOptions {
     pub session: SessionOptions,
     /// Designs to open beside those of the last session
     pub paths: Vec<PathBuf>,
+    /// The 3D mouse
+    pub puck: PuckOptions,
     /// Finished when the first frame is drawn
     pub guard: Option<StartupGuard>,
 }
@@ -51,6 +62,7 @@ impl Default for AppOptions {
             shell: shell_options(),
             session: SessionOptions::default(),
             paths: Vec::new(),
+            puck: PuckOptions::default(),
             guard: None,
         }
     }
@@ -66,7 +78,7 @@ pub fn shell_options() -> ShellOptions {
     pages::layouts(options)
 }
 
-fn actions() -> [Action; 4] {
+fn actions() -> [Action; 6] {
     [
         Action::new(OPEN, "Open…")
             .group("File")
@@ -83,6 +95,17 @@ fn actions() -> [Action; 4] {
             .group("File")
             .keys(&["F5"])
             .help("Read every open project again; a project whose files change is read again by itself"),
+        // Before the pages, whose order starts at 1
+        Action::new(BACK, "Go back")
+            .group("View")
+            .order(-2)
+            .keys(&["Alt+Left"])
+            .help("Show the page, project, sheet and selection before this one; the back button of the mouse does it too"),
+        Action::new(FORWARD, "Go forward")
+            .group("View")
+            .order(-1)
+            .keys(&["Alt+Right"])
+            .help("Undo a step back; the forward button of the mouse does it too"),
     ]
 }
 
@@ -128,6 +151,7 @@ pub struct BetterErcApp {
     inspector: Inspector,
     facts: FactsDialog,
     selector: Selector,
+    puck: Puck,
     guard: Option<StartupGuard>,
 }
 
@@ -182,6 +206,7 @@ impl BetterErcApp {
             inspector: Inspector::default(),
             facts: FactsDialog::default(),
             selector: Selector::default(),
+            puck: Puck::new(options.puck),
             guard: options.guard,
         }
     }
@@ -196,6 +221,16 @@ impl BetterErcApp {
         &self.session
     }
 
+    /// The 3D mouse
+    pub fn puck(&self) -> &Puck {
+        &self.puck
+    }
+
+    /// The 3D mouse, for a test that waits for its events
+    pub fn puck_mut(&mut self) -> &mut Puck {
+        &mut self.puck
+    }
+
     /// The menus follow the open projects
     fn set_menus(&mut self) {
         let projects = self.session.workspace().projects();
@@ -205,6 +240,9 @@ impl BetterErcApp {
             false => Ok(()),
         };
         actions.set_enabled(RELOAD, open);
+        for (id, way, _) in STEPS {
+            actions.set_enabled(id, self.session.can_go(way).map_err(Into::into));
+        }
         actions.set_checked(pages::PANEL, self.session.shows_page_panel());
         let entries = projects.iter().map(|p| {
             DynamicEntry::new(p.name.to_string(), p.name.to_string())
@@ -216,11 +254,39 @@ impl BetterErcApp {
         actions.set_dynamic(close);
     }
 
+    /// The page that shows, or that the next frame shows
+    fn page(&self) -> Page {
+        let picked = self.shell.chrome().place().and_then(Page::of_key);
+        let page = picked.or_else(|| Page::of_key(self.shell.page()));
+        page.unwrap_or(Page::ALL[0])
+    }
+
+    /// The buttons on the side of the mouse fire the actions of the history, wherever the pointer is
+    fn follow_mouse(&mut self, ctx: &egui::Context) {
+        for (id, _, button) in STEPS {
+            if ctx.input(|i| i.pointer.button_pressed(button))
+                && let Err(refused) = self.shell.actions_mut().trigger(id, Source::Code)
+            {
+                // As the shell says it for a key
+                let why = Message::new(Tone::Neutral, refused.to_string());
+                self.shell.messages().push(why);
+            }
+        }
+    }
+
+    fn step(&mut self, way: Way) {
+        if let Some(page) = self.session.go(way, self.page()) {
+            self.shell.chrome_mut().pick_place(page.key());
+        }
+    }
+
     fn run(&mut self, fired: &Fired) {
         match (fired.id, &fired.key) {
             (OPEN, _) => self.picker.open_files(),
             (OPEN_FOLDER, _) => self.picker.open_folder(),
             (OPEN_NETLISTS, _) => self.picker.open_netlists(),
+            (BACK, _) => self.step(Way::Back),
+            (FORWARD, _) => self.step(Way::Forward),
             (RELOAD, _) => {
                 let workspace = self.session.workspace();
                 for project in workspace.projects() {
@@ -258,14 +324,19 @@ impl eframe::App for BetterErcApp {
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.set_menus();
+        self.follow_mouse(ui.ctx());
         let session = &self.session;
         let tabs = ProjectTabs::of(session);
         let mut closed = None;
         let mut asked = Vec::new();
         let mut switched = Vec::new();
         let ctx = ui.ctx().clone();
+        self.puck.begin(&ctx);
         let mut slots = Slots::new()
-            .settings(|s| crate::views::sheets::settings(s, &ctx))
+            .settings(|s| {
+                crate::views::sheets::settings(s, &ctx);
+                self.puck.settings(s);
+            })
             .documents(tabs.strip())
             .bottom_content(SELECTOR, |ui| {
                 self.selector.show(ui, session, &mut switched);
@@ -303,6 +374,7 @@ impl eframe::App for BetterErcApp {
         for fired in &out.fired {
             self.run(fired);
         }
+        self.puck.end(&ctx, self.shell.actions_mut());
         if out.bottom.clicked.as_deref() == Some(SELECTED) {
             // Each turn of the action goes one on: from the rail to hidden, from hidden to open
             let turns = match self.shell.chrome().right_panel_state().shown {
@@ -337,6 +409,7 @@ impl eframe::App for BetterErcApp {
         self.facts.show(ui.ctx(), &self.session);
         self.picker.show(ui.ctx());
         agent::show_question(ui.ctx(), &self.session);
+        self.session.record(self.page());
         if self.session.end_frame() {
             ui.ctx().request_repaint();
         }

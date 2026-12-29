@@ -10,6 +10,8 @@ pub(super) struct State {
     /// How many starts were asked for, so that the same one can be asked for again
     asked: u64,
     start: Option<ItemRef>,
+    /// Where the trace starts that the views show
+    shown: Option<ItemRef>,
     /// The net of the trace with all its members; empty without one
     net: Arc<Vec<ItemRef>>,
 }
@@ -18,7 +20,21 @@ impl Session {
     pub(super) fn ask_trace(&self, start: ItemRef) {
         let mut state = lock(&self.0.trace);
         state.asked += 1;
+        state.shown = Some(start.clone());
         state.start = Some(start);
+    }
+
+    /// Where the trace starts that the views show, or go to in the next frame
+    pub(super) fn trace_start(&self) -> Option<ItemRef> {
+        lock(&self.0.trace).shown.clone()
+    }
+
+    /// A view shows the trace from this start
+    pub(crate) fn set_trace_start(&self, start: Option<&ItemRef>) {
+        let mut state = lock(&self.0.trace);
+        if state.shown.as_ref() != start {
+            state.shown = start.cloned();
+        }
     }
 
     /// The start asked for since `seen`, the view's own mark. A new view starts at none that was asked for before it.

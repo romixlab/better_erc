@@ -50,6 +50,7 @@ impl Canvas {
             self.view.highlight(item);
         }
         let shown = self.view.show(ui, diagram);
+        crate::puck::move_diagram(ui, &shown.response, &mut self.view);
         if let Some(items) = shown.hovered.and_then(|i| items_of(&i, boards)) {
             out.push(Request::Hover(items));
         }

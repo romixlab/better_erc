@@ -56,6 +56,7 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `berc` | the command line tool |
 | `better_erc_app` | the egui desktop app, binary `better_erc` |
 | `better_erc_review` | the footprint review app, binary `berc-footprints`: a footprint drawn over its datasheet, with its 3D model |
+| `erc_puck` | the 3D mouse of both apps: spacenavd's client, at rest while the window is not in front |
 | `better_erc_cxx` | the C++ bridge that the KiCad fork's schematic editor calls |
 | `paint_list` | a drawing as data: shapes, texts and placed fragments, and the index to find them; it knows nothing of electronics |
 | `paint_vello` | draws a `paint_list` with Vello, on the GPU or on the CPU |

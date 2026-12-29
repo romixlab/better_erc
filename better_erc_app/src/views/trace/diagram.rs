@@ -122,6 +122,7 @@ impl Canvas {
             self.view.highlight(item);
         }
         let shown = self.view.show(ui, &diagram);
+        crate::puck::move_diagram(ui, &shown.response, &mut self.view);
         if let Some(id) = shown.fold_clicked
             && !self.flipped.remove(&id)
         {

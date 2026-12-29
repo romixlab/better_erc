@@ -11,6 +11,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Alt+Left, Alt+Right and the side buttons of the mouse go back and forward over pages, sheets and selections (APP-13).
+- A 3D mouse moves and zooms the sheets and diagrams of the app; its buttons open pie menus with actions (VIEW-67).
+- Nets with power glow on the Sheets page, and charge moves along their wires from source to loads (VIEW-66).
+- Several parts may link to one connector of a linked board when their `map` tables name different pins (NET-13).
+
 ## [0.32.0] - 2026-12-26
 
 ### Added

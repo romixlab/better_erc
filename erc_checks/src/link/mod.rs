@@ -222,14 +222,20 @@ fn by_position(config: &Config) -> BTreeSet<&str> {
         .collect()
 }
 
+/// A part on a header of an instance, and how their pins pair
+struct Mated {
+    part: (BoardId, PartId),
+    map: LinkMap,
+}
+
 /// The design while its boards are linked
 struct Linker<'c> {
     out: Design,
     config: &'c Config,
     /// The board of each instance
     boards: BTreeMap<String, BoardId>,
-    /// The part each header of an instance is linked to
-    headers: BTreeMap<(String, String), (BoardId, PartId)>,
+    /// The parts each header of an instance is linked to, with how their pins pair
+    headers: BTreeMap<(String, String), Vec<Mated>>,
     notes: Vec<String>,
 }
 
@@ -263,12 +269,21 @@ impl Linker<'_> {
             ));
             return;
         };
+        let near = self.out.board(f.from.0);
+        let settings = settings(&self.out, self.config, f.from);
+        let map = match settings.map(|s| (&s.map, &s.cable)) {
+            Some((Some(map), _)) => map.clone(),
+            Some((None, Some(cable))) => cable.map(near, f.from.1, board, header),
+            _ => LinkMap::ByNumber,
+        };
         let end = (f.instance.clone(), f.header.clone());
-        if let Some(other) = self.headers.get(&end) {
+        let others = self.headers.get(&end).into_iter().flatten();
+        let mut taken = others.filter(|other| !names_other_pins(&other.map, &map));
+        if let Some(other) = taken.next() {
             self.notes.push(format!(
-                "{}: {} is also {}:{}; name the instances ({}@A:{h}, {}@B:{h}), not linked",
+                "{}: {} is also {}:{}; name the instances ({}@A:{h}, {}@B:{h}), or give each part a map to pins of its own, not linked",
                 f.origin,
-                name_of(&self.out, *other),
+                name_of(&self.out, other.part),
                 f.instance,
                 f.header,
                 f.name,
@@ -277,17 +292,14 @@ impl Linker<'_> {
             ));
             return;
         }
-        self.headers.insert(end, f.from);
         let Some(id) = self.board(&f.instance, &f.name) else {
             return;
         };
-        let near = self.out.board(f.from.0);
-        let settings = settings(&self.out, self.config, f.from);
-        let map = match settings.map(|s| (&s.map, &s.cable)) {
-            Some((Some(map), _)) => map.clone(),
-            Some((None, Some(cable))) => cable.map(near, f.from.1, board, header),
-            _ => LinkMap::ByNumber,
-        };
+        let linked = self.headers.entry(end).or_default();
+        linked.push(Mated {
+            part: f.from,
+            map: map.clone(),
+        });
         self.out.links.push(BoardLink {
             a: f.from,
             b: (id, header),
@@ -298,6 +310,15 @@ impl Linker<'_> {
             },
         });
     }
+}
+
+/// Whether two parts can be on one connector at once, as the needles on a pin header are: each has a table, and no pin of
+/// the connector is in both
+fn names_other_pins(a: &LinkMap, b: &LinkMap) -> bool {
+    let (LinkMap::Table(a), LinkMap::Table(b)) = (a, b) else {
+        return false;
+    };
+    a.iter().all(|(_, far)| b.iter().all(|(_, f)| f != far))
 }
 
 /// A part as the project file and the joined boards name it: `J5` on the host, `adapter/J1` on a linked board

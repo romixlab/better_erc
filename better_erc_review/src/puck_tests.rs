@@ -14,8 +14,8 @@ use super::*;
 use egui::{pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use std::time::{Duration, Instant};
-use ve_spacemouse::{FakeSpacenavd, Mapping, SpaceMouse};
+use std::time::Duration;
+use ve_spacemouse::{FakeSpacenavd, Mapping};
 
 const GUARD: Duration = Duration::from_secs(10);
 const DT: f32 = 0.05;
@@ -37,7 +37,7 @@ fn harness(socket: &Path, fake: &FakeSpacenavd) -> Harness<'static, FootprintRev
         ..Default::default()
     };
     let mut review = FootprintReview::with(settings, Arc::new(|_: &str| {}));
-    review.rt.puck.socket = Some(socket.to_path_buf());
+    review.rt.puck.device = Device::new(Some(socket.to_path_buf()));
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 900.0))
         .with_step_dt(DT)
@@ -62,23 +62,11 @@ fn open(h: &mut Harness<'static, FootprintReview>, dir: &Path) {
     assert!(!h.state().rt.items.is_empty());
 }
 
-fn mouse<'a>(h: &'a Harness<'static, FootprintReview>) -> &'a SpaceMouse {
-    h.state().rt.puck.mouse.as_ref().expect("the client runs")
-}
-
-/// Sends `event` and waits (real time, for the client's thread) until the client hands it out; the next frame gets
-/// it. The client's axes and held buttons change before their event is handed out, so a wait on those could end
-/// with the event still to come, in some later frame
+/// Sends `event` and waits (real time, for the client's thread) until the client hands it out; the next frame gets it
 fn send(h: &mut Harness<'static, FootprintReview>, fake: &FakeSpacenavd, event: Event) {
     fake.send(event);
-    let deadline = Instant::now() + GUARD;
-    let mut events = Vec::new();
-    while !events.contains(&event) {
-        assert!(Instant::now() < deadline, "never arrived: {event:?}");
-        std::thread::yield_now();
-        events.extend(mouse(h).poll());
-    }
-    h.state_mut().rt.puck.arrived.extend(events);
+    let device = &mut h.state_mut().rt.puck.device;
+    assert!(device.wait_for(&event, GUARD), "never arrived: {event:?}");
 }
 
 /// The puck held at `axes`, then one frame

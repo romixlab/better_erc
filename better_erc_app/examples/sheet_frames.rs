@@ -10,7 +10,7 @@ use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions, SheetTheme};
 use better_erc_app::views::SheetsView;
-use better_erc_app::{AppOptions, BetterErcApp, shell_options};
+use better_erc_app::{AppOptions, BetterErcApp, PuckOptions, shell_options};
 use egui::{Event, Pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -68,6 +68,7 @@ fn app(file: PathBuf) -> App {
             agent: AgentOptions::default(),
         },
         paths: vec![file],
+        puck: PuckOptions::none(),
         guard: None,
     };
     let mut h = Harness::builder()

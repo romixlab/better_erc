@@ -2,12 +2,14 @@
 //! login shell or searches the folders of this PC.
 #![cfg(unix)]
 
+use crate::history::click_with;
 use crate::support::{app, copy, options, painted, settle, settle_until};
 use better_erc_app::BetterErcApp;
 use better_erc_app::agent::AgentOptions;
+use better_erc_app::session::Request;
 use better_erc_app::views::AgentView;
 use egui::accesskit::Role;
-use egui::{Event, Key, Modifiers, ViewportCommand, ViewportEvent, ViewportId};
+use egui::{Event, Key, Modifiers, PointerButton, ViewportCommand, ViewportEvent, ViewportId};
 use egui_kittest::{Harness, kittest::NodeT, kittest::Queryable};
 use std::collections::HashMap;
 use std::os::unix::fs::PermissionsExt;
@@ -308,6 +310,23 @@ fn opens_the_palette(h: &mut App, modifiers: Modifiers) -> bool {
     h.key_press_modifiers(modifiers, Key::K);
     settle(h);
     is_open(h)
+}
+
+#[test]
+fn the_terminal_keeps_the_keys_of_the_history_and_the_mouse_still_goes_back() {
+    let mut h = with_programs("agent-history", &["claude"], AGENT);
+    let session = h.state().session().clone();
+    let parts = session.workspace().select(&session.focus().scope).parts();
+    let part = parts[0].part.item.clone();
+    session.apply([Request::Select(vec![part])]);
+    settle(&mut h);
+    click(&mut h, "Start Claude");
+    wait_for(&mut h, "in: agent-history.");
+    h.key_press_modifiers(Modifiers::ALT, Key::ArrowLeft);
+    settle(&mut h);
+    assert_eq!(session.focus().selection.len(), 1);
+    click_with(&mut h, PointerButton::Extra1);
+    assert!(session.focus().selection.is_empty());
 }
 
 #[test]

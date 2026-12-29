@@ -132,7 +132,7 @@ fn sheets_of(b: &Board, subject: Subject) -> BTreeSet<SheetId> {
 }
 
 /// The sheets of the units a pin is drawn at: several for one common to all units. Without a drawing that of its unit.
-fn sheets_of_pin(b: &Board, id: PinId) -> BTreeSet<SheetId> {
+pub(super) fn sheets_of_pin(b: &Board, id: PinId) -> BTreeSet<SheetId> {
     let pin = b.pin(id);
     let part = b.part(pin.part);
     let is_at = |u: &&UnitPlacement| {

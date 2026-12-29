@@ -18,6 +18,9 @@ pub struct Focus {
     pub selected: u64,
     /// What is under the pointer: every view outlines it
     pub hover: Arc<BTreeSet<ItemRef>>,
+    /// The history went to a place in the last frame: a view takes the selection as it is and opens or starts nothing
+    /// for it, since the place says what it shows
+    pub is_return: bool,
 }
 
 impl Focus {
@@ -49,6 +52,8 @@ impl ViewScope {
 pub(super) struct State {
     now: Focus,
     next_hover: BTreeSet<ItemRef>,
+    /// [`Focus::is_return`] of the next frame
+    is_return_next: bool,
 }
 
 impl State {
@@ -82,6 +87,16 @@ impl State {
         self.now.scope = scope;
     }
 
+    /// The scope and the selection of a place in the history
+    pub(super) fn go_back_to(&mut self, scope: Scope, selection: Arc<BTreeSet<ItemRef>>) {
+        self.now.scope = scope;
+        if self.now.selection != selection {
+            self.now.selection = selection;
+            self.now.selected += 1;
+        }
+        self.is_return_next = true;
+    }
+
     /// Ends a frame: what was hovered in it is lit in the next. Whether that changes the picture.
     fn end_frame(&mut self) -> bool {
         let hover = std::mem::take(&mut self.next_hover);
@@ -89,7 +104,8 @@ impl State {
         if changed {
             self.now.hover = Arc::new(hover);
         }
-        changed
+        self.now.is_return = std::mem::take(&mut self.is_return_next);
+        changed || self.now.is_return
     }
 
     /// Forgets the items of a closed project; the views go on to `next`
@@ -159,6 +175,21 @@ mod tests {
         assert_eq!(state.now.scope, Scope::System(next.clone()));
         state.forget(&next, None);
         assert_eq!(state.now.scope, Scope::default());
+    }
+
+    #[test]
+    fn a_return_holds_for_the_next_frame_only() {
+        let mut state = State::default();
+        state.select(items(&["U1"]));
+        let before = state.now.clone();
+        let there = Arc::new(items(&["U2"]).into_iter().collect());
+        state.go_back_to(Scope::default(), there);
+        assert!(!state.now.is_return);
+        assert_ne!(state.now.selected, before.selected);
+        assert!(state.end_frame(), "the views have to draw the place");
+        assert!(state.now.is_return);
+        assert!(!state.end_frame());
+        assert!(!state.now.is_return);
     }
 
     #[test]

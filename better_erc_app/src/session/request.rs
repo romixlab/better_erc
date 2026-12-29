@@ -56,14 +56,33 @@ pub enum Request {
     Reload(ProjectName),
     /// Close a project, after a question when its program on the Agent page works
     Close(ProjectName),
+    /// What a view asks for by itself after a change elsewhere, such as the sheet of a new selection. It belongs to the
+    /// step of the history that led to it.
+    Follow(Box<Request>),
 }
 
 impl Request {
     /// Whether it changes the selection
     pub(crate) fn selects(&self) -> bool {
+        match self {
+            Request::Select(_) | Request::Toggle(_) | Request::Trace { .. } => true,
+            Request::Follow(request) => request.selects(),
+            _ => false,
+        }
+    }
+
+    /// Whether the person navigates with it, so that *Go back* leads to the place before it
+    fn is_step(&self) -> bool {
         matches!(
             self,
-            Request::Select(_) | Request::Toggle(_) | Request::Trace { .. }
+            Request::Select(_)
+                | Request::Toggle(_)
+                | Request::Trace { .. }
+                | Request::OpenCalc(_)
+                | Request::Scope(_)
+                | Request::Filter(..)
+                | Request::ClearFilter(..)
+                | Request::ShowPage(_)
         )
     }
 }
@@ -72,39 +91,47 @@ impl Session {
     /// Does what a view's drawing asked for
     pub fn apply(&self, requests: impl IntoIterator<Item = Request>) {
         for request in requests {
-            match request {
-                Request::Select(items) => lock(&self.0.focus).select(items),
-                Request::Toggle(items) => lock(&self.0.focus).toggle(items),
-                Request::Trace { start, select } => {
-                    lock(&self.0.focus).select(select);
-                    self.ask_trace(start);
-                }
-                Request::OpenCalc(entry) => {
-                    self.ask_calc(entry);
-                    *lock(&self.0.page) = Some(Page::Calc);
-                }
-                Request::OpenDatasheet(codes) => self.open_datasheet(&codes),
-                Request::Hover(items) => lock(&self.0.focus).hover(items),
-                Request::Scope(scope) => lock(&self.0.focus).set_scope(scope),
-                Request::State(project, change) => self.change_state(&project, change),
-                Request::Filter(scope, filter) => self.set_filter(&scope, filter),
-                Request::ClearFilter(scope, page) => self.clear_filter(&scope, page),
-                Request::CompareWith(project, older) => self.compare_with(&project, older),
-                Request::ShowPagePanel(show) => self.show_page_panel(show),
-                Request::Edit(project, edits) => self.edit(&project, edits),
-                Request::Review(project, edits) => self.review(&project, edits),
-                Request::Refuse(why) => self.say(Message::new(Tone::Warn, why)),
-                Request::ShowPage(page) => *lock(&self.0.page) = Some(page),
-                Request::OpenCircuit(chip) => *lock(&self.0.circuit) = Some(chip),
-                Request::OpenFiles => *lock(&self.0.open_files) = true,
-                Request::Reload(project) => {
-                    self.workspace().reload(&project);
-                }
-                Request::Close(project) if self.agents().works(&project) => {
-                    self.agents().question(|question| question.add(project));
-                }
-                Request::Close(project) => self.close(&project),
+            if request.is_step() {
+                self.note_step();
             }
+            self.apply_one(request);
+        }
+    }
+
+    fn apply_one(&self, request: Request) {
+        match request {
+            Request::Select(items) => lock(&self.0.focus).select(items),
+            Request::Toggle(items) => lock(&self.0.focus).toggle(items),
+            Request::Trace { start, select } => {
+                lock(&self.0.focus).select(select);
+                self.ask_trace(start);
+            }
+            Request::OpenCalc(entry) => {
+                self.ask_calc(entry);
+                *lock(&self.0.page) = Some(Page::Calc);
+            }
+            Request::OpenDatasheet(codes) => self.open_datasheet(&codes),
+            Request::Hover(items) => lock(&self.0.focus).hover(items),
+            Request::Scope(scope) => lock(&self.0.focus).set_scope(scope),
+            Request::State(project, change) => self.change_state(&project, change),
+            Request::Filter(scope, filter) => self.set_filter(&scope, filter),
+            Request::ClearFilter(scope, page) => self.clear_filter(&scope, page),
+            Request::CompareWith(project, older) => self.compare_with(&project, older),
+            Request::ShowPagePanel(show) => self.show_page_panel(show),
+            Request::Edit(project, edits) => self.edit(&project, edits),
+            Request::Review(project, edits) => self.review(&project, edits),
+            Request::Refuse(why) => self.say(Message::new(Tone::Warn, why)),
+            Request::ShowPage(page) => *lock(&self.0.page) = Some(page),
+            Request::OpenCircuit(chip) => *lock(&self.0.circuit) = Some(chip),
+            Request::OpenFiles => *lock(&self.0.open_files) = true,
+            Request::Reload(project) => {
+                self.workspace().reload(&project);
+            }
+            Request::Close(project) if self.agents().works(&project) => {
+                self.agents().question(|question| question.add(project));
+            }
+            Request::Close(project) => self.close(&project),
+            Request::Follow(request) => self.apply_one(*request),
         }
     }
 

@@ -10,9 +10,8 @@
 //! ([`crate::settings::move_spacemouse`]).
 
 use super::*;
-use ve_spacemouse::{
-    Axes, CalibrateSteps, Config, Event, PieMenu, PieState, SettingsPanel, Slot, icons,
-};
+use erc_puck::Device;
+use ve_spacemouse::{CalibrateSteps, Config, Event, PieMenu, PieState, SettingsPanel, Slot, icons};
 use ve_theme::Tone;
 use ve_theme::props::{PropertyRow, Segmented, SubPane, notice};
 
@@ -78,19 +77,8 @@ pub enum PuckMoves {
 
 /// The SpaceMouse's state in the tab: never saved
 pub(super) struct Puck {
-    /// The socket to connect to on the first frame; none: no SpaceMouse (the tests that don't fake one)
-    pub socket: Option<PathBuf>,
-    #[cfg(unix)]
-    mouse: Option<ve_spacemouse::SpaceMouse>,
-    /// Events a test took from the client as it waited for them: the next frame sees them first
-    #[cfg(all(test, unix))]
-    arrived: Vec<Event>,
-    /// The deflection this frame
-    pub axes: Axes,
-    /// The window lost its focus since the puck last reported: spacenavd sends to the focused window only, so the
-    /// client may still hold a deflection the hand let go elsewhere. The puck counts as at rest until it reports
-    /// again
-    stale: bool,
+    /// spacenavd's client; without a socket no SpaceMouse (the tests that don't fake one)
+    pub device: Device,
     pub pie: PieState,
     /// What the puck drives since it left rest: picked once as it starts, so moving a thing away from under the
     /// pointer never hands the motion to another one; none at rest
@@ -103,79 +91,11 @@ pub(super) struct Puck {
 impl Default for Puck {
     fn default() -> Self {
         Puck {
-            socket: cfg!(unix).then(|| PathBuf::from("/var/run/spnav.sock")),
-            #[cfg(unix)]
-            mouse: None,
-            #[cfg(all(test, unix))]
-            arrived: Vec::new(),
-            axes: Axes::default(),
-            stale: false,
+            device: Device::new(erc_puck::default_socket()),
             pie: PieState::default(),
             target: None,
             settings: SettingsPanel::new(Config::none(), CalibrateSteps::TwoD),
         }
-    }
-}
-
-impl Puck {
-    /// spacenavd's events since the last frame; the client started on the first call
-    fn poll(&mut self, ctx: &egui::Context) -> Vec<Event> {
-        #[cfg(unix)]
-        {
-            if self.mouse.is_none()
-                && let Some(socket) = &self.socket
-            {
-                let mouse = ve_spacemouse::SpaceMouse::start(ve_spacemouse::Options {
-                    socket: socket.clone(),
-                    ..Default::default()
-                });
-                self.mouse = Some(mouse.with_repaint(ctx));
-            }
-            if let Some((events, axes)) = self.mouse.as_ref().map(|m| (m.poll(), m.axes())) {
-                #[cfg(test)]
-                let events = [std::mem::take(&mut self.arrived), events].concat();
-                self.see_focus(ctx, &events);
-                self.axes = if self.stale { Axes::default() } else { axes };
-                return events;
-            }
-        }
-        let _ = ctx;
-        Vec::new()
-    }
-
-    /// The focus this frame: lost (or not there), the deflection held is stale; a motion reported with the focus
-    /// there is fresh again
-    fn see_focus(&mut self, ctx: &egui::Context, events: &[Event]) {
-        let (lost, focused) = ctx.input(|i| {
-            let lost = i
-                .raw
-                .events
-                .iter()
-                .any(|e| matches!(e, egui::Event::WindowFocused(false)));
-            (lost, i.focused)
-        });
-        if lost || !focused {
-            self.stale = true;
-        } else if events.iter().any(|e| matches!(e, Event::Motion { .. })) {
-            self.stale = false;
-        }
-    }
-
-    /// One line on the connection, and whether the SpaceMouse is there
-    fn status(&self) -> (String, bool) {
-        #[cfg(unix)]
-        if let Some(m) = &self.mouse {
-            let s = m.status();
-            return (s.line(), s == ve_spacemouse::Status::Connected);
-        }
-        ("no SpaceMouse in this build".into(), false)
-    }
-
-    /// The socket the client reads, for the status' tooltip
-    fn socket_line(&self) -> String {
-        self.socket
-            .as_ref()
-            .map_or("none".into(), |s| s.display().to_string())
     }
 }
 
@@ -187,7 +107,7 @@ fn short_key(k: Option<egui::Key>) -> String {
 impl FootprintReview {
     /// The first part of a frame: spacenavd's events, fed to the calibrate step while it is open
     pub(super) fn puck_poll(&mut self, ctx: &egui::Context) -> Vec<Event> {
-        let events = self.rt.puck.poll(ctx);
+        let events = self.rt.puck.device.poll(ctx);
         let now = ctx.input(|i| i.time);
         self.rt.puck.settings.feed(&events, now);
         events
@@ -209,7 +129,12 @@ impl FootprintReview {
         if self.rt.puck.settings.calibrating() {
             return;
         }
-        let nav = self.rt.puck.settings.mapping().apply(&self.rt.puck.axes);
+        let nav = self
+            .rt
+            .puck
+            .settings
+            .mapping()
+            .apply(&self.rt.puck.device.axes());
         if nav.is_zero() {
             self.rt.puck.target = None;
             return;
@@ -722,7 +647,7 @@ impl FootprintReview {
 
     /// The SpaceMouse in the controls: whether it is there, what the puck moves, Calibrate and the mapping
     pub(super) fn puck_controls(&mut self, ui: &mut Ui) {
-        let (line, connected) = self.rt.puck.status();
+        let (line, connected) = self.rt.puck.device.status();
         let moves = self.puck_moves_line();
         SubPane::new("SpaceMouse")
             .id_salt("fp spacemouse")
@@ -733,7 +658,7 @@ impl FootprintReview {
             .default_open(false)
             .show(ui, |ui| {
                 notice(ui, if connected { Tone::Good } else { Tone::Warn }, line).on_hover_text(
-                    format!("spacenavd's socket: {}", self.rt.puck.socket_line()),
+                    format!("spacenavd's socket: {}", self.rt.puck.device.socket_line()),
                 );
                 let k = short_key(self.keys().puck);
                 let last = self.grab_name(self.aimed());
@@ -760,7 +685,7 @@ impl FootprintReview {
                             .show(ui);
                     });
                 let calibrating = self.rt.puck.settings.calibrating();
-                let live = self.rt.puck.axes;
+                let live = self.rt.puck.device.axes();
                 self.rt.puck.settings.ui(ui, Some(&live));
                 if !calibrating && self.rt.puck.settings.calibrating() {
                     self.usage("puck calibrate");

@@ -106,6 +106,7 @@ impl TreeDiagram {
             view.highlight(item);
         }
         let response = view.show(ui, &self.diagram);
+        crate::puck::move_diagram(ui, &response.response, view);
         let items = |item: &Option<Item>| match item {
             Some(Item::Node(id)) => self.items.get(id).cloned(),
             _ => None,

@@ -75,6 +75,7 @@ impl RailCanvas {
         }
         view.set_style(picture.style);
         let shown = view.show(ui, &picture.diagram);
+        crate::puck::move_diagram(ui, &shown.response, view);
         if let Some(node) = &shown.fold_clicked {
             let id = node.to_string();
             if !self.turned.remove(&id) {

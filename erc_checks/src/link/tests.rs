@@ -74,7 +74,7 @@ fn what_cannot_be_linked_is_noted() {
     assert_eq!(
         notes,
         [
-            "project file parts.U4.internals: J5 is also sensor-board:J1; name the instances (sensor-board@A:J1, sensor-board@B:J1), not linked"
+            "project file parts.U4.internals: J5 is also sensor-board:J1; name the instances (sensor-board@A:J1, sensor-board@B:J1), or give each part a map to pins of its own, not linked"
         ]
     );
     let (design, mut config) = case(&[]);
@@ -325,9 +325,29 @@ fn a_header_named_twice_through_two_boards_says_how_to_name_one() {
     assert_eq!(
         notes,
         [
-            "project file parts.\"probe@B/R1\".internals: probe@A/R1 is also dut:J1; name the instances (dut@A:J1, dut@B:J1), not linked"
+            "project file parts.\"probe@B/R1\".internals: probe@A/R1 is also dut:J1; name the instances (dut@A:J1, dut@B:J1), or give each part a map to pins of its own, not linked"
         ]
     );
+}
+
+/// Needles on a pin header: each part touches a pin of its own
+#[test]
+fn parts_share_a_header_when_their_maps_name_different_pins() {
+    let with = |second: &str| {
+        let (design, mut config) = onward(&[("J1", "dut:J1"), ("J2", "dut:J1")]);
+        for (part, far) in [("J1", "1"), ("J2", second)] {
+            let settings = config.parts.get_mut(part).expect("in the case");
+            settings.map = Some(LinkMap::Table(vec![("1".into(), far.into())]));
+        }
+        let (linked, notes) = apply(&design, &config);
+        (ends(&linked), notes)
+    };
+    let (linked, notes) = with("2");
+    assert!(notes.is_empty(), "{notes:?}");
+    assert_eq!(linked, ["J1 - dut/J1", "J2 - dut/J1"]);
+    let (linked, notes) = with("1");
+    assert_eq!(linked, ["J1 - dut/J1"]);
+    assert_eq!(notes.len(), 1, "{notes:?}");
 }
 
 /// The `Internals` field of a linked board's part speaks of that board's own project

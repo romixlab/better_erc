@@ -1,29 +1,34 @@
 //! The tool in use, and the controls to choose another, to undo and to redo.
 
 use super::editing::{Change, Editing, Off, Turn};
+use crate::puck;
 use crate::session::{Request, Session};
 use better_erc::edit::tools::{LabelTool, MoveTool, SelectTool, WireTool};
 use better_erc::edit::{Again, Effect, Event, Pointer, Preview, Surroundings, Target, Tool};
 use egui::{Button, Ui};
 use ve_theme::ActionButton;
+use ve_theme::icons::ph;
 
 /// Makes a tool as it is before its first event
 type Make = fn() -> Box<dyn Tool>;
 
-/// The tools that change the sheet, with what each does and the change its file has to take
-const CHANGING: [(Make, &str, Change); 3] = [
+/// The tools that change the sheet, with the icon of each, what it does and the change its file has to take
+const CHANGING: [(Make, &str, &str, Change); 3] = [
     (
         boxed::<MoveInFile>,
+        ph::ARROWS_OUT_CARDINAL,
         "Drag a field to another place. The middle button moves the sheet.",
         Change::MovedFields,
     ),
     (
         boxed::<WireTool>,
+        ph::LINE_SEGMENT,
         "Draw a wire from click to click",
         Change::NewItems,
     ),
     (
         boxed::<LabelTool>,
+        ph::TAG,
         "Place a net label with a click",
         Change::NewItems,
     ),
@@ -138,12 +143,12 @@ impl Toolbar {
         let select = boxed::<SelectTool>();
         let help = "Click an item to select it, and again for what lies under it. Drag to move the sheet, with Shift to select in a \
                     frame: to the right what is whole in it, to the left also what it touches.";
-        self.choice(ui, (select, help), None);
-        for (make, help, change) in CHANGING {
+        self.choice(ui, (select, ph::CURSOR, help), None);
+        for (make, icon, help, change) in CHANGING {
             let off = change
                 .off()
                 .or_else(|| Some(off.as_ref()?.why().to_owned()));
-            self.choice(ui, (make(), help), off.as_deref());
+            self.choice(ui, (make(), icon, help), off.as_deref());
         }
         ui.separator();
         for turn in Turn::BOTH {
@@ -154,7 +159,13 @@ impl Toolbar {
             let button = ActionButton::new(turn.label(), help)
                 .key(ui.ctx().format_shortcut(&turn.shortcut()))
                 .disabled_because(editing.turn_off(turn));
-            if ui.add(button).clicked() {
+            let icon = match turn {
+                Turn::Undo => ph::ARROW_COUNTER_CLOCKWISE,
+                Turn::Redo => ph::ARROW_CLOCKWISE,
+            };
+            let off = editing.turn_off(turn);
+            let is_picked = puck::offer(ui, (turn.label(), icon), off.as_deref());
+            if ui.add(button).clicked() || is_picked {
                 editing.turn(turn, session, out);
                 // The controls are off from the next frame on
                 ui.ctx().request_repaint();
@@ -163,8 +174,13 @@ impl Toolbar {
         ui.separator();
     }
 
-    /// The button of a tool; `off` is why it cannot be used
-    fn choice(&mut self, ui: &mut Ui, (tool, help): (Box<dyn Tool>, &str), off: Option<&str>) {
+    /// The button of a tool, which a pie menu of the 3D mouse has too; `off` is why it cannot be used
+    fn choice(
+        &mut self,
+        ui: &mut Ui,
+        (tool, icon, help): (Box<dyn Tool>, &'static str, &str),
+        off: Option<&str>,
+    ) {
         let is_used = self.tool.name() == tool.name();
         let button = ui.add_enabled(off.is_none(), Button::selectable(is_used, tool.name()));
         let button = button.on_hover_text(help);
@@ -172,7 +188,8 @@ impl Toolbar {
             Some(why) => button.on_disabled_hover_text(why),
             None => button,
         };
-        if button.clicked() && !is_used {
+        let is_picked = puck::offer(ui, (tool.name(), icon), off);
+        if (button.clicked() || is_picked) && !is_used {
             self.tool.cancel();
             self.tool = tool;
         }

@@ -6,12 +6,13 @@ use super::events::{self, Press};
 use super::facts::FactsQuery;
 use super::hit::SheetHits;
 use super::inks::paint;
-use super::layers::{Layers, Showing};
+use super::layers::{Layers, Powered, Showing};
 use super::reveal::Reveal;
 use super::scene::SheetScene;
 use super::snaps::SheetSnaps;
 use super::toolbar::Toolbar;
 use super::{SheetsFilter, again, follow, marks, tooltip};
+use crate::puck;
 use crate::session::{Focus, Request, Session};
 use better_erc::edit::tools::{MoveTool, SelectTool};
 use better_erc::edit::{Effect, Event, Grid, HitTest, Modifiers, Pointer, Surroundings};
@@ -67,6 +68,10 @@ impl Canvas {
         self.editing.follow(ui, &response, (session, scene), out);
         follow::prepare(session, scope);
         let focus = session.focus();
+        if let Some(left) = session.take_sight(&sheet.item) {
+            self.places.insert(sheet.item.clone(), left);
+            self.reveal.is_return(&sheet.item, &focus);
+        }
         let place = self.places.entry(sheet.item.clone());
         let place = place.or_insert_with(|| paint_canvas::Canvas::new(POINT, ZOOMS));
         self.reveal.follow(place, rect.size(), (scene, &focus));
@@ -76,8 +81,10 @@ impl Canvas {
             true => PanWith::MiddleDrag,
             false => PanWith::AnyDrag,
         };
+        puck::move_canvas(ui, &response, place, scene.bounds());
         let sight = place.look(ui, &response, scene.bounds(), pan_with);
         let zoom = place.zoom();
+        session.see_sheet(&sheet.item, place);
 
         let marks = marks::of(session, scope, scene);
         let on = SheetHits {
@@ -97,6 +104,7 @@ impl Canvas {
         let painter = ui.painter_at(rect);
         sight.paint(&painter, "sheet", &scene.picture, paint(scene.inks.ground));
         let changed = changes.marks().cloned();
+        let powered = Powered::of(ui.ctx(), (session, scope), &sheet.item);
         let showing = Showing {
             session,
             scope,
@@ -105,6 +113,7 @@ impl Canvas {
             marks: &marks,
             changes: changed.as_ref(),
             preview: &self.toolbar.tool().preview(),
+            powered: &powered,
         };
         self.layers.paint(&painter, &sight, &showing);
 
@@ -137,9 +146,10 @@ impl Canvas {
             let changed = changed.iter().zip(at);
             let changed = changed.flat_map(|(c, at)| c.at((at, reach), &under));
             let changed: Vec<&Change> = changed.collect();
-            let why = hit
-                .as_ref()
-                .and_then(|h| super::layers::reason(session, scope, &h.items));
+            let why = hit.as_ref().and_then(|h| {
+                let of_part = super::layers::reason(session, scope, &h.items);
+                of_part.or_else(|| powered.words(&h.items))
+            });
             let known = hit.as_ref().filter(|h| !h.items.is_empty());
             let facts = known.and_then(|h| {
                 let about = FactsQuery(h.items.to_vec());

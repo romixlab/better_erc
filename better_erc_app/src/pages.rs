@@ -223,6 +223,15 @@ impl Page {
         self.about().title
     }
 
+    /// The action that shows the page
+    pub(crate) const fn action(self) -> &'static str {
+        self.about().action
+    }
+
+    pub(crate) const fn icon(self) -> &'static str {
+        self.about().icon
+    }
+
     /// The page the action `id` shows
     pub(crate) fn of_action(id: &str) -> Option<Page> {
         Page::ALL.into_iter().find(|p| p.about().action == id)
@@ -269,7 +278,7 @@ impl Page {
     }
 
     /// The page with this id
-    fn of_key(key: &str) -> Option<Page> {
+    pub(crate) fn of_key(key: &str) -> Option<Page> {
         Page::ALL.into_iter().find(|p| p.key() == key)
     }
 }
