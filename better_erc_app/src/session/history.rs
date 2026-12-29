@@ -15,11 +15,9 @@ const STEPS_MAX: usize = 100;
 
 const NO_EARLIER: &str =
     "There is no earlier place: it works once you go to another page, project, sheet or selection";
-const EARLIER_GONE: &str =
-    "The places before this one are gone: their projects are closed, or their items are no longer in the design";
+const EARLIER_GONE: &str = "The places before this one are gone: their projects are closed, or their items are no longer in the design";
 const NO_LATER: &str = "There is no later place: it works after a step back";
-const LATER_GONE: &str =
-    "The places after this one are gone: their projects are closed, or their items are no longer in the design";
+const LATER_GONE: &str = "The places after this one are gone: their projects are closed, or their items are no longer in the design";
 
 /// A direction through the steps
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -122,11 +120,7 @@ impl State {
     }
 
     /// Whether there is a step that way, or why not
-    fn can_go(
-        &self,
-        way: Way,
-        left: impl Fn(&Place) -> Option<Place>,
-    ) -> Result<(), &'static str> {
+    fn can_go(&self, way: Way, left: impl Fn(&Place) -> Option<Place>) -> Result<(), &'static str> {
         if self.find(way, left).is_some() {
             return Ok(());
         }

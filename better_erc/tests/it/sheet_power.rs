@@ -152,7 +152,11 @@ fn on_another_sheet_charge_comes_from_the_label_and_the_power_symbol() {
     let wires = loads.wires.iter().find(|w| net_of(w) == "+3V3").unwrap();
     let before: Vec<i64> = wires.runs.iter().map(|r| r.before).collect();
     let far = before.iter().max();
-    assert_eq!(far, Some(&25_400_000), "the pin's own line is behind 25.4 mm");
+    assert_eq!(
+        far,
+        Some(&25_400_000),
+        "the pin's own line is behind 25.4 mm"
+    );
 }
 
 #[test]

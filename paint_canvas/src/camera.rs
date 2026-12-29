@@ -439,7 +439,10 @@ mod tests {
         let from_middle = at - rect.center();
         let from_middle = kurbo::Vec2::new(from_middle.x.into(), from_middle.y.into()) * 1000.0;
         let under = sight(&canvas).to_world(at);
-        assert!(under.distance(WIDE.center() + from_middle) < 1e-6, "{under:?}");
+        assert!(
+            under.distance(WIDE.center() + from_middle) < 1e-6,
+            "{under:?}"
+        );
     }
 
     #[test]

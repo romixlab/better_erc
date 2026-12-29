@@ -143,10 +143,16 @@ mod tests {
         assert_eq!(back.disabled, None);
         let forward = menu.center_right.expect("Forward");
         assert_eq!(forward.label, "Forward");
-        assert_eq!(forward.disabled.as_deref(), Some("Nothing to go forward to"));
+        assert_eq!(
+            forward.disabled.as_deref(),
+            Some("Nothing to go forward to")
+        );
         assert!(labels(&menu.ring_left)[0].starts_with("Findings"));
         let right = menu.ring_right.iter().flatten().last().expect("a slot");
-        assert_eq!(right.disabled.as_deref(), Some("This window does not have it"));
+        assert_eq!(
+            right.disabled.as_deref(),
+            Some("This window does not have it")
+        );
     }
 
     #[test]

@@ -71,12 +71,11 @@ impl Desk {
         let socket = dir.path().join("spnav.sock");
         let fake = FakeSpacenavd::start(&socket).expect("a socket");
         let h = start(with_socket(design, layout, &socket));
-        assert!(fake.wait_for_clients(1, PATIENCE), "the app never connected");
-        Desk {
-            h,
-            fake,
-            _dir: dir,
-        }
+        assert!(
+            fake.wait_for_clients(1, PATIENCE),
+            "the app never connected"
+        );
+        Desk { h, fake, _dir: dir }
     }
 
     /// Sends an event, and draws the frame that sees it
@@ -158,7 +157,11 @@ fn the_puck_moves_a_sheet_and_zooms_it_at_the_pointer() {
         assert!((to.to_screen(under) - at).length() < 0.5);
         let sizes = [from, to].map(|s| (s.to_screen(other) - s.to_screen(under)).length());
         let grown = sizes[1] / sizes[0];
-        assert!(is_pull(grown), "{grown}, want {} or its inverse", full_pull());
+        assert!(
+            is_pull(grown),
+            "{grown}, want {} or its inverse",
+            full_pull()
+        );
     }
 }
 
@@ -183,7 +186,11 @@ fn the_puck_moves_and_zooms_a_diagram_without_the_pointer_on_it() {
 
     desk.push([0, 0, full(), 0, 0, 0]);
     let grown = desk.node("U1 buck").width() / after.width();
-    assert!(is_pull(grown), "{grown}, want {} or its inverse", full_pull());
+    assert!(
+        is_pull(grown),
+        "{grown}, want {} or its inverse",
+        full_pull()
+    );
 }
 
 #[test]

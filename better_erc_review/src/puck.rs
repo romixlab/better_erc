@@ -129,7 +129,12 @@ impl FootprintReview {
         if self.rt.puck.settings.calibrating() {
             return;
         }
-        let nav = self.rt.puck.settings.mapping().apply(&self.rt.puck.device.axes());
+        let nav = self
+            .rt
+            .puck
+            .settings
+            .mapping()
+            .apply(&self.rt.puck.device.axes());
         if nav.is_zero() {
             self.rt.puck.target = None;
             return;

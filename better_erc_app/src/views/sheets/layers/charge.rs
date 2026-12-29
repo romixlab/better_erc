@@ -161,10 +161,7 @@ mod tests {
         let later = [(6_000, 0), (20_000, 0), (34_000, 0)];
         assert_eq!(dots(&right, ALL, 0.25), later);
         let up = [run((0, 40_000), (0, 0), 0)];
-        assert_eq!(
-            dots(&up, ALL, 0.25),
-            [(0, 34_000), (0, 20_000), (0, 6_000)]
-        );
+        assert_eq!(dots(&up, ALL, 0.25), [(0, 34_000), (0, 20_000), (0, 6_000)]);
     }
 
     #[test]

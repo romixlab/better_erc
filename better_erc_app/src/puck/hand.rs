@@ -71,7 +71,9 @@ impl Hand {
     /// Starts a frame, in which the canvases of the one before are the ones there are
     fn begin(&mut self, step: Option<Step>) {
         let aimed = self.aim().map(|s| s.id);
-        let target = self.target.filter(|t| self.shown.iter().any(|s| s.id == *t));
+        let target = self
+            .target
+            .filter(|t| self.shown.iter().any(|s| s.id == *t));
         self.last = aimed.or(self.last);
         self.target = step.and(target.or(aimed));
         self.step = step;

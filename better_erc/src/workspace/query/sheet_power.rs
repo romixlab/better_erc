@@ -124,8 +124,7 @@ impl Taken {
         let b = circuit.on();
         let origins = ways.origins(net);
         let brought = origins.sources.iter();
-        let mut sources: BTreeSet<PinId> =
-            brought.flat_map(|s| pins_on(b, s.part, net)).collect();
+        let mut sources: BTreeSet<PinId> = brought.flat_map(|s| pins_on(b, s.part, net)).collect();
         sources.extend(origins.feeds.iter().flat_map(|f| on.brings(f, net)));
         let loads = circuit.analyses.power_tree.loads.get(&net);
         let mut sinks: BTreeSet<PinId> = loads.into_iter().flatten().copied().collect();
@@ -247,7 +246,11 @@ impl OnSheet<'_> {
         if self.taken.sources.is_empty() {
             return Vec::new();
         }
-        let wires: Vec<Segment> = tie.wires.iter().map(|w| self.g.wires[*w].segment()).collect();
+        let wires: Vec<Segment> = tie
+            .wires
+            .iter()
+            .map(|w| self.g.wires[*w].segment())
+            .collect();
         let mut ends = self.pins(tie);
         ends.extend(self.joints(tie));
         paths::runs(&wires, &self.g.junctions, &ends)
@@ -285,7 +288,9 @@ impl OnSheet<'_> {
         });
         let symbols = tie.pins.iter().filter_map(|p| {
             let symbol = &self.g.symbols[p.symbol];
-            symbol.power.then(|| (symbol.pins[p.pin].at, Beyond::Anywhere))
+            symbol
+                .power
+                .then(|| (symbol.pins[p.pin].at, Beyond::Anywhere))
         });
         let sheet_pins = tie.sheet_pins.iter().map(|p| {
             let symbol = &self.g.sheets[p.sheet];

@@ -88,7 +88,9 @@ impl Powered {
         }
         Some(match own.any(|w| !w.runs.is_empty()) {
             true => format!("On. The dots go from the source to the loads. {SPEED}"),
-            false => "On. No way from a source to a load is known here, so nothing moves.".to_owned(),
+            false => {
+                "On. No way from a source to a load is known here, so nothing moves.".to_owned()
+            }
         })
     }
 }
