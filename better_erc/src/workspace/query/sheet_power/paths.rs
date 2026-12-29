@@ -310,8 +310,11 @@ mod tests {
         }
     }
 
-    /// Each run as its start, its end and how far the start is from the source, in order
-    fn found(wires: &[Segment], joints: &[Pt], ends: &[End]) -> Vec<((i64, i64), (i64, i64), i64)> {
+    /// A run's start, its end and how far the start is from the source
+    type Seen = ((i64, i64), (i64, i64), i64);
+
+    /// Each run, in order
+    fn found(wires: &[Segment], joints: &[Pt], ends: &[End]) -> Vec<Seen> {
         let runs = runs(wires, joints, ends).into_iter();
         let mut out: Vec<_> = runs
             .map(|r| {
