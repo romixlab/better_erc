@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Alt+Left, Alt+Right and the side buttons of the mouse go back and forward over pages, sheets and selections (APP-13).
+
 ## [0.32.0] - 2026-12-26
 
 ### Added

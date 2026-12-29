@@ -7,6 +7,7 @@ mod drawn;
 mod editing;
 mod findings;
 mod follow;
+mod history;
 mod net;
 mod page;
 mod power;

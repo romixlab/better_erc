@@ -56,6 +56,8 @@ struct Canvas {
     rail: Option<PowerFilter>,
     /// What the view selected for it
     followed: BTreeSet<better_erc::workspace::ItemRef>,
+    /// The history brought the filter: it has a selection of its own
+    is_return: bool,
 }
 
 /// The picture of an answer, made again only when that or a fold changes
@@ -86,6 +88,7 @@ impl Widget for PowerView {
             current: filter.as_ref(),
         };
 
+        self.canvas.is_return |= focus.is_return;
         let mut out = Vec::new();
         ui.push_id(id, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -222,19 +225,29 @@ impl Canvas {
         out: &mut Vec<Request>,
     ) {
         let is_laid_out = self.view.as_ref().is_some_and(|v| v.layout().is_some());
-        if self.rail.as_ref() == wanted || !is_laid_out {
+        if self.rail.as_ref() == wanted {
+            self.is_return = false;
             return;
         }
+        if !is_laid_out {
+            return;
+        }
+        let is_return = std::mem::take(&mut self.is_return);
+        let mut select = |items| {
+            if !is_return {
+                out.push(Request::Follow(Box::new(Request::Select(items))));
+            }
+        };
         self.rail = wanted.cloned();
         let mut rails = maps.iter().flat_map(|m| &m.rails);
         let rail = wanted.and_then(|w| rails.find(|r| r.members.contains(&w.0.item)));
         let followed = std::mem::take(&mut self.followed);
         if let Some(rail) = rail {
             self.followed = rail.members.iter().cloned().collect();
-            out.push(Request::Select(rail.members.clone()));
+            select(rail.members.clone());
             self.go_to(&Picture::rail_node(rail));
         } else if !followed.is_empty() && *focus.selection == followed {
-            out.push(Request::Select(Vec::new()));
+            select(Vec::new());
         }
     }
 

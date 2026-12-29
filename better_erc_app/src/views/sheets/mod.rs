@@ -96,6 +96,11 @@ impl Widget for SheetsView {
         let scope = self.scope.of(&focus);
         let trees = session.ask(&scope, &SheetsQuery);
 
+        if focus.is_return {
+            // The place in the history has its own sheet
+            self.settled = focus.selected;
+        }
+
         let mut out = Vec::new();
         if let Some(trees) = &trees.value {
             self.follow_selection(&session, (&scope, trees), &mut out);
@@ -169,10 +174,8 @@ impl SheetsView {
             self.settled = selected;
         } else if let Some(sheet) = query::to_open(trees, current, &showing) {
             self.settled = selected;
-            out.push(Request::Filter(
-                scope.clone(),
-                SheetsFilter(sheet.clone()).into(),
-            ));
+            let filter = Request::Filter(scope.clone(), SheetsFilter(sheet.clone()).into());
+            out.push(Request::Follow(Box::new(filter)));
         }
     }
 

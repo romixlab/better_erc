@@ -269,7 +269,7 @@ impl Page {
     }
 
     /// The page with this id
-    fn of_key(key: &str) -> Option<Page> {
+    pub(crate) fn of_key(key: &str) -> Option<Page> {
         Page::ALL.into_iter().find(|p| p.key() == key)
     }
 }

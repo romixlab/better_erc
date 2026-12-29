@@ -5,11 +5,12 @@ use better_erc::analysis::buses::InterfaceKind;
 use better_erc::workspace::query::Named;
 use better_erc::workspace::{Item, ItemRef, Selection};
 use better_erc_app::BetterErcApp;
-use better_erc_app::session::{PageFilter, Request};
+use better_erc_app::session::{FilteredPage, PageFilter, Request};
 use better_erc_app::views::{
     BoardsFilter, BoardsView, BusesFilter, BusesView, FindingsFilter, FindingsView, McuFilter,
     McuView, NetsFilter, NetsView, PowerFilter, PowerView,
 };
+use egui::{Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 use std::collections::BTreeSet;
@@ -128,6 +129,37 @@ fn power_goes_to_the_rail() {
     session.apply([Request::Select(Vec::new())]);
     settle(&mut h);
     assert!(session.focus().selection.is_empty());
+}
+
+#[test]
+fn go_back_brings_the_rail_and_the_selection_of_then() {
+    let mut h = open(RAILS, || Layout::tabs_of(vec![Box::<PowerView>::default()]));
+    let session = h.state().session().clone();
+    let rails = ["+3V3_CORE", "GND"].map(|name| net(&h, name));
+    filter(&mut h, PowerFilter(rails[0].clone()));
+    session.apply([Request::Select(vec![rails[1].item.clone()])]);
+    settle(&mut h);
+    session.apply([Request::ClearFilter(
+        session.focus().scope,
+        FilteredPage::Power,
+    )]);
+    settle(&mut h);
+    let mut back = || {
+        h.key_press_modifiers(Modifiers::ALT, Key::ArrowLeft);
+        settle(&mut h);
+        let focus = session.focus();
+        (session.filters(&focus.scope).power, focus.selection)
+    };
+    let (power, selection) = back();
+    assert_eq!(power, Some(PowerFilter(rails[0].clone())));
+    assert!(selection.contains(&rails[1].item), "{selection:?}");
+    let (power, selection) = back();
+    assert_eq!(power, Some(PowerFilter(rails[0].clone())));
+    assert!(selection.contains(&rails[0].item), "{selection:?}");
+    // The filter and the rail the view selects for it are one step
+    let (power, selection) = back();
+    assert_eq!(power, None);
+    assert!(selection.is_empty(), "{selection:?}");
 }
 
 #[test]

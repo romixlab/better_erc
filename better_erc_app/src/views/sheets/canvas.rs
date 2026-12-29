@@ -67,6 +67,10 @@ impl Canvas {
         self.editing.follow(ui, &response, (session, scene), out);
         follow::prepare(session, scope);
         let focus = session.focus();
+        if let Some(left) = session.take_sight(&sheet.item) {
+            self.places.insert(sheet.item.clone(), left);
+            self.reveal.is_return(&sheet.item, &focus);
+        }
         let place = self.places.entry(sheet.item.clone());
         let place = place.or_insert_with(|| paint_canvas::Canvas::new(POINT, ZOOMS));
         self.reveal.follow(place, rect.size(), (scene, &focus));
@@ -78,6 +82,7 @@ impl Canvas {
         };
         let sight = place.look(ui, &response, scene.bounds(), pan_with);
         let zoom = place.zoom();
+        session.see_sheet(&sheet.item, place);
 
         let marks = marks::of(session, scope, scene);
         let on = SheetHits {

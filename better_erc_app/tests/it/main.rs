@@ -14,6 +14,7 @@ mod closing;
 mod compare;
 mod draw;
 mod findings;
+mod history;
 mod icons;
 mod inspector;
 mod joined_voltage;
