@@ -184,6 +184,7 @@ impl Canvas {
         }
         view.set_style(picture.style);
         let shown = view.show(ui, &picture.diagram);
+        crate::puck::move_diagram(ui, &shown.response, view);
         if let Some(item) = &shown.hovered {
             out.push(Request::Hover(picture.items(item).to_vec()));
         }

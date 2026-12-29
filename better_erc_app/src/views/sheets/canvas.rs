@@ -12,6 +12,7 @@ use super::scene::SheetScene;
 use super::snaps::SheetSnaps;
 use super::toolbar::Toolbar;
 use super::{SheetsFilter, again, follow, marks, tooltip};
+use crate::puck;
 use crate::session::{Focus, Request, Session};
 use better_erc::edit::tools::{MoveTool, SelectTool};
 use better_erc::edit::{Effect, Event, Grid, HitTest, Modifiers, Pointer, Surroundings};
@@ -76,6 +77,7 @@ impl Canvas {
             true => PanWith::MiddleDrag,
             false => PanWith::AnyDrag,
         };
+        puck::move_canvas(ui, &response, place, scene.bounds());
         let sight = place.look(ui, &response, scene.bounds(), pan_with);
         let zoom = place.zoom();
 

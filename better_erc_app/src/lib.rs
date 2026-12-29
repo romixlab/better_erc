@@ -10,12 +10,14 @@ mod item_findings;
 mod open_dialog;
 pub mod pages;
 mod panels;
+mod puck;
 pub mod session;
 mod summary;
 mod task;
 pub mod views;
 
 pub use app::{AppOptions, BetterErcApp, shell_options};
+pub use puck::{Puck, PuckOptions};
 
 /// The app's id: the Wayland app id (the window's class), the launcher's `StartupWMClass` and icon name
 /// (`deploy/better_erc.desktop`, installed by `just install`)

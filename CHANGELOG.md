@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A 3D mouse moves and zooms the sheets and diagrams of the app; its buttons open pie menus with actions (VIEW-67).
+
 ## [0.32.0] - 2026-12-26
 
 ### Added
