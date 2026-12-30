@@ -15,6 +15,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `LAY-2`: parts in rule areas that allow no footprints, and parts outside the areas that the project file sets.
 - `LAY-3`: courtyards that leave out a pad, or leave uneven room around pads and 3D body.
+- `LAY-19`: candidates for look-alike parts in small packages without marking codes in the drawing.
+- Part data: `[[part.marking]]` holds the marking codes of a part by order code.
 
 ### Changed
 
