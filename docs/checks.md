@@ -451,7 +451,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="eth-9" class="berc-done"></a>⚠️ `ETH-9` PHY crystal tolerance above ±50 ppm · impl: mid (CFG-5, NET-7) · [📖](checks/eth/eth-9.md) <!-- 21 Oct 2026 -->
 - <a id="eth-10" class="berc-in-progress"></a>🛑 `ETH-10` PoE device without isolation or a classification resistor · impl: hard (NET-5, NET-7) · [📖](checks/eth/eth-10.md) <!-- 21 Oct 2026 -->
 - <a id="eth-11" class="berc-in-progress"></a>💡 `ETH-11` RGMII / RMII lines without series resistors · impl: mid (NET-7) · [📖](checks/eth/eth-11.md) <!-- 21 Oct 2026 -->
-- <a id="eth-12" class="berc-in-progress"></a>⚠️ `ETH-12` PHY reset released early, or without a pull · impl: hard (NET-8, NET-10) · [📖](checks/eth/eth-12.md) <!-- 21 Oct 2026 -->
+- <a id="eth-12" class="berc-in-progress"></a>⚠️ `ETH-12` PHY reset released early, or without a pull ≈ SEQ-8 · impl: hard (NET-8, NET-10) · [📖](checks/eth/eth-12.md) <!-- 21 Oct 2026 -->
 - <a id="eth-13" class="berc-in-progress"></a>⚠️ `ETH-13` Ethernet magnetics not rated for the design · impl: mid (CFG-5) · [📖](checks/eth/eth-13.md) <!-- 21 Oct 2026 -->
 - <a id="eth-14" class="berc-in-progress"></a>⚠️ `ETH-14` PHY multi-level strap divider computed wrong · impl: mid (NET-7, IMP-6) · [📖](checks/eth/eth-14.md) <!-- 21 Oct 2026 -->
 
