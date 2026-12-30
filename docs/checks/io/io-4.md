@@ -17,7 +17,7 @@
 **What it catches.** What goes wrong while no firmware runs and every port is high-Z at the same time:
 
 - Two supplies that the pulls switch onto one rail, where at least one of the switches passes current back into its own supply.
-- Two tri-state outputs of different parts that the pulls on their output enables both turn on, on one line.
+- Two tri-state outputs of different parts that the pulls on their output enables both turn on, on one line. Outputs that share one enable line, such as buffers in parallel, are left out.
 
 **Why it matters.** A board where each enable has a pull can still combine them badly: two pulls that each choose "on" for a different source of the same rail join those sources from power-up until firmware runs, and again at every reset. Looking at all lines in their default state finds this before the first power-up does.
 

@@ -56,4 +56,11 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn buffers_in_parallel() {
+        // U2 and U3 drive /DOUT together, both on by the pull-down of their one enable line
+        let found = crate::testing::fingerprints(&super::Io4, "io-4_shared_enable");
+        assert!(found.is_empty(), "{found:?}");
+    }
 }
