@@ -235,7 +235,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `source_current` | The current that the pin drives into its own network, as a figure without a sign: the reference current of a SET pin, or the charge current of a soft-start or timing pin. `min` and `max` give its spread over temperature |
 | `ramp_end` | The voltage that a ramp on such a pin has to reach, in volts |
 | `backup_current` | The current that a backup supply pin (VBAT) draws, as a figure, while it alone keeps the part's clock or memory alive. `doc` names the voltage and what stays on |
-| `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign |
+| `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign. Where the datasheet gives one per temperature range, it is the figure up to 85 °C, and `doc` names the range |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |

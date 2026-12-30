@@ -159,6 +159,20 @@ fn pads_of_a_gate_follow_its_package() {
     assert_eq!(pads("SN74LVC125APWR").len(), 14);
 }
 
+/// The inputs of the SN74LVC125A leak less than its outputs that are off, both up to 85 °C
+#[test]
+fn leakage_of_a_quad_buffer() {
+    let leakage = |name: &str| {
+        let pins = data("SN74LVC125APWR").pins;
+        let mut named = pins
+            .into_iter()
+            .filter(|p| p.names.iter().any(|n| n == name));
+        named.find_map(|p| p.leakage)
+    };
+    assert_eq!(leakage("1OE"), Some(5e-6));
+    assert_eq!(leakage("1Y"), Some(10e-6));
+}
+
 /// The reference pin of the STM32G071 follows VDD, and the fault flag of the ADG7421F only pulls low
 #[test]
 fn limits_and_outputs_of_single_pins() {

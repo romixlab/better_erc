@@ -79,6 +79,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A stated current behind a second regulator counts for the first one without other known loads (RATE-6).
 - A zone whose fill came out empty no longer counts by its outline, and one never filled does (LAY-5).
 - A do not populate part that the position files leave out is no longer reported as fitted on the board (LAY-1).
+- A pull at an SN74LVC125A is judged by its leakage up to 85 °C, no longer up to 125 °C (IO-17).
 ### Fixed
 
 - A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).
