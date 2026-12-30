@@ -203,7 +203,7 @@ mod tests {
         let sheet = "ana-24_weakest_stage";
         let found = crate::testing::fingerprints(&super::Ana24, sheet);
         assert_eq!(found, ["ANA-24:part U2", "ANA-24:part U6"], "{found:?}");
-        let report = crate::testing::report_of(&super::Ana24, sheet);
+        let report = crate::testing::report_with(&super::Ana24, sheet, &crate::RunOptions::default());
         // A calibration takes the error of U2 out, not the drift of U6
         for finding in &report.findings {
             let is_error_alone = finding.message.starts_with("U2 ");

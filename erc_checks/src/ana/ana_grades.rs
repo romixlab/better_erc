@@ -113,7 +113,7 @@ impl Grades {
     pub fn precise(&self, cx: &Ctx) -> BTreeSet<PartId> {
         self.chains
             .iter()
-            .flat_map(|g| Quantity::ALL.into_iter().flat_map(|q| g.stages(q)))
+            .flat_map(|g| Quantity::ALL.into_iter().flat_map(move |q| g.stages(q)))
             .filter(|part| is_precise(cx, *part))
             .collect()
     }
