@@ -78,13 +78,31 @@ fn codes(cx: &Ctx, part: PartId) -> Vec<(String, Provenance)> {
     entry.data.markings.iter().flat_map(of).collect()
 }
 
-/// Whether a text has `wanted` as a word of its own; the `%` of a code stands for a character that differs
+/// Whether a text has `wanted` as a word of its own; the `%` of a code stands for a character that differs, which the
+/// text may give or leave out
 fn says(text: &str, wanted: &str) -> bool {
-    let wanted = wanted.trim_matches('%');
-    !wanted.is_empty()
-        && text
-            .split(|c: char| !c.is_alphanumeric())
-            .any(|word| word == wanted)
+    wanted.contains(|c: char| c != '%')
+        && text.char_indices().any(|(i, _)| {
+            let (before, here) = text.split_at(i);
+            !before.ends_with(char::is_alphanumeric) && begins_with(here, wanted)
+        })
+}
+
+/// Whether a text begins with `wanted` and the word ends there
+fn begins_with(text: &str, wanted: &str) -> bool {
+    let mut rest = wanted.chars();
+    match rest.next() {
+        None => !text.starts_with(char::is_alphanumeric),
+        Some('%') => {
+            begins_with(text, rest.as_str())
+                || text
+                    .strip_prefix(char::is_alphanumeric)
+                    .is_some_and(|after| begins_with(after, rest.as_str()))
+        }
+        Some(c) => text
+            .strip_prefix(c)
+            .is_some_and(|after| begins_with(after, rest.as_str())),
+    }
 }
 
 /// A text that a drawing shows
@@ -265,5 +283,14 @@ mod tests {
         assert!(says("D4 = 43", "43%"));
         assert!(!says("K380", "K38"));
         assert!(!says("K38", "%"));
+    }
+
+    #[test]
+    fn codes_with_a_date_letter_or_a_sign() {
+        assert!(says("D4: 43W", "43%"));
+        assert!(!says("D4: 43WX", "43%"));
+        assert!(says("U3 = p1A", "%1A"));
+        assert!(says("U5: 1AM-", "1AM-"));
+        assert!(!says("U5: 1AM", "1AM-"));
     }
 }
