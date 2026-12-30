@@ -11,11 +11,15 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;
-use erc_model::part_data::{CentreTaps, EthernetPhy};
-use erc_model::{NetId, PartClass, PartId, PinId};
-use std::collections::BTreeSet;
+use erc_analysis::value::format_si;
+use erc_model::part_data::{CentreTaps, EthernetPhy, TapSupply};
+use erc_model::{NetId, PartClass, PartId, PinId, Unit};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Eth1;
+
+/// How far a rail may be from the voltages the datasheet gives, which are nominal ones
+const VOLTS_TOLERANCE: f64 = 0.05;
 
 static META: CheckMeta = CheckMeta {
     id: "ETH-1",
@@ -56,7 +60,13 @@ impl Check for Eth1 {
         ports(cx)
             .iter()
             .flat_map(|port| match port.data.centre_taps {
-                CentreTaps::Supply => Vec::from_iter(without_supply(cx, port)),
+                CentreTaps::Supply => {
+                    let mut found = Vec::from_iter(without_supply(cx, port));
+                    if let Some(supply) = &port.data.tap_supply {
+                        found.extend(on_other_supply(cx, port, supply));
+                    }
+                    found
+                }
                 CentreTaps::Capacitors => not_on_capacitors(cx, port),
             })
             .collect()
@@ -182,6 +192,80 @@ fn without_supply(cx: &Ctx, port: &Port) -> Option<Finding> {
             BTreeSet::new(),
         )
     })
+}
+
+/// The findings on taps on a rail that is not the PHY's analog supply and whose voltage the datasheet does not allow
+/// for them, one for each such rail. A tap that reaches the analog supply, or a rail of unknown voltage, has none.
+fn on_other_supply(cx: &Ctx, port: &Port, supply: &TapSupply) -> Vec<Finding> {
+    let b = cx.board();
+    let analog: BTreeSet<NetId> = supply
+        .pins
+        .iter()
+        .flat_map(|name| named_pins(cx.view(), port.phy, std::slice::from_ref(name)))
+        .filter_map(|pin| b.pin(pin).net)
+        // Rails that a bead or a tie joins are one supply
+        .flat_map(|net| joined(cx, net, carries_supply, |n| cx.power().is_ground(n)))
+        .filter(|net| !cx.power().is_ground(*net))
+        .collect();
+    let volts = |net: &NetId| cx.power().volts(*net);
+    let allowed = match &supply.volts {
+        Some(figure) => figure.min.zip(figure.max),
+        None => analog.iter().find_map(volts).map(|v| (v, v)),
+    };
+    // Without the supply pins on the symbol nothing says which rail is the analog one
+    let Some((min, max)) = allowed.filter(|_| !analog.is_empty()) else {
+        return Vec::new();
+    };
+    let mut wrong: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
+    for tap in port.taps.iter().copied() {
+        let Some(net) = connected(cx, tap) else {
+            continue;
+        };
+        let rails: Vec<NetId> = reached(cx, port, net)
+            .into_iter()
+            .filter(|n| cx.power().is_rail(*n))
+            .collect();
+        let fits = |rail: &NetId| {
+            analog.contains(rail)
+                || volts(rail).is_none_or(|v| {
+                    v >= min * (1.0 - VOLTS_TOLERANCE) && v <= max * (1.0 + VOLTS_TOLERANCE)
+                })
+        };
+        if let Some(rail) = rails.first()
+            && !rails.iter().any(fits)
+        {
+            wrong.entry(*rail).or_default().push(tap);
+        }
+    }
+    let range = if min == max {
+        format_si(min, Unit::Volt)
+    } else {
+        format!(
+            "{} to {}",
+            format_si(min, Unit::Volt),
+            format_si(max, Unit::Volt)
+        )
+    };
+    wrong
+        .into_iter()
+        .filter_map(|(rail, taps)| {
+            let volts = format_si(volts(&rail)?, Unit::Volt);
+            let mut found = finding(
+                cx,
+                port,
+                &taps,
+                &format!("on a supply of {volts}, and the line drivers need {range} there"),
+                &format!("to the analog supply ({})", supply.pins.join(", ")),
+                BTreeSet::from([rail]),
+            );
+            found.facts.push(FindingFact {
+                name: "supply of the centre taps".to_owned(),
+                value: range.clone(),
+                source: datasheet(supply.volts.as_ref().map_or(&supply.doc, |f| &f.doc)),
+            });
+            Some(found)
+        })
+        .collect()
 }
 
 /// The findings on taps that are not each on a capacitor of its own to ground, one for each way they are not
@@ -313,5 +397,13 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn supplies_of_centre_taps() {
+        // U1 with its taps on 1.8 V. Right: U2 on the rail in front of the bead of its analog supply; U3 on 2.5 V,
+        // which the datasheet allows; U4 on a rail of unknown voltage
+        let found = crate::testing::fingerprints(&super::Eth1, "eth-1_tap_supply");
+        assert_eq!(found, ["ETH-1:part U1|pin T1.2|pin T1.7"], "{found:?}");
     }
 }

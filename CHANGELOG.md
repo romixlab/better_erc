@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Centre taps of a current-mode Ethernet PHY on a rail of a voltage its drivers do not take are found (ETH-1).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
