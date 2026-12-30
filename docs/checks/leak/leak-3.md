@@ -32,6 +32,17 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LEAK-3` reports on it.
 
+### `leak-3_expander_pins`
+
+```text
+  suggestion LEAK-3 #07f    U1: 6 unconnected pins are floating inputs from reset on, and may draw current and toggle with noise until firmware sets them up: P2, P3, P4, P5, P6 and P7
+                            part U1
+                            related: pin U1.6, pin U1.7, pin U1.9, pin U1.10, pin U1.11, pin U1.12
+                            U1 pins after reset = input without a pull (SCPS192E tables 6.1 and 6.3 p. 5; SCPS192E section 8.3 p. 17, inputs from power-on on; SCPS192E p. 7) (partdb builtin:ti/tca6408a.toml TCA6408A)
+                            fix: have the firmware set unused pins to analog mode, or to an output driven low, early after reset; where it cannot, hold them with a pull
+                            input in1:1a540ae00d06e299
+```
+
 ### `leak-3_spare_pins`
 
 <div class="berc-sheet" markdown>
@@ -48,6 +59,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:8765d83c8d98ec96
 ```
 
-LEAK-3 also fires on the test schematics of other checks: `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-19_crystal_tolerance`, `clk-1_usb_can_without_crystal`, `clk-4_crystal_pin_loads`, `mux-7_signal_on_two_pins`, `mux-8_tolerant_pins`.
+LEAK-3 also fires on the test schematics of other checks: `boot-10_mode_pins`, `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-19_crystal_tolerance`, `clk-1_usb_can_without_crystal`, `clk-4_crystal_pin_loads`, `lvl-6_free_bank`, `mux-7_signal_on_two_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`.
 
 <!-- berc:generated-end -->

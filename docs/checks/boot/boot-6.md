@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-10, NET-12, NET-13 |
 
-**Missing:** parts on the way without supply, a switch whose default is the wrong throw, MCUs without `rom_interface` data.
+**Missing:** a part on the way with only some of its supplies, the throws of a switch without part data, MCUs without `rom_interface` data.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`LOGIC-5`](../logic/logic-5.md).
 
@@ -49,6 +49,21 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part U2
                             related: part R2, part U7, pin U2.1, pin U2.33, pin U2.34, pin U7.6
                             U2 ROM bootloader listens on = USB (datasheet AN2606 table 112 p. 272)
+                            fix: a path that works with the controller in reset: a pull that keeps the part on, straps for its built-in configuration, or a connector of its own for the bootloader
+```
+
+### `boot-6_switch_defaults`
+
+```text
+  error      BOOT-6 #wsd    no host reaches the ROM bootloader of U1 while its firmware does not run: its only way out is USB through U2, and R1 holds U2.9 (S) low until U1.1 (PC13) drives it, which selects another throw
+                            part U1
+                            related: part R1, part U2, pin U1.1, pin U1.33, pin U1.34, pin U2.9
+                            U1 ROM bootloader listens on = USB (datasheet AN2606 table 112 p. 272)
+                            fix: a path that works with the controller in reset: a pull that keeps the part on, straps for its built-in configuration, or a connector of its own for the bootloader
+  error      BOOT-6 #5hk    no host reaches the ROM bootloader of U5 while its firmware does not run: its only way out is USB through U6, and U6 has no supply until U5.1 (PC13) turns on U7
+                            part U5
+                            related: part U6, part U7, pin U5.1, pin U5.33, pin U5.34, pin U7.3
+                            U5 ROM bootloader listens on = USB (datasheet AN2606 table 112 p. 272)
                             fix: a path that works with the controller in reset: a pull that keeps the part on, straps for its built-in configuration, or a connector of its own for the bootloader
 ```
 

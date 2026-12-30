@@ -19,7 +19,7 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`SEQ-1` Power sequence that causes faults at power on or off](seq-1.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`SEQ-1` Power sequence that causes faults at power on or off](seq-1.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`SEQ-2` Regulator enabled by its own output never starts](seq-2.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`SEQ-3` SD card supply without inrush limiting](seq-3.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`SEQ-4` Soft start too fast for its load, or too slow for its MOSFET](seq-4.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |

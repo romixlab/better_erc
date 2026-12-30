@@ -64,4 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: tie each DBCC pin to its own CC pin (DBCC1 to CC1, DBCC2 to CC2)
 ```
 
+USB-20 also fires on the test schematics of other checks: `usb-18_ucpd_capacitance`.
+
 <!-- berc:generated-end -->

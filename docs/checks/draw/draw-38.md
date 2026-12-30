@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-26 |
-
-**Missing:** leaders from free texts or tables.
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-26 |
 
 **Data it needs:** drawing geometry.
 
@@ -53,6 +51,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: bend it around them in orthogonal or 45 degree pieces, or move the note
   suggestion DRAW-38 #nad   leader of text box "Leader over a wire" runs through wire of GND
                             sheet /, item text box "Leader over a wire"
+                            fix: bend it around them in orthogonal or 45 degree pieces, or move the note
+```
+
+### `draw-38_texts_and_tables`
+
+```text
+  suggestion DRAW-38 #xaz   leader of table "Mode" runs through wire of x 114.3 y 71.12
+                            sheet /, item table "Mode"
+                            fix: bend it around them in orthogonal or 45 degree pieces, or move the note
+  suggestion DRAW-38 #h6x   leader of text "Text over a wire" runs through wire of x 50.8 y 71.12
+                            sheet /, item text "Text over a wire"
                             fix: bend it around them in orthogonal or 45 degree pieces, or move the note
 ```
 

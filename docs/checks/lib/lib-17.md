@@ -83,6 +83,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:a82d4731bd33b46d
 ```
 
-LIB-17 also fires on the test schematics of other checks: `lib-22_missing_model`, `lib-23_model_off_courtyard`, `lib-24_bare_pad`, `lib-26_inch_model`.
+LIB-17 also fires on the test schematics of other checks: `lay-3_uneven_courtyards`, `lib-22_missing_model`, `lib-23_model_off_courtyard`, `lib-24_bare_pad`, `lib-26_inch_model`, `test-7_tall_parts`.
 
 <!-- berc:generated-end -->

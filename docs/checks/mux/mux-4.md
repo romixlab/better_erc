@@ -6,9 +6,9 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, IMP-9 |
 
-**Missing:** reset and boot pins of MCUs other than STM32.
+**Missing:** reset and boot pins of MCUs other than STM32 and the ESP32-WROOM-32E.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, pin functions, signal following.
+**Data it needs:** graph, part classes, values, rails, pin roles, boot pins, signal following.
 
 <!-- berc:facts-end -->
 
@@ -87,5 +87,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             D1 class = LED (derived class from the library symbol)
                             fix: move the signal to a plain GPIO; else change the option bytes in production and let the pin rise at power-on
 ```
+
+MUX-4 also fires on the test schematics of other checks: `boot-3_module_straps`.
 
 <!-- berc:generated-end -->

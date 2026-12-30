@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-7, NET-10, CFG-2, RPT-10 |
 
-**Missing:** inputs driven by ICs, transistors or connectors without a stated range.
+**Missing:** inputs driven by ICs other than voltage references, by transistors or connectors without a stated range.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
@@ -73,6 +73,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U7 common-mode range = ends 100 mV beyond the negative supply (datasheet SBOS833R section 7.10 p. 17)
                             fix: an op-amp with rail-to-rail inputs, a divider that brings the signal into the range, or another supply for the op-amp
                             input in1:e86ea5ab8c3582d4
+```
+
+### `ana-6_reference_input`
+
+```text
+  error      ANA-6 #5qd     U2.3 (+) is at 2.5 V from /REF_A, above 2.3 V, the highest level U2's inputs work at with +3V3 at 3.3 V
+                            part U2, pin U2.3
+                            related: net +3V3, net /REF_A
+                            voltage of +3V3 = 3.3 V (derived voltage from the net name)
+                            voltage of /REF_A = 2.5 V (datasheet SBOS410O section 4 p. 3)
+                            U2 common-mode range = ends 1 V inside the positive supply (datasheet SBOS923I section 5.7 p. 7)
+                            fix: an op-amp with rail-to-rail inputs, a divider that brings the signal into the range, or another supply for the op-amp
+                            input in1:d4a22ad5e2a0d243
 ```
 
 <!-- berc:generated-end -->

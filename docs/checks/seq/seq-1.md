@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on NET-8 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-8 |
+
+**Missing:** the order at power-off, the ramp time of each rail.
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,20 @@
 **References.** SLVA470 §2 (sequential start-up with EN and PG), §3-4 (ratiometric and simultaneous); AM335x §6.1.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SEQ-1` reports on it.
+
+### `seq-1_free_supplies`
+
+```text
+  warning    SEQ-1 #zhq     U10 and U11 start by themselves, so nothing sets the order of these supplies: +1V2 and +3V3 at U1
+                            board seq-1_free_supplies
+                            related: net +1V2, net +3V3, part U1, part U10, part U11
+                            fix: where a datasheet asks for an order, the enable of the later supply from the power-good output or the rail of the earlier one, or a sequencer
+```
+
+SEQ-1 also fires on the test schematics of other checks: `dbg-4_joined_rails`, `short-3_branches`.
+
 <!-- berc:generated-end -->

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-7, CFG-5 |
 
-**Missing:** gates with a diode, Zener or connector on the network; levels an output drives.
+**Missing:** gates with a connector on the network or a diode that conducts; levels an output drives.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
@@ -83,6 +83,34 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q7 VGS(th) max = 1.1 V (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
                             fix: resistor values that leave the gate at its source, or well past the threshold, in every state
                             input in1:36c5eb3f57da2fd6
+```
+
+### `drv-21_gate_with_diodes`
+
+```text
+  warning    DRV-21 #v8m    Q1 is neither off nor on with SW1 closed: its gate rests 750 mV from its source, and its threshold is 500 mV to 1.3 V
+                            net /GATE1, part Q1
+                            related: net +12V, net /OUT1, part D1, part R1, part R2, part SW1
+                            Q1 type = P-channel MOSFET (derived class from the library symbol)
+                            R1 = 10 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
+                            R2 = 150 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
+                            +12V voltage = 12 V (derived voltage from the net name)
+                            Q1 VGS(th) min = 500 mV (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
+                            Q1 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
+                            fix: resistor values that leave the gate at its source, or well past the threshold, in every state
+                            input in1:c5a2a6537ca5b6a3
+  warning    DRV-21 #f9p    Q2 is neither off nor on with nothing driving its gate: its gate rests 891.892 mV from its source, and its threshold is 600 mV to 1.1 V
+                            net /GATE2, part Q2
+                            related: net /OUT2, net GND, part D2, part R3, part R4, part R5
+                            Q2 type = N-channel MOSFET (derived class from the library symbol)
+                            R3 = 27 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
+                            R4 = 10 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
+                            R5 = 100 Ω (sch drv-21_gate_with_diodes.kicad_sch)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q2 VGS(th) min = 600 mV (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            Q2 VGS(th) max = 1.1 V (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            fix: resistor values that leave the gate at its source, or well past the threshold, in every state
+                            input in1:e37c1552344172b4
 ```
 
 <!-- berc:generated-end -->

@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-10 |
 
-**Missing:** resets delayed by an RC, clocks from a generator IC.
+**Missing:** clocks from a generator IC.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, part data, signal following.
+**Data it needs:** graph, part classes, values, rails, pin roles, part data, signal following. **Folds in:** [`SEQ-8`](../seq/seq-8.md).
 
 <!-- berc:facts-end -->
 
@@ -52,6 +52,44 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: part X1, pin U2.5, pin U9.81, pin X1.1
                             enable of X1 = off in reset (derived the pull on its enable)
                             fix: a pull-down on the PHY's reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator for the PHY
+  warning    ETH-12 #bpa    nothing holds U4.15 (~{RST}) low at power-up, and the datasheet wants the reset held for at least 25 ms after the supply is valid
+                            pin U4.15
+                            related: net +3V3, part R4
+                            least reset time = 25 ms (datasheet DS00002165B table 5-8 p. 59, table 5-4 p. 56)
+                            reset ends by = 1.9 V (datasheet DS00002165B table 5-8 p. 59, table 5-4 p. 56)
+                            R4 = 10k (sch eth-12_reset_before_clock.kicad_sch)
+                            fix: a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after 25 ms
+                            input in1:eb4a86f2d8b261c1
+  warning    ETH-12 #zt6    nothing holds U5.15 (~{RST}) low at power-up, and the datasheet wants the reset held for at least 25 ms after the supply is valid
+                            pin U5.15
+                            related: net +3V3, part R5
+                            least reset time = 25 ms (datasheet DS00002165B table 5-8 p. 59, table 5-4 p. 56)
+                            reset ends by = 1.9 V (datasheet DS00002165B table 5-8 p. 59, table 5-4 p. 56)
+                            R5 = 10k (sch eth-12_reset_before_clock.kicad_sch)
+                            fix: a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after 25 ms
+                            input in1:17a1e341cc3c95fa
+```
+
+### `eth-12_reset_time`
+
+```text
+  warning    ETH-12 #00v    C1 and R1 release U1.19 (~{RST}) within 0.857 ms of the supply, and the datasheet wants the reset held for at least 25 ms
+                            pin U1.19
+                            related: net +3V3, part C1, part R1
+                            least reset time = 25 ms (datasheet LAN8740A-1.1 table 5.8 p. 130, table 5.5 p. 128)
+                            reset ends by = 1.9 V (datasheet LAN8740A-1.1 table 5.8 p. 130, table 5.5 p. 128)
+                            C1 = 100n (sch eth-12_reset_time.kicad_sch)
+                            R1 = 10k (sch eth-12_reset_time.kicad_sch)
+                            fix: a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after 25 ms
+                            input in1:68473f3dda7f3408
+  warning    ETH-12 #06z    nothing holds U3.19 (~{RST}) low at power-up, and the datasheet wants the reset held for at least 25 ms after the supply is valid
+                            pin U3.19
+                            related: net +3V3, part R3
+                            least reset time = 25 ms (datasheet LAN8740A-1.1 table 5.8 p. 130, table 5.5 p. 128)
+                            reset ends by = 1.9 V (datasheet LAN8740A-1.1 table 5.8 p. 130, table 5.5 p. 128)
+                            R3 = 10k (sch eth-12_reset_time.kicad_sch)
+                            fix: a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after 25 ms
+                            input in1:2c4b1f57bc63cbe5
 ```
 
 <!-- berc:generated-end -->

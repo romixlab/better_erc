@@ -34,7 +34,7 @@ References used throughout:
 | [`DBG-9` No unfitted 0R bypass on a power switch](dbg-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-10` Many loads on one power net without 0R links](dbg-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-11` No 0R in series with UART or SPI lines](dbg-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-12` No 0R series resistor where one would help debugging](dbg-12.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DBG-12` No 0R series resistor where one would help debugging](dbg-12.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`DBG-13` No early power-fail signal on a board that writes storage](dbg-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-14` No UART console reachable on a header or test points](dbg-14.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-15` Board revision and variant not readable by firmware](dbg-15.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
@@ -46,6 +46,6 @@ References used throughout:
 | [`DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST](dbg-21.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`DBG-22` SWDIO without a pull-up or SWCLK without a pull-down](dbg-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-23` Spare GPIOs not brought to pads or a header](dbg-23.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-24` No storage for reset cause and crash logs](dbg-24.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DBG-24` No storage for reset cause and crash logs](dbg-24.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

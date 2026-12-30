@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-5, NET-7 |
 
-**Missing:** debug headers, other cables, metal cases; the class against the power drawn.
+**Missing:** cables that the project file does not describe, metal cases without a chassis net; the class where the project file states no current and voltage of the PoE supply.
 
 **Data it needs:** graph, part classes, values, rails, signal following, part data.
 
@@ -41,6 +41,34 @@ Without a current the class is not judged, except for a reserved one.
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ETH-10` reports on it.
+
+### `eth-10_power_class`
+
+```text
+  error      ETH-10 #tsv    PoE powered device U3: its cable side is joined to the chassis ground CHASSIS, so the metal case grounds the network cable
+                            net CHASSIS, part U3
+                            cable side = VPORTN and POUT (datasheet 4267fc pin functions p. 8)
+                            fix: no part that conducts DC between the cable side and the chassis, only a capacitor rated 2 kV
+  error      ETH-10 #nqn    PoE powered device U1: its cable side is not isolated from J1 (both on GND), so a device plugged in there grounds the network cable
+                            part J1, part U1
+                            related: net GND
+                            cable side = VPORTN and POUT (datasheet 4267fc pin functions p. 8)
+                            fix: an isolated converter (flyback, active clamp forward) between the powered device and the rest of the board
+  error      ETH-10 #e7x    PoE powered device U1: R1 on U1.5 (RCLASS): class 1 allows 3.84 W, and the device draws 5.994 W, so the power source may switch it off under load
+                            pin U1.5
+                            related: net /PD1_VP, part R1, part U1
+                            power of class 1 = 3.84 W (datasheet 4267fc table 2 p. 12, class 4 reserved)
+                            current of /PD1_VP = 162 mA (project eth-10_power_class.berc.toml nets."/PD1_VP".current)
+                            lowest voltage of /PD1_VP = 37 V (project eth-10_power_class.berc.toml nets."/PD1_VP".voltage)
+                            fix: class 2, 68.1 Ω from RCLASS to VPORTN
+                            input in1:c6ddc315614bbf6d
+  error      ETH-10 #3jp    PoE powered device U2: R2 on U2.5 (RCLASS) selects class 4, which its datasheet says not to use
+                            pin U2.5
+                            related: part R2, part U2
+                            power classes = reserved class (datasheet 4267fc table 2 p. 12, class 4 reserved)
+                            fix: the resistor of the lowest class that covers the power of the device
+                            input in1:13b7f59ecc14dada
+```
 
 ### `eth-10_powered_device`
 

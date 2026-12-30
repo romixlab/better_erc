@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-2 |
 
-**Missing:** supplies that can be off while the input is driven (NET-8).
+**Missing:** supplies that can be off while the input is driven (NET-8), for op-amps without part data; `BKF-1`, `BKF-2` and `BKF-9` report the others.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages.
 

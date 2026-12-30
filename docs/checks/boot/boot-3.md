@@ -6,9 +6,9 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, CFG-2 |
 
-**Missing:** boot straps of ESP32 and other vendors' MCUs beyond STM32 and RP2350.
+**Missing:** boot straps of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E; an ESP32 whose eFuses override IO12.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, pin functions, signal following.
+**Data it needs:** graph, part classes, values, rails, pin roles, boot pins, signal following.
 
 <!-- berc:facts-end -->
 
@@ -41,11 +41,30 @@ Set them in the project file under `[checks."BOOT-3"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `BOOT-3.high_share` | 0.7 | share of the rail from which BOOT0 reads high, for a pin with a pull-up and a pull-down |
-| `BOOT-3.strong_pull_down` | 10000 ohm | largest resistance to ground that holds a boot pin low against the chip's internal pull-up |
+| `BOOT-3.strong_pull_down` | 10000 ohm | largest resistance to ground that holds a boot pin low against the chip's internal pull-up, or to a rail that holds a strap high against an internal pull-down |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOOT-3` reports on it.
+
+### `boot-3_module_straps`
+
+```text
+  error      BOOT-3 #6sm    U1.25 IO0 is pulled to GND by R1: it is low at reset and the module starts its ROM bootloader instead of the flash
+                            net /MODE, pin U1.25
+                            related: net GND, part R1
+                            U1.25 IO0 at reset = a strap, read at reset (ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, table 6 p. 14) (partdb builtin:espressif/esp32-wroom-32e.toml ESP32-WROOM-32E/32UE)
+                            R1 = 10 kΩ (sch boot-3_module_straps.kicad_sch)
+                            fix: the strap's other level, or the other function of the line on a pin that is no strap
+                            input in1:6c81a5ce2e3b73a7
+  error      BOOT-3 #90s    U2.14 IO12 is pulled to +3V3 by R2: it is high at reset and the module runs its 3.3 V flash from the internal 1.8 V LDO
+                            net /SD_D2, pin U2.14
+                            related: net +3V3, part R2
+                            U2.14 IO12 at reset = a strap, read at reset (ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, section 4.2 p. 15) (partdb builtin:espressif/esp32-wroom-32e.toml ESP32-WROOM-32E/32UE)
+                            R2 = 10 kΩ (sch boot-3_module_straps.kicad_sch)
+                            fix: the strap's other level, or the other function of the line on a pin that is no strap
+                            input in1:2aa82fdff0801e86
+```
 
 ### `boot-3_wrong_boot_level`
 

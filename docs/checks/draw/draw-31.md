@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-26 |
 
-**Missing:** one unheaded section on a sheet with other headings; whether a heading names the function.
+**Missing:** several unheaded sections on a sheet with other headings; whether a heading names the function.
 
 **Data it needs:** drawing geometry.
 
@@ -54,6 +54,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             sheet /
                             related: part R1, part R2, part R3, part R4, part R5, part R6, part R7, part R8, part R9
                             fix: put a heading above each section that names its function
+```
+
+### `draw-31_one_without`
+
+```text
+  suggestion DRAW-31 #ba4   the one section without a heading on a sheet where the others have one: C1, R10, R11 and 2 more
+                            sheet /, item R9 body
+                            related: part C1, part R9, part R10, part R11, part R12
+                            fix: put a heading above it that names its function
 ```
 
 DRAW-31 also fires on the test schematics of other checks: `draw-10_label_column`, `draw-40_carried_cluster`.

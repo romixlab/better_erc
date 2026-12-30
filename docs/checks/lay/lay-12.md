@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3 |
-
-**Missing:** the zone's outline stands in for its fill.
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
 **Data it needs:** graph, part classes, layout.
 
@@ -35,11 +33,22 @@ Set them in the project file under `[checks."LAY-12"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LAY-12.drill` | 0.8 mm | hole width from which a through-hole pad counts as big; below it are thin leads, shell tabs and thermal vias |
-| `LAY-12.plane` | 200 mm² | zone outline area from which a zone counts as a plane that draws the heat away |
+| `LAY-12.plane` | 200 mm² | area of one piece of a zone's copper from which it counts as a plane that draws the heat away |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-12` reports on it.
+
+### `lay-12_filled_planes`
+
+```text
+  warning    LAY-12 #0rq    J1 joins planes without thermal relief: pad 2 into /GND on 1 layer
+                            part J1
+                            related: net /GND, pin J1.2
+                            solid connection = set by the zone (pcb lay-12_filled_planes.kicad_pcb)
+                            plane = from 200 mm² (derived LAY-12 default)
+                            fix: thermal relief on through-hole pads: the zone's pad connection `Reliefs for PTH`, or the pad's own setting; keep a solid joint only where the current needs it
+```
 
 ### `lay-12_solid_pads`
 

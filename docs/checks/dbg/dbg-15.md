@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on `NET-12` (candidates: ADC pins with a fixed divider, strap pins |
 
-**Missing:** board revisions, variants that differ only in an IC's value, ID memories.
+**Missing:** board revisions, which one version of a design does not show.
 
 **Data it needs:** graph, part classes, rails, pin roles.
 
@@ -41,6 +41,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ```text
   suggestion DBG-15 #80a    `Full` and `Lite` differ in U2, driven by U1, and no strap or divider on a pin of U1 differs with them: the firmware cannot tell which build it runs on
+                            part U1
+                            related: part U2, pin U1.6
+                            fix: a resistor on a free pin that only one of the builds fits, or a divider on an ADC pin with a value per build
+```
+
+### `dbg-15_values`
+
+```text
+  suggestion DBG-15 #axk    `Full` and `Lite` differ in U2, driven by U1, and no strap or divider on a pin of U1 differs with them: the firmware cannot tell which build it runs on
                             part U1
                             related: part U2, pin U1.6
                             fix: a resistor on a free pin that only one of the builds fits, or a divider on an ADC pin with a value per build

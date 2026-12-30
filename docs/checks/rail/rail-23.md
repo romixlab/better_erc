@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-7, RPT-6 |
 
-**Missing:** siblings that differ in pinout or frequency.
+**Missing:** siblings that differ in pinout.
 
 **Data it needs:** graph, part classes, values, rails, pin roles. **Folds in:** [`RAIL-2`](rail-2.md).
 
@@ -36,10 +36,22 @@ Set them in the project file under `[checks."RAIL-23"]`, or for one run with `--
 |---|---|---|
 | `RAIL-23.options_apart_max` | 0.02 | how far the outputs or references of a regulator's part numbers may be apart, as a fraction of the higher |
 | `RAIL-23.voltage_tolerance` | 0.05 | how far an output may be from the voltage of its rail, as a fraction of it |
+| `RAIL-23.frequencies_apart_max` | 0.1 | how far the switching frequencies of a regulator's part numbers may be apart, as a fraction of the higher |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-23` reports on it.
+
+### `rail-23_sibling_frequencies`
+
+```text
+  warning    RAIL-23 #96z   the parts named for U1 switch at different frequencies: Mpn1 LV2862XLVDDCR at 770 kHz and Mpn2 LV2862YLVDDCR at 2.1 MHz; its inductor and output capacitors fit one of them
+                            part U1
+                            U1 Mpn1 LV2862XLVDDCR = 770 kHz (partdb builtin:ti/lv2862.toml LV2862)
+                            U1 Mpn2 LV2862YLVDDCR = 2.1 MHz (partdb builtin:ti/lv2862.toml LV2862)
+                            fix: part numbers of one switching frequency, or an inductor and output capacitors that fit each of them
+                            input in1:3845c75628fba9cf
+```
 
 ### `rail-23_sibling_voltages`
 

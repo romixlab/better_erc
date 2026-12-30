@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, CFG-5, CFG-7, RPT-3 |
 
-**Missing:** ripple current and core loss.
+**Missing:** core loss.
 
-**Data it needs:** graph, part classes, rail voltages, pin roles, signal following, passive technology, project file: nets.current. **Folds in:** [`RATE-15`](rate-15.md).
+**Data it needs:** graph, part classes, values, rail voltages, pin roles, signal following, passive technology, part data, project file: nets.current. **Folds in:** [`RATE-15`](rate-15.md).
 
 <!-- berc:facts-end -->
 
@@ -68,6 +68,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +12V_F current = 2 A (project rate-28_inductor_heating.berc.toml nets."+12V_F".current)
                             fix: an inductor with less DC resistance and a higher heating current, a larger case, or less current
                             input in1:00646749b534ac79
+```
+
+### `rate-28_ripple_heating`
+
+```text
+  warning    RATE-28 #40g   L1 carries the 2.78 A of +5V_A with a ripple of 1.77 A, 2.83 A RMS together: L1 SRP7050TA-150M is rated for 3.5 A of heating current, less than 1.25 times that
+                            part L1
+                            related: net +5V_A, net +24V, part U1
+                            derating.inductor_irms = 1.25 (derived default derating.inductor_irms)
+                            L1 inductance = 15 µH (sch rate-28_ripple_heating.kicad_sch)
+                            +24V voltage for the ripple = 24 V (derived voltage from the net name)
+                            U1 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            L1 SRP7050TA-150M heating current = 3.5 A (datasheet Bourns data sheet: SRP7050TA series, shielded power inductors, p. 1)
+                            +5V_A current = 2.78 A (project rate-28_ripple_heating.berc.toml nets."+5V_A".current)
+                            fix: an inductor with less DC resistance and a higher heating current, a larger case, or less current
+                            input in1:2cc03b27ee53a576
 ```
 
 RATE-28 also fires on the test schematics of other checks: `pas-39_thermal_ageing`.

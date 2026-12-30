@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
 
-**Missing:** marks clipped by vias or outside the board edge.
+**Missing:** marks clipped by vias; marks in a cutout or past an edge that is not straight.
 
 **Data it needs:** graph, part classes, layout.
 
@@ -52,6 +52,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             mark = over a pad of R1 (pcb lay-6_hidden_marks.kicad_pcb)
                             fix: move the parts apart, or draw the mark where it stays visible
                             input in1:117dfb448d8c8c53
+```
+
+### `lay-6_mark_past_the_edge`
+
+```text
+  warning    LAY-6 #evh     the polarity mark of D1 cannot be seen on the assembled board: it is past the edge of the board
+                            part D1
+                            mark = past the edge of the board (pcb lay-6_mark_past_the_edge.kicad_pcb)
+                            fix: move the parts apart, or draw the mark where it stays visible
+                            input in1:203e9ba5b0ddf39f
 ```
 
 <!-- berc:generated-end -->

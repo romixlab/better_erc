@@ -32,6 +32,26 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-4` reports on it.
 
+### `logic-4_register_total`
+
+```text
+  warning    LOGIC-4 #pnw   with 8 of its pins high at once, U1 would source 129.412 mA through D11, D12, D13, D14, D15, D16, D17, D18, R11, R12, R13, R14, R15, R16, R17 and R18 to GND, above the 100 mA that all its pins may source together (estimate)
+                            part U1
+                            related: net +3V3, net GND, part D11, part D12, part D13, part D14, part D15, part D16, part D17, part D18, part R11, part R12, part R13, part R14, part R15, part R16, part R17, part R18, pin U1.1, pin U1.2, pin U1.3, pin U1.4, pin U1.5, pin U1.6, pin U1.7, pin U1.15
+                            U1 io_source_total = 100 mA (SCASE93A table 5.1 p. 4, through VCC or GND) (partdb builtin:ti/sn74lvc595a.toml SN74LVC595A)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            D11 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D12 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D13 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D14 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D15 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D16 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D17 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            D18 forward voltage = 2.2 V (assumed highest usual forward voltage by colour (red), LOGIC-6 default)
+                            fix: larger series resistors, a driver or transistors for the loads, or firmware that never turns them all on at once, with the finding waived for that reason
+                            input in1:9c8f7c1e57c22c86
+```
+
 ### `logic-4_total_current`
 
 <div class="berc-sheet" markdown>

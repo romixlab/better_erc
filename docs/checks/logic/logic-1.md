@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on NET-10, RPT-14 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-10, RPT-14 |
+
+**Missing:** levels that go through a logic gate, outputs that exclude each other for another reason than a shared rail, a table of every output with more than one load.
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states.
 
 <!-- berc:facts-end -->
 
@@ -28,4 +32,24 @@ Not covered: levels that go through a logic gate, and two outputs that exclude e
 **References.** AoE3 chapter 10.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-1` reports on it.
+
+### `logic-1_contradicting_outputs`
+
+```text
+  error      LOGIC-1 #r22   U1.4 (PA1) and U1.5 (PA2) each switch a supply onto +VIO_A, +3V3 and +1V8: only what sets them keeps two from being on at once, and then one supply drives current into the other
+                            net +VIO_A, pin U1.4, pin U1.5
+                            related: net +1V8, net +3V3, part Q1, part Q2
+                            fix: one output that selects the supply, a gate that lets only one switch on, or switches that block reverse current
+  error      LOGIC-1 #jc5   U1.3 (PA0) on /MODE: high turns U3 on and U4 off, low the other way round, so they never work together
+                            net /MODE, pin U1.3
+                            related: part U3, part U4, pin U3.3, pin U4.3
+                            fix: an output for each of them where both are needed at once; nothing where they are alternatives
+```
+
+LOGIC-1 also fires on the test schematics of other checks: `io-4_default_states`.
+
 <!-- berc:generated-end -->

@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7 |
-
-**Missing:** paths through filters and baluns.
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
 **Data it needs:** graph, part classes, values, rails, signal following.
 
@@ -46,6 +44,16 @@ Set them in the project file under `[checks."RF-4"]`, or for one run with `--set
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RF-4` reports on it.
 
+### `rf-4_filter_and_balun`
+
+```text
+  suggestion RF-4 #2y5      the RF path from U1.3 (RF_P) and U1.4 (RF_N) to AE1 has no test connector: output power, frequency error and sensitivity cannot be measured over a cable
+                            part AE1
+                            related: pin U1.3, pin U1.4
+                            RF source = U1.3 (RF_P) and U1.4 (RF_N) (derived RF pin of a radio by the part data or the pin's name)
+                            fix: a coaxial switch connector in series between the radio's matching network and the antenna's, or the footprint of a coaxial connector on the path
+```
+
 ### `rf-4_test_access`
 
 <div class="berc-sheet" markdown>
@@ -66,6 +74,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a coaxial switch connector in series between the radio's matching network and the antenna's, or the footprint of a coaxial connector on the path
 ```
 
-RF-4 also fires on the test schematics of other checks: `rf-1_tuning_network`, `rf-2_pi_network`, `rf-3_dc_blocks`, `rf-7_module_antenna`, `rf-8_dc_feeds`, `rf-9_open_ports`.
+RF-4 also fires on the test schematics of other checks: `pas-26_antenna_line`, `rf-1_tuning_network`, `rf-2_pi_network`, `rf-3_dc_blocks`, `rf-7_module_antenna`, `rf-8_dc_feeds`, `rf-9_open_ports`.
 
 <!-- berc:generated-end -->

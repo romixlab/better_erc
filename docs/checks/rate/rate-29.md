@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-2, CFG-7, RPT-2 |
 
-**Missing:** parallel jumpers, solder jumpers, net ties.
+**Missing:** solder jumpers, net ties.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
@@ -41,6 +41,18 @@ Set them in the project file under `[checks."RATE-29"]`, or for one run with `--
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-29` reports on it.
+
+### `rate-29_parallel_jumpers`
+
+```text
+  warning    RATE-29 #c27   0 Ω resistors R1 and R2 side by side between +5V and +5V_A carry the 3 A of +5V_A, and their usual ratings add up to 2 A (estimate)
+                            net +5V, net +5V_A, part R1, part R2
+                            +5V_A current = 3 A (project rate-29_parallel_jumpers.berc.toml nets."+5V_A".current)
+                            R1 usual rating of a 0402 jumper = 1 A (assumed RATE-29.rated_0402)
+                            R2 usual rating of a 0402 jumper = 1 A (assumed RATE-29.rated_0402)
+                            fix: a larger case, a jumper with a higher rated current, or a copper bridge or solder jumper
+                            input in1:3c6b14179f95be68
+```
 
 ### `rate-29_zero_ohm_current`
 

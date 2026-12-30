@@ -21,7 +21,7 @@ References used throughout:
 | [`TEST-4` Power rail or ground without a test point](test-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`TEST-5` Bring-up bus without test points](test-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`TEST-6` Clock, reset or enable net without a test point](test-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`TEST-7` Test point too small or too close for its probe](test-7.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`TEST-7` Test point too small or too close for its probe](test-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`TEST-8` Fixture needle lands on no pad](test-8.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`TEST-9` Fixture needle too close to its pad's edge or another pad](test-9.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`TEST-10` Two fixture needles on one pad](test-10.md) | warning | <span class="berc-dot berc-done">●</span> done |

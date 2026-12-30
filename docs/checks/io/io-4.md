@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on NET-8, NET-9, NET-10 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-9, NET-10 |
+
+**Missing:** a multiplexer or analog switch that joins two voltage levels, a half bridge with both transistors on, shift registers with random outputs, the reset states of STM32 ports as part data.
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states. **Folds in:** [`IO-5`](io-5.md).
 
 <!-- berc:facts-end -->
 
@@ -28,4 +32,26 @@ Whether a switch passes current back is known for a MOSFET that is on, and for a
 **References.** SCBA004E §4-5 (bus control and pulls); AoE3 chapter 12.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only IO-4` reports on it.
+
+### `io-4_default_states`
+
+```text
+  warning    IO-4 #17k      +VIO_A: before firmware runs, U1.3 (PA0) and U1.4 (PA1) are high-Z, which switches +3V3 (3.3 V) through Q1 and +1V8 (1.8 V) through Q2 onto it: one supply drives current into the other (estimate)
+                            net +VIO_A, part Q1, part Q2
+                            related: net +1V8, net +3V3, pin U1.3, pin U1.4
+                            U1.3 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            U1.4 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            fix: pulls that leave at most one of the switches on while nothing drives the lines, or switches that block reverse current
+  warning    IO-4 #hks      /BUS: before firmware runs, U1.11 (PA8) and U1.12 (PA9) are high-Z, which leaves U3.4 (~{OE}) low and U4.4 (~{OE}) low: U3.5 (Y) and U4.5 (Y) may drive against each other (estimate)
+                            net /BUS, pin U3.4, pin U4.4
+                            related: pin U1.11, pin U1.12, pin U3.5, pin U4.5
+                            U1.11 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            U1.12 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            fix: pulls that leave at most one of the output enables on while nothing drives them
+```
+
 <!-- berc:generated-end -->

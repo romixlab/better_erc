@@ -57,7 +57,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part D3, part U2
                             related: net /IN3, pin U2.2
                             highest voltage the clamp surely stays off at = 5 V (LITTELFUSE-SMF p. 2) (partdb builtin:littelfuse/smf.toml SMF)
-                            U2.2 absolute maximum = 6.5 V (SCES351Y table 5.1 p. 4, table 5.3 p. 5, power-down current p. 6) (partdb builtin:ti/sn74lvc1g17.toml SN74LVC1G17)
+                            U2.2 absolute maximum = 6.5 V (SCES351Y table 5.1 p. 4, table 5.3 p. 5, power-down current p. 6; SCES351Y p. 6) (partdb builtin:ti/sn74lvc1g17.toml SN74LVC1G17)
                             clamping voltage = 9.2 V (LITTELFUSE-SMF p. 2) (partdb builtin:littelfuse/smf.toml SMF)
                             fix: a clamp with a lower voltage that is still above the signal, a resistor between the clamp and the pin, or an IC whose pins stand more
                             input in1:5ec0c6b3eb22ec5b

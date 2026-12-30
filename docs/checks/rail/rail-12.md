@@ -92,4 +92,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:acacc0f926768d93
 ```
 
+RAIL-12 also fires on the test schematics of other checks: `dec-6_set_frequency`.
+
 <!-- berc:generated-end -->

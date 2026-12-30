@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on NET-9, NET-10, CFG-2 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-9, NET-10, CFG-2 |
+
+**Missing:** a multiplexer or analog switch that joins two voltage levels, a half bridge with both transistors on, shift registers with random outputs, the reset states of STM32 ports as part data.
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,7 @@
 **References.** RP2350 §9.3; AN4899 §6.6.
 
 <!-- berc:generated (written by `just book`) -->
+
+IO-5 also fires on the test schematics of other checks: `io-4_default_states`.
+
 <!-- berc:generated-end -->

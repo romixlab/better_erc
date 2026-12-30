@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
 
-**Missing:** high-voltage nets, zone fill, inner layers, pairs with a cutout between them.
+**Missing:** high-voltage nets, inner layers, pairs with a cutout between them.
 
 **Data it needs:** graph, part classes, rails, signal following, layout, project file: LAY-14.distance.
 

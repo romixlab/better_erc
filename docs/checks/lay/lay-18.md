@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
 
-**Missing:** the antenna area of radio modules, tracks near the load capacitors, zone fill.
+**Missing:** the antenna area of radio modules.
 
 **Data it needs:** graph, part classes, rails, layout.
 
@@ -63,6 +63,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part Y2
                             related: net /SIG
                             signals = 1 (pcb lay-18_keepouts.kicad_pcb)
+                            crystal_clearance = 0.25 mm (derived LAY-18 default)
+                            fix: route the signals around the crystal and its load capacitors, with a ground pour under them on the next layer
+```
+
+### `lay-18_load_capacitors`
+
+```text
+  suggestion LAY-18 #915    signals run under C1, a load capacitor of the crystal Y1, with no ground between: /SIG on F.Cu
+                            part Y1
+                            related: net /SIG, part C1
+                            signals = 1 (pcb lay-18_load_capacitors.kicad_pcb)
                             crystal_clearance = 0.25 mm (derived LAY-18 default)
                             fix: route the signals around the crystal and its load capacitors, with a ground pour under them on the next layer
 ```

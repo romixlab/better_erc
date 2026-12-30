@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-12 |
-
-**Missing:** a connector whose VBUS is left open, pull-ups on D-.
+| warning | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-8, NET-12 |
 
 **Data it needs:** graph, part classes, values, rails, pin roles, part data, signal following, power states.
 
@@ -48,5 +46,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             power state = without_j1 (derived power state `without_j1`)
                             fix: VBUS through a divider (USB-13) to the controller's VBUS-sense pin or a GPIO, and the pull-up on only while VBUS is there
 ```
+
+### `usb-12_vbus_open`
+
+```text
+  warning    USB-12 #6rt    U1 is the USB device at J1, whose supply contact is not connected: nothing tells U1 that a host is there, so U1.34 (PA12[PA10]) keeps its pull-up on from +3V3 and feeds an unpowered host
+                            part J1, pin U1.34
+                            related: net +3V3, part U1
+                            fix: VBUS of the connector through a divider (USB-13) to the controller's VBUS-sense pin or a GPIO, and the pull-up on only while VBUS is there
+```
+
+USB-12 also fires on the test schematics of other checks: `conn-1_bare_lines`, `conn-2_gpio_protection`, `hs-4_pair_asymmetry`, `mux-7_two_roles`.
 
 <!-- berc:generated-end -->

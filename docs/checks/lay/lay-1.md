@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-2, TOOL-3 |
 
-**Missing:** DNP and BOM flags; a part placed twice.
+**Missing:** BOM flags.
 
 **Data it needs:** graph, layout.
 
@@ -86,6 +86,26 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pin U1.7
                             pad nets = differ from the schematic (pcb lay-1_board_out_of_step.kicad_pcb)
                             fix: update the board from the schematic
+```
+
+### `lay-1_flags_and_copies`
+
+```text
+  warning    LAY-1 #jxj     R1: do not populate in the schematic, fitted on the board; R2: fitted in the schematic, do not populate on the board
+                            part R1, part R2
+                            DNP flags = differ from the schematic (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: update the board from the schematic: the placement file takes the board's flag, the BOM the schematic's
+                            input in1:648e2b4d6524ead1
+  warning    LAY-1 #qae     one part of the schematic, more than once on the board: R4 (2 footprints)
+                            part R4
+                            footprints = more than one for a part (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: delete the copy that is left over, or give it a symbol of its own: the BOM counts the part once, the placement file each footprint
+                            input in1:087b4eba9e237e69
+  suggestion LAY-1 #3h7     R7 and R8: the board marks do not populate only by an old field `dnp`, so the placement file still lists the parts
+                            part R7, part R8
+                            DNP flags = only the property `dnp` of KiCad 7 (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: update the board from the schematic with a current KiCad, which sets the footprints' attribute
+                            input in1:a8d551a8bcdecadb
 ```
 
 LAY-1 also fires on the test schematics of other checks: `lay-24_no_stackup`, `lay-24_stackup_stated`, `lib-11_diode_polarity`.

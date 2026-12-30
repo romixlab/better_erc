@@ -119,6 +119,9 @@ fn other_target<'s>(scene: &'s Scene, own: &[&Leader], part: &str) -> Option<BTr
     (!out.is_empty()).then_some(out)
 }
 
+/// What is wrong with a note, in words, and the parts its leader ends at instead of the one it is about
+type Fault<'s> = (String, Vec<&'s str>);
+
 /// What is wrong with a note about `part`, in words, and the parts its leader ends at instead
 fn fault<'s>(
     cx: &Ctx,
@@ -126,7 +129,7 @@ fn fault<'s>(
     led: &[Leader],
     note: &Item,
     part: &str,
-) -> Option<(String, Vec<&'s str>)> {
+) -> Option<Fault<'s>> {
     let own: Vec<&Leader> = led.iter().filter(|l| std::ptr::eq(l.note, note)).collect();
     // `None` too for a note that frames the part
     let away = gap(scene, note, part).filter(|d| *d > nm(cx, &META, &BESIDE))?;
@@ -151,7 +154,7 @@ impl Check for Draw37 {
             let parts = g.symbols.iter().filter(|s| !s.power);
             let references: BTreeSet<&str> = parts.map(|s| s.reference.as_str()).collect();
             let led = leaders(scene);
-            let far: Vec<(&Item, &str, (String, Vec<&str>))> = notes(scene)
+            let far: Vec<(&Item, &str, Fault)> = notes(scene)
                 .filter_map(|(note, text)| {
                     let part = about(text, &references)?;
                     Some((note, part, fault(cx, scene, &led, note, part)?))

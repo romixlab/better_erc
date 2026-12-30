@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on RPT-2, CFG-2, CFG-5 |
 
-**Missing:** the sum of the loads from part data.
+**Missing:** in the sum of the loads from part data, switching converters on the rail and parts with several supplies. Few parts have a supply current in the part data yet.
 
-**Data it needs:** graph, part classes, pin roles, part data, project file: nets.current.
+**Data it needs:** graph, part classes, pin roles, part data.
 
 <!-- berc:facts-end -->
 
@@ -57,6 +57,33 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +3V3_CF current = 800 mA (project rate-6_regulator_current.berc.toml nets."+3V3_CF".current)
                             fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
                             input in1:58d5820936bc2c13
+```
+
+### `rate-6_summed_loads`
+
+```text
+  warning    RATE-6 #3pf    U1 (TLV70233DBVR) is rated for 300 mA at its output +3V3_A and feeds U11, U12 and U13, whose supply currents add up to 435 mA: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_A, part U1
+                            related: part U11, part U12, part U13
+                            U1 rated output current = 300 mA (datasheet SLVSAG6D table 6.3 p. 4)
+                            loads at the same time = 435 mA (assumed all parts on the rail run at the same time)
+                            U11 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U12 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U13 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:4ba84d69b164825b
+  warning    RATE-6 #fne    U3 (AP2112K-3.3TRG1) is rated for 600 mA at its output +3V3_C and feeds U4, U16, U17 and U18, whose supply currents and the 250 mA of +1V8 behind U4 add up to 685 mA: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_C, part U3
+                            related: net +1V8, part U4, part U16, part U17, part U18
+                            U3 rated output current = 600 mA (datasheet DS39724 electrical characteristics p. 4 to 8)
+                            loads at the same time = 685 mA (assumed all parts on the rail run at the same time)
+                            U4 supply current = 35 µA (datasheet SLVSAG6D table 6.5 p. 5, no load)
+                            U16 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U17 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U18 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            +1V8 current = 250 mA (project rate-6_summed_loads.berc.toml nets."+1V8".current)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:5dc59db54e99f8fb
 ```
 
 <!-- berc:generated-end -->

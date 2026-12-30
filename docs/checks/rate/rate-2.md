@@ -77,4 +77,33 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:011888dbfb68e423
 ```
 
+### `rate-2_supply_shunts`
+
+```text
+  warning    RATE-2 #a2e    R4 Mpn1 TEST-10R-0603: 100 mW rated, 2.5 W dissipated (5 V² / 10 Ω across +5V (5 V) to GND (0 V)), 0.04× < 2×
+                            part R4, item R4 Mpn1
+                            related: net +5V, net GND
+                            dissipated W = 2.5 W (5 V² / 10 Ω across +5V (5 V) to GND (0 V)) (derived V²/R from the working voltage and the value)
+                            Mpn1.power = 0.1 (partdb parts.lock.toml TEST-10R-0603 power (manual))
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a larger package, a higher value where the function allows, or resistors sharing the power
+                            input in1:b2f625589f2dcf5e
+  warning    RATE-2 #vrw    R5 Mpn1 TEST-33R-0603: 100 mW rated, 1.485 W dissipated (7 V² / 33 Ω across +5V (5 V) to +12V (12 V)), 0.07× < 2×
+                            part R5, item R5 Mpn1
+                            related: net +5V, net +12V
+                            dissipated W = 1.485 W (7 V² / 33 Ω across +5V (5 V) to +12V (12 V)) (derived V²/R from the working voltage and the value)
+                            Mpn1.power = 0.1 (partdb parts.lock.toml TEST-33R-0603 power (manual))
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a larger package, a higher value where the function allows, or resistors sharing the power
+                            input in1:65afc2ed8885946f
+  warning    RATE-2 #8yh    R6 Mpn1 TEST-1K-0603: 100 mW rated, 529 mW dissipated (23 V² / 1 kΩ across +5V (5 V) to +VIN (5 V..28 V)), 0.19× < 2×
+                            part R6, item R6 Mpn1
+                            related: net +5V, net +VIN
+                            dissipated W = 529 mW (23 V² / 1 kΩ across +5V (5 V) to +VIN (5 V..28 V)) (derived V²/R from the working voltage and the value)
+                            Mpn1.power = 0.1 (partdb parts.lock.toml TEST-1K-0603 power (manual))
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a larger package, a higher value where the function allows, or resistors sharing the power
+                            input in1:8265a008df46227e
+```
+
 <!-- berc:generated-end -->

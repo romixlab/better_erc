@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, VIEW-10 |
 
-**Missing:** connectors whose numbering is not in the names; other pairs without a stated speed.
+**Missing:** connectors whose numbering is not in the names, but for flat cable connectors in one row; other pairs without a stated speed.
 
 **Data it needs:** graph, part classes, rails.
 
@@ -43,6 +43,15 @@ Set them in the project file under `[checks."CONN-5"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-5` reports on it.
+
+### `conn-5_flat_cable`
+
+```text
+  warning    CONN-5 #27q    connector J1 has no ground beside /DSI_D0_P on pin 3 and /DSI_D0_N on pin 4: the return current takes a wide loop, which couples into the neighbours and radiates
+                            net /DSI_D0_N, net /DSI_D0_P, part J1
+                            related: pin J1.3, pin J1.4
+                            fix: ground, pair, ground, pair, ground; for a single fast line a ground on the next contact
+```
 
 ### `conn-5_ground_per_pair`
 

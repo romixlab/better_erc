@@ -41,6 +41,19 @@ Set them in the project file under `[checks."LAY-4"]`, or for one run with `--se
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-4` reports on it.
 
+### `lay-4_cut_ground_planes`
+
+```text
+  suggestion LAY-4 #3hk     the signals on F.Cu and B.Cu have no ground plane on a layer next to them: In1.Cu has no plane, In2.Cu has no plane
+                            board lay-4_cut_ground_planes
+                            F.Cu share of the track length = 57 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            B.Cu share of the track length = 43 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            In1.Cu share under ground zones = 40 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            In2.Cu share under ground zones = 40 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            fix: give each signal layer a ground plane next to it (signal, ground, ground, signal on four layers) and route the supplies as wide tracks and areas on the signal layers
+                            input in1:6ca7ad4cee437f82
+```
+
 ### `lay-4_split_power_plane`
 
 <div class="berc-sheet" markdown>
@@ -57,5 +70,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: give each signal layer a ground plane next to it (signal, ground, ground, signal on four layers) and route the supplies as wide tracks and areas on the signal layers
                             input in1:4c651eed787a22c1
 ```
+
+LAY-4 also fires on the test schematics of other checks: `lay-18_load_capacitors`.
 
 <!-- berc:generated-end -->

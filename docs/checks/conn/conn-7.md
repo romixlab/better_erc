@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on VIEW-11, CFG-2 |
 
-**Missing:** other connectors that mate both ways, cables turned over, plugs shifted by one pin.
+**Missing:** other connectors that mate both ways, cables turned over, plugs shifted by one pin onto a signal (onto a ground is CONN-18).
 
 **Data it needs:** graph, part classes, rails, rail voltages.
 

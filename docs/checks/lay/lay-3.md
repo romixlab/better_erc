@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
+
+**Missing:** connectors, switches and batteries, whose mating space is not known; the fix mode that draws the courtyard.
+
+**Data it needs:** graph, part classes, layout, libraries.
 
 <!-- berc:facts-end -->
 
@@ -28,4 +32,35 @@ The sides are named as the library file draws the footprint. Left alone are foot
 **References.** KLC F5.3 (courtyard layer requirements); IPC-7351B, *Generic Requirements for Surface Mount Design and Land Pattern Standard* (courtyard excess), by title.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-3"]`, or for one run with `--set LAY-3.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-3.uneven` | 0.5 mm | how much more room a courtyard may leave on one side of the part than on another |
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-3` reports on it.
+
+### `lay-3_uneven_courtyards`
+
+```text
+  warning    LAY-3 #j2a     Fixture:L_Uneven (L1, L2): the courtyard is uneven around body and pads: 0.5 mm on the left, 1.5 mm on the right, 0.5 mm on the top, 0.5 mm on the bottom
+                            part L1, part L2
+                            courtyard = the courtyard is uneven around body and pads: 0.5 mm on the left, 1.5 mm on the right, 0.5 mm on the top, 0.5 mm on the bottom (pcb lay-3_uneven_courtyards.kicad_pcb)
+                            uneven = 0.5 mm (derived LAY-3 default)
+                            fix: draw the courtyard in the library with the same margin around body and pads (0.25 mm for most parts), and update the board from the library
+                            input in1:75fe076e55773b9e
+  warning    LAY-3 #e7v     Fixture:L_Pads_Out (L6): the pads reach out of the courtyard by 0.35 mm on the left, 0.35 mm on the right
+                            part L6
+                            courtyard = the pads reach out of the courtyard by 0.35 mm on the left, 0.35 mm on the right (pcb lay-3_uneven_courtyards.kicad_pcb)
+                            uneven = 0.5 mm (derived LAY-3 default)
+                            fix: draw the courtyard in the library with the same margin around body and pads (0.25 mm for most parts), and update the board from the library
+                            input in1:7a6fdbe361a71408
+```
+
 <!-- berc:generated-end -->

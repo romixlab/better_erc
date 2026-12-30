@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-10, CFG-2 |
 
-**Missing:** the part's absolute maximum from part data (no fact key yet), NET-10 beyond one resistor.
+**Missing:** NET-10 beyond one resistor.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following.
 
@@ -39,6 +39,27 @@ Set them in the project file under `[checks."ANA-26"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ANA-26` reports on it.
+
+### `ana-26_absolute_maximum`
+
+```text
+  error      ANA-26 #qjg    U1.3 (2D+) sees 12 V, above the absolute maximum of 7 V for a channel of U1: it damages the switch, or flows into its supply or its other channels
+                            net +12V, part U1, pin U1.3
+                            related: net +3V3, net GND
+                            absolute maximum of U1.3 (2D+) = 7 V (partdb builtin:ti/ts3usb221a.toml TS3USB221A)
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+                            input in1:3779362fb28e22f2
+  error      ANA-26 #tth    U2.1 (NO) sees 5 V, above the absolute maximum of 3.8 V for a channel of U2: it damages the switch, or flows into its supply or its other channels
+                            net +5V, part U2, pin U2.1
+                            related: net +3V3, net GND
+                            absolute maximum of U2.1 (NO) = 3.8 V (partdb builtin:ti/ts5a3160.toml TS5A3160)
+                            voltage of +5V = 5 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+                            input in1:73c7d33df7959655
+```
 
 ### `ana-26_divided_signals`
 

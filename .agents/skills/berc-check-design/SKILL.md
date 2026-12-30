@@ -266,6 +266,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `parts-lock` | the parts snapshot, parts.lock.toml (CFG-9) | `berc parts refresh` writes parts.lock.toml |
 | `libraries` | the KiCad libraries and 3D model files of this PC, read with --set libraries.read=yes | --set libraries.read=yes, or `read = "yes"` under `[libraries]` in the project file |
 | `multi-board` | several boards joined through connectors (NET-13) | join boards through connectors in the project file |
+| `boot-pins` | pins that choose the boot memory at reset (NET-12, CFG-5) | give the MCU's full part number in its value or MPN field |
 | `project:KEY` | a key of the better_erc project file (CFG-2), or a setting given with --set | `--set KEY=VALUE`, or the key in the project file |
 
 <!-- berc:from-end -->
@@ -285,7 +286,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |

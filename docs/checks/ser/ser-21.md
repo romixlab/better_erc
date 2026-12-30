@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-7 |
 
-**Missing:** miswired transistor circuits, bridges whose pin names lack RTS and DTR (FT2232).
+**Missing:** PNP transistors and P-channel MOSFETs between the lines and the MCU, FTDI bridges other than the FT2232H whose pin names lack RTS and DTR.
 
 **Data it needs:** graph, part classes, rails, pin roles, signal following.
 
@@ -49,6 +49,29 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: pin U3.7, pin U3.8, pin U4.29, pin U4.32
                             U4 ROM bootloader listens on = USART1 (datasheet AN2606 table 112 p. 270, TX push-pull with a pull-up)
                             fix: RTS and DTR to the reset and boot pins through the maker's transistor circuit, or a note on the sheet that they are left open and how to enter the bootloader by hand
+```
+
+### `ser-21_transistor_circuits`
+
+```text
+  suggestion SER-21 #0nm    Q1 pulls U2.3 (EN) of U2 low while U1.7 (~{RTS}) is high, the level it has with no program on the port: its emitter or source is at ground, so U2 is held in reset
+                            part U1, part U2
+                            related: part Q1, pin Q1.1, pin U1.7, pin U1.8, pin U2.3
+                            fix: two NPN transistors: the one at the reset with its emitter on RTS and its base through a resistor on DTR, the one at the boot pin with its emitter on DTR and its base through a resistor on RTS
+  suggestion SER-21 #aq9    Q3 and Q4 switch U4.3 (EN) and U4.25 (IO0) of U4 by U3.8 (~{DTR}) in the same way: no order of RTS and DTR lets U4 out of reset with its boot pin held
+                            part U3, part U4
+                            related: part Q3, part Q4, pin Q3.1, pin Q4.1, pin U3.7, pin U3.8, pin U4.3, pin U4.25
+                            fix: two NPN transistors: the one at the reset with its emitter on RTS and its base through a resistor on DTR, the one at the boot pin with its emitter on DTR and its base through a resistor on RTS
+  suggestion SER-21 #9gx    Q5 resets U6 by DTR and Q6 sets its boot pin U6.25 (IO0) by RTS: esptool resets by RTS and selects the bootloader by DTR, so it cannot start the bootloader of U6 by itself
+                            part U5, part U6
+                            related: part Q5, part Q6, pin Q5.1, pin Q6.1, pin U5.7, pin U5.8, pin U6.3, pin U6.25
+                            fix: two NPN transistors: the one at the reset with its emitter on RTS and its base through a resistor on DTR, the one at the boot pin with its emitter on DTR and its base through a resistor on RTS
+  suggestion SER-21 #53g    U7.18 (ADBUS2) sets the reset U8.3 (EN) of U8 without a transistor: a terminal program or driver that asserts the line when it opens the port holds U8 in reset
+                            part U7, part U8
+                            related: pin U7.18, pin U8.3
+                            U7.18 (ADBUS2) of a UART = RTS# (datasheet FT_000061 Version 2.21 section 3.2 p. 9)
+                            U7.21 (ADBUS4) of a UART = DTR# (datasheet FT_000061 Version 2.21 section 3.2 p. 9)
+                            fix: two transistors crossed between RTS and DTR, so that both asserted together do nothing, or a capacitor in series with a pull-up for a pulse
 ```
 
 <!-- berc:generated-end -->

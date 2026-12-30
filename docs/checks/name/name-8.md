@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-5`, `CFG-2` |
 
-**Missing:** regulators set over I2C; an external supply without a range in the project file.
+**Missing:** regulators set over I2C without `output_volts_i2c` in the part data; an external supply without a range in the project file.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following. **Folds in:** [`RAIL-3`](../rail/rail-3.md).
 
@@ -86,6 +86,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J1 VBUS = up to 20 V (assumed U1 can negotiate Power Delivery: VBUS up to `pd_vbus_max` unless the project file states less)
                             fix: a name that says what the net is and no voltage (VBUS_SW, VBAT, VIN), on the net and the silkscreen, and parts rated for the full range
                             input in1:155658f11b556f69
+```
+
+### `name-8_set_over_i2c`
+
+```text
+  warning    NAME-8 #1bt    /+5V is named for 5 V, but U2 makes it and is set over I2C, anywhere from 800 mV to 22 V
+                            net /+5V, part U2
+                            /+5V voltage by name = 5 V (derived voltage from the net name)
+                            U2 output voltage over I2C = 800 mV to 22 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            fix: a name that says what the net is and no voltage (VBUS_SW, VBAT, VIN), on the net and the silkscreen, and parts rated for the full range
+                            input in1:afb8f84061ad01bf
 ```
 
 NAME-8 also fires on the test schematics of other checks: `pin-12_joined_sources`, `pin-8_tvs_standoff`, `rate-25_ripple_current`.

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-8, NET-10, NET-12 |
 
-**Missing:** supplies switched by a transistor or load switch, clocks a chip configures for itself, configuration memories.
+**Missing:** clocks a chip configures for itself, configuration memories.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states. **Folds in:** [`SEQ-2`](../seq/seq-2.md).
 
@@ -31,6 +31,15 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-5` reports on it.
+
+### `logic-5_switched_supply`
+
+```text
+  error      LOGIC-5 #k6v   U1 waits for its own firmware and never starts: Q1 stays off until U1.3 (PA0) switches it on, which leaves U1 without a supply
+                            part U1
+                            related: part Q1, pin U1.3
+                            fix: a pull to the level that lets the controller start, or a start by something else such as a button or a supervisor
+```
 
 ### `logic-5_waiting_controllers`
 

@@ -70,4 +70,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: exchange the two lines at one end, or note the setting on the sheet and make it before the link starts
 ```
 
+HS-2 also fires on the test schematics of other checks: `hs-7_swapped_behind_parts`.
+
 <!-- berc:generated-end -->

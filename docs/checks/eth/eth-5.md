@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-5 |
 
-**Missing:** jacks with magnetics inside and PoE taps.
+**Missing:** jacks with magnetics inside whose part data does not say where the termination returns.
 
 **Data it needs:** graph, part classes, values, rails, signal following.
 
@@ -69,6 +69,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part J7, pin J7.4, pin J7.5, pin J7.7, pin J7.8, pin T6.9, pin T6.12
                             related: part T6
                             fix: 75 Ω from each cable-side centre tap and each unused pair to one 1 nF 2 kV capacitor to the chassis ground
+```
+
+### `eth-5_termination_inside`
+
+```text
+  suggestion ETH-5 #0s0     C1 terminates the cable side of an Ethernet port and is rated 500 V, below 2 kV
+                            part C1
+                            rated voltage = 500 V (sch eth-5_termination_inside.kicad_sch)
+                            least rated voltage = 2 kV (derived ETH-5 default)
+                            fix: a 1 nF capacitor rated for 2 kV or more
+  suggestion ETH-5 #rt5     Ethernet jack J1 has its termination inside, which returns through J1.8 (GND): connected to nothing, so the termination has no return
+                            part J1, pin J1.8
+                            return of the termination = pad 8 (datasheet ARJM11-G schematic 009 p. 16, 100Base-T part numbers p. 4, without PoE)
+                            fix: this pad on the chassis ground
+  suggestion ETH-5 #p7m     Ethernet jack J2 has its termination inside, which returns through J2.8 (GND): connected to nothing, so the termination has no return
+                            part J2, pin J2.8
+                            return of the termination = pad 8 (datasheet ARJM11-G schematic 009 p. 16, 100Base-T part numbers p. 4, without PoE)
+                            fix: this pad on the chassis ground
+  suggestion ETH-5 #k5k     Ethernet jack J4 has its termination inside, which returns through J4.SH (SHIELD): connected to nothing, so the termination has no return
+                            part J4, pin J4.SH
+                            return of the termination = metal shell (datasheet ARJM11-G schematic 114 p. 17, PoE part numbers p. 4)
+                            fix: this pad on the chassis ground
 ```
 
 <!-- berc:generated-end -->

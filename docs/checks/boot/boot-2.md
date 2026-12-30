@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-9, NET-10 |
 
-**Missing:** whether the other part is powered or in reset; i.MX straps; PHY LEDs.
+**Missing:** whether the other part has its supply when the strap is read; a part that a supervisor or another controller holds in reset; i.MX straps; PHY LEDs.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
@@ -51,12 +51,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BOOT-2 #21m    strap U5.14 (IO12) shares its line with an output of another part, U6.3 (TIMEPULSE): if that part drives it while the strap is read at reset, the pull inside the part does not win
                             pin U5.14
                             related: part U6, pin U6.3
-                            U5.14 = read at reset (ESP32-WROOM-32E table 4 p. 13, table 3 p. 11) (partdb builtin:espressif/esp32-wroom-32e.toml ESP32-WROOM-32E/32UE)
+                            U5.14 = read at reset (ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, section 4.2 p. 15) (partdb builtin:espressif/esp32-wroom-32e.toml ESP32-WROOM-32E/32UE)
                             U6.3 = a push-pull output (sch boot-2_shared_straps.kicad_sch)
                             fix: move the signal to another pin, keep U6 in reset or its output off until the strap is read, or put a series resistor of several times the strap resistor towards it
                             input in1:f35e28abb1ec70d2
 ```
 
-BOOT-2 also fires on the test schematics of other checks: `boot-8_waiting_hubs`, `ser-21_modem_lines`.
+### `boot-2_waiting_output`
+
+```text
+  error      BOOT-2 #0r7    strap U3.61 (PB8-BOOT0) shares its line with an output of another part, U4.3 (TIMEPULSE): if that part drives it while the strap is read at reset, R3 does not win
+                            pin U3.61
+                            related: part R3, part U4, pin U4.3
+                            U3.61 = BOOT0, read at reset (vendor MCU pin data)
+                            U4.3 = a push-pull output (sch boot-2_waiting_output.kicad_sch)
+                            R3 strap resistance = 10 kΩ (derived sum of the resistors to the rail or ground)
+                            fix: move the signal to another pin, keep U4 in reset or its output off until the strap is read, or put a series resistor of several times the strap resistor towards it
+                            input in1:ebf33a847f761f12
+```
+
+BOOT-2 also fires on the test schematics of other checks: `boot-3_module_straps`, `boot-8_waiting_hubs`, `ser-21_modem_lines`.
 
 <!-- berc:generated-end -->

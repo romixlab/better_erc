@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7 |
 
-**Missing:** the detect polarity the firmware assumes; sockets without part data.
+**Missing:** sockets without part data.
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -88,6 +88,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J8 detect switch = between two contacts (datasheet SD-104031-001 p. 1, card detect switch table)
                             fix: one contact on ground, the other on the input with a pull-up
                             input in1:80fce684a903b4de
+```
+
+### `mem-5_detect_polarity`
+
+```text
+  warning    MEM-5 #xd4     J1.9 (DET_B) and J1.10 (DET_A) is high with a card in the socket, as its switch opens then, and firmware takes low as a card
+                            net /DET1, part J1, pin J1.9, pin J1.10
+                            J1 detect switch = closes to the shell (datasheet MEM2061 p. 1, card detect switch circuit and recommended PCB layout)
+                            level firmware takes as a card = low (project mem-5_detect_polarity.berc.toml parts.J1.card_present)
+                            fix: the other level in the firmware, or a socket with the other kind of switch
+                            input in1:1fdf8992a107c894
+  warning    MEM-5 #aea     J3.9 (DET_B) is low with a card in the socket, as its switch closes then, and firmware takes high as a card
+                            net /DET3, part J3, pin J3.9
+                            J3 detect switch = closes to the shell (datasheet MSD-1-A p. 3, pin connections and card status)
+                            level firmware takes as a card = high (project mem-5_detect_polarity.berc.toml parts.J3.card_present)
+                            fix: the other level in the firmware, or a socket with the other kind of switch
+                            input in1:f70348a3bc6111d2
 ```
 
 <!-- berc:generated-end -->

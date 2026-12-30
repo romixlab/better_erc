@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-7`, `RPT-6`, MPN decoding |
 
-**Missing:** resistors on an op-amp's non-inverting side; current-limit shunts of regulators.
+**Missing:** resistors on an op-amp's non-inverting side.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
@@ -39,6 +39,23 @@ Set them in the project file under `[checks."BOM-16"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-16` reports on it.
+
+### `bom-16_limit_shunts`
+
+```text
+  suggestion BOM-16 #xmc    no tolerance is stated for R1 in the current shunt of U1: not in the value, a Tolerance field or a part number
+                            part R1
+                            related: part U1
+                            fix: state ±1 % or better in the value, the Tolerance field or the part number
+                            input in1:4b70488abfd76a7a
+  suggestion BOM-16 #0yq    R2 (±5 %) in the current shunt of U2: wider than ±1 %, which goes straight into its accuracy
+                            part R2
+                            related: part U2
+                            R2 tolerance = ±5 % (sch bom-16_limit_shunts.kicad_sch)
+                            tolerance_max = 1 % (derived BOM-16 default)
+                            fix: resistors of ±1 % or better
+                            input in1:158b6a6b77f2ca12
+```
 
 ### `bom-16_precision_tolerance`
 
@@ -84,6 +101,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:9f2c183bb5f4f355
 ```
 
-BOM-16 also fires on the test schematics of other checks: `ana-13_adc_full_scale`, `ana-14_common_mode`, `ana-15_shunt_range`, `ana-1_adc_source_resistance`, `ana-20_analog_input_rating`, `ana-23_kelvin_lines`, `ana-3_shunt_filters`, `ana-4_shunt_kelvin`, `ana-5_reference_divider`, `bat-6_low_lockout`, `bkf-11_vbus_on_rail`, `dbg-6_unmeasured_rails`, `dbg-7_enable_pulls`, `dec-6_bulk_capacitance`, `draw-26_calculation_noted`, `draw-26_no_calculation`, `draw-40_carried_cluster`, `drv-7_filter_inductors`, `gnd-1_regulator_grounds`, `io-16_pull_up_and_down`, `leak-1_rail_dividers`, `mux-6_analog_on_digital_pin`, `mux-8_tolerant_pins`, `name-3_unnamed_voltage`, `name-8_moving_rails`, `pas-12_snubbers`, `pas-13_output_capacitors`, `pas-16_ceramic_bulk`, `pas-1_datasheet_kind`, `pas-30_ferrite_saturation`, `pas-31_core_loss`, `pas-34_beads_as_inductors`, `pas-35_undamped_beads`, `pas-38_dcr_sensing`, `pas-39_thermal_ageing`, `pas-3_soft_start_leakage`, `pas-40_mixed_grades`, `pas-5_megohm_dividers`, `pas-9_singing_capacitors`, `pin-13_series_diode`, `pin-14_ringing_inputs`, `pin-16_sagging_inputs`, `rail-11_feedback_sense_point`, `rail-12_on_time_and_duty`, `rail-12_usb_ports`, `rail-14_power_good_pull_ups`, `rail-20_reference_inputs`, `rail-21_derated_output_caps`, `rail-22_inductor_values`, `rail-23_sibling_voltages`, `rail-25_low_input`, `rail-25_usb_ports`, `rail-26_slow_rectifiers`, `rail-2_divider_output`, `rail-3_wrong_voltage_names`, `rail-7_feedback_dividers`, `rate-16_dc_bias`, `rate-25_ripple_current`, `rate-26_electrolytic_life`, `rate-27_resistor_pulses`, `rate-28_inductor_heating`, `rate-30_film_slew`, `seq-8_reset_by_rc`, `usb-12_battery_devices`, `wire-11_unnamed_nets`, `wire-14_ground_pin_not_ground`.
+BOM-16 also fires on the test schematics of other checks: `ana-13_adc_full_scale`, `ana-14_common_mode`, `ana-15_shunt_range`, `ana-1_adc_source_resistance`, `ana-20_analog_input_rating`, `ana-23_kelvin_lines`, `ana-3_shunt_filters`, `ana-4_shunt_kelvin`, `ana-5_reference_divider`, `bat-6_low_lockout`, `bkf-11_vbus_on_rail`, `dbg-6_unmeasured_rails`, `dbg-7_enable_pulls`, `dec-6_bulk_capacitance`, `dec-6_set_frequency`, `draw-26_calculation_noted`, `draw-26_no_calculation`, `draw-40_carried_cluster`, `drv-7_filter_inductors`, `gnd-1_regulator_grounds`, `io-16_pull_up_and_down`, `leak-1_rail_dividers`, `mux-6_analog_on_digital_pin`, `mux-8_tolerant_pins`, `name-3_unnamed_voltage`, `name-8_moving_rails`, `pas-12_snubbers`, `pas-13_output_capacitors`, `pas-16_ceramic_bulk`, `pas-1_converter_parts`, `pas-1_datasheet_kind`, `pas-23_unknown_voltage`, `pas-24_current_noise`, `pas-30_ferrite_saturation`, `pas-31_core_loss`, `pas-33_self_resonance`, `pas-34_beads_as_inductors`, `pas-35_undamped_beads`, `pas-38_dcr_sensing`, `pas-39_thermal_ageing`, `pas-3_soft_start_leakage`, `pas-40_mixed_grades`, `pas-5_megohm_dividers`, `pas-9_singing_capacitors`, `pin-13_series_diode`, `pin-14_ringing_inputs`, `pin-16_sagging_inputs`, `rail-11_feedback_sense_point`, `rail-12_on_time_and_duty`, `rail-12_usb_ports`, `rail-14_power_good_pull_ups`, `rail-20_reference_inputs`, `rail-21_derated_output_caps`, `rail-22_inductor_values`, `rail-23_sibling_frequencies`, `rail-23_sibling_voltages`, `rail-25_low_input`, `rail-25_usb_ports`, `rail-26_slow_rectifiers`, `rail-2_divider_output`, `rail-3_wrong_voltage_names`, `rail-7_feedback_dividers`, `rate-16_dc_bias`, `rate-25_ripple_current`, `rate-26_electrolytic_life`, `rate-27_resistor_pulses`, `rate-28_inductor_heating`, `rate-28_ripple_heating`, `rate-30_film_slew`, `seq-8_reset_by_rc`, `usb-12_battery_devices`, `usb-12_vbus_open`, `wire-11_unnamed_nets`, `wire-14_ground_pin_not_ground`.
 
 <!-- berc:generated-end -->

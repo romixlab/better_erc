@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-23, NET-24, CFG-5, RPT-26 |
 
-**Missing:** charge currents of parts other than ADP7118 and LV14360.
+**Missing:** charge currents of parts other than ADP7118, LV14360 and TPS6213x.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data, passive technology.
 

@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-9 |
 
-**Missing:** the pinout; another package with as many leads; differing port counts.
+**Missing:** the pinout of order codes without pad names in the part data; another package with as many leads; differing port counts.
 
-**Data it needs:** graph, part data.
+**Data it needs:** graph, part classes, part data.
 
 <!-- berc:facts-end -->
 
@@ -87,6 +87,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             EXAMPLE-M10 number of leads = 10 (partdb parts.lock.toml EXAMPLE-M10 case (manual))
                             fix: keep the MPNs that fit the circuit and take the others off the part; a difference that a variant wants belongs in the variant's own fields
                             input in1:e78e2b8fb587234a
+```
+
+### `bom-23_pinouts_differ`
+
+```text
+  warning    BOM-23 #n0j    the MPNs of Q1 are not the same part: pad 2 is S (2N7002-7-F) and D (PSMN4R8-100BSEJ)
+                            part Q1
+                            2N7002-7-F pads = 1 G, 2 S, 3 D (partdb builtin:diodes/2n7002.toml 2N7002 (Diodes))
+                            PSMN4R8-100BSEJ pads = 1 G, 2 D, 3 S (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: keep the MPNs that fit the circuit and take the others off the part; a difference that a variant wants belongs in the variant's own fields
+                            input in1:0a1f9ca08bddacec
 ```
 
 BOM-23 also fires on the test schematics of other checks: `rail-23_sibling_voltages`.

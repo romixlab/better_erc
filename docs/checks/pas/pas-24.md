@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on NET-5, NET-7, NET-23, NET-24, CFG-2, CFG-5, CFG-7, CFG-8 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-7, NET-23, NET-24, CFG-2, CFG-5, CFG-7, CFG-8 |
+
+**Missing:** the gain and feedback networks of amplifiers and regulators, bridges and bias networks; the board intent as a budget for a part without a noise figure; noise indexes by value and case from the makers' series; a line under "Not run" that names the data a divider lacks.
+
+**Data it needs:** graph, part classes, values, rail voltages, pin roles, signal following, part data, passive roles, passive technology.
 
 <!-- berc:facts-end -->
 
@@ -37,4 +41,35 @@ better_erc (`erc_checks/src/pas/pas_24.rs`) judges the dividers in front of an A
 **References.** V-BASICS; VPG-F106; VPG-INTRO; IEC-60195.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."PAS-24"]`, or for one run with `--set PAS-24.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `PAS-24.passive_share` | 25 % | the share of the low-frequency noise of a part that the resistors in front of it may add |
+| `PAS-24.thick_film_noise` | 1 µV/V | the noise index of a thick film resistor for which no source states one |
+| `PAS-24.thin_film_noise` | 0.1 µV/V | the noise index of a thin film or metal film resistor for which no source states one |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PAS-24` reports on it.
+
+### `pas-24_current_noise`
+
+```text
+  warning    PAS-24 #g3x    R1 and R2 of the reference divider of U1 add 2.5 µV RMS of current noise at 2.5 V DC, from 0.1 Hz to 10 Hz: more than the 475 nV RMS that U1's own noise of 1.9 µV RMS leaves them (estimate)
+                            part R1, part R2
+                            related: part U1, pin U1.3
+                            U1 low-frequency noise = 1.9 µV RMS (datasheet SBAS890D table 7-1 p. 16, 250 SPS, gain 1)
+                            passive_share = 25 % (derived PAS-24 default)
+                            voltage at the tap = 2.5 V (derived voltage from the net name)
+                            thermal noise of the divider in the same band = 90.3 nV RMS (derived 4kTRB at 25 °C)
+                            R1 RC0603FR-07100KL noise index = 1 µV/V per decade, 1.77 µV RMS at the tap (assumed PAS-24.thick_film_noise)
+                            R2 RC0603FR-07100KL noise index = 1 µV/V per decade, 1.77 µV RMS at the tap (assumed PAS-24.thick_film_noise)
+                            fix: thin film or metal film resistors, or a capacitor from the tap to ground that takes the noise away below 10 Hz
+                            input in1:514b467111c32c4b
+```
+
 <!-- berc:generated-end -->

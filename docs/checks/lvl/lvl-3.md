@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-4, NET-7 |
 
-**Missing:** translators with internal pull-ups only; parts without VIH data.
+**Missing:** parts without VIH data.
 
 **Data it needs:** graph, part classes, rails, rail voltages, pin thresholds.
 
@@ -68,6 +68,24 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U2.6 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
                             fix: pull the whole bus up to +1V8 and drop U1, with a note on the sheet that a later part must accept that level
                             input in1:57d7df0987a458ee
+```
+
+### `lvl-3_inner_pull_ups`
+
+```text
+  suggestion LVL-3 #evd     U2 translates I2C from +1V8 (1.8 V) to +3V3 (3.3 V), but U3 reads 1.2 V as high: one bus at 1.8 V would do without U2
+                            net /SCL_PWR_H, net /SDA_PWR_H, part U2
+                            related: net +1V8, net +3V3, part U3
+                            +1V8 voltage = 1.8 V (derived voltage from the net name)
+                            U2.3 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U2.4 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            U2.7 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U2.8 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U3.5 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            U3.6 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            fix: pull the whole bus up to +1V8 with resistors of its own and drop U2, with a note on the sheet that a later part must accept that level
+                            input in1:14a8d83c3a686cc9
 ```
 
 <!-- berc:generated-end -->

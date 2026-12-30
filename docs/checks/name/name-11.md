@@ -4,11 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on `NET-5` |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on `NET-5` |
 
-**Missing:** rails a negative regulator feeds (`NET-5`).
-
-**Data it needs:** graph, rails.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -46,6 +44,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name negative rails with a leading minus (`-5V0`, `-12V`)
   suggestion NAME-11 #10k   VAUX carries negative supply pins U2.4 (V-) but reads without a sign
                             net VAUX, pin U2.4
+                            fix: name negative rails with a leading minus (`-5V0`, `-12V`)
+```
+
+### `name-11_negative_regulators`
+
+```text
+  suggestion NAME-11 #rgc   /+5V_INV is made below ground by U1 but reads +5 V
+                            net /+5V_INV
+                            related: part U1
+                            voltage = 5 (derived voltage from the net name)
+                            fix: name negative rails with a leading minus (`-5V0`, `-12V`)
+  suggestion NAME-11 #8zq   /VCC_BIAS is made below ground by U3 but reads without a sign
+                            net /VCC_BIAS
+                            related: part U3
                             fix: name negative rails with a leading minus (`-5V0`, `-12V`)
 ```
 

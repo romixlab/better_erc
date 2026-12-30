@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-23, NET-24, CFG-2, RPT-26 |
 
-**Missing:** sample-and-hold and peak detectors; the backup current of parts other than STM32G0B1; the hold time wanted.
+**Missing:** sample-and-hold and peak detectors; the backup current of parts other than STM32G071, G0B1, G474, H725 and H743; the hold time wanted.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, part data, passive technology.
 

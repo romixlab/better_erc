@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on NET-7, NET-12, IMP-10 |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-7, NET-12, IMP-10 |
+
+**Missing:** FPGAs other than the Efinix T8 in QFP144, whose part data gives no `[[part.io_bank]]`; MCUs with a second I/O supply; pins with a further function; discrete MOSFET translators.
+
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
 <!-- berc:facts-end -->
 
@@ -28,4 +32,26 @@ better_erc counts only pins without a further function, on both sides: `GPIOL_62
 **References.** SCEA035A §1-2 (cost of translation); vendor bank tables of the part.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LVL-6` reports on it.
+
+### `lvl-6_free_bank`
+
+```text
+  suggestion LVL-6 #rve     R1 and R2 brings U1.16 (GPIOL_66) to +3V3 (3.3 V), but U1 has 2 free pins on VCCIO1B at that rail: the line would need no shifting there
+                            part R1, part R2
+                            related: net +3V3, part U1, pin U1.16
+                            U1 VCCIO1B = DST8 figure 30 p. 51, table 10 p. 13 (partdb builtin:efinix/t8.toml T8Q144)
+                            fix: move the line to free pins of a bank at +3V3 (3.3 V) and drop R1 and R2, once the clock and register features of that bank are checked
+                            input in1:1d67046f5641519c
+  suggestion LVL-6 #y56     U2 brings U1.5 (GPIOL_10) and U1.6 (GPIOL_11) to +1V8 (1.8 V), but U1 has 3 free pins on VCCIO1E at that rail: the lines would need no shifting there
+                            part U2
+                            related: net +1V8, part U1, pin U1.5, pin U1.6
+                            U1 VCCIO1E = DST8 figure 30 p. 51, table 10 p. 13 (partdb builtin:efinix/t8.toml T8Q144)
+                            fix: move the lines to free pins of a bank at +1V8 (1.8 V) and drop U2, once the clock and register features of that bank are checked
+                            input in1:8bb28d1a296e198d
+```
+
 <!-- berc:generated-end -->

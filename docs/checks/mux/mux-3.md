@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on netlist |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on netlist |
+
+**Missing:** control nets on the sheets next to the part's own, free pins whose symbol names them by number alone.
+
+**Data it needs:** graph, part classes, rails, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,18 @@
 **References.** Renesas GreenPAK overview; SLG46826 product page.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only MUX-3` reports on it.
+
+### `mux-3_free_pins`
+
+```text
+  suggestion MUX-3 #3jz     U1 is configurable and has pins without a use: U1.2 (IO1), U1.3 (IO2) and U1.4 (IO3). Its sheet has /IO_A and /REG_PG that it could watch, delay or drive
+                            part U1
+                            related: net /IO_A, net /REG_PG, pin U1.2, pin U1.3, pin U1.4
+                            fix: route the enables, power-goods and resets that a later fix may need to the free pins, with a 0 Ω resistor where the direct way stays the default
+```
+
 <!-- berc:generated-end -->

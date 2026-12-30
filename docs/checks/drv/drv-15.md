@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-6, NET-10, RPT-14 |
 
-**Missing:** bipolar bridges, a shunt under the low side, dead time made by firmware.
+**Missing:** dead time made by firmware; NPN and PNP pairs in one package.
 
-**Data it needs:** graph, part classes, rails, signal following.
+**Data it needs:** graph, part classes, rails, pin roles, signal following.
 
 <!-- berc:facts-end -->
 
@@ -47,6 +47,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-15 #c8v    Q3 and Q4 switch /NODE_2 in turn, both from /PWM_2 with Q11 and U2 in between and no dead time: at each edge both conduct, a short from +12V to GND
                             net /NODE_2, part Q3, part Q4
                             related: net +12V, net /HG_2, net /LG_2, net /PWM_2, net GND, part Q11, part U2
+                            fix: a half-bridge driver with dead time, or two complementary timer outputs with dead time
+```
+
+### `drv-15_shunt_and_bipolar`
+
+```text
+  warning    DRV-15 #awy    Q1 and Q2 switch /NODE_1 in turn, both from /PWM_1 with U1 and U2 in between and no dead time: at each edge both conduct, a short from +5V to GND
+                            net /NODE_1, part Q1, part Q2
+                            related: net +5V, net /GH_1, net /GL_1, net /PWM_1, net /SENSE_1, net GND, part U1, part U2
+                            fix: a half-bridge driver with dead time, or two complementary timer outputs with dead time
+  warning    DRV-15 #grs    Q3 and Q4 switch /NODE_2 in turn, both from /BI_2 with Q5 and U3 in between and no dead time: at each edge both conduct, a short from +12V to GND
+                            net /NODE_2, part Q3, part Q4
+                            related: net +12V, net /BH_2, net /BI_2, net /BL_2, net GND, part Q5, part U3
                             fix: a half-bridge driver with dead time, or two complementary timer outputs with dead time
 ```
 

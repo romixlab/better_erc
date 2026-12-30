@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, CFG-5 |
 
-**Missing:** fault current through a fuse or limiter, temperature derating.
+**Missing:** the fault current that a current limiter IC lets through; the temperature at which a part's own derating ends.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
@@ -41,10 +41,25 @@ Set them in the project file under `[checks."RATE-3"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `RATE-3.max_shunt` | 1 ohm | a resistor below this value is a current shunt |
+| `RATE-3.zero_power` | 155 °C | the ambient temperature at which the rated power of a shunt, which holds up to 70 °C, is down to nothing |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-3` reports on it.
+
+### `rate-3_fault_current`
+
+```text
+  warning    RATE-3 #hc5    shunt R1 (10 mΩ) can carry the 10 A that fuse F1 lets through for good, and then dissipates 1 W, above the 500 mW it is rated for
+                            part R1
+                            related: net +V_A, part F1
+                            +V_A current = 3 A (project rate-3_fault_current.berc.toml nets."+V_A".current)
+                            R1 rated power (Power) = 500 mW (sch rate-3_fault_current.kicad_sch)
+                            F1 carries = 10 A (sch rate-3_fault_current.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:bde44c6060258b73
+```
 
 ### `rate-3_shunt_power`
 

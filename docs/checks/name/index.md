@@ -22,13 +22,13 @@ References used throughout:
 | [`NAME-2` Differential pairs named in several notations](name-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-3` Fixed-voltage power net without its voltage in the name](name-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-4` UART nets not named by both ends](name-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`NAME-5` Gap in a designator series](name-5.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-5` Gap in a designator series](name-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-6` Designators not numbered per page](name-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-7` No power net name that strict mode can read](name-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-8` Fixed-voltage name on a net that is not fixed](name-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`NAME-9` IO numbering out of order against the part's pins](name-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-10` Active-low signal without a marker in its name](name-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-11` Negative rail named without its sign](name-11.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-11` Negative rail named without its sign](name-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-12` Unannotated or duplicate reference designator](name-12.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`NAME-13` Power net name without its source or group](name-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 

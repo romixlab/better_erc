@@ -8,7 +8,7 @@
 
 **Missing:** the RF nets of a radio without an antenna in the schematic, or behind an RF switch, a filter or a balun.
 
-**Data it needs:** graph, part classes, values, pin roles, signal following, passive roles, passive technology.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology.
 
 <!-- berc:facts-end -->
 
@@ -32,9 +32,36 @@ The default of `antenna_series_max` is a chosen value: no source states it.
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."PAS-26"]`, or for one run with `--set PAS-26.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `PAS-26.antenna_series_max` | 22 nH | the largest inductor that an antenna line is followed through; a larger one feeds a supply into it |
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PAS-26` reports on it.
+
+### `pas-26_antenna_line`
+
+```text
+  warning    PAS-26 #j4y    R1 is a wirewound resistor and the series termination of AE1 and U1: its winding is an inductance that raises its impedance where the line needs it flat (estimate)
+                            part R1
+                            related: part AE1, part U1
+                            technology = wirewound (sch pas-26_antenna_line.kicad_sch)
+                            role = series termination (assumed passive role: series termination)
+                            fix: a metal film or thick film resistor made for pulses, or a non-inductive (Ayrton-Perry) winding
+                            input in1:2412b084bb14ff66
+  warning    PAS-26 #7c7    R2 is a wirewound resistor and the line termination of AE2: its winding is an inductance that raises its impedance where the line needs it flat (estimate)
+                            part R2
+                            related: part AE2
+                            technology = wirewound (sch pas-26_antenna_line.kicad_sch)
+                            role = line termination (assumed passive role: line termination)
+                            fix: a metal film or thick film resistor made for pulses, or a non-inductive (Ayrton-Perry) winding
+                            input in1:5c2f56922177e8d0
+```
 
 ### `pas-26_wirewound`
 

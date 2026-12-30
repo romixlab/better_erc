@@ -43,4 +43,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a standard pinout with nRESET (ARM 10-pin: pin 10) and SWO (pin 6); on test-point designs an NRST pad
 ```
 
+DBG-17 also fires on the test schematics of other checks: `bom-7_bring_up_parts`.
+
 <!-- berc:generated-end -->

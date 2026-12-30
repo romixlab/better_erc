@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, CFG-2 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
+
+**Missing:** KiCad's placement rule areas (by sheet, component class or group), limits on the height of parts in an area.
+
+**Data it needs:** graph, part classes, layout.
 
 <!-- berc:facts-end -->
 
@@ -38,4 +42,43 @@ An entry whose area is not on the board, and a designator that no part has, are 
 **References.** KiCad PCB "Rule areas (keepouts)" ([docs.kicad.org/9.0/en/pcbnew](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#pcb-rule-areas)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-2"]`, or for one run with `--set LAY-2.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-2.inside` | unset | which parts must be in which area, as `PARTS in AREA; PARTS in AREA`: designators separated by commas, a `*` at the end stands for any ending; the area is the name of a zone or rule area of the board, or a rectangle in mm (`10,10 to 90,60`) |
+| `LAY-2.outside` | unset | which parts must stay out of which area, written the same way |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-2` reports on it.
+
+### `lay-2_areas`
+
+```text
+  warning    LAY-2 #8kd     R1 in the rule area Rib, which allows no footprints
+                            part R1
+                            area = the rule area Rib, footprints not allowed (pcb lay-2_areas.kicad_pcb)
+                            R1 position = x 160 y 130, top (pcb lay-2_areas.kicad_pcb)
+                            fix: move the parts out of the area, or correct the area where it is drawn too large
+                            input in1:36c4e81af77a50c6
+  warning    LAY-2 #4qf     TP10 in the area 102,143 to 106,147, which the project file keeps free of them
+                            part TP10
+                            area = TP1* outside 102,143 to 106,147 (project lay-2_areas.berc.toml LAY-2.outside)
+                            TP10 position = x 104 y 145, top (pcb lay-2_areas.kicad_pcb)
+                            fix: move the parts out of it, or correct `LAY-2.outside`
+                            input in1:3ca73772cea91635
+  warning    LAY-2 #6kd     TP7, TP9 and TP10 outside the area Probe field, where the project file wants them
+                            part TP7, part TP9, part TP10
+                            area = TP* inside Probe field (project lay-2_areas.berc.toml LAY-2.inside)
+                            TP7 position = x 130 y 130, bottom (pcb lay-2_areas.kicad_pcb)
+                            TP9 position = x 100 y 145, top (pcb lay-2_areas.kicad_pcb)
+                            TP10 position = x 104 y 145, top (pcb lay-2_areas.kicad_pcb)
+                            fix: move the parts into it, or correct `LAY-2.inside`
+                            input in1:8c95b8e8fb35445b
+```
+
 <!-- berc:generated-end -->

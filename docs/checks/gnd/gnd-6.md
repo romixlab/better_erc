@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, NET-7 |
 
-**Missing:** working, repetitive and surge ratings, creepage, capacitors with no Y class.
+**Missing:** repetitive and surge ratings, creepage, capacitors with no Y class.
 
 **Data it needs:** graph, part classes, values, rails, signal following, project file: intent.isolation_voltage.
 
@@ -54,6 +54,18 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             isolation voltage = 4 kV RMS (project gnd-6_barrier_ratings.berc.toml intent.isolation_voltage)
                             fix: a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks
                             input in1:d8407bae3835b101
+```
+
+### `gnd-6_coupler_ratings`
+
+```text
+  suggestion GND-6 #b2p     isolator U1 holds 707 V RMS between GND and GND_ISO, and the barrier must hold 1 kV RMS
+                            part U1
+                            related: net GND, net GND_ISO
+                            U1 rating = 707 V RMS (datasheet SLLSFZ4 absolute maximum ratings p. 4, transient, 60 s)
+                            isolation voltage = 1 kV RMS (project gnd-6_coupler_ratings.berc.toml intent.isolation_voltage)
+                            fix: a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks
+                            input in1:9884c45b716021c0
 ```
 
 <!-- berc:generated-end -->

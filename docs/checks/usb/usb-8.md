@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-2, IMP-6 |
-
-**Missing:** ports passed through a hub or a connector to another board.
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, CFG-2, IMP-6 |
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -67,6 +65,36 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up on each CC pin (Rp: 56 kΩ to 5 V for the default current) in place of Rd
 ```
 
-USB-8 also fires on the test schematics of other checks: `usb-20_dead_battery`.
+### `usb-8_hub_ports`
+
+```text
+  error      USB-8 #8vq     Type-C J1 faces a host (upstream port of U1), but CC has the pull-up R1 and R2 (Rp): the port looks like a source, and a real source facing it never turns VBUS on
+                            part J1, part R1, part R2
+                            related: net /VBUS_1, part U1
+                            R1 = 56 kΩ (sch usb-8_hub_ports.kicad_sch)
+                            R2 = 56 kΩ (sch usb-8_hub_ports.kicad_sch)
+                            rp_max = 100 kΩ (derived USB-8 default)
+                            fix: 5.1 kΩ from each CC pin to GND (Rd) in place of the pull-up
+  error      USB-8 #5bw     Type-C J2 faces a device (downstream port of U1), but CC has the pull-down R3 and R4 (Rd): the port looks like a sink and never sees a device attach
+                            part J2, part R3, part R4
+                            related: net +5V, part U1
+                            R3 = 5.1 kΩ (sch usb-8_hub_ports.kicad_sch)
+                            R4 = 5.1 kΩ (sch usb-8_hub_ports.kicad_sch)
+                            rd = 5.1 kΩ (derived USB-8 default)
+                            tolerance = 0.2 (derived USB-8 default)
+                            fix: a pull-up on each CC pin (Rp: 56 kΩ to 5 V for the default current) in place of Rd
+```
+
+### `usb-8_linked_board`
+
+```text
+  error      USB-8 #reb     Type-C usb/J2 only sinks VBUS (VBUS feeds U1), but CC has the pull-up usb/R1 and usb/R2 (Rp): the port looks like a source, and a real source facing it never turns VBUS on
+                            part usb/J2, part usb/R1, part usb/R2
+                            related: net /VBUS_A = usb/VBUS_A, part U1
+                            usb/R1 = 36 kΩ (sch usb.kicad_sch)
+                            usb/R2 = 36 kΩ (sch usb.kicad_sch)
+                            rp_max = 100 kΩ (derived USB-8 default)
+                            fix: 5.1 kΩ from each CC pin to GND (Rd) in place of the pull-up
+```
 
 <!-- berc:generated-end -->

@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-5`, `NET-10`, `NET-12` |
 
-**Missing:** switched rails that stay on the board; a free ADC pin is not looked for.
+**Missing:** switched rails that stay on the board.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
@@ -37,6 +37,15 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-6` reports on it.
 
+### `dbg-6_free_adc_pin`
+
+```text
+  suggestion DBG-6 #v66     +VIN feeds U2 from J1, and no ADC input measures it: U1 cannot tell a weak supply from a good one
+                            net +VIN
+                            related: part J1, part U1, part U2
+                            fix: a divider from the input to a free ADC pin, such as U1.14 (PA3) and U1.24 (PB12), with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
+```
+
 ### `dbg-6_unmeasured_rails`
 
 <div class="berc-sheet" markdown>
@@ -48,17 +57,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   suggestion DBG-6 #5cm     U5 switches /+5V_EXT, which leaves the board on J4, and no ADC input measures it: U1 cannot tell what voltage is really there
                             net /+5V_EXT
                             related: net +5V, part J4, part U1, part U5
-                            fix: a divider from the rail to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
+                            fix: a supply monitor on I2C, since no ADC pin of U1 is free; or a divider from the rail to an ADC pin that something else can leave
   suggestion DBG-6 #6nj     /+VIN_A feeds U2 from J1, and no ADC input measures it: U1 cannot tell a weak supply from a good one
                             net /+VIN_A
                             related: part J1, part U1, part U2
-                            fix: a divider from the input to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
+                            fix: a supply monitor on I2C, since no ADC pin of U1 is free; or a divider from the input to an ADC pin that something else can leave
   suggestion DBG-6 #ynz     U6 connects /+VREF_IO to +3V3 and +5V, and no ADC input measures it: U1 cannot tell what voltage is really there
                             net /+VREF_IO
                             related: net +3V3, net +5V, part J7, part U1, part U6
-                            fix: a divider from the rail to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
+                            fix: a supply monitor on I2C, since no ADC pin of U1 is free; or a divider from the rail to an ADC pin that something else can leave
 ```
 
-DBG-6 also fires on the test schematics of other checks: `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `io-2_switch_selects`, `io-9_bootloader_outputs`, `logic-4_total_current`, `pas-22_resistor_drift`, `pas-25_shunt_technology`, `pas-27_array_neighbours`, `short-5_fixture_short`, `usb-12_battery_devices`.
+DBG-6 also fires on the test schematics of other checks: `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `io-2_switch_selects`, `io-9_bootloader_outputs`, `io-9_fought_outputs`, `logic-4_total_current`, `pas-22_resistor_drift`, `pas-25_shunt_technology`, `pas-27_array_neighbours`, `short-5_fixture_short`, `usb-12_battery_devices`, `usb-12_vbus_open`.
 
 <!-- berc:generated-end -->

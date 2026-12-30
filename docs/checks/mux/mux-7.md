@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, CFG-2 |
 
-**Missing:** shared DMA requests, timers whose channels double as another function.
+**Missing:** DMA requests that two peripherals share on MCUs without a DMA multiplexer, timers whose channels double as another function.
 
 **Data it needs:** graph, part classes, rails, pin functions, signal following.
 
@@ -70,6 +70,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U2.39 PD1 function = FDCAN1_TX (vendor MCU pin data)
                             U2.48 PB9 function = FDCAN1_TX (vendor MCU pin data)
                             fix: another instance of the peripheral for one of the lines, on pins that have it
+```
+
+### `mux-7_two_roles`
+
+```text
+  error      MUX-7 #328     SPI2 of U1 serves both SPI (U1.25 PB13) and I2S (U1.24 PB12): one block, which runs as one of the two at a time
+                            net /AUDIO_WS, net /FLASH_SCK, part U1
+                            related: pin U1.24, pin U1.25
+                            U1.25 PB13 peripheral = SPI2 (vendor MCU pin data)
+                            U1.24 PB12 peripheral = SPI2 (vendor MCU pin data)
+                            fix: another SPI for one of the two, on pins that have it
+  error      MUX-7 #nyf     USB_OTG_HS of U4 serves both a ULPI PHY (U4.M1 PC2) and its own data lines (U4.B15 PA12): one block, which runs as one of the two at a time
+                            net /PHY_DIR, net /USB_FS_DP, part U4
+                            related: pin U4.B15, pin U4.M1
+                            U4.M1 PC2 peripheral = USB_OTG_HS (vendor MCU pin data)
+                            U4.B15 PA12 peripheral = USB_OTG_HS (vendor MCU pin data)
+                            fix: one USB port on this controller, or an MCU with a second one
 ```
 
 MUX-7 also fires on the test schematics of other checks: `mux-2_pin_lacks_function`.

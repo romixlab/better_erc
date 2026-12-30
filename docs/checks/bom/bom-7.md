@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on netlist (candidates: debug headers, bypass 0 Ω, test LEDs |
+| suggestion | <span class="berc-dot berc-done">●</span> done | judgement, depends on netlist (candidates: debug headers, bypass 0 Ω, test LEDs |
+
+**Data it needs:** graph, part classes, rails, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -28,4 +30,19 @@ A part that at least one variant leaves out has been decided on and is not liste
 **References.** KiCad variants.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-7` reports on it.
+
+### `bom-7_bring_up_parts`
+
+```text
+  suggestion BOM-7 #j4s     placed in every build: J1 for a debug probe; D1 driven by firmware
+                            part D1, part J1
+                            fix: leave the debug connector out of the production build, unless production or service uses it; leave out the LEDs that only bring-up needs
+```
+
+BOM-7 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `bom-8_led_polarity`, `boot-4_ignored_boot_pin`, `clk-4_crystal_pin_loads`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `dbg-17_swd_without_reset`, `dbg-19_target_voltage`, `dbg-1_swd_not_connected`, `dbg-21_jtag_pulls`, `dbg-22_swd_pulls`, `dbg-23_spare_gpios`, `dbg-2_swd_series_resistors`, `dbg-4_power_leds`, `drv-17_led_resistor`, `drv-18_led_forward_voltage`, `err-1_mcu_errata`, `eth-10_power_class`, `i2c-7_segments`, `leak-5_battery_leds`, `logic-4_total_current`, `logic-6_pin_currents`, `mux-4_reset_pin_as_gpio`, `mux-5_debug_pins_reused`, `name-4_port_pins`, `rate-10_led_current`, `rate-7_led_brightness`.
+
 <!-- berc:generated-end -->

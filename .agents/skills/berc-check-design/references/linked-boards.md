@@ -299,6 +299,7 @@ Each built-in cites the vendor document or standard its pinout was checked again
 | `esp32-s3-devkitc` | ESP32-S3-DevKitC-1 v1.1: two 22-pin rows (J1, J3), both USB VBUS inputs to 5V through Schottky diodes, SGM2212-3.3 LDO onboard (headers J1, J3) |
 | `feather` | Adafruit Feather (generic, per the Feather specification): 16-pin Left and 12-pin Right rows, onboard 3.3 V regulator from USB or BAT (headers Left, Right) |
 | `ftdi-uart-6` | FTDI TTL-232R 6-pin UART cable header, seen from the cable |
+| `hdmi-a` | HDMI type A connector, 19-pin, source or sink |
 | `jtag-20` | ARM standard JTAG 20-pin (2.54 mm), seen from the debug probe |
 | `lipo-jst-ph-2` | 1-cell LiPo battery, JST-PH 2-pin (SparkFun/Adafruit polarity: pin 1 minus, pin 2 plus) |
 | `mikrobus` | MikroElektronika mikroBUS socket, 16 pins, seen from the add-on board |
@@ -310,6 +311,7 @@ Each built-in cites the vendor document or standard its pinout was checked again
 | `qwiic` | SparkFun Qwiic / Adafruit STEMMA QT I2C, JST-SH 4-pin |
 | `rpi-pico` | Raspberry Pi Pico: 40-pin DIP/castellated module (J0) plus 3-pin SWD (J2), VBUS to VSYS through a Schottky diode, onboard 3.3 V buck-boost (headers J0, J2) |
 | `rpi-pico-w` | Raspberry Pi Pico W: 40-pin DIP/castellated module (J0) plus 3-pin SWD (J2), VBUS to VSYS through a Schottky diode, onboard 3.3 V buck-boost (headers J0, J2) |
+| `rs232-de9` | RS-232 on a DE-9 (DB9) connector, named from the terminal's side |
 | `sata-data` | Serial ATA signal connector, 7-pin, named from the host's side |
 | `servo-3pin` | Hobby RC servo, 3-wire (Futaba, Hitec, JR order: signal, power, ground) |
 | `swd-10` | ARM Cortex Debug 10-pin (1.27 mm), SWD/JTAG, seen from the debug probe |

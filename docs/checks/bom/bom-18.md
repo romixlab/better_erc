@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on part data (typical application circuits; no FEATURES id yet |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on part data (typical application circuits; no FEATURES id yet |
+
+**Missing:** optional parts in the part data of most parts, optional networks of several parts, inductors.
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,22 @@
 **References.** The part's datasheet (typical application) and evaluation board schematic; catalogue `RAIL-16`.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-18` reports on it.
+
+### `bom-18_left_out`
+
+```text
+  suggestion BOM-18 #bx6    the datasheets show parts that the board leaves out: a capacitor to ground at U1.3 (SET) (none on the board); a capacitor to ground at U3.3 (SET) (C3 not fitted)
+                            pin U1.3, pin U3.3
+                            related: part C3
+                            required at SET = a capacitor to ground (LT3045 p. 19, set pin bypass capacitance) (partdb builtin:adi/lt3045.toml LT3045)
+                            fix: fit each part, or write next to the pin why it is left out
+                            input in1:356f8e9ae2902499
+```
+
+BOM-18 also fires on the test schematics of other checks: `pas-22_resistor_drift`.
+
 <!-- berc:generated-end -->

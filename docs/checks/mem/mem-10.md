@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist, NET-5 |
-
-**Missing:** controller pins the project marks as driven low from power-up (`CFG-2`).
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist, NET-5 |
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -51,6 +49,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net /DDR_CKE, part U2, pin U2.5
                             fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
   warning    MEM-10 #xe9    DRAM U3: U3.4 (~{RESET}) (/DDR_RESETN2) has no pull-down: RESET_n must be low while the supplies ramp, and the controller drives nothing until its own supply and reset are up
+                            net /DDR_RESETN2, part U3, pin U3.4
+                            fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
+```
+
+### `mem-10_held_from_power_up`
+
+```text
+  warning    MEM-10 #ygv    DRAM U3: U3.5 (CKE) (/DDR_CKE2) has no pull-down: CKE must be low until the controller starts initialisation, and the controller drives nothing until its own supply and reset are up
+                            net /DDR_CKE2, part U3, pin U3.5
+                            fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
+  warning    MEM-10 #p0w    DRAM U3: U3.4 (~{RESET}) (/DDR_RESETN2) has no pull-down: RESET_n must be low while the supplies ramp, and the controller drives nothing until its own supply and reset are up
                             net /DDR_RESETN2, part U3, pin U3.4
                             fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
 ```

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on RPT-1, NET-5, CFG-2 |
 
-**Missing:** a load step where a resistor sets the frequency, on linear and on boost converters; needs of the load itself.
+**Missing:** a load step on linear regulators and on flyback converters; needs of the load itself.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
@@ -64,7 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net +3V3_A, part U1
                             related: part C1
                             ceramic capacitor loss at its rated voltage = 50 % (assumed DEC-6.bias_loss)
-                            switching frequency = 2.2 MHz (datasheet DS5760-04 p. 10)
+                            U1 switching frequency = 2.2 MHz (datasheet DS5760-04 p. 10)
                             load step = 50 % of the 1 A of +3V3_A (assumed DEC-6.load_step)
                             largest droop = 5 % (assumed DEC-6.max_droop)
                             control loop response = 3 cycles (assumed DEC-6.loop_cycles)
@@ -74,13 +74,38 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DEC-6 #cr8     U3 has C3 (100 µF) at its output +5V_C, and needs about 120 µF to fall by no more than 250 mV in a load step of 1.5 A, which its loop answers after 3 cycles at 150 kHz (estimate)
                             net +5V_C, part U3
                             related: part C3
-                            switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            U3 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
                             load step = 50 % of the 3 A of +5V_C (assumed DEC-6.load_step)
                             largest droop = 5 % (assumed DEC-6.max_droop)
                             control loop response = 3 cycles (assumed DEC-6.loop_cycles)
                             +5V_C current = 3 A (project dec-6_bulk_capacitance.berc.toml nets."+5V_C".current)
                             fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
                             input in1:b19d2431960919c3
+```
+
+### `dec-6_set_frequency`
+
+```text
+  warning    DEC-6 #c5m     U3 has C3 (22 µF) at its output +12V_C, and needs about 37.5 µF to fall by no more than 600 mV in a load step of 1.5 A, which its loop answers after 3 cycles at 200 kHz (estimate)
+                            net +12V_C, part U3
+                            related: part C3, part R30
+                            U3 switching frequency = 200 kHz (derived R30 of 100 kΩ, SLVSF01B table 6.5 p. 7, 100 kΩ and 9.09 kΩ)
+                            load step = 50 % of the 3 A of +12V_C (assumed DEC-6.load_step)
+                            largest droop = 5 % (assumed DEC-6.max_droop)
+                            control loop response = 3 cycles (assumed DEC-6.loop_cycles)
+                            +12V_C current = 3 A (project dec-6_set_frequency.berc.toml nets."+12V_C".current)
+                            fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
+                            input in1:41d49acc19bfaf66
+  warning    DEC-6 #ke7     U1 has C1 (22 µF) at its output +5V_A, and needs about 48.5 µF to fall by no more than 247 mV in a load step of 1 A, which its loop answers after 3 cycles at 250 kHz (estimate)
+                            net +5V_A, part U1
+                            related: part C1, part R10
+                            U1 switching frequency = 250 kHz (derived R10 of 100 kΩ, SNVSAZ1A table 8-1 p. 13 and 14, 11 kΩ to 133 kΩ)
+                            load step = 50 % of the 2 A of +5V_A (assumed DEC-6.load_step)
+                            largest droop = 5 % (assumed DEC-6.max_droop)
+                            control loop response = 3 cycles (assumed DEC-6.loop_cycles)
+                            +5V_A current = 2 A (project dec-6_set_frequency.berc.toml nets."+5V_A".current)
+                            fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
+                            input in1:2c7df18cb5562392
 ```
 
 DEC-6 also fires on the test schematics of other checks: `rate-26_electrolytic_life`.

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
 
-**Missing:** a ground via beside each signal via that changes layers; fill islands and the actual fill.
+**Missing:** a ground via beside each signal via that changes layers.
 
 **Data it needs:** graph, rails, layout, project file: LAY-5.frequency.
 
@@ -41,6 +41,17 @@ Set them in the project file under `[checks."LAY-5"]`, or for one run with `--se
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-5` reports on it.
+
+### `lay-5_ground_islands`
+
+```text
+  warning    LAY-5 #5qt     the pieces of the /GND pours on F.Cu and B.Cu at x 122.09 y 102.01 have no via between them; at 1000 MHz they need one at least every 24.1 mm
+                            net /GND
+                            frequency = 1000 MHz (project lay-5_ground_islands.berc.toml checks.LAY-5.frequency)
+                            permittivity = 4.3 (derived LAY-5 default)
+                            vias per wavelength = 6 (derived LAY-5 default)
+                            fix: ground vias on a grid of this spacing over the pours, along the board edge and beside each via of a fast signal that changes layers
+```
 
 ### `lay-5_ground_stitching`
 

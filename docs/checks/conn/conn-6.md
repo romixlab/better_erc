@@ -4,11 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on CFG-2 |
 
-**Missing:** contact ratings from the part data.
-
-**Data it needs:** graph, part classes, values, rails, signal following, project file: nets.current, project file: connectors.contact_current.
+**Data it needs:** graph, part classes, values, rails, signal following, project file: nets.current.
 
 <!-- berc:facts-end -->
 
@@ -41,6 +39,19 @@ Set them in the project file under `[checks."CONN-6"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-6` reports on it.
+
+### `conn-6_rated_types`
+
+```text
+  suggestion CONN-6 #tch    J1 has 4 spare contacts while +5V_A puts 450 mA on one contact and GND puts 450 mA on one contact, close to the rating of 500 mA
+                            net +5V_A, net GND, part J1
+                            J1 contact rating = 500 mA (partdb builtin:gct/ffc2a32.toml FFC2A32)
+                            max_share = 0.7 (derived CONN-6 default)
+                            +5V_A current = 450 mA (project conn-6_rated_types.berc.toml nets."+5V_A".current)
+                            GND current = 450 mA (derived the current of +5V_A comes back through the connector's ground)
+                            fix: connect the spare contacts to the supply and ground nets that carry the most current
+                            input in1:85d38ec483272d0d
+```
 
 ### `conn-6_spare_contacts`
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, NET-7 |
 
-**Missing:** LEDs, transistors, polarized capacitors, Zeners in three-lead packages, diodes with more than two pins.
+**Missing:** transistors, Zeners and diodes with three or more leads without pad names in the part data, LEDs and polarized capacitors on footprints outside KiCad's libraries.
 
 **Data it needs:** graph, part classes, pin roles. **Folds in:** [`BOM-8`](../bom/bom-8.md).
 
@@ -92,6 +92,38 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             cathode bar = pad 1 (pcb lib-11_swapped_names.kicad_pcb)
                             fix: compare the symbol's pin names and drawing with the datasheet: give the cathode the number of the pad at the bar, then check the nets on both pins
                             input in1:c6fcd854763c81d5
+```
+
+### `lib-11_transistor_pads`
+
+```text
+  error      LIB-11 #ta3    C1 on footprint Capacitor_SMD:CP_Elec_6.3x7.7: pad 1 of this library is the positive end, and pin 1 of the symbol the negative end
+                            part C1
+                            fix: use a symbol with the positive end on pin 1, then check the nets on both pins
+                            input in1:04a00b86c3915aa7
+  error      LIB-11 #aq8    D21 (symbol Fixture:Zener_2Pin): pad 1 is K in the symbol and A in the datasheet; pad 2 is A in the symbol and NC in the datasheet
+                            part D21
+                            pads = BZX84_SER table 2 p. 2 (partdb builtin:nexperia/bzx84.toml BZX84 (Nexperia))
+                            fix: use a symbol with the pinout of the part's datasheet for this package, then check the nets on its pins and route them again
+                            input in1:7117ea78c6394ead
+  error      LIB-11 #65j    D3 on footprint LED_SMD:LED_0603_1608Metric: pad 1 of this library is the cathode end, and pin 1 of the symbol the anode end
+                            part D3
+                            fix: use a symbol with the cathode end on pin 1, then check the nets on both pins
+                            input in1:cdeb68062476e89a
+  error      LIB-11 #7r7    Q1 and Q2 (symbol Fixture:NMOS_SGD): pad 1 is S in the symbol and G in the datasheet; pad 2 is G in the symbol and S in the datasheet
+                            part Q1, part Q2
+                            pads = VISHAY-71333 p. 1 (partdb builtin:vishay/2n7002k.toml 2N7002K (Vishay))
+                            fix: use a symbol with the pinout of the part's datasheet for this package, then check the nets on its pins and route them again
+                            input in1:640287869fbe89fa
+  error      LIB-11 #tnc    Q5 (symbol Fixture:NMOS_Dual_Crossed): the symbol draws pads 1 (S1), 5 (G2) and 6 (D1) as one part, and the datasheet gives them to two; the symbol draws pads 2 (G1), 3 (D2) and 4 (S2) as one part, and the datasheet gives them to two
+                            part Q5
+                            pads = NX3020NAKS table 2 (partdb builtin:nexperia/nx3020naks.toml NX3020NAKS)
+                            fix: use a symbol with the pinout of the part's datasheet for this package, then check the nets on its pins and route them again
+                            input in1:cb6f4b0ea8904272
+  warning    LIB-11 #ead    D4 on footprint LED_SMD:LED_0603_1608Metric: pad 1 of this library is the cathode end, and pin 1 of the symbol the anode end; the part itself is connected right, as mounted: the symbol names its pins the wrong way round
+                            part D4
+                            fix: use a symbol with the cathode end on pin 1, then check the nets on both pins
+                            input in1:cdeb68062476e89a
 ```
 
 <!-- berc:generated-end -->

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-5 |
 
-**Missing:** PWM, light pipes.
+**Missing:** the light at the duty cycle of a PWM, light pipes.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, part data.
 
@@ -41,6 +41,20 @@ Set them in the project file under `[checks."RATE-7"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-7` reports on it.
+
+### `rate-7_dimmed_leds`
+
+```text
+  warning    RATE-7 #pnh    D1 (150060RS75000) gives about 250 mcd at 20 mA from +5V through R1: an indicator needs a few millicandela, and one above 100 mcd glares in a dim room (estimate)
+                            part D1
+                            related: net +5V, part R1
+                            +5V voltage = 5 V (derived voltage from the net name)
+                            D1 forward voltage = 2 V (150060RS75000 electrical and optical properties p. 2, at 20 mA) (partdb builtin:wurth/wl-smcw-red-green.toml 150060RS75000)
+                            D1 luminous intensity = 250 mcd at 20 mA (150060RS75000 electrical and optical properties p. 2) (partdb builtin:wurth/wl-smcw-red-green.toml 150060RS75000)
+                            brightest indicator = 100 mcd (assumed RATE-7.brightness_max)
+                            fix: a larger series resistor: 1 mA to 2 mA is enough for an indicator with a modern LED
+                            input in1:cca27f880d33718b
+```
 
 ### `rate-7_led_brightness`
 

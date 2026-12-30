@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-12 |
-
-**Missing:** a GPIO held high only by a pull-up or rail.
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-12 |
 
 **Data it needs:** graph, part classes, rail voltages, pin roles, pin functions, part data, signal following. **Folds in:** [`LVL-10`](../lvl/lvl-10.md).
 
@@ -42,6 +40,20 @@ Set them in the project file under `[checks."MUX-8"]`, or for one run with `--se
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only MUX-8` reports on it.
+
+### `mux-8_named_functions`
+
+```text
+  error      MUX-8 #1mz     +5V puts 5 V on U1.15 (PA1/ADC1_IN1) and U1.20 (PA4/SPI1_NSS), above the absolute maximum of 4 V, while U1.34 (PB13) would take it and is free
+                            net +5V, net /SLAVE_CS, part U1
+                            related: net +3V3, pin U1.15, pin U1.20, pin U1.34
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            +5V voltage = 5 V (derived voltage from the net name)
+                            U1.15 supply = +3V3 (partdb builtin:st/stm32f103xc-xe.toml STM32F103xC/xD/xE)
+                            U1.15 absolute maximum = 4 V (partdb builtin:st/stm32f103xc-xe.toml STM32F103xC/xD/xE)
+                            fix: move the signal to a pin that takes the voltage, and use that pin as a digital input or open drain without its internal pull
+                            input in1:5a5e0b7ef766be7c
+```
 
 ### `mux-8_tolerant_pins`
 

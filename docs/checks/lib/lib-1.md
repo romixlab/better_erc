@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, NET-7 |
 
-**Missing:** part data holds pin names without numbers, so parts other than MCUs are compared only within the design.
+**Missing:** parts other than MCUs without pad names in the part data are compared only within the design.
 
 **Data it needs:** graph.
 
@@ -32,6 +32,17 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-1` reports on it.
 
+### `lib-1_other_pads`
+
+```text
+  warning    LIB-1 #74n     The symbol of U1 does not have the pinout of its part number: in the datasheet, U1.2 (Y) is A and U1.4 (A) is Y
+                            part U1
+                            related: pin U1.2, pin U1.4
+                            pads = SCES351Y p. 3, the pads that are the same in every package with pad numbers (partdb builtin:ti/sn74lvc1g17.toml SN74LVC1G17)
+                            fix: give the part a symbol with the pinout of its package
+                            input in1:4409a97e3b1026d9
+```
+
 ### `lib-1_pin_names`
 
 <div class="berc-sheet" markdown>
@@ -53,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:e9e7c4afab12eae9
 ```
 
-LIB-1 also fires on the test schematics of other checks: `boot-9_loaded_straps`, `clk-5_internal_pull`, `clk-5_known_parts`, `err-1_errata_in_the_circuit`, `io-17_pull_window`, `leak-4_closed_contacts`, `logic-6_pin_currents`, `logic-7_fan_tach`, `rail-18_module_schematic`, `rate-18_load_current`, `rate-23_optocoupler_drive`, `rate-5_mosfet_heat`, `rate-7_led_brightness`.
+LIB-1 also fires on the test schematics of other checks: `boot-9_loaded_straps`, `clk-5_internal_pull`, `clk-5_known_parts`, `err-1_errata_in_the_circuit`, `err-1_mcu_errata`, `eth-10_power_class`, `io-17_pull_window`, `leak-4_closed_contacts`, `lib-11_transistor_pads`, `logic-6_pin_currents`, `logic-7_fan_tach`, `mem-3_internal_pulls`, `mem-5_detect_polarity`, `rail-18_module_schematic`, `rate-18_load_current`, `rate-23_optocoupler_drive`, `rate-5_mosfet_heat`, `rate-5_shared_and_switched`, `rate-7_dimmed_leds`, `rate-7_led_brightness`, `short-6_shared_supply_pins`.
 
 <!-- berc:generated-end -->

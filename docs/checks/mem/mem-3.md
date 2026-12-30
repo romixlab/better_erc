@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist, NET-5 |
-
-**Missing:** MCU pins the project marks as pulled (`CFG-2`).
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist, NET-5 |
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -54,6 +52,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part J1, part R6, pin J1.5
                             related: net /SD1_CK
                             fix: remove the CLK pull-up; keep a 22-33 Ω series resistor at the host if needed
+```
+
+### `mem-3_internal_pulls`
+
+```text
+  warning    MEM-3 #6fp     switch contact J2.9 (DET_B) (/DET2) has no pull: the input floats whenever the switch is open
+                            net /DET2, part J2, pin J2.9
+                            fix: 10-100 kΩ to the logic rail (or to ground), matching the switch's other side (MEM-5)
 ```
 
 <!-- berc:generated-end -->

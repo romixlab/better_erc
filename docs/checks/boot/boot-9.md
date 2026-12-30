@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, IMP-1 |
 
-**Missing:** straps of ESP32 and other MCUs, cards on a strap, pulls of MCUs without reset data.
+**Missing:** straps of MCUs other than STM32 and the ESP32-WROOM-32E, cards on a strap, pulls of MCUs without reset data.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 

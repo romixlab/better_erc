@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, IMP-9 |
 
-**Missing:** pins with their own current (a regulator's feedback); DACs without load data.
+**Missing:** pins with their own current (a regulator's feedback); DACs without load data (the STM32 G0, G4 and H7 parts have it).
 
 **Data it needs:** graph, part classes, values, rails, pin roles, pin functions, signal following, part data.
 

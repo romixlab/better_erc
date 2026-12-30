@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist (NET-7 to tell configurable pins |
 
-**Missing:** inputs of parts with configurable IO (`NET-7`).
+**Missing:** input pins of FPGAs and of other parts with configurable IO that have no pin data (`NET-7`).
 
 **Data it needs:** graph, part classes, rails.
 
@@ -93,6 +93,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
 ```
 
-SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_tolerant_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
+### `short-6_shared_supply_pins`
+
+```text
+  error      SHORT-6 #ahd   U3.31 (PC7, bidirectional) is tied straight to the rail +3V3: a short when it drives the other level
+                            net +3V3, part U3, pin U3.31
+                            fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
+  error      SHORT-6 #zc7   U5.21 (PB2, input) is tied straight to the ground GND: a short when it drives the other level
+                            net GND, part U5, pin U5.21
+                            fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
+```
+
+SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_absolute_maximum`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
 
 <!-- berc:generated-end -->

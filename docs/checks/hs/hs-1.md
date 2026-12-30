@@ -6,9 +6,9 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-10 |
 
-**Missing:** capacitor values, DisplayPort AUX, capacitors inside modules, SATA, lanes through a multiplexer.
+**Missing:** capacitor values of USB 3 and DisplayPort, DisplayPort AUX, capacitors inside modules, SATA, lanes through a multiplexer.
 
-**Data it needs:** graph, part classes, rails, signal following.
+**Data it needs:** graph, part classes, values, rails, signal following.
 
 <!-- berc:facts-end -->
 
@@ -47,10 +47,23 @@ Set them in the project file under `[checks."HS-1"]`, or for one run with `--set
 | Setting | Default | Meaning |
 |---|---|---|
 | `HS-1.max_hops` | 4 parts | how many parts in series (resistors, chokes, switches, capacitors) a line may pass between its two ends |
+| `HS-1.pcie_min` | 0.000000075 F | the smallest coupling capacitor of a PCIe lane (176 nF for 8 GT/s) |
+| `HS-1.pcie_max` | 0.000000265 F | the largest coupling capacitor of a PCIe lane |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only HS-1` reports on it.
+
+### `hs-1_capacitor_values`
+
+```text
+  error      HS-1 #5m1      PCIe lines that U1 sends to U2 have AC coupling capacitors of 10 nF (C1 and C2), the bus takes 75 nF to 265 nF: U1.1 PETP0 to U2.3 PERP0 and U1.2 PETN0 to U2.4 PERN0
+                            net /A_TX_N, net /A_TX_P, part U1, part U2
+                            related: part C1, part C2, pin U1.1, pin U1.2, pin U2.3, pin U2.4
+                            pcie_min = 75 nF (derived HS-1 default)
+                            pcie_max = 265 nF (derived HS-1 default)
+                            fix: 220 nF in each line, which every PCIe rate takes
+```
 
 ### `hs-1_coupling_capacitors`
 

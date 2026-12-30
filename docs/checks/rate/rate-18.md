@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-2, NET-10 |
 
-**Missing:** package total, start and stall current unless stated, dual transistors.
+**Missing:** start and stall current unless stated; the total current of a driver array, whose limit is not in the part data.
 
 **Data it needs:** graph, part classes, rails, rail voltages, pin roles, part data.
 
@@ -31,6 +31,18 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-18` reports on it.
+
+### `rate-18_dual_transistors`
+
+```text
+  warning    RATE-18 #fc7   M1 draws the 400 mA of /M1_LOW through Q1 (NX3020NAKS,115), which is rated for 180 mA
+                            part M1, part Q1
+                            related: net /M1_LOW
+                            /M1_LOW current = 400 mA (project rate-18_dual_transistors.berc.toml nets."/M1_LOW".current)
+                            Q1 (NX3020NAKS,115) rated current = 180 mA (NX3020NAKS p. 3) (partdb builtin:nexperia/nx3020naks.toml NX3020NAKS)
+                            fix: a transistor or driver channel rated for the current, with a freewheeling diode for the coil
+                            input in1:9b6a22ba2d19241a
+```
 
 ### `rate-18_load_current`
 

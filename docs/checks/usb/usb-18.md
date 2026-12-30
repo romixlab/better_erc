@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, IMP-6 |
 
-**Missing:** a chip's clamp whose circuit states no lowest voltage, totals below 200 pF, snapback, the controller's own capacitance.
+**Missing:** a chip's clamp whose circuit states no lowest voltage; snapback; `cc_capacitance` of controllers other than a UCPD, and totals below 200 pF at those and at a UCPD beside a fixed Rd or Rp.
 
 **Data it needs:** graph, part classes, values, rails, signal following. **Folds in:** [`USB-2`](usb-2.md).
 
@@ -38,6 +38,7 @@ Set them in the project file under `[checks."USB-18"]`, or for one run with `--s
 | `USB-18.pd_vbus_max` | 20 V | the highest VBUS taken for a port with a USB Power Delivery controller on CC, unless the project file states the net's voltage |
 | `USB-18.vconn_max` | 5.5 V | the highest VCONN that a CC contact carries (USB Type-C) |
 | `USB-18.cc_capacitance_max` | 0.0000000006 F | the most capacitance on a CC line for Power Delivery signalling (cReceiver) |
+| `USB-18.cc_capacitance_min` | 0.0000000002 F | the least capacitance on a CC line for Power Delivery signalling (cReceiver) |
 
 ## Test schematics
 
@@ -72,5 +73,18 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: protection with a standoff voltage above the highest VBUS on CC and SBU, or a Type-C port protector
                             input in1:a07bd28d4e85c58b
 ```
+
+### `usb-18_ucpd_capacitance`
+
+```text
+  warning    USB-18 #6vv    Type-C J1: the CC lines to U1 carry no capacitor (/CC1_1 and /CC2_1), less than the 200 pF that Power Delivery signalling needs: noise gets into the messages
+                            net /CC1_1, net /CC2_1, part J1
+                            related: part U1
+                            least capacitance on a CC line = 200 pF (derived USB-18 default)
+                            fix: 390 pF to ground on each CC line at the connector (ST AN5225), less what a port protector there adds
+                            input in1:ebdd8f50827293e8
+```
+
+USB-18 also fires on the test schematics of other checks: `rate-19_pd_vbus_ratings`, `usb-13_vbus_sense`, `usb-1_no_rd`, `usb-20_dead_battery`, `usb-2_side_contacts`, `usb-7_two_terminations`.
 
 <!-- berc:generated-end -->

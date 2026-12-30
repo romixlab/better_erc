@@ -44,6 +44,23 @@ Set them in the project file under `[checks."PAS-25"]`, or for one run with `--s
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PAS-25` reports on it.
 
+### `pas-25_sense_terminals`
+
+```text
+  warning    PAS-25 #44q    R1 is the 2 mΩ shunt that U1 measures across: it is a thick film part, whose value moves with temperature and after overloads
+                            part R1
+                            related: part U1
+                            technology = thick film (sch pas-25_sense_terminals.kicad_sch)
+                            fix: a metal strip or metal plate shunt
+                            input in1:487df96f97f0e0ab
+  warning    PAS-25 #r4p    R3 is the 2 mΩ shunt that U3 measures across: it is a thick film part, whose value moves with temperature and after overloads
+                            part R3
+                            related: part U3
+                            technology = thick film (sch pas-25_sense_terminals.kicad_sch)
+                            fix: a metal strip or metal plate shunt
+                            input in1:487df96f97f0e0ab
+```
+
 ### `pas-25_shunt_technology`
 
 <div class="berc-sheet" markdown>

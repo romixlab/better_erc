@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on a layout import (none yet), `CFG-2` |
-
-**Missing:** distance to tall parts.
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on a layout import (none yet), `CFG-2` |
 
 **Data it needs:** graph, part classes, layout.
 
@@ -30,7 +28,7 @@
 
 ## Settings
 
-Set them in the project file under `[checks."TEST-7"]`, or for one run with `--set TEST-7.NAME=VALUE`.
+Set them in the project file under `[checks."TEST-7"]`, or for one run with `--set TEST-7.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -39,6 +37,9 @@ Set them in the project file under `[checks."TEST-7"]`, or for one run with `--s
 | `TEST-7.hand_gap` | 0.3 mm | the smallest gap between the pads of two test points that the tip of a hand probe does not bridge |
 | `TEST-7.fixture_pad` | 0.9 mm | the narrowest pad a fixture needle hits |
 | `TEST-7.fixture_spacing` | 2.54 mm | the smallest distance between the centres of two test points with a needle each |
+| `TEST-7.tall_part` | 5 mm | a part that stands higher than this off the board is in the way of a fixture's needles |
+| `TEST-7.tall_gap` | 2.54 mm | the smallest distance from the centre of a test point to a tall part beside it |
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
 
 ## Test schematics
 
@@ -69,6 +70,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             mask layers = none on the pads (pcb test-7_small_and_close_points.kicad_pcb)
                             probe = hand (derived TEST-7 default)
                             fix: add the mask layer of its side to the pad
+```
+
+### `test-7_tall_parts`
+
+```text
+  suggestion TEST-7 #ab7    too little room for a needle beside J1, 8 mm high: TP1 as near as 1.5 mm to it, less than 2.54
+                            part J1, part TP1
+                            distance to the tall part = 1.5 mm (pcb test-7_tall_parts.kicad_pcb)
+                            probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
+                            tall_gap = 2.54 mm (derived TEST-7 default)
+                            fix: move the test point away from the tall part, or to the other side of the board
+  suggestion TEST-7 #r77    too little room for a needle beside J3, 8 mm high: TP3 as near as 2 mm to it, less than 2.54
+                            part J3, part TP3
+                            distance to the tall part = 2 mm (pcb test-7_tall_parts.kicad_pcb)
+                            probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
+                            tall_gap = 2.54 mm (derived TEST-7 default)
+                            fix: move the test point away from the tall part, or to the other side of the board
 ```
 
 TEST-7 also fires on the test schematics of other checks: `test-8_pogo_needles`.

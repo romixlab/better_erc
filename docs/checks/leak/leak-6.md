@@ -6,9 +6,9 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-7 |
 
-**Missing:** pulls inside parts, such as those the firmware turns on in an MCU.
+**Missing:** pulls that the firmware turns on in an MCU.
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, project file: nets.sleep.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, project file: nets.sleep.
 
 <!-- berc:facts-end -->
 
@@ -58,6 +58,20 @@ Why this hides no damage: nothing on the board is stressed: the energy is what i
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LEAK-6` reports on it.
+
+### `leak-6_inner_pulls`
+
+```text
+  suggestion LEAK-6 #a16    /DRV_ON is held high in sleep, and the pull-down inside U2.1 (nSLEEP) (500 kΩ) carries 6.6 µA all that time
+                            net /DRV_ON, pin U2.1
+                            related: net +3V3, part U2
+                            level of /DRV_ON in sleep = high (project leak-6_inner_pulls.berc.toml nets."/DRV_ON".sleep)
+                            pull-down of U2.1 = 500 kΩ (partdb builtin:ti/drv8833.toml DRV8833)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            max_current = 5 µA (project leak-6_inner_pulls.berc.toml intent.leakage)
+                            fix: firmware that leaves the line at the level of the pull, or a supply of the part that is off in sleep
+                            input in1:6e01757a901b4711
+```
 
 ### `leak-6_pulls_in_sleep`
 

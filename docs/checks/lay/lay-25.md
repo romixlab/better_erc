@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, RPT-2, NET-7 |
 
-**Missing:** the heat of switching regulators, transistors and diodes; thermistors; slots, airflow, board edges.
+**Missing:** the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, layout, project file: nets.current.
 
@@ -41,6 +41,21 @@ Set them in the project file under `[checks."LAY-25"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-25` reports on it.
+
+### `lay-25_hot_diode`
+
+```text
+  suggestion LAY-25 #75a    D1 turns up to 658 mW into heat at the 1.4 A of /+5V and warms the board at the temperature sensor U2, 6 mm away, by about 7.3 °C (estimate)
+                            part D1
+                            related: net /+5V, part U2
+                            positions = middle to middle (pcb lay-25_hot_diode.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            D1 forward voltage = 470 mV (datasheet CUS15S40 section 5 p. 2, 1.5 A, 25 °C)
+                            sensor_rise = at most 1 °C (derived LAY-25 default)
+                            /+5V current = 1.4 A (project lay-25_hot_diode.berc.toml nets."/+5V".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage
+                            input in1:c0c8b3a3c5f3054b
+```
 
 ### `lay-25_hot_neighbours`
 

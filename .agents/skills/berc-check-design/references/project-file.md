@@ -32,7 +32,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
@@ -109,6 +109,7 @@ life_years = 10
 |---|---|
 | `ambient` | the range of temperatures around the board, in °C, with both `min` and `max` |
 | `isolation_voltage` | the voltage an isolation barrier must hold, in volts RMS |
+| `isolation_working_voltage` | the voltage that stands across an isolation barrier all the time, in volts RMS, such as the mains |
 | `field_updatable` | `true` when the firmware is updated after the product has shipped |
 | `keeps_time` | `true` when the product must know the time of day, also after its power was off |
 | `environment` | where the product works, as a list: `automotive` (in a road vehicle), `industrial` (in a plant, a machine or outdoors), `sulfur` (sulfur compounds in the air, as near rubber, engines, sewage or livestock), or `vibration`. An empty list, `[]`, states that none of them applies |
@@ -193,6 +194,32 @@ rgmii_delay = { tx = "mac", rx = "phy" }
 ```
 
 `tx` is the direction from the MAC to the PHY (`GTX_CLK`), `rx` the one from the PHY to the MAC (`RX_CLK`). Each is `mac`, `phy`, or `trace`; one word alone stands for both directions. On Linux, `phy-mode = "rgmii-id"` in the devicetree asks the PHY for both delays, `"rgmii-txid"` and `"rgmii-rxid"` for one. [ETH-2](https://berc.vhrd.tech/checks/eth/eth-2/) compares the answer with the straps of the PHY.
+
+## Say what holds a line from inside a part
+
+A schematic does not show a pull that firmware turns on inside a controller, nor a controller pin that is low as soon as it has power. State them for the pins of the controller:
+
+```toml
+[parts.U1.holds]
+PA0 = "pull_up"
+DDR_CKE = "low"
+```
+
+The key is the number or the name of the pin, as for [the functions of pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does).
+
+| Value | Meaning |
+|---|---|
+| `pull_up`, `pull_down` | firmware turns on the pull inside the part before it reads the pin; nothing holds the line until then |
+| `low`, `high` | the part holds the line at this level from power-up on, before any firmware runs |
+
+[MEM-3](https://berc.vhrd.tech/checks/mem/mem-3/) takes a stated pull for the pull that a card-detect or write-protect switch needs. [MEM-10](https://berc.vhrd.tech/checks/mem/mem-10/) takes `low` for the pull-down on the reset or clock enable of a DRAM.
+
+For a card socket, state the level at its detect contact that firmware takes as a card. [MEM-5](https://berc.vhrd.tech/checks/mem/mem-5/) compares it with the switch of the socket:
+
+```toml
+[parts.J3]
+card_present = "low"
+```
 
 ## Say what a pin does
 

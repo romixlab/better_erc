@@ -73,4 +73,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:cdc68b9739077b89
 ```
 
+### `lib-18_tabbed_footprint`
+
+```text
+  error      LIB-18 #sx3    Fixture:TO-252-2_FromBelow (Q1) is the mirror image of its package: with the tab at the top, the leads are numbered from right to left seen from the top, and those of this package from left to right
+                            part Q1
+                            pad order = mirrored (pcb lib-18_tabbed_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:01b905a2da872d49
+  error      LIB-18 #kwr    Fixture:SOT-223-3_TabPin2_FromBelow (U1) is the mirror image of its package: with the tab at the top, the leads are numbered from right to left seen from the top, and those of this package from left to right
+                            part U1
+                            pad order = mirrored (pcb lib-18_tabbed_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:003899917e11d563
+```
+
 <!-- berc:generated-end -->

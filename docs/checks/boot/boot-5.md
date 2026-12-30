@@ -6,9 +6,9 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12 |
 
-**Missing:** boot pins of ESP32 and other MCUs beyond STM32 and RP2350.
+**Missing:** boot pins of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E.
 
-**Data it needs:** graph, part classes, rails, pin roles, pin functions, signal following, project file: intent.field_updatable.
+**Data it needs:** graph, part classes, rails, pin roles, boot pins, signal following, project file: intent.field_updatable.
 
 <!-- berc:facts-end -->
 
@@ -68,5 +68,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             intent.field_updatable = true (project boot-5_no_bootloader_entry.berc.toml intent.field_updatable)
                             fix: a button, or a pair of pads, that joins the pin to its supply through a resistor of about 1 kΩ
 ```
+
+BOOT-5 also fires on the test schematics of other checks: `boot-3_module_straps`.
 
 <!-- berc:generated-end -->

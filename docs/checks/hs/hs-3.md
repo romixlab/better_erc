@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-10 |
 
-**Missing:** parallel RGB, I2S, RGMII, QSPI IO1 to IO3.
+**Missing:** parallel RGB, I2S, RGMII; QSPI IO1 to IO3 at an FPGA.
 
 **Data it needs:** graph, part classes, pin roles, values, rails, signal following.
 
@@ -67,6 +67,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             max_series = 220 Ω (derived HS-3 default)
                             fix: clock and data through the same kind of part, best through channels of one package; for a slow bus state `speed` of the clock net in the project file
                             input in1:0a94d1c88ef34064
+```
+
+### `hs-3_quad_spi`
+
+```text
+  warning    HS-3 #k53      clock U2.6 (CLK) comes from U1 through U7, but U2.2 (DO/IO1), U2.3 (~{WP}/IO2) and U2.7 (~{HOLD}/IO3) (DO/IO1, ~{WP}/IO2, ~{HOLD}/IO3) straight: the skew between them comes off the setup or hold time
+                            part U2, pin U2.2, pin U2.3, pin U2.6, pin U2.7
+                            related: part U1, part U7
+                            max_series = 220 Ω (derived HS-3 default)
+                            fix: clock and data through the same kind of part, best through channels of one package; for a slow bus state `speed` of the clock net in the project file
+                            input in1:4edef6ce79917c7b
 ```
 
 <!-- berc:generated-end -->

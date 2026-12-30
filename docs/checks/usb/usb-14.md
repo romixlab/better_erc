@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-7, CFG-2, CFG-5 |
 
-**Missing:** self- or bus-powered mode against the supply; port-disable and charging straps; hubs other than USB2512B/13B/14B.
+**Missing:** `[part.usb_hub]` data for hubs other than USB2512B, USB2513B and USB2514B.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
 
@@ -51,6 +51,33 @@ A hub that waits for a controller is `BOOT-8`.
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only USB-14` reports on it.
+
+### `usb-14_hub_power_modes`
+
+```text
+  error      USB-14 #zhr    pull-ups on both data lines turn port 1 of U6 off at reset (U6.1 (USBDM_DN1/PRT_DIS_M1) and U6.2 (USBDP_DN1/PRT_DIS_P1)), but it goes to J6: nothing connects there
+                            part U6
+                            related: part J6, pin U6.1, pin U6.2
+                            U6 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: no pull-ups at the data lines of a port in use
+  warning    USB-14 #zh9    U1.25 (HS_IND/CFG_SEL1) makes U1 report itself as self-powered, but the hub and the VBUS of J2 have no supply other than the host's VBUS at J1: the host allows 500 mA at each port, more than it gives to the hub
+                            part U1
+                            related: net /+3V3_1, part J1, part J2, pin U1.25
+                            U1 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: the level at this pin that selects bus-powered operation, or a supply of the board's own
+  warning    USB-14 #eap    U4.25 (HS_IND/CFG_SEL1) makes U4 report itself as bus-powered, but its supply /+3V3_4 comes from J4: the host gives each port 100 mA only and refuses devices that ask for more
+                            part U4
+                            related: net /+3V3_4, part J4, pin U4.25
+                            U4 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: the level at this pin that selects self-powered operation
+  warning    USB-14 #mev    U8.12 (PRTPWR1/BC_EN1) lets U8 offer charging at J9, where a device may take 1.5 A, but U9 gives 0.93 A at most: the port turns off when a phone starts to charge
+                            part U8
+                            related: part J9, part U9, pin U8.12
+                            U8 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            U9 highest current = 0.93 A (partdb builtin:diodes/ap22652.toml AP22652)
+                            fix: a power switch and a limit for the charging current, or the strap left low
+                            input in1:ff3e6f0cc252a033
+```
 
 ### `usb-14_hub_straps`
 

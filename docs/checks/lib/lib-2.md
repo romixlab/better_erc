@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-2 |
 
-**Missing:** HDMI type A, RS-232 on DE-9, RJ45.
+**Missing:** RJ45 (`ETH-8` compares the pairs of a PHY with part data).
 
 **Data it needs:** graph, part classes, rails.
 
@@ -42,6 +42,30 @@ Other checks judge USB connectors, card sockets, Micro HDMI (`CONN-8`), mating p
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-2` reports on it.
+
+### `lib-2_hdmi_and_rs232`
+
+```text
+  warning    LIB-2 #bgy     connector J1 does not follow the HDMI type A pinout: pin 1 is /HDMI1_D1_P, not D2+, pin 3 is /HDMI1_D1_N, not D2-, pin 4 is /HDMI1_D2_P, not D1+, pin 6 is /HDMI1_D2_N, not D1- and pin 18 is /HDMI1_HPD, not +5V; what is made to the standard and plugged in connects the wrong lines
+                            part J1
+                            related: net /HDMI1_D1_N, net /HDMI1_D1_P, net /HDMI1_D2_N, net /HDMI1_D2_P, net /HDMI1_HPD, pin J1.1, pin J1.3, pin J1.4, pin J1.6, pin J1.18
+                            J1.1 by the pinout = D2+ (derived symbol or footprint named HDMI type A)
+                            J1.3 by the pinout = D2- (derived symbol or footprint named HDMI type A)
+                            J1.4 by the pinout = D1+ (derived symbol or footprint named HDMI type A)
+                            J1.6 by the pinout = D1- (derived symbol or footprint named HDMI type A)
+                            J1.18 by the pinout = +5V (derived symbol or footprint named HDMI type A)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+  warning    LIB-2 #sqe     connector J3 does not follow the RS-232 pinout: pin 4 is /RS232_A_RX, not DTR; what is made to the standard and plugged in connects the wrong lines
+                            part J3
+                            related: net /RS232_A_RX, pin J3.4
+                            J3.4 by the pinout = DTR (derived 9-pin D-sub named RS-232 or wired to an RS-232 transceiver)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+  warning    LIB-2 #g07     connector J5 does not follow the RS-232 pinout: pin 5 is /+5V, not GND; what is made to the standard and plugged in connects the wrong lines
+                            part J5
+                            related: net /+5V, pin J5.5
+                            J5.5 by the pinout = GND (derived 9-pin D-sub named RS-232 or wired to an RS-232 transceiver)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+```
 
 ### `lib-2_standard_pinouts`
 

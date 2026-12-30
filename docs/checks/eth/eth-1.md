@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-5 |
-
-**Missing:** whether the feeding rail is the PHY's analog supply.
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, NET-5 |
 
 **Data it needs:** graph, part classes, rails, signal following, part data.
 
@@ -64,6 +62,18 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             centre taps for U5 = each through a capacitor of its own to ground (datasheet DS00002117F section 12.0 p. 67)
                             centre tap pins = T5.1 (CD1), T5.4 (CD2), T5.7 (CD3) and T5.10 (CD4) (datasheet 749020023A schematic p. 1, no PoE rating among the properties p. 2)
                             fix: the centre taps on the side of the PHY each through a capacitor of its own to ground, as the datasheet of U5 shows
+```
+
+### `eth-1_tap_supply`
+
+```text
+  error      ETH-1 #972     centre taps of the magnetics T1 on the side of the Ethernet PHY U1: T1.2 (CTD) and T1.7 (CRD) on a supply of 1.8 V, and the line drivers need 2.5 V to 3.3 V there (+1V8)
+                            part U1, pin T1.2, pin T1.7
+                            related: net +1V8, part T1
+                            centre taps for U1 = to the analog supply (VDD1A, VDD2A) (datasheet LAN8740A-1.1 figure 3.20 p. 66)
+                            centre tap pins = T1.2 (CTD) and T1.7 (CRD) (datasheet 749010012A schematic p. 1, no current rating for PoE among the properties p. 2)
+                            supply of the centre taps = 2.5 V to 3.3 V (datasheet LAN8740A-1.1 figure 3.21 p. 67)
+                            fix: the centre taps on the side of the PHY to the analog supply (VDD1A, VDD2A), as the datasheet of U1 shows
 ```
 
 <!-- berc:generated-end -->

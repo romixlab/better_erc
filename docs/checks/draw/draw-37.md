@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-26 |
 
-**Missing:** notes about a block, free texts and lists; where the leader ends.
+**Missing:** notes about a block, notes that start as a list; whether a leader that ends at a wire or a label ends at the right one.
 
 **Data it needs:** drawing geometry.
 
@@ -34,11 +34,20 @@ Set them in the project file under `[checks."DRAW-37"]`, or for one run with `--
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `DRAW-37.beside` | 10 mm | a note box no farther than this from its part stands beside it and needs no leader |
+| `DRAW-37.beside` | 10 mm | a note no farther than this from its part stands beside it and needs no leader |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRAW-37` reports on it.
+
+### `draw-37_free_texts`
+
+```text
+  suggestion DRAW-37 #djc   2 notes about a part on the sheet, away from it and with no leader to it: text box "R2 must stay an anti-sur..." (R2, its leader ends at R3), text "R1 must stay an anti-sur..." (R1, 40.22 mm away)
+                            sheet /, item text "R1 must stay an anti-sur...", item text box "R2 must stay an anti-sur..."
+                            related: part R1, part R2, part R3
+                            fix: draw a dotted leader from the note to the part, or move the note beside it
+```
 
 ### `draw-37_note_without_leader`
 

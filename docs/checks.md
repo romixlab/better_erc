@@ -48,54 +48,54 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 220 in progress and 19 planned.
+Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 218 in progress and 1 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
-| `easy` | v0.5 | 144 | 11 | 1 | 156 | 92 % |
-| `mid` | v0.6 | 253 | 139 | 3 | 395 | 64 % |
-| `hard` | v0.7 | 15 | 57 | 7 | 79 | 18 % |
-| `judgement` | v0.7 | 1 | 13 | 8 | 22 | 4 % |
-| all | | 413 | 220 | 19 | 652 | 63 % |
+| `easy` | v0.5 | 150 | 5 | 1 | 156 | 96 % |
+| `mid` | v0.6 | 261 | 134 | 0 | 395 | 66 % |
+| `hard` | v0.7 | 19 | 60 | 0 | 79 | 24 % |
+| `judgement` | v0.7 | 3 | 19 | 0 | 22 | 13 % |
+| all | | 433 | 218 | 1 | 652 | 66 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
 | [PIN - Power input and output protection](checks/pin/index.md) | 12 | 5 | 0 | 17 | 70 % |
 | [RAIL - Rails and regulators](checks/rail/index.md) | 20 | 6 | 0 | 26 | 76 % |
 | [DEC - Decoupling and datasheet passives](checks/dec/index.md) | 12 | 1 | 0 | 13 | 92 % |
-| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 5 | 4 | 1 | 10 | 50 % |
+| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 5 | 5 | 0 | 10 | 50 % |
 | [GND - Grounds and isolation](checks/gnd/index.md) | 5 | 2 | 0 | 7 | 71 % |
 | [DRV - MOSFETs, switches and drivers](checks/drv/index.md) | 17 | 4 | 0 | 21 | 80 % |
 | [BAT - Batteries and chargers](checks/bat/index.md) | 6 | 1 | 0 | 7 | 85 % |
-| [SHORT - Shorts and net collisions](checks/short/index.md) | 9 | 3 | 0 | 12 | 75 % |
+| [SHORT - Shorts and net collisions](checks/short/index.md) | 10 | 2 | 0 | 12 | 83 % |
 | [WIRE - Connectivity hygiene](checks/wire/index.md) | 18 | 0 | 0 | 18 | 100 % |
 | [BKF - Backfeed between power domains](checks/bkf/index.md) | 5 | 7 | 0 | 12 | 41 % |
 | [LEAK - Leakage and low power](checks/leak/index.md) | 5 | 2 | 0 | 7 | 71 % |
-| [LVL - Logic levels and IO banks](checks/lvl/index.md) | 11 | 3 | 1 | 15 | 73 % |
-| [IO - Default states and pulls](checks/io/index.md) | 14 | 2 | 2 | 18 | 77 % |
-| [LOGIC - Pin logic and fan-out](checks/logic/index.md) | 4 | 3 | 1 | 8 | 50 % |
-| [MUX - Pin functions](checks/mux/index.md) | 4 | 3 | 1 | 8 | 50 % |
+| [LVL - Logic levels and IO banks](checks/lvl/index.md) | 11 | 4 | 0 | 15 | 73 % |
+| [IO - Default states and pulls](checks/io/index.md) | 15 | 3 | 0 | 18 | 83 % |
+| [LOGIC - Pin logic and fan-out](checks/logic/index.md) | 4 | 4 | 0 | 8 | 50 % |
+| [MUX - Pin functions](checks/mux/index.md) | 5 | 3 | 0 | 8 | 62 % |
 | [BOOT - Boot modes and strapping pins](checks/boot/index.md) | 1 | 10 | 0 | 11 | 9 % |
 | [CLK - Clocks and reset](checks/clk/index.md) | 17 | 2 | 0 | 19 | 89 % |
 | [I2C - I2C](checks/i2c/index.md) | 17 | 5 | 0 | 22 | 77 % |
 | [SER - UART, SPI, CAN, RS-485, LVDS and whole-bus checks](checks/ser/index.md) | 19 | 6 | 0 | 25 | 76 % |
-| [ETH - Ethernet](checks/eth/index.md) | 5 | 9 | 0 | 14 | 35 % |
-| [MEM - Memory (DDR, eMMC, SD, flash)](checks/mem/index.md) | 5 | 7 | 0 | 12 | 41 % |
-| [HS - High speed](checks/hs/index.md) | 5 | 11 | 0 | 16 | 31 % |
-| [RF - RF](checks/rf/index.md) | 4 | 5 | 0 | 9 | 44 % |
-| [USB - USB and Type-C](checks/usb/index.md) | 16 | 4 | 0 | 20 | 80 % |
-| [CONN - Connector protection and pinout](checks/conn/index.md) | 17 | 4 | 0 | 21 | 80 % |
-| [ANA - Analog and sensing](checks/ana/index.md) | 16 | 8 | 2 | 26 | 61 % |
+| [ETH - Ethernet](checks/eth/index.md) | 6 | 8 | 0 | 14 | 42 % |
+| [MEM - Memory (DDR, eMMC, SD, flash)](checks/mem/index.md) | 7 | 5 | 0 | 12 | 58 % |
+| [HS - High speed](checks/hs/index.md) | 7 | 9 | 0 | 16 | 43 % |
+| [RF - RF](checks/rf/index.md) | 5 | 4 | 0 | 9 | 55 % |
+| [USB - USB and Type-C](checks/usb/index.md) | 18 | 2 | 0 | 20 | 90 % |
+| [CONN - Connector protection and pinout](checks/conn/index.md) | 18 | 3 | 0 | 21 | 85 % |
+| [ANA - Analog and sensing](checks/ana/index.md) | 16 | 10 | 0 | 26 | 61 % |
 | [RATE - Ratings and derating](checks/rate/index.md) | 15 | 16 | 0 | 31 | 48 % |
-| [PAS - Passive selection: technology vs where it sits](checks/pas/index.md) | 2 | 36 | 3 | 41 | 4 % |
+| [PAS - Passive selection: technology vs where it sits](checks/pas/index.md) | 2 | 39 | 0 | 41 | 4 % |
 | [ERR - Known errata](checks/err/index.md) | 0 | 1 | 0 | 1 | 0 % |
-| [DBG - Debug access, indicators, rework options](checks/dbg/index.md) | 18 | 4 | 2 | 24 | 75 % |
-| [TEST - Test points and testability](checks/test/index.md) | 10 | 1 | 0 | 11 | 90 % |
-| [BOM - BOM hygiene](checks/bom/index.md) | 16 | 5 | 2 | 23 | 69 % |
-| [NAME - Naming and conventions](checks/name/index.md) | 9 | 4 | 0 | 13 | 69 % |
-| [DRAW - Drawing style](checks/draw/index.md) | 52 | 6 | 0 | 58 | 89 % |
+| [DBG - Debug access, indicators, rework options](checks/dbg/index.md) | 19 | 5 | 0 | 24 | 79 % |
+| [TEST - Test points and testability](checks/test/index.md) | 11 | 0 | 0 | 11 | 100 % |
+| [BOM - BOM hygiene](checks/bom/index.md) | 17 | 6 | 0 | 23 | 73 % |
+| [NAME - Naming and conventions](checks/name/index.md) | 11 | 2 | 0 | 13 | 84 % |
+| [DRAW - Drawing style](checks/draw/index.md) | 53 | 5 | 0 | 58 | 91 % |
 | [LIB - Library, symbols and footprints](checks/lib/index.md) | 18 | 12 | 1 | 31 | 58 % |
-| [LAY - Layout, placement and fabrication](checks/lay/index.md) | 4 | 18 | 3 | 25 | 16 % |
+| [LAY - Layout, placement and fabrication](checks/lay/index.md) | 6 | 19 | 0 | 25 | 24 % |
 
 <!-- berc:status-end -->
 
@@ -232,7 +232,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="short-1" class="berc-done"></a>🛑 `SHORT-1` Net shorts out a part ≈ SHORT-2 · impl: easy (netlist) · [📖](checks/short/short-1.md) <!-- CHK-1 -->
 - <a id="short-2" class="berc-done"></a>🛑 `SHORT-2` Accidental net name collision · impl: easy (netlist (NET-2 chains)) · [📖](checks/short/short-2.md) <!-- CHK-158 -->
 - <a id="short-3" class="berc-done"></a>🛑 `SHORT-3` Mounted part shorts out another mounted part · impl: easy (netlist (DNP flags per variant)) · [📖](checks/short/short-3.md) <!-- CHK-152 -->
-- <a id="short-4" class="berc-in-progress"></a>🛑 `SHORT-4` Power to ground through low-value resistors · impl: easy (NET-5, IMP-6) · [📖](checks/short/short-4.md) <!-- CHK-5; split 21 Oct 2026: SHORT-9, SHORT-10 -->
+- <a id="short-4" class="berc-done"></a>🛑 `SHORT-4` Power to ground through low-value resistors · impl: easy (NET-5, IMP-6) · [📖](checks/short/short-4.md) <!-- CHK-5; split 21 Oct 2026: SHORT-9, SHORT-10 -->
 - <a id="short-5" class="berc-done"></a>🛑 `SHORT-5` Supply pin shorted to ground, or ground pin to a rail · impl: easy (NET-5) · [📖](checks/short/short-5.md) <!-- CHK-179 -->
 - <a id="short-6" class="berc-in-progress"></a>🛑 `SHORT-6` Input shorted to ground or power without a resistor · impl: easy (netlist (NET-7 to tell configurable pins)) · [📖](checks/short/short-6.md) <!-- CHK-189 -->
 - <a id="short-7" class="berc-done"></a>⚠️ `SHORT-7` IO pins shorted together · impl: easy (netlist) · [📖](checks/short/short-7.md) <!-- CHK-160 -->
@@ -440,7 +440,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="ser-25" class="berc-done"></a>ℹ️ `SER-25` CAN or RS-485 termination absent without power · impl: mid (NET-7, NET-10) · [📖](checks/ser/ser-25.md) <!-- 23 Dec 2026 -->
 
 ### 🌐 ETH - Ethernet
-- <a id="eth-1" class="berc-in-progress"></a>🛑 `ETH-1` Magnetics centre taps terminated for the wrong PHY type · impl: mid (NET-7, NET-5) · [📖](checks/eth/eth-1.md) <!-- 21 Oct 2026 -->
+- <a id="eth-1" class="berc-done"></a>🛑 `ETH-1` Magnetics centre taps terminated for the wrong PHY type · impl: mid (NET-7, NET-5) · [📖](checks/eth/eth-1.md) <!-- 21 Oct 2026 -->
 - <a id="eth-2" class="berc-in-progress"></a>⚠️ `ETH-2` RGMII delay missing or doubled · impl: hard (NET-7, CFG-2) · [📖](checks/eth/eth-2.md) <!-- 21 Oct 2026 -->
 - <a id="eth-3" class="berc-done"></a>🛑 `ETH-3` MDIO without a pull-up · impl: easy (NET-5) · [📖](checks/eth/eth-3.md) <!-- 21 Oct 2026 -->
 - <a id="eth-4" class="berc-done"></a>⚠️ `ETH-4` PHY address strap unset, duplicate or 0 · impl: mid (NET-7) · [📖](checks/eth/eth-4.md) <!-- 21 Oct 2026 -->
@@ -458,14 +458,14 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 ### 💾 MEM - Memory (DDR, eMMC, SD, flash)
 - <a id="mem-1" class="berc-done"></a>⚠️ `MEM-1` SD or eMMC CMD or DAT line without a pull-up · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-1.md) <!-- CHK-31; split 21 Oct 2026: MEM-3 -->
 - <a id="mem-2" class="berc-in-progress"></a>🛑 `MEM-2` DDR pins swapped across bytes, or wired wrong · impl: hard (NET-7, NET-10) · [📖](checks/mem/mem-2.md) <!-- CHK-40 -->
-- <a id="mem-3" class="berc-in-progress"></a>⚠️ `MEM-3` Pull-up on SD or eMMC CLK, or none on CD or WP · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-3.md) <!-- from MEM-1 -->
+- <a id="mem-3" class="berc-done"></a>⚠️ `MEM-3` Pull-up on SD or eMMC CLK, or none on CD or WP · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-3.md) <!-- from MEM-1 -->
 - <a id="mem-4" class="berc-done"></a>🛑 `MEM-4` SPI flash WP#, HOLD# or RESET# floating · impl: mid (NET-7) · [📖](checks/mem/mem-4.md) <!-- 21 Oct 2026 -->
 - <a id="mem-5" class="berc-in-progress"></a>⚠️ `MEM-5` SD card detect wired to the wrong pins · impl: mid (NET-7) · [📖](checks/mem/mem-5.md) <!-- 21 Oct 2026 -->
 - <a id="mem-6" class="berc-in-progress"></a>🛑 `MEM-6` eMMC VCCQ off the host's voltage, or RST_n not pulled up · impl: mid (NET-5, NET-7) · [📖](checks/mem/mem-6.md) <!-- 21 Oct 2026 -->
 - <a id="mem-7" class="berc-done"></a>⚠️ `MEM-7` SD host IO voltage does not allow the card mode · impl: mid (NET-5, NET-7, CFG-2) · [📖](checks/mem/mem-7.md) <!-- 21 Oct 2026 -->
 - <a id="mem-8" class="berc-done"></a>🛑 `MEM-8` DDR ZQ pin without its 240 Ω to VSS · impl: easy (netlist, IMP-6) · [📖](checks/mem/mem-8.md) <!-- 21 Oct 2026 -->
 - <a id="mem-9" class="berc-in-progress"></a>🛑 `MEM-9` DDR VREF not at VDD/2, or VTT termination missing · impl: mid (NET-5, RPT-6) · [📖](checks/mem/mem-9.md) <!-- 21 Oct 2026 -->
-- <a id="mem-10" class="berc-in-progress"></a>⚠️ `MEM-10` DDR RESET_n or CKE without a defined level at power-up · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-10.md) <!-- 21 Oct 2026 -->
+- <a id="mem-10" class="berc-done"></a>⚠️ `MEM-10` DDR RESET_n or CKE without a defined level at power-up · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-10.md) <!-- 21 Oct 2026 -->
 - <a id="mem-11" class="berc-done"></a>⚠️ `MEM-11` EEPROM or flash write-protect pin floating · impl: mid (NET-7) · [📖](checks/mem/mem-11.md) <!-- 21 Oct 2026 -->
 - <a id="mem-12" class="berc-in-progress"></a>💡 `MEM-12` SD card power not switchable ≈ SEQ-3 · impl: hard (NET-5, NET-10) · [📖](checks/mem/mem-12.md) <!-- 21 Oct 2026 -->
 
@@ -528,7 +528,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="conn-3" class="berc-done"></a>🛑 `CONN-3` Unipolar protector on a bipolar signal · impl: mid (CFG-2) · [📖](checks/conn/conn-3.md) <!-- CHK-65; split 21 Oct 2026: CONN-9 -->
 - <a id="conn-4" class="berc-done"></a>⚠️ `CONN-4` Connector without a ground pin · impl: easy (NET-5) · [📖](checks/conn/conn-4.md) <!-- CHK-93; split 21 Oct 2026: CONN-10 -->
 - <a id="conn-5" class="berc-in-progress"></a>⚠️ `CONN-5` High-speed pairs on a connector without a ground each · impl: mid (CFG-2, VIEW-10) · [📖](checks/conn/conn-5.md) <!-- CHK-94 -->
-- <a id="conn-6" class="berc-in-progress"></a>💡 `CONN-6` Spare connector pins that could carry power · impl: mid (CFG-2) · [📖](checks/conn/conn-6.md) <!-- CHK-121 -->
+- <a id="conn-6" class="berc-done"></a>💡 `CONN-6` Spare connector pins that could carry power · impl: mid (CFG-2) · [📖](checks/conn/conn-6.md) <!-- CHK-121 -->
 - <a id="conn-7" class="berc-in-progress"></a>💡 `CONN-7` Connector that shorts power when plugged in reversed · impl: mid (VIEW-11, CFG-2) · [📖](checks/conn/conn-7.md) <!-- CHK-96 -->
 - <a id="conn-8" class="berc-done"></a>🛑 `CONN-8` MicroHDMI wired with the full-size HDMI pinout · impl: easy (netlist) · [📖](checks/conn/conn-8.md) <!-- CHK-102 -->
 - <a id="conn-9" class="berc-done"></a>⚠️ `CONN-9` Bipolar protector on a unipolar signal · impl: mid (CFG-2) · [📖](checks/conn/conn-9.md) <!-- from CONN-3 -->
@@ -668,7 +668,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="dbg-9" class="berc-done"></a>💡 `DBG-9` No unfitted 0R bypass on a power switch · impl: mid (`NET-5`) · [📖](checks/dbg/dbg-9.md) <!-- CHK-37 -->
 - <a id="dbg-10" class="berc-done"></a>💡 `DBG-10` Many loads on one power net without 0R links · impl: easy (`NET-5`) · [📖](checks/dbg/dbg-10.md) <!-- CHK-34 -->
 - <a id="dbg-11" class="berc-done"></a>💡 `DBG-11` No 0R in series with UART or SPI lines · impl: easy (netlist (`NET-12` for pins named by port only)) · [📖](checks/dbg/dbg-11.md) <!-- CHK-45 -->
-- <a id="dbg-12" class="berc-planned"></a>💡 `DBG-12` No 0R series resistor where one would help debugging · impl: judgement (netlist (candidates only)) · [📖](checks/dbg/dbg-12.md) <!-- CHK-10 -->
+- <a id="dbg-12" class="berc-in-progress"></a>💡 `DBG-12` No 0R series resistor where one would help debugging · impl: judgement (netlist (candidates only)) · [📖](checks/dbg/dbg-12.md) <!-- CHK-10 -->
 - <a id="dbg-13" class="berc-done"></a>💡 `DBG-13` No early power-fail signal on a board that writes storage · impl: mid (`NET-5`, `NET-7`) · [📖](checks/dbg/dbg-13.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-14" class="berc-done"></a>💡 `DBG-14` No UART console reachable on a header or test points · impl: easy (netlist (`NET-12` for pins named by port only)) · [📖](checks/dbg/dbg-14.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-15" class="berc-in-progress"></a>💡 `DBG-15` Board revision and variant not readable by firmware · impl: judgement (`NET-12` (candidates: ADC pins with a fixed divider, strap pins)) · [📖](checks/dbg/dbg-15.md) <!-- 21 Oct 2026 -->
@@ -680,7 +680,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="dbg-21" class="berc-in-progress"></a>⚠️ `DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST · impl: mid (`NET-7`) · [📖](checks/dbg/dbg-21.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-22" class="berc-done"></a>💡 `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down ≈ DBG-2 · impl: mid (`NET-7`) · [📖](checks/dbg/dbg-22.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-23" class="berc-done"></a>💡 `DBG-23` Spare GPIOs not brought to pads or a header · impl: mid (`NET-7`, `NET-12`) · [📖](checks/dbg/dbg-23.md) <!-- 21 Oct 2026 -->
-- <a id="dbg-24" class="berc-planned"></a>💡 `DBG-24` No storage for reset cause and crash logs · impl: judgement (netlist (candidates: no FRAM/EEPROM, no backup supply)) · [📖](checks/dbg/dbg-24.md) <!-- 21 Oct 2026 -->
+- <a id="dbg-24" class="berc-done"></a>💡 `DBG-24` No storage for reset cause and crash logs · impl: judgement (netlist (candidates: no FRAM/EEPROM, no backup supply)) · [📖](checks/dbg/dbg-24.md) <!-- 21 Oct 2026 -->
 
 ### 🧪 TEST - Test points and testability
 - <a id="test-1" class="berc-done"></a>💡 `TEST-1` Unconnected pin without a test point · impl: easy (netlist) · [📖](checks/test/test-1.md) <!-- CHK-11 -->
@@ -689,7 +689,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="test-4" class="berc-done"></a>💡 `TEST-4` Power rail or ground without a test point · impl: easy (`NET-5`) · [📖](checks/test/test-4.md) <!-- 21 Oct 2026 -->
 - <a id="test-5" class="berc-done"></a>💡 `TEST-5` Bring-up bus without test points · impl: easy (`NET-4` (`NET-12` for pins named by port only)) · [📖](checks/test/test-5.md) <!-- 21 Oct 2026 -->
 - <a id="test-6" class="berc-done"></a>💡 `TEST-6` Clock, reset or enable net without a test point · impl: mid (`NET-7`) · [📖](checks/test/test-6.md) <!-- 21 Oct 2026 -->
-- <a id="test-7" class="berc-in-progress"></a>💡 `TEST-7` Test point too small or too close for its probe · impl: hard (a layout import (none yet), `CFG-2`) · [📖](checks/test/test-7.md) <!-- 21 Oct 2026 -->
+- <a id="test-7" class="berc-done"></a>💡 `TEST-7` Test point too small or too close for its probe · impl: hard (a layout import (none yet), `CFG-2`) · [📖](checks/test/test-7.md) <!-- 21 Oct 2026 -->
 - <a id="test-8" class="berc-done"></a>🛑 `TEST-8` Fixture needle lands on no pad · impl: mid (`NET-13`, layout) · [📖](checks/test/test-8.md) <!-- 7 Dec 2026 -->
 - <a id="test-9" class="berc-done"></a>⚠️ `TEST-9` Fixture needle too close to its pad's edge or another pad · impl: mid (`NET-13`, layout) · [📖](checks/test/test-9.md) <!-- 7 Dec 2026 -->
 - <a id="test-10" class="berc-done"></a>⚠️ `TEST-10` Two fixture needles on one pad · impl: mid (`NET-13`, layout) · [📖](checks/test/test-10.md) <!-- 7 Dec 2026 -->
@@ -775,7 +775,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="draw-35" class="berc-done"></a>💡 `DRAW-35` Capacitor between a rail and ground drawn horizontal · impl: mid (NET-5, NET-26) · [📖](checks/draw/draw-35.md) <!-- 31 Oct 2026 -->
 - <a id="draw-36" class="berc-done"></a>💡 `DRAW-36` Near-miss alignment ≈ DRAW-10 · impl: mid (NET-26) · [📖](checks/draw/draw-36.md) <!-- 31 Oct 2026 -->
 - <a id="draw-37" class="berc-in-progress"></a>💡 `DRAW-37` Note box about a part without a leader to it · impl: judgement (NET-26) · [📖](checks/draw/draw-37.md) <!-- 31 Oct 2026 -->
-- <a id="draw-38" class="berc-in-progress"></a>💡 `DRAW-38` Leader line crosses a wire, a part or text · impl: hard (NET-26) · [📖](checks/draw/draw-38.md) <!-- 31 Oct 2026 -->
+- <a id="draw-38" class="berc-done"></a>💡 `DRAW-38` Leader line crosses a wire, a part or text · impl: hard (NET-26) · [📖](checks/draw/draw-38.md) <!-- 31 Oct 2026 -->
 - <a id="draw-40" class="berc-done"></a>💡 `DRAW-40` Wiring much longer than it needs to be · impl: hard (NET-26) · [📖](checks/draw/draw-40.md) <!-- 31 Oct 2026 -->
 - <a id="draw-39" class="berc-done"></a>💡 `DRAW-39` Nets that run together drawn as single labels · impl: mid (NET-26, TOOL-22) · [📖](checks/draw/draw-39.md) <!-- 31 Oct 2026 -->
 - <a id="draw-41" class="berc-done"></a>💡 `DRAW-41` Wire bending right at a pin or a power symbol · impl: mid (NET-26) · [📖](checks/draw/draw-41.md) <!-- 31 Oct 2026 -->

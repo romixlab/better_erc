@@ -67,4 +67,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:b3577da2b091233b
 ```
 
+PIN-13 also fires on the test schematics of other checks: `lay-25_hot_diode`.
+
 <!-- berc:generated-end -->

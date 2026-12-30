@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-7` |
 
-**Missing:** most JTAG parts state no pull in the part data.
+**Missing:** JTAG parts whose reset state and pulls are not in the part data.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, part data.
 
@@ -43,7 +43,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DBG-21 #zwx    no pull resistor on U1.26 (TCK), and none inside the part: noise can clock or reset the JTAG port while no probe is connected
                             part U1, pin U1.26
                             related: net /TCK_1
-                            U1.26 at reset = high impedance (DST8 table 71 p. 48: no internal pull-up, an external one required; table 30 p. 32: clamp diode in an unpowered bank) (partdb builtin:efinix/t8.toml T8Q144)
+                            U1.26 at reset = high impedance (DST8 table 71 p. 48: no internal pull-up, an external one required; table 30 p. 32: clamp diode in an unpowered bank; DST8 table 41 p. 35, table 46 p. 36) (partdb builtin:efinix/t8.toml T8Q144)
                             fix: a resistor at the part, 1-100 kΩ: SWDIO, TMS and TDI up to the IO supply, SWCLK and TCK down or to the side the datasheet names, nTRST down where a probe drives it and up where none does
 ```
 

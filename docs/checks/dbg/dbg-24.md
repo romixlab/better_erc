@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on netlist (candidates: no FRAM/EEPROM, no backup supply |
+| suggestion | <span class="berc-dot berc-done">●</span> done | judgement, depends on netlist (candidates: no FRAM/EEPROM, no backup supply |
+
+**Data it needs:** graph, part classes, rails, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +25,20 @@
 **References.** AN4989 §6 (exception handling: where the faulting state comes from); the MCU's reference manual (reset and backup domain).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-24` reports on it.
+
+### `dbg-24_no_log_storage`
+
+```text
+  suggestion DBG-24 #8dq    the board has no EEPROM, FRAM, flash or card, and U1.3 (VBAT) is on the main supply, so the backup registers do not outlast a power cycle: only memory inside U1 can keep a reset cause or a crash log
+                            part U1
+                            related: pin U1.3
+                            fix: flash pages reserved for the log in the firmware plan, a small FRAM or EEPROM, or a cell or capacitor on VBAT
+```
+
+DBG-24 also fires on the test schematics of other checks: `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-4_crystal_pin_loads`, `dbg-6_free_adc_pin`, `dbg-6_unmeasured_rails`, `err-1_mcu_errata`, `i2c-12_smbus_devices`, `mux-7_signal_on_two_pins`, `mux-8_tolerant_pins`, `short-3_branches`.
+
 <!-- berc:generated-end -->

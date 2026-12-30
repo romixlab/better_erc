@@ -21,8 +21,8 @@ References used throughout:
 | Check | Severity | Status |
 |---|---|---|
 | [`LAY-1` Schematic and layout do not match](lay-1.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LAY-2` Part or test point outside its area](lay-2.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
-| [`LAY-3` Courtyard missing or uneven around its part](lay-3.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-2` Part or test point outside its area](lay-2.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LAY-3` Courtyard missing or uneven around its part](lay-3.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-4` Signal layer without a ground plane beside it](lay-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-5` Ground pours joined by too few stitching vias](lay-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-6` Polarized part without a pin-1 mark on the silk](lay-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
@@ -31,14 +31,14 @@ References used throughout:
 | [`LAY-9` No tooling holes or panel rails](lay-9.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-10` Large pad with a full paste aperture](lay-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`LAY-11` Small parts too close for hand assembly](lay-11.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LAY-12` Big through-hole pad in a plane without thermal relief](lay-12.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LAY-12` Big through-hole pad in a plane without thermal relief](lay-12.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LAY-13` Track barely touching a via or pad](lay-13.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-14` Creepage or clearance too small across high voltage](lay-14.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LAY-15` Mounting hole without a ground or isolation decision](lay-15.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LAY-15` Mounting hole without a ground or isolation decision](lay-15.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LAY-16` Trace width below the current it carries](lay-16.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-17` Decoupling capacitor far from its pin](lay-17.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-18` No keep-out under the antenna or around the crystal](lay-18.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LAY-19` Assembly drawing without marking codes](lay-19.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-19` Assembly drawing without marking codes](lay-19.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-20` Pin 1 turned differently on connectors of one type](lay-20.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`LAY-21` Silk without revision, date code or serial blank](lay-21.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-22` Copper or parts too close to the board edge or V-score](lay-22.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |

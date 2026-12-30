@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2 |
 
-**Missing:** cables, traces, a connector behind a transistor or diode.
+**Missing:** cables and traces: no source states what they carry.
 
 **Data it needs:** graph, part classes, values, rails, project file: connectors.contact_current.
 
@@ -71,6 +71,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J1 contact rating = 3 A (project pin-11_fuse_above_contacts.berc.toml connectors.J1.contact_current)
                             fix: a fuse rated at or below what the contacts carry, or more contacts in parallel or a connector with a higher rating
                             input in1:8e42ef520bcc601f
+```
+
+### `pin-11_series_switches`
+
+```text
+  warning    PIN-11 #54c    F1 between +12V and +12V_A carries 3 A for good, and the one contact of J2 in its path is rated for 1 A: an overload heats the contacts and the fuse does not open
+                            part F1, part J2
+                            related: net +12V, net +12V_A, net +12V_B
+                            F1 value = 3 A (sch pin-11_series_switches.kicad_sch)
+                            J2 contact rating = 1 A (project pin-11_series_switches.berc.toml connectors.J2.contact_current)
+                            fix: a fuse rated at or below what the contacts carry, or more contacts in parallel or a connector with a higher rating
+                            input in1:daebdb84d33e98c5
+  warning    PIN-11 #4qy    F2 between +24V_A and +24V_B carries 3 A for good, and the one contact of J3 in its path is rated for 1 A: an overload heats the contacts and the fuse does not open
+                            part F2, part J3
+                            related: net +24V, net +24V_A, net +24V_B
+                            F2 value = 3 A (sch pin-11_series_switches.kicad_sch)
+                            J3 contact rating = 1 A (project pin-11_series_switches.berc.toml connectors.J3.contact_current)
+                            fix: a fuse rated at or below what the contacts carry, or more contacts in parallel or a connector with a higher rating
+                            input in1:96c53a572f8c2337
 ```
 
 <!-- berc:generated-end -->

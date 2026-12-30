@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on CFG-5 |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on CFG-5 |
+
+**Missing:** the cells of KiCad tables; marking codes of parts whose datasheet gives them only in a drawing.
+
+**Data it needs:** graph, layout.
 
 <!-- berc:facts-end -->
 
@@ -25,4 +29,21 @@ Each of these parts needs its marking code in a text of the KiCad board file, on
 **References.** KLC F5.2 (fabrication layer content).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-19` reports on it.
+
+### `lay-19_look_alikes`
+
+```text
+  suggestion LAY-19 #kp6    parts with different part numbers look alike, and no text on the board gives their marking codes: SOT-23: Q1 (BSS138-7-F, marked K38), Q2 (EX3401) and Q3 (BSS138-7-F, marked K38)
+                            board lay-19_look_alikes
+                            related: part Q1, part Q2, part Q3
+                            board file = texts of the board and its footprints (pcb lay-19_look_alikes.kicad_pcb)
+                            marking of BSS138-7-F = K38 (datasheet DS30144 marking information p. 1)
+                            fix: write the marking code of each part on the fab layer beside it, or in a list with the designators; state a code that is not known here in a field `Marking` of the symbol
+                            input in1:282186582208ddc5
+```
+
 <!-- berc:generated-end -->

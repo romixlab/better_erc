@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, NET-7 |
 
-**Missing:** parts without errata in the part data; BCM2835 clock stretching.
+**Missing:** parts without errata in the part data; errata that depend on firmware settings or on a silicon revision the order code does not state.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
 
@@ -75,6 +75,41 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U10 erratum = ES0340 section 2.9.7 p. 23 (partdb builtin:st/stm32f103xc-xe.toml STM32F103xC/xD/xE)
                             fix: firmware that toggles SCL and SDA as open-drain outputs before it sets the peripheral up, then resets it with SWRST
                             input in1:4ab09055a75fe10e
+```
+
+### `err-1_mcu_errata`
+
+```text
+  warning    ERR-1 #m4q     U4 has erratum 2.8.1, which touches this circuit: U4.10 (PB10) in use while U4.4 (VREF+) has only C4 on it, so that the reference buffer inside the part drives it; each edge on them disturbs the reference voltage; on silicon revision X only those on PB10 and PB13 do
+                            part U4
+                            related: part C4, pin U4.4, pin U4.10
+                            U4 erratum = ES0430 section 2.8.1 p. 18 (partdb builtin:st/stm32g474.toml STM32G474)
+                            fix: other pins for the signals, with these held low, or an external reference on VREF+
+                            input in1:30fe096fdbca6f41
+  warning    ERR-1 #h1d     U9 has erratum 2.2.27, which touches this circuit: U9.4 (PC2_C) and U9.5 (PC3_C) wired to the PHY U10; MII does not work on these two pins
+                            part U9
+                            related: part U10, pin U9.4, pin U9.5
+                            U9 erratum = ES0392 section 2.2.27 p. 17 (partdb builtin:st/stm32h743.toml STM32H743)
+                            fix: RMII instead of MII, or a package that has PC2 and PC3 themselves
+                            input in1:555d6911bbc18db3
+  suggestion ERR-1 #z1m     U1 has erratum 2.2.1, which touches this circuit: U1.9 (PB4) used for something other than NJTRST, while J1 brings out the four-wire JTAG port (U1.5 (PA13/JTMS-SWDIO), U1.6 (PA14/JTCK-SWCLK), U1.7 (PA15/JTDI) and U1.8 (PB3/JTDO)); a debugger on four-wire JTAG loses its connection once firmware takes the pin
+                            part U1
+                            related: part J1, pin U1.5, pin U1.6, pin U1.7, pin U1.8, pin U1.9
+                            U1 erratum = ES0430 section 2.2.1 p. 7 (partdb builtin:st/stm32g474.toml STM32G474)
+                            fix: debug over SWD, or leave the pin to NJTRST
+                            input in1:7b1fea812ab27656
+  suggestion ERR-1 #4wy     U7 has erratum 2.2.5, which touches this circuit: U7.3 (VBAT) on the supply of the part itself, and crystal Y7 runs the clock of the backup domain; after a dip of the supply to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values
+                            part U7
+                            related: part Y7, pin U7.3
+                            U7 erratum = ES0431 section 2.2.5 p. 8 (partdb builtin:st/stm32g431.toml STM32G431)
+                            fix: firmware that resets the backup domain after each power-on reset, or a supply that falls below 100 mV for more than 200 ms before it rises again
+                            input in1:880992d23f3469bf
+  suggestion ERR-1 #2zt     U9 has erratum 2.2.33, which touches this circuit: U9.3 (VBAT) on a supply of its own, and crystal Y9 runs the clock of the backup domain; after VBAT dips to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values
+                            part U9
+                            related: part Y9, pin U9.3
+                            U9 erratum = ES0392 section 2.2.33 p. 19 (partdb builtin:st/stm32h743.toml STM32H743)
+                            fix: firmware that turns on the monitoring of the backup domain (MONEN), or a VBAT that falls below 100 mV for more than 200 ms before it rises again
+                            input in1:bf4b5506ec80a0d3
 ```
 
 <!-- berc:generated-end -->

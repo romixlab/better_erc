@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, RPT-2, CFG-2 |
 
-**Missing:** fault current, the time-current curve, derating over temperature.
+**Missing:** fault current, the time-current curve, derating above 70 °C and of fuses without `fuse_rerating_70`.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
@@ -68,6 +68,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:29659b2fedf0f454
 ```
 
-PIN-7 also fires on the test schematics of other checks: `pin-10_polyfuse_hold`.
+### `pin-7_hot_fuses`
+
+```text
+  warning    PIN-7 #5f7     Fuse F1 between +5V and +5V_A is rated 1 A and carries the 650 mA of +5V_A: a fuse carries 75 % of its rating for good, 600 mA here at 70 °C
+                            net +5V, net +5V_A, part F1
+                            ambient = 70 °C (project pin-7_hot_fuses.berc.toml intent.ambient)
+                            current at 70 °C against 25 °C = 80 % (datasheet LITTELFUSE-468 p. 2, temperature re-rating curve)
+                            +5V_A current = 650 mA (project pin-7_hot_fuses.berc.toml nets."+5V_A".current)
+                            F1 value = 1 A (sch pin-7_hot_fuses.kicad_sch)
+                            max_load = 0.75 (derived PIN-7 default)
+                            fix: a fuse rated for at least 1.08 A that still opens at the lowest fault current
+                            input in1:dd8ec80eecc3b5f2
+```
+
+PIN-7 also fires on the test schematics of other checks: `pin-10_polyfuse_hold`, `rate-3_fault_current`.
 
 <!-- berc:generated-end -->

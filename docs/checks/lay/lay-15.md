@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
-
-**Missing:** part bodies under the screw; zones count by their outline.
+| warning | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3 |
 
 **Data it needs:** graph, part classes, rails, layout.
 
@@ -39,6 +37,17 @@ Set them in the project file under `[checks."LAY-15"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-15` reports on it.
+
+### `lay-15_bodies_under_screws`
+
+```text
+  warning    LAY-15 #evs    the washer of an M3 screw in H1 (7 mm) covers the body of R1 on the top
+                            part H1
+                            related: part R1
+                            hole = 3.2 mm (pcb lay-15_bodies_under_screws.kicad_pcb)
+                            fastener = washer (derived LAY-15 default)
+                            fix: keep other copper and parts out of the circle under the screw, with a rule area on both outer layers
+```
 
 ### `lay-15_mounting_holes`
 

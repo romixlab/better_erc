@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-10, NET-12, CFG-2 |
 
-**Missing:** contention with another output, factory-test and fault states, inputs without a pull, MCUs other than STM32G0B1, G0C1, G474, H725 and H743.
+**Missing:** factory-test and fault states, MCUs other than STM32G0B1, G0C1, G474, H725 and H743.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`IO-3`](io-3.md).
 
@@ -37,6 +37,7 @@ Set them in the project file under `[checks."IO-9"]`, or for one run with `--set
 | Setting | Default | Meaning |
 |---|---|---|
 | `IO-9.high_min` | 0.7 | the share of the bootloader's high level that must be left at an input, behind series resistors, for it to read high |
+| `IO-9.series_min` | 330 Ω | the series resistance that keeps the current small enough when the bootloader and another output drive one line |
 
 ## Test schematics
 
@@ -65,6 +66,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: part R1, part U1, pin U2.9
                             U1.29 in the ROM bootloader = driven high (datasheet AN2606 table 112 p. 270, TX push-pull with a pull-up)
                             fix: move the control to a pin that the ROM bootloader leaves alone, or make its high level the harmless one
+```
+
+### `io-9_fought_outputs`
+
+```text
+  error      IO-9 #59z      U2.4 (Y) drives /FLOW_A all the time, and the ROM bootloader of U1 drives U1.29 (PA9) high on USART1 while it looks for a host: the two fight while the output is low
+                            net /FLOW_A, pin U1.29
+                            related: part U1, pin U2.4
+                            U1.29 in the ROM bootloader = driven high (datasheet AN2606 table 112 p. 270, TX push-pull with a pull-up)
+                            U2.4 = push-pull output (sch io-9_fought_outputs.kicad_sch)
+                            fix: a series resistor of at least 330 Ω, or the output on a pin that the ROM bootloader leaves alone
+  error      IO-9 #bcr      U3.4 (Y) drives /FLOW_B all the time, and the ROM bootloader of U1 drives U1.13 (PA2) high on USART2 while it looks for a host: the two fight while the output is low
+                            net /FLOW_B, pin U1.13
+                            related: part U1, pin U3.4
+                            U1.13 in the ROM bootloader = driven high (datasheet AN2606 table 112 p. 270, TX push-pull with a pull-up)
+                            U3.4 = push-pull output (sch io-9_fought_outputs.kicad_sch)
+                            fix: a series resistor of at least 330 Ω, or the output on a pin that the ROM bootloader leaves alone
 ```
 
 IO-9 also fires on the test schematics of other checks: `test-6_bring_up_nets`.

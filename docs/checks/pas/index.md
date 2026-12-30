@@ -97,7 +97,7 @@ References used throughout:
 | [`PAS-21` Mains or barrier capacitor without a safety rating](pas-21.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-22` Precision resistor drifts beyond its role's budget](pas-22.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-23` Thick-film resistors in a high-voltage measuring divider](pas-23.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`PAS-24` Resistor current noise above its share of the budget](pas-24.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`PAS-24` Resistor current noise above its share of the budget](pas-24.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-25` Current-sense shunt whose technology limits the accuracy](pas-25.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-26` Wirewound resistor where its inductance matters](pas-26.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-27` Resistor array with mixed potentials or roles](pas-27.md) | warning | <span class="berc-dot berc-done">●</span> done |
@@ -106,11 +106,11 @@ References used throughout:
 | [`PAS-30` Ferrite-core inductor saturates below the current limit](pas-30.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-31` Inductor core loss too high at the switching frequency](pas-31.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-32` Unshielded inductor near a magnetically sensitive circuit](pas-32.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`PAS-33` Inductor self-resonance below the frequencies it blocks](pas-33.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`PAS-33` Inductor self-resonance below the frequencies it blocks](pas-33.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-34` Ferrite bead where an inductance is needed](pas-34.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-35` Ferrite bead and low-ESR ceramics resonate undamped](pas-35.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-36` Common-mode choke wrong for the interface it sits on](pas-36.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`PAS-37` Coupled inductor and topology do not match](pas-37.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`PAS-37` Coupled inductor and topology do not match](pas-37.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-38` Inductor DCR sensing without temperature compensation](pas-38.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-39` Iron-powder inductor run hot](pas-39.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-40` Precision circuit with general-grade passives](pas-40.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
