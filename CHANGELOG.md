@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - Boards: a click in the panel dims the boards without a link to that one and removes none (VIEW-68).
+- Boards: needles that the project file links one by one are one link, and pin numbers are not cut off (VIEW-10).
 
 ## [0.34.0] - 2026-12-30
 

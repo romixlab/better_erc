@@ -160,8 +160,10 @@ fn bundled(tables: Vec<LinkTable>) -> Vec<Vec<LinkTable>> {
     let mut out: Vec<Vec<LinkTable>> = Vec::new();
     let mut needles: BTreeMap<(ItemRef, ItemRef), usize> = BTreeMap::new();
     for table in tables {
-        let is_needle =
-            table.map == "table" && table.orientations.iter().all(|o| o.rows.len() == 1);
+        // On a pad of its own by the number both have, on one pin of a connector by a table
+        let is_table = table.map == "table";
+        let mut ways = table.orientations.iter();
+        let is_needle = ways.all(|o| o.rows.len() == 1 && (is_table || o.unpaired.is_empty()));
         let ends = (
             board_of(&table.host.part.item),
             board_of(&table.far.part.item),

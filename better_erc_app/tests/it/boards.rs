@@ -125,6 +125,18 @@ fn needles_are_one_link() {
 }
 
 #[test]
+fn needles_that_the_project_file_links_one_by_one_are_one_link() {
+    let mut file = "[internals.dut]\nproject = \"dut\"\n".to_owned();
+    for needle in ["TP1", "TP2"] {
+        file += &format!("\n[parts.{needle}]\ninternals = \"dut:{needle}\"\n");
+    }
+    let name = "test-8_pogo_needles/test-8_pogo_needles";
+    let path = copy(name, "boards-needles-by-part", &file);
+    let h = app(options(vec![path], boards_view));
+    h.get_by_label("2 boards, 1 link");
+}
+
+#[test]
 fn a_project_without_links_says_how_to_link() {
     let mut h = app(options(
         vec![schematic("i2c-11_device_off_on_live_bus")],
