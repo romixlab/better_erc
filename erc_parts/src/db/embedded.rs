@@ -228,6 +228,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/lattice/ice40.toml"),
     ),
     (
+        "littelfuse/0603l.toml",
+        include_str!("../../parts/littelfuse/0603l.toml"),
+    ),
+    (
         "littelfuse/466.toml",
         include_str!("../../parts/littelfuse/466.toml"),
     ),
@@ -442,6 +446,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "psemi/pe4259.toml",
         include_str!("../../parts/psemi/pe4259.toml"),
+    ),
+    (
+        "raltron/rh100.toml",
+        include_str!("../../parts/raltron/rh100.toml"),
+    ),
+    (
+        "raltron/rt3215.toml",
+        include_str!("../../parts/raltron/rt3215.toml"),
     ),
     (
         "raspberrypi/cm4.toml",

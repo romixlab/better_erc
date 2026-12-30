@@ -1,0 +1,18 @@
+[docs]
+RH100 = "Raltron RH100 series, surface mount microprocessor crystal, October 2021"
+
+[[part]]
+name = "RH100"
+match = ["RH100-*"]
+
+[part.figures]
+cap_shunt = { max = 3.5e-12, doc = "RH100 specifications p. 1" }
+frequency_ageing = { max = 2e-6, doc = "RH100 specifications p. 1, first year" }
+
+# 18 pF, 20 ppm at 25 °C and 20 ppm over temperature
+[[part.variant]]
+match = ["RH100-12.???-18-2020-*"]
+figures.cap_load = { typ = 18e-12, doc = "RH100 part numbering system p. 1" }
+figures.esr = { max = 100.0, doc = "RH100 table 1 p. 1, 12.000 to 12.999 MHz" }
+figures.frequency_stability = { max = 20e-6, doc = "RH100 part numbering system p. 1" }
+figures.frequency_tolerance = { max = 20e-6, doc = "RH100 part numbering system p. 1" }
