@@ -650,6 +650,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a voltage reference's noise from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output",
     ),
     key(
+        "reference_voltage",
+        "V",
+        Bound::Any,
+        "the output of a voltage reference",
+    ),
+    key(
         "reset_delay",
         "s",
         Bound::Any,

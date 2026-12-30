@@ -30,6 +30,18 @@ match = ["REF50??I*"]
 figures.reference_drift = { typ = 2.5e-6, max = 3e-6, doc = "SBOS410O table 6.5 p. 7, high grade" }
 figures.reference_error = { max = 5e-4, doc = "SBOS410O table 6.5 p. 7, high grade" }
 
+[[part.variant]]
+match = ["REF5025A*"]
+figures.reference_drift = { typ = 3e-6, max = 8e-6, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+figures.reference_error = { max = 1e-3, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+
+[[part.variant]]
+match = ["REF5025I*"]
+figures.reference_drift = { typ = 2.5e-6, max = 3e-6, doc = "SBOS410O table 6.5 p. 7, high grade" }
+figures.reference_error = { max = 5e-4, doc = "SBOS410O table 6.5 p. 7, high grade" }
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+
 [[part]]
 name = "REF50xxE"
 match = ["REF50??E*"]
@@ -49,3 +61,7 @@ doc = "SBOS410O section 8.4.1 p. 26"
 
 [part.precision]
 doc = "SBOS410O section 1 p. 1, enhanced grade"
+
+[[part.variant]]
+match = ["REF5025E*"]
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O table 6.6 p. 9" }

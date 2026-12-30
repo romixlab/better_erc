@@ -165,6 +165,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reference_drift` | 1/K | | How far the output of a voltage reference moves per kelvin, as a fraction: 8e-6 for 8 ppm/°C |
 | `reference_error` | | `max` | The initial accuracy of a voltage reference at 25 °C, as a fraction: 1e-3 for ±0.1 % |
 | `reference_noise` | | | The noise of a voltage reference from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output: 3e-6 for 3 µVpp/V |
+| `reference_voltage` | V | | The output of a voltage reference, usually a figure of a variant |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
 | `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
 | `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
