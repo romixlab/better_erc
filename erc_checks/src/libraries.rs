@@ -4,6 +4,7 @@
 
 use crate::ctx::Config;
 use crate::meta::Param;
+use crate::model3d::Extents;
 use erc_model::SymbolDef;
 use erc_model::layout::Layout;
 use std::collections::{BTreeMap, BTreeSet};
@@ -91,5 +92,7 @@ pub enum ModelFile {
         unit_mm: f64,
         /// How far the model reaches out of the courtyard, mm; `None` without a courtyard or a mesh
         overhang_mm: Option<f64>,
+        /// The box around the model in the footprint's 3D frame; `None` without a mesh
+        extents: Option<Extents>,
     },
 }

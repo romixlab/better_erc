@@ -793,7 +793,8 @@ impl<'a> Ctx<'a> {
     }
 
     /// The 3D models of each footprint of the board: in the layout's order, empty without the libraries or a layout.
-    /// The engine reads them before it runs a check that declares both needs (Need::Libraries, Need::Layout)
+    /// The engine reads them before it runs a check that needs the layout (Need::Layout) and either the libraries
+    /// (Need::Libraries) or, where it can do without, their setting [`READ`](crate::libraries::READ)
     pub fn footprint_models(&self) -> &[FootprintModels] {
         self.footprint_models
             .get_or_init(|| match (self.libraries, &self.board().layout) {

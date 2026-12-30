@@ -886,8 +886,10 @@ fn pass(
     // Here and not by the first check that asks: the STEP mesher works on the thread pool the checks run on, so
     // checks waiting for the models would keep it from finishing them
     let reads_models = |c: &&dyn Check| {
-        let needs = c.meta().needs;
-        needs.contains(&Need::Libraries) && needs.contains(&Need::Layout)
+        let meta = c.meta();
+        let asks = meta.needs.contains(&Need::Libraries)
+            || meta.params.iter().any(|p| p.name == crate::libraries::READ.name);
+        asks && meta.needs.contains(&Need::Layout)
     };
     if runnable.iter().any(reads_models) {
         cx.footprint_models();
