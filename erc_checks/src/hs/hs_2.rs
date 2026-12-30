@@ -249,7 +249,7 @@ fn crossed_pairs(cx: &Ctx) -> BTreeMap<Link, Vec<Joined>> {
                 let Some(link) = swappable(cx, (p, end), (q, far_end)) else {
                     continue;
                 };
-                if followed_by_hs_7(cx, p, q, &path) {
+                if followed_by_hs_7(cx, p, q) {
                     continue;
                 }
                 let joint = joints

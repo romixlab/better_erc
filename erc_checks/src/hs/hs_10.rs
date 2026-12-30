@@ -1,18 +1,19 @@
 //! `HS-10` Differential pair polarity swapped
 
+use super::hs_7::judged_half;
 use super::pair_links::{MAX_HOPS, end_net, is_endpoint, is_usb_connector, line_paths, usb_half};
 use crate::meta::*;
 use crate::mux::mux_pins::shown;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_analysis::conduction::{Mode, Path};
+use erc_analysis::conduction::Mode;
 use erc_analysis::graph::net_pins;
-use erc_analysis::interface::{is_high_speed_lane, usb_data};
+use erc_analysis::interface::is_high_speed_lane;
 use erc_analysis::names::{Half, pair_halves};
 use erc_analysis::pins::named_pins;
 use erc_model::class::ConnectorKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 pub struct Hs10;
 
@@ -62,7 +63,7 @@ impl Check for Hs10 {
 
     /// Pairs of USB 2.0, HDMI and DisplayPort by the names of the pins at both ends, followed through series parts:
     /// P arrives on N and N on P. PCIe and USB 3 receivers invert by themselves, and of other links nothing says
-    /// whether they can. A USB pair that `HS-7` follows, and a pair with an end the part data gives a polarity
+    /// whether they can. A USB pair that `HS-7` judges, and a pair with an end the part data gives a polarity
     /// setting, are left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -123,7 +124,7 @@ fn joints(cx: &Ctx) -> BTreeMap<JointKey, Joint> {
                 let Some(link) = link(cx, (p, end), (q, far_end)) else {
                     continue;
                 };
-                if can_swap(cx, p) || can_swap(cx, q) || followed_by_hs_7(cx, p, q, &path) {
+                if can_swap(cx, p) || can_swap(cx, q) || followed_by_hs_7(cx, p, q) {
                     continue;
                 }
                 let joint = out
@@ -228,22 +229,12 @@ pub(crate) fn can_swap(cx: &Ctx, pin: PinId) -> bool {
     })
 }
 
-/// Whether `HS-7` follows this line too: from a USB connector through parts of two pins to an IC pin whose name
-/// says D+ or D-
-pub(super) fn followed_by_hs_7(cx: &Ctx, p: PinId, q: PinId, path: &Path) -> bool {
-    let b = cx.board();
-    let is_connector = |pin: &PinId| is_usb_connector(cx.classes().get(b.pin(*pin).part));
-    let named = [p, q]
-        .iter()
-        .filter(|pin| !is_connector(pin))
-        .all(|pin| usb_data(&b.pin(*pin).name).is_some());
-    let two_pins = cx
-        .conduction()
-        .parts(path)
-        .collect::<BTreeSet<_>>()
-        .into_iter()
-        .all(|part| b.part(part).pins.len() == 2);
-    [p, q].iter().any(is_connector) && named && two_pins
+/// Whether `HS-7` judges this line: from a USB connector to an IC pin whose name says D+ or D-
+pub(super) fn followed_by_hs_7(cx: &Ctx, p: PinId, q: PinId) -> bool {
+    let is_connector =
+        |pin: PinId| is_usb_connector(cx.classes().get(cx.board().pin(pin).part));
+    (is_connector(p) && judged_half(cx, q).is_some())
+        || (is_connector(q) && judged_half(cx, p).is_some())
 }
 
 inventory::submit!(Registered(&Hs10));
@@ -252,13 +243,13 @@ inventory::submit!(Registered(&Hs10));
 mod tests {
     #[test]
     fn pairs_crossed() {
-        // The MCU U1 and the hub U2 on the board, the hub and J1 behind the switch U3, and one lane between U4 and
-        // the HDMI connector J2. Right: the other HDMI lanes, the hub at J3, and a crossed PCIe pair, which inverts
+        // The MCU U1 and the hub U2 on the board, and one lane between U4 and the HDMI connector J2. Right: the
+        // other HDMI lanes, the hub at J3, and a crossed PCIe pair, which inverts. HS-7 reports the hub and J1
+        // behind the switch U3.
         let found = crate::testing::fingerprints(&super::Hs10, "hs-10_pair_polarity");
         assert_eq!(
             found,
             [
-                "HS-10:part J1|part U2|pin J1.2|pin J1.3|pin U2.3|pin U2.4",
                 "HS-10:part J2|part U4|pin J2.10|pin J2.12|pin U4.1|pin U4.2",
                 "HS-10:part U1|part U2|pin U1.32|pin U1.33|pin U2.1|pin U2.2",
             ],

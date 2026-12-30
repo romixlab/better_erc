@@ -50,10 +50,22 @@ pub(super) fn is_endpoint(class: PartClass) -> bool {
 
 /// The net of a pin that ends a line: connected, no rail, and not passed on by a channel of the pin's own part
 pub(super) fn end_net(cx: &Ctx, pin: PinId) -> Option<NetId> {
-    let part = cx.board().pin(pin).part;
     let net = connected(cx, pin).filter(|n| !cx.power().is_power_net(*n))?;
-    let passed_on = cx.conduction().edges_at(net).any(|e| e.part == part);
-    (!passed_on).then_some(net)
+    (!passes_on(cx, pin, net)).then_some(net)
+}
+
+/// Whether the part of a pin takes the line on `net` on to another line. The pull resistors, clamps and terminations
+/// inside a transceiver go to its rails and pass nothing on, and neither does a channel to a pin that is left open.
+pub(super) fn passes_on(cx: &Ctx, pin: PinId, net: NetId) -> bool {
+    let b = cx.board();
+    let part = b.pin(pin).part;
+    cx.conduction().edges_at(net).any(|e| {
+        let far = e.far(net);
+        e.part == part
+            && keeps_line(e.element)
+            && !cx.power().is_power_net(far)
+            && net_pins(b, far).any(|p| b.pin(p).part != part)
+    })
 }
 
 /// The USB 2.0 data line a USB connector's or an IC's pin is: by a Type-C contact's number, by its name, or by the

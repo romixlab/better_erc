@@ -476,7 +476,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="hs-4" class="berc-done"></a>⚠️ `HS-4` Differential pair asymmetry · impl: easy (netlist) · [📖](checks/hs/hs-4.md) <!-- CHK-190 -->
 - <a id="hs-5" class="berc-done"></a>⚠️ `HS-5` USB D+/D- series resistors missing or not wanted · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-5.md) <!-- CHK-110; split 21 Oct 2026: HS-6 -->
 - <a id="hs-6" class="berc-done"></a>⚠️ `HS-6` USB D+ pull-up doubled or missing · impl: mid (NET-7, IMP-9) · [📖](checks/hs/hs-6.md) <!-- from HS-5 -->
-- <a id="hs-7" class="berc-in-progress"></a>🛑 `HS-7` USB D+ and D- swapped · impl: easy (netlist) · [📖](checks/hs/hs-7.md) <!-- 21 Oct 2026 -->
+- <a id="hs-7" class="berc-done"></a>🛑 `HS-7` USB D+ and D- swapped · impl: easy (netlist) · [📖](checks/hs/hs-7.md) <!-- 21 Oct 2026 -->
 - <a id="hs-8" class="berc-in-progress"></a>⚠️ `HS-8` Protection capacitance too high for the data rate · impl: mid (NET-7, CFG-2) · [📖](checks/hs/hs-8.md) <!-- 21 Oct 2026 -->
 - <a id="hs-9" class="berc-done"></a>💡 `HS-9` Common-mode choke on USB 3 or PCIe lanes · impl: easy (netlist) · [📖](checks/hs/hs-9.md) <!-- 21 Oct 2026 -->
 - <a id="hs-10" class="berc-in-progress"></a>🛑 `HS-10` Differential pair polarity swapped · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-10.md) <!-- 21 Oct 2026 -->
