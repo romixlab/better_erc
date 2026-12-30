@@ -84,7 +84,7 @@ fn by_reference<'c>(
 }
 
 /// The pins of a part a key means: those of that number, else those of that name, without case and overbars
-fn pins_of(board: &Board, part: PartId, key: &str) -> Vec<PinId> {
+pub(crate) fn pins_of(board: &Board, part: PartId, key: &str) -> Vec<PinId> {
     let pins = &board.part(part).pins;
     let with = |is_it: &dyn Fn(PinId) -> bool| -> Vec<PinId> {
         pins.iter().copied().filter(|p| is_it(*p)).collect()
@@ -172,14 +172,38 @@ fn unknown_pins(table: &Table, parts: &[(&Board, PartId)], misfits: &mut Vec<Mis
         if parts.iter().all(|(b, p)| pins_of(b, *p, name).is_empty()) {
             misfits.push(Misfit {
                 key: format!("{}.{}", table.key, toml_key(name)),
-                message: format!(
-                    "{} has no pin {name}; its pins: {}",
-                    board.part(*first).designator,
-                    listed(board, *first)
-                ),
+                message: no_pin(board, *first, name),
             });
         }
     }
+}
+
+fn no_pin(board: &Board, part: PartId, name: &str) -> String {
+    format!(
+        "{} has no pin {name}; its pins: {}",
+        board.part(part).designator,
+        listed(board, part)
+    )
+}
+
+/// The keys of `[parts.REF.holds]` that the part has no pin for
+fn unknown_holds(config: &Config, board: &Board, designator: &str) -> Vec<Misfit> {
+    let (Some(stated), Some(part)) = (
+        config.part_settings(board, true, designator),
+        board.part_by_designator(designator),
+    ) else {
+        return Vec::new();
+    };
+    let missing = stated
+        .holds
+        .keys()
+        .filter(|name| pins_of(board, part, name).is_empty());
+    missing
+        .map(|name| Misfit {
+            key: format!("parts.{}.holds.{}", toml_key(designator), toml_key(name)),
+            message: no_pin(board, part, name),
+        })
+        .collect()
 }
 
 /// The base design and every variant of a board
@@ -200,6 +224,7 @@ pub fn misfits(design: &Design, config: &Config) -> Vec<Misfit> {
             ) {
                 unknown_pins(&table, &[(host, part)], &mut out);
             }
+            out.extend(unknown_holds(config, host, designator));
         }
     }
     let mut matched: BTreeMap<String, Vec<(&Board, PartId)>> = BTreeMap::new();

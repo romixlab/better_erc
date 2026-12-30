@@ -1,6 +1,7 @@
 use super::intent::{
     ConnectorFacts, Debounce, Environment, Intent, UsbRole, UsbUse, absent_connectors,
 };
+use super::holds::{CardPresent, Hold};
 use super::nets::SleepLevel;
 use super::rgmii::{DelaySide, RgmiiDelay};
 use super::stated_facts::{Leakage, Mounting, PowerSource, Stage};
@@ -813,6 +814,27 @@ fn rgmii_delays() {
             "{told}"
         );
     }
+}
+
+#[test]
+fn holds_of_pins_and_the_level_of_a_card() {
+    let c = config(
+        "[parts.U1.holds]\nPA0 = \"pull_up\"\n7 = \"pull_down\"\nCKE = \"low\"\nCS = \"high\"\n[parts.J1]\ncard_present = \"low\"\n",
+    );
+    let holds = &c.parts["U1"].holds;
+    assert_eq!(holds["PA0"], Hold::PullUp);
+    assert_eq!(holds["7"], Hold::PullDown);
+    assert_eq!(holds["CKE"], Hold::Low);
+    assert_eq!(holds["CS"], Hold::High);
+    assert_eq!(c.parts["J1"].card_present, Some(CardPresent::Low));
+    assert_eq!(c.parts["U1"].card_present, None);
+    assert_eq!(
+        err("[parts.U1.holds]\nPA0 = \"up\"\n"),
+        "b.berc.toml: parts.U1.holds.PA0: pull_up, pull_down, low or high, not \"up\""
+    );
+    assert!(
+        err("[parts.J1]\ncard_present = true\n").starts_with("b.berc.toml: parts.J1.card_present")
+    );
 }
 
 #[test]

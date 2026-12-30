@@ -86,6 +86,10 @@ fn a_pin_that_is_not_there_names_those_that_are() {
         told("[functions.PMIC]\n9 = \"reset\"\n"),
         [format!("functions.PMIC.9: {pins}")]
     );
+    assert_eq!(
+        told("[parts.U2.holds]\nIRQ = \"pull_up\"\n9 = \"low\"\n"),
+        [format!("parts.U2.holds.9: {pins}")]
+    );
 }
 
 #[test]

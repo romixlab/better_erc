@@ -82,6 +82,7 @@ pub mod blocks;
 pub mod derating;
 pub mod edit;
 pub mod functions;
+pub mod holds;
 pub mod intent;
 mod links;
 mod measure;
@@ -695,6 +696,8 @@ fn read_part(
             "cable" => s.cable = Some(read_cable(r, &p, v)?),
             "functions" => s.functions = functions::read_pins(r, &p, v)?,
             "rgmii_delay" => s.rgmii_delay = Some(rgmii::read(r, &p, v)?),
+            "holds" => s.holds = holds::read(r, &p, v)?,
+            "card_present" => s.card_present = Some(holds::read_card_present(r, &p, v)?),
             "pins" => {
                 for (n, v) in r.table(&p, v)? {
                     let pin = crate::internals::def::read_pin(&format!("{p}.{}", toml_key(n)), v)
