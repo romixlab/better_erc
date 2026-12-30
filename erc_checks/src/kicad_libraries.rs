@@ -166,6 +166,10 @@ fn model_file(m: &ModelReport) -> ModelFile {
             unit: a.unit.clone(),
             unit_mm: a.unit_mm,
             overhang_mm: a.courtyard.as_ref().map(|c| c.overhang),
+            // The models' y axis points up, a footprint's down
+            covers_mm: a
+                .extents
+                .map(|e| [[e.min[0], -e.max[1]], [e.max[0], -e.min[1]]]),
         },
         (Resolved::Found { .. }, None) => m
             .broken_step()

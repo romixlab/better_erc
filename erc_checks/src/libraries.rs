@@ -91,5 +91,8 @@ pub enum ModelFile {
         unit_mm: f64,
         /// How far the model reaches out of the courtyard, mm; `None` without a courtyard or a mesh
         overhang_mm: Option<f64>,
+        /// The smallest and the largest corner of the box it covers seen from above, in the footprint's own frame (mm,
+        /// y down); `None` without a mesh
+        covers_mm: Option<[[f64; 2]; 2]>,
     },
 }
