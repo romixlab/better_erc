@@ -24,6 +24,7 @@ pub(super) static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
+        Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
     ],
