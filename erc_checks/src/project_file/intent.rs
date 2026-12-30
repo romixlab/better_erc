@@ -54,6 +54,8 @@ pub struct Intent {
     pub ambient: Option<(f64, f64)>,
     /// The voltage an isolation barrier must hold, volts RMS
     pub isolation_voltage: Option<f64>,
+    /// The voltage that stands across an isolation barrier all the time, volts RMS
+    pub isolation_working_voltage: Option<f64>,
     /// Firmware is updated in the field
     pub field_updatable: Option<bool>,
     /// The product knows the time of day, also after its power was off
@@ -84,6 +86,7 @@ impl Intent {
         match key {
             "ambient" => self.ambient.is_some(),
             "isolation_voltage" => self.isolation_voltage.is_some(),
+            "isolation_working_voltage" => self.isolation_working_voltage.is_some(),
             "field_updatable" => self.field_updatable.is_some(),
             "keeps_time" => self.keeps_time.is_some(),
             "environment" => self.environment.is_some(),
@@ -110,6 +113,9 @@ impl Intent {
     pub fn overlay(&mut self, other: &Intent) {
         self.ambient = other.ambient.or(self.ambient);
         self.isolation_voltage = other.isolation_voltage.or(self.isolation_voltage);
+        self.isolation_working_voltage = other
+            .isolation_working_voltage
+            .or(self.isolation_working_voltage);
         self.field_updatable = other.field_updatable.or(self.field_updatable);
         self.keeps_time = other.keeps_time.or(self.keeps_time);
         self.audio = other.audio.or(self.audio);
@@ -293,6 +299,9 @@ pub(super) fn read(r: &mut Reader, v: &Value, intent: &mut Intent) -> Result<(),
             "ambient" => intent.ambient = Some(ambient(r, &p, v)?),
             "isolation_voltage" => {
                 intent.isolation_voltage = Some(measure::positive(r, &p, v, Unit::Volt)?);
+            }
+            "isolation_working_voltage" => {
+                intent.isolation_working_voltage = Some(measure::positive(r, &p, v, Unit::Volt)?);
             }
             "field_updatable" => intent.field_updatable = Some(r.boolean(&p, v)?),
             "keeps_time" => intent.keeps_time = Some(r.boolean(&p, v)?),

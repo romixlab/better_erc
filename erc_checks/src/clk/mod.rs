@@ -25,7 +25,9 @@ mod clk_parts;
 
 use crate::Ctx;
 use erc_analysis::pin_name::{PinFunction, active_low, states};
-use erc_model::{EcadPinType, NetId, PartId, PinId};
+use erc_analysis::pins::named_pins;
+use erc_model::part_data::ResetCapacitor;
+use erc_model::{EcadPinType, NetId, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A reset input: a pin of a fitted IC, MCU, SoC or FPGA whose name states reset, of a type that is no output or
@@ -139,6 +141,28 @@ pub(crate) fn active_low_reset_nets(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
 /// Whether a pin is also the part's own power-good output (`RUN_PG` of a compute module), which the part holds itself
 fn gives_power_good(cx: &Ctx, pin: PinId) -> bool {
     states(cx.board().pin(pin).function_text(), PinFunction::PowerGood)
+}
+
+/// The reset inputs on a net that take no capacitor straight on the pin, by the part database, and what the maker
+/// wants instead: the strictest of them where several share the net
+pub(crate) fn capacitor_rule(cx: &Ctx, pins: &[PinId]) -> Option<(ResetCapacitor, Provenance)> {
+    let rules: Vec<(ResetCapacitor, Provenance)> = pins
+        .iter()
+        .filter_map(|pin| {
+            let part = cx.board().pin(*pin).part;
+            let entry = cx.part_data().get(part)?;
+            let data = entry.data.pins.iter().find(|data| {
+                data.reset_capacitor.is_some()
+                    && named_pins(cx.view(), part, &data.names).contains(pin)
+            })?;
+            let source = Provenance::Datasheet {
+                doc: data.doc.clone(),
+            };
+            Some((data.reset_capacitor?, source))
+        })
+        .collect();
+    let none = rules.iter().find(|(rule, _)| *rule == ResetCapacitor::None);
+    none.or(rules.first()).cloned()
 }
 
 /// The push-pull outputs (pin type `output`) of fitted parts on a net

@@ -18,11 +18,11 @@
 
 **Example.** An RP2350's `RUN` has 10 kΩ and 100 nF, and the pin also goes to the SWD header: without the capacitor, that header and whatever cable hangs on it feed noise straight into the reset.
 
-**How to check.** Reset-role pins (`IMP-1`) whose net has no capacitor to ground. A pin that shares its name with a reset but does another job is left out: `RUN` of a converter, which enables it (`ITH/RUN`), and a flash's `HOLD/RESET/IO3` that goes to a controller as a data line. It is one only when the flash's IO2 goes to the same controller; with IO2 (`WP`) elsewhere, a spare pin of the controller drives the reset, and the check judges it.
+**How to check.** Reset-role pins (`IMP-1`) whose net has no capacitor to ground. A pin that shares its name with a reset but does another job is left out: `RUN` of a converter, which enables it (`ITH/RUN`), and a flash's `HOLD/RESET/IO3` that goes to a controller as a data line. It is one only when the flash's IO2 goes to the same controller; with IO2 (`WP`) elsewhere, a spare pin of the controller drives the reset, and the check judges it. Some makers forbid a capacitor straight on the pin, and the part data says so with [`reset_capacitor`](../../part-database.md). A PIC32's `MCLR` must move fast for the programmer, so its capacitor goes behind 470 Ω to 1 kΩ, and one there counts. The AM62x allow no slow edge on their resets, so nothing is reported on them.
 
 **Fix.** 10-100 nF (1 µF where a power-up delay is wanted), within the driver's capability to pull it low.
 
-**References.** ESP32 checklist; AN5096 §1.3.2, §6.1.2; Wikipedia, Power-on reset.
+**References.** ESP32 checklist; AN5096 §1.3.2, §6.1.2; DS70005439B §9; SPRAD21 §6.1.4.1; Wikipedia, Power-on reset.
 
 <!-- berc:generated (written by `just book`) -->
 

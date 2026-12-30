@@ -105,6 +105,7 @@ life_years = 10
 |---|---|
 | `ambient` | the range of temperatures around the board, in °C, with both `min` and `max` |
 | `isolation_voltage` | the voltage an isolation barrier must hold, in volts RMS |
+| `isolation_working_voltage` | the voltage that stands across an isolation barrier all the time, in volts RMS, such as the mains |
 | `field_updatable` | `true` when the firmware is updated after the product has shipped |
 | `keeps_time` | `true` when the product must know the time of day, also after its power was off |
 | `environment` | where the product works, as a list: `automotive` (in a road vehicle), `industrial` (in a plant, a machine or outdoors), `sulfur` (sulfur compounds in the air, as near rubber, engines, sewage or livestock), or `vibration`. An empty list, `[]`, states that none of them applies |

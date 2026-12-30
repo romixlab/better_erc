@@ -57,6 +57,17 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A card-detect level with a card that firmware does not expect is found (MEM-5).
 - A DRAM reset or clock enable that the controller holds low from power-up is no finding (MEM-10).
 - An Ethernet PHY reset that ends before the time the datasheet asks for is found (ETH-12).
+- `SER-21`: Transistors between RTS, DTR and an MCU that cannot reset it or start its bootloader; channels of an FT2232H.
+- `DRV-21`: Gates with a Zener or a diode that stays off are judged.
+- `DRV-15`: Bridges of bipolar transistors and bridges with a current-sense resistor are judged.
+- `LVL-3`: Translators whose only pull-ups are inside them, such as the TXS0102, are judged too.
+- `I2C-5`: Collisions that no setting of an address pin on a jumper or a controller avoids.
+- `GND-6`: The working voltage of isolation parts against `intent.isolation_working_voltage`; ratings of ISOM8600, TLP2270 and VO1400AEF.
+- Part data: `reset_capacitor` for reset inputs that take no capacitor straight on the pin, with the PIC32 and AM62x.
+
+### Changed
+
+- `CLK-6`, `CLK-7`: No capacitor asked for straight on the reset pin of a PIC32 or an AM62x.
 
 ## [0.35.0] - 2026-12-30
 

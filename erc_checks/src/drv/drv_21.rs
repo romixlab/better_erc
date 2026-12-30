@@ -84,7 +84,7 @@ fn judge(cx: &Ctx, fet: &Fet) -> Option<Finding> {
     let rated = rated(cx, fet.part, "vgs_th")?;
     let (min, max) = (rated.figure.min?, rated.figure.max?);
     let source = volts(cx, fet.base)?.max;
-    let open = Network::around(cx, fet.gate, None, |_| false)?;
+    let open = Network::with_diodes(cx, fet.gate, None)?;
     let controls = controls(cx, fet, &open);
     if controls.is_empty() && !driven(cx, &open) {
         return None;
@@ -93,7 +93,7 @@ fn judge(cx: &Ctx, fet: &Fet) -> Option<Finding> {
     let held = std::iter::once(None)
         .chain(controls.into_iter().map(Some))
         .find_map(|closed| {
-            let network = Network::around(cx, fet.gate, closed, |_| false)?;
+            let network = Network::with_diodes(cx, fet.gate, closed)?;
             let above = network.rest(cx)?.volts - source;
             let vgs = match fet.channel {
                 Channel::N => above,
@@ -160,6 +160,7 @@ fn finding(cx: &Ctx, fet: &Fet, held: &Held, rated: &Rated, (min, max): (f64, f6
         .related_nets([fet.source, fet.drain])
         .related_parts(held.closed.map(|e| e.part))
         .related_parts(resistors.iter().copied())
+        .related_parts(held.network.diodes())
         .message(format!(
             "{name} is neither off nor on {state}: its gate rests {vgs} from its source, and its threshold is {} to {}",
             volt(min),
@@ -217,6 +218,19 @@ mod tests {
                 "DRV-21:net /GATE2|part Q2",
                 "DRV-21:net /GATE7|part Q7"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn diodes_and_zeners_that_stay_off() {
+        // SW1 leaves Q1 0.75 V on 12 V, with a 10 V Zener between gate and source; the divider R3 and R4 leaves Q2
+        // 0.89 V, with a diode over its gate resistor. Right: Q3, whose gate a diode to ground holds lower than the
+        // divider would, and Q4 (470k in place of 150k)
+        let found = crate::testing::fingerprints(&super::Drv21, "drv-21_gate_with_diodes");
+        assert_eq!(
+            found,
+            ["DRV-21:net /GATE1|part Q1", "DRV-21:net /GATE2|part Q2"],
             "{found:?}"
         );
     }

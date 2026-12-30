@@ -17,6 +17,9 @@ pub struct Gnd6;
 /// The project's key for the voltage a barrier must hold
 const REQUIRED: &str = "intent.isolation_voltage";
 
+/// The project's key for the voltage that stands across the barrier all the time
+const WORKING: &str = "intent.isolation_working_voltage";
+
 static META: CheckMeta = CheckMeta {
     id: "GND-6",
     category: "GND",
@@ -60,6 +63,21 @@ impl Rating {
         read("isolation_rms", false).or_else(|| read("isolation_dc", true))
     }
 
+    /// The working voltage in the part database (VIOWM)
+    fn of_working(cx: &Ctx, part: PartId) -> Option<Rating> {
+        let figure = cx
+            .part_data()
+            .get(part)?
+            .data
+            .figures
+            .get("isolation_working_rms")?;
+        Some(Rating {
+            volts: figure.max?,
+            dc: false,
+            source: Some(datasheet(figure)),
+        })
+    }
+
     /// The least that holds `required` volts RMS
     fn least(&self, required: f64) -> f64 {
         if self.dc { required * SQRT_2 } else { required }
@@ -68,6 +86,13 @@ impl Rating {
     fn shown(&self) -> String {
         volts(self.volts, self.dc)
     }
+}
+
+/// What a part holds too little of, each with the voltage that the project asks for
+#[derive(Default)]
+struct Short {
+    withstand: Option<(Rating, f64)>,
+    working: Option<(Rating, f64)>,
 }
 
 /// `3.75 kV RMS`, `5.66 kV DC`
@@ -82,8 +107,9 @@ impl Check for Gnd6 {
     }
 
     /// Every part between two isolated grounds with a rating: barrier parts and capacitors by the part database, a
-    /// capacitor without a safety class also by the voltage it states. Barrier parts with no rating are noted. A
-    /// capacitor that does not belong across a barrier is `GND-5`'s.
+    /// capacitor without a safety class also by the voltage it states. Barrier parts with no rating are noted. With a
+    /// working voltage in the project the working ratings are compared as well. A capacitor that does not belong
+    /// across a barrier is `GND-5`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(required) = cx.config().intent.isolation_voltage else {
             return Vec::new();
@@ -97,6 +123,8 @@ impl Check for Gnd6 {
         }
         let mut out = Vec::new();
         let mut unrated = Vec::new();
+        let working = cx.config().intent.isolation_working_voltage;
+        let mut no_working = Vec::new();
         for part in cx.view().fitted_components() {
             let barrier = isolation.is_barrier(part);
             let capacitor = capacitors.contains(&part);
@@ -115,14 +143,27 @@ impl Check for Gnd6 {
                     source: None,
                 })
             });
+            let mut short = Short::default();
             match rating {
-                Some(r) if r.volts < r.least(required) => {
-                    let grounds = [pair.0, pair.1].map(|d| isolation.ground(cx, d));
-                    out.push(finding(cx, part, grounds, &r, required));
-                }
+                Some(r) if r.volts < r.least(required) => short.withstand = Some((r, required)),
                 None if barrier => unrated.push(part),
                 _ => {}
             }
+            if let Some(working) = working {
+                match Rating::of_working(cx, part) {
+                    Some(r) if r.volts < working => short.working = Some((r, working)),
+                    None if barrier => no_working.push(part),
+                    _ => {}
+                }
+            }
+            let grounds = [pair.0, pair.1].map(|d| isolation.ground(cx, d));
+            out.extend(finding(cx, part, grounds, short));
+        }
+        if !no_working.is_empty() {
+            cx.note(format!(
+                "GND-6: no working voltage of the isolation is known for {}: give `isolation_working_rms` in a part file of the project",
+                designators(cx, no_working)
+            ));
         }
         if !unrated.is_empty() {
             cx.note(format!(
@@ -134,43 +175,74 @@ impl Check for Gnd6 {
     }
 }
 
-fn finding(cx: &Ctx, part: PartId, grounds: [NetId; 2], rating: &Rating, required: f64) -> Finding {
+fn finding(cx: &Ctx, part: PartId, grounds: [NetId; 2], short: Short) -> Option<Finding> {
     let b = cx.board();
     let name = &b.part(part).designator;
     let [one, two] = grounds.map(|g| &b.net(g).name);
-    let needed = volts(required, false);
-    let peak = if rating.dc {
-        format!(", a peak of {}", about(rating.least(required), Unit::Volt))
-    } else {
-        String::new()
-    };
-    let source = rating
-        .source
-        .clone()
-        .unwrap_or_else(|| Provenance::Derived {
-            rule: "the voltage the capacitor states".into(),
-        });
-    cx.finding(&META)
-        .part(part)
-        .related_nets(grounds)
-        .message(format!(
-            "{} {name} holds {} between {one} and {two}, and the barrier must hold {needed}{peak}",
-            cx.classes().get(part).describe(),
-            rating.shown()
-        ))
-        .fact(format!("{name} rating"), rating.shown(), source)
-        .fact(
-            "isolation voltage",
-            &needed,
-            Provenance::ProjectFile {
-                file: cx.config().file.clone().unwrap_or_default(),
-                key: REQUIRED.to_owned(),
-            },
-        )
-        .input(format!("{name}.rating"), rating.volts)
-        .input(REQUIRED, required)
-        .fix("a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks")
-        .build()
+    let mut said = Vec::new();
+    if let Some((rating, required)) = &short.withstand {
+        let peak = if rating.dc {
+            format!(", a peak of {}", about(rating.least(*required), Unit::Volt))
+        } else {
+            String::new()
+        };
+        said.push(format!(
+            "holds {} between {one} and {two}, and the barrier must hold {}{peak}",
+            rating.shown(),
+            volts(*required, false)
+        ));
+    }
+    if let Some((rating, working)) = &short.working {
+        said.push(format!(
+            "is made for {} all the time between {one} and {two}, and {} stands there",
+            rating.shown(),
+            volts(*working, false)
+        ));
+    }
+    if said.is_empty() {
+        return None;
+    }
+    let mut f = cx.finding(&META).part(part).related_nets(grounds).message(format!(
+        "{} {name} {}",
+        cx.classes().get(part).describe(),
+        said.join("; it ")
+    ));
+    let rows = [
+        (short.withstand, "rating", "isolation voltage", REQUIRED),
+        (
+            short.working,
+            "working voltage",
+            "isolation working voltage",
+            WORKING,
+        ),
+    ];
+    for (row, of_part, of_project, key) in rows {
+        let Some((rating, asked)) = row else {
+            continue;
+        };
+        let source = rating
+            .source
+            .clone()
+            .unwrap_or_else(|| Provenance::Derived {
+                rule: "the voltage the capacitor states".into(),
+            });
+        f = f
+            .fact(format!("{name} {of_part}"), rating.shown(), source)
+            .fact(
+                of_project,
+                volts(asked, false),
+                Provenance::ProjectFile {
+                    file: cx.config().file.clone().unwrap_or_default(),
+                    key: key.to_owned(),
+                },
+            )
+            .input(format!("{name}.{of_part}"), rating.volts)
+            .input(key, asked);
+    }
+    Some(
+        f.fix("a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks")
+            .build(),
+    )
 }
 
 inventory::submit!(Registered(&Gnd6));
@@ -196,6 +268,34 @@ mod tests {
         opts.config.intent.isolation_voltage = Some(3000.0);
         let found = fingerprints_with(&Gnd6, SCHEMATIC, &opts);
         assert_eq!(found, ["GND-6:part C1"], "{found:?}");
+    }
+
+    #[test]
+    fn the_voltage_that_stands_there() {
+        // 600 V is above the 500 V that U1 is made for. U2 has no working voltage in its data: a note
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.intent.isolation_voltage = Some(1000.0);
+        opts.config.intent.isolation_working_voltage = Some(600.0);
+        let found = fingerprints_with(&Gnd6, SCHEMATIC, &opts);
+        assert_eq!(found, ["GND-6:part U1"], "{found:?}");
+        let report = report_with(&Gnd6, SCHEMATIC, &opts);
+        assert!(
+            report
+                .notes
+                .iter()
+                .any(|n| n.message.starts_with("GND-6: no working voltage")),
+            "{:?}",
+            report.notes
+        );
+        opts.config.intent.isolation_working_voltage = Some(230.0);
+        assert!(fingerprints_with(&Gnd6, SCHEMATIC, &opts).is_empty());
+    }
+
+    #[test]
+    fn parts_in_use() {
+        // A barrier for 1 kV: the ISOM8600 U1 holds 707 V and U2, a TLP2270, 5 kV; U3 is a VO1400AEF with 3.75 kV
+        let found = fingerprints(&Gnd6, "gnd-6_coupler_ratings");
+        assert_eq!(found, ["GND-6:part U1"], "{found:?}");
     }
 
     #[test]

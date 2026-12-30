@@ -1,0 +1,11 @@
+[docs]
+DS70005439B = "Microchip Basic 32-Bit MCU Design and Troubleshooting Checklist, DS70005439B"
+
+[[part]]
+name = "PIC32MM, PIC32MX, PIC32MK, PIC32MZ"
+match = ["PIC32MM*", "PIC32MX*", "PIC32MK*", "PIC32MZ*"]
+
+[[part.pin]]
+names = ["MCLR"]
+reset_capacitor = "behind_resistor"
+doc = "DS70005439B section 9 p. 26, p. 31, 470 Ω to 1 kΩ in between"

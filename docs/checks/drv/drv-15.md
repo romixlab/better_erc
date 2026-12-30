@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Nodes with a MOSFET to a rail and one to ground, and the resistors, NOT gates and transistor inverters between their gates and the signals.
+**Looks at.** Nodes with a MOSFET to a rail and one to ground, or two bipolar transistors so placed, and the resistors, NOT gates and transistor inverters between their gates or bases and the signals.
 
 **What it catches.** A half bridge whose high-side and low-side gates are driven by one PWM signal and its logic inverse (an inverter gate, a transistor inverter), with nothing that inserts a delay between one FET turning off and the other turning on.
 
@@ -20,7 +20,7 @@
 
 **Example.** A motor half bridge with the low side driven through a 74LVC1G04 from the high side's PWM: the inverter's few nanoseconds of delay are far shorter than the FET's turn-off time, both conduct at every edge.
 
-**How to check.** Follow both gates back through resistors, through a NOT gate (a unit of a logic part with one input and one output drawn with an inversion bubble) and through an N-channel or NPN transistor with a pull-up. When both ways meet at one signal, with an inverter on the way, and the two MOSFETs conduct at opposite levels of it, they switch over at the same edge. A capacitor, a diode or an inductor on the way may make the dead time, so such a bridge is not reported. Gates that an MCU or a gate driver drives are not judged, and neither is a push-pull pair with both gates on one net.
+**How to check.** Follow both gates back through resistors, through a NOT gate (a unit of a logic part with one input and one output drawn with an inversion bubble) and through an N-channel or NPN transistor with a pull-up. When both ways meet at one signal, with an inverter on the way, and the two transistors conduct at opposite levels of it, they switch over at the same edge. A current-sense resistor of up to 1 Ω between a source or emitter and its ground or rail changes nothing. A bipolar pair is judged when the class of each transistor is NPN or PNP. A capacitor, a diode or an inductor on the way may make the dead time, so such a bridge is not reported. Gates that an MCU or a gate driver drives are not judged, and neither is a push-pull pair with both gates on one net.
 
 **Fix.** A half-bridge driver with dead time, two PWM channels with dead-time insertion (complementary timer outputs), or an RC-diode delay on each turn-on.
 

@@ -1,11 +1,13 @@
 //! `CLK-7` No capacitor on a reset input
 
-use super::active_low_reset_nets;
+use super::{active_low_reset_nets, capacitor_rule};
 use crate::board_facts::{Damage, Fact, FactRules, Follows, leads_to_host};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
+use erc_analysis::access::series_neighbours;
 use erc_analysis::supply::caps_to_ground;
+use erc_model::part_data::ResetCapacitor;
 
 pub struct Clk7;
 
@@ -39,26 +41,43 @@ impl Check for Clk7 {
     }
 
     /// An active-low reset net (reset inputs by name, [`super::is_active_low`]) with no fitted capacitor to a
-    /// ground
+    /// ground. Quiet on a pin that the part database wants without one; where it wants the capacitor behind a series
+    /// resistor, one there counts and the fix says so.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in active_low_reset_nets(cx) {
-            if !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty() {
+            let filtered = |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
+            if filtered(net) {
                 continue;
             }
-            out.push(
-                pins.iter()
-                    .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
-                    .message(format!(
-                        "{} on {}: an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
-                        pin_list(cx, &pins),
-                        b.net(net).name
-                    ))
-                    .follows(Fact::HostBoard, leads_to_host(cx, net))
-                    .fix("10-100 nF to ground (1 µF where a power-up delay is wanted), within what the drivers can pull low")
-                    .build(),
-            );
+            let rule = match capacitor_rule(cx, &pins) {
+                Some((ResetCapacitor::None, _)) => continue,
+                Some((ResetCapacitor::BehindResistor, source)) => {
+                    let far = series_neighbours(cx.view(), cx.classes(), cx.power(), net);
+                    if far.into_iter().any(|(_, far)| filtered(far)) {
+                        continue;
+                    }
+                    Some(source)
+                }
+                None => None,
+            };
+            let found = pins
+                .iter()
+                .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                .message(format!(
+                    "{} on {}: an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
+                    pin_list(cx, &pins),
+                    b.net(net).name
+                ))
+                .follows(Fact::HostBoard, leads_to_host(cx, net));
+            let found = match rule {
+                Some(source) => found
+                    .fact("capacitor on the reset pin", "behind a series resistor", source)
+                    .fix("100 nF to ground behind a series resistor of 470 Ω to 1 kΩ, with the programmer on the side of the pin: a capacitor straight on the pin keeps it from moving fast enough"),
+                None => found.fix("10-100 nF to ground (1 µF where a power-up delay is wanted), within what the drivers can pull low"),
+            };
+            out.push(found.build());
         }
         out
     }
@@ -76,6 +95,30 @@ mod tests {
             ["CLK-7:net /NRST|pin U1.3", "CLK-7:net /PHY_RST|pin U2.3"],
             "{found:?}"
         );
+    }
+
+    /// U1 takes its capacitor behind a resistor and has none. Quiet: U2 with one there, and U3 and U4, which take none.
+    /// U5 has one behind a resistor, but nothing says that its maker wants it there
+    #[test]
+    fn pins_that_take_no_capacitor() {
+        let sheet = "clk-7_reset_capacitor_rules";
+        let found = crate::testing::fingerprints(&super::Clk7, sheet);
+        assert_eq!(
+            found,
+            ["CLK-7:net /RST1|pin U1.3", "CLK-7:net /RST5|pin U5.3"],
+            "{found:?}"
+        );
+        let report = crate::testing::report_with(
+            &super::Clk7,
+            sheet,
+            &crate::testing::with_project(sheet),
+        );
+        let fixes: Vec<bool> = report
+            .findings
+            .iter()
+            .map(|f| f.fix.as_ref().is_some_and(|t| t.contains("behind a series")))
+            .collect();
+        assert_eq!(fixes.iter().filter(|other| **other).count(), 1, "{fixes:?}");
     }
 
     /// Quiet: `ITH/RUN` of the converter U1 and the flash U2, whose `HOLD/RESET/IO3` goes to the MCU as a data line

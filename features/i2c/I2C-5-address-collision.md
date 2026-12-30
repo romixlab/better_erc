@@ -7,4 +7,6 @@ code:
   - erc_checks/src/i2c/i2c_5.rs
 ---
 
-Missing: parts whose strap is a controller pin or a jumper.
+A strap on a controller pin or a jumper counts where no setting of it avoids the collision.
+
+Missing: the level that firmware gives a strap on a controller pin; 10-bit addresses.

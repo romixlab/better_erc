@@ -9,6 +9,7 @@ class = "solid-state relay"
 [part.figures]
 forward_current_max = { max = 0.05, doc = "D84724 absolute maximum ratings p. 2" }
 forward_voltage = { min = 0.8, typ = 1.2, max = 1.5, doc = "D84724 electrical characteristics p. 3, 5 mA" }
+isolation_rms = { max = 3750.0, doc = "D84724 safety and insulation ratings p. 4, UL 1577, 1 minute" }
 led_trigger_current = { typ = 2.5e-3, max = 5e-3, doc = "D84724 electrical characteristics p. 3, 100 mA load, 25 °C" }
 
 [[part.optocoupler]]
