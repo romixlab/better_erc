@@ -61,7 +61,8 @@ struct Port {
 /// A resistor and capacitor network from a pin to a ground
 struct Network {
     ground: NetId,
-    capacitors: Vec<PartId>,
+    /// The capacitors on the way one after the other, each with those side by side to it
+    capacitors: Vec<Vec<PartId>>,
     resistor: bool,
 }
 
@@ -257,7 +258,14 @@ fn networks(cx: &Ctx, net: NetId) -> Vec<Network> {
             for i in &path.edges {
                 let edge = &graph.edges[*i];
                 match edge.element {
-                    Element::Capacitor(_) => found.capacitors.push(edge.part),
+                    Element::Capacitor(_) => found.capacitors.push(
+                        graph
+                            .edges_at(edge.a)
+                            .filter(|e| e.far(edge.a) == edge.b)
+                            .filter(|e| matches!(e.element, Element::Capacitor(_)))
+                            .map(|e| e.part)
+                            .collect(),
+                    ),
                     Element::Resistor(_) => found.resistor = true,
                     Element::Short | Element::Ferrite => {}
                     _ => return None,
@@ -343,10 +351,11 @@ fn to_chassis(cx: &Ctx, port: &Port) -> BTreeSet<PartId> {
         .filter(|net| !cx.power().is_ground(*net))
         .flat_map(|net| networks(cx, net))
         .filter(|network| is_chassis(cx, network.ground))
-        .filter_map(|network| match network.capacitors[..] {
-            [capacitor] => Some(capacitor),
+        .filter_map(|network| match &network.capacitors[..] {
+            [side_by_side] => Some(side_by_side.clone()),
             _ => None,
         })
+        .flatten()
         .collect()
 }
 
@@ -371,13 +380,13 @@ fn judged(cx: &Ctx, port: &Port) -> Vec<Finding> {
             }
             End::Terminated(networks) => networks,
         };
-        capacitors.extend(networks.iter().flat_map(|n| &n.capacitors));
+        capacitors.extend(networks.iter().flat_map(|n| n.capacitors.iter().flatten()));
         if networks.iter().any(|n| is_chassis(cx, n.ground)) {
             continue;
         }
         for network in networks {
             let (parts, pins) = to_ground.entry(network.ground).or_default();
-            parts.extend(network.capacitors);
+            parts.extend(network.capacitors.into_iter().flatten());
             pins.push(pin);
         }
     }
@@ -515,13 +524,13 @@ fn phy_side(cx: &Ctx, pin: PinId) -> Option<Finding> {
     Some(
         cx.finding(&META)
             .pin(pin)
-            .parts(network.capacitors.iter().copied())
+            .parts(network.capacitors.iter().flatten().copied())
             .related_nets([network.ground])
             .message(format!(
                 "{} is a centre tap on the side of the PHY and is terminated to {} through {}: the Bob Smith network belongs on the side of the cable",
                 pin_list(cx, &[pin]),
                 cx.board().net(network.ground).name,
-                designators(cx, network.capacitors.iter().copied())
+                designators(cx, network.capacitors.iter().flatten().copied())
             ))
             .fix("the network on the cable-side centre tap; the PHY-side tap as the PHY's datasheet shows")
             .build(),
