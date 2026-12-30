@@ -137,6 +137,7 @@ pub(super) fn backup_supply(
         "on a supply of its own"
     };
     Some(Circuit {
+        named: Vec::new(),
         pins: named_pins(cx.view(), part, &backup_name),
         text: format!(
             "{how}, and crystal {} runs the clock of the backup domain",
@@ -175,6 +176,7 @@ pub(super) fn phy_on(cx: &Ctx, part: PartId, names: &[String]) -> Option<Circuit
         })
         .collect();
     (!pins.is_empty()).then(|| Circuit {
+        named: Vec::new(),
         text: format!("wired to the PHY {}", designators(cx, phys.iter().copied())),
         pins,
         parts: phys,
