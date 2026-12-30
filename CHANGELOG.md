@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A transformer whose ratio or primary inductance does not suit its flyback converter is reported (PAS-37).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
