@@ -1,0 +1,157 @@
+# What better_erc finds on pas-1_converter_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-12"
+subjects = ["part L1"]
+
+[[finding]]
+check = "BOM-12"
+subjects = ["part L2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pas-1_converter_parts"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U6"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R11", "part R12", "part R21", "part R22", "part R31", "part R32", "part R41", "part R42"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC4"]
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net +12V"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net +3V3"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW1", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW2", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW3", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW4", "part U4"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C13", "part C21", "part C23", "part C31", "part C34", "part C41", "part C44", "part C51", "part C52", "part C61"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R12", "part R21", "part R22", "part R31", "part R32", "part R41"]
+
+[[finding]]
+check = "PAS-1"
+subjects = ["part C34", "pin U3.6"]
+
+[[finding]]
+check = "PAS-1"
+subjects = ["part C51", "pin U5.3"]
+
+[[finding]]
+check = "PAS-1"
+subjects = ["part L1", "pin U1.3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +12V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

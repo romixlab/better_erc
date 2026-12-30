@@ -1,0 +1,183 @@
+# What better_erc finds on dec-6_set_frequency.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R12", "part R20", "part R22", "part R52"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dec-6_set_frequency"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R11", "part R12", "part R21", "part R22", "part R51", "part R52"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_E"]
+
+[[finding]]
+check = "DEC-6"
+subjects = ["net +12V_C", "part U3"]
+confidence = "estimate"
+
+[[finding]]
+check = "DEC-6"
+subjects = ["net +5V_A", "part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW1_C", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW1_D", "part U4"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_A", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_B", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_E", "part U5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C5", "part C9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J5", "part J9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R12", "part R20", "part R22", "part R30", "part R40", "part R51"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board dec-6_set_frequency"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +24V", "pin J9.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +24V", "pin J9.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +24V", "pin J9.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +24V", "part J9", "part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "RAIL-12"
+subjects = ["net +24V", "net +5V_B", "part U2"]
+
+[[finding]]
+check = "RAIL-16"
+subjects = ["pin U5.2"]
+
+[[finding]]
+check = "RAIL-17"
+subjects = ["pin U5.2"]
+
+[[finding]]
+check = "RAIL-22"
+subjects = ["part L2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U5", "pin U5.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /RT_E", "pin U5.2"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /SW1_C", "pin U3.2"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /SW1_D", "pin U4.2"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /SW2_C", "pin U3.3"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /SW2_D", "pin U4.3"]

@@ -1,0 +1,157 @@
+# What better_erc finds on lvl-6_free_bank.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lvl-6_free_bank"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /AUX_A_2V5", "pin U6.5", "pin U7.3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /AUX_B_2V5", "pin U6.4", "pin U7.4"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /CTRL_A_1V8", "pin U4.5", "pin U5.3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /CTRL_B_1V8", "pin U4.4", "pin U5.4"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /LINK_RX_1V8", "pin U2.4", "pin U3.4"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /LINK_TX_1V8", "pin U2.5", "pin U3.3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "LEAK-3"
+subjects = ["part U8"]
+
+[[finding]]
+check = "LVL-5"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LVL-5"
+subjects = ["part U4"]
+
+[[finding]]
+check = "LVL-5"
+subjects = ["part U6"]
+
+[[finding]]
+check = "LVL-6"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LVL-6"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LVL-7"
+subjects = ["net +1V8", "net +3V3", "part U1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V2", "pin J1.4"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J1.3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +2V5", "pin J1.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

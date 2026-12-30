@@ -1,0 +1,221 @@
+# What better_erc finds on logic-1_contradicting_outputs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board logic-1_contradicting_outputs"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U21"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /DIN_A", "pin J2.1", "pin U7.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /DIN_B", "pin J2.2", "pin U8.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /DOUT", "pin J2.3", "pin U7.5", "pin U8.5"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V2_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V2_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V5_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V5_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_B"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /MODE", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /MODE", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_ON", "pin U5.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_ON", "pin U6.3"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U7", "part U8"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +5V", "part U20", "part U21", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /DIN_A", "pin U7.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /DIN_B", "pin U8.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /IO_SEL", "part Q5"]
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO_A", "pin U1.4", "pin U1.5"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net /MODE", "pin U1.3"]
+confidence = "candidate"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /BUF_SEL", "pin U7.4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U1", "part U20", "part U3", "part U8"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board logic-1_contradicting_outputs"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V2_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V2_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V5_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V5_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /MODE"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /PWR_ON"]

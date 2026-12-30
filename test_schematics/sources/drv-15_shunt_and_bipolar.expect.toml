@@ -1,0 +1,164 @@
+# What better_erc finds on drv-15_shunt_and_bipolar.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R11", "part R15", "part R16", "part R3", "part R7", "part R8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-15_shunt_and_bipolar"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q10", "part Q4", "part Q5", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /HI_3", "pin J1.3", "pin U4.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LO_3", "pin J1.4", "pin U5.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LO_4", "pin J1.6", "pin U6.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PWM_1", "pin J1.1", "pin U1.2", "pin U2.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PWM_2", "pin J1.2", "pin U3.2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DRV-15"
+subjects = ["net /NODE_1", "part Q1", "part Q2"]
+
+[[finding]]
+check = "DRV-15"
+subjects = ["net /NODE_2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /BI_2", "pin Q5.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /BI_4", "pin Q10.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /HI_3", "pin U4.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /LO_3", "pin U5.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /LO_4", "pin U6.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /PWM_1", "pin U1.2", "pin U2.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /PWM_2", "pin U3.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /BL_IN2", "pin U3.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /BL_IN4", "pin U6.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GH_IN1", "pin U1.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GH_IN3", "pin U4.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GL_IN1", "pin U2.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GL_IN3", "pin U5.4"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board drv-15_shunt_and_bipolar"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J2.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

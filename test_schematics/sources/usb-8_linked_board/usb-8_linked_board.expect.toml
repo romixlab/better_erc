@@ -1,0 +1,101 @@
+# What better_erc finds on usb-8_linked_board.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board usb"]
+linked_own = true
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board usb-8_linked_board"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+linked_own = true
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3"]
+linked_own = true
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_A = usb/+3V3_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_A = usb/VBUS_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_B = usb/VBUS_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VBUS_A = usb/VBUS_A"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VBUS_B = usb/VBUS_B"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS_B", "part J3"]
+linked_own = true
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /VBUS_A = usb/VBUS_A", "pin usb/J2.A4", "pin usb/J2.A9", "pin usb/J2.B4", "pin usb/J2.B9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /VBUS_B = usb/VBUS_B", "pin usb/J3.A4", "pin usb/J3.A9", "pin usb/J3.B4", "pin usb/J3.B9"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /VBUS_A = usb/VBUS_A", "pin usb/J2.A4", "pin usb/J2.A9", "pin usb/J2.B4", "pin usb/J2.B9"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /VBUS_B = usb/VBUS_B", "pin usb/J3.A4", "pin usb/J3.A9", "pin usb/J3.B4", "pin usb/J3.B9"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board usb-8_linked_board"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_A = usb/+3V3_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_A = usb/VBUS_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_B = usb/VBUS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = usb/GND"]
+
+[[finding]]
+check = "USB-8"
+subjects = ["part usb/J2", "part usb/R1", "part usb/R2"]

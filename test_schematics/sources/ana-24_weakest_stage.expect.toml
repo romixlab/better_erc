@@ -1,0 +1,118 @@
+# What better_erc finds on ana-24_weakest_stage.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-24_weakest_stage"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U13", "part U3", "part U5", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U2", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /REF_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /REF_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /REF_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /REF_D"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /AMP_B", "pin U6.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SIG_A", "pin U3.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SIG_C", "pin U10.2", "pin U9.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /REF_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /REF_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /REF_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /REF_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

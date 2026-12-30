@@ -1,0 +1,106 @@
+# What better_erc finds on rate-29_parallel_jumpers.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-11"
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rate-29_parallel_jumpers"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V", "net +5V_A", "net +5V_B", "net +5V_C"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rate-29_parallel_jumpers"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "RATE-29"
+subjects = ["net +5V", "net +5V_A", "part R1", "part R2"]
+confidence = "estimate"
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +5V_A", "part R1", "part R2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +5V_B", "part R3", "part R4"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +5V_C", "part R5", "part R6"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

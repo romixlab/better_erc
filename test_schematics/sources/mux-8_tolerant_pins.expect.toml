@@ -54,6 +54,11 @@ check = "CONN-4"
 subjects = ["part J2"]
 
 [[finding]]
+check = "DBG-24"
+subjects = ["part U1", "part U2", "part U3"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2", "part U3"]
 

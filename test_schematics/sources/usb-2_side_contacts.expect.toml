@@ -240,6 +240,10 @@ check = "TEST-4"
 subjects = ["net GND"]
 
 [[finding]]
+check = "USB-18"
+subjects = ["net /CC1_2", "net /CC2_2", "part J2"]
+
+[[finding]]
 check = "USB-2"
 subjects = ["part J1", "part U1", "pin J1.A8", "pin J1.B8"]
 

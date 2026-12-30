@@ -1,0 +1,69 @@
+# What better_erc finds on mem-3_internal_pulls.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "MEM-1"
+subjects = ["part J1", "pin J1.1", "pin J1.2", "pin J1.3", "pin J1.7", "pin J1.8"]
+
+[[finding]]
+check = "MEM-1"
+subjects = ["part J2", "pin J2.1", "pin J2.2", "pin J2.3", "pin J2.7", "pin J2.8"]
+
+[[finding]]
+check = "MEM-3"
+subjects = ["net /DET2", "part J2", "pin J2.9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.4"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J2.4"]
+
+[[finding]]
+check = "SEQ-3"
+subjects = ["net +3V3", "part J1"]
+
+[[finding]]
+check = "SEQ-3"
+subjects = ["net +3V3", "part J2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

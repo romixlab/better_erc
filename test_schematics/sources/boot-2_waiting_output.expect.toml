@@ -1,0 +1,107 @@
+# What better_erc finds on boot-2_waiting_output.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board boot-2_waiting_output"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOOT-2"
+subjects = ["pin U3.61"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /GNSS_RST1", "pin U2.6"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /GNSS_RST2", "pin U4.6"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /NRST1", "pin U1.7"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /NRST2", "pin U3.7"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-13"
+subjects = ["net /GNSS_RST1", "pin U2.6"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /GNSS_RST1", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /GNSS_RST2", "part U4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GNSS_RST1", "pin U2.6"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GNSS_RST2", "pin U4.6"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.7"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /GNSS_RST1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /GNSS_RST2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /NRST1", "pin U1.7"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /NRST2", "pin U3.7"]

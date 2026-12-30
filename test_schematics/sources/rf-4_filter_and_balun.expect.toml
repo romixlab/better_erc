@@ -1,0 +1,42 @@
+# What better_erc finds on rf-4_filter_and_balun.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part FL1", "part FL2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part T1", "part T2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RF-4"
+subjects = ["part AE1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

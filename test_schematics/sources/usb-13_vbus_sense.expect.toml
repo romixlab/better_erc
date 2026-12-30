@@ -232,6 +232,10 @@ check = "USB-13"
 subjects = ["net /VBUS_3", "pin U3.14"]
 
 [[finding]]
+check = "USB-18"
+subjects = ["net /CC1_2", "net /CC2_2", "part J2"]
+
+[[finding]]
 check = "USB-2"
 subjects = ["part J2", "part U21", "pin J2.A5", "pin J2.B5"]
 confidence = "estimate"

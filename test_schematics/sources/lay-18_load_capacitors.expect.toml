@@ -1,0 +1,41 @@
+# What better_erc finds on lay-18_load_capacitors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-18_load_capacitors"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2"]
+
+[[finding]]
+check = "LAY-18"
+subjects = ["part Y1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-18_load_capacitors"]
+
+[[finding]]
+check = "LAY-4"
+subjects = ["board lay-18_load_capacitors"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1", "part C2", "part C3", "part C4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part Y1", "part Y2"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net /GND", "part R1", "part R2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

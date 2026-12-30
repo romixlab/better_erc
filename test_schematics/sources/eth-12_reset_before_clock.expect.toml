@@ -85,6 +85,14 @@ check = "ETH-12"
 subjects = ["pin U2.15"]
 
 [[finding]]
+check = "ETH-12"
+subjects = ["pin U4.15"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U5.15"]
+
+[[finding]]
 check = "LOGIC-8"
 subjects = ["net /PHY1_RST", "part U1"]
 

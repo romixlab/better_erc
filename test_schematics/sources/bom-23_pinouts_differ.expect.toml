@@ -1,0 +1,43 @@
+# What better_erc finds on bom-23_pinouts_differ.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-23"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /EN_A", "pin Q1.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /EN_B", "pin Q2.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_A", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_B", "part Q2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /EN_A", "pin Q1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /EN_B", "pin Q2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_A", "pin Q1.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_B", "pin Q2.3"]

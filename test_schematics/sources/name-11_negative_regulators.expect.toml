@@ -1,0 +1,107 @@
+# What better_erc finds on name-11_negative_regulators.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R1", "part R3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board name-11_negative_regulators"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_INV"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /-12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /-24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC_BIAS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /-24V"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW1", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW2", "part U2"]
+
+[[finding]]
+check = "NAME-11"
+subjects = ["net /VCC_BIAS"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+12V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /-24V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "SHORT-5"
+subjects = ["net /+5V_INV", "part U1", "pin U1.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_INV"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /-12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /-24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC_BIAS"]
+
+[[finding]]
+check = "WIRE-14"
+subjects = ["net /+5V_INV", "part U1", "pin U1.2"]

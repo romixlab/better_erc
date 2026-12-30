@@ -127,6 +127,10 @@ check = "TEST-4"
 subjects = ["net VBUS"]
 
 [[finding]]
+check = "USB-12"
+subjects = ["part J1", "pin U1.4"]
+
+[[finding]]
 check = "WIRE-1"
 subjects = ["net /CAN3_L", "pin J7.2"]
 

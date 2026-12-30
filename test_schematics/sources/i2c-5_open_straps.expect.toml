@@ -1,0 +1,118 @@
+# What better_erc finds on i2c-5_open_straps.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board i2c-5_open_straps"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_A", "net /SDA_A"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_B", "net /SDA_B"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_C", "net /SDA_C"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_D", "net /SDA_D"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U10"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "I2C-5"
+subjects = ["part U1", "part U11", "part U2"]
+
+[[finding]]
+check = "I2C-5"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "I2C-5"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_B"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_D"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_B"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_D"]
+cause = "DBG-18"

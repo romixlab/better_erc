@@ -1,0 +1,79 @@
+# What better_erc finds on eth-1_tap_supply.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part FB1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part T1", "part T2", "part T3", "part T4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3", "net /P2_VDDA"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VLAN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /P2_VDDA"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +3V3", "net /P2_VDDA", "part FB1"]
+
+[[finding]]
+check = "ETH-1"
+subjects = ["part U1", "pin T1.2", "pin T1.7"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /P2_VDDA"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /P2_VDDA"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VLAN"]

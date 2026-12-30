@@ -1,0 +1,215 @@
+# What better_erc finds on name-8_set_over_i2c.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board name-8_set_over_i2c"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL", "net /SDA"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_3", "net /SDA_3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+9V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_OUT"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC_1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC_2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC_3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin U2.4"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin U3.4"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin U4.4"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+24V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /ILIM_1", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /ILIM_2", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /ILIM_3", "part U4"]
+
+[[finding]]
+check = "I2C-5"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C14", "part C20", "part C24", "part C30"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R11", "part R3"]
+
+[[finding]]
+check = "NAME-8"
+subjects = ["net /+5V", "part U2"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+24V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.1", "pin U2.2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.1", "pin U3.2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.1", "pin U4.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+9V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_OUT"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC_1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC_2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC_3"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_3"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_3"]
+cause = "DBG-18"
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /DR1H_1", "net /DR1L_1", "pin U2.1", "pin U2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /DR1H_2", "net /DR1L_2", "pin U3.1", "pin U3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /DR1H_3", "net /DR1L_3", "pin U4.1", "pin U4.2"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ILIM_1", "item label SW1_1", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ILIM_2", "item label SW1_2", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ILIM_3", "item label SW1_3", "sheet /"]
+
+[[finding]]
+check = "WIRE-7"
+subjects = ["pin C12.1", "pin U2.16"]
+
+[[finding]]
+check = "WIRE-7"
+subjects = ["pin C22.1", "pin U3.16"]
+
+[[finding]]
+check = "WIRE-7"
+subjects = ["pin C32.1", "pin U4.16"]

@@ -1,0 +1,93 @@
+# What better_erc finds on bom-18_left_out.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C1", "part C11", "part C12", "part C13", "part C2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bom-18_left_out"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J11", "part J12", "part J13"]
+
+[[finding]]
+check = "BOM-18"
+subjects = ["pin U1.3"]
+
+[[finding]]
+check = "BOM-18"
+subjects = ["pin U3.3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+12V", "pin U1.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+12V", "pin U2.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+12V", "pin U3.2"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+12V", "part U2", "part U3"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C11", "part C3"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J1", "part J11"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

@@ -1,0 +1,137 @@
+# What better_erc finds on lay-25_hot_diode.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL", "net /SDA"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "I2C-1"
+subjects = ["net /SCL", "net /SDA"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /SCL", "pin U2.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-25_hot_diode"]
+
+[[finding]]
+check = "LAY-25"
+subjects = ["part D1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part D1"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part J1", "part U2", "part Y1"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part D1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part U2", "part Y1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1"]
+
+[[finding]]
+check = "PIN-13"
+subjects = ["net /+5V", "net /VIN", "part D1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /VIN", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /VIN", "pin J1.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.3", "pin U2.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA"]
+cause = "DBG-18"
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SCL", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SDA", "pin U2.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /XIN", "net /XOUT", "pin Y1.1", "pin Y1.2"]

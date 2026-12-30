@@ -25,6 +25,10 @@ check = "BOM-14"
 subjects = ["part U2"]
 
 [[finding]]
+check = "BOM-7"
+subjects = ["part D2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 

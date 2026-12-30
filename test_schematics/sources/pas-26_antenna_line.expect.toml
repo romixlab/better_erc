@@ -1,0 +1,87 @@
+# What better_erc finds on pas-26_antenna_line.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R3", "part R5"]
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pas-26_antenna_line"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2", "part AE3", "part AE4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "PAS-26"
+subjects = ["part R1"]
+confidence = "estimate"
+
+[[finding]]
+check = "PAS-26"
+subjects = ["part R2"]
+confidence = "estimate"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "RF-2"
+subjects = ["part AE1"]
+
+[[finding]]
+check = "RF-2"
+subjects = ["part AE2"]
+
+[[finding]]
+check = "RF-2"
+subjects = ["part AE3"]
+
+[[finding]]
+check = "RF-2"
+subjects = ["part AE4"]
+
+[[finding]]
+check = "RF-4"
+subjects = ["part AE1"]
+
+[[finding]]
+check = "RF-4"
+subjects = ["part AE2"]
+
+[[finding]]
+check = "RF-4"
+subjects = ["part AE3"]
+
+[[finding]]
+check = "RF-4"
+subjects = ["part AE4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

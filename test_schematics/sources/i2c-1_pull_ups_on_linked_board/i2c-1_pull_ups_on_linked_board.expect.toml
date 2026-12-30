@@ -41,6 +41,11 @@ check = "CLK-7"
 subjects = ["net /NRST", "pin U1.4"]
 
 [[finding]]
+check = "DBG-12"
+subjects = ["part U1"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL = sensor/SCL", "net /SDA = sensor/SDA"]
 

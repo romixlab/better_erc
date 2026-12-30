@@ -1,0 +1,69 @@
+# What better_erc finds on eth-5_termination_inside.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board eth-5_termination_inside"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part T5"]
+
+[[finding]]
+check = "CONN-16"
+subjects = ["part J4", "pin J4.SH"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J6"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J7"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RXN", "pin J5.6", "pin T5.10"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /TXN", "pin J5.2", "pin T5.13"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part C1"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part J1", "pin J1.8"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part J2", "pin J2.8"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part J4", "pin J4.SH"]
+
+[[finding]]
+check = "GND-7"
+subjects = ["net CHASSIS"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net CHASSIS"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

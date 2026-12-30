@@ -1,0 +1,90 @@
+# What better_erc finds on hs-7_swapped_behind_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net VBUS", "part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part L1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part L1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3", "part U5", "part U8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-2"
+subjects = ["part J4", "part U6", "pin J4.2", "pin J4.3", "pin U6.1", "pin U6.2"]
+
+[[finding]]
+check = "HS-7"
+subjects = ["net /J1_DM", "net /J1_DP", "part J1", "part U1", "pin J1.2", "pin J1.3", "pin U1.3", "pin U1.4"]
+
+[[finding]]
+check = "HS-7"
+subjects = ["net /J2_DM", "net /J2_DP", "part J2", "part U3", "pin J2.2", "pin J2.3", "pin U3.3", "pin U3.4"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net VBUS", "part J1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS"]
