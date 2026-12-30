@@ -16,7 +16,7 @@
 
 **Example.** A board has unpopulated 0 Ω footprints that bypass its TXS0102 level shifter. When the shifter turns out to be weak for push-pull signals, the bypass is the obvious fallback.
 
-**How to check.** better_erc lists candidates for a reviewer or an LLM to rank; the decision stays with a person. There are two kinds:
+**How to check.** better_erc lists candidates for a reviewer or an LLM to rank; the decision stays with a person. All places of a board are one candidate that names the parts. There are two kinds:
 
 - a channel in use of a translator that finds the direction by itself or is a pass gate, with no resistor or jumper footprint from one side to the other. A translator with a direction pin and a buffer are left out.
 - a strap pin that is tied straight to a rail or ground, with no resistor between. A strap with a pull is left out, because that resistor can move.
