@@ -19,6 +19,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - PAS-4 knows the backup current of STM32G474, H725 and H743 (PAS-4).
 - PAS-9 knows the light load mode of the LT8304, LM61460 and RT5760 converters (PAS-9).
 - PAS-1 names only the capacitors that serve the part, and gives what the pin takes in plain words (PAS-1).
+- PAS-1 also runs where the circuit shows no role of any passive (PAS-1).
+- PAS-1 quotes a sentence of the datasheet once when it asks for two things (PAS-1).
 - A transformer whose ratio or primary inductance does not suit its flyback converter is reported (PAS-37).
 - An inductor that feeds a signal line or filters a converter above its self-resonance is reported (PAS-33).
 - Resistors whose current noise takes too much of the noise budget of an ADC are reported (PAS-24).
