@@ -60,7 +60,10 @@ impl Check for Pas25 {
         }
         for part in cx.view().fitted_components() {
             if cx.classes().get(part).is_resistor() {
-                shunts.entry(part).or_default().extend(at_terminals(cx, part));
+                shunts
+                    .entry(part)
+                    .or_default()
+                    .extend(at_terminals(cx, part));
             }
         }
         shunts

@@ -118,7 +118,10 @@ fn ulpi_ends<'a>(cx: &'a Ctx) -> Vec<(PinId, &'a str)> {
         };
         for (name, pin) in lines {
             let wanted = format!("ULPI_{name}");
-            let nets = b.pin(pin).net.map(|net| reached(cx, net, Mode::Dc, PARTS_MAX));
+            let nets = b
+                .pin(pin)
+                .net
+                .map(|net| reached(cx, net, Mode::Dc, PARTS_MAX));
             for end in nets.into_iter().flatten().flat_map(|net| net_pins(b, net)) {
                 let signal = functions(cx, end)
                     .unwrap_or_default()

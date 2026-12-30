@@ -1,7 +1,7 @@
+use super::holds::{CardPresent, Hold};
 use super::intent::{
     ConnectorFacts, Debounce, Environment, Intent, UsbRole, UsbUse, absent_connectors,
 };
-use super::holds::{CardPresent, Hold};
 use super::nets::SleepLevel;
 use super::rgmii::{DelaySide, RgmiiDelay};
 use super::stated_facts::{Leakage, Mounting, PowerSource, Stage};

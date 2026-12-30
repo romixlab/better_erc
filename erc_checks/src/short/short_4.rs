@@ -81,7 +81,9 @@ fn usual_rating(cx: &Ctx, part: PartId) -> Option<Rated> {
     Some(Rated {
         watts: *watts,
         source: Provenance::Assumed {
-            rule: format!("a usual thick-film resistor in {code}: KOA RK73B, applications and ratings p. 2"),
+            rule: format!(
+                "a usual thick-film resistor in {code}: KOA RK73B, applications and ratings p. 2"
+            ),
         },
     })
 }
@@ -176,7 +178,8 @@ impl Check for Short4 {
                 let mut hot = String::new();
                 for (p, rated) in &overheated {
                     let name = &b.part(*p).designator;
-                    let watts = current.unwrap_or(0.0).powi(2) * values.get(*p).value.unwrap_or(0.0);
+                    let watts =
+                        current.unwrap_or(0.0).powi(2) * values.get(*p).value.unwrap_or(0.0);
                     let limit = format_si(rated.watts, Unit::Watt);
                     hot += &format!(
                         "; {name} dissipates {} and is rated for {limit}",

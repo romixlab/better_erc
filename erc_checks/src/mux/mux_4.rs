@@ -131,8 +131,17 @@ fn finding(
             .related_parts(evidence.parts)
             .related_pins(evidence.pins)
             .related_nets(evidence.nets)
-            .message(format!("{} {}: {}", shown(b, pin), evidence.text, role.effect))
-            .fact(format!("{} as delivered", shown(b, pin)), role.is, role_source)
+            .message(format!(
+                "{} {}: {}",
+                shown(b, pin),
+                evidence.text,
+                role.effect
+            ))
+            .fact(
+                format!("{} as delivered", shown(b, pin)),
+                role.is,
+                role_source,
+            )
             .fact(name, value, source)
             .fix(role.fix)
             .build(),

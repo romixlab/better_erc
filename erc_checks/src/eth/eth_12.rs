@@ -257,7 +257,9 @@ fn release(cx: &Ctx, phy: PartId, pin: PinId, hold: &ResetHold) -> Option<Releas
         return at_once(None);
     };
     if cx.power().is_rail(net) {
-        return supplies(cx, phy).contains(&net).then(|| at_once(Some(net)))?;
+        return supplies(cx, phy)
+            .contains(&net)
+            .then(|| at_once(Some(net)))?;
     }
     if cx.power().is_ground(net) {
         return None;
@@ -294,11 +296,13 @@ fn release(cx: &Ctx, phy: PartId, pin: PinId, hold: &ResetHold) -> Option<Releas
             }
         }
     }
-    let [Tie {
-        to,
-        parts: resistors,
-        ohms,
-    }] = &level.up[..]
+    let [
+        Tie {
+            to,
+            parts: resistors,
+            ohms,
+        },
+    ] = &level.up[..]
     else {
         // Without a resistor outside, the pull-up inside charges the capacitor with a current of wide spread
         return if level.up.is_empty() && parts.is_empty() {

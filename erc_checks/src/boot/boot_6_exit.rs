@@ -243,9 +243,8 @@ fn opened(cx: &Ctx, edge: &Edge, mcu: PartId) -> Vec<HeldOff> {
 /// The pins that keep a throw of a part open, each once
 fn open_throws(cx: &Ctx, part: PartId, mcu: PartId) -> Vec<Cause> {
     let edges = || cx.conduction().edges.iter().filter(move |e| e.part == part);
-    let closed_by = |held: &HeldOff| {
-        edges().any(|edge| needed(cx, edge).contains(&(held.pin, held.high)))
-    };
+    let closed_by =
+        |held: &HeldOff| edges().any(|edge| needed(cx, edge).contains(&(held.pin, held.high)));
     let held: BTreeMap<PinId, HeldOff> = edges()
         .flat_map(|edge| opened(cx, edge, mcu))
         .map(|held| (held.pin, held))

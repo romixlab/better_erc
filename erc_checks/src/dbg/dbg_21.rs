@@ -3,8 +3,8 @@
 use super::debug_pins::{DebugLine, DebugPort, Held, floating_pins, floats_inside};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::part_data::PullSide;
 use erc_model::PinId;
+use erc_model::part_data::PullSide;
 
 pub struct Dbg21;
 

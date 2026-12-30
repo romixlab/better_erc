@@ -79,15 +79,20 @@ fn open_finding(cx: &Ctx, buses: &BTreeSet<BusIdx>, clash: &OpenClash) -> Findin
     let (devices, message) = match clash {
         OpenClash::Cornered { device, others } => {
             let possible: Vec<u8> = device.possible.iter().copied().collect();
-            let devices: Vec<&I2cDevice> =
-                std::iter::once(*device).chain(others.iter().copied()).collect();
+            let devices: Vec<&I2cDevice> = std::iter::once(*device)
+                .chain(others.iter().copied())
+                .collect();
             let taken = with_values(cx, others.iter().map(|d| d.part));
             let message = format!(
                 "{} can only answer at {} on I2C bus {}, whatever its strap, and {taken} already {} there",
                 with_values(cx, [device.part]),
                 shown(&possible),
                 names(cx, buses),
-                if others.len() == 1 { "answers" } else { "answer" }
+                if others.len() == 1 {
+                    "answers"
+                } else {
+                    "answer"
+                }
             );
             (devices, message)
         }

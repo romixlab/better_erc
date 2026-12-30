@@ -175,11 +175,7 @@ fn exception(cx: &Ctx, scene: &Scene, section: &Section) -> Finding {
         .subject(sheet)
         .scene_item(sheet, section.first)
         .related_parts(parts)
-        .location(location(
-            scene,
-            section.first,
-            section.first.rect.center(),
-        ))
+        .location(location(scene, section.first, section.first.rect.center()))
         .message(format!(
             "the one section without a heading on a sheet where the others have one: {}",
             named(&section.parts)

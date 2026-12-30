@@ -47,7 +47,8 @@ impl Check for Clk6 {
                 .filter(|p| cx.fitted(*p) && cx.classes().get(*p).is_switch())
                 .collect();
             let rule = capacitor_rule(cx, &pins);
-            let filtered = |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
+            let filtered =
+                |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
             let behind = matches!(rule, Some((ResetCapacitor::BehindResistor, _)));
             if buttons.is_empty()
                 || filtered(net)
@@ -78,7 +79,9 @@ impl Check for Clk6 {
                 ))
                 .fix(fix);
             let found = match rule {
-                Some((_, source)) => found.fact("capacitor on the reset pin", "not allowed", source),
+                Some((_, source)) => {
+                    found.fact("capacitor on the reset pin", "not allowed", source)
+                }
                 None => found,
             };
             out.push(found.build());
@@ -112,11 +115,8 @@ mod tests {
             ["CLK-6:net /RST4|pin U4.3", "CLK-6:net /RST5|pin U5.3"],
             "{found:?}"
         );
-        let report = crate::testing::report_with(
-            &super::Clk6,
-            sheet,
-            &crate::testing::with_project(sheet),
-        );
+        let report =
+            crate::testing::report_with(&super::Clk6, sheet, &crate::testing::with_project(sheet));
         let fixes: Vec<bool> = report
             .findings
             .iter()

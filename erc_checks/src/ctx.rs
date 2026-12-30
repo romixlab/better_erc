@@ -4,8 +4,8 @@
 
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
-use crate::libraries::{FootprintModels, Libraries};
 use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
+use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
 use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
@@ -542,9 +542,7 @@ impl Availability {
             | Need::PinThresholds
             | Need::PinFunctions
             | Need::PartDb
-            | Need::BootPins => {
-                pin_and_part_data(need, cx, &components)
-            }
+            | Need::BootPins => pin_and_part_data(need, cx, &components),
             Need::PowerStates => {
                 if cx.power_states().sources.is_empty() {
                     missing(

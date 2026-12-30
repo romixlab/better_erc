@@ -665,11 +665,15 @@ fn divided(divider: &Divider, from: Option<PartId>) -> Option<Step> {
             .iter()
             .flat_map(|element| {
                 let together = element.ohms();
-                element.resistors.iter().filter(|r| r.ohms > 0.0).map(move |r| Weighted {
-                    part: r.part,
-                    // Of parallel resistors each has the share of its current
-                    weight: (1.0 - ratio) * (together / all) * (together / r.ohms),
-                })
+                element
+                    .resistors
+                    .iter()
+                    .filter(|r| r.ohms > 0.0)
+                    .map(move |r| Weighted {
+                        part: r.part,
+                        // Of parallel resistors each has the share of its current
+                        weight: (1.0 - ratio) * (together / all) * (together / r.ohms),
+                    })
             })
             .collect()
     };

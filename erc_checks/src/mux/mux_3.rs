@@ -16,12 +16,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Judgement,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Rails,
-        Need::PinRoles,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::PinRoles],
     overlaps: &[],
     params: &[],
 };
@@ -139,7 +134,15 @@ mod tests {
 
     #[test]
     fn names_of_ports() {
-        assert!(["IO4", "GPIO", "GPI0", "IO12_SCL"].iter().all(|n| super::is_port(n)));
-        assert!(!["VDD", "IOUT", "GND", "SCL"].iter().any(|n| super::is_port(n)));
+        assert!(
+            ["IO4", "GPIO", "GPI0", "IO12_SCL"]
+                .iter()
+                .all(|n| super::is_port(n))
+        );
+        assert!(
+            !["VDD", "IOUT", "GND", "SCL"]
+                .iter()
+                .any(|n| super::is_port(n))
+        );
     }
 }

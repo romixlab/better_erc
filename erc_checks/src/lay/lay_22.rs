@@ -121,7 +121,11 @@ fn off(shape: &Shape) -> Option<f64> {
         Geom::Circle { radius, .. } => Some(radius as f64 * SAG),
         Geom::Arc { start, mid, end } => {
             // The radius of the circle through three points: the product of the sides over four times the area
-            let (a, b, c) = (distance(start, mid), distance(mid, end), distance(start, end));
+            let (a, b, c) = (
+                distance(start, mid),
+                distance(mid, end),
+                distance(start, end),
+            );
             let twice = (mid.x - start.x) as f64 * (end.y - start.y) as f64
                 - (mid.y - start.y) as f64 * (end.x - start.x) as f64;
             let radius = a * b * c / (2.0 * twice.abs());
@@ -479,14 +483,26 @@ mod tests {
     fn zone_fills() {
         const FILLS: &str = "lay-22_zone_fill";
         let report = report_with(&super::Lay22, FILLS, &with_project(FILLS));
-        let mut found: Vec<&str> = report.findings.iter().map(|f| f.fingerprint_names()).collect();
+        let mut found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
         found.sort_unstable();
         assert_eq!(found, ["LAY-22:board lay-22_zone_fill", "LAY-22:part C1"]);
         let of_board = |f: &&crate::Finding| f.message.starts_with("copper closer");
         let copper = report.findings.iter().find(of_board).unwrap();
-        assert!(copper.message.ends_with("zones of /GND (0.2 mm)"), "{}", copper.message);
+        assert!(
+            copper.message.ends_with("zones of /GND (0.2 mm)"),
+            "{}",
+            copper.message
+        );
         let moved = |n: &str| n.starts_with("LAY-22: the fill of zones of /SIG lies over the edge");
-        assert!(report.notes.iter().any(|n| moved(&n.message)), "{:?}", report.notes);
+        assert!(
+            report.notes.iter().any(|n| moved(&n.message)),
+            "{:?}",
+            report.notes
+        );
     }
 
     #[test]

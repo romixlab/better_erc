@@ -391,11 +391,20 @@ fn fitted_findings(
     };
     let mut said = Vec::new();
     for (parts, state) in [
-        (differ(false), "do not populate in the schematic, fitted on the board"),
-        (differ(true), "fitted in the schematic, do not populate on the board"),
+        (
+            differ(false),
+            "do not populate in the schematic, fitted on the board",
+        ),
+        (
+            differ(true),
+            "fitted in the schematic, do not populate on the board",
+        ),
     ] {
         if !parts.is_empty() {
-            said.push((format!("{}: {state}", designators(cx, parts.clone())), parts));
+            said.push((
+                format!("{}: {state}", designators(cx, parts.clone())),
+                parts,
+            ));
         }
     }
     if said.is_empty() {

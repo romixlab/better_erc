@@ -76,11 +76,9 @@ impl Check for Mux7 {
 pub(super) fn chosen<'a>(cx: &'a Ctx, pin: PinId) -> Option<&'a PeripheralSignal> {
     let signals = functions(cx, pin)?;
     let alt = cx.board().pin(pin).alt.as_deref()?;
-    alt.split('/').map(str::trim).find_map(|name| {
-        signals
-            .iter()
-            .find(|s| is_named(s, name))
-    })
+    alt.split('/')
+        .map(str::trim)
+        .find_map(|name| signals.iter().find(|s| is_named(s, name)))
 }
 
 /// Whether a symbol's alternate function is this signal: `USART1_TX`, and `I2S2_CK` for the `I2S_CK` of `SPI2`

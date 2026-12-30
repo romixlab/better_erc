@@ -127,7 +127,11 @@ fn against_an_output(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
         );
     let found = outputs.iter().fold(found, |f, output| {
         match cx.pins().get(*output).and_then(|p| p.drive.as_ref()) {
-            Some(drive) => f.fact(b.pin_name(*output), "push-pull output", drive.source.clone()),
+            Some(drive) => f.fact(
+                b.pin_name(*output),
+                "push-pull output",
+                drive.source.clone(),
+            ),
             None => f,
         }
     });
@@ -143,9 +147,8 @@ fn against_an_output(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
 fn always_drives(cx: &Ctx, pin: PinId) -> bool {
     let part = cx.board().pin(pin).part;
     let class = cx.classes().get(part);
-    let is_released = |what: PinUse| {
-        what.runs_high().is_some() || matches!(what, PinUse::ChipSelect { .. })
-    };
+    let is_released =
+        |what: PinUse| what.runs_high().is_some() || matches!(what, PinUse::ChipSelect { .. });
     let supply = cx.pins().get(pin).and_then(|p| p.supply.as_ref());
     let is_switched = supply.is_none_or(|net| {
         !cx.power_states().has_origin(net.value)

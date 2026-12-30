@@ -231,8 +231,7 @@ pub(crate) fn can_swap(cx: &Ctx, pin: PinId) -> bool {
 
 /// Whether `HS-7` judges this line: from a USB connector to an IC pin whose name says D+ or D-
 pub(super) fn followed_by_hs_7(cx: &Ctx, p: PinId, q: PinId) -> bool {
-    let is_connector =
-        |pin: PinId| is_usb_connector(cx.classes().get(cx.board().pin(pin).part));
+    let is_connector = |pin: PinId| is_usb_connector(cx.classes().get(cx.board().pin(pin).part));
     (is_connector(p) && judged_half(cx, q).is_some())
         || (is_connector(q) && judged_half(cx, p).is_some())
 }

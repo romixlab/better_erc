@@ -1,8 +1,8 @@
 //! `LAY-2` Part or test point outside its area
 
 use super::copper::{all_zones, pad_outlines};
-use super::lay_12::lists;
 use super::lay_6_marks::{places, polyline};
+use super::lay_12::lists;
 use super::{SIDES, on_layer, prefix, side_name};
 use crate::meta::*;
 use crate::text::first_of;
@@ -100,8 +100,13 @@ impl Region {
     /// Whether the two share more than an edge
     fn overlaps(&self, other: &Region) -> bool {
         let deep = |of: &Region, p: &Pt| of.holds(*p) && of.off_edge(*p) > TOUCH_NM;
-        self.places().iter().any(|p| deep(other, p) && !self.is_past(*p))
-            || other.places().iter().any(|p| deep(self, p) && !other.is_past(*p))
+        self.places()
+            .iter()
+            .any(|p| deep(other, p) && !self.is_past(*p))
+            || other
+                .places()
+                .iter()
+                .any(|p| deep(self, p) && !other.is_past(*p))
     }
 
     /// Whether a place taken from this region is outside it: the middle of an L
@@ -143,7 +148,12 @@ fn rectangle(text: &str) -> Option<Rect> {
 /// The areas a name of the setting stands for: a rectangle on both sides, or each zone of that name
 fn areas(layout: &Layout, name: &str) -> Vec<Area> {
     if let Some(r) = rectangle(name) {
-        let corners = vec![r.min, Pt::new(r.max.x, r.min.y), r.max, Pt::new(r.min.x, r.max.y)];
+        let corners = vec![
+            r.min,
+            Pt::new(r.max.x, r.min.y),
+            r.max,
+            Pt::new(r.min.x, r.max.y),
+        ];
         let region = Region::of_corners(corners);
         return region
             .map(|region| Area {
@@ -359,7 +369,9 @@ fn in_rule_areas(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Finding> {
             if own || !p.overlaps(layout, &area) {
                 continue;
             }
-            let named = found.entry(name.unwrap_or_default().to_owned()).or_default();
+            let named = found
+                .entry(name.unwrap_or_default().to_owned())
+                .or_default();
             if !named.iter().any(|q| q.part == p.part) {
                 named.push(p);
             }
@@ -393,10 +405,15 @@ fn against_setting(cx: &Ctx, layout: &Layout, parts: &[Placed], setting: &str) -
     let text = cx.config().text(&key).unwrap_or_default();
     let mut out = Vec::new();
     for wish in wishes(text) {
-        let Wish { parts: patterns, area } = match wish {
+        let Wish {
+            parts: patterns,
+            area,
+        } = match wish {
             Ok(wish) => wish,
             Err(entry) => {
-                cx.note(format!("{key}: `{entry}` is not `PARTS in AREA`, so it is left out"));
+                cx.note(format!(
+                    "{key}: `{entry}` is not `PARTS in AREA`, so it is left out"
+                ));
                 continue;
             }
         };

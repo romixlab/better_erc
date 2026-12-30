@@ -888,7 +888,10 @@ fn pass(
     let reads_models = |c: &&dyn Check| {
         let meta = c.meta();
         let asks = meta.needs.contains(&Need::Libraries)
-            || meta.params.iter().any(|p| p.name == crate::libraries::READ.name);
+            || meta
+                .params
+                .iter()
+                .any(|p| p.name == crate::libraries::READ.name);
         asks && meta.needs.contains(&Need::Layout)
     };
     if runnable.iter().any(reads_models) {

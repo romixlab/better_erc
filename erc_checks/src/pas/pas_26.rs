@@ -148,7 +148,8 @@ fn in_line(cx: &Ctx, part: PartId, lines: &BTreeMap<NetId, PartId>) -> Option<Pl
         .iter()
         .filter(|e| e.part == part)
         .find_map(|edge| {
-            let small = matches!(edge.element, Element::Resistor(Some(ohms)) if ohms <= LINE_OHMS_MAX);
+            let small =
+                matches!(edge.element, Element::Resistor(Some(ohms)) if ohms <= LINE_OHMS_MAX);
             let antenna = lines.get(&edge.a).or(lines.get(&edge.b))?;
             let carries = |n: NetId| lines.contains_key(&n) || cx.power().is_ground(n);
             (small && carries(edge.a) && carries(edge.b)).then(|| Place {

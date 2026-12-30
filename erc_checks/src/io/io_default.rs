@@ -275,9 +275,8 @@ fn clash(cx: &Ctx, one: &Supply, other: &Supply) -> bool {
         return false;
     }
     let states = cx.power_states();
-    let is_made = || {
-        states.needs(one.origin, other.origin) || states.needs(other.origin, one.origin)
-    };
+    let is_made =
+        || states.needs(one.origin, other.origin) || states.needs(other.origin, one.origin);
     let volts = |s: &Supply| cx.power_tree().volts(s.origin);
     match (volts(one), volts(other)) {
         (Some(a), Some(b)) if (a - b).abs() > EQUAL_VOLTS * a.abs().max(b.abs()) => {
@@ -330,9 +329,8 @@ fn joined(
 ) -> Finding {
     let b = cx.board();
     let states = cx.power_states();
-    let parts = |s: &Supply| -> BTreeSet<PartId> {
-        s.way.iter().map(|i| states.feeds[*i].part).collect()
-    };
+    let parts =
+        |s: &Supply| -> BTreeSet<PartId> { s.way.iter().map(|i| states.feeds[*i].part).collect() };
     let names: Vec<String> = supplies
         .iter()
         .map(|s| {
@@ -400,7 +398,10 @@ fn opposed_outputs(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
         if pins.len() < 2 {
             continue;
         }
-        let on: Vec<Output> = pins.into_iter().filter_map(|pin| driving(cx, pin)).collect();
+        let on: Vec<Output> = pins
+            .into_iter()
+            .filter_map(|pin| driving(cx, pin))
+            .collect();
         let parts: BTreeSet<PartId> = on.iter().map(|o| b.pin(o.pin).part).collect();
         // Outputs that nothing ever turns off are no matter of the default state
         if parts.len() < 2 || on.iter().all(|o| o.ports.is_empty()) {

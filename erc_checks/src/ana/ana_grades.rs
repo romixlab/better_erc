@@ -5,8 +5,8 @@
 //! where every use of that part is a chain that was read: a reference that feeds a connector too may be a precision
 //! part for what is behind it.
 
-use super::analog_path::{adc_input, sense_amps};
 use super::ana_amp_levels::datasheet;
+use super::analog_path::{adc_input, sense_amps};
 use super::connected;
 use crate::Ctx;
 use crate::finding::FindingBuilder;

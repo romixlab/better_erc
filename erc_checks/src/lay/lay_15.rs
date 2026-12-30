@@ -205,9 +205,8 @@ fn bodies<'l>(
     let b = cx.board();
     let at = layout.pad(hole.pad).at;
     let own = |i: usize| FootprintId::from_index(i) == hole.id;
-    let stands = |p: &PartId| {
-        b.is_component(*p) && cx.fitted(*p) && !cx.classes().get(*p).is_mechanical()
-    };
+    let stands =
+        |p: &PartId| b.is_component(*p) && cx.fitted(*p) && !cx.classes().get(*p).is_mechanical();
     layout
         .footprints
         .iter()
@@ -291,8 +290,11 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
         for (part, f) in bodies(cx, layout, hole, side, radius) {
             // One with a pad under the screw is named by the pad
             if out.parts.insert(part) {
-                out.said
-                    .insert(format!("the body of {} on the {}", f.reference, side_name(side)));
+                out.said.insert(format!(
+                    "the body of {} on the {}",
+                    f.reference,
+                    side_name(side)
+                ));
             }
         }
     }

@@ -202,11 +202,15 @@ fn finding(cx: &Ctx, part: PartId, grounds: [NetId; 2], short: Short) -> Option<
     if said.is_empty() {
         return None;
     }
-    let mut f = cx.finding(&META).part(part).related_nets(grounds).message(format!(
-        "{} {name} {}",
-        cx.classes().get(part).describe(),
-        said.join("; it ")
-    ));
+    let mut f = cx
+        .finding(&META)
+        .part(part)
+        .related_nets(grounds)
+        .message(format!(
+            "{} {name} {}",
+            cx.classes().get(part).describe(),
+            said.join("; it ")
+        ));
     let rows = [
         (short.withstand, "rating", "isolation voltage", REQUIRED),
         (

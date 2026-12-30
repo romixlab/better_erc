@@ -53,7 +53,13 @@ impl Check for Boot5 {
         let straps = wrong_straps(cx)
             .into_iter()
             .filter(|strap| strap.wrong.starts_rom)
-            .map(|strap| (strap.pin, strap.wrong.level == StrapLevel::High, strap.source));
+            .map(|strap| {
+                (
+                    strap.pin,
+                    strap.wrong.level == StrapLevel::High,
+                    strap.source,
+                )
+            });
         high.map(|pin| (pin, true, role_source()))
             .chain(low.map(|pin| (pin, false, role_source())))
             .chain(straps)

@@ -304,7 +304,11 @@ fn only_side(pad: &Pad) -> Option<Side> {
 
 /// How far the centre of a pad is from the box around the 3D model of a footprint, nm; 0 under it
 fn from_body(footprint: &Footprint, body: &Extents, pad: &Pad) -> f64 {
-    let at = [pad.at.x as f64 / NM_PER_MM, -(pad.at.y as f64) / NM_PER_MM, 0.0];
+    let at = [
+        pad.at.x as f64 / NM_PER_MM,
+        -(pad.at.y as f64) / NM_PER_MM,
+        0.0,
+    ];
     let [x, y, _] = board_placement(footprint, 0.0).inverse().apply_point(at);
     let outside = |v: f64, min: f64, max: f64| (min - v).max(v - max).max(0.0);
     let gap = outside(x, body.min[0], body.max[0]).hypot(outside(y, body.min[1], body.max[1]));

@@ -120,12 +120,7 @@ impl<'a> Flyback<'a> {
             })
             .collect();
         let transformer = at_node.pop_first().filter(|_| at_node.is_empty())?;
-        let magnetics = cx
-            .part_data()
-            .get(transformer)?
-            .data
-            .transformer
-            .as_ref()?;
+        let magnetics = cx.part_data().get(transformer)?.data.transformer.as_ref()?;
         let nets = part_nets(cx.board(), transformer);
         if !nets.contains(&input) {
             return None;
@@ -337,7 +332,11 @@ fn finding(cx: &Ctx, flyback: &Flyback, wrong: &[String]) -> Finding {
     ] {
         if let Some(value) = nominal(figure) {
             f = f
-                .fact(format!("{who} {name}"), about(value, unit), datasheet(figure))
+                .fact(
+                    format!("{who} {name}"),
+                    about(value, unit),
+                    datasheet(figure),
+                )
                 .input(name, value);
         }
     }

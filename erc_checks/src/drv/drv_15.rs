@@ -172,10 +172,7 @@ fn half_bridges(cx: &Ctx) -> Vec<(Fet, Fet)> {
 /// without a delay
 fn common(cx: &Ctx, high: &Fet, low: &Fet) -> Option<Common> {
     let bridge = [high.part, low.part];
-    let (of_high, of_low) = (
-        trace(cx, high, &bridge)?,
-        trace(cx, low, &bridge)?,
-    );
+    let (of_high, of_low) = (trace(cx, high, &bridge)?, trace(cx, low, &bridge)?);
     let (i, j) = (0..of_high.len())
         .flat_map(|i| (0..of_low.len()).map(move |j| (i, j)))
         .filter(|(i, j)| !of_high[*i].nets.is_disjoint(&of_low[*j].nets))

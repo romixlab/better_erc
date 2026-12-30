@@ -160,7 +160,11 @@ fn behind_hub(cx: &Ctx, connector: PartId) -> Option<Judged> {
         if !cx.fitted(hub.part) {
             continue;
         }
-        if hub.reached(cx, &hub.data.upstream).connectors.contains(&connector) {
+        if hub
+            .reached(cx, &hub.data.upstream)
+            .connectors
+            .contains(&connector)
+        {
             upstream.insert(hub.part);
         }
         for lines in &hub.data.ports {

@@ -273,9 +273,7 @@ fn limits(cx: &Ctx, pins: &[PinId]) -> Option<Limits> {
                 Some(limit.clone().map(|_| volts))
             })
             .collect();
-        each?
-            .into_iter()
-            .min_by(|a, b| a.value.total_cmp(&b.value))
+        each?.into_iter().min_by(|a, b| a.value.total_cmp(&b.value))
     };
     Some(Limits {
         abs_max: lowest(|pin| pin.abs_max.as_ref())?,
@@ -683,7 +681,10 @@ doc = "D p. 2"
         let [(crate::Severity::Warning, says)] = &found[..] else {
             panic!("one warning: {found:?}");
         };
-        assert!(says.contains("above the 5.5 V that U1 is specified for"), "{says}");
+        assert!(
+            says.contains("above the 5.5 V that U1 is specified for"),
+            "{says}"
+        );
         let found = usb_switch("+12V");
         let [(crate::Severity::Error, says)] = &found[..] else {
             panic!("one error: {found:?}");

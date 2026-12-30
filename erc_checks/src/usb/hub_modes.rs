@@ -42,12 +42,7 @@ pub(super) fn power_mode(cx: &Ctx, hub: &Hub) -> Option<Finding> {
 }
 
 /// A hub that calls itself bus-powered, with a battery or a supply jack as its only source
-fn bus_powered_on_own_supply(
-    cx: &Ctx,
-    hub: &Hub,
-    upstream: PartId,
-    pin: PinId,
-) -> Option<Finding> {
+fn bus_powered_on_own_supply(cx: &Ctx, hub: &Hub, upstream: PartId, pin: PinId) -> Option<Finding> {
     let b = cx.board();
     let name = &b.part(hub.part).designator;
     let contacts = vbus_contacts(cx, upstream);
@@ -270,13 +265,7 @@ pub(super) fn charging_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
             let switch = near.iter().find_map(|n| cx.power_tree().made_by(*n))?.part;
             let entry = cx.part_data().get(switch)?;
             let amps = most_amps(cx, switch, entry)?;
-            (amps < charging.amps).then_some((
-                hub.pin(cx, strap)?,
-                connector,
-                switch,
-                amps,
-                entry,
-            ))
+            (amps < charging.amps).then_some((hub.pin(cx, strap)?, connector, switch, amps, entry))
         })?;
     let name = &b.part(hub.part).designator;
     let who = &b.part(switch).designator;

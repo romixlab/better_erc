@@ -45,7 +45,11 @@ fn judged(cx: &Ctx, phy: PartId, data: &EthernetPhy) -> Option<Finding> {
     let wanted = data.series_resistor.as_ref()?;
     let ohms = match (wanted.typ, wanted.min, wanted.max) {
         (None, Some(min), Some(max)) => {
-            format!("{} to {}", format_si(min, Unit::Ohm), format_si(max, Unit::Ohm))
+            format!(
+                "{} to {}",
+                format_si(min, Unit::Ohm),
+                format_si(max, Unit::Ohm)
+            )
         }
         (typ, min, max) => format_si(typ.or(min).or(max)?, Unit::Ohm),
     };

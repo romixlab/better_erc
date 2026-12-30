@@ -266,9 +266,13 @@ pub fn contributions(
     passives: &PassiveTech,
 ) -> Vec<Contribution> {
     let converter = view.board.pin(chain.sink.pin).part;
-    let mut found = of_part(converter, StageKind::Converter, data, Place::Converter, |v| {
-        Some(v / chain.full_scale?)
-    });
+    let mut found = of_part(
+        converter,
+        StageKind::Converter,
+        data,
+        Place::Converter,
+        |v| Some(v / chain.full_scale?),
+    );
     for way in [Way::Signal, Way::Reference] {
         let path: &Path = chain.path(way);
         for (i, stage) in path.stages.iter().enumerate() {
@@ -489,7 +493,10 @@ reference_drift = { max = 1e-5, doc = "TEST p. 1" }
         };
         let share = |designator: &str, quantity: Quantity, wanted: f64| {
             let share = of(designator, quantity).unwrap().share;
-            assert!((share - wanted).abs() < 1e-6 * wanted, "{designator}: {share}");
+            assert!(
+                (share - wanted).abs() < 1e-6 * wanted,
+                "{designator}: {share}"
+            );
         };
         // The total error stands alone, the gain error beside it does not count
         share("U1", Quantity::Error, 2e-3);

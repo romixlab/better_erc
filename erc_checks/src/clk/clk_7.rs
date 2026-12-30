@@ -47,7 +47,8 @@ impl Check for Clk7 {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in active_low_reset_nets(cx) {
-            let filtered = |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
+            let filtered =
+                |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
             if filtered(net) {
                 continue;
             }
@@ -108,15 +109,16 @@ mod tests {
             ["CLK-7:net /RST1|pin U1.3", "CLK-7:net /RST5|pin U5.3"],
             "{found:?}"
         );
-        let report = crate::testing::report_with(
-            &super::Clk7,
-            sheet,
-            &crate::testing::with_project(sheet),
-        );
+        let report =
+            crate::testing::report_with(&super::Clk7, sheet, &crate::testing::with_project(sheet));
         let fixes: Vec<bool> = report
             .findings
             .iter()
-            .map(|f| f.fix.as_ref().is_some_and(|t| t.contains("behind a series")))
+            .map(|f| {
+                f.fix
+                    .as_ref()
+                    .is_some_and(|t| t.contains("behind a series"))
+            })
             .collect();
         assert_eq!(fixes.iter().filter(|other| **other).count(), 1, "{fixes:?}");
     }

@@ -107,9 +107,11 @@ impl Check for Rail23 {
                 let divider = divider(cx, c);
                 let choices = choices(cx, c.part, divider.is_some());
                 let apart_max = cx.param(&META, "options_apart_max");
-                let differ = choices
-                    .first()
-                    .is_some_and(|first| choices.iter().any(|o| !agree(first.sets, o.sets, apart_max)));
+                let differ = choices.first().is_some_and(|first| {
+                    choices
+                        .iter()
+                        .any(|o| !agree(first.sets, o.sets, apart_max))
+                });
                 if differ {
                     Some(finding(cx, c, divider.as_ref(), &choices))
                 } else {
@@ -176,7 +178,8 @@ fn frequencies(cx: &Ctx, part: PartId) -> Vec<Clocked> {
             Some(Clocked {
                 field: (*field).to_owned(),
                 number: (*number).to_owned(),
-                hertz: nominal(entry.data.figures.get("frequency")?).filter(|hertz| *hertz > 0.0)?,
+                hertz: nominal(entry.data.figures.get("frequency")?)
+                    .filter(|hertz| *hertz > 0.0)?,
                 source: Provenance::PartDb {
                     file: entry.file,
                     entry: entry.entry,

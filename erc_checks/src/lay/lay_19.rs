@@ -54,7 +54,9 @@ fn number<'a>(cx: &Ctx<'a>, part: PartId) -> Option<&'a str> {
     let mpn = mpns(cx.view(), part).into_iter().map(|(_, mpn)| mpn).next();
     let value = || {
         let value = cx.view().value_text(part)?;
-        value.contains(|c: char| c.is_ascii_digit()).then_some(value)
+        value
+            .contains(|c: char| c.is_ascii_digit())
+            .then_some(value)
     };
     mpn.or_else(value).map(str::trim).filter(|n| !n.is_empty())
 }
@@ -71,9 +73,7 @@ fn codes(cx: &Ctx, part: PartId) -> Vec<(String, Provenance)> {
     let of = |m: &erc_model::part_data::Marking| {
         let source = Provenance::Datasheet { doc: m.doc.clone() };
         let codes = m.codes.clone().into_iter();
-        codes
-            .map(|code| (code, source.clone()))
-            .collect::<Vec<_>>()
+        codes.map(|code| (code, source.clone())).collect::<Vec<_>>()
     };
     entry.data.markings.iter().flat_map(of).collect()
 }
@@ -232,7 +232,8 @@ mod tests {
         );
         let report = report_with(&Lay19, schematic, &with_project(schematic));
         let message = &report.candidates[0].message;
-        let listed = "SOT-23: Q1 (BSS138-7-F, marked K38), Q2 (EX3401) and Q3 (BSS138-7-F, marked K38)";
+        let listed =
+            "SOT-23: Q1 (BSS138-7-F, marked K38), Q2 (EX3401) and Q3 (BSS138-7-F, marked K38)";
         assert!(message.ends_with(listed), "{message}");
     }
 

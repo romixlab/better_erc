@@ -88,8 +88,7 @@ impl Check for Usb12 {
                 let own = joined(cx, vbus.iter().copied(), true);
                 let gone =
                     |to: NetId| own.contains(&to) || cx.power_states().needs(to, off.value.off);
-                let knows =
-                    told(cx, port, &own, &device) || switched_pull_up(cx, &device, &gone);
+                let knows = told(cx, port, &own, &device) || switched_pull_up(cx, &device, &gone);
                 if !knows {
                     out.push(finding(cx, port, &device, &off));
                 }
@@ -244,9 +243,7 @@ fn switched_pull_up(cx: &Ctx, device: &Device, gone: &dyn Fn(NetId) -> bool) -> 
             matches!(edge.element, Element::Resistor(Some(ohms)) if PULL_UP_OHMS.contains(&ohms))
                 && !cx.power().is_power_net(edge.far(*net))
         });
-        fed_by_a_pin
-            || !pulls.switched.is_empty()
-            || pulls.up.iter().any(|pull| gone(pull.to))
+        fed_by_a_pin || !pulls.switched.is_empty() || pulls.up.iter().any(|pull| gone(pull.to))
     })
 }
 

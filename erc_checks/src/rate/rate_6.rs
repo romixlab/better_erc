@@ -1,7 +1,7 @@
 //! `RATE-6` LDO current above its rating
 
-use super::rate_11_supply::part_number;
 use super::rate_6_load::Summed;
+use super::rate_11_supply::part_number;
 use crate::component::SAME_REL;
 use crate::losses::{Stated, datasheet, output_current};
 use crate::meta::*;
@@ -18,12 +18,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::PinRoles,
-        Need::PartDb,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::PinRoles, Need::PartDb],
     overlaps: &[],
     params: &[],
 };

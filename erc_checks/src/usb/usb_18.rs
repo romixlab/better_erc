@@ -332,11 +332,7 @@ fn parts_on(cx: &Ctx, line: &BTreeSet<NetId>) -> BTreeSet<PartId> {
 
 /// What a protector or controller puts on a CC line, by its part data
 fn cc_figure<'c>(cx: &'c Ctx, part: PartId) -> Option<&'c Figure> {
-    cx.part_data()
-        .get(part)?
-        .data
-        .figures
-        .get("cc_capacitance")
+    cx.part_data().get(part)?.data.figures.get("cc_capacitance")
 }
 
 /// The most capacitance on a CC line at a UCPD, whose guide asks for a capacitor there: `None` when a part on the line
@@ -560,7 +556,11 @@ mod tests {
         const IO: &str = "bidirectional";
         let pads = [("1", P, "/C_CC1"), ("2", P, "GND")];
         let controller = [
-            ("PA8/UCPD1_CC1", IO, if protected { "/CC1" } else { "/C_CC1" }),
+            (
+                "PA8/UCPD1_CC1",
+                IO,
+                if protected { "/CC1" } else { "/C_CC1" },
+            ),
             ("VDD", "power_in", "+3V3"),
             ("GND", "power_in", "GND"),
         ];

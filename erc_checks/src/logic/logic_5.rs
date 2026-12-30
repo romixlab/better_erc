@@ -188,7 +188,8 @@ fn switches_off(cx: &Ctx) -> Vec<(PartId, Vec<PinId>)> {
     let off = settled.filter_map(|(feed, settled)| {
         let settled = settled.as_ref()?;
         let ports: Vec<PinId> = settled.ports.iter().map(|(pin, _)| *pin).collect();
-        (!settled.is_on && !ports.is_empty() && !has_enable(feed.part)).then_some((feed.part, ports))
+        (!settled.is_on && !ports.is_empty() && !has_enable(feed.part))
+            .then_some((feed.part, ports))
     });
     off.collect()
 }
@@ -201,7 +202,13 @@ fn without_supply(cx: &Ctx, drivers: &[PinId]) -> BTreeSet<PartId> {
         .filter(|driver| drivers.contains(driver))
         .map(|driver| {
             let causes = BTreeSet::from([StateCause::SwitchedOff(driver)]);
-            states.state(String::new(), causes, &BTreeMap::new(), cx.power_tree(), graph(cx))
+            states.state(
+                String::new(),
+                causes,
+                &BTreeMap::new(),
+                cx.power_tree(),
+                graph(cx),
+            )
         })
         .flat_map(|state| states.unpowered(&state, cx.power_tree(), cx.board()))
         .filter(|part| cx.fitted(*part) && cx.classes().get(*part).is_programmable())

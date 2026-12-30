@@ -168,7 +168,10 @@ pub(super) fn open_clashes<'a>(cx: &Ctx, devices: &[&'a I2cDevice]) -> Vec<OpenC
             out.push(OpenClash::Cornered { device, others });
             continue;
         }
-        match twins.iter_mut().find(|group| are_twins(cx, group[0], device)) {
+        match twins
+            .iter_mut()
+            .find(|group| are_twins(cx, group[0], device))
+        {
             Some(group) => group.push(device),
             None => twins.push(vec![device]),
         }

@@ -160,9 +160,8 @@ impl Shared {
         if parts.iter().any(|p| part_number(cx, *p) != number) {
             return None;
         }
-        let on = |part: PartId| {
-            count(cx, part, (gate.gate, drain), |net| power.is_ground(net)).max(1)
-        };
+        let on =
+            |part: PartId| count(cx, part, (gate.gate, drain), |net| power.is_ground(net)).max(1);
         Some(Shared {
             own: on(channel.part),
             all: parts.iter().map(|p| on(*p)).sum(),
@@ -428,7 +427,10 @@ fn too_hot(cx: &Ctx, part: PartId, gates: &[GateDrive]) -> Option<Finding> {
     };
     let switching: f64 = channels.iter().map(Channel::switching_watts).sum();
     let edges = if switching > 0.0 {
-        format!(", {} of it at the switching edges", about(switching, Unit::Watt))
+        format!(
+            ", {} of it at the switching edges",
+            about(switching, Unit::Watt)
+        )
     } else {
         String::new()
     };

@@ -13,8 +13,8 @@ use erc_analysis::graph::net_pins;
 use erc_analysis::interface::usb_data;
 use erc_analysis::pin_name::{PinFunction, states};
 use erc_analysis::pins::{PinUse, TransistorPins, named_pins};
-use erc_model::part_data::ResetRole;
 use erc_model::class::{BjtPolarity, Channel};
+use erc_model::part_data::ResetRole;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -105,8 +105,11 @@ impl Bridge {
                 .filter(|part| cx.classes().get(*part).is_programmable())
                 .collect()
         };
-        !mcus(&self.tx, PinFunction::UartRx, "RX")
-            .is_disjoint(&mcus(&self.rx, PinFunction::UartTx, "TX"))
+        !mcus(&self.tx, PinFunction::UartRx, "RX").is_disjoint(&mcus(
+            &self.rx,
+            PinFunction::UartTx,
+            "TX",
+        ))
     }
 
     /// `found` with the roles that the datasheet gives the pins of RTS and DTR
@@ -269,9 +272,8 @@ fn fault(switches: &[Switch], esp: bool) -> Option<Fault<'_>> {
         return Some(Fault::HeldAtIdle(reset));
     }
     let boot = switches.iter().find(|s| !s.resets)?;
-    let same = |a: &Switch, b: &Switch| {
-        a.base_line == b.base_line && a.emitter_line == b.emitter_line
-    };
+    let same =
+        |a: &Switch, b: &Switch| a.base_line == b.base_line && a.emitter_line == b.emitter_line;
     if same(reset, boot) {
         return Some(Fault::Together(reset, boot));
     }

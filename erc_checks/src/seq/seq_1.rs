@@ -117,8 +117,7 @@ fn is_free(cx: &Ctx, one: NetId, other: NetId) -> bool {
 
 /// The converter that makes a rail
 fn maker<'c>(cx: &'c Ctx, rail: &BTreeSet<NetId>) -> Option<&'c Converter> {
-    rail.iter()
-        .find_map(|net| cx.power_tree().made_by(*net))
+    rail.iter().find_map(|net| cx.power_tree().made_by(*net))
 }
 
 fn finding(cx: &Ctx, free: &BTreeMap<Pair, BTreeSet<PartId>>) -> Finding {

@@ -83,9 +83,8 @@ impl<'l> Covers<'l> {
 
     /// What hides the silk at `p`
     fn over(&self, p: Pt) -> Option<Cover> {
-        let off = |(low, high): (Pt, Pt)| {
-            p.x < low.x || p.x > high.x || p.y < low.y || p.y > high.y
-        };
+        let off =
+            |(low, high): (Pt, Pt)| p.x < low.x || p.x > high.x || p.y < low.y || p.y > high.y;
         if self.board.is_some_and(off) {
             return Some(Cover::Edge);
         }
@@ -126,12 +125,7 @@ fn hidden_by(cx: &Ctx, layout: &Layout, f: &Footprint) -> Option<BTreeSet<Cover>
     )
 }
 
-fn finding(
-    cx: &Ctx,
-    layout: &Layout,
-    part: PartId,
-    hiding: &BTreeSet<Cover>,
-) -> Finding {
+fn finding(cx: &Ctx, layout: &Layout, part: PartId, hiding: &BTreeSet<Cover>) -> Finding {
     let by: Vec<String> = hiding
         .iter()
         .map(|cover| match cover {

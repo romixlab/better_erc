@@ -396,7 +396,11 @@ pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfil
             .collect();
         let why = if zone.fills.is_empty() {
             Unfilled::Missing
-        } else if !is_teardrop(zone) && copper.iter().any(|(f, a)| is_stale(layout, zone, &f.layer, a)) {
+        } else if !is_teardrop(zone)
+            && copper
+                .iter()
+                .any(|(f, a)| is_stale(layout, zone, &f.layer, a))
+        {
             Unfilled::Stale
         } else {
             out.extend(copper.into_iter().map(|(fill, area)| Pour {
@@ -437,12 +441,14 @@ fn is_stale(layout: &Layout, zone: &Zone, layer: &str, fill: &Area) -> bool {
         t.mid
             .unwrap_or_else(|| at(Segment::new(t.start, t.end), 0.5))
     };
-    layout.tracks.iter().any(|t| {
-        t.layer == layer && foreign(&t.net_name) && fill.holds(middle(t))
-    }) || layout
-        .vias
+    layout
+        .tracks
         .iter()
-        .any(|v| foreign(&v.net_name) && via_on(v, layer) && fill.holds(v.at))
+        .any(|t| t.layer == layer && foreign(&t.net_name) && fill.holds(middle(t)))
+        || layout
+            .vias
+            .iter()
+            .any(|v| foreign(&v.net_name) && via_on(v, layer) && fill.holds(v.at))
         || layout.pads.iter().any(|p| {
             foreign(&p.net_name)
                 && p.kind != "np_thru_hole"

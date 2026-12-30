@@ -68,9 +68,7 @@ pub(super) fn own_reference_beside_signal(
     let net = b.pin(pin).net?;
     let others: BTreeSet<PartId> = net_pins(b, net)
         .map(|p| b.pin(p).part)
-        .filter(|p| {
-            *p != part && cx.fitted(*p) && cx.classes().get(*p) != PartClass::TestPoint
-        })
+        .filter(|p| *p != part && cx.fitted(*p) && cx.classes().get(*p) != PartClass::TestPoint)
         .collect();
     let own = |p: &PinId| b.pin(*p).part == part && *p != pin;
     // A supply pin of the part on the net feeds it, and so does whatever is no capacitor

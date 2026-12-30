@@ -177,7 +177,11 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
             .fix(format!(
                 "a fuse rated for at least {}{} that still opens at the lowest fault current",
                 about(stated.amperes / (share * rerating), Unit::Ampere),
-                if is_rerated { "" } else { ", and more in a hot enclosure," },
+                if is_rerated {
+                    ""
+                } else {
+                    ", and more in a hot enclosure,"
+                },
             ))
             .build(),
     )

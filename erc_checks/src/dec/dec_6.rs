@@ -269,11 +269,7 @@ impl<'c> Bank<'c> {
         );
         let percent = |share: f64| format!("{:.0} %", 100.0 * share);
         let f = frequency
-            .state(
-                cx,
-                self.converter.part,
-                self.finding(cx, least, &why),
-            )
+            .state(cx, self.converter.part, self.finding(cx, least, &why))
             .fact(
                 "load step",
                 format!("{} of the {}", percent(share), stated.describe(cx)),

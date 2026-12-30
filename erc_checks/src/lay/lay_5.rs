@@ -217,10 +217,7 @@ fn widest_gap<'l>(layout: &Layout, pair: &Pair<'_, 'l>, spacing: f64) -> Option<
                 .map(|s| distance(s.at, at))
                 .min_by(f64::total_cmp);
             let far = |reach: Option<f64>| reach.unwrap_or(f64::INFINITY);
-            if worst
-                .as_ref()
-                .is_none_or(|w| far(reach) > far(w.reach))
-            {
+            if worst.as_ref().is_none_or(|w| far(reach) > far(w.reach)) {
                 worst = Some(Gap {
                     layers: pair.layers,
                     at,
@@ -358,9 +355,17 @@ mod tests {
     fn an_island() {
         const ISLANDS: &str = "lay-5_ground_islands";
         let report = report_with(&super::Lay5, ISLANDS, &with_project(ISLANDS));
-        let found: Vec<&str> = report.findings.iter().map(|f| f.fingerprint_names()).collect();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
         assert_eq!(found, ["LAY-5:net /GND"], "{found:?}");
-        assert!(report.findings[0].message.contains("the pieces of the /GND pours"));
+        assert!(
+            report.findings[0]
+                .message
+                .contains("the pieces of the /GND pours")
+        );
     }
 
     #[test]

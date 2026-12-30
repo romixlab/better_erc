@@ -212,14 +212,10 @@ fn items<'c>(
         .chain(vias)
         .chain(pads)
         .map(|(net, body, copper)| (net, body, Extent::Pieces(copper)));
-    let zones = cx
-        .pours()
-        .iter()
-        .filter(|p| p.layer == layer)
-        .map(|p| {
-            let body = if p.filled { Body::Fill } else { Body::Outline };
-            (&p.zone.net_name, body, Extent::Area(&p.area))
-        });
+    let zones = cx.pours().iter().filter(|p| p.layer == layer).map(|p| {
+        let body = if p.filled { Body::Fill } else { Body::Outline };
+        (&p.zone.net_name, body, Extent::Area(&p.area))
+    });
     let mut out: Vec<Item> = pieces
         .chain(zones)
         .filter_map(|(name, body, extent)| {

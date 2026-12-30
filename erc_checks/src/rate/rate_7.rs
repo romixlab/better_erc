@@ -113,7 +113,9 @@ fn is_dimmed(cx: &Ctx, led: &Edge) -> bool {
 }
 
 fn has_pwm(cx: &Ctx, net: NetId) -> bool {
-    let stated = cx.project_net(net).is_some_and(|facts| facts.speed.is_some());
+    let stated = cx
+        .project_net(net)
+        .is_some_and(|facts| facts.speed.is_some());
     let name = &cx.board().net(net).name;
     // A net without a label is named after a pin, which may have a PWM among its functions
     let labelled = cx.board().net(net).kind == NetKind::Named;

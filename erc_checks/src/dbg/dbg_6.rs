@@ -556,7 +556,10 @@ mod tests {
             report.findings[0].fix.clone().unwrap()
         };
         let free = fix("dbg-6_free_adc_pin");
-        assert!(free.contains("a free ADC pin, such as U1.14 (PA3)"), "{free}");
+        assert!(
+            free.contains("a free ADC pin, such as U1.14 (PA3)"),
+            "{free}"
+        );
         let none = fix("dbg-6_unmeasured_rails");
         assert!(none.contains("no ADC pin of U1 is free"), "{none}");
     }

@@ -300,7 +300,11 @@ fn wrong_class(
         .rows
         .iter()
         .filter(|row| row.watts.is_some_and(|w| w >= watts))
-        .min_by(|a, b| a.watts.partial_cmp(&b.watts).unwrap_or(std::cmp::Ordering::Equal));
+        .min_by(|a, b| {
+            a.watts
+                .partial_cmp(&b.watts)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
     let fix = match fits {
         Some(PoeClass {
             class,
@@ -384,10 +388,7 @@ fn grounding(cx: &Ctx, part: PartId, device: &PoweredDevice) -> BTreeSet<PartId>
         .unwrap_or_default();
     let debug = debug_connectors(cx);
     let stated = |connector: PartId| {
-        let facts = cx
-            .config()
-            .connectors
-            .get(&b.part(connector).designator);
+        let facts = cx.config().connectors.get(&b.part(connector).designator);
         facts.and_then(|facts| facts.own_supply)
     };
     let has_supply = |connector: PartId| {

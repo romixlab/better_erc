@@ -298,7 +298,11 @@ mod tests {
     fn filled_planes() {
         const SCHEMATIC: &str = "lay-12_filled_planes";
         let report = report_with(&super::Lay12, SCHEMATIC, &with_project(SCHEMATIC));
-        let found: Vec<&str> = report.findings.iter().map(|f| f.fingerprint_names()).collect();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
         assert_eq!(found, ["LAY-12:part J1"], "{found:?}");
         let stale = |n: &str| n.starts_with("zones of /AUX have a fill older");
         assert!(

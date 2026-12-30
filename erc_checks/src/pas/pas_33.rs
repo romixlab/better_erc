@@ -80,7 +80,11 @@ impl Check for Pas33 {
 /// What an inductor keeps from the other side
 enum Blocked {
     /// The signal on a line that the inductor feeds, bits or cycles per second
-    Signal { line: NetId, stated: NetId, rate: f64 },
+    Signal {
+        line: NetId,
+        stated: NetId,
+        rate: f64,
+    },
     /// The ripple of a switching converter
     Ripple {
         converter: PartId,
@@ -194,7 +198,13 @@ fn finding(cx: &Ctx, inductor: PartId, blocked: &Blocked, low: &[Resonance]) -> 
     };
     let resonate: Vec<String> = low
         .iter()
-        .map(|r| format!("{} resonates with its own capacitance at {}", label(r), hertz(r.hertz)))
+        .map(|r| {
+            format!(
+                "{} resonates with its own capacitance at {}",
+                label(r),
+                hertz(r.hertz)
+            )
+        })
         .collect();
     let resonate = and_list(&resonate);
     let what = match blocked {
@@ -251,6 +261,10 @@ mod tests {
         // judged: L2 (130 MHz) on such a line, L4 (3.5 MHz) before U4, L5 (nothing states its resonance), L6 (13 MHz)
         // on a line without a stated speed, L31 and L41 (the inductors of the converters)
         let found = crate::testing::fingerprints(&super::Pas33, "pas-33_self_resonance");
-        assert_eq!(found, ["PAS-33:part L1", "PAS-33:part L3", "PAS-33:part L7"], "{found:?}");
+        assert_eq!(
+            found,
+            ["PAS-33:part L1", "PAS-33:part L3", "PAS-33:part L7"],
+            "{found:?}"
+        );
     }
 }

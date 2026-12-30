@@ -292,12 +292,12 @@ fn terminated_inside(cx: &Ctx, jack: PartId) -> Option<Finding> {
     if returns.is_empty() {
         return None;
     }
-    let nets: BTreeSet<NetId> = returns
-        .iter()
-        .filter_map(|p| connected(cx, *p))
-        .collect();
+    let nets: BTreeSet<NetId> = returns.iter().filter_map(|p| connected(cx, *p)).collect();
     let (what, grounds) = if nets.is_empty() {
-        ("connected to nothing, so the termination has no return".to_owned(), nets)
+        (
+            "connected to nothing, so the termination has no return".to_owned(),
+            nets,
+        )
     } else {
         let has_chassis = cx.power().grounds.keys().any(|n| is_chassis(cx, *n));
         let is_signal_ground = |n: &NetId| cx.power().is_ground(*n) && !is_chassis(cx, *n);

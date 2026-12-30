@@ -48,7 +48,12 @@ pub(crate) fn unsupplied(cx: &Ctx, mcu: PartId) -> BTreeMap<PartId, Unsupplied> 
     let without = states.unpowered(resting, tree, board);
     let drivers = states.switched.iter().map(|s| s.driver);
     for driver in drivers.filter(|driver| board.pin(*driver).part == mcu) {
-        let switched = || states.feeds.iter().filter(move |f| f.is_switched_by(driver));
+        let switched = || {
+            states
+                .feeds
+                .iter()
+                .filter(move |f| f.is_switched_by(driver))
+        };
         if !switched().all(|feed| is_held_off(cx, feed, mcu)) {
             continue;
         }

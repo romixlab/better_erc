@@ -71,9 +71,7 @@ impl Check for Dbg24 {
 /// Whether a part keeps data without power, or may: a memory of unknown kind does
 fn stores(class: PartClass) -> bool {
     match class {
-        PartClass::Memory { kind } => {
-            !matches!(kind, Some(MemoryKind::Sram | MemoryKind::Dram))
-        }
+        PartClass::Memory { kind } => !matches!(kind, Some(MemoryKind::Sram | MemoryKind::Dram)),
         PartClass::Connector { kind } => kind == Some(ConnectorKind::Card),
         _ => false,
     }

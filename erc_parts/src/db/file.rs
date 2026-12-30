@@ -8,7 +8,12 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow, SupplyOrder, TapSupply, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
+    ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
+    Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames,
+    PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
+    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
+    SupplyOrder, TapSupply, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -756,7 +761,11 @@ impl Problems<'_> {
         }
         if let Some(strap) = &pin.strap {
             self.windows(&format!("{key}.strap.windows"), &strap.windows);
-            if strap.wrong.as_ref().is_some_and(|w| w.effect.trim().is_empty()) {
+            if strap
+                .wrong
+                .as_ref()
+                .is_some_and(|w| w.effect.trim().is_empty())
+            {
                 self.add(format!("{key}.strap.wrong.effect"), "empty");
             }
         }
@@ -871,7 +880,10 @@ impl Problems<'_> {
             }
             for range in &bank.pins {
                 if range.prefix.trim().is_empty() || range.first > range.last {
-                    self.add(format!("{key}.pins"), "a range needs a prefix, and `first` up to `last`");
+                    self.add(
+                        format!("{key}.pins"),
+                        "a range needs a prefix, and `first` up to `last`",
+                    );
                 }
                 if seen.iter().any(|other| {
                     other.prefix == range.prefix
@@ -1172,7 +1184,11 @@ impl Problems<'_> {
         for (i, row) in classes.rows.iter().enumerate() {
             let key = format!("{key}.rows[{i}]");
             let given = [row.ohms, row.watts];
-            if given.into_iter().flatten().any(|v| !v.is_finite() || v <= 0.0) {
+            if given
+                .into_iter()
+                .flatten()
+                .any(|v| !v.is_finite() || v <= 0.0)
+            {
                 self.add(&key, "not a value above zero");
             }
             if classes.rows[..i].iter().any(|r| r.class == row.class) {
@@ -1846,11 +1862,7 @@ doc = "DS1 table 9 p. 13"
                 "high = \"SEL2\"",
                 "usb_hub.bus_powered_when_high",
             ),
-            (
-                "[\"BC1\", \"BC2\"]",
-                "[\"BC1\"]",
-                "usb_hub.charging.pins",
-            ),
+            ("[\"BC1\", \"BC2\"]", "[\"BC1\"]", "usb_hub.charging.pins"),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
             assert_eq!(entries, 0, "{key}");
@@ -1873,7 +1885,11 @@ doc = "DS1 table 4 p. 3"
         let mut errors = Vec::new();
         let entries = read("ex.toml", &text, &mut errors);
         assert_eq!(errors, []);
-        let wrong = entries[0].data.pins.iter().find_map(|p| p.strap.as_ref()?.wrong.as_ref());
+        let wrong = entries[0]
+            .data
+            .pins
+            .iter()
+            .find_map(|p| p.strap.as_ref()?.wrong.as_ref());
         assert!(wrong.is_some_and(|w| w.starts_rom));
         let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
         assert_eq!(entries, 0);
@@ -2085,7 +2101,10 @@ doc = "DS1 table 2 p. 12"
         let device = entries[0].data.powered_device.as_ref().unwrap();
         let rows = &device.classes.as_ref().unwrap().rows;
         assert_eq!((rows[0].ohms, rows[2].watts), (None, None));
-        for (from, to) in [("ohms = 124.0", "ohms = -124.0"), ("class = 4", "class = 1")] {
+        for (from, to) in [
+            ("ohms = 124.0", "ohms = -124.0"),
+            ("class = 4", "class = 1"),
+        ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
             assert_eq!(entries, 0);
             assert!(

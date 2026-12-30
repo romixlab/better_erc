@@ -52,12 +52,20 @@ fn reference<'c>(cx: &'c Ctx, net: NetId) -> Option<ReferenceOutput<'c>> {
         if !cx.fitted(part) || cx.pins().what(pin) != Some(PinUse::PowerOutput) {
             continue;
         }
-        let figure = cx.part_data().get(part)?.data.figures.get("reference_voltage")?;
+        let figure = cx
+            .part_data()
+            .get(part)?
+            .data
+            .figures
+            .get("reference_voltage")?;
         let output = ReferenceOutput {
             volts: figure.typ?,
             doc: &figure.doc,
         };
-        if found.replace((part, output)).is_some_and(|(p, _)| p != part) {
+        if found
+            .replace((part, output))
+            .is_some_and(|(p, _)| p != part)
+        {
             return None;
         }
     }
@@ -218,11 +226,7 @@ pub(super) fn with_rails<'c, 'a>(
         } else {
             volts(high)
         };
-        f = f.fact(
-            format!("voltage of {}", b.net(*net).name),
-            text,
-            source,
-        );
+        f = f.fact(format!("voltage of {}", b.net(*net).name), text, source);
     }
     f
 }

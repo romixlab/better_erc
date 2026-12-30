@@ -196,7 +196,8 @@ fn fault(
 /// Whether the value of a PCIe line's capacitor is outside the range; unknown values are not
 fn is_off_range(cx: &Ctx, cap: PartId) -> bool {
     // A value read from text may be off its limit by rounding
-    let range = cx.param(&META, "pcie_min") * (1.0 - 1e-9)..=cx.param(&META, "pcie_max") * (1.0 + 1e-9);
+    let range =
+        cx.param(&META, "pcie_min") * (1.0 - 1e-9)..=cx.param(&META, "pcie_max") * (1.0 + 1e-9);
     let value = cx.values().get(cap).value;
     value.is_some_and(|farads| !range.contains(&farads))
 }
@@ -253,8 +254,7 @@ fn finding(cx: &Ctx, (part, to, bus, fault): Link, lanes: &BTreeMap<PinId, Lane>
             f = f.fact(name, shown, cx.param_source(&META, name));
         }
     }
-    f
-        .parts([part, to])
+    f.parts([part, to])
         .nets(lanes.keys().filter_map(|p| b.pin(*p).net))
         .related_parts(caps)
         .related_pins(lanes.iter().flat_map(|(pin, l)| [*pin, l.far]))

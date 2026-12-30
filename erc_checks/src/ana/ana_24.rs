@@ -1,6 +1,8 @@
 //! `ANA-24` Weakest link wastes a precise part of its chain
 
-use super::ana_grades::{Added, Graded, Grades, is_precise, quantity_name, share_text, with_figures};
+use super::ana_grades::{
+    Added, Graded, Grades, is_precise, quantity_name, share_text, with_figures,
+};
 use crate::meta::*;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
@@ -73,8 +75,10 @@ impl Check for Ana24 {
                 continue;
             };
             for quantity in Quantity::ALL {
-                let weak: Option<Vec<Weak>> =
-                    uses.iter().map(|g| weakest(cx, g, part, quantity)).collect();
+                let weak: Option<Vec<Weak>> = uses
+                    .iter()
+                    .map(|g| weakest(cx, g, part, quantity))
+                    .collect();
                 let weak = weak.unwrap_or_default();
                 let stages: BTreeSet<PartId> = weak.iter().map(|w| w.stage).collect();
                 // The chain where it shows most speaks for the others
@@ -203,7 +207,8 @@ mod tests {
         let sheet = "ana-24_weakest_stage";
         let found = crate::testing::fingerprints(&super::Ana24, sheet);
         assert_eq!(found, ["ANA-24:part U2", "ANA-24:part U6"], "{found:?}");
-        let report = crate::testing::report_with(&super::Ana24, sheet, &crate::RunOptions::default());
+        let report =
+            crate::testing::report_with(&super::Ana24, sheet, &crate::RunOptions::default());
         // A calibration takes the error of U2 out, not the drift of U6
         for finding in &report.findings {
             let is_error_alone = finding.message.starts_with("U2 ");

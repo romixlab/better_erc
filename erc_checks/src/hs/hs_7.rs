@@ -1,9 +1,7 @@
 //! `HS-7` USB D+ and D- swapped
 
 use super::hs_10::can_swap;
-use super::pair_links::{
-    MAX_HOPS, is_endpoint, is_usb_connector, line_paths, passes_on, usb_half,
-};
+use super::pair_links::{MAX_HOPS, is_endpoint, is_usb_connector, line_paths, passes_on, usb_half};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::usb::connected;
@@ -57,12 +55,9 @@ pub(super) fn judged_half(cx: &Ctx, pin: PinId) -> Option<Half> {
 /// Whether the path goes through a switch, which may lead to the other line in its other position
 fn is_switched(cx: &Ctx, path: &Path) -> bool {
     let graph = cx.conduction();
-    path.edges.iter().any(|i| {
-        matches!(
-            graph.edges[*i].element,
-            Element::Switch | Element::PassGate
-        )
-    })
+    path.edges
+        .iter()
+        .any(|i| matches!(graph.edges[*i].element, Element::Switch | Element::PassGate))
 }
 
 impl Check for Hs7 {

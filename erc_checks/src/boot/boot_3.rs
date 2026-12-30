@@ -59,7 +59,13 @@ impl Check for Boot3 {
             if held.share()? < cx.param(&META, "high_share") {
                 return None;
             }
-            finding(cx, pin, Level::strongest(&held.up)?, &BOOT0_HIGH, role_source())
+            finding(
+                cx,
+                pin,
+                Level::strongest(&held.up)?,
+                &BOOT0_HIGH,
+                role_source(),
+            )
         });
         let low = with_role(cx, ResetRole::BootLow).filter_map(|pin| {
             let held = held(cx, pin)?;
