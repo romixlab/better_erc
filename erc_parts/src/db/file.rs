@@ -94,6 +94,8 @@ struct PartTable {
     usb_hub: Option<UsbHub>,
     #[serde(default, rename = "rom_interface")]
     rom_interfaces: Vec<RomInterface>,
+    #[serde(default)]
+    config_modes: Option<erc_model::part_data::ConfigModes>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -468,6 +470,9 @@ impl Problems<'_> {
             self.usb_hub(hub);
         }
         self.rom_interfaces(&part.rom_interfaces);
+        if let Some(modes) = &part.config_modes {
+            self.config_modes(modes);
+        }
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -543,6 +548,7 @@ impl Problems<'_> {
                 config_pins: part.config_pins,
                 usb_hub: part.usb_hub,
                 rom_interfaces: part.rom_interfaces,
+                config_modes: part.config_modes,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -776,6 +782,32 @@ impl Problems<'_> {
             }
             self.doc(&key, &group.doc);
         }
+    }
+
+    /// A flash's chip select, and named modes that each read at least one pin, no pin both high and low
+    fn config_modes(&mut self, modes: &erc_model::part_data::ConfigModes) {
+        self.names(
+            "config_modes.flash_select",
+            std::slice::from_ref(&modes.flash_select),
+        );
+        if modes.modes.is_empty() {
+            self.add("config_modes.mode", "no mode");
+        }
+        for (i, mode) in modes.modes.iter().enumerate() {
+            let key = format!("config_modes.mode[{i}]");
+            if mode.name.trim().is_empty() {
+                self.add(format!("{key}.name"), "empty");
+            }
+            let read: Vec<String> = mode.high.iter().chain(&mode.low).cloned().collect();
+            self.names(&key, &read);
+            if mode.high.iter().any(|pin| mode.low.contains(pin)) {
+                self.add(&*key, "a pin is both high and low");
+            }
+            if !mode.flash_data.is_empty() {
+                self.names(&format!("{key}.flash_data"), &mode.flash_data);
+            }
+        }
+        self.doc("config_modes", &modes.doc);
     }
 
     /// Named pins, and a strap pin that is one of the mode pins
@@ -1531,6 +1563,38 @@ doc = "DS1 table 9 p. 13"
                 "{errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn configuration_modes_of_an_fpga() {
+        let tables = r#"[part.config_modes]
+flash_select = "SS"
+open = "high"
+doc = "DS1 table 9 p. 12"
+
+[[part.config_modes.mode]]
+name = "active"
+high = ["SS", "M0"]
+flash_data = ["D0"]
+
+[[part.config_modes.mode]]
+name = "passive"
+high = ["M0"]
+low = ["SS"]
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let modes = entries[0].data.config_modes.as_ref().unwrap();
+        assert_eq!(modes.modes[1].low, ["SS"]);
+        let (entries, errors) = errors_of(&text.replacen("low = [\"SS\"]", "low = [\"M0\"]", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.config_modes.mode[1]: "),
+            "{errors:?}"
+        );
     }
 
     #[test]

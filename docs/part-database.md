@@ -429,6 +429,21 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 | `open_drain` | `true` if the FPGA drives the pin as an open drain, so that only a resistor takes it high |
 | `pull_down_max` | The highest pull-down, in ohms, that the pin reads low with |
 
+`[part.config_modes]` says which levels of the mode pins select which configuration mode. `BOOT-10` compares it with the flash memory on the configuration port.
+
+| Key | Meaning |
+|---|---|
+| `flash_select` | The chip select of the flash memory that the FPGA loads itself from |
+| `open` | `"high"` or `"low"`: the level a mode pin reads with nothing outside |
+
+Each `[[part.config_modes.mode]]` table is one mode:
+
+| Key | Meaning |
+|---|---|
+| `name` | The mode, as the guide calls it |
+| `high`, `low` | The mode pins read at that level. Names that symbols use for one pin stand together, as in `CFGMDN0/CFG_0` |
+| `flash_data` | The data lines to the flash memory in this mode. Leave the key out for a mode in which a controller sends the configuration |
+
 ## USB hubs
 
 `[part.usb_hub]` names the pins that configure a USB hub, and those of its ports.

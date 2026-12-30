@@ -991,6 +991,34 @@ pub struct ConfigPins {
     pub doc: String,
 }
 
+/// How the mode pins of an FPGA choose where its configuration comes from
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigModes {
+    /// The chip select of the flash memory that the FPGA loads itself from
+    pub flash_select: String,
+    /// The level a mode pin reads with nothing outside
+    pub open: StrapLevel,
+    #[serde(rename = "mode")]
+    pub modes: Vec<ConfigMode>,
+    pub doc: String,
+}
+
+/// One configuration mode of an FPGA and the levels of the mode pins that select it
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigMode {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub high: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub low: Vec<String>,
+    /// The data lines to the flash memory that the FPGA reads in this mode; none for a mode in which a controller or
+    /// a cable sends the configuration
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub flash_data: Vec<String>,
+}
+
 /// The pins of a USB hub that configure it, and its ports
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1192,6 +1220,8 @@ pub struct PartData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub rom_interfaces: Vec<RomInterface>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub config_modes: Option<ConfigModes>,
 }
 
 /// What a capacitor keeps of its capacitance at a DC voltage, by its maker's curve
