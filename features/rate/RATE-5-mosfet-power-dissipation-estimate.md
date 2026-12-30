@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_5.rs
 ---
 
-Missing: switching losses, high-side switches in packages with two FETs, parallel FETs to ground, gates with an unknown state.
+Missing: switching losses without a stated `edge_time` (from the gate charge and the gate resistor) and those of a converter's MOSFETs, parallel FETs on the high side, parallel FETs of different part numbers, gates with an unknown state.

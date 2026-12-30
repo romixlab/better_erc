@@ -194,6 +194,26 @@ pub(crate) fn switched_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> 
     current_through(cx, link, &BTreeSet::from([part]))
 }
 
+/// The current through one transistor of a package with several, between two nets, as [`switched_current`] has it for a
+/// package with one. `None` when another transistor of the package is at the load's net too.
+pub(crate) fn switched_current_in(
+    cx: &Ctx,
+    part: PartId,
+    ends: (NetId, NetId),
+) -> Option<SeriesCurrent> {
+    let own = || cx.feeds().links.iter().filter(|l| l.part == part);
+    let mut between = own().filter(|l| (l.a, l.b) == ends || (l.b, l.a) == ends);
+    let (Some(link), None) = (between.next(), between.next()) else {
+        return None;
+    };
+    if link.kind != LinkKind::Transistor {
+        return None;
+    }
+    let current = current_through(cx, link, &BTreeSet::from([part]))?;
+    let at_load = own().filter(|l| l.a == current.to || l.b == current.to);
+    (at_load.count() == 1).then_some(current)
+}
+
 /// The stated current through a link that is, with the others of `parts` in parallel, the only way between its two
 /// rails
 fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<SeriesCurrent> {
