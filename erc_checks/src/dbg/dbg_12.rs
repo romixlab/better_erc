@@ -1,14 +1,14 @@
 //! `DBG-12` No 0R series resistor where one would help debugging
 
 use crate::meta::*;
-use crate::text::{and_list, pin_list};
+use crate::text::first_of;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_model::class::TranslatorClass;
-use erc_model::{NetId, NetKind, PartClass, PartId, PinId};
-use std::collections::BTreeMap;
+use erc_model::{NetId, NetKind, PartClass, PartId, PinId, natural_cmp};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Dbg12;
 
@@ -29,23 +29,25 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// The most parts or pins of a kind the message names
+const NAMED_MAX: usize = 8;
+
 impl Check for Dbg12 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// Candidates of two kinds, one finding per part: the channels of a translator without a direction pin that no
-    /// resistor or jumper footprint, fitted or not, goes around, and the strap pins that are tied to a rail or a
+    /// Candidates of two kinds, in one finding for the board: the channels of a translator without a direction pin that
+    /// no resistor or jumper footprint, fitted or not, goes around, and the strap pins that are tied to a rail or a
     /// ground with no resistor between. Whether a footprint is worth its place is the reviewer's decision.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let channels = bare_channels(cx)
-            .into_iter()
-            .map(|(part, pins)| channel_finding(cx, part, &pins));
-        let straps = cx.view().fitted_components().filter_map(|part| {
-            let pins = tied_straps(cx, part);
-            (!pins.is_empty()).then(|| strap_finding(cx, part, &pins))
-        });
-        channels.chain(straps).collect()
+        let channels = bare_channels(cx);
+        let straps: Vec<PinId> = cx
+            .view()
+            .fitted_components()
+            .flat_map(|part| tied_straps(cx, part))
+            .collect();
+        finding(cx, &channels, &straps).into_iter().collect()
     }
 }
 
@@ -94,30 +96,57 @@ fn bypassed(cx: &Ctx, x: NetId, y: NetId) -> bool {
     })
 }
 
-fn channel_finding(cx: &Ctx, part: PartId, channels: &[[PinId; 2]]) -> Finding {
+/// The one finding of the board; `None` without a place of either kind
+fn finding(
+    cx: &Ctx,
+    channels: &BTreeMap<PartId, Vec<[PinId; 2]>>,
+    straps: &[PinId],
+) -> Option<Finding> {
     let b = cx.board();
-    let name = &b.part(part).designator;
-    let shown: Vec<String> = channels
-        .iter()
-        .map(|pins| {
-            let ends = pins.map(|pin| {
-                let net = b.pin(pin).net.map_or("", |net| b.net(net).name.as_str());
-                format!("{} on {net}", b.pin_name(pin))
-            });
-            ends.join(" to ")
-        })
-        .collect();
-    cx.finding(&META)
-        .part(part)
-        .key("bypass")
-        .related_pins(channels.iter().flatten().copied())
-        .message(format!(
-            "no footprint bypasses {name} ({}): when the translator turns out too weak or too slow for a signal, the way around it is a wire",
-            and_list(&shown)
-        ))
-        .fix("an unfitted 0 Ω footprint from one side of each such channel to the other, where both sides stand the higher of the two levels")
-        .candidate()
-        .build()
+    let mut places: Vec<String> = Vec::new();
+    let mut fixes: Vec<&str> = Vec::new();
+    if !channels.is_empty() {
+        let mut names: Vec<&str> = channels
+            .keys()
+            .map(|part| b.part(*part).designator.as_str())
+            .collect();
+        names.sort_by(|x, y| natural_cmp(x, y));
+        places.push(format!(
+            "no footprint bypasses a channel of {}",
+            first_of(&names, NAMED_MAX)
+        ));
+        fixes.push("an unfitted 0 Ω footprint across a translator channel, where both sides stand the higher level");
+    }
+    if !straps.is_empty() {
+        let mut names: Vec<String> = straps
+            .iter()
+            .map(|pin| format!("{} ({})", b.pin_name(*pin), b.pin(*pin).name))
+            .collect();
+        names.sort_by(|x, y| natural_cmp(x, y));
+        places.push(format!(
+            "no resistor to move between a rail or ground and {}",
+            first_of(&names, NAMED_MAX)
+        ));
+        fixes.push("a resistor from an uncertain strap to the level in use, and an unfitted footprint to the other");
+    }
+    if places.is_empty() {
+        return None;
+    }
+    let strapped = straps.iter().map(|pin| b.pin(*pin).part);
+    let parts: BTreeSet<PartId> = channels.keys().copied().chain(strapped).collect();
+    let pins = channels.values().flatten().flatten().chain(straps);
+    Some(
+        cx.finding(&META)
+            .parts(parts)
+            .related_pins(pins.copied())
+            .message(format!(
+                "places where a change after assembly takes a wire or a cut trace: {}",
+                places.join("; ")
+            ))
+            .fix(fixes.join("; "))
+            .candidate()
+            .build(),
+    )
 }
 
 /// The strap pins of a part straight on a rail or a ground
@@ -134,25 +163,6 @@ fn tied_straps(cx: &Ctx, part: PartId) -> Vec<PinId> {
         .collect()
 }
 
-fn strap_finding(cx: &Ctx, part: PartId, pins: &[PinId]) -> Finding {
-    let (is, has) = if pins.len() == 1 {
-        ("is", "its strap has")
-    } else {
-        ("are", "these straps have")
-    };
-    cx.finding(&META)
-        .part(part)
-        .key("strap")
-        .related_pins(pins.iter().copied())
-        .message(format!(
-            "{} {is} tied straight to a rail or ground: the other level takes a cut trace, since {has} no resistor to move",
-            pin_list(cx, pins)
-        ))
-        .fix("a resistor to the level in use, and an unfitted footprint to the other one, where the datasheet or the need is not certain")
-        .candidate()
-        .build()
-}
-
 inventory::submit!(Registered(&Dbg12));
 
 #[cfg(test)]
@@ -162,6 +172,15 @@ mod tests {
         // U1: no footprint around its two channels. U3: its strap is on ground. Right or not judged: U2 (unfitted
         // 0 Ω around both channels), U4 (its strap has a pull-down), U5 (a translator with a direction pin)
         let found = crate::testing::fingerprints(&super::Dbg12, "dbg-12_rework_footprints");
-        assert_eq!(found, ["DBG-12:part U1", "DBG-12:part U3"], "{found:?}");
+        assert_eq!(found, ["DBG-12:part U1|part U3"], "{found:?}");
+    }
+
+    #[test]
+    fn both_kinds_in_one_message() {
+        let name = "dbg-12_rework_footprints";
+        let report = crate::testing::report_with(&super::Dbg12, name, &crate::RunOptions::default());
+        let message = &report.candidates[0].message;
+        assert!(message.contains("a channel of U1;"), "{message}");
+        assert!(message.contains("and U3.3 ("), "{message}");
     }
 }
