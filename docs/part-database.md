@@ -647,7 +647,7 @@ Each `[[part.required]]` table describes a part that the datasheet requires at a
 - `kind` is `"capacitor"`, `"resistor"`, `"inductor"` or `"tie"`. A tie is a direct connection and has no value.
 - `to` is the other end: `"ground"`, `"supply"` for any supply, or `{ pin = "SW" }` for another pin of the part.
 - `value` is a figure with the allowed values.
-- `optional` is `true` if the circuit works without the part. Its absence and its value are then not reported, only a part of the wrong kind.
+- `optional` is `true` if the circuit works without the part. A part of the wrong kind is then reported, but not its value. If the part is absent, [BOM-18](checks/bom/bom-18.md) lists it as a candidate.
 
 ### What kind of part
 

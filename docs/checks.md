@@ -704,7 +704,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="bom-4" class="berc-done"></a>💡 `BOM-4` Identical resistors that could be a resistor network · impl: easy (`IMP-6`) · [📖](checks/bom/bom-4.md) <!-- CHK-234 -->
 - <a id="bom-5" class="berc-done"></a>🛑 `BOM-5` TODO or "calculate later" value left ≈ BOM-6 · impl: easy (IMP-6) · [📖](checks/bom/bom-5.md) <!-- CHK-230 -->
 - <a id="bom-6" class="berc-done"></a>🛑 `BOM-6` "Calculate later" part mounted · impl: easy (IMP-6) · [📖](checks/bom/bom-6.md) <!-- CHK-155 -->
-- <a id="bom-7" class="berc-planned"></a>💡 `BOM-7` Spare or debug part still fitted for release · impl: judgement (netlist (candidates: debug headers, bypass 0 Ω, test LEDs)) · [📖](checks/bom/bom-7.md) <!-- CHK-224 -->
+- <a id="bom-7" class="berc-done"></a>💡 `BOM-7` Spare or debug part still fitted for release · impl: judgement (netlist (candidates: debug headers, bypass 0 Ω, test LEDs)) · [📖](checks/bom/bom-7.md) <!-- CHK-224 -->
 - <a id="bom-8" class="berc-done"></a>🛑 `BOM-8` LED polarity swapped · impl: easy (`NET-5`) · [📖](checks/bom/bom-8.md) <!-- CHK-200 -->
 - <a id="bom-9" class="berc-done"></a>🛑 `BOM-9` Part without a value · impl: easy (netlist) · [📖](checks/bom/bom-9.md) <!-- new 5 Oct 2026, found in code -->
 - <a id="bom-10" class="berc-done"></a>⚠️ `BOM-10` Value that does not parse or is not a standard one · impl: easy (IMP-6) · [📖](checks/bom/bom-10.md) <!-- new 5 Oct 2026, found in code -->
@@ -715,7 +715,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="bom-15" class="berc-in-progress"></a>💡 `BOM-15` MPN obsolete, not for new designs, or single-source · impl: mid (a part lifecycle source (no FEATURES id yet)) · [📖](checks/bom/bom-15.md) <!-- 21 Oct 2026 -->
 - <a id="bom-16" class="berc-in-progress"></a>💡 `BOM-16` Tolerance missing or loose on a part in a precision role · impl: mid (`NET-7`, `RPT-6`, MPN decoding) · [📖](checks/bom/bom-16.md) <!-- 21 Oct 2026 -->
 - <a id="bom-17" class="berc-done"></a>🛑 `BOM-17` One MPN with two different values (a copy-paste part) · impl: easy (netlist) · [📖](checks/bom/bom-17.md) <!-- 21 Oct 2026 -->
-- <a id="bom-18" class="berc-planned"></a>💡 `BOM-18` Part of the reference design left out without a reason · impl: judgement (part data (typical application circuits; no FEATURES id yet)) · [📖](checks/bom/bom-18.md) <!-- 21 Oct 2026 -->
+- <a id="bom-18" class="berc-in-progress"></a>💡 `BOM-18` Part of the reference design left out without a reason · impl: judgement (part data (typical application circuits; no FEATURES id yet)) · [📖](checks/bom/bom-18.md) <!-- 21 Oct 2026 -->
 - <a id="bom-19" class="berc-in-progress"></a>💡 `BOM-19` Odd one out within a circuit block ≈ BOM-3 (board-wide), PAS-40, PAS-41, ANA-24, ANA-25 · impl: mid (NET-7, NET-23, NET-24, RPT-6) · [📖](checks/bom/bom-19.md) <!-- 23 Oct 2026 -->
 - <a id="bom-20" class="berc-done"></a>⚠️ `BOM-20` MPN on the board but not in the parts snapshot · impl: easy (CFG-9) · [📖](checks/bom/bom-20.md) <!-- 25 Nov 2026 -->
 - <a id="bom-21" class="berc-done"></a>⚠️ `BOM-21` MPN whose maker is not settled · impl: easy (CFG-9) · [📖](checks/bom/bom-21.md) <!-- 26 Nov 2026 -->
