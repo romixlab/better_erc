@@ -660,6 +660,22 @@ mod tests {
     }
 
     #[test]
+    fn an_old_dnp_property_is_a_suggestion() {
+        let opts = crate::RunOptions::default();
+        let report = crate::testing::report_with(&super::Lay1, "lay-1_flags_and_copies", &opts);
+        let old: Vec<_> = report
+            .findings
+            .iter()
+            .filter(|f| f.message.contains("old field `dnp`"))
+            .collect();
+        let [found] = old.as_slice() else {
+            panic!("{old:?}");
+        };
+        assert_eq!(found.severity(), crate::Severity::Suggestion);
+        assert!(found.message.starts_with("R7 and R8: "), "{}", found.message);
+    }
+
+    #[test]
     fn a_board_without_nets_has_none_to_compare() {
         let found = crate::testing::fingerprints(&super::Lay1, "lay-10_large_pad_paste");
         assert!(found.is_empty(), "{found:?}");
