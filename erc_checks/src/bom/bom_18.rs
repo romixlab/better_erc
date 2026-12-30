@@ -55,8 +55,8 @@ impl Check for Bom18 {
     }
 
     /// Each resistor or capacitor that the part data gives for a pin as one the circuit works without
-    /// ([`Required::optional`](erc_model::part_data::Required::optional)), where the board has none. A pin that is not wired is of a function
-    /// that the board does not use.
+    /// ([`Required::optional`](erc_model::part_data::Required::optional)), where the board has none. A pin that is not
+    /// wired is of a function that the board does not use.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         optional_cases(cx)
             .iter()

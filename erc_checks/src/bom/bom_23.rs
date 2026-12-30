@@ -2,7 +2,7 @@
 
 use super::written_value::labels_codes;
 use crate::component::{self, SAME_REL};
-use crate::lib::terminals::{Ends, Family, Terminal, alike, ends};
+use crate::library::terminals::{Ends, Family, Terminal, alike, ends};
 use crate::meta::*;
 use crate::package_pins::PackagePins;
 use crate::package_pins::from_entry;
@@ -24,7 +24,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartDb],
+    needs: &[Need::Graph, Need::PartClasses, Need::PartDb],
     overlaps: &[],
     params: &[
         Param {
