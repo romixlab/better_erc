@@ -158,9 +158,25 @@ fn says(cx: &Ctx, part: PartId, word: &str) -> bool {
     .any(|text| text.to_ascii_uppercase().contains(word))
 }
 
+/// Whether one of a pin name's alternates is `wanted` with the number of its UART: `RXD0/IO3`, `U0TXD`. Such a name
+/// stands alone; `ETH_RXD0` is a data line of an Ethernet port.
+fn is_numbered_uart(name: &str, wanted: PinFunction) -> bool {
+    let digit = |c: char| c.is_ascii_digit();
+    name.split('/').any(|alternate| {
+        let behind = alternate
+            .strip_prefix('U')
+            .filter(|rest| rest.starts_with(digit))
+            .map(|rest| rest.trim_start_matches(digit));
+        let word = behind.unwrap_or_else(|| alternate.trim_end_matches(digit));
+        word.chars().all(|c| c.is_ascii_alphabetic()) && states(word, wanted)
+    })
+}
+
 /// Whether a pin is the RX or TX of a UART, by its name or by the vendor data of an MCU
 fn is_uart(cx: &Ctx, pin: PinId, wanted: PinFunction, signal: &str) -> bool {
-    states(cx.board().pin(pin).function_text(), wanted)
+    let name = cx.board().pin(pin).function_text();
+    states(name, wanted)
+        || is_numbered_uart(name, wanted)
         || functions(cx, pin).is_some_and(|signals| {
             signals.iter().any(|s| {
                 (s.peripheral.contains("UART") || s.peripheral.contains("USART"))
@@ -456,4 +472,20 @@ fn fault_finding(cx: &Ctx, bridge: &Bridge, mcu: PartId, fault: &Fault) -> Findi
         .message(message)
         .fix("two NPN transistors: the one at the reset with its emitter on RTS and its base through a resistor on DTR, the one at the boot pin with its emitter on DTR and its base through a resistor on RTS");
     bridge.with_roles(cx, found).candidate().build()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn numbered_uart_pins() {
+        let is = is_numbered_uart;
+        assert!(is("RXD0/IO3", PinFunction::UartRx));
+        assert!(is("TXD0/IO1", PinFunction::UartTx));
+        assert!(is("U0TXD", PinFunction::UartTx));
+        assert!(!is("RXD0/IO3", PinFunction::UartTx));
+        assert!(!is("ETH_RXD0", PinFunction::UartRx));
+        assert!(!is("IO0", PinFunction::UartRx));
+    }
 }
