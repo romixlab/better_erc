@@ -34,10 +34,30 @@ static META: CheckMeta = CheckMeta {
 /// The data lines of a connector at one IC
 #[derive(Default)]
 struct AtIc {
-    /// A contact and the pin of the other line it reaches, and whether a switch is on the way
-    crossed: BTreeSet<(PinId, PinId, bool)>,
-    /// The contacts that reach the pin of their own line
-    straight: BTreeSet<PinId>,
+    crossed: BTreeSet<Crossed>,
+    /// The contacts that reach the pin of their own line, and over how many parts
+    straight: BTreeMap<PinId, usize>,
+}
+
+/// A contact that reaches the pin of the other line
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Crossed {
+    contact: PinId,
+    pin: PinId,
+    /// Whether a switch is on the way
+    switched: bool,
+    /// How many parts are on the way
+    parts: usize,
+}
+
+impl AtIc {
+    /// Whether the contact is on its own line all the same: a switch is there to exchange the lines, or its own pin is
+    /// nearer, and a resistor between D+ and D- leads on to the other one
+    fn is_right(&self, crossed: &Crossed) -> bool {
+        self.straight
+            .get(&crossed.contact)
+            .is_some_and(|own| crossed.switched || *own < crossed.parts)
+    }
 }
 
 /// The line an IC's pin is by its name, where `HS-7` judges it: a part that takes both lines on (a switch) is no
@@ -67,7 +87,7 @@ impl Check for Hs7 {
 
     /// From each D+ or D- pin of a USB connector, through up to `max_hops` series resistors, ferrites, chokes, ties
     /// and analog switches: an IC pin named for the other line. A switch that can also lead the contact to the right
-    /// pin of the IC is there to exchange the lines.
+    /// pin of the IC is there to exchange the lines. A contact with its own pin nearer is right too.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let max_hops = cx.param(&META, "max_hops") as usize;
@@ -93,9 +113,15 @@ impl Check for Hs7 {
                         };
                         let at = ics.entry(part).or_default();
                         if reached == half {
-                            at.straight.insert(cp);
+                            let own = at.straight.entry(cp).or_insert(path.edges.len());
+                            *own = path.edges.len().min(*own);
                         } else {
-                            at.crossed.insert((cp, pin, switched));
+                            at.crossed.insert(Crossed {
+                                contact: cp,
+                                pin,
+                                switched,
+                                parts: path.edges.len(),
+                            });
                         }
                     }
                 }
@@ -104,8 +130,8 @@ impl Check for Hs7 {
                 let wrong: Vec<(PinId, PinId)> = at
                     .crossed
                     .iter()
-                    .filter(|(cp, _, switched)| !(*switched && at.straight.contains(cp)))
-                    .map(|(cp, pin, _)| (*cp, *pin))
+                    .filter(|crossed| !at.is_right(crossed))
+                    .map(|crossed| (crossed.contact, crossed.pin))
                     .collect();
                 if wrong.is_empty() {
                     continue;
@@ -156,7 +182,7 @@ mod tests {
     fn crossed_behind_chokes_and_switches() {
         // J1 crossed behind the choke L1 at U1, J2 behind the switch U2 at U3. Right: J3 crossed at both sides of
         // the switch U4, which makes it straight at U5; J4 at the hub U6, whose part data has a polarity setting
-        // (HS-2)
+        // (HS-2); J6 with 200 Ω between its lines, which are straight at U9
         let found = crate::testing::fingerprints(&super::Hs7, "hs-7_swapped_behind_parts");
         assert_eq!(
             found,
