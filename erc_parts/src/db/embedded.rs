@@ -649,6 +649,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/taiyo-yuden/mk.toml"),
     ),
     (
+        "taiyo-yuden/nrs.toml",
+        include_str!("../../parts/taiyo-yuden/nrs.toml"),
+    ),
+    (
         "tdk/act45b.toml",
         include_str!("../../parts/tdk/act45b.toml"),
     ),
