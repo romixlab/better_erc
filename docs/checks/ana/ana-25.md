@@ -24,7 +24,7 @@
 
 - Its error, its drift and its noise are all known, and each is at most `negligible` (default 10 %) of what the rest of the chain adds, one step of the converter included. The resistors of dividers and gain networks count with their tolerance and temperature coefficient; one without these figures adds nothing, so a finding can be missed but not made up.
 - Each is below what the converter tells apart: its own error for the error, one step for the drift, one step or its own noise for the noise.
-- It serves nothing but chains that were read. A reference that also feeds a connector is not judged.
+- It serves nothing but chains that were read. A reference that also feeds a connector or another circuit, directly or behind its buffer, is not judged.
 
 An amplifier before a converter with a programmable gain is not judged, as the netlist does not tell the gain.
 

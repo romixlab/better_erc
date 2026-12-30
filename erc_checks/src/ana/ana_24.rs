@@ -198,6 +198,87 @@ inventory::submit!(Registered(&Ana24));
 #[cfg(test)]
 mod tests {
     use crate::Severity;
+    use crate::testing::Row;
+
+    const P: &str = "passive";
+
+    /// What the check says of a reference U1 that the buffer U2 passes on to the converter U3 as `/BUF`
+    fn buffered_reference(more: &[Row]) -> Vec<String> {
+        let rows: [Row; 5] = [
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Sensor",
+                &[("Pin_1", P, "/IN"), ("Pin_2", P, "GND")],
+            ),
+            (
+                "R1",
+                "Device:R",
+                "1k",
+                &[("~", P, "/IN"), ("~", P, "/SIG")],
+            ),
+            (
+                "U1",
+                "Reference_Voltage:REF5025",
+                "REF5025EID",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "/REF"),
+                ],
+            ),
+            (
+                "U2",
+                "Amplifier_Operational:LMV321A",
+                "LMV321A",
+                &[
+                    ("~", "output", "/BUF"),
+                    ("V-", "power_in", "GND"),
+                    ("+", "input", "/REF"),
+                    ("-", "input", "/BUF"),
+                    ("V+", "power_in", "+5V"),
+                ],
+            ),
+            (
+                "U3",
+                "Analog_ADC:LMP90080",
+                "LMP90080",
+                &[
+                    ("VA", "power_in", "+5V"),
+                    ("VIN0", "input", "/SIG"),
+                    ("VREFP1", "input", "/BUF"),
+                    ("VREFN1", "input", "GND"),
+                    ("GND", "power_in", "GND"),
+                    ("VIO", "power_in", "+3V3"),
+                ],
+            ),
+        ];
+        let design = crate::testing::netlist(&[&rows[..], more].concat());
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Ana24], &design, &opts).unwrap();
+        report.findings.into_iter().map(|f| f.message).collect()
+    }
+
+    #[test]
+    fn a_buffer_that_serves_another_circuit_too() {
+        let found = buffered_reference(&[]);
+        assert!(
+            matches!(&found[..], [says] if says.starts_with("U2 ")),
+            "{found:?}"
+        );
+        // The DAC U4 behind the buffer uses the reference as well, and nothing was read of its circuit
+        let found = buffered_reference(&[(
+            "U4",
+            "Analog_DAC:EXDAC",
+            "EXDAC",
+            &[
+                ("VDD", "power_in", "+5V"),
+                ("VREF", "input", "/BUF"),
+                ("GND", "power_in", "GND"),
+            ],
+        )]);
+        assert!(found.is_empty(), "{found:?}");
+    }
 
     #[test]
     fn a_weak_stage_beside_a_precision_reference() {
