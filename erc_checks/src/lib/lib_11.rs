@@ -437,7 +437,10 @@ fn never_in_three_leads(cx: &Ctx, d: &Diode) -> bool {
     matches!(d.kind, Some(DiodeKind::Schottky | DiodeKind::Rectifier))
         && b.pin(d.cathode).number == "1"
         && b.pin(d.anode).number == "2"
-        && cx.part_data().get(d.part).is_none_or(|e| e.data.pads.is_none())
+        && cx
+            .part_data()
+            .get(d.part)
+            .is_none_or(|e| e.data.pads.is_none())
         && three_leads(cx, d.part)
 }
 

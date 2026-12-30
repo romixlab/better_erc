@@ -100,10 +100,6 @@ mod tests {
     #[test]
     fn parts_the_datasheet_shows() {
         let found = crate::testing::fingerprints(&super::Bom18, "bom-18_left_out");
-        assert_eq!(
-            found,
-            ["BOM-18:pin U1.3", "BOM-18:pin U3.3"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["BOM-18:pin U1.3", "BOM-18:pin U3.3"], "{found:?}");
     }
 }

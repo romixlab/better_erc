@@ -70,16 +70,20 @@ fn is_negative_linear(cx: &Ctx, c: &Converter) -> bool {
         .part(c.part)
         .symbol
         .map(|s| b.symbols[s.index()].description.to_lowercase());
-    c.kind == ConverterKind::Linear
-        && description.is_some_and(|d| describes_negative(&d))
+    c.kind == ConverterKind::Linear && description.is_some_and(|d| describes_negative(&d))
 }
 
 /// `Negative 1A 35V linear regulator`, not `positive or negative output`
 fn describes_negative(description: &str) -> bool {
     description.starts_with("negative")
-        || ["negative output", "negative voltage regulator", "negative linear", "negative ldo"]
-            .iter()
-            .any(|words| description.contains(words) && !description.contains("positive"))
+        || [
+            "negative output",
+            "negative voltage regulator",
+            "negative linear",
+            "negative ldo",
+        ]
+        .iter()
+        .any(|words| description.contains(words) && !description.contains("positive"))
 }
 
 impl Check for Name11 {

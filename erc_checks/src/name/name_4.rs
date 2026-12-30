@@ -173,7 +173,10 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Name4, "name-4_port_pins");
         assert_eq!(
             found,
-            ["NAME-4:net /LOG_RX|pin U1.32", "NAME-4:net /LOG_TX|pin U1.29"],
+            [
+                "NAME-4:net /LOG_RX|pin U1.32",
+                "NAME-4:net /LOG_TX|pin U1.29"
+            ],
             "{found:?}"
         );
     }

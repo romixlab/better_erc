@@ -7,7 +7,7 @@ use crate::mem::line_nets;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
-use crate::{Ctx, Finding};
+use crate::{Ctx, Finding, FindingFact};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;

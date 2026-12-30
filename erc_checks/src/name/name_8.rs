@@ -386,9 +386,12 @@ fn set_over_i2c(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
 /// Whether an IC or a connector is on the SDA line of a part, directly
 fn has_i2c_partner(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
-    let sda = b.part(part).pins.iter().copied().filter(|pin| {
-        name_signals(b.pin(*pin).function_text()).contains(&Signal::Sda)
-    });
+    let sda = b
+        .part(part)
+        .pins
+        .iter()
+        .copied()
+        .filter(|pin| name_signals(b.pin(*pin).function_text()).contains(&Signal::Sda));
     sda.filter_map(|pin| connected(cx, pin))
         .flat_map(|net| net_pins(b, net))
         .map(|pin| b.pin(pin).part)

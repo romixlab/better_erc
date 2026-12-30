@@ -57,7 +57,8 @@ fn end(word: &str, family: Family) -> Option<(Terminal, Option<u32>)> {
         .collect();
     let plain = plain.strip_prefix("COMMON").unwrap_or(&plain);
     let letters = plain.trim_matches(|c: char| c.is_ascii_digit());
-    let front = &plain[..plain.len() - plain.trim_start_matches(|c: char| c.is_ascii_digit()).len()];
+    let front =
+        &plain[..plain.len() - plain.trim_start_matches(|c: char| c.is_ascii_digit()).len()];
     let back = &plain[front.len() + letters.len()..];
     let number = match (front, back) {
         ("", "") => None,
@@ -130,7 +131,8 @@ mod tests {
     #[test]
     fn names_of_ends() {
         use Terminal::*;
-        let read = |name: &str, family| ends(name, family).map(|e| e.into_iter().collect::<Vec<_>>());
+        let read =
+            |name: &str, family| ends(name, family).map(|e| e.into_iter().collect::<Vec<_>>());
         for (name, family, wanted) in [
             ("G", Family::Mosfet, vec![(Gate, None)]),
             ("Source", Family::Mosfet, vec![(Source, None)]),
@@ -138,8 +140,16 @@ mod tests {
             ("1G", Family::Mosfet, vec![(Gate, Some(1))]),
             ("C1", Family::Bjt, vec![(Collector, Some(1))]),
             ("C", Family::Diode, vec![(Cathode, None)]),
-            ("K1, K2", Family::Diode, vec![(Cathode, Some(1)), (Cathode, Some(2))]),
-            ("K1/A2", Family::Diode, vec![(Anode, Some(2)), (Cathode, Some(1))]),
+            (
+                "K1, K2",
+                Family::Diode,
+                vec![(Cathode, Some(1)), (Cathode, Some(2))],
+            ),
+            (
+                "K1/A2",
+                Family::Diode,
+                vec![(Anode, Some(2)), (Cathode, Some(1))],
+            ),
             ("Anode 1", Family::Diode, vec![(Anode, Some(1))]),
             ("n.c.", Family::Diode, vec![(Open, None)]),
             ("VREF", Family::Reference, vec![(Reference, None)]),

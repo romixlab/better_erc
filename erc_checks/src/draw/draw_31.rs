@@ -113,7 +113,7 @@ fn sections<'s>(scene: &'s Scene, gap: i64, parts_min: usize) -> Vec<Section<'s>
 }
 
 /// The headings of a sheet: free texts of `size` or larger, and bold ones that head no note box
-fn headings(scene: &Scene, size: i64) -> Vec<&Item> {
+fn headings<'s>(scene: &'s Scene<'_>, size: i64) -> Vec<&'s Item> {
     let boxes = || scene.items.iter().filter(|i| i.kind == K::TextBox);
     let texts = scene.items.iter().filter(|i| i.kind == K::Text);
     let headings = texts.zip(&scene.geometry.texts).filter(|(item, t)| {

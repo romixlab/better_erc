@@ -419,15 +419,24 @@ mod tests {
             moved_pad(&pads(one), &pads(other), family).map(str::to_owned)
         };
         let fet = Some(Family::Mosfet);
-        assert_eq!(moved(&["G", "S", "D"], &["G", "D", "S"], fet).as_deref(), Some("2"));
-        assert_eq!(moved(&["G", "S", "D"], &["Gate", "Source", "Drain"], fet), None);
+        assert_eq!(
+            moved(&["G", "S", "D"], &["G", "D", "S"], fet).as_deref(),
+            Some("2")
+        );
+        assert_eq!(
+            moved(&["G", "S", "D"], &["Gate", "Source", "Drain"], fet),
+            None
+        );
         // which transistor of the two is on which side says nothing
         assert_eq!(moved(&["S1", "G1"], &["S2", "G2"], fet), None);
         let diode = Some(Family::Diode);
         assert_eq!(moved(&["A", "NC", "K"], &["A", "A", "K"], diode), None);
         assert_eq!(moved(&["A", "K"], &["K", "A"], diode).as_deref(), Some("1"));
         // names of an IC: one set in another order, other names, other pads
-        assert_eq!(moved(&["IN", "GND"], &["GND", "IN"], None).as_deref(), Some("1"));
+        assert_eq!(
+            moved(&["IN", "GND"], &["GND", "IN"], None).as_deref(),
+            Some("1")
+        );
         assert_eq!(moved(&["IN", "GND"], &["VSS", "A"], None), None);
         assert_eq!(moved(&["IN", "GND"], &["GND", "IN", "EN"], None), None);
     }

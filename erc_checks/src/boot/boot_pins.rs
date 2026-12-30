@@ -65,7 +65,7 @@ pub(crate) struct WrongStrap<'c> {
 }
 
 /// The strap pins of fitted parts whose wrong level the part data gives
-pub(crate) fn wrong_straps(cx: &Ctx) -> Vec<WrongStrap<'_>> {
+pub(crate) fn wrong_straps<'c>(cx: &'c Ctx<'_>) -> Vec<WrongStrap<'c>> {
     let mut out = Vec::new();
     for (part, entry) in &cx.part_data().entries {
         if !cx.fitted(*part) {

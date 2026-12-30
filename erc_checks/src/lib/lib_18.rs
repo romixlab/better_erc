@@ -245,7 +245,10 @@ fn mirrored_row(pads: &BTreeMap<&str, &Pad>) -> Option<bool> {
         return None;
     }
     let (ax, ay) = ((last.x - first.x) as f64, (last.y - first.y) as f64);
-    let middle = ((first.x + last.x) as f64 / 2.0, (first.y + last.y) as f64 / 2.0);
+    let middle = (
+        (first.x + last.x) as f64 / 2.0,
+        (first.y + last.y) as f64 / 2.0,
+    );
     let (tx, ty) = (tab.at.x as f64 - middle.0, tab.at.y as f64 - middle.1);
     let side = ax * ty - ay * tx;
     (side != 0.0).then_some(side > 0.0)

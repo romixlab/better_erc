@@ -217,8 +217,7 @@ fn says_type_a(words: &[String]) -> bool {
     let named = words
         .windows(2)
         .any(|w| matches!(w[0].as_str(), "hdmi" | "type") && w[1] == "a");
-    (named || has(&["typea"]))
-        && !has(&["c", "d", "e", "typec", "typed", "typee", "mini", "micro"])
+    (named || has(&["typea"])) && !has(&["c", "d", "e", "typec", "typed", "typee", "mini", "micro"])
 }
 
 /// A D-sub that says RS-232, or with an RS-232 transceiver on one of its lines
@@ -351,7 +350,10 @@ fn hdmi_net_line(name: &str) -> Option<&'static str> {
 
 fn hdmi_line(name: &str) -> Option<&'static str> {
     let half = diff_half(name);
-    let stem = half.as_ref().map_or(name, |h| h.base.as_str()).to_uppercase();
+    let stem = half
+        .as_ref()
+        .map_or(name, |h| h.base.as_str())
+        .to_uppercase();
     let last = stem
         .rsplit(|c: char| !c.is_ascii_alphanumeric())
         .find(|w| !w.is_empty())?;

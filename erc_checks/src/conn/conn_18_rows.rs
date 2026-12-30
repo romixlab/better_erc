@@ -206,7 +206,7 @@ pub(super) fn own_pinout(cx: &Ctx, part: PartId) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Order, Rows};
+    use super::{Order, Rows, flat_cable};
 
     #[test]
     fn rows_from_names() {

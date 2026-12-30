@@ -146,7 +146,6 @@ fn judged(cx: &Ctx, connector: PartId) -> Option<Judged> {
 /// device at a downstream port, which takes Rp. Left out: a line with a CC controller, which can swap the roles, and
 /// one with both kinds of resistor (`USB-7`).
 fn behind_hub(cx: &Ctx, connector: PartId) -> Option<Judged> {
-    let b = cx.board();
     let pulls = cc_pulls(cx, connector);
     if pulls.up.is_empty() == pulls.down.is_empty()
         || cc_lines(cx, connector)

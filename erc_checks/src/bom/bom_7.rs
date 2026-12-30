@@ -130,10 +130,6 @@ mod tests {
     #[test]
     fn bring_up_parts() {
         let found = crate::testing::fingerprints(&super::Bom7, "bom-7_bring_up_parts");
-        assert_eq!(
-            found,
-            ["BOM-7:part D1", "BOM-7:part J1"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["BOM-7:part D1", "BOM-7:part J1"], "{found:?}");
     }
 }
