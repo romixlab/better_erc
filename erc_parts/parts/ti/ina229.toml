@@ -8,6 +8,8 @@ match = ["INA229*"]
 [part.figures]
 vin = { min = 2.7, max = 5.5, doc = "SLYS023A table 6.3 p. 4" }
 vin_abs_max = { max = 6.0, doc = "SLYS023A table 6.1 p. 3" }
+supply_current = { typ = 0.00064, max = 0.0011, doc = "SLYS023A table 6.5 p. 6, highest over temperature" }
+supply_current_sleep = { typ = 2.8e-06, max = 5e-06, doc = "SLYS023A table 6.5 p. 6, shutdown mode" }
 
 [[part.pin]]
 names = ["IN+", "IN-", "VIN+", "VIN-", "VBUS"]
@@ -19,3 +21,8 @@ names = ["MOSI", "MISO", "SCLK", "ALERT"]
 supply = "VS"
 abs_max = { above_supply = 0.3 }
 doc = "SLYS023A table 6.1 p. 3"
+
+[[part.pin]]
+names = ["MOSI", "SCLK"]
+leakage = 1e-6
+doc = "SLYS023A table 6.5 p. 6"

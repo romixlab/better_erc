@@ -57,3 +57,8 @@ between = ["B", "VCCB"]
 ohms = { typ = 10e3, doc = "SCES640L p. 17" }
 on = { high = ["OE"], powered = ["VCCB"] }
 doc = "SCES640L section 7.3.5 p. 17, off with OE low"
+
+[[part.pin]]
+names = ["OE"]
+leakage = 2e-6
+doc = "SCES640L p. 6"

@@ -13,6 +13,9 @@ output_cap_effective = { min = 0.1e-6, doc = "SLVSAG6D p. 13" }
 output_cap = { min = 0.1e-6, doc = "SLVSAG6D p. 1, effective capacitance" }
 output_esr = { max = 0.2, doc = "SLVSAG6D p. 13" }
 iout_max = { max = 0.3, doc = "SLVSAG6D table 6.3 p. 4" }
+junction_max = { max = 125.0, doc = "SLVSAG6D table 6.3 p. 4" }
+supply_current = { typ = 3.5e-05, max = 5.5e-05, doc = "SLVSAG6D table 6.5 p. 5, no load" }
+supply_current_sleep = { typ = 1e-06, max = 2e-06, doc = "SLVSAG6D table 6.5 p. 5, disabled, -40 to 85 °C" }
 
 [[part.pin]]
 names = ["EN"]

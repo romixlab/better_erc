@@ -46,3 +46,13 @@ doc = "SCPS192E table 8-3 p. 25"
 pin = "ADDR"
 low = 0
 high = 1
+
+[[part.pin]]
+names = ["SCL", "SDA", "RESET", "ADDR"]
+leakage = 0.1e-6
+doc = "SCPS192E p. 7"
+
+[[part.pin]]
+names = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+leakage = 1e-6
+doc = "SCPS192E p. 7"

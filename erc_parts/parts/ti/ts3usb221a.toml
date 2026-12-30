@@ -8,6 +8,7 @@ match = ["TS3USB221A*"]
 [part.figures]
 vin = { min = 2.3, max = 3.6, doc = "SCDS277C table 5.3 p. 4" }
 vin_abs_max = { max = 4.6, doc = "SCDS277C table 5.1 p. 4" }
+supply_current = { max = 3e-05, doc = "SCDS277C p. 5, 3.6 V" }
 
 [[part.pin]]
 names = ["S", "OE"]
@@ -58,3 +59,8 @@ ohms = { typ = 3.4, max = 6.0, doc = "SCDS277C table 5.5 p. 5 at 2.4 V, up to 10
 on = { high = ["S"], low = ["OE"], powered = ["VCC"] }
 off = "blocks"
 doc = "SCDS277C table 7-1 p. 13, leakage while off and without supply p. 5"
+
+[[part.pin]]
+names = ["S", "OE"]
+leakage = 1e-6
+doc = "SCDS277C p. 5"

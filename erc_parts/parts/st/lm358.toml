@@ -12,6 +12,9 @@ in_footroom = { max = 0.0, doc = "DocID2163 table 2 p. 6" }
 in_headroom = { min = 1.5, max = 2.0, doc = "DocID2163 table 2 p. 6, 1.5 V at 25 °C, 2 V over temperature" }
 out_footroom = { typ = 0.005, max = 0.02, doc = "DocID2163 table 3 p. 8, 10 kΩ to the negative supply" }
 out_headroom = { min = 1.5, max = 2.0, doc = "DocID2163 table 3 p. 8, 2 kΩ at 5 V, 1.5 V at 25 °C, 2 V over temperature" }
+offset_voltage = { max = 0.009, doc = "DocID2163 table 3 p. 7, over temperature" }
+gain_bandwidth = { min = 700000.0, typ = 1100000.0, doc = "DocID2163 table 3 p. 8" }
+supply_current = { typ = 0.0007, max = 0.0012, doc = "DocID2163 table 3 p. 7, both amplifiers, 5 V, no load, over temperature" }
 
 [[part.pin]]
 names = ["+", "-", "In1+", "In1-", "In2+", "In2-"]
@@ -35,3 +38,7 @@ names = { INPUT = ["+", "-", "In1+", "In1-", "In2+", "In2-"] }
 from = "Vcc-"
 to = "INPUT"
 doc = "DocID2163 table 1 note 2 p. 5"
+
+[[part.variant]]
+match = ["LM358ADT", "LM358APT", "LM358AST"]
+figures.offset_voltage = { max = 0.004, doc = "DocID2163 table 3 p. 7, over temperature" }

@@ -12,6 +12,10 @@ vin_abs_max = { max = 6.0, doc = "SBVS320D table 5.1 p. 4" }
 output_cap = { min = 1e-6, max = 200e-6, doc = "SBVS320D table 5.3 p. 4" }
 output_cap_effective = { min = 0.47e-6, doc = "SBVS320D table 4-1 p. 3" }
 iout_max = { max = 0.5, doc = "SBVS320D table 5.3 p. 4" }
+junction_max = { max = 125.0, doc = "SBVS320D table 5.3 p. 4" }
+supply_current = { typ = 2.5e-05, max = 4e-05, doc = "SBVS320D table 5.5 p. 5, no load" }
+supply_current_sleep = { typ = 1e-07, max = 1e-06, doc = "SBVS320D table 5.5 p. 5, disabled" }
+output_discharge = { typ = 120.0, doc = "SBVS320D table 5.5 p. 6" }
 
 [[part.pin]]
 names = ["EN"]

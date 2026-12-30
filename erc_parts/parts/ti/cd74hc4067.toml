@@ -8,6 +8,7 @@ match = ["CD74HC4067*"]
 [part.figures]
 vin = { min = 2.0, max = 6.0, doc = "SCHS209D section 7 p. 6" }
 vin_abs_max = { max = 7.0, doc = "SCHS209D section 5 p. 5" }
+supply_current = { max = 0.00016, doc = "SCHS209D p. 8, static, highest over temperature" }
 
 [[part.pin]]
 names = [
@@ -124,6 +125,12 @@ on = { high = ["S0", "S1", "S2", "S3"], low = ["E"], powered = ["VCC"] }
 doc = "SCHS209D table 4-1 p. 5"
 
 # The same with TTL levels at its control pins
+
+[[part.pin]]
+names = ["S0", "S1", "S2", "S3", "E"]
+leakage = 1e-6
+doc = "SCHS209D p. 7, -55 to 85 °C"
+
 [[part]]
 name = "CD74HCT4067"
 match = ["CD74HCT4067*"]
@@ -131,6 +138,7 @@ match = ["CD74HCT4067*"]
 [part.figures]
 vin = { min = 4.5, max = 5.5, doc = "SCHS209D section 7 p. 6" }
 vin_abs_max = { max = 7.0, doc = "SCHS209D section 5 p. 5" }
+supply_current = { max = 0.00016, doc = "SCHS209D p. 8, static, highest over temperature" }
 
 [[part.pin]]
 names = [
@@ -245,3 +253,8 @@ between = ["COM", "I15"]
 ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 9 p. 8 at 4.5 V" }
 on = { high = ["S0", "S1", "S2", "S3"], low = ["E"], powered = ["VCC"] }
 doc = "SCHS209D table 4-1 p. 5"
+
+[[part.pin]]
+names = ["S0", "S1", "S2", "S3", "E"]
+leakage = 1e-6
+doc = "SCHS209D p. 8, -55 to 85 °C"

@@ -11,6 +11,8 @@ in_footroom = { max = -0.1, doc = "SBOS833R section 7.10 p. 17" }
 in_headroom = { max = -0.1, doc = "SBOS833R section 7.10 p. 17" }
 out_footroom = { typ = 0.01, max = 0.02, doc = "SBOS833R section 7.10 p. 17, 10 kΩ to half the supply" }
 out_headroom = { typ = 0.01, max = 0.02, doc = "SBOS833R section 7.10 p. 17, 10 kΩ to half the supply" }
+offset_voltage = { max = 0.002, doc = "SBOS833R p. 17, 5 V, -40 to 125 °C" }
+gain_bandwidth = { typ = 1000000.0, doc = "SBOS833R p. 17, 5 V" }
 
 [[part.pin]]
 names = ["IN+", "IN-", "+", "-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"]
@@ -56,3 +58,15 @@ names = { ENABLE = ["SHDN", "SHDN1", "SHDN2", "SHDN12", "SHDN34"] }
 [[part.circuit.repeat.resistor]]
 between = ["ENABLE", "V+"]
 doc = "SBOS833R section 8.5 p. 27, a pull-up without a value"
+
+[[part.variant]]
+match = ["TLV9001", "TLV9001[ISTUXZ]*"]
+figures.supply_current = { typ = 6e-05, max = 8.5e-05, doc = "SBOS833R p. 18, 1 amplifier, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["TLV9002", "TLV9002[ISTUXZ]*"]
+figures.supply_current = { typ = 0.00012, max = 0.00017, doc = "SBOS833R p. 18, 2 amplifiers, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["TLV9004", "TLV9004[ISTUXZ]*"]
+figures.supply_current = { typ = 0.00024, max = 0.00034, doc = "SBOS833R p. 18, 4 amplifiers, 5.5 V, no load, highest at 125 °C" }

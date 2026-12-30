@@ -8,6 +8,7 @@ match = ["TS5A3359*"]
 [part.figures]
 vin = { min = 1.65, max = 5.5, doc = "SCDS214F table 6.3 p. 4" }
 vin_abs_max = { max = 6.5, doc = "SCDS214F table 6.1 p. 4" }
+supply_current = { max = 1.2e-06, doc = "SCDS214F p. 6, 5.5 V, highest over temperature" }
 
 [[part.pin]]
 names = ["COM", "NO0", "NO1", "NO2"]
@@ -48,3 +49,8 @@ ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5
 on = { high = ["IN1", "IN2"], powered = ["VCC"] }
 off = "blocks"
 doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"
+
+[[part.pin]]
+names = ["IN1", "IN2"]
+leakage = 20e-9
+doc = "SCDS214F p. 5, over temperature"

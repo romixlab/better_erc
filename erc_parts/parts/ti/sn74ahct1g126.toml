@@ -8,6 +8,7 @@ match = ["SN74AHCT1G126*"]
 [part.figures]
 vin = { min = 4.5, max = 5.5, doc = "SCLS380L table 5.3 p. 4" }
 vin_abs_max = { max = 7.0, doc = "SCLS380L table 5.1 p. 4" }
+supply_current = { max = 1e-05, doc = "SCLS380L p. 5, static, highest over temperature" }
 
 [part.pads]
 names = { 1 = "OE", 2 = "A", 3 = "GND", 4 = "Y", 5 = "VCC" }
@@ -21,3 +22,13 @@ vih = { volts = 2.0 }
 vil = { volts = 0.8 }
 when_open = "forbidden"
 doc = "SCLS380L tables 5.1 and 5.3 p. 4"
+
+[[part.pin]]
+names = ["A", "OE"]
+leakage = 1e-6
+doc = "SCLS380L p. 5"
+
+[[part.pin]]
+names = ["Y"]
+leakage = 2.5e-6
+doc = "SCLS380L p. 5, output off"
