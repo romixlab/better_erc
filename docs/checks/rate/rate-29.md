@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Each 0 Ω resistor in series with a supply whose current the project file states. The current is compared with the lowest rated current among its MPNs in the parts snapshot. Without one, it is compared with the usual rating of the case: `rated_0201` up to 0201, `rated_0402` for 0402 and 0603, and `rated_0805` for larger cases. The defaults of 0.5 A, 1 A and 2 A are what Panasonic (ERJ-U and ERJ-S) and Yageo (AF) state. A finding that rests on the case is an estimate. The check is quiet without a stated current or a known case, and where two jumpers in parallel share the current.
+**Looks at.** Each 0 Ω resistor in series with a supply whose current the project file states. The current is compared with the lowest rated current among its MPNs in the parts snapshot. Without one, it is compared with the usual rating of the case: `rated_0201` up to 0201, `rated_0402` for 0402 and 0603, and `rated_0805` for larger cases. The defaults of 0.5 A, 1 A and 2 A are what Panasonic (ERJ-U and ERJ-S) and Yageo (AF) state. A finding that rests on the case is an estimate. Jumpers between the same two nets share the current, so it is compared with the sum of their ratings, and one finding names them all. The check is quiet without a stated current or a known case, and where another part than a 0 Ω resistor is in parallel.
 
 **What it catches.** A 0 Ω resistor used as a jumper, option link or net bridge in a power path whose current exceeds the jumper's rating for its case size.
 
@@ -20,7 +20,7 @@
 
 **Example.** A 0402 0 Ω as the option link between a 5 V input and a 2 A USB host port.
 
-**How to check.** State the current of the rail with `nets.NET.current` in the project file, and compare it with the jumper rating of the series for the case. For jumpers in parallel, divide the current among them. Check solder jumpers and net ties by their copper width.
+**How to check.** State the current of the rail with `nets.NET.current` in the project file, and compare it with the jumper rating of the series for the case. For jumpers in parallel, compare it with the sum of their ratings. Their few milliohms differ from part to part, so the current never divides evenly, and a margin is needed on top. Check solder jumpers and net ties by their copper width.
 
 **Fix.** A larger case, two in parallel, a wide-terminal jumper, or a copper bridge or solder jumper.
 
