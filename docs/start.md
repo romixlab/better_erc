@@ -4,7 +4,7 @@ This page takes you from nothing to a first check of your own KiCad project. You
 
 ## Install berc
 
-You need a Rust toolchain, 1.92 or newer, from [rustup](https://rustup.rs). Install the command line tool straight from the repository:
+You need a Rust toolchain, 1.99 or newer, from [rustup](https://rustup.rs). Install the command line tool straight from the repository:
 
 ```sh
 cargo install --locked --git https://github.com/romixlab/better_erc berc

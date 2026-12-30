@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- The crates take exact_units 0.3 and ww_tape 0.35, and need Rust 1.99.
+
 ## [0.36.0] - 2026-12-31
 
 ### Added
