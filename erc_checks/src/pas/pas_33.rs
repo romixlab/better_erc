@@ -24,15 +24,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
+    // The voltages of the rails do not count, and a parts snapshot or the maker's series may state the self-resonance
+    // in place of the part data
     needs: &[
         Need::Graph,
         Need::PartClasses,
         Need::Values,
         Need::Rails,
-        Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
         Need::PassiveRoles,
         Need::PassiveTech,
     ],
@@ -187,6 +187,23 @@ fn resonances(cx: &Ctx, inductor: PartId, blocked: f64) -> Vec<Resonance> {
         .collect()
 }
 
+/// What the inductor does at the frequency it must block: above its resonance, or below but too close to it
+fn outcome(blocked: &Blocked, low: &[Resonance]) -> &'static str {
+    let above = low.iter().any(|r| blocked.hertz() >= r.hertz);
+    match (blocked, above) {
+        (Blocked::Signal { .. }, true) => {
+            "there it loads the line as a capacitor instead of blocking the signal"
+        }
+        (Blocked::Signal { .. }, false) => {
+            "too close, as the board's capacitance lowers the resonance, and above it the inductor loads the line as a capacitor"
+        }
+        (Blocked::Ripple { .. }, true) => "there and above it passes the ripple as a capacitor",
+        (Blocked::Ripple { .. }, false) => {
+            "too close, as the board's capacitance lowers the resonance, and above it the inductor passes the ripple as a capacitor"
+        }
+    }
+}
+
 fn finding(cx: &Ctx, inductor: PartId, blocked: &Blocked, low: &[Resonance]) -> Finding {
     let b = cx.board();
     let name = &b.part(inductor).designator;
@@ -209,14 +226,16 @@ fn finding(cx: &Ctx, inductor: PartId, blocked: &Blocked, low: &[Resonance]) -> 
     let resonate = and_list(&resonate);
     let what = match blocked {
         Blocked::Signal { line, .. } => format!(
-            "{resonate} and feeds {}, whose signal reaches {}: there it loads the line as a capacitor instead of blocking the signal",
+            "{resonate} and feeds {}, whose signal reaches {}: {}",
             b.net(*line).name,
             hertz(blocked.hertz()),
+            outcome(blocked, low),
         ),
         Blocked::Ripple { converter, .. } => format!(
-            "{resonate} and is to keep back the ripple of {} at {}: there and above it passes the ripple as a capacitor",
+            "{resonate} and is to keep back the ripple of {} at {}: {}",
             b.part(*converter).designator,
             hertz(blocked.hertz()),
+            outcome(blocked, low),
         ),
     };
     let mut f = cx.finding(&META).part(inductor).message(what);
@@ -255,6 +274,46 @@ inventory::submit!(Registered(&Pas33));
 
 #[cfg(test)]
 mod tests {
+    use super::{Blocked, Pas33, Resonance, outcome};
+    use crate::testing::{fingerprints_of_with, with_project};
+    use erc_model::{NetId, Provenance};
+
+    #[test]
+    fn a_signal_at_and_below_the_resonance() {
+        let line = NetId::from_index(0);
+        let blocked = Blocked::Signal {
+            line,
+            stated: line,
+            rate: 100e6,
+        };
+        let at = |hertz: f64| {
+            let rule = "test".to_owned();
+            let source = Provenance::Assumed { rule };
+            outcome(
+                &blocked,
+                &[Resonance {
+                    code: None,
+                    hertz,
+                    source,
+                }],
+            )
+        };
+        assert!(at(20e6).starts_with("there it loads"), "{}", at(20e6));
+        assert!(at(60e6).starts_with("too close"), "{}", at(60e6));
+    }
+
+    #[test]
+    fn lines_on_a_board_without_rail_voltages() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/pas-33_self_resonance.kicad_sch");
+        let text = sheet.replace("+12V", "VIN").replace("+3V3", "VOUT");
+        let opts = with_project("pas-33_self_resonance");
+        let found = fingerprints_of_with(&Pas33, &text, &opts);
+        for inductor in ["PAS-33:part L1", "PAS-33:part L7"] {
+            assert!(found.iter().any(|f| f == inductor), "{found:?}");
+        }
+    }
+
     #[test]
     fn inductors_above_their_resonance() {
         // L1 (13 MHz) and L7 (20 MHz) feed lines of 100 Mbit/s, L3 (1.8 MHz) stands before the converter U3 of 2 MHz. Right or not
