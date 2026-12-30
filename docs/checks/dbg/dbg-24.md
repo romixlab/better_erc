@@ -18,7 +18,7 @@
 
 **Example.** A motor controller that browns out and resets in the field: without a stored reset cause, support cannot tell a brown-out from a watchdog from a hard fault.
 
-**How to check.** better_erc lists the MCUs whose VBAT is on their main supply, on a board without an EEPROM, FRAM, flash or card socket, as candidates. An MCU without a VBAT pin is not judged. The rest is a judgement on the firmware plan: pages of the MCU's own flash can hold the log, and no schematic shows them.
+**How to check.** better_erc lists the MCUs whose VBAT is on their main supply, on a board without an EEPROM, FRAM, flash or card socket, as candidates. An MCU without a VBAT pin is not judged. One that a battery feeds with no switch or regulator between is left out, because the battery keeps its backup registers. The rest is a judgement on the firmware plan: pages of the MCU's own flash can hold the log, and no schematic shows them.
 
 **Fix.** Keep VBAT or the backup domain powered, add a small FRAM/EEPROM where a log must survive power cycles, and reserve flash pages for it.
 

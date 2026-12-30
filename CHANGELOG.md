@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- An MCU that runs straight from a battery is no longer listed as losing its backup registers (DBG-24).
 - `own_supply = false` leaves USB and HDMI connectors out of the isolation check of PoE devices (ETH-10).
 - A resistor between D+ and D- no longer makes a straight USB pair count as crossed (HS-7).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
