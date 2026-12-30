@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-31
+
 ### Added
 
 - A variant of a part entry states `light_load_skips` for the part numbers whose order code selects the mode (CFG-5).
