@@ -247,10 +247,10 @@ inventory::submit!(Registered(&Pas33));
 mod tests {
     #[test]
     fn inductors_above_their_resonance() {
-        // L1 (13 MHz) feeds a line of 100 Mbit/s, L3 (1.8 MHz) stands before the converter U3 of 2 MHz. Right or not
+        // L1 (13 MHz) and L7 (20 MHz) feed lines of 100 Mbit/s, L3 (1.8 MHz) stands before the converter U3 of 2 MHz. Right or not
         // judged: L2 (130 MHz) on such a line, L4 (3.5 MHz) before U4, L5 (nothing states its resonance), L6 (13 MHz)
         // on a line without a stated speed, L31 and L41 (the inductors of the converters)
         let found = crate::testing::fingerprints(&super::Pas33, "pas-33_self_resonance");
-        assert_eq!(found, ["PAS-33:part L1", "PAS-33:part L3"], "{found:?}");
+        assert_eq!(found, ["PAS-33:part L1", "PAS-33:part L3", "PAS-33:part L7"], "{found:?}");
     }
 }
