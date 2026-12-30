@@ -992,7 +992,7 @@ fn explain_text_and_markdown() {
     assert!(md.starts_with("# `I2C-3` "), "{md}");
     assert!(md.contains("**Fix.**"));
     // A planned check has its page too
-    let planned = stdout(&berc(&["explain", "SEQ-1"]));
+    let planned = stdout(&berc(&["explain", "LIB-30"]));
     assert!(
         planned.contains("planned: better_erc does not run this check yet"),
         "{planned}"
