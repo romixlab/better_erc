@@ -11,3 +11,9 @@ vgs_max = { max = 20.0, doc = "NX3020NAKS p. 3" }
 vgs_th = { min = 0.8, typ = 1.2, max = 1.5, doc = "NX3020NAKS p. 6" }
 rds_on_vgs = { min = 2.5, doc = "NX3020NAKS p. 6" }
 switch_current_max = { max = 0.18, doc = "NX3020NAKS p. 3" }
+gate_charge = { typ = 3.4e-10, max = 4.4e-10, doc = "NX3020NAKS p. 6, VGS = 4.5 V, VDS = 15 V" }
+junction_max = { max = 150.0, doc = "NX3020NAKS p. 3" }
+rds_on = { max = 13.0, typ = 4.0, doc = "NX3020NAKS p. 6, 2.5 V, 25 °C" }
+rds_on_10v = { max = 4.5, typ = 2.7, doc = "NX3020NAKS p. 6, 25 °C" }
+rds_on_4v5 = { max = 5.2, typ = 3.0, doc = "NX3020NAKS p. 6, 25 °C" }
+theta_ja = { max = 480.0, doc = "NX3020NAKS p. 5, SOT363, one transistor, standard footprint" }

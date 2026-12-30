@@ -1,5 +1,6 @@
 [docs]
 DS11303 = "Diodes Incorporated 2N7002, DS11303 Rev. 33"
+DS11303-40 = "Diodes Incorporated 2N7002, DS11303 Rev. 40, 2024"
 
 [[part]]
 name = "2N7002 (Diodes)"
@@ -11,3 +12,8 @@ vgs_max = { max = 20.0, doc = "DS11303 p. 2" }
 vgs_th = { min = 1.0, max = 2.5, doc = "DS11303 p. 2" }
 rds_on_vgs = { min = 5.0, doc = "DS11303 p. 2" }
 switch_current_max = { max = 0.21, doc = "DS11303 p. 2, on 1 in² of copper" }
+gate_charge = { typ = 2.23e-10, doc = "DS11303-40 p. 2, VGS = 4.5 V, VDS = 10 V" }
+junction_max = { max = 150.0, doc = "DS11303-40 p. 2" }
+rds_on = { max = 7.5, typ = 3.2, doc = "DS11303-40 p. 2, 5 V, 25 °C" }
+rds_on_10v = { max = 5.0, typ = 2.4, doc = "DS11303-40 p. 2, 25 °C" }
+theta_ja = { max = 348.0, doc = "DS11303-40 p. 2, SOT-23 on the minimum pads" }

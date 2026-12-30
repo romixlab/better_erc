@@ -11,3 +11,6 @@ vgs_max = { max = 20.0, doc = "PSMN4R8 p. 2" }
 vgs_th = { min = 2.0, typ = 3.0, max = 4.0, doc = "PSMN4R8 p. 5" }
 rds_on_vgs = { min = 10.0, doc = "PSMN4R8 p. 5" }
 switch_current_max = { max = 120.0, doc = "PSMN4R8 p. 3" }
+gate_charge = { typ = 1.96e-07, max = 2.78e-07, doc = "PSMN4R8 p. 6, VGS = 10 V, VDS = 50 V" }
+junction_max = { max = 175.0, doc = "PSMN4R8 p. 3" }
+rds_on = { max = 0.0048, typ = 0.0041, doc = "PSMN4R8 p. 5, 10 V, 25 °C" }

@@ -11,3 +11,8 @@ vgs_max = { max = 20.0, doc = "BSC0703LS p. 3" }
 vgs_th = { min = 1.1, typ = 1.7, max = 2.3, doc = "BSC0703LS p. 4" }
 rds_on_vgs = { min = 4.5, doc = "BSC0703LS p. 4" }
 switch_current_max = { max = 64.0, doc = "BSC0703LS p. 3, case at 25 °C" }
+gate_charge = { typ = 1e-08, max = 1.3e-08, doc = "BSC0703LS p. 4, VGS = 0 to 4.5 V" }
+junction_max = { max = 150.0, doc = "BSC0703LS p. 3" }
+rds_on = { max = 0.0092, typ = 0.0072, doc = "BSC0703LS p. 4, 4.5 V, 25 °C" }
+rds_on_10v = { max = 0.0065, typ = 0.0053, doc = "BSC0703LS p. 4, 25 °C" }
+theta_ja = { max = 50.0, doc = "BSC0703LS p. 3, 6 cm² of copper" }
