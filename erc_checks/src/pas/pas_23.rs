@@ -246,6 +246,9 @@ mod tests {
             &RunOptions::default(),
         );
         let message = &report.candidates[0].message;
-        assert!(message.contains("at the full scale of the ADC"), "{message}");
+        assert!(
+            message.contains("at the full scale of the ADC"),
+            "{message}"
+        );
     }
 }

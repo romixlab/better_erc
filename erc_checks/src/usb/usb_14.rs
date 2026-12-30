@@ -447,8 +447,18 @@ mod tests {
                     ("GND", P, "GND"),
                 ],
             ),
-            ("R1", "Device:R", "10k", &[("~", P, "+3V3"), ("~", P, "/PWR_1")]),
-            ("R3", "Device:R", "30k", &[("~", P, "/LIM_1"), ("~", P, "GND")]),
+            (
+                "R1",
+                "Device:R",
+                "10k",
+                &[("~", P, "+3V3"), ("~", P, "/PWR_1")],
+            ),
+            (
+                "R3",
+                "Device:R",
+                "30k",
+                &[("~", P, "/LIM_1"), ("~", P, "GND")],
+            ),
             (
                 "U3",
                 "Power_Management:AP22652",
@@ -472,9 +482,24 @@ mod tests {
                     ("GND", P, "GND"),
                 ],
             ),
-            ("R2", "Device:R", "10k", &[("~", P, "+3V3"), ("~", P, "/PWR_2")]),
-            ("R4", "Device:R", "30k", &[("~", P, "/LIM_2"), ("~", P, "GND")]),
-            ("R5", "Device:R", "10k", &[("~", P, "/SEL0"), ("~", P, "GND")]),
+            (
+                "R2",
+                "Device:R",
+                "10k",
+                &[("~", P, "+3V3"), ("~", P, "/PWR_2")],
+            ),
+            (
+                "R4",
+                "Device:R",
+                "30k",
+                &[("~", P, "/LIM_2"), ("~", P, "GND")],
+            ),
+            (
+                "R5",
+                "Device:R",
+                "10k",
+                &[("~", P, "/SEL0"), ("~", P, "GND")],
+            ),
         ]);
         let report = crate::run_with(&[&super::Usb14], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings;

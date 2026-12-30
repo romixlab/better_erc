@@ -67,8 +67,7 @@ mod tests {
     #[test]
     fn outputs_on_a_board_without_a_source() {
         // J1 is moved off its wires, so nothing brings +5V in: the supplies are not judged, the buffers are
-        let sheet =
-            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
         let sheet = sheet.replace(
             "(at 30.48 35.56 0) (unit 1)",
             "(at 30.48 535.56 0) (unit 1)",
@@ -81,8 +80,7 @@ mod tests {
     fn outputs_behind_a_chip_select() {
         // The input of each buffer is made a chip select. U10 has those of U3 and U4 low, so both are selected; with
         // the ports of U10 high neither drives
-        let sheet =
-            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
         let sheet = sheet.replace(r#"(name "A" "#, r#"(name "~{CS}" "#);
         let supplies = "IO-4:net +VIO_A|part Q1|part Q2";
         let found = crate::testing::fingerprints_of(&super::Io4, &sheet);

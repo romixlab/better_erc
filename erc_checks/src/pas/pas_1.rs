@@ -401,7 +401,10 @@ mod tests {
         let chip: Row = ("U1", "Interface_USB:TPD6S300A", "TPD6S300ARUKR", pins);
         let found = one_capacitor(chip, "100n 16V", ["/BIAS", "GND"]);
         assert_eq!(found.len(), 1, "{found:?}");
-        assert!(found[0].contains("a rated voltage of at least 35 V"), "{found:?}");
+        assert!(
+            found[0].contains("a rated voltage of at least 35 V"),
+            "{found:?}"
+        );
         let notes = |value| {
             let capacitor: Row = (
                 "C1",
@@ -422,7 +425,11 @@ mod tests {
         assert_eq!(unknown.len(), 1, "{unknown:?}");
         assert!(unknown[0].contains("at U1 "), "{unknown:?}");
         assert!(unknown[0].contains("rated voltage"), "{unknown:?}");
-        assert!(!notes("100n 50V").iter().any(|n| n.contains("rated voltage")));
+        assert!(
+            !notes("100n 50V")
+                .iter()
+                .any(|n| n.contains("rated voltage"))
+        );
     }
 
     #[test]
@@ -444,7 +451,10 @@ mod tests {
             panic!("one finding: {found:?}");
         };
         assert_eq!(found.matches("the datasheet says").count(), 1, "{found}");
-        assert!(found.contains(" and a rated voltage of at least 16 V; "), "{found}");
+        assert!(
+            found.contains(" and a rated voltage of at least 16 V; "),
+            "{found}"
+        );
     }
 
     #[test]

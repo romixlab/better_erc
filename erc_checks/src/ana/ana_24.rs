@@ -109,9 +109,7 @@ fn weakest(cx: &Ctx, graded: &Graded, precise: PartId, quantity: Quantity) -> Op
         .into_iter()
         .filter(|stage| *stage != precise && !is_precise(cx, *stage))
         // Before an unknown gain the precision part adds more than its figures say, unless the stage is there too
-        .filter(|stage| {
-            !graded.behind_unknown_gain(precise) || graded.behind_unknown_gain(*stage)
-        })
+        .filter(|stage| !graded.behind_unknown_gain(precise) || graded.behind_unknown_gain(*stage))
         .filter_map(|stage| Some((stage, graded.at_least(stage, quantity)?)))
         .max_by(|a, b| a.1.share.total_cmp(&b.1.share))
         .filter(|(_, adds)| adds.share > floor)
@@ -215,12 +213,7 @@ mod tests {
                 "Sensor",
                 &[("Pin_1", P, "/IN"), ("Pin_2", P, "GND")],
             ),
-            (
-                "R1",
-                "Device:R",
-                "1k",
-                &[("~", P, "/IN"), ("~", P, "/SIG")],
-            ),
+            ("R1", "Device:R", "1k", &[("~", P, "/IN"), ("~", P, "/SIG")]),
             (
                 "U1",
                 "Reference_Voltage:REF5025",

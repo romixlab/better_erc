@@ -283,8 +283,9 @@ mod tests {
     #[test]
     fn loads_on_a_board_without_a_source() {
         // J1 is moved off its wires, so nothing brings +5V in: the supplies are not judged, the loads of PA0 are
-        let sheet =
-            include_str!("../../../test_schematics/sources/logic-1_contradicting_outputs.kicad_sch");
+        let sheet = include_str!(
+            "../../../test_schematics/sources/logic-1_contradicting_outputs.kicad_sch"
+        );
         let sheet = sheet.replace(
             "(at 30.48 35.56 0) (unit 1)",
             "(at 30.48 535.56 0) (unit 1)",

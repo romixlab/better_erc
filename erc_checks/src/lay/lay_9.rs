@@ -294,7 +294,10 @@ mod tests {
         };
         let (low, high) = super::outline_box(&layout).unwrap();
         for (found, wanted) in [(low.x, -r), (low.y, -r), (high.x, r), (high.y, r)] {
-            assert!((found as f64 - wanted * 1e6).abs() < 10.0, "{low:?} {high:?}");
+            assert!(
+                (found as f64 - wanted * 1e6).abs() < 10.0,
+                "{low:?} {high:?}"
+            );
         }
         // The half circle to the upper right alone
         let straight = super::arc_extremes(pt_mm(-at, -at), pt_mm(at, -at), pt_mm(at, at));

@@ -398,7 +398,12 @@ mod tests {
                     ("VOUT", "power_out", "+3V3"),
                 ],
             ),
-            ("R1", "Device:R", "5.1k", &[("1", P, "/CC1"), ("2", P, "GND")]),
+            (
+                "R1",
+                "Device:R",
+                "5.1k",
+                &[("1", P, "/CC1"), ("2", P, "GND")],
+            ),
             ("C1", "Device:C", "1u", &[("1", P, "/VIN"), ("2", P, "GND")]),
         ]);
         crate::run_with(&[&super::Usb8], &design, &crate::RunOptions::default())
