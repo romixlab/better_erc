@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="87.99mm" height="47.52mm" viewBox="2523 2506 8799 4752" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:#211414;stroke:none}.c{fill:none;stroke:#F24C44;stroke-width:25.4}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC}.f{fill:#9A9A9A;text-anchor:middle}.g{fill:#ECECEC;text-anchor:middle}.h{fill:#ECECEC;text-anchor:end}.i{fill:#9A9A9A}</style>
+<defs>
+<g id="a">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">VDD</text>
+<text x="-110" y="-36" class="f">6</text>
+</g>
+</g>
+<g id="b">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">VSS</text>
+<text x="-110" y="-36" class="f">7</text>
+</g>
+</g>
+<g id="c">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">I2S2_WS</text>
+<text x="-110" y="-36" class="f">24</text>
+</g>
+</g>
+<g id="d">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">I2S2_CK</text>
+<text x="-110" y="-36" class="f">25</text>
+</g>
+</g>
+<g id="e">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">VDD</text>
+<text x="-110" y="-36" class="f">1</text>
+</g>
+</g>
+<g id="f">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">GND</text>
+<text x="-110" y="-36" class="f">2</text>
+</g>
+</g>
+<g id="g">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">LRCLK</text>
+<text x="-110" y="-36" class="f">3</text>
+</g>
+</g>
+<g id="h">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">BCLK</text>
+<text x="-110" y="-36" class="f">4</text>
+</g>
+</g>
+</defs>
+<g class="b">
+<path d="M4318 5334h1524v1524h-1524z"/>
+<path d="M9398 5334h1524v1524h-1524z"/>
+</g>
+<path class="d" d="M4318 6604h-254m5334 0h-254m-4826 0h-254m5334 0h-254"/>
+<path class="c" d="M4318 5334h1524v1524h-1524zm5080 0h1524v1524h-1524z"/>
+<use href="#a" x="4318" y="5588"/>
+<use href="#b" x="4318" y="5842"/>
+<use href="#c" x="4318" y="6096"/>
+<use href="#d" x="4318" y="6350"/>
+<use href="#e" x="9398" y="5588"/>
+<use href="#f" x="9398" y="5842"/>
+<use href="#g" x="9398" y="6096"/>
+<use href="#h" x="9398" y="6350"/>
+<use href="#a" x="4318" y="5588"/>
+<use href="#b" x="4318" y="5842"/>
+<use href="#c" x="4318" y="6096"/>
+<use href="#d" x="4318" y="6350"/>
+<use href="#e" x="9398" y="5588"/>
+<use href="#f" x="9398" y="5842"/>
+<use href="#g" x="9398" y="6096"/>
+<use href="#h" x="9398" y="6350"/>
+<g transform="scale(1.15 1)">
+<text x="3534" y="5652" class="a">+3V3</text>
+<text x="3534" y="5906" class="a">GND</text>
+<text x="3799" y="6668" class="e">SPI2_MOSI</text>
+<text x="3644" y="6568" class="f">27</text>
+<text x="3875" y="5002" class="g">U1</text>
+<text x="4435" y="5202" class="a">STM32G0B1CETx</text>
+<text x="7951" y="5652" class="a">+3V3</text>
+<text x="8217" y="6668" class="e">DIN</text>
+<text x="8062" y="6568" class="f">5</text>
+<text x="8292" y="5002" class="g">U2</text>
+<text x="8547" y="5202" textLength="749" lengthAdjust="spacingAndGlyphs" class="a">Amplifier</text>
+<text x="7951" y="5906" class="a">GND</text>
+<text x="3534" y="6379" class="h">AUDIO_BCLK</text>
+<text x="3534" y="6125" textLength="823" lengthAdjust="spacingAndGlyphs" class="h">AUDIO_WS</text>
+<text x="3534" y="6633" textLength="975" lengthAdjust="spacingAndGlyphs" class="h">AUDIO_DATA</text>
+<text x="7951" y="6633" textLength="975" lengthAdjust="spacingAndGlyphs" class="h">AUDIO_DATA</text>
+<text x="7951" y="6379" class="h">AUDIO_BCLK</text>
+<text x="7951" y="6125" textLength="823" lengthAdjust="spacingAndGlyphs" class="h">AUDIO_WS</text>
+<text x="2609" y="3039" textLength="5955" lengthAdjust="spacingAndGlyphs" class="i">Right: SPI2 as I2S, its data pin PB15 set to the SPI name SPI2_MOSI</text>
+<text x="3534" y="5652" class="a">+3V3</text>
+<text x="3534" y="5906" class="a">GND</text>
+<text x="3875" y="5002" class="g">U1</text>
+<text x="4435" y="5202" class="a">STM32G0B1CETx</text>
+<text x="3799" y="6668" class="e">SPI2_MOSI</text>
+<text x="3644" y="6568" class="f">27</text>
+<text x="7951" y="5652" class="a">+3V3</text>
+<text x="8292" y="5002" class="g">U2</text>
+<text x="8547" y="5202" textLength="749" lengthAdjust="spacingAndGlyphs" class="a">Amplifier</text>
+<text x="8217" y="6668" class="e">DIN</text>
+<text x="8062" y="6568" class="f">5</text>
+<text x="7951" y="5906" class="a">GND</text>
+</g>
+</svg>

@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `logic-1_contradicting_outputs`
 
+<div class="berc-sheet" markdown>
+![The test schematic logic-1_contradicting_outputs](../../assets/schematics/logic-1_contradicting_outputs.svg#only-light){ width="2737" }
+![The test schematic logic-1_contradicting_outputs](../../assets/schematics/logic-1_contradicting_outputs-dark.svg#only-dark){ width="2737" }
+</div>
+
 ```text
   error      LOGIC-1 #r22   U1.4 (PA1) and U1.5 (PA2) each switch a supply onto +VIO_A, +3V3 and +1V8: only what sets them keeps two from being on at once, and then one supply drives current into the other
                             net +VIO_A, pin U1.4, pin U1.5

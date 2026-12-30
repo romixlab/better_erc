@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-11_rmii_outputs`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-11_rmii_outputs](../../assets/schematics/eth-11_rmii_outputs.svg#only-light){ width="1757" }
+![The test schematic eth-11_rmii_outputs](../../assets/schematics/eth-11_rmii_outputs-dark.svg#only-dark){ width="1757" }
+</div>
+
 ```text
   suggestion ETH-11 #zwr    Ethernet PHY U1: U1.10 (RXD1/MODE1), U1.11 (RXD0/MODE0) and U1.15 (COL/CRS_DV/MODE2) go straight to U3, and the datasheet recommends 10 Ω to 100 Ω in series at each of these outputs
                             part U1, pin U1.10, pin U1.11, pin U1.15

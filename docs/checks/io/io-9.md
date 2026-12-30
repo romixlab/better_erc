@@ -70,6 +70,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `io-9_fought_outputs`
 
+<div class="berc-sheet" markdown>
+![The test schematic io-9_fought_outputs](../../assets/schematics/io-9_fought_outputs.svg#only-light){ width="2730" }
+![The test schematic io-9_fought_outputs](../../assets/schematics/io-9_fought_outputs-dark.svg#only-dark){ width="2730" }
+</div>
+
 ```text
   error      IO-9 #59z      U2.4 (Y) drives /FLOW_A all the time, and the ROM bootloader of U1 drives U1.29 (PA9) high on USART1 while it looks for a host: the two fight while the output is low
                             net /FLOW_A, pin U1.29

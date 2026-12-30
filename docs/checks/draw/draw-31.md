@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-31_one_without`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-31_one_without](../../assets/schematics/draw-31_one_without.svg#only-light){ width="2029" }
+![The test schematic draw-31_one_without](../../assets/schematics/draw-31_one_without-dark.svg#only-dark){ width="2029" }
+</div>
+
 ```text
   suggestion DRAW-31 #ba4   the one section without a heading on a sheet where the others have one: C1, R10, R11 and 2 more
                             sheet /, item R9 body

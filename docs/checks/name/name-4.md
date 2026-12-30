@@ -36,6 +36,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `name-4_port_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic name-4_port_pins](../../assets/schematics/name-4_port_pins.svg#only-light){ width="1897" }
+![The test schematic name-4_port_pins](../../assets/schematics/name-4_port_pins-dark.svg#only-dark){ width="1897" }
+</div>
+
 ```text
   suggestion NAME-4 #gz0    /LOG_RX joins U1.32 (PA10) and names one end only: whose RX is it?
                             net /LOG_RX, pin U1.32

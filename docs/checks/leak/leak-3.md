@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `leak-3_expander_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic leak-3_expander_pins](../../assets/schematics/leak-3_expander_pins.svg#only-light){ width="2462" }
+![The test schematic leak-3_expander_pins](../../assets/schematics/leak-3_expander_pins-dark.svg#only-dark){ width="2462" }
+</div>
+
 ```text
   suggestion LEAK-3 #07f    U1: 6 unconnected pins are floating inputs from reset on, and may draw current and toggle with noise until firmware sets them up: P2, P3, P4, P5, P6 and P7
                             part U1

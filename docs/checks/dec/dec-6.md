@@ -85,6 +85,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dec-6_set_frequency`
 
+<div class="berc-sheet" markdown>
+![The test schematic dec-6_set_frequency](../../assets/schematics/dec-6_set_frequency.svg#only-light){ width="2601" }
+![The test schematic dec-6_set_frequency](../../assets/schematics/dec-6_set_frequency-dark.svg#only-dark){ width="2601" }
+</div>
+
 ```text
   warning    DEC-6 #c5m     U3 has C3 (22 µF) at its output +12V_C, and needs about 37.5 µF to fall by no more than 600 mV in a load step of 1.5 A, which its loop answers after 3 cycles at 200 kHz (estimate)
                             net +12V_C, part U3

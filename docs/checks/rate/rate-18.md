@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-18_dual_transistors`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-18_dual_transistors](../../assets/schematics/rate-18_dual_transistors.svg#only-light){ width="2219" }
+![The test schematic rate-18_dual_transistors](../../assets/schematics/rate-18_dual_transistors-dark.svg#only-dark){ width="2219" }
+</div>
+
 ```text
   warning    RATE-18 #fc7   M1 draws the 400 mA of /M1_LOW through Q1 (NX3020NAKS,115), which is rated for 180 mA
                             part M1, part Q1

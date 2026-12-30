@@ -51,6 +51,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ana-24_weakest_stage`
 
+<div class="berc-sheet" markdown>
+![The test schematic ana-24_weakest_stage](../../assets/schematics/ana-24_weakest_stage.svg#only-light){ width="1968" }
+![The test schematic ana-24_weakest_stage](../../assets/schematics/ana-24_weakest_stage-dark.svg#only-dark){ width="1968" }
+</div>
+
 ```text
   warning    ANA-24 #av4    U6 wastes the precision of U4 in the readings of U5: error 4.1 % from U6 against 0.025 % from U4, drift with temperature 0.037 % from U6 against 75 ppm from U4 and noise below 10 Hz 96 ppm from U6 against 0.5 ppm from U4 of full scale (estimate)
                             part U6

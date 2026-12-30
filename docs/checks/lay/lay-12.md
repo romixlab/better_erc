@@ -41,6 +41,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-12_filled_planes`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-12_filled_planes](../../assets/schematics/lay-12_filled_planes.svg#only-light){ width="1394" }
+![The test schematic lay-12_filled_planes](../../assets/schematics/lay-12_filled_planes-dark.svg#only-dark){ width="1394" }
+</div>
+
 ```text
   warning    LAY-12 #0rq    J1 joins planes without thermal relief: pad 2 into /GND on 1 layer
                             part J1

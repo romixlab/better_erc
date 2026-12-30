@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-18_left_out`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-18_left_out](../../assets/schematics/bom-18_left_out.svg#only-light){ width="1809" }
+![The test schematic bom-18_left_out](../../assets/schematics/bom-18_left_out-dark.svg#only-dark){ width="1809" }
+</div>
+
 ```text
   suggestion BOM-18 #bx6    the datasheets show parts that the board leaves out: a capacitor to ground at U1.3 (SET) (none on the board); a capacitor to ground at U3.3 (SET) (C3 not fitted)
                             pin U1.3, pin U3.3

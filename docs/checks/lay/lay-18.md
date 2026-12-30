@@ -69,6 +69,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-18_load_capacitors`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-18_load_capacitors](../../assets/schematics/lay-18_load_capacitors.svg#only-light){ width="1385" }
+![The test schematic lay-18_load_capacitors](../../assets/schematics/lay-18_load_capacitors-dark.svg#only-dark){ width="1385" }
+</div>
+
 ```text
   suggestion LAY-18 #915    signals run under C1, a load capacitor of the crystal Y1, with no ground between: /SIG on F.Cu
                             part Y1

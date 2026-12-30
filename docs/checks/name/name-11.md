@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `name-11_negative_regulators`
 
+<div class="berc-sheet" markdown>
+![The test schematic name-11_negative_regulators](../../assets/schematics/name-11_negative_regulators.svg#only-light){ width="1832" }
+![The test schematic name-11_negative_regulators](../../assets/schematics/name-11_negative_regulators-dark.svg#only-dark){ width="1832" }
+</div>
+
 ```text
   suggestion NAME-11 #rgc   /+5V_INV is made below ground by U1 but reads +5 V
                             net /+5V_INV

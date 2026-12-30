@@ -42,6 +42,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `conn-6_rated_types`
 
+<div class="berc-sheet" markdown>
+![The test schematic conn-6_rated_types](../../assets/schematics/conn-6_rated_types.svg#only-light){ width="1528" }
+![The test schematic conn-6_rated_types](../../assets/schematics/conn-6_rated_types-dark.svg#only-dark){ width="1528" }
+</div>
+
 ```text
   suggestion CONN-6 #tch    J1 has 4 spare contacts while +5V_A puts 450 mA on one contact and GND puts 450 mA on one contact, close to the rating of 500 mA
                             net +5V_A, net GND, part J1

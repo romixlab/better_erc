@@ -61,6 +61,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-6_summed_loads`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-6_summed_loads](../../assets/schematics/rate-6_summed_loads.svg#only-light){ width="2238" }
+![The test schematic rate-6_summed_loads](../../assets/schematics/rate-6_summed_loads-dark.svg#only-dark){ width="2238" }
+</div>
+
 ```text
   warning    RATE-6 #3pf    U1 (TLV70233DBVR) is rated for 300 mA at its output +3V3_A and feeds U11, U12 and U13, whose supply currents add up to 435 mA: beyond its rating it limits the current and the rail sags (estimate)
                             net +3V3_A, part U1

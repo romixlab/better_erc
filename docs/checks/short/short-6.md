@@ -95,6 +95,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-6_shared_supply_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-6_shared_supply_pins](../../assets/schematics/short-6_shared_supply_pins.svg#only-light){ width="1806" }
+![The test schematic short-6_shared_supply_pins](../../assets/schematics/short-6_shared_supply_pins-dark.svg#only-dark){ width="1806" }
+</div>
+
 ```text
   error      SHORT-6 #ahd   U3.31 (PC7, bidirectional) is tied straight to the rail +3V3: a short when it drives the other level
                             net +3V3, part U3, pin U3.31

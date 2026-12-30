@@ -70,6 +70,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pin-7_hot_fuses`
 
+<div class="berc-sheet" markdown>
+![The test schematic pin-7_hot_fuses](../../assets/schematics/pin-7_hot_fuses.svg#only-light){ width="1930" }
+![The test schematic pin-7_hot_fuses](../../assets/schematics/pin-7_hot_fuses-dark.svg#only-dark){ width="1930" }
+</div>
+
 ```text
   warning    PIN-7 #5f7     Fuse F1 between +5V and +5V_A is rated 1 A and carries the 650 mA of +5V_A: a fuse carries 75 % of its rating for good, 600 mA here at 70 °C
                             net +5V, net +5V_A, part F1

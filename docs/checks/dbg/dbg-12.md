@@ -37,6 +37,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-12_pull_up_array`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-12_pull_up_array](../../assets/schematics/dbg-12_pull_up_array.svg#only-light){ width="1401" }
+![The test schematic dbg-12_pull_up_array](../../assets/schematics/dbg-12_pull_up_array-dark.svg#only-dark){ width="1401" }
+</div>
+
 ```text
   suggestion DBG-12 #nmq    places where a change after assembly takes a wire or a cut trace: no footprint bypasses a channel of U1
                             part U1
@@ -45,6 +50,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `dbg-12_rework_footprints`
+
+<div class="berc-sheet" markdown>
+![The test schematic dbg-12_rework_footprints](../../assets/schematics/dbg-12_rework_footprints.svg#only-light){ width="2116" }
+![The test schematic dbg-12_rework_footprints](../../assets/schematics/dbg-12_rework_footprints-dark.svg#only-dark){ width="2116" }
+</div>
 
 ```text
   suggestion DBG-12 #0rw    places where a change after assembly takes a wire or a cut trace: no footprint bypasses a channel of U1; no resistor to move between a rail or ground and U3.3 (BOOT0)

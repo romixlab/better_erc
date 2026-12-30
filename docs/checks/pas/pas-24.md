@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-24_current_noise`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-24_current_noise](../../assets/schematics/pas-24_current_noise.svg#only-light){ width="2655" }
+![The test schematic pas-24_current_noise](../../assets/schematics/pas-24_current_noise-dark.svg#only-dark){ width="2655" }
+</div>
+
 ```text
   warning    PAS-24 #g3x    R1 and R2 of the reference divider of U1 add 2.5 µV RMS of current noise at 2.5 V DC, from 0.1 Hz to 10 Hz: more than the 475 nV RMS that U1's own noise of 1.9 µV RMS leaves them
                             part R1, part R2

@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-7_dimmed_leds`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-7_dimmed_leds](../../assets/schematics/rate-7_dimmed_leds.svg#only-light){ width="1615" }
+![The test schematic rate-7_dimmed_leds](../../assets/schematics/rate-7_dimmed_leds-dark.svg#only-dark){ width="1615" }
+</div>
+
 ```text
   warning    RATE-7 #pnh    D1 (150060RS75000) gives about 250 mcd at 20 mA from +5V through R1: an indicator needs a few millicandela, and one above 100 mcd glares in a dim room (estimate)
                             part D1

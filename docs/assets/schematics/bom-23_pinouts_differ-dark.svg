@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="74.38mm" height="19.43mm" viewBox="3364 3595 7438 1943" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}.f{fill:#ECECEC;text-anchor:end}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">G</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">S</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M4445 5080h-127m5207 0h-127"/>
+<use href="#a" x="4445" y="4572"/>
+<use href="#b" x="4445" y="4826"/>
+<use href="#a" x="9525" y="4572"/>
+<use href="#b" x="9525" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="3910" y="5144" class="b">D</text>
+<text x="3810" y="5044" class="c">3</text>
+<text x="4417" y="4128" class="d">Q1</text>
+<text x="4417" y="4382" class="e">NMOS</text>
+<text x="8327" y="5144" class="b">D</text>
+<text x="8228" y="5044" class="c">3</text>
+<text x="8835" y="4128" class="d">Q2</text>
+<text x="8835" y="4382" class="e">NMOS</text>
+<text x="8172" y="5109" class="f">OUT_B</text>
+<text x="3755" y="4601" class="f">EN_A</text>
+<text x="3755" y="4855" class="f">GND</text>
+<text x="3755" y="5109" class="f">OUT_A</text>
+<text x="8172" y="4601" class="f">EN_B</text>
+<text x="8172" y="4855" class="f">GND</text>
+</g>
+</svg>

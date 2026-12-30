@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-25_sense_terminals`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-25_sense_terminals](../../assets/schematics/pas-25_sense_terminals.svg#only-light){ width="2159" }
+![The test schematic pas-25_sense_terminals](../../assets/schematics/pas-25_sense_terminals-dark.svg#only-dark){ width="2159" }
+</div>
+
 ```text
   warning    PAS-25 #44q    R1 is the 2 mΩ shunt that U1 measures across: it is a thick film part, whose value moves with temperature and after overloads
                             part R1

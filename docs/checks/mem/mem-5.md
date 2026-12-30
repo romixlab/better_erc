@@ -92,6 +92,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mem-5_detect_polarity`
 
+<div class="berc-sheet" markdown>
+![The test schematic mem-5_detect_polarity](../../assets/schematics/mem-5_detect_polarity.svg#only-light){ width="1303" }
+![The test schematic mem-5_detect_polarity](../../assets/schematics/mem-5_detect_polarity-dark.svg#only-dark){ width="1303" }
+</div>
+
 ```text
   warning    MEM-5 #xd4     J1.9 (DET_B) and J1.10 (DET_A) is high with a card in the socket, as its switch opens then, and firmware takes low as a card
                             net /DET1, part J1, pin J1.9, pin J1.10

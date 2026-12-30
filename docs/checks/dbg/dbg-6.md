@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-6_free_adc_pin`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-6_free_adc_pin](../../assets/schematics/dbg-6_free_adc_pin.svg#only-light){ width="1413" }
+![The test schematic dbg-6_free_adc_pin](../../assets/schematics/dbg-6_free_adc_pin-dark.svg#only-dark){ width="1413" }
+</div>
+
 ```text
   suggestion DBG-6 #v66     +VIN feeds U2 from J1, and no ADC input measures it: U1 cannot tell a weak supply from a good one
                             net +VIN
@@ -47,6 +52,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `dbg-6_unknown_adc_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic dbg-6_unknown_adc_pins](../../assets/schematics/dbg-6_unknown_adc_pins.svg#only-light){ width="1412" }
+![The test schematic dbg-6_unknown_adc_pins](../../assets/schematics/dbg-6_unknown_adc_pins-dark.svg#only-dark){ width="1412" }
+</div>
 
 ```text
   suggestion DBG-6 #dz8     +VIN feeds U2 from J1, and no ADC input measures it: U1 cannot tell a weak supply from a good one

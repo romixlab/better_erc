@@ -43,6 +43,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mux-8_named_functions`
 
+<div class="berc-sheet" markdown>
+![The test schematic mux-8_named_functions](../../assets/schematics/mux-8_named_functions.svg#only-light){ width="1247" }
+![The test schematic mux-8_named_functions](../../assets/schematics/mux-8_named_functions-dark.svg#only-dark){ width="1247" }
+</div>
+
 ```text
   error      MUX-8 #1mz     +5V puts 5 V on U1.15 (PA1/ADC1_IN1) and U1.20 (PA4/SPI1_NSS), above the absolute maximum of 4 V, while U1.34 (PB13) would take it and is free
                             net +5V, net /SLAVE_CS, part U1

@@ -81,6 +81,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `boot-10_mode_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic boot-10_mode_pins](../../assets/schematics/boot-10_mode_pins.svg#only-light){ width="2195" }
+![The test schematic boot-10_mode_pins](../../assets/schematics/boot-10_mode_pins-dark.svg#only-dark){ width="2195" }
+</div>
+
 ```text
   error      BOOT-10 #20y   U12 does not load its configuration from the flash U13 at its SPI_SS: its mode pins select SPI slave, in which it waits for a controller to send the configuration
                             part U12

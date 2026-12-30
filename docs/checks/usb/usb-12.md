@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `usb-12_vbus_open`
 
+<div class="berc-sheet" markdown>
+![The test schematic usb-12_vbus_open](../../assets/schematics/usb-12_vbus_open.svg#only-light){ width="1484" }
+![The test schematic usb-12_vbus_open](../../assets/schematics/usb-12_vbus_open-dark.svg#only-dark){ width="1484" }
+</div>
+
 ```text
   warning    USB-12 #6rt    U1 is the USB device at J1, whose supply contact is not connected: nothing tells U1 that a host is there, so U1.34 (PA12[PA10]) keeps its pull-up on from +3V3 and feeds an unpowered host
                             part J1, pin U1.34

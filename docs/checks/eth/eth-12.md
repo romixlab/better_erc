@@ -72,6 +72,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-12_reset_time`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-12_reset_time](../../assets/schematics/eth-12_reset_time.svg#only-light){ width="1814" }
+![The test schematic eth-12_reset_time](../../assets/schematics/eth-12_reset_time-dark.svg#only-dark){ width="1814" }
+</div>
+
 ```text
   warning    ETH-12 #00v    C1 and R1 release U1.19 (~{RST}) within 0.857 ms of the supply, and the datasheet wants the reset held for at least 25 ms
                             pin U1.19

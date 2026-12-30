@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-1_other_pads`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-1_other_pads](../../assets/schematics/lib-1_other_pads.svg#only-light){ width="1028" }
+![The test schematic lib-1_other_pads](../../assets/schematics/lib-1_other_pads-dark.svg#only-dark){ width="1028" }
+</div>
+
 ```text
   warning    LIB-1 #74n     The symbol of U1 does not have the pinout of its part number: in the datasheet, U1.2 (Y) is A and U1.4 (A) is Y
                             part U1

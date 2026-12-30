@@ -53,6 +53,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ser-21_transistor_circuits`
 
+<div class="berc-sheet" markdown>
+![The test schematic ser-21_transistor_circuits](../../assets/schematics/ser-21_transistor_circuits.svg#only-light){ width="3719" }
+![The test schematic ser-21_transistor_circuits](../../assets/schematics/ser-21_transistor_circuits-dark.svg#only-dark){ width="3719" }
+</div>
+
 ```text
   suggestion SER-21 #0nm    Q1 pulls U2.3 (EN) of U2 low while U1.7 (~{RTS}) is high, the level it has with no program on the port: its emitter or source is at ground, so U2 is held in reset
                             part U1, part U2

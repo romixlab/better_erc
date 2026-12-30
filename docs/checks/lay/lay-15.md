@@ -40,6 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-15_bodies_under_screws`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-15_bodies_under_screws](../../assets/schematics/lay-15_bodies_under_screws.svg#only-light){ width="1344" }
+![The test schematic lay-15_bodies_under_screws](../../assets/schematics/lay-15_bodies_under_screws-dark.svg#only-dark){ width="1344" }
+</div>
+
 ```text
   warning    LAY-15 #evs    the washer of an M3 screw in H1 (7 mm) covers the body of R1 on the top
                             part H1

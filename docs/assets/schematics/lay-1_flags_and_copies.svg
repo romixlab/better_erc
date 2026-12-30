@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166.21mm" height="93.09mm" viewBox="3231 2925 16621 9309" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#A5A5A5;stroke-width:15.24}.b{fill:#B6B6B6;text-anchor:middle}.c{fill:#8C8C8C;text-anchor:middle}.d{fill:#A4A4A4;text-anchor:middle}.e{fill:none;stroke:#A9043E;stroke-width:45.72}.f{fill:none;stroke:#966C00;stroke-width:15.24}.g{fill:#6E6E6E;text-anchor:middle}.h{fill:#1A1A1A;text-anchor:middle}.i{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+<g id="b">
+<path class="f" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="g">1</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="56" y="-36" class="b">1</text>
+</g>
+</g>
+<g id="d">
+<path class="f" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="56" y="-36" class="g">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M13970 7874v127M3810 4064v127m0 7493v127M13970 4064v127m5080 3683v127"/>
+<path class="e" d="M13920 7267l100 706m0-706-100 706M3760 3457l100 706m0-706-100 706m0 6914 100 706m0-706-100 706M13920 3457l100 706m0-706-100 706m5080 3104 100 706m0-706-100 706"/>
+<path class="f" d="M3810 7874v127M19050 4064v127M8890 7874v127m0-3937v127m0 7493v127"/>
+<use href="#a" x="13970" y="7366"/>
+<use href="#b" x="3810" y="7366"/>
+<use href="#c" x="3810" y="3556"/>
+<use href="#d" x="19050" y="3556"/>
+<use href="#b" x="8890" y="7366"/>
+<use href="#d" x="8890" y="3556"/>
+<use href="#b" x="8890" y="11176"/>
+<use href="#a" x="3810" y="11176"/>
+<use href="#c" x="13970" y="3556"/>
+<use href="#a" x="19050" y="7366"/>
+<g transform="scale(1.15 1)">
+<text x="12369" y="7557" class="c">R7</text>
+<text x="12369" y="7811" class="d">10k</text>
+<text x="3534" y="7557" class="h">R5</text>
+<text x="3534" y="7811" class="i">10k</text>
+<text x="3534" y="3747" class="c">R1</text>
+<text x="3534" y="4001" class="d">10k</text>
+<text x="16786" y="3747" class="h">R4</text>
+<text x="16786" y="4001" class="i">10k</text>
+<text x="7951" y="7557" class="h">R6</text>
+<text x="7951" y="7811" class="i">10k</text>
+<text x="7951" y="3747" class="h">R2</text>
+<text x="7951" y="4001" class="i">10k</text>
+<text x="7951" y="11367" class="h">R10</text>
+<text x="7951" y="11621" class="i">10k</text>
+<text x="3534" y="11367" class="c">R9</text>
+<text x="3534" y="11621" class="d">10k</text>
+<text x="12369" y="3747" class="c">R3</text>
+<text x="12369" y="4001" class="d">10k</text>
+<text x="16786" y="7557" class="c">R8</text>
+<text x="16786" y="7811" class="d">10k</text>
+<text x="12148" y="7268" class="h">SIG</text>
+<text x="12148" y="8030" class="h">GND</text>
+<text x="3313" y="4220" class="h">GND</text>
+<text x="16565" y="8030" class="h">GND</text>
+<text x="12148" y="4220" class="h">GND</text>
+<text x="12148" y="3458" class="h">SIG</text>
+<text x="16565" y="7268" class="h">SIG</text>
+<text x="16565" y="4220" class="h">GND</text>
+<text x="16565" y="3458" class="h">SIG</text>
+<text x="7730" y="11840" class="h">GND</text>
+<text x="3313" y="3458" class="h">SIG</text>
+<text x="3313" y="7268" class="h">SIG</text>
+<text x="3313" y="8030" class="h">GND</text>
+<text x="7730" y="8030" class="h">GND</text>
+<text x="7730" y="3458" class="h">SIG</text>
+<text x="7730" y="7268" class="h">SIG</text>
+<text x="7730" y="4220" class="h">GND</text>
+<text x="7730" y="11078" class="h">SIG</text>
+<text x="3313" y="11840" class="h">GND</text>
+<text x="3313" y="11078" class="h">SIG</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-6903" y="13934" class="b">2</text>
+<text x="-6903" y="3774" class="g">2</text>
+<text x="-3590" y="3774" class="b">2</text>
+<text x="-3590" y="19014" class="g">2</text>
+<text x="-6903" y="8854" class="g">2</text>
+<text x="-3590" y="8854" class="g">2</text>
+<text x="-10216" y="8854" class="g">2</text>
+<text x="-10216" y="3774" class="b">2</text>
+<text x="-3590" y="13934" class="b">2</text>
+<text x="-6903" y="19014" class="b">2</text>
+</g>
+</svg>

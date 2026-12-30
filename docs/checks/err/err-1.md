@@ -79,6 +79,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `err-1_mcu_errata`
 
+<div class="berc-sheet" markdown>
+![The test schematic err-1_mcu_errata](../../assets/schematics/err-1_mcu_errata.svg#only-light){ width="2567" }
+![The test schematic err-1_mcu_errata](../../assets/schematics/err-1_mcu_errata-dark.svg#only-dark){ width="2567" }
+</div>
+
 ```text
   warning    ERR-1 #m4q     U4 has erratum 2.8.1, which touches this circuit: U4.10 (PB10) in use while U4.4 (VREF+) has only C4 on it, so that the reference buffer inside the part drives it; each edge on them disturbs the reference voltage; on silicon revision X only those on PB10 and PB13 do
                             part U4
@@ -113,6 +118,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `err-1_mii_series_resistors`
+
+<div class="berc-sheet" markdown>
+![The test schematic err-1_mii_series_resistors](../../assets/schematics/err-1_mii_series_resistors.svg#only-light){ width="1083" }
+![The test schematic err-1_mii_series_resistors](../../assets/schematics/err-1_mii_series_resistors-dark.svg#only-dark){ width="1083" }
+</div>
 
 ```text
   warning    ERR-1 #9e5     U1 has erratum 2.2.27, which touches this circuit: U1.4 (PC2_C) and U1.5 (PC3_C) wired to the PHY U2; MII does not work on these two pins

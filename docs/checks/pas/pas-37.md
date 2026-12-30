@@ -52,6 +52,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-37_flyback_transformer`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-37_flyback_transformer](../../assets/schematics/pas-37_flyback_transformer.svg#only-light){ width="2624" }
+![The test schematic pas-37_flyback_transformer](../../assets/schematics/pas-37_flyback_transformer-dark.svg#only-dark){ width="2624" }
+</div>
+
 ```text
   warning    PAS-37 #b5v    T1 does not suit the flyback converter U1: with a ratio of 6:1, R11 and R12 set +5V_A to about 1.18 V, not 5 V (estimate)
                             part T1, part U1

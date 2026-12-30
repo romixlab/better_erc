@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167.99mm" height="57.18mm" viewBox="3053 2706 16799 5718" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M8890 7874v127M3810 7874v127M19050 3556v-127m0 635v127"/>
+<use href="#a" x="8890" y="7366"/>
+<use href="#a" x="3810" y="7366"/>
+<g transform="scale(1.15 1)">
+<text x="7951" y="7557" class="c">R3</text>
+<text x="7951" y="7811" class="d">10k</text>
+<text x="3092" y="3239" class="c">H1</text>
+<text x="3092" y="3492" class="d">M3</text>
+<text x="3534" y="7557" class="c">R2</text>
+<text x="3534" y="7811" class="d">10k</text>
+<text x="7510" y="3239" class="c">H2</text>
+<text x="7510" y="3492" class="d">M3</text>
+<text x="11927" y="3239" class="c">H3</text>
+<text x="11927" y="3492" class="d">M3</text>
+<text x="16786" y="3747" class="c">R1</text>
+<text x="16786" y="4001" class="d">10k</text>
+<text x="7730" y="8030" class="c">GND</text>
+<text x="3313" y="8030" class="c">GND</text>
+<text x="3313" y="7268" class="c">SIG</text>
+<text x="7730" y="7268" class="c">SIG</text>
+<text x="16565" y="4220" class="c">GND</text>
+<text x="16565" y="3458" class="c">SIG</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-6903" y="8854" class="b">2</text>
+<text x="-6903" y="3774" class="b">2</text>
+<text x="-3037" y="19014" class="b">1</text>
+<text x="-3590" y="19014" class="b">2</text>
+</g>
+</svg>

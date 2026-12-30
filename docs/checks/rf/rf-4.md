@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rf-4_filter_and_balun`
 
+<div class="berc-sheet" markdown>
+![The test schematic rf-4_filter_and_balun](../../assets/schematics/rf-4_filter_and_balun.svg#only-light){ width="2539" }
+![The test schematic rf-4_filter_and_balun](../../assets/schematics/rf-4_filter_and_balun-dark.svg#only-dark){ width="2539" }
+</div>
+
 ```text
   suggestion RF-4 #2y5      the RF path from U1.3 (RF_P) and U1.4 (RF_N) to AE1 has no test connector: output power, frequency error and sensitivity cannot be measured over a cable
                             part AE1

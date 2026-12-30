@@ -96,6 +96,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-11_transistor_pads`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-11_transistor_pads](../../assets/schematics/lib-11_transistor_pads.svg#only-light){ width="1850" }
+![The test schematic lib-11_transistor_pads](../../assets/schematics/lib-11_transistor_pads-dark.svg#only-dark){ width="1850" }
+</div>
+
 ```text
   error      LIB-11 #ta3    C1 on footprint Capacitor_SMD:CP_Elec_6.3x7.7: pad 1 of this library is the positive end, and pin 1 of the symbol the negative end
                             part C1

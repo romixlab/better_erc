@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-5_ground_islands`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-5_ground_islands](../../assets/schematics/lay-5_ground_islands.svg#only-light){ width="1044" }
+![The test schematic lay-5_ground_islands](../../assets/schematics/lay-5_ground_islands-dark.svg#only-dark){ width="1044" }
+</div>
+
 ```text
   warning    LAY-5 #5qt     the pieces of the /GND pours on F.Cu and B.Cu at x 122.09 y 102.01 have no via between them; at 1000 MHz they need one at least every 24.1 mm
                             net /GND

@@ -71,6 +71,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `hs-3_quad_spi`
 
+<div class="berc-sheet" markdown>
+![The test schematic hs-3_quad_spi](../../assets/schematics/hs-3_quad_spi.svg#only-light){ width="2761" }
+![The test schematic hs-3_quad_spi](../../assets/schematics/hs-3_quad_spi-dark.svg#only-dark){ width="2761" }
+</div>
+
 ```text
   warning    HS-3 #k53      clock U2.6 (CLK) comes from U1 through U7, but U2.2 (DO/IO1), U2.3 (~{WP}/IO2) and U2.7 (~{HOLD}/IO3) straight: the skew between them comes off the setup or hold time
                             part U2, pin U2.2, pin U2.3, pin U2.6, pin U2.7

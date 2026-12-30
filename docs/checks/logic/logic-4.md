@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `logic-4_register_total`
 
+<div class="berc-sheet" markdown>
+![The test schematic logic-4_register_total](../../assets/schematics/logic-4_register_total.svg#only-light){ width="2660" }
+![The test schematic logic-4_register_total](../../assets/schematics/logic-4_register_total-dark.svg#only-dark){ width="2660" }
+</div>
+
 ```text
   warning    LOGIC-4 #pnw   with 8 of its pins high at once, U1 would source 129.412 mA through D11, D12, D13, D14, D15, D16, D17, D18, R11, R12, R13, R14, R15, R16, R17 and R18 to GND, above the 100 mA that all its pins may source together (estimate)
                             part U1

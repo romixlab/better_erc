@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `conn-5_flat_cable`
 
+<div class="berc-sheet" markdown>
+![The test schematic conn-5_flat_cable](../../assets/schematics/conn-5_flat_cable.svg#only-light){ width="1098" }
+![The test schematic conn-5_flat_cable](../../assets/schematics/conn-5_flat_cable-dark.svg#only-dark){ width="1098" }
+</div>
+
 ```text
   warning    CONN-5 #27q    connector J1 has no ground beside /DSI_D0_P on pin 3 and /DSI_D0_N on pin 4: the return current takes a wide loop, which couples into the neighbours and radiates
                             net /DSI_D0_N, net /DSI_D0_P, part J1

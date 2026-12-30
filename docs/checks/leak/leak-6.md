@@ -61,6 +61,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `leak-6_inner_pulls`
 
+<div class="berc-sheet" markdown>
+![The test schematic leak-6_inner_pulls](../../assets/schematics/leak-6_inner_pulls.svg#only-light){ width="1193" }
+![The test schematic leak-6_inner_pulls](../../assets/schematics/leak-6_inner_pulls-dark.svg#only-dark){ width="1193" }
+</div>
+
 ```text
   suggestion LEAK-6 #a16    /DRV_ON is held high in sleep, and the pull-down inside U2.1 (nSLEEP) (500 kΩ) carries 6.6 µA all that time
                             net /DRV_ON, pin U2.1

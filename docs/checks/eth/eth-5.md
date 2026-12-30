@@ -73,6 +73,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-5_termination_inside`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-5_termination_inside](../../assets/schematics/eth-5_termination_inside.svg#only-light){ width="2191" }
+![The test schematic eth-5_termination_inside](../../assets/schematics/eth-5_termination_inside-dark.svg#only-dark){ width="2191" }
+</div>
+
 ```text
   suggestion ETH-5 #0s0     C1 terminates the cable side of an Ethernet port and is rated 500 V, below 2 kV
                             part C1

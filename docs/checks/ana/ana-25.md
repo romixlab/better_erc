@@ -51,6 +51,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ana-25_unused_precision`
 
+<div class="berc-sheet" markdown>
+![The test schematic ana-25_unused_precision](../../assets/schematics/ana-25_unused_precision.svg#only-light){ width="1799" }
+![The test schematic ana-25_unused_precision](../../assets/schematics/ana-25_unused_precision-dark.svg#only-dark){ width="1799" }
+</div>
+
 ```text
   suggestion ANA-25 #hs4    U1 is a precision part that the readings of U2 cannot use: error 0.025 % against 1.2 %, drift with temperature 75 ppm against 0.32 % and noise below 10 Hz 0.5 ppm against 0.024 % of full scale from the rest of the chain (estimate)
                             part U1

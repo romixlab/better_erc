@@ -36,6 +36,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-19_look_alikes`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-19_look_alikes](../../assets/schematics/lay-19_look_alikes.svg#only-light){ width="1298" }
+![The test schematic lay-19_look_alikes](../../assets/schematics/lay-19_look_alikes-dark.svg#only-dark){ width="1298" }
+</div>
+
 ```text
   suggestion LAY-19 #kp6    parts with different part numbers look alike, and no text on the board gives their marking codes: SOT-23: Q1 (BSS138-7-F, marked K38), Q2 (EX3401) and Q3 (BSS138-7-F, marked K38)
                             board lay-19_look_alikes

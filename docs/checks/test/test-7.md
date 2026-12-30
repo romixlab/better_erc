@@ -74,6 +74,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `test-7_tall_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts.svg#only-light){ width="945" }
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts-dark.svg#only-dark){ width="945" }
+</div>
+
 ```text
   suggestion TEST-7 #ab7    too little room for a needle beside J1, 8 mm high: TP1 as near as 1.5 mm to it, less than 2.54
                             part J1, part TP1

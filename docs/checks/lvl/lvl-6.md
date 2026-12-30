@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lvl-6_free_bank`
 
+<div class="berc-sheet" markdown>
+![The test schematic lvl-6_free_bank](../../assets/schematics/lvl-6_free_bank.svg#only-light){ width="1680" }
+![The test schematic lvl-6_free_bank](../../assets/schematics/lvl-6_free_bank-dark.svg#only-dark){ width="1680" }
+</div>
+
 ```text
   suggestion LVL-6 #rve     R1 and R2 bring U1.16 (GPIOL_66) to +3V3 (3.3 V), but U1 has 2 free pins on VCCIO1B at that rail: the line would need no shifting there
                             part R1, part R2
@@ -55,6 +60,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `lvl-6_shared_free_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic lvl-6_shared_free_pins](../../assets/schematics/lvl-6_shared_free_pins.svg#only-light){ width="1787" }
+![The test schematic lvl-6_shared_free_pins](../../assets/schematics/lvl-6_shared_free_pins-dark.svg#only-dark){ width="1787" }
+</div>
 
 ```text
   suggestion LVL-6 #adw     U2 brings U1.5 (GPIOL_10) and U1.6 (GPIOL_11) to +1V8 (1.8 V), but U1 has 2 free pins on VCCIO1E at that rail: the lines would need no shifting there

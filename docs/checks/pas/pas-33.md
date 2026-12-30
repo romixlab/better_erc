@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-33_self_resonance`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-33_self_resonance](../../assets/schematics/pas-33_self_resonance.svg#only-light){ width="3193" }
+![The test schematic pas-33_self_resonance](../../assets/schematics/pas-33_self_resonance-dark.svg#only-dark){ width="3193" }
+</div>
+
 ```text
   warning    PAS-33 #a9s    L1 SRP1265CC-6R8M resonates with its own capacitance at 13 MHz and feeds /LINE1, whose signal reaches 50 MHz: there it loads the line as a capacitor instead of blocking the signal
                             part L1

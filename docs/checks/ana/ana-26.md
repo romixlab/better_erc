@@ -42,6 +42,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ana-26_absolute_maximum`
 
+<div class="berc-sheet" markdown>
+![The test schematic ana-26_absolute_maximum](../../assets/schematics/ana-26_absolute_maximum.svg#only-light){ width="603" }
+![The test schematic ana-26_absolute_maximum](../../assets/schematics/ana-26_absolute_maximum-dark.svg#only-dark){ width="603" }
+</div>
+
 ```text
   error      ANA-26 #qjg    U1.3 (2D+) sees 12 V, above the absolute maximum of 7 V for a channel of U1: it damages the switch, or flows into its supply or its other channels
                             net +12V, part U1, pin U1.3

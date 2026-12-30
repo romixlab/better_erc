@@ -54,6 +54,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `boot-6_switch_defaults`
 
+<div class="berc-sheet" markdown>
+![The test schematic boot-6_switch_defaults](../../assets/schematics/boot-6_switch_defaults.svg#only-light){ width="1830" }
+![The test schematic boot-6_switch_defaults](../../assets/schematics/boot-6_switch_defaults-dark.svg#only-dark){ width="1830" }
+</div>
+
 ```text
   error      BOOT-6 #wsd    no host reaches the ROM bootloader of U1 while its firmware does not run: its only way out is USB through U2, and R1 holds U2.9 (S) low until U1.1 (PC13) drives it, which selects another throw
                             part U1

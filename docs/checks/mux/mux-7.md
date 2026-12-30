@@ -74,6 +74,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mux-7_two_roles`
 
+<div class="berc-sheet" markdown>
+![The test schematic mux-7_two_roles](../../assets/schematics/mux-7_two_roles.svg#only-light){ width="1453" }
+![The test schematic mux-7_two_roles](../../assets/schematics/mux-7_two_roles-dark.svg#only-dark){ width="1453" }
+</div>
+
 ```text
   error      MUX-7 #328     SPI2 of U1 serves both SPI (U1.25 PB13) and I2S (U1.24 PB12): one block, which runs as one of the two at a time
                             net /AUDIO_WS, net /FLASH_SCK, part U1

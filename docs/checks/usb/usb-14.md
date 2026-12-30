@@ -54,6 +54,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `usb-14_hub_power_modes`
 
+<div class="berc-sheet" markdown>
+![The test schematic usb-14_hub_power_modes](../../assets/schematics/usb-14_hub_power_modes.svg#only-light){ width="2753" }
+![The test schematic usb-14_hub_power_modes](../../assets/schematics/usb-14_hub_power_modes-dark.svg#only-dark){ width="2753" }
+</div>
+
 ```text
   error      USB-14 #zhr    pull-ups on both data lines turn port 1 of U6 off at reset (U6.1 (USBDM_DN1/PRT_DIS_M1) and U6.2 (USBDP_DN1/PRT_DIS_P1)), but it goes to J6: nothing connects there
                             part U6

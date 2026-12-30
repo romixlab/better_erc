@@ -55,6 +55,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mem-10_held_from_power_up`
 
+<div class="berc-sheet" markdown>
+![The test schematic mem-10_held_from_power_up](../../assets/schematics/mem-10_held_from_power_up.svg#only-light){ width="1517" }
+![The test schematic mem-10_held_from_power_up](../../assets/schematics/mem-10_held_from_power_up-dark.svg#only-dark){ width="1517" }
+</div>
+
 ```text
   warning    MEM-10 #ygv    DRAM U3: U3.5 (CKE) (/DDR_CKE2) has no pull-down: CKE must be low until the controller starts initialisation, and the controller drives nothing until its own supply and reset are up
                             net /DDR_CKE2, part U3, pin U3.5

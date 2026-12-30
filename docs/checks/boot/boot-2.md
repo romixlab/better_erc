@@ -59,6 +59,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `boot-2_waiting_output`
 
+<div class="berc-sheet" markdown>
+![The test schematic boot-2_waiting_output](../../assets/schematics/boot-2_waiting_output.svg#only-light){ width="1289" }
+![The test schematic boot-2_waiting_output](../../assets/schematics/boot-2_waiting_output-dark.svg#only-dark){ width="1289" }
+</div>
+
 ```text
   error      BOOT-2 #0r7    strap U3.61 (PB8-BOOT0) shares its line with an output of another part, U4.3 (TIMEPULSE): if that part drives it while the strap is read at reset, R3 does not win
                             pin U3.61

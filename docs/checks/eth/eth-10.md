@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-10_power_class`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-10_power_class](../../assets/schematics/eth-10_power_class.svg#only-light){ width="2585" }
+![The test schematic eth-10_power_class](../../assets/schematics/eth-10_power_class-dark.svg#only-dark){ width="2585" }
+</div>
+
 ```text
   error      ETH-10 #tsv    PoE powered device U3: its cable side is joined to the chassis ground CHASSIS, so the metal case grounds the network cable
                             net CHASSIS, part U3

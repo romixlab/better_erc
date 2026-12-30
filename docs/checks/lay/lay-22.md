@@ -67,6 +67,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-22_zone_fill`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-22_zone_fill](../../assets/schematics/lay-22_zone_fill.svg#only-light){ width="912" }
+![The test schematic lay-22_zone_fill](../../assets/schematics/lay-22_zone_fill-dark.svg#only-dark){ width="912" }
+</div>
+
 ```text
   warning    LAY-22 #fz8    copper closer than 0.5 mm to where the board is cut: zones of /GND (0.2 mm)
                             board lay-22_zone_fill

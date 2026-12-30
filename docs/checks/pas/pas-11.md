@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-11_class_3_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors.svg#only-light){ width="1206" }
-![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors-dark.svg#only-dark){ width="1206" }
+![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors.svg#only-light){ width="1300" }
+![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors-dark.svg#only-dark){ width="1300" }
 </div>
 
 ```text

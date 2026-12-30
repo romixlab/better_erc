@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mem-3_internal_pulls`
 
+<div class="berc-sheet" markdown>
+![The test schematic mem-3_internal_pulls](../../assets/schematics/mem-3_internal_pulls.svg#only-light){ width="1202" }
+![The test schematic mem-3_internal_pulls](../../assets/schematics/mem-3_internal_pulls-dark.svg#only-dark){ width="1202" }
+</div>
+
 ```text
   warning    MEM-3 #6fp     switch contact J2.9 (DET_B) (/DET2) has no pull: the input floats whenever the switch is open
                             net /DET2, part J2, pin J2.9

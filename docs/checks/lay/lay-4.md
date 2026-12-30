@@ -43,6 +43,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-4_cut_ground_planes`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-4_cut_ground_planes](../../assets/schematics/lay-4_cut_ground_planes.svg#only-light){ width="1131" }
+![The test schematic lay-4_cut_ground_planes](../../assets/schematics/lay-4_cut_ground_planes-dark.svg#only-dark){ width="1131" }
+</div>
+
 ```text
   suggestion LAY-4 #3hk     the signals on F.Cu and B.Cu have no ground plane on a layer next to them: In1.Cu has no plane, In2.Cu has no plane
                             board lay-4_cut_ground_planes

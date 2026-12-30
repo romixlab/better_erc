@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `gnd-6_coupler_ratings`
 
+<div class="berc-sheet" markdown>
+![The test schematic gnd-6_coupler_ratings](../../assets/schematics/gnd-6_coupler_ratings.svg#only-light){ width="1293" }
+![The test schematic gnd-6_coupler_ratings](../../assets/schematics/gnd-6_coupler_ratings-dark.svg#only-dark){ width="1293" }
+</div>
+
 ```text
   suggestion GND-6 #b2p     isolator U1 holds 707 V RMS between GND and GND_ISO, and the barrier must hold 1 kV RMS
                             part U1

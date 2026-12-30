@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-2_areas`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-2_areas](../../assets/schematics/lay-2_areas.svg#only-light){ width="938" }
+![The test schematic lay-2_areas](../../assets/schematics/lay-2_areas-dark.svg#only-dark){ width="938" }
+</div>
+
 ```text
   warning    LAY-2 #8kd     R1 in the rule area Rib, which allows no footprints
                             part R1

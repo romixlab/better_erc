@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `hs-1_capacitor_values`
 
+<div class="berc-sheet" markdown>
+![The test schematic hs-1_capacitor_values](../../assets/schematics/hs-1_capacitor_values.svg#only-light){ width="2070" }
+![The test schematic hs-1_capacitor_values](../../assets/schematics/hs-1_capacitor_values-dark.svg#only-dark){ width="2070" }
+</div>
+
 ```text
   error      HS-1 #5m1      PCIe lines that U1 sends to U2 have AC coupling capacitors of 10 nF (C1 and C2), the bus takes 75 nF to 265 nF: U1.1 PETP0 to U2.3 PERP0 and U1.2 PETN0 to U2.4 PERN0
                             net /A_TX_N, net /A_TX_P, part U1, part U2

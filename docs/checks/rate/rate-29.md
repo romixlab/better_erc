@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-29_parallel_jumpers`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-29_parallel_jumpers](../../assets/schematics/rate-29_parallel_jumpers.svg#only-light){ width="1859" }
+![The test schematic rate-29_parallel_jumpers](../../assets/schematics/rate-29_parallel_jumpers-dark.svg#only-dark){ width="1859" }
+</div>
+
 ```text
   warning    RATE-29 #c27   0 Ω resistors R1 and R2 side by side between +5V and +5V_A carry the 3 A of +5V_A, and their usual ratings add up to 2 A (estimate)
                             net +5V, net +5V_A, part R1, part R2

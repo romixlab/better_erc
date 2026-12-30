@@ -76,6 +76,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `usb-18_ucpd_capacitance`
 
+<div class="berc-sheet" markdown>
+![The test schematic usb-18_ucpd_capacitance](../../assets/schematics/usb-18_ucpd_capacitance.svg#only-light){ width="1919" }
+![The test schematic usb-18_ucpd_capacitance](../../assets/schematics/usb-18_ucpd_capacitance-dark.svg#only-dark){ width="1919" }
+</div>
+
 ```text
   warning    USB-18 #6vv    Type-C J1: the CC lines to U1 carry no capacitor (/CC1_1 and /CC2_1), less than the 200 pF that Power Delivery signalling needs: noise gets into the messages
                             net /CC1_1, net /CC2_1, part J1

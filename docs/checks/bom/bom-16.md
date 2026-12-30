@@ -42,6 +42,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-16_limit_shunts`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-16_limit_shunts](../../assets/schematics/bom-16_limit_shunts.svg#only-light){ width="1829" }
+![The test schematic bom-16_limit_shunts](../../assets/schematics/bom-16_limit_shunts-dark.svg#only-dark){ width="1829" }
+</div>
+
 ```text
   suggestion BOM-16 #xmc    no tolerance is stated for R1 in the current shunt of U1: not in the value, a Tolerance field or a part number
                             part R1

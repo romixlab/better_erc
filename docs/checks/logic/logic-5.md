@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `logic-5_switched_supply`
 
+<div class="berc-sheet" markdown>
+![The test schematic logic-5_switched_supply](../../assets/schematics/logic-5_switched_supply.svg#only-light){ width="2600" }
+![The test schematic logic-5_switched_supply](../../assets/schematics/logic-5_switched_supply-dark.svg#only-dark){ width="2600" }
+</div>
+
 ```text
   error      LOGIC-5 #k6v   U1 waits for its own firmware and never starts: Q1 stays off until U1.3 (PA0) switches it on, which leaves U1 without a supply
                             part U1

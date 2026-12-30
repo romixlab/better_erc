@@ -75,6 +75,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pin-11_series_switches`
 
+<div class="berc-sheet" markdown>
+![The test schematic pin-11_series_switches](../../assets/schematics/pin-11_series_switches.svg#only-light){ width="2022" }
+![The test schematic pin-11_series_switches](../../assets/schematics/pin-11_series_switches-dark.svg#only-dark){ width="2022" }
+</div>
+
 ```text
   warning    PIN-11 #54c    F1 between +12V and +12V_A carries 3 A for good, and the one contact of J2 in its path is rated for 1 A: an overload heats the contacts and the fuse does not open
                             part F1, part J2

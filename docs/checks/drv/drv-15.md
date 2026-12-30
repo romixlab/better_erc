@@ -52,6 +52,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-15_shunt_and_bipolar`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-15_shunt_and_bipolar](../../assets/schematics/drv-15_shunt_and_bipolar.svg#only-light){ width="2978" }
+![The test schematic drv-15_shunt_and_bipolar](../../assets/schematics/drv-15_shunt_and_bipolar-dark.svg#only-dark){ width="2978" }
+</div>
+
 ```text
   warning    DRV-15 #awy    Q1 and Q2 switch /NODE_1 in turn, both from /PWM_1 with U1 and U2 in between and no dead time: at each edge both conduct, a short from +5V to GND
                             net /NODE_1, part Q1, part Q2

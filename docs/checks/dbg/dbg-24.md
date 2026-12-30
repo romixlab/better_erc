@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-24_no_log_storage`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-24_no_log_storage](../../assets/schematics/dbg-24_no_log_storage.svg#only-light){ width="1092" }
+![The test schematic dbg-24_no_log_storage](../../assets/schematics/dbg-24_no_log_storage-dark.svg#only-dark){ width="1092" }
+</div>
+
 ```text
   suggestion DBG-24 #8dq    the board has no EEPROM, FRAM, flash or card, and U1.3 (VBAT) is on the main supply, so the backup registers do not outlast a power cycle: only memory inside U1 can keep a reset cause or a crash log
                             part U1

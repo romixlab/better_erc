@@ -47,6 +47,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `hs-7_swapped_behind_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic hs-7_swapped_behind_parts](../../assets/schematics/hs-7_swapped_behind_parts.svg#only-light){ width="2845" }
+![The test schematic hs-7_swapped_behind_parts](../../assets/schematics/hs-7_swapped_behind_parts-dark.svg#only-dark){ width="2845" }
+</div>
+
 ```text
   error      HS-7 #0xt      USB data crossed between connector J1 and U1: J1.2 (D-) and J1.3 (D+) reach U1.3 (PA11/USB_DM) and U1.4 (PA12/USB_DP)
                             net /J1_DM, net /J1_DP, part J1, part U1, pin J1.2, pin J1.3, pin U1.3, pin U1.4

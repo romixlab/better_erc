@@ -90,6 +90,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-1_flags_and_copies`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-1_flags_and_copies](../../assets/schematics/lay-1_flags_and_copies.svg#only-light){ width="1330" }
+![The test schematic lay-1_flags_and_copies](../../assets/schematics/lay-1_flags_and_copies-dark.svg#only-dark){ width="1330" }
+</div>
+
 ```text
   warning    LAY-1 #jxj     R1: do not populate in the schematic, fitted on the board; R2: fitted in the schematic, do not populate on the board
                             part R1, part R2

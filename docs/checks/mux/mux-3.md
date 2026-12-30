@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mux-3_free_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic mux-3_free_pins](../../assets/schematics/mux-3_free_pins.svg#only-light){ width="1034" }
+![The test schematic mux-3_free_pins](../../assets/schematics/mux-3_free_pins-dark.svg#only-dark){ width="1034" }
+</div>
+
 ```text
   suggestion MUX-3 #3jz     U1 is configurable and has pins without a use: U1.2 (IO1), U1.3 (IO2) and U1.4 (IO3). Its sheet has /IO_A and /REG_PG that it could watch, delay or drive
                             part U1

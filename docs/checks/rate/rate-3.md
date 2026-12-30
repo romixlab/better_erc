@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-3_fault_current`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-3_fault_current](../../assets/schematics/rate-3_fault_current.svg#only-light){ width="2294" }
+![The test schematic rate-3_fault_current](../../assets/schematics/rate-3_fault_current-dark.svg#only-dark){ width="2294" }
+</div>
+
 ```text
   warning    RATE-3 #hc5    shunt R1 (10 mΩ) can carry the 10 A that fuse F1 lets through for good, and then dissipates 1 W, above the 500 mW it is rated for
                             part R1

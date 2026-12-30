@@ -48,6 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-15_unfitted_memory`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-15_unfitted_memory](../../assets/schematics/dbg-15_unfitted_memory.svg#only-light){ width="1051" }
+![The test schematic dbg-15_unfitted_memory](../../assets/schematics/dbg-15_unfitted_memory-dark.svg#only-dark){ width="1051" }
+</div>
+
 ```text
   suggestion DBG-15 #6vh    `Full` and `Lite` differ in U6, driven by U5, and no strap or divider on a pin of U5 differs with them: the firmware cannot tell which build it runs on
                             part U5
@@ -56,6 +61,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `dbg-15_values`
+
+<div class="berc-sheet" markdown>
+![The test schematic dbg-15_values](../../assets/schematics/dbg-15_values.svg#only-light){ width="1463" }
+![The test schematic dbg-15_values](../../assets/schematics/dbg-15_values-dark.svg#only-dark){ width="1463" }
+</div>
 
 ```text
   suggestion DBG-15 #axk    `Full` and `Lite` differ in U2, driven by U1, and no strap or divider on a pin of U1 differs with them: the firmware cannot tell which build it runs on

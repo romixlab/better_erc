@@ -67,6 +67,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `usb-8_hub_ports`
 
+<div class="berc-sheet" markdown>
+![The test schematic usb-8_hub_ports](../../assets/schematics/usb-8_hub_ports.svg#only-light){ width="3391" }
+![The test schematic usb-8_hub_ports](../../assets/schematics/usb-8_hub_ports-dark.svg#only-dark){ width="3391" }
+</div>
+
 ```text
   error      USB-8 #8vq     Type-C J1 faces a host (upstream port of U1), but CC has the pull-up R1 and R2 (Rp): the port looks like a source, and a real source facing it never turns VBUS on
                             part J1, part R1, part R2
@@ -86,6 +91,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `usb-8_linked_board`
+
+<div class="berc-sheet" markdown>
+![The test schematic usb-8_linked_board](../../assets/schematics/usb-8_linked_board.svg#only-light){ width="1377" }
+![The test schematic usb-8_linked_board](../../assets/schematics/usb-8_linked_board-dark.svg#only-dark){ width="1377" }
+</div>
 
 ```text
   error      USB-8 #reb     Type-C usb/J2 only sinks VBUS (VBUS feeds U1), but CC has the pull-up usb/R1 and usb/R2 (Rp): the port looks like a source, and a real source facing it never turns VBUS on

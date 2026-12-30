@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rail-23_sibling_frequencies`
 
+<div class="berc-sheet" markdown>
+![The test schematic rail-23_sibling_frequencies](../../assets/schematics/rail-23_sibling_frequencies.svg#only-light){ width="1272" }
+![The test schematic rail-23_sibling_frequencies](../../assets/schematics/rail-23_sibling_frequencies-dark.svg#only-dark){ width="1272" }
+</div>
+
 ```text
   warning    RAIL-23 #96z   the parts named for U1 switch at different frequencies: Mpn1 LV2862XLVDDCR at 770 kHz and Mpn2 LV2862YLVDDCR at 2.1 MHz; its inductor and output capacitors fit one of them
                             part U1

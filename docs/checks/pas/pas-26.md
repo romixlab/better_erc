@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-26_antenna_line`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-26_antenna_line](../../assets/schematics/pas-26_antenna_line.svg#only-light){ width="1529" }
+![The test schematic pas-26_antenna_line](../../assets/schematics/pas-26_antenna_line-dark.svg#only-dark){ width="1529" }
+</div>
+
 ```text
   warning    PAS-26 #j4y    R1 is a wirewound resistor and the series termination of AE1 and U1: its winding is an inductance that raises its impedance where the line needs it flat (estimate)
                             part R1

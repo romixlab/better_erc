@@ -75,6 +75,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-18_tabbed_footprint`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-18_tabbed_footprint](../../assets/schematics/lib-18_tabbed_footprint.svg#only-light){ width="1793" }
+![The test schematic lib-18_tabbed_footprint](../../assets/schematics/lib-18_tabbed_footprint-dark.svg#only-dark){ width="1793" }
+</div>
+
 ```text
   error      LIB-18 #sx3    Fixture:TO-252-2_FromBelow (Q1) is the mirror image of its package: with the tab at the top, the leads are numbered from right to left seen from the top, and those of this package from left to right
                             part Q1

@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-38_texts_and_tables`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-38_texts_and_tables](../../assets/schematics/draw-38_texts_and_tables.svg#only-light){ width="1792" }
+![The test schematic draw-38_texts_and_tables](../../assets/schematics/draw-38_texts_and_tables-dark.svg#only-dark){ width="1792" }
+</div>
+
 ```text
   suggestion DRAW-38 #xaz   leader of table "Mode" runs through wire of x 114.3 y 71.12
                             sheet /, item table "Mode"

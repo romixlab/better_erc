@@ -77,6 +77,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ana-6_reference_input`
 
+<div class="berc-sheet" markdown>
+![The test schematic ana-6_reference_input](../../assets/schematics/ana-6_reference_input.svg#only-light){ width="999" }
+![The test schematic ana-6_reference_input](../../assets/schematics/ana-6_reference_input-dark.svg#only-dark){ width="999" }
+</div>
+
 ```text
   error      ANA-6 #5qd     U2.3 (+) is at 2.5 V from /REF_A, above 2.3 V, the highest level U2's inputs work at with +3V3 at 3.3 V
                             part U2, pin U2.3

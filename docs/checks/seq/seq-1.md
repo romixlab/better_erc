@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `seq-1_free_supplies`
 
+<div class="berc-sheet" markdown>
+![The test schematic seq-1_free_supplies](../../assets/schematics/seq-1_free_supplies.svg#only-light){ width="1932" }
+![The test schematic seq-1_free_supplies](../../assets/schematics/seq-1_free_supplies-dark.svg#only-dark){ width="1932" }
+</div>
+
 ```text
   warning    SEQ-1 #zhq     U10 and U11 start by themselves, so nothing sets the order of these supplies: +1V2 and +3V3 at U1
                             board seq-1_free_supplies

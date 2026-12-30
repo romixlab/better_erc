@@ -63,6 +63,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-4_power_rating`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-4_power_rating](../../assets/schematics/short-4_power_rating.svg#only-light){ width="1569" }
+![The test schematic short-4_power_rating](../../assets/schematics/short-4_power_rating-dark.svg#only-dark){ width="1569" }
+</div>
+
 ```text
   error      SHORT-4 #hfe   +24V to GND through R15, R16 (2 kΩ): 12 mA from 24 V; R15 dissipates 144 mW and is rated for 125 mW; R16 dissipates 144 mW and is rated for 125 mW (estimate)
                             net +24V, net GND, part R15, part R16

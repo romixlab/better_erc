@@ -42,6 +42,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-37_free_texts`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-37_free_texts](../../assets/schematics/draw-37_free_texts.svg#only-light){ width="2231" }
+![The test schematic draw-37_free_texts](../../assets/schematics/draw-37_free_texts-dark.svg#only-dark){ width="2231" }
+</div>
+
 ```text
   suggestion DRAW-37 #djc   2 notes about a part on the sheet, away from it and with no leader to it: text box "R2 must stay an anti-sur..." (R2, its leader ends at R3), text "R1 must stay an anti-sur..." (R1, 40.22 mm away)
                             sheet /, item text "R1 must stay an anti-sur...", item text box "R2 must stay an anti-sur..."

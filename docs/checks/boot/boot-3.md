@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `boot-3_module_straps`
 
+<div class="berc-sheet" markdown>
+![The test schematic boot-3_module_straps](../../assets/schematics/boot-3_module_straps.svg#only-light){ width="1684" }
+![The test schematic boot-3_module_straps](../../assets/schematics/boot-3_module_straps-dark.svg#only-dark){ width="1684" }
+</div>
+
 ```text
   error      BOOT-3 #6sm    U1.25 IO0 is pulled to GND by R1: it is low at reset and the module starts its ROM bootloader instead of the flash
                             net /MODE, pin U1.25

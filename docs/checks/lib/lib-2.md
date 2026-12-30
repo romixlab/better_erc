@@ -45,6 +45,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-2_hdmi_and_rs232`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-2_hdmi_and_rs232](../../assets/schematics/lib-2_hdmi_and_rs232.svg#only-light){ width="1890" }
+![The test schematic lib-2_hdmi_and_rs232](../../assets/schematics/lib-2_hdmi_and_rs232-dark.svg#only-dark){ width="1890" }
+</div>
+
 ```text
   warning    LIB-2 #bgy     connector J1 does not follow the HDMI type A pinout: pin 1 is /HDMI1_D1_P, not D2+, pin 3 is /HDMI1_D1_N, not D2-, pin 4 is /HDMI1_D2_P, not D1+, pin 6 is /HDMI1_D2_N, not D1- and pin 18 is /HDMI1_HPD, not +5V; what is made to the standard and plugged in connects the wrong lines
                             part J1

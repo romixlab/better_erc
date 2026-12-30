@@ -119,6 +119,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-5_shared_and_switched`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-5_shared_and_switched](../../assets/schematics/rate-5_shared_and_switched.svg#only-light){ width="2464" }
+![The test schematic rate-5_shared_and_switched](../../assets/schematics/rate-5_shared_and_switched-dark.svg#only-dark){ width="2464" }
+</div>
+
 ```text
   warning    RATE-5 #sd1    Q1 (AO3400A) carries 4 A in each transistor, side by side in Q1 and Q2, of the 8 A of /DRAIN1 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.15 W, and at 60 °C ambient that puts its junction at about 204 °C, above the 150 °C it may reach (estimate)
                             net /GATE1, part Q1, part Q2

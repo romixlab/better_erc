@@ -44,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-25_hot_diode`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-25_hot_diode](../../assets/schematics/lay-25_hot_diode.svg#only-light){ width="1743" }
+![The test schematic lay-25_hot_diode](../../assets/schematics/lay-25_hot_diode-dark.svg#only-dark){ width="1743" }
+</div>
+
 ```text
   suggestion LAY-25 #75a    D1 turns up to 658 mW into heat at the 1.4 A of /+5V and warms the board at the temperature sensor U2, 6 mm away, by about 7.3 °C (estimate)
                             part D1

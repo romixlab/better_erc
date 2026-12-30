@@ -90,6 +90,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `name-8_set_over_i2c`
 
+<div class="berc-sheet" markdown>
+![The test schematic name-8_set_over_i2c](../../assets/schematics/name-8_set_over_i2c.svg#only-light){ width="1872" }
+![The test schematic name-8_set_over_i2c](../../assets/schematics/name-8_set_over_i2c-dark.svg#only-dark){ width="1872" }
+</div>
+
 ```text
   warning    NAME-8 #1bt    /+5V is named for 5 V, but U2 makes it and is set over I2C, anywhere from 800 mV to 22 V
                             net /+5V, part U2

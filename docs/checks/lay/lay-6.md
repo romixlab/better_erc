@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-6_mark_past_the_edge`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-6_mark_past_the_edge](../../assets/schematics/lay-6_mark_past_the_edge.svg#only-light){ width="601" }
+![The test schematic lay-6_mark_past_the_edge](../../assets/schematics/lay-6_mark_past_the_edge-dark.svg#only-dark){ width="601" }
+</div>
+
 ```text
   warning    LAY-6 #evh     the polarity mark of D1 cannot be seen on the assembled board: it is past the edge of the board
                             part D1

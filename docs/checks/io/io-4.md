@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `io-4_default_states`
 
+<div class="berc-sheet" markdown>
+![The test schematic io-4_default_states](../../assets/schematics/io-4_default_states.svg#only-light){ width="2688" }
+![The test schematic io-4_default_states](../../assets/schematics/io-4_default_states-dark.svg#only-dark){ width="2688" }
+</div>
+
 ```text
   warning    IO-4 #17k      +VIO_A: before firmware runs, U1.3 (PA0) and U1.4 (PA1) are high-Z, which switches +3V3 (3.3 V) through Q1 and +1V8 (1.8 V) through Q2 onto it: one supply drives current into the other (estimate)
                             net +VIO_A, part Q1, part Q2

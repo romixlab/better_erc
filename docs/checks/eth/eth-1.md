@@ -66,6 +66,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-1_tap_supply`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-1_tap_supply](../../assets/schematics/eth-1_tap_supply.svg#only-light){ width="1296" }
+![The test schematic eth-1_tap_supply](../../assets/schematics/eth-1_tap_supply-dark.svg#only-dark){ width="1296" }
+</div>
+
 ```text
   error      ETH-1 #972     centre taps of the magnetics T1 on the side of the Ethernet PHY U1: T1.2 (CTD) and T1.7 (CRD) on a supply of 1.8 V, and the line drivers need 2.5 V to 3.3 V there (+1V8)
                             part U1, pin T1.2, pin T1.7

@@ -48,6 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-3_uneven_courtyards`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-3_uneven_courtyards](../../assets/schematics/lay-3_uneven_courtyards.svg#only-light){ width="1091" }
+![The test schematic lay-3_uneven_courtyards](../../assets/schematics/lay-3_uneven_courtyards-dark.svg#only-dark){ width="1091" }
+</div>
+
 ```text
   warning    LAY-3 #j2a     Fixture:L_Uneven (L1, L2): the courtyard is uneven around body and pads: 0.5 mm on the left, 1.5 mm on the right, 0.5 mm on the top, 0.5 mm on the bottom
                             part L1, part L2

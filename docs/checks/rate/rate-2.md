@@ -79,6 +79,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-2_supply_shunts`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-2_supply_shunts](../../assets/schematics/rate-2_supply_shunts.svg#only-light){ width="2155" }
+![The test schematic rate-2_supply_shunts](../../assets/schematics/rate-2_supply_shunts-dark.svg#only-dark){ width="2155" }
+</div>
+
 ```text
   warning    RATE-2 #a2e    R4 Mpn1 TEST-10R-0603: 100 mW rated, 2.5 W dissipated (5 V² / 10 Ω across +5V (5 V) to GND (0 V)), 0.04× < 2×
                             part R4, item R4 Mpn1

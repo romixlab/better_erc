@@ -72,6 +72,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rate-28_ripple_heating`
 
+<div class="berc-sheet" markdown>
+![The test schematic rate-28_ripple_heating](../../assets/schematics/rate-28_ripple_heating.svg#only-light){ width="2007" }
+![The test schematic rate-28_ripple_heating](../../assets/schematics/rate-28_ripple_heating-dark.svg#only-dark){ width="2007" }
+</div>
+
 ```text
   warning    RATE-28 #40g   L1 carries the 2.78 A of +5V_A with a ripple of 1.77 A, 2.83 A RMS together: L1 SRP7050TA-150M is rated for 3.5 A of heating current, less than 1.25 times that
                             part L1

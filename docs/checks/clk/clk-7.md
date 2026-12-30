@@ -50,6 +50,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `clk-7_reset_capacitor_rules`
 
+<div class="berc-sheet" markdown>
+![The test schematic clk-7_reset_capacitor_rules](../../assets/schematics/clk-7_reset_capacitor_rules.svg#only-light){ width="1757" }
+![The test schematic clk-7_reset_capacitor_rules](../../assets/schematics/clk-7_reset_capacitor_rules-dark.svg#only-dark){ width="1757" }
+</div>
+
 ```text
   warning    CLK-7 #b14     U1.3 (~{MCLR}) on /RST1: an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered
                             net /RST1, pin U1.3

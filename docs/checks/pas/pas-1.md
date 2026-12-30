@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-1_converter_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-1_converter_parts](../../assets/schematics/pas-1_converter_parts.svg#only-light){ width="1662" }
+![The test schematic pas-1_converter_parts](../../assets/schematics/pas-1_converter_parts-dark.svg#only-dark){ width="1662" }
+</div>
+
 ```text
   warning    PAS-1 #nxn     C34 at U3.6 (VCC): 10 V, where the pin takes a rated voltage of at least 16 V; the datasheet says "requires a 1-μF, 16-V ceramic capacitor connected from VCC to AGND for proper operation" (SNVSB70F section 10.2.2.8 p. 34)
                             part C34, pin U3.6

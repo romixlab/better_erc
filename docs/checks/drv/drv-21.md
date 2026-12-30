@@ -87,6 +87,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-21_gate_with_diodes`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-21_gate_with_diodes](../../assets/schematics/drv-21_gate_with_diodes.svg#only-light){ width="2116" }
+![The test schematic drv-21_gate_with_diodes](../../assets/schematics/drv-21_gate_with_diodes-dark.svg#only-dark){ width="2116" }
+</div>
+
 ```text
   warning    DRV-21 #v8m    Q1 is neither off nor on with SW1 closed: its gate rests 750 mV from its source, and its threshold is 500 mV to 1.3 V
                             net /GATE1, part Q1

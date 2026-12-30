@@ -91,6 +91,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-23_pinouts_differ`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-23_pinouts_differ](../../assets/schematics/bom-23_pinouts_differ.svg#only-light){ width="595" }
+![The test schematic bom-23_pinouts_differ](../../assets/schematics/bom-23_pinouts_differ-dark.svg#only-dark){ width="595" }
+</div>
+
 ```text
   warning    BOM-23 #n0j    the MPNs of Q1 are not the same part: pad 2 is S (2N7002-7-F) and D (PSMN4R8-100BSEJ)
                             part Q1

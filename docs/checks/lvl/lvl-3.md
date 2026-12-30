@@ -72,6 +72,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lvl-3_inner_pull_ups`
 
+<div class="berc-sheet" markdown>
+![The test schematic lvl-3_inner_pull_ups](../../assets/schematics/lvl-3_inner_pull_ups.svg#only-light){ width="997" }
+![The test schematic lvl-3_inner_pull_ups](../../assets/schematics/lvl-3_inner_pull_ups-dark.svg#only-dark){ width="997" }
+</div>
+
 ```text
   suggestion LVL-3 #evd     U2 translates I2C from +1V8 (1.8 V) to +3V3 (3.3 V), but U3 reads 1.2 V as high: one bus at 1.8 V would do without U2
                             net /SCL_PWR_H, net /SDA_PWR_H, part U2

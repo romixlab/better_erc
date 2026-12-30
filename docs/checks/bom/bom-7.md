@@ -37,6 +37,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-7_bring_up_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-7_bring_up_parts](../../assets/schematics/bom-7_bring_up_parts.svg#only-light){ width="1822" }
+![The test schematic bom-7_bring_up_parts](../../assets/schematics/bom-7_bring_up_parts-dark.svg#only-dark){ width="1822" }
+</div>
+
 ```text
   suggestion BOM-7 #j4s     placed in every build: J1 for a debug probe; D1 driven by firmware
                             part D1, part J1
