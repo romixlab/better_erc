@@ -35,8 +35,8 @@ impl Check for Rf4 {
         &META
     }
 
-    /// The antennas fed by a radio that transmits, directly or through RF switches, amplifiers, filters and baluns, with no connector
-    /// or test point on the way. The footprint of a connector that is not fitted counts as one.
+    /// The antennas fed by a radio that transmits, directly or through RF switches, amplifiers, filters and baluns,
+    /// with no connector or test point on the way. The footprint of a connector that is not fitted counts as one.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let transmitters: BTreeSet<PinId> = radios(cx)
             .iter()

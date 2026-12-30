@@ -203,8 +203,8 @@ fn is_rd(cx: &Ctx, ohms: f64) -> bool {
     (ohms - rd).abs() <= rd * tol
 }
 
-/// The wrong termination of a connector, with the role its power circuit shows. The role never comes from the CC resistors. A port that could do both, or whose VBUS is joined to a regulator's rail
-/// (`BKF-11`), gives none.
+/// The wrong termination of a connector, with the role its power circuit shows. The role never comes from the CC
+/// resistors. A port that could do both, or whose VBUS is joined to a regulator's rail (`BKF-11`), gives none.
 fn wrong(cx: &Ctx, connector: PartId) -> Option<(PortRole, Wrong)> {
     let pulls = cc_pulls(cx, connector);
     if pulls.up.is_empty() && pulls.down.is_empty() {
