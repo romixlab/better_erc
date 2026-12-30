@@ -121,6 +121,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- An I2S data pin set to its SPI name is no longer reported as two uses of the SPI (MUX-7).
 - MCU pins that a symbol names by a function are checked for a 5 V pull-up or rail too (MUX-8).
 
 ### Changed

@@ -12,8 +12,9 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The pins of a ULPI PHY that tell it by its names. The MCU's signals are `ULPI_` and the same.
 const ULPI: [&str; 3] = ["DIR", "NXT", "STP"];
 
-/// The signals of an SPI that its I2S mode does not have by that name
-const SPI: &[&str] = &["SCK", "MISO", "MOSI", "NSS", "RDY"];
+/// The signal that tells an SPI in its SPI mode. The data and select pins of the I2S mode are the same ones, and a
+/// schematic may give them their SPI name.
+const SPI_CLOCK: &str = "SCK";
 
 /// A pin of each role of one peripheral
 #[derive(Default)]
@@ -38,7 +39,7 @@ fn spi_and_i2s(cx: &Ctx, carried: &BTreeMap<PinId, Carried>) -> Vec<Finding> {
             continue;
         }
         let roles = used.entry((b.pin(*pin).part, peripheral)).or_default();
-        if SPI.contains(&signal) {
+        if signal == SPI_CLOCK {
             roles.first.get_or_insert(*pin);
         } else if signal.starts_with("I2S_") {
             roles.second.get_or_insert(*pin);

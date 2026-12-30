@@ -338,6 +338,13 @@ mod tests {
     }
 
     #[test]
+    fn i2s_data_pin_with_its_spi_name() {
+        // SPI2 of U1 as I2S to U2, with PB15 set to SPI2_MOSI, the same pin as I2S2_SD
+        let found = crate::testing::fingerprints(&Mux7, "mux-7_i2s_data_pin");
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
     fn signals_and_peripherals_used_twice() {
         // U1 has USART1_TX on two lines, U2 two transceivers on FDCAN1, U3 USB beside CAN. Right or not judged: U4
         // with a timer channel on two pins, two pins joined by resistors, and a second USART2_TX that serves nothing;
