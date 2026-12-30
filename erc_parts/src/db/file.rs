@@ -9,10 +9,10 @@ use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
-    CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver,
-    I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoweredDevice,
-    PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection,
-    StrapWindow, SupplyOrder, UsbHub,
+    ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure,
+    FuelGauge, GateDriver, I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData,
+    PoweredDevice, PrimarySense, PulsePower, RadioData, Required, RequiredKind, RequiredTo,
+    RgmiiSkew, RomInterface, Selection, StrapWindow, SupplyOrder, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -94,6 +94,10 @@ struct PartTable {
     usb_hub: Option<UsbHub>,
     #[serde(default, rename = "rom_interface")]
     rom_interfaces: Vec<RomInterface>,
+    #[serde(default)]
+    transformer: Option<ConverterTransformer>,
+    #[serde(default)]
+    primary_sense: Option<PrimarySense>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -468,6 +472,7 @@ impl Problems<'_> {
             self.usb_hub(hub);
         }
         self.rom_interfaces(&part.rom_interfaces);
+        self.flyback(&part);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -558,6 +563,8 @@ impl Problems<'_> {
                 coils: part.coils,
                 optocouplers: part.optocouplers,
                 directions: part.directions,
+                transformer: part.transformer,
+                primary_sense: part.primary_sense,
             },
             variants,
         }
@@ -880,6 +887,44 @@ impl Problems<'_> {
             self.names(&format!("{key}.first"), &order.first);
             self.names(&format!("{key}.then"), &order.then);
             self.doc(&key, &order.doc);
+        }
+    }
+
+    /// The figures of a converter's transformer, and the pins and figures of a converter that measures its output there
+    fn flyback(&mut self, part: &PartTable) {
+        if let Some(transformer) = &part.transformer {
+            for (name, figure) in [
+                ("primary", &transformer.primary),
+                ("ratio", &transformer.ratio),
+            ] {
+                self.positive(&format!("transformer.{name}"), figure);
+            }
+        }
+        if let Some(sense) = &part.primary_sense {
+            for (name, pin) in [
+                ("feedback", &sense.feedback),
+                ("reference", &sense.reference),
+            ] {
+                self.names(&format!("primary_sense.{name}"), std::slice::from_ref(pin));
+            }
+            for (name, figure) in [
+                ("vref", &sense.vref),
+                ("off_time_min", &sense.off_time_min),
+                ("peak_min", &sense.peak_min),
+                ("switch_max", &sense.switch_max),
+            ] {
+                self.positive(&format!("primary_sense.{name}"), figure);
+            }
+            self.doc("primary_sense", &sense.doc);
+        }
+    }
+
+    /// A figure whose values are all above zero
+    fn positive(&mut self, key: &str, figure: &Figure) {
+        self.figure(key, figure);
+        let given = [figure.min, figure.typ, figure.max];
+        if given.into_iter().flatten().any(|v| v <= 0.0) {
+            self.add(key, "not above zero");
         }
     }
 
@@ -1216,6 +1261,43 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
             entries.len(),
             errors.iter().map(ToString::to_string).collect(),
         )
+    }
+
+    #[test]
+    fn a_flyback_converter_and_its_transformer() {
+        let text = |ratio: &str, feedback: &str| {
+            format!(
+                r#"
+[docs]
+DS1 = "Example flyback, rev. A"
+
+[[part]]
+name = "EX100"
+match = ["EX100*"]
+
+[part.transformer]
+primary = {{ typ = 40e-6, doc = "DS1 table 1 p. 3" }}
+ratio = {{ typ = {ratio}, doc = "DS1 table 1 p. 3" }}
+
+[part.primary_sense]
+feedback = "{feedback}"
+reference = "RREF"
+vref = {{ typ = 1.0, doc = "DS1 p. 3" }}
+off_time_min = {{ typ = 350e-9, doc = "DS1 p. 3" }}
+peak_min = {{ typ = 0.48, doc = "DS1 p. 3" }}
+switch_max = {{ max = 150.0, doc = "DS1 p. 2" }}
+doc = "DS1 p. 10"
+"#
+            )
+        };
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text("6.0", "RFB"), &mut errors);
+        assert_eq!(errors, []);
+        let data = entries[0].data_of("EX100");
+        assert_eq!(data.transformer.unwrap().ratio.typ, Some(6.0));
+        assert_eq!(data.primary_sense.unwrap().feedback, "RFB");
+        let (entries, errors) = errors_of(&text("0.0", ""));
+        assert_eq!((entries, errors.len()), (0, 2), "{errors:?}");
     }
 
     #[test]

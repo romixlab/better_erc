@@ -367,6 +367,45 @@ doc = "DS5678 schematic p. 1"
 | `poe` | `true` if the datasheet rates the part for power over Ethernet |
 | `windings` | One entry for each pair. `phy` holds its two pads on the PHY's side, the positive line first, and `cable` the pads that these lines lead to. For a jack with the transformer inside, `cable` holds the contacts of the jack, `"1"` to `"8"` |
 
+## Transformers of converters
+
+`[part.transformer]` describes the transformer or coupled inductor of a switching converter.
+
+```toml
+[part.transformer]
+primary = { min = 36e-6, typ = 40e-6, max = 44e-6, doc = "DS5690 electrical properties p. 1" }
+ratio = { typ = 6.0, doc = "DS5690 electrical properties p. 1" }
+```
+
+| Key | Meaning |
+|---|---|
+| `primary` | The inductance of the primary winding, in henries |
+| `ratio` | The turns of the primary winding for each turn of the main secondary one: `6.0` for 6:1, `0.5` for 1:2 |
+
+## Flyback converters that sense at the primary
+
+`[part.primary_sense]` describes a flyback converter with its switch inside that measures its output voltage at the primary winding, without an optocoupler. Its shortest on-time is the figure `on_time_min`.
+
+```toml
+[part.primary_sense]
+feedback = "RFB"
+reference = "RREF"
+vref = { min = 0.98, typ = 1.0, max = 1.02, doc = "DS5691 p. 3" }
+off_time_min = { typ = 350e-9, doc = "DS5691 p. 13" }
+peak_min = { min = 0.43, typ = 0.48, max = 0.53, doc = "DS5691 p. 3" }
+switch_max = { max = 150.0, doc = "DS5691 p. 2" }
+doc = "DS5691 output voltage p. 10"
+```
+
+| Key | Meaning |
+|---|---|
+| `feedback` | The name of the pin with the resistor to the switching node |
+| `reference` | The name of the pin with the resistor to ground |
+| `vref` | The voltage of the reference pin. The output voltage is `vref` times the feedback resistor over the reference resistor, divided by the turns ratio, less the drop of the rectifier |
+| `off_time_min` | The shortest time the switch stays off, in seconds |
+| `peak_min` | The lowest peak current of the switch, in amperes |
+| `switch_max` | The absolute maximum voltage of the switching node |
+
 ## Differential clock outputs
 
 `[part.clock_outputs]` names the differential outputs of a clock generator, buffer or oscillator and the network that they need.

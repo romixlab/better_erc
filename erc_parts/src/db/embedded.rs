@@ -1043,6 +1043,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/winbond/w25q128jv.toml"),
     ),
     (
+        "wurth/750315125.toml",
+        include_str!("../../parts/wurth/750315125.toml"),
+    ),
+    (
         "wurth/we-lan.toml",
         include_str!("../../parts/wurth/we-lan.toml"),
     ),
