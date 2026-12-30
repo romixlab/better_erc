@@ -15,6 +15,8 @@ output_cap = { min = 10e-6, typ = 100e-6, max = 1000e-6, doc = "SLVSF01B table 6
 frequency_resistor = { typ = 2.0e10, doc = "SLVSF01B table 6.5 p. 7, 100 kΩ and 9.09 kΩ" }
 inductance = { min = 0.7e-6, typ = 4.7e-6, max = 13e-6, doc = "SLVSF01B table 6.3 p. 5" }
 on_time_min = { typ = 90e-9, max = 130e-9, doc = "SLVSF01B table 6.5 p. 7, buck mode" }
+supply_current = { typ = 0.00076, max = 0.00086, doc = "SLVSF01B table 6.5 p. 6, into VIN, not switching" }
+supply_current_sleep = { typ = 6.8e-06, max = 1e-05, doc = "SLVSF01B table 6.5 p. 6, shutdown, into VIN" }
 
 [[part.pin]]
 names = ["EN/UVLO"]

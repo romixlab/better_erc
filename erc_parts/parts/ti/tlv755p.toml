@@ -87,3 +87,9 @@ figures.dropout = { typ = 0.25, max = 0.325, doc = "SBVS320D table 5.5 p. 6, 125
 match = ["TLV75533P*"]
 figures.vout = { typ = 3.3, doc = "SBVS320D naming p. 23, orderable parts p. 28" }
 figures.dropout = { typ = 0.15, max = 0.238, doc = "SBVS320D table 5.5 p. 6, 125 °C" }
+
+[[part.variant]]
+match = ["TLV75533PDBV*"]
+figures.vout = { typ = 3.3, doc = "SBVS320D naming p. 23, orderable parts p. 28" }
+figures.dropout = { typ = 0.15, max = 0.238, doc = "SBVS320D table 5.5 p. 6, 125 °C" }
+figures.theta_ja = { max = 231.1, doc = "SBVS320D table 5.4 p. 5, DBV" }

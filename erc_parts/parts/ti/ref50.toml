@@ -7,6 +7,7 @@ match = ["REF50??A*", "REF50??I*"]
 
 [part.figures]
 vin_abs_max = { max = 18.0, doc = "SBOS410O table 6.1 p. 5" }
+supply_current = { typ = 0.0008, max = 0.0012, doc = "SBOS410O table 6.5 p. 8, no load, highest over temperature" }
 
 [[part.required]]
 pins = ["VOUT"]
@@ -14,6 +15,15 @@ kind = "capacitor"
 to = "ground"
 value = { min = 1e-6, max = 50e-6, doc = "SBOS410O section 8.4.1, figure 8-6 p. 26" }
 doc = "SBOS410O section 8.4.1 p. 26"
+
+[[part.pin]]
+names = ["DNC"]
+when_open = "required"
+doc = "SBOS410O table 5-1 p. 4: do not connect"
+
+[[part.variant]]
+match = ["REF5025A*"]
+figures.vin = { min = 2.7, max = 18.0, doc = "SBOS410O table 6.5 p. 8" }
 
 [[part]]
 name = "REF50xxE"
