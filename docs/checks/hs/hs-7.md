@@ -23,6 +23,7 @@
 - A pair that is crossed on both sides of a switch arrives straight and is right.
 - A switch that can lead the contact to either line of the same IC is there to exchange them, and is right.
 - A contact that reaches its own pin over fewer parts than the other one is right: a resistor between D+ and D- joins the lines.
+- Two lines that are tied to each other are not crossed: that is [`SHORT-12`](../short/short-12.md).
 - A part whose [part data](../../part-database.md) says that a setting exchanges the two pins, such as the USB2514B hub, is a warning of [`HS-2`](hs-2.md).
 - MCU pins whose names do not say D+ or D- (`PA12`) are [`HS-10`](hs-10.md).
 

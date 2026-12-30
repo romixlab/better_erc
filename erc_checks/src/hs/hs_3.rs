@@ -327,16 +327,7 @@ fn finding(
     }
     let data: Vec<String> = ways
         .iter()
-        .map(|(delays, pins)| {
-            let name = |pin: &PinId| b.pin(*pin).name.clone();
-            let names: Vec<String> = pins.iter().map(name).collect();
-            format!(
-                "{} ({}) {}",
-                pin_list(cx, pins),
-                names.join(", "),
-                passing(cx, delays)
-            )
-        })
+        .map(|(delays, pins)| format!("{} {}", pin_list(cx, pins), passing(cx, delays)))
         .collect();
     let mut f = cx
         .finding(&META)
@@ -401,6 +392,17 @@ mod tests {
             ["HS-3:part U2|pin U2.2|pin U2.3|pin U2.6|pin U2.7"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_message_names_each_pin_once() {
+        let options = crate::testing::with_project("hs-3_quad_spi");
+        let report = crate::testing::report_with(&super::Hs3, "hs-3_quad_spi", &options);
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        let message = &found.message;
+        assert_eq!(message.matches("DO/IO1").count(), 1, "{message}");
     }
 
     #[test]

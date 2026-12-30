@@ -128,13 +128,21 @@ struct Judged {
 
 /// The wrong termination of Type-C connector `connector`
 fn judged(cx: &Ctx, connector: PartId) -> Option<Judged> {
-    let Some((role, wrong)) = wrong(cx, connector) else {
+    let Some(role) = shown_role(cx, connector) else {
         return behind_hub(cx, connector);
     };
-    let does = match wrong {
-        Wrong::Rp(_) => "only sinks VBUS",
-        Wrong::Rd(_) => "only sources VBUS",
+    let pulls = cc_pulls(cx, connector);
+    let (does, found, wrong) = if role.sinks {
+        let rp_max = cx.param(&META, "rp_max");
+        let rp = matching(&pulls.up, |v| v <= rp_max);
+        ("only sinks VBUS", !rp.is_empty(), Wrong::Rp(rp))
+    } else {
+        let rd = matching(&pulls.down, |v| is_rd(cx, v));
+        ("only sources VBUS", !rd.is_empty(), Wrong::Rd(rd))
     };
+    if !found {
+        return None;
+    }
     Some(Judged {
         claim: format!("{does} ({})", role.why.join("; ")),
         parts: role.parts,
@@ -206,29 +214,19 @@ fn is_rd(cx: &Ctx, ohms: f64) -> bool {
     (ohms - rd).abs() <= rd * tol
 }
 
-/// The wrong termination of a connector, with the role its power circuit shows. The role never comes from the CC
-/// resistors. A port that could do both, or whose VBUS is joined to a regulator's rail (`BKF-11`), gives none.
-fn wrong(cx: &Ctx, connector: PartId) -> Option<(PortRole, Wrong)> {
-    let pulls = cc_pulls(cx, connector);
-    if pulls.up.is_empty() && pulls.down.is_empty() {
-        return None;
-    }
+/// The one role that a connector's power circuit shows. The role never comes from the CC resistors. A port that could
+/// do both, or whose VBUS is joined to a regulator's rail (`BKF-11`), shows none.
+fn shown_role(cx: &Ctx, connector: PartId) -> Option<PortRole> {
     let role = port_role(cx, connector, &BTreeSet::new());
-    if role.sinks && !role.sources {
-        let rp_max = cx.param(&META, "rp_max");
-        let rp = matching(&pulls.up, |v| v <= rp_max);
-        return (!rp.is_empty() && !other_supply(cx, connector, &role))
-            .then_some((role, Wrong::Rp(rp)));
-    }
-    if role.sources && !role.sinks {
-        let own = joined(cx, vbus_nets(cx, connector), true);
-        let found = matching(&pulls.down, |v| is_rd(cx, v));
-        return (!found.is_empty()
-            && !load_switches(cx, &own).is_empty()
-            && regulators(cx, &own).is_empty())
-        .then_some((role, Wrong::Rd(found)));
-    }
-    None
+    let is_shown = match (role.sinks, role.sources) {
+        (true, false) => !other_supply(cx, connector, &role),
+        (false, true) => {
+            let own = joined(cx, vbus_nets(cx, connector), true);
+            !load_switches(cx, &own).is_empty() && regulators(cx, &own).is_empty()
+        }
+        _ => false,
+    };
+    is_shown.then_some(role)
 }
 
 impl Check for Usb8 {
@@ -359,5 +357,70 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// The findings on a port with Rd at the downstream port of a hub, with a regulator on this net
+    fn downstream_with_rd(regulator_on: &str) -> Vec<String> {
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        const IN: &str = "power_in";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_C_Receptacle_USB2.0_16P",
+                "USB_C_Receptacle",
+                &[
+                    ("GND", P, "GND"),
+                    ("VBUS", P, "/VIN"),
+                    ("CC1", IO, "/CC1"),
+                    ("D1+", IO, "/D_P"),
+                    ("D1-", IO, "/D_N"),
+                ],
+            ),
+            (
+                "U1",
+                "Interface_USB:USB2514B_Bi",
+                "USB2514B",
+                &[
+                    ("USBDP_DN1", IO, "/D_P"),
+                    ("USBDM_DN1", IO, "/D_N"),
+                    ("VDD33", IN, "+3V3"),
+                    ("VSS", IN, "GND"),
+                ],
+            ),
+            (
+                "U2",
+                "Regulator_Linear:LDO",
+                "LDO",
+                &[
+                    ("VIN", IN, regulator_on),
+                    ("GND", IN, "GND"),
+                    ("VOUT", "power_out", "+3V3"),
+                ],
+            ),
+            ("R1", "Device:R", "5.1k", &[("1", P, "/CC1"), ("2", P, "GND")]),
+            ("C1", "Device:C", "1u", &[("1", P, "/VIN"), ("2", P, "GND")]),
+        ]);
+        crate::run_with(&[&super::Usb8], &design, &crate::RunOptions::default())
+            .unwrap()
+            .findings
+            .into_iter()
+            .map(|f| f.message)
+            .collect()
+    }
+
+    #[test]
+    fn the_power_circuit_goes_before_the_hub() {
+        let found = downstream_with_rd("/OTHER");
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(
+            found.contains("faces a device (downstream port of U1)"),
+            "{found}"
+        );
+        // VBUS feeds the board: a port that takes power has Rd, whatever its data lines go to
+        let found = downstream_with_rd("/VIN");
+        assert!(found.is_empty(), "{found:?}");
     }
 }

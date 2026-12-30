@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-8, NET-12 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, part data, signal following, power states.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states.
 
 <!-- berc:facts-end -->
 

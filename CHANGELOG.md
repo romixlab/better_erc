@@ -46,6 +46,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A precision amplifier before a converter with a programmable gain is no longer compared with the reference (ANA-24).
 - A precision part whose buffer or filter also feeds another circuit is no longer reported (ANA-24, ANA-25).
 - A reset button with a capacitor beside it, behind a series resistor to the pin, is no longer reported (CLK-6).
+- The hub decides the role of a Type-C port only where the power circuit shows none (USB-8).
+- Devices with VBUS open or on a battery are judged on boards without part data too (USB-12).
+- D+ and D- tied or bridged to each other are no longer reported as crossed as well (HS-7).
+- The message on unequal delays names each pin once (HS-3).
+- Current noise from an assumed noise index is a candidate, no longer a warning (PAS-24).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
