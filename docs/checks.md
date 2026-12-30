@@ -834,8 +834,8 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 
 ### 📐 LAY - Layout, placement and fabrication
 - <a id="lay-1" class="berc-in-progress"></a>🛑 `LAY-1` Schematic and layout do not match · impl: mid (TOOL-2, TOOL-3) · [📖](checks/lay/lay-1.md) <!-- CHK-229 -->
-- <a id="lay-2" class="berc-planned"></a>⚠️ `LAY-2` Part or test point outside its area · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-2.md) <!-- CHK-154 -->
-- <a id="lay-3" class="berc-planned"></a>⚠️ `LAY-3` Courtyard missing or uneven around its part · impl: hard (TOOL-3) · [📖](checks/lay/lay-3.md) <!-- CHK-219 -->
+- <a id="lay-2" class="berc-in-progress"></a>⚠️ `LAY-2` Part or test point outside its area · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-2.md) <!-- CHK-154 -->
+- <a id="lay-3" class="berc-in-progress"></a>⚠️ `LAY-3` Courtyard missing or uneven around its part · impl: hard (TOOL-3) · [📖](checks/lay/lay-3.md) <!-- CHK-219 -->
 
     Check that cortyard is equidistant from 3D boundary.
 
@@ -857,14 +857,14 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="lay-9" class="berc-in-progress"></a>💡 `LAY-9` No tooling holes or panel rails · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-9.md) <!-- 21 Oct 2026 -->
 - <a id="lay-10" class="berc-done"></a>💡 `LAY-10` Large pad with a full paste aperture · impl: mid (TOOL-3) · [📖](checks/lay/lay-10.md) <!-- 21 Oct 2026 -->
 - <a id="lay-11" class="berc-in-progress"></a>💡 `LAY-11` Small parts too close for hand assembly · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-11.md) <!-- 21 Oct 2026 -->
-- <a id="lay-12" class="berc-in-progress"></a>⚠️ `LAY-12` Big through-hole pad in a plane without thermal relief · impl: mid (TOOL-3) · [📖](checks/lay/lay-12.md) <!-- 21 Oct 2026 -->
+- <a id="lay-12" class="berc-done"></a>⚠️ `LAY-12` Big through-hole pad in a plane without thermal relief · impl: mid (TOOL-3) · [📖](checks/lay/lay-12.md) <!-- 21 Oct 2026 -->
 - <a id="lay-13" class="berc-in-progress"></a>🛑 `LAY-13` Track barely touching a via or pad · impl: hard (TOOL-3) · [📖](checks/lay/lay-13.md) <!-- 21 Oct 2026 -->
 - <a id="lay-14" class="berc-in-progress"></a>🛑 `LAY-14` Creepage or clearance too small across high voltage · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-14.md) <!-- 21 Oct 2026 -->
-- <a id="lay-15" class="berc-in-progress"></a>⚠️ `LAY-15` Mounting hole without a ground or isolation decision · impl: hard (TOOL-3) · [📖](checks/lay/lay-15.md) <!-- 21 Oct 2026 -->
+- <a id="lay-15" class="berc-done"></a>⚠️ `LAY-15` Mounting hole without a ground or isolation decision · impl: hard (TOOL-3) · [📖](checks/lay/lay-15.md) <!-- 21 Oct 2026 -->
 - <a id="lay-16" class="berc-in-progress"></a>⚠️ `LAY-16` Trace width below the current it carries · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-16.md) <!-- 21 Oct 2026 -->
 - <a id="lay-17" class="berc-in-progress"></a>⚠️ `LAY-17` Decoupling capacitor far from its pin · impl: hard (TOOL-3, NET-7) · [📖](checks/lay/lay-17.md) <!-- 21 Oct 2026 -->
 - <a id="lay-18" class="berc-in-progress"></a>💡 `LAY-18` No keep-out under the antenna or around the crystal · impl: hard (TOOL-3) · [📖](checks/lay/lay-18.md) <!-- 21 Oct 2026 -->
-- <a id="lay-19" class="berc-planned"></a>💡 `LAY-19` Assembly drawing without marking codes · impl: judgement (CFG-5) · [📖](checks/lay/lay-19.md) <!-- 21 Oct 2026 -->
+- <a id="lay-19" class="berc-in-progress"></a>💡 `LAY-19` Assembly drawing without marking codes · impl: judgement (CFG-5) · [📖](checks/lay/lay-19.md) <!-- 21 Oct 2026 -->
 - <a id="lay-20" class="berc-done"></a>💡 `LAY-20` Pin 1 turned differently on connectors of one type · impl: mid (TOOL-3) · [📖](checks/lay/lay-20.md) <!-- 21 Oct 2026 -->
 - <a id="lay-21" class="berc-in-progress"></a>💡 `LAY-21` Silk without revision, date code or serial blank · impl: mid (TOOL-3) · [📖](checks/lay/lay-21.md) <!-- 21 Oct 2026 -->
 - <a id="lay-22" class="berc-in-progress"></a>⚠️ `LAY-22` Copper or parts too close to the board edge or V-score · impl: hard (TOOL-3) · [📖](checks/lay/lay-22.md) <!-- 21 Oct 2026 -->

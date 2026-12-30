@@ -372,6 +372,92 @@ fn value_findings(
         .collect()
 }
 
+/// The parts that one side fits and the other does not, by the DNP flags without any variant. One warning for all of
+/// them; a part whose flag the schematic does not state is left out.
+fn fitted_findings(
+    cx: &Ctx,
+    layout: &Layout,
+    placed: &BTreeMap<PartId, &Footprint>,
+) -> Option<Finding> {
+    let base = View::base(cx.board());
+    let differ = |on_board: bool| -> Vec<PartId> {
+        placed
+            .iter()
+            .filter(|(part, f)| {
+                f.attrs.dnp == on_board && base.flag(**part, "dnp") == Some(!on_board)
+            })
+            .map(|(part, _)| *part)
+            .collect()
+    };
+    let mut said = Vec::new();
+    for (parts, state) in [
+        (differ(false), "do not populate in the schematic, fitted on the board"),
+        (differ(true), "fitted in the schematic, do not populate on the board"),
+    ] {
+        if !parts.is_empty() {
+            said.push((format!("{}: {state}", designators(cx, parts.clone())), parts));
+        }
+    }
+    if said.is_empty() {
+        return None;
+    }
+    let texts: Vec<&str> = said.iter().map(|(text, _)| text.as_str()).collect();
+    let message = texts.join("; ");
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Warning)
+            .parts(said.iter().flat_map(|(_, parts)| parts.iter().copied()))
+            .input("fitted", &message)
+            .message(message)
+            .fact("DNP flags", "differ from the schematic", board_file(layout))
+            .fix(
+                "update the board from the schematic: the placement file takes the board's flag, the BOM the \
+                 schematic's",
+            )
+            .build(),
+    )
+}
+
+/// The parts with more than one footprint on the board. Where at least half of the parts have several, the file is a
+/// panel, and nothing is said.
+fn copies(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
+    let mut count: BTreeMap<PartId, usize> = BTreeMap::new();
+    let real = layout.footprints.iter().filter(|f| !f.attrs.board_only);
+    for part in real.filter_map(|f| f.part) {
+        if placed.contains_key(&part) {
+            *count.entry(part).or_default() += 1;
+        }
+    }
+    count.retain(|_, n| *n > 1);
+    if count.is_empty() || count.len() * 2 >= placed.len() {
+        return None;
+    }
+    let b = cx.board();
+    let mut names: Vec<String> = count
+        .iter()
+        .map(|(part, n)| format!("{} ({n} footprints)", b.part(*part).designator))
+        .collect();
+    names.sort_by(|x, y| natural_cmp(x, y));
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Warning)
+            .parts(count.keys().copied())
+            // The same part can have another DNP flag as well
+            .key("copies")
+            .message(format!(
+                "one part of the schematic, more than once on the board: {}",
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("footprints", "more than one for a part", board_file(layout))
+            .input("copies", names.join(", "))
+            .fix(
+                "delete the copy that is left over, or give it a symbol of its own: the BOM counts the part once, the \
+                 placement file each footprint",
+            )
+            .build(),
+    )
+}
+
 /// The parts without a footprint on the board
 fn missing(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
     let b = cx.board();
@@ -452,9 +538,9 @@ impl Check for Lay1 {
         &META
     }
 
-    /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets
-    /// with an old name, values that differ. A position file, and a board with no part of the schematic yet, is
-    /// not looked at; a board without a net on any pad has no nets to compare.
+    /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets with
+    /// an old name, values and DNP flags that differ, parts placed twice. A position file, and a board with no part
+    /// of the schematic yet, is not looked at; a board without a net on any pad has no nets to compare.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref().filter(|l| is_board_file(l)) else {
@@ -477,6 +563,8 @@ impl Check for Lay1 {
             out.extend(net_findings(cx, layout, &taps));
         }
         out.extend(value_findings(cx, layout, &placed));
+        out.extend(fitted_findings(cx, layout, &placed));
+        out.extend(copies(cx, layout, &placed));
         out
     }
 }
@@ -505,6 +593,17 @@ mod tests {
                 "LAY-1:pin U1.2|pin U1.3",
                 "LAY-1:pin U1.7",
             ],
+            "{found:?}"
+        );
+    }
+
+    // R1: DNP in the schematic only. R2: DNP on the board only. R4: two footprints. Right: R3, DNP on both; R5, R6.
+    #[test]
+    fn flags_and_copies() {
+        let found = crate::testing::fingerprints(&super::Lay1, "lay-1_flags_and_copies");
+        assert_eq!(
+            found,
+            ["LAY-1:part R1|part R2", "LAY-1:part R4"],
             "{found:?}"
         );
     }

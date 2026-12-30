@@ -87,3 +87,8 @@ doc = "SCES515N IIK and IOK with note 2 p. 4"
 from = "GND"
 to = "DIR"
 doc = "SCES515N IIK and IOK with note 2 p. 4"
+
+[[part.marking]]
+match = ["SN74LVC1T45DCKR"]
+codes = ["TA5", "TAF", "TAR"]
+doc = "SCES515N orderable parts p. 21"

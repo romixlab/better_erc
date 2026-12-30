@@ -16,7 +16,9 @@
 
 **Example.** A board has three ICs in small SOT-23 style packages, and the assembly drawing gives only their designators. With the marking code of each part on the drawing, the board can be checked by eye.
 
-**How to check.** better_erc can list candidates: parts that share a package but have different MPNs, with the marking codes from the part database. Whether the drawing shows them is a document review.
+**How to check.** better_erc lists candidates, because the drawing may be a document that it does not see. It takes the fitted parts in packages too small for a part number (SOT-23 and smaller, SOD-123 and smaller) and looks for packages that hold more than one part number. The part number is the MPN field, or a Value with a digit in it.
+
+Each of these parts needs its marking code in a text of the KiCad board file, on any layer but copper: in its own footprint, or in a text of the board that also names its designator or part number, such as `Q1, Q3: K38`. All parts without one are listed in one finding for the board, with the code where it is known. The code comes from a field `Marking` of the symbol, or else from the part data (`[[part.marking]]`, see [the part database](../../part-database.md)). For a part without a known code, add the field and show it on the fab layer as `${Marking}`. The check does not read the cells of KiCad tables.
 
 **Fix.** Put the marking codes on the assembly drawing's fab layer next to the parts, or in a table on the drawing.
 

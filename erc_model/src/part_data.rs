@@ -1391,6 +1391,9 @@ pub struct PartData {
     /// The mark of a precision part or grade
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub precision: Option<PrecisionGrade>,
+    /// What is printed on the part where its number does not fit
+    #[serde(default, rename = "marking", skip_serializing_if = "Vec::is_empty")]
+    pub markings: Vec<Marking>,
 }
 
 /// The transformer or coupled inductor of a switching converter
@@ -1431,6 +1434,18 @@ pub struct PrecisionGrade {
     #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
     pub patterns: Vec<String>,
     /// Where the datasheet says so
+    pub doc: String,
+}
+
+/// The codes printed on the parts of some order codes
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Marking {
+    /// The part numbers of the entry that carry it, all when empty: a code is often for one package
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// As the datasheet writes them; a part carries one of them. `%` stands for a character that tells the factory
+    pub codes: Vec<String>,
     pub doc: String,
 }
 

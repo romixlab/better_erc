@@ -124,6 +124,22 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The one section without a heading beside others with one is listed as a candidate (DRAW-31).
 - Notes in free texts, and leaders that end at another part, are listed as candidates (DRAW-37).
 - Leaders that start at a free text or a table are checked for crossings too (DRAW-38).
+- `LAY-2`: parts in rule areas that allow no footprints, and parts outside the areas that the project file sets.
+- `LAY-3`: courtyards that leave out a pad, or leave uneven room around pads and 3D body.
+- `LAY-19`: candidates for look-alike parts in small packages without marking codes in the drawing.
+- Part data: `[[part.marking]]` holds the marking codes of a part by order code.
+
+### Changed
+
+- Zones whose fill is missing or lies over other nets count by their outline; one note names them (LAY-5, LAY-14, LAY-15, LAY-18).
+- `LAY-4` and `LAY-12` go by the fill of zones, no longer by their outline.
+- `LAY-5` wants ground vias in each large piece of a filled pour, not only near it.
+- `LAY-22` measures the fill of zones to the board edge and to V-score lines.
+- `LAY-1` compares the DNP flags and finds a part that is on the board twice.
+- `LAY-6` finds marks past the edge of the board.
+- `LAY-15` finds the body of a part under a screw.
+- `LAY-18` finds signals under the load capacitors of a crystal.
+- `LAY-25` counts the heat of diodes in series with a supply.
 
 ## [0.35.0] - 2026-12-30
 

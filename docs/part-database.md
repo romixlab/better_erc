@@ -680,6 +680,19 @@ doc = "DS4567 figure 10 p. 4, read from the graph, TA = 25 °C"
 
 `watts` lists points of the curve, the shortest pulse first: the length of the pulse in seconds, and the power. Between two points the value is taken from a straight line on logarithmic scales. A longer pulse than the last point gets its power, and a shorter one than the first point is not judged.
 
+## Markings
+
+Each `[[part.marking]]` table gives what is printed on the part, for a package that is too small for the part number.
+
+```toml
+[[part.marking]]
+match = ["EX100DBV*"]
+codes = ["1AB%"]
+doc = "DS4567 orderable parts p. 21"
+```
+
+`match` lists the order codes that carry the marking, because the code often differs from package to package. Without it, all parts of the entry carry it. `codes` are written as in the datasheet, and `%` stands for a character that tells the factory or the date. A part carries one of the codes. [LAY-19](checks/lay/lay-19.md) looks for them in the assembly drawing.
+
 ## 1-Wire devices
 
 `[part.one_wire]` tells what a 1-Wire device takes from the data line when the line is its only supply.

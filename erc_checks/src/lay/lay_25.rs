@@ -1,7 +1,7 @@
 //! `LAY-25` Hot part next to a sensitive one
 
 use super::{NM_PER_MM, distance};
-use crate::losses::{Stated, about, assumed, output_current, series_current};
+use crate::losses::{Stated, about, assumed, datasheet, output_current, series_current};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
@@ -101,7 +101,26 @@ struct Hot {
     volts: Vec<(String, f64, Provenance)>,
 }
 
-/// The linear regulators, and the resistors in series with a supply, with a current the project states
+/// The heat of a diode in series with a supply: its forward voltage in the part data times the stated current
+fn hot_diode(cx: &Ctx, part: PartId) -> Option<Hot> {
+    let figure = cx
+        .part_data()
+        .get(part)?
+        .data
+        .figures
+        .get("forward_voltage")?;
+    let volts = figure.typ.or(figure.max).filter(|v| *v > 0.0)?;
+    let load = series_current(cx, part)?.stated;
+    let who = &cx.board().part(part).designator;
+    Some(Hot {
+        part,
+        watts: volts * load.amperes,
+        load,
+        volts: vec![(format!("{who} forward voltage"), volts, datasheet(figure))],
+    })
+}
+
+/// The linear regulators, and the resistors and diodes in series with a supply, with a current the project states
 fn hot_parts(cx: &Ctx) -> Vec<Hot> {
     let tree = cx.power_tree();
     let b = cx.board();
@@ -135,6 +154,10 @@ fn hot_parts(cx: &Ctx) -> Vec<Hot> {
         }
     }
     for part in cx.components().filter(|p| cx.fitted(*p)) {
+        if cx.classes().get(part).is_diode() {
+            out.extend(hot_diode(cx, part));
+            continue;
+        }
         if !cx.classes().get(part).is_resistor() {
             continue;
         }
@@ -313,9 +336,9 @@ impl Check for Lay25 {
         &META
     }
 
-    /// The linear regulators and series resistors whose heat follows from a stated current, each with the crystals,
-    /// oscillators, references, ADCs and temperature sensors where they warm the board more than `rise` or
-    /// `sensor_rise`: the heat spreads evenly in `copper` and leaves both faces of a large board to still air
+    /// The linear regulators, series resistors and series diodes whose heat follows from a stated current, each with
+    /// the crystals, oscillators, references, ADCs and temperature sensors where they warm the board more than `rise`
+    /// or `sensor_rise`: the heat spreads evenly in `copper` and leaves both faces of a large board to still air
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -396,5 +419,17 @@ mod tests {
         const SCHEMATIC: &str = "lay-25_hot_neighbours";
         let found = fingerprints_with(&Lay25, SCHEMATIC, &with_project(SCHEMATIC));
         assert_eq!(found, ["LAY-25:part U1"], "{found:?}");
+    }
+    // D1 burns 0.66 W, 6 mm from the temperature sensor U2. Right: the crystal Y1, 20 mm away
+    #[test]
+    fn a_sensor_beside_a_hot_diode() {
+        const SCHEMATIC: &str = "lay-25_hot_diode";
+        let report = crate::testing::report_with(&Lay25, SCHEMATIC, &with_project(SCHEMATIC));
+        let [found] = report.findings.as_slice() else {
+            panic!("{:?}", report.findings);
+        };
+        assert!(found.message.starts_with("D1 "), "{}", found.message);
+        assert!(found.message.contains("temperature sensor U2"));
+        assert!(!found.message.contains("Y1"), "{}", found.message);
     }
 }

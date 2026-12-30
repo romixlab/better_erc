@@ -53,7 +53,7 @@ static META: CheckMeta = CheckMeta {
 const EDGES: [&str; 4] = ["left", "right", "top", "bottom"];
 
 /// The box around the board's outline: its smallest and largest corner. An arc counts with its three points.
-fn outline_box(layout: &Layout) -> Option<(Pt, Pt)> {
+pub(super) fn outline_box(layout: &Layout) -> Option<(Pt, Pt)> {
     let mut points: Vec<Pt> = Vec::new();
     for shape in layout.outline() {
         match &shape.geom {

@@ -109,6 +109,16 @@ figures.vout = { typ = 4.3, doc = "SLVSAG6D naming p. 17, orderable parts p. 23"
 match = ["TLV70245*"]
 figures.vout = { typ = 4.5, doc = "SLVSAG6D naming p. 17, orderable parts p. 23" }
 
+[[part.marking]]
+match = ["TLV70218DBV*"]
+codes = ["QUW"]
+doc = "SLVSAG6D orderable parts p. 19"
+
+[[part.marking]]
+match = ["TLV70233DBV*"]
+codes = ["QVD"]
+doc = "SLVSAG6D orderable parts p. 22"
+
 # The same with a discharge of the output
 [[part]]
 name = "TLV702P"

@@ -1,6 +1,6 @@
 //! `LAY-14` Creepage or clearance too small across high voltage
 
-use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest, pours, via_on};
+use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest, via_on};
 use super::lay_12::lists;
 use super::{NM_PER_MM, SIDES, prefix, side_name};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};
@@ -51,17 +51,17 @@ enum Body {
     Pad(PadId),
     /// The fill of a zone
     Fill,
-    /// The outline of a zone that was never filled
+    /// The outline of a zone without a fill, or with one older than the copper around it
     Outline,
 }
 
 /// The shape of an item
-enum Extent {
+enum Extent<'c> {
     Pieces(Vec<Copper>),
-    Area(Area),
+    Area(&'c Area),
 }
 
-impl Extent {
+impl Extent<'_> {
     fn bbox(&self) -> Option<Rect> {
         match self {
             Extent::Pieces(copper) => bbox(copper),
@@ -82,11 +82,11 @@ impl Extent {
 }
 
 /// A piece of copper on one side of the board and of a barrier
-struct Item {
+struct Item<'c> {
     net: NetId,
     domain: NetId,
     body: Body,
-    extent: Extent,
+    extent: Extent<'c>,
     bbox: Rect,
 }
 
@@ -107,7 +107,7 @@ struct Found {
     parts: BTreeMap<(Barrier, FootprintId), Place>,
     /// The rest of the copper, two pieces at a time
     copper: Vec<(Barrier, Place)>,
-    /// By barrier: the nets of zones that were never filled and whose outline comes too close
+    /// By barrier: the nets of zones that count by their outline, where that comes too close
     zones: BTreeMap<Barrier, BTreeSet<NetId>>,
 }
 
@@ -177,7 +177,12 @@ fn domains(cx: &Ctx, isolation: &Isolation) -> BTreeMap<NetId, NetId> {
 }
 
 /// The copper on one side of the board of the nets that are on one side of a barrier
-fn items(cx: &Ctx, layout: &Layout, domains: &BTreeMap<NetId, NetId>, side: Side) -> Vec<Item> {
+fn items<'c>(
+    cx: &'c Ctx,
+    layout: &'c Layout,
+    domains: &BTreeMap<NetId, NetId>,
+    side: Side,
+) -> Vec<Item<'c>> {
     let board = cx.board();
     let layer = format!("{}.Cu", prefix(side));
     let by_name: BTreeMap<&str, NetId> = domains
@@ -207,12 +212,13 @@ fn items(cx: &Ctx, layout: &Layout, domains: &BTreeMap<NetId, NetId>, side: Side
         .chain(vias)
         .chain(pads)
         .map(|(net, body, copper)| (net, body, Extent::Pieces(copper)));
-    let zones = pours(layout)
-        .into_iter()
+    let zones = cx
+        .pours()
+        .iter()
         .filter(|p| p.layer == layer)
         .map(|p| {
             let body = if p.filled { Body::Fill } else { Body::Outline };
-            (&p.zone.net_name, body, Extent::Area(p.area))
+            (&p.zone.net_name, body, Extent::Area(&p.area))
         });
     let mut out: Vec<Item> = pieces
         .chain(zones)
@@ -428,8 +434,8 @@ impl Check for Lay14 {
 
     /// Across each isolation barrier, the closest pads, tracks, vias and zone fills of its two sides on the top and
     /// the bottom, where they are closer than `distance`: a finding for each part whose own pads are, and one for the
-    /// rest of the copper. A zone that was never filled is measured by its outline, which says how close its fill may
-    /// come: a note names it. Inner layers and pairs with a cutout between them are not judged.
+    /// rest of the copper. A zone whose fill is missing or stale is measured by its outline, which says how close its
+    /// fill may come: a note names it. Inner layers and pairs with a cutout between them are not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -452,7 +458,7 @@ impl Check for Lay14 {
                 .collect();
             let [one, two] = grounds(*barrier).map(|g| &cx.board().net(g).name);
             cx.note(format!(
-                "LAY-14: zones on {} that were never filled have outlines closer than {} to copper across the barrier \
+                "LAY-14: zones on {} without a current fill have outlines closer than {} to copper across the barrier \
                  between {one} and {two}; fill the zones and save the board to have them measured",
                 and_list(&names),
                 cx.units().len(required.round() as i64)
@@ -511,7 +517,7 @@ mod tests {
     #[test]
     fn unfilled_zones_are_noted() {
         let report = report_with(&super::Lay14, SCHEMATIC, &with_project(SCHEMATIC));
-        let noted = |n: &str| n.starts_with("LAY-14: zones on /GND that were never filled");
+        let noted = |n: &str| n.starts_with("LAY-14: zones on /GND without a current fill");
         assert!(
             report.notes.iter().any(|n| noted(&n.message)),
             "{:?}",

@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_6.rs
 ---
 
-Missing: marks clipped by vias or outside the board edge.
+Missing: marks clipped by vias; marks in a cutout or past an edge that is not straight.

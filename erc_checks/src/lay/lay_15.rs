@@ -1,11 +1,13 @@
 //! `LAY-15` Mounting hole without a ground or isolation decision
 
-use super::copper::{Pour, pads, poured, pours, tracks, vias};
+use super::copper::{Pour, pads, poured, tracks, vias};
+use super::lay_6_marks::{fab_box, is_under, polyline};
 use super::{NM_PER_MM, SIDES, prefix, side_name};
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, FootprintId, Layout, Pad, PadId, Side, Via};
+use draw_check::Segment;
+use erc_model::layout::{Footprint, FootprintId, Layout, Pad, PadId, Pt, Side, Via};
 use erc_model::{NetId, NetKind, PartClass, PartId, PinId, Provenance, Subject};
 use std::collections::BTreeSet;
 
@@ -65,6 +67,9 @@ const HOLE_PLAY: f64 = 1.3;
 
 /// The rounding of a drill given in mm
 const DRILL_ROUNDING: f64 = 0.05;
+
+/// How far a body may reach under a screw's washer before it counts, nm: the fab layer is drawn to the largest body
+const BODY_PLAY_NM: f64 = 100_000.0;
 
 /// How many items under a screw a message names before it counts the rest
 const NAMED_MAX: usize = 6;
@@ -171,8 +176,50 @@ fn pulled_back(layout: &Layout, f: &Footprint, zone_clearance: Option<i64>) -> f
         .fold(0.0, f64::max)
 }
 
-/// The copper of other nets on the outer layers within `radius` nm of the hole's centre. Ground copper under the
-/// screw of a hole on no net is left out: the pour around a hole is mostly meant, and the screw only grounds itself.
+/// Whether the body of a footprint, by the lines of its fab layer, reaches within `radius` nm of a point beside it.
+/// Over a body that covers the point itself nothing is known: a module may have a hole of its own there.
+fn body_reaches(f: &Footprint, at: Pt, radius: f64) -> bool {
+    if fab_box(f).is_none_or(|body| is_under(f, body, at)) {
+        return false;
+    }
+    let fab = format!("{}.Fab", prefix(f.side));
+    f.graphics
+        .iter()
+        .filter(|s| s.layer == fab)
+        .flat_map(|s| {
+            let line = polyline(&s.geom);
+            let sides: Vec<Segment> = line.windows(2).map(|p| Segment::new(p[0], p[1])).collect();
+            sides
+        })
+        .any(|side| side.distance_to(at) < radius - BODY_PLAY_NM)
+}
+
+/// The fitted parts of the schematic on a side whose body reaches within `radius` nm of the hole's centre
+fn bodies<'l>(
+    cx: &Ctx,
+    layout: &'l Layout,
+    hole: &Hole,
+    side: Side,
+    radius: f64,
+) -> Vec<(PartId, &'l Footprint)> {
+    let b = cx.board();
+    let at = layout.pad(hole.pad).at;
+    let own = |i: usize| FootprintId::from_index(i) == hole.id;
+    let stands = |p: &PartId| {
+        b.is_component(*p) && cx.fitted(*p) && !cx.classes().get(*p).is_mechanical()
+    };
+    layout
+        .footprints
+        .iter()
+        .enumerate()
+        .filter(|(i, f)| !own(*i) && f.side == side && body_reaches(f, at, radius))
+        .filter_map(|(_, f)| Some((f.part.filter(stands)?, f)))
+        .collect()
+}
+
+/// The copper of other nets and the parts on the outer layers within `radius` nm of the hole's centre. Ground copper
+/// under the screw of a hole on no net is left out: the pour around a hole is mostly meant, and the screw only
+/// grounds itself.
 fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) -> Under {
     let b = cx.board();
     let mut out = Under::default();
@@ -240,6 +287,13 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
                     .into_iter()
                     .flat_map(|part| b.pins_by_number(part, &p.number)),
             );
+        }
+        for (part, f) in bodies(cx, layout, hole, side, radius) {
+            // One with a pad under the screw is named by the pad
+            if out.parts.insert(part) {
+                out.said
+                    .insert(format!("the body of {} on the {}", f.reference, side_name(side)));
+            }
         }
     }
     out
@@ -309,7 +363,7 @@ impl Check for Lay15 {
     }
 
     /// Each mounting hole of the board file: plated and on no net without a no-connect flag, or with copper of
-    /// another net on an outer layer under the washer (or head) of its screw
+    /// another net on an outer layer or the body of a part under the washer (or head) of its screw
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -318,10 +372,9 @@ impl Check for Lay15 {
         if holes.is_empty() {
             return Vec::new();
         }
-        let pours = pours(layout);
         holes
             .iter()
-            .filter_map(|h| judge(cx, layout, &pours, h))
+            .filter_map(|h| judge(cx, layout, cx.pours(), h))
             .collect()
     }
 }
@@ -354,6 +407,19 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    // H1: the body of R1 under the washer, its pads outside. H2: R2 0.2 mm past the washer (right). H3: inside the
+    // body of R3, which may have a hole there (right).
+    #[test]
+    fn bodies_under_a_screw() {
+        let schematic = "lay-15_bodies_under_screws";
+        let found = fingerprints(&super::Lay15, schematic);
+        assert_eq!(found, ["LAY-15:part H1"], "{found:?}");
+        let mut opts = crate::RunOptions::default();
+        opts.config.set_text("LAY-15.fastener", "head").unwrap();
+        let found = fingerprints_with(&super::Lay15, schematic, &opts);
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

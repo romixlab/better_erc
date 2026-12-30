@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_14.rs
 ---
 
-Missing: high-voltage nets, zone fill, inner layers, pairs with a cutout between them.
+Missing: high-voltage nets, inner layers, pairs with a cutout between them.
