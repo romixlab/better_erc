@@ -2,8 +2,10 @@
 
 use crate::losses::about;
 use crate::meta::*;
+use crate::rate::rate_2;
 use crate::{Ctx, Finding};
-use erc_analysis::graph::series_paths;
+use erc_analysis::conduction::Element;
+use erc_analysis::graph::{SeriesPath, series_paths};
 use erc_analysis::package::{CaseSize, Package};
 use erc_analysis::value::format_si;
 use erc_model::passive::PassiveParam;
@@ -17,7 +19,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -88,6 +96,31 @@ fn usual_rating(cx: &Ctx, part: PartId) -> Option<Rated> {
     })
 }
 
+/// Whether something else than the path may carry current at a net between two of its resistors: a resistor beside the
+/// next one, a zener or an LED. The current of the whole path is then not that of each resistor.
+fn is_branched(cx: &Ctx, rail: NetId, path: &SeriesPath) -> bool {
+    let b = cx.board();
+    path.parts
+        .iter()
+        .flat_map(|p| &b.part(*p).pins)
+        .filter_map(|q| b.pin(*q).net)
+        .filter(|net| *net != rail && *net != path.end)
+        .flat_map(|net| cx.conduction().edges_at(net))
+        .any(|e| {
+            let carries_none = matches!(
+                e.element,
+                Element::Capacitor(_)
+                    | Element::Clamp
+                    | Element::BodyDiode
+                    | Element::Buffered
+                    | Element::Isolated
+                    | Element::Coupled
+                    | Element::Inner
+            );
+            !carries_none && !path.parts.contains(&e.part)
+        })
+}
+
 impl Check for Short4 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -95,7 +128,8 @@ impl Check for Short4 {
 
     /// Paths of fitted resistors in series from a rail to a ground (through signal nets, dividers included): a
     /// 0 Ω path is a dead short; with the rail's voltage, a path drawing more than `max_current`, or burning more
-    /// than a resistor's power rating: the stated one, else the usual one of its case size
+    /// than a resistor's power rating: the stated one, else the usual one of its case size.
+    /// `RATE-2` has the power of a resistor that it reports by the parts snapshot.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -119,9 +153,10 @@ impl Check for Short4 {
                 let over_current = current.is_some_and(|i| i > max_current);
                 // The usual rating of a case size makes an estimate, so it is left out of a finding on the current
                 let overheated: Vec<(PartId, Rated)> = match current {
-                    Some(i) if i.is_finite() => path
+                    Some(i) if i.is_finite() && !is_branched(cx, *rail, &path) => path
                         .parts
                         .iter()
+                        .filter(|p| over_current || !rate_2::is_overloaded(cx, **p))
                         .filter_map(|p| {
                             let rated = stated_rating(cx, *p).or_else(|| {
                                 (!over_current).then(|| usual_rating(cx, *p)).flatten()
@@ -208,13 +243,17 @@ inventory::submit!(Registered(&Short4));
 
 #[cfg(test)]
 mod tests {
+    use crate::testing::{fingerprints_with, with_lock};
+
     #[test]
     fn low_resistance_to_ground() {
         // R8, 1k on 24 V, takes 0.58 W in an 0603, and R9 0.29 W on 0.25 W by its Power field. Right: R10, as R8 in a
-        // 2512, R11 with no rating and no case size
+        // 2512, R11 with no rating and no case size,
+        // R12 with R13 and R14 in parallel behind it, 64 mW each. R15 and R16 in series take 0.14 W each in an 0603.
         assert_eq!(
             crate::testing::fingerprints(&super::Short4, "short-4_power_rating"),
             [
+                "SHORT-4:net +24V|net GND|part R15|part R16",
                 "SHORT-4:net +24V|net GND|part R8",
                 "SHORT-4:net +24V|net GND|part R9",
             ]
@@ -224,6 +263,21 @@ mod tests {
             [
                 "SHORT-4:net +3V3|net GND|part R1",
                 "SHORT-4:net +5V|net GND|part R3|part R4",
+            ]
+        );
+    }
+
+    #[test]
+    fn power_that_rate_2_reports() {
+        // R1 and R7 take 250 mW at 50 mA; the parts snapshot rates them for 100 mW
+        let name = "rate-2_resistor_power";
+        let found = fingerprints_with(&super::Short4, name, &with_lock(name));
+        assert!(found.is_empty(), "RATE-2 has them: {found:?}");
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short4, name),
+            [
+                "SHORT-4:net +5V|net GND|part R1",
+                "SHORT-4:net +5V|net GND|part R7",
             ]
         );
     }

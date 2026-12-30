@@ -38,6 +38,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
+- A resistor above the rating in the parts snapshot is reported once, by RATE-2 and no longer by SHORT-4 too.
+- Resistors in a chain with a branch between them are no longer judged by the current of the whole chain (SHORT-4).
+- A fuse finding above 70 °C says that its rerating is the one for 70 °C (PIN-7).
+- A fixed-voltage name on a rail that is set over I2C is a candidate, no longer a warning (NAME-8).
 ### Fixed
 
 - A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).

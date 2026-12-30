@@ -15,7 +15,7 @@ pub(crate) mod rate_17_capacitors;
 mod rate_18;
 mod rate_18_driver;
 mod rate_19;
-mod rate_2;
+pub(crate) mod rate_2;
 mod rate_20;
 mod rate_21;
 mod rate_22;
