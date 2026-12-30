@@ -77,6 +77,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The buttons of a matrix without a capacitor are reported as one finding (IO-18).
 - Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
 - Outputs are also judged on a board where no connector or battery brings a rail in (IO-4, IO-5, LOGIC-1).
+- An output whose chip select is not active no longer counts as driving (IO-4, IO-5).
 - Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
 - Part data states that supplies may come up in any order, with `any_supply_order`: TUSB8041 (CFG-5).
 - Symbols that repeat a pin name on a pad open inside the part are no longer reported (LIB-1, LIB-11).

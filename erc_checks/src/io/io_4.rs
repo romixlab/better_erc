@@ -69,4 +69,26 @@ mod tests {
         let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
         assert_eq!(found, ["IO-4:net /BUS|pin U3.4|pin U4.4"], "{found:?}");
     }
+
+    #[test]
+    fn outputs_behind_a_chip_select() {
+        // The input of each buffer is made a chip select. U10 has those of U3 and U4 low, so both are selected; with
+        // the ports of U10 high neither drives
+        let sheet =
+            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = sheet.replace(r#"(name "A" "#, r#"(name "~{CS}" "#);
+        let supplies = "IO-4:net +VIO_A|part Q1|part Q2";
+        let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
+        assert_eq!(
+            found,
+            [supplies, "IO-4:net /BUS|pin U3.4|pin U4.4"],
+            "{found:?}"
+        );
+        let sheet = sheet.replace(
+            r#""default_gpio_state" "low""#,
+            r#""default_gpio_state" "high""#,
+        );
+        let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
+        assert_eq!(found, [supplies], "{found:?}");
+    }
 }
