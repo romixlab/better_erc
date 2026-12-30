@@ -204,6 +204,7 @@ fn figures_by_order_code() {
         ("TLV9001IDBVR", "supply_current", 60e-6),
         ("TLV9004IDR", "supply_current", 240e-6),
         ("REF5025AIDGKR", "vin", 2.7),
+        ("REF5025IDGKR", "vin", 2.7),
         ("RT3215-32.768-12.5-TR", "cap_load", 12.5e-12),
         ("PS2911-1-F3-AX", "ctr", 2.0),
     ] {

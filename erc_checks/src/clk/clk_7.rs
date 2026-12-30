@@ -6,6 +6,7 @@ use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
+use erc_analysis::pull::series_ohms;
 use erc_analysis::supply::caps_to_ground;
 use erc_model::part_data::ResetCapacitor;
 
@@ -19,7 +20,13 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses, Need::Rails],
     overlaps: &["CLK-6"],
-    params: &[],
+    params: &[Param {
+        name: "series_ohms",
+        default: 1e3,
+        unit: "Ω",
+        doc: "the largest series resistor through which a capacitor on its far side still filters the pin",
+        choices: &[],
+    }],
 };
 
 const FACTS: FactRules = FactRules {
@@ -41,8 +48,9 @@ impl Check for Clk7 {
     }
 
     /// An active-low reset net (reset inputs by name, [`super::is_active_low`]) with no fitted capacitor to a
-    /// ground. Quiet on a pin that the part database wants without one; where it wants the capacitor behind a series
-    /// resistor, one there counts and the fix says so.
+    /// ground. One behind a small series resistor counts, and so does one behind a resistor whose value does not read.
+    /// Quiet on a pin that the part database wants without one; where it wants the capacitor behind a series resistor,
+    /// one behind any counts and the fix says so.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -52,15 +60,25 @@ impl Check for Clk7 {
             if filtered(net) {
                 continue;
             }
+            let largest = cx.param(&META, "series_ohms");
+            let filtered_behind = |limit: f64| {
+                series_neighbours(cx.view(), cx.classes(), cx.power(), net)
+                    .into_iter()
+                    .filter(|(_, far)| filtered(*far))
+                    .any(|(part, _)| {
+                        series_ohms(cx.classes(), cx.values(), part)
+                            .is_none_or(|ohms| ohms <= limit)
+                    })
+            };
             let rule = match capacitor_rule(cx, &pins) {
                 Some((ResetCapacitor::None, _)) => continue,
                 Some((ResetCapacitor::BehindResistor, source)) => {
-                    let far = series_neighbours(cx.view(), cx.classes(), cx.power(), net);
-                    if far.into_iter().any(|(_, far)| filtered(far)) {
+                    if filtered_behind(f64::INFINITY) {
                         continue;
                     }
                     Some(source)
                 }
+                None if filtered_behind(largest) => continue,
                 None => None,
             };
             let found = pins
@@ -98,17 +116,13 @@ mod tests {
         );
     }
 
-    /// U1 takes its capacitor behind a resistor and has none. Quiet: U2 with one there, and U3 and U4, which take none.
-    /// U5 has one behind a resistor, but nothing says that its maker wants it there
+    /// U1 takes its capacitor behind a resistor and has none. Quiet: U2 with one there, U3 and U4, which take none,
+    /// and U5 with one behind 470 Ω
     #[test]
     fn pins_that_take_no_capacitor() {
         let sheet = "clk-7_reset_capacitor_rules";
         let found = crate::testing::fingerprints(&super::Clk7, sheet);
-        assert_eq!(
-            found,
-            ["CLK-7:net /RST1|pin U1.3", "CLK-7:net /RST5|pin U5.3"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["CLK-7:net /RST1|pin U1.3"], "{found:?}");
         let report =
             crate::testing::report_with(&super::Clk7, sheet, &crate::testing::with_project(sheet));
         let fixes: Vec<bool> = report
@@ -120,7 +134,26 @@ mod tests {
                     .is_some_and(|t| t.contains("behind a series"))
             })
             .collect();
-        assert_eq!(fixes.iter().filter(|other| **other).count(), 1, "{fixes:?}");
+        assert_eq!(fixes, [true]);
+    }
+
+    /// U5 again, whose capacitor filters nothing at the pin through 47 kΩ
+    #[test]
+    fn capacitor_behind_a_large_resistor() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/clk-7_reset_capacitor_rules.kicad_sch");
+        let resistor = "\"470\" (at 150.61 177.53 0)";
+        assert!(sheet.contains(resistor), "the value of R7 has moved");
+        let with = |value: &str| {
+            let sheet = sheet.replace(resistor, &resistor.replace("470", value));
+            crate::testing::fingerprints_of(&super::Clk7, &sheet)
+        };
+        assert_eq!(
+            with("47k"),
+            ["CLK-7:net /RST1|pin U1.3", "CLK-7:net /RST5|pin U5.3"]
+        );
+        assert_eq!(with("1k"), ["CLK-7:net /RST1|pin U1.3"]);
+        assert_eq!(with("tbd"), ["CLK-7:net /RST1|pin U1.3"]);
     }
 
     /// Quiet: `ITH/RUN` of the converter U1 and the flash U2, whose `HOLD/RESET/IO3` goes to the MCU as a data line
