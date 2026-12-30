@@ -524,6 +524,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the series resistance the output capacitor of a regulator needs or allows",
     ),
     key(
+        "output_volts_i2c",
+        "V",
+        Bound::Any,
+        "the output voltages that a regulator can be set to over I2C while it runs",
+    ),
+    key(
         "phy_address_reserved",
         "",
         Bound::Any,

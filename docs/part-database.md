@@ -144,6 +144,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `output_cap_effective` | F | | The capacitance that a regulator needs at its output after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value. `output_cap` is the nominal one |
 | `output_discharge` | Ω | | The resistance that a load switch or a regulator puts from its output to ground while it is off. Leave it out for a part without a discharge |
 | `output_esr` | Ω | | The equivalent series resistance (ESR) that the output capacitor of a regulator needs (`min`) or allows (`max`) |
+| `output_volts_i2c` | V | | The output voltages, from `min` to `max`, that a regulator can be set to over I2C while it runs. Leave it out for a part whose I2C only reads values or whose output stays at the voltage of its resistors |
 | `phy_address_reserved` | | | The MDIO address, as `typ`, that an Ethernet PHY gives a special meaning when strapped to it: broadcast, or isolation from the MAC |
 | `power_max` | W | `max` | The power that a zener is rated to dissipate at 25 °C |
 | `power_off_volts` | V | `max` | The voltage that the supply of a part has to fall below, so that the next power-on resets the part for certain. If the datasheet asks for a margin below the power-on reset threshold, subtract it from the lowest threshold |
