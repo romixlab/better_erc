@@ -122,6 +122,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `iout_max` | A | `max` | The rated output current of a regulator or a switch |
 | `isolation_dc` | V | `max` | The DC voltage that the isolation barrier of a part withstands for one minute, if the datasheet gives no RMS voltage |
 | `isolation_rms` | V | `max` | The RMS voltage that the isolation barrier of a part withstands for one minute (VISO). Do not use the higher voltage of a one-second production test |
+| `isolation_working_rms` | V | `max` | The RMS voltage that may stand across the isolation barrier of a part all its life (VIOWM) |
 | `junction_max` | °C | `max` | A regulator's or MOSFET's highest junction temperature |
 | `led_trigger_current` | A | `max` | The LED current that certainly turns on the output of a photorelay, or of an optocoupler with a logic output |
 | `line_capacitance` | F | `max` | The capacitance that a TVS or an ESD array puts on one line, to ground |

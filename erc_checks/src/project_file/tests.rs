@@ -587,6 +587,7 @@ fn intent_and_connectors() {
 [intent]
 ambient = { min = -20, max = 60.5 }
 isolation_voltage = "1.5 kV"
+isolation_working_voltage = 230
 keeps_time = true
 field_updatable = true
 environment = ["sulfur", "industrial"]
@@ -619,6 +620,7 @@ cable_length = 0
         Intent {
             ambient: Some((-20.0, 60.5)),
             isolation_voltage: Some(1500.0),
+            isolation_working_voltage: Some(230.0),
             field_updatable: Some(true),
             keeps_time: Some(true),
             environment: Some([Environment::Industrial, Environment::Sulfur].into()),

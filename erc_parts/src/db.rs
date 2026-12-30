@@ -392,6 +392,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the RMS voltage an isolation barrier withstands for one minute (VISO)",
     ),
     key(
+        "isolation_working_rms",
+        "V",
+        Bound::Max,
+        "the RMS voltage that may stand across an isolation barrier all the time (VIOWM)",
+    ),
+    key(
         "junction_max",
         "°C",
         Bound::Max,

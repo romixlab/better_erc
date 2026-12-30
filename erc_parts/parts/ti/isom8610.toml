@@ -10,6 +10,7 @@ match = ["ISOM8610*"]
 forward_current_max = { max = 0.05, doc = "SLLSFW0C absolute maximum ratings p. 4" }
 forward_voltage = { min = 0.85, typ = 1.1, max = 1.35, doc = "SLLSFW0C electrical characteristics p. 8, at the trigger current, -55 °C to 125 °C" }
 isolation_rms = { max = 3750.0, doc = "SLLSFW0C section 5.6 p. 6, UL 1577, 60 s" }
+isolation_working_rms = { max = 500.0, doc = "SLLSFW0C features p. 1" }
 led_trigger_current = { typ = 0.65e-3, max = 1.2e-3, doc = "SLLSFW0C electrical characteristics p. 8, -55 °C to 125 °C" }
 
 [[part.optocoupler]]
@@ -23,6 +24,8 @@ match = ["ISOM8600*"]
 [part.figures]
 forward_current_max = { max = 0.05, doc = "SLLSFZ4 absolute maximum ratings p. 4" }
 forward_voltage = { min = 0.85, typ = 1.1, max = 1.35, doc = "SLLSFZ4 electrical characteristics p. 6, at the trigger current, -55 °C to 125 °C" }
+isolation_rms = { max = 707.0, doc = "SLLSFZ4 absolute maximum ratings p. 4, transient, 60 s" }
+isolation_working_rms = { max = 500.0, doc = "SLLSFZ4 section 5.3 p. 4, VIOWM, functional isolation" }
 led_trigger_current = { typ = 0.65e-3, max = 1.2e-3, doc = "SLLSFZ4 electrical characteristics p. 6, -55 °C to 125 °C" }
 
 [[part.optocoupler]]
