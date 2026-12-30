@@ -1,0 +1,3 @@
+[internals.usb]
+schematic = "boards/usb.kicad_sch"
+description = "Two Type-C receptacles, VBUS to the host"

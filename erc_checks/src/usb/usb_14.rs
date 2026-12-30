@@ -69,16 +69,7 @@ impl Check for Usb14 {
     /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and what the
     /// straps say of the soldered ports, the supply, the ports that are off and those that charge
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        cx.part_data()
-            .entries
-            .iter()
-            .filter_map(|(part, entry)| {
-                Some(Hub {
-                    part: *part,
-                    data: entry.data.usb_hub.as_ref()?,
-                    entry,
-                })
-            })
+        hubs(cx)
             .flat_map(|hub| {
                 [
                     vbus_detect(cx, &hub),
@@ -92,6 +83,17 @@ impl Check for Usb14 {
             .flatten()
             .collect()
     }
+}
+
+/// The hubs of the board that have part data
+pub(super) fn hubs<'c>(cx: &'c Ctx) -> impl Iterator<Item = Hub<'c>> {
+    cx.part_data().entries.iter().filter_map(|(part, entry)| {
+        Some(Hub {
+            part: *part,
+            data: entry.data.usb_hub.as_ref()?,
+            entry,
+        })
+    })
 }
 
 impl Hub<'_> {
