@@ -23,7 +23,7 @@
 **How to check.** better_erc lists two kinds of candidates, and a reviewer who knows the modes of the product decides:
 
 - One output whose high level turns one part on and another one off: an enable and an active-high shutdown, or two transistors that switch supplies the opposite way. Parts that stand in for each other are left out: two supplies of one rail, and two parts that share a signal, such as the buffers of a selector.
-- Two outputs that each switch a supply onto the same rail, where current passes from one supply into the other while both are on. Only the firmware keeps the two apart. What the switches do before firmware runs is a matter of [`IO-4`](../io/io-4.md) and [`IO-5`](../io/io-5.md).
+- Two outputs that each switch a supply onto the same rail, where current passes from one supply into the other while both are on. Only the firmware keeps the two apart. This kind is judged only on a board where a connector or battery brings a rail in. What the switches do before firmware runs is a matter of [`IO-4`](../io/io-4.md) and [`IO-5`](../io/io-5.md).
 
 Not covered: levels that go through a logic gate, and two outputs that exclude each other for another reason than a shared rail.
 
