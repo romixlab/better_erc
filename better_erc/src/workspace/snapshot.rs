@@ -6,7 +6,7 @@ use super::names::Names;
 use super::product::Product;
 use super::query::{Drawings, Named};
 use super::states::{NamedState, ProjectState, StateError, Switch, SwitchKey, SwitchSet};
-use super::{OpenSpec, ProjectName, switches};
+use super::{OpenSpec, ProjectName, source, switches};
 use crate::review::{self, Review, ReviewEdit, ReviewError, Reviews, Standing};
 use erc_analysis::Interfaces;
 use erc_analysis::class::PartClasses;
@@ -59,6 +59,8 @@ pub struct Snapshot {
     pub design: Arc<Design>,
     /// How many of the boards are the project's own
     pub own_boards: usize,
+    /// The file each board is read from, for [`Snapshot::board_source`]
+    sources: Arc<Vec<Option<PathBuf>>>,
     /// The check run, or why the checks could not run
     pub run: Result<Arc<CheckRun>, Arc<CheckError>>,
     /// What is analysed as one circuit: the linked boards together, else each board. Every linked board is attached.
@@ -143,12 +145,16 @@ impl Snapshot {
         };
         opened.config.overlay(&spec.check.run.config);
         let reviews = Reviews::load(&project.dir.join(review::file_name(&project.main)), name);
+        let linked = &kept.opts.config.linked;
+        let from = (project.dir.as_path(), project.main.as_str());
+        let sources = source::of_boards(from, own_boards, &kept.design, linked);
         let product = Product::new(kept.design.clone(), kept.opts, kept.circuits.clone());
         let mut snapshot = Snapshot {
             project: name.clone(),
             generation: 0,
             names: Names::new(&kept.design),
             own_boards,
+            sources: Arc::new(sources),
             circuits: kept.circuits,
             named_states: Arc::new(product.named()),
             switches: Arc::default(),
@@ -316,6 +322,16 @@ impl Snapshot {
     /// Whether the board is the project's own, not one linked to it
     pub fn is_own(&self, board: BoardId) -> bool {
         board.index() < self.own_boards
+    }
+
+    /// The file each board of the design is read from, as [`Workspace::open`](super::Workspace::open) takes it; `None`
+    /// for one that no file of its own describes.
+    ///
+    /// The path is absolute, with links and `..` resolved, as [`design_file`](super::design_file) gives it: the board of
+    /// a linked project and the same project opened by itself give the same path, and so do two instances of one board
+    /// (`dut@A`, `dut@B`).
+    pub fn board_source(&self, board: BoardId) -> Option<&Path> {
+        self.sources.get(board.index())?.as_deref()
     }
 
     /// Whether other boards are linked to the project's

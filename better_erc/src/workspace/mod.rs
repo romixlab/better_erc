@@ -41,6 +41,7 @@ mod names;
 mod product;
 pub mod query;
 mod snapshot;
+mod source;
 pub mod states;
 mod switches;
 #[cfg(not(target_arch = "wasm32"))]
@@ -53,6 +54,7 @@ pub use item::{Item, ItemRef, ItemRefError, Nth};
 pub use query::{FindingFilter, GroupBy, Scope, Selection, SelectionKey};
 pub(crate) use snapshot::product_of;
 pub use snapshot::{Analyses, Circuit, Snapshot};
+pub use source::design_file;
 
 use erc_checks::{CheckError, CheckOptions, OpenOptions};
 use erc_model::Subject;
