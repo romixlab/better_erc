@@ -178,6 +178,13 @@ inventory::submit!(Registered(&Bom16));
 #[cfg(test)]
 mod tests {
     #[test]
+    fn shunts_of_regulators() {
+        // R1 limits the current of U1 and states no tolerance, R2 at U2 has 5 %. Right: R3 at U3 with 1 %
+        let found = crate::testing::fingerprints(&super::Bom16, "bom-16_limit_shunts");
+        assert_eq!(found, ["BOM-16:part R1", "BOM-16:part R2"], "{found:?}");
+    }
+
+    #[test]
     fn precision_roles() {
         // No tolerance: the ADC divider R1 and R2, the gain network R11 and R12, the feedback divider R13 and R14, the
         // shunt R15. Loose: R5 at the ADC, R17 in a feedback divider. Right or not judged: R3 and R4 at 1 %

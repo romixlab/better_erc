@@ -17,6 +17,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `NAME-5` lists the gaps of a later revision too with `later_revisions = "report"`.
 - `NAME-8` reports rails named for one voltage whose regulator is set over I2C.
 - `NAME-11` reports rails that an inverting converter or a negative regulator makes and whose name has no sign.
+- `BOM-23` reports order codes of one part whose pads carry different pins.
+- `BOM-16` judges the tolerance of the shunts that set the current limit of a regulator.
 - `BOM-7` lists debug connectors and firmware LEDs that every build places.
 - `BOM-18` lists optional datasheet parts that the board leaves out.
 - `LIB-1` reports symbols with a datasheet's pin names at other pads.

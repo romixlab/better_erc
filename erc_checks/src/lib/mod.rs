@@ -34,4 +34,4 @@ mod lib_8;
 mod lib_9;
 mod model_entries;
 mod model_files;
-mod terminals;
+pub(crate) mod terminals;

@@ -1,11 +1,11 @@
-//! The ends of a transistor, a diode or a shunt reference that a pin name states: what `LIB-11` compares
+//! The ends of a transistor, a diode or a shunt reference that a pin name states: what `LIB-11` and `BOM-23` compare
 
 use erc_model::PartClass;
 use std::collections::BTreeSet;
 
 /// An end of a semiconductor that must not change places with another
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) enum Terminal {
+pub(crate) enum Terminal {
     Anode,
     Cathode,
     Gate,
@@ -22,7 +22,7 @@ pub(super) enum Terminal {
 
 /// The letters a pin name can use: `C` is a collector or a cathode, `G` a gate or the green of an LED
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Family {
+pub(crate) enum Family {
     Mosfet,
     Bjt,
     /// A transistor of unknown kind
@@ -46,7 +46,7 @@ impl Family {
 }
 
 /// The ends a pin is, each with the number of its transistor or diode where the name gives one (`A1/K2`)
-pub(super) type Ends = BTreeSet<(Terminal, Option<u32>)>;
+pub(crate) type Ends = BTreeSet<(Terminal, Option<u32>)>;
 
 /// The one end a word names, with its number
 fn end(word: &str, family: Family) -> Option<(Terminal, Option<u32>)> {
@@ -95,7 +95,7 @@ fn end(word: &str, family: Family) -> Option<(Terminal, Option<u32>)> {
 
 /// The ends that a pin name states: one, or several written together (`K1, K2`, `A1/K2`). `None` when any part of the
 /// name says something else.
-pub(super) fn ends(name: &str, family: Family) -> Option<Ends> {
+pub(crate) fn ends(name: &str, family: Family) -> Option<Ends> {
     if let Some(one) = end(name, family) {
         return Some(BTreeSet::from([one]));
     }
@@ -110,7 +110,7 @@ pub(super) fn ends(name: &str, family: Family) -> Option<Ends> {
 }
 
 /// Whether two pins have an end in common, whichever transistor or diode it belongs to
-pub(super) fn alike(one: &Ends, other: &Ends) -> bool {
+pub(crate) fn alike(one: &Ends, other: &Ends) -> bool {
     one.iter().any(|(t, _)| other.iter().any(|(u, _)| t == u))
 }
 
