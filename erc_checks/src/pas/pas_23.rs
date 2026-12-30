@@ -158,13 +158,18 @@ fn judge(cx: &Ctx, network: &Network) -> Option<Finding> {
     } else {
         ("", "is a thick film resistor")
     };
+    let at = if known {
+        ""
+    } else {
+        " at the full scale of the ADC"
+    };
     let mut f = cx
         .finding(&META)
         .parts(pressed.iter().map(|p| p.part))
         .related_parts([network.reader])
         .related_nets([top])
         .message(format!(
-            "{} {thick} with {each}{} across in the divider from {net} ({}) to {}: at {}{worst} ppm/V the reading moves by {} % with the voltage, more than {max} %",
+            "{} {thick} with {each}{} across in the divider from {net} ({}{at}) to {}: at {}{worst} ppm/V the reading moves by {} % with the voltage, more than {max} %",
             designators(cx, pressed.iter().map(|p| p.part)),
             about(most, Unit::Volt),
             format_si(across, Unit::Volt),
@@ -206,7 +211,8 @@ inventory::submit!(Registered(&Pas23));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use crate::RunOptions;
+    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
 
     #[test]
     fn a_reading_that_moves_with_the_voltage() {
@@ -234,5 +240,12 @@ mod tests {
             ["PAS-23:part R1|part R2|part R3|part R4"],
             "{found:?}"
         );
+        let report = report_with(
+            &super::Pas23,
+            "pas-23_unknown_voltage",
+            &RunOptions::default(),
+        );
+        let message = &report.candidates[0].message;
+        assert!(message.contains("at the full scale of the ADC"), "{message}");
     }
 }

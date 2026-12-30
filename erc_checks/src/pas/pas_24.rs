@@ -11,7 +11,7 @@ use erc_analysis::conduction::Element;
 use erc_analysis::divider::Divider;
 use erc_model::part_data::Figure;
 use erc_model::passive::{PassiveParam, Technology};
-use erc_model::{PartId, Provenance, Unit};
+use erc_model::{NetId, PartId, Provenance, Unit};
 use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 
@@ -156,7 +156,7 @@ impl Noise {
         let divider = network.divider.as_ref()?;
         let (top, source) = volts(cx, divider.top.end)?;
         let tap = divider.tap_volts(top).abs();
-        let high = BAND.1.min(corner(cx, divider)?);
+        let high = BAND.1.min(corner(cx, network, divider)?);
         // The noise has the same power in each decade
         let decades = (high / BAND.0).log10().max(0.0);
         let each: BTreeMap<PartId, (Index, f64)> = network
@@ -180,11 +180,35 @@ impl Noise {
     }
 }
 
-/// The frequency above which the capacitors from the tap to ground take the noise away, hertz. `None` when one of them
-/// has no value; without one there is no such frequency.
-fn corner(cx: &Ctx, divider: &Divider) -> Option<f64> {
+/// The frequency above which capacitors to ground take the noise away from the pins that read a divider, hertz: those
+/// at the tap, and those behind a resistor from the tap to the pin. `None` when one of them has no value; without one
+/// there is no such frequency.
+fn corner(cx: &Ctx, network: &Network, divider: &Divider) -> Option<f64> {
+    let ohms = divider.source_ohms();
+    let at_tap = pole(cx, divider.tap, ohms)?;
+    let read = |net: NetId| {
+        let mut pins = network.pins.iter();
+        pins.any(|pin| cx.board().pin(*pin).net == Some(net))
+    };
+    let behind: Vec<f64> = divider
+        .branches
+        .iter()
+        .filter(|leg| read(leg.end))
+        .map(|leg| pole(cx, leg.end, ohms + leg.ohms()))
+        .collect::<Option<_>>()?;
+    // The pin with the least filter in front of it hears the most
+    let least = behind.into_iter().reduce(f64::max);
+    Some(match least {
+        Some(least) if !read(divider.tap) => at_tap.min(least),
+        _ => at_tap,
+    })
+}
+
+/// The corner frequency of the capacitors from a net to ground with the resistance in front of them, hertz; infinite
+/// without a capacitor, `None` when one has no value
+fn pole(cx: &Ctx, net: NetId, ohms: f64) -> Option<f64> {
     let mut farads = 0.0;
-    for net in joined(cx, divider.tap, 0.0, false) {
+    for net in joined(cx, net, 0.0, false) {
         for edge in cx.conduction().edges_at(net) {
             if let Element::Capacitor(value) = edge.element
                 && cx.power().is_ground(edge.far(net))
@@ -194,7 +218,7 @@ fn corner(cx: &Ctx, divider: &Divider) -> Option<f64> {
         }
     }
     Some(if farads > 0.0 {
-        1.0 / (TAU * divider.source_ohms() * farads)
+        1.0 / (TAU * ohms * farads)
     } else {
         f64::INFINITY
     })
@@ -303,7 +327,7 @@ mod tests {
     fn noisy_dividers() {
         // Thick film R1 and R2 make 2.5 V for the reference of an ADC of 1.9 µV of noise. Right or not judged: R3 and
         // R4 in thin film, R5 and R6 with 47 µF at the tap, R7 and R8 of unknown technology, R9 and R10 in front of
-        // an MCU whose noise nothing states
+        // an MCU whose noise nothing states, R11 and R12 with 47 µF at the ADC, behind R13
         let found = crate::testing::fingerprints(&super::Pas24, "pas-24_current_noise");
         assert_eq!(found, ["PAS-24:part R1|part R2"], "{found:?}");
     }
