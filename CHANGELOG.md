@@ -11,6 +11,15 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `SER-21`: Transistors between RTS, DTR and an MCU that cannot reset it or start its bootloader; channels of an FT2232H.
+- Part data: `reset_capacitor` for reset inputs that take no capacitor straight on the pin, with the PIC32 and AM62x.
+
+### Changed
+
+- `CLK-6`, `CLK-7`: No capacitor asked for straight on the reset pin of a PIC32 or an AM62x.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
