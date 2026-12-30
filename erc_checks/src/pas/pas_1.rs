@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
-        Need::PassiveRoles,
         Need::PassiveTech,
     ],
     overlaps: &["DEC-5", "RAIL-8"],
@@ -280,7 +279,7 @@ inventory::submit!(Registered(&Pas1));
 #[cfg(test)]
 mod tests {
     use crate::Severity;
-    use crate::testing::{report_with, with_lock};
+    use crate::testing::{Row, netlist, report_with, with_lock};
 
     #[test]
     fn kinds_the_datasheets_ask_for() {
@@ -303,6 +302,40 @@ mod tests {
         // C1 is at the output of U1; C3 and C4 decouple other parts on the same rail and are left to PAS-11
         let found = crate::testing::fingerprints(&super::Pas1, "pas-11_class_3_capacitors");
         assert_eq!(found, ["PAS-1:part C1|pin U1.5"], "{found:?}");
+    }
+
+    /// The findings on a board of one chip with one capacitor: the fingerprint and the message
+    fn one_capacitor(chip: Row, value: &str, nets: [&str; 2]) -> Vec<String> {
+        let pins = nets.map(|net| ("~", "passive", net));
+        let design = netlist(&[chip, ("C1", "Device:C", value, &pins)]);
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Pas1], &design, &opts).unwrap();
+        let found = report.findings.iter();
+        found
+            .map(|f| format!("{}: {}", f.fingerprint_names(), f.message))
+            .collect()
+    }
+
+    #[test]
+    fn a_board_where_no_passive_has_a_role() {
+        // Nothing tells the role of a capacitor at VBIAS, and the datasheet still asks for 35 V there
+        let chip: Row = (
+            "U1",
+            "Interface_USB:TPD6S300A",
+            "TPD6S300ARUKR",
+            &[
+                ("VPWR", "power_in", "+3V3"),
+                ("GND", "power_in", "GND"),
+                ("VBIAS", "passive", "/BIAS"),
+            ],
+        );
+        let found = one_capacitor(chip, "100n 16V X7R", ["/BIAS", "GND"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("PAS-1:part C1|pin U1.3: "), "{found}");
+        let found = one_capacitor(chip, "100n 50V X7R", ["/BIAS", "GND"]);
+        assert_eq!(found, Vec::<String>::new());
     }
 
     #[test]
