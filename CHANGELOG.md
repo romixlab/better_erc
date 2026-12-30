@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `SER-21`: Transistors between RTS, DTR and an MCU that cannot reset it or start its bootloader; channels of an FT2232H.
+- `DRV-21`: Gates with a Zener or a diode that stays off are judged.
 - `DRV-15`: Bridges of bipolar transistors and bridges with a current-sense resistor are judged.
 - `LVL-3`: Translators whose only pull-ups are inside them, such as the TXS0102, are judged too.
 - `I2C-5`: Collisions that no setting of an address pin on a jumper or a controller avoids.

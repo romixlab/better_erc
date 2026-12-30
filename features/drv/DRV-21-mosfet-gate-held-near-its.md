@@ -7,4 +7,4 @@ code:
   - erc_checks/src/drv/drv_21.rs
 ---
 
-Missing: gates with a diode, Zener or connector on the network; levels an output drives.
+Missing: gates with a connector on the network or a diode that conducts; levels an output drives.
