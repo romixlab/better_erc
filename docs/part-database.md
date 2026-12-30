@@ -74,6 +74,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `cap_load` | F | | A crystal's specified load capacitance |
 | `cap_load_max` | F | `max` | The load capacitance that an amplifier's output is stable with |
 | `cap_shunt` | F | `max` | A crystal's shunt capacitance C0 |
+| `cc_capacitance` | F | | The capacitance that a port protector or a Type-C controller puts on one CC line, to ground |
 | `clamp_current` | A | `max` | The pulse current that `clamp_voltage` is given at |
 | `clamp_pulse` | s | `max` | The time that this pulse takes to fall to half its peak: 0.001 for a 10/1000 µs pulse |
 | `clamp_voltage` | V | `max` | The clamping voltage of a transient voltage suppressor (TVS) at its rated pulse current |
