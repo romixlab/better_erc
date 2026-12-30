@@ -10,15 +10,19 @@ subjects = ["part J3", "part J4", "part J5", "part J6"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part J7", "part J8"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
-check = "DBG-18"
-subjects = ["net /HDMI1_SCL", "net /HDMI1_SDA"]
+check = "CONN-4"
+subjects = ["part J7"]
 
 [[finding]]
-check = "DBG-18"
-subjects = ["net /HDMI2_SCL", "net /HDMI2_SDA"]
+check = "CONN-4"
+subjects = ["part J8"]
 
 [[finding]]
 check = "DBG-4"
@@ -58,6 +62,10 @@ also = ["IO-6"]
 
 [[finding]]
 check = "LIB-2"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-2"
 subjects = ["part J3"]
 
 [[finding]]
@@ -86,26 +94,6 @@ check = "TEST-4"
 subjects = ["net /GND"]
 
 [[finding]]
-check = "TEST-5"
-subjects = ["net /HDMI1_SCL"]
-cause = "DBG-18"
-
-[[finding]]
-check = "TEST-5"
-subjects = ["net /HDMI1_SDA"]
-cause = "DBG-18"
-
-[[finding]]
-check = "TEST-5"
-subjects = ["net /HDMI2_SCL"]
-cause = "DBG-18"
-
-[[finding]]
-check = "TEST-5"
-subjects = ["net /HDMI2_SDA"]
-cause = "DBG-18"
-
-[[finding]]
 check = "WIRE-1"
 subjects = ["net /+3V3", "pin U1.16"]
 
@@ -124,14 +112,6 @@ subjects = ["net /A_TXD", "pin U1.11"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /B_TXD", "pin U1.10"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /HDMI1_CEC", "net /HDMI1_CK_N", "net /HDMI1_CK_P", "net /HDMI1_D0_N", "net /HDMI1_D0_P", "net /HDMI1_D1_N", "net /HDMI1_D1_P", "net /HDMI1_D2_N", "net /HDMI1_D2_P", "net /HDMI1_HPD", "net /HDMI1_SCL", "net /HDMI1_SDA", "pin J1.1", "pin J1.10", "pin J1.12", "pin J1.13", "pin J1.15", "pin J1.16", "pin J1.18", "pin J1.3", "pin J1.4", "pin J1.6", "pin J1.7", "pin J1.9"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /HDMI2_CEC", "net /HDMI2_CK_N", "net /HDMI2_CK_P", "net /HDMI2_D0_N", "net /HDMI2_D0_P", "net /HDMI2_D1_N", "net /HDMI2_D1_P", "net /HDMI2_D2_N", "net /HDMI2_D2_P", "net /HDMI2_HPD", "net /HDMI2_SCL", "net /HDMI2_SDA", "pin J2.1", "pin J2.10", "pin J2.12", "pin J2.13", "pin J2.15", "pin J2.16", "pin J2.19", "pin J2.3", "pin J2.4", "pin J2.6", "pin J2.7", "pin J2.9"]
 
 [[finding]]
 check = "WIRE-1"

@@ -61,6 +61,11 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-1"
+subjects = ["board seq-1_free_supplies"]
+confidence = "candidate"
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +1V2"]
 

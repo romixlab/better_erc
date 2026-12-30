@@ -70,7 +70,7 @@ subjects = ["net /GATE4", "part Q4"]
 
 [[finding]]
 check = "LIB-1"
-subjects = ["part D1", "part D2"]
+subjects = ["part D21", "part D22"]
 
 [[finding]]
 check = "LIB-1"
@@ -86,7 +86,7 @@ subjects = ["part C1"]
 
 [[finding]]
 check = "LIB-11"
-subjects = ["part D1"]
+subjects = ["part D21"]
 
 [[finding]]
 check = "LIB-11"
@@ -103,6 +103,10 @@ subjects = ["part Q1", "part Q2"]
 [[finding]]
 check = "LIB-11"
 subjects = ["part Q5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D21", "part D5"]
 
 [[finding]]
 check = "TEST-4"
@@ -178,4 +182,4 @@ subjects = ["net /LOAD7", "net /LOAD8", "pin Q6.3", "pin Q6.6"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SIG2", "pin D2.3"]
+subjects = ["net /SIG2", "pin D22.3"]

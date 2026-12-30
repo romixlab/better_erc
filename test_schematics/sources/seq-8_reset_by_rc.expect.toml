@@ -165,9 +165,20 @@ check = "RATE-11"
 subjects = ["net +1V2", "part U6"]
 
 [[finding]]
-check = "SEQ-1"
-subjects = ["board seq-8_reset_by_rc"]
-confidence = "candidate"
+check = "SEQ-7"
+subjects = ["net +1V2", "net +3V3", "part U1"]
+
+[[finding]]
+check = "SEQ-7"
+subjects = ["net +1V2", "net +3V3", "part U2"]
+
+[[finding]]
+check = "SEQ-7"
+subjects = ["net +1V2", "net +3V3", "part U3"]
+
+[[finding]]
+check = "SEQ-7"
+subjects = ["net +1V2", "net +3V3", "part U6"]
 
 [[finding]]
 check = "SEQ-8"

@@ -343,6 +343,10 @@ check = "USB-18"
 subjects = ["net /CC1_8", "net /CC2_8", "part J8"]
 
 [[finding]]
+check = "USB-18"
+subjects = ["net /CC1_J2", "net /CC2_J2", "part J2"]
+
+[[finding]]
 check = "USB-2"
 subjects = ["part J1", "part U1", "pin J1.A5", "pin J1.B5"]
 confidence = "estimate"
@@ -400,10 +404,6 @@ subjects = ["part U1", "pin U1.6"]
 [[finding]]
 check = "USB-20"
 subjects = ["part U5", "pin U5.5"]
-
-[[finding]]
-check = "USB-8"
-subjects = ["part J2", "part R21"]
 
 [[finding]]
 check = "WIRE-1"
