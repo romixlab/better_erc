@@ -17,6 +17,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- A fuse's load is judged at the hottest ambient, by the temperature rerating in the part data (PIN-7).
+- The part database holds the Bel 0685T fuses with their melting I²t and rerating (NET-7).
 - A fuse rated above a connector's contacts is found through diodes and transistors in series (PIN-11).
 - Part numbers of one regulator that switch at different frequencies are reported (RAIL-23).
 - The bulk capacitance check covers converters whose frequency a resistor sets, and step-up and buck-boost ones (DEC-6).

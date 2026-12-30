@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pin/pin_7.rs
 ---
 
-Missing: fault current, the time-current curve, derating over temperature.
+Missing: fault current, the time-current curve.

@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The rated current of a one-time fuse and the current that the project file states for the net behind it.
+**Looks at.** The rated current of a one-time fuse, its temperature rerating in the [part data](../../part-database.md), the hottest ambient, and the current that the project file states for the net behind it.
 
 **What it catches.** A fuse that does not sit between the two currents it has to tell apart: rated so low that the worst-case normal load (all loads on, hot, low input voltage, inrush) ages or blows it, or so high that the fault it is there for (a shorted output, a shorted cable) does not open it in time.
 
@@ -24,11 +24,11 @@
 
 The project file has to state a current: `[nets."NAME"] current`. Without one the check does not run. It goes through the fuse when the fuse is the only way into the net's rail: no regulator on that side and no path around it. When the direction is not clear, nothing is reported.
 
-`max_load` is for 25 °C: set a lower one for a hot enclosure. Whether the fuse opens at the lowest fault current is not checked, because neither the fault current nor the time-current curve is known. Resettable fuses are in [`PIN-10`](pin-10.md).
+`max_load` is for 25 °C. The `max` of `[intent] ambient` is the hottest ambient. Above 25 °C the fuse carries less by its rerating in the part data (`fuse_rerating_70`), on a straight line through 25 °C and 70 °C and on past that; at another ambient than 70 °C the finding is an estimate. For a fuse without that figure, set a lower `max_load` for a hot enclosure. Whether the fuse opens at the lowest fault current is not checked, because neither the fault current nor the time-current curve is known. Resettable fuses are in [`PIN-10`](pin-10.md).
 
 **Fix.** Rating ≥ worst-case normal current / (0.75 × temperature rerating), and an opening time at the expected fault current short enough for the cable and connector (`PIN-11`).
 
-**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current).
+**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current); Littelfuse 466 and 468 datasheets, temperature re-rating curve (0.80 at 70 °C).
 
 <!-- berc:generated (written by `just book`) -->
 
