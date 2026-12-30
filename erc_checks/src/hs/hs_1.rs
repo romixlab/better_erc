@@ -9,7 +9,8 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Element, Mode, Path};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::is_high_speed_lane;
-use erc_model::{EcadPinType, PartId, PinId};
+use erc_analysis::value::format_si;
+use erc_model::{EcadPinType, PartId, PinId, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Hs1;
@@ -23,11 +24,28 @@ static META: CheckMeta = CheckMeta {
     needs: &[
         Need::Graph,
         Need::PartClasses,
+        Need::Values,
         Need::Rails,
         Need::Conduction,
     ],
     overlaps: &[],
-    params: &[MAX_HOPS],
+    params: &[
+        MAX_HOPS,
+        Param {
+            name: "pcie_min",
+            default: 75e-9,
+            unit: "F",
+            doc: "the smallest coupling capacitor of a PCIe lane (176 nF for 8 GT/s)",
+            choices: &[],
+        },
+        Param {
+            name: "pcie_max",
+            default: 265e-9,
+            unit: "F",
+            doc: "the largest coupling capacitor of a PCIe lane",
+            choices: &[],
+        },
+    ],
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -38,6 +56,8 @@ enum Fault {
     Doubled,
     /// A capacitor between a receiver and a connector, whose other side has its own
     Receiver,
+    /// One capacitor in a transmitter's line, of a value outside the range of the bus
+    Value,
 }
 
 /// The part whose pins are judged, the part at the far end, the bus and what is wrong
@@ -77,7 +97,7 @@ impl Check for Hs1 {
                         if to == part || !cx.fitted(to) {
                             continue;
                         }
-                        let Some(fault) = fault(cx, (pin, bus, direction), far, caps.len()) else {
+                        let Some(fault) = fault(cx, (pin, bus, direction), far, &caps) else {
                             continue;
                         };
                         let caps = caps.clone();
@@ -140,7 +160,7 @@ fn fault(
     cx: &Ctx,
     (pin, bus, direction): (PinId, &str, Direction),
     far: PinId,
-    caps: usize,
+    caps: &[PartId],
 ) -> Option<Fault> {
     let b = cx.board();
     let (own, to) = (b.pin(pin).part, b.pin(far).part);
@@ -163,13 +183,22 @@ fn fault(
         return None;
     }
     if direction == Direction::Rx {
-        return (connector && bus == "PCIe" && caps > 0).then_some(Fault::Receiver);
+        return (connector && bus == "PCIe" && !caps.is_empty()).then_some(Fault::Receiver);
     }
     match caps {
-        0 if is_chip(cx, own) && (connector || is_chip(cx, to)) => Some(Fault::Missing),
-        0 | 1 => None,
+        [] if is_chip(cx, own) && (connector || is_chip(cx, to)) => Some(Fault::Missing),
+        [] => None,
+        [cap] => (bus == "PCIe" && is_off_range(cx, *cap)).then_some(Fault::Value),
         _ => Some(Fault::Doubled),
     }
+}
+
+/// Whether the value of a PCIe line's capacitor is outside the range; unknown values are not
+fn is_off_range(cx: &Ctx, cap: PartId) -> bool {
+    // A value read from text may be off its limit by rounding
+    let range = cx.param(&META, "pcie_min") * (1.0 - 1e-9)..=cx.param(&META, "pcie_max") * (1.0 + 1e-9);
+    let value = cx.values().get(cap).value;
+    value.is_some_and(|farads| !range.contains(&farads))
 }
 
 fn finding(cx: &Ctx, (part, to, bus, fault): Link, lanes: &BTreeMap<PinId, Lane>) -> Finding {
@@ -199,8 +228,32 @@ fn finding(cx: &Ctx, (part, to, bus, fault): Link, lanes: &BTreeMap<PinId, Lane>
             ),
             format!("connect the receive lines of {own} to {far} without capacitors"),
         ),
+        Fault::Value => {
+            let values: BTreeSet<String> = caps
+                .iter()
+                .filter_map(|cap| cx.values().get(*cap).value)
+                .map(|farads| format_si(farads, Unit::Farad))
+                .collect();
+            let values: Vec<String> = values.into_iter().collect();
+            let [min, max] =
+                ["pcie_min", "pcie_max"].map(|name| format_si(cx.param(&META, name), Unit::Farad));
+            (
+                format!(
+                    "{bus} lines that {own} sends to {far} have AC coupling capacitors of {} ({cap_names}), the bus takes {min} to {max}: {ways}",
+                    and_list(&values)
+                ),
+                "220 nF in each line, which every PCIe rate takes".to_owned(),
+            )
+        }
     };
-    cx.finding(&META)
+    let mut f = cx.finding(&META);
+    if fault == Fault::Value {
+        for name in ["pcie_min", "pcie_max"] {
+            let shown = format_si(cx.param(&META, name), Unit::Farad);
+            f = f.fact(name, shown, cx.param_source(&META, name));
+        }
+    }
+    f
         .parts([part, to])
         .nets(lanes.keys().filter_map(|p| b.pin(*p).net))
         .related_parts(caps)
@@ -238,6 +291,18 @@ mod tests {
                 "HS-1:net /E_TX_N|net /E_TX_P|part J3|part U7",
                 "HS-1:net /G_ML_N|net /G_ML_P|part J5|part U9",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn capacitor_values() {
+        // U1 sends to U2 over 10 nF. Right: back over 220 nF, U3 to U4 over 100 nF, and back over capacitors without a
+        // value
+        let found = crate::testing::fingerprints(&Hs1, "hs-1_capacitor_values");
+        assert_eq!(
+            found,
+            ["HS-1:net /A_TX_N|net /A_TX_P|part U1|part U2"],
             "{found:?}"
         );
     }

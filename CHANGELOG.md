@@ -19,6 +19,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- PCIe coupling capacitors are checked for their value, 75 to 265 nF (HS-1).
+- The clock of a quad SPI memory is compared with IO1 to IO3 too (HS-3).
+- The path from radio to antenna is followed through filters and baluns (RF-4).
 - Type-C terminations are checked at the ports of a USB hub and on linked boards (USB-8).
 - Self-powered USB devices: a port with VBUS open is a finding; a pull-up on D- counts too (USB-12).
 - USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
