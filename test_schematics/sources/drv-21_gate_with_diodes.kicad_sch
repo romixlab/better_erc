@@ -318,7 +318,7 @@
 	(label "GATE2" (at 149.86 121.92 0) (effects (font (size 1.27 1.27))) (uuid "d21d10de-0000-4000-8000-000000000078"))
 	(symbol (lib_id "Device:D_Schottky") (at 198.12 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d21d10de-0000-4000-8000-000000000079")
 		(property "Reference" "D2" (at 198.87 117.11 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "1N4148" (at 198.87 119.11 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "BAT54" (at 198.87 119.11 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "" (at 198.12 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 198.12 118.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d21d10de-0000-4000-8000-000000000080"))
