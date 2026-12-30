@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `BOM-7` lists debug connectors and firmware LEDs that every build places.
 - `BOM-18` lists optional datasheet parts that the board leaves out.
+- `LIB-1` reports symbols with a datasheet's pin names at other pads.
 - `LIB-11` compares the pins of transistors, diodes and shunt references with the pads their datasheet names.
 - `LIB-11` reports diodes, LEDs and polarized capacitors turned round on footprints of KiCad's libraries.
 - `LIB-18` reports mirrored footprints of packages with a tab: TO-252, TO-263, SOT-223.

@@ -21,8 +21,8 @@ fn states_pin_order(name: &str) -> bool {
     })
 }
 
-/// The footprint of a part: its library name, and whether its pads are known to have the numbers of the package's leads
-fn has_the_numbers_of_its_package(cx: &Ctx, part: PartId) -> bool {
+/// Whether the pads of a part's footprint are known to have the numbers of its package's leads
+pub(super) fn has_the_numbers_of_its_package(cx: &Ctx, part: PartId) -> bool {
     let Some(lib_id) = cx.view().field(part, "Footprint") else {
         return false;
     };
@@ -86,6 +86,11 @@ fn compared<'c>(
         })
     });
     Some(pins.collect())
+}
+
+/// Whether the part is one whose ends `LIB-11` compares with these pad names
+pub(super) fn is_compared(cx: &Ctx, part: PartId, names: &BTreeMap<String, String>) -> bool {
+    compared(cx, part, names).is_some_and(|pins| !pins.is_empty())
 }
 
 /// The pins whose name tells another end than the datasheet does, `pad 1 is D in the symbol and G in the datasheet`
