@@ -17,6 +17,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- A fuse rated above a connector's contacts is found through diodes and transistors in series (PIN-11).
 - Part numbers of one regulator that switch at different frequencies are reported (RAIL-23).
 - The bulk capacitance check covers converters whose frequency a resistor sets, and step-up and buck-boost ones (DEC-6).
 - A resistor from a rail to ground is judged by its rated power, or that of its case size (SHORT-4).

@@ -71,26 +71,56 @@ fn carries(cx: &Ctx, fuse: PartId) -> Option<Rated> {
     })
 }
 
-/// The nets on one side of a fuse that all its current can get to: behind nothing that limits or shares it
-fn side(cx: &Ctx, fuse: PartId, net: NetId) -> BTreeSet<NetId> {
+/// Whether a link passes all the current of a fuse, both ways: nothing that limits, shares or steers it
+fn joins(cx: &Ctx, fuse: PartId, l: &Link) -> bool {
     let shunt = cx.param(&META, "shunt_ohms");
     let nodes = &cx.power().switching_nodes;
-    let passes = |l: &Link| {
-        l.part != fuse
-            && !nodes.contains(&l.a)
-            && !nodes.contains(&l.b)
-            && match l.kind {
-                LinkKind::Ferrite
-                | LinkKind::Inductor
-                | LinkKind::Jumper
-                | LinkKind::NetTie
-                | LinkKind::Internal
-                | LinkKind::Switch => true,
-                LinkKind::Resistor => l.ohms.is_some_and(|ohms| ohms <= shunt),
-                LinkKind::Fuse | LinkKind::Diode | LinkKind::Transistor => false,
-            }
-    };
+    l.part != fuse
+        && !nodes.contains(&l.a)
+        && !nodes.contains(&l.b)
+        && match l.kind {
+            LinkKind::Ferrite
+            | LinkKind::Inductor
+            | LinkKind::Jumper
+            | LinkKind::NetTie
+            | LinkKind::Internal
+            | LinkKind::Switch => true,
+            LinkKind::Resistor => l.ohms.is_some_and(|ohms| ohms <= shunt),
+            LinkKind::Fuse | LinkKind::Diode | LinkKind::Transistor => false,
+        }
+}
+
+/// The nets on one side of a fuse that all its current can get to
+fn side(cx: &Ctx, fuse: PartId, net: NetId) -> BTreeSet<NetId> {
+    let passes = |l: &Link| joins(cx, fuse, l);
     cx.feeds().region([net], &passes).into_keys().collect()
+}
+
+/// Which way the current of a fuse runs on one side of it, seen from the fuse
+#[derive(Clone, Copy, PartialEq)]
+enum Flow {
+    Away,
+    Towards,
+}
+
+/// `near` with the rails that the fuse's current gets to, or comes from, through diodes and transistors in series
+fn beyond(cx: &Ctx, fuse: PartId, near: &BTreeSet<NetId>, flow: Flow) -> BTreeSet<NetId> {
+    let mut found = near.clone();
+    let mut open: Vec<NetId> = near.iter().copied().collect();
+    while let Some(net) = open.pop() {
+        for l in cx.feeds().links_at(net) {
+            let far = if l.a == net { l.b } else { l.a };
+            let from = if flow == Flow::Away { net } else { far };
+            let in_series = matches!(l.kind, LinkKind::Diode | LinkKind::Transistor)
+                && l.part != fuse
+                && l.other(from).is_some()
+                && cx.power().is_rail(far);
+            if (in_series || joins(cx, fuse, l)) && found.insert(far) {
+                open.push(far);
+            }
+        }
+    }
+    found
 }
 
 /// Whether the board makes the supply of these nets itself, or a battery does
@@ -136,7 +166,18 @@ fn overrated(cx: &Ctx, fuse: PartId) -> Vec<Finding> {
         if made(cx, own) {
             continue;
         }
-        let found = connectors(cx, own);
+        let mut found = connectors(cx, own);
+        if found.is_empty() {
+            // The current comes from the side with the source or the plug
+            let is_load = made(cx, other) || !connectors(cx, other).is_empty();
+            let flow = if is_load { Flow::Away } else { Flow::Towards };
+            let wider = beyond(cx, fuse, own, flow);
+            // A path around the fuse, or a source that feeds the connector too
+            if wider.contains(&link.a) && wider.contains(&link.b) || made(cx, &wider) {
+                continue;
+            }
+            found = connectors(cx, &wider);
+        }
         // Between connectors alone, several on one side may share the current
         if found.len() > 1 && !made(cx, other) {
             continue;
@@ -223,6 +264,18 @@ mod tests {
                 "PIN-11:part F2|part J3",
                 "PIN-11:part F5|part J1",
             ],
+            "{found:?}"
+        );
+    }
+    #[test]
+    fn connectors_behind_a_diode_or_a_transistor() {
+        // F1 (3 A) feeds J2 (1 A) through the transistor Q1; the diode D1 passes the supply of J3 (1 A) to F2 (3 A).
+        // Right or not judged: F3 (1 A) in front of Q3 and J5 (1 A), F4 (3 A) with J6 (1 A) behind the diode D4, which
+        // passes current only from J6
+        let found = crate::testing::fingerprints(&Pin11, "pin-11_series_switches");
+        assert_eq!(
+            found,
+            ["PIN-11:part F1|part J2", "PIN-11:part F2|part J3"],
             "{found:?}"
         );
     }

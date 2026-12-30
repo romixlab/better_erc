@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pin/pin_11.rs
 ---
 
-Missing: cables, traces, a connector behind a transistor or diode.
+Missing: cables and traces: no source states what they carry.
