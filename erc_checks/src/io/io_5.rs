@@ -12,6 +12,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
+    // Only supplies need the power states, and without a source none of them counts as on: outputs are judged anyway
     needs: &[
         Need::Graph,
         Need::PartClasses,
@@ -19,7 +20,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PowerStates,
     ],
     overlaps: &[],
     params: &[],
@@ -47,5 +47,20 @@ mod tests {
         // ports nothing states (IO-4)
         let found = crate::testing::fingerprints(&super::Io5, "io-4_default_states");
         assert_eq!(found, ["IO-5:net +VIO_E|part Q11|part Q12"], "{found:?}");
+    }
+
+    #[test]
+    fn outputs_on_a_board_without_a_source() {
+        // J1 is moved off its wires, so nothing brings +5V in, and the ports of U1 are stated as high-Z
+        let sheet =
+            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = sheet
+            .replace("(at 30.48 35.56 0) (unit 1)", "(at 30.48 535.56 0) (unit 1)")
+            .replace(
+                r#"(property "Reference" "U1" "#,
+                r#"(property "default_gpio_state" "high_z" (at 0 0 0)) (property "Reference" "U1" "#,
+            );
+        let found = crate::testing::fingerprints_of(&super::Io5, &sheet);
+        assert_eq!(found, ["IO-5:net /BUS|pin U3.4|pin U4.4"], "{found:?}");
     }
 }

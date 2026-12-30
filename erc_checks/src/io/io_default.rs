@@ -440,12 +440,30 @@ fn is_output(cx: &Ctx, pin: PinId) -> bool {
     has_stage && !p.name.ends_with('\'') && !p.name.eq_ignore_ascii_case("Q7S")
 }
 
-/// An output that its enable surely has on in the default state
+/// An output that its enable, and the chip selects of its part, surely have on in the default state
 fn driving(cx: &Ctx, pin: PinId) -> Option<Output> {
     let enable = enable_of(cx, pin)?;
     let on_high = on_level(cx, enable)?;
-    let (high, ports) = enable_level(cx, enable)?;
+    let (high, mut ports) = enable_level(cx, enable)?;
+    ports.extend(selecting(cx, cx.board().pin(pin).part)?);
     (high == on_high).then_some(Output { pin, enable, ports })
+}
+
+/// The ports that leave each chip select of a part active in the default state; `None` when one is not surely active
+fn selecting(cx: &Ctx, part: PartId) -> Option<Deciding> {
+    let is_select = |u: PinUse| matches!(u, PinUse::ChipSelect { .. });
+    let mut out = Deciding::new();
+    for pin in cx.pins().of_part(cx.view(), part, is_select) {
+        let Some(PinUse::ChipSelect { active_low }) = cx.pins().what(pin) else {
+            return None;
+        };
+        let (high, ports) = enable_level(cx, pin)?;
+        if high == active_low {
+            return None;
+        }
+        out.extend(ports);
+    }
+    Some(out)
 }
 
 /// The output enable of an output: the only one of the part, or that of its channel where the channels of all outputs
@@ -472,7 +490,8 @@ fn enable_of(cx: &Ctx, output: PinId) -> Option<PinId> {
     enables.into_iter().find(|pin| channel(*pin) == Some(own))
 }
 
-/// The level of an output enable in the default state, `true` for high, with the ports that leave it there
+/// The level of an output enable or chip select in the default state, `true` for high, with the ports that leave it
+/// there
 fn enable_level(cx: &Ctx, enable: PinId) -> Option<(bool, Deciding)> {
     let net = cx.board().pin(enable).net?;
     if cx.power().is_ground(net) {

@@ -12,6 +12,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
+    // Only supplies need the power states, and without a source none of them counts as on: outputs are judged anyway
     needs: &[
         Need::Graph,
         Need::PartClasses,
@@ -19,7 +20,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PowerStates,
     ],
     overlaps: &["IO-5"],
     params: &[],
@@ -62,5 +62,40 @@ mod tests {
         // U2 and U3 drive /DOUT together, both on by the pull-down of their one enable line
         let found = crate::testing::fingerprints(&super::Io4, "io-4_shared_enable");
         assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn outputs_on_a_board_without_a_source() {
+        // J1 is moved off its wires, so nothing brings +5V in: the supplies are not judged, the buffers are
+        let sheet =
+            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = sheet.replace(
+            "(at 30.48 35.56 0) (unit 1)",
+            "(at 30.48 535.56 0) (unit 1)",
+        );
+        let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
+        assert_eq!(found, ["IO-4:net /BUS|pin U3.4|pin U4.4"], "{found:?}");
+    }
+
+    #[test]
+    fn outputs_behind_a_chip_select() {
+        // The input of each buffer is made a chip select. U10 has those of U3 and U4 low, so both are selected; with
+        // the ports of U10 high neither drives
+        let sheet =
+            include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");
+        let sheet = sheet.replace(r#"(name "A" "#, r#"(name "~{CS}" "#);
+        let supplies = "IO-4:net +VIO_A|part Q1|part Q2";
+        let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
+        assert_eq!(
+            found,
+            [supplies, "IO-4:net /BUS|pin U3.4|pin U4.4"],
+            "{found:?}"
+        );
+        let sheet = sheet.replace(
+            r#""default_gpio_state" "low""#,
+            r#""default_gpio_state" "high""#,
+        );
+        let found = crate::testing::fingerprints_of(&super::Io4, &sheet);
+        assert_eq!(found, [supplies], "{found:?}");
     }
 }
