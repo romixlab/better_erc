@@ -1,7 +1,7 @@
 //! The DC levels at an op-amp's pins that the netlist settles, for `ANA-6` and `ANA-7`.
 //!
-//! Only rails, the ranges the project file states and the resistors between them give a level. A net that a connector,
-//! a transistor, a diode, a switch or an IC may drive has none.
+//! Only rails, the outputs of voltage references, the ranges the project file states and the resistors between them
+//! give a level. A net that a connector, a transistor, a diode, a switch or another IC may drive has none.
 
 use super::adc_levels::{Source, source};
 use super::connected;
@@ -11,6 +11,7 @@ use crate::lvl::level_links::Network;
 use erc_analysis::analog::{AmpUnit, amp_supplies};
 use erc_analysis::conduction::{Edge, Element, inner};
 use erc_analysis::graph::net_pins;
+use erc_analysis::pins::PinUse;
 use erc_analysis::power_tree::VoltageBy;
 use erc_analysis::value::format_si;
 use erc_model::part_data::PartEntry;
@@ -26,11 +27,41 @@ pub(super) fn rail_range(cx: &Ctx, net: NetId) -> Option<(f64, f64)> {
     if cx.power().is_ground(net) {
         return Some((0.0, 0.0));
     }
-    let (span, by) = cx.power_tree().voltage(net)?.value;
+    let Some(stated) = cx.power_tree().voltage(net) else {
+        return reference(cx, net).map(|figure| (figure.volts, figure.volts));
+    };
+    let (span, by) = stated.value;
     Some(match by {
         VoltageBy::Project => (span.min, span.max),
         _ => (span.nominal, span.nominal),
     })
+}
+
+/// The output of a voltage reference, by its part data
+struct ReferenceOutput<'e> {
+    volts: f64,
+    doc: &'e str,
+}
+
+/// The voltage reference that drives a net; `None` with two of them, or without its voltage in the part data
+fn reference<'c>(cx: &'c Ctx, net: NetId) -> Option<ReferenceOutput<'c>> {
+    let b = cx.board();
+    let mut found: Option<(PartId, ReferenceOutput)> = None;
+    for pin in net_pins(b, net) {
+        let part = b.pin(pin).part;
+        if !cx.fitted(part) || cx.pins().what(pin) != Some(PinUse::PowerOutput) {
+            continue;
+        }
+        let figure = cx.part_data().get(part)?.data.figures.get("reference_voltage")?;
+        let output = ReferenceOutput {
+            volts: figure.typ?,
+            doc: &figure.doc,
+        };
+        if found.replace((part, output)).is_some_and(|(p, _)| p != part) {
+            return None;
+        }
+    }
+    found.map(|(_, output)| output)
 }
 
 /// One end of a rail's range: the high one or the low one, with `fixed` held at its voltage
@@ -59,7 +90,7 @@ pub(super) fn dc_level(
     reader: PinId,
     volts: &dyn Fn(NetId) -> Option<f64>,
 ) -> Option<DcLevel> {
-    if cx.power().is_power_net(net) {
+    if cx.power().is_power_net(net) || reference(cx, net).is_some() {
         return Some(DcLevel {
             volts: volts(net)?,
             ohms: 0.0,
@@ -173,8 +204,12 @@ pub(super) fn with_rails<'c, 'a>(
     let b = cx.board();
     let mut f = f.related_nets(rails.iter().copied());
     for net in rails {
-        let (Some((low, high)), Some(fact)) = (rail_range(cx, *net), cx.power_tree().voltage(*net))
-        else {
+        let source = cx
+            .power_tree()
+            .voltage(*net)
+            .map(|fact| fact.source.clone())
+            .or_else(|| Some(datasheet(reference(cx, *net)?.doc)));
+        let (Some((low, high)), Some(source)) = (rail_range(cx, *net), source) else {
             continue;
         };
         let volts = |v: f64| format_si(v, Unit::Volt);
@@ -186,7 +221,7 @@ pub(super) fn with_rails<'c, 'a>(
         f = f.fact(
             format!("voltage of {}", b.net(*net).name),
             text,
-            fact.source.clone(),
+            source,
         );
     }
     f

@@ -20,7 +20,7 @@
 
 **Example.** An LM358 on 3.3 V as a high-side current-sense difference amplifier with the inputs at 3.3 V: the LM358 is specified for a common-mode voltage from V− to V+ − 2 V, so 1.3 V is the top of its range and the amplifier reads garbage. A TLV9004 follower has a rail-to-rail input (V− − 0.1 V to V+ + 0.1 V), so a 0-5 V input is in range on a 5 V supply.
 
-**How to check.** For each op-amp input, the lowest and highest level that rails, dividers and nets with a `voltage` range in the project file (`CFG-2`) set there, against the common-mode range in the part data (`in_footroom`, `in_headroom`). An input that another IC, a transistor or a connector without a stated range drives has no known level and needs a look by hand. An input tied straight to a net far beyond the supply is reported by `ANA-8` instead.
+**How to check.** For each op-amp input, the lowest and highest level that rails, voltage references with their output in the part data (`reference_voltage`), dividers and nets with a `voltage` range in the project file (`CFG-2`) set there, against the common-mode range in the part data (`in_footroom`, `in_headroom`). An input that any other IC, a transistor or a connector without a stated range drives has no known level and needs a look by hand. An input tied straight to a net far beyond the supply is reported by `ANA-8` instead.
 
 The defaults of `clamp_margin` and `clamp_resistor` are chosen values, not datasheet figures.
 
