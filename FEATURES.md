@@ -919,7 +919,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-44 Page panels and filters](features/view/VIEW-44-page-panels.md): A rail of page icons with the groups of the page beside it; a click on a group filters every view of the page.
 - ✅ [VIEW-45 Findings panel](features/view/VIEW-45-findings-panel.md): Panel of the Findings page: the findings by severity, check and sheet.
 - ✅ [VIEW-46 Power panel](features/view/VIEW-46-power-panel.md): Panel of the Power page: the rails with voltage and state; a click selects one and scrolls to it.
-- ✅ [VIEW-47 Boards panel](features/view/VIEW-47-boards-panel.md): Panel of the Boards page: the boards with the number of their links; a click shows the links of one.
+- ✅ [VIEW-47 Boards panel](features/view/VIEW-47-boards-panel.md): Panel of the Boards page: the boards with the number of their links; a click brings one out with its links.
 - ✅ [VIEW-48 Buses panel](features/view/VIEW-48-buses-panel.md): Panel of the Buses page: the I2C buses by name and the other interfaces by kind.
 - ✅ [VIEW-49 MCU pins panel](features/view/VIEW-49-mcu-panel.md): Panel of the MCU pins page: the controllers with the number of their conflicts.
 - ✅ [VIEW-50 Compare page](features/view/VIEW-50-compare-page.md): Two revisions of a design and its linked boards compared: the changed nets, parts, BOM lines and findings, grouped.
@@ -939,6 +939,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes, when that is closed, whether it conducts now, and the page.
 - ✅ [VIEW-66 Glow of nets with power](features/view/VIEW-66-powered-net-glow.md): Nets that are on glow on the Sheets page, and charge moves along their wires from the source to the loads.
 - 🚧 [VIEW-67 3D mouse in the app](features/view/VIEW-67-spacemouse-in-the-app.md): A 3D mouse moves and zooms the sheets, circuits and diagrams; its buttons open pie menus.
+- ✅ [VIEW-68 Colours of boards](features/view/VIEW-68-board-colours.md): Each board of a design with linked boards has a colour of its own, a small mark beside its name on every page and on its tab.
 
 ## App (`APP`)
 
@@ -955,6 +956,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
 - 🚧 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.
 - ✅ [APP-13 Back and forward](features/app/APP-13-back-and-forward.md): *Go back* and *Go forward* step through the pages, projects, sheets, selections, filters and trace starts, also with the side buttons of the mouse.
+- ✅ [APP-14 Linked boards as projects](features/app/APP-14-linked-boards-as-projects.md): Each board that a design links opens once as a project of its own, a tab behind the design.
 
 ## Tools (`TOOL`)
 

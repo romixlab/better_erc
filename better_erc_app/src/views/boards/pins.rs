@@ -12,6 +12,9 @@ use ve_theme::{Tone, UiExt};
 const ROW_HEIGHT: f32 = 22.0;
 /// Before the person drags the column's edge
 const NET_WIDTH: f32 = 140.0;
+/// The least width of the pins at each end, and the most: a long name of a board does not push the nets out of sight
+const PIN_WIDTHS: [f32; 2] = [60.0, 108.0];
+const PIN_WIDTH_MAX: f32 = 220.0;
 /// Below this the table scrolls sideways
 const TABLE_WIDTH_MIN: f32 = 1040.0;
 /// The room of the plug's picture
@@ -81,6 +84,9 @@ pub(super) fn head(ui: &mut Ui, link: &Link, picked: usize) -> Option<usize> {
 
 fn facts(ui: &mut Ui, link: &Link, picked: usize) -> Option<usize> {
     ui.horizontal_wrapped(|ui| {
+        for end in [&link.host, &link.far] {
+            draw::board_mark(ui, &end.board);
+        }
         ui.strong(format!("{} – {}", place(&link.host), place(&link.far)))
             .on_hover_text("The two connectors that are plugged into each other");
         ui.muted_label(&link.pairing)
@@ -216,15 +222,27 @@ pub(super) fn table(
                 .clip(true)
                 .resizable(true)
         };
+        let [host, far] = [
+            pin_width(
+                ui,
+                PIN_WIDTHS[0],
+                way.rows.iter().filter_map(|r| r.host.as_ref()),
+            ),
+            pin_width(
+                ui,
+                PIN_WIDTHS[1],
+                way.rows.iter().filter_map(|r| r.far.as_ref()),
+            ),
+        ];
         let mut table = TableBuilder::new(ui)
             .striped(true)
             .auto_shrink(false)
             .cell_layout(Layout::left_to_right(Align::Center))
-            .column(Column::exact(60.0).clip(true))
+            .column(Column::exact(host).clip(true))
             .column(Column::exact(72.0).clip(true))
             .column(net())
             .column(Column::exact(120.0).clip(true))
-            .column(Column::exact(108.0).clip(true))
+            .column(Column::exact(far).clip(true))
             .column(Column::exact(72.0).clip(true))
             .column(net())
             .column(Column::exact(120.0).clip(true))
@@ -247,6 +265,12 @@ pub(super) fn table(
                 });
             });
     });
+}
+
+/// The width of the column with these pins: the number of a contact is at the end of its name and must show
+fn pin_width<'a>(ui: &Ui, least: f32, pins: impl Iterator<Item = &'a Pin>) -> f32 {
+    let widths = pins.map(|p| draw::name_width(ui, &p.pin.name).ceil());
+    widths.fold(least, f32::max).min(PIN_WIDTH_MAX)
 }
 
 fn pins(row: &PinRow) -> impl Iterator<Item = &Pin> {

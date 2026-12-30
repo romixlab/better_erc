@@ -5,6 +5,7 @@ use super::page::{self, Pages};
 use super::query::{Findings, Key, Row, WaiverState};
 use super::sign::{self, sign};
 use super::{copy, query, waive};
+use crate::draw;
 use crate::session::{Focus, Request};
 use better_erc::workspace::query::FindingRow;
 use egui::{CursorIcon, Id, Label, RichText, ScrollArea, Sense, Ui};
@@ -216,7 +217,10 @@ fn place(ui: &mut Ui, row: &Row) {
     ui.section_header("Where", "The board and the state it was found in");
     Facts::new("where").show(ui, |facts| {
         facts.fact("Project", found.project.to_string(), "");
-        facts.fact("Board", &found.board, "");
+        facts.row("Board", |ui| {
+            draw::board_mark_named(ui, &found.project, &found.board);
+            ui.label(&found.board);
+        });
         if !found.states.is_empty() {
             let help = "It shows only in these states, not in All on";
             facts.fact("States", found.states.join("; "), help);

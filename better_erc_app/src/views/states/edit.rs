@@ -3,13 +3,14 @@
 
 use super::query::ProjectStates;
 use super::words;
+use crate::draw;
 use crate::session::Request;
 use better_erc::checks::project_file::StateDef;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::checks::project_file::nets::NetVoltage;
 use better_erc::workspace::ProjectName;
 use better_erc::workspace::states::{ALL_ON, OFF, SwitchKey, SwitchKind};
-use egui::{Context, Grid, Id, Key, Modifiers, ScrollArea, Ui};
+use egui::{Context, Grid, Id, Key, Modifiers, ScrollArea, Ui, WidgetText};
 use std::collections::BTreeSet;
 use ve_theme::props::{TextField, TextFieldResponse};
 use ve_theme::{ActionButton, ConfirmButton, Dialog, DialogOutcome, Tone, UiExt};
@@ -416,7 +417,9 @@ impl Row {
             format!("{board}, a linked board, has the rail: its own project file states it")
         });
         if known.stated.contains(&self.net) || known.nets.contains(&self.net) {
-            ui.label(&name).on_hover_text(words::plain(&self.net));
+            let coloured = draw::board_text(ui, &known.project, &name, None, |text| text);
+            let text = coloured.map_or_else(|| WidgetText::from(&name), WidgetText::from);
+            ui.label(text).on_hover_text(words::plain(&self.net));
         } else {
             let why = "The project's boards have no net of this name";
             ui.muted_label(&name).on_hover_text(why);

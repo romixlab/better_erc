@@ -7,7 +7,8 @@ use crate::draw::{PanelRow, content};
 use crate::session::{GroupFilter, Request, Session};
 use better_erc::workspace::query::{SheetRow, SheetTree};
 use better_erc::workspace::{Item, ItemRef, Scope};
-use egui::Ui;
+use egui::collapsing_header::CollapsingState;
+use egui::{Id, Ui};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use ve_theme::UiExt;
@@ -30,6 +31,10 @@ impl GroupFilter for SheetsFilter {
             Item::Sheet(path) => path.name.clone(),
             _ => self.0.to_string(),
         }
+    }
+
+    fn item(&self) -> Option<&ItemRef> {
+        Some(&self.0)
     }
 }
 
@@ -74,21 +79,77 @@ fn show(
             let gap = ui.tokens().space.m;
             ui.add_space(gap);
         }
+        // The sheets of one board alone need no name over them
+        let under = usize::from(trees.len() > 1);
+        if under > 0 && !heading(ui, tree, (current, marked)) {
+            continue;
+        }
         if tree.sheets.is_empty() {
             ui.muted_label(format!("{} has no sheets.", tree.board.name));
         }
         for sheet in &tree.sheets {
             let item = &sheet.sheet.item;
             let is = (current == Some(item), marked.contains(item));
-            row(ui, scope, (sheet, changes), is, out);
+            row(ui, scope, (sheet, sheet.depth + under, changes), is, out);
         }
     }
+}
+
+/// The row over the sheets of a board, which a click folds away and shows again; whether they show
+fn heading(
+    ui: &mut Ui,
+    tree: &SheetTree,
+    (current, marked): (Option<&ItemRef>, &BTreeSet<ItemRef>),
+) -> bool {
+    let name = &tree.board.name;
+    let id = Id::new(("sheets of board", tree.board.item.to_string()));
+    let mut fold = CollapsingState::load_with_default_open(ui.ctx(), id, true);
+    let is_open = fold.is_open();
+    let count = match tree.sheets.len() {
+        1 => "1 sheet".to_owned(),
+        n => format!("{n} sheets"),
+    };
+    // What a row of the folded ones would show
+    let has = |is: &dyn Fn(&ItemRef) -> bool| {
+        let mut sheets = tree.sheets.iter();
+        !is_open && sheets.any(|s| is(&s.sheet.item))
+    };
+    let is_marked = has(&|sheet| marked.contains(sheet));
+    let row = PanelRow {
+        icon: match (is_open, is_marked) {
+            (true, _) => ph::CARET_DOWN.into(),
+            (false, false) => ph::CARET_RIGHT.into(),
+            (false, true) => tree_marks::ICON,
+        },
+        label: name,
+        count: &count,
+        depth: 0,
+        is_on: true,
+        is_current: has(&|sheet| current == Some(sheet)),
+        about: Some(&tree.board.item),
+    };
+    let response = row.show(ui).on_hover_ui(|ui| {
+        ui.strong(name);
+        ui.label(format!("Board of {}, {count}", tree.board.item.project));
+        if is_marked {
+            ui.label("A sheet of it shows the selection");
+        }
+        ui.muted_label(match is_open {
+            true => "Click: fold its sheets away",
+            false => "Click: show its sheets",
+        });
+    });
+    if response.clicked() {
+        fold.toggle(ui);
+        fold.store(ui.ctx());
+    }
+    fold.is_open()
 }
 
 fn row(
     ui: &mut Ui,
     scope: &Scope,
-    (sheet, changes): (&SheetRow, &Known),
+    (sheet, depth, changes): (&SheetRow, usize, &Known),
     (is_current, is_marked): (bool, bool),
     out: &mut Vec<Request>,
 ) {
@@ -108,9 +169,10 @@ fn row(
         },
         label: name,
         count: &count,
-        depth: sheet.depth,
+        depth,
         is_on: sheet.is_drawn,
         is_current,
+        about: None,
     };
     let response = row
         .show(ui)

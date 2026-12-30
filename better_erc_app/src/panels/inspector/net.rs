@@ -36,7 +36,9 @@ pub(crate) fn show(
         NetPower::Rail { .. } => "rail",
         NetPower::Signal => "signal",
     };
-    title(ui, &row.net.name, "net", role);
+    // One over several boards names each of them below
+    let on = (row.members.len() < 2).then_some(&row.net.item);
+    title(ui, (&row.net.name, on), "net", role);
     facts(ui, |f| {
         f.row("Voltage", |ui| voltage(ui, focus, net, stated, out));
         f.row("Project file", |ui| in_file(ui, net, more, out));
@@ -58,7 +60,10 @@ pub(crate) fn show(
                             item: member.clone(),
                             name: member_name(member),
                         };
-                        draw::name(ui, focus, &named, &row.members, out);
+                        ui.horizontal(|ui| {
+                            draw::board_mark(ui, member);
+                            draw::name(ui, focus, &named, &row.members, out);
+                        });
                     }
                 })
             });

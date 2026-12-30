@@ -3,10 +3,12 @@
 use super::diagram::{Asked, Picture};
 use super::query::{Click, PowerMap, Rail, bare, click};
 use super::switch::Menu;
+use crate::draw;
 use crate::session::{Focus, Request};
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{Named, Supply};
 use egui::text::{LayoutJob, TextFormat, TextWrapping};
-use egui::{Response, ScrollArea, Sense, Stroke, TextStyle, Ui, vec2};
+use egui::{Response, RichText, ScrollArea, Sense, Stroke, TextStyle, Ui, vec2};
 use ve_device::{LineShown, Number, PanelLine, State, WordSwitch, sign};
 use ve_diagram::Item;
 use ve_theme::UiExt;
@@ -102,7 +104,8 @@ fn line(
     }
     let row = ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
-        let named = name_cell(ui, short, &from).on_hover_text(format!("{name}, {from}"));
+        let named = name_cell(ui, (&rail.row.net.item, short), &from)
+            .on_hover_text(format!("{name}, {from}"));
         (named, panel_line(ui, panel, asked, &rail.row.supply))
     });
     let (named, shown) = row.inner;
@@ -156,16 +159,21 @@ fn panel_line(
 }
 
 /// The name of a rail with what feeds it, in the room the line leaves
-fn name_cell(ui: &mut Ui, name: &str, from: &str) -> Response {
+fn name_cell(ui: &mut Ui, (net, name): (&ItemRef, &str), from: &str) -> Response {
     let height = ui.spacing().interact_size.y.max(28.0);
     let width = (ui.available_width() - LINE_WIDTH).max(NAME_WIDTH);
     let (rect, cell) = ui.allocate_exact_size(vec2(width, height), Sense::click());
     let t = ui.tokens();
     let line = Stroke::new(t.stroke.thin, t.colors.line);
     ui.painter().hline(rect.x_range(), rect.top() + 0.5, line);
-    let mut text = LayoutJob::default();
-    let font = TextStyle::Body.resolve(ui.style());
-    text.append(name, 0.0, TextFormat::simple(font, t.colors.text));
+    let own = |name: RichText| name.color(t.colors.text);
+    let named = draw::board_text(ui, &net.project, name, None, own);
+    let mut text = named.unwrap_or_else(|| {
+        let mut text = LayoutJob::default();
+        let font = TextStyle::Body.resolve(ui.style());
+        text.append(name, 0.0, TextFormat::simple(font, t.colors.text));
+        text
+    });
     let font = TextStyle::Small.resolve(ui.style());
     text.append(from, 8.0, TextFormat::simple(font, t.colors.text_muted));
     text.wrap = TextWrapping::truncate_at_width(width - 4.0);

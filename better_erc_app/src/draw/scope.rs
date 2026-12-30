@@ -1,5 +1,6 @@
 //! Which boards a view is about.
 
+use super::board::board_mark;
 use crate::session::{Session, ViewScope};
 use better_erc::model::{BoardId, Subject};
 use better_erc::workspace::{ProjectName, Scope};
@@ -35,6 +36,9 @@ pub fn scope_picker(ui: &mut Ui, view: &mut ViewScope, session: &Session) -> Res
         .0
         .as_ref()
         .map_or_else(|| FOLLOW.to_owned(), scope_name);
+    if let Some(Scope::Board(board)) = &view.0 {
+        board_mark(ui, board);
+    }
     let combo = ComboBox::from_id_salt("scope").selected_text(text);
     let shown = combo.show_ui(ui, |ui| {
         let projects = session.workspace().projects();
@@ -54,7 +58,17 @@ pub fn scope_picker(ui: &mut Ui, view: &mut ViewScope, session: &Session) -> Res
             .on_hover_text("The project whose tab is in front, with the boards linked to it");
         for scope in scopes {
             let name = scope_name(&scope);
-            ui.selectable_value(&mut view.0, Some(scope), name);
+            match &scope {
+                Scope::Board(board) => {
+                    ui.horizontal(|ui| {
+                        board_mark(ui, board);
+                        ui.selectable_value(&mut view.0, Some(scope.clone()), name);
+                    });
+                }
+                _ => {
+                    ui.selectable_value(&mut view.0, Some(scope), name);
+                }
+            }
         }
     });
     shown.response.on_hover_text("The boards this view shows")

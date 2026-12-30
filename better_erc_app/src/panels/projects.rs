@@ -1,8 +1,11 @@
 //! The open projects as tabs in the top bar. The views show the project of the tab in front, with the boards linked to
-//! it.
+//! it. A board that a design links can have a tab of its own ([`crate::session`], APP-14).
 
-use crate::session::{Request, Session};
+use crate::draw::BoardInks;
+use crate::session::{LinkedTabs, Request, Session};
 use better_erc::workspace::{LoadState, ProjectInfo, ProjectName, Scope};
+use ve_theme::UiExt;
+use ve_theme::settings::{Setting, SettingsUi};
 use ve_theme::topbar::{DocMenuEntry, DocTab, DocTabs, DocTabsOutput};
 
 /// What the `+` does
@@ -13,6 +16,33 @@ const RELOAD: &str = "reload";
 
 /// The tab menu's entry that opens the dialog of the facts about the board
 const FACTS: &str = "facts";
+
+/// The tab menu's entry that opens the boards a design links
+const LINKED: &str = "linked";
+
+const UNREAD: &str = "The design is not read: wait for it, or correct what failed";
+
+/// The page of the Settings window about the projects
+pub(crate) fn settings(s: &mut SettingsUi<'_>, session: &Session) {
+    let about = "What opens with a design";
+    s.category("projects", "Projects", about, |s| {
+        let setting = Setting::new("projects.open_linked", "Open linked boards as projects")
+            .description(
+                "Each board that a design links gets a tab of its own behind the design, once. A tab that you close \
+                 stays closed; \"Open linked boards\" in the menu of the design's tab opens it again.",
+            )
+            .keywords(&["link", "board", "tab", "project", "open"])
+            .default_text("On");
+        let was = session.opens_linked();
+        let mut on = was;
+        s.value(setting, &mut on, &true, |ui, on| {
+            ui.switch(on, "Open a tab for each linked board")
+        });
+        if on != was {
+            session.set_opens_linked(on);
+        }
+    });
+}
 
 /// What the tabs of one frame say
 pub(crate) struct ProjectTabs {
@@ -26,8 +56,7 @@ struct Shown {
     path: String,
     /// The state of a project that does not show as it is on disk, and why
     tag: Option<(&'static str, String)>,
-    /// Nothing of it was read yet
-    is_unread: bool,
+    linked: LinkedTabs,
 }
 
 impl ProjectTabs {
@@ -40,34 +69,50 @@ impl ProjectTabs {
                 .map(|project| Shown {
                     name: project.name.clone(),
                     id: project.name.to_string(),
-                    path: project.path.display().to_string(),
+                    path: match session.opened_by(&project.name) {
+                        Some(design) => format!(
+                            "{}\nOpened by {design}, which links this board",
+                            project.path.display()
+                        ),
+                        None => project.path.display().to_string(),
+                    },
                     tag: tag(project),
-                    is_unread: project.generation.is_none(),
+                    linked: session.linked_tabs(&project.name),
                 })
                 .collect(),
         }
     }
 
-    /// The tabs for the top bar
-    pub(crate) fn strip(&self) -> DocTabs<'_> {
+    /// The tabs for the top bar, each in the colour of the project's first board
+    pub(crate) fn strip(&self, inks: &BoardInks) -> DocTabs<'_> {
         let mut strip = DocTabs::new()
             .kind("projects")
             .new_button(OPEN)
             .menu(DocMenuEntry::new(RELOAD, "Reload").tooltip("Read the project's files again"))
+            .menu(
+                DocMenuEntry::new(LINKED, "Open linked boards")
+                    .tooltip("Open each board that the design links as a project of its own"),
+            )
             .menu(DocMenuEntry::new(FACTS, "Board facts…").tooltip(
                 "What kind of board it is: its stage, host, power, leakage and mounting. The checks follow it.",
             ));
         for shown in &self.tabs {
             let mut tab = DocTab::new(&shown.id, &shown.id).path(&shown.path);
+            if let Some(color) = inks.project(&shown.name) {
+                tab = tab.color(color);
+            }
             if let Some((text, why)) = &shown.tag {
                 tab = tab.tag(text, why);
             }
-            if shown.is_unread {
-                tab = tab.menu_off(
-                    FACTS,
-                    "The design is not read: wait for it, or correct what failed",
-                );
-            }
+            tab = match shown.linked {
+                LinkedTabs::Unread => tab.menu_off(FACTS, UNREAD).menu_off(LINKED, UNREAD),
+                LinkedTabs::NoLinks => tab.menu_off(
+                    LINKED,
+                    "The design links no other board: the panel of the Boards page links one",
+                ),
+                LinkedTabs::AllOpen => tab.menu_off(LINKED, "Every linked board has a tab already"),
+                LinkedTabs::SomeClosed => tab,
+            };
             strip = strip.tab(tab);
         }
         match &self.focused {
@@ -93,12 +138,15 @@ impl ProjectTabs {
         };
         let picked = did.picked.as_ref().and_then(name);
         let closed = did.close.as_ref().and_then(name);
-        let menu = did.menu.as_ref().filter(|m| m.entry == RELOAD);
-        let reload = menu.and_then(|m| name(&m.document));
+        let asked = |entry: &str| {
+            let menu = did.menu.as_ref().filter(|m| m.entry == entry);
+            menu.and_then(|m| name(&m.document))
+        };
         [
             picked.map(|p| Request::Scope(Scope::System(p))),
             closed.map(Request::Close),
-            reload.map(Request::Reload),
+            asked(RELOAD).map(Request::Reload),
+            asked(LINKED).map(Request::OpenLinked),
             did.new.then_some(Request::OpenFiles),
         ]
         .into_iter()

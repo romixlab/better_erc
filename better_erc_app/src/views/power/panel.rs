@@ -3,9 +3,10 @@
 
 use super::WHAT;
 use super::query::{PowerMap, PowerQuery, Rail};
-use crate::draw::{Filtered, content};
+use crate::draw::{Filtered, board_text, content};
 use crate::session::{GroupFilter, Request, Session};
 use crate::views::states::words;
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{Named, Supply};
 use egui::{
     CornerRadius, Galley, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
@@ -33,6 +34,10 @@ impl GroupFilter for PowerFilter {
     fn label(&self) -> String {
         self.0.name.clone()
     }
+
+    fn item(&self) -> Option<&ItemRef> {
+        Some(&self.0.item)
+    }
 }
 
 /// Draws the page's panel
@@ -57,7 +62,7 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
 fn show(ui: &mut Ui, page: Filtered<'_, PowerFilter>, maps: &[PowerMap], out: &mut Vec<Request>) {
     let is_rail = |f: &&PowerFilter| maps.iter().any(|m| m.find_rail(&f.0.item).is_some());
     if let Some(gone) = page.current.filter(|f| !is_rail(f)) {
-        let row = Row::gone(&gone.0.name);
+        let row = Row::gone(&gone.0);
         if row.show(ui, true).clicked() {
             page.clear(out);
         }
@@ -103,6 +108,7 @@ struct Row<'a> {
     name: &'a str,
     /// With the name on each linked board
     full_name: &'a str,
+    net: &'a ItemRef,
     /// `3.300 V`, or a dash
     volts: String,
     /// `on`, `off`, or a dash
@@ -142,6 +148,7 @@ impl<'a> Row<'a> {
             name,
             full_name,
             said: format!("{volts_said}, {said}"),
+            net: &row.net.item,
             volts: known.unwrap_or_else(|| "—".to_owned()),
             state,
             is_on: row.supply == Supply::On,
@@ -150,10 +157,11 @@ impl<'a> Row<'a> {
     }
 
     /// The rail the page is still filtered by after the design lost it
-    fn gone(name: &'a str) -> Row<'a> {
+    fn gone(net: &'a Named) -> Row<'a> {
         Row {
-            name,
-            full_name: name,
+            name: &net.name,
+            full_name: &net.name,
+            net: &net.item,
             volts: "—".to_owned(),
             state: "—",
             is_on: false,
@@ -236,7 +244,12 @@ impl<'a> Row<'a> {
 
         let from = place.right() + t.space.m;
         let room = (left - t.space.m - from).max(0.0);
-        let name = WidgetText::from(RichText::new(self.name).color(text));
+        let ground = is_current.then_some((t.colors.selection, text));
+        let style = |name: RichText| name.color(text);
+        let name = match board_text(ui, &self.net.project, self.name, ground, style) {
+            Some(name) => WidgetText::from(name),
+            None => style(RichText::new(self.name)).into(),
+        };
         let name = name.into_galley(ui, Some(TextWrapMode::Truncate), room, TextStyle::Body);
         draw(from, name, text);
     }

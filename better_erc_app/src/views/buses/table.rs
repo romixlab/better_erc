@@ -162,13 +162,16 @@ impl Table {
                         Of::Plug(i, end) => plug_line(&mut row, focus, bus, (i, end), out),
                     }
                     if buses.is_linked() {
-                        let board = match at.line {
-                            Of::Bus => bus.boards.join(", "),
-                            Of::Part(i) => bus.parts[i].board.clone(),
-                            Of::Plug(i, end) => bus.plugs[i].ends[end].board.clone(),
+                        let boards = match at.line {
+                            Of::Bus => bus.boards.as_slice(),
+                            Of::Part(i) => std::slice::from_ref(&bus.parts[i].board),
+                            Of::Plug(i, end) => std::slice::from_ref(&bus.plugs[i].ends[end].board),
                         };
                         row.col(|ui| {
-                            draw::text_or_dash(ui, Some(&board), "");
+                            for board in boards {
+                                draw::board_mark_named(ui, &bus.row.scl.item.project, board);
+                            }
+                            draw::text_or_dash(ui, Some(&boards.join(", ")), "");
                         });
                     }
                 });

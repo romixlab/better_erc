@@ -7,8 +7,8 @@ use crate::session::{GroupFilter, Query, Request, Session};
 use crate::views::findings::panel::{told_apart, with_current};
 use better_erc::analysis::buses::InterfaceKind;
 use better_erc::model::natural_cmp;
-use better_erc::workspace::Selection;
 use better_erc::workspace::query::Named;
+use better_erc::workspace::{ItemRef, Selection};
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -32,6 +32,13 @@ impl GroupFilter for BusesFilter {
         match self {
             BusesFilter::Bus(bus) => bus.name.clone(),
             BusesFilter::Interface(kind) => kind.name().to_owned(),
+        }
+    }
+
+    fn item(&self) -> Option<&ItemRef> {
+        match self {
+            BusesFilter::Bus(bus) => Some(&bus.item),
+            BusesFilter::Interface(_) => None,
         }
     }
 }

@@ -3,6 +3,7 @@
 
 use super::query::{Bus, BusPart, BusTree, Clash, Crossing, CrossingKind, Plug, PlugEnd};
 use super::words;
+use crate::draw::BoardInks;
 use crate::session::{Focus, Request};
 use better_erc::Severity;
 use better_erc::workspace::ItemRef;
@@ -26,7 +27,8 @@ pub(super) struct TreeDiagram {
 type Segment = (usize, String);
 
 impl TreeDiagram {
-    pub(super) fn new(tree: &BusTree) -> TreeDiagram {
+    /// The diagram of `tree`, the frame of each board in its colour of `inks`
+    pub(super) fn new(tree: &BusTree, inks: &BoardInks) -> TreeDiagram {
         let mut out = TreeDiagram {
             diagram: Diagram::new(),
             items: BTreeMap::new(),
@@ -37,10 +39,13 @@ impl TreeDiagram {
             let mut framed: Vec<&String> = Vec::new();
             for board in boards {
                 if !framed.contains(&board) {
-                    out.diagram.frame(
-                        Frame::new(frame_id(board), board.as_str())
-                            .tooltip(format!("Board {board}")),
-                    );
+                    let mut frame = Frame::new(frame_id(board), board.as_str())
+                        .tooltip(format!("Board {board}"));
+                    let project = tree.buses.first().map(|b| &b.row.scl.item.project);
+                    if let Some(color) = project.and_then(|p| inks.text_named(p, board)) {
+                        frame = frame.color(color);
+                    }
+                    out.diagram.frame(frame);
                     framed.push(board);
                 }
             }

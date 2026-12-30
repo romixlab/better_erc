@@ -5,6 +5,7 @@ use super::query::{BoardBox, Boards, BoardsQuery, Link};
 use super::{WHAT, link};
 use crate::draw::{Filtered, Group, GroupCount, content};
 use crate::session::{GroupFilter, Request, Session};
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Named;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
@@ -13,13 +14,21 @@ use ve_theme::icons::ph;
 
 const GONE: &str = "the board is no longer among those that show";
 
-/// The board whose links the page shows, with the boards at their far ends
+/// The board the page brings out, with its links and the boards at their far ends; the rest is dimmed
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BoardsFilter(pub Named);
 
 impl GroupFilter for BoardsFilter {
     fn label(&self) -> String {
         self.0.name.clone()
+    }
+
+    fn item(&self) -> Option<&ItemRef> {
+        Some(&self.0.item)
+    }
+
+    fn is_dimming(&self) -> bool {
+        true
     }
 }
 
@@ -52,7 +61,7 @@ fn show(ui: &mut Ui, page: Filtered<'_, BoardsFilter>, boards: &Boards, out: &mu
             icon: ph::CIRCUITRY.into(),
             filter: gone.clone(),
             count: GroupCount::Unknown(GONE.to_owned()),
-            help: "The board the page is filtered by",
+            help: "The board the page brings out",
         };
         page.row(ui, group, out);
     }
@@ -81,9 +90,7 @@ fn show(ui: &mut Ui, page: Filtered<'_, BoardsFilter>, boards: &Boards, out: &mu
 
 fn links_of<'a>(board: &'a BoardBox, links: &'a [Link]) -> impl Iterator<Item = &'a Link> {
     let item = &board.board.item;
-    links
-        .iter()
-        .filter(move |l| l.host.board == *item || l.far.board == *item)
+    links.iter().filter(move |l| l.is_of(item))
 }
 
 /// The links of `board`; not known while the project file names one that is not there

@@ -9,7 +9,7 @@ pub(crate) fn show(ui: &mut Ui, board: &BoardFacts) {
         true => "linked to the project",
         false => "the project's own",
     };
-    title(ui, &board.name, "board", role);
+    title(ui, (&board.name, board.item.as_ref()), "board", role);
     let version = board.version.as_deref().unwrap_or("unknown");
     let files = board.files.join("\n");
     facts(ui, |f| {

@@ -256,6 +256,7 @@ fn the_selected_net_fills_the_field_of_a_net() {
         answers: AnswerOptions::default(),
         agent: AgentOptions::default(),
         library: LibraryCommand::default(),
+        open_linked: false,
     });
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../test_schematics/sources")
