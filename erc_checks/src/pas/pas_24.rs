@@ -282,6 +282,15 @@ fn finding(
             )
             .input(format!("{label} noise index"), index.microvolts);
     }
+    // An assumed index may be ten times off, so what it decides is no verdict
+    let stated = noise.each.values();
+    let stated: f64 = stated
+        .filter(|(index, _)| !index.source.is_estimate())
+        .map(|(_, volts)| volts * volts)
+        .sum();
+    if stated.sqrt() <= allowed {
+        f = f.candidate();
+    }
     f.fix("thin film or metal film resistors, or a capacitor from the tap to ground that takes the noise away below 10 Hz")
         .build()
 }
@@ -297,5 +306,21 @@ mod tests {
         // an MCU whose noise nothing states
         let found = crate::testing::fingerprints(&super::Pas24, "pas-24_current_noise");
         assert_eq!(found, ["PAS-24:part R1|part R2"], "{found:?}");
+    }
+
+    #[test]
+    fn an_assumed_index_makes_a_candidate() {
+        let mut options = crate::RunOptions::default();
+        let report = |options: &crate::RunOptions| {
+            crate::testing::report_with(&super::Pas24, "pas-24_current_noise", options)
+        };
+        let assumed = report(&options);
+        assert!(assumed.findings.is_empty(), "{:?}", assumed.findings);
+        assert_eq!(assumed.candidates.len(), 1, "{:?}", assumed.candidates);
+        let params = &mut options.config.params;
+        params.insert("PAS-24.thick_film_noise".into(), 1.0);
+        let stated = report(&options);
+        assert_eq!(stated.findings.len(), 1, "{:?}", stated.findings);
+        assert!(stated.candidates.is_empty(), "{:?}", stated.candidates);
     }
 }
