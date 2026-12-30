@@ -176,11 +176,15 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
     };
     let finding = match hot {
         Some(hot) => finding
-            .fact("ambient", format!("{} °C", hot.celsius), hot.ambient)
+            .fact(
+                "ambient",
+                format!("{} °C", hot.celsius),
+                hot.ambient.clone(),
+            )
             .fact(
                 format!("current at {} °C against 25 °C", hot.judged_at()),
                 percent(hot.share),
-                hot.source,
+                hot.source.clone(),
             )
             .input("ambient", hot.celsius)
             .input("rerating", format!("{:.3}", hot.share)),
