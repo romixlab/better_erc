@@ -11,3 +11,7 @@ vgs_max = { max = 20.0, doc = "DS30206 p. 2" }
 vgs_th = { min = 0.5, typ = 1.2, max = 1.5, doc = "DS30206 p. 2" }
 rds_on_vgs = { min = 10.0, doc = "DS30206 p. 2" }
 switch_current_max = { max = 0.2, doc = "DS30206 p. 2" }
+
+[[part.marking]]
+codes = ["K38"]
+doc = "DS30206 marking information p. 2"

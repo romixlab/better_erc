@@ -43,3 +43,8 @@ ohms = { typ = 0.8, max = 15.0, doc = "SCDS216E peak, typical at 4.5 V table 6.5
 on = { high = ["IN"], powered = ["V+"] }
 off = "blocks"
 doc = "SCDS216E table 1 p. 18, isolation without supply p. 1, leakage p. 5"
+
+[[part.marking]]
+match = ["TS5A3160DCKR"]
+codes = ["JKK", "JKR"]
+doc = "SCDS216E orderable parts p. 23"

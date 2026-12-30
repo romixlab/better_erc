@@ -83,3 +83,18 @@ figures.dropout = { typ = 0.25, max = 0.325, doc = "SBVS320D table 5.5 p. 6, 125
 match = ["TLV75533P*"]
 figures.vout = { typ = 3.3, doc = "SBVS320D naming p. 23, orderable parts p. 28" }
 figures.dropout = { typ = 0.15, max = 0.238, doc = "SBVS320D table 5.5 p. 6, 125 °C" }
+
+[[part.marking]]
+match = ["TLV75518PDBV*"]
+codes = ["1FSF"]
+doc = "SBVS320D orderable parts p. 28"
+
+[[part.marking]]
+match = ["TLV75525PDBV*"]
+codes = ["1FTF"]
+doc = "SBVS320D orderable parts p. 28"
+
+[[part.marking]]
+match = ["TLV75533PDBV*"]
+codes = ["1FWF"]
+doc = "SBVS320D orderable parts p. 28"

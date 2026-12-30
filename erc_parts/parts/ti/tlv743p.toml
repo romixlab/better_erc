@@ -57,3 +57,8 @@ figures.vout = { typ = 3.0, doc = "SBVS310C naming p. 20, orderable parts p. 26"
 match = ["TLV74333P*"]
 figures.vout = { typ = 3.3, doc = "SBVS310C naming p. 20, orderable parts p. 26" }
 figures.dropout = { typ = 0.125, max = 0.27, doc = "SBVS310C table 6.5 p. 6, 125 °C" }
+
+[[part.marking]]
+match = ["TLV74311PDBV*"]
+codes = ["1DAT"]
+doc = "SBVS310C orderable parts p. 25"

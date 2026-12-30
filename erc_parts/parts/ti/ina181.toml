@@ -77,3 +77,8 @@ figures.gain = { typ = 100.0, doc = "SBOS793H table 6.5 p. 8" }
 [[part.variant]]
 match = ["INA181A4", "INA181A4I*", "INA2181A4", "INA2181A4I*", "INA4181A4", "INA4181A4I*"]
 figures.gain = { typ = 200.0, doc = "SBOS793H table 6.5 p. 8" }
+
+[[part.marking]]
+match = ["INA181A2IDBVR"]
+codes = ["1AED"]
+doc = "SBOS793H orderable parts p. 40"

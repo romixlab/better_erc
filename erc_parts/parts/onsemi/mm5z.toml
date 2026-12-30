@@ -134,3 +134,38 @@ figures.zener_voltage = { min = 40.0, typ = 43.0, max = 46.0, doc = "MM5Z2V4T1D 
 [[part.variant]]
 match = ["MM5Z47VT[15]*", "SZMM5Z47VT[15]*"]
 figures.zener_voltage = { min = 44.0, typ = 47.0, max = 50.0, doc = "MM5Z2V4T1D electrical characteristics p. 3" }
+
+[[part.marking]]
+match = ["MM5Z3V3T[15]*"]
+codes = ["05"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z3V6T[15]*"]
+codes = ["06"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z5V1T[15]*"]
+codes = ["0A"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z5V6T[15]*"]
+codes = ["0C"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z10VT[15]*"]
+codes = ["0L"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z12VT[15]*"]
+codes = ["0N"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"
+
+[[part.marking]]
+match = ["MM5Z16VT[15]*"]
+codes = ["0U"]
+doc = "MM5Z2V4T1D electrical characteristics p. 3"

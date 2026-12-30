@@ -10,7 +10,7 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
     CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver,
-    I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoweredDevice,
+    I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData, PinData, PoweredDevice,
     PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection,
     StrapWindow, SupplyOrder, UsbHub,
 };
@@ -94,6 +94,8 @@ struct PartTable {
     usb_hub: Option<UsbHub>,
     #[serde(default, rename = "rom_interface")]
     rom_interfaces: Vec<RomInterface>,
+    #[serde(default, rename = "marking")]
+    markings: Vec<Marking>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -230,6 +232,10 @@ impl Entry {
         data.errata.retain(|e| {
             let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
             e.patterns.is_empty() || e.patterns.iter().any(fits)
+        });
+        data.markings.retain(|m| {
+            let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
+            m.patterns.is_empty() || m.patterns.iter().any(fits)
         });
         data
     }
@@ -468,6 +474,7 @@ impl Problems<'_> {
             self.usb_hub(hub);
         }
         self.rom_interfaces(&part.rom_interfaces);
+        self.markings(&part.markings);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -543,6 +550,7 @@ impl Problems<'_> {
                 config_pins: part.config_pins,
                 usb_hub: part.usb_hub,
                 rom_interfaces: part.rom_interfaces,
+                markings: part.markings,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -825,6 +833,17 @@ impl Problems<'_> {
     }
 
     /// Named pins, patterns that read, and texts for the finding
+    fn markings(&mut self, markings: &[Marking]) {
+        for (i, marking) in markings.iter().enumerate() {
+            let key = format!("marking[{i}]");
+            if marking.codes.is_empty() || marking.codes.iter().any(|c| c.trim().is_empty()) {
+                self.add(format!("{key}.codes"), "a code is missing or empty");
+            }
+            self.patterns(&format!("{key}.match"), &marking.patterns);
+            self.doc(&key, &marking.doc);
+        }
+    }
+
     fn errata(&mut self, errata: &[Erratum]) {
         for (i, erratum) in errata.iter().enumerate() {
             let key = format!("erratum[{i}]");
@@ -1262,6 +1281,23 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
                 "{key}: {errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn markings_by_order_code() {
+        let with = |codes: &str| {
+            format!(
+                "{FILE}\n[[part.marking]]\nmatch = [\"EX10033D*\"]\ncodes = {codes}\ndoc = \"DS1 p. 9\"\n"
+            )
+        };
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &with("[\"X1%\"]"), &mut errors);
+        assert_eq!(errors, []);
+        let codes = |number: &str| entries[0].data_of(number).markings.len();
+        assert_eq!((codes("EX10033DBVR"), codes("EX100ADJ")), (1, 0));
+        let (entries, errors) = errors_of(&with("[]"));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("marking[0].codes"), "{errors:?}");
     }
 
     #[test]

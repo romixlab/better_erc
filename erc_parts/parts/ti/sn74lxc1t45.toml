@@ -79,3 +79,8 @@ doc = "SCES934A section 8.3.1.2 p. 20, always there"
 from = "GND"
 to = "DIR"
 doc = "SCES934A figure 8-2 p. 22, IIK and IOK p. 4"
+
+[[part.marking]]
+match = ["SN74LXC1T45DCKR"]
+codes = ["1L1"]
+doc = "SCES934A orderable parts p. 26"
