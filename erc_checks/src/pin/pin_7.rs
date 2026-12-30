@@ -22,7 +22,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::Conduction,
-        Need::PartDb,
         Need::Project("nets.current"),
     ],
     overlaps: &[],
