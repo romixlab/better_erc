@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
-        Need::PassiveRoles,
         Need::PassiveTech,
     ],
     overlaps: &["DEC-5", "RAIL-8"],
@@ -224,7 +223,8 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
     let b = cx.board();
     let pin = case.pin_text(cx);
     let mut f = case.finding(cx, &META);
-    let mut said: Vec<String> = Vec::new();
+    // Each sentence of the datasheet once, with all that it asks for
+    let mut said: Vec<(String, Vec<String>)> = Vec::new();
     for miss in misses {
         let who = &b.part(miss.part).designator;
         let code = miss
@@ -240,16 +240,18 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
                 miss.source.clone(),
             )
             .input(format!("{who}.{param}"), &miss.has);
-        let asked = format!(
-            "{}; the datasheet says \"{}\" ({})",
-            asked(miss.selection),
-            miss.selection.says,
-            miss.selection.doc
-        );
-        if !said.contains(&asked) {
-            said.push(asked);
+        let asked = asked(miss.selection);
+        let quote = format!("\"{}\" ({})", miss.selection.says, miss.selection.doc);
+        match said.iter_mut().find(|(q, _)| *q == quote) {
+            Some((_, wants)) if wants.contains(&asked) => {}
+            Some((_, wants)) => wants.push(asked),
+            None => said.push((quote, vec![asked])),
         }
     }
+    let said: Vec<String> = said
+        .iter()
+        .map(|(quote, wants)| format!("{}; the datasheet says {quote}", wants.join(" and ")))
+        .collect();
     let first = &misses[0];
     let have: Vec<&str> = {
         let mut have: Vec<&str> = misses.iter().map(|m| m.has.as_str()).collect();
@@ -280,7 +282,7 @@ inventory::submit!(Registered(&Pas1));
 #[cfg(test)]
 mod tests {
     use crate::Severity;
-    use crate::testing::{report_with, with_lock};
+    use crate::testing::{Row, netlist, report_with, with_lock};
 
     #[test]
     fn kinds_the_datasheets_ask_for() {
@@ -303,6 +305,62 @@ mod tests {
         // C1 is at the output of U1; C3 and C4 decouple other parts on the same rail and are left to PAS-11
         let found = crate::testing::fingerprints(&super::Pas1, "pas-11_class_3_capacitors");
         assert_eq!(found, ["PAS-1:part C1|pin U1.5"], "{found:?}");
+    }
+
+    /// The findings on a board of one chip with one capacitor: the fingerprint and the message
+    fn one_capacitor(chip: Row, value: &str, nets: [&str; 2]) -> Vec<String> {
+        let pins = nets.map(|net| ("~", "passive", net));
+        let design = netlist(&[chip, ("C1", "Device:C", value, &pins)]);
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Pas1], &design, &opts).unwrap();
+        let found = report.findings.iter();
+        found
+            .map(|f| format!("{}: {}", f.fingerprint_names(), f.message))
+            .collect()
+    }
+
+    #[test]
+    fn a_board_where_no_passive_has_a_role() {
+        // Nothing tells the role of a capacitor at VBIAS, and the datasheet still asks for 35 V there
+        let chip: Row = (
+            "U1",
+            "Interface_USB:TPD6S300A",
+            "TPD6S300ARUKR",
+            &[
+                ("VPWR", "power_in", "+3V3"),
+                ("GND", "power_in", "GND"),
+                ("VBIAS", "passive", "/BIAS"),
+            ],
+        );
+        let found = one_capacitor(chip, "100n 16V X7R", ["/BIAS", "GND"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("PAS-1:part C1|pin U1.3: "), "{found}");
+        let found = one_capacitor(chip, "100n 50V X7R", ["/BIAS", "GND"]);
+        assert_eq!(found, Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_sentence_of_the_datasheet_once() {
+        // One sentence asks for a ceramic capacitor and for 16 V
+        let chip: Row = (
+            "U1",
+            "Regulator_Switching:LM61460",
+            "LM61460AASQRJRRQ1",
+            &[
+                ("VIN", "power_in", "+12V"),
+                ("PGND", "power_in", "GND"),
+                ("VCC", "power_out", "/VCC"),
+                ("AGND", "power_in", "GND"),
+            ],
+        );
+        let found = one_capacitor(chip, "1u 10V tantalum", ["/VCC", "GND"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert_eq!(found.matches("the datasheet says").count(), 1, "{found}");
+        assert!(found.contains(" and a rated voltage of at least 16 V; "), "{found}");
     }
 
     #[test]
