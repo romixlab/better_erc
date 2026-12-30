@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Translators without a bypass footprint and straps without a resistor are listed as candidates (DBG-12).
 - MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
 - Contact ratings also come from the part data, with figures for six connector types (CONN-6, CONN-11).
+- Test points for a fixture are held against tall parts beside them, by the heights of the 3D models (TEST-7).
 
 ## [0.35.0] - 2026-12-30
 
