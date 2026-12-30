@@ -8,6 +8,7 @@
 part-order = { right = "The same fault is reported on another part, or on the nets at the other end of the link: the check goes by the order of the parts, and the parts of the second board come last." }
 stacked-pins = { right = "Two pins drawn at one point are one open pin only where the drawing says so, and the halves of this test have no drawing. TEST-1 leaves them out; WIRE-8 reports them, it reads each board with its own drawing." }
 no-drawing = { right = "The halves of this test have no drawing, and only the drawing tells the coil of the relay. The halves have the warning on the unknown coil instead." }
+own-sheet = { right = "The check lists the control nets of the parts on the part's own sheet. A part on the other board has its nets there, and to reach them takes pins of the connector and no spare trace." }
 
 [[lost]]
 check = "DEC-7"
@@ -76,3 +77,9 @@ cause = "no-drawing"
 drv-9_relay_contacts = 1
 [lost.large]
 drv-9_relay_contacts = 1
+
+[[lost]]
+check = "MUX-3"
+cause = "own-sheet"
+[lost.large]
+mux-3_free_pins = 1
