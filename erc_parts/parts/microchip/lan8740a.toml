@@ -1,5 +1,6 @@
 [docs]
 "LAN8740A-1.1" = "SMSC (Microchip) LAN8740A, LAN8740Ai, Rev. 1.1, 10 May 2013"
+LAN8740-SCH = "SMSC (Microchip) Schematic Checklist for LAN8740, revision A, 26 June 2012"
 
 [[part]]
 name = "LAN8740A"
@@ -8,6 +9,9 @@ match = ["LAN8740A*"]
 [part.ethernet_phy]
 lines = ["TXP", "TXN", "RXP", "RXN"]
 centre_taps = "supply"
+tap_supply = { pins = ["VDD1A", "VDD2A"], volts = { min = 2.5, max = 3.3, doc = "LAN8740A-1.1 figure 3.21 p. 67" }, doc = "LAN8740A-1.1 figure 3.20 p. 66" }
+series_outputs = ["RXD0", "RXD1", "RXD2", "RXD3", "RXCLK", "RXER", "RXDV", "CRS_DV", "COL", "CRS", "TXCLK"]
+series_resistor = { min = 10.0, max = 100.0, doc = "LAN8740-SCH MII/RMII series terminations p. 13, 10 Ω for RMII and 100 Ω for MII" }
 doc = "LAN8740A-1.1 figure 3.20 p. 66"
 
 [[part.pin]]
@@ -82,6 +86,12 @@ doc = "LAN8740A-1.1 table 2.2 p. 16, note 2.2 p. 16, section 3.8.1.6 p. 47"
 names = ["XTAL1", "CLKIN"]
 rmii_ref_clk = "in"
 doc = "LAN8740A-1.1 table 3.2 p. 34"
+
+[[part.pin]]
+names = ["nRST"]
+held_until_powered = true
+reset_hold = { seconds = 25e-3, released_at = 1.90, doc = "LAN8740A-1.1 table 5.8 p. 130, table 5.5 p. 128" }
+doc = "LAN8740A-1.1 section 5.6.2 p. 130"
 
 [[part.required]]
 pins = ["RBIAS"]

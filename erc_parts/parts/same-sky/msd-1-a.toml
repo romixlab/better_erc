@@ -7,4 +7,5 @@ match = ["MSD-1-A*"]
 
 [part.card_detect]
 closes_to = "shell"
+closed_with_card = true
 doc = "MSD-1-A p. 3, pin connections and card status"

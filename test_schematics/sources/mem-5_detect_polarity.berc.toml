@@ -1,0 +1,8 @@
+[parts.J1]
+card_present = "low"
+
+[parts.J2]
+card_present = "high"
+
+[parts.J3]
+card_present = "high"

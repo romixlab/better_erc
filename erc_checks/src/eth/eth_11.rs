@@ -43,7 +43,12 @@ impl Check for Eth11 {
 
 fn judged(cx: &Ctx, phy: PartId, data: &EthernetPhy) -> Option<Finding> {
     let wanted = data.series_resistor.as_ref()?;
-    let ohms = format_si(wanted.typ.or(wanted.min).or(wanted.max)?, Unit::Ohm);
+    let ohms = match (wanted.typ, wanted.min, wanted.max) {
+        (None, Some(min), Some(max)) => {
+            format!("{} to {}", format_si(min, Unit::Ohm), format_si(max, Unit::Ohm))
+        }
+        (typ, min, max) => format_si(typ.or(min).or(max)?, Unit::Ohm),
+    };
     let mut outputs: Vec<PinId> = Vec::new();
     let mut inputs: BTreeSet<PinId> = BTreeSet::new();
     for name in &data.series_outputs {
@@ -102,5 +107,16 @@ mod tests {
         // Right: U3 with a resistor at each output in use; U5, whose datasheet asks for none
         let found = crate::testing::fingerprints(&super::Eth11, "eth-11_series_resistors");
         assert_eq!(found, ["ETH-11:part U1|pin U1.38|pin U1.43"], "{found:?}");
+    }
+
+    #[test]
+    fn rmii_outputs() {
+        // U1 straight to the MCU. Right: U2 with a resistor at each output
+        let found = crate::testing::fingerprints(&super::Eth11, "eth-11_rmii_outputs");
+        assert_eq!(
+            found,
+            ["ETH-11:part U1|pin U1.10|pin U1.11|pin U1.15"],
+            "{found:?}"
+        );
     }
 }

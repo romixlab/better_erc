@@ -7,4 +7,4 @@ code:
   - erc_checks/src/eth/eth_5.rs
 ---
 
-Missing: jacks with magnetics inside and PoE taps.
+Missing: jacks with magnetics inside whose part data does not say where the termination returns.

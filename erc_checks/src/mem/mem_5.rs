@@ -1,7 +1,10 @@
 //! `MEM-5` SD card detect wired to the wrong pins
 
-use super::{line_pulls, sd_pins_of};
+use super::{line_holds, line_pulls, sd_pins_of};
+use crate::finding::FindingBuilder;
 use crate::meta::*;
+use crate::project_file::holds::{CardPresent, Hold};
+use crate::project_file::nets::toml_key;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
@@ -33,7 +36,8 @@ impl Check for Mem5 {
 
     /// The card sockets whose detect input reads the same with and without a card: the switch is bridged, leads
     /// nowhere, or closes to the level the input is pulled to. How the switch is built comes from the part data; a
-    /// socket without it is judged only where every kind of switch fails.
+    /// socket without it is judged only where every kind of switch fails. Of a socket that works, the level with a
+    /// card is compared with the one that the project file says firmware takes as a card.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.view()
             .fitted_components()
@@ -111,7 +115,23 @@ impl<'c> Socket<'c> {
             Some((DetectSwitch::Contact, _)) => self.to_contact(cx),
             None => None,
         };
-        let fault = fault.or_else(|| self.same_level(cx))?;
+        let Some(fault) = fault.or_else(|| self.same_level(cx)) else {
+            return self.other_polarity(cx);
+        };
+        let message = format!(
+            "{}: the detect input reads the same with and without a card",
+            fault.text
+        );
+        Some(self.finding(cx, &fault, message).build())
+    }
+
+    /// The finding on a fault, with how the switch is built
+    fn finding<'x, 'a>(
+        &self,
+        cx: &'x Ctx<'a>,
+        fault: &Fault,
+        message: String,
+    ) -> FindingBuilder<'x, 'a> {
         let mut f = cx
             .finding(&META)
             .part(self.part)
@@ -121,10 +141,7 @@ impl<'c> Socket<'c> {
             .related_nets(self.held.iter().map(|(_, net)| *net))
             .related_parts(fault.pulls.iter().map(|p| p.part))
             .related_nets(fault.pulls.iter().map(|p| p.to))
-            .message(format!(
-                "{}: the detect input reads the same with and without a card",
-                fault.text
-            ))
+            .message(message)
             .fix(fault.fix);
         if let Some(switch) = self.switch {
             let kind = match switch.closes_to {
@@ -141,7 +158,88 @@ impl<'c> Socket<'c> {
                 )
                 .input("detect switch", kind);
         }
-        Some(f.build())
+        f
+    }
+
+    /// The finding on a level with a card that is not the one firmware takes as a card
+    fn other_polarity(&self, cx: &Ctx) -> Option<Finding> {
+        let who = &cx.board().part(self.part).designator;
+        let is_host = cx.board_id.index() == 0;
+        let settings = cx.config().part_settings(cx.board(), is_host, who);
+        let stated = settings?.card_present?;
+        let Some(closed_with_card) = self.switch.and_then(|s| s.closed_with_card) else {
+            cx.note(format!(
+                "MEM-5: card_present of {who} is not compared: no part data says whether its detect switch is closed with a card"
+            ));
+            return None;
+        };
+        let level = if closed_with_card {
+            self.closed_level(cx)?
+        } else {
+            self.open_level(cx)?
+        };
+        if level == stated {
+            return None;
+        }
+        let state = if closed_with_card { "closes" } else { "opens" };
+        let pins: Vec<PinId> = self.signals.iter().map(|(pin, _)| *pin).collect();
+        let message = format!(
+            "{} is {} with a card in the socket, as its switch {state} then, and firmware takes {} as a card",
+            pin_list(cx, &pins),
+            level.name(),
+            stated.name(),
+        );
+        let fault = Fault {
+            text: String::new(),
+            pins,
+            pulls: Vec::new(),
+            fix: "the other level in the firmware, or a socket with the other kind of switch",
+        };
+        let key = format!("parts.{}.card_present", toml_key(who));
+        Some(
+            self.finding(cx, &fault, message)
+                .fact(
+                    "level firmware takes as a card",
+                    stated.name(),
+                    cx.config().source(&key),
+                )
+                .input("card_present", stated.name())
+                .build(),
+        )
+    }
+
+    /// The level that the closed switch gives the detect input
+    fn closed_level(&self, cx: &Ctx) -> Option<CardPresent> {
+        let sides: Vec<NetId> = match self.switch?.closes_to {
+            DetectSwitch::Shell => {
+                let shell = self.shell.iter();
+                shell.filter_map(|pin| connected(cx, *pin)).collect()
+            }
+            DetectSwitch::Contact => self.held.iter().map(|(_, net)| *net).collect(),
+        };
+        if sides.is_empty() {
+            None
+        } else if sides.iter().all(|net| cx.power().is_ground(*net)) {
+            Some(CardPresent::Low)
+        } else if sides.iter().all(|net| cx.power().is_rail(*net)) {
+            Some(CardPresent::High)
+        } else {
+            None
+        }
+    }
+
+    /// The level that the pulls, inside a part or outside, give the detect input while the switch is open
+    fn open_level(&self, cx: &Ctx) -> Option<CardPresent> {
+        let nets: BTreeSet<NetId> = self.signals.iter().map(|(_, net)| *net).collect();
+        let net = *nets.first().filter(|_| nets.len() == 1)?;
+        let inside = line_holds(cx, net);
+        let up = !line_pulls(cx, net, true).is_empty() || inside.contains(&Hold::PullUp);
+        let down = !line_pulls(cx, net, false).is_empty() || inside.contains(&Hold::PullDown);
+        match (up, down) {
+            (true, false) => Some(CardPresent::High),
+            (false, true) => Some(CardPresent::Low),
+            _ => None,
+        }
     }
 
     /// The faults of a switch between the detect contact and the shell. With a pad for each detect pin of the
@@ -276,6 +374,21 @@ mod tests {
                 "MEM-5:net /DET6|part J6|pin J6.10|pin J6.9",
                 "MEM-5:net /DET7|part J7|pin J7.9",
                 "MEM-5:net /DET8|part J8|pin J8.10|pin J8.9",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn levels_that_firmware_expects() {
+        // J1: its switch opens with a card, so the input is high, and firmware expects low. J3: its switch closes to
+        // ground with a card, and firmware expects high. Right: J2, a socket as J1 with high; J4 states nothing
+        let found = crate::testing::fingerprints(&super::Mem5, "mem-5_detect_polarity");
+        assert_eq!(
+            found,
+            [
+                "MEM-5:net /DET1|part J1|pin J1.10|pin J1.9",
+                "MEM-5:net /DET3|part J3|pin J3.9",
             ],
             "{found:?}"
         );

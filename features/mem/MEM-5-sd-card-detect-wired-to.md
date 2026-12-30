@@ -7,4 +7,4 @@ code:
   - erc_checks/src/mem/mem_5.rs
 ---
 
-Missing: the detect polarity the firmware assumes; sockets without part data.
+Missing: sockets without part data.

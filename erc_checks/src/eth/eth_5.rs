@@ -1,10 +1,14 @@
 //! `ETH-5` Ethernet pairs without a proper Bob Smith termination
 
+use super::eth_ports::pads;
+use super::eth_straps::datasheet;
 use crate::component::{Ratings, candidates, field, quantity};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
+use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Element, Limits, Mode};
+use erc_analysis::connector::is_shell_pin;
 use erc_analysis::graph::net_pins;
 use erc_analysis::power::GroundKind;
 use erc_analysis::value::format_si;
@@ -26,6 +30,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::Conduction,
+        Need::PartDb,
     ],
     overlaps: &[],
     params: &[Param {
@@ -36,6 +41,9 @@ static META: CheckMeta = CheckMeta {
         choices: &[],
     }],
 };
+
+/// What the part data calls a termination that returns to the metal shell of a jack
+const SHELL: &str = "shell";
 
 /// A fact of the parts snapshot
 const RATED_VOLTAGE: &str = "rated_voltage";
@@ -65,14 +73,20 @@ impl Check for Eth5 {
     /// RJ45 jacks with a discrete transformer: contacts on no winding and cable-side centre taps that are open or on
     /// resistors that lead to no ground through a capacitor, and
     /// the networks from them to a ground: one that is not the chassis where the board has a chassis ground, a
-    /// capacitor below the rating, a network on the PHY's side. A jack with a contact or tap that goes anywhere
-    /// else (power over Ethernet) is left out.
+    /// capacitor below the rating, a network on the PHY's side. Of a jack with a contact or tap that goes anywhere
+    /// else (power over Ethernet) only the capacitors to the chassis are judged. Of a jack with the magnetics and the
+    /// termination inside, by its part data, the pad that the termination returns to.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        cx.view()
+        let discrete = cx
+            .view()
             .fitted_components()
             .filter_map(|jack| port(cx, jack))
-            .flat_map(|port| judged(cx, &port))
-            .collect()
+            .flat_map(|port| judged(cx, &port));
+        let inside = cx
+            .view()
+            .fitted_components()
+            .filter_map(|jack| terminated_inside(cx, jack));
+        discrete.chain(inside).collect()
     }
 }
 
@@ -259,6 +273,83 @@ fn is_chassis(cx: &Ctx, net: NetId) -> bool {
     ground.is_some_and(|g| matches!(g.kind, GroundKind::Chassis | GroundKind::Earth))
 }
 
+/// The finding on a jack with its termination inside whose return is open, or on a signal ground of a board that has
+/// a chassis ground
+fn terminated_inside(cx: &Ctx, jack: PartId) -> Option<Finding> {
+    let b = cx.board();
+    if !cx.classes().get(jack).is_connector() {
+        return None;
+    }
+    let magnetics = cx.part_data().get(jack)?.data.magnetics.as_ref()?;
+    let pad = magnetics.termination.as_ref()?;
+    let returns: Vec<PinId> = if pad == SHELL {
+        let pins = b.part(jack).pins.iter().copied();
+        pins.filter(|p| is_shell_pin(b.pin(*p))).collect()
+    } else {
+        pads(cx, jack, std::slice::from_ref(pad))
+    };
+    // A symbol without the pad does not say where it goes
+    if returns.is_empty() {
+        return None;
+    }
+    let nets: BTreeSet<NetId> = returns
+        .iter()
+        .filter_map(|p| connected(cx, *p))
+        .collect();
+    let (what, grounds) = if nets.is_empty() {
+        ("connected to nothing, so the termination has no return".to_owned(), nets)
+    } else {
+        let has_chassis = cx.power().grounds.keys().any(|n| is_chassis(cx, *n));
+        let is_signal_ground = |n: &NetId| cx.power().is_ground(*n) && !is_chassis(cx, *n);
+        if !has_chassis || !nets.iter().all(is_signal_ground) {
+            return None;
+        }
+        let names: Vec<&str> = nets.iter().map(|n| b.net(*n).name.as_str()).collect();
+        (
+            format!("on {}, not on the chassis ground", names.join(", ")),
+            nets,
+        )
+    };
+    Some(
+        cx.finding(&META)
+            .part(jack)
+            .pins(returns.iter().copied())
+            .related_nets(grounds)
+            .message(format!(
+                "Ethernet jack {} has its termination inside, which returns through {}: {what}",
+                designators(cx, [jack]),
+                pin_list(cx, &returns)
+            ))
+            .fact(
+                "return of the termination",
+                if pad == SHELL {
+                    "metal shell".to_owned()
+                } else {
+                    format!("pad {pad}")
+                },
+                datasheet(&magnetics.doc),
+            )
+            .fix("this pad on the chassis ground")
+            .build(),
+    )
+}
+
+/// The capacitors that alone lead from a contact or tap to the chassis: they hold the isolation voltage. One of
+/// several in a row, or one behind the supply of a powered device, shares it in a way the drawing does not say.
+fn to_chassis(cx: &Ctx, port: &Port) -> BTreeSet<PartId> {
+    let b = cx.board();
+    let nets: BTreeSet<NetId> = port.ends.iter().filter_map(|p| b.pin(*p).net).collect();
+    nets.into_iter()
+        .filter(|net| !cx.power().is_ground(*net))
+        .flat_map(|net| networks(cx, net))
+        .filter(|network| is_chassis(cx, network.ground))
+        .filter_map(|network| match network.capacitors[..] {
+            [capacitor] => Some(capacitor),
+            _ => None,
+        })
+        .collect()
+}
+
 fn judged(cx: &Ctx, port: &Port) -> Vec<Finding> {
     let mut open: Vec<PinId> = Vec::new();
     let mut unfinished: Vec<PinId> = Vec::new();
@@ -267,7 +358,13 @@ fn judged(cx: &Ctx, port: &Port) -> Vec<Finding> {
     let mut capacitors: BTreeSet<PartId> = BTreeSet::new();
     for pin in port.ends.iter().copied() {
         let networks = match end(cx, port, pin) {
-            End::Used => return Vec::new(),
+            End::Used => {
+                let capacitors = to_chassis(cx, port);
+                return capacitors
+                    .into_iter()
+                    .filter_map(|c| low_rating(cx, c))
+                    .collect();
+            }
             End::Open => {
                 open.push(pin);
                 continue;
@@ -433,6 +530,23 @@ mod tests {
                 "ETH-5:part C5|pin T4.7",
                 "ETH-5:part J2|pin J2.4|pin J2.5|pin J2.7|pin J2.8|pin T2.12|pin T2.9",
                 "ETH-5:part J7|pin J7.4|pin J7.5|pin J7.7|pin J7.8|pin T6.12|pin T6.9",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn terminations_inside_and_with_poe() {
+        // J1: its return pad open; J2: on the signal ground; J4: its shell, the return, open; C1: 500 V from a tap
+        // that carries power to the chassis. Right: J3 on the chassis; C2, 2 kV
+        let found = crate::testing::fingerprints(&super::Eth5, "eth-5_termination_inside");
+        assert_eq!(
+            found,
+            [
+                "ETH-5:part C1",
+                "ETH-5:part J1|pin J1.8",
+                "ETH-5:part J2|pin J2.8",
+                "ETH-5:part J4|pin J4.SH",
             ],
             "{found:?}"
         );

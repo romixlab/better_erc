@@ -20,7 +20,14 @@
 
 **Example.** An STM32MP135 with DDR3L where the designer left both pins as direct controller connections: AN5692 §4.4 lists a 10 kΩ pull-down on DDR_RESETN and on DDR_CKE as required.
 
-**How to check.** For each DRAM: RESET_n and CKE must reach a resistor to ground (or the project marks the controller pin as driven low from power-up).
+**How to check.** For each DRAM: RESET_n and CKE must reach a resistor to ground (or the project file marks the controller pin as low from power-up on). State that only where the datasheet of the controller says so:
+
+```toml
+[parts.U1.holds]
+DDR_CKE = "low"
+```
+
+A pull-down that firmware turns on does not count, as it comes too late.
 
 **Fix.** 10 kΩ pull-downs on RESET_n and CKE, near the DRAM.
 

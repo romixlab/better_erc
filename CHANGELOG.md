@@ -48,6 +48,15 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The bulk capacitance check covers converters whose frequency a resistor sets, and step-up and buck-boost ones (DEC-6).
 - A resistor from a rail to ground is judged by its rated power, or that of its case size (SHORT-4).
 - An STM32 or RP2350 GPIO that the symbol draws as an input is found when tied to a rail (SHORT-6).
+- Centre taps of a current-mode Ethernet PHY on a rail of a voltage its drivers do not take are found (ETH-1).
+- Jacks with the termination inside are checked for its return; PoE capacitors to the chassis for their rating (ETH-5).
+- A PoE class below the stated power, a reserved class, and a cable side on a chassis or debug header are found (ETH-10).
+- LAN8740A outputs without series resistors are found (ETH-11).
+- A project file states pulls and levels inside a part, and the card-detect level firmware expects (CFG-2).
+- A switch contact with a stated pull inside the MCU is no finding (MEM-3).
+- A card-detect level with a card that firmware does not expect is found (MEM-5).
+- A DRAM reset or clock enable that the controller holds low from power-up is no finding (MEM-10).
+- An Ethernet PHY reset that ends before the time the datasheet asks for is found (ETH-12).
 
 ## [0.35.0] - 2026-12-30
 

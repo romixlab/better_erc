@@ -210,6 +210,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `strap` | The pin is read at reset to configure the part, see [Strap pins](#strap-pins) |
 | `dead_battery_rd` | `true` for a Type-C CC pin that shows Rd to the port while the part has no supply, as port protectors with dead battery support do |
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
+| `reset_hold` | How long a reset input has to stay low after the supplies are valid: `{ seconds = 25e-3, released_at = 1.9, doc = "..." }`. `released_at` is the highest voltage at which the rising input ends the reset |
 | `boot_select` | `true` for the chip select that a boot ROM reads its external memory through, on an MCU without flash of its own |
 | `external_rectifier` | `true` for the switching pin of a converter that is not synchronous: it needs a rectifier diode outside the part |
 | `rmii_ref_clk` | `"in"` or `"out"`: the pin of an Ethernet PHY that takes or gives the 50 MHz reference clock in RMII mode |
@@ -302,6 +303,7 @@ doc = "DS9012 p. 1"
 |---|---|
 | `closes_to` | `"shell"` if the detect contact closes to the socket's metal shell, `"contact"` if the switch lies between two contacts of its own |
 | `pads` | How many solder pads the one contact of a switch to the shell has, 1 if left out |
+| `closed_with_card` | `true` if the switch is closed with a card in the socket and open without one, `false` for the reverse. Leave it out if the drawing does not say |
 
 ## Radio modules
 
@@ -337,6 +339,7 @@ doc = "DS4567 figure 7 p. 31"
 | `lines` | The names of the pins of the twisted pairs: the positive line of each pair, then its negative one. The pairs are in the order of the jack's contacts 1/2, 3/6, 4/5 and 7/8 |
 | `centre_taps` | Where the datasheet connects the transformer's centre taps on the PHY's side: `"supply"` for a PHY whose line drivers get their bias from the analog supply, `"capacitors"` for one that wants each tap on a capacitor of its own to ground |
 | `series_outputs`, `series_resistor` | The outputs to the MAC that the datasheet recommends a series resistor at, and its value. Give both or neither |
+| `tap_supply` | The supply for the centre taps of a PHY with `centre_taps = "supply"`: `pins` names the PHY's analog supply pins, whose rail the taps may be on, and `volts` gives the `min` and `max` of any other supply that the datasheet allows |
 | `rgmii_tx_delay`, `rgmii_rx_delay` | The delay that the PHY adds to the RGMII clock from the MAC (`GTX_CLK`) and to the one to the MAC (`RX_CLK`), before any register is written |
 
 A delay names the strap pins that select it, the voltages of the strap modes, and one row per setting. `windows` gives the modes in the order of the datasheet, as shares of the supply. List every mode there, also one that a pin does not have. `modes` has a list for each pin of `straps`: the modes that the row holds for, counted from 1. `ns` is the delay in nanoseconds. A PHY with a fixed delay has one row and no straps.
@@ -367,6 +370,7 @@ doc = "DS5678 schematic p. 1"
 | `phy_taps` | The centre taps on the PHY's side |
 | `cable_taps` | The centre taps on the cable's side. Leave it out if they have no pads |
 | `poe` | `true` if the datasheet rates the part for power over Ethernet |
+| `termination` | The pad that the termination inside a jack returns to, `"shell"` if it is the metal shell. Leave it out if the part has no termination inside |
 | `windings` | One entry for each pair. `phy` holds its two pads on the PHY's side, the positive line first, and `cable` the pads that these lines lead to. For a jack with the transformer inside, `cable` holds the contacts of the jack, `"1"` to `"8"` |
 
 ## Transformers of converters
@@ -442,6 +446,17 @@ doc = "DS6789 pin functions p. 3"
 | `output` | The name of the pin with the switched negative supply |
 | `detection` | The resistor that the power source detects the device by: the pin it is on, the pin at its other end and the allowed values. Leave it out if the resistor is inside the part |
 | `classification` | The same for the resistor that sets the power class. Leave it out if the datasheet allows the pin open |
+| `classes` | The table of power classes: the `pin` of the resistor, the pin at its other end as `to`, and `rows` |
+
+Each row of `classes` has the `class`, the nominal resistor in `ohms`, and in `watts` the highest power that the device may draw. The class of an open pin has no `ohms`. A class that the datasheet says not to use has no `watts`.
+
+```toml
+[part.powered_device.classes]
+pin = "RCLASS"
+to = "VPORTN"
+rows = [{ class = 0, watts = 12.95 }, { class = 1, ohms = 124.0, watts = 3.84 }, { class = 4, ohms = 30.9 }]
+doc = "DS6789 table 2 p. 12"
+```
 
 ## Peripherals that exclude each other
 
