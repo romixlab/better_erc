@@ -416,6 +416,26 @@ pub(super) fn front_ends(cx: &Ctx) -> Vec<FrontEnd> {
         .collect()
 }
 
+/// The nets on the sides of each fitted filter, balun, coupler or splitter, which pass an RF signal between them. What
+/// it is comes from its text; a radio, an antenna and a connector are none.
+pub(super) fn passives(cx: &Ctx) -> Vec<BTreeSet<NetId>> {
+    cx.view()
+        .fitted_components()
+        .filter(|part| {
+            let class = cx.classes().get(*part);
+            let text = text(cx, *part);
+            says(&text, ON_THE_WAY)
+                && !class.is_connector()
+                && !class.is_programmable()
+                && !is_front_end(cx, *part, &text)
+                && !is_antenna(cx, *part)
+                && radio(cx, *part).is_none()
+        })
+        .map(|part| signal_nets(cx, part))
+        .filter(|nets| nets.len() > 1)
+        .collect()
+}
+
 fn controls(cx: &Ctx, part: PartId) -> Vec<PinId> {
     let named = pins_named(cx, part, |name| {
         let stem = name.trim_end_matches(|c: char| c.is_ascii_digit());

@@ -491,7 +491,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="rf-1" class="berc-done"></a>⚠️ `RF-1` RF port without a tuning network · impl: mid (NET-7) · [📖](checks/rf/rf-1.md) <!-- CHK-72 -->
 - <a id="rf-2" class="berc-done"></a>⚠️ `RF-2` RF net to a connector without a PI network · impl: mid (NET-7) · [📖](checks/rf/rf-2.md) <!-- CHK-180 -->
 - <a id="rf-3" class="berc-in-progress"></a>💡 `RF-3` No DC block capacitor between RF parts · impl: mid (NET-7) · [📖](checks/rf/rf-3.md) <!-- CHK-80 -->
-- <a id="rf-4" class="berc-in-progress"></a>💡 `RF-4` No inline RF test connector · impl: mid (NET-7) · [📖](checks/rf/rf-4.md) <!-- CHK-81 -->
+- <a id="rf-4" class="berc-done"></a>💡 `RF-4` No inline RF test connector · impl: mid (NET-7) · [📖](checks/rf/rf-4.md) <!-- CHK-81 -->
 - <a id="rf-5" class="berc-done"></a>🛑 `RF-5` RF switch, LNA or PA control pin floating · impl: mid (NET-7, NET-9) · [📖](checks/rf/rf-5.md) <!-- 21 Oct 2026 -->
 - <a id="rf-6" class="berc-done"></a>⚠️ `RF-6` Crystal or TCXO tolerance too loose for the radio ≈ CLK-19 · impl: mid (CFG-5) · [📖](checks/rf/rf-6.md) <!-- 21 Oct 2026 -->
 - <a id="rf-7" class="berc-in-progress"></a>🛑 `RF-7` RF pin wired on a module that has its own antenna · impl: mid (CFG-5) · [📖](checks/rf/rf-7.md) <!-- 21 Oct 2026 -->

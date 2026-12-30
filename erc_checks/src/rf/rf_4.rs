@@ -1,7 +1,8 @@
 //! `RF-4` No inline RF test connector
 
 use super::rf_ports::{
-    EndKind, FrontEnd, PARTS_MAX, SERIES_MAX, Walk, feeds, front_ends, radios, signal_nets,
+    EndKind, FrontEnd, PARTS_MAX, SERIES_MAX, Walk, feeds, front_ends, passives, radios,
+    signal_nets,
 };
 use crate::meta::*;
 use crate::text::{designators, pin_list};
@@ -34,7 +35,7 @@ impl Check for Rf4 {
         &META
     }
 
-    /// The antennas fed by a radio that transmits, directly or through RF switches and amplifiers, with no connector
+    /// The antennas fed by a radio that transmits, directly or through RF switches, amplifiers, filters and baluns, with no connector
     /// or test point on the way. The footprint of a connector that is not fitted counts as one.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let transmitters: BTreeSet<PinId> = radios(cx)
@@ -43,10 +44,11 @@ impl Check for Rf4 {
             .flat_map(|r| r.ports.iter().copied())
             .collect();
         let front_ends = front_ends(cx);
+        let passives = passives(cx);
         feeds(cx)
             .into_iter()
             .filter(|(_, kind)| *kind == EndKind::Antenna)
-            .filter_map(|(antenna, _)| judge(cx, antenna, &transmitters, &front_ends))
+            .filter_map(|(antenna, _)| judge(cx, antenna, &transmitters, (&front_ends, &passives)))
             .collect()
     }
 }
@@ -55,7 +57,7 @@ fn judge(
     cx: &Ctx,
     antenna: PartId,
     transmitters: &BTreeSet<PinId>,
-    front_ends: &[FrontEnd],
+    (front_ends, passives): (&[FrontEnd], &[BTreeSet<NetId>]),
 ) -> Option<Finding> {
     let b = cx.board();
     let series_max = cx.param(&META, "series_max");
@@ -74,6 +76,8 @@ fn judge(
             if has_access(cx, net) {
                 return None;
             }
+            let filtered = passives.iter().filter(|nets| nets.contains(&net));
+            waiting.extend(filtered.flatten());
             for pin in net_pins(b, net) {
                 if transmitters.contains(&pin) {
                     from.insert(pin);
@@ -139,5 +143,12 @@ mod tests {
         // empty resistor), AE4 (a test point), AE5 (the switch's other port goes to a connector), AE6 (a receiver)
         let found = crate::testing::fingerprints(&super::Rf4, "rf-4_test_access");
         assert_eq!(found, ["RF-4:part AE1", "RF-4:part AE2"], "{found:?}");
+    }
+
+    #[test]
+    fn antennas_behind_a_filter() {
+        // U1 through the balun T1 and the filter FL1 to AE1. Right: AE2 the same way with a test point behind FL2
+        let found = crate::testing::fingerprints(&super::Rf4, "rf-4_filter_and_balun");
+        assert_eq!(found, ["RF-4:part AE1"], "{found:?}");
     }
 }
