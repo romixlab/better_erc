@@ -99,7 +99,7 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 | `multi-board` | boards joined through connectors |
 | `project:KEY` | a project setting a check needs, such as `project:drawing.notes` |
 
-`pin-roles`, `pin-thresholds`, `pin-functions`, `conduction`, `passive-roles`, `passive-tech` and `power-states` name what better_erc works out from pin names, part data and the parts between two nets.
+`pin-roles`, `pin-thresholds`, `pin-functions`, `boot-pins`, `conduction`, `passive-roles`, `passive-tech` and `power-states` name what better_erc works out from pin names, part data and the parts between two nets.
 
 ## Output formats
 

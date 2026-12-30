@@ -536,7 +536,11 @@ impl Availability {
                     }
                 }
             }
-            Need::PinRoles | Need::PinThresholds | Need::PinFunctions | Need::PartDb => {
+            Need::PinRoles
+            | Need::PinThresholds
+            | Need::PinFunctions
+            | Need::PartDb
+            | Need::BootPins => {
                 pin_and_part_data(need, cx, &components)
             }
             Need::PowerStates => {
@@ -619,6 +623,16 @@ fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availabilit
             "no MCU the vendor pin data covers",
             "NET-12",
         ),
+        Need::BootPins => {
+            let entries = &cx.part_data().entries;
+            let mut pins = entries.values().flat_map(|entry| &entry.data.pins);
+            (
+                !cx.mcu_pins().pins.is_empty()
+                    || pins.any(|p| p.strap.as_ref().is_some_and(|s| s.wrong.is_some())),
+                "no MCU the vendor pin data covers, and no part data that gives the wrong level of a strap",
+                "NET-12",
+            )
+        }
         Need::PartDb => (
             !cx.part_data().entries.is_empty(),
             "no part data for a part of this board",

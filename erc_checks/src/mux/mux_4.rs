@@ -27,8 +27,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::PinRoles,
-        Need::PinFunctions,
-        Need::PartDb,
+        Need::BootPins,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -61,7 +60,8 @@ impl Check for Mux4 {
     /// The GPIOs of an MCU that are its reset input or boot pin as delivered, with a net that can only be a GPIO's:
     /// a reset input pulled to ground, lighting an LED, on another part's select, address or clock pin or with
     /// another function chosen in the schematic; a BOOT0 pin on the receive output of a transceiver, which idles
-    /// high; the same on a strap that the part data calls wrong when it is high. A shared reset line, a button, a header and a capacitor belong on a reset input.
+    /// high; the same on a strap that the part data calls wrong when it is high. A shared reset line, a button, a
+    /// header and a capacitor belong on a reset input.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let gpio = |pin: &PinId| cx.mcu_pins().pins.contains_key(pin);
         let resets = with_role(cx, ResetRole::Reset)
