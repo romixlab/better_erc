@@ -1,11 +1,11 @@
 ---
 id: HS-7
 title: USB D+ and D- swapped
-status: wip
+status: done
 summary: USB D+ and D- swapped.
 code:
   - erc_checks/src/hs/hs_7.rs
-related: [NET-10, CFG-5]
+related: [NET-10, CFG-5, HS-2, HS-10]
 ---
 
-Missing: chokes and analog switches in the path (`NET-10`), parts with a swap feature (`CFG-5`).
+Follows chokes and analog switches. A part with a polarity setting is a warning of `HS-2`.

@@ -78,6 +78,18 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The total current of SN74AC595, SN74LVC595A, SN74LVC125A and TCA6408A is checked (LOGIC-4).
 - Spare ports of a TCA6408A are reported as floating inputs (LEAK-3).
 - A pull inside a part against the sleep level of its line is reported (LEAK-6).
+- CC lines of an STM32 UCPD with less than 200 pF in all are a finding; part data takes `cc_capacitance` (USB-18).
+- Part data: line capacitance of the TPD12S016, so HDMI protection in series with it is added up (HS-8).
+- USB hubs: power-mode, port-disable and charging straps are checked against the supply, ports and power switches (USB-14).
+
+### Changed
+
+- PCIe coupling capacitors are checked for their value, 75 to 265 nF (HS-1).
+- The clock of a quad SPI memory is compared with IO1 to IO3 too (HS-3).
+- The path from radio to antenna is followed through filters and baluns (RF-4).
+- Type-C terminations are checked at the ports of a USB hub and on linked boards (USB-8).
+- Self-powered USB devices: a port with VBUS open is a finding; a pull-up on D- counts too (USB-12).
+- USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
 
 ## [0.35.0] - 2026-12-30
 

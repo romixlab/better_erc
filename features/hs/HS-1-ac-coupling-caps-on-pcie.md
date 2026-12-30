@@ -7,4 +7,4 @@ code:
   - erc_checks/src/hs/hs_1.rs
 ---
 
-Missing: capacitor values, DisplayPort AUX, capacitors inside modules, SATA, lanes through a multiplexer.
+Missing: capacitor values of USB 3 and DisplayPort, DisplayPort AUX, capacitors inside modules, SATA, lanes through a multiplexer.

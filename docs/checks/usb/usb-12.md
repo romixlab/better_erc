@@ -14,13 +14,15 @@
 
 **Looks at.** The power states of the board, the supply of the USB controller's D+ pin, and what VBUS and the CC lines of the port reach.
 
-**What it catches.** A device that can be powered while VBUS is absent (battery, its own supply, another port) and whose D+ (or D−) pull-up does not depend on VBUS: no VBUS sense input to the USB controller, or one tied high.
+**What it catches.** A device that can be powered while VBUS is absent (battery, its own supply, another port) and whose D+ (or D−) pull-up does not depend on VBUS: no VBUS sense input to the USB controller, or one tied high. Also a device port whose VBUS contact is left open.
 
 **Why it matters.** The spec forbids a device to power its pull-up unless VBUS is there, and requires it removed within 10 s when VBUS goes. A self-powered device that keeps its pull-up on drives current into an unpowered host's D+ (back-powering its PHY), confuses hubs about attach and detach, and never sees a disconnect, so it does not re-enumerate when plugged back in.
 
 **Example.** A board with a USB hub ties the hub's VBUS_DET high, so the hub always takes the upstream port as attached. The board can also be powered from its downstream side, through a diode-OR of the two VBUS nets: a device that feeds its own VBUS powers the board, and once configured the hub can pull D+ up on the upstream port with no host VBUS present.
 
-**How to check.** Take each device port and the controller on its D+ line. When some power state has the controller's supply on and VBUS off, a pin of the controller or of an MCU has to see VBUS: directly or through a divider (`USB-13`), behind a transistor that VBUS drives, or from the output of a charger or another IC on VBUS. A CC line on such a pin tells the same, and so does an external D+ pull-up that hangs on VBUS or is switched. The strap of a hub is `USB-14`, and a VBUS joined to a rail is `BKF-11`. Whether firmware uses the pin is not in the schematic.
+**How to check.** Take each device port and the controller on its D+ line. When some power state has the controller's supply on and VBUS off, a pin of the controller or of an MCU has to see VBUS: directly or through a divider (`USB-13`), behind a transistor that VBUS drives, or from the output of a charger or another IC on VBUS. A CC line on such a pin tells the same, and so does an external pull-up on D+, or on D- of a low-speed device, that hangs on VBUS or is switched.
+
+A Type-A, Type-B or Micro-B port whose VBUS contact is not connected is the same mistake: the device has its own supply and cannot see the host. A Type-C receptacle without VBUS is [`USB-16`](usb-16.md). The strap of a hub is `USB-14`, and a VBUS joined to a rail is `BKF-11`. Whether firmware uses the pin is not in the schematic.
 
 **Fix.** Wire VBUS through a divider to the VBUS-sense pin (STM32: PA9 or a GPIO, AN4879's 33 kΩ/82 kΩ for 5 V) and let firmware or the PHY connect the pull-up only with VBUS present; for hubs, VBUS_DET from upstream VBUS through a 2:1 divider.
 

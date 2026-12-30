@@ -5,6 +5,7 @@ status: wip
 summary: USB hub straps or VBUS detect not per the datasheet.
 code:
   - erc_checks/src/usb/usb_14.rs
+  - erc_checks/src/usb/hub_modes.rs
 ---
 
-Missing: self- or bus-powered mode against the supply; port-disable and charging straps; hubs other than USB2512B/13B/14B.
+Missing: `[part.usb_hub]` data for hubs other than USB2512B, USB2513B and USB2514B.

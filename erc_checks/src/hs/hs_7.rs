@@ -1,15 +1,18 @@
 //! `HS-7` USB D+ and D- swapped
 
+use super::hs_10::can_swap;
+use super::pair_links::{
+    MAX_HOPS, is_endpoint, is_usb_connector, line_paths, passes_on, usb_half,
+};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::usb::connected;
 use crate::{Ctx, Finding};
-use erc_analysis::connector::{TypeCPin, type_c_pin};
+use erc_analysis::conduction::{Element, Mode, Path};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::usb_data;
 use erc_analysis::names::Half;
-use erc_model::class::ConnectorKind;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::{NetId, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Hs7;
@@ -20,39 +23,46 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
-    params: &[Param {
-        name: "max_hops",
-        default: 3.0,
-        unit: "parts",
-        doc: "how many series parts (resistors, ferrites, inductors, ties) the path from the connector may pass",
-        choices: &[],
-    }],
+    params: &[MAX_HOPS],
 };
 
-/// The USB data half of a connector pin: a Type-C contact by its number (A6/B6 D+, A7/B7 D-), else its name
-fn connector_half(cx: &Ctx, pin: PinId) -> Option<Half> {
-    let p = cx.board().pin(pin);
-    match type_c_pin(p) {
-        Some(TypeCPin::Dp { .. }) => Some(Half::Pos),
-        Some(TypeCPin::Dn { .. }) => Some(Half::Neg),
-        _ => usb_data(&p.name),
-    }
+/// The data lines of a connector at one IC
+#[derive(Default)]
+struct AtIc {
+    /// A contact and the pin of the other line it reaches, and whether a switch is on the way
+    crossed: BTreeSet<(PinId, PinId, bool)>,
+    /// The contacts that reach the pin of their own line
+    straight: BTreeSet<PinId>,
 }
 
-fn is_usb_connector(class: PartClass) -> bool {
-    matches!(
-        class,
-        PartClass::Connector {
-            kind: Some(
-                ConnectorKind::UsbA
-                    | ConnectorKind::UsbB
-                    | ConnectorKind::UsbMicro
-                    | ConnectorKind::UsbC
-            )
-        }
-    )
+/// The line an IC's pin is by its name, where `HS-7` judges it: a part that takes both lines on (a switch) is no
+/// end of them, and a part with a setting that exchanges the two pins is left to `HS-2`
+pub(super) fn judged_half(cx: &Ctx, pin: PinId) -> Option<Half> {
+    let p = cx.board().pin(pin);
+    let class = cx.classes().get(p.part);
+    if !(class.is_ic() || class.is_programmable()) || can_swap(cx, pin) {
+        return None;
+    }
+    let taken_on = !is_endpoint(class) && p.net.is_some_and(|net| passes_on(cx, pin, net));
+    usb_data(&p.name).filter(|_| !taken_on)
+}
+
+/// Whether the path goes through a switch, which may lead to the other line in its other position
+fn is_switched(cx: &Ctx, path: &Path) -> bool {
+    let graph = cx.conduction();
+    path.edges.iter().any(|i| {
+        matches!(
+            graph.edges[*i].element,
+            Element::Switch | Element::PassGate
+        )
+    })
 }
 
 impl Check for Hs7 {
@@ -60,63 +70,53 @@ impl Check for Hs7 {
         &META
     }
 
-    /// From each D+ or D- pin of a USB connector, through up to `max_hops` series resistors, ferrites, inductors and
-    /// ties: an IC pin named for the other line. Common-mode chokes and analog switches in the path are not
-    /// followed (signal following, `NET-10`).
+    /// From each D+ or D- pin of a USB connector, through up to `max_hops` series resistors, ferrites, chokes, ties
+    /// and analog switches: an IC pin named for the other line. A switch that can also lead the contact to the right
+    /// pin of the IC is there to exchange the lines.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let power = cx.power();
         let max_hops = cx.param(&META, "max_hops") as usize;
-        let series = |part: PartId| {
-            let c = cx.classes().get(part);
-            cx.fitted(part)
-                && b.part(part).pins.len() == 2
-                && (c.is_resistor() || c.is_dc_tie() || c == PartClass::Inductor)
-        };
         let mut out = Vec::new();
         for conn in cx.view().fitted_components() {
             if !is_usb_connector(cx.classes().get(conn)) {
                 continue;
             }
-            // IC -> (connector pins, IC pins) crossed
-            let mut crossed: BTreeMap<PartId, (BTreeSet<PinId>, BTreeSet<PinId>)> = BTreeMap::new();
+            let mut ics: BTreeMap<PartId, AtIc> = BTreeMap::new();
             for &cp in &b.part(conn).pins {
-                let (Some(half), Some(start)) = (connector_half(cx, cp), connected(cx, cp)) else {
+                let (Some(half), Some(start)) = (usb_half(cx, cp), connected(cx, cp)) else {
                     continue;
                 };
-                let mut seen = BTreeSet::from([start]);
-                let mut layer = vec![start];
-                for hop in 0..=max_hops {
-                    let mut next = Vec::new();
-                    for net in layer {
-                        for pin in net_pins(b, net) {
-                            let part = b.pin(pin).part;
-                            let class = cx.classes().get(part);
-                            if part != conn
-                                && cx.fitted(part)
-                                && (class.is_ic() || class.is_programmable())
-                                && usb_data(&b.pin(pin).name).is_some_and(|h| h != half)
-                            {
-                                let e = crossed.entry(part).or_default();
-                                e.0.insert(cp);
-                                e.1.insert(pin);
-                            }
-                            if hop < max_hops && series(part) {
-                                for q in &b.part(part).pins {
-                                    if let Some(n) = b.pin(*q).net
-                                        && !power.is_power_net(n)
-                                        && seen.insert(n)
-                                    {
-                                        next.push(n);
-                                    }
-                                }
-                            }
+                for path in line_paths(cx, start, &[Mode::Logic], max_hops) {
+                    let switched = is_switched(cx, &path);
+                    for pin in net_pins(b, path.end) {
+                        let part = b.pin(pin).part;
+                        if part == conn || !cx.fitted(part) {
+                            continue;
+                        }
+                        let Some(reached) = judged_half(cx, pin) else {
+                            continue;
+                        };
+                        let at = ics.entry(part).or_default();
+                        if reached == half {
+                            at.straight.insert(cp);
+                        } else {
+                            at.crossed.insert((cp, pin, switched));
                         }
                     }
-                    layer = next;
                 }
             }
-            for (ic, (cpins, ipins)) in crossed {
+            for (ic, at) in ics {
+                let wrong: Vec<(PinId, PinId)> = at
+                    .crossed
+                    .iter()
+                    .filter(|(cp, _, switched)| !(*switched && at.straight.contains(cp)))
+                    .map(|(cp, pin, _)| (*cp, *pin))
+                    .collect();
+                if wrong.is_empty() {
+                    continue;
+                }
+                let cpins: BTreeSet<PinId> = wrong.iter().map(|(cp, _)| *cp).collect();
+                let ipins: BTreeSet<PinId> = wrong.iter().map(|(_, pin)| *pin).collect();
                 let cpins: Vec<PinId> = cpins.into_iter().collect();
                 let ipins: Vec<PinId> = ipins.into_iter().collect();
                 let nets: BTreeSet<NetId> = cpins.iter().filter_map(|p| b.pin(*p).net).collect();
@@ -152,6 +152,22 @@ mod tests {
             found,
             [
                 "HS-7:net /J1_DM|net /J1_DP|part J1|part U1|pin J1.A6|pin J1.A7|pin J1.B6|pin J1.B7|pin U1.3|pin U1.4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn crossed_behind_chokes_and_switches() {
+        // J1 crossed behind the choke L1 at U1, J2 behind the switch U2 at U3. Right: J3 crossed at both sides of
+        // the switch U4, which makes it straight at U5; J4 at the hub U6, whose part data has a polarity setting
+        // (HS-2)
+        let found = crate::testing::fingerprints(&super::Hs7, "hs-7_swapped_behind_parts");
+        assert_eq!(
+            found,
+            [
+                "HS-7:net /J1_DM|net /J1_DP|part J1|part U1|pin J1.2|pin J1.3|pin U1.3|pin U1.4",
+                "HS-7:net /J2_DM|net /J2_DP|part J2|part U3|pin J2.2|pin J2.3|pin U3.3|pin U3.4",
             ],
             "{found:?}"
         );

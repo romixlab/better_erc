@@ -5,6 +5,13 @@ SLLSE96F = "Texas Instruments TPD12S016, SLLSE96F, October 2015"
 name = "TPD12S016"
 match = ["TPD12S016*"]
 
+[part.figures]
+line_capacitance = { typ = 1.2e-12, doc = "SLLSE96F table 6.5 p. 7, D and CLK pins, RKT package" }
+
+[[part.variant]]
+match = ["TPD12S016PW*"]
+figures.line_capacitance = { typ = 1.0e-12, doc = "SLLSE96F table 6.5 p. 7, D and CLK pins, PW package" }
+
 [[part.pin]]
 names = ["VCCA"]
 abs_max = { volts = 4.0 }

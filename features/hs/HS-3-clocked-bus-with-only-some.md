@@ -7,4 +7,4 @@ code:
   - erc_checks/src/hs/hs_3.rs
 ---
 
-Missing: parallel RGB, I2S, RGMII, QSPI IO1 to IO3.
+Missing: parallel RGB, I2S, RGMII; QSPI IO1 to IO3 at an FPGA.

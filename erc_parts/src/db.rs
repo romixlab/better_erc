@@ -104,6 +104,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a crystal's shunt capacitance C0",
     ),
     key(
+        "cc_capacitance",
+        "F",
+        Bound::Any,
+        "the capacitance a port protector or a Type-C controller puts on one CC line, to ground",
+    ),
+    key(
         "clamp_current",
         "A",
         Bound::Max,

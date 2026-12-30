@@ -58,6 +58,8 @@ struct Device {
     clocks: Vec<PinId>,
     /// The pins it takes data on with that clock
     data: Vec<PinId>,
+    /// IO1, IO2 and IO3 of a memory, which take data only when the controller uses four lines
+    quad: Vec<PinId>,
 }
 
 /// The way of a line from the device to a controller
@@ -75,7 +77,8 @@ impl Check for Hs3 {
 
     /// SPI devices, SD card sockets and eMMC: the way of the clock and of each line the device takes data on, back to
     /// the same MCU, SoC or FPGA. The buffers, translators, isolators, gates and large resistors on them have to be of
-    /// the same kinds. The answers of a SPI device are left out: their delay adds to the clock's in any case.
+    /// the same kinds. The answers of a SPI device are left out: their delay adds to the clock's in any case. IO1 to IO3
+    /// of a memory count when they go to a quad interface.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut devices: Vec<Device> = spi_slaves(cx)
             .into_iter()
@@ -83,6 +86,7 @@ impl Check for Hs3 {
                 part: slave.part,
                 clocks: slave.clocks,
                 data: slave.inputs,
+                quad: quad_pins(cx, slave.part),
             })
             .collect();
         devices.extend(card_parts(cx).into_iter().map(|part| {
@@ -91,6 +95,7 @@ impl Check for Hs3 {
                 part,
                 clocks: sd_pins_of(cx, part, &|f| f.contains(&SdPin::Clk)),
                 data: sd_pins_of(cx, part, &data),
+                quad: Vec::new(),
             }
         }));
         devices
@@ -113,12 +118,80 @@ fn judged(cx: &Ctx, device: &Device) -> Option<Finding> {
     let differing: Vec<(PinId, Way)> = device
         .data
         .iter()
+        .chain(used_quad(cx, device, *controller))
         .filter_map(|pin| {
             let on_data = self::ways(cx, device.part, *pin).remove(controller)?;
             (kinds(cx, &on_data.delays) != kinds(cx, &on_clock.delays)).then_some((*pin, on_data))
         })
         .collect();
     (!differing.is_empty()).then(|| finding(cx, clock, *controller, on_clock, &differing))
+}
+
+/// The number of the data line in a pin name: `~{WP}/IO2` and `SIO2` are 2, `PE2/QUADSPI_BK1_IO2` too
+fn io_number(name: &str) -> Option<u8> {
+    name.to_uppercase()
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .find_map(|word| {
+            let digit = ["IO", "SIO", "DQ"]
+                .iter()
+                .find_map(|prefix| word.strip_prefix(prefix))?;
+            digit.parse().ok().filter(|_| digit.len() == 1)
+        })
+}
+
+/// The pins IO1, IO2 and IO3 of a memory with four data lines, in this order; empty without all three
+fn quad_pins(cx: &Ctx, part: PartId) -> Vec<PinId> {
+    let b = cx.board();
+    let one = |n: u8| {
+        let mut pins = b.part(part).pins.iter().copied();
+        pins.find(|pin| io_number(&b.pin(*pin).name.replace("_{", "")) == Some(n))
+    };
+    [1, 2, 3]
+        .into_iter()
+        .map(one)
+        .collect::<Option<Vec<PinId>>>()
+        .unwrap_or_default()
+}
+
+/// The quad pins of a device when IO2 and IO3 go to pins of the controller that are IO2 and IO3 of a quad interface.
+/// Elsewhere those two are write protect and hold, which no clock samples.
+fn used_quad<'d>(cx: &Ctx, device: &'d Device, controller: PartId) -> &'d [PinId] {
+    let b = cx.board();
+    let is_used = |pin: PinId, n: u8| {
+        let ways = ways(cx, device.part, pin);
+        let end = ways.get(&controller).and_then(|way| way.nets.last());
+        end.is_some_and(|net| {
+            net_pins(b, *net)
+                .filter(|at| b.pin(*at).part == controller)
+                .any(|at| takes_quad(cx, at, n))
+        })
+    };
+    match device.quad[..] {
+        [_, io2, io3] if is_used(io2, 2) && is_used(io3, 3) => &device.quad,
+        _ => &[],
+    }
+}
+
+/// Whether a controller's pin is data line `n` of a QUADSPI, OCTOSPI or QSPI interface, by its name or the vendor's
+/// pin data
+fn takes_quad(cx: &Ctx, pin: PinId, n: u8) -> bool {
+    let is_quad = |text: &str| {
+        let text = text.to_uppercase();
+        ["QUADSPI", "OCTOSPI", "QSPI"]
+            .iter()
+            .any(|word| text.contains(word))
+    };
+    let name = &cx.board().pin(pin).name;
+    let by_name = name
+        .split('/')
+        .any(|function| is_quad(function) && io_number(function) == Some(n));
+    by_name
+        || cx.mcu_pins().pins.get(&pin).is_some_and(|functions| {
+            functions
+                .signals
+                .iter()
+                .any(|s| is_quad(&s.peripheral) && io_number(&s.signal) == Some(n))
+        })
 }
 
 /// Whether the project states a speed below `min_clock` for a net the clock runs on
@@ -303,6 +376,33 @@ inventory::submit!(Registered(&Hs3));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn data_line_numbers() {
+        for (name, n) in [
+            ("~{WP}/IO2", Some(2)),
+            ("DO(IO1)", Some(1)),
+            ("SIO3", Some(3)),
+            ("PE2/QUADSPI_BK1_IO2", Some(2)),
+            ("GPIO2", None),
+            ("IO12", None),
+            ("~{HOLD}", None),
+        ] {
+            assert_eq!(super::io_number(name), n, "{name}");
+        }
+    }
+
+    #[test]
+    fn quad_lines() {
+        // U2 has its clock and IO0 behind a buffer each, IO1 to IO3 straight. Right: U4 with all lines straight, and
+        // U6, whose WP and HOLD go to plain GPIOs
+        let found = crate::testing::fingerprints(&super::Hs3, "hs-3_quad_spi");
+        assert_eq!(
+            found,
+            ["HS-3:part U2|pin U2.2|pin U2.3|pin U2.6|pin U2.7"],
+            "{found:?}"
+        );
+    }
+
     #[test]
     fn unequal_delays() {
         // Right: U3 behind one translator for every line, U4 straight, U6 with MISO alone buffered, J1 all direct

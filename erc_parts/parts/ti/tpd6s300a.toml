@@ -8,6 +8,7 @@ match = ["TPD6S300A*"]
 [part.figures]
 vin = { min = 2.7, max = 4.5, doc = "SLVSEL8 table 7.4 p. 6" }
 vin_abs_max = { max = 5.0, doc = "SLVSEL8 table 7.1 p. 6" }
+cc_capacitance = { min = 60e-12, typ = 74e-12, max = 120e-12, doc = "SLVSEL8 table 7.6 p. 7, 0 V to 1.2 V" }
 
 [[part.pin]]
 names = ["CC1", "CC2"]

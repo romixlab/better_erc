@@ -476,10 +476,10 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="hs-4" class="berc-done"></a>⚠️ `HS-4` Differential pair asymmetry · impl: easy (netlist) · [📖](checks/hs/hs-4.md) <!-- CHK-190 -->
 - <a id="hs-5" class="berc-done"></a>⚠️ `HS-5` USB D+/D- series resistors missing or not wanted · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-5.md) <!-- CHK-110; split 21 Oct 2026: HS-6 -->
 - <a id="hs-6" class="berc-done"></a>⚠️ `HS-6` USB D+ pull-up doubled or missing · impl: mid (NET-7, IMP-9) · [📖](checks/hs/hs-6.md) <!-- from HS-5 -->
-- <a id="hs-7" class="berc-in-progress"></a>🛑 `HS-7` USB D+ and D- swapped · impl: easy (netlist) · [📖](checks/hs/hs-7.md) <!-- 21 Oct 2026 -->
+- <a id="hs-7" class="berc-done"></a>🛑 `HS-7` USB D+ and D- swapped · impl: easy (netlist) · [📖](checks/hs/hs-7.md) <!-- 21 Oct 2026 -->
 - <a id="hs-8" class="berc-in-progress"></a>⚠️ `HS-8` Protection capacitance too high for the data rate · impl: mid (NET-7, CFG-2) · [📖](checks/hs/hs-8.md) <!-- 21 Oct 2026 -->
 - <a id="hs-9" class="berc-done"></a>💡 `HS-9` Common-mode choke on USB 3 or PCIe lanes · impl: easy (netlist) · [📖](checks/hs/hs-9.md) <!-- 21 Oct 2026 -->
-- <a id="hs-10" class="berc-in-progress"></a>🛑 `HS-10` Differential pair polarity swapped · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-10.md) <!-- 21 Oct 2026 -->
+- <a id="hs-10" class="berc-done"></a>🛑 `HS-10` Differential pair polarity swapped · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-10.md) <!-- 21 Oct 2026 -->
 - <a id="hs-11" class="berc-in-progress"></a>🛑 `HS-11` PCIe sideband signals missing or unpulled · impl: mid (NET-7, NET-5) · [📖](checks/hs/hs-11.md) <!-- 21 Oct 2026 -->
 - <a id="hs-12" class="berc-in-progress"></a>🛑 `HS-12` TX and RX not crossed between host and device · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-12.md) <!-- 21 Oct 2026 -->
 - <a id="hs-13" class="berc-done"></a>🛑 `HS-13` HDMI +5V, DDC or HPD wired wrong · impl: mid (NET-7, NET-5, NET-10) · [📖](checks/hs/hs-13.md) <!-- 21 Oct 2026 -->
@@ -491,7 +491,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="rf-1" class="berc-done"></a>⚠️ `RF-1` RF port without a tuning network · impl: mid (NET-7) · [📖](checks/rf/rf-1.md) <!-- CHK-72 -->
 - <a id="rf-2" class="berc-done"></a>⚠️ `RF-2` RF net to a connector without a PI network · impl: mid (NET-7) · [📖](checks/rf/rf-2.md) <!-- CHK-180 -->
 - <a id="rf-3" class="berc-in-progress"></a>💡 `RF-3` No DC block capacitor between RF parts · impl: mid (NET-7) · [📖](checks/rf/rf-3.md) <!-- CHK-80 -->
-- <a id="rf-4" class="berc-in-progress"></a>💡 `RF-4` No inline RF test connector · impl: mid (NET-7) · [📖](checks/rf/rf-4.md) <!-- CHK-81 -->
+- <a id="rf-4" class="berc-done"></a>💡 `RF-4` No inline RF test connector · impl: mid (NET-7) · [📖](checks/rf/rf-4.md) <!-- CHK-81 -->
 - <a id="rf-5" class="berc-done"></a>🛑 `RF-5` RF switch, LNA or PA control pin floating · impl: mid (NET-7, NET-9) · [📖](checks/rf/rf-5.md) <!-- 21 Oct 2026 -->
 - <a id="rf-6" class="berc-done"></a>⚠️ `RF-6` Crystal or TCXO tolerance too loose for the radio ≈ CLK-19 · impl: mid (CFG-5) · [📖](checks/rf/rf-6.md) <!-- 21 Oct 2026 -->
 - <a id="rf-7" class="berc-in-progress"></a>🛑 `RF-7` RF pin wired on a module that has its own antenna · impl: mid (CFG-5) · [📖](checks/rf/rf-7.md) <!-- 21 Oct 2026 -->
@@ -508,11 +508,11 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="usb-5" class="berc-done"></a>⚠️ `USB-5` USB device with more than 10 µF on VBUS · impl: mid (NET-5, NET-10, IMP-6) · [📖](checks/usb/usb-5.md) <!-- CHK-46; split 21 Oct 2026: USB-6 -->
 - <a id="usb-6" class="berc-done"></a>⚠️ `USB-6` USB host port with less than 120 µF bulk on VBUS · impl: mid (NET-5, CFG-2, IMP-6) · [📖](checks/usb/usb-6.md) <!-- from USB-5 -->
 - <a id="usb-7" class="berc-done"></a>🛑 `USB-7` More than one Rd or Rp on a CC line · impl: mid (NET-7, NET-12, IMP-6) · [📖](checks/usb/usb-7.md) <!-- 21 Oct 2026 -->
-- <a id="usb-8" class="berc-in-progress"></a>🛑 `USB-8` CC resistor against the port role · impl: mid (NET-5, CFG-2, IMP-6) · [📖](checks/usb/usb-8.md) <!-- 21 Oct 2026 -->
+- <a id="usb-8" class="berc-done"></a>🛑 `USB-8` CC resistor against the port role · impl: mid (NET-5, CFG-2, IMP-6) · [📖](checks/usb/usb-8.md) <!-- 21 Oct 2026 -->
 - <a id="usb-9" class="berc-done"></a>🛑 `USB-9` CC1 and CC2 tied together on a receptacle · impl: easy (netlist) · [📖](checks/usb/usb-9.md) <!-- 21 Oct 2026 -->
 - <a id="usb-10" class="berc-done"></a>🛑 `USB-10` Plug or captive cable with Rd on both CC pins · impl: easy (IMP-6) · [📖](checks/usb/usb-10.md) <!-- 21 Oct 2026 -->
 - <a id="usb-11" class="berc-done"></a>🛑 `USB-11` Type-C USB 2.0 wired to one orientation only · impl: easy (netlist) · [📖](checks/usb/usb-11.md) <!-- 21 Oct 2026 -->
-- <a id="usb-12" class="berc-in-progress"></a>⚠️ `USB-12` Self-powered USB device without VBUS detection · impl: hard (NET-8, NET-12) · [📖](checks/usb/usb-12.md) <!-- 21 Oct 2026 -->
+- <a id="usb-12" class="berc-done"></a>⚠️ `USB-12` Self-powered USB device without VBUS detection · impl: hard (NET-8, NET-12) · [📖](checks/usb/usb-12.md) <!-- 21 Oct 2026 -->
 - <a id="usb-13" class="berc-done"></a>🛑 `USB-13` VBUS straight into a sense pin above its rating · impl: mid (NET-7, CFG-2, RPT-6) · [📖](checks/usb/usb-13.md) <!-- 21 Oct 2026 -->
 - <a id="usb-14" class="berc-in-progress"></a>🛑 `USB-14` USB hub straps or VBUS detect not per the datasheet · impl: hard (NET-7, CFG-2, CFG-5) · [📖](checks/usb/usb-14.md) <!-- 21 Oct 2026 -->
 - <a id="usb-15" class="berc-done"></a>🛑 `USB-15` Type-C SuperSpeed pairs without an orientation mux · impl: mid (NET-7, NET-10) · [📖](checks/usb/usb-15.md) <!-- 21 Oct 2026 -->

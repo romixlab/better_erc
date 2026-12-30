@@ -1,20 +1,22 @@
 //! `USB-12` Self-powered USB device without VBUS detection
 
 use super::usb_vbus::joined;
-use super::usb_vbus_ports::{cc_lines, device_port};
+use super::usb_vbus_ports::{cc_lines, device_port, usb_kind};
 use super::{cc_path, connected, vbus_nets};
 use crate::hs::pair_links::usb_half;
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
-use erc_analysis::conduction::{Limits, Mode};
+use erc_analysis::conduction::{Element, Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::Half;
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::power_states::OffWhile;
 use erc_analysis::pull::pulls;
+use erc_model::class::ConnectorKind;
 use erc_model::{Fact, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
+use std::ops::RangeInclusive;
 
 pub struct Usb12;
 
@@ -38,6 +40,9 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// Around the 1.5 kΩ pull-up of a USB device (USB 2.0 §7.1.5.1), ohms
+const PULL_UP_OHMS: RangeInclusive<f64> = 1e3..=2e3;
+
 /// The USB controller of a device port
 struct Device {
     pin: PinId,
@@ -45,6 +50,8 @@ struct Device {
     supply: NetId,
     /// The nets the port's D+ line runs over
     line: BTreeSet<NetId>,
+    /// Those of D+ and D-: a low-speed device has its pull-up on D-
+    pair: BTreeSet<NetId>,
 }
 
 impl Check for Usb12 {
@@ -53,8 +60,8 @@ impl Check for Usb12 {
     }
 
     /// The device ports whose controller can have power while VBUS is off, with nothing that tells it so: no line from
-    /// VBUS or CC to a pin of it or of an MCU, and no pull-up on D+ that goes away with VBUS. A hub has a strap of its
-    /// own for this, `USB-14`.
+    /// VBUS or CC to a pin of it or of an MCU, and no pull-up on D+ or D- that goes away with VBUS. A hub has a strap of
+    /// its own for this, `USB-14`.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for port in cx
@@ -63,6 +70,14 @@ impl Check for Usb12 {
             .filter(|p| device_port(cx, *p))
         {
             let vbus = vbus_nets(cx, port);
+            if is_vbus_open(cx, port) {
+                let blind = devices(cx, port).into_iter().filter(|device| {
+                    !told(cx, port, &BTreeSet::new(), device)
+                        && !switched_pull_up(cx, device, &|_| false)
+                });
+                out.extend(blind.map(|device| open_finding(cx, port, &device)));
+                continue;
+            }
             for device in devices(cx, port) {
                 let off = vbus
                     .iter()
@@ -71,8 +86,10 @@ impl Check for Usb12 {
                     continue;
                 };
                 let own = joined(cx, vbus.iter().copied(), true);
-                let knows = told(cx, port, &own, &device)
-                    || switched_pull_up(cx, &own, &off.value, &device);
+                let gone =
+                    |to: NetId| own.contains(&to) || cx.power_states().needs(to, off.value.off);
+                let knows =
+                    told(cx, port, &own, &device) || switched_pull_up(cx, &device, &gone);
                 if !knows {
                     out.push(finding(cx, port, &device, &off));
                 }
@@ -94,15 +111,37 @@ fn line(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
         .collect()
 }
 
+/// Whether a port has VBUS contacts and none of them is connected. A Type-C receptacle like that is `USB-16`.
+fn is_vbus_open(cx: &Ctx, port: PartId) -> bool {
+    let b = cx.board();
+    let mut contacts = b
+        .part(port)
+        .pins
+        .iter()
+        .copied()
+        .filter(|pin| b.pin(*pin).name.to_uppercase().starts_with("VBUS"))
+        .peekable();
+    usb_kind(cx, port) != Some(ConnectorKind::UsbC)
+        && contacts.peek().is_some()
+        && contacts.all(|pin| connected(cx, pin).is_none())
+}
+
+/// The nets that the lines of one half of a connector's data pair run over
+fn data_nets(cx: &Ctx, port: PartId, half: Half) -> BTreeSet<NetId> {
+    let contacts = cx.board().part(port).pins.iter().copied();
+    contacts
+        .filter(|pin| usb_half(cx, *pin) == Some(half))
+        .filter_map(|pin| connected(cx, pin))
+        .flat_map(|net| line(cx, net))
+        .collect()
+}
+
 /// The D+ pins of ICs on a connector's D+ line, hubs and parts that only pass the line on left out
 fn devices(cx: &Ctx, port: PartId) -> Vec<Device> {
     let b = cx.board();
-    let contacts = b.part(port).pins.iter().copied();
-    let nets: BTreeSet<NetId> = contacts
-        .filter(|pin| usb_half(cx, *pin) == Some(Half::Pos))
-        .filter_map(|pin| connected(cx, pin))
-        .flat_map(|net| line(cx, net))
-        .collect();
+    let nets = data_nets(cx, port, Half::Pos);
+    let mut pair = data_nets(cx, port, Half::Neg);
+    pair.extend(&nets);
     let mut out = Vec::new();
     for net in &nets {
         for pin in net_pins(b, *net) {
@@ -127,6 +166,7 @@ fn devices(cx: &Ctx, port: PartId) -> Vec<Device> {
                     pin,
                     supply: supply.value,
                     line: nets.clone(),
+                    pair: pair.clone(),
                 });
             }
         }
@@ -188,9 +228,9 @@ fn outputs(cx: &Ctx, pin: PinId) -> Vec<NetId> {
         .collect()
 }
 
-/// Whether D+ has a pull-up on the board that goes away with VBUS, or that a pin switches
-fn switched_pull_up(cx: &Ctx, vbus: &BTreeSet<NetId>, off: &OffWhile, device: &Device) -> bool {
-    device.line.iter().any(|net| {
+/// Whether D+ or D- has a pull-up on the board to a rail that is `gone` without VBUS, or one that a pin switches
+fn switched_pull_up(cx: &Ctx, device: &Device, gone: &dyn Fn(NetId) -> bool) -> bool {
+    device.pair.iter().any(|net| {
         let pulls = pulls(
             cx.view(),
             cx.classes(),
@@ -199,8 +239,14 @@ fn switched_pull_up(cx: &Ctx, vbus: &BTreeSet<NetId>, off: &OffWhile, device: &D
             cx.feeds(),
             *net,
         );
-        let gone = |to: NetId| vbus.contains(&to) || cx.power_states().needs(to, off.off);
-        !pulls.switched.is_empty() || pulls.up.iter().any(|pull| gone(pull.to))
+        // A series resistor of the data lines is far smaller, so one of this size goes to a pin that feeds it
+        let fed_by_a_pin = cx.conduction().edges_at(*net).any(|edge| {
+            matches!(edge.element, Element::Resistor(Some(ohms)) if PULL_UP_OHMS.contains(&ohms))
+                && !cx.power().is_power_net(edge.far(*net))
+        });
+        fed_by_a_pin
+            || !pulls.switched.is_empty()
+            || pulls.up.iter().any(|pull| gone(pull.to))
     })
 }
 
@@ -233,6 +279,29 @@ fn finding(cx: &Ctx, port: PartId, device: &Device, off: &Fact<OffWhile>) -> Fin
         .build()
 }
 
+fn open_finding(cx: &Ctx, port: PartId, device: &Device) -> Finding {
+    let b = cx.board();
+    let own = b.pin(device.pin).part;
+    let name = &b.part(own).designator;
+    let connector = &b.part(port).designator;
+    cx.finding(&META)
+        .part(port)
+        .pin(device.pin)
+        .related_parts([own])
+        .related_nets([device.supply])
+        .message(format!(
+            "{name} is the USB device at {connector}, whose VBUS contact is not connected: nothing tells {name} that \
+             a host is there, so {} keeps its pull-up on from {} and feeds an unpowered host",
+            pin_list(cx, &[device.pin]),
+            b.net(device.supply).name,
+        ))
+        .fix(
+            "VBUS of the connector through a divider (USB-13) to the controller's VBUS-sense pin or a GPIO, and the \
+             pull-up on only while VBUS is there",
+        )
+        .build()
+}
+
 inventory::submit!(Registered(&Usb12));
 
 #[cfg(test)]
@@ -242,6 +311,14 @@ mod tests {
         // U1 runs from a battery as well as from J1, and only D+, D- and the grounds go between them. Right: U2 with a
         // divider from VBUS, U3 that only VBUS feeds
         let found = crate::testing::fingerprints(&super::Usb12, "usb-12_battery_devices");
+        assert_eq!(found, ["USB-12:part J1|pin U1.34"], "{found:?}");
+    }
+
+    #[test]
+    fn a_port_with_vbus_open() {
+        // J1 has D+ and D- of U1 only. Right: J2 with a divider from VBUS to PA0 of U2; J3 with the 1.5 kΩ pull-up on D-
+        // of the low-speed device U3 on its PA0
+        let found = crate::testing::fingerprints(&super::Usb12, "usb-12_vbus_open");
         assert_eq!(found, ["USB-12:part J1|pin U1.34"], "{found:?}");
     }
 }

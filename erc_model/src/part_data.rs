@@ -1086,6 +1086,26 @@ pub struct UsbHub {
     /// The number of ports with soldered devices, port 1 first, as a binary number, its lowest bit first
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub non_removable: Vec<String>,
+    /// The mode pin that makes a hub that reads its straps report itself as bus-powered when it is high, and as
+    /// self-powered when it is low
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bus_powered_when_high: Option<String>,
+    /// Pull-ups on both data lines of a port turn the port off at reset
+    #[serde(default)]
+    pub lines_high_disable: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub charging: Option<HubCharging>,
+    pub doc: String,
+}
+
+/// The straps of a USB hub that let a port charge a device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HubCharging {
+    /// The strap of each port, on when it is high, port 1 first
+    pub pins: Vec<String>,
+    /// The current that VBUS of such a port has to give, amperes
+    pub amps: f64,
     pub doc: String,
 }
 

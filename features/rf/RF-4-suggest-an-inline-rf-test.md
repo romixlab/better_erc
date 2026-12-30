@@ -1,10 +1,10 @@
 ---
 id: RF-4
 title: No inline RF test connector
-status: wip
+status: done
 summary: No inline RF test connector.
 code:
   - erc_checks/src/rf/rf_4.rs
 ---
 
-Missing: paths through filters and baluns.
+The path is followed through matching networks, RF switches, amplifiers, filters and baluns.

@@ -1,10 +1,10 @@
 ---
 id: USB-8
 title: CC resistor against the port role
-status: wip
+status: done
 summary: CC resistors against the port's role.
 code:
   - erc_checks/src/usb/usb_8.rs
 ---
 
-Missing: ports passed through a hub or a connector to another board.
+A port on a hub is judged by the way it faces, and one on a linked board with the power circuit of all boards.

@@ -1,7 +1,9 @@
 //! `USB-8` CC resistor against the port role
 
+use super::usb_14::hubs;
 use super::usb_vbus::{cc_pulls, joined, load_switches, regulators};
-use super::{PortRole, port_role, two_way, type_c, vbus_nets};
+use super::usb_vbus_ports::{cc_controllers, cc_lines};
+use super::{PortRole, cc_path, port_role, two_way, type_c, vbus_nets};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
@@ -116,9 +118,93 @@ enum Wrong {
     Rd(Vec<(PartId, f64)>),
 }
 
-/// The wrong termination of Type-C connector `connector`, with the role its power circuit shows. The role never
-/// comes from the CC resistors. A port that could do both, or whose VBUS is joined to a regulator's rail
-/// (`BKF-11`), gives none.
+/// What a port is, by its power circuit or by the hub behind it, and the termination that contradicts it
+struct Judged {
+    /// `only sinks VBUS (VBUS feeds U4)`
+    claim: String,
+    parts: Vec<PartId>,
+    wrong: Wrong,
+}
+
+/// The wrong termination of Type-C connector `connector`
+fn judged(cx: &Ctx, connector: PartId) -> Option<Judged> {
+    let Some((role, wrong)) = wrong(cx, connector) else {
+        return behind_hub(cx, connector);
+    };
+    let does = match wrong {
+        Wrong::Rp(_) => "only sinks VBUS",
+        Wrong::Rd(_) => "only sources VBUS",
+    };
+    Some(Judged {
+        claim: format!("{does} ({})", role.why.join("; ")),
+        parts: role.parts,
+        wrong,
+    })
+}
+
+/// The wrong termination of a connector on a hub's data lines. The host is at the upstream port, which takes Rd, and a
+/// device at a downstream port, which takes Rp. Left out: a line with a CC controller, which can swap the roles, and
+/// one with both kinds of resistor (`USB-7`).
+fn behind_hub(cx: &Ctx, connector: PartId) -> Option<Judged> {
+    let b = cx.board();
+    let pulls = cc_pulls(cx, connector);
+    if pulls.up.is_empty() == pulls.down.is_empty()
+        || cc_lines(cx, connector)
+            .into_iter()
+            .any(|(_, net)| !cc_controllers(cx, &cc_path(cx, net)).is_empty())
+    {
+        return None;
+    }
+    let (mut upstream, mut downstream) = (BTreeSet::new(), BTreeSet::new());
+    for hub in hubs(cx) {
+        if !cx.fitted(hub.part) {
+            continue;
+        }
+        if hub.reached(cx, &hub.data.upstream).connectors.contains(&connector) {
+            upstream.insert(hub.part);
+        }
+        for lines in &hub.data.ports {
+            let port = hub.reached(cx, lines);
+            // Lines that also go to an MCU or another hub may be switched over to it, with the MCU as the device
+            if port.connectors.contains(&connector) {
+                if !port.devices.is_empty() {
+                    return None;
+                }
+                downstream.insert(hub.part);
+            }
+        }
+    }
+    let name = |hubs: &BTreeSet<PartId>| designators(cx, hubs.iter().copied());
+    match (upstream.is_empty(), downstream.is_empty()) {
+        (false, true) => {
+            let rp_max = cx.param(&META, "rp_max");
+            let rp = matching(&pulls.up, |v| v <= rp_max);
+            (!rp.is_empty()).then(|| Judged {
+                claim: format!("faces a host (upstream port of {})", name(&upstream)),
+                parts: upstream.iter().copied().collect(),
+                wrong: Wrong::Rp(rp),
+            })
+        }
+        (true, false) => {
+            let rd = matching(&pulls.down, |v| is_rd(cx, v));
+            (!rd.is_empty()).then(|| Judged {
+                claim: format!("faces a device (downstream port of {})", name(&downstream)),
+                parts: downstream.iter().copied().collect(),
+                wrong: Wrong::Rd(rd),
+            })
+        }
+        _ => None,
+    }
+}
+
+/// Whether a pull-down is an Rd
+fn is_rd(cx: &Ctx, ohms: f64) -> bool {
+    let (rd, tol) = (cx.param(&META, "rd"), cx.param(&META, "tolerance"));
+    (ohms - rd).abs() <= rd * tol
+}
+
+/// The wrong termination of a connector, with the role its power circuit shows. The role never comes from the CC
+/// resistors. A port that could do both, or whose VBUS is joined to a regulator's rail (`BKF-11`), gives none.
 fn wrong(cx: &Ctx, connector: PartId) -> Option<(PortRole, Wrong)> {
     let pulls = cc_pulls(cx, connector);
     if pulls.up.is_empty() && pulls.down.is_empty() {
@@ -133,8 +219,7 @@ fn wrong(cx: &Ctx, connector: PartId) -> Option<(PortRole, Wrong)> {
     }
     if role.sources && !role.sinks {
         let own = joined(cx, vbus_nets(cx, connector), true);
-        let (rd, tol) = (cx.param(&META, "rd"), cx.param(&META, "tolerance"));
-        let found = matching(&pulls.down, |v| (v - rd).abs() <= rd * tol);
+        let found = matching(&pulls.down, |v| is_rd(cx, v));
         return (!found.is_empty()
             && !load_switches(cx, &own).is_empty()
             && regulators(cx, &own).is_empty())
@@ -149,21 +234,25 @@ impl Check for Usb8 {
     }
 
     /// Each Type-C connector whose power circuit shows one role: no pull-up on CC when VBUS only feeds the board, no
-    /// Rd when a load switch only drives VBUS
+    /// Rd when a load switch only drives VBUS. Where it shows none, the hub on the data lines says which way it faces.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for connector in type_c(cx, false).into_iter().chain(type_c(cx, true)) {
-            let Some((role, wrong)) = wrong(cx, connector) else {
+            let Some(Judged {
+                claim,
+                parts,
+                wrong,
+            }) = judged(cx, connector)
+            else {
                 continue;
             };
             let j = &b.part(connector).designator;
-            let why = role.why.join("; ");
             let (resistors, message, fix, params) = match wrong {
                 Wrong::Rp(r) => {
                     let names = designators(cx, r.iter().map(|(p, _)| *p));
                     let message = format!(
-                        "Type-C {j} only sinks VBUS ({why}), but CC has the pull-up {names} (Rp): the port looks \
+                        "Type-C {j} {claim}, but CC has the pull-up {names} (Rp): the port looks \
                          like a source, and a real source facing it never turns VBUS on"
                     );
                     (
@@ -176,7 +265,7 @@ impl Check for Usb8 {
                 Wrong::Rd(r) => {
                     let names = designators(cx, r.iter().map(|(p, _)| *p));
                     let message = format!(
-                        "Type-C {j} only sources VBUS ({why}), but CC has the pull-down {names} (Rd): the port \
+                        "Type-C {j} {claim}, but CC has the pull-down {names} (Rd): the port \
                          looks like a sink and never sees a device attach"
                     );
                     (
@@ -191,7 +280,7 @@ impl Check for Usb8 {
                 .finding(&META)
                 .part(connector)
                 .parts(resistors.iter().map(|(p, _)| *p))
-                .related_parts(role.parts.iter().copied())
+                .related_parts(parts)
                 .related_nets(vbus_nets(cx, connector))
                 .message(message)
                 .fix(fix);
@@ -233,6 +322,32 @@ mod tests {
                 "USB-8:part J1|part R11|part R12",
                 "USB-8:part J2|part R21|part R22"
             ]
+        );
+    }
+
+    #[test]
+    fn a_port_on_a_linked_board() {
+        // The regulators that make J2 and J3 of the linked board sinks are on the host. J2 has Rp; J3 has Rd
+        let found = crate::testing::fingerprints(&super::Usb8, "usb-8_linked_board");
+        assert_eq!(
+            found,
+            ["USB-8:part usb/J2|part usb/R1|part usb/R2"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn ports_of_a_hub() {
+        // J1 faces the host and has Rp, J2 faces a device and has Rd. Right: J3 (Rd) upstream and J4 (Rp) downstream of
+        // the hub U2
+        let found = crate::testing::fingerprints(&super::Usb8, "usb-8_hub_ports");
+        assert_eq!(
+            found,
+            [
+                "USB-8:part J1|part R1|part R2",
+                "USB-8:part J2|part R3|part R4"
+            ],
+            "{found:?}"
         );
     }
 }
