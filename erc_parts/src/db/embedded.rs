@@ -151,6 +151,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/diodes/pi6c557-03b.toml"),
     ),
     (
+        "diodes/zr431l.toml",
+        include_str!("../../parts/diodes/zr431l.toml"),
+    ),
+    (
         "eaton/hcm0703.toml",
         include_str!("../../parts/eaton/hcm0703.toml"),
     ),
@@ -174,6 +178,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "espressif/esp32-wroom-32e.toml",
         include_str!("../../parts/espressif/esp32-wroom-32e.toml"),
+    ),
+    (
+        "ftdi/ft2232h.toml",
+        include_str!("../../parts/ftdi/ft2232h.toml"),
     ),
     (
         "gct/mem2061.toml",
@@ -372,6 +380,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/nxp/tja1051.toml"),
     ),
     (
+        "omron/g5le.toml",
+        include_str!("../../parts/omron/g5le.toml"),
+    ),
+    (
         "onsemi/2n7002e.toml",
         include_str!("../../parts/onsemi/2n7002e.toml"),
     ),
@@ -446,6 +458,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "renesas/9fgl0x1.toml",
         include_str!("../../parts/renesas/9fgl0x1.toml"),
+    ),
+    (
+        "renesas/ps2911.toml",
+        include_str!("../../parts/renesas/ps2911.toml"),
     ),
     (
         "richtek/rt5760.toml",
@@ -779,6 +795,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "ti/ds90lv012a.toml",
         include_str!("../../parts/ti/ds90lv012a.toml"),
+    ),
+    (
+        "ti/ina181-q1.toml",
+        include_str!("../../parts/ti/ina181-q1.toml"),
     ),
     ("ti/ina181.toml", include_str!("../../parts/ti/ina181.toml")),
     ("ti/ina199.toml", include_str!("../../parts/ti/ina199.toml")),

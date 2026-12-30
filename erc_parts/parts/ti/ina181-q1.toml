@@ -1,0 +1,46 @@
+[docs]
+SLYS018F = "Texas Instruments INA181-Q1, INA2181-Q1, INA4181-Q1, SLYS018F, October 2024"
+
+[[part]]
+name = "INA181-Q1"
+
+[part.figures]
+cap_load_max = { max = 1e-9, doc = "SLYS018F table 6.5 p. 8, no sustained oscillation" }
+offset_voltage = { typ = 100e-6, max = 500e-6, doc = "SLYS018F table 6.5 p. 8, 12 V common mode, 25 °C" }
+out_headroom = { typ = 0.02, max = 0.03, doc = "SLYS018F table 6.5 p. 8, 10 kΩ to ground" }
+vin = { min = 2.7, max = 5.5, doc = "SLYS018F table 6.3 p. 7" }
+vin_abs_max = { max = 6.0, doc = "SLYS018F table 6.1 p. 7" }
+
+[[part.pin]]
+names = ["IN+", "IN-", "+", "-", "IN+1", "IN-1", "IN+2", "IN-2", "IN+3", "IN-3", "IN+4", "IN-4"]
+abs_max = { volts = 28.0 }
+operating_max = { volts = 26.0 }
+doc = "SLYS018F tables 6.1 and 6.3 p. 7"
+
+[[part.pin]]
+names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "REF", "REF1", "REF2", "REF3", "REF4"]
+supply = "VS"
+abs_max = { above_supply = 0.3 }
+doc = "SLYS018F table 6.1 p. 7"
+
+[[part.pin]]
+names = ["VS"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLYS018F tables 6.1 and 6.3 p. 7"
+
+[[part.variant]]
+match = ["INA181A1*Q1", "INA2181A1*Q1", "INA4181A1*Q1"]
+figures.gain = { typ = 20.0, doc = "SLYS018F table 6.5 p. 8" }
+
+[[part.variant]]
+match = ["INA181A2*Q1", "INA2181A2*Q1", "INA4181A2*Q1"]
+figures.gain = { typ = 50.0, doc = "SLYS018F table 6.5 p. 8" }
+
+[[part.variant]]
+match = ["INA181A3*Q1", "INA2181A3*Q1", "INA4181A3*Q1"]
+figures.gain = { typ = 100.0, doc = "SLYS018F table 6.5 p. 8" }
+
+[[part.variant]]
+match = ["INA181A4*Q1", "INA2181A4*Q1", "INA4181A4*Q1"]
+figures.gain = { typ = 200.0, doc = "SLYS018F table 6.5 p. 8" }

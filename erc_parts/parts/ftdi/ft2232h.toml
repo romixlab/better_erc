@@ -1,0 +1,69 @@
+[docs]
+FT_000061 = "FTDI FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC, FT_000061, version 2.21, 2012"
+
+[[part]]
+name = "FT2232H"
+match = ["FT2232HQ*", "FT2232HL*"]
+
+[part.figures]
+usb_rate = { max = 480e6, doc = "FT_000061 p. 1, high speed" }
+
+[[part.pin]]
+names = ["VCORE"]
+abs_max = { volts = 2.0 }
+operating_max = { volts = 1.98 }
+doc = "FT_000061 table 5.1 p. 47, table 5.2 p. 48"
+
+[[part.pin]]
+names = ["VCCIO"]
+abs_max = { volts = 4.0 }
+operating_max = { volts = 3.63 }
+doc = "FT_000061 table 5.1 p. 47, table 5.2 p. 48"
+
+[[part.pin]]
+names = ["VREGIN"]
+operating_max = { volts = 3.6 }
+doc = "FT_000061 table 5.2 p. 48"
+
+[[part.pin]]
+names = ["VPHY", "VPLL"]
+operating_max = { volts = 3.6 }
+doc = "FT_000061 table 5.4 p. 50"
+
+[[part.pin]]
+names = ["DM", "DP"]
+abs_max = { volts = 3.63 }
+doc = "FT_000061 table 5.1 p. 47"
+
+[[part.pin]]
+names = [
+    "ADBUS0", "ADBUS1", "ADBUS2", "ADBUS3", "ADBUS4", "ADBUS5", "ADBUS6", "ADBUS7",
+    "ACBUS0", "ACBUS1", "ACBUS2", "ACBUS3", "ACBUS4", "ACBUS5", "ACBUS6", "ACBUS7",
+    "BDBUS0", "BDBUS1", "BDBUS2", "BDBUS3", "BDBUS4", "BDBUS5", "BDBUS6", "BDBUS7",
+    "BCBUS0", "BCBUS1", "BCBUS2", "BCBUS3", "BCBUS4", "BCBUS5", "BCBUS6", "BCBUS7",
+]
+supply = "VCCIO"
+abs_max = { volts = 5.8 }
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+doc = "FT_000061 table 5.1 p. 47, bidirectional pins at high impedance; table 5.3 p. 49"
+
+[[part.pin]]
+names = ["PWREN#", "SUSPEND#", "RESET#", "EECS", "EECLK", "EEDATA"]
+supply = "VCCIO"
+abs_max = { above_supply = 0.5 }
+doc = "FT_000061 table 5.1 p. 47"
+
+[[part.required]]
+pins = ["REF"]
+kind = "resistor"
+to = "ground"
+value = { min = 11880.0, typ = 12000.0, max = 12120.0, doc = "FT_000061 table 3.2 p. 11, 1 %" }
+doc = "FT_000061 table 3.2 p. 11"
+
+[[part.required]]
+pins = ["VREGOUT"]
+kind = "capacitor"
+to = "ground"
+value = { typ = 3.3e-6, doc = "FT_000061 table 3.1 p. 10" }
+doc = "FT_000061 table 3.1 p. 10"
