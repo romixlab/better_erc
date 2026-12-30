@@ -7,4 +7,4 @@ code:
   - erc_checks/src/dbg/dbg_21.rs
 ---
 
-Missing: most JTAG parts state no pull in the part data.
+Missing: JTAG parts whose reset state and pulls are not in the part data.

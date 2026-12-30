@@ -2,14 +2,15 @@
 
 use super::power_paths::{carries, supply};
 use crate::meta::*;
-use crate::text::{and_list, designators};
+use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element, Limits, Mode};
 use erc_analysis::feed::{Link, LinkKind, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::power_tree::ConverterKind;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::canon::natural_cmp;
+use erc_model::{NetId, NetKind, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The most parts between a rail and the pin that measures it: a switched divider, a series resistor and a mux
@@ -17,6 +18,9 @@ const MEASURE_PARTS_MAX: usize = 4;
 
 /// The most parts between a controller's pin and the enable or gate it drives
 const DRIVE_PARTS_MAX: usize = 3;
+
+/// The most free ADC pins a finding names
+const FREE_PINS_SHOWN: usize = 2;
 
 pub struct Dbg6;
 
@@ -446,6 +450,35 @@ fn names(cx: &Ctx, nets: &BTreeSet<NetId>) -> String {
     and_list(&names)
 }
 
+/// The way to measure a rail or an input (`what`), with the ADC pins that nothing is connected to
+fn how_to_measure(cx: &Ctx, meters: &BTreeSet<PartId>, what: &str) -> String {
+    let b = cx.board();
+    let mut free: Vec<PinId> = meters
+        .iter()
+        .flat_map(|meter| &b.part(*meter).pins)
+        .copied()
+        .filter(|pin| {
+            let open = b
+                .pin(*pin)
+                .net
+                .is_none_or(|net| b.net(net).kind == NetKind::Unconnected);
+            open && converts(cx, *pin)
+        })
+        .collect();
+    if free.is_empty() {
+        return format!(
+            "a supply monitor on I2C, since no ADC pin of {} is free; or a divider from the {what} to an ADC pin that something else can leave",
+            designators(cx, meters.iter().copied())
+        );
+    }
+    free.sort_by(|x, y| natural_cmp(&b.pin_name(*x), &b.pin_name(*y)));
+    free.truncate(FREE_PINS_SHOWN);
+    format!(
+        "a divider from the {what} to a free ADC pin, such as {}, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too",
+        pin_list(cx, &free)
+    )
+}
+
 fn input_finding(cx: &Ctx, meters: &BTreeSet<PartId>, input: &Input) -> Finding {
     let feeds = if input.rails.len() == 1 {
         "feeds"
@@ -464,7 +497,7 @@ fn input_finding(cx: &Ctx, meters: &BTreeSet<PartId>, input: &Input) -> Finding 
             designators(cx, input.from.iter().copied()),
             designators(cx, meters.iter().copied())
         ))
-        .fix("a divider from the input to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too")
+        .fix(how_to_measure(cx, meters, "input"))
         .build()
 }
 
@@ -489,7 +522,7 @@ fn switched_finding(cx: &Ctx, meters: &BTreeSet<PartId>, net: NetId, rail: &Swit
             "{what}, and no ADC input measures it: {} cannot tell what voltage is really there",
             designators(cx, meters.iter().copied())
         ))
-        .fix("a divider from the rail to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too")
+        .fix(how_to_measure(cx, meters, "rail"))
         .build()
 }
 
@@ -512,5 +545,19 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_free_adc_pin() {
+        // U1 has PA3 open beside a used PA0 and PA1, U1 of the other sheet none
+        let fix = |sheet: &str| {
+            let opts = crate::testing::with_project(sheet);
+            let report = crate::testing::report_with(&super::Dbg6, sheet, &opts);
+            report.findings[0].fix.clone().unwrap()
+        };
+        let free = fix("dbg-6_free_adc_pin");
+        assert!(free.contains("a free ADC pin, such as U1.14 (PA3)"), "{free}");
+        let none = fix("dbg-6_unmeasured_rails");
+        assert!(none.contains("no ADC pin of U1 is free"), "{none}");
     }
 }
