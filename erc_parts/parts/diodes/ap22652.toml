@@ -4,6 +4,7 @@ DS41186 = "Diodes Incorporated AP22652, AP22653, AP22652A, AP22653A, DS41186 Rev
 [[part]]
 name = "AP22652"
 match = ["AP22652*"]
+class = "load switch"
 
 [part.figures]
 vin = { min = 3.0, max = 5.5, doc = "DS41186 p. 4" }
@@ -81,6 +82,7 @@ match = [
   "AP22653FDZ*",
   "AP22653AFDZ*",
 ]
+class = "load switch"
 
 [part.figures]
 vin = { min = 3.0, max = 5.5, doc = "DS41186 p. 4" }
