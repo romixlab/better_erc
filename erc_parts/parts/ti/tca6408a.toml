@@ -55,3 +55,13 @@ io_source_total = { max = 0.16, doc = "SCPS192E table 6.1 p. 5, through VCCP" }
 names = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]
 reset_input = true
 doc = "SCPS192E section 8.3 p. 17, inputs from power-on on"
+
+[[part.pin]]
+names = ["SCL", "SDA", "RESET", "ADDR"]
+leakage = 0.1e-6
+doc = "SCPS192E p. 7"
+
+[[part.pin]]
+names = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+leakage = 1e-6
+doc = "SCPS192E p. 7"

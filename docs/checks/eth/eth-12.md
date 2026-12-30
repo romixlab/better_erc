@@ -1,4 +1,4 @@
-# `ETH-12` PHY reset released early, or without a pull ≈ SEQ-8
+# `ETH-12` PHY reset released early, or without a pull
 
 <!-- berc:facts (written by `just book`) -->
 

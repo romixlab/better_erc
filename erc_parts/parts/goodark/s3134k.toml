@@ -1,0 +1,16 @@
+[docs]
+S3134K = "Goodark S3134K"
+
+[[part]]
+name = "S3134K"
+match = ["S3134K*"]
+
+[part.figures]
+junction_max = { max = 150.0, doc = "S3134K absolute maximum ratings p. 1" }
+rds_on_4v5 = { typ = 0.27, max = 0.38, doc = "S3134K electrical characteristics p. 2, 25 °C" }
+rds_on_vgs = { min = 1.8, doc = "S3134K electrical characteristics p. 2, the lowest VGS with a stated RDS(on)" }
+switch_current_max = { max = 0.75, doc = "S3134K absolute maximum ratings p. 1" }
+theta_ja = { max = 833.0, doc = "S3134K absolute maximum ratings p. 1, on the smallest pads" }
+vds_max = { max = 20.0, doc = "S3134K absolute maximum ratings p. 1" }
+vgs_max = { max = 12.0, doc = "S3134K absolute maximum ratings p. 1" }
+vgs_th = { min = 0.35, typ = 0.54, max = 1.1, doc = "S3134K electrical characteristics p. 2" }

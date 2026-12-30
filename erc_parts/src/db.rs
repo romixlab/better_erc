@@ -472,7 +472,7 @@ pub const FIGURES: &[FigureKey] = &[
     key(
         "line_capacitance",
         "F",
-        Bound::Max,
+        Bound::Any,
         "the capacitance a TVS or ESD array puts on one line, to ground",
     ),
     key(

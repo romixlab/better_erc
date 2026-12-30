@@ -1,0 +1,16 @@
+[docs]
+CUS10S30 = "Toshiba CUS10S30, Rev. 2.0.A, 7 April 2026"
+
+[[part]]
+name = "CUS10S30"
+match = ["CUS10S30*"]
+
+[part.pads]
+names = { 1 = "K", 2 = "A" }
+doc = "CUS10S30 section 2 p. 1"
+
+# 20 V is the rating for a steady reverse voltage, 30 V only for the peak
+[part.figures]
+forward_current_max = { max = 1.0, doc = "CUS10S30 section 3 p. 1, average, with 645 mm² of copper" }
+forward_voltage = { typ = 0.37, max = 0.45, doc = "CUS10S30 section 4 p. 2, 1 A, 25 °C" }
+reverse_voltage_max = { max = 20.0, doc = "CUS10S30 section 3 p. 1" }

@@ -14,6 +14,7 @@ offset_voltage = { typ = 5e-6, max = 25e-6, doc = "SBOS662C table 7.5 p. 5, 25 Â
 out_headroom = { typ = 0.05, max = 0.2, doc = "SBOS662C table 7.5 p. 5, 10 kÎ© to ground" }
 vin = { min = 2.7, max = 5.5, doc = "SBOS662C table 7.3 p. 4" }
 vin_abs_max = { max = 6.0, doc = "SBOS662C table 7.1 p. 4" }
+supply_current = { max = 0.0026, doc = "SBOS662C table 7.5 p. 5, highest over temperature" }
 
 [[part.pin]]
 names = ["IN+", "IN-", "+", "-"]

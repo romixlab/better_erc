@@ -1243,12 +1243,12 @@ impl Problems<'_> {
         }
         let judged = matches!(
             required.kind,
-            RequiredKind::Capacitor | RequiredKind::Resistor
+            RequiredKind::Capacitor | RequiredKind::Resistor | RequiredKind::Inductor
         );
         if !judged && !required.select.is_empty() {
             self.add(
                 format!("{key}.select"),
-                "only a capacitor or a resistor is selected by its kind",
+                "only a capacitor, a resistor or an inductor is selected by its kind",
             );
         }
         for (i, selection) in required.select.iter().enumerate() {

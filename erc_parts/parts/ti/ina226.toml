@@ -9,6 +9,8 @@ match = ["INA226*"]
 i2c_timeout = { min = 28e-3, max = 35e-3, doc = "SBOS547C table 5.5 p. 5" }
 vin = { min = 2.7, max = 5.5, doc = "SBOS547C table 5.5 p. 6" }
 vin_abs_max = { max = 6.0, doc = "SBOS547C table 5.1 p. 4" }
+supply_current = { typ = 0.00033, max = 0.00042, doc = "SBOS547C table 5.5 p. 6" }
+supply_current_sleep = { typ = 5e-07, max = 2e-06, doc = "SBOS547C table 5.5 p. 6, shutdown mode" }
 
 [[part.pin]]
 names = ["IN+", "IN-", "VIN+", "VIN-", "VBUS"]

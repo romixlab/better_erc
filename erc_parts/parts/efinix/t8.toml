@@ -128,3 +128,15 @@ doc = "DST8 figure 30 p. 51, table 10 p. 13"
 supply = "VCCIO3E"
 pins = [{ prefix = "GPIOR_", first = 143, last = 158 }]
 doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.pin]]
+names = ["VCCIO1A", "VCCIO1B", "VCCIO1C_1D", "VCCIO1E", "VCCIO3A", "VCCIO3B_3C", "VCCIO3D", "VCCIO3E", "VCCIO4A", "VCCIO4B"]
+abs_max = { volts = 4.6 }
+operating_max = { volts = 3.47 }
+doc = "DST8 table 41 p. 35, table 42 p. 35"
+
+[[part.pin]]
+names = ["CDONE", "CRESET_N", "TCK", "TMS", "TDI", "TDO"]
+abs_max = { volts = 4.6 }
+leakage = 10e-6
+doc = "DST8 table 41 p. 35, table 46 p. 36"

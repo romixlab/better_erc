@@ -1,0 +1,13 @@
+[docs]
+MMBTA42LT1D = "onsemi MMBTA42L, SMMBTA42L, MMBTA43L, MMBTA42LT1/D Rev. 15, September 2026"
+
+[[part]]
+name = "MMBTA42L"
+match = ["MMBTA42LT*", "SMMBTA42LT*"]
+
+[part.pads]
+names = { 1 = "B", 2 = "E", 3 = "C" }
+doc = "MMBTA42LT1D p. 7, style 6"
+
+[part.figures]
+switch_current_max = { max = 0.5, doc = "MMBTA42LT1D maximum ratings p. 1" }

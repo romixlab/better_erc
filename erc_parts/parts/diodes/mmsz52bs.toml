@@ -1,0 +1,206 @@
+[docs]
+DS31038 = "Diodes Incorporated MMSZ5221BS - MMSZ5259BS, DS31038 Rev. 13, January 2014"
+
+[[part]]
+name = "MMSZ52xxBS (Diodes)"
+
+[part.figures]
+power_max = { max = 0.2, doc = "DS31038 thermal characteristics p. 2, 25 °C" }
+
+[[part.variant]]
+match = ["MMSZ5221BS-*"]
+figures.zener_voltage = { min = 2.28, typ = 2.4, max = 2.52, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 100e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5223BS-*"]
+figures.zener_voltage = { min = 2.57, typ = 2.7, max = 2.84, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 75e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5225BS-*"]
+figures.zener_voltage = { min = 2.85, typ = 3.0, max = 3.15, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 50e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5226BS-*"]
+figures.zener_voltage = { min = 3.14, typ = 3.3, max = 3.47, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 25e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5227BS-*"]
+figures.zener_voltage = { min = 3.42, typ = 3.6, max = 3.78, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 15e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5228BS-*"]
+figures.zener_voltage = { min = 3.71, typ = 3.9, max = 4.1, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 10e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5229BS-*"]
+figures.zener_voltage = { min = 4.09, typ = 4.3, max = 4.52, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5230BS-*"]
+figures.zener_voltage = { min = 4.47, typ = 4.7, max = 4.94, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5231BS-*"]
+figures.zener_voltage = { min = 4.85, typ = 5.1, max = 5.36, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5232BS-*"]
+figures.zener_voltage = { min = 5.32, typ = 5.6, max = 5.88, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 3.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5233BS-*"]
+figures.zener_voltage = { min = 5.7, typ = 6.0, max = 6.3, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 3.5, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5234BS-*"]
+figures.zener_voltage = { min = 5.89, typ = 6.2, max = 6.51, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5235BS-*"]
+figures.zener_voltage = { min = 6.46, typ = 6.8, max = 7.14, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5236BS-*"]
+figures.zener_voltage = { min = 7.13, typ = 7.5, max = 7.88, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5237BS-*"]
+figures.zener_voltage = { min = 7.79, typ = 8.2, max = 8.61, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.5, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5238BS-*"]
+figures.zener_voltage = { min = 8.27, typ = 8.7, max = 9.14, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.5, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5239BS-*"]
+figures.zener_voltage = { min = 8.65, typ = 9.1, max = 9.56, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5240BS-*"]
+figures.zener_voltage = { min = 9.5, typ = 10.0, max = 10.5, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5241BS-*"]
+figures.zener_voltage = { min = 10.45, typ = 11.0, max = 11.55, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 2e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.4, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5242BS-*"]
+figures.zener_voltage = { min = 11.4, typ = 12.0, max = 12.6, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 9.1, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5243BS-*"]
+figures.zener_voltage = { min = 12.35, typ = 13.0, max = 13.65, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 9.9, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5245BS-*"]
+figures.zener_voltage = { min = 14.25, typ = 15.0, max = 15.75, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5246BS-*"]
+figures.zener_voltage = { min = 15.2, typ = 16.0, max = 16.8, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5248BS-*"]
+figures.zener_voltage = { min = 17.1, typ = 18.0, max = 18.9, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5250BS-*"]
+figures.zener_voltage = { min = 19.0, typ = 20.0, max = 21.0, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5251BS-*"]
+figures.zener_voltage = { min = 20.9, typ = 22.0, max = 23.1, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 17.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5252BS-*"]
+figures.zener_voltage = { min = 22.8, typ = 24.0, max = 25.2, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5254BS-*"]
+figures.zener_voltage = { min = 25.65, typ = 27.0, max = 28.35, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5255BS-*"]
+figures.zener_voltage = { min = 26.6, typ = 28.0, max = 29.4, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5256BS-*"]
+figures.zener_voltage = { min = 28.5, typ = 30.0, max = 31.5, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5257BS-*"]
+figures.zener_voltage = { min = 31.35, typ = 33.0, max = 34.65, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5258BS-*"]
+figures.zener_voltage = { min = 34.2, typ = 36.0, max = 37.8, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.0, doc = "DS31038 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["MMSZ5259BS-*"]
+figures.zener_voltage = { min = 37.05, typ = 39.0, max = 40.95, doc = "DS31038 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "DS31038 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 30.0, doc = "DS31038 electrical characteristics p. 2" }

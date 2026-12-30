@@ -1,0 +1,13 @@
+[docs]
+SLESD8D12C = "Slkor SLESD8D12C, Rev. 2, 6 August 2025"
+
+[[part]]
+name = "SLESD8D12C"
+match = ["SLESD8D12C*"]
+
+[part.figures]
+clamp_current = { max = 8.0, doc = "SLESD8D12C electrical characteristics p. 2, 8/20 µs" }
+clamp_pulse = { max = 20e-6, doc = "SLESD8D12C electrical characteristics p. 2, 8/20 µs" }
+clamp_voltage = { max = 17.0, doc = "SLESD8D12C electrical characteristics p. 2, 8 A" }
+line_capacitance = { typ = 8e-12, max = 12e-12, doc = "SLESD8D12C electrical characteristics p. 2, 0 V, 1 MHz" }
+standoff = { max = 12.0, doc = "SLESD8D12C electrical characteristics p. 2" }

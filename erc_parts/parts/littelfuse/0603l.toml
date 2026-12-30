@@ -1,0 +1,65 @@
+[docs]
+LITTELFUSE-0603L = "Littelfuse 0603L Series PolySwitch resettable PPTC, revised GD.06/10/24"
+
+[[part]]
+name = "Littelfuse 0603L"
+
+[[part.variant]]
+match = ["0603L001/60*"]
+figures.hold_current = { max = 0.01, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.0045, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 100.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L002/60*"]
+figures.hold_current = { max = 0.02, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.0102, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 70.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L003/36*"]
+figures.hold_current = { max = 0.03, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.0148, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 50.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L004*"]
+figures.hold_current = { max = 0.04, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.012, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 40.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L008*"]
+figures.hold_current = { max = 0.08, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.036, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 12.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L010*"]
+figures.hold_current = { max = 0.1, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.03, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 6.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L020*"]
+figures.hold_current = { max = 0.2, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.07, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 3.5, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L025*"]
+figures.hold_current = { max = 0.25, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.1, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 3.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L035*"]
+figures.hold_current = { max = 0.35, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.14, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 1.0, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }
+
+[[part.variant]]
+match = ["0603L050*"]
+figures.hold_current = { max = 0.5, doc = "LITTELFUSE-0603L electrical characteristics p. 1, 20 °C" }
+figures.hold_current_85 = { max = 0.2, doc = "LITTELFUSE-0603L temperature rerating p. 2, 85 °C" }
+figures.tripped_ohms = { max = 0.68, doc = "LITTELFUSE-0603L electrical characteristics p. 1, R1max, 20 °C" }

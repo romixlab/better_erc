@@ -15,6 +15,8 @@ offset_drift = { typ = 0.53e-6, doc = "SBOS839N section 6.10 p. 13, 5 V" }
 offset_voltage = { typ = 3e-4, max = 2e-3, doc = "SBOS839N section 6.10 p. 13, 5 V, -40 °C to 125 °C" }
 out_footroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
 out_headroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
+offset_voltage = { max = 0.002, doc = "SBOS839N p. 13, 5 V, -40 to 125 °C" }
+gain_bandwidth = { typ = 10000000.0, doc = "SBOS839N p. 13, 5 V" }
 
 [[part.pin]]
 names = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"]
@@ -57,3 +59,15 @@ doc = "SBOS839N section 8.3.1 p. 26"
 from = "V-"
 to = "OUTPUT"
 doc = "SBOS839N section 8.3.1 p. 26"
+
+[[part.variant]]
+match = ["TLV9061", "TLV9061[ISX]*"]
+figures.supply_current = { typ = 0.000538, max = 0.0008, doc = "SBOS839N p. 14, 1 amplifier, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["TLV9062", "TLV9062[ISX]*"]
+figures.supply_current = { typ = 0.001076, max = 0.0016, doc = "SBOS839N p. 14, 2 amplifiers, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["TLV9064", "TLV9064[ISX]*"]
+figures.supply_current = { typ = 0.002152, max = 0.0032, doc = "SBOS839N p. 14, 4 amplifiers, 5.5 V, no load, highest at 125 °C" }

@@ -11,6 +11,11 @@ vgs_max = { max = 20.0, doc = "2N7002E-D p. 1" }
 vgs_th = { min = 1.0, max = 2.5, doc = "2N7002E-D p. 2" }
 rds_on_vgs = { min = 4.5, doc = "2N7002E-D p. 2" }
 switch_current_max = { max = 0.26, doc = "2N7002E-D p. 1, steady state" }
+gate_charge = { typ = 8.1e-10, doc = "2N7002E-D p. 2, VGS = 5 V, VDS = 10 V" }
+junction_max = { max = 150.0, doc = "2N7002E-D p. 1" }
+rds_on = { max = 3.0, typ = 1.1, doc = "2N7002E-D p. 2, 4.5 V, 25 °C" }
+rds_on_10v = { max = 2.5, typ = 0.86, doc = "2N7002E-D p. 2, 25 °C" }
+theta_ja = { max = 417.0, doc = "2N7002E-D p. 1, SOT-23 on 1 square inch of copper" }
 
 [part.pads]
 names = { 1 = "G", 2 = "S", 3 = "D" }

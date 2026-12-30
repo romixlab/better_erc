@@ -1,0 +1,11 @@
+[docs]
+DS39299 = "Diodes Incorporated HDS10M, DS39299 Rev. 5, July 2026"
+
+[[part]]
+name = "HDS10M"
+match = ["HDS10M-*"]
+
+[part.figures]
+forward_current_max = { max = 1.0, doc = "DS39299 maximum ratings p. 2, average of the bridge, case at 95 °C" }
+forward_voltage = { typ = 0.92, max = 0.95, doc = "DS39299 electrical characteristics p. 2, per element, 0.5 A, 25 °C" }
+reverse_voltage_max = { max = 1000.0, doc = "DS39299 maximum ratings p. 2" }

@@ -135,7 +135,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `isolation_working_rms` | V | `max` | The RMS voltage that may stand across the isolation barrier of a part all its life (VIOWM) |
 | `junction_max` | °C | `max` | A regulator's or MOSFET's highest junction temperature |
 | `led_trigger_current` | A | `max` | The LED current that certainly turns on the output of a photorelay, or of an optocoupler with a logic output |
-| `line_capacitance` | F | `max` | The capacitance that a TVS or an ESD array puts on one line, to ground |
+| `line_capacitance` | F | | The capacitance that a TVS or an ESD array puts on one line, to ground |
 | `load_min` | | `max` | The least load that a converter without feedback from its output needs to hold its voltage, as a fraction of its full output: 0.1 for 10 %. Left out for a converter that regulates without a load |
 | `loss_rise_40k` | W | | The total loss, of the core and the winding, that heats a power inductor by 40 K |
 | `low_speed_cap_load` | F | `max` | The highest load capacitance of a 32.768 kHz crystal that an MCU's low-speed oscillator drives |

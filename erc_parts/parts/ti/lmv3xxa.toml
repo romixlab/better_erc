@@ -15,6 +15,8 @@ offset_drift = { typ = 1e-6, doc = "SBOS923I section 5.7 p. 7" }
 offset_voltage = { typ = 1e-3, max = 5e-3, doc = "SBOS923I section 5.7 p. 7, 5 V, -40 °C to 125 °C" }
 out_footroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
 out_headroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
+offset_voltage = { max = 0.005, doc = "SBOS923I p. 7, 5 V, -40 to 125 °C" }
+gain_bandwidth = { typ = 1000000.0, doc = "SBOS923I p. 7, 5 V" }
 
 [[part.pin]]
 names = [
@@ -53,3 +55,15 @@ doc = "SBOS923I section 7.3.1 p. 20"
 from = "V-"
 to = "OUTPUT"
 doc = "SBOS923I section 7.3.1 p. 20"
+
+[[part.variant]]
+match = ["LMV321A", "LMV321AI*", "LMV321AU*"]
+figures.supply_current = { typ = 7e-05, max = 0.00015, doc = "SBOS923I p. 7, 1 amplifier, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["LMV358A", "LMV358AI*"]
+figures.supply_current = { typ = 0.00014, max = 0.0003, doc = "SBOS923I p. 7, 2 amplifiers, 5.5 V, no load, highest at 125 °C" }
+
+[[part.variant]]
+match = ["LMV324A", "LMV324AI*"]
+figures.supply_current = { typ = 0.00028, max = 0.0006, doc = "SBOS923I p. 7, 4 amplifiers, 5.5 V, no load, highest at 125 °C" }

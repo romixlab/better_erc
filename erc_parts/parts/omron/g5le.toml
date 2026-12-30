@@ -1,0 +1,35 @@
+[docs]
+K100-E1-07 = "Omron G5LE PCB Power Relay, Cat. No. K100-E1-07"
+
+[[part]]
+name = "G5LE 5 V"
+match = ["G5LE-1?DC5", "G5LE-14?DC5", "G5LE-1A?DC5", "G5LE-1A4?DC5"]
+
+[part.figures]
+isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+
+[[part.coil]]
+pads = ["2", "5"]
+ohms = { min = 56.7, typ = 63.0, max = 69.3, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+
+[[part]]
+name = "G5LE 12 V"
+match = ["G5LE-1?DC12", "G5LE-14?DC12", "G5LE-1A?DC12", "G5LE-1A4?DC12"]
+
+[part.figures]
+isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+
+[[part.coil]]
+pads = ["2", "5"]
+ohms = { min = 324.0, typ = 360.0, max = 396.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+
+[[part]]
+name = "G5LE 24 V"
+match = ["G5LE-1?DC24", "G5LE-14?DC24", "G5LE-1A?DC24", "G5LE-1A4?DC24"]
+
+[part.figures]
+isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+
+[[part.coil]]
+pads = ["2", "5"]
+ohms = { min = 1296.0, typ = 1440.0, max = 1584.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }

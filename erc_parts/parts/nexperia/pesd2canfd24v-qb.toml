@@ -10,3 +10,4 @@ standoff = { max = 24.0, doc = "PESD2CANFD24V-QB p. 4" }
 clamp_current = { max = 1.0, doc = "PESD2CANFD24V-QB p. 4" }
 clamp_pulse = { max = 20e-6, doc = "PESD2CANFD24V-QB p. 4, 8/20 µs" }
 clamp_voltage = { typ = 33.0, max = 42.0, doc = "PESD2CANFD24V-QB p. 4, 1 A 8/20 µs, the only pulse stated" }
+line_capacitance = { typ = 5.2e-12, max = 6e-12, doc = "PESD2CANFD24V-QB p. 4, 1 MHz at 2.5 V, 25 °C" }

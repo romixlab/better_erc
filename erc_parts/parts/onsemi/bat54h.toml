@@ -1,0 +1,16 @@
+[docs]
+BAT54HT1D = "onsemi BAT54HT1G, NSVBAT54HT1G, BAT54HT1/D Rev. 9, November 2024"
+
+[[part]]
+name = "BAT54HT1G"
+match = ["BAT54HT1*", "NSVBAT54HT1*"]
+
+[part.pads]
+names = { 1 = "K", 2 = "A" }
+doc = "BAT54HT1D p. 1"
+
+[part.figures]
+forward_current_max = { max = 0.2, doc = "BAT54HT1D maximum ratings p. 1" }
+forward_voltage = { typ = 0.52, max = 0.8, doc = "BAT54HT1D electrical characteristics p. 2, 100 mA, 25 °C" }
+reverse_recovery = { max = 5e-9, doc = "BAT54HT1D electrical characteristics p. 2, 10 mA" }
+reverse_voltage_max = { max = 30.0, doc = "BAT54HT1D maximum ratings p. 1" }
