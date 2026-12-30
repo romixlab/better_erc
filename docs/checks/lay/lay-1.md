@@ -14,7 +14,7 @@
 
 **Looks at.** The schematic's parts, values and nets, and the board file's footprints, values and pad nets.
 
-**What it catches.** Differences between the schematic and the board: a part on one side only, a pad on a different net than its pin, a net that has another name on the board, a value changed on one side only. A different footprint is `LIB-20`, and pins and pads whose numbers do not match are `LIB-16`.
+**What it catches.** Differences between the schematic and the board: a part on one side only, a pad on a different net than its pin, a net that has another name on the board, a value changed on one side only, a part that only one side fits, a part placed twice. A different footprint is `LIB-20`, and pins and pads whose numbers do not match are `LIB-16`.
 
 **Why it matters.** Every other check reviews the schematic; the board is what gets built. A late fix made in the schematic and never pushed to the layout (or a net edited by hand in the layout) means the reviewed design is not the manufactured one. KiCad warns when the update is run, but nothing forces anyone to run it before the Gerbers are plotted, and Altium and OrCAD flows have the same gap when the PCB comes from another person.
 
@@ -27,6 +27,8 @@
 - **Net names.** A net with the same pins and another name on the board is a warning, one level lower: the copper is right. One finding lists them all.
 - **Open pins.** A pin left open in the schematic whose pad has a net with nothing else on it is a warning too: only an old name is left on the board. One finding lists them all.
 - **Values.** One warning for each pair of values that differ. `~` counts as empty. A value with a text variable or an expression is not compared, since the board holds its result.
+- **Fitted or not.** One warning for the parts whose "Do not populate" flag differs, without any variant: the BOM leaves the part out and the placement file places it, or the other way round.
+- **Copies.** One warning for the parts with more than one footprint on the board. A board on which at least half of the parts have several is a panel and is left out.
 
 A board file with none of the schematic's parts yet is not looked at, and one without a net on any pad has no nets to compare. A pick-and-place file read as the layout is no board.
 

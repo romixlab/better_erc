@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `LAY-4` and `LAY-12` go by the fill of zones, no longer by their outline.
 - `LAY-5` wants ground vias in each large piece of a filled pour, not only near it.
 - `LAY-22` measures the fill of zones to the board edge and to V-score lines.
+- `LAY-1` compares the DNP flags and finds a part that is on the board twice.
 
 ## [0.35.0] - 2026-12-30
 
