@@ -1,0 +1,41 @@
+[docs]
+SEMCO_PI = "Samsung Electro-Mechanics Power Inductors catalog, file dated 28 October 2022"
+
+[[part]]
+name = "CIGT252008LMR24"
+match = ["CIGT252008LMR24*"]
+
+[part.passive]
+core = { is = "metal_composite", doc = "SEMCO_PI p. 4" }
+dcr = { is = 0.016, doc = "SEMCO_PI thin film general type p. 9" }
+irms = { is = 6, doc = "SEMCO_PI thin film general type p. 9" }
+irms_rise = { is = 40, doc = "SEMCO_PI p. 9" }
+isat = { is = 6.5, doc = "SEMCO_PI thin film general type p. 9" }
+isat_drop = { is = 30, doc = "SEMCO_PI p. 9" }
+temperature_max = { is = 125, doc = "SEMCO_PI p. 8, own heating included" }
+
+[[part]]
+name = "CIGT252008LM1R0"
+match = ["CIGT252008LM1R0*"]
+
+[part.passive]
+core = { is = "metal_composite", doc = "SEMCO_PI p. 4" }
+dcr = { is = 0.05, doc = "SEMCO_PI thin film general type p. 9" }
+irms = { is = 3.1, doc = "SEMCO_PI thin film general type p. 9" }
+irms_rise = { is = 40, doc = "SEMCO_PI p. 9" }
+isat = { is = 3.5, doc = "SEMCO_PI thin film general type p. 9" }
+isat_drop = { is = 30, doc = "SEMCO_PI p. 9" }
+temperature_max = { is = 125, doc = "SEMCO_PI p. 8, own heating included" }
+
+[[part]]
+name = "CIGT252008LM2R2"
+match = ["CIGT252008LM2R2*"]
+
+[part.passive]
+core = { is = "metal_composite", doc = "SEMCO_PI p. 4" }
+dcr = { is = 0.097, doc = "SEMCO_PI thin film general type p. 9" }
+irms = { is = 2, doc = "SEMCO_PI thin film general type p. 9" }
+irms_rise = { is = 40, doc = "SEMCO_PI p. 9" }
+isat = { is = 1.9, doc = "SEMCO_PI thin film general type p. 9" }
+isat_drop = { is = 30, doc = "SEMCO_PI p. 9" }
+temperature_max = { is = 125, doc = "SEMCO_PI p. 8, own heating included" }

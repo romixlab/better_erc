@@ -79,6 +79,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/bourns/mf-msmf.toml"),
     ),
     (
+        "bourns/mh1608.toml",
+        include_str!("../../parts/bourns/mh1608.toml"),
+    ),
+    (
         "bourns/srp1265cc.toml",
         include_str!("../../parts/bourns/srp1265cc.toml"),
     ),
@@ -214,6 +218,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "kemet/ec2-ee2.toml",
         include_str!("../../parts/kemet/ec2-ee2.toml"),
+    ),
+    (
+        "kyocera-avx/lmlp07a7.toml",
+        include_str!("../../parts/kyocera-avx/lmlp07a7.toml"),
     ),
     (
         "kyocera-avx/scm.toml",
@@ -486,6 +494,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "same-sky/msd-1-a.toml",
         include_str!("../../parts/same-sky/msd-1-a.toml"),
+    ),
+    (
+        "samsung/cigt252008lm.toml",
+        include_str!("../../parts/samsung/cigt252008lm.toml"),
     ),
     (
         "samsung/mlcc.toml",
