@@ -293,8 +293,21 @@ pub struct PinData {
     /// What the datasheet says of DC at an RF pin
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rf_dc: Option<RfDc>,
+    /// What the maker says of a capacitor on a reset input, where the usual one straight on the pin is wrong
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reset_capacitor: Option<ResetCapacitor>,
     /// Document, table and page of everything above that names none
     pub doc: String,
+}
+
+/// Where the capacitor of a reset input goes that takes none straight on the pin
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ResetCapacitor {
+    /// On the far side of a series resistor: a programmer has to move the pin fast
+    BehindResistor,
+    /// Nowhere: the input needs a fast edge
+    None,
 }
 
 /// The kind of part a required network is made of

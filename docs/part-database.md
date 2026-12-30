@@ -208,6 +208,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `strap` | The pin is read at reset to configure the part, see [Strap pins](#strap-pins) |
 | `dead_battery_rd` | `true` for a Type-C CC pin that shows Rd to the port while the part has no supply, as port protectors with dead battery support do |
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
+| `reset_capacitor` | For a reset input that takes no capacitor straight on the pin: `"behind_resistor"` if the maker wants it on the far side of a series resistor, `"none"` if the input needs an edge that a capacitor makes too slow. Leave it out for every other reset. |
 | `boot_select` | `true` for the chip select that a boot ROM reads its external memory through, on an MCU without flash of its own |
 | `external_rectifier` | `true` for the switching pin of a converter that is not synchronous: it needs a rectifier diode outside the part |
 | `rmii_ref_clk` | `"in"` or `"out"`: the pin of an Ethernet PHY that takes or gives the 50 MHz reference clock in RMII mode |
