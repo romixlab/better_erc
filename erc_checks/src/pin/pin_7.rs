@@ -1,7 +1,7 @@
 //! `PIN-7` Fuse rating does not fit the expected current
 
 use crate::component::{self, SAME_REL, candidates};
-use crate::losses::{SeriesCurrent, about, series_current};
+use crate::losses::{SeriesCurrent, about, datasheet, hottest_ambient, series_current};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::class::FuseKind;
@@ -22,6 +22,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::Conduction,
+        Need::PartDb,
         Need::Project("nets.current"),
     ],
     overlaps: &[],
@@ -43,6 +44,49 @@ pub(super) struct Rated {
     /// `F1 value`, `0451001 rated current`
     pub name: String,
     pub source: Provenance,
+}
+
+/// The ambient that a fuse's rating is for, and the one its rerating is given at, °C
+const ROOM: f64 = 25.0;
+const WARM: f64 = 70.0;
+
+/// What a fuse carries at the hottest ambient, as a share of what it carries at [`ROOM`]
+struct Rerating {
+    share: f64,
+    celsius: f64,
+    /// Where the ambient comes from
+    ambient: Provenance,
+    source: Provenance,
+}
+
+impl Rerating {
+    /// By the part data, on a straight line from [`ROOM`] to [`WARM`]. `None` without an ambient above [`ROOM`] and
+    /// without data.
+    fn of(cx: &Ctx, fuse: PartId) -> Option<Rerating> {
+        let (celsius, ambient) = hottest_ambient(cx).filter(|(celsius, _)| *celsius > ROOM)?;
+        let entry = cx.part_data().get(fuse)?;
+        let figure = entry.data.figures.get("fuse_rerating_70")?;
+        let warm = figure.typ.or(figure.min)?;
+        let source = if celsius >= WARM {
+            datasheet(figure)
+        } else {
+            Provenance::Assumed {
+                rule: format!("on a line through 25 °C and {}", figure.doc),
+            }
+        };
+        Some(Rerating {
+            share: rerated(warm, celsius),
+            celsius,
+            ambient,
+            source,
+        })
+    }
+}
+
+/// The share at `celsius` on the straight line from 1 at [`ROOM`] to `warm` at [`WARM`]. Above [`WARM`] it stays at
+/// `warm`: the fuse carries less there, but the data does not say how much.
+fn rerated(warm: f64, celsius: f64) -> f64 {
+    1.0 + (warm - 1.0) * (celsius.min(WARM) - ROOM) / (WARM - ROOM)
 }
 
 impl Check for Pin7 {
@@ -91,21 +135,38 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
     let SeriesCurrent { stated, from, to } = series_current(cx, part)?;
     let rated = rated(cx, part).filter(|r| r.amperes > 0.0)?;
     let share = cx.param(&META, "max_load");
-    let carries = rated.amperes * share;
+    let hot = Rerating::of(cx, part);
+    let rerating = hot.as_ref().map_or(1.0, |hot| hot.share);
+    let carries = rated.amperes * share * rerating;
     if stated.amperes <= carries * (1.0 + SAME_REL) {
         return None;
     }
     let b = cx.board();
     let limit = about(rated.amperes, Unit::Ampere);
     let finding = cx.finding(&META).part(part).nets([from, to]).message(format!(
-        "Fuse {} between {} and {} is rated {limit} and carries the {}: a fuse carries {} of its rating for good, {} here",
+        "Fuse {} between {} and {} is rated {limit} and carries the {}: a fuse carries {} of its rating for good, {} here{}",
         b.part(part).designator,
         b.net(from).name,
         b.net(to).name,
         stated.describe(cx),
         percent(share),
         about(carries, Unit::Ampere),
+        hot.as_ref()
+            .map_or_else(String::new, |hot| format!(" at {} °C", hot.celsius)),
     ));
+    let is_rerated = hot.is_some();
+    let finding = match hot {
+        Some(hot) => finding
+            .fact("ambient", format!("{} °C", hot.celsius), hot.ambient)
+            .fact(
+                format!("current at {} °C against 25 °C", hot.celsius),
+                percent(hot.share),
+                hot.source,
+            )
+            .input("ambient", hot.celsius)
+            .input("rerating", format!("{:.3}", hot.share)),
+        None => finding,
+    };
     Some(
         stated
             .state(cx, finding)
@@ -114,8 +175,9 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
             .input(rated.name.as_str(), rated.amperes)
             .input("max_load", share)
             .fix(format!(
-                "a fuse rated for at least {}, and more in a hot enclosure, that still opens at the lowest fault current",
-                about(stated.amperes / share, Unit::Ampere)
+                "a fuse rated for at least {}{} that still opens at the lowest fault current",
+                about(stated.amperes / (share * rerating), Unit::Ampere),
+                if is_rerated { "" } else { ", and more in a hot enclosure," },
             ))
             .build(),
     )
@@ -150,5 +212,32 @@ mod tests {
         );
         let found = fingerprints_with(&Pin7, name, &with_lock(name));
         assert!(found.is_empty(), "no stated current: {found:?}");
+    }
+
+    #[test]
+    fn hot_fuses() {
+        // At 70 °C F1 (0468001, 1 A) carries 600 mA for good and has 650 mA through it. Right: F2 (0685T1000, 735 mA)
+        // with 700 mA, F3 (as F1) with 550 mA
+        let name = "pin-7_hot_fuses";
+        let found = fingerprints_with(&Pin7, name, &with_project(name));
+        assert_eq!(found, ["PIN-7:net +5V|net +5V_A|part F1"], "{found:?}");
+        let mut opts = with_project(name);
+        opts.config.intent.ambient = None;
+        let found = fingerprints_with(&Pin7, name, &opts);
+        assert!(found.is_empty(), "no ambient: {found:?}");
+    }
+
+    #[test]
+    fn rerating() {
+        for (celsius, share) in [(25.0, 1.0), (47.5, 0.9), (70.0, 0.8)] {
+            let found = super::rerated(0.8, celsius);
+            assert!((found - share).abs() < 1e-9, "{celsius} °C: {found}");
+        }
+    }
+
+    #[test]
+    fn rerating_past_the_data() {
+        let found = super::rerated(0.8, 115.0);
+        assert!((found - 0.8).abs() < 1e-9, "115 °C: {found}");
     }
 }

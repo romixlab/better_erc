@@ -14,13 +14,13 @@
 
 **Looks at.** Every part number of a regulator (`Mpn1`, `Mpn2`, ...) and its value. For each, the fixed output voltage or the feedback reference, from the part database or from the digits of the number (`TLV70233`, `AP2112K-3.3`). The feedback divider and the voltage of the rail show what each choice would make.
 
-**What it catches.** A regulator whose part numbers, or whose value and part number, set different voltages: fixed outputs of 1.8 V and 3.3 V, references of 0.6 V and 0.8 V, or a fixed and an adjustable part. The divider or the net was then computed for one of them only. Differences up to `options_apart_max` (2 %) pass. A part number that neither the database nor its digits explain is not judged, nor is a regulator without a part number or with several outputs.
+**What it catches.** A regulator whose part numbers, or whose value and part number, set different voltages: fixed outputs of 1.8 V and 3.3 V, references of 0.6 V and 0.8 V, or a fixed and an adjustable part. The divider or the net was then computed for one of them only. Differences up to `options_apart_max` (2 %) pass. Where the voltages agree, part numbers whose switching frequencies in the part data are more than `frequencies_apart_max` (10 %) apart are reported: the inductor and the output capacitors were chosen for one of them. A part number that neither the database nor its digits explain is not judged, nor is a regulator without a part number or with several outputs.
 
 **Why it matters.** Vendors sell families on one datasheet: 0.6 V and 0.8 V reference options, 1.8 V and 3.3 V fixed outputs, pins that are PG on one option and NC on another. The symbol says "RT5760" or "TLV702", the divider matches one sibling, and the BOM orders another.
 
 **Example.** The AP64060 (VFB 800 mV, 2 MHz) and AP64062 (810 mV, 1.2 MHz) share a datasheet. The RT5760A/B have PG on pin 6, the RT5760C/D have it NC, so a BOM line that allows A, C and D mixes two pinouts. A 3.3 V LDO on a 1.8 V net (`RAIL-4`) is the same story with fixed outputs.
 
-**How to check.** For each part number of the BOM line, find its reference or fixed output, compute the output with the divider on the board, and compare the results with each other and with the rail. Compare the pinouts and switching frequencies in the ordering information by hand. The limits of 2 % (`options_apart_max`) and 5 % (`voltage_tolerance`) are chosen values.
+**How to check.** For each part number of the BOM line, find its reference or fixed output, compute the output with the divider on the board, and compare the results with each other and with the rail. Compare the switching frequencies as well. Compare the pinouts in the ordering information by hand. The limits of 2 % (`options_apart_max`), 5 % (`voltage_tolerance`) and 10 % (`frequencies_apart_max`) are chosen values.
 
 **Fix.** Pin the BOM to the options that match, and put the deciding letter in the symbol's value.
 

@@ -1,0 +1,9 @@
+[nets."+5V_A"]
+current = "650 mA"
+[nets."+5V_B"]
+current = "700 mA"
+[nets."+5V_C"]
+current = "550 mA"
+
+[intent]
+ambient = { min = -20, max = 70 }

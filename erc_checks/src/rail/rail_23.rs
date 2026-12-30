@@ -44,6 +44,13 @@ static META: CheckMeta = CheckMeta {
             doc: "how far an output may be from the voltage of its rail, as a fraction of it",
             choices: &[],
         },
+        Param {
+            name: "frequencies_apart_max",
+            default: 0.1,
+            unit: "",
+            doc: "how far the switching frequencies of a regulator's part numbers may be apart, as a fraction of the higher",
+            choices: &[],
+        },
     ],
 };
 
@@ -63,6 +70,14 @@ struct Choice {
     source: Provenance,
 }
 
+/// A part number on a regulator with the switching frequency in its part data
+struct Clocked {
+    field: String,
+    number: String,
+    hertz: f64,
+    source: Provenance,
+}
+
 /// The rail of a regulator, and the output its divider makes from a reference of 1 V
 struct Rail {
     net: NetId,
@@ -78,7 +93,8 @@ impl Check for Rail23 {
 
     /// The regulators with a part number, one output each: what every part number and the value say of the fixed output
     /// or the feedback reference, by the part database or the digits of the number. They must agree, as the divider and
-    /// the rail fit only one of them. A number that says nothing is left out.
+    /// the rail fit only one of them. Where they agree, the switching frequencies of the part numbers must agree too, as
+    /// the inductor and the capacitors fit one of them. A number that says nothing is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let tree = cx.power_tree();
         tree.converters
@@ -91,9 +107,14 @@ impl Check for Rail23 {
                 let divider = divider(cx, c);
                 let choices = choices(cx, c.part, divider.is_some());
                 let apart_max = cx.param(&META, "options_apart_max");
-                let first = choices.first()?.sets;
-                let differ = choices.iter().any(|o| !agree(first, o.sets, apart_max));
-                differ.then(|| finding(cx, c, divider.as_ref(), &choices))
+                let differ = choices
+                    .first()
+                    .is_some_and(|first| choices.iter().any(|o| !agree(first.sets, o.sets, apart_max)));
+                if differ {
+                    Some(finding(cx, c, divider.as_ref(), &choices))
+                } else {
+                    other_frequency(cx, c.part)
+                }
             })
             .collect()
     }
@@ -106,6 +127,63 @@ fn agree(a: Sets, b: Sets, apart_max: f64) -> bool {
         }
         _ => false,
     }
+}
+
+/// The finding on part numbers that switch at different frequencies. One whose frequency a resistor sets has none.
+fn other_frequency(cx: &Ctx, part: PartId) -> Option<Finding> {
+    let clocked = frequencies(cx, part);
+    let hertz = || clocked.iter().map(|c| c.hertz);
+    let (low, high) = (hertz().reduce(f64::min)?, hertz().reduce(f64::max)?);
+    if high - low <= cx.param(&META, "frequencies_apart_max") * high {
+        return None;
+    }
+    let who = &cx.board().part(part).designator;
+    let shown = |hertz: f64| format_si(hertz, Unit::Hertz);
+    let items: Vec<String> = clocked
+        .iter()
+        .map(|c| format!("{} {} at {}", c.field, c.number, shown(c.hertz)))
+        .collect();
+    let mut f = cx.finding(&META).part(part).message(format!(
+        "the parts named for {who} switch at different frequencies: {}; its inductor and output capacitors fit one of them",
+        and_list(&items)
+    ));
+    for c in &clocked {
+        f = f
+            .fact(
+                format!("{who} {} {}", c.field, c.number),
+                shown(c.hertz),
+                c.source.clone(),
+            )
+            .input(format!("{who}.{}", c.field), &c.number)
+            .input(format!("{who}.{} frequency", c.field), c.hertz);
+    }
+    Some(
+        f.fix("part numbers of one switching frequency, or an inductor and output capacitors that fit each of them")
+            .build(),
+    )
+}
+
+/// The part numbers of a regulator whose part data gives a switching frequency
+fn frequencies(cx: &Ctx, part: PartId) -> Vec<Clocked> {
+    let named = mpns(cx.view(), part);
+    let numbers: Vec<&str> = named.iter().map(|(_, number)| *number).collect();
+    let entries = entries_of(&cx.config().part_files, &numbers);
+    named
+        .iter()
+        .zip(entries)
+        .filter_map(|((field, number), entry)| {
+            let entry = entry?;
+            Some(Clocked {
+                field: (*field).to_owned(),
+                number: (*number).to_owned(),
+                hertz: nominal(entry.data.figures.get("frequency")?).filter(|hertz| *hertz > 0.0)?,
+                source: Provenance::PartDb {
+                    file: entry.file,
+                    entry: entry.entry,
+                },
+            })
+        })
+        .collect()
 }
 
 fn divider(cx: &Ctx, c: &Converter) -> Option<Divider> {
@@ -310,5 +388,12 @@ mod tests {
             ["RAIL-23:part U1", "RAIL-23:part U3", "RAIL-23:part U5"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn siblings_of_another_frequency() {
+        // U1 names an LV2862X (770 kHz) and an LV2862Y (2.1 MHz). Right: U2 with two LV2862X
+        let found = crate::testing::fingerprints(&super::Rail23, "rail-23_sibling_frequencies");
+        assert_eq!(found, ["RAIL-23:part U1"], "{found:?}");
     }
 }

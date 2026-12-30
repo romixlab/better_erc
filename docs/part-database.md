@@ -105,6 +105,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `frequency_resistor` | Hz·Ω | | The switching frequency times the resistor that sets it: 2e10 for 100 kΩ at 200 kHz |
 | `frequency_stability` | | `max` | How far a crystal's frequency moves over its temperature range, as a fraction |
 | `frequency_tolerance` | | `max` | How far off a crystal's frequency is at 25 °C, as a fraction: 30e-6 for ±30 ppm |
+| `fuse_rerating_70` | | | What a one-time fuse carries at an ambient of 70 °C, as a fraction of what it carries at 25 °C, from the text or the temperature rerating curve: 0.8. Leave out the 25 % that a fuse stays below its rating at any temperature |
 | `gain` | | | The gain of a fixed-gain amplifier, in volts per volt |
 | `gain_bandwidth` | Hz |  | The gain-bandwidth product of an op-amp: 1e6 for 1 MHz. Most datasheets give only a typical value, as `typ`. A guaranteed lowest one is `min`. Name the supply voltage and the load in `doc` |
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
