@@ -18,7 +18,7 @@
 
 **Example.** A reset button straight to `NRST` on a board with a 1 m cable to the button panel: every press gives a burst of resets and occasionally a half-reset peripheral.
 
-**How to check.** Switches on reset nets (`IMP-1`) with no capacitor to ground on that net; report "hw debounce: yes/no" for the reset input in the programmer report (`RPT-13`). Some makers forbid a capacitor straight on the pin, and the part data says so with [`reset_capacitor`](../../part-database.md): on a PIC32 one behind a series resistor counts, and on a processor that needs a fast edge the fix is a debounce circuit instead.
+**How to check.** Switches on reset nets (`IMP-1`) with no capacitor to ground on that net. A button behind a series resistor is right with the capacitor on its own side too. Report "hw debounce: yes/no" for the reset input in the programmer report (`RPT-13`). Some makers forbid a capacitor straight on the pin, and the part data says so with [`reset_capacitor`](../../part-database.md): on a PIC32 one behind a series resistor counts, and on a processor that needs a fast edge the fix is a debounce circuit instead.
 
 **Fix.** 100 nF to ground on the reset net (with the pull-up, a ms-range time constant).
 

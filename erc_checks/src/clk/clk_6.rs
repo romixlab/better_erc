@@ -28,8 +28,9 @@ impl Check for Clk6 {
     }
 
     /// A reset net (reset inputs by name) with a fitted switch on it or one series resistor away, and no fitted
-    /// capacitor to a ground: no hardware debounce (the programmer report, RPT-13, will say so). A pin that the part
-    /// database wants without a capacitor of its own gets another fix; one behind the series resistor counts there.
+    /// capacitor to a ground there or at the switch: no hardware debounce (the programmer report, RPT-13, will say
+    /// so). A pin that the part database wants without a capacitor of its own gets another fix; one behind the series
+    /// resistor counts there.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -40,15 +41,17 @@ impl Check for Clk6 {
                     .into_iter()
                     .map(|(_, n)| n),
             );
+            let filtered =
+                |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
+            // A capacitor at the button takes the bounce away before the series resistor
             let buttons: Vec<_> = nets
                 .iter()
+                .filter(|n| !filtered(**n))
                 .flat_map(|n| net_pins(b, *n))
                 .map(|p| b.pin(p).part)
                 .filter(|p| cx.fitted(*p) && cx.classes().get(*p).is_switch())
                 .collect();
             let rule = capacitor_rule(cx, &pins);
-            let filtered =
-                |net| !caps_to_ground(cx.view(), cx.classes(), cx.power(), net).is_empty();
             let behind = matches!(rule, Some((ResetCapacitor::BehindResistor, _)));
             if buttons.is_empty()
                 || filtered(net)
@@ -104,17 +107,13 @@ mod tests {
         );
     }
 
-    /// U2 has its capacitor at the button behind 470 Ω, which its maker asks for. U4 takes none at all and needs
-    /// another circuit; U5 has the same resistor and capacitor as U2 but nothing says it may
+    /// U4 takes no capacitor at all and needs another circuit. Quiet: U2 and U5, each with a capacitor at the button
+    /// behind 470 Ω, which the maker of U2 asks for
     #[test]
     fn pins_that_take_no_capacitor() {
         let sheet = "clk-7_reset_capacitor_rules";
         let found = crate::testing::fingerprints(&super::Clk6, sheet);
-        assert_eq!(
-            found,
-            ["CLK-6:net /RST4|pin U4.3", "CLK-6:net /RST5|pin U5.3"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["CLK-6:net /RST4|pin U4.3"], "{found:?}");
         let report =
             crate::testing::report_with(&super::Clk6, sheet, &crate::testing::with_project(sheet));
         let fixes: Vec<bool> = report
@@ -123,5 +122,21 @@ mod tests {
             .map(|f| f.fix.as_ref().is_some_and(|t| t.contains("Schmitt")))
             .collect();
         assert_eq!(fixes.iter().filter(|other| **other).count(), 1, "{fixes:?}");
+    }
+
+    /// U5 again, with the capacitor at its button not fitted: the series resistor alone takes no bounce away
+    #[test]
+    fn button_behind_a_resistor_only() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/clk-7_reset_capacitor_rules.kicad_sch");
+        let capacitor = "(dnp no) (uuid \"c1c70b22-0000-4000-8000-000000000114\")";
+        assert!(sheet.contains(capacitor));
+        let sheet = sheet.replace(capacitor, &capacitor.replace("dnp no", "dnp yes"));
+        let found = crate::testing::fingerprints_of(&super::Clk6, &sheet);
+        assert_eq!(
+            found,
+            ["CLK-6:net /RST4|pin U4.3", "CLK-6:net /RST5|pin U5.3"],
+            "{found:?}"
+        );
     }
 }
