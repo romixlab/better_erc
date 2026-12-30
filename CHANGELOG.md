@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Shunts are judged at the current a fuse in front lets through, and at ambients above 70 °C (RATE-3).
 - The heating current of a converter's inductor counts its ripple (RATE-28).
 - MOSFETs that share a current, dual high-side switches and stated switching edges are judged for heat (RATE-5).
+- An LED that a PWM dims is no longer reported as too bright (RATE-7).
 
 ### Fixed
 

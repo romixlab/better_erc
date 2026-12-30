@@ -22,7 +22,7 @@
 
 **How to check.** The current is the voltage across the path, less the typical forward voltage, over the series resistance, with every transistor in the path on and a pin at its supply or at 0 V. The intensity is taken to grow with the current from the datasheet's typical value. An LED above `brightness_max` (100 mcd) is reported. That limit is a chosen value: no standard gives one for indicators. An LED that [RATE-10](rate-10.md) reports is reported there only.
 
-The check says nothing about an LED without a luminous intensity in the part database, about LEDs that share a resistor, or about an LED without any resistor ([DRV-17](../drv/drv-17.md)). It does not know of a light pipe or of PWM, which both make an LED dimmer than its current says.
+The check says nothing about an LED without a luminous intensity in the part database, about LEDs that share a resistor, or about an LED without any resistor ([DRV-17](../drv/drv-17.md)). An LED that a PWM dims is left out, because its duty cycle is not known: a net on the way to it or at the gate of its transistor has a `speed` in the project file or a name with `PWM`. The check does not know of a light pipe, which makes an LED dimmer than its current says.
 
 **Fix.** A larger series resistor (1-2 mA for indicators with modern LEDs), or PWM dimming from firmware.
 
