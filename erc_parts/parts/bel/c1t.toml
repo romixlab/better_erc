@@ -25,6 +25,10 @@ match = ["0685T1500*"]
 figures.melting_i2t = { typ = 0.23, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
 
 [[part.variant]]
+match = ["0685T1750*"]
+figures.melting_i2t = { typ = 0.43, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
 match = ["0685T2000*"]
 figures.melting_i2t = { typ = 0.63, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
 
