@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Resistors whose current noise takes too much of the noise budget of an ADC are reported (PAS-24).
 - Thick film shunts with four terminals are reported (PAS-25).
 - Wirewound resistors in an antenna line are reported (PAS-26).
+- Measuring dividers of unknown voltage are candidates by the full scale of the ADC (PAS-23).
 
 ## [0.35.0] - 2026-12-30
 

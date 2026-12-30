@@ -3,10 +3,12 @@
 use super::pasres_grade::percent;
 use super::pasres_net::{Network, Purpose, networks};
 use super::pasres_volts::volts;
+use crate::ana::analog_path::adc_inputs;
 use crate::losses::{about, assumed};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::divider::Divider;
 use erc_analysis::value::format_si;
 use erc_model::passive::{PassiveParam, Technology};
 use erc_model::{PartId, Provenance, Unit};
@@ -82,6 +84,18 @@ impl Check for Pas23 {
     }
 }
 
+/// The voltage that puts the tap at the ADC's reference, for a divider from a net whose own voltage nothing states
+fn full_scale(cx: &Ctx, divider: &Divider) -> Option<(f64, Provenance)> {
+    let reference = adc_inputs(cx, divider.tap)
+        .iter()
+        .map(|input| Some(volts(cx, input.reference_net)?.0))
+        .collect::<Option<Vec<f64>>>()?
+        .into_iter()
+        .reduce(f64::min)?;
+    let rule = "the divider brings the full scale of the ADC".to_owned();
+    Some((divider.top_volts(reference), Provenance::Assumed { rule }))
+}
+
 /// The highest voltage coefficient among the thick film order codes of a resistor; `None` without such a code
 fn coefficient(cx: &Ctx, part: PartId) -> Option<(f64, Provenance)> {
     let passive = cx.passive_tech().get(part)?;
@@ -108,7 +122,9 @@ fn judge(cx: &Ctx, network: &Network) -> Option<Finding> {
     let b = cx.board();
     let divider = network.divider.as_ref()?;
     let top = divider.top.end;
-    let (across, source) = volts(cx, top)?;
+    let stated = volts(cx, top);
+    let known = stated.is_some();
+    let (across, source) = stated.or_else(|| full_scale(cx, divider))?;
     if across.abs() < cx.param(&META, "volts_min") {
         return None;
     }
@@ -176,6 +192,10 @@ fn judge(cx: &Ctx, network: &Network) -> Option<Finding> {
     if let Some(source) = &network.assumed {
         f = f.fact("use of the divider", "ADC input", source.clone());
     }
+    // Nobody says that the voltage gets that high
+    if !known {
+        f = f.candidate();
+    }
     Some(
         f.fix("thin film or high-voltage resistors with a stated voltage coefficient, or more resistors in series")
             .build(),
@@ -186,7 +206,7 @@ inventory::submit!(Registered(&Pas23));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints_with, with_project};
+    use crate::testing::{fingerprints, fingerprints_with, with_project};
 
     #[test]
     fn a_reading_that_moves_with_the_voltage() {
@@ -200,6 +220,18 @@ mod tests {
                 "PAS-23:part R10|part R11|part R12|part R13",
                 "PAS-23:part R1|part R2|part R3|part R4"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_voltage_that_nothing_states() {
+        // R1 to R4 divide /BUS, 1323 V at the full scale of the ADC: a candidate. Right: R6, 33 V at the full scale, and
+        // R8 to R11, the same as R1 to R4 in thin film
+        let found = fingerprints(&super::Pas23, "pas-23_unknown_voltage");
+        assert_eq!(
+            found,
+            ["PAS-23:part R1|part R2|part R3|part R4"],
             "{found:?}"
         );
     }
