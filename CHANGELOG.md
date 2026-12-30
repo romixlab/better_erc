@@ -16,6 +16,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - STM32 errata on JTAG without NJTRST, VREFBUF beside signals, VBAT dips and MII pins are found (ERR-1).
 - The fix names a free ADC pin of the MCU, or says that none is free (DBG-6).
 - Variants that differ only in the type of an IC are listed; an MCU with an EEPROM is not (DBG-15).
+- Translators without a bypass footprint and straps without a resistor are listed as candidates (DBG-12).
+- MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
 
 ## [0.35.0] - 2026-12-30
 

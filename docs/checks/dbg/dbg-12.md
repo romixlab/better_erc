@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Intent of each net.
+**Looks at.** The channels of level translators and the strap pins of ICs, with the resistor and jumper footprints on their nets, fitted or not.
 
 **What it catches.** Places where a 0 Ω footprint would make a later fix cheap, beyond the fixed rules of `DBG-9`, `DBG-10` and `DBG-11`: a signal that may need inverting, a strap that may need the other level, a level shifter that may need bypassing.
 
@@ -16,7 +16,12 @@
 
 **Example.** A board has unpopulated 0 Ω footprints that bypass its TXS0102 level shifter. When the shifter turns out to be weak for push-pull signals, the bypass is the obvious fallback.
 
-**How to check.** better_erc can list candidates (nets through a translator, straps, nets between a new part and the MCU) for a reviewer or an LLM to rank; the decision stays with a person.
+**How to check.** better_erc lists candidates for a reviewer or an LLM to rank; the decision stays with a person. There are two kinds:
+
+- a channel in use of a translator that finds the direction by itself or is a pass gate, with no resistor or jumper footprint from one side to the other. A translator with a direction pin and a buffer are left out.
+- a strap pin that is tied straight to a rail or ground, with no resistor between. A strap with a pull is left out, because that resistor can move.
+
+A signal that may need inverting, and a net to a part that is new to the team, are not in a schematic.
 
 **Fix.** Add the footprints the reviewer picks, DNP by default where the straight path is the expected one.
 
