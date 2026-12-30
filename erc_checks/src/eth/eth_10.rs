@@ -527,7 +527,7 @@ mod tests {
         let report = crate::testing::report_with(
             &super::Eth10,
             "eth-10_power_class",
-            &crate::RunOptions::default(),
+            &crate::testing::with_project("eth-10_power_class"),
         );
         let found: Vec<Severity> = report
             .findings
