@@ -10,4 +10,4 @@ code:
 
 A chip's clamp has the voltage of its circuit. A port protector that may open below VCONN, on a CC line that carries it, is a finding.
 
-Missing: a chip's clamp whose circuit states no lowest voltage; snapback; `cc_capacitance` of controllers other than a UCPD, and totals below 200 pF at those.
+Missing: a chip's clamp whose circuit states no lowest voltage; snapback; `cc_capacitance` of controllers other than a UCPD, and totals below 200 pF at those and at a UCPD beside a fixed Rd or Rp.
