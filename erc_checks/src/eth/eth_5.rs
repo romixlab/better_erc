@@ -359,11 +359,7 @@ fn judged(cx: &Ctx, port: &Port) -> Vec<Finding> {
     for pin in port.ends.iter().copied() {
         let networks = match end(cx, port, pin) {
             End::Used => {
-                let capacitors = to_chassis(cx, port);
-                return capacitors
-                    .into_iter()
-                    .filter_map(|c| low_rating(cx, c))
-                    .collect();
+                return low_rating(cx, &to_chassis(cx, port)).into_iter().collect();
             }
             End::Open => {
                 open.push(pin);
@@ -407,7 +403,7 @@ fn judged(cx: &Ctx, port: &Port) -> Vec<Finding> {
             out.push(signal_return(cx, ground, &parts, &pins));
         }
     }
-    out.extend(capacitors.iter().filter_map(|c| low_rating(cx, *c)));
+    out.extend(low_rating(cx, &capacitors));
     out.extend(port.phy_taps.iter().filter_map(|p| phy_side(cx, *p)));
     out
 }
@@ -460,29 +456,50 @@ fn rated(cx: &Ctx, part: PartId) -> Option<(f64, Provenance)> {
     Some((rating.value, value.source.clone()?))
 }
 
-fn low_rating(cx: &Ctx, part: PartId) -> Option<Finding> {
+/// The finding on the capacitors of a port that are rated too low
+fn low_rating(cx: &Ctx, capacitors: &BTreeSet<PartId>) -> Option<Finding> {
     let min = cx.param(&META, "min_capacitor_voltage");
-    let (volts, source) = rated(cx, part)?;
-    if volts >= min {
-        return None;
+    let low: Vec<(PartId, f64, Provenance)> = capacitors
+        .iter()
+        .filter_map(|part| {
+            let (volts, source) = rated(cx, *part)?;
+            (volts < min).then_some((*part, volts, source))
+        })
+        .collect();
+    let lowest = low.iter().map(|(_, volts, _)| *volts).reduce(f64::min)?;
+    let highest = low.iter().map(|(_, volts, _)| *volts).reduce(f64::max)?;
+    let volts = |v: f64| format_si(v, Unit::Volt);
+    let rating = if lowest < highest {
+        format!("{} to {}", volts(lowest), volts(highest))
+    } else {
+        volts(lowest)
+    };
+    let parts = || low.iter().map(|(part, _, _)| *part);
+    let (terminate, are) = if low.len() > 1 {
+        ("terminate", "are")
+    } else {
+        ("terminates", "is")
+    };
+    let mut f = cx.finding(&META).parts(parts()).message(format!(
+        "{} {terminate} the cable side of an Ethernet port and {are} rated {rating}, below {}",
+        designators(cx, parts()),
+        volts(min)
+    ));
+    for (part, rated, source) in &low {
+        f = f.fact(
+            format!("rated voltage of {}", designators(cx, [*part])),
+            volts(*rated),
+            source.clone(),
+        );
     }
     Some(
-        cx.finding(&META)
-            .part(part)
-            .message(format!(
-                "{} terminates the cable side of an Ethernet port and is rated {}, below {}",
-                designators(cx, [part]),
-                format_si(volts, Unit::Volt),
-                format_si(min, Unit::Volt)
-            ))
-            .fact("rated voltage", format_si(volts, Unit::Volt), source)
-            .fact(
-                "least rated voltage",
-                format_si(min, Unit::Volt),
-                cx.param_source(&META, "min_capacitor_voltage"),
-            )
-            .fix("a 1 nF capacitor rated for 2 kV or more")
-            .build(),
+        f.fact(
+            "least rated voltage",
+            volts(min),
+            cx.param_source(&META, "min_capacitor_voltage"),
+        )
+        .fix("a 1 nF capacitor rated for 2 kV or more")
+        .build(),
     )
 }
 
@@ -548,6 +565,73 @@ mod tests {
                 "ETH-5:part J2|pin J2.8",
                 "ETH-5:part J4|pin J4.SH",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn capacitors_of_one_port_are_one_finding() {
+        // Two capacitors side by side from the star to the chassis, 500 V each
+        const P: &str = "passive";
+        let winding = [
+            ("TX+", P, "/TX_P"),
+            ("TX-", P, "/TX_N"),
+            ("TXCT", P, "/TXCT"),
+            ("RX+", P, "/RX_P"),
+            ("RX-", P, "/RX_N"),
+            ("RXCT", P, "/RXCT"),
+            ("TD+", P, "/TD_P"),
+            ("TD-", P, "/TD_N"),
+            ("RD+", P, "/RD_P"),
+            ("RD-", P, "/RD_N"),
+        ];
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:RJ45_Test",
+                "RJ45",
+                &[
+                    ("1", P, "/TX_P"),
+                    ("2", P, "/TX_N"),
+                    ("3", P, "/RX_P"),
+                    ("4", P, "/STAR"),
+                    ("5", P, "/STAR"),
+                    ("6", P, "/RX_N"),
+                    ("7", P, "/STAR"),
+                    ("8", P, "/STAR"),
+                ],
+            ),
+            ("T1", "Transformer:LAN_10_100_Test", "LAN_10_100", &winding),
+            (
+                "R1",
+                "Device:R",
+                "75",
+                &[("~", P, "/TXCT"), ("~", P, "/STAR")],
+            ),
+            (
+                "R2",
+                "Device:R",
+                "75",
+                &[("~", P, "/RXCT"), ("~", P, "/STAR")],
+            ),
+            (
+                "C1",
+                "Device:C",
+                "1nF 500V",
+                &[("~", P, "/STAR"), ("~", P, "CHASSIS")],
+            ),
+            (
+                "C2",
+                "Device:C",
+                "1nF 500V",
+                &[("~", P, "/STAR"), ("~", P, "CHASSIS")],
+            ),
+        ]);
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Eth5], &design, &opts).unwrap();
+        let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert!(
+            matches!(found[..], [says] if says.starts_with("C1 and C2 terminate ")),
             "{found:?}"
         );
     }
