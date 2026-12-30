@@ -73,7 +73,8 @@ struct Clamp {
     source: Provenance,
 }
 
-/// The main path of a MOSFET with its gate
+/// The main path of a MOSFET with its gate, or that of a bipolar transistor with its base
+#[derive(Clone, Copy)]
 pub(crate) struct Fet {
     pub part: PartId,
     pub channel: Channel,
@@ -202,7 +203,7 @@ pub(crate) fn fet(cx: &Ctx, e: &Edge) -> Option<Fet> {
 
 /// The one rail or ground that resistors of up to [`SHUNT_OHMS_MAX`] join a source to; the net itself when it is on
 /// one, or when there is none or more than one
-fn base(cx: &Ctx, source: NetId) -> NetId {
+pub(crate) fn base(cx: &Ctx, source: NetId) -> NetId {
     if on_power(cx, source) {
         return source;
     }
