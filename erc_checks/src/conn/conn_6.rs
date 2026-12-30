@@ -45,8 +45,8 @@ impl Check for Conn6 {
     }
 
     /// The connectors whose pinout the designer chose, with a contact rating in the project file or the part data and at
-    /// least one contact left open: a supply or ground net that loads each of its contacts above `max_share` of the rating.
-    /// Above the rating itself is `CONN-11`'s.
+    /// least one contact left open: a supply or ground net that loads each of its contacts above `max_share` of the
+    /// rating. Above the rating itself is `CONN-11`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         connectors(cx)
             .into_iter()

@@ -29,8 +29,8 @@ impl Check for Dbg15 {
 
     /// Two assembly variants that differ in an IC an MCU drives and gets no answer from, with no strap or divider on
     /// a pin of that MCU that differs with it: the IC is fitted in one of them only, or is of another type. An MCU
-    /// with an EEPROM may find its build there and is left out. All variants are read, whichever is checked; a design with one variant
-    /// has the base design as the other build.
+    /// with an EEPROM may find its build there and is left out. All variants are read, whichever is checked; a
+    /// design with one variant has the base design as the other build.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut builds: Vec<View> = (0..b.variants.len())
