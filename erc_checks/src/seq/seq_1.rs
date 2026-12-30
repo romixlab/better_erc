@@ -107,14 +107,18 @@ fn is_free(cx: &Ctx, one: NetId, other: NetId) -> bool {
     {
         return false;
     }
-    let maker = |rail: &BTreeSet<NetId>| -> Option<&Converter> {
-        rail.iter().find_map(|net| cx.power_tree().made_by(*net))
-    };
-    let (Some(a), Some(c)) = (maker(&rail), maker(&joined(cx, other))) else {
+    let makers = (maker(cx, &rail), maker(cx, &joined(cx, other)));
+    let (Some(a), Some(c)) = makers else {
         return false;
     };
     let is_settled = |net: NetId, by: &Converter| starts_by_itself(cx, net) && !delayed(cx, by);
     a.part != c.part && is_settled(one, a) && is_settled(other, c)
+}
+
+/// The converter that makes a rail
+fn maker<'c>(cx: &'c Ctx, rail: &BTreeSet<NetId>) -> Option<&'c Converter> {
+    rail.iter()
+        .find_map(|net| cx.power_tree().made_by(*net))
 }
 
 fn finding(cx: &Ctx, free: &BTreeMap<Pair, BTreeSet<PartId>>) -> Finding {
