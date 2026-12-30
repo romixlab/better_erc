@@ -1055,6 +1055,24 @@ pub enum ErratumWhen {
     BusWithoutHeldReset { bus: Vec<String>, reset: String },
     /// The part is the controller of an I2C bus
     I2cController,
+    /// One connector carries all of TMS, TCK, TDI and TDO, while the test reset `reset` serves another purpose
+    JtagWithoutReset { reset: String },
+    /// Nothing but capacitors is on the pin `reference`, which the reference buffer inside the part then drives, while
+    /// one of the `signal` pins carries a signal
+    OwnReferenceBesideSignal {
+        reference: String,
+        signal: Vec<String>,
+    },
+    /// The pin `backup` has the net of one of the `supply` pins (`shared`), or a supply of its own, while a crystal on
+    /// the `crystal` pins shows that the backup domain is in use
+    BackupSupply {
+        backup: String,
+        supply: Vec<String>,
+        crystal: Vec<String>,
+        shared: bool,
+    },
+    /// An Ethernet PHY is on one of the pins
+    PhyOn { pins: Vec<String> },
 }
 
 /// A documented fault of the silicon, with the circuit it shows in
