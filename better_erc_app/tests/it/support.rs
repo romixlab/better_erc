@@ -161,8 +161,8 @@ pub fn settle(h: &mut Harness<'static, BetterErcApp>) {
 }
 
 /// [`settle`], and how long the drawing may take to come to rest. A thread that still works, such as the write of an
-/// edit, can start a load after the wait for the loads, and so can a frame that opens the boards of a design. Each of its events asks for a frame, more of them than one
-/// `run` takes, so the waits start again.
+/// edit, can start a load after the wait for the loads, and so can a frame that opens the boards of a design. Each of
+/// its events asks for a frame, more of them than one `run` takes, so the waits start again.
 fn settle_within(h: &mut Harness<'static, BetterErcApp>, patience: Duration) {
     let session = h.state().session().clone();
     let start = Instant::now();
