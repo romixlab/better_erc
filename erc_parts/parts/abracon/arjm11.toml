@@ -12,6 +12,7 @@ isolation_dc = { max = 2250.0, doc = "ARJM11-G electrical specifications p. 1, 6
 phy_taps = ["4", "5"]
 poe = false
 windings = [{ phy = ["1", "2"], cable = ["1", "2"] }, { phy = ["3", "6"], cable = ["3", "6"] }]
+termination = "8"
 doc = "ARJM11-G schematic 009 p. 16, 100Base-T part numbers p. 4, without PoE"
 
 [[part]]
@@ -40,4 +41,19 @@ phy_taps = ["9", "4"]
 cable_taps = ["7", "2"]
 poe = true
 windings = [{ phy = ["10", "8"], cable = ["1", "2"] }, { phy = ["5", "3"], cable = ["3", "6"] }]
+termination = "shell"
 doc = "ARJM11-G schematic 114 p. 17, PoE part numbers p. 4"
+
+[[part]]
+name = "ARJM11-502"
+match = ["ARJM11A1-502*", "ARJM11A3-502*", "ARJM11B1-502*", "ARJM11C7-502*", "ARJM11D7-502*"]
+
+[part.figures]
+isolation_dc = { max = 2250.0, doc = "ARJM11-G electrical specifications p. 1, 60 s" }
+
+[part.magnetics]
+phy_taps = ["5", "6"]
+poe = false
+windings = [{ phy = ["1", "2"], cable = ["1", "2"] }, { phy = ["3", "4"], cable = ["3", "6"] }, { phy = ["7", "8"], cable = ["4", "5"] }, { phy = ["9", "10"], cable = ["7", "8"] }]
+termination = "shell"
+doc = "ARJM11-G schematic 502 p. 17"

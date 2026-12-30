@@ -199,6 +199,17 @@ pub enum RfDc {
     Supplied,
 }
 
+/// How long a reset input has to stay low after the supplies are valid
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResetHold {
+    /// Seconds
+    pub seconds: f64,
+    /// The highest voltage at which the rising input ends the reset, volts
+    pub released_at: f64,
+    pub doc: String,
+}
+
 /// The datasheet facts of some pins of a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -242,6 +253,9 @@ pub struct PinData {
     /// A reset that the datasheet wants held until every supply of the part is valid
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub held_until_powered: Option<bool>,
+    /// How long the datasheet wants this reset held after the supplies are valid
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reset_hold: Option<ResetHold>,
     /// The chip select of the memory a boot ROM starts the part from, where it has no flash of its own
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub boot_select: Option<bool>,
@@ -619,6 +633,9 @@ pub struct CardDetect {
     /// How many solder pads the one contact has, for a switch to the shell
     #[serde(default = "one")]
     pub pads: u8,
+    /// Whether the switch is closed with a card in the socket, and open without one; `false` for the reverse
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub closed_with_card: Option<bool>,
     pub doc: String,
 }
 
@@ -846,7 +863,22 @@ pub struct EthernetPhy {
     /// The delay the PHY adds to RX_CLK, which clocks the data to the MAC, out of reset
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rgmii_rx_delay: Option<RgmiiSkew>,
+    /// The supply that the datasheet wants the centre taps on, for [`CentreTaps::Supply`]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tap_supply: Option<TapSupply>,
     /// Of `lines` and `centre_taps`
+    pub doc: String,
+}
+
+/// The supply for the centre taps of a PHY whose line drivers get their bias through them
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TapSupply {
+    /// The analog supply pins of the PHY, by name: the taps may be on their rail
+    pub pins: Vec<String>,
+    /// The voltage of any other supply the datasheet allows for them, volts, as `min` and `max`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub volts: Option<Figure>,
     pub doc: String,
 }
 
@@ -910,6 +942,9 @@ pub struct Magnetics {
     /// Which pads or contacts each pair of the PHY's side goes to
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub windings: Vec<Winding>,
+    /// The pad that the termination inside a jack returns to; `shell` when it is the jack's metal shell
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub termination: Option<String>,
     pub doc: String,
 }
 
@@ -971,7 +1006,35 @@ pub struct PoweredDevice {
     /// Absent when the datasheet allows the pin open
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub classification: Option<PoeResistor>,
+    /// The power classes by the resistor that selects them
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classes: Option<PoeClasses>,
     pub doc: String,
+}
+
+/// The table of classification resistors of a PoE powered device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PoeClasses {
+    /// The pin the resistor is on, by name
+    pub pin: String,
+    /// The pin at its other end, by name
+    pub to: String,
+    pub rows: Vec<PoeClass>,
+    pub doc: String,
+}
+
+/// One class of a PoE powered device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PoeClass {
+    pub class: u8,
+    /// The nominal resistor, ohms; absent for the class of an open pin
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ohms: Option<f64>,
+    /// The highest power the device may draw, watts; absent for a class that the datasheet forbids
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub watts: Option<f64>,
 }
 
 /// Pins of an FPGA that its configuration reads or drives, and what the guide wants outside
