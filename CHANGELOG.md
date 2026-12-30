@@ -43,6 +43,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - DBG-15: an EEPROM that a build leaves out no longer hides builds that look the same.
 - DBG-6: the fix no longer says that no ADC pin is free where the ADC pins are unknown.
 - LVL-6: a free FPGA pin counts for one finding only, so two translators are not offered the same pins.
+- BOOT-10: a pull too weak against the one inside no longer counts as a certain level of a mode pin.
 
 ### Fixed
 

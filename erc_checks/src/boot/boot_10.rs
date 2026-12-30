@@ -260,4 +260,11 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn a_weak_pull_on_a_mode_pin_is_not_certain() {
+        // 100 kΩ to ground at SS_N of U1 and 10 kΩ at SPI_SS of U3, each against the pull-up inside
+        let found = crate::testing::fingerprints(&super::Boot10, "boot-10_weak_mode_pulls");
+        assert!(found.is_empty(), "{found:?}");
+    }
 }

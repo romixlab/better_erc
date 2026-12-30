@@ -510,6 +510,7 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 |---|---|
 | `flash_select` | The chip select of the flash memory that the FPGA loads itself from |
 | `open` | `"high"` or `"low"`: the level a mode pin reads with nothing outside |
+| `against_open_max` | The highest resistance, in ohms, of a pull that is sure to set the other level than `open`. Without it, or a `pull_down_max` for the pin, only a straight tie counts |
 
 Each `[[part.config_modes.mode]]` table is one mode:
 

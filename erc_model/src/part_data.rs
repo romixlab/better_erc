@@ -1114,13 +1114,17 @@ impl IoBank {
 }
 
 /// How the mode pins of an FPGA choose where its configuration comes from
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ConfigModes {
     /// The chip select of the flash memory that the FPGA loads itself from
     pub flash_select: String,
     /// The level a mode pin reads with nothing outside
     pub open: StrapLevel,
+    /// The highest resistance, ohms, that is sure to take a mode pin to the other level than `open`, against the pull
+    /// inside
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub against_open_max: Option<f64>,
     #[serde(rename = "mode")]
     pub modes: Vec<ConfigMode>,
     pub doc: String,
