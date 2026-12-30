@@ -17,6 +17,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - FPGA mode pins that keep an Efinix T8, ECP5 or iCE40 from reading its configuration flash are reported (BOOT-10).
 - Translators and dividers on FPGA lines are listed when a bank at the right voltage has free pins (LVL-6).
 - An SPI used as SPI and I2S, or a USB controller on two PHYs, is reported (MUX-7).
+- The straps IO0 and IO12 of the ESP32-WROOM-32E are judged at their wrong level (BOOT-3, BOOT-5, MUX-4).
 
 ### Fixed
 

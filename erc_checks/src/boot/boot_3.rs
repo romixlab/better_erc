@@ -1,13 +1,13 @@
 //! `BOOT-3` Strapping pin pulled to an unwanted mode
 
-use super::boot_pins::{Level, Tie, level, role_source, with_role};
+use super::boot_pins::{Level, Tie, WrongStrap, level, role_source, with_role, wrong_straps};
 use crate::meta::*;
 use crate::mux::mux_pins::shown;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::value::format_si;
-use erc_model::part_data::ResetRole;
-use erc_model::{PartId, PinId, Unit};
+use erc_model::part_data::{ResetRole, StrapLevel};
+use erc_model::{PartId, PinId, Provenance, Unit};
 
 pub struct Boot3;
 
@@ -24,6 +24,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::PinFunctions,
+        Need::PartDb,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -39,7 +40,7 @@ static META: CheckMeta = CheckMeta {
             name: "strong_pull_down",
             default: 10e3,
             unit: "ohm",
-            doc: "largest resistance to ground that holds a boot pin low against the chip's internal pull-up",
+            doc: "largest resistance to ground that holds a boot pin low against the chip's internal pull-up, or to a rail that holds a strap high against an internal pull-down",
             choices: &[],
         },
     ],
@@ -51,15 +52,15 @@ impl Check for Boot3 {
     }
 
     /// The boot pins whose resistors select another memory than the flash: BOOT0 of an STM32 high, QSPI_SS of an
-    /// RP2350 low. A pin that a push-pull output, a latching switch or a jumper header sets too is chosen on the board and
-    /// left alone.
+    /// RP2350 low. So do the straps of other parts at the level that the part data calls wrong. A pin that a push-pull
+    /// output, a latching switch or a jumper header sets too is chosen on the board and left alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let high = with_role(cx, ResetRole::Boot0).filter_map(|pin| {
             let held = held(cx, pin)?;
             if held.share()? < cx.param(&META, "high_share") {
                 return None;
             }
-            finding(cx, pin, Level::strongest(&held.up)?, true)
+            finding(cx, pin, Level::strongest(&held.up)?, &BOOT0_HIGH, role_source())
         });
         let low = with_role(cx, ResetRole::BootLow).filter_map(|pin| {
             let held = held(cx, pin)?;
@@ -67,10 +68,58 @@ impl Check for Boot3 {
             if !held.up.is_empty() || tie.ohms? > cx.param(&META, "strong_pull_down") {
                 return None;
             }
-            finding(cx, pin, tie, false)
+            finding(cx, pin, tie, &QSPI_SS_LOW, role_source())
         });
-        high.chain(low).collect()
+        let straps = wrong_straps(cx);
+        let straps = straps.iter().filter_map(|strap| wrong_strap(cx, strap));
+        high.chain(low).chain(straps).collect()
     }
+}
+
+/// What a level at reset does, for the message
+struct Effect<'t> {
+    high: bool,
+    starts: &'t str,
+    /// The pin's role, the value of the fact
+    role: &'t str,
+    fix: &'t str,
+}
+
+const BOOT0_HIGH: Effect = Effect {
+    high: true,
+    starts: "BOOT0 is high at reset and the chip starts its ROM bootloader or SRAM instead of the flash",
+    role: "BOOT0, read with the option bytes as delivered",
+    fix: "a pull-down on the pin, and a signal that idles high on another pin",
+};
+
+const QSPI_SS_LOW: Effect = Effect {
+    high: false,
+    starts: "it is low at reset and the chip starts its USB bootloader instead of the flash",
+    role: "low starts the USB bootloader",
+    fix: "no pull-down: the chip's own pull-up starts the flash, a button to ground the bootloader",
+};
+
+/// The finding on a strap that a resistor strong enough for the pull inside the part holds at its wrong level
+fn wrong_strap(cx: &Ctx, strap: &WrongStrap) -> Option<Finding> {
+    let held = held(cx, strap.pin)?;
+    let high = strap.wrong.level == StrapLevel::High;
+    let (ties, against) = if high {
+        (&held.up, &held.down)
+    } else {
+        (&held.down, &held.up)
+    };
+    let tie = Level::strongest(ties)?;
+    if !against.is_empty() || tie.ohms? > cx.param(&META, "strong_pull_down") {
+        return None;
+    }
+    let level = if high { "high" } else { "low" };
+    let effect = Effect {
+        high,
+        starts: &format!("it is {level} at reset and {}", strap.wrong.effect),
+        role: &format!("a strap, read at reset ({})", strap.doc),
+        fix: "the strap's other level, or the other function of the line on a pin that is no strap",
+    };
+    finding(cx, strap.pin, tie, &effect, strap.source.clone())
 }
 
 /// What the resistors on a pin's net do, when nothing else sets its level
@@ -79,7 +128,13 @@ fn held(cx: &Ctx, pin: PinId) -> Option<Level> {
     (!held.set_by_part(cx, pin)).then_some(held)
 }
 
-fn finding(cx: &Ctx, pin: PinId, tie: &Tie, high: bool) -> Option<Finding> {
+fn finding(
+    cx: &Ctx,
+    pin: PinId,
+    tie: &Tie,
+    effect: &Effect,
+    source: Provenance,
+) -> Option<Finding> {
     let b = cx.board();
     let net = b.pin(pin).net?;
     let to = &b.net(tie.to).name;
@@ -91,32 +146,19 @@ fn finding(cx: &Ctx, pin: PinId, tie: &Tie, high: bool) -> Option<Finding> {
             designators(cx, tie.parts.iter().copied())
         )
     };
-    let (starts, role, fix) = if high {
-        (
-            "BOOT0 is high at reset and the chip starts its ROM bootloader or SRAM instead of the flash",
-            "BOOT0, read with the option bytes as delivered",
-            "a pull-down on the pin, and a signal that idles high on another pin",
-        )
-    } else {
-        (
-            "it is low at reset and the chip starts its USB bootloader instead of the flash",
-            "low starts the USB bootloader",
-            "no pull-down: the chip's own pull-up starts the flash, a button to ground the bootloader",
-        )
-    };
     let mut f = cx
         .finding(&META)
         .net(net)
         .pin(pin)
         .related_parts(tie.parts.iter().copied())
         .related_nets([tie.to])
-        .message(format!("{} {holds}: {starts}", shown(b, pin)))
-        .fact(format!("{} at reset", shown(b, pin)), role, role_source())
-        .input("high", high);
+        .message(format!("{} {holds}: {}", shown(b, pin), effect.starts))
+        .fact(format!("{} at reset", shown(b, pin)), effect.role, source)
+        .input("high", effect.high);
     for part in &tie.parts {
         f = value_fact(cx, f, *part);
     }
-    Some(f.fix(fix).build())
+    Some(f.fix(effect.fix).build())
 }
 
 /// Adds a resistor's value as a fact and an input of the verdict
@@ -139,6 +181,18 @@ inventory::submit!(Registered(&Boot3));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn straps_from_the_part_data() {
+        // IO0 of U1 pulled low, IO12 of U2 pulled up. Right: U3 with IO0 pulled up beside a button and IO12 pulled
+        // down, U4 whose IO12 a transceiver drives, which is MUX-4's
+        let found = crate::testing::fingerprints(&super::Boot3, "boot-3_module_straps");
+        assert_eq!(
+            found,
+            ["BOOT-3:net /MODE|pin U1.25", "BOOT-3:net /SD_D2|pin U2.14"],
+            "{found:?}"
+        );
+    }
+
     #[test]
     fn boot_pins_at_the_wrong_level() {
         // The I2C pull-up R1 on PB8-BOOT0 of U1, BOOT0 of U2 on the rail, a strong pull-up R3 against the pull-down

@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_5.rs
 ---
 
-Missing: boot pins of ESP32 and other MCUs beyond STM32 and RP2350.
+Missing: boot pins of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E.

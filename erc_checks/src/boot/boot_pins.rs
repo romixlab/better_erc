@@ -5,9 +5,9 @@ use crate::drv::drv_21_rest::Network;
 use crate::leak::leak_4::closed_at_rest;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::Drive;
 use erc_model::class::SwitchKind;
-use erc_model::part_data::ResetRole;
+use erc_analysis::pins::{Drive, named_pins};
+use erc_model::part_data::{ResetRole, WrongLevel};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeSet, VecDeque};
 
@@ -53,6 +53,42 @@ pub(crate) fn role_source() -> Provenance {
     Provenance::Vendor {
         name: "MCU pin data".into(),
     }
+}
+
+/// A strap pin with a level that the part data calls wrong for a finished board
+pub(crate) struct WrongStrap<'c> {
+    pub pin: PinId,
+    pub wrong: &'c WrongLevel,
+    /// Where the part data has it from
+    pub doc: &'c str,
+    pub source: Provenance,
+}
+
+/// The strap pins of fitted parts whose wrong level the part data gives
+pub(crate) fn wrong_straps(cx: &Ctx) -> Vec<WrongStrap<'_>> {
+    let mut out = Vec::new();
+    for (part, entry) in &cx.part_data().entries {
+        if !cx.fitted(*part) {
+            continue;
+        }
+        for data in &entry.data.pins {
+            let Some(wrong) = data.strap.as_ref().and_then(|s| s.wrong.as_ref()) else {
+                continue;
+            };
+            if let [pin] = named_pins(cx.view(), *part, &data.names)[..] {
+                out.push(WrongStrap {
+                    pin,
+                    wrong,
+                    doc: &data.doc,
+                    source: Provenance::PartDb {
+                        file: entry.file.clone(),
+                        entry: entry.entry.clone(),
+                    },
+                });
+            }
+        }
+    }
+    out
 }
 
 /// The rails and grounds that hold a net through resistors, ferrites, fuses and closed jumpers. A diode, a switch

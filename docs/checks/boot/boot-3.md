@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The BOOT0 pin of STM32 MCUs that read it with the option bytes as delivered and QSPI_SS of the RP2350 (vendor pin data), and the resistors that set their level. Straps of other parts are not judged.
+**Looks at.** The BOOT0 pin of STM32 MCUs that read it with the option bytes as delivered and QSPI_SS of the RP2350 (vendor pin data), the straps whose wrong level the part data gives (IO0 and IO12 of the ESP32-WROOM-32E), and the resistors that set their level. Straps of other parts are not judged.
 
 **What it catches.** A strap with a defined level that selects the wrong mode: STM32 BOOT0 pulled high (boots the ROM), ESP32 GPIO12 (MTDI) high (selects 1.8 V for VDD_SDIO), a PHY address strap giving two PHYs one address.
 
@@ -24,6 +24,7 @@
 
 - BOOT0 is a finding when resistors hold it at `high_share` (70 %) of the rail or more, or it is on the rail. All resistors around the pin count, with those in parallel and a divider behind a series resistor. An I2C pull-up on `PB8-BOOT0` counts. 70 % is the VIH of most STM32 inputs (DS12110, Table 50). BOOT0 of the STM32H7 already reads high from 0.17 VDD + 0.6 V; a divider that ends between the two is `IO-16`'s.
 - QSPI_SS of an RP2350 is a finding when `strong_pull_down` (10 kΩ) or less holds it low with no pull-up: low at reset starts the USB bootloader (RP2350 datasheet, "Check BOOTSEL").
+- A strap with `wrong` in its [part data](../../part-database.md#strap-pins) is a finding when `strong_pull_down` or less holds it at that level and nothing pulls it the other way. IO0 of an ESP32-WROOM-32E low starts the ROM bootloader. IO12 high runs the 3.3 V flash of the module from the 1.8 V LDO.
 
 A pin that a push-pull output, a transistor, a latching switch or a three-pin header between a rail and ground also sets is chosen on the board and not judged. A push button is open at power-up, so the resistors set the level. `strong_pull_down` is a chosen value: it is well under the 32 kΩ that the RP2350's own pull-up has at least (RP2350 datasheet, Table 1683).
 
