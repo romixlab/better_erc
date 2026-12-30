@@ -693,8 +693,10 @@ impl<'a> Reader<'a> {
                 .and_then(|f| f.child("thermal_bridge_width"))
                 .and_then(|t| nm(t, 0)),
             keepout,
-            filled: fill.is_some_and(|f| f.arg(0) == Some("yes"))
-                || s.child("filled_polygon").is_some(),
+            // KiCad writes `yes` once it has filled the zone, also when no copper came out of it
+            filled: fills.is_some()
+                && (fill.is_some_and(|f| f.arg(0) == Some("yes"))
+                    || s.child("filled_polygon").is_some()),
             fills: fills.unwrap_or_default(),
         }
     }
@@ -937,7 +939,9 @@ mod tests {
               (filled_polygon (layer "F.Cu") (island) (pts (xy -1 0) (xy -2 0) (xy -2 1)))
               (filled_polygon (layer "B.Cu") (pts (xy 1 1) (xy 2 1) (arc (start 2 1) (mid 3 2) (end 2 3)))))
             (zone (net 1) (net_name "GND") (layer "F.Cu") (fill yes)
-              (polygon (pts (xy 20 0) (xy 29 0) (xy 29 9)))))"#;
+              (polygon (pts (xy 20 0) (xy 29 0) (xy 29 9))))
+            (zone (net 1) (net_name "GND") (layer "F.Cu") (fill (thermal_gap 0.5))
+              (polygon (pts (xy 30 0) (xy 39 0) (xy 39 9)))))"#;
         let (lay, notes) = read(text, "b.kicad_pcb").unwrap();
         assert!(notes.is_empty(), "{notes:?}");
         let fills = &lay.zones[0].fills;
@@ -948,8 +952,10 @@ mod tests {
             [pt_mm(0.1, 0.1), pt_mm(8.9, 0.1), pt_mm(8.900001, 8.9)]
         );
         assert_eq!(fills[2].corners().len(), 5);
-        // Drawn and to be filled, and never filled yet
+        // Filled, with no copper left of it
         assert!(lay.zones[1].filled && lay.zones[1].fills.is_empty());
+        // Never filled
+        assert!(!lay.zones[2].filled && lay.zones[2].fills.is_empty());
     }
 
     #[test]

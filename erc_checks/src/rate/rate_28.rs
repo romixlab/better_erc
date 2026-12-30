@@ -26,12 +26,10 @@ static META: CheckMeta = CheckMeta {
     needs: &[
         Need::Graph,
         Need::PartClasses,
-        Need::Values,
         Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
         Need::PassiveTech,
-        Need::PartDb,
         Need::Project("nets.current"),
     ],
     overlaps: &["RATE-15"],
@@ -391,6 +389,44 @@ mod tests {
         // Two inductors of 15 µH with a heating current of 3.5 A and 1.77 A of ripple from peak to peak. L1 carries
         // 2.78 A, which 1.25 times fits, but 2.83 A RMS, which it does not. Right: L2 with 2.6 A, 2.65 A RMS
         let found = fingerprints(&Rate28, "rate-28_ripple_heating");
+        assert_eq!(found, ["RATE-28:part L1"], "{found:?}");
+    }
+
+    #[test]
+    fn a_filter_on_a_board_without_part_data() {
+        // The order code of L1 gives a heating current of 300 mA: no part data is needed, for there is no ripple
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Conn_01x02",
+                &[("1", "passive", "+12V"), ("2", "passive", "GND")],
+            ),
+            (
+                "L1",
+                "Device:L",
+                "MLZ2012M100HT000",
+                &[("1", "passive", "+12V"), ("2", "passive", "+12V_F")],
+            ),
+            (
+                "U1",
+                "Test:Load",
+                "LOAD",
+                &[("VDD", "power_in", "+12V_F"), ("GND", "power_in", "GND")],
+            ),
+        ]);
+        let text = "[nets.\"+12V_F\"]\ncurrent = \"2 A\"\n";
+        let file = crate::project_file::ProjectFile::parse("t.berc.toml", text).unwrap();
+        let opts = crate::RunOptions {
+            config: file.config,
+            ..crate::RunOptions::default()
+        };
+        let report = crate::run_with(&[&Rate28], &design, &opts).unwrap();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
         assert_eq!(found, ["RATE-28:part L1"], "{found:?}");
     }
 }

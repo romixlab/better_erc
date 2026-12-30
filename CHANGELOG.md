@@ -74,6 +74,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Resistors in a chain with a branch between them are no longer judged by the current of the whole chain (SHORT-4).
 - A fuse finding above 70 °C says that its rerating is the one for 70 °C (PIN-7).
 - A fixed-voltage name on a rail that is set over I2C is a candidate, no longer a warning (NAME-8).
+- The heating of an inductor is judged on a board without part data too (RATE-28).
+- A stated current behind a second regulator counts for the first one without other known loads (RATE-6).
+- A zone whose fill came out empty no longer counts by its outline, and one never filled does (LAY-5).
+- A do not populate part that the position files leave out is no longer reported as fitted on the board (LAY-1).
 ### Fixed
 
 - A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).

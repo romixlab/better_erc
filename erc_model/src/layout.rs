@@ -381,10 +381,9 @@ pub struct Zone {
     pub thermal_bridge_width: Option<i64>,
     /// A rule area: the keepouts it sets (`tracks`, `vias`, `pads`, `copperpour`, `footprints`), `not_allowed`
     pub keepout: Vec<(String, String)>,
-    /// Whether it is filled
+    /// Whether it was filled; without [`Zone::fills`] no copper was left of it then
     pub filled: bool,
-    /// The copper of the fill, one polygon for each island on each layer; empty when the zone was never filled, or
-    /// no copper is left of it
+    /// The copper of the fill, one polygon for each island on each layer
     #[serde(default)]
     pub fills: Vec<ZoneFill>,
 }
