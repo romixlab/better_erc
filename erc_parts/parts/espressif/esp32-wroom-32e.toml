@@ -9,8 +9,8 @@ match = ["ESP32-WROOM-32E*", "ESP32-WROOM-32UE*"]
 [[part.pin]]
 names = ["IO0"]
 pull = { side = "up", doc = "ESP32-WROOM-32E table 4 p. 13" }
-strap = {}
-doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11"
+strap = { wrong = { level = "low", effect = "the module starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, table 6 p. 14"
 
 [[part.pin]]
 names = ["IO2"]
@@ -22,8 +22,8 @@ doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11"
 [[part.pin]]
 names = ["IO12"]
 pull = { side = "down", doc = "ESP32-WROOM-32E table 4 p. 13" }
-strap = {}
-doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11"
+strap = { wrong = { level = "high", effect = "the module runs its 3.3 V flash from the internal 1.8 V LDO" } }
+doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, section 4.2 p. 15"
 
 # MTDO: messages on U0TXD at start, and with IO5 the timing of the SDIO slave
 [[part.pin]]

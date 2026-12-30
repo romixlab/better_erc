@@ -962,12 +962,13 @@ fn connectors_no_board_has() {
 
 #[test]
 fn availability_follows_the_analyses() {
-    const NEEDS: [Need; 5] = [
+    const NEEDS: [Need; 6] = [
         Need::Conduction,
         Need::PinRoles,
         Need::PinThresholds,
         Need::PinFunctions,
         Need::PartDb,
+        Need::BootPins,
     ];
     let c = config("[intent]\nambient = { min = 0, max = 40 }\n");
     let empty = Design::single(Board::default());
@@ -988,6 +989,11 @@ fn availability_follows_the_analyses() {
     ] {
         assert_eq!(cx.availability(need), Availability::Available, "{need:?}");
     }
+    // An ESP32 module, whose straps only the part data gives
+    let module = crate::testing::design("boot-3_module_straps");
+    let cx = Ctx::new(&module, BoardId(0), None, &c);
+    assert_eq!(cx.availability(Need::BootPins), Availability::Available);
+    let cx = Ctx::new(&design, BoardId(0), None, &c);
     assert_eq!(
         cx.availability(Need::Project("nets.current")),
         Availability::Missing {

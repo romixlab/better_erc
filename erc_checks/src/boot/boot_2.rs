@@ -1,5 +1,6 @@
 //! `BOOT-2` Strapping pin that another device may drive at reset
 
+use super::boot_6_exit::{Cause, causes};
 use super::boot_9::{How, Strap, line, loses, straps};
 use super::boot_pins::with_role;
 use crate::meta::*;
@@ -110,12 +111,20 @@ fn output(cx: &Ctx, strap: &Strap, own: &BTreeSet<PinId>) -> Option<Output> {
         }
         net_pins(b, net)
             .filter(|p| b.pin(*p).part != strapped && cx.fitted(b.pin(*p).part))
-            .filter(|p| !own.contains(p))
+            .filter(|p| !own.contains(p) && !waits(cx, b.pin(*p).part, strapped))
             .find_map(|pin| {
                 let source = drives(cx, pin, cx.classes().get(strapped))?;
                 Some(Output { pin, source })
             })
     })
+}
+
+/// Whether a pull holds a part disabled or in reset until the firmware of the strapped part runs, long after the strap
+/// was read. A part without its supply is none: its clamps load the line.
+fn waits(cx: &Ctx, other: PartId, strapped: PartId) -> bool {
+    let causes = causes(cx, other, strapped);
+    causes.iter().any(|c| matches!(c, Cause::HeldOff(_)))
+        && !causes.iter().any(|c| matches!(c, Cause::Unsupplied(_)))
 }
 
 /// Where a pin is said to be a push-pull output of a part that may drive either level while the strap is read. `None`
@@ -218,5 +227,12 @@ mod tests {
     fn straps_shared_with_an_output() {
         let found = crate::testing::fingerprints(&super::Boot2, "boot-2_shared_straps");
         assert_eq!(found, ["BOOT-2:pin U1.61", "BOOT-2:pin U5.14"], "{found:?}");
+    }
+
+    #[test]
+    fn outputs_of_parts_that_wait_for_the_mcu() {
+        // U2 is held in reset until U1 releases it. U4 runs by itself, and its time pulse meets BOOT0 of U3
+        let found = crate::testing::fingerprints(&super::Boot2, "boot-2_waiting_output");
+        assert_eq!(found, ["BOOT-2:pin U3.61"], "{found:?}");
     }
 }

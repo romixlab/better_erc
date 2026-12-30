@@ -20,7 +20,7 @@
 
 **Example.** A 5 V-pulled open-drain fault line from a motor driver on PA4 of an STM32G0B1: PA4 is the one TT_a pin of the package, 3.6 V tolerant, while every neighbouring pin is FT (STM32G0B1 Tables 11, 12). Moving the line one pin over removes the problem.
 
-**How to check.** For nets at 5 V (`NET-5`) on controller pins, look up the pin's absolute maximum. If the level is above it and an unused pin takes the level, the finding names up to three such pins. It then stands in for the finding of `LVL-10` on the same line. If an alternate function is chosen for the pin, the other pin must have it too. Pins with a reset, boot or debug function are not offered.
+**How to check.** For nets at 5 V (`NET-5`) on controller pins, look up the pin's absolute maximum. If the level is above it and an unused pin takes the level, the finding names up to three such pins. It then stands in for the finding of `LVL-10` on the same line. If an alternate function is chosen for the pin, the other pin must have it too. Pins with a reset, boot or debug function are not offered. A pin that the symbol names by a function (`PA4/SPI1_NSS`) counts as well as a plain GPIO; the pins of a crystal do not.
 
 A resistor or a clamp diode that limits the current counts as in `LVL-10`; `own_clamp_current` and `clamp_resistor` are chosen values. Where no unused pin takes the level, this check says nothing. A part without pin limits in the part database is not checked.
 

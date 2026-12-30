@@ -241,6 +241,7 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 | `sets` | What the pin sets: `{ phy_address = 0 }` for this bit of an Ethernet PHY's MDIO address, `{ rmii = "high" }` for RMII in place of MII when the pin is read at this level, `{ ref_clk_out = "low" }` for a PHY that gives the RMII reference clock at this level, `{ host_config = "low" }` for a part that waits for a controller to configure it over a bus when the pin is read at this level |
 | `led_follows` | `true` if the pin drives an LED after reset, active low when strapped high and active high when strapped low |
 | `resistor_with_load` | `true` if the datasheet asks for an external resistor as soon as the pin is connected to a load |
+| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader |
 | `windows` | The voltages that a strap of more than two levels is read at, lowest first, as shares of the supply in `supply`: `[{ min = 0.0, max = 0.098 }, { min = 0.14, max = 0.191 }]`. Give the pin's internal pull with its spread in `pull` |
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
@@ -487,6 +488,30 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 | `pull` | `"up"` or `"down"`: the pull that the guide asks for where nothing drives the pin |
 | `open_drain` | `true` if the FPGA drives the pin as an open drain, so that only a resistor takes it high |
 | `pull_down_max` | The highest pull-down, in ohms, that the pin reads low with |
+
+`[part.config_modes]` says which levels of the mode pins select which configuration mode. `BOOT-10` compares it with the flash memory on the configuration port.
+
+| Key | Meaning |
+|---|---|
+| `flash_select` | The chip select of the flash memory that the FPGA loads itself from |
+| `open` | `"high"` or `"low"`: the level a mode pin reads with nothing outside |
+
+Each `[[part.config_modes.mode]]` table is one mode:
+
+| Key | Meaning |
+|---|---|
+| `name` | The mode, as the guide calls it |
+| `high`, `low` | The mode pins read at that level. Names that symbols use for one pin stand together, as in `CFGMDN0/CFG_0` |
+| `flash_data` | The data lines to the flash memory in this mode. Leave the key out for a mode in which a controller sends the configuration |
+
+## FPGA I/O banks
+
+Each `[[part.io_bank]]` table names the general I/O pins that one supply feeds. `LVL-6` looks for free pins with it. Leave out pins with a fixed function only.
+
+| Key | Meaning |
+|---|---|
+| `supply` | The supply pin of the bank, or of the banks that share it |
+| `pins` | Ranges of numbered pins: `{ prefix = "GPIOL_", first = 62, last = 75 }` is `GPIOL_62` to `GPIOL_75` |
 
 ## USB hubs
 

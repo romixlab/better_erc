@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The part's free pins, nearby signals.
+**Looks at.** The free pins of a GreenPAK (`SLG46…`, `SLG47…`) or a TPLD, and the enables, power-goods and resets of the other parts on its sheet.
 
 **What it catches.** A GreenPAK (or similar configurable mixed-signal part) with unused pins on a board where nearby signals could use them: monitoring a power-good, driving an enable, adding an inversion or delay.
 
@@ -16,7 +16,7 @@
 
 **Example.** An SLG46826 that sequences two rails has six free GPIOs; routing the third regulator's `PG` and `EN` through it would allow fixing the sequence later without a board spin.
 
-**How to check.** List unconnected pins of SLG* parts and the control nets (enables, power-goods, resets) in the same area; what to route is a design decision.
+**How to check.** better_erc (`erc_checks/src/mux/mux_3.rs`) lists the unconnected `IO`, `GPIO`, `GPI` and `GPO` pins of such a part, and the nets on its sheet with an enable, a power-good or a reset pin of another part that the GreenPAK is not on. Each part with both is a candidate: what to route is a design decision. A part is known by its value or its symbol's name.
 
 **Fix.** Route candidates to free pins (with a 0 Ω option where the direct path should stay default).
 

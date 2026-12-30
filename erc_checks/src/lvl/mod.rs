@@ -15,6 +15,7 @@ mod lvl_2;
 mod lvl_3;
 mod lvl_4;
 mod lvl_5;
+mod lvl_6;
 mod lvl_7;
 mod lvl_8;
 mod lvl_9;

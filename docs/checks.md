@@ -293,7 +293,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="lvl-3" class="berc-in-progress"></a>💡 `LVL-3` I2C translator that the thresholds may make unnecessary · impl: mid (NET-4, NET-7) · [📖](checks/lvl/lvl-3.md) <!-- CHK-24 -->
 - <a id="lvl-4" class="berc-done"></a>🛑 `LVL-4` I2C translator pull-up to the wrong voltage · impl: easy (NET-4, NET-5) · [📖](checks/lvl/lvl-4.md) <!-- CHK-161; split 21 Oct 2026: LVL-9 -->
 - <a id="lvl-5" class="berc-in-progress"></a>⚠️ `LVL-5` Bidirectional level shifter on unidirectional signals · impl: mid (NET-7, NET-12) · [📖](checks/lvl/lvl-5.md) <!-- CHK-206 -->
-- <a id="lvl-6" class="berc-planned"></a>💡 `LVL-6` Better suited IO bank free for the net's voltage · impl: hard (NET-7, NET-12, IMP-10) · [📖](checks/lvl/lvl-6.md) <!-- CHK-156 -->
+- <a id="lvl-6" class="berc-in-progress"></a>💡 `LVL-6` Better suited IO bank free for the net's voltage · impl: hard (NET-7, NET-12, IMP-10) · [📖](checks/lvl/lvl-6.md) <!-- CHK-156 -->
 
     For example on SPLD +3V3 side used, but +1V8 is the same side were net goes
 
@@ -345,12 +345,12 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 
     [https://github.com/embassy-rs/stm32-data/blob/d828c292da3dfb6679e7b126db5b1c4408dc6ec6/stm32-data-gen/src/gpio_af.rs#L48](https://github.com/embassy-rs/stm32-data/blob/d828c292da3dfb6679e7b126db5b1c4408dc6ec6/stm32-data-gen/src/gpio_af.rs#L48)
 
-- <a id="mux-3" class="berc-planned"></a>💡 `MUX-3` GreenPAK with unused pins · impl: judgement (netlist) · [📖](checks/mux/mux-3.md) <!-- CHK-198 -->
+- <a id="mux-3" class="berc-in-progress"></a>💡 `MUX-3` GreenPAK with unused pins · impl: judgement (netlist) · [📖](checks/mux/mux-3.md) <!-- CHK-198 -->
 - <a id="mux-4" class="berc-in-progress"></a>🛑 `MUX-4` GPIO on a reset, boot or other reset-time pin · impl: mid (NET-12, IMP-9) · [📖](checks/mux/mux-4.md) <!-- 21 Oct 2026 -->
 - <a id="mux-5" class="berc-done"></a>🛑 `MUX-5` Debug pins reused as GPIO ≈ DBG-1 · impl: mid (NET-12) · [📖](checks/mux/mux-5.md) <!-- 21 Oct 2026 -->
 - <a id="mux-6" class="berc-done"></a>🛑 `MUX-6` Analog signal on a pin without an analog function · impl: mid (NET-7, NET-12) · [📖](checks/mux/mux-6.md) <!-- 21 Oct 2026 -->
 - <a id="mux-7" class="berc-in-progress"></a>🛑 `MUX-7` Signal on two pins, or a shared peripheral used twice · impl: mid (NET-12, CFG-2) · [📖](checks/mux/mux-7.md) <!-- 21 Oct 2026 -->
-- <a id="mux-8" class="berc-in-progress"></a>🛑 `MUX-8` 5 V net on a pin that is not 5 V tolerant ≈ LVL-10 · impl: mid (NET-5, NET-12) · [📖](checks/mux/mux-8.md) <!-- 21 Oct 2026 -->
+- <a id="mux-8" class="berc-done"></a>🛑 `MUX-8` 5 V net on a pin that is not 5 V tolerant ≈ LVL-10 · impl: mid (NET-5, NET-12) · [📖](checks/mux/mux-8.md) <!-- 21 Oct 2026 -->
 
 ### 🥾 BOOT - Boot modes and strapping pins
 - <a id="boot-1" class="berc-in-progress"></a>🛑 `BOOT-1` Boot or strapping pin without a defined level at reset · impl: mid (NET-7, NET-9, NET-12) · [📖](checks/boot/boot-1.md) <!-- 21 Oct 2026 -->

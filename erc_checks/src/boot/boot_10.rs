@@ -1,5 +1,6 @@
 //! `BOOT-10` FPGA configuration pin floating or without its pull
 
+use super::boot_10_mode::unread_flash;
 use super::boot_pins::{Level, level};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
@@ -12,7 +13,7 @@ use std::collections::BTreeSet;
 
 pub struct Boot10;
 
-static META: CheckMeta = CheckMeta {
+pub(super) static META: CheckMeta = CheckMeta {
     id: "BOOT-10",
     category: "BOOT",
     severity: Severity::Error,
@@ -23,6 +24,7 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
+        Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
     ],
@@ -36,7 +38,8 @@ impl Check for Boot10 {
     }
 
     /// The configuration pins the part data gives a rule for: one finding per part for the pins without the pull they
-    /// need, one for those whose pull-down is too weak to read low
+    /// need, one for those whose pull-down is too weak to read low. One more for the mode pins that keep the part from
+    /// reading the flash on its configuration port.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for (part, entry) in &cx.part_data().entries {
@@ -63,13 +66,16 @@ impl Check for Boot10 {
             if !weak.is_empty() {
                 out.push(too_weak(cx, *part, entry, &weak));
             }
+            if cx.fitted(*part) {
+                out.extend(unread_flash(cx, *part, entry));
+            }
         }
         out
     }
 }
 
 /// The pins of these names; a dual-purpose pin may carry its place before the name, as in `GPIOR_158_TEST_N`
-fn config_pins(cx: &Ctx, part: PartId, names: &[String]) -> Vec<PinId> {
+pub(super) fn config_pins(cx: &Ctx, part: PartId, names: &[String]) -> Vec<PinId> {
     let named = named_pins(cx.view(), part, names);
     if !named.is_empty() {
         return named;
@@ -238,6 +244,19 @@ mod tests {
                 "BOOT-10:part U5",
                 "BOOT-10:part U9"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn mode_pins_against_the_flash() {
+        // U1 with SS_N pulled low beside its flash, U3 set to four data lines of which two reach the flash, U12 with
+        // SPI_SS pulled low. Right: U5 and U14 by the pull-ups inside, U7 with all four lines. U9 is not judged: the
+        // MCU U11 can set SS_N
+        let found = crate::testing::fingerprints(&super::Boot10, "boot-10_mode_pins");
+        assert_eq!(
+            found,
+            ["BOOT-10:part U1", "BOOT-10:part U12", "BOOT-10:part U3"],
             "{found:?}"
         );
     }

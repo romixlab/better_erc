@@ -1,4 +1,5 @@
 [docs]
+AN006 = "Efinix AN 006: Configuring Trion FPGAs, version 6.3, January 2025"
 DST8 = "Efinix Trion T8 Data Sheet, DST8-v5.1, February 2024"
 
 [[part]]
@@ -45,3 +46,85 @@ names = ["VCC", "VCCA_TL", "VCCA_TR", "VCCA_BR"]
 abs_max = { volts = 1.42 }
 operating_max = { volts = 1.25 }
 doc = "DST8 table 41 and table 42 p. 35, speed grades C3, C4 and I4"
+
+[part.config_modes]
+flash_select = "SS_N"
+open = "high"
+doc = "AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside"
+
+[[part.config_modes.mode]]
+name = "SPI active x1"
+high = ["SS_N", "CBUS2", "CBUS1", "CBUS0"]
+flash_data = ["CDI0", "CDI1"]
+
+[[part.config_modes.mode]]
+name = "SPI active x2"
+high = ["SS_N", "CBUS2", "CBUS1"]
+low = ["CBUS0"]
+flash_data = ["CDI0", "CDI1"]
+
+[[part.config_modes.mode]]
+name = "SPI active x4"
+high = ["SS_N", "CBUS2", "CBUS0"]
+low = ["CBUS1"]
+flash_data = ["CDI0", "CDI1", "CDI2", "CDI3"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x1"
+high = ["CBUS2", "CBUS1", "CBUS0"]
+low = ["SS_N"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x2"
+high = ["CBUS2", "CBUS1"]
+low = ["SS_N", "CBUS0"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x4"
+high = ["CBUS2", "CBUS0"]
+low = ["SS_N", "CBUS1"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x8"
+high = ["CBUS2"]
+low = ["SS_N", "CBUS1", "CBUS0"]
+
+[[part.io_bank]]
+supply = "VCCIO1A"
+pins = [{ prefix = "GPIOL_", first = 0, last = 9 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1B"
+pins = [{ prefix = "GPIOL_", first = 10, last = 27 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1C_1D"
+pins = [{ prefix = "GPIOL_", first = 28, last = 61 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1E"
+pins = [{ prefix = "GPIOL_", first = 62, last = 75 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3A"
+pins = [{ prefix = "GPIOR_", first = 76, last = 89 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3B_3C"
+pins = [{ prefix = "GPIOR_", first = 90, last = 123 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3D"
+pins = [{ prefix = "GPIOR_", first = 124, last = 141 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3E"
+pins = [{ prefix = "GPIOR_", first = 143, last = 158 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"

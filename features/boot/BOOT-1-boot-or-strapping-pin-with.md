@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_1.rs
 ---
 
-Missing: boot straps of ESP32 and other vendors' MCUs; STM32C5, G5, H7R/S, WBA, MP and N6.
+Missing: boot straps of MCUs other than STM32 that have no pull inside (those of the ESP32-WROOM-32E all have one); STM32C5, G5, H7R/S, WBA, MP and N6.

@@ -91,6 +91,23 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Self-powered USB devices: a port with VBUS open is a finding; a pull-up on D- counts too (USB-12).
 - USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
 
+### Added
+
+- FPGA mode pins that keep an Efinix T8, ECP5 or iCE40 from reading its configuration flash are reported (BOOT-10).
+- Translators and dividers on FPGA lines are listed when a bank at the right voltage has free pins (LVL-6).
+- An SPI used as SPI and I2S, or a USB controller on two PHYs, is reported (MUX-7).
+- The straps IO0 and IO12 of the ESP32-WROOM-32E are judged at their wrong level (BOOT-3, BOOT-5, MUX-4).
+- BOOT-6 follows switches whose select rests on another throw and parts whose supply the firmware has to turn on.
+- MUX-3 lists the unused pins of a GreenPAK beside the enables, power-goods and resets of its sheet.
+
+### Fixed
+
+- MCU pins that a symbol names by a function are checked for a 5 V pull-up or rail too (MUX-8).
+
+### Changed
+
+- BOOT-2 leaves out an output whose part stays disabled or in reset until the strapped MCU wakes it.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The vendor's pin data of STM32 MCUs: the GPIOs that are the reset input or a boot pin with the option bytes as delivered, and what the schematic puts on their nets. Other MCUs are not judged.
+**Looks at.** The vendor's pin data of STM32 MCUs: the GPIOs that are the reset input or a boot pin with the option bytes as delivered, and what the schematic puts on their nets. On the ESP32-WROOM-32E, IO12, which must be low at reset (part data). Other MCUs are not judged.
 
 **What it catches.** A pin used as a plain GPIO although at reset (and with factory option bytes) it is the reset input, a boot pin or another function that the firmware cannot take over before it matters.
 
@@ -27,7 +27,7 @@
 - The schematic chooses another alternate function for the pin.
 - The net goes to a chip select, address, direction or clock pin of another part.
 
-A capacitor, a button, a header or the reset pin of another part belongs on a reset input and is not reported. A GPIO that is BOOT0 is a finding when the receive output of a CAN, RS-485 or RS-232 transceiver drives it, because that output is high while the bus is idle. A BOOT0 pin pulled high is `BOOT-3`.
+A capacitor, a button, a header or the reset pin of another part belongs on a reset input and is not reported. A GPIO that is BOOT0 is a finding when the receive output of a CAN, RS-485 or RS-232 transceiver drives it, because that output is high while the bus is idle. The same holds for IO12 of an ESP32-WROOM-32E, where a high selects 1.8 V for the flash. A pin pulled high is `BOOT-3`.
 
 The check reads the option bytes as delivered. A design that programs them in production waives the finding.
 

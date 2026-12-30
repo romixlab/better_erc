@@ -94,6 +94,10 @@ struct PartTable {
     transformer: Option<ConverterTransformer>,
     #[serde(default)]
     primary_sense: Option<PrimarySense>,
+    #[serde(default)]
+    config_modes: Option<erc_model::part_data::ConfigModes>,
+    #[serde(default, rename = "io_bank")]
+    io_banks: Vec<erc_model::part_data::IoBank>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -476,6 +480,10 @@ impl Problems<'_> {
         }
         self.rom_interfaces(&part.rom_interfaces);
         self.flyback(&part);
+        if let Some(modes) = &part.config_modes {
+            self.config_modes(modes);
+        }
+        self.io_banks(&part.io_banks);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -562,6 +570,8 @@ impl Problems<'_> {
                 config_pins: part.config_pins,
                 usb_hub: part.usb_hub,
                 rom_interfaces: part.rom_interfaces,
+                config_modes: part.config_modes,
+                io_banks: part.io_banks,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -732,6 +742,9 @@ impl Problems<'_> {
         }
         if let Some(strap) = &pin.strap {
             self.windows(&format!("{key}.strap.windows"), &strap.windows);
+            if strap.wrong.as_ref().is_some_and(|w| w.effect.trim().is_empty()) {
+                self.add(format!("{key}.strap.wrong.effect"), "empty");
+            }
         }
         if let Some(hold) = &pin.reset_hold {
             let key = format!("{key}.reset_hold");
@@ -804,6 +817,58 @@ impl Problems<'_> {
                 );
             }
             self.doc(&key, &group.doc);
+        }
+    }
+
+    /// A flash's chip select, and named modes that each read at least one pin, no pin both high and low
+    fn config_modes(&mut self, modes: &erc_model::part_data::ConfigModes) {
+        self.names(
+            "config_modes.flash_select",
+            std::slice::from_ref(&modes.flash_select),
+        );
+        if modes.modes.is_empty() {
+            self.add("config_modes.mode", "no mode");
+        }
+        for (i, mode) in modes.modes.iter().enumerate() {
+            let key = format!("config_modes.mode[{i}]");
+            if mode.name.trim().is_empty() {
+                self.add(format!("{key}.name"), "empty");
+            }
+            let read: Vec<String> = mode.high.iter().chain(&mode.low).cloned().collect();
+            self.names(&key, &read);
+            if mode.high.iter().any(|pin| mode.low.contains(pin)) {
+                self.add(&*key, "a pin is both high and low");
+            }
+            if !mode.flash_data.is_empty() {
+                self.names(&format!("{key}.flash_data"), &mode.flash_data);
+            }
+        }
+        self.doc("config_modes", &modes.doc);
+    }
+
+    /// A named supply, and ranges that run upwards and share no pin
+    fn io_banks(&mut self, banks: &[erc_model::part_data::IoBank]) {
+        let mut seen: Vec<&erc_model::part_data::PinRange> = Vec::new();
+        for (i, bank) in banks.iter().enumerate() {
+            let key = format!("io_bank[{i}]");
+            self.names(&format!("{key}.supply"), std::slice::from_ref(&bank.supply));
+            if bank.pins.is_empty() {
+                self.add(format!("{key}.pins"), "empty");
+            }
+            for range in &bank.pins {
+                if range.prefix.trim().is_empty() || range.first > range.last {
+                    self.add(format!("{key}.pins"), "a range needs a prefix, and `first` up to `last`");
+                }
+                if seen.iter().any(|other| {
+                    other.prefix == range.prefix
+                        && other.first <= range.last
+                        && range.first <= other.last
+                }) {
+                    self.add(format!("{key}.pins"), "a pin is in two ranges");
+                }
+                seen.push(range);
+            }
+            self.doc(&key, &bank.doc);
         }
     }
 
@@ -1734,6 +1799,86 @@ doc = "DS1 table 9 p. 13"
                 "{errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn the_wrong_level_of_a_strap() {
+        let table = r#"[[part.pin]]
+names = ["IO0"]
+strap = { wrong = { level = "low", effect = "it starts its ROM", starts_rom = true } }
+doc = "DS1 table 4 p. 3"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", table, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let wrong = entries[0].data.pins.iter().find_map(|p| p.strap.as_ref()?.wrong.as_ref());
+        assert!(wrong.is_some_and(|w| w.starts_rom));
+        let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("strap.wrong.effect"), "{errors:?}");
+    }
+
+    #[test]
+    fn configuration_modes_of_an_fpga() {
+        let tables = r#"[part.config_modes]
+flash_select = "SS"
+open = "high"
+doc = "DS1 table 9 p. 12"
+
+[[part.config_modes.mode]]
+name = "active"
+high = ["SS", "M0"]
+flash_data = ["D0"]
+
+[[part.config_modes.mode]]
+name = "passive"
+high = ["M0"]
+low = ["SS"]
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let modes = entries[0].data.config_modes.as_ref().unwrap();
+        assert_eq!(modes.modes[1].low, ["SS"]);
+        let (entries, errors) = errors_of(&text.replacen("low = [\"SS\"]", "low = [\"M0\"]", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.config_modes.mode[1]: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn banks_of_an_fpga() {
+        let tables = r#"[[part.io_bank]]
+supply = "VCCIO1"
+pins = [{ prefix = "IO_", first = 0, last = 9 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.io_bank]]
+supply = "VCCIO2"
+pins = [{ prefix = "IO_", first = 10, last = 19 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let banks = &entries[0].data.io_banks;
+        assert!(banks[1].has_plain("IO_10"));
+        assert!(!banks[1].has_plain("IO_9"));
+        assert!(!banks[1].has_plain("IO_10_CLK"));
+        let (entries, errors) = errors_of(&text.replacen("first = 10", "first = 9", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.io_bank[1].pins: "),
+            "{errors:?}"
+        );
     }
 
     #[test]

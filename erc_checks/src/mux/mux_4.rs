@@ -1,7 +1,7 @@
 //! `MUX-4` GPIO on a reset, boot or other reset-time pin
 
 use super::mux_pins::shown;
-use crate::boot::boot_pins::{Level, level, role_source, with_role};
+use crate::boot::boot_pins::{Level, level, role_source, with_role, wrong_straps};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
@@ -10,7 +10,7 @@ use erc_analysis::graph::net_degree;
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::value::format_si;
 use erc_model::class::TransceiverKind;
-use erc_model::part_data::ResetRole;
+use erc_model::part_data::{ResetRole, StrapLevel};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 
 pub struct Mux4;
@@ -27,7 +27,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::PinRoles,
-        Need::PinFunctions,
+        Need::BootPins,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -60,41 +60,69 @@ impl Check for Mux4 {
     /// The GPIOs of an MCU that are its reset input or boot pin as delivered, with a net that can only be a GPIO's:
     /// a reset input pulled to ground, lighting an LED, on another part's select, address or clock pin or with
     /// another function chosen in the schematic; a BOOT0 pin on the receive output of a transceiver, which idles
-    /// high. A shared reset line, a button, a header and a capacitor belong on a reset input.
+    /// high; the same on a strap that the part data calls wrong when it is high. A shared reset line, a button, a
+    /// header and a capacitor belong on a reset input.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let gpio = |pin: &PinId| cx.mcu_pins().pins.contains_key(pin);
         let resets = with_role(cx, ResetRole::Reset)
             .filter(gpio)
             .filter_map(|pin| {
                 let evidence = reset_input(cx, pin)?;
-                finding(cx, pin, ResetRole::Reset, evidence)
+                finding(cx, pin, &RESET, role_source(), evidence)
             });
         let boots = with_role(cx, ResetRole::Boot0)
             .filter(gpio)
             .filter_map(|pin| {
                 let evidence = receiver(cx, pin)?;
-                finding(cx, pin, ResetRole::Boot0, evidence)
+                finding(cx, pin, &BOOT0, role_source(), evidence)
             });
-        resets.chain(boots).collect()
+        let straps = wrong_straps(cx).into_iter().filter_map(|strap| {
+            if strap.wrong.level != StrapLevel::High {
+                return None;
+            }
+            let evidence = receiver(cx, strap.pin)?;
+            let role = Role {
+                is: &format!("a strap, read at reset ({})", strap.doc),
+                effect: &format!(
+                    "the pin is a strap and high at reset, so {}",
+                    strap.wrong.effect
+                ),
+                fix: "move the signal to a pin that is not read at reset",
+            };
+            finding(cx, strap.pin, &role, strap.source, evidence)
+        });
+        resets.chain(boots).chain(straps).collect()
     }
 }
 
-fn finding(cx: &Ctx, pin: PinId, role: ResetRole, evidence: Evidence) -> Option<Finding> {
+/// What a pin does at reset, for the message
+struct Role<'t> {
+    is: &'t str,
+    effect: &'t str,
+    fix: &'t str,
+}
+
+const RESET: Role = Role {
+    is: "the reset input",
+    effect: "the pin is the chip's reset input as delivered",
+    fix: "move the signal to a plain GPIO; else change the option bytes in production and let the pin rise at power-on",
+};
+
+const BOOT0: Role = Role {
+    is: "BOOT0, read at reset",
+    effect: "the pin is BOOT0 as delivered and high at reset, so the chip does not start from its flash",
+    fix: "move the signal to a pin that is not read at reset, or take BOOT0 from the option bytes in production",
+};
+
+fn finding(
+    cx: &Ctx,
+    pin: PinId,
+    role: &Role,
+    role_source: Provenance,
+    evidence: Evidence,
+) -> Option<Finding> {
     let b = cx.board();
     let net = b.pin(pin).net?;
-    let (is, effect, fix) = if role == ResetRole::Reset {
-        (
-            "the reset input",
-            "the pin is the chip's reset input as delivered",
-            "move the signal to a plain GPIO; else change the option bytes in production and let the pin rise at power-on",
-        )
-    } else {
-        (
-            "BOOT0, read at reset",
-            "the pin is BOOT0 as delivered and high at reset, so the chip does not start from its flash",
-            "move the signal to a pin that is not read at reset, or take BOOT0 from the option bytes in production",
-        )
-    };
     let (name, value, source) = evidence.fact;
     Some(
         cx.finding(&META)
@@ -103,10 +131,10 @@ fn finding(cx: &Ctx, pin: PinId, role: ResetRole, evidence: Evidence) -> Option<
             .related_parts(evidence.parts)
             .related_pins(evidence.pins)
             .related_nets(evidence.nets)
-            .message(format!("{} {}: {effect}", shown(b, pin), evidence.text))
-            .fact(format!("{} as delivered", shown(b, pin)), is, role_source())
+            .message(format!("{} {}: {}", shown(b, pin), evidence.text, role.effect))
+            .fact(format!("{} as delivered", shown(b, pin)), role.is, role_source)
             .fact(name, value, source)
-            .fix(fix)
+            .fix(role.fix)
             .build(),
     )
 }
@@ -281,6 +309,13 @@ inventory::submit!(Registered(&Mux4));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn straps_from_the_part_data() {
+        // The CAN receiver U5 on IO12 of U4, which selects the flash voltage
+        let found = crate::testing::fingerprints(&super::Mux4, "boot-3_module_straps");
+        assert_eq!(found, ["MUX-4:net /CAN_RX|pin U4.14"], "{found:?}");
+    }
+
     #[test]
     fn reset_and_boot_pins_as_gpio() {
         // PF2 of U1 pulled down as the reset of a hub, PF2 of U2 to a chip select, PF2 of U3 to an LED, PG10 of U4

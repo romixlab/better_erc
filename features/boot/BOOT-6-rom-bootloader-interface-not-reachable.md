@@ -5,6 +5,8 @@ status: wip
 summary: ROM bootloader out of reach when the firmware is dead.
 code:
   - erc_checks/src/boot/boot_6.rs
+  - erc_checks/src/boot/boot_6_exit.rs
+  - erc_checks/src/boot/boot_6_supply.rs
 ---
 
-Missing: parts on the way without supply, a switch whose default is the wrong throw, MCUs without `rom_interface` data.
+Missing: a part on the way with only some of its supplies, the throws of a switch without part data, MCUs without `rom_interface` data.

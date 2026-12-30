@@ -143,6 +143,8 @@ pub enum Need {
     Project(&'static str),
     /// Several boards joined through connectors (NET-13)
     MultiBoard,
+    /// Pins that choose the boot memory at reset, from the vendor pin data (NET-12) or the straps of the part data (CFG-5)
+    BootPins,
 }
 
 impl Need {
@@ -157,6 +159,7 @@ impl Need {
             Need::PinRoles => "pin roles".into(),
             Need::PinThresholds => "pin thresholds".into(),
             Need::PinFunctions => "pin functions".into(),
+            Need::BootPins => "boot pins".into(),
             Need::PowerStates => "power states".into(),
             Need::Conduction => "signal following".into(),
             Need::PassiveRoles => "passive roles".into(),
@@ -201,6 +204,7 @@ impl Need {
         Need::PartsLock,
         Need::Libraries,
         Need::MultiBoard,
+        Need::BootPins,
     ];
 
     /// The name on a command line (`pin-roles`, `project:nets.voltage`)
@@ -214,6 +218,7 @@ impl Need {
             Need::PinRoles => "pin-roles".into(),
             Need::PinThresholds => "pin-thresholds".into(),
             Need::PinFunctions => "pin-functions".into(),
+            Need::BootPins => "boot-pins".into(),
             Need::PowerStates => "power-states".into(),
             Need::Conduction => "conduction".into(),
             Need::PassiveRoles => "passive-roles".into(),
@@ -255,7 +260,9 @@ impl Need {
             Need::PinRoles | Need::PinThresholds => {
                 "name the symbols' pins as the datasheet does, or set roles under `[parts.REF.pins]` in the project file"
             }
-            Need::PinFunctions => "give the MCU's full part number in its value or MPN field",
+            Need::PinFunctions | Need::BootPins => {
+                "give the MCU's full part number in its value or MPN field"
+            }
             Need::PassiveTech => "add MPN fields, or `Dielectric` fields on the capacitors",
             Need::Layout => "import the project with its .kicad_pcb",
             Need::Drawing => "import the .kicad_sch, not a netlist",
@@ -290,6 +297,7 @@ impl Need {
             Need::PinRoles => "what each pin is for (NET-7)",
             Need::PinThresholds => "input thresholds and output levels (NET-7)",
             Need::PinFunctions => "alternate and reset-time pin functions (NET-12)",
+            Need::BootPins => "pins that choose the boot memory at reset (NET-12, CFG-5)",
             Need::PowerStates => "which rails can be off while others are on (NET-8)",
             Need::Conduction => "signal following through parts (NET-10)",
             Need::PassiveRoles => "what each passive is for (NET-23)",

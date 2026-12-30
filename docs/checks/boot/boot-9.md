@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pins that the part data marks as straps (Ethernet PHYs, USB hubs) and the BOOT0 pins of STM32 MCUs that read them as delivered; the resistors that set their level, and the pins of other chips on the same net or behind resistors. Straps of ESP32 and other MCUs, and cards on a strap, are not judged.
+**Looks at.** The pins that the part data marks as straps (Ethernet PHYs, USB hubs, the ESP32-WROOM-32E) and the BOOT0 pins of STM32 MCUs that read them as delivered; the resistors that set their level, and the pins of other chips on the same net or behind resistors. Straps of other MCUs, and cards on a strap, are not judged.
 
 **What it catches.** A strap pin that also carries a peripheral signal (an SD data line, a UART, an LED, a PHY input), with the peripheral connected directly instead of through a series resistor.
 

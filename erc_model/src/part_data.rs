@@ -156,6 +156,21 @@ pub struct Strap {
     /// The voltages a strap of more than two levels is read at, lowest first; empty for a plain high or low
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub windows: Vec<StrapWindow>,
+    /// The level at which the part does not start as a finished board needs it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wrong: Option<WrongLevel>,
+}
+
+/// The level of a strap that is only for service, or for another supply than the part has
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WrongLevel {
+    pub level: StrapLevel,
+    /// What it does, as the end of a sentence: `the chip starts its ROM bootloader instead of the flash`
+    pub effect: String,
+    /// It starts the ROM bootloader, so something on the board should be able to set it
+    #[serde(default)]
+    pub starts_rom: bool,
 }
 
 /// The range of voltages at a strap pin that the part reads as one mode, as shares of the pin's supply
@@ -1067,6 +1082,65 @@ pub struct ConfigPins {
     pub doc: String,
 }
 
+/// The general I/O pins of an FPGA that one supply feeds
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct IoBank {
+    /// The supply pin
+    pub supply: String,
+    pub pins: Vec<PinRange>,
+    pub doc: String,
+}
+
+/// Numbered pins, `GPIOL_62` to `GPIOL_75`
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PinRange {
+    /// What stands before the number
+    pub prefix: String,
+    pub first: u16,
+    pub last: u16,
+}
+
+impl IoBank {
+    /// Whether a pin of this name is in the bank and has no other function: `GPIOL_62`, not `GPIOL_24_CLK0`
+    pub fn has_plain(&self, name: &str) -> bool {
+        self.pins.iter().any(|range| {
+            name.strip_prefix(range.prefix.as_str())
+                .and_then(|number| number.parse::<u16>().ok())
+                .is_some_and(|number| (range.first..=range.last).contains(&number))
+        })
+    }
+}
+
+/// How the mode pins of an FPGA choose where its configuration comes from
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigModes {
+    /// The chip select of the flash memory that the FPGA loads itself from
+    pub flash_select: String,
+    /// The level a mode pin reads with nothing outside
+    pub open: StrapLevel,
+    #[serde(rename = "mode")]
+    pub modes: Vec<ConfigMode>,
+    pub doc: String,
+}
+
+/// One configuration mode of an FPGA and the levels of the mode pins that select it
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigMode {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub high: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub low: Vec<String>,
+    /// The data lines to the flash memory that the FPGA reads in this mode; none for a mode in which a controller or
+    /// a cable sends the configuration
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub flash_data: Vec<String>,
+}
+
 /// The pins of a USB hub that configure it, and its ports
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1288,6 +1362,10 @@ pub struct PartData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub rom_interfaces: Vec<RomInterface>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub config_modes: Option<ConfigModes>,
+    #[serde(default, rename = "io_bank", skip_serializing_if = "Vec::is_empty")]
+    pub io_banks: Vec<IoBank>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub transformer: Option<ConverterTransformer>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
