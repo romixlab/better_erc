@@ -479,7 +479,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="hs-7" class="berc-done"></a>🛑 `HS-7` USB D+ and D- swapped · impl: easy (netlist) · [📖](checks/hs/hs-7.md) <!-- 21 Oct 2026 -->
 - <a id="hs-8" class="berc-in-progress"></a>⚠️ `HS-8` Protection capacitance too high for the data rate · impl: mid (NET-7, CFG-2) · [📖](checks/hs/hs-8.md) <!-- 21 Oct 2026 -->
 - <a id="hs-9" class="berc-done"></a>💡 `HS-9` Common-mode choke on USB 3 or PCIe lanes · impl: easy (netlist) · [📖](checks/hs/hs-9.md) <!-- 21 Oct 2026 -->
-- <a id="hs-10" class="berc-in-progress"></a>🛑 `HS-10` Differential pair polarity swapped · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-10.md) <!-- 21 Oct 2026 -->
+- <a id="hs-10" class="berc-done"></a>🛑 `HS-10` Differential pair polarity swapped · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-10.md) <!-- 21 Oct 2026 -->
 - <a id="hs-11" class="berc-in-progress"></a>🛑 `HS-11` PCIe sideband signals missing or unpulled · impl: mid (NET-7, NET-5) · [📖](checks/hs/hs-11.md) <!-- 21 Oct 2026 -->
 - <a id="hs-12" class="berc-in-progress"></a>🛑 `HS-12` TX and RX not crossed between host and device · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-12.md) <!-- 21 Oct 2026 -->
 - <a id="hs-13" class="berc-done"></a>🛑 `HS-13` HDMI +5V, DDC or HPD wired wrong · impl: mid (NET-7, NET-5, NET-10) · [📖](checks/hs/hs-13.md) <!-- 21 Oct 2026 -->

@@ -1,0 +1,3 @@
+[internals.hubs]
+schematic = "boards/hubs.kicad_sch"
+description = "Board with two USB hubs, powered from the host"

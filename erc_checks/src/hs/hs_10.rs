@@ -256,4 +256,15 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn pairs_crossed_between_two_boards() {
+        // The hub U1 of the linked board on the host's U1. Right: its U2 on the host's U2
+        let found = crate::testing::fingerprints(&super::Hs10, "hs-10_linked_board");
+        assert_eq!(
+            found,
+            ["HS-10:part U1|part hubs/U1|pin U1.32|pin U1.33|pin hubs/U1.1|pin hubs/U1.2"],
+            "{found:?}"
+        );
+    }
 }
