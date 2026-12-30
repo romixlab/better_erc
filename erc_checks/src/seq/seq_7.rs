@@ -147,7 +147,12 @@ fn judge(
 
 /// Whether a net comes up only once one of `rail` has: every feed that brings it up comes from there or is enabled
 /// from there. `None` when nothing new brings it up, for a net that was passed before.
-fn waits(cx: &Ctx, net: NetId, rail: &BTreeSet<NetId>, seen: &mut BTreeSet<NetId>) -> Option<bool> {
+pub(super) fn waits(
+    cx: &Ctx,
+    net: NetId,
+    rail: &BTreeSet<NetId>,
+    seen: &mut BTreeSet<NetId>,
+) -> Option<bool> {
     if rail.contains(&net) {
         return Some(true);
     }

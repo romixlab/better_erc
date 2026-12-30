@@ -7,6 +7,7 @@ use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
+use erc_analysis::analog::sense_pin;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::value::format_si;
@@ -28,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PowerStates,
         Need::PartDb,
     ],
     overlaps: &["IO-3"],
@@ -150,6 +150,7 @@ fn always_drives(cx: &Ctx, pin: PinId) -> bool {
     let is_released =
         |what: PinUse| what.runs_high().is_some() || matches!(what, PinUse::ChipSelect { .. });
     let supply = cx.pins().get(pin).and_then(|p| p.supply.as_ref());
+    // Without a source of power on the board nothing is known to switch, so the output is not judged
     let is_switched = supply.is_none_or(|net| {
         !cx.power_states().has_origin(net.value)
             || !cx.power_states().switches(net.value).is_empty()
@@ -165,6 +166,16 @@ fn always_drives(cx: &Ctx, pin: PinId) -> bool {
             .next()
             .is_none()
         && !is_switched
+        && !is_analog(cx, pin)
+}
+
+/// Whether a pin is the output of an amplifier, which limits its current and stands a short for a while. An amplifier
+/// of a sense resistor is known by its inputs.
+fn is_analog(cx: &Ctx, pin: PinId) -> bool {
+    let b = cx.board();
+    let mut own = b.part(b.pin(pin).part).pins.iter().map(|p| b.pin(*p));
+    cx.pins().what(pin) == Some(PinUse::AnalogOutput)
+        || own.any(|p| sense_pin(&p.name, p.etype.get().copied()).is_some())
 }
 
 /// The share of the pin's high level at a net `series` ohms away from it. The pull to ground measures `pull` ohms
@@ -286,5 +297,23 @@ mod tests {
             ["IO-9:net /FLOW_A|pin U1.29", "IO-9:net /FLOW_B|pin U1.13"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_board_without_a_power_source() {
+        // No connector or battery brings power onto this sheet; the pull-downs on the two enables still lose
+        let found = crate::testing::fingerprints(&super::Io9, "test-6_bring_up_nets");
+        assert_eq!(
+            found,
+            ["IO-9:net /EN_A|pin U1.13", "IO-9:net /EN_B|pin U1.17"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn the_output_of_an_amplifier() {
+        // The current-sense amplifier U3 on PA6, an analog signal
+        let found = crate::testing::fingerprints(&super::Io9, "bom-16_precision_tolerance");
+        assert!(found.is_empty(), "{found:?}");
     }
 }

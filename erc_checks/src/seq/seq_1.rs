@@ -1,6 +1,6 @@
 //! `SEQ-1` Power sequence that causes faults at power on or off
 
-use super::seq_7::{delayed, joined, starts_by_itself};
+use super::seq_7::{delayed, joined, starts_by_itself, waits};
 use crate::meta::*;
 use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
@@ -98,16 +98,20 @@ fn is_sensitive(cx: &Ctx, part: PartId) -> bool {
 /// Whether two rails come from two converters that start by themselves, neither after the other
 fn is_free(cx: &Ctx, one: NetId, other: NetId) -> bool {
     let states = cx.power_states();
-    let rail = joined(cx, one);
-    if rail.contains(&other)
+    let rails = [joined(cx, one), joined(cx, other)];
+    // Two supplies of one source are on in the same states, so the states do not tell which one comes first
+    let is_after = |net: NetId, rail: &BTreeSet<NetId>| {
+        waits(cx, net, rail, &mut BTreeSet::new()) == Some(true)
+    };
+    if rails[0].contains(&other)
         || !states.has_origin(one)
         || !states.has_origin(other)
-        || states.needs(one, other)
-        || states.needs(other, one)
+        || is_after(one, &rails[1])
+        || is_after(other, &rails[0])
     {
         return false;
     }
-    let makers = (maker(cx, &rail), maker(cx, &joined(cx, other)));
+    let makers = (maker(cx, &rails[0]), maker(cx, &rails[1]));
     let (Some(a), Some(c)) = makers else {
         return false;
     };
