@@ -39,8 +39,7 @@ impl Check for Rate2 {
             if cx.classes().get(p) != PartClass::Resistor {
                 continue;
             }
-            let stress = field_stress(cx, p, "Pworking", Unit::Watt, "dissipated")
-                .or_else(|| from_voltage(cx, p));
+            let stress = stress(cx, p);
             if let Some(f) = judge_minimum(
                 cx,
                 &META,
@@ -69,6 +68,22 @@ impl Check for Rate2 {
         }
         out
     }
+}
+
+/// What the resistor dissipates: its `Pworking` field, else V²/R
+fn stress(cx: &Ctx, p: PartId) -> Option<Stress> {
+    field_stress(cx, p, "Pworking", Unit::Watt, "dissipated").or_else(|| from_voltage(cx, p))
+}
+
+/// Whether a resistor dissipates more than the parts snapshot rates one of its MPNs for: this check reports it then
+pub(crate) fn is_overloaded(cx: &Ctx, p: PartId) -> bool {
+    let rated = |watts: f64| {
+        component::candidates(cx, p)
+            .iter()
+            .filter_map(|c| c.number("power"))
+            .any(|rated| rated < watts)
+    };
+    stress(cx, p).is_some_and(|s| rated(s.value))
 }
 
 /// V²/R: the working voltage across the resistor and its value
