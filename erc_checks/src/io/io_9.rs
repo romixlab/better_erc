@@ -8,8 +8,9 @@ use crate::text::{designators, pin_list};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::PinUse;
-use erc_model::{NetId, PinId, Provenance};
+use erc_analysis::pins::{Drive, PinUse};
+use erc_analysis::value::format_si;
+use erc_model::{NetId, PartClass, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Io9;
@@ -27,16 +28,26 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
+        Need::PowerStates,
         Need::PartDb,
     ],
     overlaps: &["IO-3"],
-    params: &[Param {
-        name: "high_min",
-        default: 0.7,
-        unit: "",
-        doc: "the share of the bootloader's high level that must be left at an input, behind series resistors, for it to read high",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "high_min",
+            default: 0.7,
+            unit: "",
+            doc: "the share of the bootloader's high level that must be left at an input, behind series resistors, for it to read high",
+            choices: &[],
+        },
+        Param {
+            name: "series_min",
+            default: 330.0,
+            unit: "Ω",
+            doc: "the series resistance that keeps the current small enough when the bootloader and another output drive one line",
+            choices: &[],
+        },
+    ],
 };
 
 impl Check for Io9 {
@@ -45,14 +56,15 @@ impl Check for Io9 {
     }
 
     /// The control inputs that a resistor holds low until firmware runs, on the line of a pin that the ROM bootloader
-    /// of an MCU drives high while it looks for a host
+    /// of an MCU drives high while it looks for a host, and the outputs of other parts that drive such a line all the time
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut seen = BTreeSet::new();
         let mut out = Vec::new();
         for port in rom_ports(cx) {
             for (pin, name) in port.pins.iter().zip(&port.data.pins) {
                 if port.data.drives_high.contains(name) && seen.insert(*pin) {
-                    out.extend(against_the_pull(cx, &port, *pin));
+                    let pulled = against_the_pull(cx, &port, *pin);
+                    out.extend(pulled.or_else(|| against_an_output(cx, &port, *pin)));
                 }
             }
         }
@@ -73,6 +85,83 @@ fn against_the_pull(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
     let pull = Level::strongest(&held.down)?;
     let inputs = control_inputs(cx, &held, pin, pull.ohms?);
     (!inputs.is_empty()).then(|| finding(cx, port, pin, net, pull, &inputs))
+}
+
+/// The outputs of other parts that `pin` fights while the bootloader drives it high
+fn against_an_output(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
+    let b = cx.board();
+    let net = connected(cx, pin)?;
+    if cx.power().is_power_net(net) {
+        return None;
+    }
+    let nets = joined(cx, net, cx.param(&META, "series_min"));
+    let mut outputs: Vec<PinId> = nets
+        .into_keys()
+        .flat_map(|net| net_pins(b, net))
+        .filter(|p| b.pin(*p).part != port.mcu && always_drives(cx, *p))
+        .collect();
+    outputs.sort();
+    if outputs.is_empty() {
+        return None;
+    }
+    let mcu = designators(cx, [port.mcu]);
+    let found = cx
+        .finding(&META)
+        .net(net)
+        .pin(pin)
+        .related_pins(outputs.iter().copied())
+        .related_parts([port.mcu])
+        .message(format!(
+            "{} drives {} all the time, and the ROM bootloader of {mcu} drives {} high on {} while it looks for a host: the two fight while the output is low",
+            pin_list(cx, &outputs),
+            b.net(net).name,
+            pin_list(cx, &[pin]),
+            port.data.name,
+        ))
+        .fact(
+            format!("{} in the ROM bootloader", b.pin_name(pin)),
+            "driven high",
+            Provenance::Datasheet {
+                doc: port.data.doc.clone(),
+            },
+        );
+    let found = outputs.iter().fold(found, |f, output| {
+        match cx.pins().get(*output).and_then(|p| p.drive.as_ref()) {
+            Some(drive) => f.fact(b.pin_name(*output), "push-pull output", drive.source.clone()),
+            None => f,
+        }
+    });
+    let fix = format!(
+        "a series resistor of at least {}, or the output on a pin that the ROM bootloader leaves alone",
+        format_si(cx.param(&META, "series_min"), Unit::Ohm)
+    );
+    Some(found.fix(fix).build())
+}
+
+/// Whether a pin of a logic part or another IC drives its line whenever the board has power: a push-pull output of a
+/// part that nothing on the board releases, resets or switches off
+fn always_drives(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    let class = cx.classes().get(part);
+    let is_released = |what: PinUse| {
+        what.runs_high().is_some() || matches!(what, PinUse::ChipSelect { .. })
+    };
+    let supply = cx.pins().get(pin).and_then(|p| p.supply.as_ref());
+    let is_switched = supply.is_none_or(|net| {
+        !cx.power_states().has_origin(net.value)
+            || !cx.power_states().switches(net.value).is_empty()
+    });
+    cx.fitted(part)
+        && class.is_ic()
+        && !class.is_programmable()
+        && !matches!(class, PartClass::Opamp | PartClass::Comparator)
+        && cx.pins().drive(pin) == Some(Drive::PushPull)
+        && cx
+            .pins()
+            .of_part(cx.view(), part, is_released)
+            .next()
+            .is_none()
+        && !is_switched
 }
 
 /// The share of the pin's high level at a net `series` ohms away from it. The pull to ground measures `pull` ohms
@@ -180,6 +269,18 @@ mod tests {
                 "IO-9:net /LOAD_ON|pin U20.29",
                 "IO-9:net /USB_SEL|pin U1.29"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn outputs_that_fight_the_bootloader() {
+        // U2 drives PA9 all the time, and U3 PA2 behind 47 Ω. Right: U4 behind 1 kΩ on PD1, U5 (with an output enable)
+        // on PB14, U6 on PA4, which the bootloader leaves alone
+        let found = crate::testing::fingerprints(&super::Io9, "io-9_fought_outputs");
+        assert_eq!(
+            found,
+            ["IO-9:net /FLOW_A|pin U1.29", "IO-9:net /FLOW_B|pin U1.13"],
             "{found:?}"
         );
     }

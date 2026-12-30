@@ -8,15 +8,15 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Per-pin reset states from part data or the project.
+**Looks at.** The same as [`IO-4`](io-4.md), with the state of each port from the part data or the project.
 
-**What it catches.** The precise version of `IO-4`: with the real reset state of each pin (from the datasheet, or declared in the project), the same propagation without guessing.
+**What it catches.** The precise version of `IO-4`: two supplies on one rail, or two outputs on one line, that the stated reset state of each port switches on together.
 
 **Why it matters.** Reset states are not uniform: the RP2350 pulls every Bank 0 GPIO low with its input buffer off (RP2350 §9.3); STM32 SWD pins come up with a pull-up (SWDIO) and a pull-down (SWCLK) and everything else floating (AN4899 §6.6); a ROM bootloader then changes several of them (`IO-9`). A pull-down on an enable is redundant on the RP2350 and essential on the STM32.
 
-**Example.** An RP2350B GPIO drives the `~OE` of a 595 shift register chain: the pad pull-down holds it low at reset, so the shift registers are enabled with undefined content (`IO-12`); with the known reset state the check finds this without a guess.
+**Example.** The property `default_gpio_state` of a controller says `low`. Two of its pins drive the gates of two P-channel MOSFETs that choose the supply of a rail. Without any pull on the gates, both transistors are on until firmware runs.
 
-**How to check.** Read reset states per pin (part data or `default_gpio_state` via `CFG-2`), then run the `IO-4` propagation (`NET-10`).
+**How to check.** better_erc reads the state of each port from the property `default_gpio_state` of the part (`low`, `high`, `pull_down`, `pull_up`, `high_z` or `analog`), else from the part data, and then does the same as `IO-4`. A port that drives wins over any pull on the board. A pull inside the port against one on the board gives no known level.
 
 **Fix.** As `IO-4`.
 

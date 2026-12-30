@@ -218,23 +218,33 @@ fn settled(ports: Ports, feed: &Feed, state: &PowerState) -> Option<Settled> {
     let on_line: Vec<(PinId, Fact<ResetState>)> = pins
         .map(|pin| Some((*pin, ports.default_state(*pin)?)))
         .collect::<Option<_>>()?;
-    let turned_on = |wanted: fn(ResetState) -> bool| -> BTreeSet<bool> {
-        let states = on_line.iter().map(|(_, state)| state.value);
-        let levels = states.filter(|state| wanted(*state)).filter_map(level);
-        levels.map(|up| up == *high).collect()
-    };
-    let mut found = turned_on(|s| matches!(s, ResetState::High | ResetState::Low));
-    if found.is_empty() {
-        // Pulls inside the ports count as much as those on the board, and without those nothing sure is known of the line
-        found = turned_on(|s| matches!(s, ResetState::PullUp | ResetState::PullDown));
-        found.insert(passes(idle.as_deref()?, state)?);
-    }
-    let mut found = found.into_iter();
-    let is_on = found.next()?;
-    found.next().is_none().then_some(Settled {
-        is_on,
+    // Whether the pulls switch it on says the level they give the line
+    let pulls = idle.as_deref().and_then(|idle| passes(idle, state));
+    let pulls = pulls.map(|is_on| BTreeSet::from([is_on == *high]));
+    let states = on_line.iter().map(|(_, state)| state.value);
+    Some(Settled {
+        is_on: line_level(states, pulls)? == *high,
         ports: on_line,
     })
+}
+
+/// The level of a line, `true` for high, with the ports on it in these states and the levels that its pulls ask for;
+/// `pulls` is `None` when what else is on the line is not known. A port that drives wins over every pull. `None` for a
+/// line that nothing sets, or that is asked for both levels.
+pub fn line_level(
+    ports: impl IntoIterator<Item = ResetState>,
+    pulls: Option<BTreeSet<bool>>,
+) -> Option<bool> {
+    let is_driving = |state: &ResetState| matches!(state, ResetState::High | ResetState::Low);
+    let (driving, rest): (Vec<_>, Vec<_>) = ports.into_iter().partition(is_driving);
+    let mut levels: BTreeSet<bool> = driving.into_iter().filter_map(level).collect();
+    if levels.is_empty() {
+        levels = pulls?;
+        levels.extend(rest.into_iter().filter_map(level));
+    }
+    let mut levels = levels.into_iter();
+    let one = levels.next()?;
+    levels.next().is_none().then_some(one)
 }
 
 /// Whether a control that no pin drives lets power pass; `None` when that is not known
@@ -394,6 +404,21 @@ mod tests {
             ),
         ];
         assert_eq!(found(&rows), ["unknown", "has power false"]);
+    }
+
+    #[test]
+    fn a_driving_port_wins_over_pulls_and_two_pulls_are_not_known() {
+        let line = |ports: &[ResetState], pulls: &[bool]| {
+            line_level(ports.iter().copied(), Some(pulls.iter().copied().collect()))
+        };
+        assert_eq!(line(&[ResetState::Low], &[true]), Some(false));
+        assert_eq!(line(&[ResetState::HighZ], &[true]), Some(true));
+        assert_eq!(line(&[ResetState::PullDown], &[true]), None);
+        assert_eq!(line(&[ResetState::PullDown], &[]), Some(false));
+        assert_eq!(line(&[ResetState::High, ResetState::Low], &[]), None);
+        assert_eq!(line(&[ResetState::HighZ], &[]), None);
+        assert_eq!(line_level([ResetState::PullUp], None), None);
+        assert_eq!(line_level([ResetState::High], None), Some(true));
     }
 
     #[test]

@@ -14,6 +14,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Ports of controllers have a default state until firmware runs, and the supplies follow it (NET-9).
+- Two supplies on one rail or two outputs on one line before firmware runs are reported (IO-4, IO-5).
+- An output that fights the ROM bootloader of an MCU is reported (IO-9).
+- The buttons of a matrix without a capacitor are reported as one finding (IO-18).
 
 ## [0.35.0] - 2026-12-30
 
