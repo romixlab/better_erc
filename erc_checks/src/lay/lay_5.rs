@@ -1,6 +1,6 @@
 //! `LAY-5` Ground pours joined by too few stitching vias
 
-use super::copper::{Copper, Pour, is_teardrop, pad_copper, stack, via_on};
+use super::copper::{Copper, Groups, Pour, is_teardrop, pad_copper, stack, via_on};
 use super::lay_12::{holds, lists};
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_model::layout::{Layout, Pt};
 use erc_model::{NetId, Provenance};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::SQRT_2;
 
 pub struct Lay5;
@@ -78,7 +78,7 @@ struct Gap<'l> {
 /// Copper through the board that joins the two layers of a pair
 struct Stitch {
     at: Pt,
-    /// By layer: which of the pair's pours it touches
+    /// By layer: which of the pair's pours it touches, itself or through others that they touch
     touches: [Vec<bool>; 2],
 }
 
@@ -90,6 +90,9 @@ impl Stitch {
 
 /// Copper closer than this touches, nm
 const TOUCHING_NM: f64 = 1_000.0;
+
+/// Two fills of one net closer than this are one piece of copper, nm: twice the 5 µm that KiCad draws curves to
+const JOINT_NM: f64 = 10_000.0;
 
 /// The ground nets with pours on two layers or more, a pair for each two layers that follow one another
 fn pairs<'p, 'l>(
@@ -136,6 +139,20 @@ fn pairs<'p, 'l>(
     out
 }
 
+/// By pour of one layer: the piece of copper it belongs to. The fills of two zones of a net that meet are one piece.
+fn joined(pours: &[&Pour]) -> Vec<usize> {
+    let mut groups = Groups::new(pours.len());
+    for (i, pour) in pours.iter().enumerate() {
+        for (j, other) in pours[..i].iter().enumerate() {
+            let near = pour.area.nearest_area(&other.area, JOINT_NM, &|_| true);
+            if near.is_some() {
+                groups.join(i, j);
+            }
+        }
+    }
+    (0..pours.len()).map(|i| groups.of(i)).collect()
+}
+
 /// Vias and plated holes of the net that join the two layers of a pair
 fn stitches(layout: &Layout, pair: &Pair) -> Vec<Stitch> {
     let of_net = |net: &Option<String>| net.as_deref() == Some(pair.net);
@@ -149,14 +166,18 @@ fn stitches(layout: &Layout, pair: &Pair) -> Vec<Stitch> {
         .iter()
         .filter(|p| p.kind == "thru_hole" && of_net(&p.net_name))
         .map(|p| (p.at, pad_copper(p)));
+    let pieces = [0, 1].map(|side: usize| joined(&pair.pours[side]));
     vias.chain(holes)
         .map(|(at, copper)| Stitch {
             at,
             touches: [0, 1].map(|side: usize| {
-                pair.pours[side]
+                let touched: BTreeSet<usize> = pair.pours[side]
                     .iter()
-                    .map(|p| p.area.nearest_of(&copper, TOUCHING_NM).is_some())
-                    .collect()
+                    .zip(&pieces[side])
+                    .filter(|(p, _)| p.area.nearest_of(&copper, TOUCHING_NM).is_some())
+                    .map(|(_, piece)| *piece)
+                    .collect();
+                pieces[side].iter().map(|p| touched.contains(p)).collect()
             }),
         })
         .collect()
@@ -366,6 +387,14 @@ mod tests {
                 .message
                 .contains("the pieces of the /GND pours")
         );
+    }
+
+    // The same with the right piece as the fill of a second /GND zone, which meets the fill around it that has the vias
+    #[test]
+    fn fills_that_meet() {
+        const FILLS: &str = "lay-5_touching_fills";
+        let report = report_with(&super::Lay5, FILLS, &with_project(FILLS));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 
     #[test]
