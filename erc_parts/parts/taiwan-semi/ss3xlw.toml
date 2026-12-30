@@ -1,0 +1,33 @@
+[docs]
+SS34LW = "Taiwan Semiconductor SS34LW - SS320LW, version D2606"
+
+[[part]]
+name = "SS3xLW"
+
+[part.figures]
+forward_current_max = { max = 3.0, doc = "SS34LW absolute maximum ratings p. 1" }
+
+[[part.variant]]
+match = ["SS34LW*"]
+figures.forward_voltage = { max = 0.55, doc = "SS34LW electrical specifications p. 2, 3 A, 25 °C" }
+figures.reverse_voltage_max = { max = 40.0, doc = "SS34LW absolute maximum ratings p. 1" }
+
+[[part.variant]]
+match = ["SS36LW*"]
+figures.forward_voltage = { max = 0.7, doc = "SS34LW electrical specifications p. 2, 3 A, 25 °C" }
+figures.reverse_voltage_max = { max = 60.0, doc = "SS34LW absolute maximum ratings p. 1" }
+
+[[part.variant]]
+match = ["SS310LW*"]
+figures.forward_voltage = { max = 0.85, doc = "SS34LW electrical specifications p. 2, 3 A, 25 °C" }
+figures.reverse_voltage_max = { max = 100.0, doc = "SS34LW absolute maximum ratings p. 1" }
+
+[[part.variant]]
+match = ["SS315LW*"]
+figures.forward_voltage = { max = 0.95, doc = "SS34LW electrical specifications p. 2, 3 A, 25 °C" }
+figures.reverse_voltage_max = { max = 150.0, doc = "SS34LW absolute maximum ratings p. 1" }
+
+[[part.variant]]
+match = ["SS320LW*"]
+figures.forward_voltage = { max = 0.95, doc = "SS34LW electrical specifications p. 2, 3 A, 25 °C" }
+figures.reverse_voltage_max = { max = 200.0, doc = "SS34LW absolute maximum ratings p. 1" }

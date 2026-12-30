@@ -1,0 +1,189 @@
+[docs]
+MM3Z2V4ST1D = "onsemi MM3ZxxxST1G series, MM3Z2V4ST1/D Rev. 27, March 2025"
+
+# The tight tolerance series: the tables state no nominal voltage
+[[part]]
+name = "MM3ZxxxST1G"
+
+[part.figures]
+power_max = { max = 0.3, doc = "MM3Z2V4ST1D thermal characteristics p. 2, at 25 °C with a 1 cm² pad" }
+
+[[part.variant]]
+match = ["MM3Z2V4ST[13]*", "SZMM3Z2V4ST[13]*"]
+figures.zener_voltage = { min = 2.29, max = 2.51, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 50e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z2V7ST[13]*", "SZMM3Z2V7ST[13]*"]
+figures.zener_voltage = { min = 2.59, max = 2.81, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 20e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z3V0ST[13]*", "SZMM3Z3V0ST[13]*"]
+figures.zener_voltage = { min = 2.9, max = 3.11, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 10e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z3V3ST[13]*", "SZMM3Z3V3ST[13]*"]
+figures.zener_voltage = { min = 3.32, max = 3.53, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 5e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z3V6ST[13]*", "SZMM3Z3V6ST[13]*"]
+figures.zener_voltage = { min = 3.49, max = 3.71, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 5e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z3V9ST[13]*", "SZMM3Z3V9ST[13]*"]
+figures.zener_voltage = { min = 3.89, max = 4.16, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 3e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z4V3ST[13]*", "SZMM3Z4V3ST[13]*"]
+figures.zener_voltage = { min = 4.17, max = 4.43, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 3e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z4V7ST[13]*", "SZMM3Z4V7ST[13]*"]
+figures.zener_voltage = { min = 4.55, max = 4.75, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 3e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z5V1ST[13]*", "SZMM3Z5V1ST[13]*"]
+figures.zener_voltage = { min = 4.98, max = 5.2, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 2e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z5V6ST[13]*", "SZMM3Z5V6ST[13]*"]
+figures.zener_voltage = { min = 5.49, max = 5.73, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z6V2ST[13]*", "SZMM3Z6V2ST[13]*"]
+figures.zener_voltage = { min = 6.06, max = 6.33, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 3e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z6V8ST[13]*", "SZMM3Z6V8ST[13]*"]
+figures.zener_voltage = { min = 6.65, max = 6.93, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 2e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z7V5ST[13]*", "SZMM3Z7V5ST[13]*"]
+figures.zener_voltage = { min = 7.28, max = 7.6, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z8V2ST[13]*", "SZMM3Z8V2ST[13]*"]
+figures.zener_voltage = { min = 8.02, max = 8.36, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.7e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z9V1ST[13]*", "SZMM3Z9V1ST[13]*"]
+figures.zener_voltage = { min = 8.85, max = 9.23, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z10VST[13]*", "SZMM3Z10VST[13]*"]
+figures.zener_voltage = { min = 9.8, max = 10.2, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z11VST[13]*", "SZMM3Z11VST[13]*"]
+figures.zener_voltage = { min = 10.78, max = 11.22, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z12VST[13]*", "SZMM3Z12VST[13]*"]
+figures.zener_voltage = { min = 11.74, max = 12.24, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z13VST[13]*", "SZMM3Z13VST[13]*"]
+figures.zener_voltage = { min = 12.91, max = 13.49, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z15VST[13]*", "SZMM3Z15VST[13]*"]
+figures.zener_voltage = { min = 14.34, max = 14.98, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z16VST[13]*", "SZMM3Z16VST[13]*"]
+figures.zener_voltage = { min = 15.85, max = 16.51, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.2, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z18VST[13]*", "SZMM3Z18VST[13]*"]
+figures.zener_voltage = { min = 17.56, max = 18.35, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.6, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z20VST[13]*", "SZMM3Z20VST[13]*"]
+figures.zener_voltage = { min = 19.48, max = 20.46, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z22VST[13]*", "SZMM3Z22VST[13]*"]
+figures.zener_voltage = { min = 21.54, max = 22.47, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.4, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z24VST[13]*", "SZMM3Z24VST[13]*"]
+figures.zener_voltage = { min = 23.72, max = 24.78, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.8, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z27VST[13]*", "SZMM3Z27VST[13]*"]
+figures.zener_voltage = { min = 26.19, max = 27.53, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.9, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z30VST[13]*", "SZMM3Z30VST[13]*"]
+figures.zener_voltage = { min = 29.19, max = 30.69, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z33VST[13]*", "SZMM3Z33VST[13]*"]
+figures.zener_voltage = { min = 32.15, max = 33.79, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.2, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z36VST[13]*", "SZMM3Z36VST[13]*"]
+figures.zener_voltage = { min = 35.07, max = 36.87, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.2, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+
+[[part.variant]]
+match = ["MM3Z39VST[13]*", "SZMM3Z39VST[13]*"]
+figures.zener_voltage = { min = 38.22, max = 39.78, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "MM3Z2V4ST1D electrical characteristics p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.3, doc = "MM3Z2V4ST1D electrical characteristics p. 3" }
