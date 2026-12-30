@@ -571,8 +571,8 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="ana-21" class="berc-done"></a>🛑 `ANA-21` AC-coupled input with no DC return path · impl: easy (netlist) · [📖](checks/ana/ana-21.md) <!-- 21 Oct 2026; ADI AN-937 -->
 - <a id="ana-22" class="berc-done"></a>💡 `ANA-22` Mid-rail bias divider without a capacitor · impl: easy (NET-5) · [📖](checks/ana/ana-22.md) <!-- 21 Oct 2026 -->
 - <a id="ana-23" class="berc-in-progress"></a>⚠️ `ANA-23` Shunt sensed through copper or not at Kelvin points ≈ ANA-4 · impl: hard (NET-10, TOOL-2) · [📖](checks/ana/ana-23.md) <!-- 21 Oct 2026 -->
-- <a id="ana-24" class="berc-planned"></a>⚠️ `ANA-24` Weakest link wastes a precise part of its chain ≈ PAS-40, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-24.md) <!-- 23 Oct 2026 -->
-- <a id="ana-25" class="berc-planned"></a>💡 `ANA-25` Over-specified part a chain cannot use ≈ PAS-41, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-25.md) <!-- 23 Oct 2026 -->
+- <a id="ana-24" class="berc-in-progress"></a>⚠️ `ANA-24` Weakest link wastes a precise part of its chain ≈ PAS-40, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-24.md) <!-- 23 Oct 2026 -->
+- <a id="ana-25" class="berc-in-progress"></a>💡 `ANA-25` Over-specified part a chain cannot use ≈ PAS-41, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-25.md) <!-- 23 Oct 2026 -->
 - <a id="ana-26" class="berc-in-progress"></a>🛑 `ANA-26` Signal beyond the supply of an analog switch or mux ≈ ANA-20, BKF-7 · impl: mid (NET-5, NET-10, CFG-2) · [📖](checks/ana/ana-26.md) <!-- 7 Dec 2026 -->
 
 ### 🌡️ RATE - Ratings and derating

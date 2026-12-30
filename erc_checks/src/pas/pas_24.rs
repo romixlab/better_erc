@@ -94,7 +94,7 @@ fn own_noise<'c>(cx: &'c Ctx, network: &Network) -> Option<(&'c Figure, f64)> {
         .get(network.reader)?
         .data
         .figures
-        .get("noise_low_frequency")?;
+        .get("adc_noise_low_frequency")?;
     Some((figure, figure.typ.or(figure.max)?))
 }
 

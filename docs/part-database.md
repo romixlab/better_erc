@@ -66,7 +66,12 @@ A value that the datasheet does not state is left out. A check that needs it the
 
 | Key | Unit | Required | Meaning |
 |---|---|---|---|
+| `adc_bits` | | | The resolution of an ADC, in bits, as `typ`: 12 for a 12-bit ADC |
+| `adc_error` | | `max` | The total unadjusted error of an ADC over its supply and temperature range, as a fraction of its full scale: 7.5 LSB at 12 bits is 1.83e-3. Leave it out for an ADC whose datasheet gives gain and offset errors instead, as `gain_error` and `offset_voltage` |
+| `adc_gain_max` | | `max` | The highest gain of the programmable amplifier in front of an ADC: 128 for a gain of 1 to 128. Leave it out for an ADC without one |
 | `adc_in_max` | V | `max` | The absolute maximum of an MCU pin that its ADC reads, which can be lower than that of the digital input |
+| `adc_noise` | V | | The RMS noise of an ADC at a gain of 1, referred to its input. `min` is the noise at the quietest data rate and `max` that at the loudest |
+| `adc_noise_low_frequency` | V | | An ADC's input-referred noise from 0.1 Hz to 10 Hz, as an RMS value. Without a figure for that band, use the one of the lowest data rate that covers it, and name the rate and the gain in `doc` |
 | `adc_sample_cap` | F | | The sampling capacitance of an MCU's ADC |
 | `adc_source_ohms` | Ω | `max` | The highest source resistance that an MCU's ADC converts at 12 bits, with its longest sampling time. Where silicon revisions differ, the lowest, with the revision in `doc` |
 | `ambient_range` | °C | | The ambient temperatures that a part is specified for, as `min` and `max`. Leave it out if the datasheet limits only the junction |
@@ -109,6 +114,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `fuse_rerating_70` | | | What a one-time fuse carries at an ambient of 70 °C, as a fraction of what it carries at 25 °C, from the text or the temperature rerating curve: 0.8. Leave out the 25 % that a fuse stays below its rating at any temperature |
 | `gain` | | | The gain of a fixed-gain amplifier, in volts per volt |
 | `gain_bandwidth` | Hz |  | The gain-bandwidth product of an op-amp: 1e6 for 1 MHz. Most datasheets give only a typical value, as `typ`. A guaranteed lowest one is `min`. Name the supply voltage and the load in `doc` |
+| `gain_drift` | 1/K | | How far the gain of an amplifier or an ADC moves per kelvin, as a fraction: 20e-6 for 20 ppm/°C |
+| `gain_error` | | | How far the gain of a fixed-gain amplifier or an ADC is off, as a fraction: 0.01 for ±1 %. Leave out an error that includes the internal reference of an ADC |
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
 | `gate_current` | A | | The current that the charge pump of a driver gives the gate of a MOSFET to turn it on, for a controller whose datasheet states it: an ideal-diode or hot-swap controller |
 | `gate_drive` | V | | The gate-source voltage that such a driver holds the MOSFET on with |
@@ -136,8 +143,10 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_current` | A | | The forward current that `luminous_intensity` is given at, as `typ` |
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
-| `noise_low_frequency` | V | | An ADC's input-referred noise from 0.1 Hz to 10 Hz, as an RMS value. Without a figure for that band, use the one of the lowest data rate that covers it, and name the rate and the gain in `doc` |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `noise_low_frequency` | V | | The input noise of an amplifier from 0.1 Hz to 10 Hz, from peak to peak: 4.7e-6 for 4.7 µVpp. Most datasheets give only `typ` |
+| `offset_drift` | V/K | | How far the input offset voltage of an amplifier or an ADC moves per kelvin, as a magnitude: 1e-6 for 1 µV/°C |
+| `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, a current-sense amplifier or an ADC, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
 | `osc_gm_crit` | S | `max` | The highest critical gain, in A/V, of a crystal that the main oscillator of an MCU starts (Gm_crit_max; some datasheets call it Gm, "maximum critical crystal transconductance") |
@@ -158,6 +167,10 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `receiver_threshold` | V | `max` | The differential input voltage above which a bus receiver certainly reads high: below 0 V for an RS-485 receiver that is fail-safe on an idle bus |
 | `ref_ohms` | Ω | | The resistance between an amplifier's reference pin and each of its inputs |
 | `ref_source_ohms` | Ω | `max` | The highest source resistance that the datasheet allows at an amplifier's reference pin |
+| `reference_drift` | 1/K | | How far the output of a voltage reference moves per kelvin, as a fraction: 8e-6 for 8 ppm/°C |
+| `reference_error` | | `max` | The initial accuracy of a voltage reference at 25 °C, as a fraction: 1e-3 for ±0.1 % |
+| `reference_noise` | | | The noise of a voltage reference from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output: 3e-6 for 3 µVpp/V |
+| `reference_voltage` | V | | The output of a voltage reference, usually a figure of a variant |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
 | `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
 | `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
@@ -830,6 +843,18 @@ first = ["VDDA"]
 then = ["VDDIO"]
 doc = "DS1234 section 5.5 p. 26"
 ```
+
+## Precision grades
+
+`[part.precision]` marks a part that its maker sells as a precision part or as the better grade of its family. [ANA-24](checks/ana/ana-24.md) and [ANA-25](checks/ana/ana-25.md) judge only marked parts. Leave it out for the standard grade and for a part whose datasheet claims nothing of the kind.
+
+```toml
+[part.precision]
+match = ["EX5025I*"]
+doc = "DS1234 section 1 p. 1, high grade"
+```
+
+`match` lists the part numbers of that grade. Leave it out if every part of the entry is one.
 
 ## The circuit inside
 

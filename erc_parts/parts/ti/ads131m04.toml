@@ -6,7 +6,13 @@ name = "ADS131M04"
 match = ["ADS131M04*"]
 
 [part.figures]
-noise_low_frequency = { typ = 1.90e-6, doc = "SBAS890D table 7-1 p. 16, 250 SPS, gain 1" }
+adc_noise_low_frequency = { typ = 1.90e-6, doc = "SBAS890D table 7-1 p. 16, 250 SPS, gain 1" }
+adc_bits = { typ = 24.0, doc = "SBAS890D table 6.5 p. 7" }
+adc_gain_max = { max = 128.0, doc = "SBAS890D table 6.5 p. 7" }
+adc_noise = { min = 1.9e-6, max = 75.34e-6, doc = "SBAS890D table 7-1 p. 16" }
+gain_drift = { typ = 1e-6, doc = "SBAS890D table 6.5 p. 7, without the internal reference" }
+gain_error = { typ = 1e-3, doc = "SBAS890D table 6.5 p. 7" }
+offset_drift = { typ = 300e-9, doc = "SBAS890D table 6.5 p. 7" }
 
 [[part.pin]]
 names = ["DVDD"]

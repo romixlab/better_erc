@@ -1370,6 +1370,9 @@ pub struct PartData {
     pub transformer: Option<ConverterTransformer>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub primary_sense: Option<PrimarySense>,
+    /// The mark of a precision part or grade
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub precision: Option<PrecisionGrade>,
 }
 
 /// The transformer or coupled inductor of a switching converter
@@ -1399,6 +1402,17 @@ pub struct PrimarySense {
     pub peak_min: Figure,
     /// The absolute maximum voltage of the switching node
     pub switch_max: Figure,
+    pub doc: String,
+}
+
+/// The mark of a part that its maker sells as a precision part, or as the better grade of its family
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrecisionGrade {
+    /// The part numbers of the entry that are of that grade, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// Where the datasheet says so
     pub doc: String,
 }
 

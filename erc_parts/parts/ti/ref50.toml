@@ -6,6 +6,7 @@ name = "REF50xxA, REF50xxI"
 match = ["REF50??A*", "REF50??I*"]
 
 [part.figures]
+reference_noise = { typ = 3e-6, doc = "SBOS410O table 6.5 p. 7, 0.1 Hz to 10 Hz" }
 vin_abs_max = { max = 18.0, doc = "SBOS410O table 6.1 p. 5" }
 
 [[part.required]]
@@ -21,11 +22,40 @@ max = 1.5
 says = "verify that the equivalent series resistance (ESR) value of CL less than or equal to 1.5Ω"
 doc = "SBOS410O section 8.4.1 p. 26"
 
+[part.precision]
+match = ["REF50??I*"]
+doc = "SBOS410O section 1 p. 1, high grade"
+
+[[part.variant]]
+match = ["REF50??A*"]
+figures.reference_drift = { typ = 3e-6, max = 8e-6, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+figures.reference_error = { max = 1e-3, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+
+[[part.variant]]
+match = ["REF50??I*"]
+figures.reference_drift = { typ = 2.5e-6, max = 3e-6, doc = "SBOS410O table 6.5 p. 7, high grade" }
+figures.reference_error = { max = 5e-4, doc = "SBOS410O table 6.5 p. 7, high grade" }
+
+[[part.variant]]
+match = ["REF5025A*"]
+figures.reference_drift = { typ = 3e-6, max = 8e-6, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+figures.reference_error = { max = 1e-3, doc = "SBOS410O table 6.5 p. 7, standard grade" }
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+
+[[part.variant]]
+match = ["REF5025I*"]
+figures.reference_drift = { typ = 2.5e-6, max = 3e-6, doc = "SBOS410O table 6.5 p. 7, high grade" }
+figures.reference_error = { max = 5e-4, doc = "SBOS410O table 6.5 p. 7, high grade" }
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+
 [[part]]
 name = "REF50xxE"
 match = ["REF50??E*"]
 
 [part.figures]
+reference_drift = { max = 2.5e-6, doc = "SBOS410O table 6.6 p. 9, -40 °C to 125 °C" }
+reference_error = { max = 2.5e-4, doc = "SBOS410O table 6.6 p. 9" }
+reference_noise = { typ = 0.5e-6, doc = "SBOS410O table 6.6 p. 9, 0.1 Hz to 10 Hz" }
 vin_abs_max = { max = 48.0, doc = "SBOS410O table 6.1 p. 5" }
 
 [[part.required]]
@@ -40,3 +70,10 @@ param = "esr"
 max = 1.5
 says = "verify that the equivalent series resistance (ESR) value of CL less than or equal to 1.5Ω"
 doc = "SBOS410O section 8.4.1 p. 26"
+
+[part.precision]
+doc = "SBOS410O section 1 p. 1, enhanced grade"
+
+[[part.variant]]
+match = ["REF5025E*"]
+figures.reference_voltage = { typ = 2.5, doc = "SBOS410O table 6.6 p. 9" }

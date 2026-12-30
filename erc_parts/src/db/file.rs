@@ -8,7 +8,7 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver, I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoeClasses, PoweredDevice, PrimarySense, PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow, SupplyOrder, TapSupply, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver, I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow, SupplyOrder, TapSupply, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -98,6 +98,8 @@ struct PartTable {
     config_modes: Option<erc_model::part_data::ConfigModes>,
     #[serde(default, rename = "io_bank")]
     io_banks: Vec<erc_model::part_data::IoBank>,
+    #[serde(default)]
+    precision: Option<PrecisionGrade>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -238,10 +240,12 @@ impl Entry {
                 data.circuit = Some(Arc::new(circuit.with_values(&variant.values)));
             }
         }
-        data.errata.retain(|e| {
+        let applies = |patterns: &[String]| {
             let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
-            e.patterns.is_empty() || e.patterns.iter().any(fits)
-        });
+            patterns.is_empty() || patterns.iter().any(fits)
+        };
+        data.errata.retain(|e| applies(&e.patterns));
+        data.precision = data.precision.filter(|p| applies(&p.patterns));
         data
     }
 }
@@ -474,6 +478,10 @@ impl Problems<'_> {
         self.supplies(&part);
         self.ethernet(&part);
         self.errata(&part.errata);
+        if let Some(precision) = &part.precision {
+            self.patterns("precision.match", &precision.patterns);
+            self.doc("precision", &precision.doc);
+        }
         self.config_pins(&part.config_pins);
         if let Some(hub) = &part.usb_hub {
             self.usb_hub(hub);
@@ -572,6 +580,7 @@ impl Problems<'_> {
                 rom_interfaces: part.rom_interfaces,
                 config_modes: part.config_modes,
                 io_banks: part.io_banks,
+                precision: part.precision,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -2078,6 +2087,27 @@ doc = "DS1 p. 5"
         assert_eq!(entries, 0);
         assert!(
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn a_precision_grade() {
+        let data = r#"[part.precision]
+match = ["EX100??T*"]
+doc = "DS1 p. 1"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert!(entries[0].data_of("EX10033T7").precision.is_some());
+        assert_eq!(entries[0].data_of("EX10033U7").precision, None);
+        let (entries, errors) = errors_of(&text.replacen("??T*", "[", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.precision.match: "),
             "{errors:?}"
         );
     }

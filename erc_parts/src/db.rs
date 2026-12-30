@@ -56,10 +56,40 @@ const fn key(key: &'static str, unit: &'static str, bound: Bound, doc: &'static 
 /// Every figure key, sorted
 pub const FIGURES: &[FigureKey] = &[
     key(
+        "adc_bits",
+        "",
+        Bound::Any,
+        "the resolution of an ADC, in bits",
+    ),
+    key(
+        "adc_error",
+        "",
+        Bound::Max,
+        "an ADC's total unadjusted error over supply and temperature, as a fraction of its full scale",
+    ),
+    key(
+        "adc_gain_max",
+        "",
+        Bound::Max,
+        "the highest gain of the programmable amplifier before an ADC",
+    ),
+    key(
         "adc_in_max",
         "V",
         Bound::Max,
         "the absolute maximum of an MCU pin that its ADC reads, which can be lower than that of the digital input",
+    ),
+    key(
+        "adc_noise",
+        "V",
+        Bound::Any,
+        "an ADC's own input noise at a gain of 1, RMS: `min` and `max` over its data rates",
+    ),
+    key(
+        "adc_noise_low_frequency",
+        "V",
+        Bound::Any,
+        "an ADC's input-referred noise from 0.1 Hz to 10 Hz, RMS",
     ),
     key(
         "adc_sample_cap",
@@ -314,6 +344,18 @@ pub const FIGURES: &[FigureKey] = &[
         "an op-amp's gain-bandwidth product, typical unless `min` gives the lowest",
     ),
     key(
+        "gain_drift",
+        "1/K",
+        Bound::Any,
+        "how far an amplifier's or ADC's gain moves per kelvin, as a fraction",
+    ),
+    key(
+        "gain_error",
+        "",
+        Bound::Any,
+        "how far an amplifier's or ADC's gain is off, as a fraction",
+    ),
+    key(
         "gate_charge",
         "C",
         Bound::Any,
@@ -479,7 +521,13 @@ pub const FIGURES: &[FigureKey] = &[
         "noise_low_frequency",
         "V",
         Bound::Any,
-        "an ADC's input-referred noise from 0.1 Hz to 10 Hz, RMS",
+        "an amplifier's input noise from 0.1 Hz to 10 Hz, from peak to peak",
+    ),
+    key(
+        "offset_drift",
+        "V/K",
+        Bound::Any,
+        "how far an amplifier's or ADC's input offset moves per kelvin",
     ),
     key(
         "offset_voltage",
@@ -606,6 +654,30 @@ pub const FIGURES: &[FigureKey] = &[
         "Ω",
         Bound::Max,
         "the highest source resistance the datasheet allows at an amplifier's reference pin",
+    ),
+    key(
+        "reference_drift",
+        "1/K",
+        Bound::Any,
+        "how far a voltage reference's output moves per kelvin, as a fraction",
+    ),
+    key(
+        "reference_error",
+        "",
+        Bound::Max,
+        "how far a voltage reference's output is off at 25 °C, as a fraction",
+    ),
+    key(
+        "reference_noise",
+        "",
+        Bound::Any,
+        "a voltage reference's noise from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output",
+    ),
+    key(
+        "reference_voltage",
+        "V",
+        Bound::Any,
+        "the output of a voltage reference",
     ),
     key(
         "reset_delay",

@@ -7,4 +7,4 @@ code:
   - erc_checks/src/ana/ana_6.rs
 ---
 
-Missing: inputs driven by ICs, transistors or connectors without a stated range.
+Missing: inputs driven by ICs other than voltage references, by transistors or connectors without a stated range.
