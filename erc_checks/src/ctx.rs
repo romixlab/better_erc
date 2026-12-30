@@ -5,6 +5,7 @@
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
 use crate::libraries::{FootprintModels, Libraries};
+use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
 use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
@@ -15,6 +16,7 @@ use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::project_file::part_files;
 use crate::project_file::states::{self, StateDef};
 use crate::states::{LinkedBoards, Switchboard};
+use crate::text::and_list;
 use crate::units::Units;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
@@ -679,6 +681,7 @@ pub struct Ctx<'a> {
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
+    pours: OnceLock<Vec<Pour<'a>>>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
     power: OnceLock<Power>,
@@ -719,6 +722,7 @@ impl<'a> Ctx<'a> {
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
+            pours: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
             power: OnceLock::new(),
@@ -800,6 +804,38 @@ impl<'a> Ctx<'a> {
                 (Some(libraries), Some(layout)) => libraries.models(layout),
                 _ => Vec::new(),
             })
+    }
+
+    /// The copper of the board's zones, empty without a layout. A zone whose fill is missing or older than the copper
+    /// around it is given by its outline, and a note says so once.
+    pub(crate) fn pours(&self) -> &[Pour<'a>] {
+        self.pours.get_or_init(|| {
+            let Some(layout) = self.board().layout.as_ref() else {
+                return Vec::new();
+            };
+            let (pours, gaps) = pours_and_gaps(layout);
+            for (why, what) in [
+                (Unfilled::Missing, "have no fill in the board file"),
+                (
+                    Unfilled::Stale,
+                    "have a fill older than the copper around them: it lies over other nets",
+                ),
+            ] {
+                let names: Vec<&str> = gaps
+                    .iter()
+                    .filter(|(of, _)| *of == why)
+                    .map(|(_, name)| *name)
+                    .collect();
+                if !names.is_empty() {
+                    self.note(format!(
+                        "zones of {} {what}. Checks go by their outlines; fill all zones and save the board to have \
+                         the copper itself measured",
+                        and_list(&names)
+                    ));
+                }
+            }
+            pours
+        })
     }
 
     /// A context of another board of the design, with that board's settings and parts snapshot: what a check of the
