@@ -25,7 +25,7 @@
 
 **How to check.** For every translated or divided signal, list free pins on banks at the signal's voltage that can carry its function (`NET-12`, bank data from `IMP-10`), preferring the same package side.
 
-better_erc counts only pins without a further function, on both sides: `GPIOL_62`, but not `GPIOL_24_CLK0`. A translator with another chip on one of its lines, or with a line to a second rail, is needed anyway and is left out. The free bank must be on the very rail that supplies the other end, so that both are on and off together. Whether the bank has the registers, clocks and drive strength that the signals need is left to the reader.
+better_erc counts only pins without a further function, on both sides: `GPIOL_62`, but not `GPIOL_24_CLK0`. A translator with another chip on one of its lines, or with a line to a second rail, is needed anyway and is left out. A free pin counts for one finding only: with two free pins, the second of two translators with two lines each is not reported. The free bank must be on the very rail that supplies the other end, so that both are on and off together. Whether the bank has the registers, clocks and drive strength that the signals need is left to the reader.
 
 **Fix.** Re-assign the pins (and re-check `MUX-1`/`MUX-2` for the new ones), then delete the translator.
 

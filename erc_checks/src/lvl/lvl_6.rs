@@ -71,7 +71,7 @@ impl Check for Lvl6 {
 
     /// The translators whose lines all go from one FPGA to one rail, and the dividers in front of an FPGA's inputs,
     /// when the FPGA has enough free pins on banks supplied from that same rail. Pins with a further function are
-    /// left out on both sides, so that every free pin can carry every line.
+    /// left out on both sides, so that every free pin can carry every line. A free pin counts for one finding only.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for (part, entry) in &cx.part_data().entries {
@@ -84,9 +84,13 @@ impl Check for Lvl6 {
                     .then(|| translated(cx, &fpga, translator))
                     .flatten()
             });
+            // The free pins that the findings before have given away, by rail
+            let mut taken: BTreeMap<NetId, usize> = BTreeMap::new();
             for shifted in translators.chain(divided(cx, &fpga)) {
                 let free = fpga.free_at(shifted.far.net);
-                if free.len() >= shifted.pins.len() {
+                let taken = taken.entry(shifted.far.net).or_default();
+                if free.len() >= *taken + shifted.pins.len() {
+                    *taken += shifted.pins.len();
                     out.push(finding(cx, &fpga, &shifted, &free));
                 }
             }
@@ -280,6 +284,11 @@ fn finding(cx: &Ctx, fpga: &Fpga, shifted: &Shifted, free: &[PinId]) -> Finding 
         .collect();
     let supplies: Vec<&str> = banks.iter().map(|bank| bank.data.supply.as_str()).collect();
     let lines = if count == 1 { "line" } else { "lines" };
+    let brings = if shifted.by.len() == 1 {
+        "brings"
+    } else {
+        "bring"
+    };
     let mut f = cx
         .finding(&META)
         .parts(shifted.by.iter().copied())
@@ -287,7 +296,7 @@ fn finding(cx: &Ctx, fpga: &Fpga, shifted: &Shifted, free: &[PinId]) -> Finding 
         .related_pins(pins.iter().copied())
         .related_nets([shifted.far.net])
         .message(format!(
-            "{who} brings {} to {rail}, but {name} has {} free {} on {} at that rail: the {lines} would need no shifting there",
+            "{who} {brings} {} to {rail}, but {name} has {} free {} on {} at that rail: the {lines} would need no shifting there",
             pin_list(cx, &pins),
             free.len(),
             if free.len() == 1 { "pin" } else { "pins" },
@@ -327,5 +336,12 @@ mod tests {
             ["LVL-6:part R1|part R2", "LVL-6:part U2"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_free_pin_serves_one_translator() {
+        // U2 and U4 bring two lines each to 1.8 V, where two pins are free
+        let found = fingerprints(&Lvl6, "lvl-6_shared_free_pins");
+        assert_eq!(found, ["LVL-6:part U2"], "{found:?}");
     }
 }

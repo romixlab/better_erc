@@ -42,6 +42,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - DBG-12: a resistor array that pulls up both sides of a translator no longer counts as a bypass.
 - DBG-15: an EEPROM that a build leaves out no longer hides builds that look the same.
 - DBG-6: the fix no longer says that no ADC pin is free where the ADC pins are unknown.
+- LVL-6: a free FPGA pin counts for one finding only, so two translators are not offered the same pins.
 
 ### Fixed
 
