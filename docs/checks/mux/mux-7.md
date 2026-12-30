@@ -27,7 +27,7 @@
 
 For shared resources, two peripherals in use from one `[[part.exclusive]]` group of the [part database](../../part-database.md) are a finding. DMA requests that two peripherals share, and timers whose channels double as another function, are not checked.
 
-An SPI block runs as SPI or as I2S, by one bit (`I2SMOD`), so `SPI2_SCK` and `I2S2_WS` on one part are a finding. A USB controller has one port, either through its ULPI pins or through its internal full-speed PHY. A STM32H72x has one such controller, a STM32H743 a second one for the other port. better_erc tells a ULPI PHY by its pins DIR, NXT and STP. A USB switch that chooses between the PHY and the pins of the controller is not a finding.
+An SPI block runs as SPI or as I2S, by one bit (`I2SMOD`), so `SPI2_SCK` and `I2S2_WS` on one part are a finding. `SPI2_MOSI` beside `I2S2_WS` is not: the data pin is the same in both modes. A USB controller has one port, either through its ULPI pins or through its internal full-speed PHY. A STM32H72x has one such controller, a STM32H743 a second one for the other port. better_erc tells a ULPI PHY by its pins DIR, NXT and STP. A USB switch that chooses between the PHY and the pins of the controller is not a finding.
 
 **Fix.** One pin per signal; for shared resources, another instance, another family, or a documented time-sharing in firmware.
 
