@@ -16,6 +16,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A regulator without a stated load is judged by the summed supply currents of the parts on its rail (RATE-6).
 - Jumpers of 0 Ω side by side are judged by the sum of their ratings (RATE-29).
 - Each transistor of a dual package that drives a relay or motor is judged (RATE-18).
+- Shunts are judged at the current a fuse in front lets through, and at ambients above 70 °C (RATE-3).
 
 ### Fixed
 

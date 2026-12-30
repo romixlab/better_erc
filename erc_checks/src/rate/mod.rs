@@ -30,6 +30,7 @@ mod rate_29;
 mod rate_3;
 mod rate_30;
 mod rate_31;
+mod rate_3_fault;
 mod rate_3_rating;
 mod rate_4;
 mod rate_5;

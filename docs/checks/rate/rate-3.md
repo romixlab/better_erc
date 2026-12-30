@@ -20,9 +20,13 @@
 
 **Example.** A 10 mΩ shunt in a 1206 package rated 0.5 W in an 8 A path: 0.64 W, over the rating at room temperature already; at a 10 A fault limit it is 1 W. A 2512 shunt rated 1 W or more, or 5 mΩ with more amplifier gain (`ANA-15`), fixes it.
 
-**How to check.** State the maximum current of the path with `nets.NET.current` in the project file. Behind a current limiter or a fuse, state the current that it lets through in a fault, because the check does not read that limit itself. Then compare I²R with the rating from the MPN, derated for temperature.
+**How to check.** State the maximum current of the path with `nets.NET.current` in the project file. Then compare I²R with the rating from the MPN, derated for temperature.
 
-`max_shunt` (1 Ω) and `derating.resistor_p` (2) are chosen values, not datasheet limits.
+A fuse opens only above its rated current, and a resettable one above its hold current, so an overload up to that current heats the shunt behind it for good. The check takes the lowest such current of the fuses in front of the shunt and asks for a rating of at least I²R at it, without the margin. A fuse counts only when a connector or a battery feeds it, because a supply made on the board may limit its current first. Behind a current limiter IC, state the current that it lets through in a fault: the check does not read that limit.
+
+The rated power of a chip resistor holds up to an ambient of 70 °C and falls in a straight line from there. When the hottest `ambient` of the project is above 70 °C, what is left of the rating must be at least I²R, again without the margin.
+
+`max_shunt` (1 Ω), `derating.resistor_p` (2) and `zero_power` (155 °C, the end of the line above) are chosen values, not datasheet limits.
 
 **Fix.** A larger or higher-rated shunt, a lower value with more gain, or a shunt with Kelvin terminals in a package meant for power.
 
