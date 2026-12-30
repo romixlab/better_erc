@@ -69,6 +69,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: cross the lines back (a pin swap on the connector or the ESD array), or set the part's swap register and document it
 ```
 
-HS-7 also fires on the test schematics of other checks: `hs-10_pair_polarity`, `short-12_pair_halves_tied`.
+HS-7 also fires on the test schematics of other checks: `hs-10_pair_polarity`.
 
 <!-- berc:generated-end -->

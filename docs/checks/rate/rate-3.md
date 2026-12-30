@@ -59,6 +59,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             derating.resistor_p = 2 (derived default derating.resistor_p)
                             fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
                             input in1:bde44c6060258b73
+  warning    RATE-3 #cgn    shunt R5 (10 mΩ) can carry the 10 A that fuse F5 lets through for good, and then dissipates 1 W, above the 500 mW it is rated for
+                            part R5
+                            related: net +V_E, part F5
+                            +V_E current = 4 A (project rate-3_fault_current.berc.toml nets."+V_E".current)
+                            R5 rated power (Power) = 500 mW (sch rate-3_fault_current.kicad_sch)
+                            F5 carries = 10 A (sch rate-3_fault_current.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:dae5d92739069cf9
 ```
 
 ### `rate-3_shunt_power`

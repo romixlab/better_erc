@@ -8,7 +8,7 @@
 
 **Missing:** most part entries state no selection yet.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data, passive roles, passive technology. **Folds in:** [`DEC-5`](../dec/dec-5.md), [`RAIL-8`](../rail/rail-8.md).
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`DEC-5`](../dec/dec-5.md), [`RAIL-8`](../rail/rail-8.md).
 
 <!-- berc:facts-end -->
 

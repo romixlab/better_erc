@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on `NET-5` |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles.
+**Data it needs:** graph, part classes, rails.
 
 <!-- berc:facts-end -->
 

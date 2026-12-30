@@ -49,11 +49,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net CHASSIS, part U3
                             cable side = VPORTN and POUT (datasheet 4267fc pin functions p. 8)
                             fix: no part that conducts DC between the cable side and the chassis, only a capacitor rated 2 kV
-  error      ETH-10 #nqn    PoE powered device U1: its cable side is not isolated from J1 (both on GND), so a device plugged in there grounds the network cable
-                            part J1, part U1
-                            related: net GND
-                            cable side = VPORTN and POUT (datasheet 4267fc pin functions p. 8)
-                            fix: an isolated converter (flyback, active clamp forward) between the powered device and the rest of the board
   error      ETH-10 #e7x    PoE powered device U1: R1 on U1.5 (RCLASS): class 1 allows 3.84 W, and the device draws 5.994 W, so the power source may switch it off under load
                             pin U1.5
                             related: net /PD1_VP, part R1, part U1
@@ -68,6 +63,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             power classes = reserved class (datasheet 4267fc table 2 p. 12, class 4 reserved)
                             fix: the resistor of the lowest class that covers the power of the device
                             input in1:13b7f59ecc14dada
+  warning    ETH-10 #nqn    PoE powered device U1: its cable side is not isolated from J1 (both on GND), so a device plugged in there grounds the network cable
+                            part J1, part U1
+                            related: net GND
+                            cable side = VPORTN and POUT (datasheet 4267fc pin functions p. 8)
+                            fix: an isolated converter (flyback, active clamp forward) between the powered device and the rest of the board
 ```
 
 ### `eth-10_powered_device`

@@ -81,7 +81,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-23_unknown_voltage`
 
 ```text
-  warning    PAS-23 #t7s    R1, R2, R3 and R4 are thick film resistors with up to 330 V across in the divider from /BUS (1.323 kV) to U1: at about 25 ppm/V the reading moves by 0.82 % with the voltage, more than 0.2 %
+  warning    PAS-23 #t7s    R1, R2, R3 and R4 are thick film resistors with up to 330 V across in the divider from /BUS (1.323 kV at the full scale of the ADC) to U1: at about 25 ppm/V the reading moves by 0.82 % with the voltage, more than 0.2 %
                             part R1, part R2, part R3, part R4
                             related: net /BUS, part U1
                             /BUS voltage = 1.323 kV (assumed the divider brings the full scale of the ADC)

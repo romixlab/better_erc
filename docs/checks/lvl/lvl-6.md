@@ -40,7 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-6_free_bank`
 
 ```text
-  suggestion LVL-6 #rve     R1 and R2 brings U1.16 (GPIOL_66) to +3V3 (3.3 V), but U1 has 2 free pins on VCCIO1B at that rail: the line would need no shifting there
+  suggestion LVL-6 #rve     R1 and R2 bring U1.16 (GPIOL_66) to +3V3 (3.3 V), but U1 has 2 free pins on VCCIO1B at that rail: the line would need no shifting there
                             part R1, part R2
                             related: net +3V3, part U1, pin U1.16
                             U1 VCCIO1B = DST8 figure 30 p. 51, table 10 p. 13 (partdb builtin:efinix/t8.toml T8Q144)
@@ -52,6 +52,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U1 VCCIO1E = DST8 figure 30 p. 51, table 10 p. 13 (partdb builtin:efinix/t8.toml T8Q144)
                             fix: move the lines to free pins of a bank at +1V8 (1.8 V) and drop U2, once the clock and register features of that bank are checked
                             input in1:8bb28d1a296e198d
+```
+
+### `lvl-6_shared_free_pins`
+
+```text
+  suggestion LVL-6 #adw     U2 brings U1.5 (GPIOL_10) and U1.6 (GPIOL_11) to +1V8 (1.8 V), but U1 has 2 free pins on VCCIO1E at that rail: the lines would need no shifting there
+                            part U2
+                            related: net +1V8, part U1, pin U1.5, pin U1.6
+                            U1 VCCIO1E = DST8 figure 30 p. 51, table 10 p. 13 (partdb builtin:efinix/t8.toml T8Q144)
+                            fix: move the lines to free pins of a bank at +1V8 (1.8 V) and drop U2, once the clock and register features of that bank are checked
+                            input in1:1d67046f5641519c
 ```
 
 <!-- berc:generated-end -->

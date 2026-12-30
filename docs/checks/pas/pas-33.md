@@ -8,7 +8,7 @@
 
 **Missing:** the band of a radio; filters in signal lines, for which no frequency to block is stated; the harmonics of a converter; most inductor series have no self-resonance in the part data.
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data, passive roles, passive technology.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology.
 
 <!-- berc:facts-end -->
 

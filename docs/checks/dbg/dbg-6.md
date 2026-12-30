@@ -46,6 +46,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a divider from the input to a free ADC pin, such as U1.14 (PA3) and U1.24 (PB12), with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
 ```
 
+### `dbg-6_unknown_adc_pins`
+
+```text
+  suggestion DBG-6 #dz8     +VIN feeds U2 from J1, and no ADC input measures it: U1 cannot tell a weak supply from a good one
+                            net +VIN
+                            related: part J1, part U1, part U2
+                            fix: a divider from the input to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too
+```
+
 ### `dbg-6_unmeasured_rails`
 
 <div class="berc-sheet" markdown>

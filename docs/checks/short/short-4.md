@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5, IMP-6 |
 
-**Data it needs:** graph, part classes, values, rails.
+**Data it needs:** graph, part classes, values, rails, signal following.
 
 <!-- berc:facts-end -->
 
@@ -64,6 +64,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-4_power_rating`
 
 ```text
+  error      SHORT-4 #hfe   +24V to GND through R15, R16 (2 kΩ): 12 mA from 24 V; R15 dissipates 144 mW and is rated for 125 mW; R16 dissipates 144 mW and is rated for 125 mW (estimate)
+                            net +24V, net GND, part R15, part R16
+                            path resistance = 2 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 24 V (derived voltage from the net name)
+                            R15 rated power = 125 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            R16 rated power = 125 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
   error      SHORT-4 #bj2   +24V to GND through R8 (1 kΩ): 24 mA from 24 V; R8 dissipates 576 mW and is rated for 125 mW (estimate)
                             net +24V, net GND, part R8
                             path resistance = 1 kΩ (derived the Value fields along the path, in series)
@@ -78,6 +85,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
 ```
 
-SHORT-4 also fires on the test schematics of other checks: `ana-14_common_mode`, `ana-8_input_beyond_supply`, `rate-22_zener_power`, `rate-2_resistor_power`, `rate-2_supply_shunts`.
+SHORT-4 also fires on the test schematics of other checks: `ana-14_common_mode`, `ana-8_input_beyond_supply`, `rate-22_zener_power`, `rate-2_supply_shunts`.
 
 <!-- berc:generated-end -->

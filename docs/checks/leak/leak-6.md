@@ -8,7 +8,7 @@
 
 **Missing:** pulls that the firmware turns on in an MCU.
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, project file: nets.sleep.
+**Data it needs:** graph, part classes, values, rails, rail voltages, project file: nets.sleep.
 
 <!-- berc:facts-end -->
 

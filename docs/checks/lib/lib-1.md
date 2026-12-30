@@ -64,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:e9e7c4afab12eae9
 ```
 
-LIB-1 also fires on the test schematics of other checks: `boot-9_loaded_straps`, `clk-5_internal_pull`, `clk-5_known_parts`, `err-1_errata_in_the_circuit`, `err-1_mcu_errata`, `eth-10_power_class`, `io-17_pull_window`, `leak-4_closed_contacts`, `lib-11_transistor_pads`, `logic-6_pin_currents`, `logic-7_fan_tach`, `mem-3_internal_pulls`, `mem-5_detect_polarity`, `rail-18_module_schematic`, `rate-18_load_current`, `rate-23_optocoupler_drive`, `rate-5_mosfet_heat`, `rate-5_shared_and_switched`, `rate-7_dimmed_leds`, `rate-7_led_brightness`, `short-6_shared_supply_pins`.
+LIB-1 also fires on the test schematics of other checks: `boot-9_loaded_straps`, `clk-5_internal_pull`, `clk-5_known_parts`, `err-1_errata_in_the_circuit`, `err-1_mcu_errata`, `err-1_mii_series_resistors`, `eth-10_power_class`, `io-17_pull_window`, `leak-4_closed_contacts`, `lib-11_transistor_pads`, `logic-6_pin_currents`, `logic-7_fan_tach`, `mem-3_internal_pulls`, `mem-5_detect_polarity`, `rail-18_module_schematic`, `rate-18_load_current`, `rate-23_optocoupler_drive`, `rate-5_mosfet_heat`, `rate-5_shared_and_switched`, `rate-7_dimmed_leds`, `rate-7_led_brightness`, `short-6_shared_supply_pins`.
 
 <!-- berc:generated-end -->

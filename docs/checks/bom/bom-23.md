@@ -8,7 +8,7 @@
 
 **Missing:** the pinout of order codes without pad names in the part data; another package with as many leads; differing port counts.
 
-**Data it needs:** graph, part classes, part data.
+**Data it needs:** graph, part classes.
 
 <!-- berc:facts-end -->
 

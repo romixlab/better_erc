@@ -68,13 +68,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BOOT-10 #j0e   U5 has no external pull-up at U5.8 (CRESET_B), which its configuration guide asks for: the FPGA may not configure
                             part U5
                             related: pin U5.8
-                            U5.8 rule = FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it (partdb builtin:lattice/ice40.toml iCE40)
+                            U5.8 rule = FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it (partdb builtin:lattice/ice40.toml iCE40 UltraPlus)
                             fix: a pull-up at each of these pins, with the value of the configuration guide
                             input in1:b0a2e9e1c7285659
   error      BOOT-10 #ph0   U9 has no external pull-up at U9.8 (CRESET_B), which its configuration guide asks for: the FPGA may not configure
                             part U9
                             related: pin U9.8
-                            U9.8 rule = FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it (partdb builtin:lattice/ice40.toml iCE40)
+                            U9.8 rule = FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it (partdb builtin:lattice/ice40.toml iCE40 UltraPlus)
                             fix: a pull-up at each of these pins, with the value of the configuration guide
                             input in1:b0a2e9e1c7285659
 ```
@@ -85,19 +85,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BOOT-10 #20y   U12 does not load its configuration from the flash U13 at its SPI_SS: its mode pins select SPI slave, in which it waits for a controller to send the configuration
                             part U12
                             related: part R8, part U13, pin U12.16
-                            U12 modes = FPGA-TN-02001 section 3 p. 10, table 9.1 p. 19 (partdb builtin:lattice/ice40.toml iCE40)
+                            U12 modes = FPGA-TN-02001 section 3 p. 10, table 9.1 p. 19; 6 kΩ stays below 0.8 V (FPGA-DS-02008 table 4.13 p. 34) with the largest pull-up current of 128 µA (table 4.5 p. 32) (partdb builtin:lattice/ice40.toml iCE40 UltraPlus)
                             fix: the levels of a mode that reads the flash, such as SPI master: SPI_SS high
                             input in1:696dd38e5d0e8330
   error      BOOT-10 #8vx   U1 does not load its configuration from the flash U2 at its SS_N: its mode pins select SPI passive x1, in which it waits for a controller to send the configuration
                             part U1
                             related: part R1, part U2, pin U1.30, pin U1.33, pin U1.71, pin U1.72
-                            U1 modes = AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside (partdb builtin:efinix/t8.toml T8Q144)
+                            U1 modes = AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside; 8 kΩ stays below 0.8 V (table 33 p. 33) against 27 kΩ (table 36 p. 33) to 3.47 V (partdb builtin:efinix/t8.toml T8Q144)
                             fix: the levels of a mode that reads the flash, such as SPI active x1: SS_N, CBUS2, CBUS1 and CBUS0 high
                             input in1:0aef5716245a3b6f
   error      BOOT-10 #zp9   U3 does not load its configuration from the flash U4 at its SS_N: its mode pins select SPI active x4, but U3.19 (CDI3) and U3.20 (CDI2) do not reach the flash
                             part U3
                             related: part R2, part R3, part U4, pin U3.19, pin U3.20, pin U3.30, pin U3.33, pin U3.71, pin U3.72
-                            U3 modes = AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside (partdb builtin:efinix/t8.toml T8Q144)
+                            U3 modes = AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside; 8 kΩ stays below 0.8 V (table 33 p. 33) against 27 kΩ (table 36 p. 33) to 3.47 V (partdb builtin:efinix/t8.toml T8Q144)
                             fix: the levels of a mode that reads the flash, such as SPI active x1: SS_N, CBUS2, CBUS1 and CBUS0 high
                             input in1:af9a8e6f69d50e71
 ```

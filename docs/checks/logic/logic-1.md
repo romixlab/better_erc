@@ -8,7 +8,7 @@
 
 **Missing:** levels that go through a logic gate, outputs that exclude each other for another reason than a shared rail, a table of every output with more than one load.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
 <!-- berc:facts-end -->
 

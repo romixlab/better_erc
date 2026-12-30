@@ -39,6 +39,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: flash pages reserved for the log in the firmware plan, a small FRAM or EEPROM, or a cell or capacitor on VBAT
 ```
 
-DBG-24 also fires on the test schematics of other checks: `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-4_crystal_pin_loads`, `dbg-6_free_adc_pin`, `dbg-6_unmeasured_rails`, `err-1_mcu_errata`, `i2c-12_smbus_devices`, `mux-7_signal_on_two_pins`, `mux-8_tolerant_pins`, `short-3_branches`.
+DBG-24 also fires on the test schematics of other checks: `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-4_crystal_pin_loads`, `dbg-6_free_adc_pin`, `dbg-6_unmeasured_rails`, `err-1_mcu_errata`, `err-1_mii_series_resistors`, `i2c-12_smbus_devices`, `mux-7_signal_on_two_pins`, `mux-8_tolerant_pins`, `short-3_branches`.
 
 <!-- berc:generated-end -->

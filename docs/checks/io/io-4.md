@@ -8,7 +8,7 @@
 
 **Missing:** a multiplexer or analog switch that joins two voltage levels, a half bridge with both transistors on, shift registers with random outputs, the reset states of STM32 ports as part data.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states. **Folds in:** [`IO-5`](io-5.md).
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`IO-5`](io-5.md).
 
 <!-- berc:facts-end -->
 

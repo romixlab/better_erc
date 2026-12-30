@@ -112,4 +112,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:bf4b5506ec80a0d3
 ```
 
+### `err-1_mii_series_resistors`
+
+```text
+  warning    ERR-1 #9e5     U1 has erratum 2.2.27, which touches this circuit: U1.4 (PC2_C) and U1.5 (PC3_C) wired to the PHY U2; MII does not work on these two pins
+                            part U1
+                            related: part U2, pin U1.4, pin U1.5
+                            U1 erratum = ES0392 section 2.2.27 p. 17 (partdb builtin:st/stm32h743.toml STM32H743)
+                            fix: RMII instead of MII, or a package that has PC2 and PC3 themselves
+                            input in1:0a90acb0b5f36971
+```
+
 <!-- berc:generated-end -->

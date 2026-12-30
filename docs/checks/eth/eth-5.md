@@ -54,7 +54,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: the capacitor to the chassis ground
   suggestion ETH-5 #cz2     C4 terminates the cable side of an Ethernet port and is rated 500 V, below 2 kV
                             part C4
-                            rated voltage = 500 V (sch eth-5_bob_smith.kicad_sch)
+                            rated voltage of C4 = 500 V (sch eth-5_bob_smith.kicad_sch)
                             least rated voltage = 2 kV (derived ETH-5 default)
                             fix: a 1 nF capacitor rated for 2 kV or more
   suggestion ETH-5 #grx     T4.7 (RDCT) is a centre tap on the side of the PHY and is terminated to CHASSIS through C5: the Bob Smith network belongs on the side of the cable
@@ -76,7 +76,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion ETH-5 #0s0     C1 terminates the cable side of an Ethernet port and is rated 500 V, below 2 kV
                             part C1
-                            rated voltage = 500 V (sch eth-5_termination_inside.kicad_sch)
+                            rated voltage of C1 = 500 V (sch eth-5_termination_inside.kicad_sch)
                             least rated voltage = 2 kV (derived ETH-5 default)
                             fix: a 1 nF capacitor rated for 2 kV or more
   suggestion ETH-5 #rt5     Ethernet jack J1 has its termination inside, which returns through J1.8 (GND): connected to nothing, so the termination has no return

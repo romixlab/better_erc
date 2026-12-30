@@ -35,6 +35,15 @@ A signal that may need inverting, and a net to a part that is new to the team, a
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-12` reports on it.
 
+### `dbg-12_pull_up_array`
+
+```text
+  suggestion DBG-12 #nmq    places where a change after assembly takes a wire or a cut trace: no footprint bypasses a channel of U1
+                            part U1
+                            related: pin U1.4, pin U1.5, pin U1.6, pin U1.7
+                            fix: an unfitted 0 Ω footprint across a translator channel, where both sides stand the higher level
+```
+
 ### `dbg-12_rework_footprints`
 
 ```text

@@ -8,7 +8,7 @@
 
 **Missing:** core loss.
 
-**Data it needs:** graph, part classes, values, rail voltages, pin roles, signal following, passive technology, part data, project file: nets.current. **Folds in:** [`RATE-15`](rate-15.md).
+**Data it needs:** graph, part classes, rail voltages, pin roles, signal following, passive technology, project file: nets.current. **Folds in:** [`RATE-15`](rate-15.md).
 
 <!-- berc:facts-end -->
 

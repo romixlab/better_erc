@@ -26,6 +26,14 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."CLK-7"]`, or for one run with `--set CLK-7.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `CLK-7.series_ohms` | 1000 Ω | the largest series resistor through which a capacitor on its far side still filters the pin |
+
 ## Facts about the board
 
 What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
@@ -47,9 +55,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net /RST1, pin U1.3
                             capacitor on the reset pin = behind a series resistor (datasheet DS70005439B section 9 p. 26, p. 31, 470 Ω to 1 kΩ in between)
                             fix: 100 nF to ground behind a series resistor of 470 Ω to 1 kΩ, with the programmer on the side of the pin: a capacitor straight on the pin keeps it from moving fast enough
-  warning    CLK-7 #qcg     U5.3 (NRST) on /RST5: an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered (also CLK-6)
-                            net /RST5, pin U5.3
-                            fix: 10-100 nF to ground (1 µF where a power-up delay is wanted), within what the drivers can pull low
 ```
 
 ### `clk-7_reset_capacitors`

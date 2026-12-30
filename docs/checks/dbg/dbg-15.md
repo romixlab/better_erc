@@ -46,6 +46,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a resistor on a free pin that only one of the builds fits, or a divider on an ADC pin with a value per build
 ```
 
+### `dbg-15_unfitted_memory`
+
+```text
+  suggestion DBG-15 #6vh    `Full` and `Lite` differ in U6, driven by U5, and no strap or divider on a pin of U5 differs with them: the firmware cannot tell which build it runs on
+                            part U5
+                            related: part U6, pin U5.6
+                            fix: a resistor on a free pin that only one of the builds fits, or a divider on an ADC pin with a value per build
+```
+
 ### `dbg-15_values`
 
 ```text

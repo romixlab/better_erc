@@ -49,19 +49,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    HS-3 #nhg      clock J2.5 (CLK) comes from U1 straight, but J2.1 (DAT2), J2.2 (DAT3/CD), J2.3 (CMD), J2.7 (DAT0) and J2.8 (DAT1) (DAT2, DAT3/CD, CMD, DAT0, DAT1) through U8: the skew between them comes off the setup or hold time
+  warning    HS-3 #nhg      clock J2.5 (CLK) comes from U1 straight, but J2.1 (DAT2), J2.2 (DAT3/CD), J2.3 (CMD), J2.7 (DAT0) and J2.8 (DAT1) through U8: the skew between them comes off the setup or hold time
                             part J2, pin J2.1, pin J2.2, pin J2.3, pin J2.5, pin J2.7, pin J2.8
                             related: part U1, part U8
                             max_series = 220 Ω (derived HS-3 default)
                             fix: clock and data through the same kind of part, best through channels of one package; for a slow bus state `speed` of the clock net in the project file
                             input in1:ab69389763ea20d3
-  warning    HS-3 #pyz      clock U5.6 (CLK) comes from U1 through U9, but U5.5 (DI) (DI) straight: the skew between them comes off the setup or hold time
+  warning    HS-3 #pyz      clock U5.6 (CLK) comes from U1 through U9, but U5.5 (DI) straight: the skew between them comes off the setup or hold time
                             part U5, pin U5.5, pin U5.6
                             related: part U1, part U9
                             max_series = 220 Ω (derived HS-3 default)
                             fix: clock and data through the same kind of part, best through channels of one package; for a slow bus state `speed` of the clock net in the project file
                             input in1:91a4172acf6cd817
-  warning    HS-3 #77y      clock U7.6 (CLK) comes from U1 straight, but U7.5 (DI) (DI) through R1: the skew between them comes off the setup or hold time
+  warning    HS-3 #77y      clock U7.6 (CLK) comes from U1 straight, but U7.5 (DI) through R1: the skew between them comes off the setup or hold time
                             part U7, pin U7.5, pin U7.6
                             related: part R1, part U1
                             max_series = 220 Ω (derived HS-3 default)
@@ -72,7 +72,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `hs-3_quad_spi`
 
 ```text
-  warning    HS-3 #k53      clock U2.6 (CLK) comes from U1 through U7, but U2.2 (DO/IO1), U2.3 (~{WP}/IO2) and U2.7 (~{HOLD}/IO3) (DO/IO1, ~{WP}/IO2, ~{HOLD}/IO3) straight: the skew between them comes off the setup or hold time
+  warning    HS-3 #k53      clock U2.6 (CLK) comes from U1 through U7, but U2.2 (DO/IO1), U2.3 (~{WP}/IO2) and U2.7 (~{HOLD}/IO3) straight: the skew between them comes off the setup or hold time
                             part U2, pin U2.2, pin U2.3, pin U2.6, pin U2.7
                             related: part U1, part U7
                             max_series = 220 Ω (derived HS-3 default)
