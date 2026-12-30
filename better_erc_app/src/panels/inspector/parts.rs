@@ -7,6 +7,7 @@ use crate::session::{Focus, Request};
 use better_erc::analysis::power_tree::Span;
 use better_erc::model::Fact;
 use better_erc::workspace::query::{Named, Supply};
+use better_erc::workspace::{Item, ItemRef};
 use egui::{Align, Label, Layout, Rect, Response, RichText, Sense, Ui, UiBuilder, pos2, vec2};
 use ve_theme::UiExt;
 use ve_theme::props::{Facts, FactsUi, SubPane};
@@ -17,14 +18,31 @@ pub(crate) const NO_NAME: &str = "The symbol gives the pin no name";
 const RIGHT: f32 = 74.0;
 const LINE: f32 = 20.0;
 
-/// The name of the item, and what kind of item it is
-pub(crate) fn title(ui: &mut Ui, name: &str, kind: &str, about: &str) {
+/// The name of the item, and what kind of item it is; with the board that `on` is on, where boards have colours
+pub(crate) fn title(
+    ui: &mut Ui,
+    (name, on): (&str, Option<&ItemRef>),
+    kind: &str,
+    about: &str,
+) {
     ui.section_header(name, format!("The selected {kind}"));
-    if about.is_empty() {
-        ui.muted_label(kind);
-    } else {
-        ui.muted_label(format!("{kind} · {about}"));
-    }
+    let text = match about {
+        "" => kind.to_owned(),
+        about => format!("{kind} · {about}"),
+    };
+    let Some(on) = on.filter(|on| draw::BoardInks::of(ui).mark(on).is_some()) else {
+        ui.muted_label(text);
+        return;
+    };
+    ui.horizontal_wrapped(|ui| match on.item {
+        Item::Board => {
+            draw::on_board(ui, on, text);
+        }
+        _ => {
+            ui.muted_label(text);
+            draw::on_board(ui, on, format!("on {}", on.board.name));
+        }
+    });
 }
 
 /// A box with a list in it, its title with how many there are

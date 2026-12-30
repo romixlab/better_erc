@@ -1,5 +1,6 @@
 //! The Sheets page on the test schematics: a file for each thing it does. This one has what they share.
 
+mod boards;
 mod canvas;
 mod changes;
 mod details;

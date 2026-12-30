@@ -159,6 +159,9 @@ fn turn(
         words::changed(&row.key)
     };
     let does = format!("Click: {turned}. The other switches stay.");
+    if row.key.kind == SwitchKind::Board {
+        draw::board_mark(ui, &row.item.item);
+    }
     let response = ui.add(Switch::new(&mut is_usual, text).tooltip(does));
     response.widget_info(|| {
         WidgetInfo::selected(WidgetType::Checkbox, ui.is_enabled(), is_usual, &row.label)

@@ -35,7 +35,8 @@ pub(crate) fn show(
     out: &mut Vec<Request>,
 ) {
     let part = &more.part;
-    title(ui, &format!("{}.{}", part.name, pin.number), "pin", "");
+    let name = format!("{}.{}", part.name, pin.number);
+    title(ui, (&name, Some(&part.item)), "pin", "");
     facts(ui, |f| {
         f.row("Part", |ui| {
             draw::name(ui, focus, part, &[], out);

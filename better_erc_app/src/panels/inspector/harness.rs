@@ -78,7 +78,7 @@ fn section(
     let Some(first) = star.first() else {
         return;
     };
-    parts::title(ui, &first.name, "harness", first.kind.name());
+    parts::title(ui, (&first.name, None), "harness", first.kind.name());
     if let [one] = star {
         ui.label(between(diagram, one));
     } else {
@@ -139,7 +139,8 @@ fn net(
             });
             if end.net.item != line.net.item || line.far.is_some() {
                 ui.horizontal(|ui| {
-                    ui.muted_label(format!("on {}", end.net.item.board.name));
+                    let on = &end.net.item;
+                    draw::on_board(ui, on, format!("on {}", on.board.name));
                     draw::name(ui, focus, end.net, &line.members, out);
                 });
             }

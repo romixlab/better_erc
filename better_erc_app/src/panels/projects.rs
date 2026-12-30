@@ -1,6 +1,7 @@
 //! The open projects as tabs in the top bar. The views show the project of the tab in front, with the boards linked to
 //! it.
 
+use crate::draw::BoardInks;
 use crate::session::{Request, Session};
 use better_erc::workspace::{LoadState, ProjectInfo, ProjectName, Scope};
 use ve_theme::topbar::{DocMenuEntry, DocTab, DocTabs, DocTabsOutput};
@@ -48,8 +49,8 @@ impl ProjectTabs {
         }
     }
 
-    /// The tabs for the top bar
-    pub(crate) fn strip(&self) -> DocTabs<'_> {
+    /// The tabs for the top bar, each in the colour of the project's first board
+    pub(crate) fn strip(&self, inks: &BoardInks) -> DocTabs<'_> {
         let mut strip = DocTabs::new()
             .kind("projects")
             .new_button(OPEN)
@@ -59,6 +60,9 @@ impl ProjectTabs {
             ));
         for shown in &self.tabs {
             let mut tab = DocTab::new(&shown.id, &shown.id).path(&shown.path);
+            if let Some(color) = inks.project(&shown.name) {
+                tab = tab.color(color);
+            }
             if let Some((text, why)) = &shown.tag {
                 tab = tab.tag(text, why);
             }

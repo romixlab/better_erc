@@ -113,9 +113,9 @@ fn one(
             drawn::show(ui, focus, own, out);
             return;
         }
-        What::Other(name) => parts::title(ui, name, "item", ""),
+        What::Other(name) => parts::title(ui, (name, None), "item", ""),
         What::Gone(name) => {
-            parts::title(ui, name, "item", "");
+            parts::title(ui, (name, None), "item", "");
             ui.muted_label("The design has this item no more.");
             return;
         }

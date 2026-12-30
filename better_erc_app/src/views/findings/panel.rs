@@ -39,6 +39,13 @@ impl GroupFilter for FindingsFilter {
             FindingsFilter::Sheet(sheet) => format!("Sheet {}", sheet.name),
         }
     }
+
+    fn item(&self) -> Option<&ItemRef> {
+        match self {
+            FindingsFilter::Sheet(sheet) => Some(&sheet.item),
+            FindingsFilter::Check(_) | FindingsFilter::Severity(_) => None,
+        }
+    }
 }
 
 impl FindingsFilter {

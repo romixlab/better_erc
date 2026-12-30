@@ -33,6 +33,7 @@ impl<F: GroupFilter> Filtered<'_, F> {
             depth: 0,
             is_on: true,
             is_current,
+            about: None,
         };
         let response = row.show(ui);
         if response.clicked() && !is_current {

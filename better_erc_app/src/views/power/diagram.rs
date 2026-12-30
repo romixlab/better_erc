@@ -4,6 +4,7 @@ use super::backfeed::{Backfeed, Fed};
 use super::query::{
     At, Click, Output, Part, Position, PowerMap, Rail, Source, Switch as Contact, bare, board_of,
 };
+use crate::draw::BoardInks;
 use better_erc::analysis::feed::SourceKind;
 use better_erc::workspace::query::{Named, Supply};
 use better_erc::workspace::{ItemRef, ProjectName};
@@ -43,15 +44,21 @@ pub(in crate::views) struct Asked {
 }
 
 impl Picture {
-    /// The picture of `maps`; the nodes in `turned` are folded where they would be open and the other way round
-    pub(in crate::views) fn new(maps: &[PowerMap], turned: &BTreeSet<String>) -> Self {
-        Self::with(maps, turned, |_| {})
+    /// The picture of `maps`; the nodes in `turned` are folded where they would be open and the other way round, and the
+    /// frame of a board has its colour of `inks`
+    pub(in crate::views) fn new(
+        maps: &[PowerMap],
+        turned: &BTreeSet<String>,
+        inks: &BoardInks,
+    ) -> Self {
+        Self::with(maps, turned, inks, |_| {})
     }
 
     /// The picture with what `more` adds to each map
     pub(in crate::views) fn with(
         maps: &[PowerMap],
         turned: &BTreeSet<String>,
+        inks: &BoardInks,
         mut more: impl FnMut(&mut Draw<'_>),
     ) -> Self {
         let rails: usize = maps.iter().map(|m| m.rails.len()).sum();
@@ -78,6 +85,7 @@ impl Picture {
                 map,
                 index,
                 turned,
+                inks,
                 is_compact: rails > OPEN_RAILS_MAX,
                 has_frames: boards > 1,
                 extra: BTreeSet::new(),
@@ -145,6 +153,7 @@ pub(in crate::views) struct Draw<'a> {
     map: &'a PowerMap,
     index: usize,
     turned: &'a BTreeSet<String>,
+    inks: &'a BoardInks,
     /// Nodes start folded
     is_compact: bool,
     has_frames: bool,
@@ -161,8 +170,11 @@ impl Draw<'_> {
             for board in &map.boards {
                 let id = FrameId::from(board.item.to_string().as_str());
                 self.keep(Item::Frame(id.clone()), vec![board.item.clone()]);
-                let frame = Frame::new(id, board.name.as_str())
+                let mut frame = Frame::new(id, board.name.as_str())
                     .tooltip(format!("The supplies on board {}", board.name));
+                if let Some(color) = self.inks.text(&board.item) {
+                    frame = frame.color(color);
+                }
                 self.picture.diagram.frame(frame);
             }
         }

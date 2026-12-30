@@ -138,6 +138,7 @@ fn row(
         depth: 0,
         is_on: true,
         is_current,
+        about: None,
     }
     .show(ui)
 }

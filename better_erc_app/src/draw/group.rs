@@ -1,8 +1,9 @@
 //! A page's panel: the groups a click filters the page by, and the chip that shows the filter in a view's toolbar.
 
+use super::board::{BoardInks, MARK, board_mark, board_text, paint_mark};
 use super::sign::{Side, with_icon};
 use crate::session::{GroupFilter, Request};
-use better_erc::workspace::Scope;
+use better_erc::workspace::{Item, ItemRef, Scope};
 use egui::{
     Button, CornerRadius, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
     WidgetText, WidgetType, pos2, vec2,
@@ -63,6 +64,7 @@ impl<F: GroupFilter> Filtered<'_, F> {
         let is_current = self.current == Some(&group.filter);
         let is_on = is_current || group.count != GroupCount::Known(0);
         let label = group.filter.label();
+        let is_dimming = group.filter.is_dimming();
         let count = match &group.count {
             GroupCount::Known(count) | GroupCount::Inside(count) => count.to_string(),
             GroupCount::Text(text) => text.clone(),
@@ -75,6 +77,7 @@ impl<F: GroupFilter> Filtered<'_, F> {
             depth: 0,
             is_on,
             is_current,
+            about: group.filter.item(),
         };
         let response = row.show(ui);
         if response.clicked() {
@@ -91,9 +94,11 @@ impl<F: GroupFilter> Filtered<'_, F> {
                 if let GroupCount::Unknown(why) = &group.count {
                     ui.label(format!("How many is not known: {why}"));
                 }
-                ui.muted_label(match is_current {
-                    true => "Click: show everything again",
-                    false => "Click: show only these",
+                ui.muted_label(match (is_current, is_dimming) {
+                    (true, false) => "Click: show everything again",
+                    (false, false) => "Click: show only these",
+                    (true, true) => "Click: dim nothing",
+                    (false, true) => "Click: bring it out and dim the rest",
                 });
             })
             .on_disabled_hover_text(format!("{label}: {}\nNone here", group.help))
@@ -103,14 +108,27 @@ impl<F: GroupFilter> Filtered<'_, F> {
     pub fn chip(&self, ui: &mut Ui, out: &mut Vec<Request>) {
         let Some(filter) = self.current else { return };
         let label = filter.label();
+        if let Some(item) = filter.item().filter(|i| names_board(&label, i)) {
+            board_mark(ui, item);
+        }
         let t = ui.tokens();
         let ink = t.legible(t.colors.text, t.colors.selection);
         let text = with_icon(ui, (Side::After, ph::X), &label, ink);
         let chip = ui
             .add(Button::new(text).fill(t.colors.selection))
             .on_hover_ui(|ui| {
-                ui.label(format!("The page is filtered by {label}"));
-                ui.muted_label("Click: show everything again");
+                let (state, click) = match filter.is_dimming() {
+                    true => (
+                        format!("The page brings out {label} and dims the rest"),
+                        "Click: dim nothing",
+                    ),
+                    false => (
+                        format!("The page is filtered by {label}"),
+                        "Click: show everything again",
+                    ),
+                };
+                ui.label(state);
+                ui.muted_label(click);
             });
         let name = format!("Clear the page's filter: {label}");
         chip.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, &name));
@@ -143,6 +161,15 @@ pub struct PanelRow<'a> {
     pub is_on: bool,
     /// Whether the page shows it now
     pub is_current: bool,
+    /// The item the row is about: its board gets a mark where the label names it, and as the `board/` before the item's
+    /// name its colour
+    pub about: Option<&'a ItemRef>,
+}
+
+/// Whether `label`, the name of `item`, is or has the name of its board, as `io /sensors` has: the mark goes with it
+fn names_board(label: &str, item: &ItemRef) -> bool {
+    let board = format!(" {} ", item.board.name);
+    item.item == Item::Board || format!(" {label} ").contains(&board)
 }
 
 impl PanelRow<'_> {
@@ -201,9 +228,28 @@ impl PanelRow<'_> {
         let right = rect.right() - t.space.m - count.size().x;
         let at = pos2(right, middle - count.size().y / 2.0);
         ui.painter().galley(at, count, t.colors.text_muted);
-        let from = place.right() + t.space.m;
+        let mut from = place.right() + t.space.m;
+        if let Some(color) = self
+            .about
+            .filter(|about| names_board(self.label, about))
+            .and_then(|board| BoardInks::of(ui).mark(board))
+        {
+            paint_mark(ui.painter(), pos2(from + MARK / 2.0, middle), color);
+            from += MARK + t.space.s;
+        }
         let room = (right - t.space.m - from).max(0.0);
-        let name = WidgetText::from(RichText::new(self.label).color(ink));
+        let ground = is_current.then_some((t.colors.selection, ink));
+        // A row that takes no click is quiet as a whole
+        let about = self.about.filter(|_| is_on);
+        let coloured = about.and_then(|about| {
+            board_text(ui, &about.project, self.label, ground, |text| {
+                text.color(ink)
+            })
+        });
+        let name = coloured.map_or_else(
+            || WidgetText::from(RichText::new(self.label).color(ink)),
+            WidgetText::from,
+        );
         let name = name.into_galley(ui, Some(TextWrapMode::Truncate), room, TextStyle::Body);
         let at = pos2(from, middle - name.size().y / 2.0);
         ui.painter().galley(at, name, ink);

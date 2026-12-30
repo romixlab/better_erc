@@ -3,6 +3,7 @@
 use super::query::{Controller, McuQuery, Mcus};
 use crate::draw::{Filtered, Group, GroupCount, content};
 use crate::session::{GroupFilter, Request, Session};
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Named;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
@@ -20,6 +21,10 @@ pub struct McuFilter(pub Named);
 impl GroupFilter for McuFilter {
     fn label(&self) -> String {
         self.0.name.clone()
+    }
+
+    fn item(&self) -> Option<&ItemRef> {
+        Some(&self.0.item)
     }
 }
 

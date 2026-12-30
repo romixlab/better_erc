@@ -247,6 +247,11 @@ impl SheetsView {
 fn path(ui: &mut Ui, session: &Session, (scope, trees): (&Scope, &[SheetTree])) {
     let chosen = session.filters(scope).sheets;
     if let Some(sheet) = query::shown(trees, chosen.as_ref()) {
+        let item = &sheet.sheet.item;
+        if draw::board_mark(ui, item).is_some() {
+            ui.label(&item.board.name)
+                .on_hover_text("The board the sheet is of");
+        }
         ui.label(&sheet.sheet.name);
         ui.muted_label(&sheet.file);
     }
