@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Centre taps of a current-mode Ethernet PHY on a rail of a voltage its drivers do not take are found (ETH-1).
 - Jacks with the termination inside are checked for its return; PoE capacitors to the chassis for their rating (ETH-5).
+- A PoE class below the stated power, a reserved class, and a cable side on a chassis or debug header are found (ETH-10).
 
 ## [0.35.0] - 2026-12-30
 
