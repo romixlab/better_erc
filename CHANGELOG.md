@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A project file states pulls and levels inside a part, and the card-detect level firmware expects (CFG-2).
 - A switch contact with a stated pull inside the MCU is no finding (MEM-3).
 - A card-detect level with a card that firmware does not expect is found (MEM-5).
+- A DRAM reset or clock enable that the controller holds low from power-up is no finding (MEM-10).
 - An Ethernet PHY reset that ends before the time the datasheet asks for is found (ETH-12).
 
 ## [0.35.0] - 2026-12-30

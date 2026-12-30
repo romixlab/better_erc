@@ -1,0 +1,4 @@
+[parts.U1.holds]
+DDR_RESETN = "low"
+DDR_CKE = "low"
+DDR_CKE2 = "pull_down"
