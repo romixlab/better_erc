@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `LAY-6` finds marks past the edge of the board.
 - `LAY-15` finds the body of a part under a screw.
 - `LAY-18` finds signals under the load capacitors of a crystal.
+- `LAY-25` counts the heat of diodes in series with a supply.
 
 ## [0.35.0] - 2026-12-30
 
