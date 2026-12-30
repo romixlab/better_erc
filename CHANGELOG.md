@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An SPI used as SPI and I2S, or a USB controller on two PHYs, is reported (MUX-7).
 - The straps IO0 and IO12 of the ESP32-WROOM-32E are judged at their wrong level (BOOT-3, BOOT-5, MUX-4).
 - BOOT-6 follows switches whose select rests on another throw and parts whose supply the firmware has to turn on.
+- MUX-3 lists the unused pins of a GreenPAK beside the enables, power-goods and resets of its sheet.
 
 ### Fixed
 
