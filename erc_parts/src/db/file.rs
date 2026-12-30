@@ -721,6 +721,9 @@ impl Problems<'_> {
         }
         if let Some(strap) = &pin.strap {
             self.windows(&format!("{key}.strap.windows"), &strap.windows);
+            if strap.wrong.as_ref().is_some_and(|w| w.effect.trim().is_empty()) {
+                self.add(format!("{key}.strap.wrong.effect"), "empty");
+            }
         }
         if let Some(input) = &pin.lvds_input {
             if input.pair.trim().is_empty() {
@@ -1593,6 +1596,25 @@ doc = "DS1 table 9 p. 13"
                 "{errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn the_wrong_level_of_a_strap() {
+        let table = r#"[[part.pin]]
+names = ["IO0"]
+strap = { wrong = { level = "low", effect = "it starts its ROM", starts_rom = true } }
+doc = "DS1 table 4 p. 3"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", table, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let wrong = entries[0].data.pins.iter().find_map(|p| p.strap.as_ref()?.wrong.as_ref());
+        assert!(wrong.is_some_and(|w| w.starts_rom));
+        let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("strap.wrong.effect"), "{errors:?}");
     }
 
     #[test]

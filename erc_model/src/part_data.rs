@@ -156,6 +156,21 @@ pub struct Strap {
     /// The voltages a strap of more than two levels is read at, lowest first; empty for a plain high or low
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub windows: Vec<StrapWindow>,
+    /// The level at which the part does not start as a finished board needs it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wrong: Option<WrongLevel>,
+}
+
+/// The level of a strap that is only for service, or for another supply than the part has
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WrongLevel {
+    pub level: StrapLevel,
+    /// What it does, as the end of a sentence: `the chip starts its ROM bootloader instead of the flash`
+    pub effect: String,
+    /// It starts the ROM bootloader, so something on the board should be able to set it
+    #[serde(default)]
+    pub starts_rom: bool,
 }
 
 /// The range of voltages at a strap pin that the part reads as one mode, as shares of the pin's supply
