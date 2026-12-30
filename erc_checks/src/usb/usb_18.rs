@@ -554,6 +554,15 @@ mod tests {
         assert_eq!(found, ["USB-18:net /CC1_1|net /CC2_1|part J1"], "{found:?}");
     }
 
+    #[test]
+    fn ports_with_a_resistor_on_cc() {
+        // No port has a capacitor. J2 has 22 Ω in series with its lines; J3 has a fixed Rp and is left out
+        let found = crate::testing::fingerprints(&super::Usb18, "usb-20_dead_battery");
+        let has = |port: &str| found.iter().any(|f| f.ends_with(&format!("|part {port}")));
+        assert!(has("J2"), "{found:?}");
+        assert!(!has("J3"), "{found:?}");
+    }
+
     /// The findings on a port whose CC1 goes to an MCU's UCPD with this capacitor on it, behind the protector `U2` or
     /// not
     fn at_a_ucpd(capacitor: &str, protected: bool) -> Vec<String> {

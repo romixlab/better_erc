@@ -5,7 +5,7 @@ use super::{cc_path, connected, pin, two_way};
 use crate::Ctx;
 use erc_analysis::connector::{TypeCPin, is_plug};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
-use erc_analysis::pull::pulls;
+use erc_analysis::pull::{Pull, Pulls, pulls};
 use erc_model::class::ConnectorKind;
 use erc_model::{EcadPinType, NetId, PartClass, PartId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -97,6 +97,15 @@ pub(crate) struct CcPulls {
     pub down: BTreeMap<PartId, Option<f64>>,
 }
 
+/// The pull-ups of `on` that a pin or transistor switches onto a CC line, which runs over `line`. A resistor between
+/// two nets of the line is in series with it: a CC pin of a microcontroller behind it feeds no pull-up.
+pub(super) fn switched_onto<'p>(
+    on: &'p Pulls,
+    line: &'p BTreeSet<NetId>,
+) -> impl Iterator<Item = &'p Pull> {
+    on.switched.iter().filter(|p| !line.contains(&p.to))
+}
+
 /// The pull resistors on the CC lines of Type-C connector `connector`: both CC contacts of a receptacle, the one of a
 /// plug (its B5 is VCONN)
 pub(crate) fn cc_pulls(cx: &Ctx, connector: PartId) -> CcPulls {
@@ -112,16 +121,16 @@ pub(crate) fn cc_pulls(cx: &Ctx, connector: PartId) -> CcPulls {
         .flat_map(|n| cc_path(cx, n))
         .collect();
     let mut out = CcPulls::default();
-    for net in nets {
+    for net in &nets {
         let on = pulls(
             cx.view(),
             cx.classes(),
             cx.values(),
             cx.power(),
             cx.feeds(),
-            net,
+            *net,
         );
-        for p in on.up.iter().chain(&on.switched) {
+        for p in on.up.iter().chain(switched_onto(&on, &nets)) {
             out.up
                 .entry(p.part)
                 .or_insert_with(|| p.ohms(cx.classes(), cx.values()));
