@@ -146,13 +146,18 @@ mod tests {
 
     #[test]
     fn straps_that_no_setting_helps() {
-        // The address pin of U3 goes to a jumper, and U1 and U2 have both of its addresses. U4 and U5 have theirs on
+        // The address pins of U3 and U11 go to one jumper, and U1 and U2 have both of their addresses: one finding
+        // each, none on the two of one type. U4 and U5 have theirs on
         // one controller pin. Right: U7, whose controller can give it the address that U6 leaves free, and U8 and U9
         // with a controller pin each
         let found = fingerprints(&super::I2c5, "i2c-5_open_straps");
         assert_eq!(
             found,
-            ["I2C-5:part U1|part U2|part U3", "I2C-5:part U4|part U5"],
+            [
+                "I2C-5:part U1|part U11|part U2",
+                "I2C-5:part U1|part U2|part U3",
+                "I2C-5:part U4|part U5",
+            ],
             "{found:?}"
         );
     }
