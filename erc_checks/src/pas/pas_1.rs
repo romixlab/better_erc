@@ -7,9 +7,10 @@ use crate::{Ctx, Finding};
 use erc_analysis::calc::leakage::worst;
 use erc_analysis::passive_tech::Stated;
 use erc_analysis::pins::PinUse;
+use erc_analysis::value::format_si;
 use erc_model::part_data::Selection;
-use erc_model::passive::{ParamKind, PassiveParam};
-use erc_model::{PartId, Provenance};
+use erc_model::passive::{ParamKind, PassiveParam, PassiveValue};
+use erc_model::{PartId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Pas1;
@@ -28,6 +29,7 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
+        Need::PassiveRoles,
         Need::PassiveTech,
     ],
     overlaps: &["DEC-5", "RAIL-8"],
@@ -73,8 +75,14 @@ pub(super) fn wrong_dielectrics(cx: &Ctx) -> BTreeSet<PartId> {
         .collect()
 }
 
-/// How the parts at a pin fail its selections, for each selection that none of them meets
+/// How the parts at a pin fail its selections, for each selection that none of them meets. On a rail with capacitors
+/// of other parts, only those that serve the part of the case are named, where the roles tell.
 fn misses<'c>(cx: &Ctx, case: &Case<'c>, parts: &[PartId]) -> Vec<Miss<'c>> {
+    let serving: BTreeSet<PartId> = parts
+        .iter()
+        .copied()
+        .filter(|part| serves(cx, *part, case))
+        .collect();
     case.required
         .select
         .iter()
@@ -86,7 +94,16 @@ fn misses<'c>(cx: &Ctx, case: &Case<'c>, parts: &[PartId]) -> Vec<Miss<'c>> {
                 .collect::<Option<Vec<Miss>>>()
         })
         .flatten()
+        .filter(|miss| serving.is_empty() || serving.contains(&miss.part))
         .collect()
+}
+
+/// Whether a role of a passive is one at the part of the case
+fn serves(cx: &Ctx, passive: PartId, case: &Case) -> bool {
+    cx.passive_roles().get(passive).iter().any(|role| {
+        role.value.part == Some(case.part)
+            || role.value.serves.iter().any(|p| case.pins.contains(p))
+    })
 }
 
 /// Whether another check judges this parameter: leakage (`PAS-2`, `PAS-3`), a temperature coefficient (`PAS-22`), the
@@ -137,14 +154,69 @@ fn miss<'c>(cx: &Ctx, part: PartId, selection: &'c Selection) -> Option<Miss<'c>
     })
 }
 
-/// `Y5V`, `aluminium electrolytic`, `0.5 Ω`
+/// `Y5V`, `wet aluminium electrolytic`, `120 mΩ`
 fn shown(stated: &Stated) -> String {
     if let Some(technology) = stated.technology() {
         return technology.describe().to_owned();
     }
-    match stated.param.kind() {
-        ParamKind::Number(unit) if !unit.is_empty() => format!("{} {unit}", stated.value()),
-        _ => stated.value().to_string(),
+    match (stated.param.kind(), stated.value()) {
+        (ParamKind::Number(unit), PassiveValue::Number(n)) => quantity(*n, unit),
+        (_, value) => value.to_string(),
+    }
+}
+
+/// `70 mΩ`, `6.3 V`, `25 ppm/K`: a number without the noise of its arithmetic
+fn quantity(n: f64, unit: &str) -> String {
+    let si = match unit {
+        "Ω" => Unit::Ohm,
+        "F" => Unit::Farad,
+        "H" => Unit::Henry,
+        "V" => Unit::Volt,
+        "A" => Unit::Ampere,
+        "Hz" => Unit::Hertz,
+        "W" => Unit::Watt,
+        _ => {
+            let n = (n * 1e6).round() / 1e6;
+            return format!("{n} {unit}").trim_end().to_owned();
+        }
+    };
+    format_si(n, si)
+}
+
+/// A parameter as a reader calls it, with its article
+fn param_words(param: PassiveParam) -> String {
+    match param {
+        PassiveParam::Dcr => "a DC resistance".to_owned(),
+        PassiveParam::Esr => "a series resistance (ESR)".to_owned(),
+        PassiveParam::Tcr => "a temperature coefficient".to_owned(),
+        PassiveParam::Isat => "a saturation current".to_owned(),
+        _ => {
+            let name = param.name().replace('_', " ");
+            let article = if name.starts_with(['a', 'e', 'i', 'o', 'u']) {
+                "an"
+            } else {
+                "a"
+            };
+            format!("{article} {name}")
+        }
+    }
+}
+
+/// `a DC resistance of at most 70 mΩ`, `a dielectric that is not class 3`: what a selection asks for
+fn asked(selection: &Selection) -> String {
+    let what = param_words(selection.param);
+    let unit = match selection.param.kind() {
+        ParamKind::Number(unit) => unit,
+        ParamKind::Band if selection.param == PassiveParam::Tolerance => "%",
+        ParamKind::Band => "ppm/K",
+        _ => "",
+    };
+    let q = |n: f64| quantity(n, unit);
+    match (selection.min, selection.max) {
+        (Some(min), Some(max)) => format!("{what} of {} to {}", q(min), q(max)),
+        (Some(min), None) => format!("{what} of at least {}", q(min)),
+        (None, Some(max)) => format!("{what} of at most {}", q(max)),
+        (None, None) => format!("{what} that is {}", selection.wanted()),
     }
 }
 
@@ -169,8 +241,8 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
             )
             .input(format!("{who}.{param}"), &miss.has);
         let asked = format!(
-            "{param} {}; the datasheet says \"{}\" ({})",
-            miss.selection.wanted(),
+            "{}; the datasheet says \"{}\" ({})",
+            asked(miss.selection),
             miss.selection.says,
             miss.selection.doc
         );
@@ -197,9 +269,8 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
         f
     };
     f.fix(format!(
-        "a part with {} {}, or a waiver that says why the datasheet's condition does not hold here",
-        first.selection.param.name().replace('_', " "),
-        first.selection.wanted()
+        "a part with {}, or a waiver that says why the datasheet's condition does not hold here",
+        asked(first.selection)
     ))
     .build()
 }
@@ -228,6 +299,21 @@ mod tests {
     }
 
     #[test]
+    fn capacitors_of_other_parts_on_the_rail() {
+        // C1 is at the output of U1; C3 and C4 decouple other parts on the same rail and are left to PAS-11
+        let found = crate::testing::fingerprints(&super::Pas1, "pas-11_class_3_capacitors");
+        assert_eq!(found, ["PAS-1:part C1|pin U1.5"], "{found:?}");
+    }
+
+    #[test]
+    fn numbers_in_words() {
+        assert_eq!(super::quantity(6.300000000000001, "V"), "6.3 V");
+        assert_eq!(super::quantity(0.07, "Ω"), "70 mΩ");
+        assert_eq!(super::quantity(25.0, "ppm/K"), "25 ppm/K");
+        assert_eq!(super::quantity(2.0, ""), "2");
+    }
+
+    #[test]
     fn parts_around_converters() {
         // L1 has 120 mΩ where U1's datasheet recommends less than 70 mΩ, C34 at U3's VCC is rated for 10 V and C51 at
         // U5's VBIAS for 16 V. Right: L2 with 45 mΩ, C44 with 25 V, C61 with 50 V; nothing is known of L3 and L4
@@ -239,6 +325,9 @@ mod tests {
             .map(|f| (f.fingerprint_names(), f.severity))
             .collect();
         found.sort_by_key(|(name, _)| *name);
+        let says = |text: &str| report.findings.iter().any(|f| f.message.contains(text));
+        assert!(says("where the pin takes a DC resistance of at most 70 mΩ"));
+        assert!(says("where the pin takes a rated voltage of at least 35 V"));
         assert_eq!(
             found,
             [
