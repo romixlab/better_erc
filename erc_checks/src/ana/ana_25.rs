@@ -16,6 +16,8 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
+    // The pin data of microcontrollers and the figures of resistors are used where they are known: a chain with
+    // neither, before a converter of its own, is read all the same
     needs: &[
         Need::Graph,
         Need::PartClasses,
@@ -23,9 +25,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::PinRoles,
-        Need::PinFunctions,
         Need::Conduction,
-        Need::PassiveTech,
         Need::PartDb,
     ],
     overlaps: &["PAS-41", "BOM-19"],
