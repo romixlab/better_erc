@@ -264,6 +264,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/nexperia/bss138bkw.toml"),
     ),
     (
+        "nexperia/bzx84.toml",
+        include_str!("../../parts/nexperia/bzx84.toml"),
+    ),
+    (
         "nexperia/nx138aks.toml",
         include_str!("../../parts/nexperia/nx138aks.toml"),
     ),

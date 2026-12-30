@@ -1,0 +1,13 @@
+[docs]
+BZX84_SER = "Nexperia BZX84 series, Rev. 7, 1 January 2023"
+
+[[part]]
+name = "BZX84 (Nexperia)"
+match = ["BZX84-A*,*", "BZX84-B*,*", "BZX84-C*,*"]
+
+[part.figures]
+power_max = { max = 0.25, doc = "BZX84_SER table 1 p. 1, at 25 °C, standard footprint" }
+
+[part.pads]
+names = { 1 = "A", 2 = "NC", 3 = "K" }
+doc = "BZX84_SER table 2 p. 2"

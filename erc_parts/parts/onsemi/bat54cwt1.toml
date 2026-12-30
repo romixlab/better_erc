@@ -9,3 +9,7 @@ match = ["BAT54CWT1*"]
 forward_voltage = { typ = 0.52, max = 0.8, doc = "BAT54CWT1D electrical characteristics p. 2, 100 mA, 25 °C" }
 forward_current_max = { max = 0.2, doc = "BAT54CWT1D maximum ratings p. 1, DC" }
 reverse_voltage_max = { max = 30.0, doc = "BAT54CWT1D maximum ratings p. 1" }
+
+[part.pads]
+names = { 1 = "A", 2 = "A", 3 = "K" }
+doc = "BAT54CWT1D p. 1"

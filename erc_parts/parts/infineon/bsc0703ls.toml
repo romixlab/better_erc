@@ -11,3 +11,7 @@ vgs_max = { max = 20.0, doc = "BSC0703LS p. 3" }
 vgs_th = { min = 1.1, typ = 1.7, max = 2.3, doc = "BSC0703LS p. 4" }
 rds_on_vgs = { min = 4.5, doc = "BSC0703LS p. 4" }
 switch_current_max = { max = 64.0, doc = "BSC0703LS p. 3, case at 25 °C" }
+
+[part.pads]
+names = { 1 = "S", 2 = "S", 3 = "S", 4 = "G", 5 = "D", 6 = "D", 7 = "D", 8 = "D" }
+doc = "BSC0703LS p. 1"

@@ -241,7 +241,7 @@ When several pins set `rmii`, the part is in RMII mode if each of them is at its
 
 ## Pin names of the pads
 
-Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays.
+Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays. For a transistor, a diode or a shunt reference, [LIB-11](checks/lib/lib-11.md) compares the symbol's names with these.
 
 ```toml
 [part.pads]

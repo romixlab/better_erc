@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `LIB-11` compares the pins of transistors, diodes and shunt references with the pads their datasheet names.
+- `LIB-11` reports diodes, LEDs and polarized capacitors turned round on footprints of KiCad's libraries.
 - `LIB-18` reports mirrored footprints of packages with a tab: TO-252, TO-263, SOT-223.
 
 ## [0.35.0] - 2026-12-30

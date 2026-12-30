@@ -3,6 +3,7 @@
 mod lib_1;
 mod lib_10;
 mod lib_11;
+mod lib_11_pads;
 mod lib_12;
 mod lib_13;
 mod lib_13_nets;
@@ -33,3 +34,4 @@ mod lib_8;
 mod lib_9;
 mod model_entries;
 mod model_files;
+mod terminals;
