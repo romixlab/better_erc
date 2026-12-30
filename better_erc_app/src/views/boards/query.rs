@@ -227,7 +227,7 @@ impl Reader<'_> {
                 let Some(item) = selected.snapshot.item(Subject::Board(id)) else {
                     continue;
                 };
-                let is_linked = |l: &Link| l.host.board == item || l.far.board == item;
+                let is_linked = |l: &Link| l.is_of(&item);
                 if !selected.boards.contains(&id) && !links.iter().any(is_linked) {
                     continue;
                 }
@@ -534,6 +534,11 @@ impl Link {
         self.parts().any(|p| *p == part)
     }
 
+    /// Whether one of its ends is on `board`
+    pub fn is_of(&self, board: &ItemRef) -> bool {
+        self.host.board == *board || self.far.board == *board
+    }
+
     /// The connectors at both ends
     pub fn parts(&self) -> impl Iterator<Item = &ItemRef> {
         self.host.parts.iter().chain(&self.far.parts)
@@ -541,33 +546,29 @@ impl Link {
 }
 
 impl Boards {
-    /// The links of `board` with the boards at both ends
-    pub fn around(&self, board: &ItemRef) -> Boards {
-        let is_of = |l: &&Link| l.host.board == *board || l.far.board == *board;
-        let links: Vec<Link> = self.links.iter().filter(is_of).cloned().collect();
-        let ends = |b: &&BoardBox| {
-            let item = &b.board.item;
-            item == board
-                || links
-                    .iter()
-                    .any(|l| [&l.host.board, &l.far.board].contains(&item))
-        };
-        Boards {
-            boards: self.boards.iter().filter(ends).cloned().collect(),
-            links,
-        }
+    /// Whether `board` is among them
+    pub fn has(&self, board: &ItemRef) -> bool {
+        self.boards.iter().any(|b| b.board.item == *board)
+    }
+
+    /// Whether `board` is `picked` or at the other end of one of its links
+    pub fn is_near(&self, board: &ItemRef, picked: &ItemRef) -> bool {
+        let is_linked = |l: &Link| l.is_of(picked) && l.is_of(board);
+        board == picked || self.links.iter().any(is_linked)
     }
 
     /// The link to show before the person picks one: the first that clashes, else the first that mismatches, else the
-    /// first
-    pub fn first(&self) -> Option<&Link> {
-        let with = |count: fn(&Way) -> usize| {
-            let mut links = self.links.iter();
-            links.find(move |l| l.ways.iter().any(|w| count(w) > 0))
-        };
-        with(|w| w.clashes)
-            .or_else(|| with(|w| w.mismatches))
-            .or(self.links.first())
+    /// first. One of `picked` goes before all others.
+    pub fn first(&self, picked: Option<&ItemRef>) -> Option<&Link> {
+        self.links.iter().min_by_key(|l| {
+            let has = |count: fn(&Way) -> usize| l.ways.iter().any(|w| count(w) > 0);
+            let rank = match (has(|w| w.clashes), has(|w| w.mismatches)) {
+                (true, _) => 0,
+                (false, true) => 1,
+                (false, false) => 2,
+            };
+            (picked.is_some_and(|board| !l.is_of(board)), rank)
+        })
     }
 }
 

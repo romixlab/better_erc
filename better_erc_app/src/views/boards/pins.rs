@@ -81,6 +81,9 @@ pub(super) fn head(ui: &mut Ui, link: &Link, picked: usize) -> Option<usize> {
 
 fn facts(ui: &mut Ui, link: &Link, picked: usize) -> Option<usize> {
     ui.horizontal_wrapped(|ui| {
+        for end in [&link.host, &link.far] {
+            draw::board_mark(ui, &end.board);
+        }
         ui.strong(format!("{} – {}", place(&link.host), place(&link.far)))
             .on_hover_text("The two connectors that are plugged into each other");
         ui.muted_label(&link.pairing)

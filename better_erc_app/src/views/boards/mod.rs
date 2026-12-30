@@ -18,11 +18,10 @@ use diagram::Canvas;
 use query::{Boards, Link};
 use std::sync::Arc;
 use ve_app::prelude::*;
-use ve_theme::{EmptyAction, EmptyState, UiExt};
+use ve_theme::{EmptyState, UiExt};
 
 /// What the answer is called in the texts of the empty and loading states
 const WHAT: &str = "boards";
-const CLEAR: &str = "clear";
 const PINS_HEIGHT: f32 = 340.0;
 const PINS_HEIGHT_MIN: f32 = 120.0;
 /// What the pins leave of the view to the diagram
@@ -42,35 +41,13 @@ pub struct BoardsView {
     way: usize,
     #[serde(skip)]
     canvas: Canvas,
+    /// The board that was brought out in the last frame; `None` before the first one
     #[serde(skip)]
-    around: Around,
+    picked: Option<Option<ItemRef>>,
     #[serde(skip)]
     follow_link: Follow,
     #[serde(skip)]
     follow_pin: Follow,
-}
-
-/// The boards the page's filter leaves, made again only when that or the answer changes
-#[derive(Default)]
-struct Around {
-    made: Option<(Arc<Boards>, BoardsFilter, Arc<Boards>)>,
-}
-
-impl Around {
-    fn of(&mut self, boards: &Arc<Boards>, filter: Option<&BoardsFilter>) -> Arc<Boards> {
-        let Some(filter) = filter else {
-            return boards.clone();
-        };
-        if let Some((of, by, left)) = &self.made
-            && Arc::ptr_eq(of, boards)
-            && by == filter
-        {
-            return left.clone();
-        }
-        let left = Arc::new(boards.around(&filter.0.item));
-        self.made = Some((boards.clone(), filter.clone(), left.clone()));
-        left
-    }
 }
 
 #[typetag::serde(name = "boards")]
@@ -100,7 +77,6 @@ impl Widget for BoardsView {
                 draw::scope_picker(ui, &mut self.scope, &session);
                 page.chip(ui, &mut out);
                 if let Some(b) = &boards.value {
-                    let b = self.around.of(b, page.current);
                     let count = |n: usize, one: &str| match n {
                         1 => format!("1 {one}"),
                         n => format!("{n} {one}s"),
@@ -111,9 +87,10 @@ impl Widget for BoardsView {
                         count(nodes, "board"),
                         count(links, "link")
                     ))
-                    .on_hover_text(
-                        "The boards that show, of those in scope and those linked to them",
-                    );
+                    .on_hover_text("The boards in scope and those linked to them");
+                    if let Some(why) = page.current.and_then(|f| not_near(b, f)) {
+                        ui.muted_label(why);
+                    }
                 }
             });
             draw::content(
@@ -151,24 +128,14 @@ impl BoardsView {
                 .show(ui);
             return;
         }
-        let boards = &self.around.of(boards, page.current);
-        if boards.links.is_empty() {
-            let board = page.current.map_or("the board", |f| f.0.name.as_str());
-            let clear = EmptyAction::new(CLEAR, "Clear the filter", "Show every link again");
-            let shown = EmptyState::new(format!("Nothing is plugged into {board}"))
-                .action(clear)
-                .show(ui);
-            if shown.clicked.is_some() {
-                page.clear(out);
-            }
-            return;
-        }
+        let picked = page.current.map(|f| &f.0.item);
+        self.follow_picked(boards, picked);
         let is_selected = |l: &&Link| focus.selection.iter().any(|i| l.has(i));
         let selected = || boards.links.iter().position(|l| is_selected(&l));
         if let Some(link) = self.follow_link.row(focus, selected) {
             self.open(&boards.links[link]);
         }
-        let Some(link) = self.link(boards) else {
+        let Some(link) = self.link(boards, picked) else {
             return;
         };
         let height_max = (ui.available_height() - DIAGRAM_HEIGHT_MIN).max(PINS_HEIGHT_MIN);
@@ -183,16 +150,32 @@ impl BoardsView {
                 }
                 pins::table(ui, focus, (&link.ways[way], &mut self.follow_pin), out);
             });
-        if let Some(clicked) = self.canvas.show(ui, focus, (boards, Some(link)), out) {
+        if let Some(clicked) = self.canvas.show(ui, focus, (boards, Some(link), picked), out) {
             self.open(&boards.links[clicked]);
         }
     }
 
+    /// Shows the pins of a link of `picked` when that is another board than before. A dimmed link that is clicked
+    /// after it stays open.
+    fn follow_picked(&mut self, boards: &Boards, picked: Option<&ItemRef>) {
+        let before = self.picked.replace(picked.cloned());
+        let Some(picked) = picked else { return };
+        if before.is_none_or(|before| before.as_ref() == Some(picked)) {
+            return;
+        }
+        let has_link = boards.links.iter().any(|l| l.is_of(picked));
+        let is_open = self.link(boards, None).is_some_and(|l| l.is_of(picked));
+        if has_link && !is_open {
+            self.open = None;
+            self.way = 0;
+        }
+    }
+
     /// The link that is open
-    fn link<'a>(&self, boards: &'a Boards) -> Option<&'a Link> {
+    fn link<'a>(&self, boards: &'a Boards, picked: Option<&ItemRef>) -> Option<&'a Link> {
         let open = self.open.as_ref();
         let link = open.and_then(|part| boards.links.iter().find(|l| l.has(part)));
-        link.or_else(|| boards.first())
+        link.or_else(|| boards.first(picked))
     }
 
     /// Shows the pins of `link`, as drawn unless it is the one that shows
@@ -202,6 +185,16 @@ impl BoardsView {
         }
         self.open = link.parts().next().cloned();
     }
+}
+
+/// Why nothing or only the board itself is brought out
+fn not_near(boards: &Boards, filter: &BoardsFilter) -> Option<String> {
+    let BoardsFilter(picked) = filter;
+    if !boards.has(&picked.item) {
+        return Some(format!("{} is not among these boards", picked.name));
+    }
+    let has_link = boards.links.iter().any(|l| l.is_of(&picked.item));
+    (!has_link).then(|| format!("Nothing is plugged into {}", picked.name))
 }
 
 inventory::submit!(WidgetInfo {
