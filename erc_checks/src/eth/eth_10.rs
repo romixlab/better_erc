@@ -397,10 +397,10 @@ fn grounding(cx: &Ctx, part: PartId, device: &PoweredDevice) -> BTreeSet<PartId>
     };
     cx.view()
         .fitted_components()
+        .filter(|part| stated(*part) != Some(false))
         .filter(|part| {
             brings_ground(cx.classes().get(*part))
                 || (cx.classes().get(*part).is_connector()
-                    && stated(*part) != Some(false)
                     && (debug.contains(part) || stated(*part) == Some(true))
                     && !has_supply(*part))
         })
@@ -510,7 +510,8 @@ mod tests {
     #[test]
     fn classes_and_grounds() {
         // U1: class 1 for a load of 6.0 W, with a debug header on its cable side; U2: the reserved class 4; U3: its
-        // cable side on the chassis through a bead. Right: U4, class 2 for the same load, isolated
+        // cable side on the chassis through a bead. Right: U4, class 2 for the same load, isolated; the USB socket J2,
+        // whose device has no supply of its own by the project file
         let found = crate::testing::fingerprints(&super::Eth10, "eth-10_power_class");
         assert_eq!(
             found,

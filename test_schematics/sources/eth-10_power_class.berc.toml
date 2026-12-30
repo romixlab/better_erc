@@ -6,3 +6,7 @@ current = 0.162
 [nets."/PD4_VP"]
 voltage = { min = 37, max = 57, nominal = 48 }
 current = 0.162
+
+# The device on this USB socket has no supply of its own
+[connectors.J2]
+own_supply = false
