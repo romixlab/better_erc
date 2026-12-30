@@ -6,6 +6,8 @@ name = "SN74LVC125A"
 match = ["SN74LVC125A*"]
 
 [part.figures]
+io_sink_total = { max = 0.1, doc = "SCAS290T table 5.1 p. 4, through VCC or GND" }
+io_source_total = { max = 0.1, doc = "SCAS290T table 5.1 p. 4, through VCC or GND" }
 vin = { min = 1.65, max = 3.6, doc = "SCAS290T table 5.3 p. 5" }
 vin_abs_max = { max = 6.5, doc = "SCAS290T table 5.1 p. 4" }
 

@@ -118,8 +118,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `in_headroom` | V | `max` | How far below its positive supply the input common-mode range of an op-amp ends, over temperature: 2.0 for VCC - 2 V, -0.1 for a range that ends 100 mV above the supply |
 | `inductance` | H | | The recommended inductor of a converter |
 | `input_cap_effective` | F | | The capacitance that a converter needs at its supply input after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value |
-| `io_sink_total` | A | `max` | The absolute maximum of the current that all pins of an MCU sink together |
-| `io_source_total` | A | `max` | The absolute maximum of the current that all pins of an MCU source together |
+| `io_sink_total` | A | `max` | The absolute maximum of the current that all pins of a part sink together, or that may flow out of its ground pins |
+| `io_source_total` | A | `max` | The absolute maximum of the current that all pins of a part source together, or that may flow into its supply pins |
 | `iout_max` | A | `max` | The rated output current of a regulator or a switch |
 | `isolation_dc` | V | `max` | The DC voltage that the isolation barrier of a part withstands for one minute, if the datasheet gives no RMS voltage |
 | `isolation_rms` | V | `max` | The RMS voltage that the isolation barrier of a part withstands for one minute (VISO). Do not use the higher voltage of a one-second production test |

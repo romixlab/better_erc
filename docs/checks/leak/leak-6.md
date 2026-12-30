@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The nets whose level in sleep the project file states, and the resistors that pull them to a rail or ground.
+**Looks at.** The nets whose level in sleep the project file states, and the resistors that pull them to a rail or ground, on the board or inside a part.
 
 **What it catches.** A pull-up on a line that some part holds low in a low-power state (or a pull-down on a line held high): the resistor carries V / R for the whole sleep.
 
@@ -27,7 +27,7 @@
 sleep = "low"
 ```
 
-The check takes each resistor that pulls such a net to the opposite level and computes the current that it carries. A current above `max_current`, 50 µA by default, is reported. A net without `sleep` is not judged, and the check does not run on a project that states none. A pull-up inside a part, such as the one that the firmware turns on in an MCU, is not known to the check.
+The check takes each resistor that pulls such a net to the opposite level and computes the current that it carries. A current above `max_current`, 50 µA by default, is reported. A net without `sleep` is not judged, and the check does not run on a project that states none. A resistor inside a part at an enable, reset or sleep input counts too, with the resistance that the [part database](../../part-database.md) gives. The pulls that firmware turns on in an MCU are not known to the check.
 
 The budget is `max_current` when the project file sets it. Otherwise it follows the supply that `[intent]` states: 5 µA with `leakage = "very_low"`, and 500 µA for a board that no battery or solar cell supplies.
 

@@ -239,4 +239,11 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Logic4, "logic-4_total_current");
         assert_eq!(found, ["LOGIC-4:part U1"], "{found:?}");
     }
+
+    #[test]
+    fn a_register_above_the_total_of_its_supply_pins() {
+        // U1 lights eight LEDs of 16 mA each, above the 100 mA its supply pin may take. Right: U2 with eight of 1.6 mA
+        let found = crate::testing::fingerprints(&super::Logic4, "logic-4_register_total");
+        assert_eq!(found, ["LOGIC-4:part U1"], "{found:?}");
+    }
 }

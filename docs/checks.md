@@ -171,7 +171,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="dec-13" class="berc-done"></a>⚠️ `DEC-13` Datasheet bias or set resistor missing, off or too loose ≈ DEC-5 · impl: mid (NET-7) · [📖](checks/dec/dec-13.md) <!-- 21 Oct 2026 -->
 
 ### ⏯️ SEQ - Sequencing, enables, inrush, discharge
-- <a id="seq-1" class="berc-planned"></a>⚠️ `SEQ-1` Power sequence that causes faults at power on or off · impl: judgement (NET-8) · [📖](checks/seq/seq-1.md) <!-- CHK-135 -->
+- <a id="seq-1" class="berc-in-progress"></a>⚠️ `SEQ-1` Power sequence that causes faults at power on or off · impl: judgement (NET-8) · [📖](checks/seq/seq-1.md) <!-- CHK-135 -->
 - <a id="seq-2" class="berc-done"></a>🛑 `SEQ-2` Regulator enabled by its own output never starts · impl: mid (NET-7, NET-5) · [📖](checks/seq/seq-2.md) <!-- CHK-199 -->
 - <a id="seq-3" class="berc-done"></a>⚠️ `SEQ-3` SD card supply without inrush limiting ≈ SEQ-6 · impl: mid (NET-7, NET-5) · [📖](checks/seq/seq-3.md) <!-- CHK-76 -->
 - <a id="seq-4" class="berc-in-progress"></a>⚠️ `SEQ-4` Soft start too fast for its load, or too slow for its MOSFET · impl: hard (NET-10, CFG-2) · [📖](checks/seq/seq-4.md) <!-- CHK-131 -->
@@ -311,8 +311,8 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="io-1" class="berc-done"></a>⚠️ `IO-1` Input pin without a drive source ≈ IO-2 · impl: easy (IMP-1, NET-10) · [📖](checks/io/io-1.md) <!-- CHK-14; split 21 Oct 2026: IO-10 -->
 - <a id="io-2" class="berc-done"></a>⚠️ `IO-2` IO drives an input without a pull-up or pull-down · impl: mid (NET-7, NET-9) · [📖](checks/io/io-2.md) <!-- CHK-201 -->
 - <a id="io-3" class="berc-done"></a>🛑 `IO-3` Enable driven by a GPIO without a pull · impl: mid (NET-7, NET-9) · [📖](checks/io/io-3.md) <!-- CHK-62; split 21 Oct 2026: IO-11 -->
-- <a id="io-4" class="berc-planned"></a>⚠️ `IO-4` Fault under an assumed default state of an IO pin ≈ IO-5 · impl: hard (NET-8, NET-9, NET-10) · [📖](checks/io/io-4.md) <!-- CHK-168 -->
-- <a id="io-5" class="berc-planned"></a>⚠️ `IO-5` Fault under the known default state of an IO pin · impl: hard (NET-9, NET-10, CFG-2) · [📖](checks/io/io-5.md) <!-- CHK-167 -->
+- <a id="io-4" class="berc-in-progress"></a>⚠️ `IO-4` Fault under an assumed default state of an IO pin ≈ IO-5 · impl: hard (NET-8, NET-9, NET-10) · [📖](checks/io/io-4.md) <!-- CHK-168 -->
+- <a id="io-5" class="berc-in-progress"></a>⚠️ `IO-5` Fault under the known default state of an IO pin · impl: hard (NET-9, NET-10, CFG-2) · [📖](checks/io/io-5.md) <!-- CHK-167 -->
 - <a id="io-6" class="berc-done"></a>⚠️ `IO-6` High-impedance net that acts as a touch button ≈ IO-1 · impl: easy (IMP-1, NET-10) · [📖](checks/io/io-6.md) <!-- CHK-130 -->
 - <a id="io-7" class="berc-done"></a>🛑 `IO-7` Button and pull resistor on the same side ≈ IO-8 · impl: easy (NET-5) · [📖](checks/io/io-7.md) <!-- CHK-175 -->
 - <a id="io-8" class="berc-done"></a>💡 `IO-8` Pull-up or pull-down missing where one is needed · impl: easy (NET-5, RPT-13) · [📖](checks/io/io-8.md) <!-- CHK-145 -->
@@ -325,10 +325,10 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="io-15" class="berc-done"></a>🛑 `IO-15` Open-drain interrupt or fault output without a pull-up · impl: easy (IMP-1, NET-7) · [📖](checks/io/io-15.md) <!-- 21 Oct 2026 -->
 - <a id="io-16" class="berc-done"></a>🛑 `IO-16` Pull-up and pull-down both on one net · impl: easy (NET-5) · [📖](checks/io/io-16.md) <!-- 21 Oct 2026 -->
 - <a id="io-17" class="berc-done"></a>⚠️ `IO-17` Pull resistor too weak for leakage or too strong to drive · impl: mid (NET-7) · [📖](checks/io/io-17.md) <!-- 21 Oct 2026 -->
-- <a id="io-18" class="berc-in-progress"></a>💡 `IO-18` Button without a debounce capacitor · impl: mid (CFG-2, RPT-13) · [📖](checks/io/io-18.md) <!-- 21 Oct 2026 -->
+- <a id="io-18" class="berc-done"></a>💡 `IO-18` Button without a debounce capacitor · impl: mid (CFG-2, RPT-13) · [📖](checks/io/io-18.md) <!-- 21 Oct 2026 -->
 
 ### 🧩 LOGIC - Pin logic and fan-out
-- <a id="logic-1" class="berc-planned"></a>🛑 `LOGIC-1` GPIO connections that contradict each other · impl: judgement (NET-10, RPT-14) · [📖](checks/logic/logic-1.md) <!-- CHK-222 -->
+- <a id="logic-1" class="berc-in-progress"></a>🛑 `LOGIC-1` GPIO connections that contradict each other · impl: judgement (NET-10, RPT-14) · [📖](checks/logic/logic-1.md) <!-- CHK-222 -->
 - <a id="logic-2" class="berc-in-progress"></a>⚠️ `LOGIC-2` IO shared by two MCUs or SoCs ≈ SHORT-7 · impl: mid (NET-7, NET-9) · [📖](checks/logic/logic-2.md) <!-- CHK-174 -->
 - <a id="logic-3" class="berc-done"></a>💡 `LOGIC-3` High fan-out signal without a buffer · impl: easy (IMP-1) · [📖](checks/logic/logic-3.md) <!-- CHK-83 -->
 - <a id="logic-4" class="berc-in-progress"></a>⚠️ `LOGIC-4` Total IO current of an IC or bank too high · impl: hard (NET-7, NET-8, IMP-10) · [📖](checks/logic/logic-4.md) <!-- CHK-112 -->

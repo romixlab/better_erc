@@ -7,4 +7,4 @@ code:
   - erc_checks/src/logic/logic_5.rs
 ---
 
-Missing: supplies switched by a transistor or load switch, clocks a chip configures for itself, configuration memories.
+Missing: clocks a chip configures for itself, configuration memories.

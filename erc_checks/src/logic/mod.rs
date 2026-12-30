@@ -1,5 +1,6 @@
 //! `LOGIC` - Pin logic and fan-out
 
+mod logic_1;
 mod logic_2;
 mod logic_3;
 mod logic_4;

@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Power states and ramps per rail, part requirements.
+**Looks at.** The supplies of each part with more than one, the converters that make them, and what starts each converter: its enable, its input and the capacitors on the enable.
 
 **What it catches.** A design where the order or timing in which rails come up and go down is not controlled, and some part on the board is sensitive to it: the umbrella entry for start-up and shutdown problems that `SEQ-2`, `SEQ-7`, `SEQ-8` and `SEQ-9` name one by one.
 
@@ -16,7 +16,7 @@
 
 **Example.** A sensor on an always-on 3.3 V LDO and an MCU on a buck that starts 5 ms later: during those 5 ms the sensor's interrupt output (push-pull, high) drives the unpowered MCU pin and back-powers its rail through the ESD diode (`BKF`), so the MCU sometimes starts from a half-powered state and hangs.
 
-**How to check.** Not a single rule: list the rails, their sources and enables, and the parts with sequencing requirements; better_erc can draw the start-up order from EN/PG chains (`NET-8`), the judgement whether it is enough stays with the reviewer.
+**How to check.** better_erc gives one candidate per board. It lists the pairs of supplies whose converters start by themselves in any order, with the parts that take both. A pair is in order when one supply is made from the other, is enabled by it, or is switched by a pin, and when a capacitor delays an enable. Level translators are left out, and so are parts whose part data states an order: those are checked by [`SEQ-7`](seq-7.md). Whether the parts of the list stand any order is for the reviewer to read in their datasheets. Not covered: the order at power-off, and how long each rail takes to ramp.
 
 **Fix.** Make the order explicit: EN from the previous rail's PG, a sequencer or PMIC, tracking (SS/TR) where the datasheet asks for it; scope the ramps at cold and hot.
 

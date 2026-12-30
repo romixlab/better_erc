@@ -14,13 +14,15 @@
 
 **Looks at.** The pins that the ROM bootloader of an MCU drives high while it looks for a host (part data, for the families that have it), the resistors that hold their nets low, and the control inputs on those nets: enables, resets, selects, modes, write protects, gates and bases.
 
-**What it catches.** A control input that a resistor holds low until firmware runs, on a pin that the ROM bootloader drives high. The pull-down states the level the board wants without firmware, and the bootloader overrides it.
+**What it catches.** A control input that a resistor holds low until firmware runs, on a pin that the ROM bootloader drives high. Also an output of another part that drives such a pin all the time. The pull-down states the level the board wants without firmware, and the bootloader overrides it.
 
 **Why it matters.** A ROM bootloader configures the interfaces it listens on: the STM32G0B1's enables USART1-3, I2C1-3, SPI1-2, FDCAN1 and USB, with USART TX pins as push-pull outputs with pull-ups (AN2606 Table 112). The board's firmware may keep those pins in a safe state, but during a ROM update there is no firmware, and whatever hangs on a TX pin sees a high.
 
 **Example.** On a board with an STM32G0B1, PA9 selects a USB data switch for a connected device, with a pull-down for "connected". PA9 is USART1_TX of the G0B1 ROM bootloader, which drives it high while it runs, so every firmware update through the ROM disconnects that device's USB data.
 
-**How to check.** For each pin in the part data that the bootloader drives high, better_erc takes a net that resistors hold low and that no resistor pulls up, and lists the control inputs of other parts there or behind a series resistor that still leaves them a high level. Only the resistance ahead of the pull-down divides the level: with the pull-down at the pin, a series resistor on to a gate takes nothing off it. `high_min` is the high threshold of a CMOS input, 0.7 of its supply (DS12110 Table 50). Not covered: a pin that fights another output, an input without a pull (`IO-3`), the pins of a factory test or of a fault state, and controllers without this part data.
+**How to check.** For each pin in the part data that the bootloader drives high, better_erc takes a net that resistors hold low and that no resistor pulls up, and lists the control inputs of other parts there or behind a series resistor that still leaves them a high level. Only the resistance ahead of the pull-down divides the level: with the pull-down at the pin, a series resistor on to a gate takes nothing off it. `high_min` is the high threshold of a CMOS input, 0.7 of its supply (DS12110 Table 50).
+
+An output of another part fights the bootloader if it is push-pull, less than `series_min` away, and nothing can turn it off: the part has no enable, output enable, reset or chip select, and its supply is not switched. An input without a pull is left to `IO-3` and `IO-11`. Not covered: the pins of a factory test or of a fault state, and controllers without this part data.
 
 **Fix.** Move the control to a pin the ROM leaves alone, or make the bootloader's level the harmless one.
 

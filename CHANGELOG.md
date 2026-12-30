@@ -68,6 +68,16 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - `CLK-6`, `CLK-7`: No capacitor asked for straight on the reset pin of a PIC32 or an AM62x.
+- Ports of controllers have a default state until firmware runs, and the supplies follow it (NET-9).
+- Two supplies on one rail or two outputs on one line before firmware runs are reported (IO-4, IO-5).
+- An output that fights the ROM bootloader of an MCU is reported (IO-9).
+- The buttons of a matrix without a capacitor are reported as one finding (IO-18).
+- Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
+- Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
+- A controller whose own firmware switches its supply through a transistor or load switch is listed (LOGIC-5).
+- The total current of SN74AC595, SN74LVC595A, SN74LVC125A and TCA6408A is checked (LOGIC-4).
+- Spare ports of a TCA6408A are reported as floating inputs (LEAK-3).
+- A pull inside a part against the sleep level of its line is reported (LEAK-6).
 
 ## [0.35.0] - 2026-12-30
 
