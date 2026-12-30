@@ -1,0 +1,66 @@
+board bom-23_pinouts_differ
+label / local EN_A at 43.18,45.72 net /EN_A
+label / local EN_B at 93.98,45.72 net /EN_B
+label / local GND at 43.18,48.26 net /GND
+label / local GND at 93.98,48.26 net /GND
+label / local OUT_A at 43.18,50.8 net /OUT_A
+label / local OUT_B at 93.98,50.8 net /OUT_B
+net /EN_A class = Default @ sch bom-23_pinouts_differ.kicad_sch note "effective net class"
+net /EN_A kind named
+net /EN_B class = Default @ sch bom-23_pinouts_differ.kicad_sch note "effective net class"
+net /EN_B kind named
+net /GND class = Default @ sch bom-23_pinouts_differ.kicad_sch note "effective net class"
+net /GND kind named
+net /OUT_A class = Default @ sch bom-23_pinouts_differ.kicad_sch note "effective net class"
+net /OUT_A kind named
+net /OUT_B class = Default @ sch bom-23_pinouts_differ.kicad_sch note "effective net class"
+net /OUT_B kind named
+part Q1 field Mfg1 = "Diodes Incorporated" @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 field Mfg2 = Nexperia @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 field Mpn1 = 2N7002-7-F @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 field Mpn2 = PSMN4R8-100BSEJ @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 field Value = NMOS @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 flag dnp = no @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 flag in_bom = yes @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 flag on_board = yes @ sch bom-23_pinouts_differ.kicad_sch
+part Q1 lib Transistor_FET:NMOS_Fixture sheet / symbol Transistor_FET:NMOS_Fixture
+part Q1 unit 1 sheet / uuid b02300a0-0000-4000-8000-000000000002 line 18 at 50.8,50.8 rot 0
+part Q1 value = text NMOS @ sch bom-23_pinouts_differ.kicad_sch note "from the Value field"
+part Q2 field Mfg1 = "Diodes Incorporated" @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 field Mfg2 = onsemi @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 field Mpn1 = 2N7002-7-F @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 field Mpn2 = 2N7002ET1G @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 field Value = NMOS @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 flag dnp = no @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 flag in_bom = yes @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 flag on_board = yes @ sch bom-23_pinouts_differ.kicad_sch
+part Q2 lib Transistor_FET:NMOS_Fixture sheet / symbol Transistor_FET:NMOS_Fixture
+part Q2 unit 1 sheet / uuid b02300a0-0000-4000-8000-000000000009 line 33 at 101.6,50.8 rot 0
+part Q2 value = text NMOS @ sch bom-23_pinouts_differ.kicad_sch note "from the Value field"
+pin Q1 1 name G unit 1 net /EN_A
+pin Q1 1 type = input @ sch bom-23_pinouts_differ.kicad_sch
+pin Q1 2 name S unit 1 net /GND
+pin Q1 2 type = passive @ sch bom-23_pinouts_differ.kicad_sch
+pin Q1 3 name D unit 1 net /OUT_A
+pin Q1 3 type = passive @ sch bom-23_pinouts_differ.kicad_sch
+pin Q2 1 name G unit 1 net /EN_B
+pin Q2 1 type = input @ sch bom-23_pinouts_differ.kicad_sch
+pin Q2 2 name S unit 1 net /GND
+pin Q2 2 type = passive @ sch bom-23_pinouts_differ.kicad_sch
+pin Q2 3 name D unit 1 net /OUT_B
+pin Q2 3 type = passive @ sch bom-23_pinouts_differ.kicad_sch
+sheet / name "" file bom-23_pinouts_differ.kicad_sch uuid /
+source file bom-23_pinouts_differ.kicad_sch
+source tool kicad
+source version 8.0
+symbol Transistor_FET:NMOS_Fixture description "N-channel MOSFET"
+symbol Transistor_FET:NMOS_Fixture field Description "N-channel MOSFET"
+symbol Transistor_FET:NMOS_Fixture field Reference Q
+symbol Transistor_FET:NMOS_Fixture field Value NMOS_Fixture
+symbol Transistor_FET:NMOS_Fixture hash 6839251d8445fb1d
+symbol Transistor_FET:NMOS_Fixture pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:NMOS_Fixture pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:NMOS_Fixture pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:NMOS_Fixture units 1

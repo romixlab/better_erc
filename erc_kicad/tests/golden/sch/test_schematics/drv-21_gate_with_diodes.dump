@@ -1,0 +1,524 @@
+board drv-21_gate_with_diodes
+label / local EN2 at 45.72,45.72 net /EN2
+label / local EN2 at 53.34,121.92 net /EN2
+label / local EN2 at 101.6,114.3 net /EN2
+label / local EN2 at 149.86,114.3 net /EN2
+label / local EN2 at 198.12,114.3 net /EN2
+label / local EN3 at 45.72,48.26 net /EN3
+label / local EN3 at 53.34,154.94 net /EN3
+label / local EN3 at 101.6,147.32 net /EN3
+label / local EN3 at 149.86,147.32 net /EN3
+label / local GATE1 at 53.34,88.9 net /GATE1
+label / local GATE1 at 101.6,88.9 net /GATE1
+label / local GATE1 at 149.86,81.28 net /GATE1
+label / local GATE1 at 238.76,81.28 net /GATE1
+label / local GATE2 at 149.86,121.92 net /GATE2
+label / local GATE2 at 198.12,121.92 net /GATE2
+label / local GATE2 at 238.76,114.3 net /GATE2
+label / local GATE3 at 149.86,154.94 net /GATE3
+label / local GATE3 at 198.12,154.94 net /GATE3
+label / local GATE3 at 238.76,147.32 net /GATE3
+label / local GATE4 at 53.34,187.96 net /GATE4
+label / local GATE4 at 101.6,187.96 net /GATE4
+label / local GATE4 at 149.86,180.34 net /GATE4
+label / local GATE4 at 238.76,180.34 net /GATE4
+label / local OUT1 at 238.76,86.36 net /OUT1
+label / local OUT1 at 294.64,81.28 net /OUT1
+label / local OUT2 at 238.76,119.38 net /OUT2
+label / local OUT2 at 294.64,114.3 net /OUT2
+label / local OUT3 at 238.76,152.4 net /OUT3
+label / local OUT3 at 294.64,147.32 net /OUT3
+label / local OUT4 at 238.76,185.42 net /OUT4
+label / local OUT4 at 294.64,180.34 net /OUT4
+label / local SW_1 at 149.86,88.9 net /SW_1
+label / local SW_1 at 198.12,81.28 net /SW_1
+label / local SW_4 at 149.86,187.96 net /SW_4
+label / local SW_4 at 198.12,180.34 net /SW_4
+label / power +3V3 at 45.72,40.64 net +3V3
+label / power +3V3 at 53.34,114.3 net +3V3
+label / power +3V3 at 53.34,147.32 net +3V3
+label / power +3V3 at 294.64,121.92 net +3V3
+label / power +3V3 at 294.64,154.94 net +3V3
+label / power +12V at 53.34,81.28 net +12V
+label / power +12V at 53.34,180.34 net +12V
+label / power +12V at 101.6,40.64 net +12V
+label / power +12V at 101.6,81.28 net +12V
+label / power +12V at 101.6,180.34 net +12V
+label / power +12V at 238.76,83.82 net +12V
+label / power +12V at 238.76,182.88 net +12V
+label / power GND at 45.72,43.18 net GND
+label / power GND at 101.6,48.26 net GND
+label / power GND at 101.6,121.92 net GND
+label / power GND at 101.6,154.94 net GND
+label / power GND at 198.12,88.9 net GND
+label / power GND at 198.12,147.32 net GND
+label / power GND at 198.12,187.96 net GND
+label / power GND at 238.76,116.84 net GND
+label / power GND at 238.76,149.86 net GND
+label / power GND at 294.64,88.9 net GND
+label / power GND at 294.64,187.96 net GND
+nc / at 45.72,50.8 pin U1 5
+nc / at 45.72,53.34 pin U1 6
+nc / at 45.72,55.88 pin U1 7
+net +3V3 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net +12V kind power
+net /EN2 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /EN2 kind named
+net /EN3 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /EN3 kind named
+net /GATE1 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE2 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /GATE3 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /GATE3 kind named
+net /GATE4 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /GATE4 kind named
+net /OUT1 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /OUT1 kind named
+net /OUT2 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /OUT2 kind named
+net /OUT3 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /OUT3 kind named
+net /OUT4 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /OUT4 kind named
+net /SW_1 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /SW_1 kind named
+net /SW_4 class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net /SW_4 kind named
+net GND class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA2-Pad5) class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net unconnected-(U1-PA2-Pad5) kind unconnected
+net unconnected-(U1-PA3-Pad6) class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net unconnected-(U1-PA3-Pad6) kind unconnected
+net unconnected-(U1-PA4-Pad7) class = Default @ sch drv-21_gate_with_diodes.kicad_sch note "effective net class"
+net unconnected-(U1-PA4-Pad7) kind unconnected
+part D1 field Value = BZX84-C10 @ sch drv-21_gate_with_diodes.kicad_sch
+part D1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D1 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000031 line 201 at 101.6,85.09 rot 0
+part D1 value = text BZX84-C10 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part D2 field Value = BAT54 @ sch drv-21_gate_with_diodes.kicad_sch
+part D2 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D2 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D2 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D2 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000079 line 319 at 198.12,118.11 rot 0
+part D2 value = text BAT54 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part D3 field Value = BAT54 @ sch drv-21_gate_with_diodes.kicad_sch
+part D3 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D3 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D3 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000115 line 405 at 198.12,151.13 rot 0
+part D3 value = text BAT54 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part D4 field Value = BZX84-C10 @ sch drv-21_gate_with_diodes.kicad_sch
+part D4 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D4 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part D4 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D4 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part D4 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D4 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000141 line 471 at 101.6,184.15 rot 0
+part D4 value = text BZX84-C10 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part J1 field Value = LOAD @ sch drv-21_gate_with_diodes.kicad_sch
+part J1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000056 line 261 at 294.64,85.09 rot 0
+part J1 value = text LOAD @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part J2 field Value = LOAD @ sch drv-21_gate_with_diodes.kicad_sch
+part J2 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J2 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J2 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000092 line 347 at 294.64,118.11 rot 0
+part J2 value = text LOAD @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part J3 field Value = LOAD @ sch drv-21_gate_with_diodes.kicad_sch
+part J3 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J3 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J3 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000129 line 439 at 294.64,151.13 rot 0
+part J3 value = text LOAD @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part J4 field Value = LOAD @ sch drv-21_gate_with_diodes.kicad_sch
+part J4 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J4 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J4 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J4 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000166 line 531 at 294.64,184.15 rot 0
+part J4 value = text LOAD @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part J9 field Value = POWER @ sch drv-21_gate_with_diodes.kicad_sch
+part J9 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J9 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part J9 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J9 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part J9 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J9 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000018 line 163 at 101.6,44.45 rot 0
+part J9 value = text POWER @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401A @ sch drv-21_gate_with_diodes.kicad_sch
+part Q1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q1 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000048 line 243 at 246.38,88.9 rot 0
+part Q1 value = text AO3401A @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part Q2 field Value = SSM3K16FV @ sch drv-21_gate_with_diodes.kicad_sch
+part Q2 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q2 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q2 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q2 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000084 line 329 at 246.38,121.92 rot 0
+part Q2 value = text SSM3K16FV @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part Q3 field Value = SSM3K16FV @ sch drv-21_gate_with_diodes.kicad_sch
+part Q3 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q3 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q3 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q3 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000121 line 421 at 246.38,154.94 rot 0
+part Q3 value = text SSM3K16FV @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part Q4 field Value = AO3401A @ sch drv-21_gate_with_diodes.kicad_sch
+part Q4 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part Q4 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q4 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part Q4 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q4 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000158 line 513 at 246.38,187.96 rot 0
+part Q4 value = text AO3401A @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch drv-21_gate_with_diodes.kicad_sch
+part R1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000025 line 185 at 53.34,85.09 rot 0
+part R1 value = text 10k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R2 field Value = 150k @ sch drv-21_gate_with_diodes.kicad_sch
+part R2 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R2 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R2 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000042 line 227 at 198.12,85.09 rot 0
+part R2 value = text 150k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R3 field Value = 27k @ sch drv-21_gate_with_diodes.kicad_sch
+part R3 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R3 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R3 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000062 line 277 at 53.34,118.11 rot 0
+part R3 value = text 27k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch drv-21_gate_with_diodes.kicad_sch
+part R4 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R4 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R4 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000068 line 293 at 101.6,118.11 rot 0
+part R4 value = text 10k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R5 field Value = 100 @ sch drv-21_gate_with_diodes.kicad_sch
+part R5 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R5 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R5 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R5 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000074 line 309 at 149.86,118.11 rot 0
+part R5 value = text 100 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R6 field Value = 27k @ sch drv-21_gate_with_diodes.kicad_sch
+part R6 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R6 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R6 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R6 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000098 line 363 at 53.34,151.13 rot 0
+part R6 value = text 27k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch drv-21_gate_with_diodes.kicad_sch
+part R7 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R7 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R7 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R7 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000104 line 379 at 101.6,151.13 rot 0
+part R7 value = text 10k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R8 field Value = 100 @ sch drv-21_gate_with_diodes.kicad_sch
+part R8 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R8 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R8 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R8 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000110 line 395 at 149.86,151.13 rot 0
+part R8 value = text 100 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch drv-21_gate_with_diodes.kicad_sch
+part R9 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R9 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R9 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R9 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000135 line 455 at 53.34,184.15 rot 0
+part R9 value = text 10k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part R10 field Value = 470k @ sch drv-21_gate_with_diodes.kicad_sch
+part R10 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R10 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part R10 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R10 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000152 line 497 at 198.12,184.15 rot 0
+part R10 value = text 470k @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part SW1 field Value = SW_Push @ sch drv-21_gate_with_diodes.kicad_sch
+part SW1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part SW1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part SW1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part SW1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part SW1 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000037 line 217 at 149.86,85.09 rot 0
+part SW1 value = text SW_Push @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part SW4 field Value = SW_Push @ sch drv-21_gate_with_diodes.kicad_sch
+part SW4 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part SW4 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part SW4 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part SW4 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part SW4 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW4 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000147 line 487 at 149.86,184.15 rot 0
+part SW4 value = text SW_Push @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+part U1 field Value = STM32 @ sch drv-21_gate_with_diodes.kicad_sch
+part U1 flag dnp = no @ sch drv-21_gate_with_diodes.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-21_gate_with_diodes.kicad_sch
+part U1 flag in_bom = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part U1 flag on_board = yes @ sch drv-21_gate_with_diodes.kicad_sch
+part U1 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U1 unit 1 sheet / uuid d21d10de-0000-4000-8000-000000000001 line 131 at 53.34,48.26 rot 0
+part U1 value = text STM32 @ sch drv-21_gate_with_diodes.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net +12V
+pin D1 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D1 2 name A unit 1 net /GATE1
+pin D1 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D2 1 name K unit 1 net /EN2
+pin D2 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D2 2 name A unit 1 net /GATE2
+pin D2 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D3 1 name K unit 1 net GND
+pin D3 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D3 2 name A unit 1 net /GATE3
+pin D3 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D4 1 name K unit 1 net +12V
+pin D4 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin D4 2 name A unit 1 net /GATE4
+pin D4 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /OUT1
+pin J1 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /OUT2
+pin J2 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J2 2 name Pin_2 unit 1 net +3V3
+pin J2 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /OUT3
+pin J3 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J3 2 name Pin_2 unit 1 net +3V3
+pin J3 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /OUT4
+pin J4 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J9 1 name Pin_1 unit 1 net +12V
+pin J9 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin J9 2 name Pin_2 unit 1 net GND
+pin J9 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q1 1 name G unit 1 net /GATE1
+pin Q1 1 type = input @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q1 2 name S unit 1 net +12V
+pin Q1 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q1 3 name D unit 1 net /OUT1
+pin Q1 3 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q2 1 name G unit 1 net /GATE2
+pin Q2 1 type = input @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q2 3 name D unit 1 net /OUT2
+pin Q2 3 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q3 1 name G unit 1 net /GATE3
+pin Q3 1 type = input @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q3 3 name D unit 1 net /OUT3
+pin Q3 3 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q4 1 name G unit 1 net /GATE4
+pin Q4 1 type = input @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q4 2 name S unit 1 net +12V
+pin Q4 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin Q4 3 name D unit 1 net /OUT4
+pin Q4 3 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R1 1 name "" unit 1 net +12V
+pin R1 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R1 2 name "" unit 1 net /GATE1
+pin R1 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R2 1 name "" unit 1 net /SW_1
+pin R2 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R3 2 name "" unit 1 net /EN2
+pin R3 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R4 1 name "" unit 1 net /EN2
+pin R4 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R5 1 name "" unit 1 net /EN2
+pin R5 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R5 2 name "" unit 1 net /GATE2
+pin R5 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R6 1 name "" unit 1 net +3V3
+pin R6 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R6 2 name "" unit 1 net /EN3
+pin R6 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R7 1 name "" unit 1 net /EN3
+pin R7 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R8 1 name "" unit 1 net /EN3
+pin R8 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R8 2 name "" unit 1 net /GATE3
+pin R8 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R9 1 name "" unit 1 net +12V
+pin R9 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R9 2 name "" unit 1 net /GATE4
+pin R9 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R10 1 name "" unit 1 net /SW_4
+pin R10 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin SW1 1 name "" unit 1 net /GATE1
+pin SW1 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin SW1 2 name "" unit 1 net /SW_1
+pin SW1 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin SW4 1 name "" unit 1 net /GATE4
+pin SW4 1 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin SW4 2 name "" unit 1 net /SW_4
+pin SW4 2 type = passive @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 3 name PA0 unit 1 net /EN2
+pin U1 3 type = bidirectional @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 4 name PA1 unit 1 net /EN3
+pin U1 4 type = bidirectional @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 5 name PA2 unit 1 nc net unconnected-(U1-PA2-Pad5)
+pin U1 5 type = bidirectional @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 6 name PA3 unit 1 nc net unconnected-(U1-PA3-Pad6)
+pin U1 6 type = bidirectional @ sch drv-21_gate_with_diodes.kicad_sch
+pin U1 7 name PA4 unit 1 nc net unconnected-(U1-PA4-Pad7)
+pin U1 7 type = bidirectional @ sch drv-21_gate_with_diodes.kicad_sch
+sheet / name "" file drv-21_gate_with_diodes.kicad_sch uuid /
+source file drv-21_gate_with_diodes.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:D_Zener description "Zener diode"
+symbol Device:D_Zener field Description "Zener diode"
+symbol Device:D_Zener field Reference D
+symbol Device:D_Zener field Value D_Zener
+symbol Device:D_Zener hash 871258ea9bdb13d4
+symbol Device:D_Zener pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Zener pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Zener units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol Switch:SW_Push description "Push button switch"
+symbol Switch:SW_Push field Description "Push button switch"
+symbol Switch:SW_Push field Reference SW
+symbol Switch:SW_Push field Value SW_Push
+symbol Switch:SW_Push hash 3694b3651a7123e3
+symbol Switch:SW_Push pin 1 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push pin 2 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push units 1
+symbol Transistor_FET:2N7002 description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Reference Q
+symbol Transistor_FET:2N7002 field Value 2N7002
+symbol Transistor_FET:2N7002 hash 3666a4680b5e54ae
+symbol Transistor_FET:2N7002 pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:2N7002 pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:2N7002 pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:2N7002 units 1
+symbol Transistor_FET:AO3401A description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Reference Q
+symbol Transistor_FET:AO3401A field Value AO3401A
+symbol Transistor_FET:AO3401A hash 133a2d1fb1569028
+symbol Transistor_FET:AO3401A pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:AO3401A pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:AO3401A pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:AO3401A units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

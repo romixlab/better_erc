@@ -1,0 +1,452 @@
+board eth-12_reset_time
+label / local P1_RST at 43.18,58.42 net /P1_RST
+label / local P1_RST at 152.4,49.53 net /P1_RST
+label / local P1_RST at 190.5,41.91 net /P1_RST
+label / local P1_XI at 43.18,53.34 net /P1_XI
+label / local P1_XI at 93.98,38.1 net /P1_XI
+label / local P1_XO at 43.18,55.88 net /P1_XO
+label / local P1_XO at 93.98,43.18 net /P1_XO
+label / local P2_RST at 43.18,114.3 net /P2_RST
+label / local P2_RST at 152.4,105.41 net /P2_RST
+label / local P2_RST at 190.5,97.79 net /P2_RST
+label / local P2_XI at 43.18,109.22 net /P2_XI
+label / local P2_XI at 93.98,93.98 net /P2_XI
+label / local P2_XO at 43.18,111.76 net /P2_XO
+label / local P2_XO at 93.98,99.06 net /P2_XO
+label / local P3_RST at 43.18,170.18 net /P3_RST
+label / local P3_RST at 152.4,161.29 net /P3_RST
+label / local P3_XI at 43.18,165.1 net /P3_XI
+label / local P3_XI at 93.98,149.86 net /P3_XI
+label / local P3_XO at 43.18,167.64 net /P3_XO
+label / local P3_XO at 93.98,154.94 net /P3_XO
+label / local P4_RST at 43.18,226.06 net /P4_RST
+label / local P4_RST at 152.4,209.55 net /P4_RST
+label / local P4_RST at 220.98,213.36 net /P4_RST
+label / local P4_XI at 43.18,220.98 net /P4_XI
+label / local P4_XI at 93.98,205.74 net /P4_XI
+label / local P4_XO at 43.18,223.52 net /P4_XO
+label / local P4_XO at 93.98,210.82 net /P4_XO
+label / power +3V3 at 43.18,38.1 net +3V3
+label / power +3V3 at 43.18,40.64 net +3V3
+label / power +3V3 at 43.18,43.18 net +3V3
+label / power +3V3 at 43.18,93.98 net +3V3
+label / power +3V3 at 43.18,96.52 net +3V3
+label / power +3V3 at 43.18,99.06 net +3V3
+label / power +3V3 at 43.18,149.86 net +3V3
+label / power +3V3 at 43.18,152.4 net +3V3
+label / power +3V3 at 43.18,154.94 net +3V3
+label / power +3V3 at 43.18,205.74 net +3V3
+label / power +3V3 at 43.18,208.28 net +3V3
+label / power +3V3 at 43.18,210.82 net +3V3
+label / power +3V3 at 152.4,41.91 net +3V3
+label / power +3V3 at 152.4,97.79 net +3V3
+label / power +3V3 at 152.4,153.67 net +3V3
+label / power +3V3 at 220.98,205.74 net +3V3
+label / power GND at 43.18,45.72 net GND
+label / power GND at 43.18,101.6 net GND
+label / power GND at 43.18,157.48 net GND
+label / power GND at 43.18,213.36 net GND
+label / power GND at 93.98,40.64 net GND
+label / power GND at 93.98,45.72 net GND
+label / power GND at 93.98,96.52 net GND
+label / power GND at 93.98,101.6 net GND
+label / power GND at 93.98,152.4 net GND
+label / power GND at 93.98,157.48 net GND
+label / power GND at 93.98,208.28 net GND
+label / power GND at 93.98,213.36 net GND
+label / power GND at 152.4,217.17 net GND
+label / power GND at 190.5,49.53 net GND
+label / power GND at 190.5,105.41 net GND
+label / power GND at 220.98,208.28 net GND
+nc / at 43.18,48.26 pin U1 16
+nc / at 43.18,50.8 pin U1 17
+nc / at 43.18,104.14 pin U2 16
+nc / at 43.18,106.68 pin U2 17
+nc / at 43.18,160.02 pin U3 16
+nc / at 43.18,162.56 pin U3 17
+nc / at 43.18,215.9 pin U4 16
+nc / at 43.18,218.44 pin U4 17
+nc / at 220.98,210.82 pin U5 67
+nc / at 220.98,215.9 pin U5 82
+nc / at 220.98,218.44 pin U5 85
+net +3V3 class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net +3V3 kind power
+net /P1_RST class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P1_RST kind named
+net /P1_XI class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P1_XI kind named
+net /P1_XO class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P1_XO kind named
+net /P2_RST class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P2_RST kind named
+net /P2_XI class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P2_XI kind named
+net /P2_XO class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P2_XO kind named
+net /P3_RST class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P3_RST kind named
+net /P3_XI class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P3_XI kind named
+net /P3_XO class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P3_XO kind named
+net /P4_RST class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P4_RST kind named
+net /P4_XI class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P4_XI kind named
+net /P4_XO class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net /P4_XO kind named
+net GND class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-MDC-Pad17) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U1-MDC-Pad17) kind unconnected
+net unconnected-(U1-MDIO-Pad16) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U1-MDIO-Pad16) kind unconnected
+net unconnected-(U2-MDC-Pad17) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U2-MDC-Pad17) kind unconnected
+net unconnected-(U2-MDIO-Pad16) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U2-MDIO-Pad16) kind unconnected
+net unconnected-(U3-MDC-Pad17) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U3-MDC-Pad17) kind unconnected
+net unconnected-(U3-MDIO-Pad16) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U3-MDIO-Pad16) kind unconnected
+net unconnected-(U4-MDC-Pad17) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U4-MDC-Pad17) kind unconnected
+net unconnected-(U4-MDIO-Pad16) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U4-MDIO-Pad16) kind unconnected
+net unconnected-(U5-PA8-Pad67) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U5-PA8-Pad67) kind unconnected
+net unconnected-(U5-PD1-Pad82) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U5-PD1-Pad82) kind unconnected
+net unconnected-(U5-PD4-Pad85) class = Default @ sch eth-12_reset_time.kicad_sch note "effective net class"
+net unconnected-(U5-PD4-Pad85) kind unconnected
+part C1 field Value = 100n @ sch eth-12_reset_time.kicad_sch
+part C1 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part C1 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part C1 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part C1 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000042 line 185 at 190.5,45.72 rot 0
+part C1 value = text 100n @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part C2 field Value = 10u @ sch eth-12_reset_time.kicad_sch
+part C2 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part C2 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part C2 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part C2 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000089 line 292 at 190.5,101.6 rot 0
+part C2 value = text 10u @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch eth-12_reset_time.kicad_sch
+part R1 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part R1 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part R1 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part R1 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000036 line 169 at 152.4,45.72 rot 0
+part R1 value = text 10k @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch eth-12_reset_time.kicad_sch
+part R2 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part R2 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part R2 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part R2 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000083 line 276 at 152.4,101.6 rot 0
+part R2 value = text 10k @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch eth-12_reset_time.kicad_sch
+part R3 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part R3 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part R3 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part R3 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000130 line 383 at 152.4,157.48 rot 0
+part R3 value = text 10k @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch eth-12_reset_time.kicad_sch
+part R4 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part R4 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part R4 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part R4 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000171 line 474 at 152.4,213.36 rot 0
+part R4 value = text 10k @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part U1 field Value = LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch
+part U1 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part U1 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part U1 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part U1 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part U1 lib Interface_Ethernet:LAN8740A_Reset sheet / symbol Interface_Ethernet:LAN8740A_Reset
+part U1 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000002 line 95 at 50.8,45.72 rot 0
+part U1 value = text LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part U2 field Value = LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch
+part U2 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part U2 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part U2 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part U2 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part U2 lib Interface_Ethernet:LAN8740A_Reset sheet / symbol Interface_Ethernet:LAN8740A_Reset
+part U2 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000049 line 202 at 50.8,101.6 rot 0
+part U2 value = text LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part U3 field Value = LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch
+part U3 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part U3 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part U3 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part U3 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part U3 lib Interface_Ethernet:LAN8740A_Reset sheet / symbol Interface_Ethernet:LAN8740A_Reset
+part U3 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000096 line 309 at 50.8,157.48 rot 0
+part U3 value = text LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part U4 field Value = LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch
+part U4 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part U4 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part U4 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part U4 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part U4 lib Interface_Ethernet:LAN8740A_Reset sheet / symbol Interface_Ethernet:LAN8740A_Reset
+part U4 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000137 line 400 at 50.8,213.36 rot 0
+part U4 value = text LAN8740A-EN-TR @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part U5 field Value = STM32F407VGT6 @ sch eth-12_reset_time.kicad_sch
+part U5 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part U5 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part U5 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part U5 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part U5 lib MCU_ST_STM32F4:STM32F407VGTx sheet / symbol MCU_ST_STM32F4:STM32F407VGTx
+part U5 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000177 line 490 at 228.6,213.36 rot 0
+part U5 value = text STM32F407VGT6 @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part Y1 field Value = 25MHz @ sch eth-12_reset_time.kicad_sch
+part Y1 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part Y1 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part Y1 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part Y1 lib Device:Crystal_GND24 sheet / symbol Device:Crystal_GND24
+part Y1 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000025 line 143 at 101.6,45.72 rot 0
+part Y1 value = qty 25000000 Hz @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part Y2 field Value = 25MHz @ sch eth-12_reset_time.kicad_sch
+part Y2 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part Y2 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part Y2 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part Y2 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part Y2 lib Device:Crystal_GND24 sheet / symbol Device:Crystal_GND24
+part Y2 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000072 line 250 at 101.6,101.6 rot 0
+part Y2 value = qty 25000000 Hz @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part Y3 field Value = 25MHz @ sch eth-12_reset_time.kicad_sch
+part Y3 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part Y3 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part Y3 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part Y3 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part Y3 lib Device:Crystal_GND24 sheet / symbol Device:Crystal_GND24
+part Y3 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000119 line 357 at 101.6,157.48 rot 0
+part Y3 value = qty 25000000 Hz @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+part Y4 field Value = 25MHz @ sch eth-12_reset_time.kicad_sch
+part Y4 flag dnp = no @ sch eth-12_reset_time.kicad_sch
+part Y4 flag exclude_from_sim = no @ sch eth-12_reset_time.kicad_sch
+part Y4 flag in_bom = yes @ sch eth-12_reset_time.kicad_sch
+part Y4 flag on_board = yes @ sch eth-12_reset_time.kicad_sch
+part Y4 lib Device:Crystal_GND24 sheet / symbol Device:Crystal_GND24
+part Y4 unit 1 sheet / uuid 2f1f109f-0000-4000-8000-000000000160 line 448 at 101.6,213.36 rot 0
+part Y4 value = qty 25000000 Hz @ sch eth-12_reset_time.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /P1_RST
+pin C1 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin C2 1 name "" unit 1 net /P2_RST
+pin C2 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R1 2 name "" unit 1 net /P1_RST
+pin R1 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R2 2 name "" unit 1 net /P2_RST
+pin R2 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R3 2 name "" unit 1 net /P3_RST
+pin R3 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R4 1 name "" unit 1 net /P4_RST
+pin R4 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin U1 1 name VDD2A unit 1 net +3V3
+pin U1 1 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U1 4 name XTAL2 unit 1 net /P1_XO
+pin U1 4 type = output @ sch eth-12_reset_time.kicad_sch
+pin U1 5 name XTAL1/CLKIN unit 1 net /P1_XI
+pin U1 5 type = input @ sch eth-12_reset_time.kicad_sch
+pin U1 12 name VDDIO unit 1 net +3V3
+pin U1 12 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U1 16 name MDIO unit 1 nc net unconnected-(U1-MDIO-Pad16)
+pin U1 16 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U1 17 name MDC unit 1 nc net unconnected-(U1-MDC-Pad17)
+pin U1 17 type = input @ sch eth-12_reset_time.kicad_sch
+pin U1 19 name ~{RST} unit 1 net /P1_RST
+pin U1 19 type = input @ sch eth-12_reset_time.kicad_sch
+pin U1 27 name VDD1A unit 1 net +3V3
+pin U1 27 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U1 33 name VSS unit 1 net GND
+pin U1 33 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U2 1 name VDD2A unit 1 net +3V3
+pin U2 1 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U2 4 name XTAL2 unit 1 net /P2_XO
+pin U2 4 type = output @ sch eth-12_reset_time.kicad_sch
+pin U2 5 name XTAL1/CLKIN unit 1 net /P2_XI
+pin U2 5 type = input @ sch eth-12_reset_time.kicad_sch
+pin U2 12 name VDDIO unit 1 net +3V3
+pin U2 12 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U2 16 name MDIO unit 1 nc net unconnected-(U2-MDIO-Pad16)
+pin U2 16 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U2 17 name MDC unit 1 nc net unconnected-(U2-MDC-Pad17)
+pin U2 17 type = input @ sch eth-12_reset_time.kicad_sch
+pin U2 19 name ~{RST} unit 1 net /P2_RST
+pin U2 19 type = input @ sch eth-12_reset_time.kicad_sch
+pin U2 27 name VDD1A unit 1 net +3V3
+pin U2 27 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U2 33 name VSS unit 1 net GND
+pin U2 33 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U3 1 name VDD2A unit 1 net +3V3
+pin U3 1 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U3 4 name XTAL2 unit 1 net /P3_XO
+pin U3 4 type = output @ sch eth-12_reset_time.kicad_sch
+pin U3 5 name XTAL1/CLKIN unit 1 net /P3_XI
+pin U3 5 type = input @ sch eth-12_reset_time.kicad_sch
+pin U3 12 name VDDIO unit 1 net +3V3
+pin U3 12 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U3 16 name MDIO unit 1 nc net unconnected-(U3-MDIO-Pad16)
+pin U3 16 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U3 17 name MDC unit 1 nc net unconnected-(U3-MDC-Pad17)
+pin U3 17 type = input @ sch eth-12_reset_time.kicad_sch
+pin U3 19 name ~{RST} unit 1 net /P3_RST
+pin U3 19 type = input @ sch eth-12_reset_time.kicad_sch
+pin U3 27 name VDD1A unit 1 net +3V3
+pin U3 27 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U3 33 name VSS unit 1 net GND
+pin U3 33 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U4 1 name VDD2A unit 1 net +3V3
+pin U4 1 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U4 4 name XTAL2 unit 1 net /P4_XO
+pin U4 4 type = output @ sch eth-12_reset_time.kicad_sch
+pin U4 5 name XTAL1/CLKIN unit 1 net /P4_XI
+pin U4 5 type = input @ sch eth-12_reset_time.kicad_sch
+pin U4 12 name VDDIO unit 1 net +3V3
+pin U4 12 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U4 16 name MDIO unit 1 nc net unconnected-(U4-MDIO-Pad16)
+pin U4 16 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U4 17 name MDC unit 1 nc net unconnected-(U4-MDC-Pad17)
+pin U4 17 type = input @ sch eth-12_reset_time.kicad_sch
+pin U4 19 name ~{RST} unit 1 net /P4_RST
+pin U4 19 type = input @ sch eth-12_reset_time.kicad_sch
+pin U4 27 name VDD1A unit 1 net +3V3
+pin U4 27 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U4 33 name VSS unit 1 net GND
+pin U4 33 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U5 10 name VSS unit 1 net GND
+pin U5 10 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U5 11 name VDD unit 1 net +3V3
+pin U5 11 type = power_in @ sch eth-12_reset_time.kicad_sch
+pin U5 67 name PA8 unit 1 nc net unconnected-(U5-PA8-Pad67)
+pin U5 67 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U5 81 name PD0 unit 1 net /P4_RST
+pin U5 81 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U5 82 name PD1 unit 1 nc net unconnected-(U5-PD1-Pad82)
+pin U5 82 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin U5 85 name PD4 unit 1 nc net unconnected-(U5-PD4-Pad85)
+pin U5 85 type = bidirectional @ sch eth-12_reset_time.kicad_sch
+pin Y1 1 name 1 unit 1 net /P1_XI
+pin Y1 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y1 2 name 2 unit 1 net GND
+pin Y1 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y1 3 name 3 unit 1 net /P1_XO
+pin Y1 3 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y1 4 name 4 unit 1 net GND
+pin Y1 4 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y2 1 name 1 unit 1 net /P2_XI
+pin Y2 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y2 2 name 2 unit 1 net GND
+pin Y2 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y2 3 name 3 unit 1 net /P2_XO
+pin Y2 3 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y2 4 name 4 unit 1 net GND
+pin Y2 4 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y3 1 name 1 unit 1 net /P3_XI
+pin Y3 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y3 2 name 2 unit 1 net GND
+pin Y3 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y3 3 name 3 unit 1 net /P3_XO
+pin Y3 3 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y3 4 name 4 unit 1 net GND
+pin Y3 4 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y4 1 name 1 unit 1 net /P4_XI
+pin Y4 1 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y4 2 name 2 unit 1 net GND
+pin Y4 2 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y4 3 name 3 unit 1 net /P4_XO
+pin Y4 3 type = passive @ sch eth-12_reset_time.kicad_sch
+pin Y4 4 name 4 unit 1 net GND
+pin Y4 4 type = passive @ sch eth-12_reset_time.kicad_sch
+sheet / name "" file eth-12_reset_time.kicad_sch uuid /
+source file eth-12_reset_time.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Crystal_GND24 description "Four pin crystal, GND on pins 2 and 4"
+symbol Device:Crystal_GND24 field Description "Four pin crystal, GND on pins 2 and 4"
+symbol Device:Crystal_GND24 field Reference Y
+symbol Device:Crystal_GND24 field Value Crystal_GND24
+symbol Device:Crystal_GND24 hash fc109fb71b036dac
+symbol Device:Crystal_GND24 pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:Crystal_GND24 pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:Crystal_GND24 pin 3 unit 1 body 1 name 3 type passive style line
+symbol Device:Crystal_GND24 pin 4 unit 1 body 1 name 4 type passive style line
+symbol Device:Crystal_GND24 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Ethernet:LAN8740A_Reset description "10/100 Ethernet PHY, supply, clock and reset pins"
+symbol Interface_Ethernet:LAN8740A_Reset field Description "10/100 Ethernet PHY, supply, clock and reset pins"
+symbol Interface_Ethernet:LAN8740A_Reset field Reference U
+symbol Interface_Ethernet:LAN8740A_Reset field Value LAN8740A_Reset
+symbol Interface_Ethernet:LAN8740A_Reset hash fc5816c6d87ae091
+symbol Interface_Ethernet:LAN8740A_Reset pin 1 unit 1 body 1 name VDD2A type power_in style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 4 unit 1 body 1 name XTAL2 type output style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 5 unit 1 body 1 name XTAL1/CLKIN type input style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 12 unit 1 body 1 name VDDIO type power_in style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 16 unit 1 body 1 name MDIO type bidirectional style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 17 unit 1 body 1 name MDC type input style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 19 unit 1 body 1 name ~{RST} type input style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 27 unit 1 body 1 name VDD1A type power_in style line
+symbol Interface_Ethernet:LAN8740A_Reset pin 33 unit 1 body 1 name VSS type power_in style line
+symbol Interface_Ethernet:LAN8740A_Reset units 1
+symbol MCU_ST_STM32F4:STM32F407VGTx description "Arm Cortex-M4 MCU, the pins this schematic uses"
+symbol MCU_ST_STM32F4:STM32F407VGTx field Description "Arm Cortex-M4 MCU, the pins this schematic uses"
+symbol MCU_ST_STM32F4:STM32F407VGTx field Reference U
+symbol MCU_ST_STM32F4:STM32F407VGTx field Value STM32F407VGTx
+symbol MCU_ST_STM32F4:STM32F407VGTx hash 8c45df3eae330792
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 10 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 11 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 67 unit 1 body 1 name PA8 type bidirectional style line
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 81 unit 1 body 1 name PD0 type bidirectional style line
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 82 unit 1 body 1 name PD1 type bidirectional style line
+symbol MCU_ST_STM32F4:STM32F407VGTx pin 85 unit 1 body 1 name PD4 type bidirectional style line
+symbol MCU_ST_STM32F4:STM32F407VGTx units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

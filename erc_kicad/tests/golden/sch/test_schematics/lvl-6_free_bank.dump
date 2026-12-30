@@ -1,0 +1,493 @@
+board lvl-6_free_bank
+label / local AUX_A at 20.32,48.26 net /AUX_A
+label / local AUX_A at 20.32,154.94 net /AUX_A
+label / local AUX_A_2V5 at 20.32,147.32 net /AUX_A_2V5
+label / local AUX_A_2V5 at 68.58,142.24 net /AUX_A_2V5
+label / local AUX_B at 20.32,50.8 net /AUX_B
+label / local AUX_B at 20.32,137.16 net /AUX_B
+label / local AUX_B_2V5 at 20.32,144.78 net /AUX_B_2V5
+label / local AUX_B_2V5 at 68.58,144.78 net /AUX_B_2V5
+label / local CTRL_A at 20.32,45.72 net /CTRL_A
+label / local CTRL_A at 20.32,111.76 net /CTRL_A
+label / local CTRL_A_1V8 at 20.32,104.14 net /CTRL_A_1V8
+label / local CTRL_A_1V8 at 68.58,99.06 net /CTRL_A_1V8
+label / local CTRL_B at 20.32,93.98 net /CTRL_B
+label / local CTRL_B at 116.84,99.06 net /CTRL_B
+label / local CTRL_B_1V8 at 20.32,101.6 net /CTRL_B_1V8
+label / local CTRL_B_1V8 at 68.58,101.6 net /CTRL_B_1V8
+label / local LINK_RX at 20.32,43.18 net /LINK_RX
+label / local LINK_RX at 68.58,30.48 net /LINK_RX
+label / local LINK_RX_1V8 at 68.58,38.1 net /LINK_RX_1V8
+label / local LINK_RX_1V8 at 116.84,38.1 net /LINK_RX_1V8
+label / local LINK_TX at 20.32,40.64 net /LINK_TX
+label / local LINK_TX at 68.58,48.26 net /LINK_TX
+label / local LINK_TX_1V8 at 68.58,40.64 net /LINK_TX_1V8
+label / local LINK_TX_1V8 at 116.84,35.56 net /LINK_TX_1V8
+label / local READY at 116.84,147.32 net /READY
+label / local READY at 175.26,133.35 net /READY
+label / local READY_LOW at 20.32,68.58 net /READY_LOW
+label / local READY_LOW at 175.26,140.97 net /READY_LOW
+label / local READY_LOW at 200.66,133.35 net /READY_LOW
+label / power +1V2 at 20.32,30.48 net +1V2
+label / power +1V2 at 20.32,187.96 net +1V2
+label / power +1V8 at 20.32,38.1 net +1V8
+label / power +1V8 at 20.32,99.06 net +1V8
+label / power +1V8 at 20.32,106.68 net +1V8
+label / power +1V8 at 20.32,185.42 net +1V8
+label / power +1V8 at 68.58,35.56 net +1V8
+label / power +1V8 at 68.58,43.18 net +1V8
+label / power +1V8 at 68.58,93.98 net +1V8
+label / power +1V8 at 116.84,30.48 net +1V8
+label / power +2V5 at 20.32,142.24 net +2V5
+label / power +2V5 at 20.32,149.86 net +2V5
+label / power +2V5 at 20.32,182.88 net +2V5
+label / power +2V5 at 68.58,137.16 net +2V5
+label / power +3V3 at 20.32,35.56 net +3V3
+label / power +3V3 at 20.32,109.22 net +3V3
+label / power +3V3 at 20.32,152.4 net +3V3
+label / power +3V3 at 20.32,180.34 net +3V3
+label / power +3V3 at 68.58,45.72 net +3V3
+label / power +3V3 at 116.84,93.98 net +3V3
+label / power +3V3 at 116.84,137.16 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,96.52 net GND
+label / power GND at 20.32,139.7 net GND
+label / power GND at 20.32,190.5 net GND
+label / power GND at 68.58,33.02 net GND
+label / power GND at 68.58,96.52 net GND
+label / power GND at 68.58,139.7 net GND
+label / power GND at 116.84,33.02 net GND
+label / power GND at 116.84,96.52 net GND
+label / power GND at 116.84,139.7 net GND
+label / power GND at 200.66,140.97 net GND
+nc / at 20.32,53.34 pin U1 10
+nc / at 20.32,55.88 pin U1 11
+nc / at 20.32,58.42 pin U1 12
+nc / at 20.32,60.96 pin U1 13
+nc / at 20.32,63.5 pin U1 14
+nc / at 20.32,66.04 pin U1 15
+nc / at 68.58,104.14 pin U5 5
+nc / at 68.58,147.32 pin U7 5
+nc / at 116.84,40.64 pin U3 5
+nc / at 116.84,101.6 pin U8 27
+nc / at 116.84,142.24 pin U9 3
+nc / at 116.84,144.78 pin U9 4
+net +1V2 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net +1V2 kind power
+net +1V8 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net +1V8 kind power
+net +2V5 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net +2V5 kind power
+net +3V3 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net +3V3 kind power
+net /AUX_A class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /AUX_A kind named
+net /AUX_A_2V5 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /AUX_A_2V5 kind named
+net /AUX_B class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /AUX_B kind named
+net /AUX_B_2V5 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /AUX_B_2V5 kind named
+net /CTRL_A class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /CTRL_A kind named
+net /CTRL_A_1V8 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /CTRL_A_1V8 kind named
+net /CTRL_B class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /CTRL_B kind named
+net /CTRL_B_1V8 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /CTRL_B_1V8 kind named
+net /LINK_RX class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /LINK_RX kind named
+net /LINK_RX_1V8 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /LINK_RX_1V8 kind named
+net /LINK_TX class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /LINK_TX kind named
+net /LINK_TX_1V8 class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /LINK_TX_1V8 kind named
+net /READY class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /READY kind named
+net /READY_LOW class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net /READY_LOW kind named
+net GND class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-GPIOL_15-Pad10) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_15-Pad10) kind unconnected
+net unconnected-(U1-GPIOL_16-Pad11) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_16-Pad11) kind unconnected
+net unconnected-(U1-GPIOL_24_CLK0-Pad12) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_24_CLK0-Pad12) kind unconnected
+net unconnected-(U1-GPIOL_62-Pad13) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_62-Pad13) kind unconnected
+net unconnected-(U1-GPIOL_63-Pad14) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_63-Pad14) kind unconnected
+net unconnected-(U1-GPIOL_64-Pad15) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U1-GPIOL_64-Pad15) kind unconnected
+net unconnected-(U3-READY-Pad5) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U3-READY-Pad5) kind unconnected
+net unconnected-(U5-READY-Pad5) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U5-READY-Pad5) kind unconnected
+net unconnected-(U7-READY-Pad5) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U7-READY-Pad5) kind unconnected
+net unconnected-(U8-PB1-Pad27) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U8-PB1-Pad27) kind unconnected
+net unconnected-(U9-RXD-Pad3) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U9-RXD-Pad3) kind unconnected
+net unconnected-(U9-TXD-Pad4) class = Default @ sch lvl-6_free_bank.kicad_sch note "effective net class"
+net unconnected-(U9-TXD-Pad4) kind unconnected
+part J1 field Value = Supplies @ sch lvl-6_free_bank.kicad_sch
+part J1 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part J1 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part J1 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000175 line 532 at 30.48,185.42 rot 0
+part J1 value = text Supplies @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part R1 field Value = 8.2k @ sch lvl-6_free_bank.kicad_sch
+part R1 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part R1 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part R1 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000164 line 506 at 175.26,137.16 rot 0
+part R1 value = text 8.2k @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch lvl-6_free_bank.kicad_sch
+part R2 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part R2 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part R2 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000169 line 516 at 200.66,137.16 rot 0
+part R2 value = text 10k @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U1 field Value = T8Q144C4 @ sch lvl-6_free_bank.kicad_sch
+part U1 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U1 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U1 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U1 lib FPGA_Fixture:T8Q144_Banks sheet / symbol FPGA_Fixture:T8Q144_Banks
+part U1 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000001 line 168 at 30.48,50.8 rot 0
+part U1 value = text T8Q144C4 @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U2 field Value = TXS0102DCU @ sch lvl-6_free_bank.kicad_sch
+part U2 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U2 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U2 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U2 lib Logic_LevelTranslator:TXS0102 sheet / symbol Logic_LevelTranslator:TXS0102
+part U2 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000038 line 230 at 78.74,40.64 rot 0
+part U2 value = text TXS0102DCU @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U3 field Value = Radio_Link @ sch lvl-6_free_bank.kicad_sch
+part U3 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U3 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U3 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U3 lib Sensor_Fixture:Radio_Link sheet / symbol Sensor_Fixture:Radio_Link
+part U3 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000059 line 276 at 127,35.56 rot 0
+part U3 value = text Radio_Link @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U4 field Value = TXS0102DCU @ sch lvl-6_free_bank.kicad_sch
+part U4 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U4 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U4 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U4 lib Logic_LevelTranslator:TXS0102 sheet / symbol Logic_LevelTranslator:TXS0102
+part U4 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000072 line 304 at 30.48,104.14 rot 0
+part U4 value = text TXS0102DCU @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U5 field Value = Radio_Link @ sch lvl-6_free_bank.kicad_sch
+part U5 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U5 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U5 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U5 lib Sensor_Fixture:Radio_Link sheet / symbol Sensor_Fixture:Radio_Link
+part U5 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000093 line 350 at 78.74,99.06 rot 0
+part U5 value = text Radio_Link @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U6 field Value = TXS0102DCU @ sch lvl-6_free_bank.kicad_sch
+part U6 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U6 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U6 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U6 lib Logic_LevelTranslator:TXS0102 sheet / symbol Logic_LevelTranslator:TXS0102
+part U6 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000117 line 404 at 30.48,147.32 rot 0
+part U6 value = text TXS0102DCU @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U7 field Value = Radio_Link @ sch lvl-6_free_bank.kicad_sch
+part U7 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U7 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U7 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U7 lib Sensor_Fixture:Radio_Link sheet / symbol Sensor_Fixture:Radio_Link
+part U7 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000138 line 450 at 78.74,142.24 rot 0
+part U7 value = text Radio_Link @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U8 field Value = STM32F103RBT6 @ sch lvl-6_free_bank.kicad_sch
+part U8 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U8 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U8 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U8 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U8 lib MCU_Fixture:STM32F103_IO sheet / symbol MCU_Fixture:STM32F103_IO
+part U8 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000106 line 378 at 127,99.06 rot 0
+part U8 value = text STM32F103RBT6 @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+part U9 field Value = Radio_Link @ sch lvl-6_free_bank.kicad_sch
+part U9 flag dnp = no @ sch lvl-6_free_bank.kicad_sch
+part U9 flag exclude_from_sim = no @ sch lvl-6_free_bank.kicad_sch
+part U9 flag in_bom = yes @ sch lvl-6_free_bank.kicad_sch
+part U9 flag on_board = yes @ sch lvl-6_free_bank.kicad_sch
+part U9 lib Sensor_Fixture:Radio_Link sheet / symbol Sensor_Fixture:Radio_Link
+part U9 unit 1 sheet / uuid e9cc18b2-0000-4000-8000-000000000151 line 478 at 127,142.24 rot 0
+part U9 value = text Radio_Link @ sch lvl-6_free_bank.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +2V5
+pin J1 2 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +1V8
+pin J1 3 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin J1 4 name Pin_4 unit 1 net +1V2
+pin J1 4 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin R1 1 name "" unit 1 net /READY
+pin R1 1 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin R1 2 name "" unit 1 net /READY_LOW
+pin R1 2 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin R2 1 name "" unit 1 net /READY_LOW
+pin R2 1 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch lvl-6_free_bank.kicad_sch
+pin U1 1 name VCC unit 1 net +1V2
+pin U1 1 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U1 3 name VCCIO1B unit 1 net +3V3
+pin U1 3 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U1 4 name VCCIO1E unit 1 net +1V8
+pin U1 4 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U1 5 name GPIOL_10 unit 1 net /LINK_TX
+pin U1 5 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 6 name GPIOL_11 unit 1 net /LINK_RX
+pin U1 6 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 7 name GPIOL_12 unit 1 net /CTRL_A
+pin U1 7 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 8 name GPIOL_13 unit 1 net /AUX_A
+pin U1 8 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 9 name GPIOL_14 unit 1 net /AUX_B
+pin U1 9 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 10 name GPIOL_15 unit 1 nc net unconnected-(U1-GPIOL_15-Pad10)
+pin U1 10 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 11 name GPIOL_16 unit 1 nc net unconnected-(U1-GPIOL_16-Pad11)
+pin U1 11 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 12 name GPIOL_24_CLK0 unit 1 nc net unconnected-(U1-GPIOL_24_CLK0-Pad12)
+pin U1 12 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 13 name GPIOL_62 unit 1 nc net unconnected-(U1-GPIOL_62-Pad13)
+pin U1 13 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 14 name GPIOL_63 unit 1 nc net unconnected-(U1-GPIOL_63-Pad14)
+pin U1 14 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 15 name GPIOL_64 unit 1 nc net unconnected-(U1-GPIOL_64-Pad15)
+pin U1 15 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U1 16 name GPIOL_66 unit 1 net /READY_LOW
+pin U1 16 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U2 1 name B2 unit 1 net /LINK_RX
+pin U2 1 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U2 3 name VCCA unit 1 net +1V8
+pin U2 3 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U2 4 name A2 unit 1 net /LINK_RX_1V8
+pin U2 4 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U2 5 name A1 unit 1 net /LINK_TX_1V8
+pin U2 5 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U2 6 name OE unit 1 net +1V8
+pin U2 6 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U2 7 name VCCB unit 1 net +3V3
+pin U2 7 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U2 8 name B1 unit 1 net /LINK_TX
+pin U2 8 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U3 1 name VCC unit 1 net +1V8
+pin U3 1 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U3 3 name RXD unit 1 net /LINK_TX_1V8
+pin U3 3 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U3 4 name TXD unit 1 net /LINK_RX_1V8
+pin U3 4 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U3 5 name READY unit 1 nc net unconnected-(U3-READY-Pad5)
+pin U3 5 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U4 1 name B2 unit 1 net /CTRL_B
+pin U4 1 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U4 3 name VCCA unit 1 net +1V8
+pin U4 3 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U4 4 name A2 unit 1 net /CTRL_B_1V8
+pin U4 4 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U4 5 name A1 unit 1 net /CTRL_A_1V8
+pin U4 5 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U4 6 name OE unit 1 net +1V8
+pin U4 6 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U4 7 name VCCB unit 1 net +3V3
+pin U4 7 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U4 8 name B1 unit 1 net /CTRL_A
+pin U4 8 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U5 1 name VCC unit 1 net +1V8
+pin U5 1 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U5 3 name RXD unit 1 net /CTRL_A_1V8
+pin U5 3 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U5 4 name TXD unit 1 net /CTRL_B_1V8
+pin U5 4 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U5 5 name READY unit 1 nc net unconnected-(U5-READY-Pad5)
+pin U5 5 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U6 1 name B2 unit 1 net /AUX_B
+pin U6 1 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U6 3 name VCCA unit 1 net +2V5
+pin U6 3 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U6 4 name A2 unit 1 net /AUX_B_2V5
+pin U6 4 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U6 5 name A1 unit 1 net /AUX_A_2V5
+pin U6 5 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U6 6 name OE unit 1 net +2V5
+pin U6 6 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U6 7 name VCCB unit 1 net +3V3
+pin U6 7 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U6 8 name B1 unit 1 net /AUX_A
+pin U6 8 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U7 1 name VCC unit 1 net +2V5
+pin U7 1 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U7 3 name RXD unit 1 net /AUX_A_2V5
+pin U7 3 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U7 4 name TXD unit 1 net /AUX_B_2V5
+pin U7 4 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U7 5 name READY unit 1 nc net unconnected-(U7-READY-Pad5)
+pin U7 5 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U8 26 name PB0 unit 1 net /CTRL_B
+pin U8 26 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U8 27 name PB1 unit 1 nc net unconnected-(U8-PB1-Pad27)
+pin U8 27 type = bidirectional @ sch lvl-6_free_bank.kicad_sch
+pin U8 63 name VSS unit 1 net GND
+pin U8 63 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U8 64 name VDD unit 1 net +3V3
+pin U8 64 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U9 1 name VCC unit 1 net +3V3
+pin U9 1 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch lvl-6_free_bank.kicad_sch
+pin U9 3 name RXD unit 1 nc net unconnected-(U9-RXD-Pad3)
+pin U9 3 type = input @ sch lvl-6_free_bank.kicad_sch
+pin U9 4 name TXD unit 1 nc net unconnected-(U9-TXD-Pad4)
+pin U9 4 type = output @ sch lvl-6_free_bank.kicad_sch
+pin U9 5 name READY unit 1 net /READY
+pin U9 5 type = output @ sch lvl-6_free_bank.kicad_sch
+sheet / name "" file lvl-6_free_bank.kicad_sch uuid /
+source file lvl-6_free_bank.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description Connector
+symbol Connector_Generic:Conn_01x05 field Description Connector
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 8c643505c9f659df
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Fixture:T8Q144_Banks description "Trion FPGA, two of its I/O banks"
+symbol FPGA_Fixture:T8Q144_Banks field Description "Trion FPGA, two of its I/O banks"
+symbol FPGA_Fixture:T8Q144_Banks field Reference U
+symbol FPGA_Fixture:T8Q144_Banks field Value T8Q144_Banks
+symbol FPGA_Fixture:T8Q144_Banks hash dfdd4dec404becfa
+symbol FPGA_Fixture:T8Q144_Banks pin 1 unit 1 body 1 name VCC type power_in style line
+symbol FPGA_Fixture:T8Q144_Banks pin 2 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:T8Q144_Banks pin 3 unit 1 body 1 name VCCIO1B type power_in style line
+symbol FPGA_Fixture:T8Q144_Banks pin 4 unit 1 body 1 name VCCIO1E type power_in style line
+symbol FPGA_Fixture:T8Q144_Banks pin 5 unit 1 body 1 name GPIOL_10 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 6 unit 1 body 1 name GPIOL_11 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 7 unit 1 body 1 name GPIOL_12 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 8 unit 1 body 1 name GPIOL_13 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 9 unit 1 body 1 name GPIOL_14 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 10 unit 1 body 1 name GPIOL_15 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 11 unit 1 body 1 name GPIOL_16 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 12 unit 1 body 1 name GPIOL_24_CLK0 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 13 unit 1 body 1 name GPIOL_62 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 14 unit 1 body 1 name GPIOL_63 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 15 unit 1 body 1 name GPIOL_64 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks pin 16 unit 1 body 1 name GPIOL_66 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_Banks units 1
+symbol Logic_LevelTranslator:TXS0102 description "2-bit bidirectional level shifter"
+symbol Logic_LevelTranslator:TXS0102 field Description "2-bit bidirectional level shifter"
+symbol Logic_LevelTranslator:TXS0102 field Reference U
+symbol Logic_LevelTranslator:TXS0102 field Value TXS0102
+symbol Logic_LevelTranslator:TXS0102 hash b047b7a47dca45d2
+symbol Logic_LevelTranslator:TXS0102 pin 1 unit 1 body 1 name B2 type bidirectional style line
+symbol Logic_LevelTranslator:TXS0102 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:TXS0102 pin 3 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:TXS0102 pin 4 unit 1 body 1 name A2 type bidirectional style line
+symbol Logic_LevelTranslator:TXS0102 pin 5 unit 1 body 1 name A1 type bidirectional style line
+symbol Logic_LevelTranslator:TXS0102 pin 6 unit 1 body 1 name OE type input style line
+symbol Logic_LevelTranslator:TXS0102 pin 7 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:TXS0102 pin 8 unit 1 body 1 name B1 type bidirectional style line
+symbol Logic_LevelTranslator:TXS0102 units 1
+symbol MCU_Fixture:STM32F103_IO description "MCU, some of its pins"
+symbol MCU_Fixture:STM32F103_IO field Description "MCU, some of its pins"
+symbol MCU_Fixture:STM32F103_IO field Reference U
+symbol MCU_Fixture:STM32F103_IO field Value STM32F103_IO
+symbol MCU_Fixture:STM32F103_IO hash 28fe3d0d1a6383bf
+symbol MCU_Fixture:STM32F103_IO pin 26 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_Fixture:STM32F103_IO pin 27 unit 1 body 1 name PB1 type bidirectional style line
+symbol MCU_Fixture:STM32F103_IO pin 63 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:STM32F103_IO pin 64 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:STM32F103_IO units 1
+symbol Sensor_Fixture:Radio_Link description "Radio module, test symbol"
+symbol Sensor_Fixture:Radio_Link field Description "Radio module, test symbol"
+symbol Sensor_Fixture:Radio_Link field Reference U
+symbol Sensor_Fixture:Radio_Link field Value Radio_Link
+symbol Sensor_Fixture:Radio_Link hash de79053d3c0a16b9
+symbol Sensor_Fixture:Radio_Link pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Sensor_Fixture:Radio_Link pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor_Fixture:Radio_Link pin 3 unit 1 body 1 name RXD type input style line
+symbol Sensor_Fixture:Radio_Link pin 4 unit 1 body 1 name TXD type output style line
+symbol Sensor_Fixture:Radio_Link pin 5 unit 1 body 1 name READY type output style line
+symbol Sensor_Fixture:Radio_Link units 1
+symbol power:+1V2 description "Power symbol"
+symbol power:+1V2 field Description "Power symbol"
+symbol power:+1V2 field Reference "#PWR"
+symbol power:+1V2 field Value +1V2
+symbol power:+1V2 hash bbf467db4a681fea
+symbol power:+1V2 pin 1 unit 1 body 1 name +1V2 type power_in style line
+symbol power:+1V2 units 1 power global
+symbol power:+1V8 description "Power symbol"
+symbol power:+1V8 field Description "Power symbol"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash 41fb11882015466a
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+2V5 description "Power symbol"
+symbol power:+2V5 field Description "Power symbol"
+symbol power:+2V5 field Reference "#PWR"
+symbol power:+2V5 field Value +2V5
+symbol power:+2V5 hash 73f8a7384c906f02
+symbol power:+2V5 pin 1 unit 1 body 1 name +2V5 type power_in style line
+symbol power:+2V5 units 1 power global
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

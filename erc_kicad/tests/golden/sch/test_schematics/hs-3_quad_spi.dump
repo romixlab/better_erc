@@ -1,0 +1,430 @@
+board hs-3_quad_spi
+label / local A_CLK at 78.74,55.88 net /A_CLK
+label / local A_CLK at 149.86,66.04 net /A_CLK
+label / local A_CLK_B at 149.86,71.12 net /A_CLK_B
+label / local A_CLK_B at 340.36,60.96 net /A_CLK_B
+label / local A_CS at 78.74,58.42 net /A_CS
+label / local A_CS at 340.36,58.42 net /A_CS
+label / local A_IO0 at 78.74,60.96 net /A_IO0
+label / local A_IO0 at 226.06,66.04 net /A_IO0
+label / local A_IO0_B at 226.06,71.12 net /A_IO0_B
+label / local A_IO0_B at 370.84,58.42 net /A_IO0_B
+label / local A_IO1 at 78.74,63.5 net /A_IO1
+label / local A_IO1 at 370.84,60.96 net /A_IO1
+label / local A_IO2 at 78.74,66.04 net /A_IO2
+label / local A_IO2 at 370.84,63.5 net /A_IO2
+label / local A_IO3 at 78.74,68.58 net /A_IO3
+label / local A_IO3 at 370.84,66.04 net /A_IO3
+label / local B_CLK at 78.74,144.78 net /B_CLK
+label / local B_CLK at 340.36,149.86 net /B_CLK
+label / local B_CS at 78.74,147.32 net /B_CS
+label / local B_CS at 340.36,147.32 net /B_CS
+label / local B_IO0 at 78.74,149.86 net /B_IO0
+label / local B_IO0 at 370.84,147.32 net /B_IO0
+label / local B_IO1 at 78.74,152.4 net /B_IO1
+label / local B_IO1 at 370.84,149.86 net /B_IO1
+label / local B_IO2 at 78.74,154.94 net /B_IO2
+label / local B_IO2 at 370.84,152.4 net /B_IO2
+label / local B_IO3 at 78.74,157.48 net /B_IO3
+label / local B_IO3 at 370.84,154.94 net /B_IO3
+label / local C_CLK at 78.74,233.68 net /C_CLK
+label / local C_CLK at 149.86,243.84 net /C_CLK
+label / local C_CLK_B at 149.86,248.92 net /C_CLK_B
+label / local C_CLK_B at 340.36,238.76 net /C_CLK_B
+label / local C_CS at 78.74,236.22 net /C_CS
+label / local C_CS at 340.36,236.22 net /C_CS
+label / local C_HOLD at 48.26,241.3 net /C_HOLD
+label / local C_HOLD at 370.84,243.84 net /C_HOLD
+label / local C_IO0 at 78.74,238.76 net /C_IO0
+label / local C_IO0 at 226.06,243.84 net /C_IO0
+label / local C_IO0_B at 226.06,248.92 net /C_IO0_B
+label / local C_IO0_B at 370.84,236.22 net /C_IO0_B
+label / local C_IO1 at 78.74,241.3 net /C_IO1
+label / local C_IO1 at 370.84,238.76 net /C_IO1
+label / local C_WP at 48.26,238.76 net /C_WP
+label / local C_WP at 370.84,241.3 net /C_WP
+label / power +3V3 at 48.26,55.88 net +3V3
+label / power +3V3 at 48.26,144.78 net +3V3
+label / power +3V3 at 48.26,233.68 net +3V3
+label / power +3V3 at 149.86,73.66 net +3V3
+label / power +3V3 at 149.86,251.46 net +3V3
+label / power +3V3 at 226.06,73.66 net +3V3
+label / power +3V3 at 226.06,251.46 net +3V3
+label / power +3V3 at 340.36,66.04 net +3V3
+label / power +3V3 at 340.36,154.94 net +3V3
+label / power +3V3 at 340.36,243.84 net +3V3
+label / power GND at 48.26,58.42 net GND
+label / power GND at 48.26,147.32 net GND
+label / power GND at 48.26,236.22 net GND
+label / power GND at 149.86,68.58 net GND
+label / power GND at 149.86,246.38 net GND
+label / power GND at 226.06,68.58 net GND
+label / power GND at 226.06,246.38 net GND
+label / power GND at 340.36,63.5 net GND
+label / power GND at 340.36,152.4 net GND
+label / power GND at 340.36,241.3 net GND
+nc / at 50.8,60.96 pin U1 9
+nc / at 50.8,63.5 pin U1 10
+nc / at 50.8,149.86 pin U3 9
+nc / at 50.8,152.4 pin U3 10
+nc / at 76.2,243.84 pin U5 7
+nc / at 76.2,246.38 pin U5 8
+nc / at 152.4,63.5 pin U7 1
+nc / at 152.4,241.3 pin U9 1
+nc / at 228.6,63.5 pin U8 1
+nc / at 228.6,241.3 pin U10 1
+net +3V3 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net +3V3 kind power
+net /A_CLK class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_CLK kind named
+net /A_CLK_B class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_CLK_B kind named
+net /A_CS class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_CS kind named
+net /A_IO0 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_IO0 kind named
+net /A_IO0_B class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_IO0_B kind named
+net /A_IO1 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_IO1 kind named
+net /A_IO2 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_IO2 kind named
+net /A_IO3 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /A_IO3 kind named
+net /B_CLK class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_CLK kind named
+net /B_CS class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_CS kind named
+net /B_IO0 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_IO0 kind named
+net /B_IO1 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_IO1 kind named
+net /B_IO2 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_IO2 kind named
+net /B_IO3 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /B_IO3 kind named
+net /C_CLK class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_CLK kind named
+net /C_CLK_B class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_CLK_B kind named
+net /C_CS class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_CS kind named
+net /C_HOLD class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_HOLD kind named
+net /C_IO0 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_IO0 kind named
+net /C_IO0_B class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_IO0_B kind named
+net /C_IO1 class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_IO1 kind named
+net /C_WP class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net /C_WP kind named
+net GND class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PB0-Pad9) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U1-PB0-Pad9) kind unconnected
+net unconnected-(U1-PB1-Pad10) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U1-PB1-Pad10) kind unconnected
+net unconnected-(U3-PB0-Pad9) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U3-PB0-Pad9) kind unconnected
+net unconnected-(U3-PB1-Pad10) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U3-PB1-Pad10) kind unconnected
+net unconnected-(U5-PD13{slash}QUADSPI_BK1_IO3-Pad8) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U5-PD13{slash}QUADSPI_BK1_IO3-Pad8) kind unconnected
+net unconnected-(U5-PE2{slash}QUADSPI_BK1_IO2-Pad7) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U5-PE2{slash}QUADSPI_BK1_IO2-Pad7) kind unconnected
+net unconnected-(U7-NC-Pad1) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U7-NC-Pad1) kind unconnected
+net unconnected-(U8-NC-Pad1) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U8-NC-Pad1) kind unconnected
+net unconnected-(U9-NC-Pad1) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U9-NC-Pad1) kind unconnected
+net unconnected-(U10-NC-Pad1) class = Default @ sch hs-3_quad_spi.kicad_sch note "effective net class"
+net unconnected-(U10-NC-Pad1) kind unconnected
+part U1 field Value = MCU_QSPI @ sch hs-3_quad_spi.kicad_sch
+part U1 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U1 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U1 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U1 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U1 lib MCU_Fixture:MCU_QSPI sheet / symbol MCU_Fixture:MCU_QSPI
+part U1 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000000 line 82 at 63.5,63.5 rot 0
+part U1 value = text MCU_QSPI @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U2 field Value = QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch
+part U2 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U2 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U2 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U2 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U2 lib Memory_Flash:QSPI_FLASH sheet / symbol Memory_Flash:QSPI_FLASH
+part U2 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000031 line 128 at 355.6,63.5 rot 0
+part U2 value = text QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U3 field Value = MCU_QSPI @ sch hs-3_quad_spi.kicad_sch
+part U3 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U3 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U3 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U3 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U3 lib MCU_Fixture:MCU_QSPI sheet / symbol MCU_Fixture:MCU_QSPI
+part U3 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000092 line 234 at 63.5,152.4 rot 0
+part U3 value = text MCU_QSPI @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U4 field Value = QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch
+part U4 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U4 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U4 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U4 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U4 lib Memory_Flash:QSPI_FLASH sheet / symbol Memory_Flash:QSPI_FLASH
+part U4 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000123 line 280 at 355.6,152.4 rot 0
+part U4 value = text QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U5 field Value = MCU_QSPI @ sch hs-3_quad_spi.kicad_sch
+part U5 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U5 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U5 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U5 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U5 lib MCU_Fixture:MCU_QSPI sheet / symbol MCU_Fixture:MCU_QSPI
+part U5 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000150 line 322 at 63.5,241.3 rot 0
+part U5 value = text MCU_QSPI @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U6 field Value = QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch
+part U6 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U6 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U6 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U6 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U6 lib Memory_Flash:QSPI_FLASH sheet / symbol Memory_Flash:QSPI_FLASH
+part U6 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000181 line 368 at 355.6,241.3 rot 0
+part U6 value = text QSPI_FLASH @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U7 field Value = 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch
+part U7 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U7 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U7 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U7 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U7 lib 74xGxx:74LVC1G34 sheet / symbol 74xGxx:74LVC1G34
+part U7 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000058 line 170 at 165.1,63.5 rot 0
+part U7 value = text 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U8 field Value = 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch
+part U8 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U8 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U8 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U8 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U8 lib 74xGxx:74LVC1G34 sheet / symbol 74xGxx:74LVC1G34
+part U8 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000075 line 202 at 241.3,63.5 rot 0
+part U8 value = text 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U9 field Value = 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch
+part U9 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U9 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U9 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U9 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U9 lib 74xGxx:74LVC1G34 sheet / symbol 74xGxx:74LVC1G34
+part U9 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000208 line 410 at 165.1,241.3 rot 0
+part U9 value = text 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+part U10 field Value = 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch
+part U10 flag dnp = no @ sch hs-3_quad_spi.kicad_sch
+part U10 flag exclude_from_sim = no @ sch hs-3_quad_spi.kicad_sch
+part U10 flag in_bom = yes @ sch hs-3_quad_spi.kicad_sch
+part U10 flag on_board = yes @ sch hs-3_quad_spi.kicad_sch
+part U10 lib 74xGxx:74LVC1G34 sheet / symbol 74xGxx:74LVC1G34
+part U10 unit 1 sheet / uuid e570000b-0000-4000-8000-000000000225 line 442 at 241.3,241.3 rot 0
+part U10 value = text 74LVC1G34 @ sch hs-3_quad_spi.kicad_sch note "from the Value field"
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U1 3 name PB2/QUADSPI_CLK unit 1 net /A_CLK
+pin U1 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 4 name PB6/QUADSPI_BK1_NCS unit 1 net /A_CS
+pin U1 4 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 5 name PD11/QUADSPI_BK1_IO0 unit 1 net /A_IO0
+pin U1 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 6 name PD12/QUADSPI_BK1_IO1 unit 1 net /A_IO1
+pin U1 6 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 7 name PE2/QUADSPI_BK1_IO2 unit 1 net /A_IO2
+pin U1 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 8 name PD13/QUADSPI_BK1_IO3 unit 1 net /A_IO3
+pin U1 8 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 9 name PB0 unit 1 nc net unconnected-(U1-PB0-Pad9)
+pin U1 9 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U1 10 name PB1 unit 1 nc net unconnected-(U1-PB1-Pad10)
+pin U1 10 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U2 1 name ~{CS} unit 1 net /A_CS
+pin U2 1 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U2 2 name DO/IO1 unit 1 net /A_IO1
+pin U2 2 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U2 3 name ~{WP}/IO2 unit 1 net /A_IO2
+pin U2 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U2 4 name GND unit 1 net GND
+pin U2 4 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U2 5 name DI/IO0 unit 1 net /A_IO0_B
+pin U2 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U2 6 name CLK unit 1 net /A_CLK_B
+pin U2 6 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U2 7 name ~{HOLD}/IO3 unit 1 net /A_IO3
+pin U2 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U2 8 name VCC unit 1 net +3V3
+pin U2 8 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U3 2 name VSS unit 1 net GND
+pin U3 2 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U3 3 name PB2/QUADSPI_CLK unit 1 net /B_CLK
+pin U3 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 4 name PB6/QUADSPI_BK1_NCS unit 1 net /B_CS
+pin U3 4 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 5 name PD11/QUADSPI_BK1_IO0 unit 1 net /B_IO0
+pin U3 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 6 name PD12/QUADSPI_BK1_IO1 unit 1 net /B_IO1
+pin U3 6 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 7 name PE2/QUADSPI_BK1_IO2 unit 1 net /B_IO2
+pin U3 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 8 name PD13/QUADSPI_BK1_IO3 unit 1 net /B_IO3
+pin U3 8 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 9 name PB0 unit 1 nc net unconnected-(U3-PB0-Pad9)
+pin U3 9 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U3 10 name PB1 unit 1 nc net unconnected-(U3-PB1-Pad10)
+pin U3 10 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U4 1 name ~{CS} unit 1 net /B_CS
+pin U4 1 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U4 2 name DO/IO1 unit 1 net /B_IO1
+pin U4 2 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U4 3 name ~{WP}/IO2 unit 1 net /B_IO2
+pin U4 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U4 4 name GND unit 1 net GND
+pin U4 4 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U4 5 name DI/IO0 unit 1 net /B_IO0
+pin U4 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U4 6 name CLK unit 1 net /B_CLK
+pin U4 6 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U4 7 name ~{HOLD}/IO3 unit 1 net /B_IO3
+pin U4 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U4 8 name VCC unit 1 net +3V3
+pin U4 8 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U5 2 name VSS unit 1 net GND
+pin U5 2 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U5 3 name PB2/QUADSPI_CLK unit 1 net /C_CLK
+pin U5 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 4 name PB6/QUADSPI_BK1_NCS unit 1 net /C_CS
+pin U5 4 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 5 name PD11/QUADSPI_BK1_IO0 unit 1 net /C_IO0
+pin U5 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 6 name PD12/QUADSPI_BK1_IO1 unit 1 net /C_IO1
+pin U5 6 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 7 name PE2/QUADSPI_BK1_IO2 unit 1 nc net unconnected-(U5-PE2{slash}QUADSPI_BK1_IO2-Pad7)
+pin U5 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 8 name PD13/QUADSPI_BK1_IO3 unit 1 nc net unconnected-(U5-PD13{slash}QUADSPI_BK1_IO3-Pad8)
+pin U5 8 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 9 name PB0 unit 1 net /C_WP
+pin U5 9 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U5 10 name PB1 unit 1 net /C_HOLD
+pin U5 10 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U6 1 name ~{CS} unit 1 net /C_CS
+pin U6 1 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U6 2 name DO/IO1 unit 1 net /C_IO1
+pin U6 2 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U6 3 name ~{WP}/IO2 unit 1 net /C_WP
+pin U6 3 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U6 4 name GND unit 1 net GND
+pin U6 4 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U6 5 name DI/IO0 unit 1 net /C_IO0_B
+pin U6 5 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U6 6 name CLK unit 1 net /C_CLK_B
+pin U6 6 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U6 7 name ~{HOLD}/IO3 unit 1 net /C_HOLD
+pin U6 7 type = bidirectional @ sch hs-3_quad_spi.kicad_sch
+pin U6 8 name VCC unit 1 net +3V3
+pin U6 8 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U7 1 name NC unit 1 nc net unconnected-(U7-NC-Pad1)
+pin U7 1 type = no_connect @ sch hs-3_quad_spi.kicad_sch
+pin U7 2 name A unit 1 net /A_CLK
+pin U7 2 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U7 3 name GND unit 1 net GND
+pin U7 3 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U7 4 name Y unit 1 net /A_CLK_B
+pin U7 4 type = output @ sch hs-3_quad_spi.kicad_sch
+pin U7 5 name VCC unit 1 net +3V3
+pin U7 5 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U8 1 name NC unit 1 nc net unconnected-(U8-NC-Pad1)
+pin U8 1 type = no_connect @ sch hs-3_quad_spi.kicad_sch
+pin U8 2 name A unit 1 net /A_IO0
+pin U8 2 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U8 3 name GND unit 1 net GND
+pin U8 3 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U8 4 name Y unit 1 net /A_IO0_B
+pin U8 4 type = output @ sch hs-3_quad_spi.kicad_sch
+pin U8 5 name VCC unit 1 net +3V3
+pin U8 5 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U9 1 name NC unit 1 nc net unconnected-(U9-NC-Pad1)
+pin U9 1 type = no_connect @ sch hs-3_quad_spi.kicad_sch
+pin U9 2 name A unit 1 net /C_CLK
+pin U9 2 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U9 3 name GND unit 1 net GND
+pin U9 3 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U9 4 name Y unit 1 net /C_CLK_B
+pin U9 4 type = output @ sch hs-3_quad_spi.kicad_sch
+pin U9 5 name VCC unit 1 net +3V3
+pin U9 5 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U10 1 name NC unit 1 nc net unconnected-(U10-NC-Pad1)
+pin U10 1 type = no_connect @ sch hs-3_quad_spi.kicad_sch
+pin U10 2 name A unit 1 net /C_IO0
+pin U10 2 type = input @ sch hs-3_quad_spi.kicad_sch
+pin U10 3 name GND unit 1 net GND
+pin U10 3 type = power_in @ sch hs-3_quad_spi.kicad_sch
+pin U10 4 name Y unit 1 net /C_IO0_B
+pin U10 4 type = output @ sch hs-3_quad_spi.kicad_sch
+pin U10 5 name VCC unit 1 net +3V3
+pin U10 5 type = power_in @ sch hs-3_quad_spi.kicad_sch
+sheet / name "" file hs-3_quad_spi.kicad_sch uuid /
+source file hs-3_quad_spi.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G34 description "Single buffer"
+symbol 74xGxx:74LVC1G34 field Description "Single buffer"
+symbol 74xGxx:74LVC1G34 field Reference U
+symbol 74xGxx:74LVC1G34 field Value 74LVC1G34
+symbol 74xGxx:74LVC1G34 hash daa5c76a19ccc00a
+symbol 74xGxx:74LVC1G34 pin 1 unit 1 body 1 name NC type no_connect style line
+symbol 74xGxx:74LVC1G34 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G34 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G34 pin 4 unit 1 body 1 name Y type output style line
+symbol 74xGxx:74LVC1G34 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G34 units 1
+symbol MCU_Fixture:MCU_QSPI description "MCU with a QUADSPI"
+symbol MCU_Fixture:MCU_QSPI field Description "MCU with a QUADSPI"
+symbol MCU_Fixture:MCU_QSPI field Reference U
+symbol MCU_Fixture:MCU_QSPI field Value MCU_QSPI
+symbol MCU_Fixture:MCU_QSPI hash 972d96427719baf3
+symbol MCU_Fixture:MCU_QSPI pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_QSPI pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_QSPI pin 3 unit 1 body 1 name PB2/QUADSPI_CLK type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 4 unit 1 body 1 name PB6/QUADSPI_BK1_NCS type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 5 unit 1 body 1 name PD11/QUADSPI_BK1_IO0 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 6 unit 1 body 1 name PD12/QUADSPI_BK1_IO1 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 7 unit 1 body 1 name PE2/QUADSPI_BK1_IO2 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 8 unit 1 body 1 name PD13/QUADSPI_BK1_IO3 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 9 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 10 unit 1 body 1 name PB1 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI units 1
+symbol Memory_Flash:QSPI_FLASH description "Serial NOR flash with four data lines"
+symbol Memory_Flash:QSPI_FLASH field Description "Serial NOR flash with four data lines"
+symbol Memory_Flash:QSPI_FLASH field Reference U
+symbol Memory_Flash:QSPI_FLASH field Value QSPI_FLASH
+symbol Memory_Flash:QSPI_FLASH hash 85ffde517daad2c3
+symbol Memory_Flash:QSPI_FLASH pin 1 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:QSPI_FLASH pin 2 unit 1 body 1 name DO/IO1 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 3 unit 1 body 1 name ~{WP}/IO2 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 4 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:QSPI_FLASH pin 5 unit 1 body 1 name DI/IO0 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 6 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:QSPI_FLASH pin 7 unit 1 body 1 name ~{HOLD}/IO3 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:QSPI_FLASH units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

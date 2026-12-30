@@ -1,0 +1,228 @@
+board boot-2_waiting_output
+label / local GNSS_RST1 at 20.32,38.1 net /GNSS_RST1
+label / local GNSS_RST1 at 68.58,38.1 net /GNSS_RST1
+label / local GNSS_RST1 at 152.4,26.67 net /GNSS_RST1
+label / local GNSS_RST2 at 20.32,71.12 net /GNSS_RST2
+label / local GNSS_RST2 at 68.58,71.12 net /GNSS_RST2
+label / local GNSS_RST2 at 152.4,59.69 net /GNSS_RST2
+label / local NRST1 at 20.32,35.56 net /NRST1
+label / local NRST2 at 20.32,68.58 net /NRST2
+label / local PULSE1 at 20.32,40.64 net /PULSE1
+label / local PULSE1 at 68.58,35.56 net /PULSE1
+label / local PULSE1 at 127,26.67 net /PULSE1
+label / local PULSE2 at 20.32,73.66 net /PULSE2
+label / local PULSE2 at 68.58,68.58 net /PULSE2
+label / local PULSE2 at 127,59.69 net /PULSE2
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,63.5 net +3V3
+label / power +3V3 at 20.32,96.52 net +3V3
+label / power +3V3 at 68.58,30.48 net +3V3
+label / power +3V3 at 68.58,63.5 net +3V3
+label / power +3V3 at 152.4,67.31 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,66.04 net GND
+label / power GND at 20.32,99.06 net GND
+label / power GND at 68.58,33.02 net GND
+label / power GND at 68.58,66.04 net GND
+label / power GND at 127,34.29 net GND
+label / power GND at 127,67.31 net GND
+label / power GND at 152.4,34.29 net GND
+net +3V3 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net +3V3 kind power
+net /GNSS_RST1 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /GNSS_RST1 kind named
+net /GNSS_RST2 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /GNSS_RST2 kind named
+net /NRST1 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /NRST1 kind named
+net /NRST2 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /NRST2 kind named
+net /PULSE1 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /PULSE1 kind named
+net /PULSE2 class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net /PULSE2 kind named
+net GND class = Default @ sch boot-2_waiting_output.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Supply @ sch boot-2_waiting_output.kicad_sch
+part J1 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part J1 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part J1 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part J1 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000073 line 259 at 30.48,99.06 rot 0
+part J1 value = text Supply @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch boot-2_waiting_output.kicad_sch
+part R1 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part R1 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part R1 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part R1 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000025 line 141 at 127,30.48 rot 0
+part R1 value = text 10k @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch boot-2_waiting_output.kicad_sch
+part R2 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part R2 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part R2 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part R2 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000031 line 157 at 152.4,30.48 rot 0
+part R2 value = text 10k @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch boot-2_waiting_output.kicad_sch
+part R3 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part R3 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part R3 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part R3 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000061 line 227 at 127,63.5 rot 0
+part R3 value = text 10k @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch boot-2_waiting_output.kicad_sch
+part R4 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part R4 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part R4 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part R4 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000067 line 243 at 152.4,63.5 rot 0
+part R4 value = text 10k @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part U1 field Value = STM32G474RETx @ sch boot-2_waiting_output.kicad_sch
+part U1 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part U1 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part U1 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part U1 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part U1 lib MCU_Fixture:G4B sheet / symbol MCU_Fixture:G4B
+part U1 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000001 line 87 at 30.48,35.56 rot 0
+part U1 value = text STM32G474RETx @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part U2 field Value = GNSS @ sch boot-2_waiting_output.kicad_sch
+part U2 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part U2 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part U2 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part U2 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part U2 lib RF_GPS:GNSS_Reset sheet / symbol RF_GPS:GNSS_Reset
+part U2 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000014 line 115 at 78.74,35.56 rot 0
+part U2 value = text GNSS @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part U3 field Value = STM32G474RETx @ sch boot-2_waiting_output.kicad_sch
+part U3 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part U3 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part U3 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part U3 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part U3 lib MCU_Fixture:G4B sheet / symbol MCU_Fixture:G4B
+part U3 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000037 line 173 at 30.48,68.58 rot 0
+part U3 value = text STM32G474RETx @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+part U4 field Value = GNSS @ sch boot-2_waiting_output.kicad_sch
+part U4 flag dnp = no @ sch boot-2_waiting_output.kicad_sch
+part U4 flag exclude_from_sim = no @ sch boot-2_waiting_output.kicad_sch
+part U4 flag in_bom = yes @ sch boot-2_waiting_output.kicad_sch
+part U4 flag on_board = yes @ sch boot-2_waiting_output.kicad_sch
+part U4 lib RF_GPS:GNSS_Reset sheet / symbol RF_GPS:GNSS_Reset
+part U4 unit 1 sheet / uuid b0eb27cc-0000-4000-8000-000000000050 line 201 at 78.74,68.58 rot 0
+part U4 value = text GNSS @ sch boot-2_waiting_output.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R1 1 name "" unit 1 net /PULSE1
+pin R1 1 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R2 1 name "" unit 1 net /GNSS_RST1
+pin R2 1 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R3 1 name "" unit 1 net /PULSE2
+pin R3 1 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R4 1 name "" unit 1 net /GNSS_RST2
+pin R4 1 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin R4 2 name "" unit 1 net +3V3
+pin R4 2 type = passive @ sch boot-2_waiting_output.kicad_sch
+pin U1 7 name PG10-NRST unit 1 net /NRST1
+pin U1 7 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U1 8 name PC0 unit 1 net /GNSS_RST1
+pin U1 8 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U1 15 name VSS unit 1 net GND
+pin U1 15 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U1 16 name VDD unit 1 net +3V3
+pin U1 16 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U1 61 name PB8-BOOT0 unit 1 net /PULSE1
+pin U1 61 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U2 1 name VCC unit 1 net +3V3
+pin U2 1 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U2 3 name TIMEPULSE unit 1 net /PULSE1
+pin U2 3 type = output @ sch boot-2_waiting_output.kicad_sch
+pin U2 6 name ~{RESET} unit 1 net /GNSS_RST1
+pin U2 6 type = input @ sch boot-2_waiting_output.kicad_sch
+pin U3 7 name PG10-NRST unit 1 net /NRST2
+pin U3 7 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U3 8 name PC0 unit 1 net /GNSS_RST2
+pin U3 8 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U3 15 name VSS unit 1 net GND
+pin U3 15 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U3 16 name VDD unit 1 net +3V3
+pin U3 16 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U3 61 name PB8-BOOT0 unit 1 net /PULSE2
+pin U3 61 type = bidirectional @ sch boot-2_waiting_output.kicad_sch
+pin U4 1 name VCC unit 1 net +3V3
+pin U4 1 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch boot-2_waiting_output.kicad_sch
+pin U4 3 name TIMEPULSE unit 1 net /PULSE2
+pin U4 3 type = output @ sch boot-2_waiting_output.kicad_sch
+pin U4 6 name ~{RESET} unit 1 net /GNSS_RST2
+pin U4 6 type = input @ sch boot-2_waiting_output.kicad_sch
+sheet / name "" file boot-2_waiting_output.kicad_sch uuid /
+source file boot-2_waiting_output.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description Connector
+symbol Connector_Generic:Conn_01x02 field Description Connector
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 07268020eaeaa299
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:G4B description Microcontroller
+symbol MCU_Fixture:G4B field Description Microcontroller
+symbol MCU_Fixture:G4B field Reference U
+symbol MCU_Fixture:G4B field Value G4B
+symbol MCU_Fixture:G4B hash b4f61dc7b56b5e0e
+symbol MCU_Fixture:G4B pin 7 unit 1 body 1 name PG10-NRST type bidirectional style line
+symbol MCU_Fixture:G4B pin 8 unit 1 body 1 name PC0 type bidirectional style line
+symbol MCU_Fixture:G4B pin 15 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:G4B pin 16 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:G4B pin 61 unit 1 body 1 name PB8-BOOT0 type bidirectional style line
+symbol MCU_Fixture:G4B units 1
+symbol RF_GPS:GNSS_Reset description "GNSS receiver module"
+symbol RF_GPS:GNSS_Reset field Description "GNSS receiver module"
+symbol RF_GPS:GNSS_Reset field Reference U
+symbol RF_GPS:GNSS_Reset field Value GNSS_Reset
+symbol RF_GPS:GNSS_Reset hash ed0d80c6fe6eec9f
+symbol RF_GPS:GNSS_Reset pin 1 unit 1 body 1 name VCC type power_in style line
+symbol RF_GPS:GNSS_Reset pin 2 unit 1 body 1 name GND type power_in style line
+symbol RF_GPS:GNSS_Reset pin 3 unit 1 body 1 name TIMEPULSE type output style line
+symbol RF_GPS:GNSS_Reset pin 6 unit 1 body 1 name ~{RESET} type input style line
+symbol RF_GPS:GNSS_Reset units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

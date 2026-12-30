@@ -205,5 +205,5 @@ symbol Mechanical:MountingHole_Pad units 1
 track F.Cu 105,134 115,134 width 0.2 net /SIG
 track F.Cu 125,112.5 135,112.5 width 0.2 net /SIG
 zone layers F&B.Cu priority 0 connect thermal clearance 0 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 keepout tracks allowed keepout vias allowed keepout pads allowed keepout copperpour not_allowed keepout footprints allowed outline 173.5,130 173.381,130.906 173.031,131.75 172.475,132.475 171.75,133.031 170.906,133.381 170,133.5 169.094,133.381 168.25,133.031 167.525,132.475 166.969,131.75 166.619,130.906 166.5,130 166.619,129.094 166.969,128.25 167.525,127.525 168.25,126.969 169.094,126.619 170,126.5 170.906,126.619 171.75,126.969 172.475,127.525 173.031,128.25 173.381,129.094
-zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100.5,100.5 189.5,100.5 189.5,139.5 100.5,139.5
-zone net /VMAIN layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 142,122 178,122 178,138 142,138
+zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100.5,100.5 189.5,100.5 189.5,139.5 100.5,139.5
+zone net /VMAIN layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 142,122 178,122 178,138 142,138

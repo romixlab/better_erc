@@ -1,0 +1,134 @@
+board dbg-6_unknown_adc_pins
+label / local SENSE at 20.32,35.56 net /SENSE
+label / local SENSE at 165.1,30.48 net /SENSE
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 68.58,35.56 net +3V3
+label / power +VIN at 68.58,30.48 net +VIN
+label / power +VIN at 116.84,30.48 net +VIN
+label / power GND at 20.32,33.02 net GND
+label / power GND at 68.58,33.02 net GND
+label / power GND at 116.84,33.02 net GND
+label / power GND at 165.1,33.02 net GND
+nc / at 20.32,38.1 pin U1 4
+nc / at 20.32,40.64 pin U1 5
+net +3V3 class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net +3V3 kind power
+net +VIN class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net +VIN kind power
+net /SENSE class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net /SENSE kind named
+net GND class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-P1-Pad4) class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net unconnected-(U1-P1-Pad4) kind unconnected
+net unconnected-(U1-P2-Pad5) class = Default @ sch dbg-6_unknown_adc_pins.kicad_sch note "effective net class"
+net unconnected-(U1-P2-Pad5) kind unconnected
+part J1 field Value = Supply @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J1 flag dnp = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J1 flag in_bom = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J1 flag on_board = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid e9c13635-0000-4000-8000-000000000024 line 140 at 127,33.02 rot 0
+part J1 value = text Supply @ sch dbg-6_unknown_adc_pins.kicad_sch note "from the Value field"
+part J2 field Value = Sensor @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J2 flag dnp = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J2 flag in_bom = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J2 flag on_board = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid e9c13635-0000-4000-8000-000000000031 line 162 at 175.26,33.02 rot 0
+part J2 value = text Sensor @ sch dbg-6_unknown_adc_pins.kicad_sch note "from the Value field"
+part U1 field Value = MCU_AIN @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U1 flag dnp = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U1 flag in_bom = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U1 flag on_board = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U1 lib MCU_Fixture:MCU_AIN sheet / symbol MCU_Fixture:MCU_AIN
+part U1 unit 1 sheet / uuid e9c13635-0000-4000-8000-000000000001 line 82 at 30.48,35.56 rot 0
+part U1 value = text MCU_AIN @ sch dbg-6_unknown_adc_pins.kicad_sch note "from the Value field"
+part U2 field Value = LDO_Fixed @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U2 flag dnp = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U2 flag in_bom = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U2 flag on_board = yes @ sch dbg-6_unknown_adc_pins.kicad_sch
+part U2 lib Regulator_Linear:LDO_Fixed_Test sheet / symbol Regulator_Linear:LDO_Fixed_Test
+part U2 unit 1 sheet / uuid e9c13635-0000-4000-8000-000000000014 line 110 at 78.74,33.02 rot 0
+part U2 value = text LDO_Fixed @ sch dbg-6_unknown_adc_pins.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +VIN
+pin J1 1 type = passive @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /SENSE
+pin J2 1 type = passive @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U1 3 name AIN0 unit 1 net /SENSE
+pin U1 3 type = input @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U1 4 name P1 unit 1 nc net unconnected-(U1-P1-Pad4)
+pin U1 4 type = bidirectional @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U1 5 name P2 unit 1 nc net unconnected-(U1-P2-Pad5)
+pin U1 5 type = bidirectional @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U2 1 name IN unit 1 net +VIN
+pin U2 1 type = power_in @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch dbg-6_unknown_adc_pins.kicad_sch
+pin U2 3 name OUT unit 1 net +3V3
+pin U2 3 type = power_out @ sch dbg-6_unknown_adc_pins.kicad_sch
+sheet / name "" file dbg-6_unknown_adc_pins.kicad_sch uuid /
+source file dbg-6_unknown_adc_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5986416f3910939e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol MCU_Fixture:MCU_AIN description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_AIN field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_AIN field Reference U
+symbol MCU_Fixture:MCU_AIN field Value MCU_AIN
+symbol MCU_Fixture:MCU_AIN hash d476aa5b5a50aa6b
+symbol MCU_Fixture:MCU_AIN pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_AIN pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_AIN pin 3 unit 1 body 1 name AIN0 type input style line
+symbol MCU_Fixture:MCU_AIN pin 4 unit 1 body 1 name P1 type bidirectional style line
+symbol MCU_Fixture:MCU_AIN pin 5 unit 1 body 1 name P2 type bidirectional style line
+symbol MCU_Fixture:MCU_AIN units 1
+symbol Regulator_Linear:LDO_Fixed_Test description "Fixed LDO regulator"
+symbol Regulator_Linear:LDO_Fixed_Test field Description "Fixed LDO regulator"
+symbol Regulator_Linear:LDO_Fixed_Test field Reference U
+symbol Regulator_Linear:LDO_Fixed_Test field Value LDO_Fixed_Test
+symbol Regulator_Linear:LDO_Fixed_Test hash 6c019f719392f5c9
+symbol Regulator_Linear:LDO_Fixed_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_Fixed_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Fixed_Test pin 3 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_Fixed_Test units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+VIN description "Power symbol"
+symbol power:+VIN field Description "Power symbol"
+symbol power:+VIN field Reference "#PWR"
+symbol power:+VIN field Value +VIN
+symbol power:+VIN hash 6ec6e3b22867e40a
+symbol power:+VIN pin 1 unit 1 body 1 name +VIN type power_in style line
+symbol power:+VIN units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

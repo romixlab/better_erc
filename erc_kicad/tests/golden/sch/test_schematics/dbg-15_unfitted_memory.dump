@@ -1,0 +1,145 @@
+board dbg-15_unfitted_memory
+label / local EN_6 at 22.86,93.98 net /EN_6
+label / local EN_6 at 71.12,88.9 net /EN_6
+label / local OUT_U6 at 71.12,91.44 net /OUT_U6
+label / local SCL at 121.92,88.9 net /SCL
+label / local SDA at 22.86,96.52 net /SDA
+label / local SDA at 121.92,91.44 net /SDA
+label / power +3V3 at 22.86,81.28 net +3V3
+label / power +3V3 at 71.12,83.82 net +3V3
+label / power +3V3 at 121.92,83.82 net +3V3
+label / power GND at 22.86,83.82 net GND
+label / power GND at 71.12,86.36 net GND
+label / power GND at 121.92,86.36 net GND
+nc / at 22.86,86.36 pin U5 3
+nc / at 22.86,88.9 pin U5 4
+nc / at 22.86,91.44 pin U5 5
+net +3V3 class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net +3V3 kind power
+net /EN_6 class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net /EN_6 kind named
+net /OUT_U6 class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net /OUT_U6 kind named
+net /SCL class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net /SCL kind named
+net /SDA class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net /SDA kind named
+net GND class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U5-SWCLK-Pad5) class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net unconnected-(U5-SWCLK-Pad5) kind unconnected
+net unconnected-(U5-SWDIO-Pad4) class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net unconnected-(U5-SWDIO-Pad4) kind unconnected
+net unconnected-(U5-~{RESET}-Pad3) class = Default @ sch dbg-15_unfitted_memory.kicad_sch note "effective net class"
+net unconnected-(U5-~{RESET}-Pad3) kind unconnected
+part U5 field Value = MCU_RST @ sch dbg-15_unfitted_memory.kicad_sch
+part U5 flag dnp = no @ sch dbg-15_unfitted_memory.kicad_sch
+part U5 flag exclude_from_sim = no @ sch dbg-15_unfitted_memory.kicad_sch
+part U5 flag in_bom = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U5 flag on_board = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U5 lib MCU_Fixture:MCU_RST sheet / symbol MCU_Fixture:MCU_RST
+part U5 unit 1 sheet / uuid d15f0e7a-0000-4000-8000-000000000057 line 74 at 30.48,88.9 rot 0
+part U5 value = text MCU_RST @ sch dbg-15_unfitted_memory.kicad_sch note "from the Value field"
+part U6 field Value = TLV70218DBVR @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 flag dnp = no @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 flag exclude_from_sim = no @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 flag in_bom = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 flag on_board = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U6 unit 1 sheet / uuid d15f0e7a-0000-4000-8000-000000000074 line 106 at 78.74,88.9 rot 0
+part U6 value = text TLV70218DBVR @ sch dbg-15_unfitted_memory.kicad_sch note "from the Value field"
+part U6 variant Full
+part U6 variant Full field Value = TLV70233DBVR @ sch dbg-15_unfitted_memory.kicad_sch
+part U6 variant Lite
+part U6 variant Lite field Value = TLV70218DBVR @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 field Value = 24LC02 @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 flag dnp = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 flag exclude_from_sim = no @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 flag in_bom = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 flag on_board = yes @ sch dbg-15_unfitted_memory.kicad_sch
+part U7 lib Memory_EEPROM:EEPROM_I2C_Test sheet / symbol Memory_EEPROM:EEPROM_I2C_Test
+part U7 unit 1 sheet / uuid d15f0e7a-0000-4000-8000-000000000085 line 132 at 129.54,88.9 rot 0
+part U7 value = text 24LC02 @ sch dbg-15_unfitted_memory.kicad_sch note "from the Value field"
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 2 name VSS unit 1 net GND
+pin U5 2 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 3 name ~{RESET} unit 1 nc net unconnected-(U5-~{RESET}-Pad3)
+pin U5 3 type = input @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 4 name SWDIO unit 1 nc net unconnected-(U5-SWDIO-Pad4)
+pin U5 4 type = bidirectional @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 5 name SWCLK unit 1 nc net unconnected-(U5-SWCLK-Pad5)
+pin U5 5 type = bidirectional @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 6 name PA0 unit 1 net /EN_6
+pin U5 6 type = bidirectional @ sch dbg-15_unfitted_memory.kicad_sch
+pin U5 7 name PA1 unit 1 net /SDA
+pin U5 7 type = bidirectional @ sch dbg-15_unfitted_memory.kicad_sch
+pin U6 1 name IN unit 1 net +3V3
+pin U6 1 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U6 3 name EN unit 1 net /EN_6
+pin U6 3 type = input @ sch dbg-15_unfitted_memory.kicad_sch
+pin U6 4 name OUT unit 1 net /OUT_U6
+pin U6 4 type = power_out @ sch dbg-15_unfitted_memory.kicad_sch
+pin U7 1 name VCC unit 1 net +3V3
+pin U7 1 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch dbg-15_unfitted_memory.kicad_sch
+pin U7 3 name SCL unit 1 net /SCL
+pin U7 3 type = input @ sch dbg-15_unfitted_memory.kicad_sch
+pin U7 4 name SDA unit 1 net /SDA
+pin U7 4 type = bidirectional @ sch dbg-15_unfitted_memory.kicad_sch
+sheet / name "" file dbg-15_unfitted_memory.kicad_sch uuid /
+source file dbg-15_unfitted_memory.kicad_sch
+source tool kicad
+source version 10.0
+symbol MCU_Fixture:MCU_RST description "Fixture microcontroller with reset and debug pins"
+symbol MCU_Fixture:MCU_RST field Description "Fixture microcontroller with reset and debug pins"
+symbol MCU_Fixture:MCU_RST field Reference U
+symbol MCU_Fixture:MCU_RST field Value MCU_RST
+symbol MCU_Fixture:MCU_RST hash 51ac615e61629212
+symbol MCU_Fixture:MCU_RST pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_RST pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_RST pin 3 unit 1 body 1 name ~{RESET} type input style line
+symbol MCU_Fixture:MCU_RST pin 4 unit 1 body 1 name SWDIO type bidirectional style line
+symbol MCU_Fixture:MCU_RST pin 5 unit 1 body 1 name SWCLK type bidirectional style line
+symbol MCU_Fixture:MCU_RST pin 6 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_RST pin 7 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_RST units 1
+symbol Memory_EEPROM:EEPROM_I2C_Test description "I2C Serial EEPROM"
+symbol Memory_EEPROM:EEPROM_I2C_Test field Description "I2C Serial EEPROM"
+symbol Memory_EEPROM:EEPROM_I2C_Test field Reference U
+symbol Memory_EEPROM:EEPROM_I2C_Test field Value EEPROM_I2C_Test
+symbol Memory_EEPROM:EEPROM_I2C_Test hash 693b51413bd3499e
+symbol Memory_EEPROM:EEPROM_I2C_Test pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Memory_EEPROM:EEPROM_I2C_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Memory_EEPROM:EEPROM_I2C_Test pin 3 unit 1 body 1 name SCL type input style line
+symbol Memory_EEPROM:EEPROM_I2C_Test pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol Memory_EEPROM:EEPROM_I2C_Test units 1
+symbol Regulator_Linear:LDO_EN_Test description "Linear regulator, fixed output, enable"
+symbol Regulator_Linear:LDO_EN_Test field Description "Linear regulator, fixed output, enable"
+symbol Regulator_Linear:LDO_EN_Test field Reference U
+symbol Regulator_Linear:LDO_EN_Test field Value LDO_EN_Test
+symbol Regulator_Linear:LDO_EN_Test hash 7c9ddf7ee87a07c8
+symbol Regulator_Linear:LDO_EN_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Linear:LDO_EN_Test pin 4 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_EN_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+variant Full
+variant Lite

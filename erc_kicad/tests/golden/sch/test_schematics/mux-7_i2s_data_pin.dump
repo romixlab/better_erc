@@ -1,0 +1,100 @@
+board mux-7_i2s_data_pin
+label / local AUDIO_BCLK at 40.64,63.5 net /AUDIO_BCLK
+label / local AUDIO_BCLK at 91.44,63.5 net /AUDIO_BCLK
+label / local AUDIO_DATA at 40.64,66.04 net /AUDIO_DATA
+label / local AUDIO_DATA at 91.44,66.04 net /AUDIO_DATA
+label / local AUDIO_WS at 40.64,60.96 net /AUDIO_WS
+label / local AUDIO_WS at 91.44,60.96 net /AUDIO_WS
+label / power +3V3 at 40.64,55.88 net +3V3
+label / power +3V3 at 91.44,55.88 net +3V3
+label / power GND at 40.64,58.42 net GND
+label / power GND at 91.44,58.42 net GND
+net +3V3 class = Default @ sch mux-7_i2s_data_pin.kicad_sch note "effective net class"
+net +3V3 kind power
+net /AUDIO_BCLK class = Default @ sch mux-7_i2s_data_pin.kicad_sch note "effective net class"
+net /AUDIO_BCLK kind named
+net /AUDIO_DATA class = Default @ sch mux-7_i2s_data_pin.kicad_sch note "effective net class"
+net /AUDIO_DATA kind named
+net /AUDIO_WS class = Default @ sch mux-7_i2s_data_pin.kicad_sch note "effective net class"
+net /AUDIO_WS kind named
+net GND class = Default @ sch mux-7_i2s_data_pin.kicad_sch note "effective net class"
+net GND kind power
+part U1 field Value = STM32G0B1CETx @ sch mux-7_i2s_data_pin.kicad_sch
+part U1 flag dnp = no @ sch mux-7_i2s_data_pin.kicad_sch
+part U1 flag exclude_from_sim = no @ sch mux-7_i2s_data_pin.kicad_sch
+part U1 flag in_bom = yes @ sch mux-7_i2s_data_pin.kicad_sch
+part U1 flag on_board = yes @ sch mux-7_i2s_data_pin.kicad_sch
+part U1 lib MCU_ST_STM32G0:G0B1_I2S2 sheet / symbol MCU_ST_STM32G0:G0B1_I2S2
+part U1 unit 1 sheet / uuid 7360bbd0-0000-4000-8000-000000000002 line 61 at 50.8,60.96 rot 0
+part U1 value = text STM32G0B1CETx @ sch mux-7_i2s_data_pin.kicad_sch note "from the Value field"
+part U2 field Value = Amplifier @ sch mux-7_i2s_data_pin.kicad_sch
+part U2 flag dnp = no @ sch mux-7_i2s_data_pin.kicad_sch
+part U2 flag exclude_from_sim = no @ sch mux-7_i2s_data_pin.kicad_sch
+part U2 flag in_bom = yes @ sch mux-7_i2s_data_pin.kicad_sch
+part U2 flag on_board = yes @ sch mux-7_i2s_data_pin.kicad_sch
+part U2 lib Audio_Fixture:Amplifier sheet / symbol Audio_Fixture:Amplifier
+part U2 unit 1 sheet / uuid 7360bbd0-0000-4000-8000-000000000015 line 89 at 101.6,60.96 rot 0
+part U2 value = text Amplifier @ sch mux-7_i2s_data_pin.kicad_sch note "from the Value field"
+pin U1 6 name VDD unit 1 net +3V3
+pin U1 6 type = power_in @ sch mux-7_i2s_data_pin.kicad_sch
+pin U1 7 name VSS unit 1 net GND
+pin U1 7 type = power_in @ sch mux-7_i2s_data_pin.kicad_sch
+pin U1 24 name PB12 unit 1 alt I2S2_WS net /AUDIO_WS
+pin U1 24 type = bidirectional @ sch mux-7_i2s_data_pin.kicad_sch
+pin U1 25 name PB13 unit 1 alt I2S2_CK net /AUDIO_BCLK
+pin U1 25 type = bidirectional @ sch mux-7_i2s_data_pin.kicad_sch
+pin U1 27 name PB15 unit 1 alt SPI2_MOSI net /AUDIO_DATA
+pin U1 27 type = bidirectional @ sch mux-7_i2s_data_pin.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch mux-7_i2s_data_pin.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch mux-7_i2s_data_pin.kicad_sch
+pin U2 3 name LRCLK unit 1 net /AUDIO_WS
+pin U2 3 type = input @ sch mux-7_i2s_data_pin.kicad_sch
+pin U2 4 name BCLK unit 1 net /AUDIO_BCLK
+pin U2 4 type = input @ sch mux-7_i2s_data_pin.kicad_sch
+pin U2 5 name DIN unit 1 net /AUDIO_DATA
+pin U2 5 type = input @ sch mux-7_i2s_data_pin.kicad_sch
+sheet / name "" file mux-7_i2s_data_pin.kicad_sch uuid /
+source file mux-7_i2s_data_pin.kicad_sch
+source tool kicad
+source version 8.0
+symbol Audio_Fixture:Amplifier description "Audio amplifier with I2S input, test symbol"
+symbol Audio_Fixture:Amplifier field Description "Audio amplifier with I2S input, test symbol"
+symbol Audio_Fixture:Amplifier field Reference U
+symbol Audio_Fixture:Amplifier field Value Amplifier
+symbol Audio_Fixture:Amplifier hash bd2981cab2d1e8d1
+symbol Audio_Fixture:Amplifier pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Audio_Fixture:Amplifier pin 2 unit 1 body 1 name GND type power_in style line
+symbol Audio_Fixture:Amplifier pin 3 unit 1 body 1 name LRCLK type input style line
+symbol Audio_Fixture:Amplifier pin 4 unit 1 body 1 name BCLK type input style line
+symbol Audio_Fixture:Amplifier pin 5 unit 1 body 1 name DIN type input style line
+symbol Audio_Fixture:Amplifier units 1
+symbol MCU_ST_STM32G0:G0B1_I2S2 description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_I2S2 field Description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_I2S2 field Reference U
+symbol MCU_ST_STM32G0:G0B1_I2S2 field Value G0B1_I2S2
+symbol MCU_ST_STM32G0:G0B1_I2S2 hash 4fa5bce38f42dc96
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 24 unit 1 body 1 alt I2S2_WS type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 24 unit 1 body 1 name PB12 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 25 unit 1 body 1 alt I2S2_CK type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 25 unit 1 body 1 name PB13 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 27 unit 1 body 1 alt SPI2_MOSI type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 pin 27 unit 1 body 1 name PB15 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_I2S2 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 7678ed385f0be95a
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

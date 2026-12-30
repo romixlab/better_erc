@@ -1,0 +1,225 @@
+board short-6_shared_supply_pins
+label / local IO_U1 at 48.26,66.04 net /IO_U1
+label / local IO_U2 at 147.32,66.04 net /IO_U2
+label / local IO_U3 at 48.26,121.92 net /IO_U3
+label / local IO_U4 at 147.32,121.92 net /IO_U4
+label / local NC_U3 at 48.26,116.84 net /NC_U3
+label / power +3V3 at 48.26,53.34 net +3V3
+label / power +3V3 at 48.26,63.5 net +3V3
+label / power +3V3 at 48.26,109.22 net +3V3
+label / power +3V3 at 48.26,119.38 net +3V3
+label / power +3V3 at 147.32,53.34 net +3V3
+label / power +3V3 at 147.32,63.5 net +3V3
+label / power +3V3 at 147.32,109.22 net +3V3
+label / power +3V3 at 147.32,119.38 net +3V3
+label / power +3V3 at 213.36,111.76 net +3V3
+label / power +3V3 at 220.98,57.15 net +3V3
+label / power +3V3 at 246.38,57.15 net +3V3
+label / power GND at 48.26,55.88 net GND
+label / power GND at 48.26,60.96 net GND
+label / power GND at 48.26,111.76 net GND
+label / power GND at 147.32,55.88 net GND
+label / power GND at 147.32,60.96 net GND
+label / power GND at 147.32,111.76 net GND
+label / power GND at 147.32,116.84 net GND
+label / power GND at 213.36,114.3 net GND
+label / power GND at 213.36,119.38 net GND
+label / power GND at 213.36,121.92 net GND
+label / power GND at 220.98,64.77 net GND
+label / power GND at 246.38,64.77 net GND
+net +3V3 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net +3V3 kind power
+net /IO_U1 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net /IO_U1 kind named
+net /IO_U2 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net /IO_U2 kind named
+net /IO_U3 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net /IO_U3 kind named
+net /IO_U4 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net /IO_U4 kind named
+net /NC_U3 class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net /NC_U3 kind named
+net GND class = Default @ sch short-6_shared_supply_pins.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch short-6_shared_supply_pins.kicad_sch
+part C1 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part C1 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part C1 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part C1 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000085 line 321 at 246.38,60.96 rot 0
+part C1 value = text 100n @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part J1 field Value = 3V3 @ sch short-6_shared_supply_pins.kicad_sch
+part J1 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part J1 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part J1 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000078 line 299 at 220.98,60.96 rot 0
+part J1 value = qty 3.3 V @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part U1 field MPN = STM32G0B1CET6N @ sch short-6_shared_supply_pins.kicad_sch
+part U1 field Value = MCU @ sch short-6_shared_supply_pins.kicad_sch
+part U1 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part U1 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U1 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U1 lib MCU_Fixture:G0B1_GPIO sheet / symbol MCU_Fixture:G0B1_GPIO
+part U1 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000002 line 99 at 60.96,60.96 rot 0
+part U1 value = text MCU @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part U2 field MPN = STM32G0B1CET6N @ sch short-6_shared_supply_pins.kicad_sch
+part U2 field Value = MCU @ sch short-6_shared_supply_pins.kicad_sch
+part U2 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part U2 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U2 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U2 lib MCU_Fixture:G0B1_BOTH sheet / symbol MCU_Fixture:G0B1_BOTH
+part U2 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000018 line 141 at 160.02,60.96 rot 0
+part U2 value = text MCU @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part U3 field MPN = STM32G0B1CET6 @ sch short-6_shared_supply_pins.kicad_sch
+part U3 field Value = MCU @ sch short-6_shared_supply_pins.kicad_sch
+part U3 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part U3 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part U3 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U3 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U3 lib MCU_Fixture:G0B1_GPIO sheet / symbol MCU_Fixture:G0B1_GPIO
+part U3 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000034 line 183 at 60.96,116.84 rot 0
+part U3 value = text MCU @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part U4 field Value = MCU @ sch short-6_shared_supply_pins.kicad_sch
+part U4 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part U4 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part U4 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U4 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U4 lib MCU_Fixture:G0B1_BOTH sheet / symbol MCU_Fixture:G0B1_BOTH
+part U4 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000049 line 219 at 160.02,116.84 rot 0
+part U4 value = text MCU @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+part U5 field MPN = STM32G0B1CET6 @ sch short-6_shared_supply_pins.kicad_sch
+part U5 field Value = MCU @ sch short-6_shared_supply_pins.kicad_sch
+part U5 flag dnp = no @ sch short-6_shared_supply_pins.kicad_sch
+part U5 flag exclude_from_sim = no @ sch short-6_shared_supply_pins.kicad_sch
+part U5 flag in_bom = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U5 flag on_board = yes @ sch short-6_shared_supply_pins.kicad_sch
+part U5 lib MCU_Fixture:G0B1_INPUTS sheet / symbol MCU_Fixture:G0B1_INPUTS
+part U5 unit 1 sheet / uuid 5e0006a5-0000-4000-8000-000000000065 line 260 at 226.06,116.84 rot 0
+part U5 value = text MCU @ sch short-6_shared_supply_pins.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3
+pin C1 1 type = passive @ sch short-6_shared_supply_pins.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch short-6_shared_supply_pins.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch short-6_shared_supply_pins.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch short-6_shared_supply_pins.kicad_sch
+pin U1 6 name VDD/VDDA unit 1 net +3V3
+pin U1 6 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U1 7 name VSS/VSSA unit 1 net GND
+pin U1 7 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U1 30 name PC6 unit 1 net GND
+pin U1 30 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U1 31 name PC7 unit 1 net +3V3
+pin U1 31 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U1 32 name PA10 unit 1 net /IO_U1
+pin U1 32 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U2 6 name VDD/VDDA unit 1 net +3V3
+pin U2 6 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U2 7 name VSS/VSSA unit 1 net GND
+pin U2 7 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U2 30 name VSS/PC6 unit 1 net GND
+pin U2 30 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U2 31 name VDDIO2/PC7 unit 1 net +3V3
+pin U2 31 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U2 32 name PA10 unit 1 net /IO_U2
+pin U2 32 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U3 6 name VDD/VDDA unit 1 net +3V3
+pin U3 6 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U3 7 name VSS/VSSA unit 1 net GND
+pin U3 7 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U3 30 name PC6 unit 1 net /NC_U3
+pin U3 30 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U3 31 name PC7 unit 1 net +3V3
+pin U3 31 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U3 32 name PA10 unit 1 net /IO_U3
+pin U3 32 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U4 6 name VDD/VDDA unit 1 net +3V3
+pin U4 6 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U4 7 name VSS/VSSA unit 1 net GND
+pin U4 7 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U4 30 name VSS/PC6 unit 1 net GND
+pin U4 30 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U4 31 name VDDIO2/PC7 unit 1 net +3V3
+pin U4 31 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U4 32 name PA10 unit 1 net /IO_U4
+pin U4 32 type = bidirectional @ sch short-6_shared_supply_pins.kicad_sch
+pin U5 6 name VDD/VDDA unit 1 net +3V3
+pin U5 6 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U5 7 name VSS/VSSA unit 1 net GND
+pin U5 7 type = power_in @ sch short-6_shared_supply_pins.kicad_sch
+pin U5 21 name PB2 unit 1 net GND
+pin U5 21 type = input @ sch short-6_shared_supply_pins.kicad_sch
+pin U5 36 name PA14-BOOT0 unit 1 net GND
+pin U5 36 type = input @ sch short-6_shared_supply_pins.kicad_sch
+sheet / name "" file short-6_shared_supply_pins.kicad_sch uuid /
+source file short-6_shared_supply_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol MCU_Fixture:G0B1_BOTH description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_BOTH field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_BOTH field Reference U
+symbol MCU_Fixture:G0B1_BOTH field Value G0B1_BOTH
+symbol MCU_Fixture:G0B1_BOTH hash 42eef8d2a4a34bf6
+symbol MCU_Fixture:G0B1_BOTH pin 6 unit 1 body 1 name VDD/VDDA type power_in style line
+symbol MCU_Fixture:G0B1_BOTH pin 7 unit 1 body 1 name VSS/VSSA type power_in style line
+symbol MCU_Fixture:G0B1_BOTH pin 30 unit 1 body 1 name VSS/PC6 type bidirectional style line
+symbol MCU_Fixture:G0B1_BOTH pin 31 unit 1 body 1 name VDDIO2/PC7 type bidirectional style line
+symbol MCU_Fixture:G0B1_BOTH pin 32 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_Fixture:G0B1_BOTH units 1
+symbol MCU_Fixture:G0B1_GPIO description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_GPIO field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_GPIO field Reference U
+symbol MCU_Fixture:G0B1_GPIO field Value G0B1_GPIO
+symbol MCU_Fixture:G0B1_GPIO hash 3741d5d3ca9aac52
+symbol MCU_Fixture:G0B1_GPIO pin 6 unit 1 body 1 name VDD/VDDA type power_in style line
+symbol MCU_Fixture:G0B1_GPIO pin 7 unit 1 body 1 name VSS/VSSA type power_in style line
+symbol MCU_Fixture:G0B1_GPIO pin 30 unit 1 body 1 name PC6 type bidirectional style line
+symbol MCU_Fixture:G0B1_GPIO pin 31 unit 1 body 1 name PC7 type bidirectional style line
+symbol MCU_Fixture:G0B1_GPIO pin 32 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_Fixture:G0B1_GPIO units 1
+symbol MCU_Fixture:G0B1_INPUTS description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_INPUTS field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Fixture:G0B1_INPUTS field Reference U
+symbol MCU_Fixture:G0B1_INPUTS field Value G0B1_INPUTS
+symbol MCU_Fixture:G0B1_INPUTS hash db5812e05fe543e8
+symbol MCU_Fixture:G0B1_INPUTS pin 6 unit 1 body 1 name VDD/VDDA type power_in style line
+symbol MCU_Fixture:G0B1_INPUTS pin 7 unit 1 body 1 name VSS/VSSA type power_in style line
+symbol MCU_Fixture:G0B1_INPUTS pin 21 unit 1 body 1 name PB2 type input style line
+symbol MCU_Fixture:G0B1_INPUTS pin 36 unit 1 body 1 name PA14-BOOT0 type input style line
+symbol MCU_Fixture:G0B1_INPUTS units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 7678ed385f0be95a
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

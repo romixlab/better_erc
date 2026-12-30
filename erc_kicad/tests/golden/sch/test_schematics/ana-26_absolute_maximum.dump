@@ -1,0 +1,183 @@
+board ana-26_absolute_maximum
+label / local COM_A at 32.38,42.54 net /COM_A
+label / local COM_A at 80,36.19 net /COM_A
+label / local COM_B at 32.38,90 net /COM_B
+label / local COM_B at 80,86.19 net /COM_B
+label / local SEL at 32.38,47.62 net /SEL
+label / local SEL at 32.38,95.08 net /SEL
+label / local SEL at 80,43.81 net /SEL
+label / power +3V3 at 32.38,55.24 net +3V3
+label / power +3V3 at 32.38,92.54 net +3V3
+label / power +5V at 32.38,32.38 net +5V
+label / power +5V at 32.38,82.38 net +5V
+label / power +12V at 32.38,37.46 net +12V
+label / power GND at 32.38,50.16 net GND
+label / power GND at 32.38,52.7 net GND
+label / power GND at 32.38,84.92 net GND
+label / power GND at 80,93.81 net GND
+nc / at 32.38,34.92 pin U1 2
+nc / at 32.38,40 pin U1 4
+nc / at 32.38,45.08 pin U1 7
+nc / at 32.38,87.46 pin U2 3
+net +3V3 class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net +12V kind power
+net /COM_A class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net /COM_A kind named
+net /COM_B class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net /COM_B kind named
+net /SEL class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net /SEL kind named
+net GND class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-1D--Pad2) class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net unconnected-(U1-1D--Pad2) kind unconnected
+net unconnected-(U1-2D--Pad4) class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net unconnected-(U1-2D--Pad4) kind unconnected
+net unconnected-(U1-D--Pad7) class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net unconnected-(U1-D--Pad7) kind unconnected
+net unconnected-(U2-NC-Pad3) class = Default @ sch ana-26_absolute_maximum.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad3) kind unconnected
+part J1 field Value = Control @ sch ana-26_absolute_maximum.kicad_sch
+part J1 flag dnp = no @ sch ana-26_absolute_maximum.kicad_sch
+part J1 flag exclude_from_sim = no @ sch ana-26_absolute_maximum.kicad_sch
+part J1 flag in_bom = yes @ sch ana-26_absolute_maximum.kicad_sch
+part J1 flag on_board = yes @ sch ana-26_absolute_maximum.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 39a0a26a-0000-4000-8000-000000000028 line 148 at 80,40 rot 0
+part J1 value = text Control @ sch ana-26_absolute_maximum.kicad_sch note "from the Value field"
+part J2 field Value = Sensor @ sch ana-26_absolute_maximum.kicad_sch
+part J2 flag dnp = no @ sch ana-26_absolute_maximum.kicad_sch
+part J2 flag exclude_from_sim = no @ sch ana-26_absolute_maximum.kicad_sch
+part J2 flag in_bom = yes @ sch ana-26_absolute_maximum.kicad_sch
+part J2 flag on_board = yes @ sch ana-26_absolute_maximum.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 39a0a26a-0000-4000-8000-000000000050 line 195 at 80,90 rot 0
+part J2 value = text Sensor @ sch ana-26_absolute_maximum.kicad_sch note "from the Value field"
+part U1 field Value = TS3USB221A @ sch ana-26_absolute_maximum.kicad_sch
+part U1 flag dnp = no @ sch ana-26_absolute_maximum.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ana-26_absolute_maximum.kicad_sch
+part U1 flag in_bom = yes @ sch ana-26_absolute_maximum.kicad_sch
+part U1 flag on_board = yes @ sch ana-26_absolute_maximum.kicad_sch
+part U1 lib Analog_Switch:TS3USB221A sheet / symbol Analog_Switch:TS3USB221A
+part U1 unit 1 sheet / uuid 39a0a26a-0000-4000-8000-000000000002 line 92 at 40,40 rot 0
+part U1 value = text TS3USB221A @ sch ana-26_absolute_maximum.kicad_sch note "from the Value field"
+part U2 field Value = TS5A3160 @ sch ana-26_absolute_maximum.kicad_sch
+part U2 flag dnp = no @ sch ana-26_absolute_maximum.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ana-26_absolute_maximum.kicad_sch
+part U2 flag in_bom = yes @ sch ana-26_absolute_maximum.kicad_sch
+part U2 flag on_board = yes @ sch ana-26_absolute_maximum.kicad_sch
+part U2 lib Analog_Switch:TS5A3160 sheet / symbol Analog_Switch:TS5A3160
+part U2 unit 1 sheet / uuid 39a0a26a-0000-4000-8000-000000000034 line 159 at 40,90 rot 0
+part U2 value = text TS5A3160 @ sch ana-26_absolute_maximum.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /COM_A
+pin J1 1 type = passive @ sch ana-26_absolute_maximum.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /SEL
+pin J1 2 type = passive @ sch ana-26_absolute_maximum.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /COM_B
+pin J2 1 type = passive @ sch ana-26_absolute_maximum.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 1 name 1D+ unit 1 net +5V
+pin U1 1 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 2 name 1D- unit 1 nc net unconnected-(U1-1D--Pad2)
+pin U1 2 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 3 name 2D+ unit 1 net +12V
+pin U1 3 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 4 name 2D- unit 1 nc net unconnected-(U1-2D--Pad4)
+pin U1 4 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 5 name GND unit 1 net GND
+pin U1 5 type = power_in @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 6 name OE unit 1 net GND
+pin U1 6 type = input @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 7 name D- unit 1 nc net unconnected-(U1-D--Pad7)
+pin U1 7 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 8 name D+ unit 1 net /COM_A
+pin U1 8 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 9 name VCC unit 1 net +3V3
+pin U1 9 type = power_in @ sch ana-26_absolute_maximum.kicad_sch
+pin U1 10 name S unit 1 net /SEL
+pin U1 10 type = input @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 1 name NO unit 1 net +5V
+pin U2 1 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 3 name NC unit 1 nc net unconnected-(U2-NC-Pad3)
+pin U2 3 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 4 name COM unit 1 net /COM_B
+pin U2 4 type = bidirectional @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 5 name V+ unit 1 net +3V3
+pin U2 5 type = power_in @ sch ana-26_absolute_maximum.kicad_sch
+pin U2 6 name IN unit 1 net /SEL
+pin U2 6 type = input @ sch ana-26_absolute_maximum.kicad_sch
+sheet / name "" file ana-26_absolute_maximum.kicad_sch uuid /
+source file ana-26_absolute_maximum.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_Switch:TS3USB221A description "Fixture data switch, two channels"
+symbol Analog_Switch:TS3USB221A field Description "Fixture data switch, two channels"
+symbol Analog_Switch:TS3USB221A field Reference U
+symbol Analog_Switch:TS3USB221A field Value TS3USB221A
+symbol Analog_Switch:TS3USB221A hash dc757429ec3b2827
+symbol Analog_Switch:TS3USB221A pin 1 unit 1 body 1 name 1D+ type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 2 unit 1 body 1 name 1D- type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 3 unit 1 body 1 name 2D+ type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 4 unit 1 body 1 name 2D- type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 5 unit 1 body 1 name GND type power_in style line
+symbol Analog_Switch:TS3USB221A pin 6 unit 1 body 1 name OE type input style line
+symbol Analog_Switch:TS3USB221A pin 7 unit 1 body 1 name D- type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 8 unit 1 body 1 name D+ type bidirectional style line
+symbol Analog_Switch:TS3USB221A pin 9 unit 1 body 1 name VCC type power_in style line
+symbol Analog_Switch:TS3USB221A pin 10 unit 1 body 1 name S type input style line
+symbol Analog_Switch:TS3USB221A units 1
+symbol Analog_Switch:TS5A3160 description "Fixture analog switch, SPDT"
+symbol Analog_Switch:TS5A3160 field Description "Fixture analog switch, SPDT"
+symbol Analog_Switch:TS5A3160 field Reference U
+symbol Analog_Switch:TS5A3160 field Value TS5A3160
+symbol Analog_Switch:TS5A3160 hash 2b8637de7803b174
+symbol Analog_Switch:TS5A3160 pin 1 unit 1 body 1 name NO type bidirectional style line
+symbol Analog_Switch:TS5A3160 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Analog_Switch:TS5A3160 pin 3 unit 1 body 1 name NC type bidirectional style line
+symbol Analog_Switch:TS5A3160 pin 4 unit 1 body 1 name COM type bidirectional style line
+symbol Analog_Switch:TS5A3160 pin 5 unit 1 body 1 name V+ type power_in style line
+symbol Analog_Switch:TS5A3160 pin 6 unit 1 body 1 name IN type input style line
+symbol Analog_Switch:TS5A3160 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

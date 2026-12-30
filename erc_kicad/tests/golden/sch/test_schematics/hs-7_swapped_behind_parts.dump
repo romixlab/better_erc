@@ -1,0 +1,563 @@
+board hs-7_swapped_behind_parts
+label / local J1_DM at 63.5,33.02 net /J1_DM
+label / local J1_DM at 111.76,38.1 net /J1_DM
+label / local J1_DP at 63.5,35.56 net /J1_DP
+label / local J1_DP at 111.76,35.56 net /J1_DP
+label / local J2_DM at 63.5,83.82 net /J2_DM
+label / local J2_DM at 116.84,93.98 net /J2_DM
+label / local J2_DP at 63.5,86.36 net /J2_DP
+label / local J2_DP at 116.84,91.44 net /J2_DP
+label / local J3_DM at 63.5,134.62 net /J3_DM
+label / local J3_DM at 116.84,142.24 net /J3_DM
+label / local J3_DP at 63.5,137.16 net /J3_DP
+label / local J3_DP at 116.84,144.78 net /J3_DP
+label / local J4_DM at 63.5,236.22 net /J4_DM
+label / local J4_DM at 116.84,236.22 net /J4_DM
+label / local J4_DP at 63.5,238.76 net /J4_DP
+label / local J4_DP at 116.84,233.68 net /J4_DP
+label / local J5_DM at 63.5,185.42 net /J5_DM
+label / local J5_DM at 116.84,195.58 net /J5_DM
+label / local J5_DP at 63.5,187.96 net /J5_DP
+label / local J5_DP at 116.84,193.04 net /J5_DP
+label / local J6_DM at 302.26,33.02 net /J6_DM
+label / local J6_DM at 332.74,41.91 net /J6_DM
+label / local J6_DM at 365.76,35.56 net /J6_DM
+label / local J6_DP at 302.26,35.56 net /J6_DP
+label / local J6_DP at 332.74,34.29 net /J6_DP
+label / local J6_DP at 365.76,38.1 net /J6_DP
+label / local U1_DM at 142.24,35.56 net /U1_DM
+label / local U1_DM at 205.74,35.56 net /U1_DM
+label / local U1_DP at 142.24,38.1 net /U1_DP
+label / local U1_DP at 205.74,38.1 net /U1_DP
+label / local U3_DM at 116.84,96.52 net /U3_DM
+label / local U3_DM at 205.74,86.36 net /U3_DM
+label / local U3_DP at 116.84,99.06 net /U3_DP
+label / local U3_DP at 205.74,88.9 net /U3_DP
+label / local U5_DM at 116.84,147.32 net /U5_DM
+label / local U5_DM at 205.74,137.16 net /U5_DM
+label / local U5_DP at 116.84,149.86 net /U5_DP
+label / local U5_DP at 205.74,139.7 net /U5_DP
+label / local U8_DM at 116.84,200.66 net /U8_DM
+label / local U8_DM at 116.84,203.2 net /U8_DM
+label / local U8_DM at 205.74,187.96 net /U8_DM
+label / local U8_DP at 116.84,198.12 net /U8_DP
+label / local U8_DP at 116.84,205.74 net /U8_DP
+label / local U8_DP at 205.74,190.5 net /U8_DP
+label / local VBUS at 281.94,33.02 net VBUS
+label / power +3V3 at 116.84,81.28 net +3V3
+label / power +3V3 at 116.84,132.08 net +3V3
+label / power +3V3 at 116.84,182.88 net +3V3
+label / power +3V3 at 116.84,238.76 net +3V3
+label / power +3V3 at 205.74,30.48 net +3V3
+label / power +3V3 at 205.74,81.28 net +3V3
+label / power +3V3 at 205.74,132.08 net +3V3
+label / power +3V3 at 205.74,182.88 net +3V3
+label / power +3V3 at 365.76,30.48 net +3V3
+label / power GND at 38.1,38.1 net GND
+label / power GND at 38.1,88.9 net GND
+label / power GND at 38.1,139.7 net GND
+label / power GND at 38.1,190.5 net GND
+label / power GND at 38.1,241.3 net GND
+label / power GND at 116.84,83.82 net GND
+label / power GND at 116.84,86.36 net GND
+label / power GND at 116.84,88.9 net GND
+label / power GND at 116.84,134.62 net GND
+label / power GND at 116.84,137.16 net GND
+label / power GND at 116.84,139.7 net GND
+label / power GND at 116.84,185.42 net GND
+label / power GND at 116.84,187.96 net GND
+label / power GND at 116.84,190.5 net GND
+label / power GND at 116.84,241.3 net GND
+label / power GND at 205.74,33.02 net GND
+label / power GND at 205.74,83.82 net GND
+label / power GND at 205.74,134.62 net GND
+label / power GND at 205.74,185.42 net GND
+label / power GND at 281.94,38.1 net GND
+label / power GND at 365.76,33.02 net GND
+label / power VBUS at 38.1,33.02 net VBUS
+label / power VBUS at 38.1,83.82 net VBUS
+label / power VBUS at 38.1,134.62 net VBUS
+label / power VBUS at 38.1,185.42 net VBUS
+label / power VBUS at 38.1,236.22 net VBUS
+nc / at 40.64,35.56 pin J1 4
+nc / at 40.64,86.36 pin J2 4
+nc / at 40.64,137.16 pin J3 4
+nc / at 40.64,187.96 pin J5 4
+nc / at 40.64,238.76 pin J4 4
+nc / at 119.38,101.6 pin U2 3
+nc / at 119.38,104.14 pin U2 4
+nc / at 119.38,152.4 pin U4 3
+nc / at 119.38,154.94 pin U4 4
+nc / at 281.94,35.56 pin J6 4
+net +3V3 class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net +3V3 kind power
+net /J1_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J1_DM kind named
+net /J1_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J1_DP kind named
+net /J2_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J2_DM kind named
+net /J2_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J2_DP kind named
+net /J3_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J3_DM kind named
+net /J3_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J3_DP kind named
+net /J4_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J4_DM kind named
+net /J4_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J4_DP kind named
+net /J5_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J5_DM kind named
+net /J5_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J5_DP kind named
+net /J6_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J6_DM kind named
+net /J6_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /J6_DP kind named
+net /U1_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U1_DM kind named
+net /U1_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U1_DP kind named
+net /U3_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U3_DM kind named
+net /U3_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U3_DP kind named
+net /U5_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U5_DM kind named
+net /U5_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U5_DP kind named
+net /U8_DM class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U8_DM kind named
+net /U8_DP class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net /U8_DP kind named
+net GND class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net GND kind power
+net VBUS class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net VBUS kind power
+net unconnected-(J1-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J1-ID-Pad4) kind unconnected
+net unconnected-(J2-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J2-ID-Pad4) kind unconnected
+net unconnected-(J3-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J3-ID-Pad4) kind unconnected
+net unconnected-(J4-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J4-ID-Pad4) kind unconnected
+net unconnected-(J5-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J5-ID-Pad4) kind unconnected
+net unconnected-(J6-ID-Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(J6-ID-Pad4) kind unconnected
+net unconnected-(U2-2D+-Pad3) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(U2-2D+-Pad3) kind unconnected
+net unconnected-(U2-2D--Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(U2-2D--Pad4) kind unconnected
+net unconnected-(U4-2D+-Pad3) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(U4-2D+-Pad3) kind unconnected
+net unconnected-(U4-2D--Pad4) class = Default @ sch hs-7_swapped_behind_parts.kicad_sch note "effective net class"
+net unconnected-(U4-2D--Pad4) kind unconnected
+part J1 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J1 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J1 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J1 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J1 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J1 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000000 line 126 at 50.8,38.1 rot 0
+part J1 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part J2 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J2 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J2 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J2 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J2 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J2 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J2 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000045 line 206 at 50.8,88.9 rot 0
+part J2 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part J3 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J3 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J3 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J3 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J3 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J3 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J3 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000110 line 326 at 50.8,139.7 rot 0
+part J3 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part J4 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J4 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J4 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J4 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J4 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J4 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J4 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000242 line 568 at 50.8,241.3 rot 0
+part J4 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part J5 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J5 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J5 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J5 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J5 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J5 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J5 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000175 line 446 at 50.8,190.5 rot 0
+part J5 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part J6 field Value = USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch
+part J6 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J6 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part J6 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J6 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part J6 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J6 unit 1 sheet / uuid 26758ea4-0000-4000-8000-000000000001 line 630 at 292.1,38.1 rot 0
+part J6 value = text USB_B_Micro @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part L1 field Value = DLW32SH101XF2L @ sch hs-7_swapped_behind_parts.kicad_sch
+part L1 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part L1 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part L1 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part L1 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part L1 lib Device:L_Coupled_1423 sheet / symbol Device:L_Coupled_1423
+part L1 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000017 line 158 at 127,38.1 rot 0
+part L1 value = text DLW32SH101XF2L @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part R1 field Value = 200 @ sch hs-7_swapped_behind_parts.kicad_sch
+part R1 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part R1 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part R1 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part R1 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 26758ea4-0000-4000-8000-000000000013 line 652 at 332.74,38.1 rot 0
+part R1 value = text 200 @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U1 field Value = MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch
+part U1 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U1 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U1 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U1 lib MCU_Fixture:MCU_USB sheet / symbol MCU_Fixture:MCU_USB
+part U1 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000030 line 176 at 215.9,38.1 rot 0
+part U1 value = text MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U2 field Value = TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch
+part U2 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U2 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U2 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U2 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U2 lib Analog_Switch:TS3USB221A sheet / symbol Analog_Switch:TS3USB221A
+part U2 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000062 line 238 at 127,88.9 rot 0
+part U2 value = text TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U3 field Value = MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch
+part U3 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U3 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U3 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U3 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U3 lib MCU_Fixture:MCU_USB sheet / symbol MCU_Fixture:MCU_USB
+part U3 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000095 line 296 at 215.9,88.9 rot 0
+part U3 value = text MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U4 field Value = TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch
+part U4 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U4 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U4 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U4 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U4 lib Analog_Switch:TS3USB221A sheet / symbol Analog_Switch:TS3USB221A
+part U4 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000127 line 358 at 127,139.7 rot 0
+part U4 value = text TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U5 field Value = MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch
+part U5 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U5 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U5 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U5 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U5 lib MCU_Fixture:MCU_USB sheet / symbol MCU_Fixture:MCU_USB
+part U5 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000160 line 416 at 215.9,139.7 rot 0
+part U5 value = text MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U6 field Value = USB2514B @ sch hs-7_swapped_behind_parts.kicad_sch
+part U6 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U6 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U6 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U6 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U6 lib Interface_USB:USB2514B_Fixture sheet / symbol Interface_USB:USB2514B_Fixture
+part U6 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000259 line 600 at 127,241.3 rot 0
+part U6 value = text USB2514B @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U7 field Value = TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch
+part U7 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U7 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U7 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U7 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U7 lib Analog_Switch:TS3USB221A sheet / symbol Analog_Switch:TS3USB221A
+part U7 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000192 line 478 at 127,190.5 rot 0
+part U7 value = text TS3USB221A @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U8 field Value = MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch
+part U8 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U8 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U8 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U8 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U8 lib MCU_Fixture:MCU_USB sheet / symbol MCU_Fixture:MCU_USB
+part U8 unit 1 sheet / uuid e5700001-0000-4000-8000-000000000227 line 538 at 215.9,190.5 rot 0
+part U8 value = text MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+part U9 field Value = MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch
+part U9 flag dnp = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U9 flag exclude_from_sim = no @ sch hs-7_swapped_behind_parts.kicad_sch
+part U9 flag in_bom = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U9 flag on_board = yes @ sch hs-7_swapped_behind_parts.kicad_sch
+part U9 lib MCU_Fixture:MCU_USB sheet / symbol MCU_Fixture:MCU_USB
+part U9 unit 1 sheet / uuid 26758ea4-0000-4000-8000-000000000018 line 662 at 373.38,38.1 rot 0
+part U9 value = text MCU_USB @ sch hs-7_swapped_behind_parts.kicad_sch note "from the Value field"
+pin J1 1 name VBUS unit 1 net VBUS
+pin J1 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J1 2 name D- unit 1 net /J1_DM
+pin J1 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J1 3 name D+ unit 1 net /J1_DP
+pin J1 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J1 4 name ID unit 1 nc net unconnected-(J1-ID-Pad4)
+pin J1 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J1 5 name GND unit 1 net GND
+pin J1 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J2 1 name VBUS unit 1 net VBUS
+pin J2 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J2 2 name D- unit 1 net /J2_DM
+pin J2 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J2 3 name D+ unit 1 net /J2_DP
+pin J2 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J2 4 name ID unit 1 nc net unconnected-(J2-ID-Pad4)
+pin J2 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J2 5 name GND unit 1 net GND
+pin J2 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J3 1 name VBUS unit 1 net VBUS
+pin J3 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J3 2 name D- unit 1 net /J3_DM
+pin J3 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J3 3 name D+ unit 1 net /J3_DP
+pin J3 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J3 4 name ID unit 1 nc net unconnected-(J3-ID-Pad4)
+pin J3 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J3 5 name GND unit 1 net GND
+pin J3 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J4 1 name VBUS unit 1 net VBUS
+pin J4 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J4 2 name D- unit 1 net /J4_DM
+pin J4 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J4 3 name D+ unit 1 net /J4_DP
+pin J4 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J4 4 name ID unit 1 nc net unconnected-(J4-ID-Pad4)
+pin J4 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J4 5 name GND unit 1 net GND
+pin J4 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J5 1 name VBUS unit 1 net VBUS
+pin J5 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J5 2 name D- unit 1 net /J5_DM
+pin J5 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J5 3 name D+ unit 1 net /J5_DP
+pin J5 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J5 4 name ID unit 1 nc net unconnected-(J5-ID-Pad4)
+pin J5 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J5 5 name GND unit 1 net GND
+pin J5 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J6 1 name VBUS unit 1 net VBUS
+pin J6 1 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J6 2 name D- unit 1 net /J6_DM
+pin J6 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J6 3 name D+ unit 1 net /J6_DP
+pin J6 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J6 4 name ID unit 1 nc net unconnected-(J6-ID-Pad4)
+pin J6 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin J6 5 name GND unit 1 net GND
+pin J6 5 type = power_out @ sch hs-7_swapped_behind_parts.kicad_sch
+pin L1 1 name 1 unit 1 net /J1_DP
+pin L1 1 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin L1 2 name 2 unit 1 net /J1_DM
+pin L1 2 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin L1 3 name 3 unit 1 net /U1_DP
+pin L1 3 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin L1 4 name 4 unit 1 net /U1_DM
+pin L1 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin R1 1 name "" unit 1 net /J6_DP
+pin R1 1 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin R1 2 name "" unit 1 net /J6_DM
+pin R1 2 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U1 3 name PA11/USB_DM unit 1 net /U1_DM
+pin U1 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U1 4 name PA12/USB_DP unit 1 net /U1_DP
+pin U1 4 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 1 name 1D+ unit 1 net /U3_DM
+pin U2 1 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 2 name 1D- unit 1 net /U3_DP
+pin U2 2 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 3 name 2D+ unit 1 nc net unconnected-(U2-2D+-Pad3)
+pin U2 3 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 4 name 2D- unit 1 nc net unconnected-(U2-2D--Pad4)
+pin U2 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 5 name GND unit 1 net GND
+pin U2 5 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 6 name ~{OE} unit 1 net GND
+pin U2 6 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 7 name D+ unit 1 net /J2_DP
+pin U2 7 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 8 name D- unit 1 net /J2_DM
+pin U2 8 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 9 name S unit 1 net GND
+pin U2 9 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U2 10 name VCC unit 1 net +3V3
+pin U2 10 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U3 3 name PA11/USB_DM unit 1 net /U3_DM
+pin U3 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U3 4 name PA12/USB_DP unit 1 net /U3_DP
+pin U3 4 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 1 name 1D+ unit 1 net /U5_DM
+pin U4 1 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 2 name 1D- unit 1 net /U5_DP
+pin U4 2 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 3 name 2D+ unit 1 nc net unconnected-(U4-2D+-Pad3)
+pin U4 3 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 4 name 2D- unit 1 nc net unconnected-(U4-2D--Pad4)
+pin U4 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 5 name GND unit 1 net GND
+pin U4 5 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 6 name ~{OE} unit 1 net GND
+pin U4 6 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 7 name D+ unit 1 net /J3_DM
+pin U4 7 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 8 name D- unit 1 net /J3_DP
+pin U4 8 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 9 name S unit 1 net GND
+pin U4 9 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U4 10 name VCC unit 1 net +3V3
+pin U4 10 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U5 3 name PA11/USB_DM unit 1 net /U5_DM
+pin U5 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U5 4 name PA12/USB_DP unit 1 net /U5_DP
+pin U5 4 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U6 1 name USBDM_DN1 unit 1 net /J4_DP
+pin U6 1 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U6 2 name USBDP_DN1 unit 1 net /J4_DM
+pin U6 2 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U6 3 name VDD33 unit 1 net +3V3
+pin U6 3 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U6 4 name VSS unit 1 net GND
+pin U6 4 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 1 name 1D+ unit 1 net /U8_DP
+pin U7 1 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 2 name 1D- unit 1 net /U8_DM
+pin U7 2 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 3 name 2D+ unit 1 net /U8_DM
+pin U7 3 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 4 name 2D- unit 1 net /U8_DP
+pin U7 4 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 5 name GND unit 1 net GND
+pin U7 5 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 6 name ~{OE} unit 1 net GND
+pin U7 6 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 7 name D+ unit 1 net /J5_DP
+pin U7 7 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 8 name D- unit 1 net /J5_DM
+pin U7 8 type = passive @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 9 name S unit 1 net GND
+pin U7 9 type = input @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U7 10 name VCC unit 1 net +3V3
+pin U7 10 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U8 1 name VDD unit 1 net +3V3
+pin U8 1 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U8 3 name PA11/USB_DM unit 1 net /U8_DM
+pin U8 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U8 4 name PA12/USB_DP unit 1 net /U8_DP
+pin U8 4 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U9 1 name VDD unit 1 net +3V3
+pin U9 1 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U9 3 name PA11/USB_DM unit 1 net /J6_DM
+pin U9 3 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+pin U9 4 name PA12/USB_DP unit 1 net /J6_DP
+pin U9 4 type = bidirectional @ sch hs-7_swapped_behind_parts.kicad_sch
+sheet / name "" file hs-7_swapped_behind_parts.kicad_sch uuid /
+source file hs-7_swapped_behind_parts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_Switch:TS3USB221A description "USB 2.0 1:2 switch"
+symbol Analog_Switch:TS3USB221A field Description "USB 2.0 1:2 switch"
+symbol Analog_Switch:TS3USB221A field Reference U
+symbol Analog_Switch:TS3USB221A field Value TS3USB221A
+symbol Analog_Switch:TS3USB221A hash d7148faae2ce8a0d
+symbol Analog_Switch:TS3USB221A pin 1 unit 1 body 1 name 1D+ type passive style line
+symbol Analog_Switch:TS3USB221A pin 2 unit 1 body 1 name 1D- type passive style line
+symbol Analog_Switch:TS3USB221A pin 3 unit 1 body 1 name 2D+ type passive style line
+symbol Analog_Switch:TS3USB221A pin 4 unit 1 body 1 name 2D- type passive style line
+symbol Analog_Switch:TS3USB221A pin 5 unit 1 body 1 name GND type power_in style line
+symbol Analog_Switch:TS3USB221A pin 6 unit 1 body 1 name ~{OE} type input style line
+symbol Analog_Switch:TS3USB221A pin 7 unit 1 body 1 name D+ type passive style line
+symbol Analog_Switch:TS3USB221A pin 8 unit 1 body 1 name D- type passive style line
+symbol Analog_Switch:TS3USB221A pin 9 unit 1 body 1 name S type input style line
+symbol Analog_Switch:TS3USB221A pin 10 unit 1 body 1 name VCC type power_in style line
+symbol Analog_Switch:TS3USB221A units 1
+symbol Connector:USB_B_Micro description "USB Micro Type B connector"
+symbol Connector:USB_B_Micro field Description "USB Micro Type B connector"
+symbol Connector:USB_B_Micro field Reference J
+symbol Connector:USB_B_Micro field Value USB_B_Micro
+symbol Connector:USB_B_Micro hash 42ea282e102114ae
+symbol Connector:USB_B_Micro pin 1 unit 1 body 1 name VBUS type power_out style line
+symbol Connector:USB_B_Micro pin 2 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_B_Micro pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_B_Micro pin 4 unit 1 body 1 name ID type passive style line
+symbol Connector:USB_B_Micro pin 5 unit 1 body 1 name GND type power_out style line
+symbol Connector:USB_B_Micro units 1
+symbol Device:L_Coupled_1423 description "Common mode choke, windings 1-4 and 2-3"
+symbol Device:L_Coupled_1423 field Description "Common mode choke, windings 1-4 and 2-3"
+symbol Device:L_Coupled_1423 field Reference L
+symbol Device:L_Coupled_1423 field Value L_Coupled_1423
+symbol Device:L_Coupled_1423 hash 7b81734b8bc17658
+symbol Device:L_Coupled_1423 pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:L_Coupled_1423 pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:L_Coupled_1423 pin 3 unit 1 body 1 name 3 type passive style line
+symbol Device:L_Coupled_1423 pin 4 unit 1 body 1 name 4 type passive style line
+symbol Device:L_Coupled_1423 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_USB:USB2514B_Fixture description "USB 2.0 hub controller"
+symbol Interface_USB:USB2514B_Fixture field Description "USB 2.0 hub controller"
+symbol Interface_USB:USB2514B_Fixture field Reference U
+symbol Interface_USB:USB2514B_Fixture field Value USB2514B_Fixture
+symbol Interface_USB:USB2514B_Fixture hash 18ee19a66064f9d3
+symbol Interface_USB:USB2514B_Fixture pin 1 unit 1 body 1 name USBDM_DN1 type bidirectional style line
+symbol Interface_USB:USB2514B_Fixture pin 2 unit 1 body 1 name USBDP_DN1 type bidirectional style line
+symbol Interface_USB:USB2514B_Fixture pin 3 unit 1 body 1 name VDD33 type power_in style line
+symbol Interface_USB:USB2514B_Fixture pin 4 unit 1 body 1 name VSS type power_in style line
+symbol Interface_USB:USB2514B_Fixture units 1
+symbol MCU_Fixture:MCU_USB description "Microcontroller with USB"
+symbol MCU_Fixture:MCU_USB field Description "Microcontroller with USB"
+symbol MCU_Fixture:MCU_USB field Reference U
+symbol MCU_Fixture:MCU_USB field Value MCU_USB
+symbol MCU_Fixture:MCU_USB hash 3b63f92b5b209916
+symbol MCU_Fixture:MCU_USB pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_USB pin 2 unit 1 body 1 name GND type power_in style line
+symbol MCU_Fixture:MCU_USB pin 3 unit 1 body 1 name PA11/USB_DM type bidirectional style line
+symbol MCU_Fixture:MCU_USB pin 4 unit 1 body 1 name PA12/USB_DP type bidirectional style line
+symbol MCU_Fixture:MCU_USB units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+symbol power:VBUS description "Power symbol VBUS"
+symbol power:VBUS field Description "Power symbol VBUS"
+symbol power:VBUS field Reference "#PWR"
+symbol power:VBUS field Value VBUS
+symbol power:VBUS hash 296adfea007b1a14
+symbol power:VBUS pin 1 unit 1 body 1 name VBUS type power_in style line
+symbol power:VBUS units 1 power global

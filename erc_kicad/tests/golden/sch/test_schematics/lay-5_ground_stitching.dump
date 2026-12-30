@@ -92,9 +92,9 @@ via at 130,145 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
 via at 130,165 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
 via at 150,145 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
 via at 150,165 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
-zone net /AGND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,140 160,140 160,170 100,170
-zone net /AGND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,140 160,140 160,170 100,170
-zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,100 180,100 180,130 100,130
-zone net /GND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,100 180,100 180,130 100,130
-zone net /VOUT layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 200,100 280,100 280,130 200,130
-zone net /VOUT layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 200,100 280,100 280,130 200,130
+zone net /AGND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,140 160,140 160,170 100,170
+zone net /AGND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,140 160,140 160,170 100,170
+zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,100 180,100 180,130 100,130
+zone net /GND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,100 180,100 180,130 100,130
+zone net /VOUT layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 200,100 280,100 280,130 200,130
+zone net /VOUT layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 200,100 280,100 280,130 200,130

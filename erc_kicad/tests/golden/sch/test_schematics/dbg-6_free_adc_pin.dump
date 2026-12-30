@@ -1,0 +1,178 @@
+board dbg-6_free_adc_pin
+label / local BUTTON at 22.86,43.18 net /BUTTON
+label / local BUTTON at 180.34,36.83 net /BUTTON
+label / local LED at 22.86,45.72 net /LED
+label / local LED at 180.34,44.45 net /LED
+label / power +3V3 at 22.86,33.02 net +3V3
+label / power +3V3 at 22.86,35.56 net +3V3
+label / power +3V3 at 22.86,38.1 net +3V3
+label / power +3V3 at 121.92,38.1 net +3V3
+label / power +VIN at 78.74,36.83 net +VIN
+label / power +VIN at 121.92,33.02 net +VIN
+label / power GND at 22.86,40.64 net GND
+label / power GND at 78.74,44.45 net GND
+label / power GND at 121.92,35.56 net GND
+nc / at 22.86,48.26 pin U1 14
+nc / at 22.86,50.8 pin U1 24
+nc / at 22.86,53.34 pin U1 25
+nc / at 22.86,55.88 pin U1 26
+nc / at 22.86,58.42 pin U1 27
+nc / at 22.86,60.96 pin U1 28
+nc / at 22.86,63.5 pin U1 42
+net +3V3 class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net +3V3 kind power
+net +VIN class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net +VIN kind power
+net /BUTTON class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net /BUTTON kind named
+net /LED class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net /LED kind named
+net GND class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA3-Pad14) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PA3-Pad14) kind unconnected
+net unconnected-(U1-PA8-Pad28) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PA8-Pad28) kind unconnected
+net unconnected-(U1-PB3-Pad42) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PB3-Pad42) kind unconnected
+net unconnected-(U1-PB12-Pad24) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PB12-Pad24) kind unconnected
+net unconnected-(U1-PB13-Pad25) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PB13-Pad25) kind unconnected
+net unconnected-(U1-PB14-Pad26) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PB14-Pad26) kind unconnected
+net unconnected-(U1-PB15-Pad27) class = Default @ sch dbg-6_free_adc_pin.kicad_sch note "effective net class"
+net unconnected-(U1-PB15-Pad27) kind unconnected
+part J1 field Value = Header @ sch dbg-6_free_adc_pin.kicad_sch
+part J1 flag dnp = no @ sch dbg-6_free_adc_pin.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dbg-6_free_adc_pin.kicad_sch
+part J1 flag in_bom = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part J1 flag on_board = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid fab2653c-0000-4000-8000-000000000032 line 137 at 78.74,40.64 rot 0
+part J1 value = text Header @ sch dbg-6_free_adc_pin.kicad_sch note "from the Value field"
+part J2 field Value = Header @ sch dbg-6_free_adc_pin.kicad_sch
+part J2 flag dnp = no @ sch dbg-6_free_adc_pin.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dbg-6_free_adc_pin.kicad_sch
+part J2 flag in_bom = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part J2 flag on_board = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid fab2653c-0000-4000-8000-000000000049 line 189 at 180.34,40.64 rot 0
+part J2 value = text Header @ sch dbg-6_free_adc_pin.kicad_sch note "from the Value field"
+part U1 field Value = STM32G0B1CETx @ sch dbg-6_free_adc_pin.kicad_sch
+part U1 flag dnp = no @ sch dbg-6_free_adc_pin.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dbg-6_free_adc_pin.kicad_sch
+part U1 flag in_bom = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part U1 flag on_board = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part U1 lib MCU_ST_STM32G0:STM32G0B1CETx sheet / symbol MCU_ST_STM32G0:STM32G0B1CETx
+part U1 unit 1 sheet / uuid fab2653c-0000-4000-8000-000000000001 line 81 at 30.48,40.64 rot 0
+part U1 value = text STM32G0B1CETx @ sch dbg-6_free_adc_pin.kicad_sch note "from the Value field"
+part U2 field Value = LDO_Fixed @ sch dbg-6_free_adc_pin.kicad_sch
+part U2 flag dnp = no @ sch dbg-6_free_adc_pin.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dbg-6_free_adc_pin.kicad_sch
+part U2 flag in_bom = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part U2 flag on_board = yes @ sch dbg-6_free_adc_pin.kicad_sch
+part U2 lib Regulator_Linear:LDO_Fixed_Test sheet / symbol Regulator_Linear:LDO_Fixed_Test
+part U2 unit 1 sheet / uuid fab2653c-0000-4000-8000-000000000039 line 159 at 129.54,40.64 rot 0
+part U2 value = text LDO_Fixed @ sch dbg-6_free_adc_pin.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +VIN
+pin J1 1 type = passive @ sch dbg-6_free_adc_pin.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch dbg-6_free_adc_pin.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /BUTTON
+pin J2 1 type = passive @ sch dbg-6_free_adc_pin.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /LED
+pin J2 2 type = passive @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 4 name VBAT unit 1 net +3V3
+pin U1 4 type = power_in @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 5 name VREF+ unit 1 net +3V3
+pin U1 5 type = input @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 6 name VDD/VDDA unit 1 net +3V3
+pin U1 6 type = power_in @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 7 name VSS/VSSA unit 1 net GND
+pin U1 7 type = power_in @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 11 name PA0 unit 1 net /BUTTON
+pin U1 11 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 12 name PA1 unit 1 net /LED
+pin U1 12 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 14 name PA3 unit 1 nc net unconnected-(U1-PA3-Pad14)
+pin U1 14 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 24 name PB12 unit 1 nc net unconnected-(U1-PB12-Pad24)
+pin U1 24 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 25 name PB13 unit 1 nc net unconnected-(U1-PB13-Pad25)
+pin U1 25 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 26 name PB14 unit 1 nc net unconnected-(U1-PB14-Pad26)
+pin U1 26 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 27 name PB15 unit 1 nc net unconnected-(U1-PB15-Pad27)
+pin U1 27 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 28 name PA8 unit 1 nc net unconnected-(U1-PA8-Pad28)
+pin U1 28 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U1 42 name PB3 unit 1 nc net unconnected-(U1-PB3-Pad42)
+pin U1 42 type = bidirectional @ sch dbg-6_free_adc_pin.kicad_sch
+pin U2 1 name IN unit 1 net +VIN
+pin U2 1 type = power_in @ sch dbg-6_free_adc_pin.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch dbg-6_free_adc_pin.kicad_sch
+pin U2 3 name OUT unit 1 net +3V3
+pin U2 3 type = power_out @ sch dbg-6_free_adc_pin.kicad_sch
+sheet / name "" file dbg-6_free_adc_pin.kicad_sch uuid /
+source file dbg-6_free_adc_pin.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol MCU_ST_STM32G0:STM32G0B1CETx description "STMicroelectronics Arm Cortex-M0+ microcontroller, some of its pins"
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Description "STMicroelectronics Arm Cortex-M0+ microcontroller, some of its pins"
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Reference U
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Value STM32G0B1CETx
+symbol MCU_ST_STM32G0:STM32G0B1CETx hash 792e256033f55ab8
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 4 unit 1 body 1 name VBAT type power_in style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 5 unit 1 body 1 name VREF+ type input style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 6 unit 1 body 1 name VDD/VDDA type power_in style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 7 unit 1 body 1 name VSS/VSSA type power_in style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 11 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 12 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 14 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 24 unit 1 body 1 name PB12 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 25 unit 1 body 1 name PB13 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 26 unit 1 body 1 name PB14 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 27 unit 1 body 1 name PB15 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 28 unit 1 body 1 name PA8 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 42 unit 1 body 1 name PB3 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx units 1
+symbol Regulator_Linear:LDO_Fixed_Test description "Fixed LDO regulator"
+symbol Regulator_Linear:LDO_Fixed_Test field Description "Fixed LDO regulator"
+symbol Regulator_Linear:LDO_Fixed_Test field Reference U
+symbol Regulator_Linear:LDO_Fixed_Test field Value LDO_Fixed_Test
+symbol Regulator_Linear:LDO_Fixed_Test hash 18b4d9f2b3baab4e
+symbol Regulator_Linear:LDO_Fixed_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_Fixed_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Fixed_Test pin 3 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_Fixed_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+VIN description "Power symbol +VIN"
+symbol power:+VIN field Description "Power symbol +VIN"
+symbol power:+VIN field Reference "#PWR"
+symbol power:+VIN field Value +VIN
+symbol power:+VIN hash aacd0f913e7629fe
+symbol power:+VIN pin 1 unit 1 body 1 name +VIN type power_in style line
+symbol power:+VIN units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

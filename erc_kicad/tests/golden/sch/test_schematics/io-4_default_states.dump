@@ -1,0 +1,900 @@
+board io-4_default_states
+label / local BUS at 68.58,168.91 net /BUS
+label / local BUS at 99.06,149.86 net /BUS
+label / local BUS at 175.26,149.86 net /BUS
+label / local BUS2 at 68.58,176.53 net /BUS2
+label / local BUS2 at 251.46,149.86 net /BUS2
+label / local BUS2 at 327.66,149.86 net /BUS2
+label / local DIN_A at 99.06,144.78 net /DIN_A
+label / local DIN_A at 175.26,40.64 net /DIN_A
+label / local DIN_B at 175.26,43.18 net /DIN_B
+label / local DIN_B at 175.26,144.78 net /DIN_B
+label / local DIN_C at 175.26,45.72 net /DIN_C
+label / local DIN_C at 251.46,144.78 net /DIN_C
+label / local DIN_D at 175.26,48.26 net /DIN_D
+label / local DIN_D at 327.66,144.78 net /DIN_D
+label / local G1 at 137.16,35.56 net /G1
+label / local G1 at 213.36,30.48 net /G1
+label / local G1 at 259.08,31.75 net /G1
+label / local G2 at 137.16,38.1 net /G2
+label / local G2 at 289.56,30.48 net /G2
+label / local G2 at 335.28,31.75 net /G2
+label / local G3 at 60.96,83.82 net /G3
+label / local G3 at 106.68,82.55 net /G3
+label / local G3 at 137.16,40.64 net /G3
+label / local G4 at 137.16,43.18 net /G4
+label / local G4 at 137.16,83.82 net /G4
+label / local G4 at 182.88,82.55 net /G4
+label / local G5 at 137.16,45.72 net /G5
+label / local G5 at 251.46,83.82 net /G5
+label / local G5 at 297.18,82.55 net /G5
+label / local G6 at 30.48,113.03 net /G6
+label / local G6 at 137.16,48.26 net /G6
+label / local G6 at 327.66,83.82 net /G6
+label / local G7 at 137.16,50.8 net /G7
+label / local G7 at 175.26,111.76 net /G7
+label / local G7 at 220.98,113.03 net /G7
+label / local G8 at 137.16,53.34 net /G8
+label / local G8 at 251.46,111.76 net /G8
+label / local G11 at 175.26,35.56 net /G11
+label / local G11 at 327.66,111.76 net /G11
+label / local G12 at 22.86,139.7 net /G12
+label / local G12 at 175.26,38.1 net /G12
+label / local SW_C1 at 68.58,120.65 net /SW_C1
+label / local SW_C1 at 251.46,88.9 net /SW_C1
+label / local SW_C2 at 106.68,120.65 net /SW_C2
+label / local SW_C2 at 327.66,88.9 net /SW_C2
+label / local nOE_A at 99.06,147.32 net /nOE_A
+label / local nOE_A at 137.16,55.88 net /nOE_A
+label / local nOE_A at 144.78,138.43 net /nOE_A
+label / local nOE_B at 137.16,58.42 net /nOE_B
+label / local nOE_B at 175.26,147.32 net /nOE_B
+label / local nOE_B at 220.98,138.43 net /nOE_B
+label / local nOE_C at 137.16,60.96 net /nOE_C
+label / local nOE_C at 251.46,147.32 net /nOE_C
+label / local nOE_C at 297.18,138.43 net /nOE_C
+label / local nOE_D at 30.48,168.91 net /nOE_D
+label / local nOE_D at 137.16,63.5 net /nOE_D
+label / local nOE_D at 327.66,147.32 net /nOE_D
+label / power +1V8 at 22.86,142.24 net +1V8
+label / power +1V8 at 99.06,35.56 net +1V8
+label / power +1V8 at 137.16,86.36 net +1V8
+label / power +1V8 at 251.46,114.3 net +1V8
+label / power +1V8 at 289.56,33.02 net +1V8
+label / power +1V8 at 327.66,86.36 net +1V8
+label / power +3V3 at 30.48,176.53 net +3V3
+label / power +3V3 at 60.96,35.56 net +3V3
+label / power +3V3 at 60.96,86.36 net +3V3
+label / power +3V3 at 99.06,139.7 net +3V3
+label / power +3V3 at 137.16,30.48 net +3V3
+label / power +3V3 at 175.26,30.48 net +3V3
+label / power +3V3 at 175.26,114.3 net +3V3
+label / power +3V3 at 175.26,139.7 net +3V3
+label / power +3V3 at 182.88,90.17 net +3V3
+label / power +3V3 at 213.36,33.02 net +3V3
+label / power +3V3 at 251.46,86.36 net +3V3
+label / power +3V3 at 251.46,139.7 net +3V3
+label / power +3V3 at 327.66,114.3 net +3V3
+label / power +3V3 at 327.66,139.7 net +3V3
+label / power +5V at 30.48,31.75 net +5V
+label / power +5V at 60.96,30.48 net +5V
+label / power +5V at 99.06,30.48 net +5V
+label / power +VIO_A at 30.48,82.55 net +VIO_A
+label / power +VIO_A at 213.36,35.56 net +VIO_A
+label / power +VIO_A at 289.56,35.56 net +VIO_A
+label / power +VIO_B at 60.96,88.9 net +VIO_B
+label / power +VIO_B at 137.16,88.9 net +VIO_B
+label / power +VIO_B at 220.98,82.55 net +VIO_B
+label / power +VIO_C at 68.58,113.03 net +VIO_C
+label / power +VIO_C at 106.68,113.03 net +VIO_C
+label / power +VIO_C at 144.78,113.03 net +VIO_C
+label / power +VIO_D at 175.26,116.84 net +VIO_D
+label / power +VIO_D at 251.46,116.84 net +VIO_D
+label / power +VIO_D at 297.18,113.03 net +VIO_D
+label / power +VIO_E at 22.86,144.78 net +VIO_E
+label / power +VIO_E at 68.58,138.43 net +VIO_E
+label / power +VIO_E at 327.66,116.84 net +VIO_E
+label / power GND at 30.48,39.37 net GND
+label / power GND at 30.48,90.17 net GND
+label / power GND at 30.48,120.65 net GND
+label / power GND at 60.96,33.02 net GND
+label / power GND at 68.58,146.05 net GND
+label / power GND at 99.06,33.02 net GND
+label / power GND at 99.06,142.24 net GND
+label / power GND at 106.68,90.17 net GND
+label / power GND at 137.16,33.02 net GND
+label / power GND at 144.78,120.65 net GND
+label / power GND at 144.78,146.05 net GND
+label / power GND at 175.26,33.02 net GND
+label / power GND at 175.26,142.24 net GND
+label / power GND at 220.98,90.17 net GND
+label / power GND at 220.98,120.65 net GND
+label / power GND at 220.98,146.05 net GND
+label / power GND at 251.46,142.24 net GND
+label / power GND at 259.08,39.37 net GND
+label / power GND at 297.18,90.17 net GND
+label / power GND at 297.18,120.65 net GND
+label / power GND at 297.18,146.05 net GND
+label / power GND at 327.66,142.24 net GND
+label / power GND at 335.28,39.37 net GND
+nc / at 175.26,50.8 pin U10 9
+nc / at 175.26,53.34 pin U10 10
+nc / at 175.26,55.88 pin U10 11
+nc / at 175.26,58.42 pin U10 12
+nc / at 175.26,60.96 pin U10 13
+nc / at 175.26,63.5 pin U10 14
+net +1V8 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +5V kind power
+net +VIO_A class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +VIO_A kind power
+net +VIO_B class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +VIO_B kind power
+net +VIO_C class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +VIO_C kind power
+net +VIO_D class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +VIO_D kind power
+net +VIO_E class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net +VIO_E kind power
+net /BUS class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /BUS kind named
+net /BUS2 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /BUS2 kind named
+net /DIN_A class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /DIN_A kind named
+net /DIN_B class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /DIN_B kind named
+net /DIN_C class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /DIN_C kind named
+net /DIN_D class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /DIN_D kind named
+net /G1 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G1 kind named
+net /G2 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G2 kind named
+net /G3 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G3 kind named
+net /G4 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G4 kind named
+net /G5 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G5 kind named
+net /G6 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G6 kind named
+net /G7 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G7 kind named
+net /G8 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G8 kind named
+net /G11 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G11 kind named
+net /G12 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /G12 kind named
+net /SW_C1 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /SW_C1 kind named
+net /SW_C2 class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /SW_C2 kind named
+net /nOE_A class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /nOE_A kind named
+net /nOE_B class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /nOE_B kind named
+net /nOE_C class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /nOE_C kind named
+net /nOE_D class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net /nOE_D kind named
+net GND class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U10-PA6-Pad9) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA6-Pad9) kind unconnected
+net unconnected-(U10-PA7-Pad10) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA7-Pad10) kind unconnected
+net unconnected-(U10-PA8-Pad11) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA8-Pad11) kind unconnected
+net unconnected-(U10-PA9-Pad12) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA9-Pad12) kind unconnected
+net unconnected-(U10-PA10-Pad13) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA10-Pad13) kind unconnected
+net unconnected-(U10-PA11-Pad14) class = Default @ sch io-4_default_states.kicad_sch note "effective net class"
+net unconnected-(U10-PA11-Pad14) kind unconnected
+part C1 field Value = 1u @ sch io-4_default_states.kicad_sch
+part C1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part C1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part C1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part C1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000120 line 456 at 30.48,86.36 rot 0
+part C1 value = text 1u @ sch io-4_default_states.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch io-4_default_states.kicad_sch
+part C2 flag dnp = no @ sch io-4_default_states.kicad_sch
+part C2 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part C2 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part C2 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000157 line 558 at 220.98,86.36 rot 0
+part C2 value = text 1u @ sch io-4_default_states.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch io-4_default_states.kicad_sch
+part C3 flag dnp = no @ sch io-4_default_states.kicad_sch
+part C3 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part C3 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part C3 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000204 line 680 at 144.78,116.84 rot 0
+part C3 value = text 1u @ sch io-4_default_states.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch io-4_default_states.kicad_sch
+part C4 flag dnp = no @ sch io-4_default_states.kicad_sch
+part C4 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part C4 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part C4 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000235 line 766 at 297.18,116.84 rot 0
+part C4 value = text 1u @ sch io-4_default_states.kicad_sch note "from the Value field"
+part C5 field Value = 1u @ sch io-4_default_states.kicad_sch
+part C5 flag dnp = no @ sch io-4_default_states.kicad_sch
+part C5 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part C5 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part C5 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000260 line 836 at 68.58,142.24 rot 0
+part C5 value = text 1u @ sch io-4_default_states.kicad_sch note "from the Value field"
+part D1 field Value = SS34 @ sch io-4_default_states.kicad_sch
+part D1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part D1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part D1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part D1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000192 line 648 at 68.58,116.84 rot 0
+part D1 value = text SS34 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part D2 field Value = SS34 @ sch io-4_default_states.kicad_sch
+part D2 flag dnp = no @ sch io-4_default_states.kicad_sch
+part D2 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part D2 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part D2 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000198 line 664 at 106.68,116.84 rot 0
+part D2 value = text SS34 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x02 @ sch io-4_default_states.kicad_sch
+part J1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part J1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part J1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000001 line 201 at 30.48,35.56 rot 0
+part J1 value = text Conn_01x02 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x02 @ sch io-4_default_states.kicad_sch
+part J2 flag dnp = no @ sch io-4_default_states.kicad_sch
+part J2 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part J2 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part J2 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000343 line 1034 at 68.58,172.72 rot 0
+part J2 value = text Conn_01x02 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q1 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000090 line 376 at 220.98,33.02 rot 0
+part Q1 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q2 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q2 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q2 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q2 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q2 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q2 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000105 line 416 at 297.18,33.02 rot 0
+part Q2 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q3 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q3 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q3 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q3 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q3 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q3 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000127 line 478 at 68.58,86.36 rot 0
+part Q3 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q4 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q4 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q4 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q4 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q4 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q4 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000142 line 518 at 144.78,86.36 rot 0
+part Q4 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q5 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q5 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q5 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q5 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q5 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q5 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000164 line 580 at 259.08,86.36 rot 0
+part Q5 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q6 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q6 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q6 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q6 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q6 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q6 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000178 line 614 at 335.28,86.36 rot 0
+part Q6 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q7 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q7 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q7 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q7 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q7 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q7 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000211 line 702 at 182.88,114.3 rot 0
+part Q7 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q8 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q8 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q8 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q8 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q8 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q8 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000226 line 742 at 259.08,114.3 rot 0
+part Q8 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q11 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q11 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q11 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q11 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q11 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q11 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q11 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000242 line 788 at 335.28,114.3 rot 0
+part Q11 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part Q12 field Value = PMOS @ sch io-4_default_states.kicad_sch
+part Q12 flag dnp = no @ sch io-4_default_states.kicad_sch
+part Q12 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part Q12 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part Q12 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part Q12 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q12 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000251 line 812 at 30.48,142.24 rot 0
+part Q12 value = text PMOS @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R1 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000099 line 400 at 259.08,35.56 rot 0
+part R1 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R2 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R2 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R2 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R2 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000114 line 440 at 335.28,35.56 rot 0
+part R2 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R3 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R3 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R3 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R3 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000136 line 502 at 106.68,86.36 rot 0
+part R3 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R4 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R4 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R4 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R4 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000151 line 542 at 182.88,86.36 rot 0
+part R4 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R5 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R5 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R5 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R5 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R5 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000172 line 598 at 297.18,86.36 rot 0
+part R5 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R6 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R6 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R6 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R6 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000186 line 632 at 30.48,116.84 rot 0
+part R6 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R7 field Value = 100k @ sch io-4_default_states.kicad_sch
+part R7 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R7 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R7 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R7 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000220 line 726 at 220.98,116.84 rot 0
+part R7 value = text 100k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch io-4_default_states.kicad_sch
+part R8 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R8 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R8 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R8 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000280 line 886 at 144.78,142.24 rot 0
+part R8 value = text 10k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch io-4_default_states.kicad_sch
+part R9 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R9 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R9 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R9 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000299 line 930 at 220.98,142.24 rot 0
+part R9 value = text 10k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R10 field Value = 10k @ sch io-4_default_states.kicad_sch
+part R10 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R10 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R10 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R10 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000318 line 974 at 297.18,142.24 rot 0
+part R10 value = text 10k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch io-4_default_states.kicad_sch
+part R11 flag dnp = no @ sch io-4_default_states.kicad_sch
+part R11 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part R11 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part R11 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000337 line 1018 at 30.48,172.72 rot 0
+part R11 value = text 10k @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U1 field Value = MCU_IO12 @ sch io-4_default_states.kicad_sch
+part U1 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U1 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U1 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U1 lib MCU_ST_STM32G0:MCU_IO12_Test sheet / symbol MCU_ST_STM32G0:MCU_IO12_Test
+part U1 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000028 line 283 at 144.78,33.02 rot 0
+part U1 value = text MCU_IO12 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U3 field Value = 74LVC1G125 @ sch io-4_default_states.kicad_sch
+part U3 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U3 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U3 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U3 lib 74xGxx:74LVC1G125 sheet / symbol 74xGxx:74LVC1G125
+part U3 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000267 line 858 at 106.68,142.24 rot 0
+part U3 value = text 74LVC1G125 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U4 field Value = 74LVC1G125 @ sch io-4_default_states.kicad_sch
+part U4 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U4 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U4 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U4 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U4 lib 74xGxx:74LVC1G125 sheet / symbol 74xGxx:74LVC1G125
+part U4 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000286 line 902 at 182.88,142.24 rot 0
+part U4 value = text 74LVC1G125 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U5 field Value = 74LVC1G125 @ sch io-4_default_states.kicad_sch
+part U5 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U5 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U5 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U5 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U5 lib 74xGxx:74LVC1G125 sheet / symbol 74xGxx:74LVC1G125
+part U5 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000305 line 946 at 259.08,142.24 rot 0
+part U5 value = text 74LVC1G125 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U6 field Value = 74LVC1G125 @ sch io-4_default_states.kicad_sch
+part U6 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U6 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U6 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U6 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U6 lib 74xGxx:74LVC1G125 sheet / symbol 74xGxx:74LVC1G125
+part U6 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000324 line 990 at 335.28,142.24 rot 0
+part U6 value = text 74LVC1G125 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U10 field Value = MCU_IO12 @ sch io-4_default_states.kicad_sch
+part U10 field default_gpio_state = low @ sch io-4_default_states.kicad_sch
+part U10 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U10 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U10 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U10 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U10 lib MCU_ST_STM32G0:MCU_IO12_Test sheet / symbol MCU_ST_STM32G0:MCU_IO12_Test
+part U10 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000059 line 329 at 182.88,33.02 rot 0
+part U10 value = text MCU_IO12 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U20 field Value = LDO_3V3 @ sch io-4_default_states.kicad_sch
+part U20 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U20 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U20 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U20 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U20 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U20 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000008 line 223 at 68.58,33.02 rot 0
+part U20 value = text LDO_3V3 @ sch io-4_default_states.kicad_sch note "from the Value field"
+part U21 field Value = LDO_1V8 @ sch io-4_default_states.kicad_sch
+part U21 flag dnp = no @ sch io-4_default_states.kicad_sch
+part U21 flag exclude_from_sim = no @ sch io-4_default_states.kicad_sch
+part U21 flag in_bom = yes @ sch io-4_default_states.kicad_sch
+part U21 flag on_board = yes @ sch io-4_default_states.kicad_sch
+part U21 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U21 unit 1 sheet / uuid bfbb5a8b-0000-4000-8000-000000000018 line 253 at 106.68,33.02 rot 0
+part U21 value = text LDO_1V8 @ sch io-4_default_states.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +VIO_A
+pin C1 1 type = passive @ sch io-4_default_states.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch io-4_default_states.kicad_sch
+pin C2 1 name "" unit 1 net +VIO_B
+pin C2 1 type = passive @ sch io-4_default_states.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch io-4_default_states.kicad_sch
+pin C3 1 name "" unit 1 net +VIO_C
+pin C3 1 type = passive @ sch io-4_default_states.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch io-4_default_states.kicad_sch
+pin C4 1 name "" unit 1 net +VIO_D
+pin C4 1 type = passive @ sch io-4_default_states.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch io-4_default_states.kicad_sch
+pin C5 1 name "" unit 1 net +VIO_E
+pin C5 1 type = passive @ sch io-4_default_states.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch io-4_default_states.kicad_sch
+pin D1 1 name K unit 1 net +VIO_C
+pin D1 1 type = passive @ sch io-4_default_states.kicad_sch
+pin D1 2 name A unit 1 net /SW_C1
+pin D1 2 type = passive @ sch io-4_default_states.kicad_sch
+pin D2 1 name K unit 1 net +VIO_C
+pin D2 1 type = passive @ sch io-4_default_states.kicad_sch
+pin D2 2 name A unit 1 net /SW_C2
+pin D2 2 type = passive @ sch io-4_default_states.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch io-4_default_states.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch io-4_default_states.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /BUS
+pin J2 1 type = passive @ sch io-4_default_states.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /BUS2
+pin J2 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q1 1 name G unit 1 net /G1
+pin Q1 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q1 2 name S unit 1 net +3V3
+pin Q1 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q1 3 name D unit 1 net +VIO_A
+pin Q1 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q2 1 name G unit 1 net /G2
+pin Q2 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q2 2 name S unit 1 net +1V8
+pin Q2 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q2 3 name D unit 1 net +VIO_A
+pin Q2 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q3 1 name G unit 1 net /G3
+pin Q3 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q3 2 name S unit 1 net +3V3
+pin Q3 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q3 3 name D unit 1 net +VIO_B
+pin Q3 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q4 1 name G unit 1 net /G4
+pin Q4 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q4 2 name S unit 1 net +1V8
+pin Q4 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q4 3 name D unit 1 net +VIO_B
+pin Q4 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q5 1 name G unit 1 net /G5
+pin Q5 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q5 2 name S unit 1 net +3V3
+pin Q5 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q5 3 name D unit 1 net /SW_C1
+pin Q5 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q6 1 name G unit 1 net /G6
+pin Q6 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q6 2 name S unit 1 net +1V8
+pin Q6 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q6 3 name D unit 1 net /SW_C2
+pin Q6 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q7 1 name G unit 1 net /G7
+pin Q7 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q7 2 name S unit 1 net +3V3
+pin Q7 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q7 3 name D unit 1 net +VIO_D
+pin Q7 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q8 1 name G unit 1 net /G8
+pin Q8 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q8 2 name S unit 1 net +1V8
+pin Q8 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q8 3 name D unit 1 net +VIO_D
+pin Q8 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q11 1 name G unit 1 net /G11
+pin Q11 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q11 2 name S unit 1 net +3V3
+pin Q11 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q11 3 name D unit 1 net +VIO_E
+pin Q11 3 type = passive @ sch io-4_default_states.kicad_sch
+pin Q12 1 name G unit 1 net /G12
+pin Q12 1 type = input @ sch io-4_default_states.kicad_sch
+pin Q12 2 name S unit 1 net +1V8
+pin Q12 2 type = passive @ sch io-4_default_states.kicad_sch
+pin Q12 3 name D unit 1 net +VIO_E
+pin Q12 3 type = passive @ sch io-4_default_states.kicad_sch
+pin R1 1 name "" unit 1 net /G1
+pin R1 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R2 1 name "" unit 1 net /G2
+pin R2 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R3 1 name "" unit 1 net /G3
+pin R3 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R4 1 name "" unit 1 net /G4
+pin R4 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R4 2 name "" unit 1 net +3V3
+pin R4 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R5 1 name "" unit 1 net /G5
+pin R5 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R6 1 name "" unit 1 net /G6
+pin R6 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R7 1 name "" unit 1 net /G7
+pin R7 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R8 1 name "" unit 1 net /nOE_A
+pin R8 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R9 1 name "" unit 1 net /nOE_B
+pin R9 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R9 2 name "" unit 1 net GND
+pin R9 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R10 1 name "" unit 1 net /nOE_C
+pin R10 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch io-4_default_states.kicad_sch
+pin R11 1 name "" unit 1 net /nOE_D
+pin R11 1 type = passive @ sch io-4_default_states.kicad_sch
+pin R11 2 name "" unit 1 net +3V3
+pin R11 2 type = passive @ sch io-4_default_states.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U1 3 name PA0 unit 1 net /G1
+pin U1 3 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 4 name PA1 unit 1 net /G2
+pin U1 4 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 5 name PA2 unit 1 net /G3
+pin U1 5 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 6 name PA3 unit 1 net /G4
+pin U1 6 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 7 name PA4 unit 1 net /G5
+pin U1 7 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 8 name PA5 unit 1 net /G6
+pin U1 8 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 9 name PA6 unit 1 net /G7
+pin U1 9 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 10 name PA7 unit 1 net /G8
+pin U1 10 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 11 name PA8 unit 1 net /nOE_A
+pin U1 11 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 12 name PA9 unit 1 net /nOE_B
+pin U1 12 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 13 name PA10 unit 1 net /nOE_C
+pin U1 13 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U1 14 name PA11 unit 1 net /nOE_D
+pin U1 14 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U3 1 name VCC unit 1 net +3V3
+pin U3 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U3 3 name A unit 1 net /DIN_A
+pin U3 3 type = input @ sch io-4_default_states.kicad_sch
+pin U3 4 name ~{OE} unit 1 net /nOE_A
+pin U3 4 type = input @ sch io-4_default_states.kicad_sch
+pin U3 5 name Y unit 1 net /BUS
+pin U3 5 type = output @ sch io-4_default_states.kicad_sch
+pin U4 1 name VCC unit 1 net +3V3
+pin U4 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U4 3 name A unit 1 net /DIN_B
+pin U4 3 type = input @ sch io-4_default_states.kicad_sch
+pin U4 4 name ~{OE} unit 1 net /nOE_B
+pin U4 4 type = input @ sch io-4_default_states.kicad_sch
+pin U4 5 name Y unit 1 net /BUS
+pin U4 5 type = output @ sch io-4_default_states.kicad_sch
+pin U5 1 name VCC unit 1 net +3V3
+pin U5 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U5 3 name A unit 1 net /DIN_C
+pin U5 3 type = input @ sch io-4_default_states.kicad_sch
+pin U5 4 name ~{OE} unit 1 net /nOE_C
+pin U5 4 type = input @ sch io-4_default_states.kicad_sch
+pin U5 5 name Y unit 1 net /BUS2
+pin U5 5 type = output @ sch io-4_default_states.kicad_sch
+pin U6 1 name VCC unit 1 net +3V3
+pin U6 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U6 3 name A unit 1 net /DIN_D
+pin U6 3 type = input @ sch io-4_default_states.kicad_sch
+pin U6 4 name ~{OE} unit 1 net /nOE_D
+pin U6 4 type = input @ sch io-4_default_states.kicad_sch
+pin U6 5 name Y unit 1 net /BUS2
+pin U6 5 type = output @ sch io-4_default_states.kicad_sch
+pin U10 1 name VDD unit 1 net +3V3
+pin U10 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U10 2 name VSS unit 1 net GND
+pin U10 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U10 3 name PA0 unit 1 net /G11
+pin U10 3 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 4 name PA1 unit 1 net /G12
+pin U10 4 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 5 name PA2 unit 1 net /DIN_A
+pin U10 5 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 6 name PA3 unit 1 net /DIN_B
+pin U10 6 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 7 name PA4 unit 1 net /DIN_C
+pin U10 7 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 8 name PA5 unit 1 net /DIN_D
+pin U10 8 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 9 name PA6 unit 1 nc net unconnected-(U10-PA6-Pad9)
+pin U10 9 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 10 name PA7 unit 1 nc net unconnected-(U10-PA7-Pad10)
+pin U10 10 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 11 name PA8 unit 1 nc net unconnected-(U10-PA8-Pad11)
+pin U10 11 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 12 name PA9 unit 1 nc net unconnected-(U10-PA9-Pad12)
+pin U10 12 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 13 name PA10 unit 1 nc net unconnected-(U10-PA10-Pad13)
+pin U10 13 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U10 14 name PA11 unit 1 nc net unconnected-(U10-PA11-Pad14)
+pin U10 14 type = bidirectional @ sch io-4_default_states.kicad_sch
+pin U20 1 name VIN unit 1 net +5V
+pin U20 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U20 2 name GND unit 1 net GND
+pin U20 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U20 3 name VOUT unit 1 net +3V3
+pin U20 3 type = power_out @ sch io-4_default_states.kicad_sch
+pin U21 1 name VIN unit 1 net +5V
+pin U21 1 type = power_in @ sch io-4_default_states.kicad_sch
+pin U21 2 name GND unit 1 net GND
+pin U21 2 type = power_in @ sch io-4_default_states.kicad_sch
+pin U21 3 name VOUT unit 1 net +1V8
+pin U21 3 type = power_out @ sch io-4_default_states.kicad_sch
+sheet / name "" file io-4_default_states.kicad_sch uuid /
+source file io-4_default_states.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G125 description "Single buffer gate, tri-state, low-voltage CMOS"
+symbol 74xGxx:74LVC1G125 field Description "Single buffer gate, tri-state, low-voltage CMOS"
+symbol 74xGxx:74LVC1G125 field Reference U
+symbol 74xGxx:74LVC1G125 field Value 74LVC1G125
+symbol 74xGxx:74LVC1G125 hash 6372b66f0795fd41
+symbol 74xGxx:74LVC1G125 pin 1 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G125 pin 2 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G125 pin 3 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G125 pin 4 unit 1 body 1 name ~{OE} type input style line
+symbol 74xGxx:74LVC1G125 pin 5 unit 1 body 1 name Y type output style line
+symbol 74xGxx:74LVC1G125 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32G0:MCU_IO12_Test description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO12_Test field Description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO12_Test field Reference U
+symbol MCU_ST_STM32G0:MCU_IO12_Test field Value MCU_IO12_Test
+symbol MCU_ST_STM32G0:MCU_IO12_Test hash dbd120201a40df1d
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 8 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 9 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 10 unit 1 body 1 name PA7 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 11 unit 1 body 1 name PA8 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 12 unit 1 body 1 name PA9 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 13 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test pin 14 unit 1 body 1 name PA11 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO12_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash a241c49db20b5bea
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+VIO_A description "Power symbol +VIO_A"
+symbol power:+VIO_A field Description "Power symbol +VIO_A"
+symbol power:+VIO_A field Reference "#PWR"
+symbol power:+VIO_A field Value +VIO_A
+symbol power:+VIO_A hash a01a7e94bd570d53
+symbol power:+VIO_A pin 1 unit 1 body 1 name +VIO_A type power_in style line
+symbol power:+VIO_A units 1 power global
+symbol power:+VIO_B description "Power symbol +VIO_B"
+symbol power:+VIO_B field Description "Power symbol +VIO_B"
+symbol power:+VIO_B field Reference "#PWR"
+symbol power:+VIO_B field Value +VIO_B
+symbol power:+VIO_B hash 627c3ca78f18d270
+symbol power:+VIO_B pin 1 unit 1 body 1 name +VIO_B type power_in style line
+symbol power:+VIO_B units 1 power global
+symbol power:+VIO_C description "Power symbol +VIO_C"
+symbol power:+VIO_C field Description "Power symbol +VIO_C"
+symbol power:+VIO_C field Reference "#PWR"
+symbol power:+VIO_C field Value +VIO_C
+symbol power:+VIO_C hash 67088a3e79c554d9
+symbol power:+VIO_C pin 1 unit 1 body 1 name +VIO_C type power_in style line
+symbol power:+VIO_C units 1 power global
+symbol power:+VIO_D description "Power symbol +VIO_D"
+symbol power:+VIO_D field Description "Power symbol +VIO_D"
+symbol power:+VIO_D field Reference "#PWR"
+symbol power:+VIO_D field Value +VIO_D
+symbol power:+VIO_D hash 2683ee092446f416
+symbol power:+VIO_D pin 1 unit 1 body 1 name +VIO_D type power_in style line
+symbol power:+VIO_D units 1 power global
+symbol power:+VIO_E description "Power symbol +VIO_E"
+symbol power:+VIO_E field Description "Power symbol +VIO_E"
+symbol power:+VIO_E field Reference "#PWR"
+symbol power:+VIO_E field Value +VIO_E
+symbol power:+VIO_E hash e2f6d1f61a6e9a0f
+symbol power:+VIO_E pin 1 unit 1 body 1 name +VIO_E type power_in style line
+symbol power:+VIO_E units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,230 @@
+board seq-1_isolator_supplies
+label / local SCL_A at 40,106.19 net /SCL_A
+label / local SCL_A at 172.38,47.46 net /SCL_A
+label / local SCL_B at 80,106.19 net /SCL_B
+label / local SCL_B at 172.38,57.62 net /SCL_B
+label / local SDA_A at 40,113.81 net /SDA_A
+label / local SDA_A at 172.38,50 net /SDA_A
+label / local SDA_B at 80,113.81 net /SDA_B
+label / local SDA_B at 172.38,60.16 net /SDA_B
+label / power +3V3 at 112.38,52.54 net +3V3
+label / power +3V3 at 140,76.19 net +3V3
+label / power +3V3 at 172.38,42.38 net +3V3
+label / power +5V at 72.38,52.54 net +5V
+label / power +5V at 100,76.19 net +5V
+label / power +5V at 172.38,52.54 net +5V
+label / power +12V at 40,46.19 net +12V
+label / power +12V at 60,76.19 net +12V
+label / power +12V at 72.38,47.46 net +12V
+label / power +12V at 112.38,47.46 net +12V
+label / power GND at 40,53.81 net GND
+label / power GND at 60,83.81 net GND
+label / power GND at 72.38,50 net GND
+label / power GND at 100,83.81 net GND
+label / power GND at 112.38,50 net GND
+label / power GND at 140,83.81 net GND
+label / power GND at 172.38,44.92 net GND
+label / power GND at 172.38,55.08 net GND
+net +3V3 class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net +12V kind power
+net /SCL_A class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net /SCL_A kind named
+net /SCL_B class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net /SCL_B kind named
+net /SDA_A class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net /SDA_A kind named
+net /SDA_B class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net /SDA_B kind named
+net GND class = Default @ sch seq-1_isolator_supplies.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1uF @ sch seq-1_isolator_supplies.kicad_sch
+part C1 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part C1 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part C1 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C1 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5e010150-001c-4000-8000-000000000000 line 145 at 60,80 rot 0
+part C1 value = qty 0.000001 F @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part C2 field Value = 1uF @ sch seq-1_isolator_supplies.kicad_sch
+part C2 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part C2 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part C2 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C2 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 5e010150-0023-4000-8000-000000000000 line 161 at 100,80 rot 0
+part C2 value = qty 0.000001 F @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part C3 field Value = 1uF @ sch seq-1_isolator_supplies.kicad_sch
+part C3 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part C3 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part C3 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C3 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 5e010150-002a-4000-8000-000000000000 line 177 at 140,80 rot 0
+part C3 value = qty 0.000001 F @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part J1 field Value = "12V in" @ sch seq-1_isolator_supplies.kicad_sch
+part J1 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part J1 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part J1 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J1 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5e010150-0001-4000-8000-000000000000 line 85 at 40,50 rot 0
+part J1 value = qty 12 V @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part J2 field Value = "I2C A" @ sch seq-1_isolator_supplies.kicad_sch
+part J2 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part J2 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part J2 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J2 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 5e010150-0046-4000-8000-000000000000 line 229 at 40,110 rot 0
+part J2 value = text "I2C A" @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part J3 field Value = "I2C B" @ sch seq-1_isolator_supplies.kicad_sch
+part J3 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part J3 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part J3 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J3 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 5e010150-004b-4000-8000-000000000000 line 237 at 80,110 rot 0
+part J3 value = text "I2C B" @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part U1 field Value = ISO1540 @ sch seq-1_isolator_supplies.kicad_sch
+part U1 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part U1 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part U1 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U1 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U1 lib Isolator:ISO1540_Test sheet / symbol Isolator:ISO1540_Test
+part U1 unit 1 sheet / uuid 5e010150-0031-4000-8000-000000000000 line 193 at 180,50 rot 0
+part U1 value = text ISO1540 @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part U10 field Value = LDO_5V0 @ sch seq-1_isolator_supplies.kicad_sch
+part U10 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part U10 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part U10 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U10 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U10 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U10 unit 1 sheet / uuid 5e010150-0008-4000-8000-000000000000 line 101 at 80,50 rot 0
+part U10 value = text LDO_5V0 @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+part U11 field Value = LDO_3V3 @ sch seq-1_isolator_supplies.kicad_sch
+part U11 flag dnp = no @ sch seq-1_isolator_supplies.kicad_sch
+part U11 flag exclude_from_sim = no @ sch seq-1_isolator_supplies.kicad_sch
+part U11 flag in_bom = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U11 flag on_board = yes @ sch seq-1_isolator_supplies.kicad_sch
+part U11 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U11 unit 1 sheet / uuid 5e010150-0012-4000-8000-000000000000 line 123 at 120,50 rot 0
+part U11 value = text LDO_3V3 @ sch seq-1_isolator_supplies.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +12V
+pin C1 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin C2 1 name "" unit 1 net +5V
+pin C2 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin C3 1 name "" unit 1 net +3V3
+pin C3 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /SCL_A
+pin J2 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /SDA_A
+pin J2 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /SCL_B
+pin J3 1 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /SDA_B
+pin J3 2 type = passive @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 1 name VCC1 unit 1 net +3V3
+pin U1 1 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 2 name GND1 unit 1 net GND
+pin U1 2 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 3 name SCL1 unit 1 net /SCL_A
+pin U1 3 type = bidirectional @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 4 name SDA1 unit 1 net /SDA_A
+pin U1 4 type = bidirectional @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 5 name VCC2 unit 1 net +5V
+pin U1 5 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 6 name GND2 unit 1 net GND
+pin U1 6 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 7 name SCL2 unit 1 net /SCL_B
+pin U1 7 type = bidirectional @ sch seq-1_isolator_supplies.kicad_sch
+pin U1 8 name SDA2 unit 1 net /SDA_B
+pin U1 8 type = bidirectional @ sch seq-1_isolator_supplies.kicad_sch
+pin U10 1 name VIN unit 1 net +12V
+pin U10 1 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U10 3 name VOUT unit 1 net +5V
+pin U10 3 type = power_out @ sch seq-1_isolator_supplies.kicad_sch
+pin U11 1 name VIN unit 1 net +12V
+pin U11 1 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch seq-1_isolator_supplies.kicad_sch
+pin U11 3 name VOUT unit 1 net +3V3
+pin U11 3 type = power_out @ sch seq-1_isolator_supplies.kicad_sch
+sheet / name "" file seq-1_isolator_supplies.kicad_sch uuid /
+source file seq-1_isolator_supplies.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Isolator:ISO1540_Test description "Bidirectional I2C isolator, test symbol"
+symbol Isolator:ISO1540_Test field Description "Bidirectional I2C isolator, test symbol"
+symbol Isolator:ISO1540_Test field Reference U
+symbol Isolator:ISO1540_Test field Value ISO1540_Test
+symbol Isolator:ISO1540_Test hash 5b205a23b52d72fc
+symbol Isolator:ISO1540_Test pin 1 unit 1 body 1 name VCC1 type power_in style line
+symbol Isolator:ISO1540_Test pin 2 unit 1 body 1 name GND1 type power_in style line
+symbol Isolator:ISO1540_Test pin 3 unit 1 body 1 name SCL1 type bidirectional style line
+symbol Isolator:ISO1540_Test pin 4 unit 1 body 1 name SDA1 type bidirectional style line
+symbol Isolator:ISO1540_Test pin 5 unit 1 body 1 name VCC2 type power_in style line
+symbol Isolator:ISO1540_Test pin 6 unit 1 body 1 name GND2 type power_in style line
+symbol Isolator:ISO1540_Test pin 7 unit 1 body 1 name SCL2 type bidirectional style line
+symbol Isolator:ISO1540_Test pin 8 unit 1 body 1 name SDA2 type bidirectional style line
+symbol Isolator:ISO1540_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 53c259009010b63c
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef523031b786b376
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash f2132e9b9aea31b0
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 442313ca8487e8b2
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

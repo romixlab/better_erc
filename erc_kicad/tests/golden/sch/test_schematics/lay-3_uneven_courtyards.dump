@@ -1,0 +1,190 @@
+board lay-3_uneven_courtyards
+fp J1 gfx F.CrtYd width 0.05 rect 151,98 158,102
+fp J1 lib Fixture:Hdr_Uneven value HDR2 side front at 154,100 rot 0 mount smd
+fp J1 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp J1 text F.Fab HDR2 at 154,103 size 1
+fp J1 text F.SilkS J1 at 154,97 size 1
+fp L1 gfx F.CrtYd width 0.05 rect 97,98 104,102
+fp L1 lib Fixture:L_Uneven value 10uH side front at 100,100 rot 0 mount smd
+fp L1 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L1 text F.Fab 10uH at 100,103 size 1
+fp L1 text F.SilkS L1 at 100,97 size 1
+fp L2 gfx B.CrtYd width 0.05 rect 116,96 120,103
+fp L2 lib Fixture:L_Uneven value 10uH side back at 118,100 rot 90 mount smd
+fp L2 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L2 text B.Fab 10uH at 121,100 size 1 mirrored
+fp L2 text B.SilkS L2 at 115,100 size 1 mirrored
+fp L3 gfx F.CrtYd width 0.05 rect 133.25,98.25 138.75,101.75
+fp L3 lib Fixture:L_Even value 10uH side front at 136,100 rot 0 mount smd
+fp L3 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L3 text F.Fab 10uH at 136,103 size 1
+fp L3 text F.SilkS L3 at 136,97 size 1
+fp L4 gfx F.CrtYd width 0.05 rect 96.5,111.5 103.5,118.5
+fp L4 lib Fixture:L_Body_Out value 10uH side front at 100,115 rot 0 mount smd
+fp L4 model ${KIPRJMOD}/Fixture.3dshapes/hdr_long.step
+fp L4 text F.Fab 10uH at 100,118 size 1
+fp L4 text F.SilkS L4 at 100,112 size 1
+fp L5 lib Fixture:L_No_Courtyard value 10uH side front at 118,115 rot 0 mount smd
+fp L5 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L5 text F.Fab 10uH at 118,118 size 1
+fp L5 text F.SilkS L5 at 118,112 size 1
+fp L6 gfx F.CrtYd width 0.05 rect 133.25,113.25 138.75,116.75
+fp L6 lib Fixture:L_Pads_Out value 10uH side front at 136,115 rot 0 mount smd
+fp L6 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L6 text F.Fab 10uH at 136,118 size 1
+fp L6 text F.SilkS L6 at 136,112 size 1
+layout file lay-3_uneven_courtyards.kicad_pcb
+net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(J1-Pin_1-Pad1) kind unconnected
+net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(J1-Pin_2-Pad2) kind unconnected
+net unconnected-(L1-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L1-Pad1) kind unconnected
+net unconnected-(L1-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L1-Pad2) kind unconnected
+net unconnected-(L2-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L2-Pad1) kind unconnected
+net unconnected-(L2-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L2-Pad2) kind unconnected
+net unconnected-(L3-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L3-Pad1) kind unconnected
+net unconnected-(L3-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L3-Pad2) kind unconnected
+net unconnected-(L4-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L4-Pad1) kind unconnected
+net unconnected-(L4-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L4-Pad2) kind unconnected
+net unconnected-(L5-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L5-Pad1) kind unconnected
+net unconnected-(L5-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L5-Pad2) kind unconnected
+net unconnected-(L6-Pad1) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L6-Pad1) kind unconnected
+net unconnected-(L6-Pad2) class = Default @ sch lay-3_uneven_courtyards.kicad_sch note "effective net class"
+net unconnected-(L6-Pad2) kind unconnected
+pad J1 1 kind smd shape rect at 152.73,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad J1 2 kind smd shape rect at 155.27,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L1 1 kind smd shape rect at 98.73,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L1 2 kind smd shape rect at 101.27,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L2 1 kind smd shape rect at 118,101.27 rot 90 size 1,2 layers B.Cu,B.Paste,B.Mask
+pad L2 2 kind smd shape rect at 118,98.73 rot 90 size 1,2 layers B.Cu,B.Paste,B.Mask
+pad L3 1 kind smd shape rect at 134.73,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L3 2 kind smd shape rect at 137.27,100 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L4 1 kind smd shape rect at 98.73,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L4 2 kind smd shape rect at 101.27,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L5 1 kind smd shape rect at 116.73,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L5 2 kind smd shape rect at 119.27,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L6 1 kind smd shape rect at 133.4,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+pad L6 2 kind smd shape rect at 138.6,115 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask
+part J1 field Footprint = Fixture:Hdr_Uneven @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 field Value = HDR2 @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part J1 lib Fixture:HDR2 sheet / symbol Fixture:HDR2
+part J1 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000020 line 70 at 106.68,55.88 rot 0
+part J1 value = text HDR2 @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L1 field Footprint = Fixture:L_Uneven @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000002 line 28 at 25.4,25.4 rot 0
+part L1 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L2 field Footprint = Fixture:L_Uneven @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000005 line 35 at 66.04,25.4 rot 0
+part L2 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L3 field Footprint = Fixture:L_Even @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000008 line 42 at 106.68,25.4 rot 0
+part L3 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L4 field Footprint = Fixture:L_Body_Out @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000011 line 49 at 147.32,25.4 rot 0
+part L4 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L5 field Footprint = Fixture:L_No_Courtyard @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000014 line 56 at 25.4,55.88 rot 0
+part L5 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+part L6 field Footprint = Fixture:L_Pads_Out @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 field Value = 10uH @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 flag dnp = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 flag exclude_from_sim = no @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 flag in_bom = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 flag on_board = yes @ sch lay-3_uneven_courtyards.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 1a030000-0000-4000-8000-000000000017 line 63 at 66.04,55.88 rot 0
+part L6 value = qty 0.00001 H @ sch lay-3_uneven_courtyards.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net unconnected-(J1-Pin_1-Pad1)
+pin J1 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin J1 2 name Pin_2 unit 1 net unconnected-(J1-Pin_2-Pad2)
+pin J1 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L1 1 name "" unit 1 net unconnected-(L1-Pad1)
+pin L1 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L1 2 name "" unit 1 net unconnected-(L1-Pad2)
+pin L1 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L2 1 name "" unit 1 net unconnected-(L2-Pad1)
+pin L2 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L2 2 name "" unit 1 net unconnected-(L2-Pad2)
+pin L2 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L3 1 name "" unit 1 net unconnected-(L3-Pad1)
+pin L3 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L3 2 name "" unit 1 net unconnected-(L3-Pad2)
+pin L3 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L4 1 name "" unit 1 net unconnected-(L4-Pad1)
+pin L4 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L4 2 name "" unit 1 net unconnected-(L4-Pad2)
+pin L4 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L5 1 name "" unit 1 net unconnected-(L5-Pad1)
+pin L5 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L5 2 name "" unit 1 net unconnected-(L5-Pad2)
+pin L5 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L6 1 name "" unit 1 net unconnected-(L6-Pad1)
+pin L6 1 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+pin L6 2 name "" unit 1 net unconnected-(L6-Pad2)
+pin L6 2 type = passive @ sch lay-3_uneven_courtyards.kicad_sch
+sheet / name "" file lay-3_uneven_courtyards.kicad_sch uuid /
+source file lay-3_uneven_courtyards.kicad_pcb
+source file lay-3_uneven_courtyards.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Fixture:HDR2 description "Pin header"
+symbol Fixture:HDR2 field Description "Pin header"
+symbol Fixture:HDR2 field Reference J
+symbol Fixture:HDR2 field Value HDR2
+symbol Fixture:HDR2 hash c1fdd6fbe6224157
+symbol Fixture:HDR2 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Fixture:HDR2 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Fixture:HDR2 units 1

@@ -182,7 +182,7 @@ symbol Mechanical:MountingHole_Pad field Value MountingHole_Pad
 symbol Mechanical:MountingHole_Pad hash c68f0734db463e9b
 symbol Mechanical:MountingHole_Pad pin 1 unit 1 body 1 name 1 type passive style line
 symbol Mechanical:MountingHole_Pad units 1
-zone net /AUX layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 150,100 160,100 160,110 150,110
-zone net /GND layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,100 140,100 140,130 100,130
-zone net /OUT layers B.Cu priority 1 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 122,112 128,112 128,121 122,121
-zone net /VMAIN layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100,100 140,100 140,130 100,130
+zone net /AUX layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 150,100 160,100 160,110 150,110
+zone net /GND layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,100 140,100 140,130 100,130
+zone net /OUT layers B.Cu priority 1 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 122,112 128,112 128,121 122,121
+zone net /VMAIN layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100,100 140,100 140,130 100,130

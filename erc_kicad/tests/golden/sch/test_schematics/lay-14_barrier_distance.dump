@@ -184,4 +184,4 @@ track F.Cu 156,145 162,145 width 0.2 net /GND_ISO
 track F.Cu 156,145.7 162,145.7 width 0.2 net /LINK
 via at 148.5,141 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND_ISO
 zone net /GND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 4 157,147.2 163,147.2 163,150 157,150 outline 156.8,147 163.2,147 163.2,150.2 156.8,150.2
-zone net /GND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 130,105 147.5,105 147.5,150 130,150
+zone net /GND layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 130,105 147.5,105 147.5,150 130,150

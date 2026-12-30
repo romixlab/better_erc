@@ -1,0 +1,321 @@
+board rail-23_sibling_frequencies
+label / local CB_A at 104.14,50.8 net /CB_A
+label / local CB_A at 119.38,67.31 net /CB_A
+label / local CB_B at 104.14,116.84 net /CB_B
+label / local CB_B at 119.38,133.35 net /CB_B
+label / local FB_A at 104.14,55.88 net /FB_A
+label / local FB_A at 154.94,53.34 net /FB_A
+label / local FB_A at 154.94,67.31 net /FB_A
+label / local FB_B at 104.14,121.92 net /FB_B
+label / local FB_B at 154.94,119.38 net /FB_B
+label / local FB_B at 154.94,133.35 net /FB_B
+label / local SW_A at 104.14,53.34 net /SW_A
+label / local SW_A at 119.38,74.93 net /SW_A
+label / local SW_A at 137.16,49.53 net /SW_A
+label / local SW_B at 104.14,119.38 net /SW_B
+label / local SW_B at 119.38,140.97 net /SW_B
+label / local SW_B at 137.16,115.57 net /SW_B
+label / power +5V_A at 137.16,57.15 net +5V_A
+label / power +5V_A at 154.94,45.72 net +5V_A
+label / power +5V_A at 172.72,49.53 net +5V_A
+label / power +5V_B at 137.16,123.19 net +5V_B
+label / power +5V_B at 154.94,111.76 net +5V_B
+label / power +5V_B at 172.72,115.57 net +5V_B
+label / power +24V at 30.48,46.99 net +24V
+label / power +24V at 50.8,46.99 net +24V
+label / power +24V at 78.74,50.8 net +24V
+label / power +24V at 78.74,53.34 net +24V
+label / power +24V at 78.74,116.84 net +24V
+label / power +24V at 78.74,119.38 net +24V
+label / power GND at 30.48,54.61 net GND
+label / power GND at 50.8,54.61 net GND
+label / power GND at 78.74,55.88 net GND
+label / power GND at 78.74,121.92 net GND
+label / power GND at 154.94,74.93 net GND
+label / power GND at 154.94,140.97 net GND
+label / power GND at 172.72,57.15 net GND
+label / power GND at 172.72,123.19 net GND
+net +5V_A class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net +5V_A kind power
+net +5V_B class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net +5V_B kind power
+net +24V class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net +24V kind power
+net /CB_A class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /CB_A kind named
+net /CB_B class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /CB_B kind named
+net /FB_A class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /FB_A kind named
+net /FB_B class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /FB_B kind named
+net /SW_A class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /SW_A kind named
+net /SW_B class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net /SW_B kind named
+net GND class = Default @ sch rail-23_sibling_frequencies.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 10u @ sch rail-23_sibling_frequencies.kicad_sch
+part C1 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C1 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C1 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C1 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000008 line 130 at 50.8,50.8 rot 0
+part C1 value = text 10u @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part C10 field Value = 100n @ sch rail-23_sibling_frequencies.kicad_sch
+part C10 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C10 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C10 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C10 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C10 lib Device:C sheet / symbol Device:C
+part C10 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000032 line 191 at 119.38,71.12 rot 0
+part C10 value = text 100n @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part C11 field Value = 22u @ sch rail-23_sibling_frequencies.kicad_sch
+part C11 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C11 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C11 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C11 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000055 line 249 at 172.72,53.34 rot 0
+part C11 value = text 22u @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part C20 field Value = 100n @ sch rail-23_sibling_frequencies.kicad_sch
+part C20 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C20 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C20 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C20 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C20 lib Device:C sheet / symbol Device:C
+part C20 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000079 line 310 at 119.38,137.16 rot 0
+part C20 value = text 100n @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part C21 field Value = 22u @ sch rail-23_sibling_frequencies.kicad_sch
+part C21 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C21 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part C21 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C21 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part C21 lib Device:C sheet / symbol Device:C
+part C21 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000102 line 368 at 172.72,119.38 rot 0
+part C21 value = text 22u @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part J1 field Value = "24V IN" @ sch rail-23_sibling_frequencies.kicad_sch
+part J1 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part J1 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part J1 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000001 line 108 at 30.48,50.8 rot 0
+part J1 value = qty 24 V @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part L10 field Value = 22u @ sch rail-23_sibling_frequencies.kicad_sch
+part L10 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part L10 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part L10 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part L10 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part L10 lib Device:L sheet / symbol Device:L
+part L10 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000037 line 201 at 137.16,53.34 rot 0
+part L10 value = text 22u @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part L20 field Value = 22u @ sch rail-23_sibling_frequencies.kicad_sch
+part L20 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part L20 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part L20 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part L20 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part L20 lib Device:L sheet / symbol Device:L
+part L20 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000084 line 320 at 137.16,119.38 rot 0
+part L20 value = text 22u @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part R10 field Value = 56.2k @ sch rail-23_sibling_frequencies.kicad_sch
+part R10 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R10 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R10 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R10 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000043 line 217 at 154.94,49.53 rot 0
+part R10 value = text 56.2k @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch rail-23_sibling_frequencies.kicad_sch
+part R11 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R11 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R11 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R11 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000049 line 233 at 154.94,71.12 rot 0
+part R11 value = text 10k @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part R20 field Value = 56.2k @ sch rail-23_sibling_frequencies.kicad_sch
+part R20 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R20 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R20 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R20 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R20 lib Device:R sheet / symbol Device:R
+part R20 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000090 line 336 at 154.94,115.57 rot 0
+part R20 value = text 56.2k @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part R21 field Value = 10k @ sch rail-23_sibling_frequencies.kicad_sch
+part R21 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R21 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part R21 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R21 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000096 line 352 at 154.94,137.16 rot 0
+part R21 value = text 10k @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part U1 field Mpn1 = LV2862XLVDDCR @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 field Mpn2 = LV2862YLVDDCR @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 field Value = LV2862 @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part U1 lib Regulator_Switching:Buck_SHDN_Test sheet / symbol Regulator_Switching:Buck_SHDN_Test
+part U1 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000016 line 153 at 91.44,53.34 rot 0
+part U1 value = text LV2862 @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+part U2 field Mpn1 = LV2862XLVDDCR @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 field Mpn2 = LV2862XDDCT @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 field Value = LV2862 @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 flag dnp = no @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 flag in_bom = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 flag on_board = yes @ sch rail-23_sibling_frequencies.kicad_sch
+part U2 lib Regulator_Switching:Buck_SHDN_Test sheet / symbol Regulator_Switching:Buck_SHDN_Test
+part U2 unit 1 sheet / uuid 4a170023-0000-4000-8000-000000000063 line 272 at 91.44,119.38 rot 0
+part U2 value = text LV2862 @ sch rail-23_sibling_frequencies.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +24V
+pin C1 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C10 1 name "" unit 1 net /CB_A
+pin C10 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C10 2 name "" unit 1 net /SW_A
+pin C10 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C11 1 name "" unit 1 net +5V_A
+pin C11 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C11 2 name "" unit 1 net GND
+pin C11 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C20 1 name "" unit 1 net /CB_B
+pin C20 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C20 2 name "" unit 1 net /SW_B
+pin C20 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C21 1 name "" unit 1 net +5V_B
+pin C21 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin C21 2 name "" unit 1 net GND
+pin C21 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin L10 1 name "" unit 1 net /SW_A
+pin L10 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin L10 2 name "" unit 1 net +5V_A
+pin L10 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin L20 1 name "" unit 1 net /SW_B
+pin L20 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin L20 2 name "" unit 1 net +5V_B
+pin L20 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R10 1 name "" unit 1 net +5V_A
+pin R10 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R10 2 name "" unit 1 net /FB_A
+pin R10 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R11 1 name "" unit 1 net /FB_A
+pin R11 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R11 2 name "" unit 1 net GND
+pin R11 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R20 1 name "" unit 1 net +5V_B
+pin R20 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R20 2 name "" unit 1 net /FB_B
+pin R20 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R21 1 name "" unit 1 net /FB_B
+pin R21 1 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin R21 2 name "" unit 1 net GND
+pin R21 2 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 1 name VIN unit 1 net +24V
+pin U1 1 type = power_in @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 2 name SHDN unit 1 net +24V
+pin U1 2 type = input @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 3 name GND unit 1 net GND
+pin U1 3 type = power_in @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 4 name CB unit 1 net /CB_A
+pin U1 4 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 5 name SW unit 1 net /SW_A
+pin U1 5 type = output @ sch rail-23_sibling_frequencies.kicad_sch
+pin U1 6 name FB unit 1 net /FB_A
+pin U1 6 type = input @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 1 name VIN unit 1 net +24V
+pin U2 1 type = power_in @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 2 name SHDN unit 1 net +24V
+pin U2 2 type = input @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 4 name CB unit 1 net /CB_B
+pin U2 4 type = passive @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 5 name SW unit 1 net /SW_B
+pin U2 5 type = output @ sch rail-23_sibling_frequencies.kicad_sch
+pin U2 6 name FB unit 1 net /FB_B
+pin U2 6 type = input @ sch rail-23_sibling_frequencies.kicad_sch
+sheet / name "" file rail-23_sibling_frequencies.kicad_sch uuid /
+source file rail-23_sibling_frequencies.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Switching:Buck_SHDN_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_SHDN_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_SHDN_Test field Reference U
+symbol Regulator_Switching:Buck_SHDN_Test field Value Buck_SHDN_Test
+symbol Regulator_Switching:Buck_SHDN_Test hash efa4cafad18bc6a7
+symbol Regulator_Switching:Buck_SHDN_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_SHDN_Test pin 2 unit 1 body 1 name SHDN type input style line
+symbol Regulator_Switching:Buck_SHDN_Test pin 3 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_SHDN_Test pin 4 unit 1 body 1 name CB type passive style line
+symbol Regulator_Switching:Buck_SHDN_Test pin 5 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_SHDN_Test pin 6 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_SHDN_Test units 1
+symbol power:+5V_A description "Power symbol +5V_A"
+symbol power:+5V_A field Description "Power symbol +5V_A"
+symbol power:+5V_A field Reference "#PWR"
+symbol power:+5V_A field Value +5V_A
+symbol power:+5V_A hash 4ee83eb66b202ce7
+symbol power:+5V_A pin 1 unit 1 body 1 name +5V_A type power_in style line
+symbol power:+5V_A units 1 power global
+symbol power:+5V_B description "Power symbol +5V_B"
+symbol power:+5V_B field Description "Power symbol +5V_B"
+symbol power:+5V_B field Reference "#PWR"
+symbol power:+5V_B field Value +5V_B
+symbol power:+5V_B hash 5a18b221594db6f4
+symbol power:+5V_B pin 1 unit 1 body 1 name +5V_B type power_in style line
+symbol power:+5V_B units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 1d7576f3092eb908
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,211 @@
+board short-4_power_rating
+label / local MID_A at 50.8,95.25 net /MID_A
+label / local MID_A at 76.2,95.25 net /MID_A
+label / power +24V at 50.8,52.07 net +24V
+label / power +24V at 50.8,87.63 net +24V
+label / power +24V at 71.12,52.07 net +24V
+label / power +24V at 96.52,52.07 net +24V
+label / power +24V at 121.92,52.07 net +24V
+label / power +24V at 147.32,52.07 net +24V
+label / power +24V at 147.32,87.63 net +24V
+label / power +24V at 198.12,52.07 net +24V
+label / power GND at 50.8,59.69 net GND
+label / power GND at 50.8,102.87 net GND
+label / power GND at 71.12,59.69 net GND
+label / power GND at 76.2,102.87 net GND
+label / power GND at 96.52,59.69 net GND
+label / power GND at 121.92,59.69 net GND
+label / power GND at 147.32,59.69 net GND
+label / power GND at 147.32,102.87 net GND
+label / power GND at 198.12,59.69 net GND
+net +24V class = Default @ sch short-4_power_rating.kicad_sch note "effective net class"
+net +24V kind power
+net /MID_A class = Default @ sch short-4_power_rating.kicad_sch note "effective net class"
+net /MID_A kind named
+net GND class = Default @ sch short-4_power_rating.kicad_sch note "effective net class"
+net GND kind power
+net Net-(R15-Pad2) class = Default @ sch short-4_power_rating.kicad_sch note "effective net class"
+net Net-(R15-Pad2) kind auto
+part C1 field Value = 10u @ sch short-4_power_rating.kicad_sch
+part C1 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part C1 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part C1 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part C1 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000009 line 82 at 71.12,55.88 rot 0
+part C1 value = text 10u @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part J1 field Value = 24V @ sch short-4_power_rating.kicad_sch
+part J1 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part J1 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part J1 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000002 line 60 at 50.8,55.88 rot 0
+part J1 value = qty 24 V @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R8 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch short-4_power_rating.kicad_sch
+part R8 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R8 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R8 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R8 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R8 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000016 line 104 at 96.52,55.88 rot 0
+part R8 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R9 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch short-4_power_rating.kicad_sch
+part R9 field Power = 0.25W @ sch short-4_power_rating.kicad_sch
+part R9 field Value = 2k @ sch short-4_power_rating.kicad_sch
+part R9 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R9 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R9 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R9 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000023 line 126 at 121.92,55.88 rot 0
+part R9 value = text 2k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R10 field Footprint = Resistor_SMD:R_2512_6332Metric @ sch short-4_power_rating.kicad_sch
+part R10 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R10 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R10 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R10 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R10 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000031 line 150 at 147.32,55.88 rot 0
+part R10 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R11 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R11 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R11 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R11 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R11 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000039 line 173 at 198.12,55.88 rot 0
+part R11 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R12 field Footprint = Resistor_SMD:R_2512_6332Metric @ sch short-4_power_rating.kicad_sch
+part R12 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R12 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R12 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R12 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R12 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000104 line 203 at 50.8,91.44 rot 0
+part R12 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R13 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch short-4_power_rating.kicad_sch
+part R13 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R13 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R13 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R13 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R13 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000107 line 211 at 50.8,99.06 rot 0
+part R13 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R14 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch short-4_power_rating.kicad_sch
+part R14 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R14 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R14 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R14 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R14 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000112 line 226 at 76.2,99.06 rot 0
+part R14 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R15 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch short-4_power_rating.kicad_sch
+part R15 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R15 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R15 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R15 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R15 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000122 line 251 at 147.32,91.44 rot 0
+part R15 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+part R16 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch short-4_power_rating.kicad_sch
+part R16 field Value = 1k @ sch short-4_power_rating.kicad_sch
+part R16 flag dnp = no @ sch short-4_power_rating.kicad_sch
+part R16 flag exclude_from_sim = no @ sch short-4_power_rating.kicad_sch
+part R16 flag in_bom = yes @ sch short-4_power_rating.kicad_sch
+part R16 flag on_board = yes @ sch short-4_power_rating.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid 5e0004a4-0000-4000-8000-000000000125 line 259 at 147.32,99.06 rot 0
+part R16 value = text 1k @ sch short-4_power_rating.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +24V
+pin C1 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R8 1 name "" unit 1 net +24V
+pin R8 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R9 1 name "" unit 1 net +24V
+pin R9 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R9 2 name "" unit 1 net GND
+pin R9 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R10 1 name "" unit 1 net +24V
+pin R10 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R11 1 name "" unit 1 net +24V
+pin R11 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R11 2 name "" unit 1 net GND
+pin R11 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R12 1 name "" unit 1 net +24V
+pin R12 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R12 2 name "" unit 1 net /MID_A
+pin R12 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R13 1 name "" unit 1 net /MID_A
+pin R13 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R13 2 name "" unit 1 net GND
+pin R13 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R14 1 name "" unit 1 net /MID_A
+pin R14 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R14 2 name "" unit 1 net GND
+pin R14 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R15 1 name "" unit 1 net +24V
+pin R15 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R15 2 name "" unit 1 net Net-(R15-Pad2)
+pin R15 2 type = passive @ sch short-4_power_rating.kicad_sch
+pin R16 1 name "" unit 1 net Net-(R15-Pad2)
+pin R16 1 type = passive @ sch short-4_power_rating.kicad_sch
+pin R16 2 name "" unit 1 net GND
+pin R16 2 type = passive @ sch short-4_power_rating.kicad_sch
+sheet / name "" file short-4_power_rating.kicad_sch uuid /
+source file short-4_power_rating.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 1d7576f3092eb908
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

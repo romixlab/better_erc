@@ -1,0 +1,672 @@
+board dec-6_set_frequency
+label / local FB_A at 104.14,50.8 net /FB_A
+label / local FB_A at 142.24,50.8 net /FB_A
+label / local FB_A at 142.24,62.23 net /FB_A
+label / local FB_B at 264.16,50.8 net /FB_B
+label / local FB_B at 302.26,50.8 net /FB_B
+label / local FB_B at 302.26,62.23 net /FB_B
+label / local FB_E at 264.16,132.08 net /FB_E
+label / local FB_E at 302.26,132.08 net /FB_E
+label / local FB_E at 302.26,143.51 net /FB_E
+label / local FSW_C at 78.74,148.59 net /FSW_C
+label / local FSW_C at 88.9,134.62 net /FSW_C
+label / local FSW_D at 78.74,229.87 net /FSW_D
+label / local FSW_D at 88.9,215.9 net /FSW_D
+label / local RT_A at 68.58,62.23 net /RT_A
+label / local RT_A at 78.74,53.34 net /RT_A
+label / local RT_B at 228.6,62.23 net /RT_B
+label / local RT_B at 238.76,53.34 net /RT_B
+label / local RT_E at 238.76,134.62 net /RT_E
+label / local SW1_C at 63.5,128.27 net /SW1_C
+label / local SW1_C at 88.9,129.54 net /SW1_C
+label / local SW1_D at 63.5,209.55 net /SW1_D
+label / local SW1_D at 88.9,210.82 net /SW1_D
+label / local SW2_C at 63.5,135.89 net /SW2_C
+label / local SW2_C at 88.9,132.08 net /SW2_C
+label / local SW2_D at 63.5,217.17 net /SW2_D
+label / local SW2_D at 88.9,213.36 net /SW2_D
+label / local SW_A at 104.14,48.26 net /SW_A
+label / local SW_A at 121.92,46.99 net /SW_A
+label / local SW_B at 264.16,48.26 net /SW_B
+label / local SW_B at 281.94,46.99 net /SW_B
+label / local SW_E at 264.16,129.54 net /SW_E
+label / local SW_E at 281.94,128.27 net /SW_E
+label / power +5V_A at 121.92,54.61 net +5V_A
+label / power +5V_A at 142.24,43.18 net +5V_A
+label / power +5V_A at 160.02,46.99 net +5V_A
+label / power +5V_A at 177.8,46.99 net +5V_A
+label / power +5V_B at 281.94,54.61 net +5V_B
+label / power +5V_B at 302.26,43.18 net +5V_B
+label / power +5V_B at 320.04,46.99 net +5V_B
+label / power +5V_B at 337.82,46.99 net +5V_B
+label / power +5V_E at 281.94,135.89 net +5V_E
+label / power +5V_E at 302.26,124.46 net +5V_E
+label / power +5V_E at 320.04,128.27 net +5V_E
+label / power +5V_E at 337.82,128.27 net +5V_E
+label / power +12V_C at 114.3,127 net +12V_C
+label / power +12V_C at 132.08,128.27 net +12V_C
+label / power +12V_C at 149.86,128.27 net +12V_C
+label / power +12V_D at 114.3,208.28 net +12V_D
+label / power +12V_D at 132.08,209.55 net +12V_D
+label / power +12V_D at 149.86,209.55 net +12V_D
+label / power +24V at 30.48,41.91 net +24V
+label / power +24V at 50.8,41.91 net +24V
+label / power +24V at 78.74,48.26 net +24V
+label / power +24V at 88.9,127 net +24V
+label / power +24V at 88.9,208.28 net +24V
+label / power +24V at 238.76,48.26 net +24V
+label / power +24V at 238.76,129.54 net +24V
+label / power GND at 30.48,49.53 net GND
+label / power GND at 50.8,49.53 net GND
+label / power GND at 68.58,69.85 net GND
+label / power GND at 78.74,156.21 net GND
+label / power GND at 78.74,237.49 net GND
+label / power GND at 104.14,53.34 net GND
+label / power GND at 114.3,132.08 net GND
+label / power GND at 114.3,213.36 net GND
+label / power GND at 132.08,135.89 net GND
+label / power GND at 132.08,217.17 net GND
+label / power GND at 142.24,69.85 net GND
+label / power GND at 149.86,135.89 net GND
+label / power GND at 149.86,217.17 net GND
+label / power GND at 160.02,54.61 net GND
+label / power GND at 177.8,54.61 net GND
+label / power GND at 228.6,69.85 net GND
+label / power GND at 264.16,53.34 net GND
+label / power GND at 264.16,134.62 net GND
+label / power GND at 302.26,69.85 net GND
+label / power GND at 302.26,151.13 net GND
+label / power GND at 320.04,54.61 net GND
+label / power GND at 320.04,135.89 net GND
+label / power GND at 337.82,54.61 net GND
+label / power GND at 337.82,135.89 net GND
+nc / at 114.3,129.54 pin U3 6
+nc / at 114.3,210.82 pin U4 6
+net +5V_A class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +5V_A kind power
+net +5V_B class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +5V_B kind power
+net +5V_E class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +5V_E kind power
+net +12V_C class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +12V_C kind power
+net +12V_D class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +12V_D kind power
+net +24V class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net +24V kind power
+net /FB_A class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /FB_A kind named
+net /FB_B class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /FB_B kind named
+net /FB_E class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /FB_E kind named
+net /FSW_C class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /FSW_C kind named
+net /FSW_D class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /FSW_D kind named
+net /RT_A class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /RT_A kind named
+net /RT_B class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /RT_B kind named
+net /RT_E class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /RT_E kind named
+net /SW1_C class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW1_C kind named
+net /SW1_D class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW1_D kind named
+net /SW2_C class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW2_C kind named
+net /SW2_D class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW2_D kind named
+net /SW_A class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW_A kind named
+net /SW_B class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW_B kind named
+net /SW_E class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net /SW_E kind named
+net GND class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U3-FB{slash}INT-Pad6) class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net unconnected-(U3-FB{slash}INT-Pad6) kind unconnected
+net unconnected-(U4-FB{slash}INT-Pad6) class = Default @ sch dec-6_set_frequency.kicad_sch note "effective net class"
+net unconnected-(U4-FB{slash}INT-Pad6) kind unconnected
+part C1 field Value = 22u @ sch dec-6_set_frequency.kicad_sch
+part C1 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C1 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C1 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C1 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C1 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C1 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000053 line 305 at 160.02,50.8 rot 0
+part C1 value = text 22u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part C2 field Value = 22u @ sch dec-6_set_frequency.kicad_sch
+part C2 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C2 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C2 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C2 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C2 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C2 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000105 line 442 at 320.04,50.8 rot 0
+part C2 value = text 22u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part C3 field Value = 22u @ sch dec-6_set_frequency.kicad_sch
+part C3 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C3 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C3 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C3 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C3 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C3 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000195 line 672 at 132.08,132.08 rot 0
+part C3 value = text 22u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part C4 field Value = 100u @ sch dec-6_set_frequency.kicad_sch
+part C4 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C4 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C4 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C4 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C4 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C4 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000239 line 781 at 132.08,213.36 rot 0
+part C4 value = text 100u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part C5 field Value = 22u @ sch dec-6_set_frequency.kicad_sch
+part C5 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C5 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C5 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C5 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C5 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C5 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000151 line 563 at 320.04,132.08 rot 0
+part C5 value = text 22u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part C9 field Value = 10u @ sch dec-6_set_frequency.kicad_sch
+part C9 field Voltage = 50V @ sch dec-6_set_frequency.kicad_sch
+part C9 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part C9 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part C9 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part C9 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000008 line 189 at 50.8,45.72 rot 0
+part C9 value = text 10u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J1 field Value = LOAD @ sch dec-6_set_frequency.kicad_sch
+part J1 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J1 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J1 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000060 line 327 at 177.8,50.8 rot 0
+part J1 value = text LOAD @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J2 field Value = LOAD @ sch dec-6_set_frequency.kicad_sch
+part J2 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J2 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J2 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000112 line 464 at 337.82,50.8 rot 0
+part J2 value = text LOAD @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J3 field Value = LOAD @ sch dec-6_set_frequency.kicad_sch
+part J3 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J3 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J3 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J3 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000202 line 694 at 149.86,132.08 rot 0
+part J3 value = text LOAD @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J4 field Value = LOAD @ sch dec-6_set_frequency.kicad_sch
+part J4 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J4 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J4 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J4 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000246 line 803 at 149.86,213.36 rot 0
+part J4 value = text LOAD @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J5 field Value = LOAD @ sch dec-6_set_frequency.kicad_sch
+part J5 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J5 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J5 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J5 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000158 line 585 at 337.82,132.08 rot 0
+part J5 value = text LOAD @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part J9 field Value = "24V IN" @ sch dec-6_set_frequency.kicad_sch
+part J9 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part J9 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part J9 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part J9 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part J9 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J9 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000001 line 167 at 30.48,45.72 rot 0
+part J9 value = qty 24 V @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part L1 field Value = 10u @ sch dec-6_set_frequency.kicad_sch
+part L1 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part L1 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part L1 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part L1 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000035 line 257 at 121.92,50.8 rot 0
+part L1 value = text 10u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part L2 field Value = 10u @ sch dec-6_set_frequency.kicad_sch
+part L2 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part L2 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part L2 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part L2 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000087 line 394 at 281.94,50.8 rot 0
+part L2 value = text 10u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part L3 field Value = 4.7u @ sch dec-6_set_frequency.kicad_sch
+part L3 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part L3 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part L3 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part L3 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000184 line 646 at 63.5,132.08 rot 0
+part L3 value = text 4.7u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part L4 field Value = 4.7u @ sch dec-6_set_frequency.kicad_sch
+part L4 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part L4 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part L4 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part L4 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000228 line 755 at 63.5,213.36 rot 0
+part L4 value = text 4.7u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part L5 field Value = 10u @ sch dec-6_set_frequency.kicad_sch
+part L5 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part L5 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part L5 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part L5 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000133 line 515 at 281.94,132.08 rot 0
+part L5 value = text 10u @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R10 field Value = 100k @ sch dec-6_set_frequency.kicad_sch
+part R10 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R10 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R10 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R10 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000029 line 241 at 68.58,66.04 rot 0
+part R10 value = text 100k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R11 field Value = 56k @ sch dec-6_set_frequency.kicad_sch
+part R11 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R11 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R11 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R11 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000041 line 273 at 142.24,46.99 rot 0
+part R11 value = text 56k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch dec-6_set_frequency.kicad_sch
+part R12 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R12 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R12 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R12 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000047 line 289 at 142.24,66.04 rot 0
+part R12 value = text 10k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R20 field Value = 11k @ sch dec-6_set_frequency.kicad_sch
+part R20 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R20 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R20 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R20 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R20 lib Device:R sheet / symbol Device:R
+part R20 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000081 line 378 at 228.6,66.04 rot 0
+part R20 value = text 11k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R21 field Value = 56k @ sch dec-6_set_frequency.kicad_sch
+part R21 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R21 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R21 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R21 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000093 line 410 at 302.26,46.99 rot 0
+part R21 value = text 56k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R22 field Value = 10k @ sch dec-6_set_frequency.kicad_sch
+part R22 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R22 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R22 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R22 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R22 lib Device:R sheet / symbol Device:R
+part R22 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000099 line 426 at 302.26,66.04 rot 0
+part R22 value = text 10k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R30 field Value = 100k @ sch dec-6_set_frequency.kicad_sch
+part R30 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R30 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R30 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R30 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R30 lib Device:R sheet / symbol Device:R
+part R30 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000189 line 656 at 78.74,152.4 rot 0
+part R30 value = text 100k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R40 field Value = 100k @ sch dec-6_set_frequency.kicad_sch
+part R40 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R40 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R40 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R40 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R40 lib Device:R sheet / symbol Device:R
+part R40 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000233 line 765 at 78.74,233.68 rot 0
+part R40 value = text 100k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R51 field Value = 56k @ sch dec-6_set_frequency.kicad_sch
+part R51 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R51 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R51 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R51 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R51 lib Device:R sheet / symbol Device:R
+part R51 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000139 line 531 at 302.26,128.27 rot 0
+part R51 value = text 56k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part R52 field Value = 10k @ sch dec-6_set_frequency.kicad_sch
+part R52 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part R52 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part R52 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part R52 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part R52 lib Device:R sheet / symbol Device:R
+part R52 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000145 line 547 at 302.26,147.32 rot 0
+part R52 value = text 10k @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part U1 field Value = LV14360 @ sch dec-6_set_frequency.kicad_sch
+part U1 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part U1 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part U1 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part U1 lib Regulator_Switching:Buck_RT_SYNC_Test sheet / symbol Regulator_Switching:Buck_RT_SYNC_Test
+part U1 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000016 line 213 at 91.44,50.8 rot 0
+part U1 value = text LV14360 @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part U2 field Value = LV14360 @ sch dec-6_set_frequency.kicad_sch
+part U2 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part U2 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part U2 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part U2 lib Regulator_Switching:Buck_RT_SYNC_Test sheet / symbol Regulator_Switching:Buck_RT_SYNC_Test
+part U2 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000068 line 350 at 251.46,50.8 rot 0
+part U2 value = text LV14360 @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part U3 field Value = TPS55288 @ sch dec-6_set_frequency.kicad_sch
+part U3 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part U3 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part U3 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part U3 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part U3 lib Regulator_Switching:Buck_Boost_Test sheet / symbol Regulator_Switching:Buck_Boost_Test
+part U3 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000166 line 608 at 101.6,132.08 rot 0
+part U3 value = text TPS55288 @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part U4 field Value = TPS55288 @ sch dec-6_set_frequency.kicad_sch
+part U4 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part U4 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part U4 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part U4 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part U4 lib Regulator_Switching:Buck_Boost_Test sheet / symbol Regulator_Switching:Buck_Boost_Test
+part U4 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000210 line 717 at 101.6,213.36 rot 0
+part U4 value = text TPS55288 @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+part U5 field Value = LV14360 @ sch dec-6_set_frequency.kicad_sch
+part U5 flag dnp = no @ sch dec-6_set_frequency.kicad_sch
+part U5 flag exclude_from_sim = no @ sch dec-6_set_frequency.kicad_sch
+part U5 flag in_bom = yes @ sch dec-6_set_frequency.kicad_sch
+part U5 flag on_board = yes @ sch dec-6_set_frequency.kicad_sch
+part U5 lib Regulator_Switching:Buck_RT_SYNC_Test sheet / symbol Regulator_Switching:Buck_RT_SYNC_Test
+part U5 unit 1 sheet / uuid dec60002-0000-4000-8000-000000000120 line 487 at 251.46,132.08 rot 0
+part U5 value = text LV14360 @ sch dec-6_set_frequency.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +5V_A
+pin C1 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C2 1 name "" unit 1 net +5V_B
+pin C2 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C3 1 name "" unit 1 net +12V_C
+pin C3 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C4 1 name "" unit 1 net +12V_D
+pin C4 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C5 1 name "" unit 1 net +5V_E
+pin C5 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C9 1 name "" unit 1 net +24V
+pin C9 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V_A
+pin J1 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +5V_B
+pin J2 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +12V_C
+pin J3 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J4 1 name Pin_1 unit 1 net +12V_D
+pin J4 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J5 1 name Pin_1 unit 1 net +5V_E
+pin J5 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J9 1 name Pin_1 unit 1 net +24V
+pin J9 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin J9 2 name Pin_2 unit 1 net GND
+pin J9 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L1 1 name "" unit 1 net /SW_A
+pin L1 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L1 2 name "" unit 1 net +5V_A
+pin L1 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L2 1 name "" unit 1 net /SW_B
+pin L2 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L2 2 name "" unit 1 net +5V_B
+pin L2 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L3 1 name "" unit 1 net /SW1_C
+pin L3 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L3 2 name "" unit 1 net /SW2_C
+pin L3 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L4 1 name "" unit 1 net /SW1_D
+pin L4 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L4 2 name "" unit 1 net /SW2_D
+pin L4 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L5 1 name "" unit 1 net /SW_E
+pin L5 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin L5 2 name "" unit 1 net +5V_E
+pin L5 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R10 1 name "" unit 1 net /RT_A
+pin R10 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R11 1 name "" unit 1 net +5V_A
+pin R11 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R11 2 name "" unit 1 net /FB_A
+pin R11 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R12 1 name "" unit 1 net /FB_A
+pin R12 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R20 1 name "" unit 1 net /RT_B
+pin R20 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R20 2 name "" unit 1 net GND
+pin R20 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R21 1 name "" unit 1 net +5V_B
+pin R21 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R21 2 name "" unit 1 net /FB_B
+pin R21 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R22 1 name "" unit 1 net /FB_B
+pin R22 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R22 2 name "" unit 1 net GND
+pin R22 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R30 1 name "" unit 1 net /FSW_C
+pin R30 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R30 2 name "" unit 1 net GND
+pin R30 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R40 1 name "" unit 1 net /FSW_D
+pin R40 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R40 2 name "" unit 1 net GND
+pin R40 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R51 1 name "" unit 1 net +5V_E
+pin R51 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R51 2 name "" unit 1 net /FB_E
+pin R51 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R52 1 name "" unit 1 net /FB_E
+pin R52 1 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin R52 2 name "" unit 1 net GND
+pin R52 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U1 1 name VIN unit 1 net +24V
+pin U1 1 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U1 2 name RT/SYNC unit 1 net /RT_A
+pin U1 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U1 3 name SW unit 1 net /SW_A
+pin U1 3 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U1 4 name FB unit 1 net /FB_A
+pin U1 4 type = input @ sch dec-6_set_frequency.kicad_sch
+pin U1 5 name GND unit 1 net GND
+pin U1 5 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U2 1 name VIN unit 1 net +24V
+pin U2 1 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U2 2 name RT/SYNC unit 1 net /RT_B
+pin U2 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U2 3 name SW unit 1 net /SW_B
+pin U2 3 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U2 4 name FB unit 1 net /FB_B
+pin U2 4 type = input @ sch dec-6_set_frequency.kicad_sch
+pin U2 5 name GND unit 1 net GND
+pin U2 5 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U3 1 name VIN unit 1 net +24V
+pin U3 1 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U3 2 name SW1 unit 1 net /SW1_C
+pin U3 2 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U3 3 name SW2 unit 1 net /SW2_C
+pin U3 3 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U3 4 name FSW unit 1 net /FSW_C
+pin U3 4 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U3 5 name VOUT unit 1 net +12V_C
+pin U3 5 type = power_out @ sch dec-6_set_frequency.kicad_sch
+pin U3 6 name FB/INT unit 1 nc net unconnected-(U3-FB{slash}INT-Pad6)
+pin U3 6 type = input @ sch dec-6_set_frequency.kicad_sch
+pin U3 7 name GND unit 1 net GND
+pin U3 7 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U4 1 name VIN unit 1 net +24V
+pin U4 1 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U4 2 name SW1 unit 1 net /SW1_D
+pin U4 2 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U4 3 name SW2 unit 1 net /SW2_D
+pin U4 3 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U4 4 name FSW unit 1 net /FSW_D
+pin U4 4 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U4 5 name VOUT unit 1 net +12V_D
+pin U4 5 type = power_out @ sch dec-6_set_frequency.kicad_sch
+pin U4 6 name FB/INT unit 1 nc net unconnected-(U4-FB{slash}INT-Pad6)
+pin U4 6 type = input @ sch dec-6_set_frequency.kicad_sch
+pin U4 7 name GND unit 1 net GND
+pin U4 7 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U5 1 name VIN unit 1 net +24V
+pin U5 1 type = power_in @ sch dec-6_set_frequency.kicad_sch
+pin U5 2 name RT/SYNC unit 1 net /RT_E
+pin U5 2 type = passive @ sch dec-6_set_frequency.kicad_sch
+pin U5 3 name SW unit 1 net /SW_E
+pin U5 3 type = output @ sch dec-6_set_frequency.kicad_sch
+pin U5 4 name FB unit 1 net /FB_E
+pin U5 4 type = input @ sch dec-6_set_frequency.kicad_sch
+pin U5 5 name GND unit 1 net GND
+pin U5 5 type = power_in @ sch dec-6_set_frequency.kicad_sch
+sheet / name "" file dec-6_set_frequency.kicad_sch uuid /
+source file dec-6_set_frequency.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:C_Polarized description "Polarized capacitor"
+symbol Device:C_Polarized field Description "Polarized capacitor"
+symbol Device:C_Polarized field Reference C
+symbol Device:C_Polarized field Value C_Polarized
+symbol Device:C_Polarized hash 4715d104940be009
+symbol Device:C_Polarized pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Switching:Buck_Boost_Test description "Buck-boost converter, test symbol"
+symbol Regulator_Switching:Buck_Boost_Test field Description "Buck-boost converter, test symbol"
+symbol Regulator_Switching:Buck_Boost_Test field Reference U
+symbol Regulator_Switching:Buck_Boost_Test field Value Buck_Boost_Test
+symbol Regulator_Switching:Buck_Boost_Test hash 6b1b92acb0dc3924
+symbol Regulator_Switching:Buck_Boost_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Boost_Test pin 2 unit 1 body 1 name SW1 type output style line
+symbol Regulator_Switching:Buck_Boost_Test pin 3 unit 1 body 1 name SW2 type output style line
+symbol Regulator_Switching:Buck_Boost_Test pin 4 unit 1 body 1 name FSW type passive style line
+symbol Regulator_Switching:Buck_Boost_Test pin 5 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Switching:Buck_Boost_Test pin 6 unit 1 body 1 name FB/INT type input style line
+symbol Regulator_Switching:Buck_Boost_Test pin 7 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Boost_Test units 1
+symbol Regulator_Switching:Buck_RT_SYNC_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_RT_SYNC_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_RT_SYNC_Test field Reference U
+symbol Regulator_Switching:Buck_RT_SYNC_Test field Value Buck_RT_SYNC_Test
+symbol Regulator_Switching:Buck_RT_SYNC_Test hash 8c7159ff96c8f7a3
+symbol Regulator_Switching:Buck_RT_SYNC_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_RT_SYNC_Test pin 2 unit 1 body 1 name RT/SYNC type passive style line
+symbol Regulator_Switching:Buck_RT_SYNC_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_RT_SYNC_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_RT_SYNC_Test pin 5 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_RT_SYNC_Test units 1
+symbol power:+5V_A description "Power symbol +5V_A"
+symbol power:+5V_A field Description "Power symbol +5V_A"
+symbol power:+5V_A field Reference "#PWR"
+symbol power:+5V_A field Value +5V_A
+symbol power:+5V_A hash 4ee83eb66b202ce7
+symbol power:+5V_A pin 1 unit 1 body 1 name +5V_A type power_in style line
+symbol power:+5V_A units 1 power global
+symbol power:+5V_B description "Power symbol +5V_B"
+symbol power:+5V_B field Description "Power symbol +5V_B"
+symbol power:+5V_B field Reference "#PWR"
+symbol power:+5V_B field Value +5V_B
+symbol power:+5V_B hash 5a18b221594db6f4
+symbol power:+5V_B pin 1 unit 1 body 1 name +5V_B type power_in style line
+symbol power:+5V_B units 1 power global
+symbol power:+5V_E description "Power symbol +5V_E"
+symbol power:+5V_E field Description "Power symbol +5V_E"
+symbol power:+5V_E field Reference "#PWR"
+symbol power:+5V_E field Value +5V_E
+symbol power:+5V_E hash 4cd3a85a0c876723
+symbol power:+5V_E pin 1 unit 1 body 1 name +5V_E type power_in style line
+symbol power:+5V_E units 1 power global
+symbol power:+12V_C description "Power symbol +12V_C"
+symbol power:+12V_C field Description "Power symbol +12V_C"
+symbol power:+12V_C field Reference "#PWR"
+symbol power:+12V_C field Value +12V_C
+symbol power:+12V_C hash 5e70b10fb5c8a3e3
+symbol power:+12V_C pin 1 unit 1 body 1 name +12V_C type power_in style line
+symbol power:+12V_C units 1 power global
+symbol power:+12V_D description "Power symbol +12V_D"
+symbol power:+12V_D field Description "Power symbol +12V_D"
+symbol power:+12V_D field Reference "#PWR"
+symbol power:+12V_D field Value +12V_D
+symbol power:+12V_D hash f27013334776ac0c
+symbol power:+12V_D pin 1 unit 1 body 1 name +12V_D type power_in style line
+symbol power:+12V_D units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 1d7576f3092eb908
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

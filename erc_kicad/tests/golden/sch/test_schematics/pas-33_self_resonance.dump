@@ -1,0 +1,665 @@
+board pas-33_self_resonance
+label / local DATA1 at 152.4,49.53 net /DATA1
+label / local DATA1 at 185.42,41.91 net /DATA1
+label / local DATA2 at 152.4,74.93 net /DATA2
+label / local DATA2 at 185.42,67.31 net /DATA2
+label / local DATA5 at 152.4,100.33 net /DATA5
+label / local DATA5 at 185.42,92.71 net /DATA5
+label / local DATA6 at 152.4,125.73 net /DATA6
+label / local DATA6 at 185.42,118.11 net /DATA6
+label / local DATA7 at 152.4,151.13 net /DATA7
+label / local DATA7 at 185.42,143.51 net /DATA7
+label / local FB3 at 292.1,50.8 net /FB3
+label / local FB3 at 350.52,49.53 net /FB3
+label / local FB3 at 375.92,41.91 net /FB3
+label / local FB4 at 292.1,76.2 net /FB4
+label / local FB4 at 350.52,74.93 net /FB4
+label / local FB4 at 375.92,67.31 net /FB4
+label / local LINE1 at 101.6,41.91 net /LINE1
+label / local LINE1 at 127,49.53 net /LINE1
+label / local LINE1 at 152.4,41.91 net /LINE1
+label / local LINE2 at 101.6,67.31 net /LINE2
+label / local LINE2 at 127,74.93 net /LINE2
+label / local LINE2 at 152.4,67.31 net /LINE2
+label / local LINE5 at 101.6,92.71 net /LINE5
+label / local LINE5 at 127,100.33 net /LINE5
+label / local LINE5 at 152.4,92.71 net /LINE5
+label / local LINE6 at 101.6,118.11 net /LINE6
+label / local LINE6 at 127,125.73 net /LINE6
+label / local LINE6 at 152.4,118.11 net /LINE6
+label / local LINE7 at 101.6,143.51 net /LINE7
+label / local LINE7 at 127,151.13 net /LINE7
+label / local LINE7 at 152.4,143.51 net /LINE7
+label / local SW3 at 292.1,48.26 net /SW3
+label / local SW3 at 325.12,41.91 net /SW3
+label / local SW4 at 292.1,73.66 net /SW4
+label / local SW4 at 325.12,67.31 net /SW4
+label / power +3V3_C at 325.12,49.53 net +3V3_C
+label / power +3V3_C at 350.52,41.91 net +3V3_C
+label / power +3V3_C at 401.32,41.91 net +3V3_C
+label / power +3V3_C at 434.34,41.91 net +3V3_C
+label / power +3V3_D at 325.12,74.93 net +3V3_D
+label / power +3V3_D at 350.52,67.31 net +3V3_D
+label / power +3V3_D at 401.32,67.31 net +3V3_D
+label / power +3V3_D at 434.34,67.31 net +3V3_D
+label / power +12V at 50.8,41.91 net +12V
+label / power +12V at 127,41.91 net +12V
+label / power +12V at 127,67.31 net +12V
+label / power +12V at 127,92.71 net +12V
+label / power +12V at 127,118.11 net +12V
+label / power +12V at 127,143.51 net +12V
+label / power +12V at 241.3,41.91 net +12V
+label / power +12V at 241.3,67.31 net +12V
+label / power +12V_C at 241.3,49.53 net +12V_C
+label / power +12V_C at 266.7,41.91 net +12V_C
+label / power +12V_C at 292.1,43.18 net +12V_C
+label / power +12V_D at 241.3,74.93 net +12V_D
+label / power +12V_D at 266.7,67.31 net +12V_D
+label / power +12V_D at 292.1,68.58 net +12V_D
+label / power GND at 50.8,49.53 net GND
+label / power GND at 101.6,49.53 net GND
+label / power GND at 101.6,74.93 net GND
+label / power GND at 101.6,100.33 net GND
+label / power GND at 101.6,125.73 net GND
+label / power GND at 101.6,151.13 net GND
+label / power GND at 185.42,49.53 net GND
+label / power GND at 185.42,74.93 net GND
+label / power GND at 185.42,100.33 net GND
+label / power GND at 185.42,125.73 net GND
+label / power GND at 185.42,151.13 net GND
+label / power GND at 266.7,49.53 net GND
+label / power GND at 266.7,74.93 net GND
+label / power GND at 292.1,45.72 net GND
+label / power GND at 292.1,71.12 net GND
+label / power GND at 375.92,49.53 net GND
+label / power GND at 375.92,74.93 net GND
+label / power GND at 401.32,49.53 net GND
+label / power GND at 401.32,74.93 net GND
+label / power GND at 434.34,49.53 net GND
+label / power GND at 434.34,74.93 net GND
+net +3V3_C class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net +3V3_C kind power
+net +3V3_D class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net +3V3_D kind power
+net +12V class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net +12V kind power
+net +12V_C class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net +12V_C kind power
+net +12V_D class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net +12V_D kind power
+net /DATA1 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /DATA1 kind named
+net /DATA2 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /DATA2 kind named
+net /DATA5 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /DATA5 kind named
+net /DATA6 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /DATA6 kind named
+net /DATA7 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /DATA7 kind named
+net /FB3 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /FB3 kind named
+net /FB4 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /FB4 kind named
+net /LINE1 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /LINE1 kind named
+net /LINE2 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /LINE2 kind named
+net /LINE5 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /LINE5 kind named
+net /LINE6 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /LINE6 kind named
+net /LINE7 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /LINE7 kind named
+net /SW3 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /SW3 kind named
+net /SW4 class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net /SW4 kind named
+net GND class = Default @ sch pas-33_self_resonance.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch pas-33_self_resonance.kicad_sch
+part C1 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C1 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C1 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000020 line 178 at 152.4,45.72 rot 0
+part C1 value = text 100n @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch pas-33_self_resonance.kicad_sch
+part C2 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C2 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C2 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000043 line 237 at 152.4,71.12 rot 0
+part C2 value = text 100n @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C5 field Value = 100n @ sch pas-33_self_resonance.kicad_sch
+part C5 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C5 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C5 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C5 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000066 line 295 at 152.4,96.52 rot 0
+part C5 value = text 100n @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C6 field Value = 100n @ sch pas-33_self_resonance.kicad_sch
+part C6 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C6 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C6 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C6 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000089 line 354 at 152.4,121.92 rot 0
+part C6 value = text 100n @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C7 field Value = 100n @ sch pas-33_self_resonance.kicad_sch
+part C7 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C7 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C7 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C7 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000112 line 413 at 152.4,147.32 rot 0
+part C7 value = text 100n @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C31 field Value = 10u @ sch pas-33_self_resonance.kicad_sch
+part C31 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C31 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C31 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C31 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C31 lib Device:C sheet / symbol Device:C
+part C31 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000130 line 462 at 266.7,45.72 rot 0
+part C31 value = text 10u @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C32 field Value = 22u @ sch pas-33_self_resonance.kicad_sch
+part C32 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C32 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C32 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C32 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C32 lib Device:C sheet / symbol Device:C
+part C32 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000166 line 558 at 401.32,45.72 rot 0
+part C32 value = text 22u @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C41 field Value = 10u @ sch pas-33_self_resonance.kicad_sch
+part C41 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C41 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C41 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C41 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C41 lib Device:C sheet / symbol Device:C
+part C41 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000187 line 625 at 266.7,71.12 rot 0
+part C41 value = text 10u @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part C42 field Value = 22u @ sch pas-33_self_resonance.kicad_sch
+part C42 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part C42 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part C42 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part C42 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part C42 lib Device:C sheet / symbol Device:C
+part C42 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000223 line 721 at 401.32,71.12 rot 0
+part C42 value = text 22u @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J1 field Value = "12V IN" @ sch pas-33_self_resonance.kicad_sch
+part J1 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J1 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J1 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000001 line 123 at 50.8,45.72 rot 0
+part J1 value = qty 12 V @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J11 field Value = LINE @ sch pas-33_self_resonance.kicad_sch
+part J11 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J11 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J11 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J11 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J11 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J11 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000008 line 145 at 101.6,45.72 rot 0
+part J11 value = text LINE @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J12 field Value = DATA @ sch pas-33_self_resonance.kicad_sch
+part J12 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J12 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J12 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J12 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J12 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J12 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000025 line 188 at 185.42,45.72 rot 0
+part J12 value = text DATA @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J21 field Value = LINE @ sch pas-33_self_resonance.kicad_sch
+part J21 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J21 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J21 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J21 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J21 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J21 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000031 line 204 at 101.6,71.12 rot 0
+part J21 value = text LINE @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J22 field Value = DATA @ sch pas-33_self_resonance.kicad_sch
+part J22 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J22 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J22 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J22 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J22 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J22 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000048 line 247 at 185.42,71.12 rot 0
+part J22 value = text DATA @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J31 field Value = LOAD @ sch pas-33_self_resonance.kicad_sch
+part J31 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J31 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J31 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J31 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J31 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J31 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000173 line 580 at 434.34,45.72 rot 0
+part J31 value = text LOAD @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J41 field Value = LOAD @ sch pas-33_self_resonance.kicad_sch
+part J41 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J41 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J41 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J41 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J41 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J41 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000230 line 743 at 434.34,71.12 rot 0
+part J41 value = text LOAD @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J51 field Value = LINE @ sch pas-33_self_resonance.kicad_sch
+part J51 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J51 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J51 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J51 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J51 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J51 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000054 line 263 at 101.6,96.52 rot 0
+part J51 value = text LINE @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J52 field Value = DATA @ sch pas-33_self_resonance.kicad_sch
+part J52 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J52 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J52 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J52 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J52 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J52 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000071 line 305 at 185.42,96.52 rot 0
+part J52 value = text DATA @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J61 field Value = LINE @ sch pas-33_self_resonance.kicad_sch
+part J61 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J61 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J61 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J61 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J61 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J61 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000077 line 321 at 101.6,121.92 rot 0
+part J61 value = text LINE @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J62 field Value = DATA @ sch pas-33_self_resonance.kicad_sch
+part J62 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J62 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J62 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J62 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J62 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J62 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000094 line 364 at 185.42,121.92 rot 0
+part J62 value = text DATA @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J71 field Value = LINE @ sch pas-33_self_resonance.kicad_sch
+part J71 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J71 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J71 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J71 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J71 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J71 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000100 line 380 at 101.6,147.32 rot 0
+part J71 value = text LINE @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part J72 field Value = DATA @ sch pas-33_self_resonance.kicad_sch
+part J72 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part J72 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part J72 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part J72 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part J72 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J72 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000117 line 423 at 185.42,147.32 rot 0
+part J72 value = text DATA @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L1 field MPN = SRP1265CC-6R8M @ sch pas-33_self_resonance.kicad_sch
+part L1 field Value = 6.8uH @ sch pas-33_self_resonance.kicad_sch
+part L1 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L1 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L1 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000014 line 161 at 127,45.72 rot 0
+part L1 value = qty 0.0000068 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L2 field MPN = SRP1265CC-R22M @ sch pas-33_self_resonance.kicad_sch
+part L2 field Value = 220nH @ sch pas-33_self_resonance.kicad_sch
+part L2 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L2 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L2 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L2 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000037 line 220 at 127,71.12 rot 0
+part L2 value = qty 0.00000022 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L3 field MPN = RLB0914-471KL @ sch pas-33_self_resonance.kicad_sch
+part L3 field Value = 470uH @ sch pas-33_self_resonance.kicad_sch
+part L3 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L3 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L3 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L3 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000123 line 439 at 241.3,45.72 rot 0
+part L3 value = qty 0.00047 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L4 field MPN = RLB0914-101KL @ sch pas-33_self_resonance.kicad_sch
+part L4 field Value = 100uH @ sch pas-33_self_resonance.kicad_sch
+part L4 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L4 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L4 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L4 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000180 line 602 at 241.3,71.12 rot 0
+part L4 value = qty 0.0001 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L5 field Value = 10uH @ sch pas-33_self_resonance.kicad_sch
+part L5 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L5 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L5 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L5 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000060 line 279 at 127,96.52 rot 0
+part L5 value = qty 0.00001 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L6 field MPN = SRP1265CC-6R8M @ sch pas-33_self_resonance.kicad_sch
+part L6 field Value = 6.8uH @ sch pas-33_self_resonance.kicad_sch
+part L6 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L6 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L6 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L6 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000083 line 337 at 127,121.92 rot 0
+part L6 value = qty 0.0000068 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L7 field MPN = NRS5030T100MMGJ @ sch pas-33_self_resonance.kicad_sch
+part L7 field Value = 10uH @ sch pas-33_self_resonance.kicad_sch
+part L7 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L7 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L7 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L7 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L7 lib Device:L sheet / symbol Device:L
+part L7 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000106 line 396 at 127,147.32 rot 0
+part L7 value = qty 0.00001 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L31 field Value = 10uH @ sch pas-33_self_resonance.kicad_sch
+part L31 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L31 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L31 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L31 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L31 lib Device:L sheet / symbol Device:L
+part L31 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000148 line 510 at 325.12,45.72 rot 0
+part L31 value = qty 0.00001 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part L41 field Value = 10uH @ sch pas-33_self_resonance.kicad_sch
+part L41 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part L41 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part L41 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part L41 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part L41 lib Device:L sheet / symbol Device:L
+part L41 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000205 line 673 at 325.12,71.12 rot 0
+part L41 value = qty 0.00001 H @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part R31 field Value = 69.8k @ sch pas-33_self_resonance.kicad_sch
+part R31 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part R31 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part R31 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part R31 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part R31 lib Device:R sheet / symbol Device:R
+part R31 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000154 line 526 at 350.52,45.72 rot 0
+part R31 value = text 69.8k @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part R32 field Value = 22.1k @ sch pas-33_self_resonance.kicad_sch
+part R32 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part R32 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part R32 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part R32 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part R32 lib Device:R sheet / symbol Device:R
+part R32 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000160 line 542 at 375.92,45.72 rot 0
+part R32 value = text 22.1k @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part R41 field Value = 69.8k @ sch pas-33_self_resonance.kicad_sch
+part R41 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part R41 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part R41 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part R41 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000211 line 689 at 350.52,71.12 rot 0
+part R41 value = text 69.8k @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part R42 field Value = 22.1k @ sch pas-33_self_resonance.kicad_sch
+part R42 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part R42 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part R42 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part R42 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part R42 lib Device:R sheet / symbol Device:R
+part R42 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000217 line 705 at 375.92,71.12 rot 0
+part R42 value = text 22.1k @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part U3 field Value = AP64060WU-7 @ sch pas-33_self_resonance.kicad_sch
+part U3 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part U3 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part U3 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U3 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000137 line 484 at 299.72,45.72 rot 0
+part U3 value = text AP64060WU-7 @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+part U4 field Value = AP64060WU-7 @ sch pas-33_self_resonance.kicad_sch
+part U4 flag dnp = no @ sch pas-33_self_resonance.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pas-33_self_resonance.kicad_sch
+part U4 flag in_bom = yes @ sch pas-33_self_resonance.kicad_sch
+part U4 flag on_board = yes @ sch pas-33_self_resonance.kicad_sch
+part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U4 unit 1 sheet / uuid 3d533000-0000-4000-8000-000000000194 line 647 at 299.72,71.12 rot 0
+part U4 value = text AP64060WU-7 @ sch pas-33_self_resonance.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /LINE1
+pin C1 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C1 2 name "" unit 1 net /DATA1
+pin C1 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C2 1 name "" unit 1 net /LINE2
+pin C2 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C2 2 name "" unit 1 net /DATA2
+pin C2 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C5 1 name "" unit 1 net /LINE5
+pin C5 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C5 2 name "" unit 1 net /DATA5
+pin C5 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C6 1 name "" unit 1 net /LINE6
+pin C6 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C6 2 name "" unit 1 net /DATA6
+pin C6 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C7 1 name "" unit 1 net /LINE7
+pin C7 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C7 2 name "" unit 1 net /DATA7
+pin C7 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C31 1 name "" unit 1 net +12V_C
+pin C31 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C31 2 name "" unit 1 net GND
+pin C31 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C32 1 name "" unit 1 net +3V3_C
+pin C32 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C32 2 name "" unit 1 net GND
+pin C32 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C41 1 name "" unit 1 net +12V_D
+pin C41 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C41 2 name "" unit 1 net GND
+pin C41 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C42 1 name "" unit 1 net +3V3_D
+pin C42 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin C42 2 name "" unit 1 net GND
+pin C42 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J11 1 name Pin_1 unit 1 net /LINE1
+pin J11 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J11 2 name Pin_2 unit 1 net GND
+pin J11 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J12 1 name Pin_1 unit 1 net /DATA1
+pin J12 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J12 2 name Pin_2 unit 1 net GND
+pin J12 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J21 1 name Pin_1 unit 1 net /LINE2
+pin J21 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J21 2 name Pin_2 unit 1 net GND
+pin J21 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J22 1 name Pin_1 unit 1 net /DATA2
+pin J22 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J22 2 name Pin_2 unit 1 net GND
+pin J22 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J31 1 name Pin_1 unit 1 net +3V3_C
+pin J31 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J31 2 name Pin_2 unit 1 net GND
+pin J31 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J41 1 name Pin_1 unit 1 net +3V3_D
+pin J41 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J41 2 name Pin_2 unit 1 net GND
+pin J41 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J51 1 name Pin_1 unit 1 net /LINE5
+pin J51 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J51 2 name Pin_2 unit 1 net GND
+pin J51 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J52 1 name Pin_1 unit 1 net /DATA5
+pin J52 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J52 2 name Pin_2 unit 1 net GND
+pin J52 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J61 1 name Pin_1 unit 1 net /LINE6
+pin J61 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J61 2 name Pin_2 unit 1 net GND
+pin J61 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J62 1 name Pin_1 unit 1 net /DATA6
+pin J62 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J62 2 name Pin_2 unit 1 net GND
+pin J62 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J71 1 name Pin_1 unit 1 net /LINE7
+pin J71 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J71 2 name Pin_2 unit 1 net GND
+pin J71 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J72 1 name Pin_1 unit 1 net /DATA7
+pin J72 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin J72 2 name Pin_2 unit 1 net GND
+pin J72 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L1 1 name "" unit 1 net +12V
+pin L1 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L1 2 name "" unit 1 net /LINE1
+pin L1 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L2 1 name "" unit 1 net +12V
+pin L2 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L2 2 name "" unit 1 net /LINE2
+pin L2 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L3 1 name "" unit 1 net +12V
+pin L3 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L3 2 name "" unit 1 net +12V_C
+pin L3 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L4 1 name "" unit 1 net +12V
+pin L4 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L4 2 name "" unit 1 net +12V_D
+pin L4 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L5 1 name "" unit 1 net +12V
+pin L5 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L5 2 name "" unit 1 net /LINE5
+pin L5 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L6 1 name "" unit 1 net +12V
+pin L6 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L6 2 name "" unit 1 net /LINE6
+pin L6 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L7 1 name "" unit 1 net +12V
+pin L7 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L7 2 name "" unit 1 net /LINE7
+pin L7 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L31 1 name "" unit 1 net /SW3
+pin L31 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L31 2 name "" unit 1 net +3V3_C
+pin L31 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L41 1 name "" unit 1 net /SW4
+pin L41 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin L41 2 name "" unit 1 net +3V3_D
+pin L41 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R31 1 name "" unit 1 net +3V3_C
+pin R31 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R31 2 name "" unit 1 net /FB3
+pin R31 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R32 1 name "" unit 1 net /FB3
+pin R32 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R32 2 name "" unit 1 net GND
+pin R32 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R41 1 name "" unit 1 net +3V3_D
+pin R41 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R41 2 name "" unit 1 net /FB4
+pin R41 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R42 1 name "" unit 1 net /FB4
+pin R42 1 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin R42 2 name "" unit 1 net GND
+pin R42 2 type = passive @ sch pas-33_self_resonance.kicad_sch
+pin U3 1 name VIN unit 1 net +12V_C
+pin U3 1 type = power_in @ sch pas-33_self_resonance.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-33_self_resonance.kicad_sch
+pin U3 3 name SW unit 1 net /SW3
+pin U3 3 type = output @ sch pas-33_self_resonance.kicad_sch
+pin U3 4 name FB unit 1 net /FB3
+pin U3 4 type = input @ sch pas-33_self_resonance.kicad_sch
+pin U4 1 name VIN unit 1 net +12V_D
+pin U4 1 type = power_in @ sch pas-33_self_resonance.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch pas-33_self_resonance.kicad_sch
+pin U4 3 name SW unit 1 net /SW4
+pin U4 3 type = output @ sch pas-33_self_resonance.kicad_sch
+pin U4 4 name FB unit 1 net /FB4
+pin U4 4 type = input @ sch pas-33_self_resonance.kicad_sch
+sheet / name "" file pas-33_self_resonance.kicad_sch uuid /
+source file pas-33_self_resonance.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Switching:Buck_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash 81db0e3e9f35e782
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol power:+3V3_C description "Power symbol +3V3_C"
+symbol power:+3V3_C field Description "Power symbol +3V3_C"
+symbol power:+3V3_C field Reference "#PWR"
+symbol power:+3V3_C field Value +3V3_C
+symbol power:+3V3_C hash 4b154a8e4eba071d
+symbol power:+3V3_C pin 1 unit 1 body 1 name +3V3_C type power_in style line
+symbol power:+3V3_C units 1 power global
+symbol power:+3V3_D description "Power symbol +3V3_D"
+symbol power:+3V3_D field Description "Power symbol +3V3_D"
+symbol power:+3V3_D field Reference "#PWR"
+symbol power:+3V3_D field Value +3V3_D
+symbol power:+3V3_D hash 62ff7dfd206abec2
+symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
+symbol power:+3V3_D units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+12V_C description "Power symbol +12V_C"
+symbol power:+12V_C field Description "Power symbol +12V_C"
+symbol power:+12V_C field Reference "#PWR"
+symbol power:+12V_C field Value +12V_C
+symbol power:+12V_C hash 4f2c72e291503192
+symbol power:+12V_C pin 1 unit 1 body 1 name +12V_C type power_in style line
+symbol power:+12V_C units 1 power global
+symbol power:+12V_D description "Power symbol +12V_D"
+symbol power:+12V_D field Description "Power symbol +12V_D"
+symbol power:+12V_D field Reference "#PWR"
+symbol power:+12V_D field Value +12V_D
+symbol power:+12V_D hash 731ddbd16ac2918d
+symbol power:+12V_D pin 1 unit 1 body 1 name +12V_D type power_in style line
+symbol power:+12V_D units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

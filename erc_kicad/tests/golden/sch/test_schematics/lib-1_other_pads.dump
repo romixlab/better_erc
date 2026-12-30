@@ -1,0 +1,138 @@
+board lib-1_other_pads
+label / local +3V3 at 43.18,55.88 net /+3V3
+label / local +3V3 at 93.98,55.88 net /+3V3
+label / local +3V3 at 144.78,55.88 net /+3V3
+label / local GND at 43.18,50.8 net /GND
+label / local GND at 93.98,50.8 net /GND
+label / local GND at 144.78,50.8 net /GND
+label / local IN1 at 43.18,53.34 net /IN1
+label / local IN2 at 93.98,48.26 net /IN2
+label / local IN3 at 144.78,48.26 net /IN3
+label / local OUT1 at 43.18,48.26 net /OUT1
+label / local OUT2 at 93.98,53.34 net /OUT2
+label / local OUT3 at 144.78,53.34 net /OUT3
+nc / at 43.18,45.72 pin U1 1
+nc / at 93.98,45.72 pin U2 1
+nc / at 144.78,45.72 pin U3 1
+net /+3V3 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /GND kind named
+net /IN1 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /IN1 kind named
+net /IN2 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /IN2 kind named
+net /IN3 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /IN3 kind named
+net /OUT1 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /OUT1 kind named
+net /OUT2 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /OUT2 kind named
+net /OUT3 class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net /OUT3 kind named
+net unconnected-(U1-NC-Pad1) class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad1) kind unconnected
+net unconnected-(U2-NC-Pad1) class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad1) kind unconnected
+net unconnected-(U3-NC-Pad1) class = Default @ sch lib-1_other_pads.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad1) kind unconnected
+part U1 field Footprint = Package_TO_SOT_SMD:SOT-23-5 @ sch lib-1_other_pads.kicad_sch
+part U1 field Mfg1 = "Texas Instruments" @ sch lib-1_other_pads.kicad_sch
+part U1 field Mpn1 = SN74LVC1G17DBVR @ sch lib-1_other_pads.kicad_sch
+part U1 field Value = SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch
+part U1 flag dnp = no @ sch lib-1_other_pads.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-1_other_pads.kicad_sch
+part U1 flag in_bom = yes @ sch lib-1_other_pads.kicad_sch
+part U1 flag on_board = yes @ sch lib-1_other_pads.kicad_sch
+part U1 lib Fixture:Buffer_Turned sheet / symbol Fixture:Buffer_Turned
+part U1 unit 1 sheet / uuid 1b0013a0-0000-4000-8000-000000000002 line 48 at 50.8,50.8 rot 0
+part U1 value = text SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch note "from the Value field"
+part U2 field Footprint = Package_TO_SOT_SMD:SOT-23-5 @ sch lib-1_other_pads.kicad_sch
+part U2 field Mfg1 = "Texas Instruments" @ sch lib-1_other_pads.kicad_sch
+part U2 field Mpn1 = SN74LVC1G17DBVR @ sch lib-1_other_pads.kicad_sch
+part U2 field Value = SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch
+part U2 flag dnp = no @ sch lib-1_other_pads.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-1_other_pads.kicad_sch
+part U2 flag in_bom = yes @ sch lib-1_other_pads.kicad_sch
+part U2 flag on_board = yes @ sch lib-1_other_pads.kicad_sch
+part U2 lib Fixture:Buffer sheet / symbol Fixture:Buffer
+part U2 unit 1 sheet / uuid 1b0013a0-0000-4000-8000-000000000013 line 65 at 101.6,50.8 rot 0
+part U2 value = text SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch note "from the Value field"
+part U3 field Footprint = Package_TO_SOT_SMD:SOT-23-5 @ sch lib-1_other_pads.kicad_sch
+part U3 field Mfg1 = "Texas Instruments" @ sch lib-1_other_pads.kicad_sch
+part U3 field Mpn1 = SN74LVC1G17DBVT @ sch lib-1_other_pads.kicad_sch
+part U3 field Value = SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch
+part U3 flag dnp = no @ sch lib-1_other_pads.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lib-1_other_pads.kicad_sch
+part U3 flag in_bom = yes @ sch lib-1_other_pads.kicad_sch
+part U3 flag on_board = yes @ sch lib-1_other_pads.kicad_sch
+part U3 lib Fixture:Buffer_Own_Names sheet / symbol Fixture:Buffer_Own_Names
+part U3 unit 1 sheet / uuid 1b0013a0-0000-4000-8000-000000000024 line 82 at 152.4,50.8 rot 0
+part U3 value = text SN74LVC1G17 @ sch lib-1_other_pads.kicad_sch note "from the Value field"
+pin U1 1 name NC unit 1 nc net unconnected-(U1-NC-Pad1)
+pin U1 1 type = no_connect @ sch lib-1_other_pads.kicad_sch
+pin U1 2 name Y unit 1 net /OUT1
+pin U1 2 type = output @ sch lib-1_other_pads.kicad_sch
+pin U1 3 name GND unit 1 net /GND
+pin U1 3 type = power_in @ sch lib-1_other_pads.kicad_sch
+pin U1 4 name A unit 1 net /IN1
+pin U1 4 type = input @ sch lib-1_other_pads.kicad_sch
+pin U1 5 name VCC unit 1 net /+3V3
+pin U1 5 type = power_in @ sch lib-1_other_pads.kicad_sch
+pin U2 1 name NC unit 1 nc net unconnected-(U2-NC-Pad1)
+pin U2 1 type = no_connect @ sch lib-1_other_pads.kicad_sch
+pin U2 2 name A unit 1 net /IN2
+pin U2 2 type = input @ sch lib-1_other_pads.kicad_sch
+pin U2 3 name GND unit 1 net /GND
+pin U2 3 type = power_in @ sch lib-1_other_pads.kicad_sch
+pin U2 4 name Y unit 1 net /OUT2
+pin U2 4 type = output @ sch lib-1_other_pads.kicad_sch
+pin U2 5 name VCC unit 1 net /+3V3
+pin U2 5 type = power_in @ sch lib-1_other_pads.kicad_sch
+pin U3 1 name NC unit 1 nc net unconnected-(U3-NC-Pad1)
+pin U3 1 type = no_connect @ sch lib-1_other_pads.kicad_sch
+pin U3 2 name IN unit 1 net /IN3
+pin U3 2 type = input @ sch lib-1_other_pads.kicad_sch
+pin U3 3 name VSS unit 1 net /GND
+pin U3 3 type = power_in @ sch lib-1_other_pads.kicad_sch
+pin U3 4 name OUT unit 1 net /OUT3
+pin U3 4 type = output @ sch lib-1_other_pads.kicad_sch
+pin U3 5 name VDD unit 1 net /+3V3
+pin U3 5 type = power_in @ sch lib-1_other_pads.kicad_sch
+sheet / name "" file lib-1_other_pads.kicad_sch uuid /
+source file lib-1_other_pads.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:Buffer description "Schmitt-trigger buffer"
+symbol Fixture:Buffer field Description "Schmitt-trigger buffer"
+symbol Fixture:Buffer field Reference U
+symbol Fixture:Buffer field Value Buffer
+symbol Fixture:Buffer hash 1fd48b2864d5b8e1
+symbol Fixture:Buffer pin 1 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:Buffer pin 2 unit 1 body 1 name A type input style line
+symbol Fixture:Buffer pin 3 unit 1 body 1 name GND type power_in style line
+symbol Fixture:Buffer pin 4 unit 1 body 1 name Y type output style line
+symbol Fixture:Buffer pin 5 unit 1 body 1 name VCC type power_in style line
+symbol Fixture:Buffer units 1
+symbol Fixture:Buffer_Own_Names description "Schmitt-trigger buffer"
+symbol Fixture:Buffer_Own_Names field Description "Schmitt-trigger buffer"
+symbol Fixture:Buffer_Own_Names field Reference U
+symbol Fixture:Buffer_Own_Names field Value Buffer_Own_Names
+symbol Fixture:Buffer_Own_Names hash 05eacced54436927
+symbol Fixture:Buffer_Own_Names pin 1 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:Buffer_Own_Names pin 2 unit 1 body 1 name IN type input style line
+symbol Fixture:Buffer_Own_Names pin 3 unit 1 body 1 name VSS type power_in style line
+symbol Fixture:Buffer_Own_Names pin 4 unit 1 body 1 name OUT type output style line
+symbol Fixture:Buffer_Own_Names pin 5 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:Buffer_Own_Names units 1
+symbol Fixture:Buffer_Turned description "Schmitt-trigger buffer"
+symbol Fixture:Buffer_Turned field Description "Schmitt-trigger buffer"
+symbol Fixture:Buffer_Turned field Reference U
+symbol Fixture:Buffer_Turned field Value Buffer_Turned
+symbol Fixture:Buffer_Turned hash ad7d2c9fd3859f1e
+symbol Fixture:Buffer_Turned pin 1 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:Buffer_Turned pin 2 unit 1 body 1 name Y type output style line
+symbol Fixture:Buffer_Turned pin 3 unit 1 body 1 name GND type power_in style line
+symbol Fixture:Buffer_Turned pin 4 unit 1 body 1 name A type input style line
+symbol Fixture:Buffer_Turned pin 5 unit 1 body 1 name VCC type power_in style line
+symbol Fixture:Buffer_Turned units 1

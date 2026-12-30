@@ -1,0 +1,145 @@
+board lay-15_bodies_under_screws
+fp H1 gfx F.CrtYd width 0.05 circle 110,110 3.45
+fp H1 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 110,110 rot 0 exclude_from_pos_files exclude_from_bom
+fp H1 text F.Fab M3 at 110,114.45 size 1
+fp H1 text F.SilkS H1 at 110,105.55 size 1
+fp H2 gfx F.CrtYd width 0.05 circle 130,110 3.45
+fp H2 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 130,110 rot 0 exclude_from_pos_files exclude_from_bom
+fp H2 text F.Fab M3 at 130,114.45 size 1
+fp H2 text F.SilkS H2 at 130,105.55 size 1
+fp H3 gfx F.CrtYd width 0.05 circle 150,110 3.45
+fp H3 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 150,110 rot 0 exclude_from_pos_files exclude_from_bom
+fp H3 text F.Fab M3 at 150,114.45 size 1
+fp H3 text F.SilkS H3 at 150,105.55 size 1
+fp R1 gfx F.CrtYd width 0.05 rect 107.05,112.95 112.95,117.45
+fp R1 gfx F.Fab width 0.1 rect 107.5,113.2 112.5,117.2
+fp R1 lib Fixture:R_Wide_5x4mm value 10k side front at 110,115.2 rot 0 mount smd
+fp R1 text F.Fab 10k at 110,118.45 size 1
+fp R1 text F.SilkS R1 at 110,111.95 size 1
+fp R2 gfx F.CrtYd width 0.05 rect 127.05,113.45 132.95,117.95
+fp R2 gfx F.Fab width 0.1 rect 127.5,113.7 132.5,117.7
+fp R2 lib Fixture:R_Wide_5x4mm value 10k side front at 130,115.7 rot 0 mount smd
+fp R2 text F.Fab 10k at 130,118.95 size 1
+fp R2 text F.SilkS R2 at 130,112.45 size 1
+fp R3 gfx F.CrtYd width 0.05 rect 143.75,104.75 156.25,115.25
+fp R3 gfx F.Fab width 0.1 rect 145,105 155,115
+fp R3 lib Fixture:R_Frame_10x10mm value 10k side front at 150,110 rot 0 mount smd
+fp R3 text F.Fab 10k at 150,116.25 size 1
+fp R3 text F.SilkS R3 at 150,103.75 size 1
+gfx Edge.Cuts width 0.1 rect 100,100 160,122
+label / local GND at 38.1,80.01 net /GND
+label / local GND at 88.9,80.01 net /GND
+label / local GND at 190.5,41.91 net /GND
+label / local SIG at 38.1,72.39 net /SIG
+label / local SIG at 88.9,72.39 net /SIG
+label / local SIG at 190.5,34.29 net /SIG
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-15_bodies_under_screws.kicad_pcb
+net /GND class = Default @ sch lay-15_bodies_under_screws.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-15_bodies_under_screws.kicad_sch note "effective net class"
+net /SIG kind named
+pad H1 "" kind np_thru_hole shape circle at 110,110 rot 0 size 3.2,3.2 drill 3.2,3.2 layers *.Cu,*.Mask
+pad H2 "" kind np_thru_hole shape circle at 130,110 rot 0 size 3.2,3.2 drill 3.2,3.2 layers *.Cu,*.Mask
+pad H3 "" kind np_thru_hole shape circle at 150,110 rot 0 size 3.2,3.2 drill 3.2,3.2 layers *.Cu,*.Mask
+pad R1 1 kind smd shape rect at 107.8,115.2 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 112.2,115.2 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 127.8,115.7 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R2 2 kind smd shape rect at 132.2,115.7 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad R3 1 kind smd shape rect at 144.5,110 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R3 2 kind smd shape rect at 155.5,110 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /GND
+part H1 field Footprint = MountingHole:MountingHole_3.2mm_M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 field Value = M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H1 lib Mechanical:MountingHole sheet / symbol Mechanical:MountingHole
+part H1 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000002 line 24 at 38.1,38.1 rot 0
+part H1 value = text M3 @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+part H2 field Footprint = MountingHole:MountingHole_3.2mm_M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 field Value = M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H2 lib Mechanical:MountingHole sheet / symbol Mechanical:MountingHole
+part H2 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000003 line 29 at 88.9,38.1 rot 0
+part H2 value = text M3 @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+part H3 field Footprint = MountingHole:MountingHole_3.2mm_M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 field Value = M3 @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part H3 lib Mechanical:MountingHole sheet / symbol Mechanical:MountingHole
+part H3 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000004 line 34 at 139.7,38.1 rot 0
+part H3 value = text M3 @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+part R1 field Footprint = Fixture:R_Wide_5x4mm @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 field Value = 10k @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000005 line 39 at 190.5,38.1 rot 0
+part R1 value = text 10k @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+part R2 field Footprint = Fixture:R_Wide_5x4mm @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 field Value = 10k @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000010 line 48 at 38.1,76.2 rot 0
+part R2 value = text 10k @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+part R3 field Footprint = Fixture:R_Frame_10x10mm @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 field Value = 10k @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 flag dnp = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 flag in_bom = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 flag on_board = yes @ sch lay-15_bodies_under_screws.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a151000-0000-4000-8000-000000000015 line 57 at 88.9,76.2 rot 0
+part R3 value = text 10k @ sch lay-15_bodies_under_screws.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+pin R2 1 name "" unit 1 net /SIG
+pin R2 1 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+pin R3 1 name "" unit 1 net /SIG
+pin R3 1 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch lay-15_bodies_under_screws.kicad_sch
+sheet / name "" file lay-15_bodies_under_screws.kicad_sch uuid /
+source file lay-15_bodies_under_screws.kicad_pcb
+source file lay-15_bodies_under_screws.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Mechanical:MountingHole description "Mounting Hole without connection"
+symbol Mechanical:MountingHole field Description "Mounting Hole without connection"
+symbol Mechanical:MountingHole field Reference H
+symbol Mechanical:MountingHole field Value MountingHole
+symbol Mechanical:MountingHole hash f6afc750103c3636
+symbol Mechanical:MountingHole units 1

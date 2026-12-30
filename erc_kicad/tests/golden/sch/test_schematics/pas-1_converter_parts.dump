@@ -1,0 +1,761 @@
+board pas-1_converter_parts
+label / local BST1 at 43.18,53.34 net /BST1
+label / local BST1 at 157.48,46.99 net /BST1
+label / local BST2 at 43.18,88.9 net /BST2
+label / local BST2 at 157.48,82.55 net /BST2
+label / local BST3 at 43.18,124.46 net /BST3
+label / local BST3 at 157.48,118.11 net /BST3
+label / local BST4 at 43.18,160.02 net /BST4
+label / local BST4 at 157.48,153.67 net /BST4
+label / local FB1 at 43.18,50.8 net /FB1
+label / local FB1 at 106.68,54.61 net /FB1
+label / local FB1 at 132.08,46.99 net /FB1
+label / local FB2 at 43.18,86.36 net /FB2
+label / local FB2 at 106.68,90.17 net /FB2
+label / local FB2 at 132.08,82.55 net /FB2
+label / local FB3 at 43.18,121.92 net /FB3
+label / local FB3 at 106.68,125.73 net /FB3
+label / local FB3 at 132.08,118.11 net /FB3
+label / local FB4 at 43.18,157.48 net /FB4
+label / local FB4 at 106.68,161.29 net /FB4
+label / local FB4 at 132.08,153.67 net /FB4
+label / local SW1 at 43.18,48.26 net /SW1
+label / local SW1 at 81.28,46.99 net /SW1
+label / local SW1 at 157.48,54.61 net /SW1
+label / local SW2 at 43.18,83.82 net /SW2
+label / local SW2 at 81.28,82.55 net /SW2
+label / local SW2 at 157.48,90.17 net /SW2
+label / local SW3 at 43.18,119.38 net /SW3
+label / local SW3 at 81.28,118.11 net /SW3
+label / local SW3 at 157.48,125.73 net /SW3
+label / local SW4 at 43.18,154.94 net /SW4
+label / local SW4 at 81.28,153.67 net /SW4
+label / local SW4 at 157.48,161.29 net /SW4
+label / local VBIAS5 at 43.18,195.58 net /VBIAS5
+label / local VBIAS5 at 81.28,194.31 net /VBIAS5
+label / local VBIAS6 at 149.86,195.58 net /VBIAS6
+label / local VBIAS6 at 187.96,194.31 net /VBIAS6
+label / local VCC3 at 43.18,127 net /VCC3
+label / local VCC3 at 233.68,118.11 net /VCC3
+label / local VCC4 at 43.18,162.56 net /VCC4
+label / local VCC4 at 233.68,153.67 net /VCC4
+label / power +3V3 at 43.18,190.5 net +3V3
+label / power +3V3 at 106.68,194.31 net +3V3
+label / power +3V3 at 149.86,190.5 net +3V3
+label / power +3V3 at 213.36,194.31 net +3V3
+label / power +3V3_C at 81.28,125.73 net +3V3_C
+label / power +3V3_C at 106.68,118.11 net +3V3_C
+label / power +3V3_C at 182.88,118.11 net +3V3_C
+label / power +3V3_D at 81.28,161.29 net +3V3_D
+label / power +3V3_D at 106.68,153.67 net +3V3_D
+label / power +3V3_D at 182.88,153.67 net +3V3_D
+label / power +5V_A at 81.28,54.61 net +5V_A
+label / power +5V_A at 106.68,46.99 net +5V_A
+label / power +5V_A at 182.88,46.99 net +5V_A
+label / power +5V_B at 81.28,90.17 net +5V_B
+label / power +5V_B at 106.68,82.55 net +5V_B
+label / power +5V_B at 182.88,82.55 net +5V_B
+label / power +12V at 43.18,43.18 net +12V
+label / power +12V at 43.18,78.74 net +12V
+label / power +12V at 43.18,114.3 net +12V
+label / power +12V at 43.18,149.86 net +12V
+label / power +12V at 208.28,46.99 net +12V
+label / power +12V at 208.28,82.55 net +12V
+label / power +12V at 208.28,118.11 net +12V
+label / power +12V at 208.28,153.67 net +12V
+label / power GND at 43.18,45.72 net GND
+label / power GND at 43.18,81.28 net GND
+label / power GND at 43.18,116.84 net GND
+label / power GND at 43.18,129.54 net GND
+label / power GND at 43.18,152.4 net GND
+label / power GND at 43.18,165.1 net GND
+label / power GND at 43.18,193.04 net GND
+label / power GND at 81.28,201.93 net GND
+label / power GND at 106.68,201.93 net GND
+label / power GND at 132.08,54.61 net GND
+label / power GND at 132.08,90.17 net GND
+label / power GND at 132.08,125.73 net GND
+label / power GND at 132.08,161.29 net GND
+label / power GND at 149.86,193.04 net GND
+label / power GND at 182.88,54.61 net GND
+label / power GND at 182.88,90.17 net GND
+label / power GND at 182.88,125.73 net GND
+label / power GND at 182.88,161.29 net GND
+label / power GND at 187.96,201.93 net GND
+label / power GND at 208.28,54.61 net GND
+label / power GND at 208.28,90.17 net GND
+label / power GND at 208.28,125.73 net GND
+label / power GND at 208.28,161.29 net GND
+label / power GND at 213.36,201.93 net GND
+label / power GND at 233.68,125.73 net GND
+label / power GND at 233.68,161.29 net GND
+net +3V3 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +3V3 kind power
+net +3V3_C class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +3V3_C kind power
+net +3V3_D class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +3V3_D kind power
+net +5V_A class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +5V_A kind power
+net +5V_B class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +5V_B kind power
+net +12V class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net +12V kind power
+net /BST1 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /BST1 kind named
+net /BST2 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /BST2 kind named
+net /BST3 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /BST3 kind named
+net /BST4 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /BST4 kind named
+net /FB1 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /FB1 kind named
+net /FB2 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /FB2 kind named
+net /FB3 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /FB3 kind named
+net /FB4 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /FB4 kind named
+net /SW1 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /SW1 kind named
+net /SW2 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /SW2 kind named
+net /SW3 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /SW3 kind named
+net /SW4 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /SW4 kind named
+net /VBIAS5 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /VBIAS5 kind named
+net /VBIAS6 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /VBIAS6 kind named
+net /VCC3 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /VCC3 kind named
+net /VCC4 class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net /VCC4 kind named
+net GND class = Default @ sch pas-1_converter_parts.kicad_sch note "effective net class"
+net GND kind power
+part C11 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C11 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C11 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C11 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C11 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C11 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C11 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000032 line 228 at 157.48,50.8 rot 0
+part C11 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C12 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C12 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C12 field Value = 22u @ sch pas-1_converter_parts.kicad_sch
+part C12 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C12 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C12 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C12 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C12 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000037 line 240 at 182.88,50.8 rot 0
+part C12 value = text 22u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C13 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C13 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C13 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part C13 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C13 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C13 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C13 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C13 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C13 lib Device:C sheet / symbol Device:C
+part C13 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000044 line 265 at 208.28,50.8 rot 0
+part C13 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C21 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C21 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C21 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C21 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C21 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C21 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C21 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C21 lib Device:C sheet / symbol Device:C
+part C21 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000082 line 367 at 157.48,86.36 rot 0
+part C21 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C22 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C22 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C22 field Value = 22u @ sch pas-1_converter_parts.kicad_sch
+part C22 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C22 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C22 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C22 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C22 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C22 lib Device:C sheet / symbol Device:C
+part C22 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000087 line 379 at 182.88,86.36 rot 0
+part C22 value = text 22u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C23 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C23 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C23 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part C23 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C23 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C23 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C23 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C23 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C23 lib Device:C sheet / symbol Device:C
+part C23 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000094 line 404 at 208.28,86.36 rot 0
+part C23 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C31 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C31 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C31 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C31 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C31 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C31 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C31 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C31 lib Device:C sheet / symbol Device:C
+part C31 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000137 line 515 at 157.48,121.92 rot 0
+part C31 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C32 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C32 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C32 field Value = 22u @ sch pas-1_converter_parts.kicad_sch
+part C32 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C32 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C32 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C32 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C32 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C32 lib Device:C sheet / symbol Device:C
+part C32 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000142 line 527 at 182.88,121.92 rot 0
+part C32 value = text 22u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C33 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C33 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C33 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part C33 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C33 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C33 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C33 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C33 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C33 lib Device:C sheet / symbol Device:C
+part C33 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000149 line 552 at 208.28,121.92 rot 0
+part C33 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C34 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C34 field Value = 1u @ sch pas-1_converter_parts.kicad_sch
+part C34 field Voltage = 10V @ sch pas-1_converter_parts.kicad_sch
+part C34 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C34 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C34 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C34 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C34 lib Device:C sheet / symbol Device:C
+part C34 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000156 line 577 at 233.68,121.92 rot 0
+part C34 value = text 1u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C41 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C41 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C41 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C41 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C41 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C41 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C41 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C41 lib Device:C sheet / symbol Device:C
+part C41 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000198 line 681 at 157.48,157.48 rot 0
+part C41 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C42 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C42 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C42 field Value = 22u @ sch pas-1_converter_parts.kicad_sch
+part C42 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C42 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C42 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C42 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C42 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C42 lib Device:C sheet / symbol Device:C
+part C42 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000203 line 693 at 182.88,157.48 rot 0
+part C42 value = text 22u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C43 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C43 field Package = 0805 @ sch pas-1_converter_parts.kicad_sch
+part C43 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part C43 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C43 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C43 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C43 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C43 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C43 lib Device:C sheet / symbol Device:C
+part C43 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000210 line 718 at 208.28,157.48 rot 0
+part C43 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C44 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C44 field Value = 1u @ sch pas-1_converter_parts.kicad_sch
+part C44 field Voltage = 25V @ sch pas-1_converter_parts.kicad_sch
+part C44 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C44 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C44 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C44 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C44 lib Device:C sheet / symbol Device:C
+part C44 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000217 line 743 at 233.68,157.48 rot 0
+part C44 value = text 1u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C51 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C51 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C51 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C51 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C51 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C51 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C51 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C51 lib Device:C sheet / symbol Device:C
+part C51 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000232 line 785 at 81.28,198.12 rot 0
+part C51 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C52 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C52 field Value = 1u @ sch pas-1_converter_parts.kicad_sch
+part C52 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C52 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C52 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C52 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C52 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C52 lib Device:C sheet / symbol Device:C
+part C52 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000238 line 803 at 106.68,198.12 rot 0
+part C52 value = text 1u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C61 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C61 field Value = 100n @ sch pas-1_converter_parts.kicad_sch
+part C61 field Voltage = 50V @ sch pas-1_converter_parts.kicad_sch
+part C61 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C61 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C61 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C61 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C61 lib Device:C sheet / symbol Device:C
+part C61 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000254 line 851 at 187.96,198.12 rot 0
+part C61 value = text 100n @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part C62 field Dielectric = X7R @ sch pas-1_converter_parts.kicad_sch
+part C62 field Value = 1u @ sch pas-1_converter_parts.kicad_sch
+part C62 field Voltage = 16V @ sch pas-1_converter_parts.kicad_sch
+part C62 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part C62 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part C62 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part C62 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part C62 lib Device:C sheet / symbol Device:C
+part C62 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000260 line 869 at 213.36,198.12 rot 0
+part C62 value = text 1u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part L1 field Mpn1 = IND-10U-120M @ sch pas-1_converter_parts.kicad_sch
+part L1 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part L1 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part L1 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part L1 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000014 line 179 at 81.28,50.8 rot 0
+part L1 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part L2 field Mpn1 = IND-10U-45M @ sch pas-1_converter_parts.kicad_sch
+part L2 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part L2 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part L2 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part L2 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part L2 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000064 line 318 at 81.28,86.36 rot 0
+part L2 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part L3 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part L3 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part L3 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part L3 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part L3 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000119 line 467 at 81.28,121.92 rot 0
+part L3 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part L4 field Value = 10u @ sch pas-1_converter_parts.kicad_sch
+part L4 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part L4 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part L4 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part L4 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000180 line 633 at 81.28,157.48 rot 0
+part L4 value = text 10u @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R11 field Value = 42.2k @ sch pas-1_converter_parts.kicad_sch
+part R11 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R11 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R11 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R11 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000020 line 196 at 106.68,50.8 rot 0
+part R11 value = text 42.2k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R12 field Value = 8.06k @ sch pas-1_converter_parts.kicad_sch
+part R12 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R12 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R12 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R12 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000026 line 212 at 132.08,50.8 rot 0
+part R12 value = text 8.06k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R21 field Value = 42.2k @ sch pas-1_converter_parts.kicad_sch
+part R21 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R21 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R21 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R21 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000070 line 335 at 106.68,86.36 rot 0
+part R21 value = text 42.2k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R22 field Value = 8.06k @ sch pas-1_converter_parts.kicad_sch
+part R22 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R22 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R22 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R22 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R22 lib Device:R sheet / symbol Device:R
+part R22 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000076 line 351 at 132.08,86.36 rot 0
+part R22 value = text 8.06k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R31 field Value = 33.2k @ sch pas-1_converter_parts.kicad_sch
+part R31 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R31 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R31 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R31 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R31 lib Device:R sheet / symbol Device:R
+part R31 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000125 line 483 at 106.68,121.92 rot 0
+part R31 value = text 33.2k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R32 field Value = 14.3k @ sch pas-1_converter_parts.kicad_sch
+part R32 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R32 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R32 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R32 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R32 lib Device:R sheet / symbol Device:R
+part R32 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000131 line 499 at 132.08,121.92 rot 0
+part R32 value = text 14.3k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R41 field Value = 33.2k @ sch pas-1_converter_parts.kicad_sch
+part R41 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R41 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R41 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R41 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000186 line 649 at 106.68,157.48 rot 0
+part R41 value = text 33.2k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part R42 field Value = 14.3k @ sch pas-1_converter_parts.kicad_sch
+part R42 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part R42 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part R42 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part R42 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part R42 lib Device:R sheet / symbol Device:R
+part R42 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000192 line 665 at 132.08,157.48 rot 0
+part R42 value = text 14.3k @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U1 field Value = AP64060WU-7 @ sch pas-1_converter_parts.kicad_sch
+part U1 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U1 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U1 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U1 lib Regulator_Switching:AP64060_Test sheet / symbol Regulator_Switching:AP64060_Test
+part U1 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000001 line 151 at 50.8,50.8 rot 0
+part U1 value = text AP64060WU-7 @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U2 field Value = AP64060WU-7 @ sch pas-1_converter_parts.kicad_sch
+part U2 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U2 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U2 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U2 lib Regulator_Switching:AP64060_Test sheet / symbol Regulator_Switching:AP64060_Test
+part U2 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000051 line 290 at 50.8,86.36 rot 0
+part U2 value = text AP64060WU-7 @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U3 field Value = LM61460AASQRJRRQ1 @ sch pas-1_converter_parts.kicad_sch
+part U3 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U3 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U3 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U3 lib Regulator_Switching:LM61460_Test sheet / symbol Regulator_Switching:LM61460_Test
+part U3 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000101 line 429 at 50.8,121.92 rot 0
+part U3 value = text LM61460AASQRJRRQ1 @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U4 field Value = LM61460AASQRJRRQ1 @ sch pas-1_converter_parts.kicad_sch
+part U4 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U4 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U4 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U4 lib Regulator_Switching:LM61460_Test sheet / symbol Regulator_Switching:LM61460_Test
+part U4 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000162 line 595 at 50.8,157.48 rot 0
+part U4 value = text LM61460AASQRJRRQ1 @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U5 field Value = TPD6S300ARUKR @ sch pas-1_converter_parts.kicad_sch
+part U5 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U5 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U5 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U5 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U5 lib Interface_USB:TPD6S300A_Test sheet / symbol Interface_USB:TPD6S300A_Test
+part U5 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000223 line 761 at 50.8,198.12 rot 0
+part U5 value = text TPD6S300ARUKR @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+part U6 field Value = TPD6S300ARUKR @ sch pas-1_converter_parts.kicad_sch
+part U6 flag dnp = no @ sch pas-1_converter_parts.kicad_sch
+part U6 flag exclude_from_sim = no @ sch pas-1_converter_parts.kicad_sch
+part U6 flag in_bom = yes @ sch pas-1_converter_parts.kicad_sch
+part U6 flag on_board = yes @ sch pas-1_converter_parts.kicad_sch
+part U6 lib Interface_USB:TPD6S300A_Test sheet / symbol Interface_USB:TPD6S300A_Test
+part U6 unit 1 sheet / uuid 9a010002-0000-4000-8000-000000000245 line 827 at 157.48,198.12 rot 0
+part U6 value = text TPD6S300ARUKR @ sch pas-1_converter_parts.kicad_sch note "from the Value field"
+pin C11 1 name "" unit 1 net /BST1
+pin C11 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C11 2 name "" unit 1 net /SW1
+pin C11 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C12 1 name "" unit 1 net +5V_A
+pin C12 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C12 2 name "" unit 1 net GND
+pin C12 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C13 1 name "" unit 1 net +12V
+pin C13 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C13 2 name "" unit 1 net GND
+pin C13 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C21 1 name "" unit 1 net /BST2
+pin C21 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C21 2 name "" unit 1 net /SW2
+pin C21 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C22 1 name "" unit 1 net +5V_B
+pin C22 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C22 2 name "" unit 1 net GND
+pin C22 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C23 1 name "" unit 1 net +12V
+pin C23 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C23 2 name "" unit 1 net GND
+pin C23 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C31 1 name "" unit 1 net /BST3
+pin C31 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C31 2 name "" unit 1 net /SW3
+pin C31 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C32 1 name "" unit 1 net +3V3_C
+pin C32 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C32 2 name "" unit 1 net GND
+pin C32 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C33 1 name "" unit 1 net +12V
+pin C33 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C33 2 name "" unit 1 net GND
+pin C33 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C34 1 name "" unit 1 net /VCC3
+pin C34 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C34 2 name "" unit 1 net GND
+pin C34 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C41 1 name "" unit 1 net /BST4
+pin C41 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C41 2 name "" unit 1 net /SW4
+pin C41 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C42 1 name "" unit 1 net +3V3_D
+pin C42 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C42 2 name "" unit 1 net GND
+pin C42 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C43 1 name "" unit 1 net +12V
+pin C43 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C43 2 name "" unit 1 net GND
+pin C43 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C44 1 name "" unit 1 net /VCC4
+pin C44 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C44 2 name "" unit 1 net GND
+pin C44 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C51 1 name "" unit 1 net /VBIAS5
+pin C51 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C51 2 name "" unit 1 net GND
+pin C51 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C52 1 name "" unit 1 net +3V3
+pin C52 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C52 2 name "" unit 1 net GND
+pin C52 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C61 1 name "" unit 1 net /VBIAS6
+pin C61 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C61 2 name "" unit 1 net GND
+pin C61 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C62 1 name "" unit 1 net +3V3
+pin C62 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin C62 2 name "" unit 1 net GND
+pin C62 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L1 1 name "" unit 1 net /SW1
+pin L1 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L1 2 name "" unit 1 net +5V_A
+pin L1 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L2 1 name "" unit 1 net /SW2
+pin L2 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L2 2 name "" unit 1 net +5V_B
+pin L2 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L3 1 name "" unit 1 net /SW3
+pin L3 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L3 2 name "" unit 1 net +3V3_C
+pin L3 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L4 1 name "" unit 1 net /SW4
+pin L4 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin L4 2 name "" unit 1 net +3V3_D
+pin L4 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R11 1 name "" unit 1 net +5V_A
+pin R11 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R11 2 name "" unit 1 net /FB1
+pin R11 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R12 1 name "" unit 1 net /FB1
+pin R12 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R21 1 name "" unit 1 net +5V_B
+pin R21 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R21 2 name "" unit 1 net /FB2
+pin R21 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R22 1 name "" unit 1 net /FB2
+pin R22 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R22 2 name "" unit 1 net GND
+pin R22 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R31 1 name "" unit 1 net +3V3_C
+pin R31 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R31 2 name "" unit 1 net /FB3
+pin R31 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R32 1 name "" unit 1 net /FB3
+pin R32 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R32 2 name "" unit 1 net GND
+pin R32 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R41 1 name "" unit 1 net +3V3_D
+pin R41 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R41 2 name "" unit 1 net /FB4
+pin R41 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R42 1 name "" unit 1 net /FB4
+pin R42 1 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin R42 2 name "" unit 1 net GND
+pin R42 2 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U1 3 name SW unit 1 net /SW1
+pin U1 3 type = output @ sch pas-1_converter_parts.kicad_sch
+pin U1 4 name FB unit 1 net /FB1
+pin U1 4 type = input @ sch pas-1_converter_parts.kicad_sch
+pin U1 5 name BST unit 1 net /BST1
+pin U1 5 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U2 1 name VIN unit 1 net +12V
+pin U2 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U2 3 name SW unit 1 net /SW2
+pin U2 3 type = output @ sch pas-1_converter_parts.kicad_sch
+pin U2 4 name FB unit 1 net /FB2
+pin U2 4 type = input @ sch pas-1_converter_parts.kicad_sch
+pin U2 5 name BST unit 1 net /BST2
+pin U2 5 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U3 1 name VIN unit 1 net +12V
+pin U3 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U3 2 name PGND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U3 3 name SW unit 1 net /SW3
+pin U3 3 type = output @ sch pas-1_converter_parts.kicad_sch
+pin U3 4 name FB unit 1 net /FB3
+pin U3 4 type = input @ sch pas-1_converter_parts.kicad_sch
+pin U3 5 name CBOOT unit 1 net /BST3
+pin U3 5 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U3 6 name VCC unit 1 net /VCC3
+pin U3 6 type = power_out @ sch pas-1_converter_parts.kicad_sch
+pin U3 7 name AGND unit 1 net GND
+pin U3 7 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U4 1 name VIN unit 1 net +12V
+pin U4 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U4 2 name PGND unit 1 net GND
+pin U4 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U4 3 name SW unit 1 net /SW4
+pin U4 3 type = output @ sch pas-1_converter_parts.kicad_sch
+pin U4 4 name FB unit 1 net /FB4
+pin U4 4 type = input @ sch pas-1_converter_parts.kicad_sch
+pin U4 5 name CBOOT unit 1 net /BST4
+pin U4 5 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U4 6 name VCC unit 1 net /VCC4
+pin U4 6 type = power_out @ sch pas-1_converter_parts.kicad_sch
+pin U4 7 name AGND unit 1 net GND
+pin U4 7 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U5 1 name VPWR unit 1 net +3V3
+pin U5 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U5 3 name VBIAS unit 1 net /VBIAS5
+pin U5 3 type = passive @ sch pas-1_converter_parts.kicad_sch
+pin U6 1 name VPWR unit 1 net +3V3
+pin U6 1 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch pas-1_converter_parts.kicad_sch
+pin U6 3 name VBIAS unit 1 net /VBIAS6
+pin U6 3 type = passive @ sch pas-1_converter_parts.kicad_sch
+sheet / name "" file pas-1_converter_parts.kicad_sch uuid /
+source file pas-1_converter_parts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_USB:TPD6S300A_Test description "USB-C port protector, test symbol"
+symbol Interface_USB:TPD6S300A_Test field Description "USB-C port protector, test symbol"
+symbol Interface_USB:TPD6S300A_Test field Reference U
+symbol Interface_USB:TPD6S300A_Test field Value TPD6S300A_Test
+symbol Interface_USB:TPD6S300A_Test hash 7fe94b14dcc9ef36
+symbol Interface_USB:TPD6S300A_Test pin 1 unit 1 body 1 name VPWR type power_in style line
+symbol Interface_USB:TPD6S300A_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:TPD6S300A_Test pin 3 unit 1 body 1 name VBIAS type passive style line
+symbol Interface_USB:TPD6S300A_Test units 1
+symbol Regulator_Switching:AP64060_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:AP64060_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:AP64060_Test field Reference U
+symbol Regulator_Switching:AP64060_Test field Value AP64060_Test
+symbol Regulator_Switching:AP64060_Test hash e9c8946cb5197e06
+symbol Regulator_Switching:AP64060_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:AP64060_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:AP64060_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:AP64060_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:AP64060_Test pin 5 unit 1 body 1 name BST type passive style line
+symbol Regulator_Switching:AP64060_Test units 1
+symbol Regulator_Switching:LM61460_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:LM61460_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:LM61460_Test field Reference U
+symbol Regulator_Switching:LM61460_Test field Value LM61460_Test
+symbol Regulator_Switching:LM61460_Test hash db031edf74c25229
+symbol Regulator_Switching:LM61460_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:LM61460_Test pin 2 unit 1 body 1 name PGND type power_in style line
+symbol Regulator_Switching:LM61460_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:LM61460_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:LM61460_Test pin 5 unit 1 body 1 name CBOOT type passive style line
+symbol Regulator_Switching:LM61460_Test pin 6 unit 1 body 1 name VCC type power_out style line
+symbol Regulator_Switching:LM61460_Test pin 7 unit 1 body 1 name AGND type power_in style line
+symbol Regulator_Switching:LM61460_Test units 1
+symbol power:+3V3 description "Power symbol, +3V3"
+symbol power:+3V3 field Description "Power symbol, +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 658de0c01de98bbd
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+3V3_C description "Power symbol, +3V3_C"
+symbol power:+3V3_C field Description "Power symbol, +3V3_C"
+symbol power:+3V3_C field Reference "#PWR"
+symbol power:+3V3_C field Value +3V3_C
+symbol power:+3V3_C hash f9f9b309a6c71a6f
+symbol power:+3V3_C pin 1 unit 1 body 1 name +3V3_C type power_in style line
+symbol power:+3V3_C units 1 power global
+symbol power:+3V3_D description "Power symbol, +3V3_D"
+symbol power:+3V3_D field Description "Power symbol, +3V3_D"
+symbol power:+3V3_D field Reference "#PWR"
+symbol power:+3V3_D field Value +3V3_D
+symbol power:+3V3_D hash bd5d39604403ed14
+symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
+symbol power:+3V3_D units 1 power global
+symbol power:+5V_A description "Power symbol, +5V_A"
+symbol power:+5V_A field Description "Power symbol, +5V_A"
+symbol power:+5V_A field Reference "#PWR"
+symbol power:+5V_A field Value +5V_A
+symbol power:+5V_A hash f68defebb15dc7f8
+symbol power:+5V_A pin 1 unit 1 body 1 name +5V_A type power_in style line
+symbol power:+5V_A units 1 power global
+symbol power:+5V_B description "Power symbol, +5V_B"
+symbol power:+5V_B field Description "Power symbol, +5V_B"
+symbol power:+5V_B field Reference "#PWR"
+symbol power:+5V_B field Value +5V_B
+symbol power:+5V_B hash d08a8bc94d49b20b
+symbol power:+5V_B pin 1 unit 1 body 1 name +5V_B type power_in style line
+symbol power:+5V_B units 1 power global
+symbol power:+12V description "Power symbol, +12V"
+symbol power:+12V field Description "Power symbol, +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash dfcafa94f8a5f6da
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol, GND"
+symbol power:GND field Description "Power symbol, GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 511563028bc08e1f
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

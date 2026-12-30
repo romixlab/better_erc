@@ -1,0 +1,576 @@
+board ana-25_unused_precision
+label / local IN_A at 150,36.19 net /IN_A
+label / local IN_A at 180,36.19 net /IN_A
+label / local IN_B at 150,91.19 net /IN_B
+label / local IN_B at 180,91.19 net /IN_B
+label / local IN_C at 150,146.19 net /IN_C
+label / local IN_C at 180,146.19 net /IN_C
+label / local IN_D at 150,201.19 net /IN_D
+label / local IN_D at 180,201.19 net /IN_D
+label / local REF_A at 32.38,37.46 net /REF_A
+label / local REF_A at 65,36.19 net /REF_A
+label / local REF_A at 97.38,32.38 net /REF_A
+label / local REF_B at 32.38,92.46 net /REF_B
+label / local REF_B at 65,91.19 net /REF_B
+label / local REF_B at 97.38,87.38 net /REF_B
+label / local REF_B at 230,91.19 net /REF_B
+label / local REF_C at 32.38,147.46 net /REF_C
+label / local REF_C at 65,146.19 net /REF_C
+label / local REF_C at 97.38,150 net /REF_C
+label / local REF_D at 32.38,202.46 net /REF_D
+label / local REF_D at 65,201.19 net /REF_D
+label / local REF_D at 97.38,197.38 net /REF_D
+label / local SIG_A at 97.38,40 net /SIG_A
+label / local SIG_A at 180,43.81 net /SIG_A
+label / local SIG_A at 200,36.19 net /SIG_A
+label / local SIG_B at 97.38,95 net /SIG_B
+label / local SIG_B at 180,98.81 net /SIG_B
+label / local SIG_B at 200,91.19 net /SIG_B
+label / local SIG_C at 97.38,144.92 net /SIG_C
+label / local SIG_C at 180,153.81 net /SIG_C
+label / local SIG_D at 97.38,205 net /SIG_D
+label / local SIG_D at 180,208.81 net /SIG_D
+label / power +3V3 at 97.38,34.92 net +3V3
+label / power +3V3 at 97.38,89.92 net +3V3
+label / power +3V3 at 97.38,157.62 net +3V3
+label / power +3V3 at 97.38,199.92 net +3V3
+label / power +5V at 32.38,32.38 net +5V
+label / power +5V at 32.38,87.38 net +5V
+label / power +5V at 32.38,142.38 net +5V
+label / power +5V at 32.38,197.38 net +5V
+label / power +5V at 97.38,142.38 net +5V
+label / power GND at 32.38,34.92 net GND
+label / power GND at 32.38,89.92 net GND
+label / power GND at 32.38,144.92 net GND
+label / power GND at 32.38,199.92 net GND
+label / power GND at 65,43.81 net GND
+label / power GND at 65,98.81 net GND
+label / power GND at 65,153.81 net GND
+label / power GND at 65,208.81 net GND
+label / power GND at 97.38,37.46 net GND
+label / power GND at 97.38,92.46 net GND
+label / power GND at 97.38,152.54 net GND
+label / power GND at 97.38,155.08 net GND
+label / power GND at 97.38,202.46 net GND
+label / power GND at 150,43.81 net GND
+label / power GND at 150,98.81 net GND
+label / power GND at 150,153.81 net GND
+label / power GND at 150,208.81 net GND
+label / power GND at 200,43.81 net GND
+label / power GND at 200,98.81 net GND
+label / power GND at 230,98.81 net GND
+nc / at 32.38,40 pin U1 5
+nc / at 32.38,95 pin U3 5
+nc / at 32.38,150 pin U5 5
+nc / at 32.38,205 pin U7 5
+nc / at 97.38,42.54 pin U2 12
+nc / at 97.38,45.08 pin U2 13
+nc / at 97.38,47.62 pin U2 14
+nc / at 97.38,50.16 pin U2 15
+nc / at 97.38,97.54 pin U4 12
+nc / at 97.38,100.08 pin U4 13
+nc / at 97.38,102.62 pin U4 14
+nc / at 97.38,105.16 pin U4 15
+nc / at 97.38,147.46 pin U6 3
+nc / at 97.38,207.54 pin U8 12
+nc / at 97.38,210.08 pin U8 13
+nc / at 97.38,212.62 pin U8 14
+nc / at 97.38,215.16 pin U8 15
+net +3V3 class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net +5V kind power
+net /IN_A class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /IN_A kind named
+net /IN_B class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /IN_B kind named
+net /IN_C class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /IN_C kind named
+net /IN_D class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /IN_D kind named
+net /REF_A class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /REF_A kind named
+net /REF_B class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /REF_B kind named
+net /REF_C class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /REF_C kind named
+net /REF_D class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /REF_D kind named
+net /SIG_A class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /SIG_B class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /SIG_B kind named
+net /SIG_C class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /SIG_C kind named
+net /SIG_D class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net /SIG_D kind named
+net GND class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-TRIM{slash}NR-Pad5) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U1-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U2-PA1-Pad12) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U2-PA1-Pad12) kind unconnected
+net unconnected-(U2-PA2-Pad13) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U2-PA2-Pad13) kind unconnected
+net unconnected-(U2-PA3-Pad14) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U2-PA3-Pad14) kind unconnected
+net unconnected-(U2-PA4-Pad15) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U2-PA4-Pad15) kind unconnected
+net unconnected-(U3-TRIM{slash}NR-Pad5) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U3-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U4-PA1-Pad12) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U4-PA1-Pad12) kind unconnected
+net unconnected-(U4-PA2-Pad13) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U4-PA2-Pad13) kind unconnected
+net unconnected-(U4-PA3-Pad14) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U4-PA3-Pad14) kind unconnected
+net unconnected-(U4-PA4-Pad15) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U4-PA4-Pad15) kind unconnected
+net unconnected-(U5-TRIM{slash}NR-Pad5) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U5-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U6-VIN1-Pad3) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U6-VIN1-Pad3) kind unconnected
+net unconnected-(U7-TRIM{slash}NR-Pad5) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U7-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U8-PA1-Pad12) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U8-PA1-Pad12) kind unconnected
+net unconnected-(U8-PA2-Pad13) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U8-PA2-Pad13) kind unconnected
+net unconnected-(U8-PA3-Pad14) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U8-PA3-Pad14) kind unconnected
+net unconnected-(U8-PA4-Pad15) class = Default @ sch ana-25_unused_precision.kicad_sch note "effective net class"
+net unconnected-(U8-PA4-Pad15) kind unconnected
+part C1 field Value = 10u @ sch ana-25_unused_precision.kicad_sch
+part C1 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part C1 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part C1 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part C1 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000013 line 145 at 65,40 rot 0
+part C1 value = text 10u @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part C2 field Value = 10u @ sch ana-25_unused_precision.kicad_sch
+part C2 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part C2 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part C2 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part C2 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000067 line 268 at 65,95 rot 0
+part C2 value = text 10u @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part C3 field Value = 10u @ sch ana-25_unused_precision.kicad_sch
+part C3 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part C3 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part C3 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part C3 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000127 line 407 at 65,150 rot 0
+part C3 value = text 10u @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part C4 field Value = 10u @ sch ana-25_unused_precision.kicad_sch
+part C4 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part C4 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part C4 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part C4 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000175 line 521 at 65,205 rot 0
+part C4 value = text 10u @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part J1 field Value = Sensor @ sch ana-25_unused_precision.kicad_sch
+part J1 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part J1 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part J1 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part J1 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000038 line 195 at 150,40 rot 0
+part J1 value = text Sensor @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part J2 field Value = Sensor @ sch ana-25_unused_precision.kicad_sch
+part J2 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part J2 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part J2 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part J2 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000092 line 318 at 150,95 rot 0
+part J2 value = text Sensor @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part J3 field Value = Sensor @ sch ana-25_unused_precision.kicad_sch
+part J3 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part J3 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part J3 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part J3 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000109 line 364 at 230,95 rot 0
+part J3 value = text Sensor @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part J4 field Value = Sensor @ sch ana-25_unused_precision.kicad_sch
+part J4 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part J4 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part J4 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part J4 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000152 line 467 at 150,150 rot 0
+part J4 value = text Sensor @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part J5 field Value = Sensor @ sch ana-25_unused_precision.kicad_sch
+part J5 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part J5 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part J5 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part J5 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000200 line 571 at 150,205 rot 0
+part J5 value = text Sensor @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R1 field TCR = 100ppm/K @ sch ana-25_unused_precision.kicad_sch
+part R1 field Tolerance = 1% @ sch ana-25_unused_precision.kicad_sch
+part R1 field Value = 10k @ sch ana-25_unused_precision.kicad_sch
+part R1 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R1 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R1 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R1 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000044 line 211 at 180,40 rot 0
+part R1 value = text 10k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R2 field TCR = 100ppm/K @ sch ana-25_unused_precision.kicad_sch
+part R2 field Tolerance = 1% @ sch ana-25_unused_precision.kicad_sch
+part R2 field Value = 10k @ sch ana-25_unused_precision.kicad_sch
+part R2 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R2 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R2 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R2 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000049 line 223 at 200,40 rot 0
+part R2 value = text 10k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R3 field TCR = 100ppm/K @ sch ana-25_unused_precision.kicad_sch
+part R3 field Tolerance = 1% @ sch ana-25_unused_precision.kicad_sch
+part R3 field Value = 10k @ sch ana-25_unused_precision.kicad_sch
+part R3 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R3 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R3 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R3 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000098 line 334 at 180,95 rot 0
+part R3 value = text 10k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R4 field TCR = 100ppm/K @ sch ana-25_unused_precision.kicad_sch
+part R4 field Tolerance = 1% @ sch ana-25_unused_precision.kicad_sch
+part R4 field Value = 10k @ sch ana-25_unused_precision.kicad_sch
+part R4 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R4 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R4 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R4 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000103 line 346 at 200,95 rot 0
+part R4 value = text 10k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R5 field Tolerance = 0.1% @ sch ana-25_unused_precision.kicad_sch
+part R5 field Value = 1k @ sch ana-25_unused_precision.kicad_sch
+part R5 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R5 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R5 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R5 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000158 line 483 at 180,150 rot 0
+part R5 value = text 1k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part R6 field Tolerance = 0.1% @ sch ana-25_unused_precision.kicad_sch
+part R6 field Value = 1k @ sch ana-25_unused_precision.kicad_sch
+part R6 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part R6 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part R6 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part R6 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000206 line 587 at 180,205 rot 0
+part R6 value = text 1k @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U1 field Value = REF5025EID @ sch ana-25_unused_precision.kicad_sch
+part U1 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U1 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U1 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U1 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U1 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000002 line 119 at 40,40 rot 0
+part U1 value = text REF5025EID @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U2 field Value = STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch
+part U2 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U2 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U2 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U2 lib MCU_ST_STM32G0:STM32G0B1CETx sheet / symbol MCU_ST_STM32G0:STM32G0B1CETx
+part U2 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000019 line 161 at 105,40 rot 0
+part U2 value = text STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U3 field Value = REF5025EID @ sch ana-25_unused_precision.kicad_sch
+part U3 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U3 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U3 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U3 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U3 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U3 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000056 line 242 at 40,95 rot 0
+part U3 value = text REF5025EID @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U4 field Value = STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch
+part U4 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U4 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U4 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U4 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U4 lib MCU_ST_STM32G0:STM32G0B1CETx sheet / symbol MCU_ST_STM32G0:STM32G0B1CETx
+part U4 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000073 line 284 at 105,95 rot 0
+part U4 value = text STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U5 field Value = REF5025EID @ sch ana-25_unused_precision.kicad_sch
+part U5 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U5 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U5 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U5 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U5 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U5 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000116 line 381 at 40,150 rot 0
+part U5 value = text REF5025EID @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U6 field Value = LMP90080 @ sch ana-25_unused_precision.kicad_sch
+part U6 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U6 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U6 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U6 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U6 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U6 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000133 line 423 at 105,150 rot 0
+part U6 value = text LMP90080 @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U7 field Value = REF5025EID @ sch ana-25_unused_precision.kicad_sch
+part U7 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U7 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U7 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U7 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U7 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U7 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000164 line 495 at 40,205 rot 0
+part U7 value = text REF5025EID @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+part U8 field Value = STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch
+part U8 flag dnp = no @ sch ana-25_unused_precision.kicad_sch
+part U8 flag exclude_from_sim = no @ sch ana-25_unused_precision.kicad_sch
+part U8 flag in_bom = yes @ sch ana-25_unused_precision.kicad_sch
+part U8 flag on_board = yes @ sch ana-25_unused_precision.kicad_sch
+part U8 lib MCU_ST_STM32G0:STM32G0B1CETx sheet / symbol MCU_ST_STM32G0:STM32G0B1CETx
+part U8 unit 1 sheet / uuid 39a0a250-0000-4000-8000-000000000181 line 537 at 105,205 rot 0
+part U8 value = text STM32G0B1CETx @ sch ana-25_unused_precision.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /REF_A
+pin C1 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C2 1 name "" unit 1 net /REF_B
+pin C2 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C3 1 name "" unit 1 net /REF_C
+pin C3 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C4 1 name "" unit 1 net /REF_D
+pin C4 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /IN_A
+pin J1 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /IN_B
+pin J2 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /REF_B
+pin J3 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /IN_C
+pin J4 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /IN_D
+pin J5 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R1 1 name "" unit 1 net /IN_A
+pin R1 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R1 2 name "" unit 1 net /SIG_A
+pin R1 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R2 1 name "" unit 1 net /SIG_A
+pin R2 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R3 1 name "" unit 1 net /IN_B
+pin R3 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R3 2 name "" unit 1 net /SIG_B
+pin R3 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R4 1 name "" unit 1 net /SIG_B
+pin R4 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R5 1 name "" unit 1 net /IN_C
+pin R5 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R5 2 name "" unit 1 net /SIG_C
+pin R5 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R6 1 name "" unit 1 net /IN_D
+pin R6 1 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin R6 2 name "" unit 1 net /SIG_D
+pin R6 2 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin U1 2 name VIN unit 1 net +5V
+pin U1 2 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U1 4 name GND unit 1 net GND
+pin U1 4 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U1 5 name TRIM/NR unit 1 nc net unconnected-(U1-TRIM{slash}NR-Pad5)
+pin U1 5 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin U1 6 name VOUT unit 1 net /REF_A
+pin U1 6 type = power_out @ sch ana-25_unused_precision.kicad_sch
+pin U2 5 name VREF+ unit 1 net /REF_A
+pin U2 5 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U2 6 name VDD unit 1 net +3V3
+pin U2 6 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U2 7 name VSS unit 1 net GND
+pin U2 7 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U2 11 name PA0 unit 1 net /SIG_A
+pin U2 11 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U2 12 name PA1 unit 1 nc net unconnected-(U2-PA1-Pad12)
+pin U2 12 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U2 13 name PA2 unit 1 nc net unconnected-(U2-PA2-Pad13)
+pin U2 13 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U2 14 name PA3 unit 1 nc net unconnected-(U2-PA3-Pad14)
+pin U2 14 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U2 15 name PA4 unit 1 nc net unconnected-(U2-PA4-Pad15)
+pin U2 15 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U3 2 name VIN unit 1 net +5V
+pin U3 2 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U3 4 name GND unit 1 net GND
+pin U3 4 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U3 5 name TRIM/NR unit 1 nc net unconnected-(U3-TRIM{slash}NR-Pad5)
+pin U3 5 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin U3 6 name VOUT unit 1 net /REF_B
+pin U3 6 type = power_out @ sch ana-25_unused_precision.kicad_sch
+pin U4 5 name VREF+ unit 1 net /REF_B
+pin U4 5 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U4 6 name VDD unit 1 net +3V3
+pin U4 6 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U4 7 name VSS unit 1 net GND
+pin U4 7 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U4 11 name PA0 unit 1 net /SIG_B
+pin U4 11 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U4 12 name PA1 unit 1 nc net unconnected-(U4-PA1-Pad12)
+pin U4 12 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U4 13 name PA2 unit 1 nc net unconnected-(U4-PA2-Pad13)
+pin U4 13 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U4 14 name PA3 unit 1 nc net unconnected-(U4-PA3-Pad14)
+pin U4 14 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U4 15 name PA4 unit 1 nc net unconnected-(U4-PA4-Pad15)
+pin U4 15 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U5 2 name VIN unit 1 net +5V
+pin U5 2 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U5 4 name GND unit 1 net GND
+pin U5 4 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U5 5 name TRIM/NR unit 1 nc net unconnected-(U5-TRIM{slash}NR-Pad5)
+pin U5 5 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin U5 6 name VOUT unit 1 net /REF_C
+pin U5 6 type = power_out @ sch ana-25_unused_precision.kicad_sch
+pin U6 1 name VA unit 1 net +5V
+pin U6 1 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U6 2 name VIN0 unit 1 net /SIG_C
+pin U6 2 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U6 3 name VIN1 unit 1 nc net unconnected-(U6-VIN1-Pad3)
+pin U6 3 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U6 8 name VREFP1 unit 1 net /REF_C
+pin U6 8 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U6 9 name VREFN1 unit 1 net GND
+pin U6 9 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U6 16 name GND unit 1 net GND
+pin U6 16 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U6 28 name VIO unit 1 net +3V3
+pin U6 28 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U7 2 name VIN unit 1 net +5V
+pin U7 2 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U7 4 name GND unit 1 net GND
+pin U7 4 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U7 5 name TRIM/NR unit 1 nc net unconnected-(U7-TRIM{slash}NR-Pad5)
+pin U7 5 type = passive @ sch ana-25_unused_precision.kicad_sch
+pin U7 6 name VOUT unit 1 net /REF_D
+pin U7 6 type = power_out @ sch ana-25_unused_precision.kicad_sch
+pin U8 5 name VREF+ unit 1 net /REF_D
+pin U8 5 type = input @ sch ana-25_unused_precision.kicad_sch
+pin U8 6 name VDD unit 1 net +3V3
+pin U8 6 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U8 7 name VSS unit 1 net GND
+pin U8 7 type = power_in @ sch ana-25_unused_precision.kicad_sch
+pin U8 11 name PA0 unit 1 net /SIG_D
+pin U8 11 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U8 12 name PA1 unit 1 nc net unconnected-(U8-PA1-Pad12)
+pin U8 12 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U8 13 name PA2 unit 1 nc net unconnected-(U8-PA2-Pad13)
+pin U8 13 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U8 14 name PA3 unit 1 nc net unconnected-(U8-PA3-Pad14)
+pin U8 14 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+pin U8 15 name PA4 unit 1 nc net unconnected-(U8-PA4-Pad15)
+pin U8 15 type = bidirectional @ sch ana-25_unused_precision.kicad_sch
+sheet / name "" file ana-25_unused_precision.kicad_sch uuid /
+source file ana-25_unused_precision.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_ADC:LMP90080 description "Fixture analog to digital converter"
+symbol Analog_ADC:LMP90080 field Description "Fixture analog to digital converter"
+symbol Analog_ADC:LMP90080 field Reference U
+symbol Analog_ADC:LMP90080 field Value LMP90080
+symbol Analog_ADC:LMP90080 hash 80dd16fade6a635b
+symbol Analog_ADC:LMP90080 pin 1 unit 1 body 1 name VA type power_in style line
+symbol Analog_ADC:LMP90080 pin 2 unit 1 body 1 name VIN0 type input style line
+symbol Analog_ADC:LMP90080 pin 3 unit 1 body 1 name VIN1 type input style line
+symbol Analog_ADC:LMP90080 pin 8 unit 1 body 1 name VREFP1 type input style line
+symbol Analog_ADC:LMP90080 pin 9 unit 1 body 1 name VREFN1 type input style line
+symbol Analog_ADC:LMP90080 pin 16 unit 1 body 1 name GND type power_in style line
+symbol Analog_ADC:LMP90080 pin 28 unit 1 body 1 name VIO type power_in style line
+symbol Analog_ADC:LMP90080 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash eadd9ac16534473c
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32G0:STM32G0B1CETx description "Fixture microcontroller with ADC inputs and a reference pin"
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Description "Fixture microcontroller with ADC inputs and a reference pin"
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Reference U
+symbol MCU_ST_STM32G0:STM32G0B1CETx field Value STM32G0B1CETx
+symbol MCU_ST_STM32G0:STM32G0B1CETx hash 11a97898df9d2036
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 5 unit 1 body 1 name VREF+ type input style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 11 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 12 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 13 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 14 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx pin 15 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G0B1CETx units 1
+symbol Reference_Voltage:REF5025 description "Fixture precision voltage reference"
+symbol Reference_Voltage:REF5025 field Description "Fixture precision voltage reference"
+symbol Reference_Voltage:REF5025 field Reference U
+symbol Reference_Voltage:REF5025 field Value REF5025
+symbol Reference_Voltage:REF5025 hash 30275d189e5e51bc
+symbol Reference_Voltage:REF5025 pin 2 unit 1 body 1 name VIN type power_in style line
+symbol Reference_Voltage:REF5025 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Reference_Voltage:REF5025 pin 5 unit 1 body 1 name TRIM/NR type passive style line
+symbol Reference_Voltage:REF5025 pin 6 unit 1 body 1 name VOUT type power_out style line
+symbol Reference_Voltage:REF5025 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
