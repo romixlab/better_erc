@@ -2,12 +2,11 @@
 
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_analysis::feed::LinkKind;
-use erc_analysis::graph::net_pins;
+use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::power::{NameRole, read_name};
 use erc_analysis::power_tree::{Converter, ConverterKind};
-use erc_model::{NetId, NetKind, PartId, PinId};
-use std::collections::BTreeMap;
+use erc_model::{NetId, NetKind, PartClass, PartId, PinId};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Name11;
 
@@ -53,15 +52,17 @@ fn inverts(cx: &Ctx, c: &Converter) -> bool {
     let Some(node) = c.switch_node else {
         return false;
     };
-    let mut ends = cx
-        .feeds()
-        .links_at(node)
-        .filter(|l| l.kind == LinkKind::Inductor)
-        .filter_map(|l| l.other(node))
-        .peekable();
+    // The links of the feeds leave out what goes to ground
+    let b = cx.board();
+    let ends: BTreeSet<NetId> = net_pins(b, node)
+        .map(|pin| b.pin(pin).part)
+        .filter(|part| cx.fitted(*part) && cx.classes().get(*part) == PartClass::Inductor)
+        .flat_map(|part| part_nets(b, part))
+        .filter(|net| *net != node)
+        .collect();
     c.kind == ConverterKind::Switching
-        && ends.peek().is_some()
-        && ends.all(|net| cx.power().is_ground(net))
+        && !ends.is_empty()
+        && ends.iter().all(|net| cx.power().is_ground(*net))
 }
 
 fn is_negative_linear(cx: &Ctx, c: &Converter) -> bool {
