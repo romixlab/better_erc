@@ -1,6 +1,6 @@
 //! The circuits of `ERR-1` that a microcontroller's debug port, reference buffer, backup domain and Ethernet pins show
 
-use super::err_1::{Circuit, crystals_at, signal_pins};
+use super::err_1::{Circuit, crystals_at, on_line, signal_pins};
 use crate::Ctx;
 use crate::dbg::debug_pins::{DebugLine, DebugPort};
 use crate::dbg::pin_reach;
@@ -147,7 +147,7 @@ pub(super) fn backup_supply(
     })
 }
 
-/// The pins that an Ethernet PHY is on
+/// The pins that an Ethernet PHY is on, straight or behind a series resistor
 pub(super) fn phy_on(cx: &Ctx, part: PartId, names: &[String]) -> Option<Circuit> {
     let b = cx.board();
     let is_phy = |other: PartId| {
@@ -167,9 +167,9 @@ pub(super) fn phy_on(cx: &Ctx, part: PartId, names: &[String]) -> Option<Circuit
             let Some(net) = b.pin(*pin).net else {
                 return false;
             };
-            let there: Vec<PartId> = net_pins(b, net)
-                .map(|p| b.pin(p).part)
-                .filter(|other| *other != part && cx.fitted(*other) && is_phy(*other))
+            let there: Vec<PartId> = on_line(cx, part, net)
+                .into_iter()
+                .filter(|other| is_phy(*other))
                 .collect();
             phys.extend(there.iter().copied());
             !there.is_empty()

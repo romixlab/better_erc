@@ -38,6 +38,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
+- ERR-1: the MII erratum of the STM32H7 is found with series resistors before the PHY.
+
 ### Fixed
 
 - A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).

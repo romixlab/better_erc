@@ -19,12 +19,12 @@
 | Erratum | Circuit |
 |---|---|
 | RP2350-E9, input leakage | A switch takes a GPIO to a supply, and no resistor of 8.2 kΩ or less takes it back to ground |
-| STM32G0B1, G0C1, G431, G474, H725, L412, L422, L451, L452, L462: transitions on PC13 disturb the LSE oscillator | A crystal on PC14 and PC15 while PC13 carries a signal, on the packages the errata sheet names |
+| STM32G0B1, G0C1, G431, G474, H725, H742, H743, H753, L412, L422, L451, L452, L462: transitions on PC13 disturb the LSE oscillator | A crystal on PC14 and PC15 while PC13 carries a signal, on the packages the errata sheet names |
 | STM32F103xC/D/E, I2C analog filter locks the BUSY flag | The MCU is wired as an I2C controller; a suggestion, because firmware works around it |
 | STM32G431, G474: the four-wire JTAG port does not work without NJTRST | PB4 carries another signal, while TMS, TCK, TDI and TDO go to one connector; a suggestion, because SWD works |
 | STM32G474: signals on some pins disturb the output of VREFBUF | VREF+ has capacitors and nothing else, while PB10, PB11, PB13, PB14 or PD14 carries a signal |
 | STM32G0B1, G431, G474, H742, H743, H753: a dip of the supply can leave random values in the backup domain | VBAT is on the supply of the MCU, and a crystal is on PC14 and PC15; a suggestion. For the H742, H743 and H753 also a VBAT with a supply of its own |
-| STM32H742, H743, H753: MII does not work on PC2_C and PC3_C | An Ethernet PHY is on one of the two pins |
+| STM32H742, H743, H753: MII does not work on PC2_C and PC3_C | An Ethernet PHY is on one of the two pins, straight or behind a series resistor |
 | USB251xB, glitch on SDA and SCL during power-up | The hub shares its bus with another part, and nothing holds its reset low while the supply rises |
 
 **Why it matters.** Errata sheets are read once, when the part is chosen, if at all. The bugs they describe look like design faults on the bench and cost days: the circuit is right by the datasheet and still fails. The fix is usually a resistor, a pin choice or a firmware rule, cheap if known at schematic time and a rework if not.
