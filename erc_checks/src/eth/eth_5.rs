@@ -29,8 +29,8 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
+        // Not the part data: only jacks with the termination inside are judged by it
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[Param {
