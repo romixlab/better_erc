@@ -21,6 +21,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - PAS-1 names only the capacitors that serve the part, and gives what the pin takes in plain words (PAS-1).
 - PAS-1 also runs where the circuit shows no role of any passive (PAS-1).
 - PAS-1 quotes a sentence of the datasheet once when it asks for two things (PAS-1).
+- PAS-1 judges stated voltages and resistances where no dielectric is known, and notes parts it cannot judge (PAS-1).
 - A transformer whose ratio or primary inductance does not suit its flyback converter is reported (PAS-37).
 - An inductor that feeds a signal line or filters a converter above its self-resonance is reported (PAS-33).
 - Resistors whose current noise takes too much of the noise budget of an ADC are reported (PAS-24).
@@ -44,6 +45,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A debug connector on the cable side of a PoE device is a warning, unless its `own_supply` is stated (ETH-10).
 - A precision amplifier before a converter with a programmable gain is no longer compared with the reference (ANA-24).
 - A precision part whose buffer or filter also feeds another circuit is no longer reported (ANA-24, ANA-25).
+- A reset button with a capacitor beside it, behind a series resistor to the pin, is no longer reported (CLK-6).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).

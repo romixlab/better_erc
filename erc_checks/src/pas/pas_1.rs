@@ -2,7 +2,7 @@
 
 use crate::meta::*;
 use crate::required::{Case, selections};
-use crate::text::designators;
+use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::calc::leakage::worst;
 use erc_analysis::passive_tech::Stated;
@@ -28,8 +28,9 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
+        // Not PassiveTech: a stated voltage alone settles a selection on it. A note names the parts with
+        // too little known.
         Need::PartDb,
-        Need::PassiveTech,
     ],
     overlaps: &["DEC-5", "RAIL-8"],
     params: &[],
@@ -52,15 +53,62 @@ impl Check for Pas1 {
     }
 
     /// The pins whose datasheet says what kind of part they take: a finding where every part fitted there is known to
-    /// be of another kind. One of the right kind beside others is enough.
+    /// be of another kind. One of the right kind beside others is enough. A note names the parts at whose pins too
+    /// little is known to tell.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        selections(cx)
+        let selections = selections(cx);
+        note_undecided(cx, &selections);
+        selections
             .iter()
             .filter_map(|(case, parts)| {
                 let misses = misses(cx, case, parts);
                 (!misses.is_empty()).then(|| finding(cx, case, &misses))
             })
             .collect()
+    }
+}
+
+/// Notes the parts with a selection that no passive at the pin is known to meet and that one with too little known
+/// may meet
+fn note_undecided(cx: &Ctx, selections: &[(Case, Vec<PartId>)]) {
+    let mut at: BTreeSet<PartId> = BTreeSet::new();
+    let mut params: BTreeSet<&str> = BTreeSet::new();
+    for (case, parts) in selections {
+        for selection in &case.required.select {
+            let met: Vec<Option<bool>> = parts.iter().map(|p| meets(cx, *p, selection)).collect();
+            if met.contains(&None)
+                && !met.contains(&Some(true))
+                && !judged_elsewhere(cx, case, selection, parts)
+            {
+                at.insert(case.part);
+                params.insert(selection.param.name());
+            }
+        }
+    }
+    if at.is_empty() {
+        return;
+    }
+    let params: Vec<String> = params.iter().map(|p| p.replace('_', " ")).collect();
+    cx.note(format!(
+        "PAS-1: too little is known of the passives at {} to compare them with the datasheet ({}): add their MPN fields, or state it on the parts",
+        designators(cx, at),
+        and_list(&params)
+    ));
+}
+
+/// Whether a part meets the selection with each of its order codes; `None` when nothing tells
+fn meets(cx: &Ctx, part: PartId, selection: &Selection) -> Option<bool> {
+    let passive = cx.passive_tech().get(part)?;
+    let nominal = passive.number(passive.kind.main_value());
+    let met: Vec<Option<bool>> = passive
+        .each(selection.param)
+        .into_iter()
+        .map(|stated| selection.met_by(stated?.value(), nominal))
+        .collect();
+    if met.contains(&Some(false)) {
+        Some(false)
+    } else {
+        (!met.contains(&None)).then_some(true)
     }
 }
 
@@ -339,6 +387,42 @@ mod tests {
         assert!(found.starts_with("PAS-1:part C1|pin U1.3: "), "{found}");
         let found = one_capacitor(chip, "100n 50V X7R", ["/BIAS", "GND"]);
         assert_eq!(found, Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_rated_voltage_alone() {
+        // Nothing says what the capacitor is made of. Its voltage settles the selection at VBIAS; without one a note
+        // names U1
+        let pins: &[(&str, &str, &str)] = &[
+            ("VPWR", "power_in", "+3V3"),
+            ("GND", "power_in", "GND"),
+            ("VBIAS", "passive", "/BIAS"),
+        ];
+        let chip: Row = ("U1", "Interface_USB:TPD6S300A", "TPD6S300ARUKR", pins);
+        let found = one_capacitor(chip, "100n 16V", ["/BIAS", "GND"]);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].contains("a rated voltage of at least 35 V"), "{found:?}");
+        let notes = |value| {
+            let capacitor: Row = (
+                "C1",
+                "Device:C",
+                value,
+                &[("~", "passive", "/BIAS"), ("~", "passive", "GND")],
+            );
+            let design = netlist(&[chip, capacitor]);
+            let opts = crate::RunOptions::default();
+            let report = crate::run_with(&[&super::Pas1], &design, &opts).unwrap();
+            assert!(report.findings.is_empty(), "{:?}", report.findings);
+            let of_check = report.notes.iter().map(|n| n.message.clone());
+            of_check
+                .filter(|m| m.starts_with("PAS-1: "))
+                .collect::<Vec<_>>()
+        };
+        let unknown = notes("100n");
+        assert_eq!(unknown.len(), 1, "{unknown:?}");
+        assert!(unknown[0].contains("at U1 "), "{unknown:?}");
+        assert!(unknown[0].contains("rated voltage"), "{unknown:?}");
+        assert!(!notes("100n 50V").iter().any(|n| n.contains("rated voltage")));
     }
 
     #[test]
