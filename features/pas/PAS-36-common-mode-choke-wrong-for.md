@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pas/pas_36.rs
 ---
 
-Missing: the rated current; chokes other than ACT45B.
+Missing: the rated current; chokes without a stray inductance in the part data (only ACT45B has one).

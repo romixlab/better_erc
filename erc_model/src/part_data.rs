@@ -1192,6 +1192,40 @@ pub struct PartData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub rom_interfaces: Vec<RomInterface>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transformer: Option<ConverterTransformer>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary_sense: Option<PrimarySense>,
+}
+
+/// The transformer or coupled inductor of a switching converter
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConverterTransformer {
+    /// The inductance of the primary winding, henries
+    pub primary: Figure,
+    /// The turns of the primary winding for each turn of the main secondary one
+    pub ratio: Figure,
+}
+
+/// A flyback converter with its switch inside that measures its output at the primary winding, without an optocoupler.
+/// Its output voltage is `vref` times the feedback resistor over the reference resistor, divided by the turns ratio,
+/// less the drop of the rectifier. The figure `on_time_min` belongs to it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrimarySense {
+    /// The pin with the feedback resistor to the switching node, by name
+    pub feedback: String,
+    /// The pin with the reference resistor to ground, by name
+    pub reference: String,
+    pub vref: Figure,
+    /// The shortest time the switch stays off, seconds
+    pub off_time_min: Figure,
+    /// The lowest peak current of the switch, amperes
+    pub peak_min: Figure,
+    /// The absolute maximum voltage of the switching node
+    pub switch_max: Figure,
+    pub doc: String,
 }
 
 /// What a capacitor keeps of its capacitance at a DC voltage, by its maker's curve

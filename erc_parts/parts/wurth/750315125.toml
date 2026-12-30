@@ -1,0 +1,10 @@
+[docs]
+WE750315125 = "Würth Elektronik 750315125, WE-FLYLT flyback transformer, revision 004.001 (10 Nov 2022)"
+
+[[part]]
+name = "750315125"
+match = ["750315125*"]
+
+[part.transformer]
+primary = { min = 36e-6, typ = 40e-6, max = 44e-6, doc = "WE750315125 electrical properties p. 1" }
+ratio = { typ = 6.0, doc = "WE750315125 electrical properties p. 1" }

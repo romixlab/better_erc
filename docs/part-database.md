@@ -133,6 +133,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_current` | A | | The forward current that `luminous_intensity` is given at, as `typ` |
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
+| `noise_low_frequency` | V | | An ADC's input-referred noise from 0.1 Hz to 10 Hz, as an RMS value. Without a figure for that band, use the one of the lowest data rate that covers it, and name the rate and the gain in `doc` |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
@@ -366,6 +367,45 @@ doc = "DS5678 schematic p. 1"
 | `cable_taps` | The centre taps on the cable's side. Leave it out if they have no pads |
 | `poe` | `true` if the datasheet rates the part for power over Ethernet |
 | `windings` | One entry for each pair. `phy` holds its two pads on the PHY's side, the positive line first, and `cable` the pads that these lines lead to. For a jack with the transformer inside, `cable` holds the contacts of the jack, `"1"` to `"8"` |
+
+## Transformers of converters
+
+`[part.transformer]` describes the transformer or coupled inductor of a switching converter.
+
+```toml
+[part.transformer]
+primary = { min = 36e-6, typ = 40e-6, max = 44e-6, doc = "DS5690 electrical properties p. 1" }
+ratio = { typ = 6.0, doc = "DS5690 electrical properties p. 1" }
+```
+
+| Key | Meaning |
+|---|---|
+| `primary` | The inductance of the primary winding, in henries |
+| `ratio` | The turns of the primary winding for each turn of the main secondary one: `6.0` for 6:1, `0.5` for 1:2 |
+
+## Flyback converters that sense at the primary
+
+`[part.primary_sense]` describes a flyback converter with its switch inside that measures its output voltage at the primary winding, without an optocoupler. Its shortest on-time is the figure `on_time_min`.
+
+```toml
+[part.primary_sense]
+feedback = "RFB"
+reference = "RREF"
+vref = { min = 0.98, typ = 1.0, max = 1.02, doc = "DS5691 p. 3" }
+off_time_min = { typ = 350e-9, doc = "DS5691 p. 13" }
+peak_min = { min = 0.43, typ = 0.48, max = 0.53, doc = "DS5691 p. 3" }
+switch_max = { max = 150.0, doc = "DS5691 p. 2" }
+doc = "DS5691 output voltage p. 10"
+```
+
+| Key | Meaning |
+|---|---|
+| `feedback` | The name of the pin with the resistor to the switching node |
+| `reference` | The name of the pin with the resistor to ground |
+| `vref` | The voltage of the reference pin. The output voltage is `vref` times the feedback resistor over the reference resistor, divided by the turns ratio, less the drop of the rectifier |
+| `off_time_min` | The shortest time the switch stays off, in seconds |
+| `peak_min` | The lowest peak current of the switch, in amperes |
+| `switch_max` | The absolute maximum voltage of the switching node |
 
 ## Differential clock outputs
 

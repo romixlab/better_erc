@@ -10,6 +10,7 @@ light_load_skips = { is = true, doc = "8304FA low ripple Burst Mode operation p.
 vin = { min = 3.0, max = 100.0, doc = "8304FA p. 3" }
 vin_abs_max = { max = 100.0, doc = "8304FA p. 2" }
 load_min = { max = 0.005, doc = "8304FA minimum load requirement p. 16" }
+on_time_min = { typ = 160e-9, doc = "8304FA p. 3" }
 
 [[part.pin]]
 names = ["EN/UVLO"]
@@ -37,6 +38,16 @@ to = "ground"
 value = { min = 9.09e3, typ = 10e3, max = 11.0e3, doc = "8304FA p. 7" }
 doc = "8304FA p. 7"
 
+[part.primary_sense]
+feedback = "RFB"
+reference = "RREF"
+vref = { min = 0.98, typ = 1.0, max = 1.02, doc = "8304FA p. 3" }
+off_time_min = { typ = 350e-9, doc = "8304FA primary inductance requirement p. 13" }
+peak_min = { min = 0.43, typ = 0.48, max = 0.53, doc = "8304FA p. 3" }
+switch_max = { max = 150.0, doc = "8304FA p. 2" }
+doc = "8304FA output voltage p. 10"
+
 [[part.variant]]
 match = ["LT8304*-1*"]
 figures.load_min = { max = 0.02, doc = "8304FA minimum load requirement p. 16" }
+figures.on_time_min = { typ = 950e-9, doc = "8304FA p. 3" }

@@ -79,6 +79,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/bourns/mf-msmf.toml"),
     ),
     (
+        "bourns/rlb0914.toml",
+        include_str!("../../parts/bourns/rlb0914.toml"),
+    ),
+    (
         "bourns/srp1265cc.toml",
         include_str!("../../parts/bourns/srp1265cc.toml"),
     ),
@@ -645,6 +649,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/taiyo-yuden/mk.toml"),
     ),
     (
+        "taiyo-yuden/nrs.toml",
+        include_str!("../../parts/taiyo-yuden/nrs.toml"),
+    ),
+    (
         "tdk/act45b.toml",
         include_str!("../../parts/tdk/act45b.toml"),
     ),
@@ -1041,6 +1049,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "winbond/w25q128jv.toml",
         include_str!("../../parts/winbond/w25q128jv.toml"),
+    ),
+    (
+        "wurth/750315125.toml",
+        include_str!("../../parts/wurth/750315125.toml"),
     ),
     (
         "wurth/we-lan.toml",

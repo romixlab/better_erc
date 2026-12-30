@@ -26,6 +26,10 @@
 
 Report a resistor whose excess noise at the node exceeds the budget. The message gives the resistor's excess noise, its thermal noise over the same band (for scale), the budget and where the budget came from.
 
+better_erc (`erc_checks/src/pas/pas_24.rs`) judges the dividers in front of an ADC's inputs and reference, where the part data states the ADC's own low-frequency noise (`noise_low_frequency`). The voltage at the top comes from the rail or from the project file. A resistor without a stated noise index gets the one of its technology: `thick_film_noise` or `thin_film_noise`, which also holds for metal film. The finding is an estimate then. With another or an unknown technology in the divider, nothing is reported. Capacitors from the tap to ground take the noise above their corner frequency away. A divider in front of an ADC without that figure is not reported, and no intent of the board stands in for it: a limit that suits all boards would name nearly every divider.
+
+`thick_film_noise` is 0 dB, well inside the range up to 10 µV/V that Vishay gives for thick film. `thin_film_noise` is Vishay's upper limit for metal film. The default of `passive_share` is a chosen value.
+
 **Fix.** Use thin-film or metal-film resistors, or foil for the lowest noise. Where a thick-film part must stay, lower the DC across it, use a larger case, or filter the node after the divider (a reference's NR or filter pin, an RC before a buffer).
 
 **Relation.** ≈ `ANA-24`: that check follows a chain across stages and treats a noisy resistor as one weak stage among others. This check judges the resistor against the one part it serves and runs without the chain analysis.

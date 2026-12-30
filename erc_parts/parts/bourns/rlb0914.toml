@@ -1,0 +1,198 @@
+[docs]
+RLB = "Bourns RLB Series, Radial Lead Inductors, Rev. 02/26"
+
+[[part]]
+name = "RLB0914-3R3ML"
+match = ["RLB0914-3R3ML*"]
+
+[part.passive]
+srf = { is = 70000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-4R7ML"
+match = ["RLB0914-4R7ML*"]
+
+[part.passive]
+srf = { is = 50000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-6R8ML"
+match = ["RLB0914-6R8ML*"]
+
+[part.passive]
+srf = { is = 30000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-100KL"
+match = ["RLB0914-100KL*"]
+
+[part.passive]
+srf = { is = 20000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-120KL"
+match = ["RLB0914-120KL*"]
+
+[part.passive]
+srf = { is = 15000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-150KL"
+match = ["RLB0914-150KL*"]
+
+[part.passive]
+srf = { is = 10000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-180KL"
+match = ["RLB0914-180KL*"]
+
+[part.passive]
+srf = { is = 9500000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-220KL"
+match = ["RLB0914-220KL*"]
+
+[part.passive]
+srf = { is = 9000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-270KL"
+match = ["RLB0914-270KL*"]
+
+[part.passive]
+srf = { is = 8500000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-330KL"
+match = ["RLB0914-330KL*"]
+
+[part.passive]
+srf = { is = 8000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-390KL"
+match = ["RLB0914-390KL*"]
+
+[part.passive]
+srf = { is = 7000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-470KL"
+match = ["RLB0914-470KL*"]
+
+[part.passive]
+srf = { is = 6000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-560KL"
+match = ["RLB0914-560KL*"]
+
+[part.passive]
+srf = { is = 5000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-680KL"
+match = ["RLB0914-680KL*"]
+
+[part.passive]
+srf = { is = 4500000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-820KL"
+match = ["RLB0914-820KL*"]
+
+[part.passive]
+srf = { is = 4000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-101KL"
+match = ["RLB0914-101KL*"]
+
+[part.passive]
+srf = { is = 3500000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-121KL"
+match = ["RLB0914-121KL*"]
+
+[part.passive]
+srf = { is = 3000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-151KL"
+match = ["RLB0914-151KL*"]
+
+[part.passive]
+srf = { is = 2800000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-181KL"
+match = ["RLB0914-181KL*"]
+
+[part.passive]
+srf = { is = 2600000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-221KL"
+match = ["RLB0914-221KL*"]
+
+[part.passive]
+srf = { is = 2400000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-271KL"
+match = ["RLB0914-271KL*"]
+
+[part.passive]
+srf = { is = 2200000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-331KL"
+match = ["RLB0914-331KL*"]
+
+[part.passive]
+srf = { is = 2000000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-391KL"
+match = ["RLB0914-391KL*"]
+
+[part.passive]
+srf = { is = 1900000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-471KL"
+match = ["RLB0914-471KL*"]
+
+[part.passive]
+srf = { is = 1800000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-561KL"
+match = ["RLB0914-561KL*"]
+
+[part.passive]
+srf = { is = 1700000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-681KL"
+match = ["RLB0914-681KL*"]
+
+[part.passive]
+srf = { is = 1600000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-821KL"
+match = ["RLB0914-821KL*"]
+
+[part.passive]
+srf = { is = 1500000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }
+
+[[part]]
+name = "RLB0914-102KL"
+match = ["RLB0914-102KL*"]
+
+[part.passive]
+srf = { is = 1300000.0, doc = "RLB electrical characteristics, RLB0914 series p. 6, minimum" }

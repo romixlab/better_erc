@@ -458,6 +458,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
     key(
+        "noise_low_frequency",
+        "V",
+        Bound::Any,
+        "an ADC's input-referred noise from 0.1 Hz to 10 Hz, RMS",
+    ),
+    key(
         "offset_voltage",
         "V",
         Bound::Max,

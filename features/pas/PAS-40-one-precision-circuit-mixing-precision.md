@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pas/pas_40.rs
 ---
 
-Missing: capacitors (C0G beside X7R).
+Missing: capacitors: a C0G beside an X7R in one filter is not named as a mix, `PAS-6` reports the X7R alone.

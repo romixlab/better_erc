@@ -18,9 +18,17 @@
 
 **How to check.** From the regulator's topology and its `required` magnetics, compare with the inductors found on its switching nodes (one part with four pins and a coupling, or two parts), and the coupled part's ratio and coupling.
 
+better_erc (`erc_checks/src/pas/pas_37.rs`) judges flyback converters with their switch inside that measure the output at the primary winding, without an optocoupler. It needs the part data of the converter (`[part.primary_sense]`) and of the transformer (`[part.transformer]`), one transformer at the switching node and one rectified output. One finding names all that does not fit:
+
+- **The turns ratio.** The output is `VREF × RFB / RREF / ratio`, less the drop of the rectifier (`rectifier_drop_min` to `rectifier_drop_max`). It is more than `output_error` away from the voltage of the rail.
+- **The primary inductance.** At its lowest peak current the switch must stay on, and then off, for its shortest times. That takes at least `tON(MIN) × VIN(MAX) / ISW(MIN)` and `tOFF(MIN) × ratio × (VOUT + VF) / ISW(MIN)`.
+- **The voltage at the switch.** The highest input voltage and the output reflected through the ratio are together above the absolute maximum rating. The spike of the leakage inductance comes on top and is not counted.
+
+A converter with a plain inductor is not reported: some of these parts also work without isolation. The defaults of the three settings are chosen values: no source states them.
+
 **Fix.** The magnetics the design assumes, or the inductance recomputed for what is fitted.
 
-**References.** CC639; CCcpl.
+**References.** CC639; CCcpl; LT8304 data sheet, output voltage (p. 10-11), primary inductance requirement (p. 13) and turns ratio (p. 14) ([analog.com](https://www.analog.com/media/en/technical-documentation/data-sheets/8304fa.pdf)).
 
 <!-- berc:generated (written by `just book`) -->
 <!-- berc:generated-end -->
