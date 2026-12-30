@@ -174,4 +174,17 @@ mod tests {
         );
         assert!(found(Some(false)).is_empty());
     }
+
+    #[test]
+    fn the_order_code_selects_the_mode() {
+        // An RT5760A leaves out pulses at light load, an RT5760D keeps its frequency
+        let found = |code: &str| {
+            let sheet =
+                include_str!("../../../test_schematics/sources/pas-9_singing_capacitors.kicad_sch")
+                    .replace("LV2862XLVDDCR", code);
+            crate::testing::fingerprints_of(&super::Pas9, &sheet)
+        };
+        assert_eq!(found("RT5760AHGH6F"), ["PAS-9:part C1|part U1"]);
+        assert!(found("RT5760DHGH6F").is_empty());
+    }
 }
