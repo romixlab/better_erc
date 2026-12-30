@@ -672,7 +672,11 @@ mod tests {
             panic!("{old:?}");
         };
         assert_eq!(found.severity(), crate::Severity::Suggestion);
-        assert!(found.message.starts_with("R7 and R8: "), "{}", found.message);
+        assert!(
+            found.message.starts_with("R7 and R8: "),
+            "{}",
+            found.message
+        );
     }
 
     #[test]

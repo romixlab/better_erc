@@ -178,7 +178,8 @@ mod tests {
     #[test]
     fn both_kinds_in_one_message() {
         let name = "dbg-12_rework_footprints";
-        let report = crate::testing::report_with(&super::Dbg12, name, &crate::RunOptions::default());
+        let report =
+            crate::testing::report_with(&super::Dbg12, name, &crate::RunOptions::default());
         let message = &report.candidates[0].message;
         assert!(message.contains("a channel of U1;"), "{message}");
         assert!(message.contains("and U3.3 ("), "{message}");
