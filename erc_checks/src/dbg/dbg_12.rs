@@ -85,14 +85,24 @@ fn bare_channels(cx: &Ctx) -> BTreeMap<PartId, Vec<[PinId; 2]>> {
     out
 }
 
-/// Whether a resistor, jumper or net tie, fitted or not, has one end on each net
+/// Whether a resistor, jumper or net tie, fitted or not, has one end on each net. Of a resistor array one element must:
+/// an array with pull-ups for both nets goes around nothing.
 fn bypassed(cx: &Ctx, x: NetId, y: NetId) -> bool {
     let b = cx.board();
     net_pins(b, x).any(|pin| {
         let part = b.pin(pin).part;
         let class = cx.classes().get(part);
-        (class.is_resistor() || class.is_dc_tie())
-            && b.part(part).pins.iter().any(|p| b.pin(*p).net == Some(y))
+        let on_both = b.part(part).pins.iter().any(|p| b.pin(*p).net == Some(y));
+        // No edges: the array is not fitted, or its elements are not known
+        let mut ends = cx
+            .conduction()
+            .edges_at(x)
+            .filter(|edge| edge.part == part)
+            .map(|edge| edge.far(x))
+            .peekable();
+        on_both
+            && (class.is_dc_tie()
+                || class.is_resistor() && (ends.peek().is_none() || ends.any(|end| end == y)))
     })
 }
 
@@ -173,6 +183,13 @@ mod tests {
         // 0 Ω around both channels), U4 (its strap has a pull-down), U5 (a translator with a direction pin)
         let found = crate::testing::fingerprints(&super::Dbg12, "dbg-12_rework_footprints");
         assert_eq!(found, ["DBG-12:part U1|part U3"], "{found:?}");
+    }
+
+    #[test]
+    fn an_array_of_pull_ups_is_no_bypass() {
+        // RN1 pulls up both sides of both channels of U1
+        let found = crate::testing::fingerprints(&super::Dbg12, "dbg-12_pull_up_array");
+        assert_eq!(found, ["DBG-12:part U1"], "{found:?}");
     }
 
     #[test]

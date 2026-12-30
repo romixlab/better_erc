@@ -39,6 +39,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
 - ERR-1: the MII erratum of the STM32H7 is found with series resistors before the PHY.
+- DBG-12: a resistor array that pulls up both sides of a translator no longer counts as a bypass.
 
 ### Fixed
 
