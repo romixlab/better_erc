@@ -290,6 +290,12 @@ pub const FIGURES: &[FigureKey] = &[
         "how far off a crystal's frequency is at 25 °C, as a fraction",
     ),
     key(
+        "fuse_rerating_70",
+        "",
+        Bound::Any,
+        "the current a one-time fuse carries at 70 °C, as a fraction of what it carries at 25 °C",
+    ),
+    key(
         "gain",
         "",
         Bound::Any,

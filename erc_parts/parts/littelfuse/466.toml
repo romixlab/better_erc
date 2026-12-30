@@ -4,6 +4,9 @@ LITTELFUSE-466 = "Littelfuse 466 Series 1206 fast-acting fuse, revised 06/21/23"
 [[part]]
 name = "Littelfuse 466"
 
+[part.figures]
+fuse_rerating_70 = { typ = 0.8, doc = "LITTELFUSE-466 p. 2, temperature re-rating curve" }
+
 [[part.variant]]
 match = ["0466.125*"]
 figures.melting_i2t = { typ = 0.00064, doc = "LITTELFUSE-466 p. 1, nominal" }

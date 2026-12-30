@@ -1,0 +1,61 @@
+[docs]
+BEL-C1T = "Bel Fuse Type C1T, 1206 slow-blow chip fuse, Rev. C1T, January 2019"
+
+[[part]]
+name = "Bel C1T"
+match = ["0685T*"]
+
+[part.figures]
+fuse_rerating_70 = { typ = 0.98, doc = "BEL-C1T p. 2, read from the temperature derating curve" }
+
+[[part.variant]]
+match = ["0685T0750*"]
+figures.melting_i2t = { typ = 0.06, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T1000*"]
+figures.melting_i2t = { typ = 0.12, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T1250*"]
+figures.melting_i2t = { typ = 0.2, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T1500*"]
+figures.melting_i2t = { typ = 0.23, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T2000*"]
+figures.melting_i2t = { typ = 0.63, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T2500*"]
+figures.melting_i2t = { typ = 1.07, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T3000*"]
+figures.melting_i2t = { typ = 1.64, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T3500*"]
+figures.melting_i2t = { typ = 2.28, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T4000*"]
+figures.melting_i2t = { typ = 2.56, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T5000*"]
+figures.melting_i2t = { typ = 5.3, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T6000*"]
+figures.melting_i2t = { typ = 6.0, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T7000*"]
+figures.melting_i2t = { typ = 6.9, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
+
+[[part.variant]]
+match = ["0685T8000*"]
+figures.melting_i2t = { typ = 8.0, doc = "BEL-C1T p. 2, nominal at 10 times the rated current" }
