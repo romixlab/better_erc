@@ -54,7 +54,9 @@ impl Bridge {
                 .filter(|p| wanted(b.pin(*p).function_text()))
                 .collect()
         };
-        if named(&|n| usb_data(n).is_some()).is_empty() {
+        // The FT2232H calls its USB lines DM and DP, which alone say nothing of USB
+        let ft2232h = is_ft2232h(cx, part);
+        if !ft2232h && named(&|n| usb_data(n).is_some()).is_empty() {
             return Vec::new();
         }
         let bridge = Bridge {
@@ -69,7 +71,7 @@ impl Bridge {
         if !bridge.tx.is_empty() && !bridge.rx.is_empty() && has_modem {
             return vec![bridge];
         }
-        if !is_ft2232h(cx, part) {
+        if !ft2232h {
             return Vec::new();
         }
         ["A", "B"]

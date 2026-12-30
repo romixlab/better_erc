@@ -213,6 +213,23 @@ mod tests {
     }
 
     #[test]
+    fn channels_of_an_ft2232h() {
+        // Its USB pins are DM and DP, and the channel is known by the datasheet: channel A only
+        let report = crate::testing::report_with(
+            &super::Ser21,
+            "ser-21_transistor_circuits",
+            &RunOptions::default(),
+        );
+        let found: Vec<_> = report
+            .candidates
+            .iter()
+            .filter(|f| f.fingerprint.contains("part U7"))
+            .collect();
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].message.contains("ADBUS2"), "{}", found[0].message);
+    }
+
+    #[test]
     fn a_note_on_another_board_explains_nothing() {
         let bridges = "ser-21_modem_lines";
         let design = crate::testing::linked("drv-9_relay_flyback", bridges);
