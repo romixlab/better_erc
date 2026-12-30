@@ -256,7 +256,7 @@ mod tests {
         assert_eq!(
             found,
             [
-                "MUX-8:net +5V|net /FAULT|part U1",
+                "MUX-8:net /+5V|net /FAULT|part U1",
                 "MUX-8:net /ENCODER|part U1|part U5",
             ],
             "{found:?}"
