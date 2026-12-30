@@ -28,6 +28,8 @@
 //! - [`names`]: the name grammar beyond power: active-low markers, differential halves, numbered families, GPIO
 //!   numbers and UART lines of pin names, names normalised for comparison.
 //! - [`divider`]: resistive voltage dividers with their ratios.
+//! - [`chain`]: the stages a measured quantity passes through on its way to a converter.
+//! - [`class_figures`]: which figures a stage of a chain has, how each is referred to the converter and combined.
 //! - [`fixed_output`]: the output voltage a regulator's part number states.
 //! - [`i2c_address`]: the addresses a part answers at, from its straps and the part data.
 //! - [`i2c_capacitance`]: the estimated capacitance of an I2C bus segment.
@@ -41,7 +43,9 @@ pub mod analog;
 pub mod bundle;
 pub mod buses;
 pub mod calc;
+pub mod chain;
 pub mod class;
+pub mod class_figures;
 pub mod conduction;
 pub mod connector;
 pub mod controller;
