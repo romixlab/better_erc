@@ -7,4 +7,4 @@ code:
   - erc_checks/src/leak/leak_6.rs
 ---
 
-Missing: pulls inside parts, such as those the firmware turns on in an MCU.
+Missing: pulls that the firmware turns on in an MCU.

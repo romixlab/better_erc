@@ -12,15 +12,15 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The absolute maximum of the current that all pins of an MCU source or sink together (the part database), the LEDs and resistors between its outputs and the rails, the rail voltages, and the forward voltages of the LEDs (the part database, else their colour).
+**Looks at.** The absolute maximum of the current that all pins of an MCU, an I/O expander or a logic part source or sink together (the part database), the LEDs and resistors between its outputs and the rails, the rail voltages, and the forward voltages of the LEDs (the part database, else their colour).
 
-**What it catches.** The sum of the currents that an MCU's pins source or sink at the same time exceeding the total for the part, although each pin stays within its own limit.
+**What it catches.** The sum of the currents that the pins of one part source or sink at the same time exceeding the total for the part, although each pin stays within its own limit.
 
 **Why it matters.** Datasheets limit not just each pin but the total through the supply and ground pins: the STM32G0B1 allows 15 mA per pin but 80 mA sourced by all IOs together (STM32G0B1 Table 22). Beyond that, VOH and VOL move out of spec on every pin of the bank, and the bond wires and on-chip supply rail degrade.
 
 **Example.** Eight red LEDs with 82 Ω from one STM32G0B1 to ground: 13.4 mA each at 3.3 V and 107 mA together, above the 80 mA total, although no pin is above 15 mA.
 
-**How to check.** For each part with `io_source_total` or `io_sink_total` in the [part database](../../part-database.md), take the current of every output and port at one level as `LOGIC-6` does, and add them up: all pins high for the sourced total, all low for the sunk one. A load that two pins share counts once. The sum is the worst case, with everything on at the same time. The one of the two sums that exceeds its limit by the higher factor is reported. Without part data an LED has the highest usual voltage of its colour, so the current is a low estimate. A resistor straight to a rail counts only for a pin that surely drives. The limit of a single supply pin or port is not judged, and loads whose resistance is not known (relay coils, buzzers, motors) are not counted.
+**How to check.** For each part with `io_source_total` or `io_sink_total` in the [part database](../../part-database.md), take the current of every output and port at one level as `LOGIC-6` does, and add them up. Where a datasheet limits the current through the supply and ground pins instead, as for shift registers and buffers, that figure is the total. All pins are high for the sourced total and low for the sunk one. A load that two pins share counts once. The sum is the worst case, with everything on at the same time. The one of the two sums that exceeds its limit by the higher factor is reported. Without part data an LED has the highest usual voltage of its colour, so the current is a low estimate. A resistor straight to a rail counts only for a pin that surely drives. The limit of a single supply pin or port is not judged, and loads whose resistance is not known (relay coils, buzzers, motors) are not counted.
 
 **Fix.** Sink instead of source where the limit is asymmetric, drive LEDs through transistors or an LED driver, lower the currents, or spread loads over banks.
 
