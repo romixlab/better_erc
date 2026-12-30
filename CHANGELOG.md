@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Variants that differ only in the type of an IC are listed; an MCU with an EEPROM is not (DBG-15).
 - Translators without a bypass footprint and straps without a resistor are listed as candidates (DBG-12).
 - MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
+- Contact ratings also come from the part data, with figures for six connector types (CONN-6, CONN-11).
 
 ## [0.35.0] - 2026-12-30
 

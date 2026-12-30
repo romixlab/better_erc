@@ -1,7 +1,7 @@
 //! `CONN-6` Spare connector pins that could carry power
 
 use super::conn_11::{Load, loads};
-use super::conn_12_rating::connector_fact;
+use super::conn_12_rating::{ContactRating, contact_rating};
 use super::conn_18_rows::own_pinout;
 use super::connectors;
 use crate::component::SAME_REL;
@@ -28,7 +28,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Conduction,
         Need::Project("nets.current"),
-        Need::Project("connectors.contact_current"),
     ],
     overlaps: &[],
     params: &[Param {
@@ -45,25 +44,20 @@ impl Check for Conn6 {
         &META
     }
 
-    /// The connectors whose pinout the designer chose, with `contact_current` in the project file and at least one
-    /// contact left open: a supply or ground net that loads each of its contacts above `max_share` of the rating.
+    /// The connectors whose pinout the designer chose, with a contact rating in the project file or the part data and at
+    /// least one contact left open: a supply or ground net that loads each of its contacts above `max_share` of the rating.
     /// Above the rating itself is `CONN-11`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         connectors(cx)
             .into_iter()
             .filter(|part| own_pinout(cx, *part))
-            .filter_map(|part| {
-                let facts = cx
-                    .config()
-                    .connectors
-                    .get(&cx.board().part(part).designator)?;
-                judge(cx, part, facts.contact_current?)
-            })
+            .filter_map(|part| judge(cx, part, contact_rating(cx, part)?))
             .collect()
     }
 }
 
-fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
+fn judge(cx: &Ctx, part: PartId, rating: ContactRating) -> Option<Finding> {
+    let rated = rating.amperes;
     let b = cx.board();
     let spare = b
         .part(part)
@@ -113,7 +107,7 @@ fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
         .fact(
             format!("{reference} contact rating"),
             amperes(rated),
-            connector_fact(cx, part, "contact_current"),
+            rating.source,
         )
         .fact("max_share", max_share, cx.param_source(&META, "max_share"))
         .input(format!("{reference}.contact_current"), rated)
@@ -154,5 +148,13 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn ratings_from_the_part_data() {
+        // J1 (FFC2A32, 0.5 A) carries 450 mA on one contact each way with contacts open. Right: J2 of the same type
+        // spreads it over two each, J3 (XT30PW-M) has no spare contact, J4 is of a type without data
+        let found = crate::testing::fingerprints(&super::Conn6, "conn-6_rated_types");
+        assert_eq!(found, ["CONN-6:net +5V_A|net GND|part J1"], "{found:?}");
     }
 }

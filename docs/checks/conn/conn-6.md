@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The contacts left open on each connector with a pinout of the board's own, its contact rating (`contact_current` under `[connectors.REF]` in the project file), the current of each supply and ground net (`current` under `[nets]`), and the number of contacts on each net.
+**Looks at.** The contacts left open on each connector with a pinout of the board's own, its contact rating (`contact_current` under `[connectors.REF]` in the project file, else in the [part data](../../part-database.md)), the current of each supply and ground net (`current` under `[nets]`), and the number of contacts on each net.
 
 **What it catches.** A connector with open contacts while a supply or ground net loads its own contacts close to their rating.
 
