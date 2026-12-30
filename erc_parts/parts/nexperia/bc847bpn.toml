@@ -1,0 +1,13 @@
+[docs]
+BC847BPN = "Nexperia BC847BPN, 15 July 2026"
+
+[[part]]
+name = "BC847BPN"
+match = ["BC847BPN*"]
+
+[part.pads]
+names = { 1 = "E1", 2 = "B1", 3 = "C2", 4 = "E2", 5 = "B2", 6 = "C1" }
+doc = "BC847BPN table 2 p. 2"
+
+[part.figures]
+switch_current_max = { max = 0.1, doc = "BC847BPN table 5 p. 3, per transistor" }

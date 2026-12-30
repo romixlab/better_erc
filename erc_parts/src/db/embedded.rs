@@ -131,6 +131,14 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/diodes/hds10m.toml"),
     ),
     (
+        "diodes/mmbt4403.toml",
+        include_str!("../../parts/diodes/mmbt4403.toml"),
+    ),
+    (
+        "diodes/mmbta42.toml",
+        include_str!("../../parts/diodes/mmbta42.toml"),
+    ),
+    (
         "diodes/mmsz52bs.toml",
         include_str!("../../parts/diodes/mmsz52bs.toml"),
     ),
@@ -174,6 +182,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "gigadevice/gd25q128e.toml",
         include_str!("../../parts/gigadevice/gd25q128e.toml"),
+    ),
+    (
+        "goodark/gsfw0201.toml",
+        include_str!("../../parts/goodark/gsfw0201.toml"),
+    ),
+    (
+        "goodark/s3134k.toml",
+        include_str!("../../parts/goodark/s3134k.toml"),
     ),
     (
         "infineon/bsc027n06ls5.toml",
@@ -280,6 +296,14 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/nexperia/bat54cw.toml"),
     ),
     (
+        "nexperia/bc847bpn.toml",
+        include_str!("../../parts/nexperia/bc847bpn.toml"),
+    ),
+    (
+        "nexperia/bc847bs.toml",
+        include_str!("../../parts/nexperia/bc847bs.toml"),
+    ),
+    (
         "nexperia/bss138bks.toml",
         include_str!("../../parts/nexperia/bss138bks.toml"),
     ),
@@ -370,6 +394,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "onsemi/mmbt3904l.toml",
         include_str!("../../parts/onsemi/mmbt3904l.toml"),
+    ),
+    (
+        "onsemi/mmbta42l.toml",
+        include_str!("../../parts/onsemi/mmbta42l.toml"),
     ),
     (
         "onsemi/ncp1117.toml",
