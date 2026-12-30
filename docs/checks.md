@@ -512,7 +512,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="usb-9" class="berc-done"></a>🛑 `USB-9` CC1 and CC2 tied together on a receptacle · impl: easy (netlist) · [📖](checks/usb/usb-9.md) <!-- 21 Oct 2026 -->
 - <a id="usb-10" class="berc-done"></a>🛑 `USB-10` Plug or captive cable with Rd on both CC pins · impl: easy (IMP-6) · [📖](checks/usb/usb-10.md) <!-- 21 Oct 2026 -->
 - <a id="usb-11" class="berc-done"></a>🛑 `USB-11` Type-C USB 2.0 wired to one orientation only · impl: easy (netlist) · [📖](checks/usb/usb-11.md) <!-- 21 Oct 2026 -->
-- <a id="usb-12" class="berc-in-progress"></a>⚠️ `USB-12` Self-powered USB device without VBUS detection · impl: hard (NET-8, NET-12) · [📖](checks/usb/usb-12.md) <!-- 21 Oct 2026 -->
+- <a id="usb-12" class="berc-done"></a>⚠️ `USB-12` Self-powered USB device without VBUS detection · impl: hard (NET-8, NET-12) · [📖](checks/usb/usb-12.md) <!-- 21 Oct 2026 -->
 - <a id="usb-13" class="berc-done"></a>🛑 `USB-13` VBUS straight into a sense pin above its rating · impl: mid (NET-7, CFG-2, RPT-6) · [📖](checks/usb/usb-13.md) <!-- 21 Oct 2026 -->
 - <a id="usb-14" class="berc-in-progress"></a>🛑 `USB-14` USB hub straps or VBUS detect not per the datasheet · impl: hard (NET-7, CFG-2, CFG-5) · [📖](checks/usb/usb-14.md) <!-- 21 Oct 2026 -->
 - <a id="usb-15" class="berc-done"></a>🛑 `USB-15` Type-C SuperSpeed pairs without an orientation mux · impl: mid (NET-7, NET-10) · [📖](checks/usb/usb-15.md) <!-- 21 Oct 2026 -->

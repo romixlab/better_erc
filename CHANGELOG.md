@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- Self-powered USB devices: a port with VBUS open is a finding; a pull-up on D- counts too (USB-12).
 - USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
 
 ## [0.35.0] - 2026-12-30
