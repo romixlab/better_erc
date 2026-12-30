@@ -9,7 +9,7 @@ use crate::Ctx;
 use crate::finding::FindingBuilder;
 use crate::meta::CheckMeta;
 use crate::project_file::nets::toml_key;
-use erc_analysis::conduction::Element;
+use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
@@ -194,24 +194,52 @@ pub(crate) fn switched_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> 
     current_through(cx, link, &BTreeSet::from([part]))
 }
 
-/// The current through one transistor of a package with several, between two nets, as [`switched_current`] has it for a
-/// package with one. `None` when another transistor of the package is at the load's net too.
+/// The stated current of the load behind one transistor of a package with several, from its drain or collector to its
+/// source or emitter net. The current stated for the supply does not count, because the others of the package may take
+/// a part of it. `None` when another transistor may feed the load too.
 pub(crate) fn switched_current_in(
     cx: &Ctx,
     part: PartId,
-    ends: (NetId, NetId),
+    (a, b): (NetId, NetId),
 ) -> Option<SeriesCurrent> {
-    let own = || cx.feeds().links.iter().filter(|l| l.part == part);
-    let mut between = own().filter(|l| (l.a, l.b) == ends || (l.b, l.a) == ends);
-    let (Some(link), None) = (between.next(), between.next()) else {
-        return None;
+    let parts = BTreeSet::from([part]);
+    let transistors = || {
+        cx.conduction()
+            .edges
+            .iter()
+            .filter(|e| matches!(e.element, Element::Transistor { .. }))
     };
-    if link.kind != LinkKind::Transistor {
+    let is_own = |e: &Edge| e.part == part && (e.a, e.b) == (a, b);
+    if transistors().filter(|e| is_own(e)).count() != 1 {
         return None;
     }
-    let current = current_through(cx, link, &BTreeSet::from([part]))?;
-    let at_load = own().filter(|l| l.a == current.to || l.b == current.to);
-    (at_load.count() == 1).then_some(current)
+    // The feeds have no link for a package whose pins are `D1`, `S1`, `D2`, `S2`
+    let link = Link {
+        part,
+        kind: LinkKind::Transistor,
+        a,
+        b,
+        ohms: None,
+        forward: None,
+    };
+    let SeriesCurrent { from, to, .. } = current_through(cx, &link, &parts)?;
+    let load = rail_beside(cx, to, &parts);
+    let beside = transistors().filter(|e| !is_own(e)).any(|e| {
+        let far = match (load.contains(&e.a), load.contains(&e.b)) {
+            (true, false) => e.b,
+            (false, true) => e.a,
+            _ => return false,
+        };
+        !cx.power().is_ground(far)
+    });
+    if beside {
+        return None;
+    }
+    Some(SeriesCurrent {
+        stated: Stated::largest(cx, &load)?,
+        from,
+        to,
+    })
 }
 
 /// The stated current through a link that is, with the others of `parts` in parallel, the only way between its two

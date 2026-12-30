@@ -24,7 +24,7 @@
 
 I²·R times the thermal resistance from junction to ambient, on top of the hottest `ambient` of the project (25 °C when none is stated, a chosen value), must not exceed the highest junction temperature. The thermal resistance holds for the datasheet's board, often a square inch of copper, so a small footprint gets hotter than this says.
 
-The MOSFETs of one package heat each other. When two of them carry a stated current, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
+The MOSFETs of one package heat each other. On the high side of such a package only the current stated for the load of each MOSFET counts, not that of their common supply. When two of them carry a stated current, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
 
 MOSFETs of one part number in parallel from one net to ground, with one gate net, are taken to share the current evenly. The hottest of them carries at least that much, so a finding holds however they really share it. MOSFETs of different part numbers or with different gate nets are not judged.
 
