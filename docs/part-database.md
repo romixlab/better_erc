@@ -441,6 +441,9 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 | `mode` | The pins that select where the configuration comes from. They have no pull inside. Leave the key out for a hub without them |
 | `straps_when_low` | The pin of `mode` that makes the hub read its straps when it is low. Needed beside `non_removable` |
 | `non_removable` | The pins that give the number of ports with soldered devices, counted from port 1, as a binary number with its lowest bit first |
+| `bus_powered_when_high` | The pin of `mode` that selects bus-powered operation when it is high and self-powered operation when it is low, while the hub reads its straps |
+| `lines_high_disable` | `true` if pull-ups on both data lines of a port turn the port off at reset, while the hub reads its straps |
+| `charging` | The straps that let a port charge a device: `pins`, one for each port and on when high, `amps`, the current that VBUS of such a port has to give, and `doc` |
 
 ## ROM bootloader interfaces
 

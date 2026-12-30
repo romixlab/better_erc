@@ -1,5 +1,6 @@
 //! `USB-14` USB hub straps or VBUS detect not per the datasheet
 
+use super::hub_modes::{charging_ports, disabled_ports, power_mode};
 use super::usb_vbus::joined;
 use super::usb_vbus_ports::usb_kind;
 use crate::boot::boot_pins::{Level, level};
@@ -9,7 +10,7 @@ use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Limits, Mode};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::named_pins;
+use erc_analysis::pins::{PinUse, named_pins};
 use erc_model::part_data::{PartEntry, UsbHub};
 use erc_model::{NetId, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
@@ -45,19 +46,19 @@ const LINE: Limits = Limits {
 const CONVERTERS_MAX: usize = 4;
 
 /// A hub on the board
-struct Hub<'a> {
-    part: PartId,
-    data: &'a UsbHub,
+pub(super) struct Hub<'a> {
+    pub part: PartId,
+    pub data: &'a UsbHub,
     entry: &'a PartEntry,
 }
 
 /// What the data lines of a port reach
 #[derive(Default)]
-struct Reached {
+pub(super) struct Reached {
     /// USB connectors
-    connectors: BTreeSet<PartId>,
+    pub connectors: BTreeSet<PartId>,
     /// MCUs, SoCs, FPGAs and other hubs
-    devices: BTreeSet<PartId>,
+    pub devices: BTreeSet<PartId>,
 }
 
 impl Check for Usb14 {
@@ -65,8 +66,8 @@ impl Check for Usb14 {
         &META
     }
 
-    /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and the straps
-    /// of the soldered ports against what each port goes to
+    /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and what the
+    /// straps say of the soldered ports, the supply, the ports that are off and those that charge
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.part_data()
             .entries
@@ -83,6 +84,9 @@ impl Check for Usb14 {
                     vbus_detect(cx, &hub),
                     open_straps(cx, &hub),
                     soldered_ports(cx, &hub),
+                    power_mode(cx, &hub),
+                    disabled_ports(cx, &hub),
+                    charging_ports(cx, &hub),
                 ]
             })
             .flatten()
@@ -91,7 +95,7 @@ impl Check for Usb14 {
 }
 
 impl Hub<'_> {
-    fn pin(&self, cx: &Ctx, name: &str) -> Option<PinId> {
+    pub fn pin(&self, cx: &Ctx, name: &str) -> Option<PinId> {
         match named_pins(cx.view(), self.part, &[name.to_owned()])[..] {
             [pin] => Some(pin),
             _ => None,
@@ -108,7 +112,7 @@ impl Hub<'_> {
     }
 
     /// Whether resistors hold a strap high; `None` for one pulled both ways, held by nothing or by another part
-    fn reads(&self, cx: &Ctx, name: &str) -> Option<bool> {
+    pub fn reads(&self, cx: &Ctx, name: &str) -> Option<bool> {
         let held = self.level(cx, self.pin(cx, name)?);
         match (held.up.is_empty(), held.down.is_empty()) {
             (false, true) => Some(true),
@@ -118,12 +122,26 @@ impl Hub<'_> {
     }
 
     /// The hub configures itself from its straps
-    fn reads_straps(&self, cx: &Ctx) -> bool {
+    pub fn reads_straps(&self, cx: &Ctx) -> bool {
         let selects = self.data.straps_when_low.as_ref();
         selects.is_some_and(|pin| self.reads(cx, pin) == Some(false))
     }
 
-    fn reached(&self, cx: &Ctx, lines: &[String]) -> Reached {
+    /// The one rail on the hub's supply pins
+    pub fn supply(&self, cx: &Ctx) -> Option<NetId> {
+        let b = cx.board();
+        let rails: BTreeSet<NetId> = b
+            .part(self.part)
+            .pins
+            .iter()
+            .filter(|p| cx.pins().what(**p) == Some(PinUse::Supply))
+            .filter_map(|p| b.pin(*p).net)
+            .filter(|net| cx.power().is_rail(*net))
+            .collect();
+        rails.first().copied().filter(|_| rails.len() == 1)
+    }
+
+    pub fn reached(&self, cx: &Ctx, lines: &[String]) -> Reached {
         let b = cx.board();
         let mut out = Reached::default();
         for net in named_pins(cx.view(), self.part, lines)
@@ -157,7 +175,7 @@ impl Hub<'_> {
         out
     }
 
-    fn finding<'c, 'a>(&self, cx: &'c Ctx<'a>, key: &str) -> FindingBuilder<'c, 'a> {
+    pub fn finding<'c, 'a>(&self, cx: &'c Ctx<'a>, key: &str) -> FindingBuilder<'c, 'a> {
         let name = &cx.board().part(self.part).designator;
         cx.finding(&META).part(self.part).key(key).fact(
             format!("{name} configuration"),
@@ -222,17 +240,21 @@ fn vbus_detect(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     )
 }
 
-/// Whether a rail comes from a connector's VBUS and nothing else: through converters with one power input each
-fn made_from_vbus(cx: &Ctx, connector: PartId, rail: NetId) -> bool {
+/// The nets of a connector's VBUS contacts
+pub(super) fn vbus_contacts(cx: &Ctx, connector: PartId) -> Vec<NetId> {
     let b = cx.board();
-    let contacts = b
-        .part(connector)
+    b.part(connector)
         .pins
         .iter()
         .map(|pin| b.pin(*pin))
         .filter(|pin| pin.name.to_uppercase().starts_with("VBUS"))
-        .filter_map(|pin| pin.net);
-    let vbus = joined(cx, contacts, true);
+        .filter_map(|pin| pin.net)
+        .collect()
+}
+
+/// Whether a rail comes from a connector's VBUS and nothing else: through converters with one power input each
+fn made_from_vbus(cx: &Ctx, connector: PartId, rail: NetId) -> bool {
+    let vbus = joined(cx, vbus_contacts(cx, connector), true);
     let mut net = rail;
     for _ in 0..=CONVERTERS_MAX {
         if vbus.contains(&net) {
@@ -352,6 +374,24 @@ mod tests {
                 "USB-14:part U2",
                 "USB-14:part U3",
                 "USB-14:part U4"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn hub_power_and_ports() {
+        // U1: self-powered by its straps, but the hub and the port J2 have the host's VBUS alone. U4: bus-powered, on
+        // the supply jack J4. U6: port 1 turned off by pull-ups, with J6 on it. U8: charging at J9 behind the switch
+        // U9 with a limit below 1.5 A. Right: U10 bus-powered from VBUS, U12 on a jack with charging behind U13
+        let found = crate::testing::fingerprints(&super::Usb14, "usb-14_hub_power_modes");
+        assert_eq!(
+            found,
+            [
+                "USB-14:part U1",
+                "USB-14:part U4",
+                "USB-14:part U6",
+                "USB-14:part U8"
             ],
             "{found:?}"
         );

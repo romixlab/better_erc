@@ -1,6 +1,7 @@
 //! `USB` - USB and Type-C: CC terminations, shield terminations, CC pins tied, Rd on a plug's VCONN, USB 2.0 rows,
 //! VBUS and ground contacts, UCPD dead-battery straps; Type-C contacts by number or name ([`erc_analysis::connector`])
 
+mod hub_modes;
 mod usb_1;
 mod usb_10;
 mod usb_11;

@@ -789,6 +789,23 @@ impl Problems<'_> {
         for port in &hub.ports {
             self.names("usb_hub.ports", port);
         }
+        if hub
+            .bus_powered_when_high
+            .as_ref()
+            .is_some_and(|pin| !hub.mode.contains(pin))
+        {
+            self.add("usb_hub.bus_powered_when_high", "not a pin of `mode`");
+        }
+        if let Some(charging) = &hub.charging {
+            self.names("usb_hub.charging.pins", &charging.pins);
+            if charging.pins.len() != hub.ports.len() {
+                self.add("usb_hub.charging.pins", "not one for each port");
+            }
+            if !charging.amps.is_finite() || charging.amps <= 0.0 {
+                self.add("usb_hub.charging.amps", "not a current above zero");
+            }
+            self.doc("usb_hub.charging", &charging.doc);
+        }
         self.names(
             "usb_hub.vbus_detect",
             std::slice::from_ref(&hub.vbus_detect),
@@ -1507,6 +1524,8 @@ vbus_detect = "VBUS_DET"
 mode = ["SEL0", "SEL1"]
 straps_when_low = "SEL0"
 non_removable = ["NR0"]
+bus_powered_when_high = "SEL1"
+charging = { pins = ["BC1", "BC2"], amps = 1.5, doc = "DS1 table 9 p. 13" }
 doc = "DS1 table 9 p. 13"
 
 [[part.required]]"#;
@@ -1522,6 +1541,16 @@ doc = "DS1 table 9 p. 13"
                 "low = \"SEL0\"",
                 "low = \"SEL2\"",
                 "usb_hub.straps_when_low",
+            ),
+            (
+                "high = \"SEL1\"",
+                "high = \"SEL2\"",
+                "usb_hub.bus_powered_when_high",
+            ),
+            (
+                "[\"BC1\", \"BC2\"]",
+                "[\"BC1\"]",
+                "usb_hub.charging.pins",
             ),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));

@@ -23,16 +23,28 @@
 | VBUS detect is held high from the hub's own supply, although the host is behind a USB connector | warning |
 | The straps mark a port as non-removable that goes to a USB connector | warning |
 | The straps mark a port as removable that goes to an MCU, SoC, FPGA or hub on the board | suggestion |
+| Pull-ups on both data lines turn a port off that goes to a USB connector or a device | error |
+| The straps say self-powered, but the hub and the VBUS of its ports have only the VBUS of the host | warning |
+| The straps say bus-powered, but the supply comes from a battery or a supply jack | warning |
+| A port's strap offers charging behind a power switch that gives less than the 1.5 A it needs | warning |
 
 **Why it matters.** Hubs read their straps once at reset and then behave accordingly. A pin with no pull inside and none outside reads at random, and the hub may wait for a controller or an EEPROM that is not there. With VBUS detect tied high, the hub signals a connection without a host, and the host can no longer reset it by switching VBUS. Wrong non-removable straps give the host a false description of the ports, which also counts in USB compliance tests.
 
+The host plans its power by what the hub reports. A self-powered hub may give 500 mA at each port and a bus-powered one 100 mA. A hub with the wrong strap overloads the host's port, or its devices are refused although the supply could feed them.
+
 **Example.** A self-powered USB2514B has its upstream port on a Type-C receptacle, and VBUS_DET goes to 3.3 V through 10 kΩ. The datasheet asks for a 2:1 divider from the upstream VBUS on a detachable hub.
 
-**How to check.** Take the strap table and the pin rules from the hub's datasheet and compare them with the nets. better_erc knows the USB2512B, USB2513B and USB2514B; other hubs need a `[part.usb_hub]` table, see [The part database](../../part-database.md#usb-hubs). VBUS detect on the hub's supply is right if the host is soldered to the same board, and also if that supply is made from the upstream VBUS alone. The non-removable straps are judged only while the hub reads its straps, that is, without SMBus or EEPROM configuration. Not judged: whether the self-powered or bus-powered mode fits the board's supply, and the port disable and battery charging straps. A hub that waits for a controller is `BOOT-8`.
+**How to check.** Take the strap table and the pin rules from the hub's datasheet and compare them with the nets. better_erc knows the USB2512B, USB2513B and USB2514B; other hubs need a `[part.usb_hub]` table, see [The part database](../../part-database.md#usb-hubs). VBUS detect on the hub's supply is right if the host is soldered to the same board, and also if that supply is made from the upstream VBUS alone. The non-removable straps are judged only while the hub reads its straps, that is, without SMBus or EEPROM configuration.
+
+- The power mode is compared with the supply only while the hub reads its straps. The supply is followed back through regulators and power switches. Another connector, a diode or a switch on the way leaves it unjudged.
+- A pull-up turns a port off if it is on both data lines and is 2 kΩ or more: a device's own pull-up is 1.5 kΩ, on one line.
+- The current of a power switch is the lower of its rating and the limit set by its resistor, both from the part data. A switch without either is not judged.
+
+A hub that waits for a controller is `BOOT-8`.
 
 **Fix.** Wire each strap per the datasheet for the intended mode, and VBUS detect from the upstream VBUS through the datasheet's divider. Soldered devices belong on the first ports, because the straps count from port 1.
 
-**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0]), §3.3.1 and table 5-1; USB2514B hardware design checklist DS00004541A, §5.1 and §8.
+**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0], PRT_DIS, BC_EN), §3.3.1, §4.1 (1.5 A), table 5-1 and §5.1.7 (100 mA and 500 mA); USB2514B hardware design checklist DS00004541A, §5.1 and §8.
 
 <!-- berc:generated (written by `just book`) -->
 

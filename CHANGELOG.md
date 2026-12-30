@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- USB hubs: power-mode, port-disable and charging straps are checked against the supply, ports and power switches (USB-14).
+
 ### Changed
 
 - USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
