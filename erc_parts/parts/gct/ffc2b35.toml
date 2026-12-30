@@ -1,0 +1,9 @@
+[docs]
+FFC2B35 = "Global Connector Technology FFC2B35, drawing of 11 June 2021"
+
+[[part]]
+name = "FFC2B35 up to 40 contacts"
+match = ["FFC2B35-0*", "FFC2B35-1*", "FFC2B35-2*", "FFC2B35-3*", "FFC2B35-40*"]
+
+[part.figures]
+contact_current = { max = 0.5, doc = "FFC2B35 p. 1, 40 contacts powered" }

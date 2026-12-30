@@ -1,0 +1,9 @@
+[docs]
+SSK04-FPH-254 = "Same Sky SSK04-FPH-254, revision 1.0, 4 March 2026"
+
+[[part]]
+name = "SSK04-FPH-254"
+match = ["SSK04-FPH-254*"]
+
+[part.figures]
+contact_current = { max = 3, doc = "SSK04-FPH-254 p. 1, rated current" }

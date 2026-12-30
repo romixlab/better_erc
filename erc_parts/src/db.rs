@@ -146,6 +146,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the largest error at 25 °C of the crystal a part may be given, as a fraction",
     ),
     key(
+        "contact_current",
+        "A",
+        Bound::Max,
+        "the current one contact of a connector is rated for",
+    ),
+    key(
         "core_flux_per_amp",
         "T/A",
         Bound::Any,

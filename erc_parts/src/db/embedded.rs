@@ -10,6 +10,7 @@ pub const FILES: &[(&str, &str)] = &[
         "abracon/arjm11.toml",
         include_str!("../../parts/abracon/arjm11.toml"),
     ),
+    ("adam-tech/ph1.toml", include_str!("../../parts/adam-tech/ph1.toml")),
     (
         "adi/adg7421f.toml",
         include_str!("../../parts/adi/adg7421f.toml"),
@@ -50,6 +51,8 @@ pub const FILES: &[(&str, &str)] = &[
         "adi/max2659.toml",
         include_str!("../../parts/adi/max2659.toml"),
     ),
+    ("amass/xt30pw-m.toml", include_str!("../../parts/amass/xt30pw-m.toml")),
+    ("amphenol/sfv-r.toml", include_str!("../../parts/amphenol/sfv-r.toml")),
     (
         "aos/ao3400a.toml",
         include_str!("../../parts/aos/ao3400a.toml"),
@@ -151,6 +154,8 @@ pub const FILES: &[(&str, &str)] = &[
         "espressif/esp32-wroom-32e.toml",
         include_str!("../../parts/espressif/esp32-wroom-32e.toml"),
     ),
+    ("gct/ffc2a32.toml", include_str!("../../parts/gct/ffc2a32.toml")),
+    ("gct/ffc2b35.toml", include_str!("../../parts/gct/ffc2b35.toml")),
     (
         "gct/mem2061.toml",
         include_str!("../../parts/gct/mem2061.toml"),
@@ -387,6 +392,7 @@ pub const FILES: &[(&str, &str)] = &[
         "same-sky/msd-1-a.toml",
         include_str!("../../parts/same-sky/msd-1-a.toml"),
     ),
+    ("same-sky/ssk04-fph-254.toml", include_str!("../../parts/same-sky/ssk04-fph-254.toml")),
     (
         "samsung/mlcc.toml",
         include_str!("../../parts/samsung/mlcc.toml"),
