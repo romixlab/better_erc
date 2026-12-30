@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `LAY-2`: parts in rule areas that allow no footprints, and parts outside the areas that the project file sets.
+- `LAY-3`: courtyards that leave out a pad, or leave uneven room around pads and 3D body.
 
 ### Changed
 

@@ -835,7 +835,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 ### 📐 LAY - Layout, placement and fabrication
 - <a id="lay-1" class="berc-in-progress"></a>🛑 `LAY-1` Schematic and layout do not match · impl: mid (TOOL-2, TOOL-3) · [📖](checks/lay/lay-1.md) <!-- CHK-229 -->
 - <a id="lay-2" class="berc-in-progress"></a>⚠️ `LAY-2` Part or test point outside its area · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-2.md) <!-- CHK-154 -->
-- <a id="lay-3" class="berc-planned"></a>⚠️ `LAY-3` Courtyard missing or uneven around its part · impl: hard (TOOL-3) · [📖](checks/lay/lay-3.md) <!-- CHK-219 -->
+- <a id="lay-3" class="berc-in-progress"></a>⚠️ `LAY-3` Courtyard missing or uneven around its part · impl: hard (TOOL-3) · [📖](checks/lay/lay-3.md) <!-- CHK-219 -->
 
     Check that cortyard is equidistant from 3D boundary.
 
