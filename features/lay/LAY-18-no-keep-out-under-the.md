@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_18.rs
 ---
 
-Missing: the antenna area of radio modules, tracks near the load capacitors.
+Missing: the antenna area of radio modules.
