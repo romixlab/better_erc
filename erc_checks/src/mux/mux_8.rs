@@ -244,7 +244,7 @@ mod tests {
     fn pins_named_by_their_function() {
         // On U1, PA4/SPI1_NSS is pulled up to 5 V and PA1/ADC1_IN1 is on the +5V rail. Right: PB12/SPI2_NSS is tolerant
         let found = crate::testing::fingerprints(&super::Mux8, "mux-8_named_functions");
-        assert_eq!(found, ["MUX-8:net /+5V|net /SLAVE_CS|part U1"], "{found:?}");
+        assert_eq!(found, ["MUX-8:net +5V|net /SLAVE_CS|part U1"], "{found:?}");
     }
 
     #[test]
@@ -256,7 +256,7 @@ mod tests {
         assert_eq!(
             found,
             [
-                "MUX-8:net /+5V|net /FAULT|part U1",
+                "MUX-8:net +5V|net /FAULT|part U1",
                 "MUX-8:net /ENCODER|part U1|part U5",
             ],
             "{found:?}"
