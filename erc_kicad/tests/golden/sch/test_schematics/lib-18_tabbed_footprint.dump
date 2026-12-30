@@ -1,0 +1,172 @@
+board lib-18_tabbed_footprint
+fp Q1 gfx F.CrtYd width 0.05 rect 93.36,96.6 106.64,103.4
+fp Q1 lib Fixture:TO-252-2_FromBelow value NMOS side front at 100,100 rot 0 mount smd
+fp Q1 text F.Fab NMOS at 100,100 size 1
+fp Q1 text F.SilkS Q1 at 100,100 size 1
+fp Q2 gfx F.CrtYd width 0.05 rect 108.36,96.6 121.64,103.4
+fp Q2 lib Package_TO_SOT_SMD:TO-252-2 value NMOS side front at 115,100 rot 0 mount smd
+fp Q2 text F.Fab NMOS at 115,100 size 1
+fp Q2 text F.SilkS Q2 at 115,100 size 1
+fp Q3 gfx B.CrtYd width 0.05 rect 123.36,96.6 136.64,103.4
+fp Q3 lib Package_TO_SOT_SMD:TO-252-2 value NMOS side back at 130,100 rot 0 mount smd
+fp Q3 text B.Fab NMOS at 130,100 size 1
+fp Q3 text B.SilkS Q3 at 130,100 size 1
+fp U1 gfx F.CrtYd width 0.05 rect 140.35,96.45 149.65,103.55
+fp U1 lib Fixture:SOT-223-3_TabPin2_FromBelow value LDO side front at 145,100 rot 0 mount smd
+fp U1 text F.Fab LDO at 145,100 size 1
+fp U1 text F.SilkS U1 at 145,100 size 1
+fp U2 gfx F.CrtYd width 0.05 rect 155.35,96.45 164.65,103.55
+fp U2 lib Package_TO_SOT_SMD:SOT-223-3_TabPin2 value LDO side front at 160,100 rot 0 mount smd
+fp U2 text F.Fab LDO at 160,100 size 1
+fp U2 text F.SilkS U2 at 160,100 size 1
+label / local D1 at 43.18,48.26 net /D1
+label / local D2 at 93.98,48.26 net /D2
+label / local D3 at 144.78,48.26 net /D3
+label / local G1 at 43.18,45.72 net /G1
+label / local G2 at 93.98,45.72 net /G2
+label / local G3 at 144.78,45.72 net /G3
+label / local GND at 43.18,50.8 net /GND
+label / local GND at 93.98,50.8 net /GND
+label / local GND at 144.78,50.8 net /GND
+label / local GND at 195.58,45.72 net /GND
+label / local GND at 246.38,45.72 net /GND
+label / local VIN at 195.58,50.8 net /VIN
+label / local VIN at 246.38,50.8 net /VIN
+label / local VOUT1 at 195.58,48.26 net /VOUT1
+label / local VOUT2 at 246.38,48.26 net /VOUT2
+layout file lib-18_tabbed_footprint.kicad_pcb
+net /D1 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /D1 kind named
+net /D2 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /D2 kind named
+net /D3 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /D3 kind named
+net /G1 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /G1 kind named
+net /G2 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /G2 kind named
+net /G3 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /G3 kind named
+net /GND class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /GND kind named
+net /VIN class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /VIN kind named
+net /VOUT1 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /VOUT1 kind named
+net /VOUT2 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
+net /VOUT2 kind named
+pad Q1 1 kind smd shape rect at 105.04,97.72 rot 0 size 2.2,1.2 layers F.Cu,F.Paste,F.Mask
+pad Q1 2 kind smd shape rect at 98.74,100 rot 0 size 6.4,5.8 layers F.Cu,F.Paste,F.Mask
+pad Q1 3 kind smd shape rect at 105.04,102.28 rot 0 size 2.2,1.2 layers F.Cu,F.Paste,F.Mask
+pad Q2 1 kind smd shape rect at 109.96,97.72 rot 0 size 2.2,1.2 layers F.Cu,F.Paste,F.Mask
+pad Q2 2 kind smd shape rect at 116.26,100 rot 0 size 6.4,5.8 layers F.Cu,F.Paste,F.Mask
+pad Q2 3 kind smd shape rect at 109.96,102.28 rot 0 size 2.2,1.2 layers F.Cu,F.Paste,F.Mask
+pad Q3 1 kind smd shape rect at 124.96,102.28 rot 0 size 2.2,1.2 layers B.Cu,B.Paste,B.Mask
+pad Q3 2 kind smd shape rect at 131.26,100 rot 0 size 6.4,5.8 layers B.Cu,B.Paste,B.Mask
+pad Q3 3 kind smd shape rect at 124.96,97.72 rot 0 size 2.2,1.2 layers B.Cu,B.Paste,B.Mask
+pad U1 1 kind smd shape rect at 148.15,97.7 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+pad U1 2 #2 kind smd shape rect at 148.15,100 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+pad U1 2 kind smd shape rect at 141.85,100 rot 0 size 2,3.8 layers F.Cu,F.Paste,F.Mask
+pad U1 3 kind smd shape rect at 148.15,102.3 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+pad U2 1 kind smd shape rect at 156.85,97.7 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+pad U2 2 #2 kind smd shape rect at 163.15,100 rot 0 size 2,3.8 layers F.Cu,F.Paste,F.Mask
+pad U2 2 kind smd shape rect at 156.85,100 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+pad U2 3 kind smd shape rect at 156.85,102.3 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask
+part Q1 field Footprint = Fixture:TO-252-2_FromBelow @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 field Value = NMOS @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 flag dnp = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 flag in_bom = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 flag on_board = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q1 lib Fixture:NMOS_GDS sheet / symbol Fixture:NMOS_GDS
+part Q1 unit 1 sheet / uuid 1b182000-0000-4000-8000-000000000002 line 30 at 50.8,50.8 rot 0
+part Q1 value = text NMOS @ sch lib-18_tabbed_footprint.kicad_sch note "from the Value field"
+part Q2 field Footprint = Package_TO_SOT_SMD:TO-252-2 @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 field Value = NMOS @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 flag dnp = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 flag in_bom = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 flag on_board = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q2 lib Fixture:NMOS_GDS sheet / symbol Fixture:NMOS_GDS
+part Q2 unit 1 sheet / uuid 1b182000-0000-4000-8000-000000000016 line 41 at 101.6,50.8 rot 0
+part Q2 value = text NMOS @ sch lib-18_tabbed_footprint.kicad_sch note "from the Value field"
+part Q3 field Footprint = Package_TO_SOT_SMD:TO-252-2 @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 field Value = NMOS @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 flag dnp = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 flag in_bom = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 flag on_board = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part Q3 lib Fixture:NMOS_GDS sheet / symbol Fixture:NMOS_GDS
+part Q3 unit 1 sheet / uuid 1b182000-0000-4000-8000-000000000030 line 52 at 152.4,50.8 rot 0
+part Q3 value = text NMOS @ sch lib-18_tabbed_footprint.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:SOT-223-3_TabPin2_FromBelow @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 field Value = LDO @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 flag dnp = no @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 flag in_bom = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 flag on_board = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part U1 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U1 unit 1 sheet / uuid 1b182000-0000-4000-8000-000000000044 line 63 at 203.2,50.8 rot 0
+part U1 value = text LDO @ sch lib-18_tabbed_footprint.kicad_sch note "from the Value field"
+part U2 field Footprint = Package_TO_SOT_SMD:SOT-223-3_TabPin2 @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 field Value = LDO @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 flag dnp = no @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 flag in_bom = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 flag on_board = yes @ sch lib-18_tabbed_footprint.kicad_sch
+part U2 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U2 unit 1 sheet / uuid 1b182000-0000-4000-8000-000000000059 line 74 at 254,50.8 rot 0
+part U2 value = text LDO @ sch lib-18_tabbed_footprint.kicad_sch note "from the Value field"
+pin Q1 1 name G unit 1 net /G1
+pin Q1 1 type = input @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q1 2 name D unit 1 net /D1
+pin Q1 2 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q1 3 name S unit 1 net /GND
+pin Q1 3 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q2 1 name G unit 1 net /G2
+pin Q2 1 type = input @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q2 2 name D unit 1 net /D2
+pin Q2 2 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q2 3 name S unit 1 net /GND
+pin Q2 3 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q3 1 name G unit 1 net /G3
+pin Q3 1 type = input @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q3 2 name D unit 1 net /D3
+pin Q3 2 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin Q3 3 name S unit 1 net /GND
+pin Q3 3 type = passive @ sch lib-18_tabbed_footprint.kicad_sch
+pin U1 1 name GND unit 1 net /GND
+pin U1 1 type = power_in @ sch lib-18_tabbed_footprint.kicad_sch
+pin U1 2 name VO unit 1 net /VOUT1
+pin U1 2 type = power_out @ sch lib-18_tabbed_footprint.kicad_sch
+pin U1 3 name VI unit 1 net /VIN
+pin U1 3 type = power_in @ sch lib-18_tabbed_footprint.kicad_sch
+pin U2 1 name GND unit 1 net /GND
+pin U2 1 type = power_in @ sch lib-18_tabbed_footprint.kicad_sch
+pin U2 2 name VO unit 1 net /VOUT2
+pin U2 2 type = power_out @ sch lib-18_tabbed_footprint.kicad_sch
+pin U2 3 name VI unit 1 net /VIN
+pin U2 3 type = power_in @ sch lib-18_tabbed_footprint.kicad_sch
+sheet / name "" file lib-18_tabbed_footprint.kicad_sch uuid /
+source file lib-18_tabbed_footprint.kicad_pcb
+source file lib-18_tabbed_footprint.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:LDO description "Voltage regulator"
+symbol Fixture:LDO field Description "Voltage regulator"
+symbol Fixture:LDO field Reference U
+symbol Fixture:LDO field Value LDO
+symbol Fixture:LDO hash 80afc1586aae9d3b
+symbol Fixture:LDO pin 1 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO pin 2 unit 1 body 1 name VO type power_out style line
+symbol Fixture:LDO pin 3 unit 1 body 1 name VI type power_in style line
+symbol Fixture:LDO units 1
+symbol Fixture:NMOS_GDS description "N-channel MOSFET"
+symbol Fixture:NMOS_GDS field Description "N-channel MOSFET"
+symbol Fixture:NMOS_GDS field Reference Q
+symbol Fixture:NMOS_GDS field Value NMOS_GDS
+symbol Fixture:NMOS_GDS hash 3b5978a886739b72
+symbol Fixture:NMOS_GDS pin 1 unit 1 body 1 name G type input style line
+symbol Fixture:NMOS_GDS pin 2 unit 1 body 1 name D type passive style line
+symbol Fixture:NMOS_GDS pin 3 unit 1 body 1 name S type passive style line
+symbol Fixture:NMOS_GDS units 1

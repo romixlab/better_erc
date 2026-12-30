@@ -1,0 +1,461 @@
+board rate-3_fault_current
+label / local FUSED_A at 120,53.81 net /FUSED_A
+label / local FUSED_A at 145,46.19 net /FUSED_A
+label / local FUSED_B at 200,53.81 net /FUSED_B
+label / local FUSED_B at 225,46.19 net /FUSED_B
+label / local FUSED_C at 280,53.81 net /FUSED_C
+label / local FUSED_C at 305,46.19 net /FUSED_C
+label / local FUSED_D at 40,143.81 net /FUSED_D
+label / local FUSED_D at 65,136.19 net /FUSED_D
+label / local FUSED_D at 82.38,134.92 net /FUSED_D
+label / local FUSED_E at 170,143.81 net /FUSED_E
+label / local FUSED_E at 195,136.19 net /FUSED_E
+label / local FUSED_E at 212.38,134.92 net /FUSED_E
+label / local GATE_D at 82.38,142.54 net /GATE_D
+label / local GATE_D at 115,136.19 net /GATE_D
+label / local G_D at 115,143.81 net /G_D
+label / local G_D at 127.38,134.92 net /G_D
+label / local OUT_D at 127.38,137.46 net /OUT_D
+label / local OUT_D at 127.38,167.46 net /OUT_D
+label / power +5V at 72.38,52.54 net +5V
+label / power +5V at 280,46.19 net +5V
+label / power +12V at 40,46.19 net +12V
+label / power +12V at 40,136.19 net +12V
+label / power +12V at 72.38,47.46 net +12V
+label / power +12V at 120,46.19 net +12V
+label / power +12V at 170,136.19 net +12V
+label / power +12V at 200,46.19 net +12V
+label / power +V_A at 132.38,87.46 net +V_A
+label / power +V_A at 145,53.81 net +V_A
+label / power +V_B at 212.38,87.46 net +V_B
+label / power +V_B at 225,53.81 net +V_B
+label / power +V_C at 292.38,87.46 net +V_C
+label / power +V_C at 305,53.81 net +V_C
+label / power +V_D at 65,143.81 net +V_D
+label / power +V_D at 82.38,140 net +V_D
+label / power +V_D at 127.38,140 net +V_D
+label / power +V_E at 195,143.81 net +V_E
+label / power +V_E at 212.38,140 net +V_E
+label / power +V_E at 237.38,167.46 net +V_E
+label / power GND at 40,53.81 net GND
+label / power GND at 72.38,50 net GND
+label / power GND at 82.38,137.46 net GND
+label / power GND at 127.38,170 net GND
+label / power GND at 132.38,90 net GND
+label / power GND at 212.38,90 net GND
+label / power GND at 212.38,137.46 net GND
+label / power GND at 237.38,170 net GND
+label / power GND at 292.38,90 net GND
+nc / at 212.38,142.54 pin U15 4
+net +5V class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +12V kind power
+net +V_A class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +V_A kind power
+net +V_B class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +V_B kind power
+net +V_C class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +V_C kind power
+net +V_D class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +V_D kind power
+net +V_E class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net +V_E kind power
+net /FUSED_A class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /FUSED_A kind named
+net /FUSED_B class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /FUSED_B kind named
+net /FUSED_C class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /FUSED_C kind named
+net /FUSED_D class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /FUSED_D kind named
+net /FUSED_E class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /FUSED_E kind named
+net /GATE_D class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /GATE_D kind named
+net /G_D class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /G_D kind named
+net /OUT_D class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net /OUT_D kind named
+net GND class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U15-GATE-Pad4) class = Default @ sch rate-3_fault_current.kicad_sch note "effective net class"
+net unconnected-(U15-GATE-Pad4) kind unconnected
+part F1 field Value = 10A @ sch rate-3_fault_current.kicad_sch
+part F1 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part F1 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part F1 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part F1 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part F1 lib Device:Fuse sheet / symbol Device:Fuse
+part F1 unit 1 sheet / uuid 6c030100-0012-4000-8000-000000000000 line 180 at 120,50 rot 0
+part F1 value = qty 10 A @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part F2 field Value = 5A @ sch rate-3_fault_current.kicad_sch
+part F2 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part F2 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part F2 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part F2 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part F2 lib Device:Fuse sheet / symbol Device:Fuse
+part F2 unit 1 sheet / uuid 6c030100-0025-4000-8000-000000000000 line 222 at 200,50 rot 0
+part F2 value = qty 5 A @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part F3 field Value = 10A @ sch rate-3_fault_current.kicad_sch
+part F3 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part F3 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part F3 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part F3 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part F3 lib Device:Fuse sheet / symbol Device:Fuse
+part F3 unit 1 sheet / uuid 6c030100-0038-4000-8000-000000000000 line 264 at 280,50 rot 0
+part F3 value = qty 10 A @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part F4 field Value = 10A @ sch rate-3_fault_current.kicad_sch
+part F4 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part F4 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part F4 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part F4 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part F4 lib Device:Fuse sheet / symbol Device:Fuse
+part F4 unit 1 sheet / uuid 6c030100-004b-4000-8000-000000000000 line 306 at 40,140 rot 0
+part F4 value = qty 10 A @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part F5 field Value = 10A @ sch rate-3_fault_current.kicad_sch
+part F5 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part F5 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part F5 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part F5 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part F5 lib Device:Fuse sheet / symbol Device:Fuse
+part F5 unit 1 sheet / uuid 6c030100-0075-4000-8000-000000000000 line 386 at 170,140 rot 0
+part F5 value = qty 10 A @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part J1 field Value = "12V in" @ sch rate-3_fault_current.kicad_sch
+part J1 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part J1 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part J1 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 6c030100-0001-4000-8000-000000000000 line 142 at 40,50 rot 0
+part J1 value = qty 12 V @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part Q1 field Value = NMOS @ sch rate-3_fault_current.kicad_sch
+part Q1 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part Q1 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part Q1 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part Q1 lib Transistor_FET:NMOS_Fixture sheet / symbol Transistor_FET:NMOS_Fixture
+part Q1 unit 1 sheet / uuid 6c030100-0067-4000-8000-000000000000 line 360 at 135,140 rot 0
+part Q1 value = text NMOS @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch rate-3_fault_current.kicad_sch
+part R1 field Power = 0.5W @ sch rate-3_fault_current.kicad_sch
+part R1 field Value = 10m @ sch rate-3_fault_current.kicad_sch
+part R1 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R1 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R1 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R1 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 6c030100-0018-4000-8000-000000000000 line 192 at 145,50 rot 0
+part R1 value = text 10m @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch rate-3_fault_current.kicad_sch
+part R2 field Power = 0.5W @ sch rate-3_fault_current.kicad_sch
+part R2 field Value = 10m @ sch rate-3_fault_current.kicad_sch
+part R2 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R2 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R2 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R2 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 6c030100-002b-4000-8000-000000000000 line 234 at 225,50 rot 0
+part R2 value = text 10m @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R3 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch rate-3_fault_current.kicad_sch
+part R3 field Power = 0.5W @ sch rate-3_fault_current.kicad_sch
+part R3 field Value = 10m @ sch rate-3_fault_current.kicad_sch
+part R3 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R3 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R3 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R3 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 6c030100-003e-4000-8000-000000000000 line 276 at 305,50 rot 0
+part R3 value = text 10m @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R4 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch rate-3_fault_current.kicad_sch
+part R4 field Power = 0.5W @ sch rate-3_fault_current.kicad_sch
+part R4 field Value = 10m @ sch rate-3_fault_current.kicad_sch
+part R4 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R4 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R4 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R4 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 6c030100-0051-4000-8000-000000000000 line 318 at 65,140 rot 0
+part R4 value = text 10m @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R5 field Footprint = Resistor_SMD:R_1206_3216Metric @ sch rate-3_fault_current.kicad_sch
+part R5 field Power = 0.5W @ sch rate-3_fault_current.kicad_sch
+part R5 field Value = 10m @ sch rate-3_fault_current.kicad_sch
+part R5 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R5 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R5 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R5 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 6c030100-007b-4000-8000-000000000000 line 398 at 195,140 rot 0
+part R5 value = text 10m @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part R14 field Value = 10 @ sch rate-3_fault_current.kicad_sch
+part R14 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part R14 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part R14 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part R14 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 6c030100-0062-4000-8000-000000000000 line 352 at 115,140 rot 0
+part R14 value = text 10 @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U1 field Value = LDO @ sch rate-3_fault_current.kicad_sch
+part U1 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U1 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U1 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 6c030100-0008-4000-8000-000000000000 line 158 at 80,50 rot 0
+part U1 value = text LDO @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U2 field Value = LOAD @ sch rate-3_fault_current.kicad_sch
+part U2 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U2 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U2 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U2 lib Test:Load sheet / symbol Test:Load
+part U2 unit 1 sheet / uuid 6c030100-001e-4000-8000-000000000000 line 206 at 140,90 rot 0
+part U2 value = text LOAD @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U3 field Value = LOAD @ sch rate-3_fault_current.kicad_sch
+part U3 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U3 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U3 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U3 lib Test:Load sheet / symbol Test:Load
+part U3 unit 1 sheet / uuid 6c030100-0031-4000-8000-000000000000 line 248 at 220,90 rot 0
+part U3 value = text LOAD @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U4 field Value = LOAD @ sch rate-3_fault_current.kicad_sch
+part U4 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U4 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U4 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U4 lib Test:Load sheet / symbol Test:Load
+part U4 unit 1 sheet / uuid 6c030100-0044-4000-8000-000000000000 line 290 at 300,90 rot 0
+part U4 value = text LOAD @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U5 field Value = LOAD @ sch rate-3_fault_current.kicad_sch
+part U5 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U5 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U5 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U5 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U5 lib Test:Load sheet / symbol Test:Load
+part U5 unit 1 sheet / uuid 6c030100-006f-4000-8000-000000000000 line 374 at 135,170 rot 0
+part U5 value = text LOAD @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U6 field Value = LOAD @ sch rate-3_fault_current.kicad_sch
+part U6 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U6 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U6 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U6 lib Test:Load sheet / symbol Test:Load
+part U6 unit 1 sheet / uuid 6c030100-008c-4000-8000-000000000000 line 432 at 245,170 rot 0
+part U6 value = text LOAD @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U14 field Value = Hot_Swap_Test @ sch rate-3_fault_current.kicad_sch
+part U14 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U14 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U14 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U14 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U14 lib Power_Management:Hot_Swap_Test sheet / symbol Power_Management:Hot_Swap_Test
+part U14 unit 1 sheet / uuid 6c030100-0057-4000-8000-000000000000 line 332 at 90,140 rot 0
+part U14 value = text Hot_Swap_Test @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+part U15 field Value = Hot_Swap_Test @ sch rate-3_fault_current.kicad_sch
+part U15 flag dnp = no @ sch rate-3_fault_current.kicad_sch
+part U15 flag exclude_from_sim = no @ sch rate-3_fault_current.kicad_sch
+part U15 flag in_bom = yes @ sch rate-3_fault_current.kicad_sch
+part U15 flag on_board = yes @ sch rate-3_fault_current.kicad_sch
+part U15 lib Power_Management:Hot_Swap_Test sheet / symbol Power_Management:Hot_Swap_Test
+part U15 unit 1 sheet / uuid 6c030100-0081-4000-8000-000000000000 line 412 at 220,140 rot 0
+part U15 value = text Hot_Swap_Test @ sch rate-3_fault_current.kicad_sch note "from the Value field"
+pin F1 1 name "" unit 1 net +12V
+pin F1 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F1 2 name "" unit 1 net /FUSED_A
+pin F1 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F2 1 name "" unit 1 net +12V
+pin F2 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F2 2 name "" unit 1 net /FUSED_B
+pin F2 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F3 1 name "" unit 1 net +5V
+pin F3 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F3 2 name "" unit 1 net /FUSED_C
+pin F3 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F4 1 name "" unit 1 net +12V
+pin F4 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F4 2 name "" unit 1 net /FUSED_D
+pin F4 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F5 1 name "" unit 1 net +12V
+pin F5 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin F5 2 name "" unit 1 net /FUSED_E
+pin F5 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin Q1 1 name G unit 1 net /G_D
+pin Q1 1 type = input @ sch rate-3_fault_current.kicad_sch
+pin Q1 2 name S unit 1 net /OUT_D
+pin Q1 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin Q1 3 name D unit 1 net +V_D
+pin Q1 3 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R1 1 name "" unit 1 net /FUSED_A
+pin R1 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R1 2 name "" unit 1 net +V_A
+pin R1 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R2 1 name "" unit 1 net /FUSED_B
+pin R2 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R2 2 name "" unit 1 net +V_B
+pin R2 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R3 1 name "" unit 1 net /FUSED_C
+pin R3 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R3 2 name "" unit 1 net +V_C
+pin R3 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R4 1 name "" unit 1 net /FUSED_D
+pin R4 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R4 2 name "" unit 1 net +V_D
+pin R4 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R5 1 name "" unit 1 net /FUSED_E
+pin R5 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R5 2 name "" unit 1 net +V_E
+pin R5 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R14 1 name "" unit 1 net /GATE_D
+pin R14 1 type = passive @ sch rate-3_fault_current.kicad_sch
+pin R14 2 name "" unit 1 net /G_D
+pin R14 2 type = passive @ sch rate-3_fault_current.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U1 3 name VOUT unit 1 net +5V
+pin U1 3 type = power_out @ sch rate-3_fault_current.kicad_sch
+pin U2 1 name VDD unit 1 net +V_A
+pin U2 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U3 1 name VDD unit 1 net +V_B
+pin U3 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U4 1 name VDD unit 1 net +V_C
+pin U4 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U5 1 name VDD unit 1 net /OUT_D
+pin U5 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U6 1 name VDD unit 1 net +V_E
+pin U6 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U14 1 name VIN unit 1 net /FUSED_D
+pin U14 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U14 2 name GND unit 1 net GND
+pin U14 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U14 3 name SENSE unit 1 net +V_D
+pin U14 3 type = input @ sch rate-3_fault_current.kicad_sch
+pin U14 4 name GATE unit 1 net /GATE_D
+pin U14 4 type = output @ sch rate-3_fault_current.kicad_sch
+pin U15 1 name VIN unit 1 net /FUSED_E
+pin U15 1 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U15 2 name GND unit 1 net GND
+pin U15 2 type = power_in @ sch rate-3_fault_current.kicad_sch
+pin U15 3 name SENSE unit 1 net +V_E
+pin U15 3 type = input @ sch rate-3_fault_current.kicad_sch
+pin U15 4 name GATE unit 1 nc net unconnected-(U15-GATE-Pad4)
+pin U15 4 type = output @ sch rate-3_fault_current.kicad_sch
+sheet / name "" file rate-3_fault_current.kicad_sch uuid /
+source file rate-3_fault_current.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:Fuse description Fuse
+symbol Device:Fuse field Description Fuse
+symbol Device:Fuse field Reference F
+symbol Device:Fuse field Value Fuse
+symbol Device:Fuse hash 4c2032b7121ecab6
+symbol Device:Fuse pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Power_Management:Hot_Swap_Test description "Hot-swap controller, test symbol"
+symbol Power_Management:Hot_Swap_Test field Description "Hot-swap controller, test symbol"
+symbol Power_Management:Hot_Swap_Test field Reference U
+symbol Power_Management:Hot_Swap_Test field Value Hot_Swap_Test
+symbol Power_Management:Hot_Swap_Test hash aa0b5cba95b29718
+symbol Power_Management:Hot_Swap_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Power_Management:Hot_Swap_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Management:Hot_Swap_Test pin 3 unit 1 body 1 name SENSE type input style line
+symbol Power_Management:Hot_Swap_Test pin 4 unit 1 body 1 name GATE type output style line
+symbol Power_Management:Hot_Swap_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Test:Load description "A load with a supply pin"
+symbol Test:Load field Description "A load with a supply pin"
+symbol Test:Load field Reference U
+symbol Test:Load field Value Load
+symbol Test:Load hash b34e5b682d74c582
+symbol Test:Load pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Test:Load pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:Load units 1
+symbol Transistor_FET:NMOS_Fixture description "N-channel MOSFET"
+symbol Transistor_FET:NMOS_Fixture field Description "N-channel MOSFET"
+symbol Transistor_FET:NMOS_Fixture field Reference Q
+symbol Transistor_FET:NMOS_Fixture field Value NMOS_Fixture
+symbol Transistor_FET:NMOS_Fixture hash 6839251d8445fb1d
+symbol Transistor_FET:NMOS_Fixture pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:NMOS_Fixture pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:NMOS_Fixture pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:NMOS_Fixture units 1
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef523031b786b376
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash f2132e9b9aea31b0
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+V_A field Reference "#PWR"
+symbol power:+V_A field Value +V_A
+symbol power:+V_A hash 4cc750afbfdb8f30
+symbol power:+V_A pin 1 unit 1 body 1 name +V_A type power_in style line
+symbol power:+V_A units 1 power global
+symbol power:+V_B field Reference "#PWR"
+symbol power:+V_B field Value +V_B
+symbol power:+V_B hash c4efe8201de02eec
+symbol power:+V_B pin 1 unit 1 body 1 name +V_B type power_in style line
+symbol power:+V_B units 1 power global
+symbol power:+V_C field Reference "#PWR"
+symbol power:+V_C field Value +V_C
+symbol power:+V_C hash 9f34b08f81439158
+symbol power:+V_C pin 1 unit 1 body 1 name +V_C type power_in style line
+symbol power:+V_C units 1 power global
+symbol power:+V_D field Reference "#PWR"
+symbol power:+V_D field Value +V_D
+symbol power:+V_D hash eb2183260fc816cc
+symbol power:+V_D pin 1 unit 1 body 1 name +V_D type power_in style line
+symbol power:+V_D units 1 power global
+symbol power:+V_E field Reference "#PWR"
+symbol power:+V_E field Value +V_E
+symbol power:+V_E hash 32af76033cd44250
+symbol power:+V_E pin 1 unit 1 body 1 name +V_E type power_in style line
+symbol power:+V_E units 1 power global
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 442313ca8487e8b2
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

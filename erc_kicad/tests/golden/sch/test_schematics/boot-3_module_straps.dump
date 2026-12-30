@@ -1,0 +1,360 @@
+board boot-3_module_straps
+label / local BOOT_KEY at 20.32,76.2 net /BOOT_KEY
+label / local BOOT_KEY at 78.74,72.39 net /BOOT_KEY
+label / local BOOT_KEY at 129.54,64.77 net /BOOT_KEY
+label / local CAN_H at 20.32,116.84 net /CAN_H
+label / local CAN_H at 193.04,83.82 net /CAN_H
+label / local CAN_L at 20.32,119.38 net /CAN_L
+label / local CAN_L at 193.04,81.28 net /CAN_L
+label / local CAN_RX at 144.78,78.74 net /CAN_RX
+label / local CAN_RX at 193.04,76.2 net /CAN_RX
+label / local CAN_TX at 193.04,68.58 net /CAN_TX
+label / local EN at 20.32,35.56 net /EN
+label / local EN at 20.32,73.66 net /EN
+label / local EN at 93.98,35.56 net /EN
+label / local EN at 144.78,73.66 net /EN
+label / local EN at 177.8,34.29 net /EN
+label / local LED at 20.32,78.74 net /LED
+label / local LED at 104.14,64.77 net /LED
+label / local MODE at 20.32,38.1 net /MODE
+label / local MODE at 78.74,26.67 net /MODE
+label / local SD_D2 at 93.98,40.64 net /SD_D2
+label / local SD_D2 at 152.4,34.29 net /SD_D2
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,68.58 net +3V3
+label / power +3V3 at 20.32,114.3 net +3V3
+label / power +3V3 at 78.74,64.77 net +3V3
+label / power +3V3 at 93.98,30.48 net +3V3
+label / power +3V3 at 144.78,68.58 net +3V3
+label / power +3V3 at 152.4,26.67 net +3V3
+label / power +3V3 at 177.8,26.67 net +3V3
+label / power +3V3 at 193.04,78.74 net +3V3
+label / power +5V at 20.32,111.76 net +5V
+label / power +5V at 193.04,73.66 net +5V
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,71.12 net GND
+label / power GND at 20.32,121.92 net GND
+label / power GND at 78.74,34.29 net GND
+label / power GND at 93.98,33.02 net GND
+label / power GND at 104.14,72.39 net GND
+label / power GND at 129.54,72.39 net GND
+label / power GND at 144.78,71.12 net GND
+label / power GND at 193.04,71.12 net GND
+label / power GND at 193.04,86.36 net GND
+nc / at 20.32,40.64 pin U1 14
+nc / at 20.32,43.18 pin U1 23
+nc / at 20.32,81.28 pin U3 23
+nc / at 93.98,38.1 pin U2 25
+nc / at 93.98,43.18 pin U2 23
+nc / at 144.78,76.2 pin U4 25
+nc / at 144.78,81.28 pin U4 23
+net +3V3 class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net +5V kind power
+net /BOOT_KEY class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /BOOT_KEY kind named
+net /CAN_H class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /CAN_H kind named
+net /CAN_L class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /CAN_L kind named
+net /CAN_RX class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /CAN_RX kind named
+net /CAN_TX class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /CAN_TX kind named
+net /EN class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /EN kind named
+net /LED class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /LED kind named
+net /MODE class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /MODE kind named
+net /SD_D2 class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net /SD_D2 kind named
+net GND class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-IO12-Pad14) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U1-IO12-Pad14) kind unconnected
+net unconnected-(U1-IO15-Pad23) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U1-IO15-Pad23) kind unconnected
+net unconnected-(U2-IO0-Pad25) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U2-IO0-Pad25) kind unconnected
+net unconnected-(U2-IO15-Pad23) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U2-IO15-Pad23) kind unconnected
+net unconnected-(U3-IO15-Pad23) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U3-IO15-Pad23) kind unconnected
+net unconnected-(U4-IO0-Pad25) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U4-IO0-Pad25) kind unconnected
+net unconnected-(U4-IO15-Pad23) class = Default @ sch boot-3_module_straps.kicad_sch note "effective net class"
+net unconnected-(U4-IO15-Pad23) kind unconnected
+part J1 field Value = "Supply and bus" @ sch boot-3_module_straps.kicad_sch
+part J1 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part J1 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part J1 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part J1 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000118 line 381 at 30.48,116.84 rot 0
+part J1 value = text "Supply and bus" @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch boot-3_module_straps.kicad_sch
+part R1 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part R1 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part R1 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part R1 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000016 line 149 at 78.74,30.48 rot 0
+part R1 value = text 10k @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch boot-3_module_straps.kicad_sch
+part R2 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part R2 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part R2 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part R2 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000037 line 195 at 152.4,30.48 rot 0
+part R2 value = text 10k @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch boot-3_module_straps.kicad_sch
+part R3 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part R3 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part R3 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part R3 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000043 line 211 at 177.8,30.48 rot 0
+part R3 value = text 10k @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch boot-3_module_straps.kicad_sch
+part R4 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part R4 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part R4 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part R4 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000064 line 257 at 78.74,68.58 rot 0
+part R4 value = text 10k @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch boot-3_module_straps.kicad_sch
+part R5 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part R5 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part R5 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part R5 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000070 line 273 at 104.14,68.58 rot 0
+part R5 value = text 10k @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part SW1 field Value = Boot @ sch boot-3_module_straps.kicad_sch
+part SW1 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part SW1 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part SW1 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part SW1 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part SW1 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW1 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000076 line 289 at 129.54,68.58 rot 0
+part SW1 value = text Boot @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part U1 field Value = ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch
+part U1 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part U1 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part U1 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part U1 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part U1 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U1 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000001 line 119 at 30.48,38.1 rot 0
+part U1 value = text ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part U2 field Value = ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch
+part U2 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part U2 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part U2 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part U2 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part U2 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U2 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000022 line 165 at 104.14,38.1 rot 0
+part U2 value = text ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part U3 field Value = ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch
+part U3 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part U3 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part U3 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part U3 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part U3 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U3 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000049 line 227 at 30.48,76.2 rot 0
+part U3 value = text ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part U4 field Value = ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch
+part U4 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part U4 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part U4 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part U4 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part U4 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U4 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000082 line 305 at 154.94,76.2 rot 0
+part U4 value = text ESP32-WROOM-32E @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+part U5 field Value = TCAN1044VDRBRQ1 @ sch boot-3_module_straps.kicad_sch
+part U5 flag dnp = no @ sch boot-3_module_straps.kicad_sch
+part U5 flag exclude_from_sim = no @ sch boot-3_module_straps.kicad_sch
+part U5 flag in_bom = yes @ sch boot-3_module_straps.kicad_sch
+part U5 flag on_board = yes @ sch boot-3_module_straps.kicad_sch
+part U5 lib Interface_CAN_LIN:TCAN1044V sheet / symbol Interface_CAN_LIN:TCAN1044V
+part U5 unit 1 sheet / uuid 5b116f87-0000-4000-8000-000000000097 line 335 at 203.2,78.74 rot 0
+part U5 value = text TCAN1044VDRBRQ1 @ sch boot-3_module_straps.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +3V3
+pin J1 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /CAN_H
+pin J1 3 type = passive @ sch boot-3_module_straps.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /CAN_L
+pin J1 4 type = passive @ sch boot-3_module_straps.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R1 1 name "" unit 1 net /MODE
+pin R1 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R2 2 name "" unit 1 net /SD_D2
+pin R2 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R3 2 name "" unit 1 net /EN
+pin R3 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R4 2 name "" unit 1 net /BOOT_KEY
+pin R4 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R5 1 name "" unit 1 net /LED
+pin R5 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin SW1 1 name "" unit 1 net /BOOT_KEY
+pin SW1 1 type = passive @ sch boot-3_module_straps.kicad_sch
+pin SW1 2 name "" unit 1 net GND
+pin SW1 2 type = passive @ sch boot-3_module_straps.kicad_sch
+pin U1 1 name GND unit 1 net GND
+pin U1 1 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U1 2 name 3V3 unit 1 net +3V3
+pin U1 2 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U1 3 name EN unit 1 net /EN
+pin U1 3 type = input @ sch boot-3_module_straps.kicad_sch
+pin U1 14 name IO12 unit 1 nc net unconnected-(U1-IO12-Pad14)
+pin U1 14 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U1 23 name IO15 unit 1 nc net unconnected-(U1-IO15-Pad23)
+pin U1 23 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U1 25 name IO0 unit 1 net /MODE
+pin U1 25 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U2 1 name GND unit 1 net GND
+pin U2 1 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U2 2 name 3V3 unit 1 net +3V3
+pin U2 2 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U2 3 name EN unit 1 net /EN
+pin U2 3 type = input @ sch boot-3_module_straps.kicad_sch
+pin U2 14 name IO12 unit 1 net /SD_D2
+pin U2 14 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U2 23 name IO15 unit 1 nc net unconnected-(U2-IO15-Pad23)
+pin U2 23 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U2 25 name IO0 unit 1 nc net unconnected-(U2-IO0-Pad25)
+pin U2 25 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U3 1 name GND unit 1 net GND
+pin U3 1 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U3 2 name 3V3 unit 1 net +3V3
+pin U3 2 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U3 3 name EN unit 1 net /EN
+pin U3 3 type = input @ sch boot-3_module_straps.kicad_sch
+pin U3 14 name IO12 unit 1 net /LED
+pin U3 14 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U3 23 name IO15 unit 1 nc net unconnected-(U3-IO15-Pad23)
+pin U3 23 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U3 25 name IO0 unit 1 net /BOOT_KEY
+pin U3 25 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U4 1 name GND unit 1 net GND
+pin U4 1 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U4 2 name 3V3 unit 1 net +3V3
+pin U4 2 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U4 3 name EN unit 1 net /EN
+pin U4 3 type = input @ sch boot-3_module_straps.kicad_sch
+pin U4 14 name IO12 unit 1 net /CAN_RX
+pin U4 14 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U4 23 name IO15 unit 1 nc net unconnected-(U4-IO15-Pad23)
+pin U4 23 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U4 25 name IO0 unit 1 nc net unconnected-(U4-IO0-Pad25)
+pin U4 25 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U5 1 name TXD unit 1 net /CAN_TX
+pin U5 1 type = input @ sch boot-3_module_straps.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U5 3 name VCC unit 1 net +5V
+pin U5 3 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U5 4 name RXD unit 1 net /CAN_RX
+pin U5 4 type = output @ sch boot-3_module_straps.kicad_sch
+pin U5 5 name VIO unit 1 net +3V3
+pin U5 5 type = power_in @ sch boot-3_module_straps.kicad_sch
+pin U5 6 name CANL unit 1 net /CAN_L
+pin U5 6 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U5 7 name CANH unit 1 net /CAN_H
+pin U5 7 type = bidirectional @ sch boot-3_module_straps.kicad_sch
+pin U5 8 name STB unit 1 net GND
+pin U5 8 type = input @ sch boot-3_module_straps.kicad_sch
+sheet / name "" file boot-3_module_straps.kicad_sch uuid /
+source file boot-3_module_straps.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description Connector
+symbol Connector_Generic:Conn_01x05 field Description Connector
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 8c643505c9f659df
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_CAN_LIN:TCAN1044V description "CAN FD transceiver with I/O supply"
+symbol Interface_CAN_LIN:TCAN1044V field Description "CAN FD transceiver with I/O supply"
+symbol Interface_CAN_LIN:TCAN1044V field Reference U
+symbol Interface_CAN_LIN:TCAN1044V field Value TCAN1044V
+symbol Interface_CAN_LIN:TCAN1044V hash 66db3f1fba6cb26c
+symbol Interface_CAN_LIN:TCAN1044V pin 1 unit 1 body 1 name TXD type input style line
+symbol Interface_CAN_LIN:TCAN1044V pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_CAN_LIN:TCAN1044V pin 3 unit 1 body 1 name VCC type power_in style line
+symbol Interface_CAN_LIN:TCAN1044V pin 4 unit 1 body 1 name RXD type output style line
+symbol Interface_CAN_LIN:TCAN1044V pin 5 unit 1 body 1 name VIO type power_in style line
+symbol Interface_CAN_LIN:TCAN1044V pin 6 unit 1 body 1 name CANL type bidirectional style line
+symbol Interface_CAN_LIN:TCAN1044V pin 7 unit 1 body 1 name CANH type bidirectional style line
+symbol Interface_CAN_LIN:TCAN1044V pin 8 unit 1 body 1 name STB type input style line
+symbol Interface_CAN_LIN:TCAN1044V units 1
+symbol RF_Module:ESP32-WROOM-32E description "RF module, some of its pins"
+symbol RF_Module:ESP32-WROOM-32E field Description "RF module, some of its pins"
+symbol RF_Module:ESP32-WROOM-32E field Reference U
+symbol RF_Module:ESP32-WROOM-32E field Value ESP32-WROOM-32E
+symbol RF_Module:ESP32-WROOM-32E hash 08f1b510a17bdc36
+symbol RF_Module:ESP32-WROOM-32E pin 1 unit 1 body 1 name GND type power_in style line
+symbol RF_Module:ESP32-WROOM-32E pin 2 unit 1 body 1 name 3V3 type power_in style line
+symbol RF_Module:ESP32-WROOM-32E pin 3 unit 1 body 1 name EN type input style line
+symbol RF_Module:ESP32-WROOM-32E pin 14 unit 1 body 1 name IO12 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E pin 23 unit 1 body 1 name IO15 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E pin 25 unit 1 body 1 name IO0 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E units 1
+symbol Switch:SW_Push description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Reference SW
+symbol Switch:SW_Push field Value SW_Push
+symbol Switch:SW_Push hash 996806668be7e38f
+symbol Switch:SW_Push pin 1 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push pin 2 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol"
+symbol power:+5V field Description "Power symbol"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 1983896984038440
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

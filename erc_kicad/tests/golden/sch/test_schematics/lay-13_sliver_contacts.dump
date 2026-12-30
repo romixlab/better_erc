@@ -348,7 +348,7 @@ track F.Cu 115,105 119.175,105 width 0.2 net /B
 track F.Cu 119.175,121.5 119.175,120 width 0.2 net /E
 via at 110,105 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /B
 via at 115,105 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /B
-zone net /F layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 98,123.5 121,123.5 121,126.5 98,126.5
+zone net /F layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 98,123.5 121,123.5 121,126.5 98,126.5
 zone net /G layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 4 98,128.5 112,128.5 112,131.5 98,131.5 outline 97.8,128.3 112.2,128.3 112.2,131.7 97.8,131.7
 zone net /H layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 4 98,133.5 118.875,133.5 118.875,134.575 98,134.575 outline 97.8,133.3 119.075,133.3 119.075,134.775 97.8,134.775
 zone net /I layers F.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 4 110,138.5 120.1,138.5 120.1,141.5 110,141.5 outline 109.8,138.3 120.3,138.3 120.3,141.7 109.8,141.7

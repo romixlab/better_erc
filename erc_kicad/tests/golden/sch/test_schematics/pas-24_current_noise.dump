@@ -1,0 +1,426 @@
+board pas-24_current_noise
+label / local DIV at 304.8,49.53 net /DIV
+label / local DIV at 304.8,57.15 net /DIV
+label / local DIV at 330.2,57.15 net /DIV
+label / local FILTERED at 93.98,109.22 net /FILTERED
+label / local FILTERED at 330.2,64.77 net /FILTERED
+label / local FILTERED at 355.6,57.15 net /FILTERED
+label / local PLAIN at 93.98,55.88 net /PLAIN
+label / local PLAIN at 254,49.53 net /PLAIN
+label / local PLAIN at 254,57.15 net /PLAIN
+label / local REF at 93.98,48.26 net /REF
+label / local REF at 152.4,49.53 net /REF
+label / local REF at 152.4,57.15 net /REF
+label / local SENSE at 88.9,86.36 net /SENSE
+label / local SENSE at 279.4,49.53 net /SENSE
+label / local SENSE at 279.4,57.15 net /SENSE
+label / local SLOW at 93.98,53.34 net /SLOW
+label / local SLOW at 203.2,49.53 net /SLOW
+label / local SLOW at 203.2,57.15 net /SLOW
+label / local SLOW at 228.6,57.15 net /SLOW
+label / local THIN at 93.98,50.8 net /THIN
+label / local THIN at 177.8,49.53 net /THIN
+label / local THIN at 177.8,57.15 net /THIN
+label / power +3V3 at 38.1,71.12 net +3V3
+label / power +3V3 at 88.9,81.28 net +3V3
+label / power +3V3 at 93.98,43.18 net +3V3
+label / power +3V3 at 93.98,104.14 net +3V3
+label / power +5V at 38.1,45.72 net +5V
+label / power +5V at 152.4,41.91 net +5V
+label / power +5V at 177.8,41.91 net +5V
+label / power +5V at 203.2,41.91 net +5V
+label / power +5V at 254,41.91 net +5V
+label / power +5V at 279.4,41.91 net +5V
+label / power +5V at 304.8,41.91 net +5V
+label / power GND at 38.1,48.26 net GND
+label / power GND at 38.1,73.66 net GND
+label / power GND at 88.9,83.82 net GND
+label / power GND at 93.98,45.72 net GND
+label / power GND at 93.98,106.68 net GND
+label / power GND at 152.4,64.77 net GND
+label / power GND at 177.8,64.77 net GND
+label / power GND at 203.2,64.77 net GND
+label / power GND at 228.6,64.77 net GND
+label / power GND at 254,64.77 net GND
+label / power GND at 279.4,64.77 net GND
+label / power GND at 304.8,64.77 net GND
+label / power GND at 355.6,64.77 net GND
+nc / at 93.98,58.42 pin U1 7
+nc / at 93.98,111.76 pin U3 4
+nc / at 93.98,114.3 pin U3 5
+nc / at 93.98,116.84 pin U3 6
+nc / at 93.98,119.38 pin U3 7
+net +3V3 class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net +5V kind power
+net /DIV class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /DIV kind named
+net /FILTERED class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /FILTERED kind named
+net /PLAIN class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /PLAIN kind named
+net /REF class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /REF kind named
+net /SENSE class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /SENSE kind named
+net /SLOW class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /SLOW kind named
+net /THIN class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net /THIN kind named
+net GND class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-DOUT-Pad7) class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net unconnected-(U1-DOUT-Pad7) kind unconnected
+net unconnected-(U3-AIN0P-Pad4) class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net unconnected-(U3-AIN0P-Pad4) kind unconnected
+net unconnected-(U3-AIN1P-Pad5) class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net unconnected-(U3-AIN1P-Pad5) kind unconnected
+net unconnected-(U3-AIN2P-Pad6) class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net unconnected-(U3-AIN2P-Pad6) kind unconnected
+net unconnected-(U3-DOUT-Pad7) class = Default @ sch pas-24_current_noise.kicad_sch note "effective net class"
+net unconnected-(U3-DOUT-Pad7) kind unconnected
+part C1 field Value = 47u @ sch pas-24_current_noise.kicad_sch
+part C1 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part C1 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part C1 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000101 line 365 at 228.6,60.96 rot 0
+part C1 value = text 47u @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part C2 field Value = 47u @ sch pas-24_current_noise.kicad_sch
+part C2 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part C2 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part C2 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000124 line 426 at 355.6,60.96 rot 0
+part C2 value = text 47u @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part J1 field Value = "5V IN" @ sch pas-24_current_noise.kicad_sch
+part J1 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part J1 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part J1 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000001 line 97 at 50.8,45.72 rot 0
+part J1 value = qty 5 V @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part J2 field Value = "3V3 IN" @ sch pas-24_current_noise.kicad_sch
+part J2 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part J2 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part J2 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000008 line 119 at 50.8,71.12 rot 0
+part J2 value = qty 3.3 V @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R1 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R1 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R1 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R1 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R1 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R1 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000041 line 197 at 152.4,45.72 rot 0
+part R1 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R2 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R2 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R2 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R2 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R2 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R2 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000047 line 214 at 152.4,60.96 rot 0
+part R2 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R3 field MPN = RT0603BRD07100KL @ sch pas-24_current_noise.kicad_sch
+part R3 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R3 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R3 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R3 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R3 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000053 line 231 at 177.8,45.72 rot 0
+part R3 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R4 field MPN = RT0603BRD07100KL @ sch pas-24_current_noise.kicad_sch
+part R4 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R4 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R4 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R4 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R4 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000059 line 248 at 177.8,60.96 rot 0
+part R4 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R5 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R5 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R5 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R5 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R5 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R5 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000065 line 265 at 203.2,45.72 rot 0
+part R5 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R6 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R6 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R6 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R6 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R6 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R6 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000071 line 282 at 203.2,60.96 rot 0
+part R6 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R7 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R7 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R7 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R7 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R7 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000077 line 299 at 254,45.72 rot 0
+part R7 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R8 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R8 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R8 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R8 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R8 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000083 line 315 at 254,60.96 rot 0
+part R8 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R9 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R9 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R9 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R9 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R9 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R9 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000089 line 331 at 279.4,45.72 rot 0
+part R9 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R10 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R10 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R10 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R10 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R10 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R10 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000095 line 348 at 279.4,60.96 rot 0
+part R10 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R11 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R11 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R11 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R11 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R11 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R11 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000107 line 381 at 304.8,45.72 rot 0
+part R11 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R12 field MPN = RC0603FR-07100KL @ sch pas-24_current_noise.kicad_sch
+part R12 field Value = 100k @ sch pas-24_current_noise.kicad_sch
+part R12 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R12 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R12 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R12 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000113 line 398 at 304.8,60.96 rot 0
+part R12 value = text 100k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part R13 field MPN = RC0603FR-0710KL @ sch pas-24_current_noise.kicad_sch
+part R13 field Value = 10k @ sch pas-24_current_noise.kicad_sch
+part R13 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part R13 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part R13 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part R13 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000119 line 415 at 330.2,60.96 rot 0
+part R13 value = text 10k @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part U1 field Value = ADS131M04IPWR @ sch pas-24_current_noise.kicad_sch
+part U1 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part U1 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part U1 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part U1 lib Analog_ADC:ADC_Test sheet / symbol Analog_ADC:ADC_Test
+part U1 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000015 line 141 at 101.6,45.72 rot 0
+part U1 value = text ADS131M04IPWR @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part U2 field Value = MCU_Test @ sch pas-24_current_noise.kicad_sch
+part U2 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part U2 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part U2 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part U2 lib MCU_Fixture:MCU_Test1 sheet / symbol MCU_Fixture:MCU_Test1
+part U2 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000032 line 173 at 101.6,81.28 rot 0
+part U2 value = text MCU_Test @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+part U3 field Value = ADS131M04IPWR @ sch pas-24_current_noise.kicad_sch
+part U3 flag dnp = no @ sch pas-24_current_noise.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-24_current_noise.kicad_sch
+part U3 flag in_bom = yes @ sch pas-24_current_noise.kicad_sch
+part U3 flag on_board = yes @ sch pas-24_current_noise.kicad_sch
+part U3 lib Analog_ADC:ADC_Test sheet / symbol Analog_ADC:ADC_Test
+part U3 unit 1 sheet / uuid 3d524000-0000-4000-8000-000000000130 line 442 at 101.6,106.68 rot 0
+part U3 value = text ADS131M04IPWR @ sch pas-24_current_noise.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /SLOW
+pin C1 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin C2 1 name "" unit 1 net /FILTERED
+pin C2 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +3V3
+pin J2 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R1 2 name "" unit 1 net /REF
+pin R1 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R2 1 name "" unit 1 net /REF
+pin R2 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R3 1 name "" unit 1 net +5V
+pin R3 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R3 2 name "" unit 1 net /THIN
+pin R3 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R4 1 name "" unit 1 net /THIN
+pin R4 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R5 1 name "" unit 1 net +5V
+pin R5 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R5 2 name "" unit 1 net /SLOW
+pin R5 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R6 1 name "" unit 1 net /SLOW
+pin R6 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R7 1 name "" unit 1 net +5V
+pin R7 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R7 2 name "" unit 1 net /PLAIN
+pin R7 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R8 1 name "" unit 1 net /PLAIN
+pin R8 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R9 1 name "" unit 1 net +5V
+pin R9 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R9 2 name "" unit 1 net /SENSE
+pin R9 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R10 1 name "" unit 1 net /SENSE
+pin R10 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R11 1 name "" unit 1 net +5V
+pin R11 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R11 2 name "" unit 1 net /DIV
+pin R11 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R12 1 name "" unit 1 net /DIV
+pin R12 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R13 1 name "" unit 1 net /DIV
+pin R13 1 type = passive @ sch pas-24_current_noise.kicad_sch
+pin R13 2 name "" unit 1 net /FILTERED
+pin R13 2 type = passive @ sch pas-24_current_noise.kicad_sch
+pin U1 1 name AVDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U1 3 name REFIN unit 1 net /REF
+pin U1 3 type = input @ sch pas-24_current_noise.kicad_sch
+pin U1 4 name AIN0P unit 1 net /THIN
+pin U1 4 type = input @ sch pas-24_current_noise.kicad_sch
+pin U1 5 name AIN1P unit 1 net /SLOW
+pin U1 5 type = input @ sch pas-24_current_noise.kicad_sch
+pin U1 6 name AIN2P unit 1 net /PLAIN
+pin U1 6 type = input @ sch pas-24_current_noise.kicad_sch
+pin U1 7 name DOUT unit 1 nc net unconnected-(U1-DOUT-Pad7)
+pin U1 7 type = output @ sch pas-24_current_noise.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U2 2 name VSS unit 1 net GND
+pin U2 2 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U2 3 name ADC_IN1 unit 1 net /SENSE
+pin U2 3 type = input @ sch pas-24_current_noise.kicad_sch
+pin U3 1 name AVDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-24_current_noise.kicad_sch
+pin U3 3 name REFIN unit 1 net /FILTERED
+pin U3 3 type = input @ sch pas-24_current_noise.kicad_sch
+pin U3 4 name AIN0P unit 1 nc net unconnected-(U3-AIN0P-Pad4)
+pin U3 4 type = input @ sch pas-24_current_noise.kicad_sch
+pin U3 5 name AIN1P unit 1 nc net unconnected-(U3-AIN1P-Pad5)
+pin U3 5 type = input @ sch pas-24_current_noise.kicad_sch
+pin U3 6 name AIN2P unit 1 nc net unconnected-(U3-AIN2P-Pad6)
+pin U3 6 type = input @ sch pas-24_current_noise.kicad_sch
+pin U3 7 name DOUT unit 1 nc net unconnected-(U3-DOUT-Pad7)
+pin U3 7 type = output @ sch pas-24_current_noise.kicad_sch
+sheet / name "" file pas-24_current_noise.kicad_sch uuid /
+source file pas-24_current_noise.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_ADC:ADC_Test description "24-bit delta-sigma ADC, test symbol"
+symbol Analog_ADC:ADC_Test field Description "24-bit delta-sigma ADC, test symbol"
+symbol Analog_ADC:ADC_Test field Reference U
+symbol Analog_ADC:ADC_Test field Value ADC_Test
+symbol Analog_ADC:ADC_Test hash d2736e210b73f6b5
+symbol Analog_ADC:ADC_Test pin 1 unit 1 body 1 name AVDD type power_in style line
+symbol Analog_ADC:ADC_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Analog_ADC:ADC_Test pin 3 unit 1 body 1 name REFIN type input style line
+symbol Analog_ADC:ADC_Test pin 4 unit 1 body 1 name AIN0P type input style line
+symbol Analog_ADC:ADC_Test pin 5 unit 1 body 1 name AIN1P type input style line
+symbol Analog_ADC:ADC_Test pin 6 unit 1 body 1 name AIN2P type input style line
+symbol Analog_ADC:ADC_Test pin 7 unit 1 body 1 name DOUT type output style line
+symbol Analog_ADC:ADC_Test units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash c36ba2b19e1040a6
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_Test1 description "ARM Cortex-M4 MCU, test symbol"
+symbol MCU_Fixture:MCU_Test1 field Description "ARM Cortex-M4 MCU, test symbol"
+symbol MCU_Fixture:MCU_Test1 field Reference U
+symbol MCU_Fixture:MCU_Test1 field Value MCU_Test1
+symbol MCU_Fixture:MCU_Test1 hash 793af55440b08f01
+symbol MCU_Fixture:MCU_Test1 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_Test1 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_Test1 pin 3 unit 1 body 1 name ADC_IN1 type input style line
+symbol MCU_Fixture:MCU_Test1 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

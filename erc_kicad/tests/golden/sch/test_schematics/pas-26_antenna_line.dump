@@ -1,0 +1,332 @@
+board pas-26_antenna_line
+label / local ANT1 at 152.4,49.53 net /ANT1
+label / local ANT1 at 177.8,50.8 net /ANT1
+label / local ANT2 at 152.4,85.09 net /ANT2
+label / local ANT2 at 177.8,86.36 net /ANT2
+label / local ANT2 at 203.2,77.47 net /ANT2
+label / local ANT3 at 152.4,120.65 net /ANT3
+label / local ANT3 at 177.8,121.92 net /ANT3
+label / local ANT3 at 203.2,113.03 net /ANT3
+label / local ANT4 at 152.4,156.21 net /ANT4
+label / local ANT4 at 177.8,157.48 net /ANT4
+label / local ANT4 at 203.2,148.59 net /ANT4
+label / local BIAS at 203.2,156.21 net /BIAS
+label / local BIAS at 228.6,148.59 net /BIAS
+label / local RF1 at 111.76,40.64 net /RF1
+label / local RF1 at 152.4,41.91 net /RF1
+label / local RF2 at 111.76,76.2 net /RF2
+label / local RF2 at 152.4,77.47 net /RF2
+label / local RF3 at 111.76,111.76 net /RF3
+label / local RF3 at 152.4,113.03 net /RF3
+label / local RF4 at 111.76,147.32 net /RF4
+label / local RF4 at 152.4,148.59 net /RF4
+label / power +3V3 at 50.8,41.91 net +3V3
+label / power +3V3 at 91.44,40.64 net +3V3
+label / power +3V3 at 91.44,76.2 net +3V3
+label / power +3V3 at 91.44,111.76 net +3V3
+label / power +3V3 at 91.44,147.32 net +3V3
+label / power +3V3 at 228.6,156.21 net +3V3
+label / power GND at 50.8,49.53 net GND
+label / power GND at 91.44,43.18 net GND
+label / power GND at 91.44,78.74 net GND
+label / power GND at 91.44,114.3 net GND
+label / power GND at 91.44,149.86 net GND
+label / power GND at 203.2,85.09 net GND
+label / power GND at 203.2,120.65 net GND
+net +3V3 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net +3V3 kind power
+net /ANT1 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /ANT1 kind named
+net /ANT2 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /ANT2 kind named
+net /ANT3 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /ANT3 kind named
+net /ANT4 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /ANT4 kind named
+net /BIAS class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /BIAS kind named
+net /RF1 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /RF1 kind named
+net /RF2 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /RF2 kind named
+net /RF3 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /RF3 kind named
+net /RF4 class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net /RF4 kind named
+net GND class = Default @ sch pas-26_antenna_line.kicad_sch note "effective net class"
+net GND kind power
+part AE1 field Value = Antenna @ sch pas-26_antenna_line.kicad_sch
+part AE1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part AE1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part AE1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part AE1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part AE1 lib Device:Antenna sheet / symbol Device:Antenna
+part AE1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000022 line 150 at 177.8,45.72 rot 0
+part AE1 value = text Antenna @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part AE2 field Value = Antenna @ sch pas-26_antenna_line.kicad_sch
+part AE2 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part AE2 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part AE2 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part AE2 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part AE2 lib Device:Antenna sheet / symbol Device:Antenna
+part AE2 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000039 line 192 at 177.8,81.28 rot 0
+part AE2 value = text Antenna @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part AE3 field Value = Antenna @ sch pas-26_antenna_line.kicad_sch
+part AE3 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part AE3 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part AE3 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part AE3 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part AE3 lib Device:Antenna sheet / symbol Device:Antenna
+part AE3 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000062 line 252 at 177.8,116.84 rot 0
+part AE3 value = text Antenna @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part AE4 field Value = Antenna @ sch pas-26_antenna_line.kicad_sch
+part AE4 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part AE4 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part AE4 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part AE4 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part AE4 lib Device:Antenna sheet / symbol Device:Antenna
+part AE4 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000085 line 311 at 177.8,152.4 rot 0
+part AE4 value = text Antenna @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part C1 field Value = 100p @ sch pas-26_antenna_line.kicad_sch
+part C1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part C1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part C1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000034 line 182 at 152.4,81.28 rot 0
+part C1 value = text 100p @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part C2 field Value = 100p @ sch pas-26_antenna_line.kicad_sch
+part C2 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part C2 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part C2 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000080 line 301 at 152.4,152.4 rot 0
+part C2 value = text 100p @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part J1 field Value = "3V3 IN" @ sch pas-26_antenna_line.kicad_sch
+part J1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part J1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part J1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000001 line 93 at 50.8,45.72 rot 0
+part J1 value = qty 3.3 V @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part L1 field Value = 100n @ sch pas-26_antenna_line.kicad_sch
+part L1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part L1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part L1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000088 line 319 at 203.2,152.4 rot 0
+part L1 value = text 100n @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part R1 field Technology = Wirewound @ sch pas-26_antenna_line.kicad_sch
+part R1 field Value = 4.7 @ sch pas-26_antenna_line.kicad_sch
+part R1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part R1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part R1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part R1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000017 line 139 at 152.4,45.72 rot 0
+part R1 value = text 4.7 @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part R2 field Technology = Wirewound @ sch pas-26_antenna_line.kicad_sch
+part R2 field Value = 50 @ sch pas-26_antenna_line.kicad_sch
+part R2 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part R2 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part R2 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part R2 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000042 line 200 at 203.2,81.28 rot 0
+part R2 value = text 50 @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part R3 field Technology = "Thick film" @ sch pas-26_antenna_line.kicad_sch
+part R3 field Value = 4.7 @ sch pas-26_antenna_line.kicad_sch
+part R3 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part R3 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part R3 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part R3 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000057 line 241 at 152.4,116.84 rot 0
+part R3 value = text 4.7 @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part R4 field Technology = Wirewound @ sch pas-26_antenna_line.kicad_sch
+part R4 field Value = 100k @ sch pas-26_antenna_line.kicad_sch
+part R4 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part R4 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part R4 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part R4 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000065 line 260 at 203.2,116.84 rot 0
+part R4 value = text 100k @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part R5 field Technology = Wirewound @ sch pas-26_antenna_line.kicad_sch
+part R5 field Value = 10 @ sch pas-26_antenna_line.kicad_sch
+part R5 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part R5 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part R5 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part R5 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000093 line 329 at 228.6,152.4 rot 0
+part R5 value = text 10 @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part U1 field Value = Radio_Module @ sch pas-26_antenna_line.kicad_sch
+part U1 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part U1 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part U1 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part U1 lib RF_Fixture:Radio_Module sheet / symbol RF_Fixture:Radio_Module
+part U1 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000008 line 115 at 101.6,45.72 rot 0
+part U1 value = text Radio_Module @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part U2 field Value = Radio_Module @ sch pas-26_antenna_line.kicad_sch
+part U2 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part U2 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part U2 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part U2 lib RF_Fixture:Radio_Module sheet / symbol RF_Fixture:Radio_Module
+part U2 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000025 line 158 at 101.6,81.28 rot 0
+part U2 value = text Radio_Module @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part U3 field Value = Radio_Module @ sch pas-26_antenna_line.kicad_sch
+part U3 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part U3 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part U3 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part U3 lib RF_Fixture:Radio_Module sheet / symbol RF_Fixture:Radio_Module
+part U3 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000048 line 217 at 101.6,116.84 rot 0
+part U3 value = text Radio_Module @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+part U4 field Value = Radio_Module @ sch pas-26_antenna_line.kicad_sch
+part U4 flag dnp = no @ sch pas-26_antenna_line.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pas-26_antenna_line.kicad_sch
+part U4 flag in_bom = yes @ sch pas-26_antenna_line.kicad_sch
+part U4 flag on_board = yes @ sch pas-26_antenna_line.kicad_sch
+part U4 lib RF_Fixture:Radio_Module sheet / symbol RF_Fixture:Radio_Module
+part U4 unit 1 sheet / uuid 3d526000-0000-4000-8000-000000000071 line 277 at 101.6,152.4 rot 0
+part U4 value = text Radio_Module @ sch pas-26_antenna_line.kicad_sch note "from the Value field"
+pin AE1 1 name A unit 1 net /ANT1
+pin AE1 1 type = input @ sch pas-26_antenna_line.kicad_sch
+pin AE2 1 name A unit 1 net /ANT2
+pin AE2 1 type = input @ sch pas-26_antenna_line.kicad_sch
+pin AE3 1 name A unit 1 net /ANT3
+pin AE3 1 type = input @ sch pas-26_antenna_line.kicad_sch
+pin AE4 1 name A unit 1 net /ANT4
+pin AE4 1 type = input @ sch pas-26_antenna_line.kicad_sch
+pin C1 1 name "" unit 1 net /RF2
+pin C1 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin C1 2 name "" unit 1 net /ANT2
+pin C1 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin C2 1 name "" unit 1 net /RF4
+pin C2 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin C2 2 name "" unit 1 net /ANT4
+pin C2 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin L1 1 name "" unit 1 net /ANT4
+pin L1 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin L1 2 name "" unit 1 net /BIAS
+pin L1 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R1 1 name "" unit 1 net /RF1
+pin R1 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R1 2 name "" unit 1 net /ANT1
+pin R1 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R2 1 name "" unit 1 net /ANT2
+pin R2 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R3 1 name "" unit 1 net /RF3
+pin R3 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R3 2 name "" unit 1 net /ANT3
+pin R3 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R4 1 name "" unit 1 net /ANT3
+pin R4 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R5 1 name "" unit 1 net /BIAS
+pin R5 1 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin R5 2 name "" unit 1 net +3V3
+pin R5 2 type = passive @ sch pas-26_antenna_line.kicad_sch
+pin U1 1 name VCC unit 1 net +3V3
+pin U1 1 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U1 3 name ANT unit 1 net /RF1
+pin U1 3 type = bidirectional @ sch pas-26_antenna_line.kicad_sch
+pin U2 1 name VCC unit 1 net +3V3
+pin U2 1 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U2 3 name ANT unit 1 net /RF2
+pin U2 3 type = bidirectional @ sch pas-26_antenna_line.kicad_sch
+pin U3 1 name VCC unit 1 net +3V3
+pin U3 1 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U3 3 name ANT unit 1 net /RF3
+pin U3 3 type = bidirectional @ sch pas-26_antenna_line.kicad_sch
+pin U4 1 name VCC unit 1 net +3V3
+pin U4 1 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch pas-26_antenna_line.kicad_sch
+pin U4 3 name ANT unit 1 net /RF4
+pin U4 3 type = bidirectional @ sch pas-26_antenna_line.kicad_sch
+sheet / name "" file pas-26_antenna_line.kicad_sch uuid /
+source file pas-26_antenna_line.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:Antenna description Antenna
+symbol Device:Antenna field Description Antenna
+symbol Device:Antenna field Reference AE
+symbol Device:Antenna field Value Antenna
+symbol Device:Antenna hash 0564631fb4fbd818
+symbol Device:Antenna pin 1 unit 1 body 1 name A type input style line
+symbol Device:Antenna units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol RF_Fixture:Radio_Module description "Wi-Fi and Bluetooth module, test symbol"
+symbol RF_Fixture:Radio_Module field Description "Wi-Fi and Bluetooth module, test symbol"
+symbol RF_Fixture:Radio_Module field Reference U
+symbol RF_Fixture:Radio_Module field Value Radio_Module
+symbol RF_Fixture:Radio_Module hash 1e5635a588363e0a
+symbol RF_Fixture:Radio_Module pin 1 unit 1 body 1 name VCC type power_in style line
+symbol RF_Fixture:Radio_Module pin 2 unit 1 body 1 name GND type power_in style line
+symbol RF_Fixture:Radio_Module pin 3 unit 1 body 1 name ANT type bidirectional style line
+symbol RF_Fixture:Radio_Module units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

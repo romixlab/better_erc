@@ -1,0 +1,773 @@
+board name-8_set_over_i2c
+label / local +3V3 at 43.18,45.72 net /+3V3
+label / local +3V3 at 93.98,53.34 net /+3V3
+label / local +3V3 at 144.78,254 net /+3V3
+label / local +3V3 at 144.78,391.16 net /+3V3
+label / local +3V3 at 195.58,254 net /+3V3
+label / local +3V3 at 195.58,391.16 net /+3V3
+label / local +3V3 at 246.38,121.92 net /+3V3
+label / local +3V3 at 246.38,259.08 net /+3V3
+label / local +5V at 93.98,71.12 net /+5V
+label / local +5V at 93.98,73.66 net /+5V
+label / local +5V at 93.98,76.2 net /+5V
+label / local +5V at 246.38,45.72 net /+5V
+label / local +9V at 144.78,182.88 net /+9V
+label / local +9V at 246.38,139.7 net /+9V
+label / local +9V at 246.38,142.24 net /+9V
+label / local +9V at 246.38,144.78 net /+9V
+label / local +24V at 93.98,50.8 net /+24V
+label / local +24V at 246.38,119.38 net /+24V
+label / local +24V at 246.38,256.54 net /+24V
+label / local BOOT1_1 at 93.98,99.06 net /BOOT1_1
+label / local BOOT1_1 at 93.98,114.3 net /BOOT1_1
+label / local BOOT1_2 at 246.38,167.64 net /BOOT1_2
+label / local BOOT1_2 at 246.38,182.88 net /BOOT1_2
+label / local BOOT1_3 at 246.38,304.8 net /BOOT1_3
+label / local BOOT1_3 at 246.38,320.04 net /BOOT1_3
+label / local BOOT2_1 at 93.98,93.98 net /BOOT2_1
+label / local BOOT2_1 at 144.78,114.3 net /BOOT2_1
+label / local BOOT2_2 at 43.18,251.46 net /BOOT2_2
+label / local BOOT2_2 at 246.38,162.56 net /BOOT2_2
+label / local BOOT2_3 at 43.18,388.62 net /BOOT2_3
+label / local BOOT2_3 at 246.38,299.72 net /BOOT2_3
+label / local COMP_1 at 93.98,88.9 net /COMP_1
+label / local COMP_1 at 195.58,114.3 net /COMP_1
+label / local COMP_2 at 93.98,251.46 net /COMP_2
+label / local COMP_2 at 246.38,157.48 net /COMP_2
+label / local COMP_3 at 93.98,388.62 net /COMP_3
+label / local COMP_3 at 246.38,294.64 net /COMP_3
+label / local DR1H_1 at 93.98,48.26 net /DR1H_1
+label / local DR1H_2 at 246.38,116.84 net /DR1H_2
+label / local DR1H_3 at 246.38,254 net /DR1H_3
+label / local DR1L_1 at 93.98,45.72 net /DR1L_1
+label / local DR1L_2 at 246.38,114.3 net /DR1L_2
+label / local DR1L_3 at 246.38,251.46 net /DR1L_3
+label / local FSW_1 at 93.98,63.5 net /FSW_1
+label / local FSW_1 at 195.58,45.72 net /FSW_1
+label / local FSW_2 at 93.98,182.88 net /FSW_2
+label / local FSW_2 at 246.38,132.08 net /FSW_2
+label / local FSW_3 at 93.98,320.04 net /FSW_3
+label / local FSW_3 at 246.38,269.24 net /FSW_3
+label / local GND at 43.18,48.26 net /GND
+label / local GND at 43.18,116.84 net /GND
+label / local GND at 93.98,66.04 net /GND
+label / local GND at 93.98,68.58 net /GND
+label / local GND at 93.98,81.28 net /GND
+label / local GND at 93.98,185.42 net /GND
+label / local GND at 93.98,254 net /GND
+label / local GND at 93.98,322.58 net /GND
+label / local GND at 93.98,391.16 net /GND
+label / local GND at 144.78,185.42 net /GND
+label / local GND at 144.78,322.58 net /GND
+label / local GND at 195.58,48.26 net /GND
+label / local GND at 195.58,116.84 net /GND
+label / local GND at 195.58,185.42 net /GND
+label / local GND at 195.58,322.58 net /GND
+label / local GND at 246.38,48.26 net /GND
+label / local GND at 246.38,134.62 net /GND
+label / local GND at 246.38,137.16 net /GND
+label / local GND at 246.38,149.86 net /GND
+label / local GND at 246.38,271.78 net /GND
+label / local GND at 246.38,274.32 net /GND
+label / local GND at 246.38,287.02 net /GND
+label / local ILIM_1 at 93.98,86.36 net /ILIM_1
+label / local ILIM_2 at 246.38,154.94 net /ILIM_2
+label / local ILIM_3 at 246.38,292.1 net /ILIM_3
+label / local SCL at 43.18,50.8 net /SCL
+label / local SCL at 93.98,55.88 net /SCL
+label / local SCL at 144.78,388.62 net /SCL
+label / local SCL at 246.38,261.62 net /SCL
+label / local SCL_3 at 144.78,251.46 net /SCL_3
+label / local SCL_3 at 246.38,124.46 net /SCL_3
+label / local SDA at 43.18,53.34 net /SDA
+label / local SDA at 93.98,58.42 net /SDA
+label / local SDA at 195.58,388.62 net /SDA
+label / local SDA at 246.38,264.16 net /SDA
+label / local SDA_3 at 195.58,251.46 net /SDA_3
+label / local SDA_3 at 246.38,127 net /SDA_3
+label / local SW1_1 at 93.98,101.6 net /SW1_1
+label / local SW1_1 at 93.98,116.84 net /SW1_1
+label / local SW1_1 at 144.78,45.72 net /SW1_1
+label / local SW1_2 at 43.18,182.88 net /SW1_2
+label / local SW1_2 at 246.38,170.18 net /SW1_2
+label / local SW1_2 at 246.38,185.42 net /SW1_2
+label / local SW1_3 at 43.18,320.04 net /SW1_3
+label / local SW1_3 at 246.38,307.34 net /SW1_3
+label / local SW1_3 at 246.38,322.58 net /SW1_3
+label / local SW2_1 at 93.98,96.52 net /SW2_1
+label / local SW2_1 at 144.78,48.26 net /SW2_1
+label / local SW2_1 at 144.78,116.84 net /SW2_1
+label / local SW2_2 at 43.18,185.42 net /SW2_2
+label / local SW2_2 at 43.18,254 net /SW2_2
+label / local SW2_2 at 246.38,165.1 net /SW2_2
+label / local SW2_3 at 43.18,322.58 net /SW2_3
+label / local SW2_3 at 43.18,391.16 net /SW2_3
+label / local SW2_3 at 246.38,302.26 net /SW2_3
+label / local VBUS_OUT at 144.78,320.04 net /VBUS_OUT
+label / local VBUS_OUT at 246.38,276.86 net /VBUS_OUT
+label / local VBUS_OUT at 246.38,279.4 net /VBUS_OUT
+label / local VBUS_OUT at 246.38,281.94 net /VBUS_OUT
+label / local VCC_1 at 43.18,114.3 net /VCC_1
+label / local VCC_1 at 93.98,91.44 net /VCC_1
+label / local VCC_2 at 195.58,182.88 net /VCC_2
+label / local VCC_2 at 246.38,160.02 net /VCC_2
+label / local VCC_3 at 195.58,320.04 net /VCC_3
+label / local VCC_3 at 246.38,297.18 net /VCC_3
+nc / at 93.98,60.96 pin U2 7
+nc / at 93.98,78.74 pin U2 14
+nc / at 93.98,83.82 pin U2 16
+nc / at 246.38,129.54 pin U3 7
+nc / at 246.38,147.32 pin U3 14
+nc / at 246.38,152.4 pin U3 16
+nc / at 246.38,266.7 pin U4 7
+nc / at 246.38,284.48 pin U4 14
+nc / at 246.38,289.56 pin U4 16
+net /+3V3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /+5V class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /+5V kind named
+net /+9V class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /+9V kind named
+net /+24V class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /+24V kind named
+net /BOOT1_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT1_1 kind named
+net /BOOT1_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT1_2 kind named
+net /BOOT1_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT1_3 kind named
+net /BOOT2_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT2_1 kind named
+net /BOOT2_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT2_2 kind named
+net /BOOT2_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /BOOT2_3 kind named
+net /COMP_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /COMP_1 kind named
+net /COMP_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /COMP_2 kind named
+net /COMP_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /COMP_3 kind named
+net /DR1H_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1H_1 kind named
+net /DR1H_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1H_2 kind named
+net /DR1H_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1H_3 kind named
+net /DR1L_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1L_1 kind named
+net /DR1L_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1L_2 kind named
+net /DR1L_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /DR1L_3 kind named
+net /FSW_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /FSW_1 kind named
+net /FSW_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /FSW_2 kind named
+net /FSW_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /FSW_3 kind named
+net /GND class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /GND kind named
+net /ILIM_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /ILIM_1 kind named
+net /ILIM_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /ILIM_2 kind named
+net /ILIM_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /ILIM_3 kind named
+net /SCL class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SCL kind named
+net /SCL_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SCL_3 kind named
+net /SDA class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SDA kind named
+net /SDA_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SDA_3 kind named
+net /SW1_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW1_1 kind named
+net /SW1_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW1_2 kind named
+net /SW1_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW1_3 kind named
+net /SW2_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW2_1 kind named
+net /SW2_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW2_2 kind named
+net /SW2_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /SW2_3 kind named
+net /VBUS_OUT class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /VBUS_OUT kind named
+net /VCC_1 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /VCC_1 kind named
+net /VCC_2 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /VCC_2 kind named
+net /VCC_3 class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net /VCC_3 kind named
+net unconnected-(U2-CDC-Pad16) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U2-CDC-Pad16) kind unconnected
+net unconnected-(U2-DITH{slash}SYNC-Pad7) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U2-DITH{slash}SYNC-Pad7) kind unconnected
+net unconnected-(U2-FB{slash}INT-Pad14) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U2-FB{slash}INT-Pad14) kind unconnected
+net unconnected-(U3-CDC-Pad16) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U3-CDC-Pad16) kind unconnected
+net unconnected-(U3-DITH{slash}SYNC-Pad7) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U3-DITH{slash}SYNC-Pad7) kind unconnected
+net unconnected-(U3-FB{slash}INT-Pad14) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U3-FB{slash}INT-Pad14) kind unconnected
+net unconnected-(U4-CDC-Pad16) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U4-CDC-Pad16) kind unconnected
+net unconnected-(U4-DITH{slash}SYNC-Pad7) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U4-DITH{slash}SYNC-Pad7) kind unconnected
+net unconnected-(U4-FB{slash}INT-Pad14) class = Default @ sch name-8_set_over_i2c.kicad_sch note "effective net class"
+net unconnected-(U4-FB{slash}INT-Pad14) kind unconnected
+part C10 field Value = 100u @ sch name-8_set_over_i2c.kicad_sch
+part C10 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C10 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C10 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C10 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C10 lib Device:C sheet / symbol Device:C
+part C10 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000068 line 168 at 254,50.8 rot 0
+part C10 value = text 100u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C11 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part C11 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C11 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C11 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C11 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000073 line 177 at 50.8,119.38 rot 0
+part C11 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C12 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C12 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C12 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C12 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C12 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000078 line 186 at 101.6,119.38 rot 0
+part C12 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C13 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C13 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C13 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C13 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C13 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C13 lib Device:C sheet / symbol Device:C
+part C13 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000083 line 195 at 152.4,119.38 rot 0
+part C13 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C14 field Value = 4.7n @ sch name-8_set_over_i2c.kicad_sch
+part C14 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C14 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C14 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C14 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C14 lib Device:C sheet / symbol Device:C
+part C14 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000088 line 204 at 203.2,119.38 rot 0
+part C14 value = text 4.7n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C20 field Value = 100u @ sch name-8_set_over_i2c.kicad_sch
+part C20 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C20 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C20 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C20 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C20 lib Device:C sheet / symbol Device:C
+part C20 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000150 line 284 at 152.4,187.96 rot 0
+part C20 value = text 100u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C21 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part C21 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C21 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C21 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C21 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C21 lib Device:C sheet / symbol Device:C
+part C21 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000155 line 293 at 203.2,187.96 rot 0
+part C21 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C22 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C22 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C22 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C22 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C22 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C22 lib Device:C sheet / symbol Device:C
+part C22 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000160 line 302 at 254,187.96 rot 0
+part C22 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C23 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C23 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C23 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C23 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C23 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C23 lib Device:C sheet / symbol Device:C
+part C23 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000165 line 311 at 50.8,256.54 rot 0
+part C23 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C24 field Value = 4.7n @ sch name-8_set_over_i2c.kicad_sch
+part C24 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C24 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C24 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C24 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C24 lib Device:C sheet / symbol Device:C
+part C24 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000170 line 320 at 101.6,256.54 rot 0
+part C24 value = text 4.7n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C30 field Value = 100u @ sch name-8_set_over_i2c.kicad_sch
+part C30 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C30 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C30 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C30 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C30 lib Device:C sheet / symbol Device:C
+part C30 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000242 line 418 at 152.4,325.12 rot 0
+part C30 value = text 100u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C31 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part C31 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C31 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C31 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C31 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C31 lib Device:C sheet / symbol Device:C
+part C31 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000247 line 427 at 203.2,325.12 rot 0
+part C31 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C32 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C32 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C32 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C32 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C32 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C32 lib Device:C sheet / symbol Device:C
+part C32 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000252 line 436 at 254,325.12 rot 0
+part C32 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C33 field Value = 100n @ sch name-8_set_over_i2c.kicad_sch
+part C33 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C33 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C33 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C33 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C33 lib Device:C sheet / symbol Device:C
+part C33 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000257 line 445 at 50.8,393.7 rot 0
+part C33 value = text 100n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part C34 field Value = 4.7n @ sch name-8_set_over_i2c.kicad_sch
+part C34 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part C34 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part C34 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part C34 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part C34 lib Device:C sheet / symbol Device:C
+part C34 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000262 line 454 at 101.6,393.7 rot 0
+part C34 value = text 4.7n @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part L1 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part L1 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part L1 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part L1 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part L1 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000058 line 150 at 152.4,50.8 rot 0
+part L1 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part L2 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part L2 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part L2 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part L2 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part L2 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000140 line 266 at 50.8,187.96 rot 0
+part L2 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part L3 field Value = 4.7u @ sch name-8_set_over_i2c.kicad_sch
+part L3 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part L3 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part L3 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part L3 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000232 line 400 at 50.8,325.12 rot 0
+part L3 value = text 4.7u @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R1 field Value = 49.9k @ sch name-8_set_over_i2c.kicad_sch
+part R1 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R1 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R1 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R1 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000063 line 159 at 203.2,50.8 rot 0
+part R1 value = text 49.9k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R2 field Value = 49.9k @ sch name-8_set_over_i2c.kicad_sch
+part R2 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R2 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R2 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R2 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000145 line 275 at 101.6,187.96 rot 0
+part R2 value = text 49.9k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R3 field Value = 49.9k @ sch name-8_set_over_i2c.kicad_sch
+part R3 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R3 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R3 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R3 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000237 line 409 at 101.6,325.12 rot 0
+part R3 value = text 49.9k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch name-8_set_over_i2c.kicad_sch
+part R11 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R11 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R11 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R11 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000175 line 329 at 152.4,256.54 rot 0
+part R11 value = text 10k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch name-8_set_over_i2c.kicad_sch
+part R12 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R12 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R12 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R12 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000180 line 338 at 203.2,256.54 rot 0
+part R12 value = text 10k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R13 field Value = 2.2k @ sch name-8_set_over_i2c.kicad_sch
+part R13 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R13 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R13 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R13 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000267 line 463 at 152.4,393.7 rot 0
+part R13 value = text 2.2k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part R14 field Value = 2.2k @ sch name-8_set_over_i2c.kicad_sch
+part R14 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part R14 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part R14 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part R14 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000272 line 472 at 203.2,393.7 rot 0
+part R14 value = text 2.2k @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part U1 field Value = MCU @ sch name-8_set_over_i2c.kicad_sch
+part U1 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part U1 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part U1 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part U1 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part U1 lib MCU_Fixture:CONTROLLER sheet / symbol MCU_Fixture:CONTROLLER
+part U1 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000002 line 84 at 50.8,50.8 rot 0
+part U1 value = text MCU @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part U2 field Mfg1 = "Texas Instruments" @ sch name-8_set_over_i2c.kicad_sch
+part U2 field Mpn1 = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U2 field Value = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U2 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part U2 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part U2 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part U2 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part U2 lib Regulator_Switching:TPS55288 sheet / symbol Regulator_Switching:TPS55288
+part U2 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000011 line 97 at 101.6,50.8 rot 0
+part U2 value = text TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part U3 field Mfg1 = "Texas Instruments" @ sch name-8_set_over_i2c.kicad_sch
+part U3 field Mpn1 = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U3 field Value = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U3 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part U3 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part U3 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part U3 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part U3 lib Regulator_Switching:TPS55288 sheet / symbol Regulator_Switching:TPS55288
+part U3 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000093 line 213 at 254,119.38 rot 0
+part U3 value = text TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+part U4 field Mfg1 = "Texas Instruments" @ sch name-8_set_over_i2c.kicad_sch
+part U4 field Mpn1 = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U4 field Value = TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch
+part U4 flag dnp = no @ sch name-8_set_over_i2c.kicad_sch
+part U4 flag exclude_from_sim = no @ sch name-8_set_over_i2c.kicad_sch
+part U4 flag in_bom = yes @ sch name-8_set_over_i2c.kicad_sch
+part U4 flag on_board = yes @ sch name-8_set_over_i2c.kicad_sch
+part U4 lib Regulator_Switching:TPS55288 sheet / symbol Regulator_Switching:TPS55288
+part U4 unit 1 sheet / uuid 1e0800a0-0000-4000-8000-000000000185 line 347 at 254,256.54 rot 0
+part U4 value = text TPS55288RPMR @ sch name-8_set_over_i2c.kicad_sch note "from the Value field"
+pin C10 1 name "" unit 1 net /+5V
+pin C10 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C10 2 name "" unit 1 net /GND
+pin C10 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C11 1 name "" unit 1 net /VCC_1
+pin C11 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C11 2 name "" unit 1 net /GND
+pin C11 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C12 1 name "" unit 1 net /BOOT1_1
+pin C12 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C12 2 name "" unit 1 net /SW1_1
+pin C12 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C13 1 name "" unit 1 net /BOOT2_1
+pin C13 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C13 2 name "" unit 1 net /SW2_1
+pin C13 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C14 1 name "" unit 1 net /COMP_1
+pin C14 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C14 2 name "" unit 1 net /GND
+pin C14 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C20 1 name "" unit 1 net /+9V
+pin C20 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C20 2 name "" unit 1 net /GND
+pin C20 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C21 1 name "" unit 1 net /VCC_2
+pin C21 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C21 2 name "" unit 1 net /GND
+pin C21 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C22 1 name "" unit 1 net /BOOT1_2
+pin C22 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C22 2 name "" unit 1 net /SW1_2
+pin C22 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C23 1 name "" unit 1 net /BOOT2_2
+pin C23 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C23 2 name "" unit 1 net /SW2_2
+pin C23 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C24 1 name "" unit 1 net /COMP_2
+pin C24 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C24 2 name "" unit 1 net /GND
+pin C24 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C30 1 name "" unit 1 net /VBUS_OUT
+pin C30 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C30 2 name "" unit 1 net /GND
+pin C30 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C31 1 name "" unit 1 net /VCC_3
+pin C31 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C31 2 name "" unit 1 net /GND
+pin C31 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C32 1 name "" unit 1 net /BOOT1_3
+pin C32 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C32 2 name "" unit 1 net /SW1_3
+pin C32 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C33 1 name "" unit 1 net /BOOT2_3
+pin C33 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C33 2 name "" unit 1 net /SW2_3
+pin C33 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C34 1 name "" unit 1 net /COMP_3
+pin C34 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin C34 2 name "" unit 1 net /GND
+pin C34 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L1 1 name "" unit 1 net /SW1_1
+pin L1 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L1 2 name "" unit 1 net /SW2_1
+pin L1 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L2 1 name "" unit 1 net /SW1_2
+pin L2 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L2 2 name "" unit 1 net /SW2_2
+pin L2 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L3 1 name "" unit 1 net /SW1_3
+pin L3 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin L3 2 name "" unit 1 net /SW2_3
+pin L3 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R1 1 name "" unit 1 net /FSW_1
+pin R1 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R2 1 name "" unit 1 net /FSW_2
+pin R2 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R3 1 name "" unit 1 net /FSW_3
+pin R3 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R11 1 name "" unit 1 net /SCL_3
+pin R11 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R11 2 name "" unit 1 net /+3V3
+pin R11 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R12 1 name "" unit 1 net /SDA_3
+pin R12 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R12 2 name "" unit 1 net /+3V3
+pin R12 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R13 1 name "" unit 1 net /SCL
+pin R13 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R13 2 name "" unit 1 net /+3V3
+pin R13 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R14 1 name "" unit 1 net /SDA
+pin R14 1 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin R14 2 name "" unit 1 net /+3V3
+pin R14 2 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U1 1 name VDD unit 1 net /+3V3
+pin U1 1 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U1 2 name VSS unit 1 net /GND
+pin U1 2 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U1 3 name I2C1_SCL unit 1 net /SCL
+pin U1 3 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U1 4 name I2C1_SDA unit 1 net /SDA
+pin U1 4 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U2 1 name DR1L unit 1 net /DR1L_1
+pin U2 1 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U2 2 name DR1H unit 1 net /DR1H_1
+pin U2 2 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U2 3 name VIN unit 1 net /+24V
+pin U2 3 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U2 4 name EN/UVLO unit 1 net /+3V3
+pin U2 4 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 5 name SCL unit 1 net /SCL
+pin U2 5 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 6 name SDA unit 1 net /SDA
+pin U2 6 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U2 7 name DITH/SYNC unit 1 nc net unconnected-(U2-DITH{slash}SYNC-Pad7)
+pin U2 7 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 8 name FSW unit 1 net /FSW_1
+pin U2 8 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U2 9 name PGND unit 1 net /GND
+pin U2 9 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U2 10 name AGND unit 1 net /GND
+pin U2 10 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U2 11 name VOUT unit 1 net /+5V
+pin U2 11 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U2 12 name ISP unit 1 net /+5V
+pin U2 12 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 13 name ISN unit 1 net /+5V
+pin U2 13 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 14 name FB/INT unit 1 nc net unconnected-(U2-FB{slash}INT-Pad14)
+pin U2 14 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U2 15 name MODE unit 1 net /GND
+pin U2 15 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U2 16 name CDC unit 1 nc net unconnected-(U2-CDC-Pad16)
+pin U2 16 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U2 17 name ILIM unit 1 net /ILIM_1
+pin U2 17 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U2 18 name COMP unit 1 net /COMP_1
+pin U2 18 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U2 19 name VCC unit 1 net /VCC_1
+pin U2 19 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U2 20 name BOOT2 unit 1 net /BOOT2_1
+pin U2 20 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U2 21 name SW2 unit 1 net /SW2_1
+pin U2 21 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U2 22 name BOOT1 unit 1 net /BOOT1_1
+pin U2 22 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U2 23 name SW1 unit 1 net /SW1_1
+pin U2 23 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 1 name DR1L unit 1 net /DR1L_2
+pin U3 1 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U3 2 name DR1H unit 1 net /DR1H_2
+pin U3 2 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U3 3 name VIN unit 1 net /+24V
+pin U3 3 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U3 4 name EN/UVLO unit 1 net /+3V3
+pin U3 4 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 5 name SCL unit 1 net /SCL_3
+pin U3 5 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 6 name SDA unit 1 net /SDA_3
+pin U3 6 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U3 7 name DITH/SYNC unit 1 nc net unconnected-(U3-DITH{slash}SYNC-Pad7)
+pin U3 7 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 8 name FSW unit 1 net /FSW_2
+pin U3 8 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 9 name PGND unit 1 net /GND
+pin U3 9 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U3 10 name AGND unit 1 net /GND
+pin U3 10 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U3 11 name VOUT unit 1 net /+9V
+pin U3 11 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U3 12 name ISP unit 1 net /+9V
+pin U3 12 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 13 name ISN unit 1 net /+9V
+pin U3 13 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 14 name FB/INT unit 1 nc net unconnected-(U3-FB{slash}INT-Pad14)
+pin U3 14 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U3 15 name MODE unit 1 net /GND
+pin U3 15 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U3 16 name CDC unit 1 nc net unconnected-(U3-CDC-Pad16)
+pin U3 16 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U3 17 name ILIM unit 1 net /ILIM_2
+pin U3 17 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U3 18 name COMP unit 1 net /COMP_2
+pin U3 18 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 19 name VCC unit 1 net /VCC_2
+pin U3 19 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U3 20 name BOOT2 unit 1 net /BOOT2_2
+pin U3 20 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 21 name SW2 unit 1 net /SW2_2
+pin U3 21 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 22 name BOOT1 unit 1 net /BOOT1_2
+pin U3 22 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U3 23 name SW1 unit 1 net /SW1_2
+pin U3 23 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 1 name DR1L unit 1 net /DR1L_3
+pin U4 1 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U4 2 name DR1H unit 1 net /DR1H_3
+pin U4 2 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U4 3 name VIN unit 1 net /+24V
+pin U4 3 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U4 4 name EN/UVLO unit 1 net /+3V3
+pin U4 4 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 5 name SCL unit 1 net /SCL
+pin U4 5 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 6 name SDA unit 1 net /SDA
+pin U4 6 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U4 7 name DITH/SYNC unit 1 nc net unconnected-(U4-DITH{slash}SYNC-Pad7)
+pin U4 7 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 8 name FSW unit 1 net /FSW_3
+pin U4 8 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 9 name PGND unit 1 net /GND
+pin U4 9 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U4 10 name AGND unit 1 net /GND
+pin U4 10 type = power_in @ sch name-8_set_over_i2c.kicad_sch
+pin U4 11 name VOUT unit 1 net /VBUS_OUT
+pin U4 11 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U4 12 name ISP unit 1 net /VBUS_OUT
+pin U4 12 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 13 name ISN unit 1 net /VBUS_OUT
+pin U4 13 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 14 name FB/INT unit 1 nc net unconnected-(U4-FB{slash}INT-Pad14)
+pin U4 14 type = bidirectional @ sch name-8_set_over_i2c.kicad_sch
+pin U4 15 name MODE unit 1 net /GND
+pin U4 15 type = input @ sch name-8_set_over_i2c.kicad_sch
+pin U4 16 name CDC unit 1 nc net unconnected-(U4-CDC-Pad16)
+pin U4 16 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U4 17 name ILIM unit 1 net /ILIM_3
+pin U4 17 type = output @ sch name-8_set_over_i2c.kicad_sch
+pin U4 18 name COMP unit 1 net /COMP_3
+pin U4 18 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 19 name VCC unit 1 net /VCC_3
+pin U4 19 type = power_out @ sch name-8_set_over_i2c.kicad_sch
+pin U4 20 name BOOT2 unit 1 net /BOOT2_3
+pin U4 20 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 21 name SW2 unit 1 net /SW2_3
+pin U4 21 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 22 name BOOT1 unit 1 net /BOOT1_3
+pin U4 22 type = passive @ sch name-8_set_over_i2c.kicad_sch
+pin U4 23 name SW1 unit 1 net /SW1_3
+pin U4 23 type = passive @ sch name-8_set_over_i2c.kicad_sch
+sheet / name "" file name-8_set_over_i2c.kicad_sch uuid /
+source file name-8_set_over_i2c.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash da86e0e7baf30310
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash 27ba4788d8ef6d6d
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 29ad1365f85e85ea
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:CONTROLLER description Microcontroller
+symbol MCU_Fixture:CONTROLLER field Description Microcontroller
+symbol MCU_Fixture:CONTROLLER field Reference U
+symbol MCU_Fixture:CONTROLLER field Value CONTROLLER
+symbol MCU_Fixture:CONTROLLER hash afbc79827142f0e8
+symbol MCU_Fixture:CONTROLLER pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:CONTROLLER pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:CONTROLLER pin 3 unit 1 body 1 name I2C1_SCL type bidirectional style line
+symbol MCU_Fixture:CONTROLLER pin 4 unit 1 body 1 name I2C1_SDA type bidirectional style line
+symbol MCU_Fixture:CONTROLLER units 1
+symbol Regulator_Switching:TPS55288 description "36-V, 16-A buck-boost converter with I2C interface"
+symbol Regulator_Switching:TPS55288 field Description "36-V, 16-A buck-boost converter with I2C interface"
+symbol Regulator_Switching:TPS55288 field Reference U
+symbol Regulator_Switching:TPS55288 field Value TPS55288
+symbol Regulator_Switching:TPS55288 hash 60884f454dfba6a1
+symbol Regulator_Switching:TPS55288 pin 1 unit 1 body 1 name DR1L type output style line
+symbol Regulator_Switching:TPS55288 pin 2 unit 1 body 1 name DR1H type output style line
+symbol Regulator_Switching:TPS55288 pin 3 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:TPS55288 pin 4 unit 1 body 1 name EN/UVLO type input style line
+symbol Regulator_Switching:TPS55288 pin 5 unit 1 body 1 name SCL type input style line
+symbol Regulator_Switching:TPS55288 pin 6 unit 1 body 1 name SDA type bidirectional style line
+symbol Regulator_Switching:TPS55288 pin 7 unit 1 body 1 name DITH/SYNC type input style line
+symbol Regulator_Switching:TPS55288 pin 8 unit 1 body 1 name FSW type passive style line
+symbol Regulator_Switching:TPS55288 pin 9 unit 1 body 1 name PGND type power_in style line
+symbol Regulator_Switching:TPS55288 pin 10 unit 1 body 1 name AGND type power_in style line
+symbol Regulator_Switching:TPS55288 pin 11 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Switching:TPS55288 pin 12 unit 1 body 1 name ISP type input style line
+symbol Regulator_Switching:TPS55288 pin 13 unit 1 body 1 name ISN type input style line
+symbol Regulator_Switching:TPS55288 pin 14 unit 1 body 1 name FB/INT type bidirectional style line
+symbol Regulator_Switching:TPS55288 pin 15 unit 1 body 1 name MODE type input style line
+symbol Regulator_Switching:TPS55288 pin 16 unit 1 body 1 name CDC type output style line
+symbol Regulator_Switching:TPS55288 pin 17 unit 1 body 1 name ILIM type output style line
+symbol Regulator_Switching:TPS55288 pin 18 unit 1 body 1 name COMP type passive style line
+symbol Regulator_Switching:TPS55288 pin 19 unit 1 body 1 name VCC type power_out style line
+symbol Regulator_Switching:TPS55288 pin 20 unit 1 body 1 name BOOT2 type passive style line
+symbol Regulator_Switching:TPS55288 pin 21 unit 1 body 1 name SW2 type passive style line
+symbol Regulator_Switching:TPS55288 pin 22 unit 1 body 1 name BOOT1 type passive style line
+symbol Regulator_Switching:TPS55288 pin 23 unit 1 body 1 name SW1 type passive style line
+symbol Regulator_Switching:TPS55288 units 1

@@ -162,7 +162,7 @@ track B.Cu 140,125 145,130 width 0.2 net /SIG_B
 track F.Cu 105,130 110,125 width 0.2 net /SIG_A
 track F.Cu 110,125 120,110 width 0.2 net /SIG_A
 track F.Cu 120,110 125,105 width 0.2 net /SIG_A
-zone net /+3V3 layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100.5,100.5 124,100.5 124,136.5 100.5,136.5
-zone net /+5V layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 125,100.5 149.5,100.5 149.5,136.5 125,136.5
-zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100.5,100.5 149.5,100.5 149.5,136.5 100.5,136.5
-zone net /GND layers In2.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 100.5,100.5 149.5,100.5 149.5,136.5 100.5,136.5
+zone net /+3V3 layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100.5,100.5 124,100.5 124,136.5 100.5,136.5
+zone net /+5V layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 125,100.5 149.5,100.5 149.5,136.5 125,136.5
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100.5,100.5 149.5,100.5 149.5,136.5 100.5,136.5
+zone net /GND layers In2.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 100.5,100.5 149.5,100.5 149.5,136.5 100.5,136.5

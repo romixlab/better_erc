@@ -1,0 +1,747 @@
+board logic-4_register_total
+label / local CHAIN at 58.42,114.3 net /CHAIN
+label / local CHAIN at 116.84,30.48 net /CHAIN
+label / local DATA at 60.96,35.56 net /DATA
+label / local DATA at 96.52,45.72 net /DATA
+label / local LATCH at 58.42,111.76 net /LATCH
+label / local LATCH at 60.96,33.02 net /LATCH
+label / local LATCH at 96.52,43.18 net /LATCH
+label / local LED1A at 157.48,39.37 net /LED1A
+label / local LED1A at 195.58,31.75 net /LED1A
+label / local LED1B at 233.68,39.37 net /LED1B
+label / local LED1B at 271.78,31.75 net /LED1B
+label / local LED1C at 309.88,39.37 net /LED1C
+label / local LED1C at 347.98,31.75 net /LED1C
+label / local LED1D at 30.48,80.01 net /LED1D
+label / local LED1D at 68.58,72.39 net /LED1D
+label / local LED1E at 106.68,80.01 net /LED1E
+label / local LED1E at 144.78,72.39 net /LED1E
+label / local LED1F at 182.88,80.01 net /LED1F
+label / local LED1F at 220.98,72.39 net /LED1F
+label / local LED1G at 259.08,80.01 net /LED1G
+label / local LED1G at 297.18,72.39 net /LED1G
+label / local LED1H at 30.48,97.79 net /LED1H
+label / local LED1H at 335.28,80.01 net /LED1H
+label / local LED2A at 119.38,105.41 net /LED2A
+label / local LED2A at 157.48,97.79 net /LED2A
+label / local LED2B at 195.58,105.41 net /LED2B
+label / local LED2B at 233.68,97.79 net /LED2B
+label / local LED2C at 271.78,105.41 net /LED2C
+label / local LED2C at 309.88,97.79 net /LED2C
+label / local LED2D at 30.48,138.43 net /LED2D
+label / local LED2D at 347.98,105.41 net /LED2D
+label / local LED2E at 68.58,146.05 net /LED2E
+label / local LED2E at 106.68,138.43 net /LED2E
+label / local LED2F at 144.78,146.05 net /LED2F
+label / local LED2F at 182.88,138.43 net /LED2F
+label / local LED2G at 220.98,146.05 net /LED2G
+label / local LED2G at 259.08,138.43 net /LED2G
+label / local LED2H at 297.18,146.05 net /LED2H
+label / local LED2H at 335.28,138.43 net /LED2H
+label / local Q1A at 116.84,33.02 net /Q1A
+label / local Q1A at 157.48,31.75 net /Q1A
+label / local Q1B at 116.84,35.56 net /Q1B
+label / local Q1B at 233.68,31.75 net /Q1B
+label / local Q1C at 116.84,38.1 net /Q1C
+label / local Q1C at 309.88,31.75 net /Q1C
+label / local Q1D at 30.48,72.39 net /Q1D
+label / local Q1D at 116.84,40.64 net /Q1D
+label / local Q1E at 106.68,72.39 net /Q1E
+label / local Q1E at 116.84,43.18 net /Q1E
+label / local Q1F at 116.84,45.72 net /Q1F
+label / local Q1F at 182.88,72.39 net /Q1F
+label / local Q1G at 116.84,48.26 net /Q1G
+label / local Q1G at 259.08,72.39 net /Q1G
+label / local Q1H at 116.84,50.8 net /Q1H
+label / local Q1H at 335.28,72.39 net /Q1H
+label / local Q2A at 78.74,101.6 net /Q2A
+label / local Q2A at 119.38,97.79 net /Q2A
+label / local Q2B at 78.74,104.14 net /Q2B
+label / local Q2B at 195.58,97.79 net /Q2B
+label / local Q2C at 78.74,106.68 net /Q2C
+label / local Q2C at 271.78,97.79 net /Q2C
+label / local Q2D at 78.74,109.22 net /Q2D
+label / local Q2D at 347.98,97.79 net /Q2D
+label / local Q2E at 68.58,138.43 net /Q2E
+label / local Q2E at 78.74,111.76 net /Q2E
+label / local Q2F at 78.74,114.3 net /Q2F
+label / local Q2F at 144.78,138.43 net /Q2F
+label / local Q2G at 78.74,116.84 net /Q2G
+label / local Q2G at 220.98,138.43 net /Q2G
+label / local Q2H at 78.74,119.38 net /Q2H
+label / local Q2H at 297.18,138.43 net /Q2H
+label / local SCK at 58.42,109.22 net /SCK
+label / local SCK at 60.96,30.48 net /SCK
+label / local SCK at 96.52,40.64 net /SCK
+label / power +3V3 at 30.48,31.75 net +3V3
+label / power +3V3 at 58.42,99.06 net +3V3
+label / power +3V3 at 58.42,106.68 net +3V3
+label / power +3V3 at 96.52,30.48 net +3V3
+label / power +3V3 at 96.52,38.1 net +3V3
+label / power GND at 30.48,39.37 net GND
+label / power GND at 30.48,105.41 net GND
+label / power GND at 30.48,146.05 net GND
+label / power GND at 58.42,101.6 net GND
+label / power GND at 58.42,104.14 net GND
+label / power GND at 60.96,38.1 net GND
+label / power GND at 68.58,80.01 net GND
+label / power GND at 96.52,33.02 net GND
+label / power GND at 96.52,35.56 net GND
+label / power GND at 106.68,146.05 net GND
+label / power GND at 144.78,80.01 net GND
+label / power GND at 157.48,105.41 net GND
+label / power GND at 182.88,146.05 net GND
+label / power GND at 195.58,39.37 net GND
+label / power GND at 220.98,80.01 net GND
+label / power GND at 233.68,105.41 net GND
+label / power GND at 259.08,146.05 net GND
+label / power GND at 271.78,39.37 net GND
+label / power GND at 297.18,80.01 net GND
+label / power GND at 309.88,105.41 net GND
+label / power GND at 335.28,146.05 net GND
+label / power GND at 347.98,39.37 net GND
+nc / at 78.74,99.06 pin U2 9
+net +3V3 class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CHAIN class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /CHAIN kind named
+net /DATA class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /DATA kind named
+net /LATCH class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LATCH kind named
+net /LED1A class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1A kind named
+net /LED1B class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1B kind named
+net /LED1C class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1C kind named
+net /LED1D class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1D kind named
+net /LED1E class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1E kind named
+net /LED1F class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1F kind named
+net /LED1G class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1G kind named
+net /LED1H class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED1H kind named
+net /LED2A class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2A kind named
+net /LED2B class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2B kind named
+net /LED2C class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2C kind named
+net /LED2D class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2D kind named
+net /LED2E class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2E kind named
+net /LED2F class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2F kind named
+net /LED2G class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2G kind named
+net /LED2H class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /LED2H kind named
+net /Q1A class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1A kind named
+net /Q1B class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1B kind named
+net /Q1C class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1C kind named
+net /Q1D class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1D kind named
+net /Q1E class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1E kind named
+net /Q1F class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1F kind named
+net /Q1G class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1G kind named
+net /Q1H class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q1H kind named
+net /Q2A class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2A kind named
+net /Q2B class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2B kind named
+net /Q2C class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2C kind named
+net /Q2D class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2D kind named
+net /Q2E class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2E kind named
+net /Q2F class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2F kind named
+net /Q2G class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2G kind named
+net /Q2H class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /Q2H kind named
+net /SCK class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net /SCK kind named
+net GND class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U2-QH'-Pad9) class = Default @ sch logic-4_register_total.kicad_sch note "effective net class"
+net unconnected-(U2-QH'-Pad9) kind unconnected
+part D11 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D11 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D11 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D11 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D11 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D11 lib Device:LED sheet / symbol Device:LED
+part D11 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000060 line 211 at 195.58,35.56 rot 0
+part D11 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D12 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D12 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D12 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D12 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D12 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D12 lib Device:LED sheet / symbol Device:LED
+part D12 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000071 line 237 at 271.78,35.56 rot 0
+part D12 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D13 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D13 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D13 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D13 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D13 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D13 lib Device:LED sheet / symbol Device:LED
+part D13 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000082 line 263 at 347.98,35.56 rot 0
+part D13 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D14 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D14 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D14 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D14 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D14 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D14 lib Device:LED sheet / symbol Device:LED
+part D14 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000093 line 289 at 68.58,76.2 rot 0
+part D14 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D15 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D15 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D15 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D15 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D15 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D15 lib Device:LED sheet / symbol Device:LED
+part D15 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000104 line 315 at 144.78,76.2 rot 0
+part D15 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D16 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D16 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D16 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D16 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D16 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D16 lib Device:LED sheet / symbol Device:LED
+part D16 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000115 line 341 at 220.98,76.2 rot 0
+part D16 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D17 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D17 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D17 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D17 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D17 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D17 lib Device:LED sheet / symbol Device:LED
+part D17 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000126 line 367 at 297.18,76.2 rot 0
+part D17 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D18 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D18 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D18 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D18 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D18 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D18 lib Device:LED sheet / symbol Device:LED
+part D18 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000137 line 393 at 30.48,101.6 rot 0
+part D18 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D21 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D21 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D21 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D21 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D21 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D21 lib Device:LED sheet / symbol Device:LED
+part D21 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000185 line 481 at 157.48,101.6 rot 0
+part D21 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D22 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D22 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D22 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D22 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D22 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D22 lib Device:LED sheet / symbol Device:LED
+part D22 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000196 line 507 at 233.68,101.6 rot 0
+part D22 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D23 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D23 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D23 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D23 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D23 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D23 lib Device:LED sheet / symbol Device:LED
+part D23 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000207 line 533 at 309.88,101.6 rot 0
+part D23 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D24 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D24 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D24 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D24 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D24 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D24 lib Device:LED sheet / symbol Device:LED
+part D24 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000218 line 559 at 30.48,142.24 rot 0
+part D24 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D25 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D25 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D25 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D25 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D25 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D25 lib Device:LED sheet / symbol Device:LED
+part D25 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000229 line 585 at 106.68,142.24 rot 0
+part D25 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D26 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D26 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D26 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D26 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D26 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D26 lib Device:LED sheet / symbol Device:LED
+part D26 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000240 line 611 at 182.88,142.24 rot 0
+part D26 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D27 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D27 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D27 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D27 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D27 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D27 lib Device:LED sheet / symbol Device:LED
+part D27 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000251 line 637 at 259.08,142.24 rot 0
+part D27 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part D28 field Value = RED @ sch logic-4_register_total.kicad_sch
+part D28 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part D28 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part D28 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part D28 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part D28 lib Device:LED sheet / symbol Device:LED
+part D28 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000262 line 663 at 335.28,142.24 rot 0
+part D28 value = text RED @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x02 @ sch logic-4_register_total.kicad_sch
+part J1 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part J1 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part J1 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part J1 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000001 line 97 at 30.48,35.56 rot 0
+part J1 value = text Conn_01x02 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x04 @ sch logic-4_register_total.kicad_sch
+part J2 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part J2 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part J2 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part J2 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000008 line 119 at 68.58,38.1 rot 0
+part J2 value = text Conn_01x04 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R11 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R11 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R11 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R11 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R11 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000055 line 201 at 157.48,35.56 rot 0
+part R11 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R12 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R12 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R12 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R12 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R12 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000066 line 227 at 233.68,35.56 rot 0
+part R12 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R13 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R13 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R13 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R13 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R13 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000077 line 253 at 309.88,35.56 rot 0
+part R13 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R14 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R14 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R14 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R14 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R14 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000088 line 279 at 30.48,76.2 rot 0
+part R14 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R15 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R15 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R15 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R15 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R15 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000099 line 305 at 106.68,76.2 rot 0
+part R15 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R16 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R16 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R16 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R16 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R16 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000110 line 331 at 182.88,76.2 rot 0
+part R16 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R17 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R17 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R17 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R17 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R17 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R17 lib Device:R sheet / symbol Device:R
+part R17 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000121 line 357 at 259.08,76.2 rot 0
+part R17 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R18 field Value = 68 @ sch logic-4_register_total.kicad_sch
+part R18 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R18 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R18 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R18 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R18 lib Device:R sheet / symbol Device:R
+part R18 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000132 line 383 at 335.28,76.2 rot 0
+part R18 value = text 68 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R21 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R21 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R21 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R21 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R21 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000180 line 471 at 119.38,101.6 rot 0
+part R21 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R22 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R22 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R22 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R22 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R22 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R22 lib Device:R sheet / symbol Device:R
+part R22 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000191 line 497 at 195.58,101.6 rot 0
+part R22 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R23 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R23 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R23 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R23 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R23 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R23 lib Device:R sheet / symbol Device:R
+part R23 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000202 line 523 at 271.78,101.6 rot 0
+part R23 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R24 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R24 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R24 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R24 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R24 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R24 lib Device:R sheet / symbol Device:R
+part R24 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000213 line 549 at 347.98,101.6 rot 0
+part R24 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R25 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R25 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R25 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R25 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R25 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R25 lib Device:R sheet / symbol Device:R
+part R25 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000224 line 575 at 68.58,142.24 rot 0
+part R25 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R26 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R26 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R26 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R26 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R26 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R26 lib Device:R sheet / symbol Device:R
+part R26 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000235 line 601 at 144.78,142.24 rot 0
+part R26 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R27 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R27 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R27 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R27 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R27 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R27 lib Device:R sheet / symbol Device:R
+part R27 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000246 line 627 at 220.98,142.24 rot 0
+part R27 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part R28 field Value = 680 @ sch logic-4_register_total.kicad_sch
+part R28 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part R28 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part R28 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part R28 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part R28 lib Device:R sheet / symbol Device:R
+part R28 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000257 line 653 at 297.18,142.24 rot 0
+part R28 value = text 680 @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part U1 field Value = SN74LVC595APWR @ sch logic-4_register_total.kicad_sch
+part U1 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part U1 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part U1 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part U1 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part U1 lib 74xx:SN74LVC595A_Test sheet / symbol 74xx:SN74LVC595A_Test
+part U1 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000018 line 139 at 106.68,40.64 rot 0
+part U1 value = text SN74LVC595APWR @ sch logic-4_register_total.kicad_sch note "from the Value field"
+part U2 field Value = SN74LVC595APWR @ sch logic-4_register_total.kicad_sch
+part U2 flag dnp = no @ sch logic-4_register_total.kicad_sch
+part U2 flag exclude_from_sim = no @ sch logic-4_register_total.kicad_sch
+part U2 flag in_bom = yes @ sch logic-4_register_total.kicad_sch
+part U2 flag on_board = yes @ sch logic-4_register_total.kicad_sch
+part U2 lib 74xx:SN74LVC595A_Test sheet / symbol 74xx:SN74LVC595A_Test
+part U2 unit 1 sheet / uuid 822cb133-0000-4000-8000-000000000143 line 409 at 68.58,109.22 rot 0
+part U2 value = text SN74LVC595APWR @ sch logic-4_register_total.kicad_sch note "from the Value field"
+pin D11 1 name A unit 1 net /LED1A
+pin D11 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D11 2 name K unit 1 net GND
+pin D11 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D12 1 name A unit 1 net /LED1B
+pin D12 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D12 2 name K unit 1 net GND
+pin D12 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D13 1 name A unit 1 net /LED1C
+pin D13 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D13 2 name K unit 1 net GND
+pin D13 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D14 1 name A unit 1 net /LED1D
+pin D14 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D14 2 name K unit 1 net GND
+pin D14 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D15 1 name A unit 1 net /LED1E
+pin D15 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D15 2 name K unit 1 net GND
+pin D15 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D16 1 name A unit 1 net /LED1F
+pin D16 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D16 2 name K unit 1 net GND
+pin D16 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D17 1 name A unit 1 net /LED1G
+pin D17 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D17 2 name K unit 1 net GND
+pin D17 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D18 1 name A unit 1 net /LED1H
+pin D18 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D18 2 name K unit 1 net GND
+pin D18 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D21 1 name A unit 1 net /LED2A
+pin D21 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D21 2 name K unit 1 net GND
+pin D21 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D22 1 name A unit 1 net /LED2B
+pin D22 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D22 2 name K unit 1 net GND
+pin D22 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D23 1 name A unit 1 net /LED2C
+pin D23 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D23 2 name K unit 1 net GND
+pin D23 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D24 1 name A unit 1 net /LED2D
+pin D24 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D24 2 name K unit 1 net GND
+pin D24 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D25 1 name A unit 1 net /LED2E
+pin D25 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D25 2 name K unit 1 net GND
+pin D25 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D26 1 name A unit 1 net /LED2F
+pin D26 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D26 2 name K unit 1 net GND
+pin D26 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D27 1 name A unit 1 net /LED2G
+pin D27 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D27 2 name K unit 1 net GND
+pin D27 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin D28 1 name A unit 1 net /LED2H
+pin D28 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin D28 2 name K unit 1 net GND
+pin D28 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /SCK
+pin J2 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /LATCH
+pin J2 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /DATA
+pin J2 3 type = passive @ sch logic-4_register_total.kicad_sch
+pin J2 4 name Pin_4 unit 1 net GND
+pin J2 4 type = passive @ sch logic-4_register_total.kicad_sch
+pin R11 1 name "" unit 1 net /Q1A
+pin R11 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R11 2 name "" unit 1 net /LED1A
+pin R11 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R12 1 name "" unit 1 net /Q1B
+pin R12 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R12 2 name "" unit 1 net /LED1B
+pin R12 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R13 1 name "" unit 1 net /Q1C
+pin R13 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R13 2 name "" unit 1 net /LED1C
+pin R13 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R14 1 name "" unit 1 net /Q1D
+pin R14 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R14 2 name "" unit 1 net /LED1D
+pin R14 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R15 1 name "" unit 1 net /Q1E
+pin R15 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R15 2 name "" unit 1 net /LED1E
+pin R15 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R16 1 name "" unit 1 net /Q1F
+pin R16 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R16 2 name "" unit 1 net /LED1F
+pin R16 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R17 1 name "" unit 1 net /Q1G
+pin R17 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R17 2 name "" unit 1 net /LED1G
+pin R17 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R18 1 name "" unit 1 net /Q1H
+pin R18 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R18 2 name "" unit 1 net /LED1H
+pin R18 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R21 1 name "" unit 1 net /Q2A
+pin R21 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R21 2 name "" unit 1 net /LED2A
+pin R21 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R22 1 name "" unit 1 net /Q2B
+pin R22 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R22 2 name "" unit 1 net /LED2B
+pin R22 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R23 1 name "" unit 1 net /Q2C
+pin R23 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R23 2 name "" unit 1 net /LED2C
+pin R23 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R24 1 name "" unit 1 net /Q2D
+pin R24 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R24 2 name "" unit 1 net /LED2D
+pin R24 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R25 1 name "" unit 1 net /Q2E
+pin R25 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R25 2 name "" unit 1 net /LED2E
+pin R25 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R26 1 name "" unit 1 net /Q2F
+pin R26 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R26 2 name "" unit 1 net /LED2F
+pin R26 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R27 1 name "" unit 1 net /Q2G
+pin R27 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R27 2 name "" unit 1 net /LED2G
+pin R27 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin R28 1 name "" unit 1 net /Q2H
+pin R28 1 type = passive @ sch logic-4_register_total.kicad_sch
+pin R28 2 name "" unit 1 net /LED2H
+pin R28 2 type = passive @ sch logic-4_register_total.kicad_sch
+pin U1 1 name QB unit 1 net /Q1B
+pin U1 1 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 2 name QC unit 1 net /Q1C
+pin U1 2 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 3 name QD unit 1 net /Q1D
+pin U1 3 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 4 name QE unit 1 net /Q1E
+pin U1 4 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 5 name QF unit 1 net /Q1F
+pin U1 5 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 6 name QG unit 1 net /Q1G
+pin U1 6 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 7 name QH unit 1 net /Q1H
+pin U1 7 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 8 name GND unit 1 net GND
+pin U1 8 type = power_in @ sch logic-4_register_total.kicad_sch
+pin U1 9 name QH' unit 1 net /CHAIN
+pin U1 9 type = output @ sch logic-4_register_total.kicad_sch
+pin U1 10 name ~{SRCLR} unit 1 net +3V3
+pin U1 10 type = input @ sch logic-4_register_total.kicad_sch
+pin U1 11 name SRCLK unit 1 net /SCK
+pin U1 11 type = input @ sch logic-4_register_total.kicad_sch
+pin U1 12 name RCLK unit 1 net /LATCH
+pin U1 12 type = input @ sch logic-4_register_total.kicad_sch
+pin U1 13 name ~{OE} unit 1 net GND
+pin U1 13 type = input @ sch logic-4_register_total.kicad_sch
+pin U1 14 name SER unit 1 net /DATA
+pin U1 14 type = input @ sch logic-4_register_total.kicad_sch
+pin U1 15 name QA unit 1 net /Q1A
+pin U1 15 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U1 16 name VCC unit 1 net +3V3
+pin U1 16 type = power_in @ sch logic-4_register_total.kicad_sch
+pin U2 1 name QB unit 1 net /Q2B
+pin U2 1 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 2 name QC unit 1 net /Q2C
+pin U2 2 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 3 name QD unit 1 net /Q2D
+pin U2 3 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 4 name QE unit 1 net /Q2E
+pin U2 4 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 5 name QF unit 1 net /Q2F
+pin U2 5 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 6 name QG unit 1 net /Q2G
+pin U2 6 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 7 name QH unit 1 net /Q2H
+pin U2 7 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 8 name GND unit 1 net GND
+pin U2 8 type = power_in @ sch logic-4_register_total.kicad_sch
+pin U2 9 name QH' unit 1 nc net unconnected-(U2-QH'-Pad9)
+pin U2 9 type = output @ sch logic-4_register_total.kicad_sch
+pin U2 10 name ~{SRCLR} unit 1 net +3V3
+pin U2 10 type = input @ sch logic-4_register_total.kicad_sch
+pin U2 11 name SRCLK unit 1 net /SCK
+pin U2 11 type = input @ sch logic-4_register_total.kicad_sch
+pin U2 12 name RCLK unit 1 net /LATCH
+pin U2 12 type = input @ sch logic-4_register_total.kicad_sch
+pin U2 13 name ~{OE} unit 1 net GND
+pin U2 13 type = input @ sch logic-4_register_total.kicad_sch
+pin U2 14 name SER unit 1 net /CHAIN
+pin U2 14 type = input @ sch logic-4_register_total.kicad_sch
+pin U2 15 name QA unit 1 net /Q2A
+pin U2 15 type = tri_state @ sch logic-4_register_total.kicad_sch
+pin U2 16 name VCC unit 1 net +3V3
+pin U2 16 type = power_in @ sch logic-4_register_total.kicad_sch
+sheet / name "" file logic-4_register_total.kicad_sch uuid /
+source file logic-4_register_total.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xx:SN74LVC595A_Test description "8-bit shift register with output register"
+symbol 74xx:SN74LVC595A_Test field Description "8-bit shift register with output register"
+symbol 74xx:SN74LVC595A_Test field Reference U
+symbol 74xx:SN74LVC595A_Test field Value SN74LVC595A_Test
+symbol 74xx:SN74LVC595A_Test hash 3c7c36bb024f6f58
+symbol 74xx:SN74LVC595A_Test pin 1 unit 1 body 1 name QB type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 2 unit 1 body 1 name QC type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 3 unit 1 body 1 name QD type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 4 unit 1 body 1 name QE type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 5 unit 1 body 1 name QF type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 6 unit 1 body 1 name QG type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 7 unit 1 body 1 name QH type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 8 unit 1 body 1 name GND type power_in style line
+symbol 74xx:SN74LVC595A_Test pin 9 unit 1 body 1 name QH' type output style line
+symbol 74xx:SN74LVC595A_Test pin 10 unit 1 body 1 name ~{SRCLR} type input style line
+symbol 74xx:SN74LVC595A_Test pin 11 unit 1 body 1 name SRCLK type input style line
+symbol 74xx:SN74LVC595A_Test pin 12 unit 1 body 1 name RCLK type input style line
+symbol 74xx:SN74LVC595A_Test pin 13 unit 1 body 1 name ~{OE} type input style line
+symbol 74xx:SN74LVC595A_Test pin 14 unit 1 body 1 name SER type input style line
+symbol 74xx:SN74LVC595A_Test pin 15 unit 1 body 1 name QA type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 16 unit 1 body 1 name VCC type power_in style line
+symbol 74xx:SN74LVC595A_Test units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 21d40971f7ca9c14
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:LED description "Light emitting diode"
+symbol Device:LED field Description "Light emitting diode"
+symbol Device:LED field Reference D
+symbol Device:LED field Value LED
+symbol Device:LED hash 4f27c4b7e9002133
+symbol Device:LED pin 1 unit 1 body 1 name A type passive style line
+symbol Device:LED pin 2 unit 1 body 1 name K type passive style line
+symbol Device:LED units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

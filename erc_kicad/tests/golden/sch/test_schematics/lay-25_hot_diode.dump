@@ -1,0 +1,196 @@
+board lay-25_hot_diode
+fp D1 lib Diode_SMD:D_SOD-323 value CUS15S40 side front at 100,100 rot 0 mount smd
+fp D1 text F.Fab CUS15S40 at 100,102.5 size 1
+fp D1 text F.SilkS D1 at 100,97.5 size 1
+fp J1 lib Fixture:Pads value Supply side front at 90,120 rot 0 mount smd
+fp J1 text F.Fab Supply at 90,122.5 size 1
+fp J1 text F.SilkS J1 at 90,117.5 size 1
+fp U1 lib Package_TO_SOT_SMD:SOT-23-5 value AP2112K-3.3TRG1 side front at 140,120 rot 0 mount smd
+fp U1 text F.Fab AP2112K-3.3TRG1 at 140,122.5 size 1
+fp U1 text F.SilkS U1 at 140,117.5 size 1
+fp U2 lib Fixture:Pads value Sensor side front at 106,100 rot 0 mount smd
+fp U2 text F.Fab Sensor at 106,102.5 size 1
+fp U2 text F.SilkS U2 at 106,97.5 size 1
+fp Y1 lib Fixture:Pads value 8MHz side front at 100,120 rot 0 mount smd
+fp Y1 text F.Fab 8MHz at 100,122.5 size 1
+fp Y1 text F.SilkS Y1 at 100,117.5 size 1
+gfx Edge.Cuts width 0.1 rect 80,80 160,140
+label / local +3V3 at 132.08,50.8 net /+3V3
+label / local +3V3 at 182.88,43.18 net /+3V3
+label / local +5V at 88.9,46.99 net /+5V
+label / local +5V at 132.08,45.72 net /+5V
+label / local GND at 38.1,54.61 net /GND
+label / local GND at 132.08,48.26 net /GND
+label / local GND at 182.88,45.72 net /GND
+label / local SCL at 182.88,50.8 net /SCL
+label / local SDA at 182.88,48.26 net /SDA
+label / local VIN at 38.1,46.99 net /VIN
+label / local VIN at 88.9,54.61 net /VIN
+label / local XIN at 241.3,46.99 net /XIN
+label / local XOUT at 241.3,54.61 net /XOUT
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 49 F.Fab user
+layout file lay-25_hot_diode.kicad_pcb
+net /+3V3 class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /+5V class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /+5V kind named
+net /GND class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /GND kind named
+net /SCL class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /SCL kind named
+net /SDA class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /SDA kind named
+net /VIN class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /VIN kind named
+net /XIN class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /XIN kind named
+net /XOUT class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
+net /XOUT kind named
+pad D1 1 kind smd shape rect at 98.95,100 rot 0 size 0.6,0.45 layers F.Cu,F.Paste,F.Mask net /+5V
+pad D1 2 kind smd shape rect at 101.05,100 rot 0 size 0.6,0.45 layers F.Cu,F.Paste,F.Mask net /VIN
+pad J1 1 kind smd shape rect at 90,120 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /VIN
+pad J1 2 kind smd shape rect at 90,123 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 1 kind smd shape rect at 138.5,120 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U1 2 kind smd shape rect at 140,120 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 3 kind smd shape rect at 141.5,120 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 1 kind smd shape rect at 105,99 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 2 kind smd shape rect at 107,99 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 3 kind smd shape rect at 107,101 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SDA
+pad U2 4 kind smd shape rect at 105,101 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SCL
+pad Y1 1 kind smd shape rect at 98.5,120 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /XIN
+pad Y1 2 kind smd shape rect at 101.5,120 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /XOUT
+part D1 field Footprint = Diode_SMD:D_SOD-323 @ sch lay-25_hot_diode.kicad_sch
+part D1 field Mpn1 = CUS15S40,H3F @ sch lay-25_hot_diode.kicad_sch
+part D1 field Value = CUS15S40 @ sch lay-25_hot_diode.kicad_sch
+part D1 flag dnp = no @ sch lay-25_hot_diode.kicad_sch
+part D1 flag exclude_from_sim = no @ sch lay-25_hot_diode.kicad_sch
+part D1 flag in_bom = yes @ sch lay-25_hot_diode.kicad_sch
+part D1 flag on_board = yes @ sch lay-25_hot_diode.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid 1a251000-0000-4000-8000-000000000012 line 76 at 88.9,50.8 rot 0
+part D1 value = text CUS15S40 @ sch lay-25_hot_diode.kicad_sch note "from the Value field"
+part J1 field Footprint = Fixture:Pads @ sch lay-25_hot_diode.kicad_sch
+part J1 field Value = Supply @ sch lay-25_hot_diode.kicad_sch
+part J1 flag dnp = no @ sch lay-25_hot_diode.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-25_hot_diode.kicad_sch
+part J1 flag in_bom = yes @ sch lay-25_hot_diode.kicad_sch
+part J1 flag on_board = yes @ sch lay-25_hot_diode.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a251000-0000-4000-8000-000000000002 line 67 at 38.1,50.8 rot 0
+part J1 value = text Supply @ sch lay-25_hot_diode.kicad_sch note "from the Value field"
+part U1 field Footprint = Package_TO_SOT_SMD:SOT-23-5 @ sch lay-25_hot_diode.kicad_sch
+part U1 field Value = AP2112K-3.3TRG1 @ sch lay-25_hot_diode.kicad_sch
+part U1 flag dnp = no @ sch lay-25_hot_diode.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-25_hot_diode.kicad_sch
+part U1 flag in_bom = yes @ sch lay-25_hot_diode.kicad_sch
+part U1 flag on_board = yes @ sch lay-25_hot_diode.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 1a251000-0000-4000-8000-000000000022 line 86 at 139.7,50.8 rot 0
+part U1 value = text AP2112K-3.3TRG1 @ sch lay-25_hot_diode.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:Pads @ sch lay-25_hot_diode.kicad_sch
+part U2 field Value = Sensor @ sch lay-25_hot_diode.kicad_sch
+part U2 flag dnp = no @ sch lay-25_hot_diode.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-25_hot_diode.kicad_sch
+part U2 flag in_bom = yes @ sch lay-25_hot_diode.kicad_sch
+part U2 flag on_board = yes @ sch lay-25_hot_diode.kicad_sch
+part U2 lib Sensor_Temperature:Sensor_Test sheet / symbol Sensor_Temperature:Sensor_Test
+part U2 unit 1 sheet / uuid 1a251000-0000-4000-8000-000000000035 line 97 at 190.5,50.8 rot 0
+part U2 value = text Sensor @ sch lay-25_hot_diode.kicad_sch note "from the Value field"
+part Y1 field Footprint = Fixture:Pads @ sch lay-25_hot_diode.kicad_sch
+part Y1 field Value = 8MHz @ sch lay-25_hot_diode.kicad_sch
+part Y1 flag dnp = no @ sch lay-25_hot_diode.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch lay-25_hot_diode.kicad_sch
+part Y1 flag in_bom = yes @ sch lay-25_hot_diode.kicad_sch
+part Y1 flag on_board = yes @ sch lay-25_hot_diode.kicad_sch
+part Y1 lib Device:Crystal sheet / symbol Device:Crystal
+part Y1 unit 1 sheet / uuid 1a251000-0000-4000-8000-000000000051 line 110 at 241.3,50.8 rot 0
+part Y1 value = qty 8000000 Hz @ sch lay-25_hot_diode.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /+5V
+pcbnet /GND
+pcbnet /SCL
+pcbnet /SDA
+pcbnet /VIN
+pcbnet /XIN
+pcbnet /XOUT
+pin D1 1 name K unit 1 net /+5V
+pin D1 1 type = passive @ sch lay-25_hot_diode.kicad_sch
+pin D1 2 name A unit 1 net /VIN
+pin D1 2 type = passive @ sch lay-25_hot_diode.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /VIN
+pin J1 1 type = passive @ sch lay-25_hot_diode.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-25_hot_diode.kicad_sch
+pin U1 1 name VIN unit 1 net /+5V
+pin U1 1 type = power_in @ sch lay-25_hot_diode.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch lay-25_hot_diode.kicad_sch
+pin U1 3 name VOUT unit 1 net /+3V3
+pin U1 3 type = power_out @ sch lay-25_hot_diode.kicad_sch
+pin U2 1 name VDD unit 1 net /+3V3
+pin U2 1 type = power_in @ sch lay-25_hot_diode.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lay-25_hot_diode.kicad_sch
+pin U2 3 name SDA unit 1 net /SDA
+pin U2 3 type = bidirectional @ sch lay-25_hot_diode.kicad_sch
+pin U2 4 name SCL unit 1 net /SCL
+pin U2 4 type = input @ sch lay-25_hot_diode.kicad_sch
+pin Y1 1 name "" unit 1 net /XIN
+pin Y1 1 type = passive @ sch lay-25_hot_diode.kicad_sch
+pin Y1 2 name "" unit 1 net /XOUT
+pin Y1 2 type = passive @ sch lay-25_hot_diode.kicad_sch
+sheet / name "" file lay-25_hot_diode.kicad_sch uuid /
+source file lay-25_hot_diode.kicad_pcb
+source file lay-25_hot_diode.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:Crystal description "Two pin crystal"
+symbol Device:Crystal field Description "Two pin crystal"
+symbol Device:Crystal field Reference Y
+symbol Device:Crystal field Value Crystal
+symbol Device:Crystal hash 285535cfe8a28c32
+symbol Device:Crystal pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Crystal pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Crystal units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash de3e96e56499a158
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 53be0c417f85493e
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Sensor_Temperature:Sensor_Test description "Digital temperature sensor, test symbol"
+symbol Sensor_Temperature:Sensor_Test field Description "Digital temperature sensor, test symbol"
+symbol Sensor_Temperature:Sensor_Test field Reference U
+symbol Sensor_Temperature:Sensor_Test field Value Sensor_Test
+symbol Sensor_Temperature:Sensor_Test hash 25c4c52b8e9b1b0a
+symbol Sensor_Temperature:Sensor_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor_Temperature:Sensor_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor_Temperature:Sensor_Test pin 3 unit 1 body 1 name SDA type bidirectional style line
+symbol Sensor_Temperature:Sensor_Test pin 4 unit 1 body 1 name SCL type input style line
+symbol Sensor_Temperature:Sensor_Test units 1

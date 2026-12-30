@@ -1,0 +1,370 @@
+board lib-11_transistor_pads
+label / local GATE1 at 43.18,48.26 net /GATE1
+label / local GATE2 at 93.98,48.26 net /GATE2
+label / local GATE3 at 144.78,45.72 net /GATE3
+label / local GATE4 at 195.58,48.26 net /GATE4
+label / local GATE5 at 246.38,48.26 net /GATE5
+label / local GATE6 at 246.38,55.88 net /GATE6
+label / local GATE7 at 43.18,86.36 net /GATE7
+label / local GATE8 at 93.98,86.36 net /GATE8
+label / local GND at 43.18,45.72 net /GND
+label / local GND at 43.18,83.82 net /GND
+label / local GND at 43.18,121.92 net /GND
+label / local GND at 93.98,45.72 net /GND
+label / local GND at 93.98,83.82 net /GND
+label / local GND at 93.98,121.92 net /GND
+label / local GND at 144.78,48.26 net /GND
+label / local GND at 144.78,86.36 net /GND
+label / local GND at 144.78,121.92 net /GND
+label / local GND at 195.58,45.72 net /GND
+label / local GND at 195.58,83.82 net /GND
+label / local GND at 246.38,45.72 net /GND
+label / local GND at 246.38,53.34 net /GND
+label / local GND at 246.38,86.36 net /GND
+label / local LED_A3 at 246.38,83.82 net /LED_A3
+label / local LED_A4 at 43.18,124.46 net /LED_A4
+label / local LED_A5 at 93.98,124.46 net /LED_A5
+label / local LOAD1 at 43.18,50.8 net /LOAD1
+label / local LOAD2 at 93.98,50.8 net /LOAD2
+label / local LOAD3 at 144.78,50.8 net /LOAD3
+label / local LOAD4 at 195.58,50.8 net /LOAD4
+label / local LOAD5 at 246.38,50.8 net /LOAD5
+label / local LOAD6 at 246.38,58.42 net /LOAD6
+label / local LOAD7 at 43.18,88.9 net /LOAD7
+label / local LOAD8 at 93.98,88.9 net /LOAD8
+label / local SIG1 at 144.78,83.82 net /SIG1
+label / local SIG1 at 144.78,124.46 net /SIG1
+label / local SIG2 at 195.58,88.9 net /SIG2
+nc / at 195.58,86.36 pin D22 2
+net /GATE1 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE2 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /GATE3 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE3 kind named
+net /GATE4 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE4 kind named
+net /GATE5 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE5 kind named
+net /GATE6 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE6 kind named
+net /GATE7 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE7 kind named
+net /GATE8 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GATE8 kind named
+net /GND class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /GND kind named
+net /LED_A3 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LED_A3 kind named
+net /LED_A4 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LED_A4 kind named
+net /LED_A5 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LED_A5 kind named
+net /LOAD1 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD1 kind named
+net /LOAD2 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD2 kind named
+net /LOAD3 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD3 kind named
+net /LOAD4 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD4 kind named
+net /LOAD5 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD5 kind named
+net /LOAD6 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD6 kind named
+net /LOAD7 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD7 kind named
+net /LOAD8 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /LOAD8 kind named
+net /SIG1 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /SIG1 kind named
+net /SIG2 class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net /SIG2 kind named
+net unconnected-(D22-NC-Pad2) class = Default @ sch lib-11_transistor_pads.kicad_sch note "effective net class"
+net unconnected-(D22-NC-Pad2) kind unconnected
+part C1 field Footprint = Capacitor_SMD:CP_Elec_6.3x7.7 @ sch lib-11_transistor_pads.kicad_sch
+part C1 field Value = 100uF @ sch lib-11_transistor_pads.kicad_sch
+part C1 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part C1 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part C1 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part C1 lib Fixture:C_Pol_Turned sheet / symbol Fixture:C_Pol_Turned
+part C1 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000084 line 266 at 152.4,127 rot 0
+part C1 value = qty 0.0001 F @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part D3 field Footprint = LED_SMD:LED_0603_1608Metric @ sch lib-11_transistor_pads.kicad_sch
+part D3 field Value = Red @ sch lib-11_transistor_pads.kicad_sch
+part D3 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part D3 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part D3 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part D3 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part D3 lib Fixture:LED_AK sheet / symbol Fixture:LED_AK
+part D3 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000069 line 239 at 254,88.9 rot 0
+part D3 value = text Red @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part D4 field Footprint = LED_SMD:LED_0603_1608Metric @ sch lib-11_transistor_pads.kicad_sch
+part D4 field Value = Red @ sch lib-11_transistor_pads.kicad_sch
+part D4 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part D4 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part D4 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part D4 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part D4 lib Fixture:LED_AK sheet / symbol Fixture:LED_AK
+part D4 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000074 line 248 at 50.8,127 rot 0
+part D4 value = text Red @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part D5 field Footprint = LED_SMD:LED_0603_1608Metric @ sch lib-11_transistor_pads.kicad_sch
+part D5 field Value = Red @ sch lib-11_transistor_pads.kicad_sch
+part D5 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part D5 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part D5 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part D5 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part D5 lib Fixture:LED_KA sheet / symbol Fixture:LED_KA
+part D5 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000079 line 257 at 101.6,127 rot 0
+part D5 value = text Red @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part D21 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_pads.kicad_sch
+part D21 field Mfg1 = Nexperia @ sch lib-11_transistor_pads.kicad_sch
+part D21 field Mpn1 = BZX84-C5V1,215 @ sch lib-11_transistor_pads.kicad_sch
+part D21 field Value = BZX84-C5V1 @ sch lib-11_transistor_pads.kicad_sch
+part D21 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part D21 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part D21 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part D21 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part D21 lib Fixture:Zener_2Pin sheet / symbol Fixture:Zener_2Pin
+part D21 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000057 line 215 at 152.4,88.9 rot 0
+part D21 value = text BZX84-C5V1 @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part D22 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_pads.kicad_sch
+part D22 field Mfg1 = Nexperia @ sch lib-11_transistor_pads.kicad_sch
+part D22 field Mpn1 = BZX84-C5V1,215 @ sch lib-11_transistor_pads.kicad_sch
+part D22 field Value = BZX84-C5V1 @ sch lib-11_transistor_pads.kicad_sch
+part D22 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part D22 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part D22 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part D22 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part D22 lib Fixture:Zener_SOT23 sheet / symbol Fixture:Zener_SOT23
+part D22 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000062 line 226 at 203.2,88.9 rot 0
+part D22 value = text BZX84-C5V1 @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q1 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_pads.kicad_sch
+part Q1 field Mfg1 = Vishay @ sch lib-11_transistor_pads.kicad_sch
+part Q1 field Mpn1 = 2N7002K-T1-GE3 @ sch lib-11_transistor_pads.kicad_sch
+part Q1 field Value = 2N7002K @ sch lib-11_transistor_pads.kicad_sch
+part Q1 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q1 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q1 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q1 lib Fixture:NMOS_SGD sheet / symbol Fixture:NMOS_SGD
+part Q1 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000002 line 118 at 50.8,50.8 rot 0
+part Q1 value = text 2N7002K @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q2 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_pads.kicad_sch
+part Q2 field Mfg1 = Vishay @ sch lib-11_transistor_pads.kicad_sch
+part Q2 field Mpn1 = 2N7002K-T1-GE3 @ sch lib-11_transistor_pads.kicad_sch
+part Q2 field Value = 2N7002K @ sch lib-11_transistor_pads.kicad_sch
+part Q2 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q2 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q2 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q2 lib Fixture:NMOS_SGD sheet / symbol Fixture:NMOS_SGD
+part Q2 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000009 line 131 at 101.6,50.8 rot 0
+part Q2 value = text 2N7002K @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q3 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_pads.kicad_sch
+part Q3 field Mfg1 = Vishay @ sch lib-11_transistor_pads.kicad_sch
+part Q3 field Mpn1 = 2N7002K-T1-GE3 @ sch lib-11_transistor_pads.kicad_sch
+part Q3 field Value = 2N7002K @ sch lib-11_transistor_pads.kicad_sch
+part Q3 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q3 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q3 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q3 lib Fixture:NMOS_GSD sheet / symbol Fixture:NMOS_GSD
+part Q3 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000016 line 144 at 152.4,50.8 rot 0
+part Q3 value = text 2N7002K @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q4 field Footprint = Fixture:SOT-23_SGD @ sch lib-11_transistor_pads.kicad_sch
+part Q4 field Mfg1 = Vishay @ sch lib-11_transistor_pads.kicad_sch
+part Q4 field Mpn1 = 2N7002K-T1-GE3 @ sch lib-11_transistor_pads.kicad_sch
+part Q4 field Value = 2N7002K @ sch lib-11_transistor_pads.kicad_sch
+part Q4 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q4 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q4 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q4 lib Fixture:NMOS_SGD sheet / symbol Fixture:NMOS_SGD
+part Q4 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000023 line 157 at 203.2,50.8 rot 0
+part Q4 value = text 2N7002K @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q5 field Footprint = Package_TO_SOT_SMD:SOT-363_SC-70-6 @ sch lib-11_transistor_pads.kicad_sch
+part Q5 field Mfg1 = Nexperia @ sch lib-11_transistor_pads.kicad_sch
+part Q5 field Mpn1 = NX3020NAKS,115 @ sch lib-11_transistor_pads.kicad_sch
+part Q5 field Value = NX3020NAKS @ sch lib-11_transistor_pads.kicad_sch
+part Q5 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q5 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q5 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q5 lib Fixture:NMOS_Dual_Crossed sheet / symbol Fixture:NMOS_Dual_Crossed
+part Q5 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000030 line 170 at 254,50.8 rot 0
+part Q5 value = text NX3020NAKS @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+part Q6 field Footprint = Package_TO_SOT_SMD:SOT-363_SC-70-6 @ sch lib-11_transistor_pads.kicad_sch
+part Q6 field Mfg1 = Nexperia @ sch lib-11_transistor_pads.kicad_sch
+part Q6 field Mpn1 = NX3020NAKS,115 @ sch lib-11_transistor_pads.kicad_sch
+part Q6 field Value = NX3020NAKS @ sch lib-11_transistor_pads.kicad_sch
+part Q6 flag dnp = no @ sch lib-11_transistor_pads.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch lib-11_transistor_pads.kicad_sch
+part Q6 flag in_bom = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q6 flag on_board = yes @ sch lib-11_transistor_pads.kicad_sch
+part Q6 lib Fixture:NMOS_Dual sheet / symbol Fixture:NMOS_Dual
+part Q6 unit 1 sheet / uuid 1b113000-0000-4000-8000-000000000043 line 189 at 50.8,88.9 rot 0
+part Q6 unit 2 sheet / uuid 1b113000-0000-4000-8000-000000000050 line 202 at 101.6,88.9 rot 0
+part Q6 value = text NX3020NAKS @ sch lib-11_transistor_pads.kicad_sch note "from the Value field"
+pin C1 1 name - unit 1 net /GND
+pin C1 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin C1 2 name + unit 1 net /SIG1
+pin C1 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D3 1 name A unit 1 net /LED_A3
+pin D3 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D3 2 name K unit 1 net /GND
+pin D3 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D4 1 name A unit 1 net /GND
+pin D4 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D4 2 name K unit 1 net /LED_A4
+pin D4 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D5 1 name K unit 1 net /GND
+pin D5 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D5 2 name A unit 1 net /LED_A5
+pin D5 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D21 1 name K unit 1 net /SIG1
+pin D21 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D21 2 name A unit 1 net /GND
+pin D21 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D22 1 name A unit 1 net /GND
+pin D22 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin D22 2 name NC unit 1 nc net unconnected-(D22-NC-Pad2)
+pin D22 2 type = no_connect @ sch lib-11_transistor_pads.kicad_sch
+pin D22 3 name K unit 1 net /SIG2
+pin D22 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q1 1 name S unit 1 net /GND
+pin Q1 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q1 2 name G unit 1 net /GATE1
+pin Q1 2 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q1 3 name D unit 1 net /LOAD1
+pin Q1 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q2 1 name S unit 1 net /GND
+pin Q2 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q2 2 name G unit 1 net /GATE2
+pin Q2 2 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q2 3 name D unit 1 net /LOAD2
+pin Q2 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q3 1 name G unit 1 net /GATE3
+pin Q3 1 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q3 2 name S unit 1 net /GND
+pin Q3 2 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q3 3 name D unit 1 net /LOAD3
+pin Q3 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q4 1 name S unit 1 net /GND
+pin Q4 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q4 2 name G unit 1 net /GATE4
+pin Q4 2 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q4 3 name D unit 1 net /LOAD4
+pin Q4 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 1 name S1 unit 1 net /GND
+pin Q5 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 2 name G2 unit 1 net /GATE6
+pin Q5 2 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 3 name D2 unit 1 net /LOAD6
+pin Q5 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 4 name S2 unit 1 net /GND
+pin Q5 4 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 5 name G1 unit 1 net /GATE5
+pin Q5 5 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q5 6 name D1 unit 1 net /LOAD5
+pin Q5 6 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 1 name S unit 1 net /GND
+pin Q6 1 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 2 name G unit 1 net /GATE7
+pin Q6 2 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 3 name D unit 2 net /LOAD8
+pin Q6 3 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 4 name S unit 2 net /GND
+pin Q6 4 type = passive @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 5 name G unit 2 net /GATE8
+pin Q6 5 type = input @ sch lib-11_transistor_pads.kicad_sch
+pin Q6 6 name D unit 1 net /LOAD7
+pin Q6 6 type = passive @ sch lib-11_transistor_pads.kicad_sch
+sheet / name "" file lib-11_transistor_pads.kicad_sch uuid /
+source file lib-11_transistor_pads.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:C_Pol_Turned description "Polarized capacitor"
+symbol Fixture:C_Pol_Turned field Description "Polarized capacitor"
+symbol Fixture:C_Pol_Turned field Reference C
+symbol Fixture:C_Pol_Turned field Value C_Pol_Turned
+symbol Fixture:C_Pol_Turned hash 94eab7163e8a1ce5
+symbol Fixture:C_Pol_Turned pin 1 unit 1 body 1 name - type passive style line
+symbol Fixture:C_Pol_Turned pin 2 unit 1 body 1 name + type passive style line
+symbol Fixture:C_Pol_Turned units 1
+symbol Fixture:LED_AK description LED
+symbol Fixture:LED_AK field Description LED
+symbol Fixture:LED_AK field Reference D
+symbol Fixture:LED_AK field Value LED_AK
+symbol Fixture:LED_AK hash 64e95d3fd731a74f
+symbol Fixture:LED_AK pin 1 unit 1 body 1 name A type passive style line
+symbol Fixture:LED_AK pin 2 unit 1 body 1 name K type passive style line
+symbol Fixture:LED_AK units 1
+symbol Fixture:LED_KA description LED
+symbol Fixture:LED_KA field Description LED
+symbol Fixture:LED_KA field Reference D
+symbol Fixture:LED_KA field Value LED_KA
+symbol Fixture:LED_KA hash 31f78fb6fec0babf
+symbol Fixture:LED_KA pin 1 unit 1 body 1 name K type passive style line
+symbol Fixture:LED_KA pin 2 unit 1 body 1 name A type passive style line
+symbol Fixture:LED_KA units 1
+symbol Fixture:NMOS_Dual description "Dual N-channel MOSFET"
+symbol Fixture:NMOS_Dual field Description "Dual N-channel MOSFET"
+symbol Fixture:NMOS_Dual field Reference Q
+symbol Fixture:NMOS_Dual field Value NMOS_Dual
+symbol Fixture:NMOS_Dual hash 0f14e56db0f1bf66
+symbol Fixture:NMOS_Dual pin 1 unit 1 body 1 name S type passive style line
+symbol Fixture:NMOS_Dual pin 2 unit 1 body 1 name G type input style line
+symbol Fixture:NMOS_Dual pin 3 unit 2 body 1 name D type passive style line
+symbol Fixture:NMOS_Dual pin 4 unit 2 body 1 name S type passive style line
+symbol Fixture:NMOS_Dual pin 5 unit 2 body 1 name G type input style line
+symbol Fixture:NMOS_Dual pin 6 unit 1 body 1 name D type passive style line
+symbol Fixture:NMOS_Dual units 2
+symbol Fixture:NMOS_Dual_Crossed description "Dual N-channel MOSFET"
+symbol Fixture:NMOS_Dual_Crossed field Description "Dual N-channel MOSFET"
+symbol Fixture:NMOS_Dual_Crossed field Reference Q
+symbol Fixture:NMOS_Dual_Crossed field Value NMOS_Dual_Crossed
+symbol Fixture:NMOS_Dual_Crossed hash 863bffb66402d5b6
+symbol Fixture:NMOS_Dual_Crossed pin 1 unit 1 body 1 name S1 type passive style line
+symbol Fixture:NMOS_Dual_Crossed pin 2 unit 1 body 1 name G2 type input style line
+symbol Fixture:NMOS_Dual_Crossed pin 3 unit 1 body 1 name D2 type passive style line
+symbol Fixture:NMOS_Dual_Crossed pin 4 unit 1 body 1 name S2 type passive style line
+symbol Fixture:NMOS_Dual_Crossed pin 5 unit 1 body 1 name G1 type input style line
+symbol Fixture:NMOS_Dual_Crossed pin 6 unit 1 body 1 name D1 type passive style line
+symbol Fixture:NMOS_Dual_Crossed units 1
+symbol Fixture:NMOS_GSD description "N-channel MOSFET"
+symbol Fixture:NMOS_GSD field Description "N-channel MOSFET"
+symbol Fixture:NMOS_GSD field Reference Q
+symbol Fixture:NMOS_GSD field Value NMOS_GSD
+symbol Fixture:NMOS_GSD hash 9ab2c1b9156cf560
+symbol Fixture:NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Fixture:NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Fixture:NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Fixture:NMOS_GSD units 1
+symbol Fixture:NMOS_SGD description "N-channel MOSFET"
+symbol Fixture:NMOS_SGD field Description "N-channel MOSFET"
+symbol Fixture:NMOS_SGD field Reference Q
+symbol Fixture:NMOS_SGD field Value NMOS_SGD
+symbol Fixture:NMOS_SGD hash 8f0e424b78a617a8
+symbol Fixture:NMOS_SGD pin 1 unit 1 body 1 name S type passive style line
+symbol Fixture:NMOS_SGD pin 2 unit 1 body 1 name G type input style line
+symbol Fixture:NMOS_SGD pin 3 unit 1 body 1 name D type passive style line
+symbol Fixture:NMOS_SGD units 1
+symbol Fixture:Zener_2Pin description "Zener diode"
+symbol Fixture:Zener_2Pin field Description "Zener diode"
+symbol Fixture:Zener_2Pin field Reference D
+symbol Fixture:Zener_2Pin field Value Zener_2Pin
+symbol Fixture:Zener_2Pin hash 4824cc30f972a533
+symbol Fixture:Zener_2Pin pin 1 unit 1 body 1 name K type passive style line
+symbol Fixture:Zener_2Pin pin 2 unit 1 body 1 name A type passive style line
+symbol Fixture:Zener_2Pin units 1
+symbol Fixture:Zener_SOT23 description "Zener diode"
+symbol Fixture:Zener_SOT23 field Description "Zener diode"
+symbol Fixture:Zener_SOT23 field Reference D
+symbol Fixture:Zener_SOT23 field Value Zener_SOT23
+symbol Fixture:Zener_SOT23 hash 10cc468dc3a14a2d
+symbol Fixture:Zener_SOT23 pin 1 unit 1 body 1 name A type passive style line
+symbol Fixture:Zener_SOT23 pin 2 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:Zener_SOT23 pin 3 unit 1 body 1 name K type passive style line
+symbol Fixture:Zener_SOT23 units 1

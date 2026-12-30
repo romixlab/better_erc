@@ -1,0 +1,348 @@
+board rate-6_summed_loads
+label / power +1V8 at 282.38,162.54 net +1V8
+label / power +3V3_A at 52.38,82.54 net +3V3_A
+label / power +3V3_A at 112.38,77.46 net +3V3_A
+label / power +3V3_A at 162.38,77.46 net +3V3_A
+label / power +3V3_A at 212.38,77.46 net +3V3_A
+label / power +3V3_B at 52.38,122.54 net +3V3_B
+label / power +3V3_B at 112.38,117.46 net +3V3_B
+label / power +3V3_B at 162.38,117.46 net +3V3_B
+label / power +3V3_C at 52.38,162.54 net +3V3_C
+label / power +3V3_C at 112.38,157.46 net +3V3_C
+label / power +3V3_C at 162.38,157.46 net +3V3_C
+label / power +3V3_C at 212.38,157.46 net +3V3_C
+label / power +3V3_C at 282.38,157.46 net +3V3_C
+label / power +3V3_D at 52.38,202.54 net +3V3_D
+label / power +3V3_D at 112.38,197.46 net +3V3_D
+label / power +3V3_D at 162.38,197.46 net +3V3_D
+label / power +3V3_D at 212.38,197.46 net +3V3_D
+label / power +5V at 40,36.19 net +5V
+label / power +5V at 52.38,77.46 net +5V
+label / power +5V at 52.38,117.46 net +5V
+label / power +5V at 52.38,157.46 net +5V
+label / power +5V at 52.38,197.46 net +5V
+label / power GND at 40,43.81 net GND
+label / power GND at 52.38,80 net GND
+label / power GND at 52.38,120 net GND
+label / power GND at 52.38,160 net GND
+label / power GND at 52.38,200 net GND
+label / power GND at 112.38,80 net GND
+label / power GND at 112.38,120 net GND
+label / power GND at 112.38,160 net GND
+label / power GND at 112.38,200 net GND
+label / power GND at 162.38,80 net GND
+label / power GND at 162.38,120 net GND
+label / power GND at 162.38,160 net GND
+label / power GND at 162.38,200 net GND
+label / power GND at 212.38,80 net GND
+label / power GND at 212.38,160 net GND
+label / power GND at 212.38,200 net GND
+label / power GND at 282.38,160 net GND
+net +1V8 class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3_A class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +3V3_A kind power
+net +3V3_B class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +3V3_B kind power
+net +3V3_C class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +3V3_C kind power
+net +3V3_D class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +3V3_D kind power
+net +5V class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net +5V kind power
+net GND class = Default @ sch rate-6_summed_loads.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = "5V in" @ sch rate-6_summed_loads.kicad_sch
+part J1 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part J1 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part J1 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 65060100-0001-4000-8000-000000000000 line 89 at 40,40 rot 0
+part J1 value = qty 5 V @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U1 field Mpn1 = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U1 field Value = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U1 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U1 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U1 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 65060100-0008-4000-8000-000000000000 line 105 at 60,80 rot 0
+part U1 value = text TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U2 field Mpn1 = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U2 field Value = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U2 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U2 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U2 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U2 unit 1 sheet / uuid 65060100-0027-4000-8000-000000000000 line 179 at 60,120 rot 0
+part U2 value = text TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U3 field Mpn1 = AP2112K-3.3TRG1 @ sch rate-6_summed_loads.kicad_sch
+part U3 field Value = AP2112K-3.3TRG1 @ sch rate-6_summed_loads.kicad_sch
+part U3 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U3 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U3 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U3 unit 1 sheet / uuid 65060100-003f-4000-8000-000000000000 line 236 at 60,160 rot 0
+part U3 value = text AP2112K-3.3TRG1 @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U4 field Mpn1 = TLV70218DBVR @ sch rate-6_summed_loads.kicad_sch
+part U4 field Value = TLV70218DBVR @ sch rate-6_summed_loads.kicad_sch
+part U4 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U4 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U4 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U4 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U4 unit 1 sheet / uuid 65060100-007d-4000-8000-000000000000 line 384 at 290,160 rot 0
+part U4 value = text TLV70218DBVR @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U5 field Mpn1 = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U5 field Value = TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch
+part U5 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U5 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U5 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U5 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U5 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U5 unit 1 sheet / uuid 65060100-005e-4000-8000-000000000000 line 310 at 60,200 rot 0
+part U5 value = text TLV70233DBVR @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U11 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U11 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U11 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U11 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U11 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U11 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U11 lib Test:Load sheet / symbol Test:Load
+part U11 unit 1 sheet / uuid 65060100-0012-4000-8000-000000000000 line 128 at 120,80 rot 0
+part U11 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U12 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U12 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U12 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U12 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U12 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U12 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U12 lib Test:Load sheet / symbol Test:Load
+part U12 unit 1 sheet / uuid 65060100-0019-4000-8000-000000000000 line 145 at 170,80 rot 0
+part U12 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U13 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U13 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U13 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U13 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U13 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U13 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U13 lib Test:Load sheet / symbol Test:Load
+part U13 unit 1 sheet / uuid 65060100-0020-4000-8000-000000000000 line 162 at 220,80 rot 0
+part U13 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U14 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U14 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U14 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U14 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U14 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U14 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U14 lib Test:Load sheet / symbol Test:Load
+part U14 unit 1 sheet / uuid 65060100-0031-4000-8000-000000000000 line 202 at 120,120 rot 0
+part U14 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U15 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U15 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U15 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U15 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U15 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U15 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U15 lib Test:Load sheet / symbol Test:Load
+part U15 unit 1 sheet / uuid 65060100-0038-4000-8000-000000000000 line 219 at 170,120 rot 0
+part U15 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U16 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U16 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U16 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U16 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U16 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U16 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U16 lib Test:Load sheet / symbol Test:Load
+part U16 unit 1 sheet / uuid 65060100-0049-4000-8000-000000000000 line 259 at 120,160 rot 0
+part U16 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U17 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U17 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U17 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U17 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U17 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U17 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U17 lib Test:Load sheet / symbol Test:Load
+part U17 unit 1 sheet / uuid 65060100-0050-4000-8000-000000000000 line 276 at 170,160 rot 0
+part U17 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U18 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U18 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U18 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U18 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U18 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U18 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U18 lib Test:Load sheet / symbol Test:Load
+part U18 unit 1 sheet / uuid 65060100-0057-4000-8000-000000000000 line 293 at 220,160 rot 0
+part U18 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U19 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U19 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U19 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U19 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U19 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U19 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U19 lib Test:Load sheet / symbol Test:Load
+part U19 unit 1 sheet / uuid 65060100-0068-4000-8000-000000000000 line 333 at 120,200 rot 0
+part U19 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U20 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U20 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U20 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U20 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U20 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U20 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U20 lib Test:Load sheet / symbol Test:Load
+part U20 unit 1 sheet / uuid 65060100-006f-4000-8000-000000000000 line 350 at 170,200 rot 0
+part U20 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+part U21 field Mpn1 = USB2514B-I/M2 @ sch rate-6_summed_loads.kicad_sch
+part U21 field Value = USB2514B @ sch rate-6_summed_loads.kicad_sch
+part U21 flag dnp = no @ sch rate-6_summed_loads.kicad_sch
+part U21 flag exclude_from_sim = no @ sch rate-6_summed_loads.kicad_sch
+part U21 flag in_bom = yes @ sch rate-6_summed_loads.kicad_sch
+part U21 flag on_board = yes @ sch rate-6_summed_loads.kicad_sch
+part U21 lib Test:Load sheet / symbol Test:Load
+part U21 unit 1 sheet / uuid 65060100-0076-4000-8000-000000000000 line 367 at 220,200 rot 0
+part U21 value = text USB2514B @ sch rate-6_summed_loads.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch rate-6_summed_loads.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rate-6_summed_loads.kicad_sch
+pin U1 1 name VIN unit 1 net +5V
+pin U1 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U1 3 name VOUT unit 1 net +3V3_A
+pin U1 3 type = power_out @ sch rate-6_summed_loads.kicad_sch
+pin U2 1 name VIN unit 1 net +5V
+pin U2 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U2 3 name VOUT unit 1 net +3V3_B
+pin U2 3 type = power_out @ sch rate-6_summed_loads.kicad_sch
+pin U3 1 name VIN unit 1 net +5V
+pin U3 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U3 3 name VOUT unit 1 net +3V3_C
+pin U3 3 type = power_out @ sch rate-6_summed_loads.kicad_sch
+pin U4 1 name VIN unit 1 net +3V3_C
+pin U4 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U4 3 name VOUT unit 1 net +1V8
+pin U4 3 type = power_out @ sch rate-6_summed_loads.kicad_sch
+pin U5 1 name VIN unit 1 net +5V
+pin U5 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U5 3 name VOUT unit 1 net +3V3_D
+pin U5 3 type = power_out @ sch rate-6_summed_loads.kicad_sch
+pin U11 1 name VDD unit 1 net +3V3_A
+pin U11 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U12 1 name VDD unit 1 net +3V3_A
+pin U12 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U12 2 name GND unit 1 net GND
+pin U12 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U13 1 name VDD unit 1 net +3V3_A
+pin U13 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U13 2 name GND unit 1 net GND
+pin U13 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U14 1 name VDD unit 1 net +3V3_B
+pin U14 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U14 2 name GND unit 1 net GND
+pin U14 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U15 1 name VDD unit 1 net +3V3_B
+pin U15 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U15 2 name GND unit 1 net GND
+pin U15 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U16 1 name VDD unit 1 net +3V3_C
+pin U16 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U16 2 name GND unit 1 net GND
+pin U16 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U17 1 name VDD unit 1 net +3V3_C
+pin U17 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U17 2 name GND unit 1 net GND
+pin U17 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U18 1 name VDD unit 1 net +3V3_C
+pin U18 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U18 2 name GND unit 1 net GND
+pin U18 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U19 1 name VDD unit 1 net +3V3_D
+pin U19 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U19 2 name GND unit 1 net GND
+pin U19 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U20 1 name VDD unit 1 net +3V3_D
+pin U20 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U20 2 name GND unit 1 net GND
+pin U20 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U21 1 name VDD unit 1 net +3V3_D
+pin U21 1 type = power_in @ sch rate-6_summed_loads.kicad_sch
+pin U21 2 name GND unit 1 net GND
+pin U21 2 type = power_in @ sch rate-6_summed_loads.kicad_sch
+sheet / name "" file rate-6_summed_loads.kicad_sch uuid /
+source file rate-6_summed_loads.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Test:Load description "A load with a supply pin"
+symbol Test:Load field Description "A load with a supply pin"
+symbol Test:Load field Reference U
+symbol Test:Load field Value Load
+symbol Test:Load hash b34e5b682d74c582
+symbol Test:Load pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Test:Load pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:Load units 1
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash e7c258507a4f8868
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3_A field Reference "#PWR"
+symbol power:+3V3_A field Value +3V3_A
+symbol power:+3V3_A hash 2a8f22ad872193ac
+symbol power:+3V3_A pin 1 unit 1 body 1 name +3V3_A type power_in style line
+symbol power:+3V3_A units 1 power global
+symbol power:+3V3_B field Reference "#PWR"
+symbol power:+3V3_B field Value +3V3_B
+symbol power:+3V3_B hash 40f34d5f3487e2d8
+symbol power:+3V3_B pin 1 unit 1 body 1 name +3V3_B type power_in style line
+symbol power:+3V3_B units 1 power global
+symbol power:+3V3_C field Reference "#PWR"
+symbol power:+3V3_C field Value +3V3_C
+symbol power:+3V3_C hash c42fcad87748f034
+symbol power:+3V3_C pin 1 unit 1 body 1 name +3V3_C type power_in style line
+symbol power:+3V3_C units 1 power global
+symbol power:+3V3_D field Reference "#PWR"
+symbol power:+3V3_D field Value +3V3_D
+symbol power:+3V3_D hash edef5aaa81e3a1c8
+symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
+symbol power:+3V3_D units 1 power global
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef523031b786b376
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 442313ca8487e8b2
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,1143 @@
+board ser-21_transistor_circuits
+label / local B1BOOT at 342.9,48.26 net /B1BOOT
+label / local B1BOOT at 383.54,40.64 net /B1BOOT
+label / local B1EN at 246.38,48.26 net /B1EN
+label / local B1EN at 287.02,40.64 net /B1EN
+label / local B2BOOT at 342.9,91.44 net /B2BOOT
+label / local B2BOOT at 383.54,83.82 net /B2BOOT
+label / local B2EN at 246.38,91.44 net /B2EN
+label / local B2EN at 287.02,83.82 net /B2EN
+label / local B3BOOT at 342.9,134.62 net /B3BOOT
+label / local B3BOOT at 383.54,127 net /B3BOOT
+label / local B3EN at 246.38,134.62 net /B3EN
+label / local B3EN at 287.02,127 net /B3EN
+label / local B5BOOT at 439.42,177.8 net /B5BOOT
+label / local B5BOOT at 480.06,170.18 net /B5BOOT
+label / local B5EN at 342.9,177.8 net /B5EN
+label / local B5EN at 383.54,170.18 net /B5EN
+label / local BOOT1 at 142.24,48.26 net /BOOT1
+label / local BOOT1 at 383.54,45.72 net /BOOT1
+label / local BOOT2 at 142.24,91.44 net /BOOT2
+label / local BOOT2 at 383.54,88.9 net /BOOT2
+label / local BOOT3 at 142.24,134.62 net /BOOT3
+label / local BOOT3 at 383.54,132.08 net /BOOT3
+label / local BOOT5 at 238.76,177.8 net /BOOT5
+label / local BOOT5 at 480.06,175.26 net /BOOT5
+label / local BOOT6 at 190.5,236.22 net /BOOT6
+label / local BOOT6 at 294.64,236.22 net /BOOT6
+label / local DTR1 at 93.98,58.42 net /DTR1
+label / local DTR1 at 342.9,40.64 net /DTR1
+label / local DTR2 at 93.98,101.6 net /DTR2
+label / local DTR2 at 246.38,83.82 net /DTR2
+label / local DTR2 at 342.9,83.82 net /DTR2
+label / local DTR3 at 93.98,144.78 net /DTR3
+label / local DTR3 at 287.02,129.54 net /DTR3
+label / local DTR3 at 342.9,127 net /DTR3
+label / local DTR5 at 93.98,203.2 net /DTR5
+label / local DTR5 at 342.9,170.18 net /DTR5
+label / local DTR5 at 480.06,172.72 net /DTR5
+label / local EN1 at 142.24,45.72 net /EN1
+label / local EN1 at 198.12,48.26 net /EN1
+label / local EN1 at 287.02,45.72 net /EN1
+label / local EN2 at 142.24,88.9 net /EN2
+label / local EN2 at 198.12,91.44 net /EN2
+label / local EN2 at 287.02,88.9 net /EN2
+label / local EN3 at 142.24,132.08 net /EN3
+label / local EN3 at 198.12,134.62 net /EN3
+label / local EN3 at 287.02,132.08 net /EN3
+label / local EN4 at 93.98,185.42 net /EN4
+label / local EN4 at 142.24,175.26 net /EN4
+label / local EN4 at 198.12,177.8 net /EN4
+label / local EN5 at 238.76,175.26 net /EN5
+label / local EN5 at 294.64,177.8 net /EN5
+label / local EN5 at 383.54,175.26 net /EN5
+label / local NRST at 93.98,248.92 net /NRST
+label / local NRST at 190.5,233.68 net /NRST
+label / local NRST at 246.38,236.22 net /NRST
+label / local RTS1 at 93.98,55.88 net /RTS1
+label / local RTS1 at 246.38,40.64 net /RTS1
+label / local RTS2 at 93.98,99.06 net /RTS2
+label / local RTS2 at 287.02,86.36 net /RTS2
+label / local RTS2 at 383.54,86.36 net /RTS2
+label / local RTS3 at 93.98,142.24 net /RTS3
+label / local RTS3 at 246.38,127 net /RTS3
+label / local RTS3 at 383.54,129.54 net /RTS3
+label / local RTS5 at 93.98,198.12 net /RTS5
+label / local RTS5 at 383.54,172.72 net /RTS5
+label / local RTS5 at 439.42,170.18 net /RTS5
+label / local RX1 at 93.98,50.8 net /RX1
+label / local RX1 at 142.24,53.34 net /RX1
+label / local RX2 at 93.98,93.98 net /RX2
+label / local RX2 at 142.24,96.52 net /RX2
+label / local RX3 at 93.98,137.16 net /RX3
+label / local RX3 at 142.24,139.7 net /RX3
+label / local RX4 at 93.98,180.34 net /RX4
+label / local RX4 at 142.24,182.88 net /RX4
+label / local RX5 at 93.98,193.04 net /RX5
+label / local RX5 at 238.76,182.88 net /RX5
+label / local TCK at 93.98,238.76 net /TCK
+label / local TCK at 142.24,251.46 net /TCK
+label / local TDI at 93.98,241.3 net /TDI
+label / local TDI at 142.24,254 net /TDI
+label / local TDO at 93.98,243.84 net /TDO
+label / local TDO at 142.24,256.54 net /TDO
+label / local TMS at 93.98,246.38 net /TMS
+label / local TMS at 142.24,259.08 net /TMS
+label / local TX1 at 93.98,53.34 net /TX1
+label / local TX1 at 142.24,50.8 net /TX1
+label / local TX2 at 93.98,96.52 net /TX2
+label / local TX2 at 142.24,93.98 net /TX2
+label / local TX3 at 93.98,139.7 net /TX3
+label / local TX3 at 142.24,137.16 net /TX3
+label / local TX4 at 93.98,182.88 net /TX4
+label / local TX4 at 142.24,180.34 net /TX4
+label / local TX5 at 93.98,195.58 net /TX5
+label / local TX5 at 238.76,180.34 net /TX5
+label / local USB1_N at 45.72,43.18 net /USB1_N
+label / local USB1_N at 93.98,48.26 net /USB1_N
+label / local USB1_P at 45.72,45.72 net /USB1_P
+label / local USB1_P at 93.98,45.72 net /USB1_P
+label / local USB2_N at 45.72,86.36 net /USB2_N
+label / local USB2_N at 93.98,91.44 net /USB2_N
+label / local USB2_P at 45.72,88.9 net /USB2_P
+label / local USB2_P at 93.98,88.9 net /USB2_P
+label / local USB3_N at 45.72,129.54 net /USB3_N
+label / local USB3_N at 93.98,134.62 net /USB3_N
+label / local USB3_P at 45.72,132.08 net /USB3_P
+label / local USB3_P at 93.98,132.08 net /USB3_P
+label / local USB4_N at 45.72,172.72 net /USB4_N
+label / local USB4_N at 93.98,175.26 net /USB4_N
+label / local USB4_P at 45.72,175.26 net /USB4_P
+label / local USB4_P at 93.98,177.8 net /USB4_P
+label / local USB6_N at 45.72,231.14 net /USB6_N
+label / local USB6_N at 93.98,233.68 net /USB6_N
+label / local USB6_P at 45.72,233.68 net /USB6_P
+label / local USB6_P at 93.98,236.22 net /USB6_P
+label / power +3V3 at 93.98,40.64 net +3V3
+label / power +3V3 at 93.98,83.82 net +3V3
+label / power +3V3 at 93.98,127 net +3V3
+label / power +3V3 at 93.98,170.18 net +3V3
+label / power +3V3 at 93.98,228.6 net +3V3
+label / power +3V3 at 142.24,40.64 net +3V3
+label / power +3V3 at 142.24,83.82 net +3V3
+label / power +3V3 at 142.24,127 net +3V3
+label / power +3V3 at 142.24,170.18 net +3V3
+label / power +3V3 at 142.24,228.6 net +3V3
+label / power +3V3 at 190.5,228.6 net +3V3
+label / power +3V3 at 198.12,40.64 net +3V3
+label / power +3V3 at 198.12,83.82 net +3V3
+label / power +3V3 at 198.12,127 net +3V3
+label / power +3V3 at 198.12,170.18 net +3V3
+label / power +3V3 at 238.76,170.18 net +3V3
+label / power +3V3 at 246.38,228.6 net +3V3
+label / power +3V3 at 294.64,170.18 net +3V3
+label / power +3V3 at 294.64,228.6 net +3V3
+label / power +5V at 45.72,40.64 net +5V
+label / power +5V at 45.72,83.82 net +5V
+label / power +5V at 45.72,127 net +5V
+label / power +5V at 45.72,170.18 net +5V
+label / power +5V at 45.72,228.6 net +5V
+label / power GND at 45.72,48.26 net GND
+label / power GND at 45.72,91.44 net GND
+label / power GND at 45.72,134.62 net GND
+label / power GND at 45.72,177.8 net GND
+label / power GND at 45.72,236.22 net GND
+label / power GND at 93.98,43.18 net GND
+label / power GND at 93.98,86.36 net GND
+label / power GND at 93.98,129.54 net GND
+label / power GND at 93.98,172.72 net GND
+label / power GND at 93.98,231.14 net GND
+label / power GND at 142.24,43.18 net GND
+label / power GND at 142.24,86.36 net GND
+label / power GND at 142.24,129.54 net GND
+label / power GND at 142.24,172.72 net GND
+label / power GND at 142.24,231.14 net GND
+label / power GND at 190.5,231.14 net GND
+label / power GND at 238.76,172.72 net GND
+label / power GND at 287.02,43.18 net GND
+label / power GND at 383.54,43.18 net GND
+nc / at 93.98,187.96 pin U7 19
+nc / at 93.98,190.5 pin U7 21
+nc / at 93.98,200.66 pin U7 41
+nc / at 93.98,251.46 pin U10 38
+nc / at 93.98,254 pin U10 39
+nc / at 93.98,256.54 pin U10 40
+nc / at 93.98,259.08 pin U10 41
+nc / at 93.98,261.62 pin U10 43
+nc / at 142.24,177.8 pin U8 25
+nc / at 142.24,233.68 pin U11 1
+nc / at 142.24,236.22 pin U11 13
+nc / at 142.24,238.76 pin U11 14
+nc / at 142.24,241.3 pin U11 15
+nc / at 142.24,243.84 pin U11 16
+nc / at 142.24,246.38 pin U11 17
+nc / at 142.24,248.92 pin U11 18
+nc / at 142.24,261.62 pin U11 29
+nc / at 142.24,264.16 pin U11 32
+nc / at 142.24,266.7 pin U11 33
+nc / at 142.24,269.24 pin U11 34
+nc / at 142.24,271.78 pin U11 38
+nc / at 142.24,274.32 pin U11 39
+nc / at 190.5,238.76 pin U12 35
+nc / at 190.5,241.3 pin U12 34
+net +3V3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net +5V kind power
+net /B1BOOT class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B1BOOT kind named
+net /B1EN class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B1EN kind named
+net /B2BOOT class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B2BOOT kind named
+net /B2EN class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B2EN kind named
+net /B3BOOT class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B3BOOT kind named
+net /B3EN class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B3EN kind named
+net /B5BOOT class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B5BOOT kind named
+net /B5EN class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /B5EN kind named
+net /BOOT1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /BOOT1 kind named
+net /BOOT2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /BOOT2 kind named
+net /BOOT3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /BOOT3 kind named
+net /BOOT5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /BOOT5 kind named
+net /BOOT6 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /BOOT6 kind named
+net /DTR1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /DTR1 kind named
+net /DTR2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /DTR2 kind named
+net /DTR3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /DTR3 kind named
+net /DTR5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /DTR5 kind named
+net /EN1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /EN1 kind named
+net /EN2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /EN2 kind named
+net /EN3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /EN3 kind named
+net /EN4 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /EN4 kind named
+net /EN5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /EN5 kind named
+net /NRST class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /NRST kind named
+net /RTS1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RTS1 kind named
+net /RTS2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RTS2 kind named
+net /RTS3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RTS3 kind named
+net /RTS5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RTS5 kind named
+net /RX1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RX1 kind named
+net /RX2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RX2 kind named
+net /RX3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RX3 kind named
+net /RX4 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RX4 kind named
+net /RX5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /RX5 kind named
+net /TCK class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TCK kind named
+net /TDI class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TDI kind named
+net /TDO class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TDO kind named
+net /TMS class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TMS kind named
+net /TX1 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TX1 kind named
+net /TX2 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TX2 kind named
+net /TX3 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TX3 kind named
+net /TX4 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TX4 kind named
+net /TX5 class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /TX5 kind named
+net /USB1_N class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB1_N kind named
+net /USB1_P class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB1_P kind named
+net /USB2_N class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB2_N kind named
+net /USB2_P class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB2_P kind named
+net /USB3_N class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB3_N kind named
+net /USB3_P class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB3_P kind named
+net /USB4_N class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB4_N kind named
+net /USB4_P class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB4_P kind named
+net /USB6_N class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB6_N kind named
+net /USB6_P class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net /USB6_P kind named
+net GND class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U7-ADBUS3-Pad19) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U7-ADBUS3-Pad19) kind unconnected
+net unconnected-(U7-ADBUS4-Pad21) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U7-ADBUS4-Pad21) kind unconnected
+net unconnected-(U7-BDBUS3-Pad41) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U7-BDBUS3-Pad41) kind unconnected
+net unconnected-(U8-IO0-Pad25) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U8-IO0-Pad25) kind unconnected
+net unconnected-(U10-BDBUS0-Pad38) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U10-BDBUS0-Pad38) kind unconnected
+net unconnected-(U10-BDBUS1-Pad39) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U10-BDBUS1-Pad39) kind unconnected
+net unconnected-(U10-BDBUS2-Pad40) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U10-BDBUS2-Pad40) kind unconnected
+net unconnected-(U10-BDBUS3-Pad41) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U10-BDBUS3-Pad41) kind unconnected
+net unconnected-(U10-BDBUS4-Pad43) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U10-BDBUS4-Pad43) kind unconnected
+net unconnected-(U11-PA2-Pad13) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA2-Pad13) kind unconnected
+net unconnected-(U11-PA3-Pad14) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA3-Pad14) kind unconnected
+net unconnected-(U11-PA4-Pad15) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA4-Pad15) kind unconnected
+net unconnected-(U11-PA5-Pad16) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA5-Pad16) kind unconnected
+net unconnected-(U11-PA6-Pad17) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA6-Pad17) kind unconnected
+net unconnected-(U11-PA7-Pad18) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA7-Pad18) kind unconnected
+net unconnected-(U11-PA9-Pad29) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA9-Pad29) kind unconnected
+net unconnected-(U11-PA10-Pad32) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA10-Pad32) kind unconnected
+net unconnected-(U11-PA11_[PA9]-Pad33) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA11_[PA9]-Pad33) kind unconnected
+net unconnected-(U11-PA12_[PA10]-Pad34) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PA12_[PA10]-Pad34) kind unconnected
+net unconnected-(U11-PC13-Pad1) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PC13-Pad1) kind unconnected
+net unconnected-(U11-PD0-Pad38) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PD0-Pad38) kind unconnected
+net unconnected-(U11-PD1-Pad39) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U11-PD1-Pad39) kind unconnected
+net unconnected-(U12-RXD0{slash}IO3-Pad34) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U12-RXD0{slash}IO3-Pad34) kind unconnected
+net unconnected-(U12-TXD0{slash}IO1-Pad35) class = Default @ sch ser-21_transistor_circuits.kicad_sch note "effective net class"
+net unconnected-(U12-TXD0{slash}IO1-Pad35) kind unconnected
+part J1 field Value = Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch
+part J1 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part J1 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part J1 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J1 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000001 line 155 at 53.34,48.26 rot 0
+part J1 value = text Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch
+part J2 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part J2 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part J2 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J2 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000078 line 317 at 53.34,91.44 rot 0
+part J2 value = text Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part J3 field Value = Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch
+part J3 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part J3 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part J3 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J3 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J3 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J3 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000153 line 467 at 53.34,134.62 rot 0
+part J3 value = text Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part J4 field Value = Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch
+part J4 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part J4 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part J4 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J4 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J4 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000228 line 617 at 53.34,177.8 rot 0
+part J4 value = text Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part J5 field Value = Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch
+part J5 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part J5 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part J5 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J5 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part J5 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J5 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000336 line 825 at 53.34,236.22 rot 0
+part J5 value = text Conn_01x04 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q1 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q1 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q1 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q1 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q1 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q1 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000057 line 271 at 294.64,48.26 rot 0
+part Q1 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q2 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q2 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q2 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q2 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q2 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q2 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000070 line 299 at 391.16,48.26 rot 0
+part Q2 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q3 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q3 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q3 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q3 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q3 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q3 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000134 line 433 at 294.64,91.44 rot 0
+part Q3 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q4 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q4 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q4 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q4 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q4 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q4 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000146 line 455 at 391.16,91.44 rot 0
+part Q4 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q5 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q5 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q5 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q5 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q5 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q5 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000209 line 583 at 294.64,134.62 rot 0
+part Q5 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q6 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q6 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q6 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q6 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q6 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q6 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000221 line 605 at 391.16,134.62 rot 0
+part Q6 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q7 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q7 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q7 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q7 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q7 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q7 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000317 line 791 at 391.16,177.8 rot 0
+part Q7 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part Q8 field Value = Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch
+part Q8 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part Q8 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q8 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part Q8 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q8 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000329 line 813 at 487.68,177.8 rot 0
+part Q8 value = text Q_NPN_BEC @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R1 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R1 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R1 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R1 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000046 line 245 at 198.12,44.45 rot 0
+part R1 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R2 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R2 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R2 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R2 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000052 line 261 at 246.38,44.45 rot 0
+part R2 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R3 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R3 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R3 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R3 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000065 line 289 at 342.9,44.45 rot 0
+part R3 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R4 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R4 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R4 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R4 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000123 line 407 at 198.12,87.63 rot 0
+part R4 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R5 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R5 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R5 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R5 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000129 line 423 at 246.38,87.63 rot 0
+part R5 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R6 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R6 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R6 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R6 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000141 line 445 at 342.9,87.63 rot 0
+part R6 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R7 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R7 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R7 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R7 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000198 line 557 at 198.12,130.81 rot 0
+part R7 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R8 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R8 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R8 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R8 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000204 line 573 at 246.38,130.81 rot 0
+part R8 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R9 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R9 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R9 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R9 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000216 line 595 at 342.9,130.81 rot 0
+part R9 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R10 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R10 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R10 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R10 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R10 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000285 line 719 at 198.12,173.99 rot 0
+part R10 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R11 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R11 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R11 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R11 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000306 line 765 at 294.64,173.99 rot 0
+part R11 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R12 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R12 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R12 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R12 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000312 line 781 at 342.9,173.99 rot 0
+part R12 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R13 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R13 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R13 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R13 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R13 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000324 line 803 at 439.42,173.99 rot 0
+part R13 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R14 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R14 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R14 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R14 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R14 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000434 line 983 at 246.38,232.41 rot 0
+part R14 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part R15 field Value = 10k @ sch ser-21_transistor_circuits.kicad_sch
+part R15 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part R15 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part R15 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R15 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000440 line 999 at 294.64,232.41 rot 0
+part R15 value = text 10k @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U1 field Value = USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch
+part U1 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U1 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U1 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U1 lib Interface_USB:USB_UART_Fixture sheet / symbol Interface_USB:USB_UART_Fixture
+part U1 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000012 line 181 at 101.6,48.26 rot 0
+part U1 value = text USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U2 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U2 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U2 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U2 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U2 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U2 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000031 line 215 at 149.86,48.26 rot 0
+part U2 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U3 field Value = USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch
+part U3 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U3 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U3 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U3 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U3 lib Interface_USB:USB_UART_Fixture sheet / symbol Interface_USB:USB_UART_Fixture
+part U3 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000089 line 343 at 101.6,91.44 rot 0
+part U3 value = text USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U4 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U4 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U4 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U4 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U4 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U4 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U4 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000108 line 377 at 149.86,91.44 rot 0
+part U4 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U5 field Value = USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch
+part U5 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U5 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U5 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U5 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U5 lib Interface_USB:USB_UART_Fixture sheet / symbol Interface_USB:USB_UART_Fixture
+part U5 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000164 line 493 at 101.6,134.62 rot 0
+part U5 value = text USB_UART_Fixture @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U6 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U6 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U6 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U6 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U6 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U6 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U6 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000183 line 527 at 149.86,134.62 rot 0
+part U6 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U7 field Value = FT2232HQ @ sch ser-21_transistor_circuits.kicad_sch
+part U7 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U7 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U7 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U7 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U7 lib Interface_USB:FT2232H_Fixture sheet / symbol Interface_USB:FT2232H_Fixture
+part U7 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000239 line 643 at 101.6,177.8 rot 0
+part U7 value = text FT2232HQ @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U8 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U8 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U8 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U8 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U8 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U8 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U8 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000270 line 689 at 149.86,177.8 rot 0
+part U8 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U9 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U9 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U9 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U9 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U9 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U9 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U9 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000291 line 735 at 246.38,177.8 rot 0
+part U9 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U10 field Value = FT2232HQ @ sch ser-21_transistor_circuits.kicad_sch
+part U10 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U10 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U10 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U10 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U10 lib Interface_USB:FT2232H_Fixture sheet / symbol Interface_USB:FT2232H_Fixture
+part U10 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000347 line 851 at 101.6,236.22 rot 0
+part U10 value = text FT2232HQ @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U11 field Value = STM32G0B1CET6 @ sch ser-21_transistor_circuits.kicad_sch
+part U11 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U11 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U11 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U11 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U11 lib MCU_Fixture:G0 sheet / symbol MCU_Fixture:G0
+part U11 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000378 line 897 at 149.86,236.22 rot 0
+part U11 value = text STM32G0B1CET6 @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+part U12 field Value = ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch
+part U12 flag dnp = no @ sch ser-21_transistor_circuits.kicad_sch
+part U12 flag exclude_from_sim = no @ sch ser-21_transistor_circuits.kicad_sch
+part U12 flag in_bom = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U12 flag on_board = yes @ sch ser-21_transistor_circuits.kicad_sch
+part U12 lib RF_Module:ESP32-WROOM-32E sheet / symbol RF_Module:ESP32-WROOM-32E
+part U12 unit 1 sheet / uuid 2151b0c1-0000-4000-8000-000000000419 line 953 at 198.12,236.22 rot 0
+part U12 value = text ESP32-WROOM-32E @ sch ser-21_transistor_circuits.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /USB1_N
+pin J1 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /USB1_P
+pin J1 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J1 4 name Pin_4 unit 1 net GND
+pin J1 4 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +5V
+pin J2 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /USB2_N
+pin J2 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /USB2_P
+pin J2 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J2 4 name Pin_4 unit 1 net GND
+pin J2 4 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +5V
+pin J3 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /USB3_N
+pin J3 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /USB3_P
+pin J3 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J3 4 name Pin_4 unit 1 net GND
+pin J3 4 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J4 1 name Pin_1 unit 1 net +5V
+pin J4 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /USB4_N
+pin J4 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J4 3 name Pin_3 unit 1 net /USB4_P
+pin J4 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J4 4 name Pin_4 unit 1 net GND
+pin J4 4 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J5 1 name Pin_1 unit 1 net +5V
+pin J5 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /USB6_N
+pin J5 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J5 3 name Pin_3 unit 1 net /USB6_P
+pin J5 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin J5 4 name Pin_4 unit 1 net GND
+pin J5 4 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q1 1 name B unit 1 net /B1EN
+pin Q1 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q1 2 name E unit 1 net GND
+pin Q1 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q1 3 name C unit 1 net /EN1
+pin Q1 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q2 1 name B unit 1 net /B1BOOT
+pin Q2 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q2 2 name E unit 1 net GND
+pin Q2 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q2 3 name C unit 1 net /BOOT1
+pin Q2 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q3 1 name B unit 1 net /B2EN
+pin Q3 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q3 2 name E unit 1 net /RTS2
+pin Q3 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q3 3 name C unit 1 net /EN2
+pin Q3 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q4 1 name B unit 1 net /B2BOOT
+pin Q4 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q4 2 name E unit 1 net /RTS2
+pin Q4 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q4 3 name C unit 1 net /BOOT2
+pin Q4 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q5 1 name B unit 1 net /B3EN
+pin Q5 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q5 2 name E unit 1 net /DTR3
+pin Q5 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q5 3 name C unit 1 net /EN3
+pin Q5 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q6 1 name B unit 1 net /B3BOOT
+pin Q6 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q6 2 name E unit 1 net /RTS3
+pin Q6 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q6 3 name C unit 1 net /BOOT3
+pin Q6 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q7 1 name B unit 1 net /B5EN
+pin Q7 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q7 2 name E unit 1 net /RTS5
+pin Q7 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q7 3 name C unit 1 net /EN5
+pin Q7 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q8 1 name B unit 1 net /B5BOOT
+pin Q8 1 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin Q8 2 name E unit 1 net /DTR5
+pin Q8 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin Q8 3 name C unit 1 net /BOOT5
+pin Q8 3 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R1 2 name "" unit 1 net /EN1
+pin R1 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R2 1 name "" unit 1 net /RTS1
+pin R2 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R2 2 name "" unit 1 net /B1EN
+pin R2 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R3 1 name "" unit 1 net /DTR1
+pin R3 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R3 2 name "" unit 1 net /B1BOOT
+pin R3 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R4 2 name "" unit 1 net /EN2
+pin R4 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R5 1 name "" unit 1 net /DTR2
+pin R5 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R5 2 name "" unit 1 net /B2EN
+pin R5 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R6 1 name "" unit 1 net /DTR2
+pin R6 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R6 2 name "" unit 1 net /B2BOOT
+pin R6 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R7 1 name "" unit 1 net +3V3
+pin R7 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R7 2 name "" unit 1 net /EN3
+pin R7 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R8 1 name "" unit 1 net /RTS3
+pin R8 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R8 2 name "" unit 1 net /B3EN
+pin R8 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R9 1 name "" unit 1 net /DTR3
+pin R9 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R9 2 name "" unit 1 net /B3BOOT
+pin R9 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R10 1 name "" unit 1 net +3V3
+pin R10 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R10 2 name "" unit 1 net /EN4
+pin R10 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R11 1 name "" unit 1 net +3V3
+pin R11 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R11 2 name "" unit 1 net /EN5
+pin R11 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R12 1 name "" unit 1 net /DTR5
+pin R12 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R12 2 name "" unit 1 net /B5EN
+pin R12 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R13 1 name "" unit 1 net /RTS5
+pin R13 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R13 2 name "" unit 1 net /B5BOOT
+pin R13 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R14 1 name "" unit 1 net +3V3
+pin R14 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R14 2 name "" unit 1 net /NRST
+pin R14 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R15 1 name "" unit 1 net +3V3
+pin R15 1 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin R15 2 name "" unit 1 net /BOOT6
+pin R15 2 type = passive @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 3 name D+ unit 1 net /USB1_P
+pin U1 3 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 4 name D- unit 1 net /USB1_N
+pin U1 4 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 5 name TXD unit 1 net /RX1
+pin U1 5 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 6 name RXD unit 1 net /TX1
+pin U1 6 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 7 name ~{RTS} unit 1 net /RTS1
+pin U1 7 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U1 8 name ~{DTR} unit 1 net /DTR1
+pin U1 8 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 1 name GND unit 1 net GND
+pin U2 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 2 name VDD unit 1 net +3V3
+pin U2 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 3 name EN unit 1 net /EN1
+pin U2 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 25 name IO0 unit 1 net /BOOT1
+pin U2 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 34 name RXD0/IO3 unit 1 net /RX1
+pin U2 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U2 35 name TXD0/IO1 unit 1 net /TX1
+pin U2 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 3 name D+ unit 1 net /USB2_P
+pin U3 3 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 4 name D- unit 1 net /USB2_N
+pin U3 4 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 5 name TXD unit 1 net /RX2
+pin U3 5 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 6 name RXD unit 1 net /TX2
+pin U3 6 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 7 name ~{RTS} unit 1 net /RTS2
+pin U3 7 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U3 8 name ~{DTR} unit 1 net /DTR2
+pin U3 8 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 1 name GND unit 1 net GND
+pin U4 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 2 name VDD unit 1 net +3V3
+pin U4 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 3 name EN unit 1 net /EN2
+pin U4 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 25 name IO0 unit 1 net /BOOT2
+pin U4 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 34 name RXD0/IO3 unit 1 net /RX2
+pin U4 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U4 35 name TXD0/IO1 unit 1 net /TX2
+pin U4 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 3 name D+ unit 1 net /USB3_P
+pin U5 3 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 4 name D- unit 1 net /USB3_N
+pin U5 4 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 5 name TXD unit 1 net /RX3
+pin U5 5 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 6 name RXD unit 1 net /TX3
+pin U5 6 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 7 name ~{RTS} unit 1 net /RTS3
+pin U5 7 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U5 8 name ~{DTR} unit 1 net /DTR3
+pin U5 8 type = output @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 1 name GND unit 1 net GND
+pin U6 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 2 name VDD unit 1 net +3V3
+pin U6 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 3 name EN unit 1 net /EN3
+pin U6 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 25 name IO0 unit 1 net /BOOT3
+pin U6 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 34 name RXD0/IO3 unit 1 net /RX3
+pin U6 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U6 35 name TXD0/IO1 unit 1 net /TX3
+pin U6 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 1 name GND unit 1 net GND
+pin U7 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 7 name DM unit 1 net /USB4_N
+pin U7 7 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 8 name DP unit 1 net /USB4_P
+pin U7 8 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 16 name ADBUS0 unit 1 net /RX4
+pin U7 16 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 17 name ADBUS1 unit 1 net /TX4
+pin U7 17 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 18 name ADBUS2 unit 1 net /EN4
+pin U7 18 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 19 name ADBUS3 unit 1 nc net unconnected-(U7-ADBUS3-Pad19)
+pin U7 19 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 20 name VCCIO unit 1 net +3V3
+pin U7 20 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 21 name ADBUS4 unit 1 nc net unconnected-(U7-ADBUS4-Pad21)
+pin U7 21 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 38 name BDBUS0 unit 1 net /RX5
+pin U7 38 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 39 name BDBUS1 unit 1 net /TX5
+pin U7 39 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 40 name BDBUS2 unit 1 net /RTS5
+pin U7 40 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 41 name BDBUS3 unit 1 nc net unconnected-(U7-BDBUS3-Pad41)
+pin U7 41 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U7 43 name BDBUS4 unit 1 net /DTR5
+pin U7 43 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 1 name GND unit 1 net GND
+pin U8 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 2 name VDD unit 1 net +3V3
+pin U8 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 3 name EN unit 1 net /EN4
+pin U8 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 25 name IO0 unit 1 nc net unconnected-(U8-IO0-Pad25)
+pin U8 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 34 name RXD0/IO3 unit 1 net /RX4
+pin U8 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U8 35 name TXD0/IO1 unit 1 net /TX4
+pin U8 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 1 name GND unit 1 net GND
+pin U9 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 2 name VDD unit 1 net +3V3
+pin U9 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 3 name EN unit 1 net /EN5
+pin U9 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 25 name IO0 unit 1 net /BOOT5
+pin U9 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 34 name RXD0/IO3 unit 1 net /RX5
+pin U9 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U9 35 name TXD0/IO1 unit 1 net /TX5
+pin U9 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 1 name GND unit 1 net GND
+pin U10 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 7 name DM unit 1 net /USB6_N
+pin U10 7 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 8 name DP unit 1 net /USB6_P
+pin U10 8 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 16 name ADBUS0 unit 1 net /TCK
+pin U10 16 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 17 name ADBUS1 unit 1 net /TDI
+pin U10 17 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 18 name ADBUS2 unit 1 net /TDO
+pin U10 18 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 19 name ADBUS3 unit 1 net /TMS
+pin U10 19 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 20 name VCCIO unit 1 net +3V3
+pin U10 20 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 21 name ADBUS4 unit 1 net /NRST
+pin U10 21 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 38 name BDBUS0 unit 1 nc net unconnected-(U10-BDBUS0-Pad38)
+pin U10 38 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 39 name BDBUS1 unit 1 nc net unconnected-(U10-BDBUS1-Pad39)
+pin U10 39 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 40 name BDBUS2 unit 1 nc net unconnected-(U10-BDBUS2-Pad40)
+pin U10 40 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 41 name BDBUS3 unit 1 nc net unconnected-(U10-BDBUS3-Pad41)
+pin U10 41 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U10 43 name BDBUS4 unit 1 nc net unconnected-(U10-BDBUS4-Pad43)
+pin U10 43 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 1 name PC13 unit 1 nc net unconnected-(U11-PC13-Pad1)
+pin U11 1 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 6 name VDD unit 1 net +3V3
+pin U11 6 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 7 name VSS unit 1 net GND
+pin U11 7 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 13 name PA2 unit 1 nc net unconnected-(U11-PA2-Pad13)
+pin U11 13 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 14 name PA3 unit 1 nc net unconnected-(U11-PA3-Pad14)
+pin U11 14 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 15 name PA4 unit 1 nc net unconnected-(U11-PA4-Pad15)
+pin U11 15 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 16 name PA5 unit 1 nc net unconnected-(U11-PA5-Pad16)
+pin U11 16 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 17 name PA6 unit 1 nc net unconnected-(U11-PA6-Pad17)
+pin U11 17 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 18 name PA7 unit 1 nc net unconnected-(U11-PA7-Pad18)
+pin U11 18 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 24 name PB12 unit 1 net /TCK
+pin U11 24 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 25 name PB13 unit 1 net /TDI
+pin U11 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 26 name PB14 unit 1 net /TDO
+pin U11 26 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 27 name PB15 unit 1 net /TMS
+pin U11 27 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 29 name PA9 unit 1 nc net unconnected-(U11-PA9-Pad29)
+pin U11 29 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 32 name PA10 unit 1 nc net unconnected-(U11-PA10-Pad32)
+pin U11 32 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 33 name PA11_[PA9] unit 1 nc net unconnected-(U11-PA11_[PA9]-Pad33)
+pin U11 33 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 34 name PA12_[PA10] unit 1 nc net unconnected-(U11-PA12_[PA10]-Pad34)
+pin U11 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 38 name PD0 unit 1 nc net unconnected-(U11-PD0-Pad38)
+pin U11 38 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U11 39 name PD1 unit 1 nc net unconnected-(U11-PD1-Pad39)
+pin U11 39 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 1 name GND unit 1 net GND
+pin U12 1 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 2 name VDD unit 1 net +3V3
+pin U12 2 type = power_in @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 3 name EN unit 1 net /NRST
+pin U12 3 type = input @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 25 name IO0 unit 1 net /BOOT6
+pin U12 25 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 34 name RXD0/IO3 unit 1 nc net unconnected-(U12-RXD0{slash}IO3-Pad34)
+pin U12 34 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+pin U12 35 name TXD0/IO1 unit 1 nc net unconnected-(U12-TXD0{slash}IO1-Pad35)
+pin U12 35 type = bidirectional @ sch ser-21_transistor_circuits.kicad_sch
+sheet / name "" file ser-21_transistor_circuits.kicad_sch uuid /
+source file ser-21_transistor_circuits.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 21d40971f7ca9c14
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_USB:FT2232H_Fixture description "Dual USB to UART and FIFO bridge"
+symbol Interface_USB:FT2232H_Fixture field Description "Dual USB to UART and FIFO bridge"
+symbol Interface_USB:FT2232H_Fixture field Reference U
+symbol Interface_USB:FT2232H_Fixture field Value FT2232H_Fixture
+symbol Interface_USB:FT2232H_Fixture hash edf07c7ae3e3971b
+symbol Interface_USB:FT2232H_Fixture pin 1 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:FT2232H_Fixture pin 7 unit 1 body 1 name DM type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 8 unit 1 body 1 name DP type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 16 unit 1 body 1 name ADBUS0 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 17 unit 1 body 1 name ADBUS1 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 18 unit 1 body 1 name ADBUS2 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 19 unit 1 body 1 name ADBUS3 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 20 unit 1 body 1 name VCCIO type power_in style line
+symbol Interface_USB:FT2232H_Fixture pin 21 unit 1 body 1 name ADBUS4 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 38 unit 1 body 1 name BDBUS0 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 39 unit 1 body 1 name BDBUS1 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 40 unit 1 body 1 name BDBUS2 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 41 unit 1 body 1 name BDBUS3 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture pin 43 unit 1 body 1 name BDBUS4 type bidirectional style line
+symbol Interface_USB:FT2232H_Fixture units 1
+symbol Interface_USB:USB_UART_Fixture description "USB to UART bridge"
+symbol Interface_USB:USB_UART_Fixture field Description "USB to UART bridge"
+symbol Interface_USB:USB_UART_Fixture field Reference U
+symbol Interface_USB:USB_UART_Fixture field Value USB_UART_Fixture
+symbol Interface_USB:USB_UART_Fixture hash dd1bcc19afd94655
+symbol Interface_USB:USB_UART_Fixture pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Interface_USB:USB_UART_Fixture pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB_UART_Fixture pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Interface_USB:USB_UART_Fixture pin 4 unit 1 body 1 name D- type bidirectional style line
+symbol Interface_USB:USB_UART_Fixture pin 5 unit 1 body 1 name TXD type output style line
+symbol Interface_USB:USB_UART_Fixture pin 6 unit 1 body 1 name RXD type input style line
+symbol Interface_USB:USB_UART_Fixture pin 7 unit 1 body 1 name ~{RTS} type output style line
+symbol Interface_USB:USB_UART_Fixture pin 8 unit 1 body 1 name ~{DTR} type output style line
+symbol Interface_USB:USB_UART_Fixture units 1
+symbol MCU_Fixture:G0 description "Fixture microcontroller, part of its ports"
+symbol MCU_Fixture:G0 field Description "Fixture microcontroller, part of its ports"
+symbol MCU_Fixture:G0 field Reference U
+symbol MCU_Fixture:G0 field Value G0
+symbol MCU_Fixture:G0 hash db802d6e8eb03580
+symbol MCU_Fixture:G0 pin 1 unit 1 body 1 name PC13 type bidirectional style line
+symbol MCU_Fixture:G0 pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:G0 pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:G0 pin 13 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:G0 pin 14 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:G0 pin 15 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:G0 pin 16 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_Fixture:G0 pin 17 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_Fixture:G0 pin 18 unit 1 body 1 name PA7 type bidirectional style line
+symbol MCU_Fixture:G0 pin 24 unit 1 body 1 name PB12 type bidirectional style line
+symbol MCU_Fixture:G0 pin 25 unit 1 body 1 name PB13 type bidirectional style line
+symbol MCU_Fixture:G0 pin 26 unit 1 body 1 name PB14 type bidirectional style line
+symbol MCU_Fixture:G0 pin 27 unit 1 body 1 name PB15 type bidirectional style line
+symbol MCU_Fixture:G0 pin 29 unit 1 body 1 name PA9 type bidirectional style line
+symbol MCU_Fixture:G0 pin 32 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_Fixture:G0 pin 33 unit 1 body 1 name PA11_[PA9] type bidirectional style line
+symbol MCU_Fixture:G0 pin 34 unit 1 body 1 name PA12_[PA10] type bidirectional style line
+symbol MCU_Fixture:G0 pin 38 unit 1 body 1 name PD0 type bidirectional style line
+symbol MCU_Fixture:G0 pin 39 unit 1 body 1 name PD1 type bidirectional style line
+symbol MCU_Fixture:G0 units 1
+symbol RF_Module:ESP32-WROOM-32E description "RF Module, ESP32-D0WD-V3 SoC, part of its ports"
+symbol RF_Module:ESP32-WROOM-32E field Description "RF Module, ESP32-D0WD-V3 SoC, part of its ports"
+symbol RF_Module:ESP32-WROOM-32E field Reference U
+symbol RF_Module:ESP32-WROOM-32E field Value ESP32-WROOM-32E
+symbol RF_Module:ESP32-WROOM-32E hash e0e66e2039f7ffc1
+symbol RF_Module:ESP32-WROOM-32E pin 1 unit 1 body 1 name GND type power_in style line
+symbol RF_Module:ESP32-WROOM-32E pin 2 unit 1 body 1 name VDD type power_in style line
+symbol RF_Module:ESP32-WROOM-32E pin 3 unit 1 body 1 name EN type input style line
+symbol RF_Module:ESP32-WROOM-32E pin 25 unit 1 body 1 name IO0 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E pin 34 unit 1 body 1 name RXD0/IO3 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E pin 35 unit 1 body 1 name TXD0/IO1 type bidirectional style line
+symbol RF_Module:ESP32-WROOM-32E units 1
+symbol Transistor_BJT:Q_NPN_BEC description "NPN transistor"
+symbol Transistor_BJT:Q_NPN_BEC field Description "NPN transistor"
+symbol Transistor_BJT:Q_NPN_BEC field Reference Q
+symbol Transistor_BJT:Q_NPN_BEC field Value Q_NPN_BEC
+symbol Transistor_BJT:Q_NPN_BEC hash 87cb8149e9d3b080
+symbol Transistor_BJT:Q_NPN_BEC pin 1 unit 1 body 1 name B type input style line
+symbol Transistor_BJT:Q_NPN_BEC pin 2 unit 1 body 1 name E type passive style line
+symbol Transistor_BJT:Q_NPN_BEC pin 3 unit 1 body 1 name C type passive style line
+symbol Transistor_BJT:Q_NPN_BEC units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

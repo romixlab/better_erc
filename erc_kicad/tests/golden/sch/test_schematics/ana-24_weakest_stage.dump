@@ -1,0 +1,679 @@
+board ana-24_weakest_stage
+label / local AMP_B at 89.84,95 net /AMP_B
+label / local AMP_B at 255,98.81 net /AMP_B
+label / local BUF_A at 89.84,34.92 net /BUF_A
+label / local BUF_A at 89.84,42.54 net /BUF_A
+label / local BUF_A at 142.38,40 net /BUF_A
+label / local BUF_C at 89.84,144.92 net /BUF_C
+label / local BUF_C at 89.84,152.54 net /BUF_C
+label / local BUF_C at 142.38,150 net /BUF_C
+label / local BUF_D at 89.84,199.92 net /BUF_D
+label / local BUF_D at 89.84,207.54 net /BUF_D
+label / local BUF_D at 142.38,205 net /BUF_D
+label / local BUF_D at 190,201.19 net /BUF_D
+label / local FB_B at 89.84,97.54 net /FB_B
+label / local FB_B at 215,98.81 net /FB_B
+label / local FB_B at 235,91.19 net /FB_B
+label / local IN_A at 190,36.19 net /IN_A
+label / local IN_A at 215,36.19 net /IN_A
+label / local IN_B at 190,91.19 net /IN_B
+label / local IN_B at 255,91.19 net /IN_B
+label / local IN_C at 225,146.19 net /IN_C
+label / local IN_C at 250,146.19 net /IN_C
+label / local REF_A at 32.38,37.46 net /REF_A
+label / local REF_A at 65,36.19 net /REF_A
+label / local REF_A at 89.84,40 net /REF_A
+label / local REF_B at 32.38,92.46 net /REF_B
+label / local REF_B at 65,91.19 net /REF_B
+label / local REF_B at 142.38,95 net /REF_B
+label / local REF_C at 32.38,147.46 net /REF_C
+label / local REF_C at 65,146.19 net /REF_C
+label / local REF_C at 89.84,150 net /REF_C
+label / local REF_C at 182.38,150 net /REF_C
+label / local REF_D at 32.38,202.46 net /REF_D
+label / local REF_D at 65,201.19 net /REF_D
+label / local REF_D at 89.84,205 net /REF_D
+label / local SIG_A at 142.38,34.92 net /SIG_A
+label / local SIG_A at 215,43.81 net /SIG_A
+label / local SIG_B at 89.84,89.92 net /SIG_B
+label / local SIG_B at 142.38,89.92 net /SIG_B
+label / local SIG_B at 215,91.19 net /SIG_B
+label / local SIG_C at 142.38,144.92 net /SIG_C
+label / local SIG_C at 182.38,144.92 net /SIG_C
+label / local SIG_C at 250,153.81 net /SIG_C
+label / local SIG_D at 142.38,199.92 net /SIG_D
+label / local SIG_D at 190,208.81 net /SIG_D
+label / local SIG_D at 215,201.19 net /SIG_D
+label / power +3V3 at 142.38,47.62 net +3V3
+label / power +3V3 at 142.38,102.62 net +3V3
+label / power +3V3 at 142.38,157.62 net +3V3
+label / power +3V3 at 142.38,212.62 net +3V3
+label / power +3V3 at 182.38,157.62 net +3V3
+label / power +5V at 32.38,32.38 net +5V
+label / power +5V at 32.38,87.38 net +5V
+label / power +5V at 32.38,142.38 net +5V
+label / power +5V at 32.38,197.38 net +5V
+label / power +5V at 89.84,45.08 net +5V
+label / power +5V at 89.84,100.08 net +5V
+label / power +5V at 89.84,155.08 net +5V
+label / power +5V at 89.84,210.08 net +5V
+label / power +5V at 142.38,32.38 net +5V
+label / power +5V at 142.38,87.38 net +5V
+label / power +5V at 142.38,142.38 net +5V
+label / power +5V at 142.38,197.38 net +5V
+label / power +5V at 182.38,142.38 net +5V
+label / power GND at 32.38,34.92 net GND
+label / power GND at 32.38,89.92 net GND
+label / power GND at 32.38,144.92 net GND
+label / power GND at 32.38,199.92 net GND
+label / power GND at 65,43.81 net GND
+label / power GND at 65,98.81 net GND
+label / power GND at 65,153.81 net GND
+label / power GND at 65,208.81 net GND
+label / power GND at 89.84,37.46 net GND
+label / power GND at 89.84,92.46 net GND
+label / power GND at 89.84,147.46 net GND
+label / power GND at 89.84,202.46 net GND
+label / power GND at 142.38,42.54 net GND
+label / power GND at 142.38,45.08 net GND
+label / power GND at 142.38,97.54 net GND
+label / power GND at 142.38,100.08 net GND
+label / power GND at 142.38,152.54 net GND
+label / power GND at 142.38,155.08 net GND
+label / power GND at 142.38,207.54 net GND
+label / power GND at 142.38,210.08 net GND
+label / power GND at 182.38,152.54 net GND
+label / power GND at 182.38,155.08 net GND
+label / power GND at 190,43.81 net GND
+label / power GND at 190,98.81 net GND
+label / power GND at 215,208.81 net GND
+label / power GND at 225,153.81 net GND
+label / power GND at 235,98.81 net GND
+nc / at 32.38,40 pin U1 5
+nc / at 32.38,95 pin U4 5
+nc / at 32.38,150 pin U7 5
+nc / at 32.38,205 pin U11 5
+nc / at 142.38,37.46 pin U3 3
+nc / at 142.38,92.46 pin U5 3
+nc / at 142.38,147.46 pin U9 3
+nc / at 142.38,202.46 pin U13 3
+nc / at 182.38,147.46 pin U10 3
+net +3V3 class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net +5V kind power
+net /AMP_B class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /AMP_B kind named
+net /BUF_A class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /BUF_A kind named
+net /BUF_C class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /BUF_C kind named
+net /BUF_D class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /BUF_D kind named
+net /FB_B class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /FB_B kind named
+net /IN_A class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /IN_A kind named
+net /IN_B class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /IN_B kind named
+net /IN_C class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /IN_C kind named
+net /REF_A class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /REF_A kind named
+net /REF_B class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /REF_B kind named
+net /REF_C class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /REF_C kind named
+net /REF_D class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /REF_D kind named
+net /SIG_A class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /SIG_B class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /SIG_B kind named
+net /SIG_C class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /SIG_C kind named
+net /SIG_D class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net /SIG_D kind named
+net GND class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-TRIM{slash}NR-Pad5) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U1-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U3-VIN1-Pad3) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U3-VIN1-Pad3) kind unconnected
+net unconnected-(U4-TRIM{slash}NR-Pad5) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U4-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U5-VIN1-Pad3) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U5-VIN1-Pad3) kind unconnected
+net unconnected-(U7-TRIM{slash}NR-Pad5) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U7-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U9-VIN1-Pad3) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U9-VIN1-Pad3) kind unconnected
+net unconnected-(U10-VIN1-Pad3) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U10-VIN1-Pad3) kind unconnected
+net unconnected-(U11-TRIM{slash}NR-Pad5) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U11-TRIM{slash}NR-Pad5) kind unconnected
+net unconnected-(U13-VIN1-Pad3) class = Default @ sch ana-24_weakest_stage.kicad_sch note "effective net class"
+net unconnected-(U13-VIN1-Pad3) kind unconnected
+part C1 field Value = 10u @ sch ana-24_weakest_stage.kicad_sch
+part C1 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part C1 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part C1 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part C1 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000013 line 174 at 65,40 rot 0
+part C1 value = text 10u @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part C2 field Value = 10u @ sch ana-24_weakest_stage.kicad_sch
+part C2 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part C2 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part C2 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part C2 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000074 line 316 at 65,95 rot 0
+part C2 value = text 10u @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part C3 field Value = 10u @ sch ana-24_weakest_stage.kicad_sch
+part C3 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part C3 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part C3 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part C3 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000146 line 486 at 65,150 rot 0
+part C3 value = text 10u @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part C4 field Value = 10u @ sch ana-24_weakest_stage.kicad_sch
+part C4 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part C4 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part C4 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part C4 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000226 line 672 at 65,205 rot 0
+part C4 value = text 10u @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part J1 field Value = Sensor @ sch ana-24_weakest_stage.kicad_sch
+part J1 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part J1 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part J1 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part J1 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000051 line 262 at 190,40 rot 0
+part J1 value = text Sensor @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part J2 field Value = Sensor @ sch ana-24_weakest_stage.kicad_sch
+part J2 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part J2 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part J2 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part J2 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000123 line 432 at 190,95 rot 0
+part J2 value = text Sensor @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part J3 field Value = Sensor @ sch ana-24_weakest_stage.kicad_sch
+part J3 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part J3 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part J3 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part J3 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000203 line 618 at 225,150 rot 0
+part J3 value = text Sensor @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R1 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R1 field Value = 1k @ sch ana-24_weakest_stage.kicad_sch
+part R1 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R1 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R1 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R1 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000057 line 278 at 215,40 rot 0
+part R1 value = text 1k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R2 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R2 field Value = 50k @ sch ana-24_weakest_stage.kicad_sch
+part R2 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R2 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R2 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R2 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000112 line 404 at 215,95 rot 0
+part R2 value = text 50k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R3 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R3 field Value = 1k @ sch ana-24_weakest_stage.kicad_sch
+part R3 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R3 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R3 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R3 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000117 line 415 at 235,95 rot 0
+part R3 value = text 1k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R4 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R4 field Value = 1k @ sch ana-24_weakest_stage.kicad_sch
+part R4 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R4 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R4 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R4 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000129 line 448 at 255,95 rot 0
+part R4 value = text 1k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R5 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R5 field Value = 1k @ sch ana-24_weakest_stage.kicad_sch
+part R5 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R5 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R5 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R5 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000209 line 634 at 250,150 rot 0
+part R5 value = text 1k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part R6 field Tolerance = 0.1% @ sch ana-24_weakest_stage.kicad_sch
+part R6 field Value = 10k @ sch ana-24_weakest_stage.kicad_sch
+part R6 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part R6 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part R6 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part R6 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000264 line 760 at 190,205 rot 0
+part R6 value = text 10k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part TH1 field Value = 10k @ sch ana-24_weakest_stage.kicad_sch
+part TH1 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part TH1 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part TH1 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part TH1 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part TH1 lib Device:Thermistor_NTC sheet / symbol Device:Thermistor_NTC
+part TH1 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000269 line 771 at 215,205 rot 0
+part TH1 value = text 10k @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U1 field Value = REF5025EID @ sch ana-24_weakest_stage.kicad_sch
+part U1 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U1 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U1 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U1 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U1 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000002 line 148 at 40,40 rot 0
+part U1 value = text REF5025EID @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U2 field Value = LMV321A @ sch ana-24_weakest_stage.kicad_sch
+part U2 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U2 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U2 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U2 lib Amplifier_Operational:LMV321A sheet / symbol Amplifier_Operational:LMV321A
+part U2 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000019 line 190 at 100,40 rot 0
+part U2 value = text LMV321A @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U3 field Value = LMP90080 @ sch ana-24_weakest_stage.kicad_sch
+part U3 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U3 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U3 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U3 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U3 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U3 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000032 line 218 at 150,40 rot 0
+part U3 value = text LMP90080 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U4 field Value = REF5025EID @ sch ana-24_weakest_stage.kicad_sch
+part U4 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U4 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U4 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U4 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U4 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U4 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000063 line 290 at 40,95 rot 0
+part U4 value = text REF5025EID @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U5 field Value = LMP90080 @ sch ana-24_weakest_stage.kicad_sch
+part U5 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U5 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U5 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U5 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U5 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U5 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000080 line 332 at 150,95 rot 0
+part U5 value = text LMP90080 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U6 field Value = TLV9001 @ sch ana-24_weakest_stage.kicad_sch
+part U6 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U6 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U6 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U6 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U6 lib Amplifier_Operational:TLV9001 sheet / symbol Amplifier_Operational:TLV9001
+part U6 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000099 line 376 at 100,95 rot 0
+part U6 value = text TLV9001 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U7 field Value = REF5025EID @ sch ana-24_weakest_stage.kicad_sch
+part U7 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U7 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U7 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U7 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U7 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U7 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000135 line 460 at 40,150 rot 0
+part U7 value = text REF5025EID @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U8 field Value = LMV321A @ sch ana-24_weakest_stage.kicad_sch
+part U8 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U8 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U8 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U8 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U8 lib Amplifier_Operational:LMV321A sheet / symbol Amplifier_Operational:LMV321A
+part U8 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000152 line 502 at 100,150 rot 0
+part U8 value = text LMV321A @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U9 field Value = LMP90080 @ sch ana-24_weakest_stage.kicad_sch
+part U9 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U9 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U9 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U9 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U9 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U9 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000165 line 530 at 150,150 rot 0
+part U9 value = text LMP90080 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U10 field Value = LMP90080 @ sch ana-24_weakest_stage.kicad_sch
+part U10 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U10 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U10 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U10 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U10 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U10 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000184 line 574 at 190,150 rot 0
+part U10 value = text LMP90080 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U11 field Value = REF5025EID @ sch ana-24_weakest_stage.kicad_sch
+part U11 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U11 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U11 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U11 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U11 lib Reference_Voltage:REF5025 sheet / symbol Reference_Voltage:REF5025
+part U11 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000215 line 646 at 40,205 rot 0
+part U11 value = text REF5025EID @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U12 field Value = LMV321A @ sch ana-24_weakest_stage.kicad_sch
+part U12 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U12 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U12 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U12 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U12 lib Amplifier_Operational:LMV321A sheet / symbol Amplifier_Operational:LMV321A
+part U12 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000232 line 688 at 100,205 rot 0
+part U12 value = text LMV321A @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+part U13 field Value = LMP90080 @ sch ana-24_weakest_stage.kicad_sch
+part U13 flag dnp = no @ sch ana-24_weakest_stage.kicad_sch
+part U13 flag exclude_from_sim = no @ sch ana-24_weakest_stage.kicad_sch
+part U13 flag in_bom = yes @ sch ana-24_weakest_stage.kicad_sch
+part U13 flag on_board = yes @ sch ana-24_weakest_stage.kicad_sch
+part U13 lib Analog_ADC:LMP90080 sheet / symbol Analog_ADC:LMP90080
+part U13 unit 1 sheet / uuid 39a0a240-0000-4000-8000-000000000245 line 716 at 150,205 rot 0
+part U13 value = text LMP90080 @ sch ana-24_weakest_stage.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /REF_A
+pin C1 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C2 1 name "" unit 1 net /REF_B
+pin C2 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C3 1 name "" unit 1 net /REF_C
+pin C3 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C4 1 name "" unit 1 net /REF_D
+pin C4 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /IN_A
+pin J1 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /IN_B
+pin J2 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /IN_C
+pin J3 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R1 1 name "" unit 1 net /IN_A
+pin R1 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R1 2 name "" unit 1 net /SIG_A
+pin R1 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R2 1 name "" unit 1 net /SIG_B
+pin R2 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R2 2 name "" unit 1 net /FB_B
+pin R2 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R3 1 name "" unit 1 net /FB_B
+pin R3 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R4 1 name "" unit 1 net /IN_B
+pin R4 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R4 2 name "" unit 1 net /AMP_B
+pin R4 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R5 1 name "" unit 1 net /IN_C
+pin R5 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R5 2 name "" unit 1 net /SIG_C
+pin R5 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R6 1 name "" unit 1 net /BUF_D
+pin R6 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin R6 2 name "" unit 1 net /SIG_D
+pin R6 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin TH1 1 name "" unit 1 net /SIG_D
+pin TH1 1 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin TH1 2 name "" unit 1 net GND
+pin TH1 2 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin U1 2 name VIN unit 1 net +5V
+pin U1 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U1 4 name GND unit 1 net GND
+pin U1 4 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U1 5 name TRIM/NR unit 1 nc net unconnected-(U1-TRIM{slash}NR-Pad5)
+pin U1 5 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin U1 6 name VOUT unit 1 net /REF_A
+pin U1 6 type = power_out @ sch ana-24_weakest_stage.kicad_sch
+pin U2 1 name "" unit 1 net /BUF_A
+pin U2 1 type = output @ sch ana-24_weakest_stage.kicad_sch
+pin U2 2 name V- unit 1 net GND
+pin U2 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U2 3 name + unit 1 net /REF_A
+pin U2 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U2 4 name - unit 1 net /BUF_A
+pin U2 4 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U2 5 name V+ unit 1 net +5V
+pin U2 5 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U3 1 name VA unit 1 net +5V
+pin U3 1 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U3 2 name VIN0 unit 1 net /SIG_A
+pin U3 2 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U3 3 name VIN1 unit 1 nc net unconnected-(U3-VIN1-Pad3)
+pin U3 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U3 8 name VREFP1 unit 1 net /BUF_A
+pin U3 8 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U3 9 name VREFN1 unit 1 net GND
+pin U3 9 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U3 16 name GND unit 1 net GND
+pin U3 16 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U3 28 name VIO unit 1 net +3V3
+pin U3 28 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U4 2 name VIN unit 1 net +5V
+pin U4 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U4 4 name GND unit 1 net GND
+pin U4 4 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U4 5 name TRIM/NR unit 1 nc net unconnected-(U4-TRIM{slash}NR-Pad5)
+pin U4 5 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin U4 6 name VOUT unit 1 net /REF_B
+pin U4 6 type = power_out @ sch ana-24_weakest_stage.kicad_sch
+pin U5 1 name VA unit 1 net +5V
+pin U5 1 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U5 2 name VIN0 unit 1 net /SIG_B
+pin U5 2 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U5 3 name VIN1 unit 1 nc net unconnected-(U5-VIN1-Pad3)
+pin U5 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U5 8 name VREFP1 unit 1 net /REF_B
+pin U5 8 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U5 9 name VREFN1 unit 1 net GND
+pin U5 9 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U5 16 name GND unit 1 net GND
+pin U5 16 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U5 28 name VIO unit 1 net +3V3
+pin U5 28 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U6 1 name "" unit 1 net /SIG_B
+pin U6 1 type = output @ sch ana-24_weakest_stage.kicad_sch
+pin U6 2 name V- unit 1 net GND
+pin U6 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U6 3 name + unit 1 net /AMP_B
+pin U6 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U6 4 name - unit 1 net /FB_B
+pin U6 4 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U6 5 name V+ unit 1 net +5V
+pin U6 5 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U7 2 name VIN unit 1 net +5V
+pin U7 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U7 4 name GND unit 1 net GND
+pin U7 4 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U7 5 name TRIM/NR unit 1 nc net unconnected-(U7-TRIM{slash}NR-Pad5)
+pin U7 5 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin U7 6 name VOUT unit 1 net /REF_C
+pin U7 6 type = power_out @ sch ana-24_weakest_stage.kicad_sch
+pin U8 1 name "" unit 1 net /BUF_C
+pin U8 1 type = output @ sch ana-24_weakest_stage.kicad_sch
+pin U8 2 name V- unit 1 net GND
+pin U8 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U8 3 name + unit 1 net /REF_C
+pin U8 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U8 4 name - unit 1 net /BUF_C
+pin U8 4 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U8 5 name V+ unit 1 net +5V
+pin U8 5 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U9 1 name VA unit 1 net +5V
+pin U9 1 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U9 2 name VIN0 unit 1 net /SIG_C
+pin U9 2 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U9 3 name VIN1 unit 1 nc net unconnected-(U9-VIN1-Pad3)
+pin U9 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U9 8 name VREFP1 unit 1 net /BUF_C
+pin U9 8 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U9 9 name VREFN1 unit 1 net GND
+pin U9 9 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U9 16 name GND unit 1 net GND
+pin U9 16 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U9 28 name VIO unit 1 net +3V3
+pin U9 28 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U10 1 name VA unit 1 net +5V
+pin U10 1 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U10 2 name VIN0 unit 1 net /SIG_C
+pin U10 2 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U10 3 name VIN1 unit 1 nc net unconnected-(U10-VIN1-Pad3)
+pin U10 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U10 8 name VREFP1 unit 1 net /REF_C
+pin U10 8 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U10 9 name VREFN1 unit 1 net GND
+pin U10 9 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U10 16 name GND unit 1 net GND
+pin U10 16 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U10 28 name VIO unit 1 net +3V3
+pin U10 28 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U11 2 name VIN unit 1 net +5V
+pin U11 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U11 4 name GND unit 1 net GND
+pin U11 4 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U11 5 name TRIM/NR unit 1 nc net unconnected-(U11-TRIM{slash}NR-Pad5)
+pin U11 5 type = passive @ sch ana-24_weakest_stage.kicad_sch
+pin U11 6 name VOUT unit 1 net /REF_D
+pin U11 6 type = power_out @ sch ana-24_weakest_stage.kicad_sch
+pin U12 1 name "" unit 1 net /BUF_D
+pin U12 1 type = output @ sch ana-24_weakest_stage.kicad_sch
+pin U12 2 name V- unit 1 net GND
+pin U12 2 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U12 3 name + unit 1 net /REF_D
+pin U12 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U12 4 name - unit 1 net /BUF_D
+pin U12 4 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U12 5 name V+ unit 1 net +5V
+pin U12 5 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U13 1 name VA unit 1 net +5V
+pin U13 1 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U13 2 name VIN0 unit 1 net /SIG_D
+pin U13 2 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U13 3 name VIN1 unit 1 nc net unconnected-(U13-VIN1-Pad3)
+pin U13 3 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U13 8 name VREFP1 unit 1 net /BUF_D
+pin U13 8 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U13 9 name VREFN1 unit 1 net GND
+pin U13 9 type = input @ sch ana-24_weakest_stage.kicad_sch
+pin U13 16 name GND unit 1 net GND
+pin U13 16 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+pin U13 28 name VIO unit 1 net +3V3
+pin U13 28 type = power_in @ sch ana-24_weakest_stage.kicad_sch
+sheet / name "" file ana-24_weakest_stage.kicad_sch uuid /
+source file ana-24_weakest_stage.kicad_sch
+source tool kicad
+source version 8.0
+symbol Amplifier_Operational:LMV321A description "Single operational amplifier"
+symbol Amplifier_Operational:LMV321A field Description "Single operational amplifier"
+symbol Amplifier_Operational:LMV321A field Reference U
+symbol Amplifier_Operational:LMV321A field Value LMV321A
+symbol Amplifier_Operational:LMV321A hash 5893ac5312dc2cd8
+symbol Amplifier_Operational:LMV321A pin 1 unit 1 body 1 name "" type output style line
+symbol Amplifier_Operational:LMV321A pin 2 unit 1 body 1 name V- type power_in style line
+symbol Amplifier_Operational:LMV321A pin 3 unit 1 body 1 name + type input style line
+symbol Amplifier_Operational:LMV321A pin 4 unit 1 body 1 name - type input style line
+symbol Amplifier_Operational:LMV321A pin 5 unit 1 body 1 name V+ type power_in style line
+symbol Amplifier_Operational:LMV321A units 1
+symbol Amplifier_Operational:TLV9001 description "Single operational amplifier"
+symbol Amplifier_Operational:TLV9001 field Description "Single operational amplifier"
+symbol Amplifier_Operational:TLV9001 field Reference U
+symbol Amplifier_Operational:TLV9001 field Value TLV9001
+symbol Amplifier_Operational:TLV9001 hash 6777242f994afeb0
+symbol Amplifier_Operational:TLV9001 pin 1 unit 1 body 1 name "" type output style line
+symbol Amplifier_Operational:TLV9001 pin 2 unit 1 body 1 name V- type power_in style line
+symbol Amplifier_Operational:TLV9001 pin 3 unit 1 body 1 name + type input style line
+symbol Amplifier_Operational:TLV9001 pin 4 unit 1 body 1 name - type input style line
+symbol Amplifier_Operational:TLV9001 pin 5 unit 1 body 1 name V+ type power_in style line
+symbol Amplifier_Operational:TLV9001 units 1
+symbol Analog_ADC:LMP90080 description "Fixture analog to digital converter"
+symbol Analog_ADC:LMP90080 field Description "Fixture analog to digital converter"
+symbol Analog_ADC:LMP90080 field Reference U
+symbol Analog_ADC:LMP90080 field Value LMP90080
+symbol Analog_ADC:LMP90080 hash 80dd16fade6a635b
+symbol Analog_ADC:LMP90080 pin 1 unit 1 body 1 name VA type power_in style line
+symbol Analog_ADC:LMP90080 pin 2 unit 1 body 1 name VIN0 type input style line
+symbol Analog_ADC:LMP90080 pin 3 unit 1 body 1 name VIN1 type input style line
+symbol Analog_ADC:LMP90080 pin 8 unit 1 body 1 name VREFP1 type input style line
+symbol Analog_ADC:LMP90080 pin 9 unit 1 body 1 name VREFN1 type input style line
+symbol Analog_ADC:LMP90080 pin 16 unit 1 body 1 name GND type power_in style line
+symbol Analog_ADC:LMP90080 pin 28 unit 1 body 1 name VIO type power_in style line
+symbol Analog_ADC:LMP90080 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash eadd9ac16534473c
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Device:Thermistor_NTC description "Temperature dependent resistor, negative temperature coefficient"
+symbol Device:Thermistor_NTC field Description "Temperature dependent resistor, negative temperature coefficient"
+symbol Device:Thermistor_NTC field Reference TH
+symbol Device:Thermistor_NTC field Value Thermistor_NTC
+symbol Device:Thermistor_NTC hash 3290ef7c50bc05da
+symbol Device:Thermistor_NTC keywords "thermistor NTC resistor sensor RTD"
+symbol Device:Thermistor_NTC pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Thermistor_NTC pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Thermistor_NTC units 1
+symbol Reference_Voltage:REF5025 description "Fixture precision voltage reference"
+symbol Reference_Voltage:REF5025 field Description "Fixture precision voltage reference"
+symbol Reference_Voltage:REF5025 field Reference U
+symbol Reference_Voltage:REF5025 field Value REF5025
+symbol Reference_Voltage:REF5025 hash 30275d189e5e51bc
+symbol Reference_Voltage:REF5025 pin 2 unit 1 body 1 name VIN type power_in style line
+symbol Reference_Voltage:REF5025 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Reference_Voltage:REF5025 pin 5 unit 1 body 1 name TRIM/NR type passive style line
+symbol Reference_Voltage:REF5025 pin 6 unit 1 body 1 name VOUT type power_out style line
+symbol Reference_Voltage:REF5025 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

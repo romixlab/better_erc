@@ -227,5 +227,5 @@ track B.Cu 150,104 150,118 width 0.2 net /SIG
 track F.Cu 110,104 110,118 width 0.2 net /SIG
 track F.Cu 173.95,104 173.95,118 width 0.2 net /SIG
 zone layers *.Cu priority 0 connect thermal clearance 0 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 keepout tracks allowed keepout vias allowed keepout pads allowed keepout copperpour not_allowed keepout footprints allowed outline 136,132 144,132 144,138 136,138
-zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 101,125 189,125 189,144 101,144
-zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled outline 143,103 157,103 157,119 143,119
+zone net /GND layers B.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 101,125 189,125 189,144 101,144
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 outline 143,103 157,103 157,119 143,119

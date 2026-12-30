@@ -1,0 +1,232 @@
+board mux-3_free_pins
+label / local IO_A at 20.32,78.74 net /IO_A
+label / local IO_A at 68.58,73.66 net /IO_A
+label / local IO_B at 20.32,81.28 net /IO_B
+label / local IO_B at 116.84,76.2 net /IO_B
+label / local REG_EN at 20.32,35.56 net /REG_EN
+label / local REG_EN at 20.32,73.66 net /REG_EN
+label / local REG_EN at 68.58,35.56 net /REG_EN
+label / local REG_PG at 20.32,76.2 net /REG_PG
+label / local REG_PG at 68.58,38.1 net /REG_PG
+label / local REG_PG at 116.84,73.66 net /REG_PG
+label / local REG_PG at 127,34.29 net /REG_PG
+label / power +1V8 at 68.58,40.64 net +1V8
+label / power +1V8 at 116.84,71.12 net +1V8
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,68.58 net +3V3
+label / power +3V3 at 68.58,30.48 net +3V3
+label / power +3V3 at 68.58,68.58 net +3V3
+label / power +3V3 at 116.84,68.58 net +3V3
+label / power +3V3 at 127,26.67 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,71.12 net GND
+label / power GND at 68.58,33.02 net GND
+label / power GND at 68.58,71.12 net GND
+label / power GND at 116.84,78.74 net GND
+nc / at 20.32,38.1 pin U1 2
+nc / at 20.32,40.64 pin U1 3
+nc / at 20.32,43.18 pin U1 4
+nc / at 68.58,76.2 pin U4 3
+net +1V8 class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net +3V3 kind power
+net /IO_A class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net /IO_A kind named
+net /IO_B class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net /IO_B kind named
+net /REG_EN class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net /REG_EN kind named
+net /REG_PG class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net /REG_PG kind named
+net GND class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-IO1-Pad2) class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net unconnected-(U1-IO1-Pad2) kind unconnected
+net unconnected-(U1-IO2-Pad3) class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net unconnected-(U1-IO2-Pad3) kind unconnected
+net unconnected-(U1-IO3-Pad4) class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net unconnected-(U1-IO3-Pad4) kind unconnected
+net unconnected-(U4-IO9-Pad3) class = Default @ sch mux-3_free_pins.kicad_sch note "effective net class"
+net unconnected-(U4-IO9-Pad3) kind unconnected
+part J1 field Value = "Supply and bus" @ sch mux-3_free_pins.kicad_sch
+part J1 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part J1 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part J1 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part J1 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000062 line 254 at 127,73.66 rot 0
+part J1 value = text "Supply and bus" @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch mux-3_free_pins.kicad_sch
+part R1 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part R1 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part R1 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part R1 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000030 line 182 at 127,30.48 rot 0
+part R1 value = text 10k @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+part U1 field Value = SLG46826V @ sch mux-3_free_pins.kicad_sch
+part U1 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part U1 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part U1 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part U1 lib Logic_Programmable:SLG46826V sheet / symbol Logic_Programmable:SLG46826V
+part U1 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000001 line 118 at 30.48,38.1 rot 0
+part U1 value = text SLG46826V @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+part U2 field Value = "LDO 1.8 V" @ sch mux-3_free_pins.kicad_sch
+part U2 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part U2 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part U2 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part U2 lib Regulator_Fixture:LDO_PG sheet / symbol Regulator_Fixture:LDO_PG
+part U2 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000016 line 148 at 78.74,35.56 rot 0
+part U2 value = text "LDO 1.8 V" @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+part U3 field Value = SLG46826V @ sch mux-3_free_pins.kicad_sch
+part U3 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part U3 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part U3 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part U3 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part U3 lib Logic_Programmable:SLG46826V sheet / symbol Logic_Programmable:SLG46826V
+part U3 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000036 line 198 at 30.48,76.2 rot 0
+part U3 value = text SLG46826V @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+part U4 field Value = SLG59M1448V @ sch mux-3_free_pins.kicad_sch
+part U4 flag dnp = no @ sch mux-3_free_pins.kicad_sch
+part U4 flag exclude_from_sim = no @ sch mux-3_free_pins.kicad_sch
+part U4 flag in_bom = yes @ sch mux-3_free_pins.kicad_sch
+part U4 flag on_board = yes @ sch mux-3_free_pins.kicad_sch
+part U4 lib Power_Fixture:SLG59M1448V sheet / symbol Power_Fixture:SLG59M1448V
+part U4 unit 1 sheet / uuid 89eb3aae-0000-4000-8000-000000000051 line 228 at 78.74,73.66 rot 0
+part U4 value = text SLG59M1448V @ sch mux-3_free_pins.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch mux-3_free_pins.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +1V8
+pin J1 2 type = passive @ sch mux-3_free_pins.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /REG_PG
+pin J1 3 type = passive @ sch mux-3_free_pins.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /IO_B
+pin J1 4 type = passive @ sch mux-3_free_pins.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch mux-3_free_pins.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch mux-3_free_pins.kicad_sch
+pin R1 2 name "" unit 1 net /REG_PG
+pin R1 2 type = passive @ sch mux-3_free_pins.kicad_sch
+pin U1 1 name IO0 unit 1 net /REG_EN
+pin U1 1 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U1 2 name IO1 unit 1 nc net unconnected-(U1-IO1-Pad2)
+pin U1 2 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U1 3 name IO2 unit 1 nc net unconnected-(U1-IO2-Pad3)
+pin U1 3 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U1 4 name IO3 unit 1 nc net unconnected-(U1-IO3-Pad4)
+pin U1 4 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U1 11 name GND unit 1 net GND
+pin U1 11 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U1 20 name VDD unit 1 net +3V3
+pin U1 20 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U2 1 name VIN unit 1 net +3V3
+pin U2 1 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U2 3 name EN unit 1 net /REG_EN
+pin U2 3 type = input @ sch mux-3_free_pins.kicad_sch
+pin U2 4 name PG unit 1 net /REG_PG
+pin U2 4 type = open_collector @ sch mux-3_free_pins.kicad_sch
+pin U2 5 name VOUT unit 1 net +1V8
+pin U2 5 type = power_out @ sch mux-3_free_pins.kicad_sch
+pin U3 1 name IO0 unit 1 net /REG_EN
+pin U3 1 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U3 2 name IO1 unit 1 net /REG_PG
+pin U3 2 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U3 3 name IO2 unit 1 net /IO_A
+pin U3 3 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U3 4 name IO3 unit 1 net /IO_B
+pin U3 4 type = bidirectional @ sch mux-3_free_pins.kicad_sch
+pin U3 11 name GND unit 1 net GND
+pin U3 11 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U3 20 name VDD unit 1 net +3V3
+pin U3 20 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch mux-3_free_pins.kicad_sch
+pin U4 2 name ON unit 1 net /IO_A
+pin U4 2 type = input @ sch mux-3_free_pins.kicad_sch
+pin U4 3 name IO9 unit 1 nc net unconnected-(U4-IO9-Pad3)
+pin U4 3 type = passive @ sch mux-3_free_pins.kicad_sch
+pin U4 4 name GND unit 1 net GND
+pin U4 4 type = power_in @ sch mux-3_free_pins.kicad_sch
+sheet / name "" file mux-3_free_pins.kicad_sch uuid /
+source file mux-3_free_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description Connector
+symbol Connector_Generic:Conn_01x05 field Description Connector
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 8c643505c9f659df
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Logic_Programmable:SLG46826V description "GreenPAK programmable mixed-signal matrix, some of its pins"
+symbol Logic_Programmable:SLG46826V field Description "GreenPAK programmable mixed-signal matrix, some of its pins"
+symbol Logic_Programmable:SLG46826V field Reference U
+symbol Logic_Programmable:SLG46826V field Value SLG46826V
+symbol Logic_Programmable:SLG46826V hash fed02954b2280708
+symbol Logic_Programmable:SLG46826V pin 1 unit 1 body 1 name IO0 type bidirectional style line
+symbol Logic_Programmable:SLG46826V pin 2 unit 1 body 1 name IO1 type bidirectional style line
+symbol Logic_Programmable:SLG46826V pin 3 unit 1 body 1 name IO2 type bidirectional style line
+symbol Logic_Programmable:SLG46826V pin 4 unit 1 body 1 name IO3 type bidirectional style line
+symbol Logic_Programmable:SLG46826V pin 11 unit 1 body 1 name GND type power_in style line
+symbol Logic_Programmable:SLG46826V pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Logic_Programmable:SLG46826V units 1
+symbol Power_Fixture:SLG59M1448V description "Load switch"
+symbol Power_Fixture:SLG59M1448V field Description "Load switch"
+symbol Power_Fixture:SLG59M1448V field Reference U
+symbol Power_Fixture:SLG59M1448V field Value SLG59M1448V
+symbol Power_Fixture:SLG59M1448V hash 38d5677bf63188ac
+symbol Power_Fixture:SLG59M1448V pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Power_Fixture:SLG59M1448V pin 2 unit 1 body 1 name ON type input style line
+symbol Power_Fixture:SLG59M1448V pin 3 unit 1 body 1 name IO9 type passive style line
+symbol Power_Fixture:SLG59M1448V pin 4 unit 1 body 1 name GND type power_in style line
+symbol Power_Fixture:SLG59M1448V units 1
+symbol Regulator_Fixture:LDO_PG description "Low dropout regulator with enable and power good"
+symbol Regulator_Fixture:LDO_PG field Description "Low dropout regulator with enable and power good"
+symbol Regulator_Fixture:LDO_PG field Reference U
+symbol Regulator_Fixture:LDO_PG field Value LDO_PG
+symbol Regulator_Fixture:LDO_PG hash 49ff82fabdec9aa5
+symbol Regulator_Fixture:LDO_PG pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Fixture:LDO_PG pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Fixture:LDO_PG pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Fixture:LDO_PG pin 4 unit 1 body 1 name PG type open_collector style line
+symbol Regulator_Fixture:LDO_PG pin 5 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Fixture:LDO_PG units 1
+symbol power:+1V8 description "Power symbol"
+symbol power:+1V8 field Description "Power symbol"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash 41fb11882015466a
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

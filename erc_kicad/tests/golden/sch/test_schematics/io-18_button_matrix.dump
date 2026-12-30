@@ -1,0 +1,313 @@
+board io-18_button_matrix
+label / local COL_A at 60.96,40.64 net /COL_A
+label / local COL_A at 144.78,39.37 net /COL_A
+label / local COL_A at 297.18,39.37 net /COL_A
+label / local COL_B at 30.48,74.93 net /COL_B
+label / local COL_B at 60.96,43.18 net /COL_B
+label / local COL_B at 220.98,39.37 net /COL_B
+label / local COL_C at 60.96,45.72 net /COL_C
+label / local COL_C at 106.68,74.93 net /COL_C
+label / local COL_C at 182.88,67.31 net /COL_C
+label / local KEY_1 at 144.78,31.75 net /KEY_1
+label / local KEY_1 at 182.88,39.37 net /KEY_1
+label / local KEY_2 at 220.98,31.75 net /KEY_2
+label / local KEY_2 at 259.08,39.37 net /KEY_2
+label / local KEY_3 at 297.18,31.75 net /KEY_3
+label / local KEY_3 at 335.28,39.37 net /KEY_3
+label / local KEY_4 at 30.48,67.31 net /KEY_4
+label / local KEY_4 at 68.58,74.93 net /KEY_4
+label / local KEY_5 at 106.68,67.31 net /KEY_5
+label / local KEY_5 at 144.78,74.93 net /KEY_5
+label / local NRST at 60.96,48.26 net /NRST
+label / local NRST at 106.68,31.75 net /NRST
+label / local ROW_A at 60.96,35.56 net /ROW_A
+label / local ROW_A at 144.78,67.31 net /ROW_A
+label / local ROW_A at 182.88,31.75 net /ROW_A
+label / local ROW_A at 259.08,31.75 net /ROW_A
+label / local ROW_B at 60.96,38.1 net /ROW_B
+label / local ROW_B at 68.58,67.31 net /ROW_B
+label / local ROW_B at 335.28,31.75 net /ROW_B
+label / power +3V3 at 30.48,31.75 net +3V3
+label / power +3V3 at 60.96,30.48 net +3V3
+label / power +3V3 at 106.68,39.37 net +3V3
+label / power GND at 30.48,39.37 net GND
+label / power GND at 60.96,33.02 net GND
+label / power GND at 182.88,74.93 net GND
+net +3V3 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net +3V3 kind power
+net /COL_A class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /COL_A kind named
+net /COL_B class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /COL_B kind named
+net /COL_C class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /COL_C kind named
+net /KEY_1 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /KEY_1 kind named
+net /KEY_2 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /KEY_2 kind named
+net /KEY_3 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /KEY_3 kind named
+net /KEY_4 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /KEY_4 kind named
+net /KEY_5 class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /KEY_5 kind named
+net /NRST class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /NRST kind named
+net /ROW_A class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /ROW_A kind named
+net /ROW_B class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net /ROW_B kind named
+net GND class = Default @ sch io-18_button_matrix.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch io-18_button_matrix.kicad_sch
+part C1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part C1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part C1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part C1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000083 line 270 at 182.88,71.12 rot 0
+part C1 value = text 100n @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part D1 field Value = BAT54 @ sch io-18_button_matrix.kicad_sch
+part D1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part D1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part D1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part D1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000038 line 180 at 182.88,35.56 rot 0
+part D1 value = text BAT54 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part D2 field Value = BAT54 @ sch io-18_button_matrix.kicad_sch
+part D2 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part D2 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part D2 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part D2 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000048 line 200 at 259.08,35.56 rot 0
+part D2 value = text BAT54 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part D3 field Value = BAT54 @ sch io-18_button_matrix.kicad_sch
+part D3 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part D3 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part D3 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part D3 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000058 line 220 at 335.28,35.56 rot 0
+part D3 value = text BAT54 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part D4 field Value = BAT54 @ sch io-18_button_matrix.kicad_sch
+part D4 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part D4 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part D4 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part D4 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part D4 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D4 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000068 line 240 at 68.58,71.12 rot 0
+part D4 value = text BAT54 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part D5 field Value = BAT54 @ sch io-18_button_matrix.kicad_sch
+part D5 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part D5 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part D5 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part D5 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part D5 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D5 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000078 line 260 at 144.78,71.12 rot 0
+part D5 value = text BAT54 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x02 @ sch io-18_button_matrix.kicad_sch
+part J1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part J1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part J1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000001 line 98 at 30.48,35.56 rot 0
+part J1 value = text Conn_01x02 @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch io-18_button_matrix.kicad_sch
+part R1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part R1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part R1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000027 line 154 at 106.68,35.56 rot 0
+part R1 value = text 10k @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part SW1 field Value = SW_Push @ sch io-18_button_matrix.kicad_sch
+part SW1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part SW1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part SW1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part SW1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part SW1 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000033 line 170 at 144.78,35.56 rot 0
+part SW1 value = text SW_Push @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part SW2 field Value = SW_Push @ sch io-18_button_matrix.kicad_sch
+part SW2 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part SW2 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part SW2 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part SW2 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part SW2 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW2 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000043 line 190 at 220.98,35.56 rot 0
+part SW2 value = text SW_Push @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part SW3 field Value = SW_Push @ sch io-18_button_matrix.kicad_sch
+part SW3 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part SW3 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part SW3 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part SW3 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part SW3 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW3 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000053 line 210 at 297.18,35.56 rot 0
+part SW3 value = text SW_Push @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part SW4 field Value = SW_Push @ sch io-18_button_matrix.kicad_sch
+part SW4 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part SW4 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part SW4 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part SW4 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part SW4 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW4 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000063 line 230 at 30.48,71.12 rot 0
+part SW4 value = text SW_Push @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part SW5 field Value = SW_Push @ sch io-18_button_matrix.kicad_sch
+part SW5 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part SW5 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part SW5 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part SW5 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part SW5 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW5 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000073 line 250 at 106.68,71.12 rot 0
+part SW5 value = text SW_Push @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+part U1 field Value = MCU_NRST @ sch io-18_button_matrix.kicad_sch
+part U1 flag dnp = no @ sch io-18_button_matrix.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-18_button_matrix.kicad_sch
+part U1 flag in_bom = yes @ sch io-18_button_matrix.kicad_sch
+part U1 flag on_board = yes @ sch io-18_button_matrix.kicad_sch
+part U1 lib MCU_Fixture:MCU_NRST sheet / symbol MCU_Fixture:MCU_NRST
+part U1 unit 1 sheet / uuid 5c497df0-0000-4000-8000-000000000008 line 120 at 68.58,38.1 rot 0
+part U1 value = text MCU_NRST @ sch io-18_button_matrix.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /COL_C
+pin C1 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D1 1 name K unit 1 net /ROW_A
+pin D1 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D1 2 name A unit 1 net /KEY_1
+pin D1 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D2 1 name K unit 1 net /ROW_A
+pin D2 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D2 2 name A unit 1 net /KEY_2
+pin D2 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D3 1 name K unit 1 net /ROW_B
+pin D3 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D3 2 name A unit 1 net /KEY_3
+pin D3 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D4 1 name K unit 1 net /ROW_B
+pin D4 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D4 2 name A unit 1 net /KEY_4
+pin D4 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D5 1 name K unit 1 net /ROW_A
+pin D5 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin D5 2 name A unit 1 net /KEY_5
+pin D5 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin R1 1 name "" unit 1 net /NRST
+pin R1 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin R1 2 name "" unit 1 net +3V3
+pin R1 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW1 1 name "" unit 1 net /KEY_1
+pin SW1 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW1 2 name "" unit 1 net /COL_A
+pin SW1 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW2 1 name "" unit 1 net /KEY_2
+pin SW2 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW2 2 name "" unit 1 net /COL_B
+pin SW2 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW3 1 name "" unit 1 net /KEY_3
+pin SW3 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW3 2 name "" unit 1 net /COL_A
+pin SW3 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW4 1 name "" unit 1 net /KEY_4
+pin SW4 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW4 2 name "" unit 1 net /COL_B
+pin SW4 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW5 1 name "" unit 1 net /KEY_5
+pin SW5 1 type = passive @ sch io-18_button_matrix.kicad_sch
+pin SW5 2 name "" unit 1 net /COL_C
+pin SW5 2 type = passive @ sch io-18_button_matrix.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch io-18_button_matrix.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch io-18_button_matrix.kicad_sch
+pin U1 3 name PA0 unit 1 net /ROW_A
+pin U1 3 type = bidirectional @ sch io-18_button_matrix.kicad_sch
+pin U1 4 name PA1 unit 1 net /ROW_B
+pin U1 4 type = bidirectional @ sch io-18_button_matrix.kicad_sch
+pin U1 5 name PA2 unit 1 net /COL_A
+pin U1 5 type = bidirectional @ sch io-18_button_matrix.kicad_sch
+pin U1 6 name PA3 unit 1 net /COL_B
+pin U1 6 type = bidirectional @ sch io-18_button_matrix.kicad_sch
+pin U1 7 name PA4 unit 1 net /COL_C
+pin U1 7 type = bidirectional @ sch io-18_button_matrix.kicad_sch
+pin U1 8 name NRST unit 1 net /NRST
+pin U1 8 type = input @ sch io-18_button_matrix.kicad_sch
+sheet / name "" file io-18_button_matrix.kicad_sch uuid /
+source file io-18_button_matrix.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_NRST description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_NRST field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_NRST field Reference U
+symbol MCU_Fixture:MCU_NRST field Value MCU_NRST
+symbol MCU_Fixture:MCU_NRST hash d2a2860180d96f49
+symbol MCU_Fixture:MCU_NRST pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_NRST pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_NRST pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_NRST pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_NRST pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_NRST pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_NRST pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_NRST pin 8 unit 1 body 1 name NRST type input style line
+symbol MCU_Fixture:MCU_NRST units 1
+symbol Switch:SW_Push description "Push button switch"
+symbol Switch:SW_Push field Description "Push button switch"
+symbol Switch:SW_Push field Reference SW
+symbol Switch:SW_Push field Value SW_Push
+symbol Switch:SW_Push hash 3694b3651a7123e3
+symbol Switch:SW_Push pin 1 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push pin 2 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

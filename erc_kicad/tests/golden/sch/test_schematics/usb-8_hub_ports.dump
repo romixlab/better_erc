@@ -1,0 +1,799 @@
+board usb-8_hub_ports
+label / local CC1_1 at 40.64,99.06 net /CC1_1
+label / local CC1_1 at 88.9,107.95 net /CC1_1
+label / local CC1_2 at 370.84,99.06 net /CC1_2
+label / local CC1_2 at 419.1,95.25 net /CC1_2
+label / local CC1_3 at 40.64,213.36 net /CC1_3
+label / local CC1_3 at 88.9,209.55 net /CC1_3
+label / local CC1_4 at 370.84,213.36 net /CC1_4
+label / local CC1_4 at 419.1,222.25 net /CC1_4
+label / local CC2_1 at 40.64,119.38 net /CC2_1
+label / local CC2_1 at 101.6,107.95 net /CC2_1
+label / local CC2_2 at 370.84,119.38 net /CC2_2
+label / local CC2_2 at 431.8,95.25 net /CC2_2
+label / local CC2_3 at 40.64,233.68 net /CC2_3
+label / local CC2_3 at 101.6,209.55 net /CC2_3
+label / local CC2_4 at 370.84,233.68 net /CC2_4
+label / local CC2_4 at 431.8,222.25 net /CC2_4
+label / local DET1 at 127,107.95 net /DET1
+label / local DET1 at 139.7,95.25 net /DET1
+label / local DET1 at 218.44,104.14 net /DET1
+label / local DET2 at 127,222.25 net /DET2
+label / local DET2 at 139.7,209.55 net /DET2
+label / local DET2 at 218.44,218.44 net /DET2
+label / local DN1_DM at 218.44,116.84 net /DN1_DM
+label / local DN1_DM at 370.84,104.14 net /DN1_DM
+label / local DN1_DM at 370.84,124.46 net /DN1_DM
+label / local DN1_DP at 218.44,119.38 net /DN1_DP
+label / local DN1_DP at 370.84,101.6 net /DN1_DP
+label / local DN1_DP at 370.84,121.92 net /DN1_DP
+label / local DN2_DM at 218.44,231.14 net /DN2_DM
+label / local DN2_DM at 370.84,218.44 net /DN2_DM
+label / local DN2_DM at 370.84,238.76 net /DN2_DM
+label / local DN2_DP at 218.44,233.68 net /DN2_DP
+label / local DN2_DP at 370.84,215.9 net /DN2_DP
+label / local DN2_DP at 370.84,236.22 net /DN2_DP
+label / local NR0_1 at 177.8,95.25 net /NR0_1
+label / local NR0_1 at 218.44,111.76 net /NR0_1
+label / local NR0_2 at 177.8,209.55 net /NR0_2
+label / local NR0_2 at 218.44,226.06 net /NR0_2
+label / local NR1_1 at 190.5,95.25 net /NR1_1
+label / local NR1_1 at 218.44,114.3 net /NR1_1
+label / local NR1_2 at 190.5,209.55 net /NR1_2
+label / local NR1_2 at 218.44,228.6 net /NR1_2
+label / local SEL0_1 at 152.4,95.25 net /SEL0_1
+label / local SEL0_1 at 218.44,106.68 net /SEL0_1
+label / local SEL0_2 at 152.4,209.55 net /SEL0_2
+label / local SEL0_2 at 218.44,220.98 net /SEL0_2
+label / local SEL1_1 at 165.1,95.25 net /SEL1_1
+label / local SEL1_1 at 218.44,109.22 net /SEL1_1
+label / local SEL1_2 at 165.1,209.55 net /SEL1_2
+label / local SEL1_2 at 218.44,223.52 net /SEL1_2
+label / local UP1_DM at 40.64,104.14 net /UP1_DM
+label / local UP1_DM at 40.64,124.46 net /UP1_DM
+label / local UP1_DM at 218.44,99.06 net /UP1_DM
+label / local UP1_DP at 40.64,101.6 net /UP1_DP
+label / local UP1_DP at 40.64,121.92 net /UP1_DP
+label / local UP1_DP at 218.44,101.6 net /UP1_DP
+label / local UP2_DM at 40.64,218.44 net /UP2_DM
+label / local UP2_DM at 40.64,238.76 net /UP2_DM
+label / local UP2_DM at 218.44,213.36 net /UP2_DM
+label / local UP2_DP at 40.64,215.9 net /UP2_DP
+label / local UP2_DP at 40.64,236.22 net /UP2_DP
+label / local UP2_DP at 218.44,215.9 net /UP2_DP
+label / local VBUS_1 at 40.64,96.52 net /VBUS_1
+label / local VBUS_1 at 40.64,109.22 net /VBUS_1
+label / local VBUS_1 at 40.64,116.84 net /VBUS_1
+label / local VBUS_1 at 40.64,129.54 net /VBUS_1
+label / local VBUS_1 at 127,95.25 net /VBUS_1
+label / local VBUS_3 at 40.64,210.82 net /VBUS_3
+label / local VBUS_3 at 40.64,223.52 net /VBUS_3
+label / local VBUS_3 at 40.64,231.14 net /VBUS_3
+label / local VBUS_3 at 40.64,243.84 net /VBUS_3
+label / local VBUS_3 at 127,209.55 net /VBUS_3
+label / power +3V3 at 91.44,40.64 net +3V3
+label / power +3V3 at 218.44,93.98 net +3V3
+label / power +3V3 at 218.44,208.28 net +3V3
+label / power +5V at 25.4,33.02 net +5V
+label / power +5V at 88.9,95.25 net +5V
+label / power +5V at 91.44,35.56 net +5V
+label / power +5V at 101.6,95.25 net +5V
+label / power +5V at 370.84,96.52 net +5V
+label / power +5V at 370.84,109.22 net +5V
+label / power +5V at 370.84,116.84 net +5V
+label / power +5V at 370.84,129.54 net +5V
+label / power +5V at 370.84,210.82 net +5V
+label / power +5V at 370.84,223.52 net +5V
+label / power +5V at 370.84,231.14 net +5V
+label / power +5V at 370.84,243.84 net +5V
+label / power +5V at 419.1,209.55 net +5V
+label / power +5V at 431.8,209.55 net +5V
+label / power GND at 25.4,35.56 net GND
+label / power GND at 40.64,93.98 net GND
+label / power GND at 40.64,111.76 net GND
+label / power GND at 40.64,114.3 net GND
+label / power GND at 40.64,132.08 net GND
+label / power GND at 40.64,134.62 net GND
+label / power GND at 40.64,208.28 net GND
+label / power GND at 40.64,226.06 net GND
+label / power GND at 40.64,228.6 net GND
+label / power GND at 40.64,246.38 net GND
+label / power GND at 40.64,248.92 net GND
+label / power GND at 88.9,222.25 net GND
+label / power GND at 91.44,38.1 net GND
+label / power GND at 101.6,222.25 net GND
+label / power GND at 139.7,107.95 net GND
+label / power GND at 139.7,222.25 net GND
+label / power GND at 152.4,107.95 net GND
+label / power GND at 152.4,222.25 net GND
+label / power GND at 165.1,107.95 net GND
+label / power GND at 165.1,222.25 net GND
+label / power GND at 177.8,107.95 net GND
+label / power GND at 177.8,222.25 net GND
+label / power GND at 190.5,107.95 net GND
+label / power GND at 190.5,222.25 net GND
+label / power GND at 218.44,96.52 net GND
+label / power GND at 218.44,210.82 net GND
+label / power GND at 370.84,93.98 net GND
+label / power GND at 370.84,111.76 net GND
+label / power GND at 370.84,114.3 net GND
+label / power GND at 370.84,132.08 net GND
+label / power GND at 370.84,134.62 net GND
+label / power GND at 370.84,208.28 net GND
+label / power GND at 370.84,226.06 net GND
+label / power GND at 370.84,228.6 net GND
+label / power GND at 370.84,246.38 net GND
+label / power GND at 370.84,248.92 net GND
+label / power GND at 419.1,107.95 net GND
+label / power GND at 431.8,107.95 net GND
+nc / at 43.18,106.68 pin J1 A8
+nc / at 43.18,127 pin J1 B8
+nc / at 43.18,220.98 pin J3 A8
+nc / at 43.18,241.3 pin J3 B8
+nc / at 373.38,106.68 pin J2 A8
+nc / at 373.38,127 pin J2 B8
+nc / at 373.38,220.98 pin J4 A8
+nc / at 373.38,241.3 pin J4 B8
+net +3V3 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net +5V kind power
+net /CC1_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC1_1 kind named
+net /CC1_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC1_2 kind named
+net /CC1_3 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC1_3 kind named
+net /CC1_4 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC1_4 kind named
+net /CC2_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC2_1 kind named
+net /CC2_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC2_2 kind named
+net /CC2_3 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC2_3 kind named
+net /CC2_4 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /CC2_4 kind named
+net /DET1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DET1 kind named
+net /DET2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DET2 kind named
+net /DN1_DM class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DN1_DM kind named
+net /DN1_DP class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DN1_DP kind named
+net /DN2_DM class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DN2_DM kind named
+net /DN2_DP class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /DN2_DP kind named
+net /NR0_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /NR0_1 kind named
+net /NR0_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /NR0_2 kind named
+net /NR1_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /NR1_1 kind named
+net /NR1_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /NR1_2 kind named
+net /SEL0_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /SEL0_1 kind named
+net /SEL0_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /SEL0_2 kind named
+net /SEL1_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /SEL1_1 kind named
+net /SEL1_2 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /SEL1_2 kind named
+net /UP1_DM class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /UP1_DM kind named
+net /UP1_DP class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /UP1_DP kind named
+net /UP2_DM class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /UP2_DM kind named
+net /UP2_DP class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /UP2_DP kind named
+net /VBUS_1 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /VBUS_1 kind named
+net /VBUS_3 class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net /VBUS_3 kind named
+net GND class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(J1-SBU1-PadA8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J1-SBU1-PadA8) kind unconnected
+net unconnected-(J1-SBU2-PadB8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J1-SBU2-PadB8) kind unconnected
+net unconnected-(J2-SBU1-PadA8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J2-SBU1-PadA8) kind unconnected
+net unconnected-(J2-SBU2-PadB8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J2-SBU2-PadB8) kind unconnected
+net unconnected-(J3-SBU1-PadA8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J3-SBU1-PadA8) kind unconnected
+net unconnected-(J3-SBU2-PadB8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J3-SBU2-PadB8) kind unconnected
+net unconnected-(J4-SBU1-PadA8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J4-SBU1-PadA8) kind unconnected
+net unconnected-(J4-SBU2-PadB8) class = Default @ sch usb-8_hub_ports.kicad_sch note "effective net class"
+net unconnected-(J4-SBU2-PadB8) kind unconnected
+part J1 field Value = USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch
+part J1 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part J1 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part J1 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part J1 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part J1 lib Connector:USB_C_Receptacle_USB2.0_16P sheet / symbol Connector:USB_C_Receptacle_USB2.0_16P
+part J1 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000022 line 175 at 50.8,101.6 rot 0
+part J1 value = text USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part J2 field Value = USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch
+part J2 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part J2 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part J2 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part J2 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part J2 lib Connector:USB_C_Receptacle_USB2.0_16P sheet / symbol Connector:USB_C_Receptacle_USB2.0_16P
+part J2 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000093 line 296 at 381,101.6 rot 0
+part J2 value = text USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part J3 field Value = USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch
+part J3 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part J3 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part J3 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part J3 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part J3 lib Connector:USB_C_Receptacle_USB2.0_16P sheet / symbol Connector:USB_C_Receptacle_USB2.0_16P
+part J3 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000168 line 441 at 50.8,215.9 rot 0
+part J3 value = text USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part J4 field Value = USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch
+part J4 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part J4 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part J4 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part J4 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part J4 lib Connector:USB_C_Receptacle_USB2.0_16P sheet / symbol Connector:USB_C_Receptacle_USB2.0_16P
+part J4 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000239 line 562 at 381,215.9 rot 0
+part J4 value = text USB_C_Receptacle @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part J5 field Value = Barrel_Jack @ sch usb-8_hub_ports.kicad_sch
+part J5 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part J5 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part J5 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part J5 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part J5 lib Connector:Barrel_Jack sheet / symbol Connector:Barrel_Jack
+part J5 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000000 line 118 at 38.1,38.1 rot 0
+part J5 value = text Barrel_Jack @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R1 field Value = 56k @ sch usb-8_hub_ports.kicad_sch
+part R1 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R1 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R1 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R1 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000077 line 260 at 88.9,101.6 rot 0
+part R1 value = text 56k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R2 field Value = 56k @ sch usb-8_hub_ports.kicad_sch
+part R2 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R2 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R2 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R2 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000085 line 278 at 101.6,101.6 rot 0
+part R2 value = text 56k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R3 field Value = 5.1k @ sch usb-8_hub_ports.kicad_sch
+part R3 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R3 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R3 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R3 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000152 line 405 at 419.1,101.6 rot 0
+part R3 value = text 5.1k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R4 field Value = 5.1k @ sch usb-8_hub_ports.kicad_sch
+part R4 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R4 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R4 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R4 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000160 line 423 at 431.8,101.6 rot 0
+part R4 value = text 5.1k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R5 field Value = 5.1k @ sch usb-8_hub_ports.kicad_sch
+part R5 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R5 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R5 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R5 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000223 line 526 at 88.9,215.9 rot 0
+part R5 value = text 5.1k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R6 field Value = 5.1k @ sch usb-8_hub_ports.kicad_sch
+part R6 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R6 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R6 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R6 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000231 line 544 at 101.6,215.9 rot 0
+part R6 value = text 5.1k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R7 field Value = 56k @ sch usb-8_hub_ports.kicad_sch
+part R7 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R7 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R7 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R7 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000298 line 671 at 419.1,215.9 rot 0
+part R7 value = text 56k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R8 field Value = 56k @ sch usb-8_hub_ports.kicad_sch
+part R8 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R8 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R8 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R8 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000306 line 689 at 431.8,215.9 rot 0
+part R8 value = text 56k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R9 field Value = 100k @ sch usb-8_hub_ports.kicad_sch
+part R9 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R9 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R9 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R9 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000314 line 707 at 127,101.6 rot 0
+part R9 value = text 100k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R10 field Value = 100k @ sch usb-8_hub_ports.kicad_sch
+part R10 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R10 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R10 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R10 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000321 line 719 at 139.7,101.6 rot 0
+part R10 value = text 100k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R11 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R11 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R11 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R11 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000365 line 788 at 152.4,101.6 rot 0
+part R11 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R12 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R12 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R12 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R12 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000373 line 806 at 165.1,101.6 rot 0
+part R12 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R13 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R13 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R13 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R13 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R13 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000381 line 824 at 177.8,101.6 rot 0
+part R13 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R14 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R14 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R14 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R14 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R14 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000389 line 842 at 190.5,101.6 rot 0
+part R14 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R15 field Value = 100k @ sch usb-8_hub_ports.kicad_sch
+part R15 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R15 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R15 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R15 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000397 line 860 at 127,215.9 rot 0
+part R15 value = text 100k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R16 field Value = 100k @ sch usb-8_hub_ports.kicad_sch
+part R16 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R16 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R16 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R16 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000404 line 872 at 139.7,215.9 rot 0
+part R16 value = text 100k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R17 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R17 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R17 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R17 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R17 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R17 lib Device:R sheet / symbol Device:R
+part R17 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000448 line 941 at 152.4,215.9 rot 0
+part R17 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R18 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R18 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R18 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R18 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R18 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R18 lib Device:R sheet / symbol Device:R
+part R18 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000456 line 959 at 165.1,215.9 rot 0
+part R18 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R19 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R19 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R19 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R19 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R19 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R19 lib Device:R sheet / symbol Device:R
+part R19 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000464 line 977 at 177.8,215.9 rot 0
+part R19 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part R20 field Value = 10k @ sch usb-8_hub_ports.kicad_sch
+part R20 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part R20 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part R20 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part R20 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part R20 lib Device:R sheet / symbol Device:R
+part R20 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000472 line 995 at 190.5,215.9 rot 0
+part R20 value = text 10k @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part U1 field Value = USB2514B @ sch usb-8_hub_ports.kicad_sch
+part U1 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part U1 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part U1 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part U1 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part U1 lib Interface_USB:USB2514B_STRAPS sheet / symbol Interface_USB:USB2514B_STRAPS
+part U1 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000329 line 737 at 228.6,101.6 rot 0
+part U1 value = text USB2514B @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part U2 field Value = USB2514B @ sch usb-8_hub_ports.kicad_sch
+part U2 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part U2 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part U2 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part U2 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part U2 lib Interface_USB:USB2514B_STRAPS sheet / symbol Interface_USB:USB2514B_STRAPS
+part U2 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000412 line 890 at 228.6,215.9 rot 0
+part U2 value = text USB2514B @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+part U3 field Value = LDO_3V3 @ sch usb-8_hub_ports.kicad_sch
+part U3 flag dnp = no @ sch usb-8_hub_ports.kicad_sch
+part U3 flag exclude_from_sim = no @ sch usb-8_hub_ports.kicad_sch
+part U3 flag in_bom = yes @ sch usb-8_hub_ports.kicad_sch
+part U3 flag on_board = yes @ sch usb-8_hub_ports.kicad_sch
+part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U3 unit 1 sheet / uuid e5700009-0000-4000-8000-000000000009 line 142 at 101.6,38.1 rot 0
+part U3 value = text LDO_3V3 @ sch usb-8_hub_ports.kicad_sch note "from the Value field"
+pin J1 A1 name GND unit 1 net GND
+pin J1 A1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 A4 name VBUS unit 1 net /VBUS_1
+pin J1 A4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 A5 name CC1 unit 1 net /CC1_1
+pin J1 A5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 A6 name D+ unit 1 net /UP1_DP
+pin J1 A6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 A7 name D- unit 1 net /UP1_DM
+pin J1 A7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 A8 name SBU1 unit 1 nc net unconnected-(J1-SBU1-PadA8)
+pin J1 A8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 A9 name VBUS unit 1 net /VBUS_1
+pin J1 A9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 A12 name GND unit 1 net GND
+pin J1 A12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 B1 name GND unit 1 net GND
+pin J1 B1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 B4 name VBUS unit 1 net /VBUS_1
+pin J1 B4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 B5 name CC2 unit 1 net /CC2_1
+pin J1 B5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 B6 name D+ unit 1 net /UP1_DP
+pin J1 B6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 B7 name D- unit 1 net /UP1_DM
+pin J1 B7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 B8 name SBU2 unit 1 nc net unconnected-(J1-SBU2-PadB8)
+pin J1 B8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J1 B9 name VBUS unit 1 net /VBUS_1
+pin J1 B9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 B12 name GND unit 1 net GND
+pin J1 B12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J1 S1 name SHIELD unit 1 net GND
+pin J1 S1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 A1 name GND unit 1 net GND
+pin J2 A1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 A4 name VBUS unit 1 net +5V
+pin J2 A4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 A5 name CC1 unit 1 net /CC1_2
+pin J2 A5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 A6 name D+ unit 1 net /DN1_DP
+pin J2 A6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 A7 name D- unit 1 net /DN1_DM
+pin J2 A7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 A8 name SBU1 unit 1 nc net unconnected-(J2-SBU1-PadA8)
+pin J2 A8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 A9 name VBUS unit 1 net +5V
+pin J2 A9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 A12 name GND unit 1 net GND
+pin J2 A12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 B1 name GND unit 1 net GND
+pin J2 B1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 B4 name VBUS unit 1 net +5V
+pin J2 B4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 B5 name CC2 unit 1 net /CC2_2
+pin J2 B5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 B6 name D+ unit 1 net /DN1_DP
+pin J2 B6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 B7 name D- unit 1 net /DN1_DM
+pin J2 B7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 B8 name SBU2 unit 1 nc net unconnected-(J2-SBU2-PadB8)
+pin J2 B8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J2 B9 name VBUS unit 1 net +5V
+pin J2 B9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 B12 name GND unit 1 net GND
+pin J2 B12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J2 S1 name SHIELD unit 1 net GND
+pin J2 S1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 A1 name GND unit 1 net GND
+pin J3 A1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 A4 name VBUS unit 1 net /VBUS_3
+pin J3 A4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 A5 name CC1 unit 1 net /CC1_3
+pin J3 A5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 A6 name D+ unit 1 net /UP2_DP
+pin J3 A6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 A7 name D- unit 1 net /UP2_DM
+pin J3 A7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 A8 name SBU1 unit 1 nc net unconnected-(J3-SBU1-PadA8)
+pin J3 A8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 A9 name VBUS unit 1 net /VBUS_3
+pin J3 A9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 A12 name GND unit 1 net GND
+pin J3 A12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 B1 name GND unit 1 net GND
+pin J3 B1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 B4 name VBUS unit 1 net /VBUS_3
+pin J3 B4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 B5 name CC2 unit 1 net /CC2_3
+pin J3 B5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 B6 name D+ unit 1 net /UP2_DP
+pin J3 B6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 B7 name D- unit 1 net /UP2_DM
+pin J3 B7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 B8 name SBU2 unit 1 nc net unconnected-(J3-SBU2-PadB8)
+pin J3 B8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J3 B9 name VBUS unit 1 net /VBUS_3
+pin J3 B9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 B12 name GND unit 1 net GND
+pin J3 B12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J3 S1 name SHIELD unit 1 net GND
+pin J3 S1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 A1 name GND unit 1 net GND
+pin J4 A1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 A4 name VBUS unit 1 net +5V
+pin J4 A4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 A5 name CC1 unit 1 net /CC1_4
+pin J4 A5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 A6 name D+ unit 1 net /DN2_DP
+pin J4 A6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 A7 name D- unit 1 net /DN2_DM
+pin J4 A7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 A8 name SBU1 unit 1 nc net unconnected-(J4-SBU1-PadA8)
+pin J4 A8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 A9 name VBUS unit 1 net +5V
+pin J4 A9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 A12 name GND unit 1 net GND
+pin J4 A12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 B1 name GND unit 1 net GND
+pin J4 B1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 B4 name VBUS unit 1 net +5V
+pin J4 B4 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 B5 name CC2 unit 1 net /CC2_4
+pin J4 B5 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 B6 name D+ unit 1 net /DN2_DP
+pin J4 B6 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 B7 name D- unit 1 net /DN2_DM
+pin J4 B7 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 B8 name SBU2 unit 1 nc net unconnected-(J4-SBU2-PadB8)
+pin J4 B8 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin J4 B9 name VBUS unit 1 net +5V
+pin J4 B9 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 B12 name GND unit 1 net GND
+pin J4 B12 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J4 S1 name SHIELD unit 1 net GND
+pin J4 S1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J5 1 name VIN unit 1 net +5V
+pin J5 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin J5 2 name GND unit 1 net GND
+pin J5 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R1 2 name "" unit 1 net /CC1_1
+pin R1 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R2 1 name "" unit 1 net +5V
+pin R2 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R2 2 name "" unit 1 net /CC2_1
+pin R2 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R3 1 name "" unit 1 net /CC1_2
+pin R3 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R4 1 name "" unit 1 net /CC2_2
+pin R4 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R5 1 name "" unit 1 net /CC1_3
+pin R5 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R6 1 name "" unit 1 net /CC2_3
+pin R6 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R7 1 name "" unit 1 net +5V
+pin R7 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R7 2 name "" unit 1 net /CC1_4
+pin R7 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R8 1 name "" unit 1 net +5V
+pin R8 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R8 2 name "" unit 1 net /CC2_4
+pin R8 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R9 1 name "" unit 1 net /VBUS_1
+pin R9 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R9 2 name "" unit 1 net /DET1
+pin R9 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R10 1 name "" unit 1 net /DET1
+pin R10 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R11 1 name "" unit 1 net /SEL0_1
+pin R11 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R11 2 name "" unit 1 net GND
+pin R11 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R12 1 name "" unit 1 net /SEL1_1
+pin R12 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R13 1 name "" unit 1 net /NR0_1
+pin R13 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R13 2 name "" unit 1 net GND
+pin R13 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R14 1 name "" unit 1 net /NR1_1
+pin R14 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R14 2 name "" unit 1 net GND
+pin R14 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R15 1 name "" unit 1 net /VBUS_3
+pin R15 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R15 2 name "" unit 1 net /DET2
+pin R15 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R16 1 name "" unit 1 net /DET2
+pin R16 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R16 2 name "" unit 1 net GND
+pin R16 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R17 1 name "" unit 1 net /SEL0_2
+pin R17 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R17 2 name "" unit 1 net GND
+pin R17 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R18 1 name "" unit 1 net /SEL1_2
+pin R18 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R18 2 name "" unit 1 net GND
+pin R18 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R19 1 name "" unit 1 net /NR0_2
+pin R19 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R19 2 name "" unit 1 net GND
+pin R19 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R20 1 name "" unit 1 net /NR1_2
+pin R20 1 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin R20 2 name "" unit 1 net GND
+pin R20 2 type = passive @ sch usb-8_hub_ports.kicad_sch
+pin U1 1 name USBDM_DN1/PRT_DIS_M1 unit 1 net /DN1_DM
+pin U1 1 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 2 name USBDP_DN1/PRT_DIS_P1 unit 1 net /DN1_DP
+pin U1 2 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 15 name VDD33 unit 1 net +3V3
+pin U1 15 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U1 22 name SDA/SMBDATA/NON_REM1 unit 1 net /NR1_1
+pin U1 22 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 24 name SCL/SMBCLK/CFG_SEL0 unit 1 net /SEL0_1
+pin U1 24 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 25 name HS_IND/CFG_SEL1 unit 1 net /SEL1_1
+pin U1 25 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 27 name VBUS_DET unit 1 net /DET1
+pin U1 27 type = input @ sch usb-8_hub_ports.kicad_sch
+pin U1 28 name SUSP_IND/LOCAL_PWR/NON_REM0 unit 1 net /NR0_1
+pin U1 28 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 30 name USBDM_UP unit 1 net /UP1_DM
+pin U1 30 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 31 name USBDP_UP unit 1 net /UP1_DP
+pin U1 31 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U1 37 name VSS unit 1 net GND
+pin U1 37 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U2 1 name USBDM_DN1/PRT_DIS_M1 unit 1 net /DN2_DM
+pin U2 1 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 2 name USBDP_DN1/PRT_DIS_P1 unit 1 net /DN2_DP
+pin U2 2 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 15 name VDD33 unit 1 net +3V3
+pin U2 15 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U2 22 name SDA/SMBDATA/NON_REM1 unit 1 net /NR1_2
+pin U2 22 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 24 name SCL/SMBCLK/CFG_SEL0 unit 1 net /SEL0_2
+pin U2 24 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 25 name HS_IND/CFG_SEL1 unit 1 net /SEL1_2
+pin U2 25 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 27 name VBUS_DET unit 1 net /DET2
+pin U2 27 type = input @ sch usb-8_hub_ports.kicad_sch
+pin U2 28 name SUSP_IND/LOCAL_PWR/NON_REM0 unit 1 net /NR0_2
+pin U2 28 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 30 name USBDM_UP unit 1 net /UP2_DM
+pin U2 30 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 31 name USBDP_UP unit 1 net /UP2_DP
+pin U2 31 type = bidirectional @ sch usb-8_hub_ports.kicad_sch
+pin U2 37 name VSS unit 1 net GND
+pin U2 37 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U3 1 name VIN unit 1 net +5V
+pin U3 1 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch usb-8_hub_ports.kicad_sch
+pin U3 3 name VOUT unit 1 net +3V3
+pin U3 3 type = power_out @ sch usb-8_hub_ports.kicad_sch
+sheet / name "" file usb-8_hub_ports.kicad_sch uuid /
+source file usb-8_hub_ports.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:Barrel_Jack description "DC barrel jack"
+symbol Connector:Barrel_Jack field Description "DC barrel jack"
+symbol Connector:Barrel_Jack field Reference J
+symbol Connector:Barrel_Jack field Value Barrel_Jack
+symbol Connector:Barrel_Jack hash 25eed80a12eee142
+symbol Connector:Barrel_Jack pin 1 unit 1 body 1 name VIN type passive style line
+symbol Connector:Barrel_Jack pin 2 unit 1 body 1 name GND type passive style line
+symbol Connector:Barrel_Jack units 1
+symbol Connector:USB_C_Receptacle_USB2.0_16P description "USB 2.0-only 16P Type-C Receptacle connector"
+symbol Connector:USB_C_Receptacle_USB2.0_16P field Description "USB 2.0-only 16P Type-C Receptacle connector"
+symbol Connector:USB_C_Receptacle_USB2.0_16P field Reference J
+symbol Connector:USB_C_Receptacle_USB2.0_16P field Value USB_C_Receptacle_USB2.0_16P
+symbol Connector:USB_C_Receptacle_USB2.0_16P hash 5ee85ea8d244de10
+symbol Connector:USB_C_Receptacle_USB2.0_16P keywords "usb universal serial bus type-C USB2.0"
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A1 unit 1 body 1 name GND type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A4 unit 1 body 1 name VBUS type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A5 unit 1 body 1 name CC1 type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A6 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A7 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A8 unit 1 body 1 name SBU1 type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A9 unit 1 body 1 name VBUS type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin A12 unit 1 body 1 name GND type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B1 unit 1 body 1 name GND type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B4 unit 1 body 1 name VBUS type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B5 unit 1 body 1 name CC2 type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B6 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B7 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B8 unit 1 body 1 name SBU2 type bidirectional style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B9 unit 1 body 1 name VBUS type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin B12 unit 1 body 1 name GND type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P pin S1 unit 1 body 1 name SHIELD type passive style line
+symbol Connector:USB_C_Receptacle_USB2.0_16P units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_USB:USB2514B_STRAPS description "USB 2.0 hub, its straps, upstream lines and first port"
+symbol Interface_USB:USB2514B_STRAPS field Description "USB 2.0 hub, its straps, upstream lines and first port"
+symbol Interface_USB:USB2514B_STRAPS field Reference U
+symbol Interface_USB:USB2514B_STRAPS field Value USB2514B_STRAPS
+symbol Interface_USB:USB2514B_STRAPS hash f75422448fb3bae0
+symbol Interface_USB:USB2514B_STRAPS pin 1 unit 1 body 1 name USBDM_DN1/PRT_DIS_M1 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 2 unit 1 body 1 name USBDP_DN1/PRT_DIS_P1 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 15 unit 1 body 1 name VDD33 type power_in style line
+symbol Interface_USB:USB2514B_STRAPS pin 22 unit 1 body 1 name SDA/SMBDATA/NON_REM1 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 24 unit 1 body 1 name SCL/SMBCLK/CFG_SEL0 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 25 unit 1 body 1 name HS_IND/CFG_SEL1 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 27 unit 1 body 1 name VBUS_DET type input style line
+symbol Interface_USB:USB2514B_STRAPS pin 28 unit 1 body 1 name SUSP_IND/LOCAL_PWR/NON_REM0 type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 30 unit 1 body 1 name USBDM_UP type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 31 unit 1 body 1 name USBDP_UP type bidirectional style line
+symbol Interface_USB:USB2514B_STRAPS pin 37 unit 1 body 1 name VSS type power_in style line
+symbol Interface_USB:USB2514B_STRAPS units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

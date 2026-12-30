@@ -1,0 +1,371 @@
+board lvl-3_inner_pull_ups
+label / local SCL_AUX_H at 63.5,180.34 net /SCL_AUX_H
+label / local SCL_AUX_H at 93.98,180.34 net /SCL_AUX_H
+label / local SCL_AUX_H at 149.86,182.88 net /SCL_AUX_H
+label / local SCL_AUX_L at 43.18,180.34 net /SCL_AUX_L
+label / local SCL_AUX_L at 45.72,55.88 net /SCL_AUX_L
+label / local SCL_EXP_H at 63.5,139.7 net /SCL_EXP_H
+label / local SCL_EXP_H at 93.98,139.7 net /SCL_EXP_H
+label / local SCL_EXP_L at 43.18,139.7 net /SCL_EXP_L
+label / local SCL_EXP_L at 45.72,50.8 net /SCL_EXP_L
+label / local SCL_PWR_H at 63.5,104.14 net /SCL_PWR_H
+label / local SCL_PWR_H at 93.98,104.14 net /SCL_PWR_H
+label / local SCL_PWR_L at 43.18,104.14 net /SCL_PWR_L
+label / local SCL_PWR_L at 45.72,45.72 net /SCL_PWR_L
+label / local SDA_AUX_H at 63.5,182.88 net /SDA_AUX_H
+label / local SDA_AUX_H at 93.98,182.88 net /SDA_AUX_H
+label / local SDA_AUX_L at 43.18,182.88 net /SDA_AUX_L
+label / local SDA_AUX_L at 45.72,58.42 net /SDA_AUX_L
+label / local SDA_EXP_H at 63.5,142.24 net /SDA_EXP_H
+label / local SDA_EXP_H at 93.98,142.24 net /SDA_EXP_H
+label / local SDA_EXP_L at 43.18,142.24 net /SDA_EXP_L
+label / local SDA_EXP_L at 45.72,53.34 net /SDA_EXP_L
+label / local SDA_PWR_H at 63.5,106.68 net /SDA_PWR_H
+label / local SDA_PWR_H at 93.98,106.68 net /SDA_PWR_H
+label / local SDA_PWR_L at 43.18,106.68 net /SDA_PWR_L
+label / local SDA_PWR_L at 45.72,48.26 net /SDA_PWR_L
+label / power +1V8 at 43.18,99.06 net +1V8
+label / power +1V8 at 43.18,109.22 net +1V8
+label / power +1V8 at 43.18,134.62 net +1V8
+label / power +1V8 at 43.18,144.78 net +1V8
+label / power +1V8 at 43.18,175.26 net +1V8
+label / power +1V8 at 43.18,185.42 net +1V8
+label / power +1V8 at 45.72,40.64 net +1V8
+label / power +3V3 at 63.5,99.06 net +3V3
+label / power +3V3 at 63.5,134.62 net +3V3
+label / power +3V3 at 63.5,175.26 net +3V3
+label / power +3V3 at 93.98,134.62 net +3V3
+label / power +5V at 93.98,99.06 net +5V
+label / power +5V at 93.98,175.26 net +5V
+label / power +5V at 149.86,175.26 net +5V
+label / power GND at 43.18,101.6 net GND
+label / power GND at 43.18,137.16 net GND
+label / power GND at 43.18,177.8 net GND
+label / power GND at 45.72,43.18 net GND
+label / power GND at 93.98,101.6 net GND
+label / power GND at 93.98,137.16 net GND
+label / power GND at 93.98,144.78 net GND
+label / power GND at 93.98,147.32 net GND
+label / power GND at 93.98,149.86 net GND
+label / power GND at 93.98,177.8 net GND
+nc / at 45.72,60.96 pin U1 9
+nc / at 45.72,63.5 pin U1 10
+nc / at 45.72,66.04 pin U1 11
+nc / at 45.72,68.58 pin U1 12
+nc / at 45.72,71.12 pin U1 13
+nc / at 45.72,73.66 pin U1 14
+net +1V8 class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net +5V kind power
+net /SCL_AUX_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_AUX_H kind named
+net /SCL_AUX_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_AUX_L kind named
+net /SCL_EXP_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_EXP_H kind named
+net /SCL_EXP_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_EXP_L kind named
+net /SCL_PWR_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_PWR_H kind named
+net /SCL_PWR_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SCL_PWR_L kind named
+net /SDA_AUX_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_AUX_H kind named
+net /SDA_AUX_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_AUX_L kind named
+net /SDA_EXP_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_EXP_H kind named
+net /SDA_EXP_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_EXP_L kind named
+net /SDA_PWR_H class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_PWR_H kind named
+net /SDA_PWR_L class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net /SDA_PWR_L kind named
+net GND class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA6-Pad9) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA6-Pad9) kind unconnected
+net unconnected-(U1-PA7-Pad10) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA7-Pad10) kind unconnected
+net unconnected-(U1-PA8-Pad11) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA8-Pad11) kind unconnected
+net unconnected-(U1-PA9-Pad12) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA9-Pad12) kind unconnected
+net unconnected-(U1-PA10-Pad13) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA10-Pad13) kind unconnected
+net unconnected-(U1-PA11-Pad14) class = Default @ sch lvl-3_inner_pull_ups.kicad_sch note "effective net class"
+net unconnected-(U1-PA11-Pad14) kind unconnected
+part R1 field Value = 10k @ sch lvl-3_inner_pull_ups.kicad_sch
+part R1 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part R1 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part R1 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000137 line 414 at 149.86,179.07 rot 0
+part R1 value = text 10k @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U1 field Value = MCU_IO12 @ sch lvl-3_inner_pull_ups.kicad_sch
+part U1 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U1 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U1 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U1 lib MCU_Fixture:MCU_IO12 sheet / symbol MCU_Fixture:MCU_IO12
+part U1 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000001 line 128 at 53.34,48.26 rot 0
+part U1 value = text MCU_IO12 @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U2 field Value = TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch
+part U2 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U2 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U2 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U2 lib Logic_LevelTranslator:Auto_OE_Test sheet / symbol Logic_LevelTranslator:Auto_OE_Test
+part U2 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000032 line 174 at 53.34,104.14 rot 0
+part U2 value = text TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U3 field Value = TPS55288RPMR @ sch lvl-3_inner_pull_ups.kicad_sch
+part U3 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U3 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U3 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U3 lib Power_Fixture:TPS55288 sheet / symbol Power_Fixture:TPS55288
+part U3 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000053 line 220 at 101.6,106.68 rot 0
+part U3 value = text TPS55288RPMR @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U4 field Value = TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch
+part U4 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U4 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U4 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U4 lib Logic_LevelTranslator:Auto_OE_Test sheet / symbol Logic_LevelTranslator:Auto_OE_Test
+part U4 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000064 line 246 at 53.34,139.7 rot 0
+part U4 value = text TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U5 field Value = TCA9535 @ sch lvl-3_inner_pull_ups.kicad_sch
+part U5 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U5 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U5 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U5 lib Interface_Expansion:TCA9535 sheet / symbol Interface_Expansion:TCA9535
+part U5 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000085 line 292 at 101.6,142.24 rot 0
+part U5 value = text TCA9535 @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U6 field Value = TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch
+part U6 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U6 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U6 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U6 lib Logic_LevelTranslator:Auto_OE_Test sheet / symbol Logic_LevelTranslator:Auto_OE_Test
+part U6 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000105 line 342 at 53.34,180.34 rot 0
+part U6 value = text TXS0102DCUR @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+part U7 field Value = TPS55288RPMR @ sch lvl-3_inner_pull_ups.kicad_sch
+part U7 flag dnp = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lvl-3_inner_pull_ups.kicad_sch
+part U7 flag in_bom = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U7 flag on_board = yes @ sch lvl-3_inner_pull_ups.kicad_sch
+part U7 lib Power_Fixture:TPS55288 sheet / symbol Power_Fixture:TPS55288
+part U7 unit 1 sheet / uuid 1a13c0de-0000-4000-8000-000000000126 line 388 at 101.6,182.88 rot 0
+part U7 value = text TPS55288RPMR @ sch lvl-3_inner_pull_ups.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch lvl-3_inner_pull_ups.kicad_sch
+pin R1 2 name "" unit 1 net /SCL_AUX_H
+pin R1 2 type = passive @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 1 name VDD unit 1 net +1V8
+pin U1 1 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 3 name PA0 unit 1 net /SCL_PWR_L
+pin U1 3 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 4 name PA1 unit 1 net /SDA_PWR_L
+pin U1 4 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 5 name PA2 unit 1 net /SCL_EXP_L
+pin U1 5 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 6 name PA3 unit 1 net /SDA_EXP_L
+pin U1 6 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 7 name PA4 unit 1 net /SCL_AUX_L
+pin U1 7 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 8 name PA5 unit 1 net /SDA_AUX_L
+pin U1 8 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 9 name PA6 unit 1 nc net unconnected-(U1-PA6-Pad9)
+pin U1 9 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 10 name PA7 unit 1 nc net unconnected-(U1-PA7-Pad10)
+pin U1 10 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 11 name PA8 unit 1 nc net unconnected-(U1-PA8-Pad11)
+pin U1 11 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 12 name PA9 unit 1 nc net unconnected-(U1-PA9-Pad12)
+pin U1 12 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 13 name PA10 unit 1 nc net unconnected-(U1-PA10-Pad13)
+pin U1 13 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U1 14 name PA11 unit 1 nc net unconnected-(U1-PA11-Pad14)
+pin U1 14 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 1 name VCCA unit 1 net +1V8
+pin U2 1 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 3 name A1 unit 1 net /SCL_PWR_L
+pin U2 3 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 4 name A2 unit 1 net /SDA_PWR_L
+pin U2 4 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 5 name VCCB unit 1 net +3V3
+pin U2 5 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 6 name OE unit 1 net +1V8
+pin U2 6 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 7 name B1 unit 1 net /SCL_PWR_H
+pin U2 7 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U2 8 name B2 unit 1 net /SDA_PWR_H
+pin U2 8 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U3 3 name VIN unit 1 net +5V
+pin U3 3 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U3 5 name SCL unit 1 net /SCL_PWR_H
+pin U3 5 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U3 6 name SDA unit 1 net /SDA_PWR_H
+pin U3 6 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U3 20 name AGND unit 1 net GND
+pin U3 20 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 1 name VCCA unit 1 net +1V8
+pin U4 1 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 3 name A1 unit 1 net /SCL_EXP_L
+pin U4 3 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 4 name A2 unit 1 net /SDA_EXP_L
+pin U4 4 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 5 name VCCB unit 1 net +3V3
+pin U4 5 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 6 name OE unit 1 net +1V8
+pin U4 6 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 7 name B1 unit 1 net /SCL_EXP_H
+pin U4 7 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U4 8 name B2 unit 1 net /SDA_EXP_H
+pin U4 8 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 2 name A1 unit 1 net GND
+pin U5 2 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 3 name A2 unit 1 net GND
+pin U5 3 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 12 name GND unit 1 net GND
+pin U5 12 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 21 name A0 unit 1 net GND
+pin U5 21 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 22 name SCL unit 1 net /SCL_EXP_H
+pin U5 22 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 23 name SDA unit 1 net /SDA_EXP_H
+pin U5 23 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U5 24 name VCC unit 1 net +3V3
+pin U5 24 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 1 name VCCA unit 1 net +1V8
+pin U6 1 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 3 name A1 unit 1 net /SCL_AUX_L
+pin U6 3 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 4 name A2 unit 1 net /SDA_AUX_L
+pin U6 4 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 5 name VCCB unit 1 net +3V3
+pin U6 5 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 6 name OE unit 1 net +1V8
+pin U6 6 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 7 name B1 unit 1 net /SCL_AUX_H
+pin U6 7 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U6 8 name B2 unit 1 net /SDA_AUX_H
+pin U6 8 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U7 3 name VIN unit 1 net +5V
+pin U7 3 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U7 5 name SCL unit 1 net /SCL_AUX_H
+pin U7 5 type = input @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U7 6 name SDA unit 1 net /SDA_AUX_H
+pin U7 6 type = bidirectional @ sch lvl-3_inner_pull_ups.kicad_sch
+pin U7 20 name AGND unit 1 net GND
+pin U7 20 type = power_in @ sch lvl-3_inner_pull_ups.kicad_sch
+sheet / name "" file lvl-3_inner_pull_ups.kicad_sch uuid /
+source file lvl-3_inner_pull_ups.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Expansion:TCA9535 description "16-bit I2C-bus and SMBus IO port, address and bus pins"
+symbol Interface_Expansion:TCA9535 field Description "16-bit I2C-bus and SMBus IO port, address and bus pins"
+symbol Interface_Expansion:TCA9535 field Reference U
+symbol Interface_Expansion:TCA9535 field Value TCA9535
+symbol Interface_Expansion:TCA9535 hash e48c9664c05235bc
+symbol Interface_Expansion:TCA9535 pin 2 unit 1 body 1 name A1 type input style line
+symbol Interface_Expansion:TCA9535 pin 3 unit 1 body 1 name A2 type input style line
+symbol Interface_Expansion:TCA9535 pin 12 unit 1 body 1 name GND type power_in style line
+symbol Interface_Expansion:TCA9535 pin 21 unit 1 body 1 name A0 type input style line
+symbol Interface_Expansion:TCA9535 pin 22 unit 1 body 1 name SCL type input style line
+symbol Interface_Expansion:TCA9535 pin 23 unit 1 body 1 name SDA type bidirectional style line
+symbol Interface_Expansion:TCA9535 pin 24 unit 1 body 1 name VCC type power_in style line
+symbol Interface_Expansion:TCA9535 units 1
+symbol Logic_LevelTranslator:Auto_OE_Test description "2-bit bidirectional voltage-level translator for open-drain and push-pull signals, test symbol"
+symbol Logic_LevelTranslator:Auto_OE_Test field Description "2-bit bidirectional voltage-level translator for open-drain and push-pull signals, test symbol"
+symbol Logic_LevelTranslator:Auto_OE_Test field Reference U
+symbol Logic_LevelTranslator:Auto_OE_Test field Value Auto_OE_Test
+symbol Logic_LevelTranslator:Auto_OE_Test hash 1a3073a586bb0af6
+symbol Logic_LevelTranslator:Auto_OE_Test pin 1 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 3 unit 1 body 1 name A1 type bidirectional style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 4 unit 1 body 1 name A2 type bidirectional style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 5 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 6 unit 1 body 1 name OE type input style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 7 unit 1 body 1 name B1 type bidirectional style line
+symbol Logic_LevelTranslator:Auto_OE_Test pin 8 unit 1 body 1 name B2 type bidirectional style line
+symbol Logic_LevelTranslator:Auto_OE_Test units 1
+symbol MCU_Fixture:MCU_IO12 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO12 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO12 field Reference U
+symbol MCU_Fixture:MCU_IO12 field Value MCU_IO12
+symbol MCU_Fixture:MCU_IO12 hash 6a6acfc3edab7e0e
+symbol MCU_Fixture:MCU_IO12 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO12 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO12 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 8 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 9 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 10 unit 1 body 1 name PA7 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 11 unit 1 body 1 name PA8 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 12 unit 1 body 1 name PA9 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 13 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 pin 14 unit 1 body 1 name PA11 type bidirectional style line
+symbol MCU_Fixture:MCU_IO12 units 1
+symbol Power_Fixture:TPS55288 description "36-V, 16-A buck-boost converter with I2C interface, supply and bus pins"
+symbol Power_Fixture:TPS55288 field Description "36-V, 16-A buck-boost converter with I2C interface, supply and bus pins"
+symbol Power_Fixture:TPS55288 field Reference U
+symbol Power_Fixture:TPS55288 field Value TPS55288
+symbol Power_Fixture:TPS55288 hash 94681e47ccacf285
+symbol Power_Fixture:TPS55288 pin 3 unit 1 body 1 name VIN type power_in style line
+symbol Power_Fixture:TPS55288 pin 5 unit 1 body 1 name SCL type input style line
+symbol Power_Fixture:TPS55288 pin 6 unit 1 body 1 name SDA type bidirectional style line
+symbol Power_Fixture:TPS55288 pin 20 unit 1 body 1 name AGND type power_in style line
+symbol Power_Fixture:TPS55288 units 1
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash a241c49db20b5bea
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

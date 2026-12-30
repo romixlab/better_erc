@@ -1,0 +1,524 @@
+board mux-7_two_roles
+label / local AUDIO_WS at 20.32,35.56 net /AUDIO_WS
+label / local AUDIO_WS at 116.84,35.56 net /AUDIO_WS
+label / local BELL_WS at 20.32,88.9 net /BELL_WS
+label / local BELL_WS at 116.84,78.74 net /BELL_WS
+label / local FLASH_MISO at 20.32,40.64 net /FLASH_MISO
+label / local FLASH_MISO at 68.58,33.02 net /FLASH_MISO
+label / local FLASH_MOSI at 20.32,43.18 net /FLASH_MOSI
+label / local FLASH_MOSI at 68.58,40.64 net /FLASH_MOSI
+label / local FLASH_SCK at 20.32,38.1 net /FLASH_SCK
+label / local FLASH_SCK at 68.58,43.18 net /FLASH_SCK
+label / local FLASH_~{CS} at 20.32,45.72 net /FLASH_~{CS}
+label / local FLASH_~{CS} at 68.58,30.48 net /FLASH_~{CS}
+label / local LOG_MISO at 20.32,81.28 net /LOG_MISO
+label / local LOG_MISO at 68.58,76.2 net /LOG_MISO
+label / local LOG_MOSI at 20.32,83.82 net /LOG_MOSI
+label / local LOG_MOSI at 68.58,83.82 net /LOG_MOSI
+label / local LOG_SCK at 20.32,78.74 net /LOG_SCK
+label / local LOG_SCK at 68.58,86.36 net /LOG_SCK
+label / local LOG_~{CS} at 20.32,86.36 net /LOG_~{CS}
+label / local LOG_~{CS} at 68.58,73.66 net /LOG_~{CS}
+label / local PHY_DIR at 20.32,129.54 net /PHY_DIR
+label / local PHY_DIR at 68.58,124.46 net /PHY_DIR
+label / local PHY_NXT at 20.32,132.08 net /PHY_NXT
+label / local PHY_NXT at 68.58,127 net /PHY_NXT
+label / local PHY_STP at 20.32,127 net /PHY_STP
+label / local PHY_STP at 68.58,121.92 net /PHY_STP
+label / local ULPI_DIR at 20.32,167.64 net /ULPI_DIR
+label / local ULPI_DIR at 68.58,162.56 net /ULPI_DIR
+label / local ULPI_NXT at 20.32,170.18 net /ULPI_NXT
+label / local ULPI_NXT at 68.58,165.1 net /ULPI_NXT
+label / local ULPI_STP at 20.32,165.1 net /ULPI_STP
+label / local ULPI_STP at 68.58,160.02 net /ULPI_STP
+label / local USB2_HS_DM at 68.58,170.18 net /USB2_HS_DM
+label / local USB2_HS_DM at 116.84,157.48 net /USB2_HS_DM
+label / local USB2_HS_DP at 68.58,167.64 net /USB2_HS_DP
+label / local USB2_HS_DP at 116.84,160.02 net /USB2_HS_DP
+label / local USB_FS_DM at 20.32,124.46 net /USB_FS_DM
+label / local USB_FS_DM at 116.84,119.38 net /USB_FS_DM
+label / local USB_FS_DP at 20.32,121.92 net /USB_FS_DP
+label / local USB_FS_DP at 116.84,121.92 net /USB_FS_DP
+label / local USB_HS_DM at 68.58,132.08 net /USB_HS_DM
+label / local USB_HS_DM at 165.1,119.38 net /USB_HS_DM
+label / local USB_HS_DP at 68.58,129.54 net /USB_HS_DP
+label / local USB_HS_DP at 165.1,121.92 net /USB_HS_DP
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,73.66 net +3V3
+label / power +3V3 at 20.32,119.38 net +3V3
+label / power +3V3 at 20.32,157.48 net +3V3
+label / power +3V3 at 68.58,35.56 net +3V3
+label / power +3V3 at 68.58,45.72 net +3V3
+label / power +3V3 at 68.58,48.26 net +3V3
+label / power +3V3 at 68.58,78.74 net +3V3
+label / power +3V3 at 68.58,88.9 net +3V3
+label / power +3V3 at 68.58,91.44 net +3V3
+label / power +3V3 at 68.58,116.84 net +3V3
+label / power +3V3 at 68.58,154.94 net +3V3
+label / power +3V3 at 116.84,30.48 net +3V3
+label / power +3V3 at 116.84,73.66 net +3V3
+label / power +3V3 at 165.1,154.94 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,76.2 net GND
+label / power GND at 20.32,116.84 net GND
+label / power GND at 20.32,154.94 net GND
+label / power GND at 68.58,38.1 net GND
+label / power GND at 68.58,81.28 net GND
+label / power GND at 68.58,119.38 net GND
+label / power GND at 68.58,157.48 net GND
+label / power GND at 116.84,33.02 net GND
+label / power GND at 116.84,76.2 net GND
+label / power GND at 116.84,124.46 net GND
+label / power GND at 116.84,162.56 net GND
+label / power GND at 165.1,124.46 net GND
+label / power GND at 165.1,157.48 net GND
+nc / at 20.32,160.02 pin U9 B15
+nc / at 20.32,162.56 pin U9 C15
+nc / at 116.84,116.84 pin J1 1
+nc / at 116.84,154.94 pin J3 1
+nc / at 165.1,116.84 pin J2 1
+net +3V3 class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net +3V3 kind power
+net /AUDIO_WS class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /AUDIO_WS kind named
+net /BELL_WS class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /BELL_WS kind named
+net /FLASH_MISO class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /FLASH_MISO kind named
+net /FLASH_MOSI class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /FLASH_MOSI kind named
+net /FLASH_SCK class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /FLASH_SCK kind named
+net /FLASH_~{CS} class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /FLASH_~{CS} kind named
+net /LOG_MISO class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /LOG_MISO kind named
+net /LOG_MOSI class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /LOG_MOSI kind named
+net /LOG_SCK class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /LOG_SCK kind named
+net /LOG_~{CS} class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /LOG_~{CS} kind named
+net /PHY_DIR class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /PHY_DIR kind named
+net /PHY_NXT class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /PHY_NXT kind named
+net /PHY_STP class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /PHY_STP kind named
+net /ULPI_DIR class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /ULPI_DIR kind named
+net /ULPI_NXT class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /ULPI_NXT kind named
+net /ULPI_STP class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /ULPI_STP kind named
+net /USB2_HS_DM class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB2_HS_DM kind named
+net /USB2_HS_DP class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB2_HS_DP kind named
+net /USB_FS_DM class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB_FS_DM kind named
+net /USB_FS_DP class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB_FS_DP kind named
+net /USB_HS_DM class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB_HS_DM kind named
+net /USB_HS_DP class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net /USB_HS_DP kind named
+net GND class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(J1-VBUS-Pad1) class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net unconnected-(J1-VBUS-Pad1) kind unconnected
+net unconnected-(J2-VBUS-Pad1) class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net unconnected-(J2-VBUS-Pad1) kind unconnected
+net unconnected-(J3-VBUS-Pad1) class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net unconnected-(J3-VBUS-Pad1) kind unconnected
+net unconnected-(U9-PA11-PadC15) class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net unconnected-(U9-PA11-PadC15) kind unconnected
+net unconnected-(U9-PA12-PadB15) class = Default @ sch mux-7_two_roles.kicad_sch note "effective net class"
+net unconnected-(U9-PA12-PadB15) kind unconnected
+part J1 field Value = USB_B @ sch mux-7_two_roles.kicad_sch
+part J1 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part J1 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part J1 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part J1 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part J1 lib Connector:USB_B_Lines sheet / symbol Connector:USB_B_Lines
+part J1 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000129 line 435 at 127,121.92 rot 0
+part J1 value = text USB_B @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part J2 field Value = USB_B @ sch mux-7_two_roles.kicad_sch
+part J2 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part J2 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part J2 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part J2 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part J2 lib Connector:USB_B_Lines sheet / symbol Connector:USB_B_Lines
+part J2 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000139 line 455 at 175.26,121.92 rot 0
+part J2 value = text USB_B @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part J3 field Value = USB_B @ sch mux-7_two_roles.kicad_sch
+part J3 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part J3 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part J3 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part J3 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part J3 lib Connector:USB_B_Lines sheet / symbol Connector:USB_B_Lines
+part J3 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000183 line 539 at 127,160.02 rot 0
+part J3 value = text USB_B @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part J4 field Value = Supply @ sch mux-7_two_roles.kicad_sch
+part J4 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part J4 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part J4 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part J4 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000193 line 559 at 175.26,157.48 rot 0
+part J4 value = text Supply @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U1 field Value = STM32G0B1CETx @ sch mux-7_two_roles.kicad_sch
+part U1 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U1 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U1 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U1 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U1 lib MCU_ST_STM32G0:G0B1_SPI2 sheet / symbol MCU_ST_STM32G0:G0B1_SPI2
+part U1 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000001 line 167 at 30.48,38.1 rot 0
+part U1 value = text STM32G0B1CETx @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U2 field Value = W25Q128JVS @ sch mux-7_two_roles.kicad_sch
+part U2 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U2 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U2 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U2 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U2 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U2 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000018 line 199 at 78.74,40.64 rot 0
+part U2 value = text W25Q128JVS @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U3 field Value = Codec @ sch mux-7_two_roles.kicad_sch
+part U3 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U3 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U3 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U3 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U3 lib Audio_Fixture:Codec sheet / symbol Audio_Fixture:Codec
+part U3 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000039 line 245 at 127,33.02 rot 0
+part U3 value = text Codec @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U4 field Value = STM32H725IGKx @ sch mux-7_two_roles.kicad_sch
+part U4 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U4 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U4 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U4 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U4 lib MCU_ST_STM32H7:H725_USB sheet / symbol MCU_ST_STM32H7:H725_USB
+part U4 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000095 line 371 at 30.48,124.46 rot 0
+part U4 value = text STM32H725IGKx @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U5 field Value = USB3315C-CP @ sch mux-7_two_roles.kicad_sch
+part U5 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U5 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U5 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U5 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U5 lib Interface_USB:USB3315C_Lines sheet / symbol Interface_USB:USB3315C_Lines
+part U5 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000112 line 403 at 78.74,124.46 rot 0
+part U5 value = text USB3315C-CP @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U6 field Value = STM32G0B1CETx @ sch mux-7_two_roles.kicad_sch
+part U6 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U6 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U6 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U6 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U6 lib MCU_ST_STM32G0:G0B1_SPI1 sheet / symbol MCU_ST_STM32G0:G0B1_SPI1
+part U6 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000048 line 269 at 30.48,81.28 rot 0
+part U6 value = text STM32G0B1CETx @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U7 field Value = W25Q128JVS @ sch mux-7_two_roles.kicad_sch
+part U7 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U7 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U7 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U7 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U7 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U7 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000065 line 301 at 78.74,83.82 rot 0
+part U7 value = text W25Q128JVS @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U8 field Value = Codec @ sch mux-7_two_roles.kicad_sch
+part U8 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U8 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U8 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U8 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U8 lib Audio_Fixture:Codec sheet / symbol Audio_Fixture:Codec
+part U8 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000086 line 347 at 127,76.2 rot 0
+part U8 value = text Codec @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U9 field Value = STM32H725IGKx @ sch mux-7_two_roles.kicad_sch
+part U9 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U9 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U9 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U9 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U9 lib MCU_ST_STM32H7:H725_USB sheet / symbol MCU_ST_STM32H7:H725_USB
+part U9 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000149 line 475 at 30.48,162.56 rot 0
+part U9 value = text STM32H725IGKx @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+part U10 field Value = USB3315C-CP @ sch mux-7_two_roles.kicad_sch
+part U10 flag dnp = no @ sch mux-7_two_roles.kicad_sch
+part U10 flag exclude_from_sim = no @ sch mux-7_two_roles.kicad_sch
+part U10 flag in_bom = yes @ sch mux-7_two_roles.kicad_sch
+part U10 flag on_board = yes @ sch mux-7_two_roles.kicad_sch
+part U10 lib Interface_USB:USB3315C_Lines sheet / symbol Interface_USB:USB3315C_Lines
+part U10 unit 1 sheet / uuid 7360aac8-0000-4000-8000-000000000166 line 507 at 78.74,162.56 rot 0
+part U10 value = text USB3315C-CP @ sch mux-7_two_roles.kicad_sch note "from the Value field"
+pin J1 1 name VBUS unit 1 nc net unconnected-(J1-VBUS-Pad1)
+pin J1 1 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J1 2 name D- unit 1 net /USB_FS_DM
+pin J1 2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J1 3 name D+ unit 1 net /USB_FS_DP
+pin J1 3 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J1 4 name GND unit 1 net GND
+pin J1 4 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J2 1 name VBUS unit 1 nc net unconnected-(J2-VBUS-Pad1)
+pin J2 1 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J2 2 name D- unit 1 net /USB_HS_DM
+pin J2 2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J2 3 name D+ unit 1 net /USB_HS_DP
+pin J2 3 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J2 4 name GND unit 1 net GND
+pin J2 4 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J3 1 name VBUS unit 1 nc net unconnected-(J3-VBUS-Pad1)
+pin J3 1 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J3 2 name D- unit 1 net /USB2_HS_DM
+pin J3 2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J3 3 name D+ unit 1 net /USB2_HS_DP
+pin J3 3 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin J3 4 name GND unit 1 net GND
+pin J3 4 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J4 1 name Pin_1 unit 1 net +3V3
+pin J4 1 type = passive @ sch mux-7_two_roles.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch mux-7_two_roles.kicad_sch
+pin U1 6 name VDD unit 1 net +3V3
+pin U1 6 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U1 7 name VSS unit 1 net GND
+pin U1 7 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U1 24 name PB12 unit 1 alt I2S2_WS net /AUDIO_WS
+pin U1 24 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U1 25 name PB13 unit 1 alt SPI2_SCK net /FLASH_SCK
+pin U1 25 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U1 26 name PB14 unit 1 alt SPI2_MISO net /FLASH_MISO
+pin U1 26 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U1 27 name PB15 unit 1 alt SPI2_MOSI net /FLASH_MOSI
+pin U1 27 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U1 28 name PA8 unit 1 net /FLASH_~{CS}
+pin U1 28 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U2 1 name ~{CS} unit 1 net /FLASH_~{CS}
+pin U2 1 type = input @ sch mux-7_two_roles.kicad_sch
+pin U2 2 name DO unit 1 net /FLASH_MISO
+pin U2 2 type = output @ sch mux-7_two_roles.kicad_sch
+pin U2 3 name ~{WP} unit 1 net +3V3
+pin U2 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U2 4 name GND unit 1 net GND
+pin U2 4 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U2 5 name DI unit 1 net /FLASH_MOSI
+pin U2 5 type = input @ sch mux-7_two_roles.kicad_sch
+pin U2 6 name CLK unit 1 net /FLASH_SCK
+pin U2 6 type = input @ sch mux-7_two_roles.kicad_sch
+pin U2 7 name ~{HOLD} unit 1 net +3V3
+pin U2 7 type = input @ sch mux-7_two_roles.kicad_sch
+pin U2 8 name VCC unit 1 net +3V3
+pin U2 8 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U3 3 name LRCLK unit 1 net /AUDIO_WS
+pin U3 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U4 A1 name VSS unit 1 net GND
+pin U4 A1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U4 B15 name PA12 unit 1 net /USB_FS_DP
+pin U4 B15 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U4 C15 name PA11 unit 1 net /USB_FS_DM
+pin U4 C15 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U4 L2 name PC0 unit 1 net /PHY_STP
+pin U4 L2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U4 M1 name PC2 unit 1 net /PHY_DIR
+pin U4 M1 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U4 M2 name PC3 unit 1 net /PHY_NXT
+pin U4 M2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U4 P1 name VDD unit 1 net +3V3
+pin U4 P1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U5 1 name VBAT unit 1 net +3V3
+pin U5 1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U5 3 name STP unit 1 net /PHY_STP
+pin U5 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U5 4 name DIR unit 1 net /PHY_DIR
+pin U5 4 type = output @ sch mux-7_two_roles.kicad_sch
+pin U5 5 name NXT unit 1 net /PHY_NXT
+pin U5 5 type = output @ sch mux-7_two_roles.kicad_sch
+pin U5 6 name DP unit 1 net /USB_HS_DP
+pin U5 6 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U5 7 name DM unit 1 net /USB_HS_DM
+pin U5 7 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U6 6 name VDD unit 1 net +3V3
+pin U6 6 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U6 7 name VSS unit 1 net GND
+pin U6 7 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U6 16 name PA5 unit 1 alt SPI1_SCK net /LOG_SCK
+pin U6 16 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U6 17 name PA6 unit 1 alt SPI1_MISO net /LOG_MISO
+pin U6 17 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U6 18 name PA7 unit 1 alt SPI1_MOSI net /LOG_MOSI
+pin U6 18 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U6 19 name PB0 unit 1 net /LOG_~{CS}
+pin U6 19 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U6 24 name PB12 unit 1 alt I2S2_WS net /BELL_WS
+pin U6 24 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U7 1 name ~{CS} unit 1 net /LOG_~{CS}
+pin U7 1 type = input @ sch mux-7_two_roles.kicad_sch
+pin U7 2 name DO unit 1 net /LOG_MISO
+pin U7 2 type = output @ sch mux-7_two_roles.kicad_sch
+pin U7 3 name ~{WP} unit 1 net +3V3
+pin U7 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U7 4 name GND unit 1 net GND
+pin U7 4 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U7 5 name DI unit 1 net /LOG_MOSI
+pin U7 5 type = input @ sch mux-7_two_roles.kicad_sch
+pin U7 6 name CLK unit 1 net /LOG_SCK
+pin U7 6 type = input @ sch mux-7_two_roles.kicad_sch
+pin U7 7 name ~{HOLD} unit 1 net +3V3
+pin U7 7 type = input @ sch mux-7_two_roles.kicad_sch
+pin U7 8 name VCC unit 1 net +3V3
+pin U7 8 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U8 1 name VDD unit 1 net +3V3
+pin U8 1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U8 3 name LRCLK unit 1 net /BELL_WS
+pin U8 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U9 A1 name VSS unit 1 net GND
+pin U9 A1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U9 B15 name PA12 unit 1 nc net unconnected-(U9-PA12-PadB15)
+pin U9 B15 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U9 C15 name PA11 unit 1 nc net unconnected-(U9-PA11-PadC15)
+pin U9 C15 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U9 L2 name PC0 unit 1 net /ULPI_STP
+pin U9 L2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U9 M1 name PC2 unit 1 net /ULPI_DIR
+pin U9 M1 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U9 M2 name PC3 unit 1 net /ULPI_NXT
+pin U9 M2 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U9 P1 name VDD unit 1 net +3V3
+pin U9 P1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U10 1 name VBAT unit 1 net +3V3
+pin U10 1 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch mux-7_two_roles.kicad_sch
+pin U10 3 name STP unit 1 net /ULPI_STP
+pin U10 3 type = input @ sch mux-7_two_roles.kicad_sch
+pin U10 4 name DIR unit 1 net /ULPI_DIR
+pin U10 4 type = output @ sch mux-7_two_roles.kicad_sch
+pin U10 5 name NXT unit 1 net /ULPI_NXT
+pin U10 5 type = output @ sch mux-7_two_roles.kicad_sch
+pin U10 6 name DP unit 1 net /USB2_HS_DP
+pin U10 6 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+pin U10 7 name DM unit 1 net /USB2_HS_DM
+pin U10 7 type = bidirectional @ sch mux-7_two_roles.kicad_sch
+sheet / name "" file mux-7_two_roles.kicad_sch uuid /
+source file mux-7_two_roles.kicad_sch
+source tool kicad
+source version 8.0
+symbol Audio_Fixture:Codec description "Audio amplifier with I2S input, test symbol"
+symbol Audio_Fixture:Codec field Description "Audio amplifier with I2S input, test symbol"
+symbol Audio_Fixture:Codec field Reference U
+symbol Audio_Fixture:Codec field Value Codec
+symbol Audio_Fixture:Codec hash 4c7fb0afb2c1685e
+symbol Audio_Fixture:Codec pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Audio_Fixture:Codec pin 2 unit 1 body 1 name GND type power_in style line
+symbol Audio_Fixture:Codec pin 3 unit 1 body 1 name LRCLK type input style line
+symbol Audio_Fixture:Codec units 1
+symbol Connector:USB_B_Lines description "USB Type B connector"
+symbol Connector:USB_B_Lines field Description "USB Type B connector"
+symbol Connector:USB_B_Lines field Reference J
+symbol Connector:USB_B_Lines field Value USB_B_Lines
+symbol Connector:USB_B_Lines hash 809e81d4f05903a7
+symbol Connector:USB_B_Lines pin 1 unit 1 body 1 name VBUS type passive style line
+symbol Connector:USB_B_Lines pin 2 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_B_Lines pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_B_Lines pin 4 unit 1 body 1 name GND type passive style line
+symbol Connector:USB_B_Lines units 1
+symbol Connector_Generic:Conn_01x02 description Connector
+symbol Connector_Generic:Conn_01x02 field Description Connector
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 07268020eaeaa299
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Interface_USB:USB3315C_Lines description "ULPI PHY, some of its pins"
+symbol Interface_USB:USB3315C_Lines field Description "ULPI PHY, some of its pins"
+symbol Interface_USB:USB3315C_Lines field Reference U
+symbol Interface_USB:USB3315C_Lines field Value USB3315C_Lines
+symbol Interface_USB:USB3315C_Lines hash b95b24198ab867c3
+symbol Interface_USB:USB3315C_Lines pin 1 unit 1 body 1 name VBAT type power_in style line
+symbol Interface_USB:USB3315C_Lines pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB3315C_Lines pin 3 unit 1 body 1 name STP type input style line
+symbol Interface_USB:USB3315C_Lines pin 4 unit 1 body 1 name DIR type output style line
+symbol Interface_USB:USB3315C_Lines pin 5 unit 1 body 1 name NXT type output style line
+symbol Interface_USB:USB3315C_Lines pin 6 unit 1 body 1 name DP type bidirectional style line
+symbol Interface_USB:USB3315C_Lines pin 7 unit 1 body 1 name DM type bidirectional style line
+symbol Interface_USB:USB3315C_Lines units 1
+symbol MCU_ST_STM32G0:G0B1_SPI1 description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_SPI1 field Description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_SPI1 field Reference U
+symbol MCU_ST_STM32G0:G0B1_SPI1 field Value G0B1_SPI1
+symbol MCU_ST_STM32G0:G0B1_SPI1 hash 97bad2aeff04a800
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 16 unit 1 body 1 alt SPI1_SCK type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 16 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 17 unit 1 body 1 alt SPI1_MISO type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 17 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 18 unit 1 body 1 alt SPI1_MOSI type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 18 unit 1 body 1 name PA7 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 19 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 24 unit 1 body 1 alt I2S2_WS type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 pin 24 unit 1 body 1 name PB12 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI1 units 1
+symbol MCU_ST_STM32G0:G0B1_SPI2 description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_SPI2 field Description "STM32G0B1, some of its pins"
+symbol MCU_ST_STM32G0:G0B1_SPI2 field Reference U
+symbol MCU_ST_STM32G0:G0B1_SPI2 field Value G0B1_SPI2
+symbol MCU_ST_STM32G0:G0B1_SPI2 hash 38dc4dbd9fd274b2
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 24 unit 1 body 1 alt I2S2_WS type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 24 unit 1 body 1 name PB12 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 25 unit 1 body 1 alt SPI2_SCK type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 25 unit 1 body 1 name PB13 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 26 unit 1 body 1 alt SPI2_MISO type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 26 unit 1 body 1 name PB14 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 27 unit 1 body 1 alt SPI2_MOSI type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 27 unit 1 body 1 name PB15 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 pin 28 unit 1 body 1 name PA8 type bidirectional style line
+symbol MCU_ST_STM32G0:G0B1_SPI2 units 1
+symbol MCU_ST_STM32H7:H725_USB description "STM32H725, some of its pins"
+symbol MCU_ST_STM32H7:H725_USB field Description "STM32H725, some of its pins"
+symbol MCU_ST_STM32H7:H725_USB field Reference U
+symbol MCU_ST_STM32H7:H725_USB field Value H725_USB
+symbol MCU_ST_STM32H7:H725_USB hash 24df4d155db47a85
+symbol MCU_ST_STM32H7:H725_USB pin A1 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32H7:H725_USB pin B15 unit 1 body 1 name PA12 type bidirectional style line
+symbol MCU_ST_STM32H7:H725_USB pin C15 unit 1 body 1 name PA11 type bidirectional style line
+symbol MCU_ST_STM32H7:H725_USB pin L2 unit 1 body 1 name PC0 type bidirectional style line
+symbol MCU_ST_STM32H7:H725_USB pin M1 unit 1 body 1 name PC2 type bidirectional style line
+symbol MCU_ST_STM32H7:H725_USB pin M2 unit 1 body 1 name PC3 type bidirectional style line
+symbol MCU_ST_STM32H7:H725_USB pin P1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32H7:H725_USB units 1
+symbol Memory_Flash:W25Q128JVS description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Reference U
+symbol Memory_Flash:W25Q128JVS field Value W25Q128JVS
+symbol Memory_Flash:W25Q128JVS hash b247f8446fc8fea5
+symbol Memory_Flash:W25Q128JVS pin 1 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:W25Q128JVS pin 2 unit 1 body 1 name DO type output style line
+symbol Memory_Flash:W25Q128JVS pin 3 unit 1 body 1 name ~{WP} type input style line
+symbol Memory_Flash:W25Q128JVS pin 4 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:W25Q128JVS pin 5 unit 1 body 1 name DI type input style line
+symbol Memory_Flash:W25Q128JVS pin 6 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:W25Q128JVS pin 7 unit 1 body 1 name ~{HOLD} type input style line
+symbol Memory_Flash:W25Q128JVS pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:W25Q128JVS units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

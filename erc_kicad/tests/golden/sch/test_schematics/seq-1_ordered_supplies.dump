@@ -1,0 +1,273 @@
+board seq-1_ordered_supplies
+label / power +1V2_A at 99.06,35.56 net +1V2_A
+label / power +1V2_A at 175.26,35.56 net +1V2_A
+label / power +1V2_A at 175.26,38.1 net +1V2_A
+label / power +1V2_A at 175.26,40.64 net +1V2_A
+label / power +1V2_A at 335.28,31.75 net +1V2_A
+label / power +1V2_B at 30.48,62.23 net +1V2_B
+label / power +1V2_B at 137.16,38.1 net +1V2_B
+label / power +1V2_B at 213.36,35.56 net +1V2_B
+label / power +1V2_B at 213.36,38.1 net +1V2_B
+label / power +1V2_B at 213.36,40.64 net +1V2_B
+label / power +3V3 at 60.96,35.56 net +3V3
+label / power +3V3 at 99.06,30.48 net +3V3
+label / power +3V3 at 137.16,35.56 net +3V3
+label / power +3V3 at 175.26,30.48 net +3V3
+label / power +3V3 at 175.26,33.02 net +3V3
+label / power +3V3 at 213.36,30.48 net +3V3
+label / power +3V3 at 213.36,33.02 net +3V3
+label / power +3V3 at 297.18,31.75 net +3V3
+label / power +5V at 30.48,31.75 net +5V
+label / power +5V at 60.96,30.48 net +5V
+label / power +5V at 137.16,30.48 net +5V
+label / power +5V at 259.08,31.75 net +5V
+label / power GND at 30.48,39.37 net GND
+label / power GND at 30.48,69.85 net GND
+label / power GND at 60.96,33.02 net GND
+label / power GND at 99.06,33.02 net GND
+label / power GND at 137.16,33.02 net GND
+label / power GND at 175.26,43.18 net GND
+label / power GND at 213.36,43.18 net GND
+label / power GND at 259.08,39.37 net GND
+label / power GND at 297.18,39.37 net GND
+label / power GND at 335.28,39.37 net GND
+net +1V2_A class = Default @ sch seq-1_ordered_supplies.kicad_sch note "effective net class"
+net +1V2_A kind power
+net +1V2_B class = Default @ sch seq-1_ordered_supplies.kicad_sch note "effective net class"
+net +1V2_B kind power
+net +3V3 class = Default @ sch seq-1_ordered_supplies.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch seq-1_ordered_supplies.kicad_sch note "effective net class"
+net +5V kind power
+net GND class = Default @ sch seq-1_ordered_supplies.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1u @ sch seq-1_ordered_supplies.kicad_sch
+part C1 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part C1 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part C1 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C1 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000079 line 346 at 259.08,35.56 rot 0
+part C1 value = text 1u @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch seq-1_ordered_supplies.kicad_sch
+part C2 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part C2 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part C2 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C2 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000086 line 368 at 297.18,35.56 rot 0
+part C2 value = text 1u @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch seq-1_ordered_supplies.kicad_sch
+part C3 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part C3 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part C3 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C3 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000093 line 390 at 335.28,35.56 rot 0
+part C3 value = text 1u @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch seq-1_ordered_supplies.kicad_sch
+part C4 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part C4 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part C4 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C4 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000100 line 412 at 30.48,66.04 rot 0
+part C4 value = text 1u @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x02 @ sch seq-1_ordered_supplies.kicad_sch
+part J1 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part J1 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part J1 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part J1 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000001 line 118 at 30.48,35.56 rot 0
+part J1 value = text Conn_01x02 @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part U1 field Value = PHY_TWO_SUPPLIES @ sch seq-1_ordered_supplies.kicad_sch
+part U1 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part U1 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part U1 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U1 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U1 lib Interface_Ethernet:PHY_Test sheet / symbol Interface_Ethernet:PHY_Test
+part U1 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000041 line 238 at 182.88,33.02 rot 0
+part U1 value = text PHY_TWO_SUPPLIES @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part U2 field Value = PHY_TWO_SUPPLIES @ sch seq-1_ordered_supplies.kicad_sch
+part U2 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part U2 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part U2 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U2 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U2 lib Interface_Ethernet:PHY_Test sheet / symbol Interface_Ethernet:PHY_Test
+part U2 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000060 line 292 at 220.98,33.02 rot 0
+part U2 value = text PHY_TWO_SUPPLIES @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part U10 field Value = LDO_3V3 @ sch seq-1_ordered_supplies.kicad_sch
+part U10 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part U10 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part U10 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U10 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U10 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U10 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000008 line 140 at 68.58,33.02 rot 0
+part U10 value = text LDO_3V3 @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part U11 field Value = LDO_1V2 @ sch seq-1_ordered_supplies.kicad_sch
+part U11 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part U11 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part U11 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U11 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U11 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U11 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000018 line 170 at 106.68,33.02 rot 0
+part U11 value = text LDO_1V2 @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+part U12 field Value = LDO_1V2 @ sch seq-1_ordered_supplies.kicad_sch
+part U12 flag dnp = no @ sch seq-1_ordered_supplies.kicad_sch
+part U12 flag exclude_from_sim = no @ sch seq-1_ordered_supplies.kicad_sch
+part U12 flag in_bom = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U12 flag on_board = yes @ sch seq-1_ordered_supplies.kicad_sch
+part U12 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U12 unit 1 sheet / uuid fa9ba379-0000-4000-8000-000000000028 line 200 at 144.78,33.02 rot 0
+part U12 value = text LDO_1V2 @ sch seq-1_ordered_supplies.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +5V
+pin C1 1 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C2 1 name "" unit 1 net +3V3
+pin C2 1 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C3 1 name "" unit 1 net +1V2_A
+pin C3 1 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C4 1 name "" unit 1 net +1V2_B
+pin C4 1 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 1 name AVDDH unit 1 net +3V3
+pin U1 1 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 2 name DVDDH unit 1 net +3V3
+pin U1 2 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 3 name DVDDL unit 1 net +1V2_A
+pin U1 3 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 4 name AVDDL unit 1 net +1V2_A
+pin U1 4 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 5 name AVDDL_PLL unit 1 net +1V2_A
+pin U1 5 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U1 6 name GND unit 1 net GND
+pin U1 6 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 1 name AVDDH unit 1 net +3V3
+pin U2 1 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 2 name DVDDH unit 1 net +3V3
+pin U2 2 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 3 name DVDDL unit 1 net +1V2_B
+pin U2 3 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 4 name AVDDL unit 1 net +1V2_B
+pin U2 4 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 5 name AVDDL_PLL unit 1 net +1V2_B
+pin U2 5 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U2 6 name GND unit 1 net GND
+pin U2 6 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U10 1 name VIN unit 1 net +5V
+pin U10 1 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U10 3 name VOUT unit 1 net +3V3
+pin U10 3 type = power_out @ sch seq-1_ordered_supplies.kicad_sch
+pin U11 1 name VIN unit 1 net +3V3
+pin U11 1 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U11 3 name VOUT unit 1 net +1V2_A
+pin U11 3 type = power_out @ sch seq-1_ordered_supplies.kicad_sch
+pin U12 1 name IN unit 1 net +5V
+pin U12 1 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U12 2 name GND unit 1 net GND
+pin U12 2 type = power_in @ sch seq-1_ordered_supplies.kicad_sch
+pin U12 3 name EN unit 1 net +3V3
+pin U12 3 type = input @ sch seq-1_ordered_supplies.kicad_sch
+pin U12 4 name OUT unit 1 net +1V2_B
+pin U12 4 type = power_out @ sch seq-1_ordered_supplies.kicad_sch
+sheet / name "" file seq-1_ordered_supplies.kicad_sch uuid /
+source file seq-1_ordered_supplies.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Interface_Ethernet:PHY_Test description "Ethernet transceiver, test symbol"
+symbol Interface_Ethernet:PHY_Test field Description "Ethernet transceiver, test symbol"
+symbol Interface_Ethernet:PHY_Test field Reference U
+symbol Interface_Ethernet:PHY_Test field Value PHY_Test
+symbol Interface_Ethernet:PHY_Test hash 4acb65c948ba3dc9
+symbol Interface_Ethernet:PHY_Test pin 1 unit 1 body 1 name AVDDH type power_in style line
+symbol Interface_Ethernet:PHY_Test pin 2 unit 1 body 1 name DVDDH type power_in style line
+symbol Interface_Ethernet:PHY_Test pin 3 unit 1 body 1 name DVDDL type power_in style line
+symbol Interface_Ethernet:PHY_Test pin 4 unit 1 body 1 name AVDDL type power_in style line
+symbol Interface_Ethernet:PHY_Test pin 5 unit 1 body 1 name AVDDL_PLL type power_in style line
+symbol Interface_Ethernet:PHY_Test pin 6 unit 1 body 1 name GND type power_in style line
+symbol Interface_Ethernet:PHY_Test units 1
+symbol Regulator_Linear:LDO_EN_Test description "Low dropout regulator with enable, test symbol"
+symbol Regulator_Linear:LDO_EN_Test field Description "Low dropout regulator with enable, test symbol"
+symbol Regulator_Linear:LDO_EN_Test field Reference U
+symbol Regulator_Linear:LDO_EN_Test field Value LDO_EN_Test
+symbol Regulator_Linear:LDO_EN_Test hash 1397a0b6fd00f81b
+symbol Regulator_Linear:LDO_EN_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Linear:LDO_EN_Test pin 4 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_EN_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol power:+1V2_A description "Power symbol +1V2_A"
+symbol power:+1V2_A field Description "Power symbol +1V2_A"
+symbol power:+1V2_A field Reference "#PWR"
+symbol power:+1V2_A field Value +1V2_A
+symbol power:+1V2_A hash 8ecfeddee059c2d0
+symbol power:+1V2_A pin 1 unit 1 body 1 name +1V2_A type power_in style line
+symbol power:+1V2_A units 1 power global
+symbol power:+1V2_B description "Power symbol +1V2_B"
+symbol power:+1V2_B field Description "Power symbol +1V2_B"
+symbol power:+1V2_B field Reference "#PWR"
+symbol power:+1V2_B field Value +1V2_B
+symbol power:+1V2_B hash 1280a648c63dfebb
+symbol power:+1V2_B pin 1 unit 1 body 1 name +1V2_B type power_in style line
+symbol power:+1V2_B units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

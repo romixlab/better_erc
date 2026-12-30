@@ -1,0 +1,225 @@
+board pin-7_hot_fuses
+label / power +5V at 30.48,46.99 net +5V
+label / power +5V at 66.04,46.99 net +5V
+label / power +5V at 137.16,46.99 net +5V
+label / power +5V at 215.9,46.99 net +5V
+label / power +5V_A at 66.04,54.61 net +5V_A
+label / power +5V_A at 86.36,46.99 net +5V_A
+label / power +5V_A at 106.68,46.99 net +5V_A
+label / power +5V_B at 137.16,54.61 net +5V_B
+label / power +5V_B at 157.48,46.99 net +5V_B
+label / power +5V_B at 177.8,46.99 net +5V_B
+label / power +5V_C at 215.9,54.61 net +5V_C
+label / power +5V_C at 236.22,46.99 net +5V_C
+label / power +5V_C at 256.54,46.99 net +5V_C
+label / power GND at 30.48,54.61 net GND
+label / power GND at 86.36,54.61 net GND
+label / power GND at 106.68,54.61 net GND
+label / power GND at 157.48,54.61 net GND
+label / power GND at 177.8,54.61 net GND
+label / power GND at 236.22,54.61 net GND
+label / power GND at 256.54,54.61 net GND
+net +5V class = Default @ sch pin-7_hot_fuses.kicad_sch note "effective net class"
+net +5V kind power
+net +5V_A class = Default @ sch pin-7_hot_fuses.kicad_sch note "effective net class"
+net +5V_A kind power
+net +5V_B class = Default @ sch pin-7_hot_fuses.kicad_sch note "effective net class"
+net +5V_B kind power
+net +5V_C class = Default @ sch pin-7_hot_fuses.kicad_sch note "effective net class"
+net +5V_C kind power
+net GND class = Default @ sch pin-7_hot_fuses.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 10u @ sch pin-7_hot_fuses.kicad_sch
+part C1 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part C1 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part C1 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000018 line 148 at 86.36,50.8 rot 0
+part C1 value = text 10u @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part C2 field Value = 10u @ sch pin-7_hot_fuses.kicad_sch
+part C2 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part C2 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part C2 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000039 line 215 at 157.48,50.8 rot 0
+part C2 value = text 10u @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part C3 field Value = 10u @ sch pin-7_hot_fuses.kicad_sch
+part C3 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part C3 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part C3 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part C3 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000060 line 282 at 236.22,50.8 rot 0
+part C3 value = text 10u @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part F1 field Mpn1 = 0468001.NR @ sch pin-7_hot_fuses.kicad_sch
+part F1 field Value = 1A @ sch pin-7_hot_fuses.kicad_sch
+part F1 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part F1 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part F1 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part F1 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part F1 lib Device:Fuse sheet / symbol Device:Fuse
+part F1 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000011 line 125 at 66.04,50.8 rot 0
+part F1 value = qty 1 A @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part F2 field Mpn1 = 0685T1000-01 @ sch pin-7_hot_fuses.kicad_sch
+part F2 field Value = 1A @ sch pin-7_hot_fuses.kicad_sch
+part F2 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part F2 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part F2 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part F2 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part F2 lib Device:Fuse sheet / symbol Device:Fuse
+part F2 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000032 line 192 at 137.16,50.8 rot 0
+part F2 value = qty 1 A @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part F3 field Mpn1 = 0468001.NR @ sch pin-7_hot_fuses.kicad_sch
+part F3 field Value = 1A @ sch pin-7_hot_fuses.kicad_sch
+part F3 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part F3 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part F3 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part F3 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part F3 lib Device:Fuse sheet / symbol Device:Fuse
+part F3 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000053 line 259 at 215.9,50.8 rot 0
+part F3 value = qty 1 A @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part J1 field Value = "5V IN" @ sch pin-7_hot_fuses.kicad_sch
+part J1 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part J1 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part J1 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000001 line 100 at 30.48,50.8 rot 0
+part J1 value = qty 5 V @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part R1 field Value = 1k @ sch pin-7_hot_fuses.kicad_sch
+part R1 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part R1 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part R1 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part R1 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000025 line 170 at 106.68,50.8 rot 0
+part R1 value = text 1k @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part R2 field Value = 1k @ sch pin-7_hot_fuses.kicad_sch
+part R2 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part R2 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part R2 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part R2 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000046 line 237 at 177.8,50.8 rot 0
+part R2 value = text 1k @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+part R3 field Value = 1k @ sch pin-7_hot_fuses.kicad_sch
+part R3 flag dnp = no @ sch pin-7_hot_fuses.kicad_sch
+part R3 flag exclude_from_sim = no @ sch pin-7_hot_fuses.kicad_sch
+part R3 flag in_bom = yes @ sch pin-7_hot_fuses.kicad_sch
+part R3 flag on_board = yes @ sch pin-7_hot_fuses.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 70070002-0000-4000-8000-000000000067 line 304 at 256.54,50.8 rot 0
+part R3 value = text 1k @ sch pin-7_hot_fuses.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +5V_A
+pin C1 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin C2 1 name "" unit 1 net +5V_B
+pin C2 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin C3 1 name "" unit 1 net +5V_C
+pin C3 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F1 1 name "" unit 1 net +5V
+pin F1 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F1 2 name "" unit 1 net +5V_A
+pin F1 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F2 1 name "" unit 1 net +5V
+pin F2 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F2 2 name "" unit 1 net +5V_B
+pin F2 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F3 1 name "" unit 1 net +5V
+pin F3 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin F3 2 name "" unit 1 net +5V_C
+pin F3 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R1 1 name "" unit 1 net +5V_A
+pin R1 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R2 1 name "" unit 1 net +5V_B
+pin R2 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R3 1 name "" unit 1 net +5V_C
+pin R3 1 type = passive @ sch pin-7_hot_fuses.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch pin-7_hot_fuses.kicad_sch
+sheet / name "" file pin-7_hot_fuses.kicad_sch uuid /
+source file pin-7_hot_fuses.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Fuse description Fuse
+symbol Device:Fuse field Description Fuse
+symbol Device:Fuse field Reference F
+symbol Device:Fuse field Value Fuse
+symbol Device:Fuse hash 4c2032b7121ecab6
+symbol Device:Fuse pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 221d3a9d53589a57
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+5V_A description "Power symbol +5V_A"
+symbol power:+5V_A field Description "Power symbol +5V_A"
+symbol power:+5V_A field Reference "#PWR"
+symbol power:+5V_A field Value +5V_A
+symbol power:+5V_A hash 4ee83eb66b202ce7
+symbol power:+5V_A pin 1 unit 1 body 1 name +5V_A type power_in style line
+symbol power:+5V_A units 1 power global
+symbol power:+5V_B description "Power symbol +5V_B"
+symbol power:+5V_B field Description "Power symbol +5V_B"
+symbol power:+5V_B field Reference "#PWR"
+symbol power:+5V_B field Value +5V_B
+symbol power:+5V_B hash 5a18b221594db6f4
+symbol power:+5V_B pin 1 unit 1 body 1 name +5V_B type power_in style line
+symbol power:+5V_B units 1 power global
+symbol power:+5V_C description "Power symbol +5V_C"
+symbol power:+5V_C field Description "Power symbol +5V_C"
+symbol power:+5V_C field Reference "#PWR"
+symbol power:+5V_C field Value +5V_C
+symbol power:+5V_C hash 1f7f998f865f7d49
+symbol power:+5V_C pin 1 unit 1 body 1 name +5V_C type power_in style line
+symbol power:+5V_C units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

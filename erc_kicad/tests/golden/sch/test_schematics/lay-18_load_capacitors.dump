@@ -1,0 +1,241 @@
+board lay-18_load_capacitors
+fp C1 gfx F.CrtYd width 0.05 rect 102.525,115.275 105.475,116.725
+fp C1 gfx F.Fab width 0.1 rect 103.2,115.6 104.8,116.4
+fp C1 lib Capacitor_SMD:C_0603_1608Metric value 12p side front at 104,116 rot 0 mount smd
+fp C1 text F.Fab 12p at 104,117.725 size 1
+fp C1 text F.SilkS C1 at 104,114.275 size 1
+fp C2 gfx F.CrtYd width 0.05 rect 114.525,115.275 117.475,116.725
+fp C2 gfx F.Fab width 0.1 rect 115.2,115.6 116.8,116.4
+fp C2 lib Capacitor_SMD:C_0603_1608Metric value 12p side front at 116,116 rot 0 mount smd
+fp C2 text F.Fab 12p at 116,117.725 size 1
+fp C2 text F.SilkS C2 at 116,114.275 size 1
+fp C3 gfx F.CrtYd width 0.05 rect 132.525,115.275 135.475,116.725
+fp C3 gfx F.Fab width 0.1 rect 133.2,115.6 134.8,116.4
+fp C3 lib Capacitor_SMD:C_0603_1608Metric value 12p side front at 134,116 rot 0 mount smd
+fp C3 text F.Fab 12p at 134,117.725 size 1
+fp C3 text F.SilkS C3 at 134,114.275 size 1
+fp C4 gfx F.CrtYd width 0.05 rect 144.525,115.275 147.475,116.725
+fp C4 gfx F.Fab width 0.1 rect 145.2,115.6 146.8,116.4
+fp C4 lib Capacitor_SMD:C_0603_1608Metric value 12p side front at 146,116 rot 0 mount smd
+fp C4 text F.Fab 12p at 146,117.725 size 1
+fp C4 text F.SilkS C4 at 146,114.275 size 1
+fp R1 gfx F.CrtYd width 0.05 rect 123.525,121.275 126.475,122.725
+fp R1 gfx F.Fab width 0.1 rect 124.2,121.6 125.8,122.4
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 125,122 rot 0 mount smd
+fp R1 text F.Fab 10k at 125,123.725 size 1
+fp R1 text F.SilkS R1 at 125,120.275 size 1
+fp R2 gfx F.CrtYd width 0.05 rect 127.525,121.275 130.475,122.725
+fp R2 gfx F.Fab width 0.1 rect 128.2,121.6 129.8,122.4
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 129,122 rot 0 mount smd
+fp R2 text F.Fab 10k at 129,123.725 size 1
+fp R2 text F.SilkS R2 at 129,120.275 size 1
+fp Y1 gfx F.CrtYd width 0.05 rect 106.9,108.15 113.1,111.85
+fp Y1 gfx F.Fab width 0.1 rect 107.5,108.4 112.5,111.6
+fp Y1 lib Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm value 16MHz side front at 110,110 rot 0 mount smd
+fp Y1 text F.Fab 16MHz at 110,112.85 size 1
+fp Y1 text F.SilkS Y1 at 110,107.15 size 1
+fp Y2 gfx F.CrtYd width 0.05 rect 136.9,108.15 143.1,111.85
+fp Y2 gfx F.Fab width 0.1 rect 137.5,108.4 142.5,111.6
+fp Y2 lib Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm value 16MHz side front at 140,110 rot 0 mount smd
+fp Y2 text F.Fab 16MHz at 140,112.85 size 1
+fp Y2 text F.SilkS Y2 at 140,107.15 size 1
+gfx Edge.Cuts width 0.1 rect 100,100 152,126
+label / local GND at 38.1,80.01 net /GND
+label / local GND at 88.9,41.91 net /GND
+label / local GND at 139.7,41.91 net /GND
+label / local GND at 139.7,80.01 net /GND
+label / local GND at 190.5,41.91 net /GND
+label / local GND at 190.5,80.01 net /GND
+label / local SIG at 38.1,72.39 net /SIG
+label / local SIG at 190.5,34.29 net /SIG
+label / local XTAL1_IN at 34.29,38.1 net /XTAL1_IN
+label / local XTAL1_IN at 88.9,34.29 net /XTAL1_IN
+label / local XTAL1_OUT at 41.91,38.1 net /XTAL1_OUT
+label / local XTAL1_OUT at 139.7,34.29 net /XTAL1_OUT
+label / local XTAL2_IN at 85.09,76.2 net /XTAL2_IN
+label / local XTAL2_IN at 139.7,72.39 net /XTAL2_IN
+label / local XTAL2_OUT at 92.71,76.2 net /XTAL2_OUT
+label / local XTAL2_OUT at 190.5,72.39 net /XTAL2_OUT
+layer 0 F.Cu signal
+layer 1 In1.Cu signal
+layer 2 In2.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-18_load_capacitors.kicad_pcb
+net /GND class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /SIG kind named
+net /XTAL1_IN class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /XTAL1_IN kind named
+net /XTAL1_OUT class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /XTAL1_OUT kind named
+net /XTAL2_IN class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /XTAL2_IN kind named
+net /XTAL2_OUT class = Default @ sch lay-18_load_capacitors.kicad_sch note "effective net class"
+net /XTAL2_OUT kind named
+pad C1 1 kind smd shape rect at 103.175,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /XTAL1_IN
+pad C1 2 kind smd shape rect at 104.825,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C2 1 kind smd shape rect at 115.175,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /XTAL1_OUT
+pad C2 2 kind smd shape rect at 116.825,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C3 1 kind smd shape rect at 133.175,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /XTAL2_IN
+pad C3 2 kind smd shape rect at 134.825,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C4 1 kind smd shape rect at 145.175,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /XTAL2_OUT
+pad C4 2 kind smd shape rect at 146.825,116 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R1 1 kind smd shape rect at 124.175,122 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 125.825,122 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 128.175,122 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R2 2 kind smd shape rect at 129.825,122 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad Y1 1 kind smd shape rect at 108.15,110 rot 0 size 2,2.4 layers F.Cu,F.Paste,F.Mask net /XTAL1_IN
+pad Y1 2 kind smd shape rect at 111.85,110 rot 0 size 2,2.4 layers F.Cu,F.Paste,F.Mask net /XTAL1_OUT
+pad Y2 1 kind smd shape rect at 138.15,110 rot 0 size 2,2.4 layers F.Cu,F.Paste,F.Mask net /XTAL2_IN
+pad Y2 2 kind smd shape rect at 141.85,110 rot 0 size 2,2.4 layers F.Cu,F.Paste,F.Mask net /XTAL2_OUT
+part C1 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part C1 field Value = 12p @ sch lay-18_load_capacitors.kicad_sch
+part C1 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part C1 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part C1 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000007 line 48 at 88.9,38.1 rot 0
+part C1 value = text 12p @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part C2 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part C2 field Value = 12p @ sch lay-18_load_capacitors.kicad_sch
+part C2 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part C2 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part C2 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000012 line 57 at 139.7,38.1 rot 0
+part C2 value = text 12p @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part C3 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part C3 field Value = 12p @ sch lay-18_load_capacitors.kicad_sch
+part C3 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part C3 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part C3 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part C3 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000032 line 93 at 139.7,76.2 rot 0
+part C3 value = text 12p @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part C4 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part C4 field Value = 12p @ sch lay-18_load_capacitors.kicad_sch
+part C4 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part C4 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part C4 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part C4 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000037 line 102 at 190.5,76.2 rot 0
+part C4 value = text 12p @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part R1 field Value = 10k @ sch lay-18_load_capacitors.kicad_sch
+part R1 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part R1 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part R1 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000017 line 66 at 190.5,38.1 rot 0
+part R1 value = text 10k @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-18_load_capacitors.kicad_sch
+part R2 field Value = 10k @ sch lay-18_load_capacitors.kicad_sch
+part R2 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part R2 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part R2 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000022 line 75 at 38.1,76.2 rot 0
+part R2 value = text 10k @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part Y1 field Footprint = Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm @ sch lay-18_load_capacitors.kicad_sch
+part Y1 field Value = 16MHz @ sch lay-18_load_capacitors.kicad_sch
+part Y1 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part Y1 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part Y1 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part Y1 lib Device:Crystal sheet / symbol Device:Crystal
+part Y1 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000002 line 39 at 38.1,38.1 rot 0
+part Y1 value = qty 16000000 Hz @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+part Y2 field Footprint = Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm @ sch lay-18_load_capacitors.kicad_sch
+part Y2 field Value = 16MHz @ sch lay-18_load_capacitors.kicad_sch
+part Y2 flag dnp = no @ sch lay-18_load_capacitors.kicad_sch
+part Y2 flag exclude_from_sim = no @ sch lay-18_load_capacitors.kicad_sch
+part Y2 flag in_bom = yes @ sch lay-18_load_capacitors.kicad_sch
+part Y2 flag on_board = yes @ sch lay-18_load_capacitors.kicad_sch
+part Y2 lib Device:Crystal sheet / symbol Device:Crystal
+part Y2 unit 1 sheet / uuid 1a181000-0000-4000-8000-000000000027 line 84 at 88.9,76.2 rot 0
+part Y2 value = qty 16000000 Hz @ sch lay-18_load_capacitors.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pcbnet /XTAL1_IN
+pcbnet /XTAL1_OUT
+pcbnet /XTAL2_IN
+pcbnet /XTAL2_OUT
+pin C1 1 name "" unit 1 net /XTAL1_IN
+pin C1 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C2 1 name "" unit 1 net /XTAL1_OUT
+pin C2 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C3 1 name "" unit 1 net /XTAL2_IN
+pin C3 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C3 2 name "" unit 1 net /GND
+pin C3 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C4 1 name "" unit 1 net /XTAL2_OUT
+pin C4 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin C4 2 name "" unit 1 net /GND
+pin C4 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin R2 1 name "" unit 1 net /SIG
+pin R2 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin Y1 1 name 1 unit 1 net /XTAL1_IN
+pin Y1 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin Y1 2 name 2 unit 1 net /XTAL1_OUT
+pin Y1 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin Y2 1 name 1 unit 1 net /XTAL2_IN
+pin Y2 1 type = passive @ sch lay-18_load_capacitors.kicad_sch
+pin Y2 2 name 2 unit 1 net /XTAL2_OUT
+pin Y2 2 type = passive @ sch lay-18_load_capacitors.kicad_sch
+sheet / name "" file lay-18_load_capacitors.kicad_sch uuid /
+source file lay-18_load_capacitors.kicad_pcb
+source file lay-18_load_capacitors.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Crystal description "Two pin crystal"
+symbol Device:Crystal field Description "Two pin crystal"
+symbol Device:Crystal field Reference Y
+symbol Device:Crystal field Value Crystal
+symbol Device:Crystal hash 396cdab4106138cc
+symbol Device:Crystal pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:Crystal pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:Crystal units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+track B.Cu 146,114 146,118 width 0.2 net /SIG
+track F.Cu 104,114 104,118 width 0.2 net /SIG
+track F.Cu 131.675,114 131.675,118 width 0.2 net /SIG
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill In1.Cu 4 100.5,100.5 151.5,100.5 151.5,125.5 100.5,125.5 outline 100.5,100.5 151.5,100.5 151.5,125.5 100.5,125.5

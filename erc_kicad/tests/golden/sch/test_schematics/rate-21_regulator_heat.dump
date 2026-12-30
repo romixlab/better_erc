@@ -166,14 +166,14 @@ part U6 flag on_board = yes @ sch rate-21_regulator_heat.kicad_sch
 part U6 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
 part U6 unit 1 sheet / uuid 3c210000-0000-4000-8000-000000000093 line 412 at 187.96,88.9 rot 0
 part U6 value = text AP2112K-3.3TRG1 @ sch rate-21_regulator_heat.kicad_sch note "from the Value field"
-part U7 field Value = TLV75533PDBVR @ sch rate-21_regulator_heat.kicad_sch
+part U7 field Value = TLV75533PDQNR @ sch rate-21_regulator_heat.kicad_sch
 part U7 flag dnp = no @ sch rate-21_regulator_heat.kicad_sch
 part U7 flag exclude_from_sim = no @ sch rate-21_regulator_heat.kicad_sch
 part U7 flag in_bom = yes @ sch rate-21_regulator_heat.kicad_sch
 part U7 flag on_board = yes @ sch rate-21_regulator_heat.kicad_sch
 part U7 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
 part U7 unit 1 sheet / uuid 3c210000-0000-4000-8000-000000000110 line 464 at 279.4,88.9 rot 0
-part U7 value = text TLV75533PDBVR @ sch rate-21_regulator_heat.kicad_sch note "from the Value field"
+part U7 value = text TLV75533PDQNR @ sch rate-21_regulator_heat.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net +3V3_A
 pin C1 1 type = passive @ sch rate-21_regulator_heat.kicad_sch
 pin C1 2 name "" unit 1 net GND

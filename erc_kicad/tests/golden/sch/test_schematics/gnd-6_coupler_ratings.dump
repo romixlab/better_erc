@@ -1,0 +1,355 @@
+board gnd-6_coupler_ratings
+label / local LED1 at 53.34,81.28 net /LED1
+label / local LED1 at 93.98,73.66 net /LED1
+label / local LED2 at 53.34,114.3 net /LED2
+label / local LED2 at 142.24,106.68 net /LED2
+label / local LED3 at 101.6,114.3 net /LED3
+label / local LED3 at 142.24,114.3 net /LED3
+label / local LED4 at 53.34,147.32 net /LED4
+label / local LED4 at 93.98,139.7 net /LED4
+label / local OUT1 at 109.22,73.66 net /OUT1
+label / local OUT1 at 149.86,81.28 net /OUT1
+label / local OUT1 at 198.12,73.66 net /OUT1
+label / local OUT2 at 157.48,109.22 net /OUT2
+label / local OUT2 at 198.12,106.68 net /OUT2
+label / local OUT3 at 157.48,111.76 net /OUT3
+label / local OUT3 at 198.12,114.3 net /OUT3
+label / local OUT4 at 109.22,139.7 net /OUT4
+label / local OUT4 at 149.86,147.32 net /OUT4
+label / local OUT4 at 198.12,139.7 net /OUT4
+label / local VDD_ISO at 101.6,40.64 net /VDD_ISO
+label / local VDD_ISO at 149.86,73.66 net /VDD_ISO
+label / local VDD_ISO at 149.86,139.7 net /VDD_ISO
+label / local VDD_ISO at 157.48,106.68 net /VDD_ISO
+label / local VDD_ISO at 198.12,40.64 net /VDD_ISO
+label / power +3V3 at 53.34,40.64 net +3V3
+label / power +3V3 at 53.34,73.66 net +3V3
+label / power +3V3 at 53.34,106.68 net +3V3
+label / power +3V3 at 53.34,139.7 net +3V3
+label / power +3V3 at 101.6,106.68 net +3V3
+label / power +3V3 at 149.86,40.64 net +3V3
+label / power GND at 53.34,48.26 net GND
+label / power GND at 93.98,76.2 net GND
+label / power GND at 93.98,142.24 net GND
+label / power GND at 142.24,109.22 net GND
+label / power GND at 142.24,111.76 net GND
+label / power GND at 149.86,48.26 net GND
+label / power GND_ISO at 101.6,48.26 net GND_ISO
+label / power GND_ISO at 109.22,76.2 net GND_ISO
+label / power GND_ISO at 109.22,142.24 net GND_ISO
+label / power GND_ISO at 157.48,114.3 net GND_ISO
+label / power GND_ISO at 198.12,48.26 net GND_ISO
+label / power GND_ISO at 198.12,81.28 net GND_ISO
+label / power GND_ISO at 198.12,147.32 net GND_ISO
+net +3V3 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net +3V3 kind power
+net /LED1 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /LED1 kind named
+net /LED2 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /LED2 kind named
+net /LED3 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /LED3 kind named
+net /LED4 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /LED4 kind named
+net /OUT1 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /OUT1 kind named
+net /OUT2 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /OUT2 kind named
+net /OUT3 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /OUT3 kind named
+net /OUT4 class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /OUT4 kind named
+net /VDD_ISO class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net /VDD_ISO kind named
+net GND class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net GND kind power
+net GND_ISO class = Default @ sch gnd-6_coupler_ratings.kicad_sch note "effective net class"
+net GND_ISO kind power
+part C1 field Value = 100n @ sch gnd-6_coupler_ratings.kicad_sch
+part C1 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part C1 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part C1 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part C1 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000014 line 137 at 149.86,44.45 rot 0
+part C1 value = text 100n @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch gnd-6_coupler_ratings.kicad_sch
+part C2 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part C2 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part C2 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part C2 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000021 line 159 at 198.12,44.45 rot 0
+part C2 value = text 100n @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part J1 field Value = 3V3_IN @ sch gnd-6_coupler_ratings.kicad_sch
+part J1 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J1 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J1 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J1 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000001 line 99 at 53.34,44.45 rot 0
+part J1 value = text 3V3_IN @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part J2 field Value = ISO_IN @ sch gnd-6_coupler_ratings.kicad_sch
+part J2 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J2 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J2 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J2 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000008 line 121 at 101.6,44.45 rot 0
+part J2 value = text ISO_IN @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part J3 field Value = OUT1 @ sch gnd-6_coupler_ratings.kicad_sch
+part J3 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J3 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J3 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J3 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000049 line 228 at 198.12,77.47 rot 0
+part J3 value = text OUT1 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part J4 field Value = OUT23 @ sch gnd-6_coupler_ratings.kicad_sch
+part J4 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J4 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J4 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J4 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000087 line 317 at 198.12,110.49 rot 0
+part J4 value = text OUT23 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part J5 field Value = OUT4 @ sch gnd-6_coupler_ratings.kicad_sch
+part J5 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J5 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part J5 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J5 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000114 line 380 at 198.12,143.51 rot 0
+part J5 value = text OUT4 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R1 field Value = 470 @ sch gnd-6_coupler_ratings.kicad_sch
+part R1 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R1 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R1 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R1 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000027 line 175 at 53.34,77.47 rot 0
+part R1 value = text 470 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch gnd-6_coupler_ratings.kicad_sch
+part R2 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R2 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R2 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R2 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000044 line 218 at 149.86,77.47 rot 0
+part R2 value = text 10k @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R3 field Value = 470 @ sch gnd-6_coupler_ratings.kicad_sch
+part R3 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R3 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R3 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R3 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000055 line 244 at 53.34,110.49 rot 0
+part R3 value = text 470 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R4 field Value = 470 @ sch gnd-6_coupler_ratings.kicad_sch
+part R4 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R4 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R4 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R4 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000061 line 260 at 101.6,110.49 rot 0
+part R4 value = text 470 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R5 field Value = 470 @ sch gnd-6_coupler_ratings.kicad_sch
+part R5 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R5 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R5 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R5 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000092 line 327 at 53.34,143.51 rot 0
+part R5 value = text 470 @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch gnd-6_coupler_ratings.kicad_sch
+part R6 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R6 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part R6 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R6 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000109 line 370 at 149.86,143.51 rot 0
+part R6 value = text 10k @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part U1 field Mpn1 = ISOM8600DFGR @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 field Value = ISOM8600DFGR @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U1 lib Isolator:Opto_Switch_Test sheet / symbol Isolator:Opto_Switch_Test
+part U1 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000033 line 191 at 101.6,76.2 rot 0
+part U1 value = text ISOM8600DFGR @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part U2 field Mpn1 = TLP2270(TP4,E @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 field Value = TLP2270(TP4,E @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U2 lib Isolator:Photocoupler_2CH_Test sheet / symbol Isolator:Photocoupler_2CH_Test
+part U2 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000067 line 276 at 149.86,110.49 rot 0
+part U2 value = text TLP2270(TP4,E @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+part U3 field Mpn1 = VO1400AEFTR @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 field Value = VO1400AEFTR @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 flag dnp = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 flag exclude_from_sim = no @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 flag in_bom = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 flag on_board = yes @ sch gnd-6_coupler_ratings.kicad_sch
+part U3 lib Isolator:Opto_Switch_Test sheet / symbol Isolator:Opto_Switch_Test
+part U3 unit 1 sheet / uuid 60d6c0b1-0000-4000-8000-000000000098 line 343 at 101.6,142.24 rot 0
+part U3 value = text VO1400AEFTR @ sch gnd-6_coupler_ratings.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3
+pin C1 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin C2 1 name "" unit 1 net /VDD_ISO
+pin C2 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin C2 2 name "" unit 1 net GND_ISO
+pin C2 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /VDD_ISO
+pin J2 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND_ISO
+pin J2 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /OUT1
+pin J3 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND_ISO
+pin J3 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /OUT2
+pin J4 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /OUT3
+pin J4 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /OUT4
+pin J5 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND_ISO
+pin J5 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R1 2 name "" unit 1 net /LED1
+pin R1 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R2 1 name "" unit 1 net /VDD_ISO
+pin R2 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R2 2 name "" unit 1 net /OUT1
+pin R2 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R3 2 name "" unit 1 net /LED2
+pin R3 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R4 2 name "" unit 1 net /LED3
+pin R4 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R5 2 name "" unit 1 net /LED4
+pin R5 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R6 1 name "" unit 1 net /VDD_ISO
+pin R6 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin R6 2 name "" unit 1 net /OUT4
+pin R6 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U1 1 name AN unit 1 net /LED1
+pin U1 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U1 2 name CAT unit 1 net GND
+pin U1 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U1 3 name S2 unit 1 net GND_ISO
+pin U1 3 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U1 4 name S1 unit 1 net /OUT1
+pin U1 4 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 1 name A1 unit 1 net /LED2
+pin U2 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 2 name K1 unit 1 net GND
+pin U2 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 3 name K2 unit 1 net GND
+pin U2 3 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 4 name A2 unit 1 net /LED3
+pin U2 4 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 5 name GND unit 1 net GND_ISO
+pin U2 5 type = power_in @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 6 name VO2 unit 1 net /OUT3
+pin U2 6 type = output @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 7 name VO1 unit 1 net /OUT2
+pin U2 7 type = output @ sch gnd-6_coupler_ratings.kicad_sch
+pin U2 8 name VDD unit 1 net /VDD_ISO
+pin U2 8 type = power_in @ sch gnd-6_coupler_ratings.kicad_sch
+pin U3 1 name AN unit 1 net /LED4
+pin U3 1 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U3 2 name CAT unit 1 net GND
+pin U3 2 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U3 3 name S2 unit 1 net GND_ISO
+pin U3 3 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+pin U3 4 name S1 unit 1 net /OUT4
+pin U3 4 type = passive @ sch gnd-6_coupler_ratings.kicad_sch
+sheet / name "" file gnd-6_coupler_ratings.kicad_sch uuid /
+source file gnd-6_coupler_ratings.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Isolator:Opto_Switch_Test description "Isolated switch with an opto-emulator input, test symbol"
+symbol Isolator:Opto_Switch_Test field Description "Isolated switch with an opto-emulator input, test symbol"
+symbol Isolator:Opto_Switch_Test field Reference U
+symbol Isolator:Opto_Switch_Test field Value Opto_Switch_Test
+symbol Isolator:Opto_Switch_Test hash 43e8598c1182237a
+symbol Isolator:Opto_Switch_Test pin 1 unit 1 body 1 name AN type passive style line
+symbol Isolator:Opto_Switch_Test pin 2 unit 1 body 1 name CAT type passive style line
+symbol Isolator:Opto_Switch_Test pin 3 unit 1 body 1 name S2 type passive style line
+symbol Isolator:Opto_Switch_Test pin 4 unit 1 body 1 name S1 type passive style line
+symbol Isolator:Opto_Switch_Test units 1
+symbol Isolator:Photocoupler_2CH_Test description "Photocoupler, two channels, logic output, test symbol"
+symbol Isolator:Photocoupler_2CH_Test field Description "Photocoupler, two channels, logic output, test symbol"
+symbol Isolator:Photocoupler_2CH_Test field Reference U
+symbol Isolator:Photocoupler_2CH_Test field Value Photocoupler_2CH_Test
+symbol Isolator:Photocoupler_2CH_Test hash b1ca2354c50f8b22
+symbol Isolator:Photocoupler_2CH_Test pin 1 unit 1 body 1 name A1 type passive style line
+symbol Isolator:Photocoupler_2CH_Test pin 2 unit 1 body 1 name K1 type passive style line
+symbol Isolator:Photocoupler_2CH_Test pin 3 unit 1 body 1 name K2 type passive style line
+symbol Isolator:Photocoupler_2CH_Test pin 4 unit 1 body 1 name A2 type passive style line
+symbol Isolator:Photocoupler_2CH_Test pin 5 unit 1 body 1 name GND type power_in style line
+symbol Isolator:Photocoupler_2CH_Test pin 6 unit 1 body 1 name VO2 type output style line
+symbol Isolator:Photocoupler_2CH_Test pin 7 unit 1 body 1 name VO1 type output style line
+symbol Isolator:Photocoupler_2CH_Test pin 8 unit 1 body 1 name VDD type power_in style line
+symbol Isolator:Photocoupler_2CH_Test units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 073deafec33728df
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 65116084a432e28f
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+symbol power:GND_ISO description "Power symbol"
+symbol power:GND_ISO field Description "Power symbol"
+symbol power:GND_ISO field Reference "#PWR"
+symbol power:GND_ISO field Value GND_ISO
+symbol power:GND_ISO hash df11684fd7e097cf
+symbol power:GND_ISO pin 1 unit 1 body 1 name GND_ISO type power_in style line
+symbol power:GND_ISO units 1 power global

@@ -1,0 +1,283 @@
+board eth-11_rmii_outputs
+label / local E1_CRS_DV at 43.18,58.42 net /E1_CRS_DV
+label / local E1_CRS_DV at 220.98,53.34 net /E1_CRS_DV
+label / local E1_MDC at 43.18,50.8 net /E1_MDC
+label / local E1_MDC at 220.98,45.72 net /E1_MDC
+label / local E1_MDIO at 43.18,48.26 net /E1_MDIO
+label / local E1_MDIO at 101.6,49.53 net /E1_MDIO
+label / local E1_MDIO at 220.98,43.18 net /E1_MDIO
+label / local E1_RXD0 at 43.18,53.34 net /E1_RXD0
+label / local E1_RXD0 at 220.98,48.26 net /E1_RXD0
+label / local E1_RXD1 at 43.18,55.88 net /E1_RXD1
+label / local E1_RXD1 at 220.98,50.8 net /E1_RXD1
+label / local E2_CRS_DV at 177.8,125.73 net /E2_CRS_DV
+label / local E2_CRS_DV at 220.98,129.54 net /E2_CRS_DV
+label / local E2_MDC at 43.18,127 net /E2_MDC
+label / local E2_MDC at 220.98,121.92 net /E2_MDC
+label / local E2_MDIO at 43.18,124.46 net /E2_MDIO
+label / local E2_MDIO at 101.6,125.73 net /E2_MDIO
+label / local E2_MDIO at 220.98,119.38 net /E2_MDIO
+label / local E2_RXD0 at 127,125.73 net /E2_RXD0
+label / local E2_RXD0 at 220.98,124.46 net /E2_RXD0
+label / local E2_RXD1 at 152.4,125.73 net /E2_RXD1
+label / local E2_RXD1 at 220.98,127 net /E2_RXD1
+label / local P_E2_CRS_DV at 43.18,134.62 net /P_E2_CRS_DV
+label / local P_E2_CRS_DV at 177.8,118.11 net /P_E2_CRS_DV
+label / local P_E2_RXD0 at 43.18,129.54 net /P_E2_RXD0
+label / local P_E2_RXD0 at 127,118.11 net /P_E2_RXD0
+label / local P_E2_RXD1 at 43.18,132.08 net /P_E2_RXD1
+label / local P_E2_RXD1 at 152.4,118.11 net /P_E2_RXD1
+label / power +3V3 at 43.18,38.1 net +3V3
+label / power +3V3 at 43.18,40.64 net +3V3
+label / power +3V3 at 43.18,43.18 net +3V3
+label / power +3V3 at 43.18,114.3 net +3V3
+label / power +3V3 at 43.18,116.84 net +3V3
+label / power +3V3 at 43.18,119.38 net +3V3
+label / power +3V3 at 101.6,41.91 net +3V3
+label / power +3V3 at 101.6,118.11 net +3V3
+label / power +3V3 at 220.98,38.1 net +3V3
+label / power +3V3 at 220.98,114.3 net +3V3
+label / power GND at 43.18,45.72 net GND
+label / power GND at 43.18,121.92 net GND
+label / power GND at 220.98,40.64 net GND
+label / power GND at 220.98,116.84 net GND
+net +3V3 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net +3V3 kind power
+net /E1_CRS_DV class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E1_CRS_DV kind named
+net /E1_MDC class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E1_MDC kind named
+net /E1_MDIO class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E1_MDIO kind named
+net /E1_RXD0 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E1_RXD0 kind named
+net /E1_RXD1 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E1_RXD1 kind named
+net /E2_CRS_DV class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E2_CRS_DV kind named
+net /E2_MDC class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E2_MDC kind named
+net /E2_MDIO class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E2_MDIO kind named
+net /E2_RXD0 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E2_RXD0 kind named
+net /E2_RXD1 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /E2_RXD1 kind named
+net /P_E2_CRS_DV class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /P_E2_CRS_DV kind named
+net /P_E2_RXD0 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /P_E2_RXD0 kind named
+net /P_E2_RXD1 class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net /P_E2_RXD1 kind named
+net GND class = Default @ sch eth-11_rmii_outputs.kicad_sch note "effective net class"
+net GND kind power
+part R1 field Value = 1.5k @ sch eth-11_rmii_outputs.kicad_sch
+part R1 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part R1 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part R1 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R1 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000042 line 152 at 101.6,45.72 rot 0
+part R1 value = text 1.5k @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part R2 field Value = 1.5k @ sch eth-11_rmii_outputs.kicad_sch
+part R2 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part R2 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part R2 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R2 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000089 line 249 at 101.6,121.92 rot 0
+part R2 value = text 1.5k @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part R3 field Value = 10 @ sch eth-11_rmii_outputs.kicad_sch
+part R3 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part R3 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part R3 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R3 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000095 line 265 at 127,121.92 rot 0
+part R3 value = text 10 @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part R4 field Value = 10 @ sch eth-11_rmii_outputs.kicad_sch
+part R4 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part R4 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part R4 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R4 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000100 line 275 at 152.4,121.92 rot 0
+part R4 value = text 10 @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part R5 field Value = 10 @ sch eth-11_rmii_outputs.kicad_sch
+part R5 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part R5 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part R5 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R5 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000105 line 285 at 177.8,121.92 rot 0
+part R5 value = text 10 @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part U1 field Value = LAN8740A-EN-TR @ sch eth-11_rmii_outputs.kicad_sch
+part U1 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part U1 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part U1 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U1 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U1 lib Interface_Ethernet:LAN8740A_MAC sheet / symbol Interface_Ethernet:LAN8740A_MAC
+part U1 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000002 line 72 at 50.8,45.72 rot 0
+part U1 value = text LAN8740A-EN-TR @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part U2 field Value = LAN8740A-EN-TR @ sch eth-11_rmii_outputs.kicad_sch
+part U2 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part U2 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part U2 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U2 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U2 lib Interface_Ethernet:LAN8740A_MAC sheet / symbol Interface_Ethernet:LAN8740A_MAC
+part U2 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000049 line 169 at 50.8,121.92 rot 0
+part U2 value = text LAN8740A-EN-TR @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part U3 field Value = MCU_IO4 @ sch eth-11_rmii_outputs.kicad_sch
+part U3 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part U3 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part U3 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U3 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U3 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U3 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000025 line 120 at 228.6,45.72 rot 0
+part U3 value = text MCU_IO4 @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+part U4 field Value = MCU_IO4 @ sch eth-11_rmii_outputs.kicad_sch
+part U4 flag dnp = no @ sch eth-11_rmii_outputs.kicad_sch
+part U4 flag exclude_from_sim = no @ sch eth-11_rmii_outputs.kicad_sch
+part U4 flag in_bom = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U4 flag on_board = yes @ sch eth-11_rmii_outputs.kicad_sch
+part U4 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U4 unit 1 sheet / uuid 116eec03-0000-4000-8000-000000000072 line 217 at 228.6,121.92 rot 0
+part U4 value = text MCU_IO4 @ sch eth-11_rmii_outputs.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R1 2 name "" unit 1 net /E1_MDIO
+pin R1 2 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R2 2 name "" unit 1 net /E2_MDIO
+pin R2 2 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R3 1 name "" unit 1 net /P_E2_RXD0
+pin R3 1 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R3 2 name "" unit 1 net /E2_RXD0
+pin R3 2 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R4 1 name "" unit 1 net /P_E2_RXD1
+pin R4 1 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R4 2 name "" unit 1 net /E2_RXD1
+pin R4 2 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R5 1 name "" unit 1 net /P_E2_CRS_DV
+pin R5 1 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin R5 2 name "" unit 1 net /E2_CRS_DV
+pin R5 2 type = passive @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 1 name VDD2A unit 1 net +3V3
+pin U1 1 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 10 name RXD1/MODE1 unit 1 net /E1_RXD1
+pin U1 10 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 11 name RXD0/MODE0 unit 1 net /E1_RXD0
+pin U1 11 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 12 name VDDIO unit 1 net +3V3
+pin U1 12 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 15 name COL/CRS_DV/MODE2 unit 1 net /E1_CRS_DV
+pin U1 15 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 16 name MDIO unit 1 net /E1_MDIO
+pin U1 16 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 17 name MDC unit 1 net /E1_MDC
+pin U1 17 type = input @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 27 name VDD1A unit 1 net +3V3
+pin U1 27 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U1 33 name VSS unit 1 net GND
+pin U1 33 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 1 name VDD2A unit 1 net +3V3
+pin U2 1 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 10 name RXD1/MODE1 unit 1 net /P_E2_RXD1
+pin U2 10 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 11 name RXD0/MODE0 unit 1 net /P_E2_RXD0
+pin U2 11 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 12 name VDDIO unit 1 net +3V3
+pin U2 12 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 15 name COL/CRS_DV/MODE2 unit 1 net /P_E2_CRS_DV
+pin U2 15 type = output @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 16 name MDIO unit 1 net /E2_MDIO
+pin U2 16 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 17 name MDC unit 1 net /E2_MDC
+pin U2 17 type = input @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 27 name VDD1A unit 1 net +3V3
+pin U2 27 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U2 33 name VSS unit 1 net GND
+pin U2 33 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 2 name VSS unit 1 net GND
+pin U3 2 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 3 name PA0 unit 1 net /E1_MDIO
+pin U3 3 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 4 name PA1 unit 1 net /E1_MDC
+pin U3 4 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 5 name PA2 unit 1 net /E1_RXD0
+pin U3 5 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 6 name PA3 unit 1 net /E1_RXD1
+pin U3 6 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U3 7 name PA4 unit 1 net /E1_CRS_DV
+pin U3 7 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 2 name VSS unit 1 net GND
+pin U4 2 type = power_in @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 3 name PA0 unit 1 net /E2_MDIO
+pin U4 3 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 4 name PA1 unit 1 net /E2_MDC
+pin U4 4 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 5 name PA2 unit 1 net /E2_RXD0
+pin U4 5 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 6 name PA3 unit 1 net /E2_RXD1
+pin U4 6 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+pin U4 7 name PA4 unit 1 net /E2_CRS_DV
+pin U4 7 type = bidirectional @ sch eth-11_rmii_outputs.kicad_sch
+sheet / name "" file eth-11_rmii_outputs.kicad_sch uuid /
+source file eth-11_rmii_outputs.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Ethernet:LAN8740A_MAC description "10/100 Ethernet PHY, some of its MAC pins"
+symbol Interface_Ethernet:LAN8740A_MAC field Description "10/100 Ethernet PHY, some of its MAC pins"
+symbol Interface_Ethernet:LAN8740A_MAC field Reference U
+symbol Interface_Ethernet:LAN8740A_MAC field Value LAN8740A_MAC
+symbol Interface_Ethernet:LAN8740A_MAC hash 2b4bbc4c2df85320
+symbol Interface_Ethernet:LAN8740A_MAC pin 1 unit 1 body 1 name VDD2A type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 10 unit 1 body 1 name RXD1/MODE1 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 11 unit 1 body 1 name RXD0/MODE0 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 12 unit 1 body 1 name VDDIO type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 15 unit 1 body 1 name COL/CRS_DV/MODE2 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 16 unit 1 body 1 name MDIO type bidirectional style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 17 unit 1 body 1 name MDC type input style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 27 unit 1 body 1 name VDD1A type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 33 unit 1 body 1 name VSS type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

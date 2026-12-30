@@ -1,0 +1,183 @@
+board name-4_port_pins
+label / local +3V3 at 43.18,45.72 net /+3V3
+label / local +3V3 at 43.18,83.82 net /+3V3
+label / local +3V3 at 246.38,45.72 net /+3V3
+label / local GND at 43.18,48.26 net /GND
+label / local GND at 43.18,86.36 net /GND
+label / local GND at 93.98,53.34 net /GND
+label / local GND at 195.58,48.26 net /GND
+label / local GND at 246.38,48.26 net /GND
+label / local LED_K at 144.78,45.72 net /LED_K
+label / local LED_K at 195.58,45.72 net /LED_K
+label / local LOG_RX at 43.18,58.42 net /LOG_RX
+label / local LOG_RX at 93.98,48.26 net /LOG_RX
+label / local LOG_TX at 43.18,53.34 net /LOG_TX
+label / local LOG_TX at 93.98,45.72 net /LOG_TX
+label / local MCU_TX_DBG_RX at 43.18,50.8 net /MCU_TX_DBG_RX
+label / local MCU_TX_DBG_RX at 93.98,50.8 net /MCU_TX_DBG_RX
+label / local RF_TX at 43.18,60.96 net /RF_TX
+label / local RF_TX at 43.18,91.44 net /RF_TX
+label / local RF_TX at 246.38,50.8 net /RF_TX
+label / local TX_LED at 43.18,55.88 net /TX_LED
+label / local TX_LED at 43.18,88.9 net /TX_LED
+label / local TX_LED at 144.78,48.26 net /TX_LED
+net /+3V3 class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /GND kind named
+net /LED_K class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /LED_K kind named
+net /LOG_RX class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /LOG_RX kind named
+net /LOG_TX class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /LOG_TX kind named
+net /MCU_TX_DBG_RX class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /MCU_TX_DBG_RX kind named
+net /RF_TX class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /RF_TX kind named
+net /TX_LED class = Default @ sch name-4_port_pins.kicad_sch note "effective net class"
+net /TX_LED kind named
+part D1 field Value = GREEN @ sch name-4_port_pins.kicad_sch
+part D1 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part D1 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part D1 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part D1 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part D1 lib Device:LED sheet / symbol Device:LED
+part D1 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000026 line 101 at 152.4,50.8 rot 0
+part D1 value = text GREEN @ sch name-4_port_pins.kicad_sch note "from the Value field"
+part J1 field Value = LOG @ sch name-4_port_pins.kicad_sch
+part J1 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part J1 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part J1 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part J1 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000017 line 88 at 101.6,50.8 rot 0
+part J1 value = text LOG @ sch name-4_port_pins.kicad_sch note "from the Value field"
+part J2 field Value = POWER @ sch name-4_port_pins.kicad_sch
+part J2 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part J2 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part J2 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part J2 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000043 line 130 at 50.8,88.9 rot 0
+part J2 value = text POWER @ sch name-4_port_pins.kicad_sch note "from the Value field"
+part R1 field Value = 1k @ sch name-4_port_pins.kicad_sch
+part R1 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part R1 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part R1 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part R1 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000031 line 110 at 203.2,50.8 rot 0
+part R1 value = text 1k @ sch name-4_port_pins.kicad_sch note "from the Value field"
+part U1 field Value = STM32G0B1CETx @ sch name-4_port_pins.kicad_sch
+part U1 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part U1 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part U1 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part U1 lib MCU_Fixture:G0 sheet / symbol MCU_Fixture:G0
+part U1 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000002 line 69 at 50.8,50.8 rot 0
+part U1 value = text STM32G0B1CETx @ sch name-4_port_pins.kicad_sch note "from the Value field"
+part U2 field Value = SWITCH @ sch name-4_port_pins.kicad_sch
+part U2 flag dnp = no @ sch name-4_port_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch name-4_port_pins.kicad_sch
+part U2 flag in_bom = yes @ sch name-4_port_pins.kicad_sch
+part U2 flag on_board = yes @ sch name-4_port_pins.kicad_sch
+part U2 lib RF_Switch:Switch_Fixture sheet / symbol RF_Switch:Switch_Fixture
+part U2 unit 1 sheet / uuid a40400b0-0000-4000-8000-000000000036 line 119 at 254,50.8 rot 0
+part U2 value = text SWITCH @ sch name-4_port_pins.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net /LED_K
+pin D1 1 type = passive @ sch name-4_port_pins.kicad_sch
+pin D1 2 name A unit 1 net /TX_LED
+pin D1 2 type = passive @ sch name-4_port_pins.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /LOG_TX
+pin J1 1 type = passive @ sch name-4_port_pins.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /LOG_RX
+pin J1 2 type = passive @ sch name-4_port_pins.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /MCU_TX_DBG_RX
+pin J1 3 type = passive @ sch name-4_port_pins.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /GND
+pin J1 4 type = passive @ sch name-4_port_pins.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+3V3
+pin J2 1 type = passive @ sch name-4_port_pins.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch name-4_port_pins.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /TX_LED
+pin J2 3 type = passive @ sch name-4_port_pins.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /RF_TX
+pin J2 4 type = passive @ sch name-4_port_pins.kicad_sch
+pin R1 1 name "" unit 1 net /LED_K
+pin R1 1 type = passive @ sch name-4_port_pins.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch name-4_port_pins.kicad_sch
+pin U1 6 name VDD unit 1 net /+3V3
+pin U1 6 type = power_in @ sch name-4_port_pins.kicad_sch
+pin U1 7 name VSS unit 1 net /GND
+pin U1 7 type = power_in @ sch name-4_port_pins.kicad_sch
+pin U1 13 name PA2 unit 1 net /MCU_TX_DBG_RX
+pin U1 13 type = bidirectional @ sch name-4_port_pins.kicad_sch
+pin U1 29 name PA9 unit 1 net /LOG_TX
+pin U1 29 type = bidirectional @ sch name-4_port_pins.kicad_sch
+pin U1 30 name PC6 unit 1 net /TX_LED
+pin U1 30 type = bidirectional @ sch name-4_port_pins.kicad_sch
+pin U1 32 name PA10 unit 1 net /LOG_RX
+pin U1 32 type = bidirectional @ sch name-4_port_pins.kicad_sch
+pin U1 45 name PB6 unit 1 net /RF_TX
+pin U1 45 type = bidirectional @ sch name-4_port_pins.kicad_sch
+pin U2 1 name VDD unit 1 net /+3V3
+pin U2 1 type = power_in @ sch name-4_port_pins.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch name-4_port_pins.kicad_sch
+pin U2 3 name CTRL unit 1 net /RF_TX
+pin U2 3 type = input @ sch name-4_port_pins.kicad_sch
+sheet / name "" file name-4_port_pins.kicad_sch uuid /
+source file name-4_port_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 8f8e027b660a2cef
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:LED description "Light emitting diode"
+symbol Device:LED field Description "Light emitting diode"
+symbol Device:LED field Reference D
+symbol Device:LED field Value LED
+symbol Device:LED hash 3374af64ca374d8c
+symbol Device:LED pin 1 unit 1 body 1 name K type passive style line
+symbol Device:LED pin 2 unit 1 body 1 name A type passive style line
+symbol Device:LED units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 29ad1365f85e85ea
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:G0 description Microcontroller
+symbol MCU_Fixture:G0 field Description Microcontroller
+symbol MCU_Fixture:G0 field Reference U
+symbol MCU_Fixture:G0 field Value G0
+symbol MCU_Fixture:G0 hash 5a0096e7ff237b24
+symbol MCU_Fixture:G0 pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:G0 pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:G0 pin 13 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:G0 pin 29 unit 1 body 1 name PA9 type bidirectional style line
+symbol MCU_Fixture:G0 pin 30 unit 1 body 1 name PC6 type bidirectional style line
+symbol MCU_Fixture:G0 pin 32 unit 1 body 1 name PA10 type bidirectional style line
+symbol MCU_Fixture:G0 pin 45 unit 1 body 1 name PB6 type bidirectional style line
+symbol MCU_Fixture:G0 units 1
+symbol RF_Switch:Switch_Fixture description "RF switch"
+symbol RF_Switch:Switch_Fixture field Description "RF switch"
+symbol RF_Switch:Switch_Fixture field Reference U
+symbol RF_Switch:Switch_Fixture field Value Switch_Fixture
+symbol RF_Switch:Switch_Fixture hash 956cd913ac90d464
+symbol RF_Switch:Switch_Fixture pin 1 unit 1 body 1 name VDD type power_in style line
+symbol RF_Switch:Switch_Fixture pin 2 unit 1 body 1 name GND type power_in style line
+symbol RF_Switch:Switch_Fixture pin 3 unit 1 body 1 name CTRL type input style line
+symbol RF_Switch:Switch_Fixture units 1

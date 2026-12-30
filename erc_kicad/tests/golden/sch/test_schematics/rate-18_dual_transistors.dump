@@ -1,0 +1,216 @@
+board rate-18_dual_transistors
+label / local GATE1 at 32.38,57.46 net /GATE1
+label / local GATE1 at 92.38,60 net /GATE1
+label / local GATE1 at 232.38,54.92 net /GATE1
+label / local GATE1 at 232.38,60 net /GATE1
+label / local GATE2 at 32.38,60 net /GATE2
+label / local GATE2 at 92.38,54.92 net /GATE2
+label / local K1_LOW at 92.38,67.62 net /K1_LOW
+label / local K1_LOW at 92.38,70.16 net /K1_LOW
+label / local K1_LOW at 182.38,57.46 net /K1_LOW
+label / local M1_LOW at 92.38,62.54 net /M1_LOW
+label / local M1_LOW at 92.38,65.08 net /M1_LOW
+label / local M1_LOW at 142.38,62.54 net /M1_LOW
+label / local M2_LOW at 232.38,62.54 net /M2_LOW
+label / local M2_LOW at 232.38,65.08 net /M2_LOW
+label / local M2_LOW at 232.38,67.62 net /M2_LOW
+label / local M2_LOW at 232.38,70.16 net /M2_LOW
+label / local M2_LOW at 282.38,62.54 net /M2_LOW
+label / power +5V at 32.38,54.92 net +5V
+label / power +5V at 142.38,60 net +5V
+label / power +5V at 182.38,54.92 net +5V
+label / power +5V at 282.38,60 net +5V
+label / power GND at 32.38,62.54 net GND
+label / power GND at 92.38,52.38 net GND
+label / power GND at 92.38,57.46 net GND
+label / power GND at 232.38,52.38 net GND
+label / power GND at 232.38,57.46 net GND
+nc / at 182.38,60 pin K1 3
+nc / at 182.38,62.54 pin K1 4
+nc / at 182.38,65.08 pin K1 5
+net +5V class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net +5V kind power
+net /GATE1 class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE2 class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /K1_LOW class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net /K1_LOW kind named
+net /M1_LOW class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net /M1_LOW kind named
+net /M2_LOW class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net /M2_LOW kind named
+net GND class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(K1-Pad3) class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net unconnected-(K1-Pad3) kind unconnected
+net unconnected-(K1-Pad4) class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net unconnected-(K1-Pad4) kind unconnected
+net unconnected-(K1-Pad5) class = Default @ sch rate-18_dual_transistors.kicad_sch note "effective net class"
+net unconnected-(K1-Pad5) kind unconnected
+part J1 field Value = CONTROL @ sch rate-18_dual_transistors.kicad_sch
+part J1 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part J1 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part J1 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid 6c180100-0001-4000-8000-000000000000 line 76 at 40,60 rot 0
+part J1 value = text CONTROL @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+part K1 field Mpn1 = EE2-5NU-L @ sch rate-18_dual_transistors.kicad_sch
+part K1 field Value = EE2-5NU-L @ sch rate-18_dual_transistors.kicad_sch
+part K1 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part K1 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part K1 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part K1 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part K1 lib Relay:Relay_Coil_Test sheet / symbol Relay:Relay_Coil_Test
+part K1 unit 1 sheet / uuid 6c180100-0038-4000-8000-000000000000 line 166 at 190,60 rot 0
+part K1 value = text EE2-5NU-L @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+part M1 field Value = Fan @ sch rate-18_dual_transistors.kicad_sch
+part M1 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part M1 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part M1 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part M1 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part M1 lib Motor:Motor_Test sheet / symbol Motor:Motor_Test
+part M1 unit 1 sheet / uuid 6c180100-0032-4000-8000-000000000000 line 154 at 150,60 rot 0
+part M1 value = text Fan @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+part M2 field Value = Fan @ sch rate-18_dual_transistors.kicad_sch
+part M2 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part M2 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part M2 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part M2 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part M2 lib Motor:Motor_Test sheet / symbol Motor:Motor_Test
+part M2 unit 1 sheet / uuid 6c180100-0044-4000-8000-000000000000 line 185 at 290,60 rot 0
+part M2 value = text Fan @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+part Q1 field Mpn1 = NX3020NAKS,115 @ sch rate-18_dual_transistors.kicad_sch
+part Q1 field Value = NX3020NAKS @ sch rate-18_dual_transistors.kicad_sch
+part Q1 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part Q1 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part Q1 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part Q1 lib Transistor_FET:AO4800 sheet / symbol Transistor_FET:AO4800
+part Q1 unit 1 sheet / uuid 6c180100-000c-4000-8000-000000000000 line 96 at 100,60 rot 0
+part Q1 value = text NX3020NAKS @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+part Q2 field Mpn1 = NX3020NAKS,115 @ sch rate-18_dual_transistors.kicad_sch
+part Q2 field Value = NX3020NAKS @ sch rate-18_dual_transistors.kicad_sch
+part Q2 flag dnp = no @ sch rate-18_dual_transistors.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch rate-18_dual_transistors.kicad_sch
+part Q2 flag in_bom = yes @ sch rate-18_dual_transistors.kicad_sch
+part Q2 flag on_board = yes @ sch rate-18_dual_transistors.kicad_sch
+part Q2 lib Transistor_FET:AO4800 sheet / symbol Transistor_FET:AO4800
+part Q2 unit 1 sheet / uuid 6c180100-001f-4000-8000-000000000000 line 125 at 240,60 rot 0
+part Q2 value = text NX3020NAKS @ sch rate-18_dual_transistors.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GATE1
+pin J1 2 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /GATE2
+pin J1 3 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin J1 4 name Pin_4 unit 1 net GND
+pin J1 4 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin K1 1 name "" unit 1 net +5V
+pin K1 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin K1 3 name "" unit 1 nc net unconnected-(K1-Pad3)
+pin K1 3 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin K1 4 name "" unit 1 nc net unconnected-(K1-Pad4)
+pin K1 4 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin K1 5 name "" unit 1 nc net unconnected-(K1-Pad5)
+pin K1 5 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin K1 12 name "" unit 1 net /K1_LOW
+pin K1 12 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin M1 1 name + unit 1 net +5V
+pin M1 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin M1 2 name - unit 1 net /M1_LOW
+pin M1 2 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin M2 1 name + unit 1 net +5V
+pin M2 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin M2 2 name - unit 1 net /M2_LOW
+pin M2 2 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 1 name S2 unit 1 net GND
+pin Q1 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 2 name G2 unit 1 net /GATE2
+pin Q1 2 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 3 name S1 unit 1 net GND
+pin Q1 3 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 4 name G1 unit 1 net /GATE1
+pin Q1 4 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 5 name D1 unit 1 net /M1_LOW
+pin Q1 5 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 6 name D1 unit 1 net /M1_LOW
+pin Q1 6 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 7 name D2 unit 1 net /K1_LOW
+pin Q1 7 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q1 8 name D2 unit 1 net /K1_LOW
+pin Q1 8 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 1 name S2 unit 1 net GND
+pin Q2 1 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 2 name G2 unit 1 net /GATE1
+pin Q2 2 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 3 name S1 unit 1 net GND
+pin Q2 3 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 4 name G1 unit 1 net /GATE1
+pin Q2 4 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 5 name D1 unit 1 net /M2_LOW
+pin Q2 5 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 6 name D1 unit 1 net /M2_LOW
+pin Q2 6 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 7 name D2 unit 1 net /M2_LOW
+pin Q2 7 type = passive @ sch rate-18_dual_transistors.kicad_sch
+pin Q2 8 name D2 unit 1 net /M2_LOW
+pin Q2 8 type = passive @ sch rate-18_dual_transistors.kicad_sch
+sheet / name "" file rate-18_dual_transistors.kicad_sch uuid /
+source file rate-18_dual_transistors.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 0fbc4eea62802f6f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Motor:Motor_Test description "DC motor"
+symbol Motor:Motor_Test field Description "DC motor"
+symbol Motor:Motor_Test field Reference M
+symbol Motor:Motor_Test field Value Motor_Test
+symbol Motor:Motor_Test hash 839093c3aeccaa53
+symbol Motor:Motor_Test pin 1 unit 1 body 1 name + type passive style line
+symbol Motor:Motor_Test pin 2 unit 1 body 1 name - type passive style line
+symbol Motor:Motor_Test units 1
+symbol Relay:Relay_Coil_Test description "Miniature relay, SPDT"
+symbol Relay:Relay_Coil_Test field Description "Miniature relay, SPDT"
+symbol Relay:Relay_Coil_Test field Reference K
+symbol Relay:Relay_Coil_Test field Value Relay_Coil_Test
+symbol Relay:Relay_Coil_Test hash b10c6c2ea586ee4a
+symbol Relay:Relay_Coil_Test pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 12 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test units 1
+symbol Transistor_FET:AO4800 description "Dual N-Channel MOSFET, 30V, 6.9A, SOIC-8"
+symbol Transistor_FET:AO4800 field Description "Dual N-Channel MOSFET, 30V, 6.9A, SOIC-8"
+symbol Transistor_FET:AO4800 field Reference Q
+symbol Transistor_FET:AO4800 field Value AO4800
+symbol Transistor_FET:AO4800 hash af46ef30e1efd555
+symbol Transistor_FET:AO4800 pin 1 unit 1 body 1 name S2 type passive style line
+symbol Transistor_FET:AO4800 pin 2 unit 1 body 1 name G2 type passive style line
+symbol Transistor_FET:AO4800 pin 3 unit 1 body 1 name S1 type passive style line
+symbol Transistor_FET:AO4800 pin 4 unit 1 body 1 name G1 type passive style line
+symbol Transistor_FET:AO4800 pin 5 unit 1 body 1 name D1 type passive style line
+symbol Transistor_FET:AO4800 pin 6 unit 1 body 1 name D1 type passive style line
+symbol Transistor_FET:AO4800 pin 7 unit 1 body 1 name D2 type passive style line
+symbol Transistor_FET:AO4800 pin 8 unit 1 body 1 name D2 type passive style line
+symbol Transistor_FET:AO4800 units 1
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef523031b786b376
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 442313ca8487e8b2
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

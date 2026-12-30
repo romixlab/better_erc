@@ -1,0 +1,275 @@
+board boot-10_weak_mode_pulls
+label / local CK_A at 20.32,38.1 net /CK_A
+label / local CK_A at 68.58,43.18 net /CK_A
+label / local CK_B at 20.32,86.36 net /CK_B
+label / local CK_B at 68.58,91.44 net /CK_B
+label / local D0_A at 20.32,40.64 net /D0_A
+label / local D0_A at 68.58,40.64 net /D0_A
+label / local D0_B at 20.32,88.9 net /D0_B
+label / local D0_B at 68.58,88.9 net /D0_B
+label / local D1_A at 20.32,43.18 net /D1_A
+label / local D1_A at 68.58,33.02 net /D1_A
+label / local D1_B at 20.32,91.44 net /D1_B
+label / local D1_B at 68.58,81.28 net /D1_B
+label / local WP at 68.58,35.56 net /WP
+label / local WP at 68.58,45.72 net /WP
+label / local WP at 68.58,83.82 net /WP
+label / local WP at 68.58,93.98 net /WP
+label / local WP at 152.4,82.55 net /WP
+label / local ~{SS_A} at 20.32,35.56 net /~{SS_A}
+label / local ~{SS_A} at 68.58,30.48 net /~{SS_A}
+label / local ~{SS_A} at 127,26.67 net /~{SS_A}
+label / local ~{SS_B} at 20.32,83.82 net /~{SS_B}
+label / local ~{SS_B} at 68.58,78.74 net /~{SS_B}
+label / local ~{SS_B} at 127,74.93 net /~{SS_B}
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,78.74 net +3V3
+label / power +3V3 at 68.58,48.26 net +3V3
+label / power +3V3 at 68.58,96.52 net +3V3
+label / power +3V3 at 152.4,74.93 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,81.28 net GND
+label / power GND at 68.58,38.1 net GND
+label / power GND at 68.58,86.36 net GND
+label / power GND at 127,34.29 net GND
+label / power GND at 127,82.55 net GND
+nc / at 20.32,45.72 pin U1 20
+nc / at 20.32,48.26 pin U1 19
+nc / at 20.32,50.8 pin U1 33
+nc / at 20.32,53.34 pin U1 71
+nc / at 20.32,55.88 pin U1 72
+net +3V3 class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CK_A class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /CK_A kind named
+net /CK_B class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /CK_B kind named
+net /D0_A class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /D0_A kind named
+net /D0_B class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /D0_B kind named
+net /D1_A class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /D1_A kind named
+net /D1_B class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /D1_B kind named
+net /WP class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /WP kind named
+net /~{SS_A} class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /~{SS_A} kind named
+net /~{SS_B} class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net /~{SS_B} kind named
+net GND class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-CBUS0-Pad33) class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS0-Pad33) kind unconnected
+net unconnected-(U1-CBUS1-Pad71) class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS1-Pad71) kind unconnected
+net unconnected-(U1-CBUS2-Pad72) class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS2-Pad72) kind unconnected
+net unconnected-(U1-CDI2-Pad20) class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net unconnected-(U1-CDI2-Pad20) kind unconnected
+net unconnected-(U1-CDI3-Pad19) class = Default @ sch boot-10_weak_mode_pulls.kicad_sch note "effective net class"
+net unconnected-(U1-CDI3-Pad19) kind unconnected
+part R1 field Value = 100k @ sch boot-10_weak_mode_pulls.kicad_sch
+part R1 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R1 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R1 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R1 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000045 line 175 at 127,30.48 rot 0
+part R1 value = text 100k @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch boot-10_weak_mode_pulls.kicad_sch
+part R2 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R2 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R2 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R2 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000085 line 255 at 127,78.74 rot 0
+part R2 value = text 10k @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch boot-10_weak_mode_pulls.kicad_sch
+part R3 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R3 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part R3 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R3 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000091 line 271 at 152.4,78.74 rot 0
+part R3 value = text 10k @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part U1 field Value = T8Q144C4 @ sch boot-10_weak_mode_pulls.kicad_sch
+part U1 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U1 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U1 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U1 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U1 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U1 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000001 line 101 at 30.48,43.18 rot 0
+part U1 value = text T8Q144C4 @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part U2 field Value = W25Q128JVS @ sch boot-10_weak_mode_pulls.kicad_sch
+part U2 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U2 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U2 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U2 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U2 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U2 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000026 line 141 at 78.74,40.64 rot 0
+part U2 value = text W25Q128JVS @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part U3 field Value = ICE40UP5K-SG48ITR @ sch boot-10_weak_mode_pulls.kicad_sch
+part U3 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U3 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U3 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U3 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U3 lib FPGA_Lattice:ICE40UP5K_SPI sheet / symbol FPGA_Lattice:ICE40UP5K_SPI
+part U3 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000051 line 191 at 30.48,86.36 rot 0
+part U3 value = text ICE40UP5K-SG48ITR @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+part U4 field Value = W25Q128JVS @ sch boot-10_weak_mode_pulls.kicad_sch
+part U4 flag dnp = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U4 flag exclude_from_sim = no @ sch boot-10_weak_mode_pulls.kicad_sch
+part U4 flag in_bom = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U4 flag on_board = yes @ sch boot-10_weak_mode_pulls.kicad_sch
+part U4 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U4 unit 1 sheet / uuid 5b72048b-0000-4000-8000-000000000066 line 221 at 78.74,88.9 rot 0
+part U4 value = text W25Q128JVS @ sch boot-10_weak_mode_pulls.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /~{SS_A}
+pin R1 1 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin R2 1 name "" unit 1 net /~{SS_B}
+pin R2 1 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin R3 2 name "" unit 1 net /WP
+pin R3 2 type = passive @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 19 name CDI3 unit 1 nc net unconnected-(U1-CDI3-Pad19)
+pin U1 19 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 20 name CDI2 unit 1 nc net unconnected-(U1-CDI2-Pad20)
+pin U1 20 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 23 name VCCIO1A unit 1 net +3V3
+pin U1 23 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 24 name CDI1 unit 1 net /D1_A
+pin U1 24 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 25 name CDI0 unit 1 net /D0_A
+pin U1 25 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 30 name GPIOL_01_SS_N unit 1 net /~{SS_A}
+pin U1 30 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 31 name CCK unit 1 net /CK_A
+pin U1 31 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 33 name CBUS0 unit 1 nc net unconnected-(U1-CBUS0-Pad33)
+pin U1 33 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 37 name GND unit 1 net GND
+pin U1 37 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 71 name CBUS1 unit 1 nc net unconnected-(U1-CBUS1-Pad71)
+pin U1 71 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U1 72 name CBUS2 unit 1 nc net unconnected-(U1-CBUS2-Pad72)
+pin U1 72 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 1 name ~{CS} unit 1 net /~{SS_A}
+pin U2 1 type = input @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 2 name DO(IO1) unit 1 net /D1_A
+pin U2 2 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 3 name ~{WP}(IO2) unit 1 net /WP
+pin U2 3 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 4 name GND unit 1 net GND
+pin U2 4 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 5 name DI(IO0) unit 1 net /D0_A
+pin U2 5 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 6 name CLK unit 1 net /CK_A
+pin U2 6 type = input @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U2 7 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U2 8 name VCC unit 1 net +3V3
+pin U2 8 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 14 name IOB_32a_SPI_SO unit 1 net /D0_B
+pin U3 14 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 15 name IOB_34a_SPI_SCK unit 1 net /CK_B
+pin U3 15 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 16 name IOB_35b_SPI_SS unit 1 net /~{SS_B}
+pin U3 16 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 17 name IOB_33b_SPI_SI unit 1 net /D1_B
+pin U3 17 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 22 name SPI_VCCIO1 unit 1 net +3V3
+pin U3 22 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U3 49 name GND unit 1 net GND
+pin U3 49 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 1 name ~{CS} unit 1 net /~{SS_B}
+pin U4 1 type = input @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 2 name DO(IO1) unit 1 net /D1_B
+pin U4 2 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 3 name ~{WP}(IO2) unit 1 net /WP
+pin U4 3 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 4 name GND unit 1 net GND
+pin U4 4 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 5 name DI(IO0) unit 1 net /D0_B
+pin U4 5 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 6 name CLK unit 1 net /CK_B
+pin U4 6 type = input @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U4 7 type = bidirectional @ sch boot-10_weak_mode_pulls.kicad_sch
+pin U4 8 name VCC unit 1 net +3V3
+pin U4 8 type = power_in @ sch boot-10_weak_mode_pulls.kicad_sch
+sheet / name "" file boot-10_weak_mode_pulls.kicad_sch uuid /
+source file boot-10_weak_mode_pulls.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Fixture:T8Q144_SPI description "FPGA, its SPI configuration port"
+symbol FPGA_Fixture:T8Q144_SPI field Description "FPGA, its SPI configuration port"
+symbol FPGA_Fixture:T8Q144_SPI field Reference U
+symbol FPGA_Fixture:T8Q144_SPI field Value T8Q144_SPI
+symbol FPGA_Fixture:T8Q144_SPI hash 8348617533446e39
+symbol FPGA_Fixture:T8Q144_SPI pin 19 unit 1 body 1 name CDI3 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 20 unit 1 body 1 name CDI2 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 23 unit 1 body 1 name VCCIO1A type power_in style line
+symbol FPGA_Fixture:T8Q144_SPI pin 24 unit 1 body 1 name CDI1 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 25 unit 1 body 1 name CDI0 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 30 unit 1 body 1 name GPIOL_01_SS_N type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 31 unit 1 body 1 name CCK type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 33 unit 1 body 1 name CBUS0 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 37 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:T8Q144_SPI pin 71 unit 1 body 1 name CBUS1 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 72 unit 1 body 1 name CBUS2 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI units 1
+symbol FPGA_Lattice:ICE40UP5K_SPI description "iCE40 UltraPlus FPGA, its SPI port"
+symbol FPGA_Lattice:ICE40UP5K_SPI field Description "iCE40 UltraPlus FPGA, its SPI port"
+symbol FPGA_Lattice:ICE40UP5K_SPI field Reference U
+symbol FPGA_Lattice:ICE40UP5K_SPI field Value ICE40UP5K_SPI
+symbol FPGA_Lattice:ICE40UP5K_SPI hash cffb610969429625
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 14 unit 1 body 1 name IOB_32a_SPI_SO type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 15 unit 1 body 1 name IOB_34a_SPI_SCK type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 16 unit 1 body 1 name IOB_35b_SPI_SS type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 17 unit 1 body 1 name IOB_33b_SPI_SI type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 22 unit 1 body 1 name SPI_VCCIO1 type power_in style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 49 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Lattice:ICE40UP5K_SPI units 1
+symbol Memory_Flash:W25Q128JVS description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Reference U
+symbol Memory_Flash:W25Q128JVS field Value W25Q128JVS
+symbol Memory_Flash:W25Q128JVS hash d4f8d76b42bb4698
+symbol Memory_Flash:W25Q128JVS pin 1 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:W25Q128JVS pin 2 unit 1 body 1 name DO(IO1) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 3 unit 1 body 1 name ~{WP}(IO2) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 4 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:W25Q128JVS pin 5 unit 1 body 1 name DI(IO0) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 6 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:W25Q128JVS pin 7 unit 1 body 1 name ~{HOLD}(IO3) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:W25Q128JVS units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,821 @@
+board boot-10_mode_pins
+label / local CK_A at 20.32,38.1 net /CK_A
+label / local CK_A at 68.58,43.18 net /CK_A
+label / local CK_B at 142.24,38.1 net /CK_B
+label / local CK_B at 190.5,43.18 net /CK_B
+label / local CK_C at 20.32,86.36 net /CK_C
+label / local CK_C at 68.58,91.44 net /CK_C
+label / local CK_D at 142.24,86.36 net /CK_D
+label / local CK_D at 190.5,91.44 net /CK_D
+label / local CK_E at 20.32,134.62 net /CK_E
+label / local CK_E at 68.58,139.7 net /CK_E
+label / local CK_F at 20.32,182.88 net /CK_F
+label / local CK_F at 68.58,187.96 net /CK_F
+label / local CK_G at 142.24,182.88 net /CK_G
+label / local CK_G at 190.5,187.96 net /CK_G
+label / local D0_A at 20.32,40.64 net /D0_A
+label / local D0_A at 68.58,40.64 net /D0_A
+label / local D0_B at 142.24,40.64 net /D0_B
+label / local D0_B at 190.5,40.64 net /D0_B
+label / local D0_C at 20.32,88.9 net /D0_C
+label / local D0_C at 68.58,88.9 net /D0_C
+label / local D0_D at 142.24,88.9 net /D0_D
+label / local D0_D at 190.5,88.9 net /D0_D
+label / local D0_E at 20.32,137.16 net /D0_E
+label / local D0_E at 68.58,137.16 net /D0_E
+label / local D0_F at 20.32,185.42 net /D0_F
+label / local D0_F at 68.58,185.42 net /D0_F
+label / local D0_G at 142.24,185.42 net /D0_G
+label / local D0_G at 190.5,185.42 net /D0_G
+label / local D1_A at 20.32,43.18 net /D1_A
+label / local D1_A at 68.58,33.02 net /D1_A
+label / local D1_B at 142.24,43.18 net /D1_B
+label / local D1_B at 190.5,33.02 net /D1_B
+label / local D1_C at 20.32,91.44 net /D1_C
+label / local D1_C at 68.58,81.28 net /D1_C
+label / local D1_D at 142.24,91.44 net /D1_D
+label / local D1_D at 190.5,81.28 net /D1_D
+label / local D1_E at 20.32,139.7 net /D1_E
+label / local D1_E at 68.58,129.54 net /D1_E
+label / local D1_F at 20.32,187.96 net /D1_F
+label / local D1_F at 68.58,177.8 net /D1_F
+label / local D1_G at 142.24,187.96 net /D1_G
+label / local D1_G at 190.5,177.8 net /D1_G
+label / local D2_D at 142.24,93.98 net /D2_D
+label / local D2_D at 190.5,83.82 net /D2_D
+label / local D3_D at 142.24,96.52 net /D3_D
+label / local D3_D at 190.5,93.98 net /D3_D
+label / local WIDTH_B at 142.24,53.34 net /WIDTH_B
+label / local WIDTH_B at 274.32,26.67 net /WIDTH_B
+label / local WIDTH_D at 142.24,101.6 net /WIDTH_D
+label / local WIDTH_D at 274.32,74.93 net /WIDTH_D
+label / local WP at 68.58,35.56 net /WP
+label / local WP at 68.58,45.72 net /WP
+label / local WP at 68.58,83.82 net /WP
+label / local WP at 68.58,93.98 net /WP
+label / local WP at 68.58,132.08 net /WP
+label / local WP at 68.58,142.24 net /WP
+label / local WP at 68.58,180.34 net /WP
+label / local WP at 68.58,190.5 net /WP
+label / local WP at 190.5,35.56 net /WP
+label / local WP at 190.5,45.72 net /WP
+label / local WP at 190.5,180.34 net /WP
+label / local WP at 190.5,190.5 net /WP
+label / local WP at 248.92,179.07 net /WP
+label / local ~{SS_A} at 20.32,35.56 net /~{SS_A}
+label / local ~{SS_A} at 68.58,30.48 net /~{SS_A}
+label / local ~{SS_A} at 127,26.67 net /~{SS_A}
+label / local ~{SS_B} at 142.24,35.56 net /~{SS_B}
+label / local ~{SS_B} at 190.5,30.48 net /~{SS_B}
+label / local ~{SS_B} at 248.92,34.29 net /~{SS_B}
+label / local ~{SS_C} at 20.32,83.82 net /~{SS_C}
+label / local ~{SS_C} at 68.58,78.74 net /~{SS_C}
+label / local ~{SS_C} at 127,82.55 net /~{SS_C}
+label / local ~{SS_D} at 142.24,83.82 net /~{SS_D}
+label / local ~{SS_D} at 190.5,78.74 net /~{SS_D}
+label / local ~{SS_D} at 248.92,82.55 net /~{SS_D}
+label / local ~{SS_E} at 20.32,132.08 net /~{SS_E}
+label / local ~{SS_E} at 68.58,127 net /~{SS_E}
+label / local ~{SS_E} at 127,123.19 net /~{SS_E}
+label / local ~{SS_E} at 142.24,132.08 net /~{SS_E}
+label / local ~{SS_F} at 20.32,180.34 net /~{SS_F}
+label / local ~{SS_F} at 68.58,175.26 net /~{SS_F}
+label / local ~{SS_F} at 127,171.45 net /~{SS_F}
+label / local ~{SS_G} at 142.24,180.34 net /~{SS_G}
+label / local ~{SS_G} at 190.5,175.26 net /~{SS_G}
+label / power +3V3 at 20.32,30.48 net +3V3
+label / power +3V3 at 20.32,78.74 net +3V3
+label / power +3V3 at 20.32,127 net +3V3
+label / power +3V3 at 20.32,175.26 net +3V3
+label / power +3V3 at 68.58,48.26 net +3V3
+label / power +3V3 at 68.58,96.52 net +3V3
+label / power +3V3 at 68.58,144.78 net +3V3
+label / power +3V3 at 68.58,193.04 net +3V3
+label / power +3V3 at 127,74.93 net +3V3
+label / power +3V3 at 142.24,30.48 net +3V3
+label / power +3V3 at 142.24,78.74 net +3V3
+label / power +3V3 at 142.24,127 net +3V3
+label / power +3V3 at 142.24,175.26 net +3V3
+label / power +3V3 at 190.5,48.26 net +3V3
+label / power +3V3 at 190.5,96.52 net +3V3
+label / power +3V3 at 190.5,193.04 net +3V3
+label / power +3V3 at 248.92,26.67 net +3V3
+label / power +3V3 at 248.92,74.93 net +3V3
+label / power +3V3 at 248.92,171.45 net +3V3
+label / power GND at 20.32,33.02 net GND
+label / power GND at 20.32,81.28 net GND
+label / power GND at 20.32,129.54 net GND
+label / power GND at 20.32,177.8 net GND
+label / power GND at 68.58,38.1 net GND
+label / power GND at 68.58,86.36 net GND
+label / power GND at 68.58,134.62 net GND
+label / power GND at 68.58,182.88 net GND
+label / power GND at 127,34.29 net GND
+label / power GND at 127,130.81 net GND
+label / power GND at 127,179.07 net GND
+label / power GND at 142.24,33.02 net GND
+label / power GND at 142.24,81.28 net GND
+label / power GND at 142.24,129.54 net GND
+label / power GND at 142.24,177.8 net GND
+label / power GND at 190.5,38.1 net GND
+label / power GND at 190.5,86.36 net GND
+label / power GND at 190.5,182.88 net GND
+label / power GND at 274.32,34.29 net GND
+label / power GND at 274.32,82.55 net GND
+nc / at 20.32,45.72 pin U1 20
+nc / at 20.32,48.26 pin U1 19
+nc / at 20.32,50.8 pin U1 33
+nc / at 20.32,53.34 pin U1 71
+nc / at 20.32,55.88 pin U1 72
+nc / at 20.32,93.98 pin U5 20
+nc / at 20.32,96.52 pin U5 19
+nc / at 20.32,99.06 pin U5 33
+nc / at 20.32,101.6 pin U5 71
+nc / at 20.32,104.14 pin U5 72
+nc / at 20.32,142.24 pin U9 20
+nc / at 20.32,144.78 pin U9 19
+nc / at 20.32,147.32 pin U9 33
+nc / at 20.32,149.86 pin U9 71
+nc / at 20.32,152.4 pin U9 72
+nc / at 142.24,45.72 pin U3 20
+nc / at 142.24,48.26 pin U3 19
+nc / at 142.24,50.8 pin U3 33
+nc / at 142.24,55.88 pin U3 72
+nc / at 142.24,99.06 pin U7 33
+nc / at 142.24,104.14 pin U7 72
+nc / at 142.24,134.62 pin U11 27
+net +3V3 class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CK_A class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_A kind named
+net /CK_B class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_B kind named
+net /CK_C class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_C kind named
+net /CK_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_D kind named
+net /CK_E class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_E kind named
+net /CK_F class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_F kind named
+net /CK_G class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /CK_G kind named
+net /D0_A class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_A kind named
+net /D0_B class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_B kind named
+net /D0_C class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_C kind named
+net /D0_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_D kind named
+net /D0_E class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_E kind named
+net /D0_F class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_F kind named
+net /D0_G class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D0_G kind named
+net /D1_A class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_A kind named
+net /D1_B class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_B kind named
+net /D1_C class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_C kind named
+net /D1_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_D kind named
+net /D1_E class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_E kind named
+net /D1_F class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_F kind named
+net /D1_G class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D1_G kind named
+net /D2_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D2_D kind named
+net /D3_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /D3_D kind named
+net /WIDTH_B class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /WIDTH_B kind named
+net /WIDTH_D class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /WIDTH_D kind named
+net /WP class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /WP kind named
+net /~{SS_A} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_A} kind named
+net /~{SS_B} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_B} kind named
+net /~{SS_C} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_C} kind named
+net /~{SS_D} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_D} kind named
+net /~{SS_E} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_E} kind named
+net /~{SS_F} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_F} kind named
+net /~{SS_G} class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net /~{SS_G} kind named
+net GND class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-CBUS0-Pad33) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS0-Pad33) kind unconnected
+net unconnected-(U1-CBUS1-Pad71) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS1-Pad71) kind unconnected
+net unconnected-(U1-CBUS2-Pad72) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U1-CBUS2-Pad72) kind unconnected
+net unconnected-(U1-CDI2-Pad20) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U1-CDI2-Pad20) kind unconnected
+net unconnected-(U1-CDI3-Pad19) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U1-CDI3-Pad19) kind unconnected
+net unconnected-(U3-CBUS0-Pad33) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U3-CBUS0-Pad33) kind unconnected
+net unconnected-(U3-CBUS2-Pad72) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U3-CBUS2-Pad72) kind unconnected
+net unconnected-(U3-CDI2-Pad20) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U3-CDI2-Pad20) kind unconnected
+net unconnected-(U3-CDI3-Pad19) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U3-CDI3-Pad19) kind unconnected
+net unconnected-(U5-CBUS0-Pad33) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U5-CBUS0-Pad33) kind unconnected
+net unconnected-(U5-CBUS1-Pad71) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U5-CBUS1-Pad71) kind unconnected
+net unconnected-(U5-CBUS2-Pad72) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U5-CBUS2-Pad72) kind unconnected
+net unconnected-(U5-CDI2-Pad20) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U5-CDI2-Pad20) kind unconnected
+net unconnected-(U5-CDI3-Pad19) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U5-CDI3-Pad19) kind unconnected
+net unconnected-(U7-CBUS0-Pad33) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U7-CBUS0-Pad33) kind unconnected
+net unconnected-(U7-CBUS2-Pad72) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U7-CBUS2-Pad72) kind unconnected
+net unconnected-(U9-CBUS0-Pad33) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U9-CBUS0-Pad33) kind unconnected
+net unconnected-(U9-CBUS1-Pad71) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U9-CBUS1-Pad71) kind unconnected
+net unconnected-(U9-CBUS2-Pad72) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U9-CBUS2-Pad72) kind unconnected
+net unconnected-(U9-CDI2-Pad20) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U9-CDI2-Pad20) kind unconnected
+net unconnected-(U9-CDI3-Pad19) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U9-CDI3-Pad19) kind unconnected
+net unconnected-(U11-PB1-Pad27) class = Default @ sch boot-10_mode_pins.kicad_sch note "effective net class"
+net unconnected-(U11-PB1-Pad27) kind unconnected
+part R1 field Value = 4.7k @ sch boot-10_mode_pins.kicad_sch
+part R1 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R1 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R1 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R1 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000045 line 191 at 127,30.48 rot 0
+part R1 value = text 4.7k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch boot-10_mode_pins.kicad_sch
+part R2 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R2 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R2 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R2 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000095 line 281 at 248.92,30.48 rot 0
+part R2 value = text 10k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R3 field Value = 1k @ sch boot-10_mode_pins.kicad_sch
+part R3 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R3 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R3 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R3 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000101 line 297 at 274.32,30.48 rot 0
+part R3 value = text 1k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch boot-10_mode_pins.kicad_sch
+part R4 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R4 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R4 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R4 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000151 line 387 at 127,78.74 rot 0
+part R4 value = text 10k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch boot-10_mode_pins.kicad_sch
+part R5 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R5 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R5 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R5 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000201 line 477 at 248.92,78.74 rot 0
+part R5 value = text 10k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R6 field Value = 1k @ sch boot-10_mode_pins.kicad_sch
+part R6 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R6 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R6 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R6 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000207 line 493 at 274.32,78.74 rot 0
+part R6 value = text 1k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch boot-10_mode_pins.kicad_sch
+part R7 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R7 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R7 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R7 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000257 line 583 at 127,127 rot 0
+part R7 value = text 10k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R8 field Value = 4.7k @ sch boot-10_mode_pins.kicad_sch
+part R8 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R8 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R8 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R8 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000308 line 689 at 127,175.26 rot 0
+part R8 value = text 4.7k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch boot-10_mode_pins.kicad_sch
+part R9 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part R9 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part R9 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part R9 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000348 line 769 at 248.92,175.26 rot 0
+part R9 value = text 10k @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U1 field Value = T8Q144C4 @ sch boot-10_mode_pins.kicad_sch
+part U1 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U1 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U1 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U1 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U1 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000001 line 117 at 30.48,43.18 rot 0
+part U1 value = text T8Q144C4 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U2 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U2 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U2 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U2 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U2 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U2 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000026 line 157 at 78.74,40.64 rot 0
+part U2 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U3 field Value = T8Q144C4 @ sch boot-10_mode_pins.kicad_sch
+part U3 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U3 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U3 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U3 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U3 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U3 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000051 line 207 at 152.4,43.18 rot 0
+part U3 value = text T8Q144C4 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U4 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U4 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U4 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U4 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U4 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U4 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U4 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000076 line 247 at 200.66,40.64 rot 0
+part U4 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U5 field Value = T8Q144C4 @ sch boot-10_mode_pins.kicad_sch
+part U5 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U5 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U5 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U5 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U5 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U5 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000107 line 313 at 30.48,91.44 rot 0
+part U5 value = text T8Q144C4 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U6 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U6 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U6 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U6 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U6 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U6 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U6 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000132 line 353 at 78.74,88.9 rot 0
+part U6 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U7 field Value = T8Q144C4 @ sch boot-10_mode_pins.kicad_sch
+part U7 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U7 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U7 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U7 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U7 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U7 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000157 line 403 at 152.4,91.44 rot 0
+part U7 value = text T8Q144C4 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U8 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U8 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U8 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U8 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U8 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U8 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U8 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000182 line 443 at 200.66,88.9 rot 0
+part U8 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U9 field Value = T8Q144C4 @ sch boot-10_mode_pins.kicad_sch
+part U9 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U9 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U9 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U9 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U9 lib FPGA_Fixture:T8Q144_SPI sheet / symbol FPGA_Fixture:T8Q144_SPI
+part U9 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000213 line 509 at 30.48,139.7 rot 0
+part U9 value = text T8Q144C4 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U10 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U10 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U10 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U10 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U10 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U10 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U10 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000238 line 549 at 78.74,137.16 rot 0
+part U10 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U11 field Value = STM32F103RBT6 @ sch boot-10_mode_pins.kicad_sch
+part U11 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U11 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U11 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U11 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U11 lib MCU_Fixture:STM32F103_IO sheet / symbol MCU_Fixture:STM32F103_IO
+part U11 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000263 line 599 at 152.4,132.08 rot 0
+part U11 value = text STM32F103RBT6 @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U12 field Value = ICE40UP5K-SG48ITR @ sch boot-10_mode_pins.kicad_sch
+part U12 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U12 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U12 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U12 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U12 lib FPGA_Lattice:ICE40UP5K_SPI sheet / symbol FPGA_Lattice:ICE40UP5K_SPI
+part U12 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000274 line 625 at 30.48,182.88 rot 0
+part U12 value = text ICE40UP5K-SG48ITR @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U13 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U13 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U13 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U13 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U13 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U13 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U13 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000289 line 655 at 78.74,185.42 rot 0
+part U13 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U14 field Value = ICE40UP5K-SG48ITR @ sch boot-10_mode_pins.kicad_sch
+part U14 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U14 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U14 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U14 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U14 lib FPGA_Lattice:ICE40UP5K_SPI sheet / symbol FPGA_Lattice:ICE40UP5K_SPI
+part U14 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000314 line 705 at 152.4,182.88 rot 0
+part U14 value = text ICE40UP5K-SG48ITR @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+part U15 field Value = W25Q128JVS @ sch boot-10_mode_pins.kicad_sch
+part U15 flag dnp = no @ sch boot-10_mode_pins.kicad_sch
+part U15 flag exclude_from_sim = no @ sch boot-10_mode_pins.kicad_sch
+part U15 flag in_bom = yes @ sch boot-10_mode_pins.kicad_sch
+part U15 flag on_board = yes @ sch boot-10_mode_pins.kicad_sch
+part U15 lib Memory_Flash:W25Q128JVS sheet / symbol Memory_Flash:W25Q128JVS
+part U15 unit 1 sheet / uuid dc560251-0000-4000-8000-000000000329 line 735 at 200.66,185.42 rot 0
+part U15 value = text W25Q128JVS @ sch boot-10_mode_pins.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /~{SS_A}
+pin R1 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R2 2 name "" unit 1 net /~{SS_B}
+pin R2 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R3 1 name "" unit 1 net /WIDTH_B
+pin R3 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R4 2 name "" unit 1 net /~{SS_C}
+pin R4 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R5 2 name "" unit 1 net /~{SS_D}
+pin R5 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R6 1 name "" unit 1 net /WIDTH_D
+pin R6 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R7 1 name "" unit 1 net /~{SS_E}
+pin R7 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R8 1 name "" unit 1 net /~{SS_F}
+pin R8 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R9 1 name "" unit 1 net +3V3
+pin R9 1 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin R9 2 name "" unit 1 net /WP
+pin R9 2 type = passive @ sch boot-10_mode_pins.kicad_sch
+pin U1 19 name CDI3 unit 1 nc net unconnected-(U1-CDI3-Pad19)
+pin U1 19 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 20 name CDI2 unit 1 nc net unconnected-(U1-CDI2-Pad20)
+pin U1 20 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 23 name VCCIO1A unit 1 net +3V3
+pin U1 23 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U1 24 name CDI1 unit 1 net /D1_A
+pin U1 24 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 25 name CDI0 unit 1 net /D0_A
+pin U1 25 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 30 name GPIOL_01_SS_N unit 1 net /~{SS_A}
+pin U1 30 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 31 name CCK unit 1 net /CK_A
+pin U1 31 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 33 name CBUS0 unit 1 nc net unconnected-(U1-CBUS0-Pad33)
+pin U1 33 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 37 name GND unit 1 net GND
+pin U1 37 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U1 71 name CBUS1 unit 1 nc net unconnected-(U1-CBUS1-Pad71)
+pin U1 71 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U1 72 name CBUS2 unit 1 nc net unconnected-(U1-CBUS2-Pad72)
+pin U1 72 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U2 1 name ~{CS} unit 1 net /~{SS_A}
+pin U2 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U2 2 name DO(IO1) unit 1 net /D1_A
+pin U2 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U2 3 name ~{WP}(IO2) unit 1 net /WP
+pin U2 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U2 4 name GND unit 1 net GND
+pin U2 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U2 5 name DI(IO0) unit 1 net /D0_A
+pin U2 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U2 6 name CLK unit 1 net /CK_A
+pin U2 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U2 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U2 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U2 8 name VCC unit 1 net +3V3
+pin U2 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U3 19 name CDI3 unit 1 nc net unconnected-(U3-CDI3-Pad19)
+pin U3 19 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 20 name CDI2 unit 1 nc net unconnected-(U3-CDI2-Pad20)
+pin U3 20 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 23 name VCCIO1A unit 1 net +3V3
+pin U3 23 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U3 24 name CDI1 unit 1 net /D1_B
+pin U3 24 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 25 name CDI0 unit 1 net /D0_B
+pin U3 25 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 30 name GPIOL_01_SS_N unit 1 net /~{SS_B}
+pin U3 30 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 31 name CCK unit 1 net /CK_B
+pin U3 31 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 33 name CBUS0 unit 1 nc net unconnected-(U3-CBUS0-Pad33)
+pin U3 33 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 37 name GND unit 1 net GND
+pin U3 37 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U3 71 name CBUS1 unit 1 net /WIDTH_B
+pin U3 71 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U3 72 name CBUS2 unit 1 nc net unconnected-(U3-CBUS2-Pad72)
+pin U3 72 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U4 1 name ~{CS} unit 1 net /~{SS_B}
+pin U4 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U4 2 name DO(IO1) unit 1 net /D1_B
+pin U4 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U4 3 name ~{WP}(IO2) unit 1 net /WP
+pin U4 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U4 4 name GND unit 1 net GND
+pin U4 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U4 5 name DI(IO0) unit 1 net /D0_B
+pin U4 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U4 6 name CLK unit 1 net /CK_B
+pin U4 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U4 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U4 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U4 8 name VCC unit 1 net +3V3
+pin U4 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U5 19 name CDI3 unit 1 nc net unconnected-(U5-CDI3-Pad19)
+pin U5 19 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 20 name CDI2 unit 1 nc net unconnected-(U5-CDI2-Pad20)
+pin U5 20 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 23 name VCCIO1A unit 1 net +3V3
+pin U5 23 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U5 24 name CDI1 unit 1 net /D1_C
+pin U5 24 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 25 name CDI0 unit 1 net /D0_C
+pin U5 25 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 30 name GPIOL_01_SS_N unit 1 net /~{SS_C}
+pin U5 30 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 31 name CCK unit 1 net /CK_C
+pin U5 31 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 33 name CBUS0 unit 1 nc net unconnected-(U5-CBUS0-Pad33)
+pin U5 33 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 37 name GND unit 1 net GND
+pin U5 37 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U5 71 name CBUS1 unit 1 nc net unconnected-(U5-CBUS1-Pad71)
+pin U5 71 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U5 72 name CBUS2 unit 1 nc net unconnected-(U5-CBUS2-Pad72)
+pin U5 72 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U6 1 name ~{CS} unit 1 net /~{SS_C}
+pin U6 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U6 2 name DO(IO1) unit 1 net /D1_C
+pin U6 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U6 3 name ~{WP}(IO2) unit 1 net /WP
+pin U6 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U6 4 name GND unit 1 net GND
+pin U6 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U6 5 name DI(IO0) unit 1 net /D0_C
+pin U6 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U6 6 name CLK unit 1 net /CK_C
+pin U6 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U6 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U6 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U6 8 name VCC unit 1 net +3V3
+pin U6 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U7 19 name CDI3 unit 1 net /D3_D
+pin U7 19 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 20 name CDI2 unit 1 net /D2_D
+pin U7 20 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 23 name VCCIO1A unit 1 net +3V3
+pin U7 23 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U7 24 name CDI1 unit 1 net /D1_D
+pin U7 24 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 25 name CDI0 unit 1 net /D0_D
+pin U7 25 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 30 name GPIOL_01_SS_N unit 1 net /~{SS_D}
+pin U7 30 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 31 name CCK unit 1 net /CK_D
+pin U7 31 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 33 name CBUS0 unit 1 nc net unconnected-(U7-CBUS0-Pad33)
+pin U7 33 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 37 name GND unit 1 net GND
+pin U7 37 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U7 71 name CBUS1 unit 1 net /WIDTH_D
+pin U7 71 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U7 72 name CBUS2 unit 1 nc net unconnected-(U7-CBUS2-Pad72)
+pin U7 72 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U8 1 name ~{CS} unit 1 net /~{SS_D}
+pin U8 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U8 2 name DO(IO1) unit 1 net /D1_D
+pin U8 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U8 3 name ~{WP}(IO2) unit 1 net /D2_D
+pin U8 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U8 4 name GND unit 1 net GND
+pin U8 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U8 5 name DI(IO0) unit 1 net /D0_D
+pin U8 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U8 6 name CLK unit 1 net /CK_D
+pin U8 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U8 7 name ~{HOLD}(IO3) unit 1 net /D3_D
+pin U8 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U8 8 name VCC unit 1 net +3V3
+pin U8 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U9 19 name CDI3 unit 1 nc net unconnected-(U9-CDI3-Pad19)
+pin U9 19 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 20 name CDI2 unit 1 nc net unconnected-(U9-CDI2-Pad20)
+pin U9 20 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 23 name VCCIO1A unit 1 net +3V3
+pin U9 23 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U9 24 name CDI1 unit 1 net /D1_E
+pin U9 24 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 25 name CDI0 unit 1 net /D0_E
+pin U9 25 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 30 name GPIOL_01_SS_N unit 1 net /~{SS_E}
+pin U9 30 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 31 name CCK unit 1 net /CK_E
+pin U9 31 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 33 name CBUS0 unit 1 nc net unconnected-(U9-CBUS0-Pad33)
+pin U9 33 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 37 name GND unit 1 net GND
+pin U9 37 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U9 71 name CBUS1 unit 1 nc net unconnected-(U9-CBUS1-Pad71)
+pin U9 71 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U9 72 name CBUS2 unit 1 nc net unconnected-(U9-CBUS2-Pad72)
+pin U9 72 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U10 1 name ~{CS} unit 1 net /~{SS_E}
+pin U10 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U10 2 name DO(IO1) unit 1 net /D1_E
+pin U10 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U10 3 name ~{WP}(IO2) unit 1 net /WP
+pin U10 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U10 4 name GND unit 1 net GND
+pin U10 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U10 5 name DI(IO0) unit 1 net /D0_E
+pin U10 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U10 6 name CLK unit 1 net /CK_E
+pin U10 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U10 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U10 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U10 8 name VCC unit 1 net +3V3
+pin U10 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U11 26 name PB0 unit 1 net /~{SS_E}
+pin U11 26 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U11 27 name PB1 unit 1 nc net unconnected-(U11-PB1-Pad27)
+pin U11 27 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U11 63 name VSS unit 1 net GND
+pin U11 63 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U11 64 name VDD unit 1 net +3V3
+pin U11 64 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U12 14 name IOB_32a_SPI_SO unit 1 net /D0_F
+pin U12 14 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U12 15 name IOB_34a_SPI_SCK unit 1 net /CK_F
+pin U12 15 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U12 16 name IOB_35b_SPI_SS unit 1 net /~{SS_F}
+pin U12 16 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U12 17 name IOB_33b_SPI_SI unit 1 net /D1_F
+pin U12 17 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U12 22 name SPI_VCCIO1 unit 1 net +3V3
+pin U12 22 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U12 49 name GND unit 1 net GND
+pin U12 49 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U13 1 name ~{CS} unit 1 net /~{SS_F}
+pin U13 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U13 2 name DO(IO1) unit 1 net /D1_F
+pin U13 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U13 3 name ~{WP}(IO2) unit 1 net /WP
+pin U13 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U13 4 name GND unit 1 net GND
+pin U13 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U13 5 name DI(IO0) unit 1 net /D0_F
+pin U13 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U13 6 name CLK unit 1 net /CK_F
+pin U13 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U13 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U13 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U13 8 name VCC unit 1 net +3V3
+pin U13 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U14 14 name IOB_32a_SPI_SO unit 1 net /D0_G
+pin U14 14 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U14 15 name IOB_34a_SPI_SCK unit 1 net /CK_G
+pin U14 15 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U14 16 name IOB_35b_SPI_SS unit 1 net /~{SS_G}
+pin U14 16 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U14 17 name IOB_33b_SPI_SI unit 1 net /D1_G
+pin U14 17 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U14 22 name SPI_VCCIO1 unit 1 net +3V3
+pin U14 22 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U14 49 name GND unit 1 net GND
+pin U14 49 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U15 1 name ~{CS} unit 1 net /~{SS_G}
+pin U15 1 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U15 2 name DO(IO1) unit 1 net /D1_G
+pin U15 2 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U15 3 name ~{WP}(IO2) unit 1 net /WP
+pin U15 3 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U15 4 name GND unit 1 net GND
+pin U15 4 type = power_in @ sch boot-10_mode_pins.kicad_sch
+pin U15 5 name DI(IO0) unit 1 net /D0_G
+pin U15 5 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U15 6 name CLK unit 1 net /CK_G
+pin U15 6 type = input @ sch boot-10_mode_pins.kicad_sch
+pin U15 7 name ~{HOLD}(IO3) unit 1 net /WP
+pin U15 7 type = bidirectional @ sch boot-10_mode_pins.kicad_sch
+pin U15 8 name VCC unit 1 net +3V3
+pin U15 8 type = power_in @ sch boot-10_mode_pins.kicad_sch
+sheet / name "" file boot-10_mode_pins.kicad_sch uuid /
+source file boot-10_mode_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Fixture:T8Q144_SPI description "FPGA, its SPI configuration port"
+symbol FPGA_Fixture:T8Q144_SPI field Description "FPGA, its SPI configuration port"
+symbol FPGA_Fixture:T8Q144_SPI field Reference U
+symbol FPGA_Fixture:T8Q144_SPI field Value T8Q144_SPI
+symbol FPGA_Fixture:T8Q144_SPI hash 8348617533446e39
+symbol FPGA_Fixture:T8Q144_SPI pin 19 unit 1 body 1 name CDI3 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 20 unit 1 body 1 name CDI2 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 23 unit 1 body 1 name VCCIO1A type power_in style line
+symbol FPGA_Fixture:T8Q144_SPI pin 24 unit 1 body 1 name CDI1 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 25 unit 1 body 1 name CDI0 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 30 unit 1 body 1 name GPIOL_01_SS_N type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 31 unit 1 body 1 name CCK type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 33 unit 1 body 1 name CBUS0 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 37 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:T8Q144_SPI pin 71 unit 1 body 1 name CBUS1 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI pin 72 unit 1 body 1 name CBUS2 type bidirectional style line
+symbol FPGA_Fixture:T8Q144_SPI units 1
+symbol FPGA_Lattice:ICE40UP5K_SPI description "iCE40 UltraPlus FPGA, its SPI port"
+symbol FPGA_Lattice:ICE40UP5K_SPI field Description "iCE40 UltraPlus FPGA, its SPI port"
+symbol FPGA_Lattice:ICE40UP5K_SPI field Reference U
+symbol FPGA_Lattice:ICE40UP5K_SPI field Value ICE40UP5K_SPI
+symbol FPGA_Lattice:ICE40UP5K_SPI hash cffb610969429625
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 14 unit 1 body 1 name IOB_32a_SPI_SO type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 15 unit 1 body 1 name IOB_34a_SPI_SCK type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 16 unit 1 body 1 name IOB_35b_SPI_SS type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 17 unit 1 body 1 name IOB_33b_SPI_SI type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 22 unit 1 body 1 name SPI_VCCIO1 type power_in style line
+symbol FPGA_Lattice:ICE40UP5K_SPI pin 49 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Lattice:ICE40UP5K_SPI units 1
+symbol MCU_Fixture:STM32F103_IO description "MCU, some of its pins"
+symbol MCU_Fixture:STM32F103_IO field Description "MCU, some of its pins"
+symbol MCU_Fixture:STM32F103_IO field Reference U
+symbol MCU_Fixture:STM32F103_IO field Value STM32F103_IO
+symbol MCU_Fixture:STM32F103_IO hash 28fe3d0d1a6383bf
+symbol MCU_Fixture:STM32F103_IO pin 26 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_Fixture:STM32F103_IO pin 27 unit 1 body 1 name PB1 type bidirectional style line
+symbol MCU_Fixture:STM32F103_IO pin 63 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:STM32F103_IO pin 64 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:STM32F103_IO units 1
+symbol Memory_Flash:W25Q128JVS description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Description "128Mb Serial Flash Memory, Standard/Dual/Quad SPI"
+symbol Memory_Flash:W25Q128JVS field Reference U
+symbol Memory_Flash:W25Q128JVS field Value W25Q128JVS
+symbol Memory_Flash:W25Q128JVS hash d4f8d76b42bb4698
+symbol Memory_Flash:W25Q128JVS pin 1 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:W25Q128JVS pin 2 unit 1 body 1 name DO(IO1) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 3 unit 1 body 1 name ~{WP}(IO2) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 4 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:W25Q128JVS pin 5 unit 1 body 1 name DI(IO0) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 6 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:W25Q128JVS pin 7 unit 1 body 1 name ~{HOLD}(IO3) type bidirectional style line
+symbol Memory_Flash:W25Q128JVS pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:W25Q128JVS units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

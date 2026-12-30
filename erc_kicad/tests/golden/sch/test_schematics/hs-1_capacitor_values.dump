@@ -1,0 +1,357 @@
+board hs-1_capacitor_values
+label / local A_BACK_N at 203.2,57.15 net /A_BACK_N
+label / local A_BACK_N at 281.94,60.96 net /A_BACK_N
+label / local A_BACK_P at 177.8,57.15 net /A_BACK_P
+label / local A_BACK_P at 281.94,58.42 net /A_BACK_P
+label / local A_CLK_N at 48.26,68.58 net /A_CLK_N
+label / local A_CLK_N at 251.46,68.58 net /A_CLK_N
+label / local A_CLK_P at 48.26,66.04 net /A_CLK_P
+label / local A_CLK_P at 251.46,66.04 net /A_CLK_P
+label / local A_PERST at 48.26,63.5 net /A_PERST
+label / local A_PERST at 251.46,63.5 net /A_PERST
+label / local A_RX_N at 78.74,66.04 net /A_RX_N
+label / local A_RX_N at 203.2,69.85 net /A_RX_N
+label / local A_RX_P at 78.74,63.5 net /A_RX_P
+label / local A_RX_P at 177.8,69.85 net /A_RX_P
+label / local A_TXC_N at 152.4,69.85 net /A_TXC_N
+label / local A_TXC_N at 281.94,66.04 net /A_TXC_N
+label / local A_TXC_P at 127,69.85 net /A_TXC_P
+label / local A_TXC_P at 281.94,63.5 net /A_TXC_P
+label / local A_TX_N at 78.74,60.96 net /A_TX_N
+label / local A_TX_N at 152.4,57.15 net /A_TX_N
+label / local A_TX_P at 78.74,58.42 net /A_TX_P
+label / local A_TX_P at 127,57.15 net /A_TX_P
+label / local B_BACK_N at 203.2,158.75 net /B_BACK_N
+label / local B_BACK_N at 281.94,162.56 net /B_BACK_N
+label / local B_BACK_P at 177.8,158.75 net /B_BACK_P
+label / local B_BACK_P at 281.94,160.02 net /B_BACK_P
+label / local B_CLK_N at 48.26,170.18 net /B_CLK_N
+label / local B_CLK_N at 251.46,170.18 net /B_CLK_N
+label / local B_CLK_P at 48.26,167.64 net /B_CLK_P
+label / local B_CLK_P at 251.46,167.64 net /B_CLK_P
+label / local B_PERST at 48.26,165.1 net /B_PERST
+label / local B_PERST at 251.46,165.1 net /B_PERST
+label / local B_RX_N at 78.74,167.64 net /B_RX_N
+label / local B_RX_N at 203.2,171.45 net /B_RX_N
+label / local B_RX_P at 78.74,165.1 net /B_RX_P
+label / local B_RX_P at 177.8,171.45 net /B_RX_P
+label / local B_TXC_N at 152.4,171.45 net /B_TXC_N
+label / local B_TXC_N at 281.94,167.64 net /B_TXC_N
+label / local B_TXC_P at 127,171.45 net /B_TXC_P
+label / local B_TXC_P at 281.94,165.1 net /B_TXC_P
+label / local B_TX_N at 78.74,162.56 net /B_TX_N
+label / local B_TX_N at 152.4,158.75 net /B_TX_N
+label / local B_TX_P at 78.74,160.02 net /B_TX_P
+label / local B_TX_P at 127,158.75 net /B_TX_P
+label / power +3V3 at 48.26,58.42 net +3V3
+label / power +3V3 at 48.26,160.02 net +3V3
+label / power +3V3 at 251.46,58.42 net +3V3
+label / power +3V3 at 251.46,160.02 net +3V3
+label / power GND at 48.26,60.96 net GND
+label / power GND at 48.26,162.56 net GND
+label / power GND at 251.46,60.96 net GND
+label / power GND at 251.46,162.56 net GND
+net +3V3 class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net +3V3 kind power
+net /A_BACK_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_BACK_N kind named
+net /A_BACK_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_BACK_P kind named
+net /A_CLK_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_CLK_N kind named
+net /A_CLK_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_CLK_P kind named
+net /A_PERST class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_PERST kind named
+net /A_RX_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_RX_N kind named
+net /A_RX_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_RX_P kind named
+net /A_TXC_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_TXC_N kind named
+net /A_TXC_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_TXC_P kind named
+net /A_TX_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_TX_N kind named
+net /A_TX_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /A_TX_P kind named
+net /B_BACK_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_BACK_N kind named
+net /B_BACK_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_BACK_P kind named
+net /B_CLK_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_CLK_N kind named
+net /B_CLK_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_CLK_P kind named
+net /B_PERST class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_PERST kind named
+net /B_RX_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_RX_N kind named
+net /B_RX_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_RX_P kind named
+net /B_TXC_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_TXC_N kind named
+net /B_TXC_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_TXC_P kind named
+net /B_TX_N class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_TX_N kind named
+net /B_TX_P class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net /B_TX_P kind named
+net GND class = Default @ sch hs-1_capacitor_values.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 10n @ sch hs-1_capacitor_values.kicad_sch
+part C1 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C1 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C1 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C1 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000060 line 169 at 127,63.5 rot 0
+part C1 value = text 10n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C2 field Value = 10n @ sch hs-1_capacitor_values.kicad_sch
+part C2 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C2 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C2 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C2 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000067 line 181 at 152.4,63.5 rot 0
+part C2 value = text 10n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C3 field Value = 220n @ sch hs-1_capacitor_values.kicad_sch
+part C3 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C3 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C3 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C3 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000074 line 193 at 177.8,63.5 rot 0
+part C3 value = text 220n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C4 field Value = 220n @ sch hs-1_capacitor_values.kicad_sch
+part C4 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C4 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C4 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C4 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000081 line 205 at 203.2,63.5 rot 0
+part C4 value = text 220n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C5 field Value = 100n @ sch hs-1_capacitor_values.kicad_sch
+part C5 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C5 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C5 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C5 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000148 line 307 at 127,165.1 rot 0
+part C5 value = text 100n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C6 field Value = 100n @ sch hs-1_capacitor_values.kicad_sch
+part C6 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C6 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C6 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C6 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000155 line 319 at 152.4,165.1 rot 0
+part C6 value = text 100n @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C7 field Value = C @ sch hs-1_capacitor_values.kicad_sch
+part C7 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C7 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C7 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C7 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000162 line 331 at 177.8,165.1 rot 0
+part C7 value = text C @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part C8 field Value = C @ sch hs-1_capacitor_values.kicad_sch
+part C8 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part C8 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part C8 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part C8 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000169 line 343 at 203.2,165.1 rot 0
+part C8 value = text C @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part U1 field Value = PCIE_ROOT @ sch hs-1_capacitor_values.kicad_sch
+part U1 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part U1 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part U1 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part U1 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part U1 lib Interface_Fixture:PCIE_ROOT sheet / symbol Interface_Fixture:PCIE_ROOT
+part U1 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000000 line 79 at 63.5,63.5 rot 0
+part U1 value = text PCIE_ROOT @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part U2 field Value = PCIE_ENDPOINT @ sch hs-1_capacitor_values.kicad_sch
+part U2 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part U2 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part U2 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part U2 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part U2 lib Interface_Fixture:PCIE_ENDPOINT sheet / symbol Interface_Fixture:PCIE_ENDPOINT
+part U2 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000030 line 124 at 266.7,63.5 rot 0
+part U2 value = text PCIE_ENDPOINT @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part U3 field Value = PCIE_ROOT @ sch hs-1_capacitor_values.kicad_sch
+part U3 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part U3 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part U3 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part U3 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part U3 lib Interface_Fixture:PCIE_ROOT sheet / symbol Interface_Fixture:PCIE_ROOT
+part U3 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000088 line 217 at 63.5,165.1 rot 0
+part U3 value = text PCIE_ROOT @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+part U4 field Value = PCIE_ENDPOINT @ sch hs-1_capacitor_values.kicad_sch
+part U4 flag dnp = no @ sch hs-1_capacitor_values.kicad_sch
+part U4 flag exclude_from_sim = no @ sch hs-1_capacitor_values.kicad_sch
+part U4 flag in_bom = yes @ sch hs-1_capacitor_values.kicad_sch
+part U4 flag on_board = yes @ sch hs-1_capacitor_values.kicad_sch
+part U4 lib Interface_Fixture:PCIE_ENDPOINT sheet / symbol Interface_Fixture:PCIE_ENDPOINT
+part U4 unit 1 sheet / uuid e570000a-0000-4000-8000-000000000118 line 262 at 266.7,165.1 rot 0
+part U4 value = text PCIE_ENDPOINT @ sch hs-1_capacitor_values.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /A_TX_P
+pin C1 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C1 2 name "" unit 1 net /A_TXC_P
+pin C1 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C2 1 name "" unit 1 net /A_TX_N
+pin C2 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C2 2 name "" unit 1 net /A_TXC_N
+pin C2 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C3 1 name "" unit 1 net /A_BACK_P
+pin C3 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C3 2 name "" unit 1 net /A_RX_P
+pin C3 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C4 1 name "" unit 1 net /A_BACK_N
+pin C4 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C4 2 name "" unit 1 net /A_RX_N
+pin C4 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C5 1 name "" unit 1 net /B_TX_P
+pin C5 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C5 2 name "" unit 1 net /B_TXC_P
+pin C5 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C6 1 name "" unit 1 net /B_TX_N
+pin C6 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C6 2 name "" unit 1 net /B_TXC_N
+pin C6 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C7 1 name "" unit 1 net /B_BACK_P
+pin C7 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C7 2 name "" unit 1 net /B_RX_P
+pin C7 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C8 1 name "" unit 1 net /B_BACK_N
+pin C8 1 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin C8 2 name "" unit 1 net /B_RX_N
+pin C8 2 type = passive @ sch hs-1_capacitor_values.kicad_sch
+pin U1 1 name PETP0 unit 1 net /A_TX_P
+pin U1 1 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U1 2 name PETN0 unit 1 net /A_TX_N
+pin U1 2 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U1 3 name PERP0 unit 1 net /A_RX_P
+pin U1 3 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U1 4 name PERN0 unit 1 net /A_RX_N
+pin U1 4 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U1 5 name ~{PERST_OUT} unit 1 net /A_PERST
+pin U1 5 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U1 6 name REFCLK_OUTP unit 1 net /A_CLK_P
+pin U1 6 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U1 7 name REFCLK_OUTN unit 1 net /A_CLK_N
+pin U1 7 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U1 8 name VDD unit 1 net +3V3
+pin U1 8 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U1 9 name GND unit 1 net GND
+pin U1 9 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U2 1 name PETP0 unit 1 net /A_BACK_P
+pin U2 1 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U2 2 name PETN0 unit 1 net /A_BACK_N
+pin U2 2 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U2 3 name PERP0 unit 1 net /A_TXC_P
+pin U2 3 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U2 4 name PERN0 unit 1 net /A_TXC_N
+pin U2 4 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U2 5 name ~{PERST} unit 1 net /A_PERST
+pin U2 5 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U2 6 name REFCLKP unit 1 net /A_CLK_P
+pin U2 6 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U2 7 name REFCLKN unit 1 net /A_CLK_N
+pin U2 7 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U2 8 name VDD unit 1 net +3V3
+pin U2 8 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U2 9 name GND unit 1 net GND
+pin U2 9 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U3 1 name PETP0 unit 1 net /B_TX_P
+pin U3 1 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U3 2 name PETN0 unit 1 net /B_TX_N
+pin U3 2 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U3 3 name PERP0 unit 1 net /B_RX_P
+pin U3 3 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U3 4 name PERN0 unit 1 net /B_RX_N
+pin U3 4 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U3 5 name ~{PERST_OUT} unit 1 net /B_PERST
+pin U3 5 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U3 6 name REFCLK_OUTP unit 1 net /B_CLK_P
+pin U3 6 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U3 7 name REFCLK_OUTN unit 1 net /B_CLK_N
+pin U3 7 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U3 8 name VDD unit 1 net +3V3
+pin U3 8 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U3 9 name GND unit 1 net GND
+pin U3 9 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U4 1 name PETP0 unit 1 net /B_BACK_P
+pin U4 1 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U4 2 name PETN0 unit 1 net /B_BACK_N
+pin U4 2 type = output @ sch hs-1_capacitor_values.kicad_sch
+pin U4 3 name PERP0 unit 1 net /B_TXC_P
+pin U4 3 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U4 4 name PERN0 unit 1 net /B_TXC_N
+pin U4 4 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U4 5 name ~{PERST} unit 1 net /B_PERST
+pin U4 5 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U4 6 name REFCLKP unit 1 net /B_CLK_P
+pin U4 6 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U4 7 name REFCLKN unit 1 net /B_CLK_N
+pin U4 7 type = input @ sch hs-1_capacitor_values.kicad_sch
+pin U4 8 name VDD unit 1 net +3V3
+pin U4 8 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+pin U4 9 name GND unit 1 net GND
+pin U4 9 type = power_in @ sch hs-1_capacitor_values.kicad_sch
+sheet / name "" file hs-1_capacitor_values.kicad_sch uuid /
+source file hs-1_capacitor_values.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Interface_Fixture:PCIE_ENDPOINT description "PCI Express endpoint"
+symbol Interface_Fixture:PCIE_ENDPOINT field Description "PCI Express endpoint"
+symbol Interface_Fixture:PCIE_ENDPOINT field Reference U
+symbol Interface_Fixture:PCIE_ENDPOINT field Value PCIE_ENDPOINT
+symbol Interface_Fixture:PCIE_ENDPOINT hash 01172b840b33954e
+symbol Interface_Fixture:PCIE_ENDPOINT pin 1 unit 1 body 1 name PETP0 type output style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 2 unit 1 body 1 name PETN0 type output style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 3 unit 1 body 1 name PERP0 type input style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 4 unit 1 body 1 name PERN0 type input style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 5 unit 1 body 1 name ~{PERST} type input style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 6 unit 1 body 1 name REFCLKP type input style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 7 unit 1 body 1 name REFCLKN type input style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 8 unit 1 body 1 name VDD type power_in style line
+symbol Interface_Fixture:PCIE_ENDPOINT pin 9 unit 1 body 1 name GND type power_in style line
+symbol Interface_Fixture:PCIE_ENDPOINT units 1
+symbol Interface_Fixture:PCIE_ROOT description "PCI Express root complex"
+symbol Interface_Fixture:PCIE_ROOT field Description "PCI Express root complex"
+symbol Interface_Fixture:PCIE_ROOT field Reference U
+symbol Interface_Fixture:PCIE_ROOT field Value PCIE_ROOT
+symbol Interface_Fixture:PCIE_ROOT hash c2195b6280ab14f5
+symbol Interface_Fixture:PCIE_ROOT pin 1 unit 1 body 1 name PETP0 type output style line
+symbol Interface_Fixture:PCIE_ROOT pin 2 unit 1 body 1 name PETN0 type output style line
+symbol Interface_Fixture:PCIE_ROOT pin 3 unit 1 body 1 name PERP0 type input style line
+symbol Interface_Fixture:PCIE_ROOT pin 4 unit 1 body 1 name PERN0 type input style line
+symbol Interface_Fixture:PCIE_ROOT pin 5 unit 1 body 1 name ~{PERST_OUT} type output style line
+symbol Interface_Fixture:PCIE_ROOT pin 6 unit 1 body 1 name REFCLK_OUTP type output style line
+symbol Interface_Fixture:PCIE_ROOT pin 7 unit 1 body 1 name REFCLK_OUTN type output style line
+symbol Interface_Fixture:PCIE_ROOT pin 8 unit 1 body 1 name VDD type power_in style line
+symbol Interface_Fixture:PCIE_ROOT pin 9 unit 1 body 1 name GND type power_in style line
+symbol Interface_Fixture:PCIE_ROOT units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

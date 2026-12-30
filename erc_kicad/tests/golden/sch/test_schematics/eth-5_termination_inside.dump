@@ -1,0 +1,447 @@
+board eth-5_termination_inside
+label / local RCT at 215.9,102.87 net /RCT
+label / local RCT at 220.98,66.04 net /RCT
+label / local RCT at 271.78,81.28 net /RCT
+label / local RXN at 170.18,58.42 net /RXN
+label / local RXN at 220.98,68.58 net /RXN
+label / local RXP at 170.18,50.8 net /RXP
+label / local RXP at 220.98,63.5 net /RXP
+label / local SPA at 170.18,53.34 net /SPA
+label / local SPA at 170.18,55.88 net /SPA
+label / local SPA at 271.78,53.34 net /SPA
+label / local SPB at 170.18,60.96 net /SPB
+label / local SPB at 170.18,63.5 net /SPB
+label / local SPB at 271.78,55.88 net /SPB
+label / local TCT at 177.8,102.87 net /TCT
+label / local TCT at 220.98,58.42 net /TCT
+label / local TCT at 271.78,78.74 net /TCT
+label / local TXN at 170.18,48.26 net /TXN
+label / local TXN at 220.98,60.96 net /TXN
+label / local TXP at 170.18,45.72 net /TXP
+label / local TXP at 220.98,55.88 net /TXP
+label / power CHASSIS at 43.18,55.88 net CHASSIS
+label / power CHASSIS at 43.18,106.68 net CHASSIS
+label / power CHASSIS at 43.18,154.94 net CHASSIS
+label / power CHASSIS at 43.18,157.48 net CHASSIS
+label / power CHASSIS at 177.8,110.49 net CHASSIS
+label / power CHASSIS at 215.9,110.49 net CHASSIS
+label / power GND at 43.18,104.14 net GND
+nc / at 43.18,38.1 pin J1 1
+nc / at 43.18,40.64 pin J1 2
+nc / at 43.18,43.18 pin J1 3
+nc / at 43.18,45.72 pin J1 4
+nc / at 43.18,48.26 pin J1 5
+nc / at 43.18,50.8 pin J1 6
+nc / at 43.18,53.34 pin J1 8
+nc / at 43.18,88.9 pin J2 1
+nc / at 43.18,91.44 pin J2 2
+nc / at 43.18,93.98 pin J2 3
+nc / at 43.18,96.52 pin J2 4
+nc / at 43.18,99.06 pin J2 5
+nc / at 43.18,101.6 pin J2 6
+nc / at 43.18,139.7 pin J3 1
+nc / at 43.18,142.24 pin J3 2
+nc / at 43.18,144.78 pin J3 3
+nc / at 43.18,147.32 pin J3 4
+nc / at 43.18,149.86 pin J3 5
+nc / at 43.18,152.4 pin J3 6
+nc / at 43.18,190.5 pin J4 10
+nc / at 43.18,193.04 pin J4 9
+nc / at 43.18,195.58 pin J4 8
+nc / at 43.18,198.12 pin J4 5
+nc / at 43.18,200.66 pin J4 4
+nc / at 43.18,203.2 pin J4 3
+nc / at 43.18,205.74 pin J4 7
+nc / at 43.18,208.28 pin J4 2
+nc / at 43.18,210.82 pin J4 SH
+nc / at 220.98,40.64 pin T5 1
+nc / at 220.98,43.18 pin T5 2
+nc / at 220.98,45.72 pin T5 3
+nc / at 220.98,48.26 pin T5 4
+nc / at 220.98,50.8 pin T5 7
+nc / at 220.98,53.34 pin T5 5
+net /RCT class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /RCT kind named
+net /RXN class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /RXN kind named
+net /RXP class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /RXP kind named
+net /SPA class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /SPA kind named
+net /SPB class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /SPB kind named
+net /TCT class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /TCT kind named
+net /TXN class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /TXN kind named
+net /TXP class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net /TXP kind named
+net CHASSIS class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net CHASSIS kind power
+net GND class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(J1-GND-Pad8) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-GND-Pad8) kind unconnected
+net unconnected-(J1-RCT-Pad5) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-RCT-Pad5) kind unconnected
+net unconnected-(J1-RD+-Pad3) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-RD+-Pad3) kind unconnected
+net unconnected-(J1-RD--Pad6) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-RD--Pad6) kind unconnected
+net unconnected-(J1-TCT-Pad4) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-TCT-Pad4) kind unconnected
+net unconnected-(J1-TD+-Pad1) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-TD+-Pad1) kind unconnected
+net unconnected-(J1-TD--Pad2) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J1-TD--Pad2) kind unconnected
+net unconnected-(J2-RCT-Pad5) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-RCT-Pad5) kind unconnected
+net unconnected-(J2-RD+-Pad3) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-RD+-Pad3) kind unconnected
+net unconnected-(J2-RD--Pad6) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-RD--Pad6) kind unconnected
+net unconnected-(J2-TCT-Pad4) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-TCT-Pad4) kind unconnected
+net unconnected-(J2-TD+-Pad1) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-TD+-Pad1) kind unconnected
+net unconnected-(J2-TD--Pad2) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J2-TD--Pad2) kind unconnected
+net unconnected-(J3-RCT-Pad5) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-RCT-Pad5) kind unconnected
+net unconnected-(J3-RD+-Pad3) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-RD+-Pad3) kind unconnected
+net unconnected-(J3-RD--Pad6) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-RD--Pad6) kind unconnected
+net unconnected-(J3-TCT-Pad4) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-TCT-Pad4) kind unconnected
+net unconnected-(J3-TD+-Pad1) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-TD+-Pad1) kind unconnected
+net unconnected-(J3-TD--Pad2) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J3-TD--Pad2) kind unconnected
+net unconnected-(J4-RCT-Pad4) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-RCT-Pad4) kind unconnected
+net unconnected-(J4-RD+-Pad5) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-RD+-Pad5) kind unconnected
+net unconnected-(J4-RD--Pad3) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-RD--Pad3) kind unconnected
+net unconnected-(J4-SHIELD-PadSH) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-SHIELD-PadSH) kind unconnected
+net unconnected-(J4-TCT-Pad9) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-TCT-Pad9) kind unconnected
+net unconnected-(J4-TD+-Pad10) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-TD+-Pad10) kind unconnected
+net unconnected-(J4-TD--Pad8) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-TD--Pad8) kind unconnected
+net unconnected-(J4-VC1-Pad7) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-VC1-Pad7) kind unconnected
+net unconnected-(J4-VC2-Pad2) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(J4-VC2-Pad2) kind unconnected
+net unconnected-(T5-RD+-Pad4) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-RD+-Pad4) kind unconnected
+net unconnected-(T5-RD--Pad5) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-RD--Pad5) kind unconnected
+net unconnected-(T5-RDCT-Pad7) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-RDCT-Pad7) kind unconnected
+net unconnected-(T5-TD+-Pad1) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-TD+-Pad1) kind unconnected
+net unconnected-(T5-TD--Pad3) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-TD--Pad3) kind unconnected
+net unconnected-(T5-TDCT-Pad2) class = Default @ sch eth-5_termination_inside.kicad_sch note "effective net class"
+net unconnected-(T5-TDCT-Pad2) kind unconnected
+part C1 field Value = 1n/500V @ sch eth-5_termination_inside.kicad_sch
+part C1 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part C1 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part C1 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part C1 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000133 line 318 at 177.8,106.68 rot 0
+part C1 value = text 1n/500V @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part C2 field Value = 1n/2kV @ sch eth-5_termination_inside.kicad_sch
+part C2 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part C2 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part C2 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part C2 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000139 line 334 at 215.9,106.68 rot 0
+part C2 value = text 1n/2kV @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J1 field Value = ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch
+part J1 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J1 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J1 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J1 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J1 lib Connector:RJ45_009_Fixture sheet / symbol Connector:RJ45_009_Fixture
+part J1 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000002 line 122 at 50.8,45.72 rot 0
+part J1 value = text ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J2 field Value = ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch
+part J2 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J2 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J2 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J2 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J2 lib Connector:RJ45_009_Fixture sheet / symbol Connector:RJ45_009_Fixture
+part J2 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000021 line 151 at 50.8,96.52 rot 0
+part J2 value = text ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J3 field Value = ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch
+part J3 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J3 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J3 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J3 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J3 lib Connector:RJ45_009_Fixture sheet / symbol Connector:RJ45_009_Fixture
+part J3 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000041 line 186 at 50.8,147.32 rot 0
+part J3 value = text ARJM11D7-009-AB-EW2 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J4 field Value = ARJM11D7-114-AB-EW2 @ sch eth-5_termination_inside.kicad_sch
+part J4 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J4 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J4 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J4 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J4 lib Connector:RJ45_114_Shell_Fixture sheet / symbol Connector:RJ45_114_Shell_Fixture
+part J4 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000061 line 221 at 50.8,198.12 rot 0
+part J4 value = text ARJM11D7-114-AB-EW2 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J5 field Value = RJ45 @ sch eth-5_termination_inside.kicad_sch
+part J5 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J5 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J5 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J5 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J5 lib Connector:RJ45_Test sheet / symbol Connector:RJ45_Test
+part J5 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000081 line 246 at 177.8,55.88 rot 0
+part J5 value = text RJ45 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J6 field Value = Conn_01x02 @ sch eth-5_termination_inside.kicad_sch
+part J6 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J6 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J6 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J6 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J6 lib Connector:Conn_Test sheet / symbol Connector:Conn_Test
+part J6 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000123 line 298 at 279.4,55.88 rot 0
+part J6 value = text Conn_01x02 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part J7 field Value = Conn_01x02 @ sch eth-5_termination_inside.kicad_sch
+part J7 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part J7 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part J7 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part J7 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part J7 lib Connector:Conn_Test sheet / symbol Connector:Conn_Test
+part J7 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000128 line 308 at 279.4,81.28 rot 0
+part J7 value = text Conn_01x02 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+part T5 field Value = LAN_10_100 @ sch eth-5_termination_inside.kicad_sch
+part T5 flag dnp = no @ sch eth-5_termination_inside.kicad_sch
+part T5 flag exclude_from_sim = no @ sch eth-5_termination_inside.kicad_sch
+part T5 flag in_bom = yes @ sch eth-5_termination_inside.kicad_sch
+part T5 flag on_board = yes @ sch eth-5_termination_inside.kicad_sch
+part T5 lib Transformer:LAN_10_100_Test sheet / symbol Transformer:LAN_10_100_Test
+part T5 unit 1 sheet / uuid f9946bcc-0000-4000-8000-000000000098 line 268 at 228.6,55.88 rot 0
+part T5 value = text LAN_10_100 @ sch eth-5_termination_inside.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /TCT
+pin C1 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin C1 2 name "" unit 1 net CHASSIS
+pin C1 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin C2 1 name "" unit 1 net /RCT
+pin C2 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin C2 2 name "" unit 1 net CHASSIS
+pin C2 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 1 name TD+ unit 1 nc net unconnected-(J1-TD+-Pad1)
+pin J1 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 2 name TD- unit 1 nc net unconnected-(J1-TD--Pad2)
+pin J1 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 3 name RD+ unit 1 nc net unconnected-(J1-RD+-Pad3)
+pin J1 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 4 name TCT unit 1 nc net unconnected-(J1-TCT-Pad4)
+pin J1 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 5 name RCT unit 1 nc net unconnected-(J1-RCT-Pad5)
+pin J1 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 6 name RD- unit 1 nc net unconnected-(J1-RD--Pad6)
+pin J1 6 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 8 name GND unit 1 nc net unconnected-(J1-GND-Pad8)
+pin J1 8 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J1 SH name SHIELD unit 1 net CHASSIS
+pin J1 SH type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 1 name TD+ unit 1 nc net unconnected-(J2-TD+-Pad1)
+pin J2 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 2 name TD- unit 1 nc net unconnected-(J2-TD--Pad2)
+pin J2 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 3 name RD+ unit 1 nc net unconnected-(J2-RD+-Pad3)
+pin J2 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 4 name TCT unit 1 nc net unconnected-(J2-TCT-Pad4)
+pin J2 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 5 name RCT unit 1 nc net unconnected-(J2-RCT-Pad5)
+pin J2 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 6 name RD- unit 1 nc net unconnected-(J2-RD--Pad6)
+pin J2 6 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 8 name GND unit 1 net GND
+pin J2 8 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J2 SH name SHIELD unit 1 net CHASSIS
+pin J2 SH type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 1 name TD+ unit 1 nc net unconnected-(J3-TD+-Pad1)
+pin J3 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 2 name TD- unit 1 nc net unconnected-(J3-TD--Pad2)
+pin J3 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 3 name RD+ unit 1 nc net unconnected-(J3-RD+-Pad3)
+pin J3 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 4 name TCT unit 1 nc net unconnected-(J3-TCT-Pad4)
+pin J3 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 5 name RCT unit 1 nc net unconnected-(J3-RCT-Pad5)
+pin J3 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 6 name RD- unit 1 nc net unconnected-(J3-RD--Pad6)
+pin J3 6 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 8 name GND unit 1 net CHASSIS
+pin J3 8 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J3 SH name SHIELD unit 1 net CHASSIS
+pin J3 SH type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 2 name VC2 unit 1 nc net unconnected-(J4-VC2-Pad2)
+pin J4 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 3 name RD- unit 1 nc net unconnected-(J4-RD--Pad3)
+pin J4 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 4 name RCT unit 1 nc net unconnected-(J4-RCT-Pad4)
+pin J4 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 5 name RD+ unit 1 nc net unconnected-(J4-RD+-Pad5)
+pin J4 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 7 name VC1 unit 1 nc net unconnected-(J4-VC1-Pad7)
+pin J4 7 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 8 name TD- unit 1 nc net unconnected-(J4-TD--Pad8)
+pin J4 8 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 9 name TCT unit 1 nc net unconnected-(J4-TCT-Pad9)
+pin J4 9 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 10 name TD+ unit 1 nc net unconnected-(J4-TD+-Pad10)
+pin J4 10 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J4 SH name SHIELD unit 1 nc net unconnected-(J4-SHIELD-PadSH)
+pin J4 SH type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 1 name 1 unit 1 net /TXP
+pin J5 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 2 name 2 unit 1 net /TXN
+pin J5 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 3 name 3 unit 1 net /RXP
+pin J5 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 4 name 4 unit 1 net /SPA
+pin J5 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 5 name 5 unit 1 net /SPA
+pin J5 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 6 name 6 unit 1 net /RXN
+pin J5 6 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 7 name 7 unit 1 net /SPB
+pin J5 7 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J5 8 name 8 unit 1 net /SPB
+pin J5 8 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /SPA
+pin J6 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /SPB
+pin J6 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /TCT
+pin J7 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin J7 2 name Pin_2 unit 1 net /RCT
+pin J7 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 1 name TD+ unit 1 nc net unconnected-(T5-TD+-Pad1)
+pin T5 1 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 2 name TDCT unit 1 nc net unconnected-(T5-TDCT-Pad2)
+pin T5 2 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 3 name TD- unit 1 nc net unconnected-(T5-TD--Pad3)
+pin T5 3 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 4 name RD+ unit 1 nc net unconnected-(T5-RD+-Pad4)
+pin T5 4 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 5 name RD- unit 1 nc net unconnected-(T5-RD--Pad5)
+pin T5 5 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 7 name RDCT unit 1 nc net unconnected-(T5-RDCT-Pad7)
+pin T5 7 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 9 name RXCT unit 1 net /RCT
+pin T5 9 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 10 name RX- unit 1 net /RXN
+pin T5 10 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 11 name RX+ unit 1 net /RXP
+pin T5 11 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 12 name TXCT unit 1 net /TCT
+pin T5 12 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 13 name TX- unit 1 net /TXN
+pin T5 13 type = passive @ sch eth-5_termination_inside.kicad_sch
+pin T5 14 name TX+ unit 1 net /TXP
+pin T5 14 type = passive @ sch eth-5_termination_inside.kicad_sch
+sheet / name "" file eth-5_termination_inside.kicad_sch uuid /
+source file eth-5_termination_inside.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:Conn_Test description "Pin header"
+symbol Connector:Conn_Test field Description "Pin header"
+symbol Connector:Conn_Test field Reference J
+symbol Connector:Conn_Test field Value Conn_Test
+symbol Connector:Conn_Test hash 861496b0c715c44f
+symbol Connector:Conn_Test pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Conn_Test pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Conn_Test units 1
+symbol Connector:RJ45_009_Fixture description "RJ45 jack with transformer and termination"
+symbol Connector:RJ45_009_Fixture field Description "RJ45 jack with transformer and termination"
+symbol Connector:RJ45_009_Fixture field Reference J
+symbol Connector:RJ45_009_Fixture field Value RJ45_009_Fixture
+symbol Connector:RJ45_009_Fixture hash 5bbf99fc9ffaaafe
+symbol Connector:RJ45_009_Fixture pin 1 unit 1 body 1 name TD+ type passive style line
+symbol Connector:RJ45_009_Fixture pin 2 unit 1 body 1 name TD- type passive style line
+symbol Connector:RJ45_009_Fixture pin 3 unit 1 body 1 name RD+ type passive style line
+symbol Connector:RJ45_009_Fixture pin 4 unit 1 body 1 name TCT type passive style line
+symbol Connector:RJ45_009_Fixture pin 5 unit 1 body 1 name RCT type passive style line
+symbol Connector:RJ45_009_Fixture pin 6 unit 1 body 1 name RD- type passive style line
+symbol Connector:RJ45_009_Fixture pin 8 unit 1 body 1 name GND type passive style line
+symbol Connector:RJ45_009_Fixture pin SH unit 1 body 1 name SHIELD type passive style line
+symbol Connector:RJ45_009_Fixture units 1
+symbol Connector:RJ45_114_Shell_Fixture description "RJ45 jack with transformer for power over Ethernet"
+symbol Connector:RJ45_114_Shell_Fixture field Description "RJ45 jack with transformer for power over Ethernet"
+symbol Connector:RJ45_114_Shell_Fixture field Reference J
+symbol Connector:RJ45_114_Shell_Fixture field Value RJ45_114_Shell_Fixture
+symbol Connector:RJ45_114_Shell_Fixture hash 1b69806d9e72c938
+symbol Connector:RJ45_114_Shell_Fixture pin 2 unit 1 body 1 name VC2 type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 3 unit 1 body 1 name RD- type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 4 unit 1 body 1 name RCT type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 5 unit 1 body 1 name RD+ type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 7 unit 1 body 1 name VC1 type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 8 unit 1 body 1 name TD- type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 9 unit 1 body 1 name TCT type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin 10 unit 1 body 1 name TD+ type passive style line
+symbol Connector:RJ45_114_Shell_Fixture pin SH unit 1 body 1 name SHIELD type passive style line
+symbol Connector:RJ45_114_Shell_Fixture units 1
+symbol Connector:RJ45_Test description "RJ45 jack"
+symbol Connector:RJ45_Test field Description "RJ45 jack"
+symbol Connector:RJ45_Test field Reference J
+symbol Connector:RJ45_Test field Value RJ45_Test
+symbol Connector:RJ45_Test hash 1bb615c2b637fd80
+symbol Connector:RJ45_Test pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:RJ45_Test pin 2 unit 1 body 1 name 2 type passive style line
+symbol Connector:RJ45_Test pin 3 unit 1 body 1 name 3 type passive style line
+symbol Connector:RJ45_Test pin 4 unit 1 body 1 name 4 type passive style line
+symbol Connector:RJ45_Test pin 5 unit 1 body 1 name 5 type passive style line
+symbol Connector:RJ45_Test pin 6 unit 1 body 1 name 6 type passive style line
+symbol Connector:RJ45_Test pin 7 unit 1 body 1 name 7 type passive style line
+symbol Connector:RJ45_Test pin 8 unit 1 body 1 name 8 type passive style line
+symbol Connector:RJ45_Test units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Transformer:LAN_10_100_Test description "10/100 Ethernet transformer"
+symbol Transformer:LAN_10_100_Test field Description "10/100 Ethernet transformer"
+symbol Transformer:LAN_10_100_Test field Reference T
+symbol Transformer:LAN_10_100_Test field Value LAN_10_100_Test
+symbol Transformer:LAN_10_100_Test hash 9a92ee685ea8c151
+symbol Transformer:LAN_10_100_Test pin 1 unit 1 body 1 name TD+ type passive style line
+symbol Transformer:LAN_10_100_Test pin 2 unit 1 body 1 name TDCT type passive style line
+symbol Transformer:LAN_10_100_Test pin 3 unit 1 body 1 name TD- type passive style line
+symbol Transformer:LAN_10_100_Test pin 4 unit 1 body 1 name RD+ type passive style line
+symbol Transformer:LAN_10_100_Test pin 5 unit 1 body 1 name RD- type passive style line
+symbol Transformer:LAN_10_100_Test pin 7 unit 1 body 1 name RDCT type passive style line
+symbol Transformer:LAN_10_100_Test pin 9 unit 1 body 1 name RXCT type passive style line
+symbol Transformer:LAN_10_100_Test pin 10 unit 1 body 1 name RX- type passive style line
+symbol Transformer:LAN_10_100_Test pin 11 unit 1 body 1 name RX+ type passive style line
+symbol Transformer:LAN_10_100_Test pin 12 unit 1 body 1 name TXCT type passive style line
+symbol Transformer:LAN_10_100_Test pin 13 unit 1 body 1 name TX- type passive style line
+symbol Transformer:LAN_10_100_Test pin 14 unit 1 body 1 name TX+ type passive style line
+symbol Transformer:LAN_10_100_Test units 1
+symbol power:CHASSIS description "Power symbol CHASSIS"
+symbol power:CHASSIS field Description "Power symbol CHASSIS"
+symbol power:CHASSIS field Reference "#PWR"
+symbol power:CHASSIS field Value CHASSIS
+symbol power:CHASSIS hash deaad7890b6418d8
+symbol power:CHASSIS pin 1 unit 1 body 1 name CHASSIS type power_in style line
+symbol power:CHASSIS units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

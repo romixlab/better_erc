@@ -4,7 +4,7 @@ description = "Circuits in a ww_tape file: every object under a key of its own, 
 authors.workspace = true
 edition.workspace = true
 # The version of the record types: ww_tape writes it into every file, and it changes only with them
-version = "0.3.0"
+version = "0.3.1"
 rust-version.workspace = true
 license.workspace = true
 include.workspace = true
@@ -15,7 +15,7 @@ wire = "w1.2"
 
 [dependencies]
 circuit_model = { path = "../circuit_model" }
-exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = [
+exact_units = { version = "0.3.1", git = "https://github.com/romixlab/exact_units", default-features = false, features = [
   "std",
   "electrical",
   "time",

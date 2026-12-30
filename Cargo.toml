@@ -2,7 +2,7 @@
 authors = ["Roman Isaikin <romix.lab@gmail.com>"]
 edition = "2024"
 version = "0.36.0"
-rust-version = "1.92"
+rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 include = [
     # "../../Cargo.lock", # So that users can pass `--locked` to `cargo install x`
