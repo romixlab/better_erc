@@ -1192,6 +1192,20 @@ pub struct PartData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub rom_interfaces: Vec<RomInterface>,
+    /// The mark of a precision part or grade
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub precision: Option<PrecisionGrade>,
+}
+
+/// The mark of a part that its maker sells as a precision part, or as the better grade of its family
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrecisionGrade {
+    /// The part numbers of the entry that are of that grade, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// Where the datasheet says so
+    pub doc: String,
 }
 
 /// What a capacitor keeps of its capacitance at a DC voltage, by its maker's curve
