@@ -186,3 +186,57 @@ fn figures_of_passives_by_order_code() {
     let inductor = data("SRP1265CC-6R8M");
     assert_eq!(inductor.passive["srf"].is.number(), Some(13e6));
 }
+
+/// A variant carries its own figures over those of the series
+#[test]
+fn figures_by_order_code() {
+    for (number, figure, want) in [
+        ("SMF4L5.0A", "clamp_voltage", 9.2),
+        ("SMF4L5.0A", "clamp_pulse", 1e-3),
+        ("CMZ5913B TR13", "power_max", 1.5),
+        ("0603L002/60YR", "hold_current", 0.02),
+        ("TLV70218DBVR", "vout", 1.8),
+        ("TLV70218DBVR", "theta_ja", 249.2),
+        ("TLV70233PDBVR", "output_discharge", 120.0),
+        ("TLV75533PDBVR", "theta_ja", 231.1),
+        ("TLV9001IDBVR", "supply_current", 60e-6),
+        ("TLV9004IDR", "supply_current", 240e-6),
+        ("REF5025AIDGKR", "vin", 2.7),
+        ("RT3215-32.768-12.5-TR", "cap_load", 12.5e-12),
+        ("PS2911-1-F3-AX", "ctr", 2.0),
+    ] {
+        let figure = &data(number).figures[figure];
+        let stated = [figure.min, figure.typ, figure.max];
+        assert!(stated.contains(&Some(want)), "{number}: {figure:?}");
+    }
+    assert!(!data("TLV70233DBVR").figures.contains_key("output_discharge"));
+}
+
+/// The grade for cars has a sheet of its own, with a higher limit at the inputs
+#[test]
+fn a_grade_with_its_own_sheet() {
+    let input = |number: &str| {
+        let pins = data(number).pins;
+        let found = pins.into_iter().find(|p| p.names.iter().any(|n| n == "IN+"));
+        found.expect("the input").abs_max
+    };
+    assert_eq!(input("INA181A2QDBVRQ1"), Some(Level::Volts(28.0)));
+    assert_eq!(input("INA181A2IDBVR"), Some(Level::Volts(26.0)));
+}
+
+#[test]
+fn a_relay_coil_by_its_voltage() {
+    let coil = |number: &str| data(number).coils.remove(0);
+    assert_eq!(coil("G5LE-1 DC5").ohms.typ, Some(63.0));
+    assert_eq!(coil("G5LE-1 DC24").ohms.typ, Some(1440.0));
+    assert_eq!(coil("G5LE-1 DC12").pads, ["2", "5"]);
+}
+
+/// The currents of an inductor come with the loss and the rise they are stated for
+#[test]
+fn currents_of_an_inductor() {
+    let inductor = data("LMLP07A7MR22DTAS");
+    let number = |key: &str| inductor.passive[key].is.number();
+    assert_eq!((number("isat"), number("isat_drop")), (Some(40.0), Some(25.0)));
+    assert_eq!((number("irms"), number("irms_rise")), (Some(23.0), Some(40.0)));
+}

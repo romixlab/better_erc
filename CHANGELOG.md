@@ -11,6 +11,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `CFG-5`: part data in 34 new files: diodes, transistors, references, relays, crystals, fuses and inductors.
+- `CFG-5`: supply current, pin leakage, offset, on-resistance, gate charge and thermal resistance of many listed parts.
+- `CFG-5`: saturation and heating currents of the MLZ2012 and DFE252010F inductors, decoded from their order codes.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
