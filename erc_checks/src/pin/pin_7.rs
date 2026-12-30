@@ -231,6 +231,16 @@ mod tests {
     }
 
     #[test]
+    fn current_of_another_branch() {
+        // Only +5V_B states a current, 700 mA: it goes through F2, never through F1 and F3 beside it
+        let name = "pin-7_hot_fuses";
+        let mut opts = with_project(name);
+        opts.config.nets.retain(|net, _| net == "+5V_B");
+        let found = fingerprints_with(&Pin7, name, &opts);
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
     fn rerating() {
         for (celsius, share) in [(25.0, 1.0), (47.5, 0.9), (70.0, 0.8)] {
             let found = super::rerated(0.8, celsius);
