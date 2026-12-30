@@ -373,7 +373,8 @@ fn value_findings(
 }
 
 /// The parts that one side fits and the other does not, by the DNP flags without any variant. One warning for all of
-/// them; a part whose flag the schematic does not state is left out, and [`old_dnp`] has those with KiCad 7's property.
+/// them; a part whose flag the schematic does not state is left out, and so is a DNP part that the position files do not
+/// list anyway. [`old_dnp`] has those with KiCad 7's property.
 fn fitted_findings(
     cx: &Ctx,
     layout: &Layout,
@@ -386,7 +387,7 @@ fn fitted_findings(
             .filter(|(part, f)| {
                 f.attrs.dnp == on_board
                     && base.flag(**part, "dnp") == Some(!on_board)
-                    && (on_board || !f.attrs.dnp_property)
+                    && (on_board || !(f.attrs.dnp_property || f.attrs.exclude_from_pos_files))
             })
             .map(|(part, _)| *part)
             .collect()
@@ -657,6 +658,24 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_dnp_part_outside_the_position_files_is_no_fault() {
+        let mut design = crate::testing::design("lay-1_flags_and_copies");
+        let board = &mut design.boards[0];
+        let part = board.part_by_designator("R1");
+        let footprints = &mut board.layout.as_mut().unwrap().footprints;
+        let r1 = footprints.iter_mut().find(|f| f.part == part).unwrap();
+        r1.attrs.exclude_from_pos_files = true;
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Lay1], &design, &opts).unwrap();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert!(found.contains(&"LAY-1:part R2"), "{found:?}");
     }
 
     #[test]
