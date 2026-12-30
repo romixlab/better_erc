@@ -79,10 +79,6 @@ impl State {
         self.next_hover.extend(items);
     }
 
-    pub(super) fn scope(&self) -> &Scope {
-        &self.now.scope
-    }
-
     pub(super) fn set_scope(&mut self, scope: Scope) {
         self.now.scope = scope;
     }

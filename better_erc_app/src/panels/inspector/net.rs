@@ -37,7 +37,7 @@ pub(crate) fn show(
         NetPower::Signal => "signal",
     };
     // One over several boards names each of them below
-    let on = Some(&row.net.item).filter(|_| row.members.len() < 2);
+    let on = (row.members.len() < 2).then_some(&row.net.item);
     title(ui, (&row.net.name, on), "net", role);
     facts(ui, |f| {
         f.row("Voltage", |ui| voltage(ui, focus, net, stated, out));

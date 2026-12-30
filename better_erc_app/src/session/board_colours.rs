@@ -7,7 +7,7 @@
 use super::{Session, lock};
 use better_erc::model::system::JOIN;
 use better_erc::model::{BoardId, Subject};
-use better_erc::workspace::{Item, ItemRef, LoadState, ProjectInfo, ProjectName, Snapshot};
+use better_erc::workspace::{ItemRef, LoadState, ProjectInfo, ProjectName, Snapshot};
 use std::collections::BTreeMap;
 use std::ops::Range;
 use std::path::PathBuf;
@@ -166,14 +166,6 @@ impl Session {
         state.see(&seen);
         state.of = of;
         state.colours.clone()
-    }
-}
-
-/// The board `item` is on, as an item
-pub(crate) fn board_of(item: &ItemRef) -> ItemRef {
-    ItemRef {
-        item: Item::Board,
-        ..item.clone()
     }
 }
 

@@ -77,7 +77,7 @@ pub(crate) enum What {
     Part(Box<PartDetail>, Box<PartMore>),
     Pin(Box<PartPin>, Box<PinMore>),
     Sheet(Box<SheetFacts>),
-    Board(BoardFacts),
+    Board(Box<BoardFacts>),
     /// A drawn thing that stands for nothing else, such as a text
     Drawn(Box<Clicked>),
     /// An item without details of its own, by its name
@@ -262,7 +262,7 @@ fn what(on: &Selection, item: &ItemRef) -> What {
             };
             Some(What::Pin(Box::new(own), Box::new(more)))
         }),
-        Subject::Board(_) => Some(What::Board(board_facts(selected, subject))),
+        Subject::Board(_) => Some(What::Board(Box::new(board_facts(selected, subject)))),
         Subject::Sheet(..) => on.sheet_facts(item).map(|s| What::Sheet(Box::new(s))),
         _ => Some(What::Other(item_name(&item.item, &item.board.name))),
     };

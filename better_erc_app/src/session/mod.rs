@@ -30,7 +30,6 @@ mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
 pub use board_colours::BoardColours;
-pub(crate) use board_colours::board_of;
 use bridge::Bridge;
 pub(crate) use bridge::{Bar, reload_asked};
 pub use calc::CalcEntry;

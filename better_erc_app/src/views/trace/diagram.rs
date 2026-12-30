@@ -650,6 +650,7 @@ mod tests {
             has_frames: false,
             net: Color32::WHITE,
             end: Color32::WHITE,
+            inks: BoardInks::default(),
         };
         drawing.trace(
             &trace,
