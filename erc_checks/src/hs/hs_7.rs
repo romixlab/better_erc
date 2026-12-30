@@ -34,10 +34,30 @@ static META: CheckMeta = CheckMeta {
 /// The data lines of a connector at one IC
 #[derive(Default)]
 struct AtIc {
-    /// A contact and the pin of the other line it reaches, and whether a switch is on the way
-    crossed: BTreeSet<(PinId, PinId, bool)>,
-    /// The contacts that reach the pin of their own line
-    straight: BTreeSet<PinId>,
+    /// The contacts that reach a pin of the other line
+    crossed: Vec<Crossed>,
+    /// The contacts that reach the pin of their own line, with the fewest parts on the way
+    straight: BTreeMap<PinId, usize>,
+}
+
+/// A contact and the pin of the other line it reaches
+struct Crossed {
+    contact: PinId,
+    pin: PinId,
+    /// How many parts are on the way
+    parts: usize,
+    /// Whether a switch is among them
+    switched: bool,
+}
+
+impl AtIc {
+    /// Whether a contact is crossed. One that a switch can also lead to its own line is not, and neither is one that
+    /// reaches its own line over no more parts: there the two lines are tied (`SHORT-12`) or bridged.
+    fn is_wrong(&self, crossed: &Crossed) -> bool {
+        self.straight
+            .get(&crossed.contact)
+            .is_none_or(|parts| !crossed.switched && *parts > crossed.parts)
+    }
 }
 
 /// The line an IC's pin is by its name, where `HS-7` judges it: a part that takes both lines on (a switch) is no
@@ -67,7 +87,7 @@ impl Check for Hs7 {
 
     /// From each D+ or D- pin of a USB connector, through up to `max_hops` series resistors, ferrites, chokes, ties
     /// and analog switches: an IC pin named for the other line. A switch that can also lead the contact to the right
-    /// pin of the IC is there to exchange the lines.
+    /// pin of the IC is there to exchange the lines, and lines tied to each other are `SHORT-12`.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let max_hops = cx.param(&META, "max_hops") as usize;
@@ -93,9 +113,15 @@ impl Check for Hs7 {
                         };
                         let at = ics.entry(part).or_default();
                         if reached == half {
-                            at.straight.insert(cp);
+                            let parts = at.straight.entry(cp).or_insert(path.edges.len());
+                            *parts = path.edges.len().min(*parts);
                         } else {
-                            at.crossed.insert((cp, pin, switched));
+                            at.crossed.push(Crossed {
+                                contact: cp,
+                                pin,
+                                parts: path.edges.len(),
+                                switched,
+                            });
                         }
                     }
                 }
@@ -104,8 +130,8 @@ impl Check for Hs7 {
                 let wrong: Vec<(PinId, PinId)> = at
                     .crossed
                     .iter()
-                    .filter(|(cp, _, switched)| !(*switched && at.straight.contains(cp)))
-                    .map(|(cp, pin, _)| (*cp, *pin))
+                    .filter(|crossed| at.is_wrong(crossed))
+                    .map(|crossed| (crossed.contact, crossed.pin))
                     .collect();
                 if wrong.is_empty() {
                     continue;
@@ -166,5 +192,49 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// The findings on a connector whose D+ and D- go to these nets of an IC with D+ on `/P` and D- on `/N`, and with a
+    /// resistor between the two nets
+    fn joined_by(ohms: &str, [dp, dm]: [&str; 2]) -> Vec<String> {
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_B_Micro",
+                "USB_B_Micro",
+                &[("D-", P, dm), ("D+", P, dp), ("GND", P, "GND")],
+            ),
+            (
+                "U1",
+                "MCU_Fixture:MCU_USB",
+                "MCU_USB",
+                &[
+                    ("PA12/USB_DP", IO, "/P"),
+                    ("PA11/USB_DM", IO, "/N"),
+                    ("VSS", "power_in", "GND"),
+                ],
+            ),
+            ("R1", "Device:R", ohms, &[("1", P, "/P"), ("2", P, "/N")]),
+        ]);
+        let report = crate::run_with(&[&super::Hs7], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        found.into_iter().map(|f| f.message).collect()
+    }
+
+    #[test]
+    fn a_bridge_between_the_lines_is_no_crossing() {
+        let found = joined_by("100", ["/P", "/N"]);
+        assert!(found.is_empty(), "{found:?}");
+        let found = joined_by("100", ["/N", "/P"]);
+        assert_eq!(found.len(), 1, "{found:?}");
+    }
+
+    #[test]
+    fn tied_lines_are_no_crossing() {
+        // D+ and D- of U1 are on one net, which is SHORT-12
+        let found = crate::testing::fingerprints(&super::Hs7, "short-12_pair_halves_tied");
+        assert!(found.is_empty(), "{found:?}");
     }
 }
