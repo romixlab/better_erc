@@ -3,6 +3,7 @@ SLYS018F = "Texas Instruments INA181-Q1, INA2181-Q1, INA4181-Q1, SLYS018F, Octob
 
 [[part]]
 name = "INA181-Q1"
+match = ["INA181*Q1", "INA2181*Q1", "INA4181*Q1"]
 
 [part.figures]
 cap_load_max = { max = 1e-9, doc = "SLYS018F table 6.5 p. 8, no sustained oscillation" }
