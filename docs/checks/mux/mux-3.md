@@ -16,7 +16,7 @@
 
 **Example.** An SLG46826 that sequences two rails has six free GPIOs; routing the third regulator's `PG` and `EN` through it would allow fixing the sequence later without a board spin.
 
-**How to check.** better_erc (`erc_checks/src/mux/mux_3.rs`) lists the unconnected `IO`, `GPIO`, `GPI` and `GPO` pins of such a part, and the nets on its sheet with an enable, a power-good or a reset pin of another part that the GreenPAK is not on. Each part with both is a candidate: what to route is a design decision. A part is known by its value or its symbol's name.
+**How to check.** better_erc (`erc_checks/src/mux/mux_3.rs`) lists the unconnected `IO`, `GPIO`, `GPI` and `GPO` pins of such a part, and the nets on its sheet with an enable, a power-good or a reset pin of another part that the GreenPAK is not on. Each part with both is a candidate: what to route is a design decision. A part is known by its value or its symbol's name. Parts on a linked board do not count: their nets are reached only over pins of the connector.
 
 **Fix.** Route candidates to free pins (with a 0 Ω option where the direct path should stay default).
 
