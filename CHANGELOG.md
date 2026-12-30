@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - FPGA mode pins that keep an Efinix T8, ECP5 or iCE40 from reading its configuration flash are reported (BOOT-10).
+- Translators and dividers on FPGA lines are listed when a bank at the right voltage has free pins (LVL-6).
 
 ## [0.35.0] - 2026-12-30
 

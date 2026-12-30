@@ -293,7 +293,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="lvl-3" class="berc-in-progress"></a>💡 `LVL-3` I2C translator that the thresholds may make unnecessary · impl: mid (NET-4, NET-7) · [📖](checks/lvl/lvl-3.md) <!-- CHK-24 -->
 - <a id="lvl-4" class="berc-done"></a>🛑 `LVL-4` I2C translator pull-up to the wrong voltage · impl: easy (NET-4, NET-5) · [📖](checks/lvl/lvl-4.md) <!-- CHK-161; split 21 Oct 2026: LVL-9 -->
 - <a id="lvl-5" class="berc-in-progress"></a>⚠️ `LVL-5` Bidirectional level shifter on unidirectional signals · impl: mid (NET-7, NET-12) · [📖](checks/lvl/lvl-5.md) <!-- CHK-206 -->
-- <a id="lvl-6" class="berc-planned"></a>💡 `LVL-6` Better suited IO bank free for the net's voltage · impl: hard (NET-7, NET-12, IMP-10) · [📖](checks/lvl/lvl-6.md) <!-- CHK-156 -->
+- <a id="lvl-6" class="berc-in-progress"></a>💡 `LVL-6` Better suited IO bank free for the net's voltage · impl: hard (NET-7, NET-12, IMP-10) · [📖](checks/lvl/lvl-6.md) <!-- CHK-156 -->
 
     For example on SPLD +3V3 side used, but +1V8 is the same side were net goes
 
