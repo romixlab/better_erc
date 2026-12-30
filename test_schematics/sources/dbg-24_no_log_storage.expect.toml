@@ -2,11 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part BT2"]
+subjects = ["part BT2", "part BT3"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U1", "part U2"]
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "DBG-24"
@@ -15,11 +15,15 @@ confidence = "candidate"
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1", "part U2"]
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /CELL_3"]
 
 [[finding]]
 check = "DBG-4"
@@ -31,7 +35,15 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DEC-1"
+subjects = ["net /CELL_3"]
+
+[[finding]]
+check = "DEC-1"
 subjects = ["net /VBAT_2"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /CELL_3", "pin BT3.1"]
 
 [[finding]]
 check = "PIN-1"
@@ -43,8 +55,16 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-24_no_log_storage"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /CELL_3"]
 
 [[finding]]
 check = "TEST-4"

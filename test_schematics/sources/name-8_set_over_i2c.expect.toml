@@ -99,6 +99,7 @@ subjects = ["part R11", "part R3"]
 [[finding]]
 check = "NAME-8"
 subjects = ["net /+5V", "part U2"]
+confidence = "candidate"
 
 [[finding]]
 check = "RAIL-5"

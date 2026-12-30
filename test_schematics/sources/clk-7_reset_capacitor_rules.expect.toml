@@ -29,11 +29,6 @@ check = "CLK-7"
 subjects = ["net /RST1", "pin U1.3"]
 
 [[finding]]
-check = "CLK-7"
-subjects = ["net /RST5", "pin U5.3"]
-also = ["CLK-6"]
-
-[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 

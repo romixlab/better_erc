@@ -1,6 +1,10 @@
 # What better_erc finds on boot-10_mode_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R4", "part R5", "part R7", "part R8", "part R9"]
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board boot-10_mode_pins"]
 

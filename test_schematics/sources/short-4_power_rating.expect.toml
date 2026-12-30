@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-11"
-subjects = ["part R10", "part R8"]
+subjects = ["part R10", "part R12", "part R13", "part R14", "part R15", "part R16", "part R8"]
 
 [[finding]]
 check = "BOM-14"
@@ -13,12 +13,33 @@ check = "BOM-14"
 subjects = ["part J1"]
 
 [[finding]]
+check = "BOM-3"
+subjects = ["part R9"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +24V"]
 
 [[finding]]
+check = "LEAK-1"
+subjects = ["net +24V", "part R12", "part R13"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +24V", "part R12", "part R14"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +24V", "part R15", "part R16"]
+
+[[finding]]
 check = "NAME-7"
 subjects = ["board short-4_power_rating"]
+
+[[finding]]
+check = "SHORT-4"
+subjects = ["net +24V", "net GND", "part R15", "part R16"]
+confidence = "estimate"
 
 [[finding]]
 check = "SHORT-4"

@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["part C1", "part C2"]
 
 [[finding]]
 check = "BOM-14"
@@ -14,7 +14,7 @@ subjects = ["part R7", "part R8"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U1"]
+subjects = ["part U1", "part U3"]
 
 [[finding]]
 check = "BOM-14"
@@ -43,7 +43,7 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "PAS-24"
 subjects = ["part R1", "part R2"]
-confidence = "estimate"
+confidence = "candidate"
 
 [[finding]]
 check = "PIN-4"
@@ -51,7 +51,7 @@ subjects = ["net +3V3", "pin J2.1"]
 
 [[finding]]
 check = "RAIL-19"
-subjects = ["net +3V3", "pin U1.1"]
+subjects = ["net +3V3", "pin U1.1", "pin U3.1"]
 
 [[finding]]
 check = "SEQ-10"

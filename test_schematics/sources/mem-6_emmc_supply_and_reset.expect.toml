@@ -42,10 +42,6 @@ subjects = ["net /RST8", "pin U8.14"]
 
 [[finding]]
 check = "CLK-7"
-subjects = ["net /RST10", "pin U10.14"]
-
-[[finding]]
-check = "CLK-7"
 subjects = ["net /RST12", "pin U12.14"]
 
 [[finding]]

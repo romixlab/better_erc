@@ -362,6 +362,13 @@ edge U9 /CON4_N ~ /MCU4_N PassGate
 edge U9 /CON4_P ~ /MCU4_P PassGate
 edge U9 /MCU4_N ~ unconnected-(U9-2D--Pad4) PassGate
 edge U9 /MCU4_P ~ unconnected-(U9-2D+-Pad3) PassGate
+# dbg-12_pull_up_array
+edge U1 +1V8 ~ /N_A1 Inner
+edge U1 +1V8 ~ /N_A2 Inner
+edge U1 +3V3 ~ /N_B1 Inner
+edge U1 +3V3 ~ /N_B2 Inner
+edge U1 /N_A1 ~ /N_B1 PassGate
+edge U1 /N_A2 ~ /N_B2 PassGate
 # dbg-12_rework_footprints
 edge U1 +1V8 ~ /N_A1 Inner
 edge U1 +1V8 ~ /N_A2 Inner
@@ -379,6 +386,8 @@ edge U5 +1V8 ~ GND Inner
 edge U5 /D_A ~ /D_B Buffered
 edge U5 /D_A ~ GND Inner
 edge U5 /D_B ~ GND Inner
+# dbg-15_unfitted_memory
+edge U6 +3V3 ~ /OUT_U6 BodyDiode
 # dbg-15_values
 edge U2 +3V3 ~ /OUT_U2 BodyDiode
 edge U4 +3V3 ~ /OUT_U4 BodyDiode
@@ -852,6 +861,19 @@ edge U6 +3V3 ~ /AUX_A Inner
 edge U6 +3V3 ~ /AUX_B Inner
 edge U6 /AUX_A ~ /AUX_A_2V5 PassGate
 edge U6 /AUX_B ~ /AUX_B_2V5 PassGate
+# lvl-6_shared_free_pins
+edge U2 +1V8 ~ /A_RX_1V8 Inner
+edge U2 +1V8 ~ /A_TX_1V8 Inner
+edge U2 +3V3 ~ /A_RX Inner
+edge U2 +3V3 ~ /A_TX Inner
+edge U2 /A_RX ~ /A_RX_1V8 PassGate
+edge U2 /A_TX ~ /A_TX_1V8 PassGate
+edge U4 +1V8 ~ /B_RX_1V8 Inner
+edge U4 +1V8 ~ /B_TX_1V8 Inner
+edge U4 +3V3 ~ /B_RX Inner
+edge U4 +3V3 ~ /B_TX Inner
+edge U4 /B_RX ~ /B_RX_1V8 PassGate
+edge U4 /B_TX ~ /B_TX_1V8 PassGate
 # lvl-7_several_rails
 edge U2 +1V8 ~ /SDA_A Inner
 edge U2 +3V3 ~ /SDA_B Inner
@@ -1126,6 +1148,9 @@ edge U2 /K4_LOW ~ GND BodyDiode
 edge U2 /K4_LOW ~ GND Inner
 edge U2 /M3_LOW ~ GND BodyDiode
 edge U2 /M3_LOW ~ GND Inner
+# seq-1_isolator_supplies
+edge U1 /SCL_A ~ /SCL_B Isolated
+edge U1 /SDA_A ~ /SDA_B Isolated
 # seq-2_enable_loops
 edge U1 +3V3 ~ +5V_IN BodyDiode
 edge U2 +3V3_A ~ +5V_IN BodyDiode

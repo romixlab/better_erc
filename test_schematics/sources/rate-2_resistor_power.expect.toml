@@ -41,14 +41,6 @@ check = "RATE-2"
 subjects = ["item R7 Preq_min", "part R7"]
 
 [[finding]]
-check = "SHORT-4"
-subjects = ["net +5V", "net GND", "part R1"]
-
-[[finding]]
-check = "SHORT-4"
-subjects = ["net +5V", "net GND", "part R7"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +5V"]
 
