@@ -146,53 +146,33 @@ impl Power {
         })
     }
 
-    /// The working points to judge, the usual one last. The current of a side is highest at an end of the input range
-    /// or at a duty cycle of one half: the pulses at the input of a step-down converter and the inductor ripple of a
-    /// step-up one peak there. A voltage at which the inductor current stops within each period is left out.
-    fn points(&self, inputs: Inputs) -> Vec<Point> {
-        let usual = Point {
+    fn usual(&self) -> Point {
+        Point {
             stage: self.stage,
             ripple: self.ripple,
-        };
-        if inputs == Inputs::Usual {
-            return vec![usual];
         }
-        let Stage {
-            topology,
-            output,
-            load,
-            ..
-        } = self.stage;
-        let half = match topology {
-            Topology::Buck => 2.0 * output,
-            Topology::Boost => output / 2.0,
-        };
-        let Span { min, max, .. } = self.range;
-        [min, max, half]
-            .into_iter()
-            .filter(|volts| (min..=max).contains(volts))
-            .filter_map(|volts| {
-                let stage = Stage::of(topology, volts, output, load)?;
-                let ripple = stage.inductor_ripple(self.frequency.hertz, self.coil.henries)?;
-                stage
-                    .is_continuous(ripple)
-                    .then_some(Point { stage, ripple })
-            })
-            .chain([usual])
-            .collect()
+    }
+
+    /// The working points to judge
+    fn points(&self, inputs: Inputs) -> Vec<Point> {
+        match inputs {
+            Inputs::Usual => vec![self.usual()],
+            Inputs::Worst => {
+                let (hertz, henries) = (self.frequency.hertz, self.coil.henries);
+                worst_points(self.usual(), self.range, hertz, henries)
+            }
+        }
+    }
+
+    /// The working point that the ripple of the inductor is taken at
+    fn coil_point(&self) -> Point {
+        coil_point(self.usual(), &self.points(Inputs::Worst))
     }
 
     /// The ripple of the inductor current from peak to peak, A: the largest one inside the input range of a step-down
     /// converter, and that at the lowest input of a step-up one, where the inductor carries the most
     pub fn coil_ripple(&self) -> f64 {
-        match self.stage.topology {
-            Topology::Buck => self
-                .points(Inputs::Worst)
-                .iter()
-                .map(|p| p.ripple)
-                .fold(self.ripple, f64::max),
-            Topology::Boost => self.ripple,
-        }
+        self.coil_point().ripple
     }
 
     /// Adds what the ripple of the inductor current rests on to a finding
@@ -205,10 +185,7 @@ impl Power {
         let b = cx.board();
         let coil = &b.part(self.coil.part).designator;
         let rail = &b.net(self.input.net).name;
-        let highest = match self.stage.topology {
-            Topology::Buck => self.range.max,
-            Topology::Boost => self.input.volts,
-        };
+        let volts = self.coil_point().stage.input;
         let f = f
             .related_parts([converter])
             .related_nets([self.input.net])
@@ -220,10 +197,10 @@ impl Power {
             .input("inductance", self.coil.henries)
             .fact(
                 format!("{rail} voltage for the ripple"),
-                format_si(highest, Unit::Volt),
+                format_si(volts, Unit::Volt),
                 self.input.source.clone(),
             )
-            .input("ripple volts", highest);
+            .input("ripple volts", volts);
         self.frequency.state(cx, converter, f)
     }
 
@@ -250,6 +227,49 @@ impl Power {
             wave: stage.output_wave(),
         });
         input.into_iter().chain(output).collect()
+    }
+}
+
+/// The working points inside the input range, the usual one last. The current of a side is highest at an end of the range
+/// or at a duty cycle of one half: the pulses at the input of a step-down converter and the inductor ripple of a step-up
+/// one peak there. A voltage at which the inductor current stops within each period is left out.
+fn worst_points(usual: Point, range: Span, hertz: f64, henries: f64) -> Vec<Point> {
+    let Stage {
+        topology,
+        output,
+        load,
+        ..
+    } = usual.stage;
+    let half = match topology {
+        Topology::Buck => 2.0 * output,
+        Topology::Boost => output / 2.0,
+    };
+    let Span { min, max, .. } = range;
+    [min, max, half]
+        .into_iter()
+        .filter(|volts| (min..=max).contains(volts))
+        .filter_map(|volts| {
+            let stage = Stage::of(topology, volts, output, load)?;
+            let ripple = stage.inductor_ripple(hertz, henries)?;
+            stage
+                .is_continuous(ripple)
+                .then_some(Point { stage, ripple })
+        })
+        .chain([usual])
+        .collect()
+}
+
+/// The point with the largest ripple for a step-down converter, the usual one for a step-up converter
+fn coil_point(usual: Point, points: &[Point]) -> Point {
+    match usual.stage.topology {
+        Topology::Buck => points.iter().copied().fold(usual, |most, point| {
+            if point.ripple > most.ripple {
+                point
+            } else {
+                most
+            }
+        }),
+        Topology::Boost => usual,
     }
 }
 
@@ -468,8 +488,10 @@ inventory::submit!(Registered(&Rate25));
 
 #[cfg(test)]
 mod tests {
-    use super::{Rate25, admittance};
+    use super::{Point, Rate25, admittance, coil_point, worst_points};
     use crate::testing::fingerprints;
+    use erc_analysis::calc::ripple::{Stage, Topology};
+    use erc_analysis::power_tree::Span;
 
     #[test]
     fn ripple_currents() {
@@ -483,6 +505,26 @@ mod tests {
             ["RATE-25:part C1", "RATE-25:part C12", "RATE-25:part C6"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn the_input_voltage_of_the_largest_ripple() {
+        // 5 V from 8 V to 30 V with 10 µH at 500 kHz: the ripple is 0.58 A at 12 V and 0.83 A at 30 V
+        let volts = |load: f64| {
+            let stage = Stage::of(Topology::Buck, 12.0, 5.0, load).unwrap();
+            let ripple = stage.inductor_ripple(500e3, 10e-6).unwrap();
+            let usual = Point { stage, ripple };
+            let range = Span {
+                min: 8.0,
+                nominal: 12.0,
+                max: 30.0,
+            };
+            let points = worst_points(usual, range, 500e3, 10e-6);
+            coil_point(usual, &points).stage.input
+        };
+        assert!((volts(0.5) - 30.0).abs() < 1e-9);
+        // At 0.35 A the inductor current stops at 30 V, so the largest ripple known is that at 12 V
+        assert!((volts(0.35) - 12.0).abs() < 1e-9);
     }
 
     #[test]
