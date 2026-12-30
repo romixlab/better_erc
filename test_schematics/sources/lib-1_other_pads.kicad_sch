@@ -84,7 +84,7 @@
 		(property "Value" "SN74LVC1G17" (at 152.40 43.18 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 152.40 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Mfg1" "Texas Instruments" (at 152.40 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Mpn1" "SN74LVC1G17DBVR" (at 152.40 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Mpn1" "SN74LVC1G17DBVT" (at 152.40 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "1b0013a0-0000-4000-8000-000000000025"))
 		(pin "2" (uuid "1b0013a0-0000-4000-8000-000000000026"))
 		(pin "3" (uuid "1b0013a0-0000-4000-8000-000000000027"))

@@ -285,10 +285,19 @@ impl Check for Lib1 {
     /// Fitted parts that share a part number and are drawn with different symbols: the pin numbers whose names have
     /// no function in common, one finding per pair of symbols. And each MCU the vendor's pin data covers: the GPIOs
     /// the symbol names at pin numbers where the package of one of its part numbers has something else. And each other
-    /// part with pad names in the part data: the pins that have the name of another pad.
+    /// part with pad names in the part data: the pins that have the name of another pad. A symbol wrong by that is
+    /// not compared with the others of its part number.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
+        let astray: BTreeMap<PartId, Finding> = cx
+            .view()
+            .fitted_components()
+            .filter_map(|part| Some((part, against_part_data(cx, part)?)))
+            .collect();
+        // Two symbols of which one is wrong by the datasheet are that one's finding
+        let told = |parts: &BTreeSet<PartId>| parts.iter().all(|p| astray.contains_key(p));
         let mut out: Vec<Finding> = drawn_twice(cx)
             .iter()
+            .filter(|(_, drawn)| !told(&drawn.one) && !told(&drawn.other))
             .filter_map(|(pinouts, drawn)| two_symbols(cx, pinouts, drawn))
             .collect();
         let mut by_part: BTreeMap<PartId, Vec<&OtherPinout>> = BTreeMap::new();
@@ -300,11 +309,7 @@ impl Check for Lib1 {
                 .into_iter()
                 .map(|(part, pinouts)| other_package(cx, part, &pinouts)),
         );
-        out.extend(
-            cx.view()
-                .fitted_components()
-                .filter_map(|part| against_part_data(cx, part)),
-        );
+        out.extend(astray.into_values());
         out
     }
 }
@@ -327,8 +332,8 @@ mod tests {
         );
     }
 
-    // U1: a gate whose symbol has A and Y changed. Right: U2, and U3, whose symbol writes the supply and the output in
-    // another way than the datasheet.
+    // U1: a gate whose symbol has A and Y changed. Right: U2, with the same part number, and U3, whose symbol writes the
+    // supply and the output in another way than the datasheet.
     #[test]
     fn names_at_other_pads() {
         assert_eq!(
