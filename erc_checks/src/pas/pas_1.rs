@@ -223,7 +223,8 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
     let b = cx.board();
     let pin = case.pin_text(cx);
     let mut f = case.finding(cx, &META);
-    let mut said: Vec<String> = Vec::new();
+    // Each sentence of the datasheet once, with all that it asks for
+    let mut said: Vec<(String, Vec<String>)> = Vec::new();
     for miss in misses {
         let who = &b.part(miss.part).designator;
         let code = miss
@@ -239,16 +240,18 @@ fn finding(cx: &Ctx, case: &Case, misses: &[Miss]) -> Finding {
                 miss.source.clone(),
             )
             .input(format!("{who}.{param}"), &miss.has);
-        let asked = format!(
-            "{}; the datasheet says \"{}\" ({})",
-            asked(miss.selection),
-            miss.selection.says,
-            miss.selection.doc
-        );
-        if !said.contains(&asked) {
-            said.push(asked);
+        let asked = asked(miss.selection);
+        let quote = format!("\"{}\" ({})", miss.selection.says, miss.selection.doc);
+        match said.iter_mut().find(|(q, _)| *q == quote) {
+            Some((_, wants)) if wants.contains(&asked) => {}
+            Some((_, wants)) => wants.push(asked),
+            None => said.push((quote, vec![asked])),
         }
     }
+    let said: Vec<String> = said
+        .iter()
+        .map(|(quote, wants)| format!("{}; the datasheet says {quote}", wants.join(" and ")))
+        .collect();
     let first = &misses[0];
     let have: Vec<&str> = {
         let mut have: Vec<&str> = misses.iter().map(|m| m.has.as_str()).collect();
@@ -336,6 +339,28 @@ mod tests {
         assert!(found.starts_with("PAS-1:part C1|pin U1.3: "), "{found}");
         let found = one_capacitor(chip, "100n 50V X7R", ["/BIAS", "GND"]);
         assert_eq!(found, Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_sentence_of_the_datasheet_once() {
+        // One sentence asks for a ceramic capacitor and for 16 V
+        let chip: Row = (
+            "U1",
+            "Regulator_Switching:LM61460",
+            "LM61460AASQRJRRQ1",
+            &[
+                ("VIN", "power_in", "+12V"),
+                ("PGND", "power_in", "GND"),
+                ("VCC", "power_out", "/VCC"),
+                ("AGND", "power_in", "GND"),
+            ],
+        );
+        let found = one_capacitor(chip, "1u 10V tantalum", ["/VCC", "GND"]);
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert_eq!(found.matches("the datasheet says").count(), 1, "{found}");
+        assert!(found.contains(" and a rated voltage of at least 16 V; "), "{found}");
     }
 
     #[test]
