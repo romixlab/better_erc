@@ -340,6 +340,13 @@ mod tests {
     }
 
     #[test]
+    fn a_series_resistor_is_no_pull_up() {
+        // The sink J2 has 22 Ω in each CC line to a UCPD, and a strap resistor behind the one of CC1
+        let found = crate::testing::fingerprints(&super::Usb8, "usb-20_dead_battery");
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
     fn ports_of_a_hub() {
         // J1 faces the host and has Rp, J2 faces a device and has Rd. Right: J3 (Rd) upstream and J4 (Rp) downstream of
         // the hub U2

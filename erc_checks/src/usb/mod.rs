@@ -159,7 +159,7 @@ pub(crate) fn port_role(cx: &Ctx, connector: PartId, cc_nets: &BTreeSet<NetId>) 
             pulls
                 .up
                 .iter()
-                .chain(&pulls.switched)
+                .chain(usb_vbus::switched_onto(&pulls, cc_nets))
                 .map(|p| p.part)
                 .filter(|p| !role.parts.contains(p)),
         );
