@@ -138,6 +138,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `LAY-5` wants ground vias in each large piece of a filled pour, not only near it.
 - `LAY-22` measures the fill of zones to the board edge and to V-score lines.
 - `LAY-1` compares the DNP flags and finds a part that is on the board twice.
+- `LAY-1` suggests a board update where parts are DNP only by the old property of KiCad 7.
 - `LAY-6` finds marks past the edge of the board.
 - `LAY-15` finds the body of a part under a screw.
 - `LAY-18` finds signals under the load capacitors of a crystal.

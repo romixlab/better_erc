@@ -27,7 +27,7 @@
 - **Net names.** A net with the same pins and another name on the board is a warning, one level lower: the copper is right. One finding lists them all.
 - **Open pins.** A pin left open in the schematic whose pad has a net with nothing else on it is a warning too: only an old name is left on the board. One finding lists them all.
 - **Values.** One warning for each pair of values that differ. `~` counts as empty. A value with a text variable or an expression is not compared, since the board holds its result.
-- **Fitted or not.** One warning for the parts whose "Do not populate" flag differs, without any variant: the BOM leaves the part out and the placement file places it, or the other way round.
+- **Fitted or not.** One warning for the parts whose "Do not populate" flag differs, without any variant: the BOM leaves the part out and the placement file places it, or the other way round. KiCad 7 wrote the flag into the board as an empty property `dnp`, which the placement file does not go by. Where the board has only that, the finding is a suggestion, and parts left out of the position files are not named.
 - **Copies.** One warning for the parts with more than one footprint on the board. A board on which at least half of the parts have several is a panel and is left out.
 
 A board file with none of the schematic's parts yet is not looked at, and one without a net on any pad has no nets to compare. A pick-and-place file read as the layout is no board.

@@ -167,6 +167,9 @@ pub struct FootprintAttrs {
     pub allow_missing_courtyard: bool,
     pub dnp: bool,
     pub allow_soldermask_bridges: bool,
+    /// The empty property `dnp` that KiCad 7 wrote in place of the attribute. KiCad's placement file does not go by it.
+    #[serde(default)]
+    pub dnp_property: bool,
 }
 
 /// Three numbers of a model entry: millimetres (`offset`), degrees (`rotate`) or a dimensionless factor (`scale`)

@@ -373,7 +373,7 @@ fn value_findings(
 }
 
 /// The parts that one side fits and the other does not, by the DNP flags without any variant. One warning for all of
-/// them; a part whose flag the schematic does not state is left out.
+/// them; a part whose flag the schematic does not state is left out, and [`old_dnp`] has those with KiCad 7's property.
 fn fitted_findings(
     cx: &Ctx,
     layout: &Layout,
@@ -384,7 +384,9 @@ fn fitted_findings(
         placed
             .iter()
             .filter(|(part, f)| {
-                f.attrs.dnp == on_board && base.flag(**part, "dnp") == Some(!on_board)
+                f.attrs.dnp == on_board
+                    && base.flag(**part, "dnp") == Some(!on_board)
+                    && (on_board || !f.attrs.dnp_property)
             })
             .map(|(part, _)| *part)
             .collect()
@@ -423,6 +425,39 @@ fn fitted_findings(
                 "update the board from the schematic: the placement file takes the board's flag, the BOM the \
                  schematic's",
             )
+            .build(),
+    )
+}
+
+/// The parts that are DNP in the schematic and on the board only by the property KiCad 7 wrote: one suggestion for all
+/// of them. One that is left out of the position files anyway is no fault.
+fn old_dnp(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
+    let base = View::base(cx.board());
+    let parts: Vec<PartId> = placed
+        .iter()
+        .filter(|(part, f)| {
+            let a = &f.attrs;
+            a.dnp_property
+                && !a.dnp
+                && !a.exclude_from_pos_files
+                && base.flag(**part, "dnp") == Some(true)
+        })
+        .map(|(part, _)| *part)
+        .collect();
+    if parts.is_empty() {
+        return None;
+    }
+    let names = designators(cx, parts.iter().copied());
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Suggestion)
+            .parts(parts)
+            .input("old property", &names)
+            .message(format!(
+                "{names}: the board marks do not populate only by an old field `dnp`, so the placement file still lists the parts"
+            ))
+            .fact("DNP flags", "only the property `dnp` of KiCad 7", board_file(layout))
+            .fix("update the board from the schematic with a current KiCad, which sets the footprints' attribute")
             .build(),
     )
 }
@@ -573,6 +608,7 @@ impl Check for Lay1 {
         }
         out.extend(value_findings(cx, layout, &placed));
         out.extend(fitted_findings(cx, layout, &placed));
+        out.extend(old_dnp(cx, layout, &placed));
         out.extend(copies(cx, layout, &placed));
         out
     }
@@ -607,14 +643,36 @@ mod tests {
     }
 
     // R1: DNP in the schematic only. R2: DNP on the board only. R4: two footprints. Right: R3, DNP on both; R5, R6.
+    // R7 and R8: DNP in the schematic, on the board only by the old property. Right: R9, the same but not in the
+    // position files; R10, the property left over on a part that the schematic fits.
     #[test]
     fn flags_and_copies() {
         let found = crate::testing::fingerprints(&super::Lay1, "lay-1_flags_and_copies");
         assert_eq!(
             found,
-            ["LAY-1:part R1|part R2", "LAY-1:part R4"],
+            [
+                "LAY-1:part R1|part R2",
+                "LAY-1:part R4",
+                "LAY-1:part R7|part R8"
+            ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn an_old_dnp_property_is_a_suggestion() {
+        let opts = crate::RunOptions::default();
+        let report = crate::testing::report_with(&super::Lay1, "lay-1_flags_and_copies", &opts);
+        let old: Vec<_> = report
+            .findings
+            .iter()
+            .filter(|f| f.message.contains("old field `dnp`"))
+            .collect();
+        let [found] = old.as_slice() else {
+            panic!("{old:?}");
+        };
+        assert_eq!(found.severity(), crate::Severity::Suggestion);
+        assert!(found.message.starts_with("R7 and R8: "), "{}", found.message);
     }
 
     #[test]
