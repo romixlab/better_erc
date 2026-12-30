@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- STM32 errata on JTAG without NJTRST, VREFBUF beside signals, VBAT dips and MII pins are found (ERR-1).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

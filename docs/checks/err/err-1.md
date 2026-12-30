@@ -21,17 +21,21 @@
 | RP2350-E9, input leakage | A switch takes a GPIO to a supply, and no resistor of 8.2 kΩ or less takes it back to ground |
 | STM32G0B1, G0C1, G431, G474, H725, L412, L422, L451, L452, L462: transitions on PC13 disturb the LSE oscillator | A crystal on PC14 and PC15 while PC13 carries a signal, on the packages the errata sheet names |
 | STM32F103xC/D/E, I2C analog filter locks the BUSY flag | The MCU is wired as an I2C controller; a suggestion, because firmware works around it |
+| STM32G431, G474: the four-wire JTAG port does not work without NJTRST | PB4 carries another signal, while TMS, TCK, TDI and TDO go to one connector; a suggestion, because SWD works |
+| STM32G474: signals on some pins disturb the output of VREFBUF | VREF+ has capacitors and nothing else, while PB10, PB11, PB13, PB14 or PD14 carries a signal |
+| STM32G0B1, G431, G474, H742, H743, H753: a dip of the supply can leave random values in the backup domain | VBAT is on the supply of the MCU, and a crystal is on PC14 and PC15; a suggestion. For the H742, H743 and H753 also a VBAT with a supply of its own |
+| STM32H742, H743, H753: MII does not work on PC2_C and PC3_C | An Ethernet PHY is on one of the two pins |
 | USB251xB, glitch on SDA and SCL during power-up | The hub shares its bus with another part, and nothing holds its reset low while the supply rises |
 
 **Why it matters.** Errata sheets are read once, when the part is chosen, if at all. The bugs they describe look like design faults on the bench and cost days: the circuit is right by the datasheet and still fails. The fix is usually a resistor, a pin choice or a firmware rule, cheap if known at schematic time and a rework if not.
 
 **Example.** A user button connects a GPIO of an RP2350 to 3.3 V and relies on the internal pull-down. RP2350 erratum E9: a Bank 0 pad with its input enabled leaks up to about 120 µA once its voltage is between VIL and VIH, and holds itself near 2.2 V; the internal pull-down is far too weak to overcome that, so after a release the button may keep reading "pressed". An external pull-down cures it.
 
-**How to check.** Match the part number against the errata in the part data (`[[part.erratum]]`, see [The part database](../../part-database.md#errata)) and look for the circuit that the erratum needs. An erratum that a later stepping fixes is left out when the order code names that stepping, and reported when it names none. The USB and CAN peripherals of the STM32F103 that share one SRAM are `MUX-7`. The clock stretching of the BCM2835 is not in the part data yet.
+**How to check.** Match the part number against the errata in the part data (`[[part.erratum]]`, see [The part database](../../part-database.md#errata)) and look for the circuit that the erratum needs. An erratum that a later stepping fixes is left out when the order code names that stepping, and reported when it names none. The USB and CAN peripherals of the STM32F103 that share one SRAM are `MUX-7`. The clock stretching of the BCM2835 is [`I2C-20`](../i2c/i2c-20.md).
 
 **Fix.** The workaround the erratum gives (for E9: an external pull-down of 8.2 kΩ or less, or firmware that clears the pad's input enable between reads, which removes the leakage; fixed in silicon A3), a different pin or part, or a firmware rule recorded in the pin map.
 
-**References.** RP2350 §D.5.1 "RP2350-E9"; ES0340 §2.9.7; ES0387 §2.2.9; ES0430 and ES0431 §2.2.8; ES0456 §2.2.9; ES0491 §2.2.6; ES0548 and ES0549 §2.2.6; DS80000627D module 3.
+**References.** RP2350 §D.5.1 "RP2350-E9"; ES0340 §2.9.7; ES0387 §2.2.9; ES0430 §2.2.1, §2.2.5, §2.2.8 and §2.8.1; ES0431 §2.2.1, §2.2.5 and §2.2.8; ES0392 §2.2.27, §2.2.30, §2.2.32 and §2.2.33; ES0456 §2.2.9; ES0491 §2.2.6; ES0548 §2.2.6 and §2.2.11; ES0549 §2.2.6; DS80000627D module 3.
 
 <!-- berc:generated (written by `just book`) -->
 
