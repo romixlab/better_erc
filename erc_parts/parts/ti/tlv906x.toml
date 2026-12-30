@@ -15,8 +15,6 @@ offset_drift = { typ = 0.53e-6, doc = "SBOS839N section 6.10 p. 13, 5 V" }
 offset_voltage = { typ = 3e-4, max = 2e-3, doc = "SBOS839N section 6.10 p. 13, 5 V, -40 °C to 125 °C" }
 out_footroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
 out_headroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
-offset_voltage = { max = 0.002, doc = "SBOS839N p. 13, 5 V, -40 to 125 °C" }
-gain_bandwidth = { typ = 10000000.0, doc = "SBOS839N p. 13, 5 V" }
 
 [[part.pin]]
 names = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"]

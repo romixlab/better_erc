@@ -42,6 +42,7 @@ match = ["REF5025A*"]
 figures.reference_drift = { typ = 3e-6, max = 8e-6, doc = "SBOS410O table 6.5 p. 7, standard grade" }
 figures.reference_error = { max = 1e-3, doc = "SBOS410O table 6.5 p. 7, standard grade" }
 figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+figures.vin = { min = 2.7, max = 18.0, doc = "SBOS410O table 6.5 p. 8" }
 
 [[part.variant]]
 match = ["REF5025I*"]
@@ -53,10 +54,6 @@ figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
 names = ["DNC"]
 when_open = "required"
 doc = "SBOS410O table 5-1 p. 4: do not connect"
-
-[[part.variant]]
-match = ["REF5025A*"]
-figures.vin = { min = 2.7, max = 18.0, doc = "SBOS410O table 6.5 p. 8" }
 
 [[part]]
 name = "REF50xxE"
