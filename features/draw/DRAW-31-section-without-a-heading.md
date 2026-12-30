@@ -5,4 +5,4 @@ status: wip
 summary: Section without a heading (candidates only).
 ---
 
-Missing: one unheaded section on a sheet with other headings; whether a heading names the function.
+Missing: several unheaded sections on a sheet with other headings; whether a heading names the function.

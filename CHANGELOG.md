@@ -20,6 +20,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
 - Contact ratings also come from the part data, with figures for six connector types (CONN-6, CONN-11).
 - Test points for a fixture are held against tall parts beside them, by the heights of the 3D models (TEST-7).
+- Fast pairs are checked on flat cable connectors whose footprint name states no rows (CONN-5, CONN-19).
+- The one section without a heading beside others with one is listed as a candidate (DRAW-31).
+- Notes in free texts, and leaders that end at another part, are listed as candidates (DRAW-37).
+- Leaders that start at a free text or a table are checked for crossings too (DRAW-38).
 
 ## [0.35.0] - 2026-12-30
 
