@@ -6,6 +6,7 @@ mod mux_4;
 mod mux_5;
 mod mux_6;
 mod mux_7;
+mod mux_7_roles;
 mod mux_8;
 pub(crate) mod mux_pins;
 

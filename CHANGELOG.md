@@ -16,6 +16,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - FPGA mode pins that keep an Efinix T8, ECP5 or iCE40 from reading its configuration flash are reported (BOOT-10).
 - Translators and dividers on FPGA lines are listed when a bank at the right voltage has free pins (LVL-6).
+- An SPI used as SPI and I2S, or a USB controller on two PHYs, is reported (MUX-7).
+
+### Fixed
+
+- MCU pins that a symbol names by a function are checked for a 5 V pull-up or rail too (MUX-8).
 
 ## [0.35.0] - 2026-12-30
 
