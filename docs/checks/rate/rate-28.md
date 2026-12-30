@@ -20,7 +20,7 @@
 
 **Example.** A 4 A Irms (40 K rise) inductor at 4 A in a 100 °C enclosure: 140 °C, above its 125 °C maximum.
 
-**How to check.** The current is the stated `current` of the output rail for a step-down converter and of the rail for a filter inductor in series with a supply. In a step-up converter the inductor carries the output current times the output voltage over the lowest input voltage. The ripple current is left out, so the real RMS current is a little higher.
+**How to check.** The current is the stated `current` of the output rail for a step-down converter and of the rail for a filter inductor in series with a supply. In a step-up converter the inductor carries the output current times the output voltage over the lowest input voltage. The ripple comes on top: √(I² + ΔI²/12), with ΔI from the voltages, the inductance and the switching frequency, for a step-down converter at the highest input voltage. Where one of them is not known, the ripple is left out, and the real RMS current is a little higher.
 
 The heating current must be at least `derating.inductor_irms` (1.25, a chosen margin) times that current. With an `ambient` in the project file, the rise at the rated current times (I / Irms)² on top of the hottest ambient must also stay within the part's highest temperature. Each order code of the inductor is judged by itself. Core loss is not counted. Beads are left to [DEC-9](../dec/dec-9.md), and converters with several inductors at a switching node are left out.
 

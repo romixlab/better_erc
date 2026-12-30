@@ -1,0 +1,4 @@
+[nets."+5V_A"]
+current = "2.78 A"
+[nets."+5V_B"]
+current = "2.6 A"

@@ -17,6 +17,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Jumpers of 0 Ω side by side are judged by the sum of their ratings (RATE-29).
 - Each transistor of a dual package that drives a relay or motor is judged (RATE-18).
 - Shunts are judged at the current a fuse in front lets through, and at ambients above 70 °C (RATE-3).
+- The heating current of a converter's inductor counts its ripple (RATE-28).
 
 ### Fixed
 
