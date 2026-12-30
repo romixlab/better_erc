@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-10, CFG-2 |
 
-**Missing:** the part's absolute maximum from part data (no fact key yet), NET-10 beyond one resistor.
+**Missing:** NET-10 beyond one resistor.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following.
 
@@ -20,7 +20,7 @@
 
 **Example.** A board has two TS3USB221A USB 2.0 muxes, U1 and U2, on `+3V3`. Their channel nets carry USB data and Type-C SBU lines with no stated voltage, so the check reports nothing. A voltage for those nets in the project file would let the check judge them.
 
-**How to check.** Find the analog switches and multiplexers by part class: descriptions that say analog switch, analog multiplexer, bilateral switch, or a multiplexer that calls itself a switch; the KiCad `Analog_Switch` library. The supply span runs from the lowest supply voltage (at most 0 V) to the highest, taken from the nets on power-input pins or pins named VCC, VDD, V+, VSS, V-, VEE or GND. A switch with no supply rail of known voltage is skipped. Channel pins are found by name; input, output and power pins (select, enable) are left out. If [the circuit of the switch](../../part-circuits.md) is known, both ends of each contact are channels too, whatever their names. A diode in that circuit from a channel to a supply pin says which supply the signal must stay below, and this also holds for a part described as tolerant. A channel net's voltage comes from the project file (CFG-2: one voltage or a range), else from a rail name, else from the fitted two-pin resistors on it: with resistors to a known voltage and to ground, the voltage they divide it to; with one resistor, the voltage at its far side. When another resistor goes to a connector of unknown voltage, the divider does not hold, and the check takes the known voltage as it is. Following longer paths waits for NET-10. A part whose description says USB, tolerant, fault-protected or overvoltage is judged only below its lowest supply, until part data gives its absolute maximum. The `margin` parameter (0.3 V) sets how far beyond the supply a signal may go.
+**How to check.** Find the analog switches and multiplexers by part class: descriptions that say analog switch, analog multiplexer, bilateral switch, or a multiplexer that calls itself a switch; the KiCad `Analog_Switch` library. The supply span runs from the lowest supply voltage (at most 0 V) to the highest, taken from the nets on power-input pins or pins named VCC, VDD, V+, VSS, V-, VEE or GND. A switch with no supply rail of known voltage is skipped. Channel pins are found by name; input, output and power pins (select, enable) are left out. If [the circuit of the switch](../../part-circuits.md) is known, both ends of each contact are channels too, whatever their names. A diode in that circuit from a channel to a supply pin says which supply the signal must stay below, and this also holds for a part described as tolerant. A channel net's voltage comes from the project file (CFG-2: one voltage or a range), else from a rail name, else from the fitted two-pin resistors on it: with resistors to a known voltage and to ground, the voltage they divide it to; with one resistor, the voltage at its far side. When another resistor goes to a connector of unknown voltage, the divider does not hold, and the check takes the known voltage as it is. Following longer paths waits for NET-10. If the [part data](../../part-database.md#pins) has the absolute maximum of the channel pins, it takes the place of the supply and the margin above: 7 V for a TS3USB221A on any supply. A signal below that maximum but more than `margin` above the highest voltage that the datasheet specifies gives a warning, because the switch survives but may not pass or block the signal. Without that data, a part whose description says USB, tolerant, fault-protected or overvoltage is judged only below its lowest supply. The `margin` parameter (0.3 V) sets how far beyond the supply a signal may go.
 
 **Fix.** Keep the signal within the switch's supply. Use a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch.
 
@@ -39,6 +39,32 @@ Set them in the project file under `[checks."ANA-26"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ANA-26` reports on it.
+
+### `ana-26_absolute_maximum`
+
+<div class="berc-sheet" markdown>
+![The test schematic ana-26_absolute_maximum](../../assets/schematics/ana-26_absolute_maximum.svg#only-light){ width="603" }
+![The test schematic ana-26_absolute_maximum](../../assets/schematics/ana-26_absolute_maximum-dark.svg#only-dark){ width="603" }
+</div>
+
+```text
+  error      ANA-26 #qjg    U1.3 (2D+) sees 12 V, above the absolute maximum of 7 V for a channel of U1: it damages the switch, or flows into its supply or its other channels
+                            net +12V, part U1, pin U1.3
+                            related: net +3V3, net GND
+                            absolute maximum of U1.3 (2D+) = 7 V (partdb builtin:ti/ts3usb221a.toml TS3USB221A)
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+                            input in1:3779362fb28e22f2
+  error      ANA-26 #tth    U2.1 (NO) sees 5 V, above the absolute maximum of 3.8 V for a channel of U2: it damages the switch, or flows into its supply or its other channels
+                            net +5V, part U2, pin U2.1
+                            related: net +3V3, net GND
+                            absolute maximum of U2.1 (NO) = 3.8 V (partdb builtin:ti/ts5a3160.toml TS5A3160)
+                            voltage of +5V = 5 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+                            input in1:73c7d33df7959655
+```
 
 ### `ana-26_divided_signals`
 

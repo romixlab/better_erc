@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-9, NET-12 |
 
-**Missing:** boot straps of ESP32 and other vendors' MCUs; STM32C5, G5, H7R/S, WBA, MP and N6.
+**Missing:** boot straps of MCUs other than STM32 that have no pull inside (those of the ESP32-WROOM-32E all have one); STM32C5, G5, H7R/S, WBA, MP and N6.
 
 **Data it needs:** graph, part classes, rails, pin roles, pin functions, signal following.
 

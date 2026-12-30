@@ -56,10 +56,40 @@ const fn key(key: &'static str, unit: &'static str, bound: Bound, doc: &'static 
 /// Every figure key, sorted
 pub const FIGURES: &[FigureKey] = &[
     key(
+        "adc_bits",
+        "",
+        Bound::Any,
+        "the resolution of an ADC, in bits",
+    ),
+    key(
+        "adc_error",
+        "",
+        Bound::Max,
+        "an ADC's total unadjusted error over supply and temperature, as a fraction of its full scale",
+    ),
+    key(
+        "adc_gain_max",
+        "",
+        Bound::Max,
+        "the highest gain of the programmable amplifier before an ADC",
+    ),
+    key(
         "adc_in_max",
         "V",
         Bound::Max,
         "the absolute maximum of an MCU pin that its ADC reads, which can be lower than that of the digital input",
+    ),
+    key(
+        "adc_noise",
+        "V",
+        Bound::Any,
+        "an ADC's own input noise at a gain of 1, RMS: `min` and `max` over its data rates",
+    ),
+    key(
+        "adc_noise_low_frequency",
+        "V",
+        Bound::Any,
+        "an ADC's input-referred noise from 0.1 Hz to 10 Hz, RMS",
     ),
     key(
         "adc_sample_cap",
@@ -104,6 +134,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a crystal's shunt capacitance C0",
     ),
     key(
+        "cc_capacitance",
+        "F",
+        Bound::Any,
+        "the capacitance a port protector or a Type-C controller puts on one CC line, to ground",
+    ),
+    key(
         "clamp_current",
         "A",
         Bound::Max,
@@ -144,6 +180,12 @@ pub const FIGURES: &[FigureKey] = &[
         "",
         Bound::Max,
         "the largest error at 25 °C of the crystal a part may be given, as a fraction",
+    ),
+    key(
+        "contact_current",
+        "A",
+        Bound::Max,
+        "the current one contact of a connector is rated for",
     ),
     key(
         "core_flux_per_amp",
@@ -290,6 +332,12 @@ pub const FIGURES: &[FigureKey] = &[
         "how far off a crystal's frequency is at 25 °C, as a fraction",
     ),
     key(
+        "fuse_rerating_70",
+        "",
+        Bound::Any,
+        "the current a one-time fuse carries at 70 °C, as a fraction of what it carries at 25 °C",
+    ),
+    key(
         "gain",
         "",
         Bound::Any,
@@ -300,6 +348,18 @@ pub const FIGURES: &[FigureKey] = &[
         "Hz",
         Bound::Any,
         "an op-amp's gain-bandwidth product, typical unless `min` gives the lowest",
+    ),
+    key(
+        "gain_drift",
+        "1/K",
+        Bound::Any,
+        "how far an amplifier's or ADC's gain moves per kelvin, as a fraction",
+    ),
+    key(
+        "gain_error",
+        "",
+        Bound::Any,
+        "how far an amplifier's or ADC's gain is off, as a fraction",
     ),
     key(
         "gate_charge",
@@ -392,6 +452,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the RMS voltage an isolation barrier withstands for one minute (VISO)",
     ),
     key(
+        "isolation_working_rms",
+        "V",
+        Bound::Max,
+        "the RMS voltage that may stand across an isolation barrier all the time (VIOWM)",
+    ),
+    key(
         "junction_max",
         "°C",
         Bound::Max,
@@ -406,7 +472,7 @@ pub const FIGURES: &[FigureKey] = &[
     key(
         "line_capacitance",
         "F",
-        Bound::Max,
+        Bound::Any,
         "the capacitance a TVS or ESD array puts on one line, to ground",
     ),
     key(
@@ -456,6 +522,18 @@ pub const FIGURES: &[FigureKey] = &[
         "A²s",
         Bound::Any,
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
+    ),
+    key(
+        "noise_low_frequency",
+        "V",
+        Bound::Any,
+        "an amplifier's input noise from 0.1 Hz to 10 Hz, from peak to peak",
+    ),
+    key(
+        "offset_drift",
+        "V/K",
+        Bound::Any,
+        "how far an amplifier's or ADC's input offset moves per kelvin",
     ),
     key(
         "offset_voltage",
@@ -524,6 +602,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the series resistance the output capacitor of a regulator needs or allows",
     ),
     key(
+        "output_volts_i2c",
+        "V",
+        Bound::Any,
+        "the output voltages that a regulator can be set to over I2C while it runs",
+    ),
+    key(
         "phy_address_reserved",
         "",
         Bound::Any,
@@ -582,6 +666,30 @@ pub const FIGURES: &[FigureKey] = &[
         "Ω",
         Bound::Max,
         "the highest source resistance the datasheet allows at an amplifier's reference pin",
+    ),
+    key(
+        "reference_drift",
+        "1/K",
+        Bound::Any,
+        "how far a voltage reference's output moves per kelvin, as a fraction",
+    ),
+    key(
+        "reference_error",
+        "",
+        Bound::Max,
+        "how far a voltage reference's output is off at 25 °C, as a fraction",
+    ),
+    key(
+        "reference_noise",
+        "",
+        Bound::Any,
+        "a voltage reference's noise from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output",
+    ),
+    key(
+        "reference_voltage",
+        "V",
+        Bound::Any,
+        "the output of a voltage reference",
     ),
     key(
         "reset_delay",

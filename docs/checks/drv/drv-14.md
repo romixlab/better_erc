@@ -72,4 +72,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed
 ```
 
+DRV-14 also fires on the test schematics of other checks: `rate-5_shared_and_switched`.
+
 <!-- berc:generated-end -->

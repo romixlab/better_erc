@@ -22,11 +22,11 @@ References used throughout:
 |---|---|---|
 | [`MUX-1` Bus signal on a pin named for another signal](mux-1.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`MUX-2` Pin lacks the alternate function its net needs](mux-2.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`MUX-3` GreenPAK with unused pins](mux-3.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`MUX-3` GreenPAK with unused pins](mux-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`MUX-4` GPIO on a reset, boot or other reset-time pin](mux-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`MUX-5` Debug pins reused as GPIO](mux-5.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`MUX-6` Analog signal on a pin without an analog function](mux-6.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`MUX-7` Signal on two pins, or a shared peripheral used twice](mux-7.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`MUX-8` 5 V net on a pin that is not 5 V tolerant](mux-8.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`MUX-8` 5 V net on a pin that is not 5 V tolerant](mux-8.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

@@ -35,3 +35,22 @@ kind = "capacitor"
 to = { pin = "SW" }
 value = { typ = 100e-9, doc = "DS44123 p. 3" }
 doc = "DS44123 p. 3"
+
+[[part.required.select]]
+param = "technology"
+any = ["mlcc"]
+says = "a ceramic capacitor must be connected between the BST and SW pins"
+doc = "DS44123 section 13 p. 14"
+
+[[part.required]]
+pins = ["SW"]
+kind = "inductor"
+to = "supply"
+doc = "DS44123 inductor p. 13"
+
+[[part.required.select]]
+param = "dcr"
+max = 0.07
+prefer = true
+says = "For highest efficiency, the inductor’s DC resistance should be less than 70mΩ."
+doc = "DS44123 inductor p. 13"

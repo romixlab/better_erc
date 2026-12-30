@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pas/pas_3.rs
 ---
 
-Missing: charge currents of parts other than ADP7118 and LV14360.
+Missing: charge currents of parts other than ADP7118, LV14360 and TPS6213x.

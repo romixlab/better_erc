@@ -1,0 +1,58 @@
+# What better_erc finds on eth-11_rmii_outputs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board eth-11_rmii_outputs"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "ETH-11"
+subjects = ["part U1", "pin U1.10", "pin U1.11", "pin U1.15"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /E1_RXD0", "pin U1.11"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /E1_RXD1", "pin U1.10"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /P_E2_RXD0", "pin U2.11"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /P_E2_RXD1", "pin U2.10"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

@@ -24,7 +24,7 @@ References used throughout:
 | [`BOM-4` Identical resistors that could be a resistor network](bom-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-5` TODO or "calculate later" value left](bom-5.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-6` "Calculate later" part mounted](bom-6.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`BOM-7` Spare or debug part still fitted for release](bom-7.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`BOM-7` Spare or debug part still fitted for release](bom-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-8` LED polarity swapped](bom-8.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-9` Part without a value](bom-9.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-10` Value that does not parse or is not a standard one](bom-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
@@ -35,7 +35,7 @@ References used throughout:
 | [`BOM-15` MPN obsolete, not for new designs, or single-source](bom-15.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOM-16` Tolerance missing or loose on a part in a precision role](bom-16.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOM-17` One MPN with two different values (a copy-paste part)](bom-17.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`BOM-18` Part of the reference design left out without a reason](bom-18.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`BOM-18` Part of the reference design left out without a reason](bom-18.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOM-19` Odd one out within a circuit block](bom-19.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOM-20` MPN on the board but not in the parts snapshot](bom-20.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-21` MPN whose maker is not settled](bom-21.md) | warning | <span class="berc-dot berc-done">●</span> done |

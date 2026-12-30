@@ -7,4 +7,4 @@ code:
   - erc_checks/src/dbg/dbg_15.rs
 ---
 
-Missing: board revisions, variants that differ only in an IC's value, ID memories.
+Missing: board revisions, which one version of a design does not show.

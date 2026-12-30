@@ -1,0 +1,86 @@
+# What better_erc finds on mux-3_free_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /IO_A", "pin U4.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /REG_EN", "pin U2.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["net /IO_A", "pin U4.2"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["net /REG_EN", "pin U2.3"]
+
+[[finding]]
+check = "MUX-3"
+subjects = ["part U1"]
+confidence = "candidate"
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board mux-3_free_pins"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /IO_A"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /REG_EN"]

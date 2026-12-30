@@ -1,0 +1,223 @@
+# What better_erc finds on io-4_default_states.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-4_default_states"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q11", "part Q12", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6", "part Q7", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U21"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /BUS", "pin J2.1", "pin U3.5", "pin U4.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /BUS2", "pin J2.2", "pin U5.5", "pin U6.5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U10"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO_E"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G1", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G11", "part Q11"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G12", "part Q12"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G2", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G3", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G5", "part Q5"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G6", "part Q6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G7", "part Q7"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G8", "part Q8"]
+
+[[finding]]
+check = "IO-4"
+subjects = ["net +VIO_A", "part Q1", "part Q2"]
+confidence = "estimate"
+
+[[finding]]
+check = "IO-4"
+subjects = ["net /BUS", "pin U3.4", "pin U4.4"]
+confidence = "estimate"
+
+[[finding]]
+check = "IO-5"
+subjects = ["net +VIO_E", "part Q11", "part Q12"]
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO_A", "pin U1.3", "pin U1.4"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO_B", "pin U1.5", "pin U1.6"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO_D", "pin U1.10", "pin U1.9"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO_E", "pin U10.3", "pin U10.4"]
+confidence = "candidate"
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part Q11", "part Q8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U1", "part U10", "part U20", "part U3", "part U6"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board io-4_default_states"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

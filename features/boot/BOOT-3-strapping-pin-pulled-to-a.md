@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_3.rs
 ---
 
-Missing: boot straps of ESP32 and other vendors' MCUs beyond STM32 and RP2350.
+Missing: boot straps of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E; an ESP32 whose eFuses override IO12.

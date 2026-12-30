@@ -1,0 +1,101 @@
+# What better_erc finds on rail-23_sibling_frequencies.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C1", "part C11", "part C21"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-23_sibling_frequencies"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R10", "part R11", "part R20", "part R21"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +24V", "pin U1.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +24V", "pin U2.2"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_A", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_B", "part U2"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C1", "part C10", "part C11", "part C20"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L10", "part L20"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R11", "part R20"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-23_sibling_frequencies"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +24V", "part J1", "part U1", "part U2"]
+
+[[finding]]
+check = "RAIL-23"
+subjects = ["part U1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

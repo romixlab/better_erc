@@ -463,7 +463,7 @@
 		(instances (project "test_schematics" (path "/3c210000-0000-4000-8000-000000000000" (reference "#PWR032") (unit 1)))))
 	(symbol (lib_id "Regulator_Linear:LDO_Test") (at 279.4 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c210000-0000-4000-8000-000000000110")
 		(property "Reference" "U7" (at 280.15 87.9 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "TLV75533PDBVR" (at 280.15 89.9 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "TLV75533PDQNR" (at 280.15 89.9 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "" (at 279.4 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 279.4 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "3c210000-0000-4000-8000-000000000111"))

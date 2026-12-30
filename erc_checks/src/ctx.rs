@@ -4,6 +4,7 @@
 
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
+use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
@@ -15,6 +16,7 @@ use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::project_file::part_files;
 use crate::project_file::states::{self, StateDef};
 use crate::states::{LinkedBoards, Switchboard};
+use crate::text::and_list;
 use crate::units::Units;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
@@ -536,9 +538,11 @@ impl Availability {
                     }
                 }
             }
-            Need::PinRoles | Need::PinThresholds | Need::PinFunctions | Need::PartDb => {
-                pin_and_part_data(need, cx, &components)
-            }
+            Need::PinRoles
+            | Need::PinThresholds
+            | Need::PinFunctions
+            | Need::PartDb
+            | Need::BootPins => pin_and_part_data(need, cx, &components),
             Need::PowerStates => {
                 if cx.power_states().sources.is_empty() {
                     missing(
@@ -619,6 +623,16 @@ fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availabilit
             "no MCU the vendor pin data covers",
             "NET-12",
         ),
+        Need::BootPins => {
+            let entries = &cx.part_data().entries;
+            let mut pins = entries.values().flat_map(|entry| &entry.data.pins);
+            (
+                !cx.mcu_pins().pins.is_empty()
+                    || pins.any(|p| p.strap.as_ref().is_some_and(|s| s.wrong.is_some())),
+                "no MCU the vendor pin data covers, and no part data that gives the wrong level of a strap",
+                "NET-12",
+            )
+        }
         Need::PartDb => (
             !cx.part_data().entries.is_empty(),
             "no part data for a part of this board",
@@ -679,6 +693,7 @@ pub struct Ctx<'a> {
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
+    pours: OnceLock<Vec<Pour<'a>>>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
     power: OnceLock<Power>,
@@ -719,6 +734,7 @@ impl<'a> Ctx<'a> {
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
+            pours: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
             power: OnceLock::new(),
@@ -793,13 +809,46 @@ impl<'a> Ctx<'a> {
     }
 
     /// The 3D models of each footprint of the board: in the layout's order, empty without the libraries or a layout.
-    /// The engine reads them before it runs a check that declares both needs (Need::Libraries, Need::Layout)
+    /// The engine reads them before it runs a check that needs the layout (Need::Layout) and either the libraries
+    /// (Need::Libraries) or, where it can do without, their setting [`READ`](crate::libraries::READ)
     pub fn footprint_models(&self) -> &[FootprintModels] {
         self.footprint_models
             .get_or_init(|| match (self.libraries, &self.board().layout) {
                 (Some(libraries), Some(layout)) => libraries.models(layout),
                 _ => Vec::new(),
             })
+    }
+
+    /// The copper of the board's zones, empty without a layout. A zone whose fill is missing or older than the copper
+    /// around it is given by its outline, and a note says so once.
+    pub(crate) fn pours(&self) -> &[Pour<'a>] {
+        self.pours.get_or_init(|| {
+            let Some(layout) = self.board().layout.as_ref() else {
+                return Vec::new();
+            };
+            let (pours, gaps) = pours_and_gaps(layout);
+            for (why, what) in [
+                (Unfilled::Missing, "have no fill in the board file"),
+                (
+                    Unfilled::Stale,
+                    "have a fill older than the copper around them: it lies over other nets",
+                ),
+            ] {
+                let names: Vec<&str> = gaps
+                    .iter()
+                    .filter(|(of, _)| *of == why)
+                    .map(|(_, name)| *name)
+                    .collect();
+                if !names.is_empty() {
+                    self.note(format!(
+                        "zones of {} {what}. Checks go by their outlines; fill all zones and save the board to have \
+                         the copper itself measured",
+                        and_list(&names)
+                    ));
+                }
+            }
+            pours
+        })
     }
 
     /// A context of another board of the design, with that board's settings and parts snapshot: what a check of the

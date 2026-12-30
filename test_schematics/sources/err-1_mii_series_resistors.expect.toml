@@ -1,0 +1,55 @@
+# What better_erc finds on err-1_mii_series_resistors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board err-1_mii_series_resistors"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-24"
+subjects = ["part U1"]
+confidence = "candidate"
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "ERR-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /PHY_TXD2", "pin U2.3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

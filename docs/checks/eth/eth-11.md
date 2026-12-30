@@ -32,6 +32,21 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ETH-11` reports on it.
 
+### `eth-11_rmii_outputs`
+
+<div class="berc-sheet" markdown>
+![The test schematic eth-11_rmii_outputs](../../assets/schematics/eth-11_rmii_outputs.svg#only-light){ width="1757" }
+![The test schematic eth-11_rmii_outputs](../../assets/schematics/eth-11_rmii_outputs-dark.svg#only-dark){ width="1757" }
+</div>
+
+```text
+  suggestion ETH-11 #zwr    Ethernet PHY U1: U1.10 (RXD1/MODE1), U1.11 (RXD0/MODE0) and U1.15 (COL/CRS_DV/MODE2) go straight to U3, and the datasheet recommends 10 Ω to 100 Ω in series at each of these outputs
+                            part U1, pin U1.10, pin U1.11, pin U1.15
+                            related: part U3, pin U3.5, pin U3.6, pin U3.7
+                            series resistor = 10 Ω to 100 Ω (datasheet LAN8740-SCH MII/RMII series terminations p. 13, 10 Ω for RMII and 100 Ω for MII)
+                            fix: a resistor of about 10 Ω to 100 Ω in series at each output, next to the PHY
+```
+
 ### `eth-11_series_resistors`
 
 <div class="berc-sheet" markdown>

@@ -1,5 +1,6 @@
 //! `ANA-26` Signal beyond the supply of an analog switch or mux
 
+use super::ana_amp_levels::ROUNDING;
 use super::supply_span::{net_range, span_text, tolerant};
 use crate::conn::circuit_protect::inner_at;
 use crate::meta::*;
@@ -7,8 +8,10 @@ use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::inner::{InnerEdge, Kind, When};
 use erc_analysis::graph::net_pins;
+use erc_analysis::pins::Pin;
 use erc_analysis::value::format_si;
-use erc_model::{Board, EcadPinType, NetId, PartClass, PartId, PinId, Provenance, Unit};
+use erc_model::part_data::Level;
+use erc_model::{Board, EcadPinType, Fact, NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Ana26;
@@ -248,6 +251,36 @@ fn supply(cx: &Ctx, part: PartId) -> Option<(f64, f64, Vec<NetId>)> {
     (hi > 0.0).then_some((lo, hi, nets))
 }
 
+/// What the datasheet says of the voltage at channel pins, the lowest of several pins
+struct Limits {
+    /// The absolute maximum, volts
+    abs_max: Fact<f64>,
+    /// The highest voltage that the part is specified for, volts
+    operating: Option<Fact<f64>>,
+}
+
+/// The limits of the channel pins of a net by the part data; `None` when a pin has no absolute maximum there, or one
+/// that depends on a supply whose voltage is not known
+fn limits(cx: &Ctx, pins: &[PinId]) -> Option<Limits> {
+    let lowest = |of: fn(&Pin) -> Option<&Fact<Level>>| -> Option<Fact<f64>> {
+        let each: Option<Vec<Fact<f64>>> = pins
+            .iter()
+            .map(|pin| {
+                let pin = cx.pins().get(*pin)?;
+                let supply = pin.supply.as_ref().and_then(|s| cx.power().volts(s.value));
+                let limit = of(pin)?;
+                let volts = limit.value.volts(supply)?;
+                Some(limit.clone().map(|_| volts))
+            })
+            .collect();
+        each?.into_iter().min_by(|a, b| a.value.total_cmp(&b.value))
+    };
+    Some(Limits {
+        abs_max: lowest(|pin| pin.abs_max.as_ref())?,
+        operating: lowest(|pin| pin.operating_max.as_ref()),
+    })
+}
+
 /// The pins at the ends of the contacts in a switch's circuit: its channels, whatever their names
 fn circuit_channels(cx: &Ctx, part: PartId) -> BTreeSet<PinId> {
     let conduction = cx.conduction();
@@ -320,7 +353,9 @@ impl Check for Ana26 {
     /// Y, Z, D+) that sees a voltage ([`seen`]) beyond the lowest or highest supply by more than `margin`;
     /// a tolerant part (see [`TOLERANT`]) only below its lowest supply. Where the circuit of the part is known, the
     /// ends of its contacts are the channels too, and a diode in it from a channel to a supply says which supply counts,
-    /// also for a part that calls itself tolerant.
+    /// also for a part that calls itself tolerant. The absolute maximum of the part data, where it has one, takes the
+    /// place of the supply and the margin above; between the highest voltage that the part is specified for and that
+    /// maximum the finding is a warning.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let margin = cx.param(&META, "margin");
@@ -364,12 +399,21 @@ impl Check for Ana26 {
                 if let Some(steer) = up.as_ref().filter(|steer| steer.volts < hi) {
                     nets = vec![steer.supply];
                 }
+                let limits = limits(cx, &pins);
                 let supply_text =
                     format!("{} ({})", span_text(lowest, highest), net_names(cx, &nets));
                 for s in seen(cx, net) {
-                    let over = (!tolerant || up.is_some()) && s.hi > highest + margin;
+                    let over = match &limits {
+                        Some(l) => s.hi > l.abs_max.value + ROUNDING,
+                        None => (!tolerant || up.is_some()) && s.hi > highest + margin,
+                    };
                     let under = s.lo < lowest - margin;
-                    if !over && !under {
+                    // Survives, but the datasheet says nothing about how it switches there
+                    let unspecified = limits
+                        .as_ref()
+                        .and_then(|l| l.operating.as_ref())
+                        .filter(|operating| !over && s.hi > operating.value + margin);
+                    if !over && !under && unspecified.is_none() {
                         continue;
                     }
                     let way = if s.via.is_empty() {
@@ -381,7 +425,25 @@ impl Check for Ana26 {
                             net_names(cx, &s.from)
                         )
                     };
+                    let stated = limits.as_ref().filter(|_| over).map(|l| &l.abs_max);
+                    let beyond = match (stated, unspecified) {
+                        (Some(limit), _) => format!(
+                            "above the absolute maximum of {} for a channel of {u}",
+                            format_si(limit.value, Unit::Volt)
+                        ),
+                        (None, Some(limit)) if !under => format!(
+                            "above the {} that {u} is specified for",
+                            format_si(limit.value, Unit::Volt)
+                        ),
+                        _ => format!("beyond {u}'s supply {supply_text}"),
+                    };
                     let harm = match (over, under) {
+                        (false, false) => {
+                            "it may not pass the signal whole, nor block it while the channel is off"
+                        }
+                        (true, false) if up.is_none() && stated.is_some() => {
+                            "it damages the switch, or flows into its supply or its other channels"
+                        }
                         (true, true) => {
                             "its ESD diodes to both supplies conduct, back-power the rails and let the signal leak into \
                              the other channels"
@@ -402,10 +464,27 @@ impl Check for Ana26 {
                         .net(net)
                         .related_nets(supplies.iter().copied())
                         .message(format!(
-                            "{} sees {}{way}, beyond {u}'s supply {supply_text}: {harm}",
+                            "{} sees {}{way}, {beyond}: {harm}",
                             pin_list(cx, &pins),
                             span_text(s.lo, s.hi),
                         ));
+                    if !over && !under {
+                        f = f.severity(Severity::Warning);
+                    }
+                    for (name, limit) in [
+                        ("absolute maximum", stated),
+                        ("highest specified voltage", unspecified),
+                    ] {
+                        if let Some(limit) = limit {
+                            f = f
+                                .fact(
+                                    format!("{name} of {}", pin_list(cx, &pins)),
+                                    format_si(limit.value, Unit::Volt),
+                                    limit.source.clone(),
+                                )
+                                .input(name, limit.value);
+                        }
+                    }
                     let ways = [(&up, over), (&down, under)].into_iter();
                     for steer in ways.filter_map(|(steer, is_on)| steer.as_ref().filter(|_| is_on))
                     {
@@ -571,6 +650,59 @@ doc = "D p. 2"
             "{found}"
         );
         assert!(found.contains("(+1V8)"), "{found}");
+    }
+
+    /// The findings on a USB switch that takes 7 V and is specified up to 5.5 V, on 3.3 V, with a channel on `signal`
+    fn usb_switch(signal: &str) -> Vec<(crate::Severity, String)> {
+        const P: &str = "passive";
+        let design = crate::testing::netlist(&[(
+            "U1",
+            "Analog_Switch:TS3USB221A",
+            "TS3USB221A",
+            &[
+                ("1D+", P, signal),
+                ("D+", P, "/COM"),
+                ("S", "input", "GND"),
+                ("VCC", "power_in", "+3V3"),
+                ("GND", "power_in", "GND"),
+            ],
+        )]);
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Ana26], &design, &opts).unwrap();
+        let found = report.findings.into_iter();
+        found.map(|f| (f.severity, f.message)).collect()
+    }
+
+    #[test]
+    fn the_datasheet_says_what_a_channel_takes() {
+        let found = usb_switch("+5V");
+        assert!(found.is_empty(), "{found:?}");
+        let found = usb_switch("+6V");
+        let [(crate::Severity::Warning, says)] = &found[..] else {
+            panic!("one warning: {found:?}");
+        };
+        assert!(
+            says.contains("above the 5.5 V that U1 is specified for"),
+            "{says}"
+        );
+        let found = usb_switch("+12V");
+        let [(crate::Severity::Error, says)] = &found[..] else {
+            panic!("one error: {found:?}");
+        };
+        assert!(says.contains("above the absolute maximum of 7 V"), "{says}");
+    }
+
+    #[test]
+    fn absolute_maximum() {
+        // U1 takes 7 V and is specified up to 5.5 V: 2D+ on +12V. Right: 1D+ on +5V, both with a supply of 3.3 V. U2
+        // takes 0.5 V above its 3.3 V: NO on +5V.
+        assert_eq!(
+            crate::testing::fingerprints(&super::Ana26, "ana-26_absolute_maximum"),
+            [
+                "ANA-26:net +12V|part U1|pin U1.3",
+                "ANA-26:net +5V|part U2|pin U2.1",
+            ]
+        );
     }
 
     #[test]

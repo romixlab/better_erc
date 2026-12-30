@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, VIEW-10 |
 
-**Missing:** connectors whose numbering is not in the names; other pairs without a stated speed.
+**Missing:** connectors whose numbering is not in the names, but for flat cable connectors in one row; other pairs without a stated speed.
 
 **Data it needs:** graph, part classes, rails.
 
@@ -24,7 +24,7 @@
 
 A ground is beside a line when it is on the next contact along the row, straight across the rows, or next in number, which is the next conductor of a ribbon cable. For a pair one ground beside either line is enough. All pairs and lines without one on a connector are one finding.
 
-Not judged: connectors whose pins a standard fixes, connectors whose numbering the names do not give (more than two rows, two-row families without a numbering in the symbol name), and pairs of other kinds without a stated speed, USB 2.0 and Ethernet among them.
+Not judged: connectors whose pins a standard fixes, connectors whose numbering the names do not give (more than two rows, two-row families without a numbering in the symbol name, footprints without a size but for a flat cable connector with a `Conn_01x..` symbol), and pairs of other kinds without a stated speed, USB 2.0 and Ethernet among them.
 
 **Fix.** Signal-ground-signal or pair-ground-pair pinouts (G-S-S-G for differential); for ribbon cables every other conductor ground for fast lines; a connector made for the data rate when the pin count runs out.
 
@@ -43,6 +43,20 @@ Set them in the project file under `[checks."CONN-5"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-5` reports on it.
+
+### `conn-5_flat_cable`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-5_flat_cable](../../assets/schematics/conn-5_flat_cable.svg#only-light){ width="1098" }
+![The test schematic conn-5_flat_cable](../../assets/schematics/conn-5_flat_cable-dark.svg#only-dark){ width="1098" }
+</div>
+
+```text
+  warning    CONN-5 #27q    connector J1 has no ground beside /DSI_D0_P on pin 3 and /DSI_D0_N on pin 4: the return current takes a wide loop, which couples into the neighbours and radiates
+                            net /DSI_D0_N, net /DSI_D0_P, part J1
+                            related: pin J1.3, pin J1.4
+                            fix: ground, pair, ground, pair, ground; for a single fast line a ground on the next contact
+```
 
 ### `conn-5_ground_per_pair`
 

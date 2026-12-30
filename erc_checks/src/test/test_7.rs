@@ -2,10 +2,12 @@
 
 use super::test_points;
 use crate::lay::copper::pads_gap;
+use crate::libraries::{ModelFile, READ};
 use crate::meta::*;
+use crate::model3d::{Extents, board_placement};
 use crate::text::designators;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Layout, Pad};
+use erc_model::layout::{Footprint, Layout, Pad, Side};
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -55,6 +57,21 @@ static META: CheckMeta = CheckMeta {
             doc: "the smallest distance between the centres of two test points with a needle each",
             choices: &[],
         },
+        Param {
+            name: "tall_part",
+            default: 5.0,
+            unit: "mm",
+            doc: "a part that stands higher than this off the board is in the way of a fixture's needles",
+            choices: &[],
+        },
+        Param {
+            name: "tall_gap",
+            default: 2.54,
+            unit: "mm",
+            doc: "the smallest distance from the centre of a test point to a tall part beside it",
+            choices: &[],
+        },
+        READ,
     ],
 };
 
@@ -271,6 +288,88 @@ fn close(cx: &Ctx, limits: &Limits, points: &[Point]) -> Vec<Fault> {
         .collect()
 }
 
+/// The only side a pad has copper on; `None` for a pad that can be probed from both
+fn only_side(pad: &Pad) -> Option<Side> {
+    let on = |side: &str| {
+        pad.layers
+            .iter()
+            .any(|l| l == side || l == "*.Cu" || l == "F&B.Cu")
+    };
+    match (on("F.Cu"), on("B.Cu")) {
+        (true, false) => Some(Side::Front),
+        (false, true) => Some(Side::Back),
+        _ => None,
+    }
+}
+
+/// How far the centre of a pad is from the box around the 3D model of a footprint, nm; 0 under it
+fn from_body(footprint: &Footprint, body: &Extents, pad: &Pad) -> f64 {
+    let at = [
+        pad.at.x as f64 / NM_PER_MM,
+        -(pad.at.y as f64) / NM_PER_MM,
+        0.0,
+    ];
+    let [x, y, _] = board_placement(footprint, 0.0).inverse().apply_point(at);
+    let outside = |v: f64, min: f64, max: f64| (min - v).max(v - max).max(0.0);
+    let gap = outside(x, body.min[0], body.max[0]).hypot(outside(y, body.min[1], body.max[1]));
+    gap * NM_PER_MM
+}
+
+/// For each part higher than `tall_part`, the test points on its side closer to it than `tall_gap`. The heights are
+/// those of the 3D models: without them nothing is known, and nothing said.
+fn beside_tall(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
+    let u = cx.units();
+    let (tall, min) = (cx.param(&META, "tall_part"), nm(cx, "tall_gap"));
+    let mut out = Vec::new();
+    for (footprint, models) in layout.footprints.iter().zip(cx.footprint_models()) {
+        let Some(part) = footprint.part.filter(|p| cx.fitted(*p)) else {
+            continue;
+        };
+        let bodies: Vec<&Extents> = models
+            .models
+            .iter()
+            .filter_map(|m| match &m.file {
+                ModelFile::Placed { extents, .. } => extents.as_ref(),
+                _ => None,
+            })
+            .filter(|e| e.height > tall)
+            .collect();
+        let gap = |pad: &Pad| {
+            bodies
+                .iter()
+                .map(|e| from_body(footprint, e, pad))
+                .min_by(f64::total_cmp)
+        };
+        let near: Vec<(PartId, f64)> = points
+            .iter()
+            .filter(|p| p.part != part && only_side(p.pad) == Some(footprint.side))
+            .filter_map(|p| Some((p.part, gap(p.pad)?)))
+            .filter(|(_, d)| *d < min as f64 - ROUNDING_NM)
+            .collect();
+        let Some(nearest) = near.iter().map(|(_, d)| *d).min_by(f64::total_cmp) else {
+            continue;
+        };
+        let nearest = nearest.round() as i64;
+        let height = bodies.iter().map(|e| e.height).fold(0.0, f64::max);
+        let beside: BTreeSet<PartId> = near.iter().map(|(p, _)| *p).collect();
+        out.push(Fault {
+            message: format!(
+                "too little room for a needle beside {}, {} high: {} as near as {} to it, less than {}",
+                cx.board().part(part).designator,
+                u.len((height * NM_PER_MM).round() as i64),
+                designators(cx, beside.iter().copied()),
+                u.len(nearest),
+                u.num(min)
+            ),
+            parts: beside.into_iter().chain([part]).collect(),
+            measured: ("distance to the tall part", u.len(nearest)),
+            limit: Some("tall_gap"),
+            fix: "move the test point away from the tall part, or to the other side of the board",
+        });
+    }
+    out
+}
+
 /// The test points with no pad free of solder mask
 fn masked(cx: &Ctx, points: &[Point]) -> Option<Fault> {
     let open = |p: &&Point| p.pad.layers.iter().any(|l| l.ends_with(".Mask"));
@@ -299,7 +398,8 @@ impl Check for Test7 {
 
     /// On the test points of the board file: pads under solder mask, pads narrower than the probe needs, and points
     /// of different nets too close together on one side. `probe` picks the limits: `hand_pad` and `hand_gap`, or
-    /// `fixture_pad` and `fixture_spacing`.
+    /// `fixture_pad` and `fixture_spacing`. For a fixture, also points closer than `tall_gap` to a part higher than
+    /// `tall_part` by its 3D model, where the model files are read.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -309,6 +409,9 @@ impl Check for Test7 {
         let mut faults = narrow(cx, &limits, &points);
         faults.extend(close(cx, &limits, &points));
         faults.extend(masked(cx, &points));
+        if limits.probe == "fixture" {
+            faults.extend(beside_tall(cx, layout, &points));
+        }
         faults
             .into_iter()
             .map(|fault| finding(cx, layout, &limits, fault))
@@ -356,5 +459,25 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    // J1 is 8 mm high, J2 2 mm, J3 8 mm and turned by 90 degrees, J4 8 mm on the back. 1.5 mm beside the bodies: TP1
+    // at J1, TP2 at J2 (right), TP5 on the other side than J4 (right). TP3 is 2 mm from J3, TP4 4 mm from J1 (right).
+    #[test]
+    fn tall_parts() {
+        let found = fingerprints(&super::Test7, "test-7_tall_parts");
+        assert_eq!(
+            found,
+            ["TEST-7:part J1|part TP1", "TEST-7:part J3|part TP3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn heights_are_unknown_without_the_models() {
+        let mut opts = crate::RunOptions::default();
+        opts.config.set_text("TEST-7.probe", "fixture").unwrap();
+        let found = fingerprints_with(&super::Test7, "test-7_tall_parts", &opts);
+        assert!(found.is_empty(), "{found:?}");
     }
 }

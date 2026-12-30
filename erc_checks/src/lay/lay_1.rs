@@ -372,6 +372,137 @@ fn value_findings(
         .collect()
 }
 
+/// The parts that one side fits and the other does not, by the DNP flags without any variant. One warning for all of
+/// them; a part whose flag the schematic does not state is left out, and so is a DNP part that the position files do not
+/// list anyway. [`old_dnp`] has those with KiCad 7's property.
+fn fitted_findings(
+    cx: &Ctx,
+    layout: &Layout,
+    placed: &BTreeMap<PartId, &Footprint>,
+) -> Option<Finding> {
+    let base = View::base(cx.board());
+    let differ = |on_board: bool| -> Vec<PartId> {
+        placed
+            .iter()
+            .filter(|(part, f)| {
+                f.attrs.dnp == on_board
+                    && base.flag(**part, "dnp") == Some(!on_board)
+                    && (on_board || !(f.attrs.dnp_property || f.attrs.exclude_from_pos_files))
+            })
+            .map(|(part, _)| *part)
+            .collect()
+    };
+    let mut said = Vec::new();
+    for (parts, state) in [
+        (
+            differ(false),
+            "do not populate in the schematic, fitted on the board",
+        ),
+        (
+            differ(true),
+            "fitted in the schematic, do not populate on the board",
+        ),
+    ] {
+        if !parts.is_empty() {
+            said.push((
+                format!("{}: {state}", designators(cx, parts.clone())),
+                parts,
+            ));
+        }
+    }
+    if said.is_empty() {
+        return None;
+    }
+    let texts: Vec<&str> = said.iter().map(|(text, _)| text.as_str()).collect();
+    let message = texts.join("; ");
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Warning)
+            .parts(said.iter().flat_map(|(_, parts)| parts.iter().copied()))
+            .input("fitted", &message)
+            .message(message)
+            .fact("DNP flags", "differ from the schematic", board_file(layout))
+            .fix(
+                "update the board from the schematic: the placement file takes the board's flag, the BOM the \
+                 schematic's",
+            )
+            .build(),
+    )
+}
+
+/// The parts that are DNP in the schematic and on the board only by the property KiCad 7 wrote: one suggestion for all
+/// of them. One that is left out of the position files anyway is no fault.
+fn old_dnp(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
+    let base = View::base(cx.board());
+    let parts: Vec<PartId> = placed
+        .iter()
+        .filter(|(part, f)| {
+            let a = &f.attrs;
+            a.dnp_property
+                && !a.dnp
+                && !a.exclude_from_pos_files
+                && base.flag(**part, "dnp") == Some(true)
+        })
+        .map(|(part, _)| *part)
+        .collect();
+    if parts.is_empty() {
+        return None;
+    }
+    let names = designators(cx, parts.iter().copied());
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Suggestion)
+            .parts(parts)
+            .input("old property", &names)
+            .message(format!(
+                "{names}: the board marks do not populate only by an old field `dnp`, so the placement file still lists the parts"
+            ))
+            .fact("DNP flags", "only the property `dnp` of KiCad 7", board_file(layout))
+            .fix("update the board from the schematic with a current KiCad, which sets the footprints' attribute")
+            .build(),
+    )
+}
+
+/// The parts with more than one footprint on the board. Where at least half of the parts have several, the file is a
+/// panel, and nothing is said.
+fn copies(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
+    let mut count: BTreeMap<PartId, usize> = BTreeMap::new();
+    let real = layout.footprints.iter().filter(|f| !f.attrs.board_only);
+    for part in real.filter_map(|f| f.part) {
+        if placed.contains_key(&part) {
+            *count.entry(part).or_default() += 1;
+        }
+    }
+    count.retain(|_, n| *n > 1);
+    if count.is_empty() || count.len() * 2 >= placed.len() {
+        return None;
+    }
+    let b = cx.board();
+    let mut names: Vec<String> = count
+        .iter()
+        .map(|(part, n)| format!("{} ({n} footprints)", b.part(*part).designator))
+        .collect();
+    names.sort_by(|x, y| natural_cmp(x, y));
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Warning)
+            .parts(count.keys().copied())
+            // The same part can have another DNP flag as well
+            .key("copies")
+            .message(format!(
+                "one part of the schematic, more than once on the board: {}",
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("footprints", "more than one for a part", board_file(layout))
+            .input("copies", names.join(", "))
+            .fix(
+                "delete the copy that is left over, or give it a symbol of its own: the BOM counts the part once, the \
+                 placement file each footprint",
+            )
+            .build(),
+    )
+}
+
 /// The parts without a footprint on the board
 fn missing(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
     let b = cx.board();
@@ -452,9 +583,9 @@ impl Check for Lay1 {
         &META
     }
 
-    /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets
-    /// with an old name, values that differ. A position file, and a board with no part of the schematic yet, is
-    /// not looked at; a board without a net on any pad has no nets to compare.
+    /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets with
+    /// an old name, values and DNP flags that differ, parts placed twice. A position file, and a board with no part
+    /// of the schematic yet, is not looked at; a board without a net on any pad has no nets to compare.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref().filter(|l| is_board_file(l)) else {
@@ -477,6 +608,9 @@ impl Check for Lay1 {
             out.extend(net_findings(cx, layout, &taps));
         }
         out.extend(value_findings(cx, layout, &placed));
+        out.extend(fitted_findings(cx, layout, &placed));
+        out.extend(old_dnp(cx, layout, &placed));
+        out.extend(copies(cx, layout, &placed));
         out
     }
 }
@@ -506,6 +640,61 @@ mod tests {
                 "LAY-1:pin U1.7",
             ],
             "{found:?}"
+        );
+    }
+
+    // R1: DNP in the schematic only. R2: DNP on the board only. R4: two footprints. Right: R3, DNP on both; R5, R6.
+    // R7 and R8: DNP in the schematic, on the board only by the old property. Right: R9, the same but not in the
+    // position files; R10, the property left over on a part that the schematic fits.
+    #[test]
+    fn flags_and_copies() {
+        let found = crate::testing::fingerprints(&super::Lay1, "lay-1_flags_and_copies");
+        assert_eq!(
+            found,
+            [
+                "LAY-1:part R1|part R2",
+                "LAY-1:part R4",
+                "LAY-1:part R7|part R8"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_dnp_part_outside_the_position_files_is_no_fault() {
+        let mut design = crate::testing::design("lay-1_flags_and_copies");
+        let board = &mut design.boards[0];
+        let part = board.part_by_designator("R1");
+        let footprints = &mut board.layout.as_mut().unwrap().footprints;
+        let r1 = footprints.iter_mut().find(|f| f.part == part).unwrap();
+        r1.attrs.exclude_from_pos_files = true;
+        let opts = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Lay1], &design, &opts).unwrap();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert!(found.contains(&"LAY-1:part R2"), "{found:?}");
+    }
+
+    #[test]
+    fn an_old_dnp_property_is_a_suggestion() {
+        let opts = crate::RunOptions::default();
+        let report = crate::testing::report_with(&super::Lay1, "lay-1_flags_and_copies", &opts);
+        let old: Vec<_> = report
+            .findings
+            .iter()
+            .filter(|f| f.message.contains("old field `dnp`"))
+            .collect();
+        let [found] = old.as_slice() else {
+            panic!("{old:?}");
+        };
+        assert_eq!(found.severity(), crate::Severity::Suggestion);
+        assert!(
+            found.message.starts_with("R7 and R8: "),
+            "{}",
+            found.message
         );
     }
 

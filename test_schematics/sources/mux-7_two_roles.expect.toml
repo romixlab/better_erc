@@ -1,0 +1,91 @@
+# What better_erc finds on mux-7_two_roles.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U9"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U4", "part U6", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "MUX-7"
+subjects = ["net /AUDIO_WS", "net /FLASH_SCK", "part U1"]
+
+[[finding]]
+check = "MUX-7"
+subjects = ["net /PHY_DIR", "net /USB_FS_DP", "part U4"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J4.1"]
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /FLASH_~{CS}", "pin U2.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /LOG_~{CS}", "pin U7.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "USB-12"
+subjects = ["part J1", "pin U4.B15"]

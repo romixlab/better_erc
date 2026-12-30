@@ -1,5 +1,6 @@
 //! `ERR-1` Known hardware erratum touches this circuit
 
+use super::err_1_mcu::{backup_supply, jtag_without_reset, own_reference_beside_signal, phy_on};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -88,13 +89,15 @@ fn fixed(cx: &Ctx, part: PartId, erratum: &Erratum) -> bool {
 }
 
 /// The circuit an erratum shows in, as found on the board
-struct Circuit {
+pub(super) struct Circuit {
     /// The pins of the part it is about
-    pins: Vec<PinId>,
+    pub pins: Vec<PinId>,
+    /// The other pins of the part that the text names
+    pub named: Vec<PinId>,
     /// The other parts the text names
-    parts: BTreeSet<PartId>,
+    pub parts: BTreeSet<PartId>,
     /// What the pins do, to read after their list
-    text: String,
+    pub text: String,
 }
 
 fn circuit(cx: &Ctx, part: PartId, when: &ErratumWhen) -> Option<Circuit> {
@@ -108,6 +111,17 @@ fn circuit(cx: &Ctx, part: PartId, when: &ErratumWhen) -> Option<Circuit> {
             bus_without_held_reset(cx, part, bus, reset)
         }
         ErratumWhen::I2cController => i2c_controller(cx, part),
+        ErratumWhen::JtagWithoutReset { reset } => jtag_without_reset(cx, part, reset),
+        ErratumWhen::OwnReferenceBesideSignal { reference, signal } => {
+            own_reference_beside_signal(cx, part, reference, signal)
+        }
+        ErratumWhen::BackupSupply {
+            backup,
+            supply,
+            crystal,
+            shared,
+        } => backup_supply(cx, part, backup, supply, crystal, *shared),
+        ErratumWhen::PhyOn { pins } => phy_on(cx, part, pins),
     }
 }
 
@@ -123,7 +137,7 @@ fn finding(
         .finding(&META)
         .part(part)
         .key(&*erratum.id)
-        .related_pins(circuit.pins.iter().copied())
+        .related_pins(circuit.pins.iter().chain(&circuit.named).copied())
         .related_parts(circuit.parts)
         .message(format!(
             "{name} has erratum {}, which touches this circuit: {} {}; {}",
@@ -169,6 +183,7 @@ fn switched_high(cx: &Ctx, part: PartId, names: &[String], pull_down_max: f64) -
     );
     (!pins.is_empty()).then_some(Circuit {
         pins,
+        named: Vec::new(),
         parts: switches,
         text,
     })
@@ -205,15 +220,13 @@ fn held_low(cx: &Ctx, net: NetId, ohms_max: f64) -> bool {
         .any(|path| path.ohms.is_none_or(|ohms| ohms <= ohms_max))
 }
 
-/// The signal pins that something beside passives is on, when the part runs a crystal on the crystal pins
-fn beside_crystal(
+/// The pins of `names` that the part runs a crystal on, and the crystals there
+pub(super) fn crystals_at(
     cx: &Ctx,
     part: PartId,
-    crystal: &[String],
-    signal: &[String],
-) -> Option<Circuit> {
-    let view = cx.view();
-    let runs: Vec<PinId> = named_pins(view, part, crystal)
+    names: &[String],
+) -> (Vec<PinId>, BTreeSet<PartId>) {
+    let runs: Vec<PinId> = named_pins(cx.view(), part, names)
         .into_iter()
         .filter(|pin| {
             matches!(
@@ -230,14 +243,31 @@ fn beside_crystal(
         .map(|pin| b.pin(pin).part)
         .filter(|p| cx.classes().get(*p) == PartClass::Crystal)
         .collect();
-    let pins: Vec<PinId> = named_pins(view, part, signal)
+    (runs, crystals)
+}
+
+/// The pins of `names` that carry a signal
+pub(super) fn signal_pins(cx: &Ctx, part: PartId, names: &[String]) -> Vec<PinId> {
+    named_pins(cx.view(), part, names)
         .into_iter()
         .filter(|pin| {
-            b.pin(*pin)
+            cx.board()
+                .pin(*pin)
                 .net
                 .is_some_and(|net| carries_signal(cx, part, net))
         })
-        .collect();
+        .collect()
+}
+
+/// The signal pins that something beside passives is on, when the part runs a crystal on the crystal pins
+fn beside_crystal(
+    cx: &Ctx,
+    part: PartId,
+    crystal: &[String],
+    signal: &[String],
+) -> Option<Circuit> {
+    let (runs, crystals) = crystals_at(cx, part, crystal);
+    let pins = signal_pins(cx, part, signal);
     if crystals.is_empty() || pins.is_empty() {
         return None;
     }
@@ -248,6 +278,7 @@ fn beside_crystal(
     );
     Some(Circuit {
         pins: pins.into_iter().chain(runs).collect(),
+        named: Vec::new(),
         parts: crystals,
         text,
     })
@@ -260,6 +291,19 @@ fn carries_signal(cx: &Ctx, part: PartId, net: NetId) -> bool {
     if cx.power().is_power_net(net) || b.net(net).kind == NetKind::Unconnected {
         return false;
     }
+    on_line(cx, part, net).into_iter().any(|other| {
+        let class = cx.classes().get(other);
+        class.is_ic()
+            || class.is_transistor()
+            || class.is_connector()
+            || class.is_switch()
+            || class.is_led()
+    })
+}
+
+/// The other fitted parts on a net and behind its series parts, no rail in between
+pub(super) fn on_line(cx: &Ctx, part: PartId, net: NetId) -> BTreeSet<PartId> {
+    let b = cx.board();
     cx.conduction()
         .reach(cx.power(), net, Mode::Dc, LINE)
         .iter()
@@ -268,16 +312,8 @@ fn carries_signal(cx: &Ctx, part: PartId, net: NetId) -> bool {
         .chain([net])
         .flat_map(|net| net_pins(b, net))
         .map(|pin| b.pin(pin).part)
-        .any(|other| {
-            let class = cx.classes().get(other);
-            other != part
-                && cx.fitted(other)
-                && (class.is_ic()
-                    || class.is_transistor()
-                    || class.is_connector()
-                    || class.is_switch()
-                    || class.is_led())
-        })
+        .filter(|other| *other != part && cx.fitted(*other))
+        .collect()
 }
 
 /// The bus pins that share their nets with other ICs, when the reset pin rises with the supply: no capacitor and no
@@ -319,6 +355,7 @@ fn bus_without_held_reset(cx: &Ctx, part: PartId, bus: &[String], reset: &str) -
     );
     Some(Circuit {
         pins: pins.into_iter().chain([reset_pin]).collect(),
+        named: Vec::new(),
         parts: others,
         text,
     })
@@ -350,6 +387,7 @@ fn i2c_controller(cx: &Ctx, part: PartId) -> Option<Circuit> {
         .collect();
     (!pins.is_empty()).then(|| Circuit {
         pins,
+        named: Vec::new(),
         parts: BTreeSet::new(),
         text: "wired as an I2C controller".to_owned(),
     })
@@ -376,5 +414,32 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn errata_of_the_mcu_pins() {
+        // U1: PB4 drives a transistor beside a JTAG connector. U4: only a capacitor on VREF+, and PB10 is in use. U7: a
+        // 32 kHz crystal and VBAT on VDD. U9: a PHY on PC2_C and PC3_C, and VBAT on a cell beside the crystal. Right:
+        // U2 (PB4 is NJTRST), U3 (SWD only), U5 (VREF+ on the supply), U6 (no signal on PB10 and PB13), U8 (VBAT on a
+        // cell), U11 (a transistor on PC2_C)
+        let found = crate::testing::fingerprints(&super::Err1, "err-1_mcu_errata");
+        assert_eq!(
+            found,
+            [
+                "ERR-1:part U1",
+                "ERR-1:part U4",
+                "ERR-1:part U7",
+                "ERR-1:part U9",
+                "ERR-1:part U9"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_phy_behind_series_resistors() {
+        // U1: 33 Ω in the MII lines on PC2_C and PC3_C
+        let found = crate::testing::fingerprints(&super::Err1, "err-1_mii_series_resistors");
+        assert_eq!(found, ["ERR-1:part U1"], "{found:?}");
     }
 }

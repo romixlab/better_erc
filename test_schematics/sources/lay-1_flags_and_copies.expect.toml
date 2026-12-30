@@ -1,0 +1,29 @@
+# What better_erc finds on lay-1_flags_and_copies.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-1_flags_and_copies"]
+
+[[finding]]
+check = "LAY-1"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LAY-1"
+subjects = ["part R4"]
+
+[[finding]]
+check = "LAY-1"
+subjects = ["part R7", "part R8"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-1_flags_and_copies"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R10", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

@@ -166,7 +166,8 @@ mod tests {
 
     #[test]
     fn class_3() {
-        // C1: the output of a regulator that needs 1 µF; C3 and C4: decoupling. Right: C2 (X7R), C5 (bulk)
+        // C6: the output of a regulator that needs 100 nF; C3 and C4: decoupling. Right: C2 (X7R), C5 (bulk). C1 is at
+        // a regulator whose datasheet names the dielectric, which PAS-1 reports
         let case = "pas-11_class_3_capacitors";
         let mut found: Vec<_> = report_with(&super::Pas11, case, &with_project(case))
             .findings
@@ -177,8 +178,8 @@ mod tests {
         assert_eq!(
             found,
             [
-                ("PAS-11:part C1".to_owned(), Severity::Warning),
-                ("PAS-11:part C3|part C4".to_owned(), Severity::Suggestion)
+                ("PAS-11:part C3|part C4".to_owned(), Severity::Suggestion),
+                ("PAS-11:part C6".to_owned(), Severity::Warning)
             ]
         );
     }

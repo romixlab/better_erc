@@ -1,9 +1,14 @@
 //! `I2C-5` I2C address collision
 
-use super::i2c_address::{Addressed, address_fact, clashes, shown, with_values};
+use super::i2c_address::{
+    Addressed, OpenClash, address_fact, clashes, open_clashes, shown, with_values,
+};
 use super::{lines, names};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_analysis::i2c::BusIdx;
+use erc_analysis::i2c_address::I2cDevice;
+use std::collections::BTreeSet;
 
 pub struct I2c5;
 
@@ -31,7 +36,8 @@ impl Check for I2c5 {
     }
 
     /// The parts of one bus, with what ties and always-on translators join to it, that answer at the same address. A
-    /// part whose strap pins the design does not settle is left out.
+    /// part whose strap pins the design does not settle is left out, unless no setting of them gives it an address of
+    /// its own.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let i2c = cx.i2c();
         let addressed = Addressed::of(cx);
@@ -60,9 +66,55 @@ impl Check for I2c5 {
                 }
                 out.push(f.build());
             }
+            for clash in open_clashes(cx, &addressed.on(cx, buses)) {
+                out.push(open_finding(cx, buses, &clash));
+            }
         }
         out
     }
+}
+
+/// The finding on parts whose straps the design leaves open and that share an address at any setting
+fn open_finding(cx: &Ctx, buses: &BTreeSet<BusIdx>, clash: &OpenClash) -> Finding {
+    let (devices, message) = match clash {
+        OpenClash::Cornered { device, others } => {
+            let possible: Vec<u8> = device.possible.iter().copied().collect();
+            let devices: Vec<&I2cDevice> = std::iter::once(*device)
+                .chain(others.iter().copied())
+                .collect();
+            let taken = with_values(cx, others.iter().map(|d| d.part));
+            let message = format!(
+                "{} can only answer at {} on I2C bus {}, whatever its strap, and {taken} already {} there",
+                with_values(cx, [device.part]),
+                shown(&possible),
+                names(cx, buses),
+                if others.len() == 1 {
+                    "answers"
+                } else {
+                    "answer"
+                }
+            );
+            (devices, message)
+        }
+        OpenClash::Twins(twins) => {
+            let message = format!(
+                "{} have their address pins on the same net, so they answer at the same address on I2C bus {} at any level of it",
+                with_values(cx, twins.iter().map(|d| d.part)),
+                names(cx, buses)
+            );
+            (twins.clone(), message)
+        }
+    };
+    let f = cx
+        .finding(&META)
+        .parts(devices.iter().map(|d| d.part))
+        .related_nets(buses.iter().flat_map(|i| lines(&cx.i2c().buses[*i])))
+        .message(message)
+        .fix("an address pin of its own for each part, a part with another address, a multiplexer or a second bus");
+    devices
+        .into_iter()
+        .fold(f, |f, device| address_fact(f, cx, device))
+        .build()
 }
 
 inventory::submit!(Registered(&I2c5));
@@ -95,5 +147,23 @@ mod tests {
             .map(|f| f.fingerprint_names())
             .collect();
         assert_eq!(warnings, ["I2C-5:part U7|part U8"]);
+    }
+
+    #[test]
+    fn straps_that_no_setting_helps() {
+        // The address pins of U3 and U11 go to one jumper, and U1 and U2 have both of their addresses: one finding
+        // each, none on the two of one type. U4 and U5 have theirs on
+        // one controller pin. Right: U7, whose controller can give it the address that U6 leaves free, and U8 and U9
+        // with a controller pin each
+        let found = fingerprints(&super::I2c5, "i2c-5_open_straps");
+        assert_eq!(
+            found,
+            [
+                "I2C-5:part U1|part U11|part U2",
+                "I2C-5:part U1|part U2|part U3",
+                "I2C-5:part U4|part U5",
+            ],
+            "{found:?}"
+        );
     }
 }

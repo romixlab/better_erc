@@ -1,0 +1,74 @@
+# What better_erc finds on name-4_port_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-7"
+subjects = ["part D1"]
+confidence = "candidate"
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LOG_RX", "pin J1.2", "pin U1.32"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LOG_TX", "pin J1.1", "pin U1.29"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /MCU_TX_DBG_RX", "pin J1.3", "pin U1.13"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /RF_TX", "pin J2.4", "pin U1.45"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TX_LED", "pin J2.3", "pin U1.30"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /LOG_RX", "pin U1.32"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /LOG_TX", "pin U1.29"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J2.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

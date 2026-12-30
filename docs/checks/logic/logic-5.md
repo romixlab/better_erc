@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-8, NET-10, NET-12 |
 
-**Missing:** supplies switched by a transistor or load switch, clocks a chip configures for itself, configuration memories.
+**Missing:** clocks a chip configures for itself, configuration memories.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states. **Folds in:** [`SEQ-2`](../seq/seq-2.md).
 
@@ -20,7 +20,7 @@
 
 **Example.** An STM32G0B1's only USB path goes through a USB hub strapped for SMBus configuration: out of reset the hub waits for the MCU to configure it and does not attach before (USB251xB §5.3), and the hub's `RESET_N` has a pull-down. After any MCU reset the hub is held in reset, so the ROM bootloader's USB DFU (AN2606 §50.1) runs but never reaches the host. A jump into the ROM without a reset, hub left running, enumerates fine. The way out is a pull-up on the hub's reset and a mux that puts the MCU's USB on the connector directly.
 
-**How to check.** better_erc notes what each controller waits for: a reset or the enable of its only supply that a pull holds at the off level, with no driver but ports of another controller or its own. A loop of such waits is a candidate, and so is a debug port whose data and clock lines reach a connector only through a switch or translator that is off by default. A button, a connector, a diode or a transistor on the line counts as another way to start. Not covered: supplies switched by a transistor or a load switch, clocks that a chip configures for itself, and configuration memories behind the part they configure. A reviewer decides whether a candidate is real.
+**How to check.** better_erc notes what each controller waits for: a reset or the enable of its only supply that a pull holds at the off level, with no driver but ports of another controller or its own. A loop of such waits is a candidate, and so is a debug port whose data and clock lines reach a connector only through a switch or translator that is off by default. A button, a connector, a diode or a transistor on the line counts as another way to start. A supply behind a transistor or a load switch without a converter counts too, when the pulls on its control line keep it off and only ports of a controller can switch it on. Not covered: clocks that a chip configures for itself, and configuration memories behind the part they configure. A reviewer decides whether a candidate is real.
 
 **Fix.** Make the recovery path work with the part in reset: straps or pulls that put the in-between parts in a working default, a direct path for the ROM bootloader, or an independent programming connector.
 
@@ -31,6 +31,20 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-5` reports on it.
+
+### `logic-5_switched_supply`
+
+<div class="berc-sheet" markdown>
+![The test schematic logic-5_switched_supply](../../assets/schematics/logic-5_switched_supply.svg#only-light){ width="2600" }
+![The test schematic logic-5_switched_supply](../../assets/schematics/logic-5_switched_supply-dark.svg#only-dark){ width="2600" }
+</div>
+
+```text
+  error      LOGIC-5 #k6v   U1 waits for its own firmware and never starts: Q1 stays off until U1.3 (PA0) switches it on, which leaves U1 without a supply
+                            part U1
+                            related: part Q1, pin U1.3
+                            fix: a pull to the level that lets the controller start, or a start by something else such as a button or a supervisor
+```
 
 ### `logic-5_waiting_controllers`
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-5 |
 
-**Missing:** PWM, light pipes.
+**Missing:** the light at the duty cycle of a PWM, light pipes.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, part data.
 
@@ -22,7 +22,7 @@
 
 **How to check.** The current is the voltage across the path, less the typical forward voltage, over the series resistance, with every transistor in the path on and a pin at its supply or at 0 V. The intensity is taken to grow with the current from the datasheet's typical value. An LED above `brightness_max` (100 mcd) is reported. That limit is a chosen value: no standard gives one for indicators. An LED that [RATE-10](rate-10.md) reports is reported there only.
 
-The check says nothing about an LED without a luminous intensity in the part database, about LEDs that share a resistor, or about an LED without any resistor ([DRV-17](../drv/drv-17.md)). It does not know of a light pipe or of PWM, which both make an LED dimmer than its current says.
+The check says nothing about an LED without a luminous intensity in the part database, about LEDs that share a resistor, or about an LED without any resistor ([DRV-17](../drv/drv-17.md)). An LED that a PWM dims is left out, because its duty cycle is not known: a net on the way to it or at the gate of its transistor has a `speed` in the project file or a name with `PWM`. The check does not know of a light pipe, which makes an LED dimmer than its current says.
 
 **Fix.** A larger series resistor (1-2 mA for indicators with modern LEDs), or PWM dimming from firmware.
 
@@ -41,6 +41,25 @@ Set them in the project file under `[checks."RATE-7"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-7` reports on it.
+
+### `rate-7_dimmed_leds`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-7_dimmed_leds](../../assets/schematics/rate-7_dimmed_leds.svg#only-light){ width="1615" }
+![The test schematic rate-7_dimmed_leds](../../assets/schematics/rate-7_dimmed_leds-dark.svg#only-dark){ width="1615" }
+</div>
+
+```text
+  warning    RATE-7 #pnh    D1 (150060RS75000) gives about 250 mcd at 20 mA from +5V through R1: an indicator needs a few millicandela, and one above 100 mcd glares in a dim room (estimate)
+                            part D1
+                            related: net +5V, part R1
+                            +5V voltage = 5 V (derived voltage from the net name)
+                            D1 forward voltage = 2 V (150060RS75000 electrical and optical properties p. 2, at 20 mA) (partdb builtin:wurth/wl-smcw-red-green.toml 150060RS75000)
+                            D1 luminous intensity = 250 mcd at 20 mA (150060RS75000 electrical and optical properties p. 2) (partdb builtin:wurth/wl-smcw-red-green.toml 150060RS75000)
+                            brightest indicator = 100 mcd (assumed RATE-7.brightness_max)
+                            fix: a larger series resistor: 1 mA to 2 mA is enough for an indicator with a modern LED
+                            input in1:cca27f880d33718b
+```
 
 ### `rate-7_led_brightness`
 

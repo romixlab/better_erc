@@ -1,0 +1,25 @@
+[docs]
+RT3215 = "Raltron RT3215 series, surface mount tuning fork crystal, February 2022"
+
+# The shunt capacitance is stated as a typical value only
+[[part]]
+name = "RT3215"
+
+[part.figures]
+esr = { max = 70e3, doc = "RT3215 specifications p. 1" }
+
+[[part.variant]]
+match = ["RT3215-32.768-6-*"]
+figures.cap_load = { typ = 6e-12, doc = "RT3215 part numbering system p. 1" }
+
+[[part.variant]]
+match = ["RT3215-32.768-7-*"]
+figures.cap_load = { typ = 7e-12, doc = "RT3215 part numbering system p. 1" }
+
+[[part.variant]]
+match = ["RT3215-32.768-9-*"]
+figures.cap_load = { typ = 9e-12, doc = "RT3215 part numbering system p. 1" }
+
+[[part.variant]]
+match = ["RT3215-32.768-12.5-*"]
+figures.cap_load = { typ = 12.5e-12, doc = "RT3215 part numbering system p. 1" }

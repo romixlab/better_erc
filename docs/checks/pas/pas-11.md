@@ -35,18 +35,18 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-11_class_3_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors.svg#only-light){ width="1206" }
-![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors-dark.svg#only-dark){ width="1206" }
+![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors.svg#only-light){ width="1300" }
+![The test schematic pas-11_class_3_capacitors](../../assets/schematics/pas-11_class_3_capacitors-dark.svg#only-dark){ width="1300" }
 </div>
 
 ```text
-  warning    PAS-11 #gy1    C1 (Y5V ceramic) loses more than half of the capacitance over temperature, and more with voltage and age; U1 needs at least 1 µF where C1 is
-                            part C1
-                            related: part U1
-                            C1 = Y5V ceramic (sch pas-11_class_3_capacitors.kicad_sch)
-                            U1 least capacitance = 1 µF (SBVS320D table 5.3 p. 4) (partdb builtin:ti/tlv755p.toml TLV755P)
+  warning    PAS-11 #7vs    C6 (Y5V ceramic) loses more than half of the capacitance over temperature, and more with voltage and age; U4 needs at least 100 nF where C6 is
+                            part C6
+                            related: part U4
+                            C6 = Y5V ceramic (sch pas-11_class_3_capacitors.kicad_sch)
+                            U4 least capacitance = 100 nF (NCP562-D p. 1) (partdb builtin:onsemi/ncp563.toml NCP563)
                             fix: an X5R or X7R ceramic, of a higher rated voltage or a larger case if the value needs it
-                            input in1:0a25fc63420b1492
+                            input in1:b43b0e2e0b4baa77
   suggestion PAS-11 #2hd    C3 and C4 (Z5U ceramic) lose more than half of the capacitance over temperature, and more with voltage and age
                             part C3, part C4
                             C3 = Z5U ceramic (sch pas-11_class_3_capacitors.kicad_sch)

@@ -1,0 +1,11 @@
+[nets."/LINE1"]
+speed = 100e6
+
+[nets."/DATA2"]
+speed = 100e6
+
+[nets."/LINE5"]
+speed = 100e6
+
+[nets."/LINE7"]
+speed = 100e6

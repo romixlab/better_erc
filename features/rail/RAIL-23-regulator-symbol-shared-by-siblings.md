@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rail/rail_23.rs
 ---
 
-Missing: siblings that differ in pinout or frequency.
+Missing: siblings that differ in pinout.

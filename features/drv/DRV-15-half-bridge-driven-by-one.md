@@ -7,4 +7,4 @@ code:
   - erc_checks/src/drv/drv_15.rs
 ---
 
-Missing: bipolar bridges, a shunt under the low side, dead time made by firmware.
+Missing: dead time made by firmware; NPN and PNP pairs in one package.

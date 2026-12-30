@@ -1,0 +1,255 @@
+[docs]
+BZX584C = "Panjit BZX584C2V4 series, Rev. 06S, 15 January 2021"
+
+# Several makers sell a BZX584C, so the entry matches the packing suffix of Panjit
+[[part]]
+name = "BZX584C (Panjit)"
+
+[part.figures]
+power_max = { max = 0.2, doc = "BZX584C maximum ratings p. 1, 25 °C" }
+
+[[part.variant]]
+match = ["BZX584C2V4_*"]
+figures.zener_voltage = { min = 2.28, typ = 2.4, max = 2.52, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 50e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C2V7_*"]
+figures.zener_voltage = { min = 2.57, typ = 2.7, max = 2.84, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 20e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C3_*"]
+figures.zener_voltage = { min = 2.85, typ = 3.0, max = 3.15, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 10e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C3V3_*"]
+figures.zener_voltage = { min = 3.14, typ = 3.3, max = 3.47, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C3V6_*"]
+figures.zener_voltage = { min = 3.42, typ = 3.6, max = 3.78, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C3V9_*"]
+figures.zener_voltage = { min = 3.71, typ = 3.9, max = 4.1, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C4V3_*"]
+figures.zener_voltage = { min = 4.09, typ = 4.3, max = 4.52, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C4V7_*"]
+figures.zener_voltage = { min = 4.47, typ = 4.7, max = 4.94, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C5V1_*"]
+figures.zener_voltage = { min = 4.85, typ = 5.1, max = 5.36, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C5V6_*"]
+figures.zener_voltage = { min = 5.32, typ = 5.6, max = 5.88, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C6V2_*"]
+figures.zener_voltage = { min = 5.89, typ = 6.2, max = 6.51, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C6V8_*"]
+figures.zener_voltage = { min = 6.46, typ = 6.8, max = 7.14, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C7V5_*"]
+figures.zener_voltage = { min = 7.13, typ = 7.5, max = 7.88, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C8V2_*"]
+figures.zener_voltage = { min = 7.79, typ = 8.2, max = 8.61, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.7e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C8V7_*"]
+figures.zener_voltage = { min = 8.27, typ = 8.7, max = 9.14, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.7e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C9V1_*"]
+figures.zener_voltage = { min = 8.65, typ = 9.1, max = 9.56, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C10_*"]
+figures.zener_voltage = { min = 9.5, typ = 10.0, max = 10.5, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.2e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C11_*"]
+figures.zener_voltage = { min = 10.45, typ = 11.0, max = 11.55, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C12_*"]
+figures.zener_voltage = { min = 11.4, typ = 12.0, max = 12.6, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C13_*"]
+figures.zener_voltage = { min = 12.35, typ = 13.0, max = 13.65, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C14_*"]
+figures.zener_voltage = { min = 13.3, typ = 14.0, max = 14.7, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 10.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C15_*"]
+figures.zener_voltage = { min = 14.25, typ = 15.0, max = 15.75, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 10.5, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C16_*"]
+figures.zener_voltage = { min = 15.2, typ = 16.0, max = 16.8, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.2, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C17_*"]
+figures.zener_voltage = { min = 16.15, typ = 17.0, max = 17.85, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.2, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C18_*"]
+figures.zener_voltage = { min = 17.1, typ = 18.0, max = 18.9, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.6, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C20_*"]
+figures.zener_voltage = { min = 19.0, typ = 20.0, max = 21.0, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C22_*"]
+figures.zener_voltage = { min = 20.9, typ = 22.0, max = 23.1, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.4, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C24_*"]
+figures.zener_voltage = { min = 22.8, typ = 24.0, max = 25.2, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.8, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C27_*"]
+figures.zener_voltage = { min = 25.65, typ = 27.0, max = 28.35, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.9, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C28_*"]
+figures.zener_voltage = { min = 26.6, typ = 28.0, max = 29.4, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 20.5, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C30_*"]
+figures.zener_voltage = { min = 28.5, typ = 30.0, max = 31.5, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C33_*"]
+figures.zener_voltage = { min = 31.35, typ = 33.0, max = 34.65, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.1, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C36_*"]
+figures.zener_voltage = { min = 34.2, typ = 36.0, max = 37.8, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.2, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C39_*"]
+figures.zener_voltage = { min = 37.05, typ = 39.0, max = 40.95, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.3, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C43_*"]
+figures.zener_voltage = { min = 40.85, typ = 43.0, max = 45.15, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 30.1, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C47_*"]
+figures.zener_voltage = { min = 44.65, typ = 47.0, max = 49.35, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 32.9, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C51_*"]
+figures.zener_voltage = { min = 48.45, typ = 51.0, max = 53.55, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 38.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C56_*"]
+figures.zener_voltage = { min = 53.2, typ = 56.0, max = 58.8, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 42.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C62_*"]
+figures.zener_voltage = { min = 58.9, typ = 62.0, max = 65.1, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 46.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C68_*"]
+figures.zener_voltage = { min = 64.6, typ = 68.0, max = 71.4, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 51.0, doc = "BZX584C electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["BZX584C75_*"]
+figures.zener_voltage = { min = 71.25, typ = 75.0, max = 78.75, doc = "BZX584C electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX584C electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 56.0, doc = "BZX584C electrical characteristics p. 2" }

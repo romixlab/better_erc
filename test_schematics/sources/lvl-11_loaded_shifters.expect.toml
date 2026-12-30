@@ -56,6 +56,11 @@ check = "DBG-11"
 subjects = ["net /GNSS_TX", "pin U11.3", "pin U5.3"]
 
 [[finding]]
+check = "DBG-12"
+subjects = ["part U2", "part U3", "part U4", "part U5", "part U6"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL_3V3", "net /SDA_3V3"]
 

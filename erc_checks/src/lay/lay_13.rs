@@ -1,6 +1,6 @@
 //! `LAY-13` Track barely touching a via or pad
 
-use super::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest, pours, via_on};
+use super::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest, via_on};
 use super::lay_12::{copper_layers, lists};
 use crate::meta::*;
 use crate::text::{first_of, pin_list};
@@ -449,16 +449,16 @@ impl Check for Lay13 {
     /// Tracks that touch a pad or via of their net and reach into it by less than `overlap` of their width, and
     /// tracks, vias and pads that only touch the fill of a zone of their net, where this contact alone holds pads of
     /// the net together. Tracks, vias, pads and fills join the rest, however narrow a fill is between two of them. A
-    /// zone that was never filled joins what touches its outline, so nothing in it is reported.
+    /// zone without a fill, or with one older than the copper around it, joins what touches its
+    /// outline, so nothing in it is reported.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
         let share = (cx.param(&META, "overlap") / 100.0).min(0.5);
         let copper = copper_layers(layout);
-        let poured = pours(layout);
         let mut by_name: BTreeMap<&str, Vec<&Pour>> = BTreeMap::new();
-        for pour in &poured {
+        for pour in cx.pours() {
             if let Some(name) = pour.zone.net_name.as_deref() {
                 by_name.entry(name).or_default().push(pour);
             }

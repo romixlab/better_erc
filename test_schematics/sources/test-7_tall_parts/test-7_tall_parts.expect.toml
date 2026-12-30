@@ -1,0 +1,69 @@
+# What better_erc finds on test-7_tall_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board test-7_tall_parts"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board test-7_tall_parts"]
+
+[[finding]]
+check = "LAY-7"
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J3", "part J4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J2"]
+
+[[finding]]
+check = "TEST-7"
+subjects = ["part J1", "part TP1"]
+
+[[finding]]
+check = "TEST-7"
+subjects = ["part J3", "part TP3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG1", "pin TP1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG2", "pin TP2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG3", "pin TP3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG4", "pin TP4.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG5", "pin TP5.1"]

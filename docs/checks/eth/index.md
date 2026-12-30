@@ -23,7 +23,7 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`ETH-1` Magnetics centre taps terminated for the wrong PHY type](eth-1.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`ETH-1` Magnetics centre taps terminated for the wrong PHY type](eth-1.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`ETH-2` RGMII delay missing or doubled](eth-2.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`ETH-3` MDIO without a pull-up](eth-3.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`ETH-4` PHY address strap unset, duplicate or 0](eth-4.md) | warning | <span class="berc-dot berc-done">●</span> done |

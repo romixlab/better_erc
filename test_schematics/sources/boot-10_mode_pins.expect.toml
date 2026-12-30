@@ -1,0 +1,115 @@
+# What better_erc finds on boot-10_mode_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R4", "part R5", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board boot-10_mode_pins"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U13", "part U15", "part U2", "part U4", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U14"]
+
+[[finding]]
+check = "BOOT-10"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOOT-10"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOOT-10"
+subjects = ["part U3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /CK_F", "net /~{SS_F}"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /CK_G", "net /~{SS_G}"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U11", "part U12", "part U14", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "LEAK-3"
+subjects = ["part U11"]
+
+[[finding]]
+check = "LOGIC-2"
+subjects = ["part U11", "part U9"]
+also = ["SHORT-7"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /D2_D", "pin U8.3"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /D3_D", "pin U8.7"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /WP", "pin U10.3", "pin U10.7", "pin U13.3", "pin U13.7", "pin U15.3", "pin U15.7", "pin U2.3", "pin U2.7", "pin U4.3", "pin U4.7", "pin U6.3", "pin U6.7"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /CK_F"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /CK_G"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /~{SS_F}"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /~{SS_G}"]
+cause = "DBG-18"

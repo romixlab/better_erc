@@ -1,0 +1,25 @@
+# What better_erc finds on lay-6_mark_past_the_edge.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-6_mark_past_the_edge"]
+
+[[finding]]
+check = "LAY-22"
+subjects = ["board lay-6_mark_past_the_edge"]
+
+[[finding]]
+check = "LAY-6"
+subjects = ["part D1"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part D1", "part D2"]

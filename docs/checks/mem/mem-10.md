@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist, NET-5 |
-
-**Missing:** controller pins the project marks as driven low from power-up (`CFG-2`).
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist, NET-5 |
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -20,7 +18,14 @@
 
 **Example.** An STM32MP135 with DDR3L where the designer left both pins as direct controller connections: AN5692 §4.4 lists a 10 kΩ pull-down on DDR_RESETN and on DDR_CKE as required.
 
-**How to check.** For each DRAM: RESET_n and CKE must reach a resistor to ground (or the project marks the controller pin as driven low from power-up).
+**How to check.** For each DRAM: RESET_n and CKE must reach a resistor to ground (or the project file marks the controller pin as low from power-up on). State that only where the datasheet of the controller says so:
+
+```toml
+[parts.U1.holds]
+DDR_CKE = "low"
+```
+
+A pull-down that firmware turns on does not count, as it comes too late.
 
 **Fix.** 10 kΩ pull-downs on RESET_n and CKE, near the DRAM.
 
@@ -44,6 +49,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net /DDR_CKE, part U2, pin U2.5
                             fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
   warning    MEM-10 #xe9    DRAM U3: U3.4 (~{RESET}) (/DDR_RESETN2) has no pull-down: RESET_n must be low while the supplies ramp, and the controller drives nothing until its own supply and reset are up
+                            net /DDR_RESETN2, part U3, pin U3.4
+                            fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
+```
+
+### `mem-10_held_from_power_up`
+
+<div class="berc-sheet" markdown>
+![The test schematic mem-10_held_from_power_up](../../assets/schematics/mem-10_held_from_power_up.svg#only-light){ width="1517" }
+![The test schematic mem-10_held_from_power_up](../../assets/schematics/mem-10_held_from_power_up-dark.svg#only-dark){ width="1517" }
+</div>
+
+```text
+  warning    MEM-10 #ygv    DRAM U3: U3.5 (CKE) (/DDR_CKE2) has no pull-down: CKE must be low until the controller starts initialisation, and the controller drives nothing until its own supply and reset are up
+                            net /DDR_CKE2, part U3, pin U3.5
+                            fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
+  warning    MEM-10 #p0w    DRAM U3: U3.4 (~{RESET}) (/DDR_RESETN2) has no pull-down: RESET_n must be low while the supplies ramp, and the controller drives nothing until its own supply and reset are up
                             net /DDR_RESETN2, part U3, pin U3.4
                             fix: 10 kΩ pull-downs on RESET_n and CKE, near the DRAM
 ```

@@ -1,0 +1,105 @@
+# What better_erc finds on rate-28_ripple_heating.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rate-28_ripple_heating"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U12"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R11", "part R12", "part R21", "part R22"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +5V_A", "part U11"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +5V_B", "part U12"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW1", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW2", "part U2"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C12", "part C21"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R12", "part R21"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U11", "part U2"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rate-28_ripple_heating"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +24V", "part J1", "part U1", "part U2"]
+
+[[finding]]
+check = "RAIL-26"
+subjects = ["net /SW1", "part U1"]
+
+[[finding]]
+check = "RAIL-26"
+subjects = ["net /SW2", "part U2"]
+
+[[finding]]
+check = "RATE-28"
+subjects = ["part L1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

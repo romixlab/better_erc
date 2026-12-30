@@ -1,0 +1,314 @@
+[docs]
+SMF4L = "Littelfuse SMF4L series, revised JC.05/26/21"
+
+[[part]]
+name = "SMF4L"
+
+[part.figures]
+clamp_pulse = { max = 1e-3, doc = "SMF4L p. 2, 10/1000 µs" }
+
+[[part.variant]]
+match = ["SMF4L5.0A*"]
+figures.standoff = { max = 5.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 40.1, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 9.2, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L6.0A*"]
+figures.standoff = { max = 6.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 35.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 10.3, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L6.5A*"]
+figures.standoff = { max = 6.5, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 33.1, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 11.2, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L7.0A*"]
+figures.standoff = { max = 7.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 30.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 12.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L7.5A*"]
+figures.standoff = { max = 7.5, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 28.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 12.9, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L8.0A*"]
+figures.standoff = { max = 8.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 27.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 13.6, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L8.5A*"]
+figures.standoff = { max = 8.5, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 25.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 14.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L9.0A*", "SMF4L9.0CA*"]
+figures.standoff = { max = 9.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 26.4, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 15.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L10A*", "SMF4L10CA*"]
+figures.standoff = { max = 10.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 23.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 17.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L11A*", "SMF4L11CA*"]
+figures.standoff = { max = 11.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 22.0, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 18.2, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L12A*", "SMF4L12CA*"]
+figures.standoff = { max = 12.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 20.1, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 19.9, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L13A*", "SMF4L13CA*"]
+figures.standoff = { max = 13.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 18.6, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 21.5, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L14A*", "SMF4L14CA*"]
+figures.standoff = { max = 14.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 17.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 23.2, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L15A*", "SMF4L15CA*"]
+figures.standoff = { max = 15.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 16.4, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 24.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L16A*", "SMF4L16CA*"]
+figures.standoff = { max = 16.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 15.4, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 26.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L17A*", "SMF4L17CA*"]
+figures.standoff = { max = 17.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 14.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 27.6, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L18A*", "SMF4L18CA*"]
+figures.standoff = { max = 18.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 13.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 29.2, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L20A*", "SMF4L20CA*"]
+figures.standoff = { max = 20.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 12.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 32.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L22A*", "SMF4L22CA*"]
+figures.standoff = { max = 22.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 11.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 35.5, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L24A*", "SMF4L24CA*"]
+figures.standoff = { max = 24.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 10.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 38.9, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L26A*", "SMF4L26CA*"]
+figures.standoff = { max = 26.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 9.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 42.1, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L28A*", "SMF4L28CA*"]
+figures.standoff = { max = 28.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 8.8, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 45.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L30A*", "SMF4L30CA*"]
+figures.standoff = { max = 30.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 8.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 48.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L33A*", "SMF4L33CA*"]
+figures.standoff = { max = 33.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 7.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 53.3, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L36A*", "SMF4L36CA*"]
+figures.standoff = { max = 36.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 6.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 58.1, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L40A*", "SMF4L40CA*"]
+figures.standoff = { max = 40.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 6.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 64.5, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L43A*", "SMF4L43CA*"]
+figures.standoff = { max = 43.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 5.8, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 69.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L45A*", "SMF4L45CA*"]
+figures.standoff = { max = 45.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 5.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 72.7, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L48A*", "SMF4L48CA*"]
+figures.standoff = { max = 48.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 5.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 77.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L51A*", "SMF4L51CA*"]
+figures.standoff = { max = 51.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 4.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 82.4, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L54A*"]
+figures.standoff = { max = 54.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 4.6, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 87.1, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L58A*"]
+figures.standoff = { max = 58.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 4.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 93.6, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L60A*"]
+figures.standoff = { max = 60.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 4.1, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 96.8, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L64A*"]
+figures.standoff = { max = 64.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 3.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 103.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L70A*"]
+figures.standoff = { max = 70.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 3.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 113.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L75A*"]
+figures.standoff = { max = 75.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 3.3, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 121.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L78A*"]
+figures.standoff = { max = 78.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 3.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 126.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L85A*"]
+figures.standoff = { max = 85.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 2.9, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 137.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L90A*"]
+figures.standoff = { max = 90.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 1.4, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 146.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L100A*"]
+figures.standoff = { max = 100.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 1.2, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 162.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L110A*"]
+figures.standoff = { max = 110.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 1.1, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 177.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L120A*"]
+figures.standoff = { max = 120.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 1.0, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 193.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L130A*"]
+figures.standoff = { max = 130.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 1.0, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 209.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L150A*"]
+figures.standoff = { max = 150.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.8, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 243.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L160A*"]
+figures.standoff = { max = 160.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.8, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 259.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L170A*"]
+figures.standoff = { max = 170.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 275.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L180A*"]
+figures.standoff = { max = 180.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 292.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L188A*"]
+figures.standoff = { max = 188.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.7, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 304.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L200A*"]
+figures.standoff = { max = 200.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.6, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 324.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L220A*"]
+figures.standoff = { max = 220.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.6, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 356.0, doc = "SMF4L p. 2" }
+
+[[part.variant]]
+match = ["SMF4L250A*"]
+figures.standoff = { max = 250.0, doc = "SMF4L p. 2" }
+figures.clamp_current = { max = 0.5, doc = "SMF4L p. 2" }
+figures.clamp_voltage = { max = 405.0, doc = "SMF4L p. 2" }

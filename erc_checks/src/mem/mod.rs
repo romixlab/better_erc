@@ -17,11 +17,15 @@ mod mem_8;
 mod mem_9;
 
 use crate::Ctx;
+use crate::pin_functions::pins_of;
+use crate::project_file::holds::Hold;
 use erc_analysis::access::series_neighbours;
+use erc_analysis::graph::net_pins;
 use erc_analysis::interface::{SdPin, sd_pins};
 use erc_analysis::pull::{Pull, pulls};
 use erc_model::class::ConnectorKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
+use std::collections::BTreeSet;
 
 fn emmc_text(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
@@ -107,4 +111,26 @@ pub(crate) fn line_pulls(cx: &Ctx, net: NetId, up: bool) -> Vec<Pull> {
     out.sort();
     out.dedup_by_key(|p| p.part);
     out
+}
+
+/// What the project file says (`[parts.REF.holds]`) holds a line ([`line_nets`]) from inside the parts on it
+pub(crate) fn line_holds(cx: &Ctx, net: NetId) -> BTreeSet<Hold> {
+    let b = cx.board();
+    let is_host = cx.board_id.index() == 0;
+    line_nets(cx, net)
+        .into_iter()
+        .flat_map(|n| net_pins(b, n))
+        .filter(|pin| cx.fitted(b.pin(*pin).part))
+        .flat_map(|pin| {
+            let part = b.pin(pin).part;
+            let stated = cx
+                .config()
+                .part_settings(b, is_host, &b.part(part).designator);
+            stated
+                .into_iter()
+                .flat_map(|settings| &settings.holds)
+                .filter(move |(key, _)| pins_of(b, part, key).contains(&pin))
+                .map(|(_, hold)| *hold)
+        })
+        .collect()
 }

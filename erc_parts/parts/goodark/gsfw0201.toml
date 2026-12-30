@@ -1,0 +1,16 @@
+[docs]
+GSFW0201 = "Goodark GSFW0201"
+
+[[part]]
+name = "GSFW0201"
+match = ["GSFW0201*"]
+
+[part.figures]
+gate_charge = { typ = 3.5e-9, doc = "GSFW0201 electrical characteristics p. 2, VGS = -4.5 V, VDS = -10 V" }
+junction_max = { max = 150.0, doc = "GSFW0201 absolute maximum ratings p. 1" }
+rds_on_4v5 = { typ = 0.1, max = 0.13, doc = "GSFW0201 electrical characteristics p. 2, 25 °C" }
+rds_on_vgs = { min = 2.5, doc = "GSFW0201 electrical characteristics p. 2, the lowest VGS with a stated RDS(on)" }
+switch_current_max = { max = 2.0, doc = "GSFW0201 absolute maximum ratings p. 1, 25 °C" }
+vds_max = { max = 20.0, doc = "GSFW0201 absolute maximum ratings p. 1" }
+vgs_max = { max = 10.0, doc = "GSFW0201 absolute maximum ratings p. 1" }
+vgs_th = { min = 0.45, max = 0.85, doc = "GSFW0201 electrical characteristics p. 2" }

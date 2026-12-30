@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, CFG-2 |
 
-**Missing:** shared DMA requests, timers whose channels double as another function.
+**Missing:** DMA requests that two peripherals share on MCUs without a DMA multiplexer, timers whose channels double as another function.
 
 **Data it needs:** graph, part classes, rails, pin functions, signal following.
 
@@ -14,7 +14,10 @@
 
 **Looks at.** The microcontroller pins that surely carry a signal of a peripheral, by the vendor's pin data. That is a pin whose alternate function is chosen in the schematic and whose line reaches an IC or a connector, or a pin on a CAN transceiver's line that belongs to one CAN controller only. For peripherals that exclude each other, also a USB data pair on a connector or a hub, and the groups that the part database lists.
 
-**What it catches.** The same peripheral signal routed to two pins (USART1_TX on PA9 and on PB6), or two peripherals used together that share a resource and cannot run at the same time.
+**What it catches.** The same peripheral signal routed to two pins (USART1_TX on PA9 and on PB6), two peripherals used together that share a resource and cannot run at the same time, or one peripheral in two roles of which it has one at a time:
+
+- an SPI used as SPI on some pins and as I2S on others
+- a USB controller with a ULPI PHY on its pins and its own data lines on a connector or hub
 
 **Why it matters.** A peripheral signal can be mapped to one pin at a time; the second net is dead. Shared resources are worse because they are documented in the reference manual only: on STM32F103 (low- to XL-density) USB and CAN share a dedicated 512-byte SRAM and cannot be used at the same time (RM0008 §23.2). A board with both a USB port and a CAN bus "works" with each alone.
 
@@ -24,9 +27,11 @@
 
 For shared resources, two peripherals in use from one `[[part.exclusive]]` group of the [part database](../../part-database.md) are a finding. DMA requests that two peripherals share, and timers whose channels double as another function, are not checked.
 
+An SPI block runs as SPI or as I2S, by one bit (`I2SMOD`), so `SPI2_SCK` and `I2S2_WS` on one part are a finding. `SPI2_MOSI` beside `I2S2_WS` is not: the data pin is the same in both modes. A USB controller has one port, either through its ULPI pins or through its internal full-speed PHY. A STM32H72x has one such controller, a STM32H743 a second one for the other port. better_erc tells a ULPI PHY by its pins DIR, NXT and STP. A USB switch that chooses between the PHY and the pins of the controller is not a finding.
+
 **Fix.** One pin per signal; for shared resources, another instance, another family, or a documented time-sharing in firmware.
 
-**References.** RM0008 §23.2; stm32-data.
+**References.** RM0008 §23.2; RM0468 §55 (`I2SMOD`, p. 2272), §62.4.4 and §62.4.6 (p. 2639), `PHYSEL` (p. 2672); stm32-data.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -65,6 +70,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U2.39 PD1 function = FDCAN1_TX (vendor MCU pin data)
                             U2.48 PB9 function = FDCAN1_TX (vendor MCU pin data)
                             fix: another instance of the peripheral for one of the lines, on pins that have it
+```
+
+### `mux-7_two_roles`
+
+<div class="berc-sheet" markdown>
+![The test schematic mux-7_two_roles](../../assets/schematics/mux-7_two_roles.svg#only-light){ width="1453" }
+![The test schematic mux-7_two_roles](../../assets/schematics/mux-7_two_roles-dark.svg#only-dark){ width="1453" }
+</div>
+
+```text
+  error      MUX-7 #328     SPI2 of U1 serves both SPI (U1.25 PB13) and I2S (U1.24 PB12): one block, which runs as one of the two at a time
+                            net /AUDIO_WS, net /FLASH_SCK, part U1
+                            related: pin U1.24, pin U1.25
+                            U1.25 PB13 peripheral = SPI2 (vendor MCU pin data)
+                            U1.24 PB12 peripheral = SPI2 (vendor MCU pin data)
+                            fix: another SPI for one of the two, on pins that have it
+  error      MUX-7 #nyf     USB_OTG_HS of U4 serves both a ULPI PHY (U4.M1 PC2) and its own data lines (U4.B15 PA12): one block, which runs as one of the two at a time
+                            net /PHY_DIR, net /USB_FS_DP, part U4
+                            related: pin U4.B15, pin U4.M1
+                            U4.M1 PC2 peripheral = USB_OTG_HS (vendor MCU pin data)
+                            U4.B15 PA12 peripheral = USB_OTG_HS (vendor MCU pin data)
+                            fix: one USB port on this controller, or an MCU with a second one
 ```
 
 MUX-7 also fires on the test schematics of other checks: `mux-2_pin_lacks_function`.

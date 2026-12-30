@@ -29,6 +29,11 @@ check = "BOM-14"
 subjects = ["part U5"]
 
 [[finding]]
+check = "DBG-12"
+subjects = ["part U5"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /A_SCL", "net /A_SDA"]
 

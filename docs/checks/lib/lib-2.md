@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-2 |
 
-**Missing:** HDMI type A, RS-232 on DE-9, RJ45.
+**Missing:** RJ45 (`ETH-8` compares the pairs of a PHY with part data).
 
 **Data it needs:** graph, part classes, rails.
 
@@ -25,21 +25,52 @@
 1. The internals or pin roles stated for it ([part internals](../../part-internals.md)), such as `ftdi-uart-6`, `pmod-12` or a fan header.
 2. `sata-data` for a connector with contacts 1 to 7 and SATA in its symbol or footprint name.
 3. `displayport` for a connector with contacts 1 to 20 and DisplayPort in its symbol or footprint name, except Mini DisplayPort and embedded DisplayPort.
-4. `qwiic` for a 4-pin JST SH connector that carries SDA, SCL, a supply and a ground.
+4. `hdmi-a` for an HDMI connector with contacts 1 to 19 whose symbol or footprint name says type A (`HDMI_A`) and no other type.
+5. `rs232-de9` for a D-sub with contacts 1 to 9 that has RS-232 in its name or a line of an RS-232 transceiver on a contact.
+6. `qwiic` for a 4-pin JST SH connector that carries SDA, SCL, a supply and a ground.
 
-A pin is wrong when it has a supply or a known interface signal where the pinout has ground, a ground or a known signal where it has a supply, a supply or ground where it has an output, a bus line or a line of a pair, another interface signal, or the other line of a differential pair. TX and RX, chip selects and SPI data are named from either side and are not compared. All wrong pins of a connector are one finding.
+A pin is wrong when it has a supply or a known interface signal where the pinout has ground, a ground or a known signal where it has a supply, a supply or ground where it has an output, a bus line or a line of a pair, another interface signal, or the other line of a differential pair. TX and RX, chip selects and SPI data are named from either side and are not compared. On an HDMI connector, a TMDS pair, CEC or hot plug detect on the contact of another line is wrong too, by the net names: a pair counts if its name has HDMI or TMDS and ends in a data line number or a clock (`HDMI_D2_P`). On an RS-232 port, a supply or ground on contact 2 or 3 is wrong, and so is a TX or RX line on another contact while 2 and 3 do not both carry one. RX on 3 and TX on 2 is right for a modem (DCE), so an exchange of the two is not reported. All wrong pins of a connector are one finding.
 
-Other checks judge USB connectors, card sockets, Micro HDMI (`CONN-8`), mating pairs of boards (`CONN-13`), debug headers (`CONN-15`) and CAN lines (`SER-12`). There is no built-in pinout yet for HDMI, RJ45 and RS-232 on a DE-9.
+Other checks judge USB connectors, card sockets, Micro HDMI (`CONN-8`), mating pairs of boards (`CONN-13`), debug headers (`CONN-15`) and CAN lines (`SER-12`). There is no built-in pinout yet for RJ45; `ETH-8` compares the pairs of a PHY with the contacts of its jack.
 
 **Fix.** Rewire the connector to the standard's table. For a pinout of its own, use a connector that no standard cable fits, or state the pin roles in the project file.
 
-**References.** VESA *DisplayPort Standard*, version 1, revision 1a (2008), tables 4-3 and 4-4, pp. 195-196; PICMG *COM Express Carrier Board Design Guide*, rev. 2.0 (2013), table 25, p. 87 (SATA); the sources of the other pinouts are in their files in `erc_checks/internals`; CiA 303-1, *Cabling and connector pin assignment* (CAN in Automation), by title.
+**References.** VESA *DisplayPort Standard*, version 1, revision 1a (2008), tables 4-3 and 4-4, pp. 195-196; PICMG *COM Express Carrier Board Design Guide*, rev. 2.0 (2013), table 25, p. 87 (SATA); ST *AN5121 HDMI ESD protection, filtering and signal conditioning products*, rev 3, figure 35, p. 14 (HDMI type A); TI SLLA037A *Interface Circuits for TIA/EIA-232-F*, figures 6 and 7, pp. 7 to 9 (RS-232 on a DE-9); the sources of the other pinouts are in their files in `erc_checks/internals`; CiA 303-1, *Cabling and connector pin assignment* (CAN in Automation), by title.
 
 <!-- berc:generated (written by `just book`) -->
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-2` reports on it.
+
+### `lib-2_hdmi_and_rs232`
+
+<div class="berc-sheet" markdown>
+![The test schematic lib-2_hdmi_and_rs232](../../assets/schematics/lib-2_hdmi_and_rs232.svg#only-light){ width="1890" }
+![The test schematic lib-2_hdmi_and_rs232](../../assets/schematics/lib-2_hdmi_and_rs232-dark.svg#only-dark){ width="1890" }
+</div>
+
+```text
+  warning    LIB-2 #bgy     connector J1 does not follow the HDMI type A pinout: pin 1 is /HDMI1_D1_P, not D2+, pin 3 is /HDMI1_D1_N, not D2-, pin 4 is /HDMI1_D2_P, not D1+, pin 6 is /HDMI1_D2_N, not D1- and pin 18 is /HDMI1_HPD, not +5V; what is made to the standard and plugged in connects the wrong lines
+                            part J1
+                            related: net /HDMI1_D1_N, net /HDMI1_D1_P, net /HDMI1_D2_N, net /HDMI1_D2_P, net /HDMI1_HPD, pin J1.1, pin J1.3, pin J1.4, pin J1.6, pin J1.18
+                            J1.1 by the pinout = D2+ (derived symbol or footprint named HDMI type A)
+                            J1.3 by the pinout = D2- (derived symbol or footprint named HDMI type A)
+                            J1.4 by the pinout = D1+ (derived symbol or footprint named HDMI type A)
+                            J1.6 by the pinout = D1- (derived symbol or footprint named HDMI type A)
+                            J1.18 by the pinout = +5V (derived symbol or footprint named HDMI type A)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+  warning    LIB-2 #sqe     connector J3 does not follow the RS-232 pinout: pin 4 is /RS232_A_RX, not DTR; what is made to the standard and plugged in connects the wrong lines
+                            part J3
+                            related: net /RS232_A_RX, pin J3.4
+                            J3.4 by the pinout = DTR (derived 9-pin D-sub named RS-232 or wired to an RS-232 transceiver)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+  warning    LIB-2 #g07     connector J5 does not follow the RS-232 pinout: pin 5 is /+5V, not GND; what is made to the standard and plugged in connects the wrong lines
+                            part J5
+                            related: net /+5V, pin J5.5
+                            J5.5 by the pinout = GND (derived 9-pin D-sub named RS-232 or wired to an RS-232 transceiver)
+                            fix: wire the pins as the pinout has them; for a pinout of its own, a connector that no standard cable fits, or the pin roles under [parts.REF.pins] in the project file
+```
 
 ### `lib-2_standard_pinouts`
 

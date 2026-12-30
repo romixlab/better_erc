@@ -70,6 +70,11 @@ const STOPS: &[(&str, &str, &str)] = &[
         "switch OUTPUT_OFF",
         "what the output does with a supply is the amplifier's, not in the circuit",
     ),
+    (
+        "INA181-Q1",
+        "switch OUTPUT_OFF",
+        "what the output does with a supply is the amplifier's, not in the circuit",
+    ),
     ("TCAN1044V", "part BIAS_UNIT", "a source, no contact"),
     ("TPD12S016", "gate HPD", DRIVEN),
     ("TPD12S016", "gate to A", DRIVEN),

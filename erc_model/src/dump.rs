@@ -879,6 +879,7 @@ fn layout_lines(lay: &Layout, keys: &Keys, out: &mut Vec<String>) {
             ("allow_missing_courtyard", a.allow_missing_courtyard),
             ("dnp", a.dnp),
             ("allow_soldermask_bridges", a.allow_soldermask_bridges),
+            ("dnp_property", a.dnp_property),
         ] {
             if on {
                 line += &format!(" {flag}");
@@ -1981,6 +1982,7 @@ impl BoardReader {
                     "allow_missing_courtyard" => attrs.allow_missing_courtyard = true,
                     "dnp" => attrs.dnp = true,
                     "allow_soldermask_bridges" => attrs.allow_soldermask_bridges = true,
+                    "dnp_property" => attrs.dnp_property = true,
                     "clearance" => settings.clearance = Some(c.nm()?),
                     "mask" => settings.solder_mask_margin = Some(c.nm()?),
                     "paste" => settings.solder_paste_margin = Some(c.nm()?),

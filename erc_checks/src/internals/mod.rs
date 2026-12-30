@@ -118,6 +118,12 @@ pub struct PartSettings {
     /// Which side delays the clocks of the RGMII link of this Ethernet PHY (ETH-2)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rgmii_delay: Option<crate::project_file::rgmii::RgmiiDelay>,
+    /// What holds the lines on its pins from inside the part, by pin number or name (MEM-3, MEM-10)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub holds: crate::project_file::holds::PinHolds,
+    /// The level at the detect contact of this card socket that firmware takes as a card (MEM-5)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub card_present: Option<crate::project_file::holds::CardPresent>,
 }
 
 impl PartSettings {
@@ -138,13 +144,16 @@ impl PartSettings {
             ("map", self.map.is_some()),
             ("cable", self.cable.is_some()),
             ("rgmii_delay", self.rgmii_delay.is_some()),
+            ("card_present", self.card_present.is_some()),
         ];
         let one = one.into_iter().filter(|(_, is_stated)| *is_stated);
         let pins = self.pins.keys().map(|n| format!("pins.\"{n}\""));
         let functions = self.functions.keys();
         let functions = functions.map(|n| format!("functions.{}", toml_key(n)));
+        let holds = self.holds.keys();
+        let holds = holds.map(|n| format!("holds.{}", toml_key(n)));
         let one = one.map(|(key, _)| key.to_owned());
-        one.chain(pins).chain(functions).collect()
+        one.chain(pins).chain(functions).chain(holds).collect()
     }
 
     /// `other` over this: what it states wins, pin by pin
@@ -160,10 +169,13 @@ impl PartSettings {
         over(&mut self.map, other.map.as_ref());
         over(&mut self.cable, other.cable.as_ref());
         over(&mut self.rgmii_delay, other.rgmii_delay.as_ref());
+        over(&mut self.card_present, other.card_present.as_ref());
         self.pins
             .extend(other.pins.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.functions
             .extend(other.functions.iter().map(|(k, v)| (k.clone(), *v)));
+        self.holds
+            .extend(other.holds.iter().map(|(k, v)| (k.clone(), *v)));
     }
 }
 

@@ -1,0 +1,11 @@
+[docs]
+DS30479 = "Diodes Incorporated PDS360, DS30479 Rev. 12"
+
+[[part]]
+name = "PDS360"
+match = ["PDS360-*"]
+
+[part.figures]
+forward_current_max = { max = 3.0, doc = "DS30479 maximum ratings p. 2, average" }
+forward_voltage = { typ = 0.57, max = 0.62, doc = "DS30479 electrical characteristics p. 2, 3 A, 25 °C" }
+reverse_voltage_max = { max = 60.0, doc = "DS30479 maximum ratings p. 2" }

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-4, NET-23, NET-24 |
 
-**Missing:** the rated current; chokes other than ACT45B.
+**Missing:** the rated current; chokes without a stray inductance in the part data (only ACT45B has one).
 
 **Data it needs:** graph, part classes, rails, signal following, part data. **Folds in:** [`HS-9`](../hs/hs-9.md).
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162.24mm" height="51.70mm" viewBox="2648 2977 16224 5170" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}.f{fill:#1A1A1A;text-anchor:end}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">G</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">S</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0v-254"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-44" y="63" class="f">K</text>
+<text x="110" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M7874 4064h-254m4826 0h-254m4826 0h-254M3810 7493v254M3302 4064h-254M8382 7493v254"/>
+<use href="#a" x="7874" y="3556"/>
+<use href="#b" x="7874" y="3810"/>
+<use href="#a" x="12446" y="3556"/>
+<use href="#b" x="12446" y="3810"/>
+<use href="#a" x="17018" y="3556"/>
+<use href="#b" x="17018" y="3810"/>
+<use href="#c" x="3810" y="7239"/>
+<use href="#a" x="3302" y="3556"/>
+<use href="#b" x="3302" y="3810"/>
+<use href="#c" x="8382" y="7239"/>
+<g transform="scale(1.15 1)">
+<text x="6891" y="4128" class="b">D</text>
+<text x="6737" y="4028" class="c">3</text>
+<text x="7510" y="3747" class="d">Q2</text>
+<text x="7510" y="4001" class="e">EX3401</text>
+<text x="10867" y="4128" class="b">D</text>
+<text x="10712" y="4028" class="c">3</text>
+<text x="11485" y="3747" class="d">Q3</text>
+<text x="11485" y="4001" textLength="1127" lengthAdjust="spacingAndGlyphs" class="e">BSS138-7-F</text>
+<text x="14843" y="4128" class="b">D</text>
+<text x="14688" y="4028" class="c">3</text>
+<text x="15461" y="3747" class="d">Q4</text>
+<text x="15461" y="4001" textLength="1254" lengthAdjust="spacingAndGlyphs" class="e">BSS138W-7-F</text>
+<text x="3976" y="7303" class="d">D1</text>
+<text x="3976" y="7557" class="e">BAS516,115</text>
+<text x="2916" y="4128" class="b">D</text>
+<text x="2761" y="4028" class="c">3</text>
+<text x="3534" y="3747" class="d">Q1</text>
+<text x="3534" y="4001" textLength="1127" lengthAdjust="spacingAndGlyphs" class="e">BSS138-7-F</text>
+<text x="7951" y="7303" class="d">D2</text>
+<text x="7951" y="7557" textLength="1237" lengthAdjust="spacingAndGlyphs" class="e">RB751S40,115</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-6471" y="3874" class="b">A</text>
+<text x="-6626" y="3774" class="c">2</text>
+<text x="-6471" y="8446" class="b">A</text>
+<text x="-6626" y="8346" class="c">2</text>
+</g>
+</svg>

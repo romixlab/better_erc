@@ -8,11 +8,12 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
-    CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver,
-    I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoweredDevice,
-    PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection,
-    StrapWindow, SupplyOrder, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
+    ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
+    Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames,
+    PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
+    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
+    SupplyOrder, TapSupply, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -94,6 +95,18 @@ struct PartTable {
     usb_hub: Option<UsbHub>,
     #[serde(default, rename = "rom_interface")]
     rom_interfaces: Vec<RomInterface>,
+    #[serde(default)]
+    transformer: Option<ConverterTransformer>,
+    #[serde(default)]
+    primary_sense: Option<PrimarySense>,
+    #[serde(default)]
+    config_modes: Option<erc_model::part_data::ConfigModes>,
+    #[serde(default, rename = "io_bank")]
+    io_banks: Vec<erc_model::part_data::IoBank>,
+    #[serde(default)]
+    precision: Option<PrecisionGrade>,
+    #[serde(default, rename = "marking")]
+    markings: Vec<Marking>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -101,6 +114,8 @@ struct PartTable {
     /// The inside of the part: the name of a file with it, or its text form, which [`Source`] reads
     #[serde(default, rename = "circuit")]
     _circuit: Option<serde::de::IgnoredAny>,
+    #[serde(default)]
+    any_supply_order: Option<Behaviour>,
 }
 
 /// One `[[part.variant]]` table
@@ -116,9 +131,11 @@ struct VariantTable {
     /// Values of the circuit's parameters
     #[serde(default)]
     values: BTreeMap<String, Figure>,
+    #[serde(default)]
+    light_load_skips: Option<Behaviour>,
 }
 
-/// Part numbers of an entry with figures or pads of their own
+/// Part numbers of an entry with figures, pads or a light load mode of their own
 #[derive(Clone, Debug, PartialEq)]
 pub struct Variant {
     pub patterns: Vec<Pattern>,
@@ -127,6 +144,8 @@ pub struct Variant {
     pub pads: Option<PadNames>,
     /// Values of the circuit's parameters, in place of the entry's
     pub values: BTreeMap<String, Figure>,
+    /// Whether these part numbers leave out pulses at light load, in place of what the entry says
+    pub light_load_skips: Option<Behaviour>,
 }
 
 /// An entry as its file gives it
@@ -223,14 +242,20 @@ impl Entry {
             if variant.pads.is_some() {
                 data.pads.clone_from(&variant.pads);
             }
+            if variant.light_load_skips.is_some() {
+                data.light_load_skips.clone_from(&variant.light_load_skips);
+            }
             if let Some(circuit) = data.circuit.as_ref().filter(|_| !variant.values.is_empty()) {
                 data.circuit = Some(Arc::new(circuit.with_values(&variant.values)));
             }
         }
-        data.errata.retain(|e| {
+        let applies = |patterns: &[String]| {
             let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
-            e.patterns.is_empty() || e.patterns.iter().any(fits)
-        });
+            patterns.is_empty() || patterns.iter().any(fits)
+        };
+        data.errata.retain(|e| applies(&e.patterns));
+        data.precision = data.precision.filter(|p| applies(&p.patterns));
+        data.markings.retain(|m| applies(&m.patterns));
         data
     }
 }
@@ -463,11 +488,21 @@ impl Problems<'_> {
         self.supplies(&part);
         self.ethernet(&part);
         self.errata(&part.errata);
+        if let Some(precision) = &part.precision {
+            self.patterns("precision.match", &precision.patterns);
+            self.doc("precision", &precision.doc);
+        }
         self.config_pins(&part.config_pins);
         if let Some(hub) = &part.usb_hub {
             self.usb_hub(hub);
         }
         self.rom_interfaces(&part.rom_interfaces);
+        self.flyback(&part);
+        if let Some(modes) = &part.config_modes {
+            self.config_modes(modes);
+        }
+        self.io_banks(&part.io_banks);
+        self.markings(&part.markings);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -506,14 +541,25 @@ impl Problems<'_> {
                 for (name, value) in &v.values {
                     self.figure(&format!("{key}.values.{name}"), value);
                 }
-                if v.figures.is_empty() && v.pads.is_none() && v.values.is_empty() {
-                    self.add(key.as_str(), "neither `figures` nor `pads` nor `values`");
+                if let Some(skips) = &v.light_load_skips {
+                    self.doc(&format!("{key}.light_load_skips"), &skips.doc);
+                }
+                let says_nothing = v.figures.is_empty()
+                    && v.pads.is_none()
+                    && v.values.is_empty()
+                    && v.light_load_skips.is_none();
+                if says_nothing {
+                    self.add(
+                        key.as_str(),
+                        "none of `figures`, `pads`, `values` and `light_load_skips`",
+                    );
                 }
                 Variant {
                     patterns: self.patterns(&format!("{key}.match"), &v.patterns),
                     figures: v.figures,
                     pads: v.pads,
                     values: v.values,
+                    light_load_skips: v.light_load_skips,
                 }
             })
             .collect();
@@ -543,6 +589,10 @@ impl Problems<'_> {
                 config_pins: part.config_pins,
                 usb_hub: part.usb_hub,
                 rom_interfaces: part.rom_interfaces,
+                config_modes: part.config_modes,
+                io_banks: part.io_banks,
+                precision: part.precision,
+                markings: part.markings,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -558,6 +608,9 @@ impl Problems<'_> {
                 coils: part.coils,
                 optocouplers: part.optocouplers,
                 directions: part.directions,
+                transformer: part.transformer,
+                primary_sense: part.primary_sense,
+                any_supply_order: part.any_supply_order,
             },
             variants,
         }
@@ -711,6 +764,21 @@ impl Problems<'_> {
         }
         if let Some(strap) = &pin.strap {
             self.windows(&format!("{key}.strap.windows"), &strap.windows);
+            if strap
+                .wrong
+                .as_ref()
+                .is_some_and(|w| w.effect.trim().is_empty())
+            {
+                self.add(format!("{key}.strap.wrong.effect"), "empty");
+            }
+        }
+        if let Some(hold) = &pin.reset_hold {
+            let key = format!("{key}.reset_hold");
+            let given = [hold.seconds, hold.released_at];
+            if given.iter().any(|v| !v.is_finite() || *v <= 0.0) {
+                self.add(&key, "not a time and a voltage above zero");
+            }
+            self.doc(&key, &hold.doc);
         }
         if let Some(input) = &pin.lvds_input {
             if input.pair.trim().is_empty() {
@@ -778,6 +846,70 @@ impl Problems<'_> {
         }
     }
 
+    /// A flash's chip select, and named modes that each read at least one pin, no pin both high and low
+    fn config_modes(&mut self, modes: &erc_model::part_data::ConfigModes) {
+        self.names(
+            "config_modes.flash_select",
+            std::slice::from_ref(&modes.flash_select),
+        );
+        if modes
+            .against_open_max
+            .is_some_and(|m| !m.is_finite() || m <= 0.0)
+        {
+            self.add(
+                "config_modes.against_open_max",
+                "not a resistance above zero",
+            );
+        }
+        if modes.modes.is_empty() {
+            self.add("config_modes.mode", "no mode");
+        }
+        for (i, mode) in modes.modes.iter().enumerate() {
+            let key = format!("config_modes.mode[{i}]");
+            if mode.name.trim().is_empty() {
+                self.add(format!("{key}.name"), "empty");
+            }
+            let read: Vec<String> = mode.high.iter().chain(&mode.low).cloned().collect();
+            self.names(&key, &read);
+            if mode.high.iter().any(|pin| mode.low.contains(pin)) {
+                self.add(&*key, "a pin is both high and low");
+            }
+            if !mode.flash_data.is_empty() {
+                self.names(&format!("{key}.flash_data"), &mode.flash_data);
+            }
+        }
+        self.doc("config_modes", &modes.doc);
+    }
+
+    /// A named supply, and ranges that run upwards and share no pin
+    fn io_banks(&mut self, banks: &[erc_model::part_data::IoBank]) {
+        let mut seen: Vec<&erc_model::part_data::PinRange> = Vec::new();
+        for (i, bank) in banks.iter().enumerate() {
+            let key = format!("io_bank[{i}]");
+            self.names(&format!("{key}.supply"), std::slice::from_ref(&bank.supply));
+            if bank.pins.is_empty() {
+                self.add(format!("{key}.pins"), "empty");
+            }
+            for range in &bank.pins {
+                if range.prefix.trim().is_empty() || range.first > range.last {
+                    self.add(
+                        format!("{key}.pins"),
+                        "a range needs a prefix, and `first` up to `last`",
+                    );
+                }
+                if seen.iter().any(|other| {
+                    other.prefix == range.prefix
+                        && other.first <= range.last
+                        && range.first <= other.last
+                }) {
+                    self.add(format!("{key}.pins"), "a pin is in two ranges");
+                }
+                seen.push(range);
+            }
+            self.doc(&key, &bank.doc);
+        }
+    }
+
     /// Named pins, and a strap pin that is one of the mode pins
     fn usb_hub(&mut self, hub: &UsbHub) {
         self.names("usb_hub.upstream", &hub.upstream);
@@ -788,6 +920,23 @@ impl Problems<'_> {
         }
         for port in &hub.ports {
             self.names("usb_hub.ports", port);
+        }
+        if hub
+            .bus_powered_when_high
+            .as_ref()
+            .is_some_and(|pin| !hub.mode.contains(pin))
+        {
+            self.add("usb_hub.bus_powered_when_high", "not a pin of `mode`");
+        }
+        if let Some(charging) = &hub.charging {
+            self.names("usb_hub.charging.pins", &charging.pins);
+            if charging.pins.len() != hub.ports.len() {
+                self.add("usb_hub.charging.pins", "not one for each port");
+            }
+            if !charging.amps.is_finite() || charging.amps <= 0.0 {
+                self.add("usb_hub.charging.amps", "not a current above zero");
+            }
+            self.doc("usb_hub.charging", &charging.doc);
         }
         self.names(
             "usb_hub.vbus_detect",
@@ -825,6 +974,17 @@ impl Problems<'_> {
     }
 
     /// Named pins, patterns that read, and texts for the finding
+    fn markings(&mut self, markings: &[Marking]) {
+        for (i, marking) in markings.iter().enumerate() {
+            let key = format!("marking[{i}]");
+            if marking.codes.is_empty() || marking.codes.iter().any(|c| c.trim().is_empty()) {
+                self.add(format!("{key}.codes"), "a code is missing or empty");
+            }
+            self.patterns(&format!("{key}.match"), &marking.patterns);
+            self.doc(&key, &marking.doc);
+        }
+    }
+
     fn errata(&mut self, errata: &[Erratum]) {
         for (i, erratum) in errata.iter().enumerate() {
             let key = format!("erratum[{i}]");
@@ -858,6 +1018,24 @@ impl Problems<'_> {
                     self.names(&when, std::slice::from_ref(reset));
                 }
                 ErratumWhen::I2cController => {}
+                ErratumWhen::JtagWithoutReset { reset } => {
+                    self.names(&when, std::slice::from_ref(reset));
+                }
+                ErratumWhen::OwnReferenceBesideSignal { reference, signal } => {
+                    self.names(&when, std::slice::from_ref(reference));
+                    self.names(&when, signal);
+                }
+                ErratumWhen::BackupSupply {
+                    backup,
+                    supply,
+                    crystal,
+                    shared: _,
+                } => {
+                    self.names(&when, std::slice::from_ref(backup));
+                    self.names(&when, supply);
+                    self.names(&when, crystal);
+                }
+                ErratumWhen::PhyOn { pins } => self.names(&when, pins),
             }
             self.doc(&key, &erratum.doc);
         }
@@ -870,16 +1048,59 @@ impl Problems<'_> {
             ("load_disconnect", &part.load_disconnect),
             ("light_load_skips", &part.light_load_skips),
             ("i2c_stretch_unsupported", &part.i2c_stretch_unsupported),
+            ("any_supply_order", &part.any_supply_order),
         ] {
             if let Some(behaviour) = behaviour {
                 self.doc(key, &behaviour.doc);
             }
+        }
+        if part.any_supply_order.as_ref().is_some_and(|any| any.is) && !part.supply_order.is_empty()
+        {
+            self.add("any_supply_order", "not together with supply_order");
         }
         for (i, order) in part.supply_order.iter().enumerate() {
             let key = format!("supply_order[{i}]");
             self.names(&format!("{key}.first"), &order.first);
             self.names(&format!("{key}.then"), &order.then);
             self.doc(&key, &order.doc);
+        }
+    }
+
+    /// The figures of a converter's transformer, and the pins and figures of a converter that measures its output there
+    fn flyback(&mut self, part: &PartTable) {
+        if let Some(transformer) = &part.transformer {
+            for (name, figure) in [
+                ("primary", &transformer.primary),
+                ("ratio", &transformer.ratio),
+            ] {
+                self.positive(&format!("transformer.{name}"), figure);
+            }
+        }
+        if let Some(sense) = &part.primary_sense {
+            for (name, pin) in [
+                ("feedback", &sense.feedback),
+                ("reference", &sense.reference),
+            ] {
+                self.names(&format!("primary_sense.{name}"), std::slice::from_ref(pin));
+            }
+            for (name, figure) in [
+                ("vref", &sense.vref),
+                ("off_time_min", &sense.off_time_min),
+                ("peak_min", &sense.peak_min),
+                ("switch_max", &sense.switch_max),
+            ] {
+                self.positive(&format!("primary_sense.{name}"), figure);
+            }
+            self.doc("primary_sense", &sense.doc);
+        }
+    }
+
+    /// A figure whose values are all above zero
+    fn positive(&mut self, key: &str, figure: &Figure) {
+        self.figure(key, figure);
+        let given = [figure.min, figure.typ, figure.max];
+        if given.into_iter().flatten().any(|v| v <= 0.0) {
+            self.add(key, "not above zero");
         }
     }
 
@@ -904,6 +1125,9 @@ impl Problems<'_> {
                     self.skew(&format!("ethernet_phy.{name}"), skew);
                 }
             }
+            if let Some(supply) = &phy.tap_supply {
+                self.tap_supply(phy.centre_taps, supply);
+            }
             self.doc("ethernet_phy", &phy.doc);
         }
         if let Some(magnetics) = &part.magnetics {
@@ -912,6 +1136,13 @@ impl Problems<'_> {
                 let key = format!("magnetics.windings[{i}]");
                 self.pads(&format!("{key}.phy"), &winding.phy);
                 self.pads(&format!("{key}.cable"), &winding.cable);
+            }
+            if magnetics
+                .termination
+                .as_ref()
+                .is_some_and(|pad| pad.trim().is_empty())
+            {
+                self.add("magnetics.termination", "a pad number is empty");
             }
             self.doc("magnetics", &magnetics.doc);
         }
@@ -938,7 +1169,50 @@ impl Problems<'_> {
             self.names(&key, &[resistor.pin.clone(), resistor.to.clone()]);
             self.figure(&format!("{key}.ohms"), &resistor.ohms);
         }
+        if let Some(classes) = &device.classes {
+            self.poe_classes(classes);
+        }
         self.doc("powered_device", &device.doc);
+    }
+
+    /// Named supply pins, and a range for any other supply
+    fn tap_supply(&mut self, taps: CentreTaps, supply: &TapSupply) {
+        let key = "ethernet_phy.tap_supply";
+        if taps != CentreTaps::Supply {
+            self.add(key, "for centre taps that go to no supply");
+        }
+        self.names(&format!("{key}.pins"), &supply.pins);
+        if let Some(volts) = &supply.volts {
+            self.figure(&format!("{key}.volts"), volts);
+            if volts.min.is_none() || volts.max.is_none() {
+                self.add(format!("{key}.volts"), "`min` and `max` are both needed");
+            }
+        }
+        self.doc(key, &supply.doc);
+    }
+
+    /// Each class once, with a resistor and a power above zero where it has one
+    fn poe_classes(&mut self, classes: &PoeClasses) {
+        let key = "powered_device.classes";
+        self.names(key, &[classes.pin.clone(), classes.to.clone()]);
+        if classes.rows.is_empty() {
+            self.add(format!("{key}.rows"), "no class");
+        }
+        for (i, row) in classes.rows.iter().enumerate() {
+            let key = format!("{key}.rows[{i}]");
+            let given = [row.ohms, row.watts];
+            if given
+                .into_iter()
+                .flatten()
+                .any(|v| !v.is_finite() || v <= 0.0)
+            {
+                self.add(&key, "not a value above zero");
+            }
+            if classes.rows[..i].iter().any(|r| r.class == row.class) {
+                self.add(key, "a class listed before");
+            }
+        }
+        self.doc(key, &classes.doc);
     }
 
     /// Delays from 0 up, each with one list of modes per strap pin
@@ -986,12 +1260,12 @@ impl Problems<'_> {
         }
         let judged = matches!(
             required.kind,
-            RequiredKind::Capacitor | RequiredKind::Resistor
+            RequiredKind::Capacitor | RequiredKind::Resistor | RequiredKind::Inductor
         );
         if !judged && !required.select.is_empty() {
             self.add(
                 format!("{key}.select"),
-                "only a capacitor or a resistor is selected by its kind",
+                "only a capacitor, a resistor or an inductor is selected by its kind",
             );
         }
         for (i, selection) in required.select.iter().enumerate() {
@@ -1219,6 +1493,43 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
     }
 
     #[test]
+    fn a_flyback_converter_and_its_transformer() {
+        let text = |ratio: &str, feedback: &str| {
+            format!(
+                r#"
+[docs]
+DS1 = "Example flyback, rev. A"
+
+[[part]]
+name = "EX100"
+match = ["EX100*"]
+
+[part.transformer]
+primary = {{ typ = 40e-6, doc = "DS1 table 1 p. 3" }}
+ratio = {{ typ = {ratio}, doc = "DS1 table 1 p. 3" }}
+
+[part.primary_sense]
+feedback = "{feedback}"
+reference = "RREF"
+vref = {{ typ = 1.0, doc = "DS1 p. 3" }}
+off_time_min = {{ typ = 350e-9, doc = "DS1 p. 3" }}
+peak_min = {{ typ = 0.48, doc = "DS1 p. 3" }}
+switch_max = {{ max = 150.0, doc = "DS1 p. 2" }}
+doc = "DS1 p. 10"
+"#
+            )
+        };
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text("6.0", "RFB"), &mut errors);
+        assert_eq!(errors, []);
+        let data = entries[0].data_of("EX100");
+        assert_eq!(data.transformer.unwrap().ratio.typ, Some(6.0));
+        assert_eq!(data.primary_sense.unwrap().feedback, "RFB");
+        let (entries, errors) = errors_of(&text("0.0", ""));
+        assert_eq!((entries, errors.len()), (0, 2), "{errors:?}");
+    }
+
+    #[test]
     fn an_entry_and_its_variant() {
         let mut errors = Vec::new();
         let entries = read("ex.toml", FILE, &mut errors);
@@ -1233,6 +1544,27 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
         assert_eq!(data.figures["vout"].typ, Some(3.3));
         assert_eq!(data.figures["vin"].max, Some(5.5));
         assert_eq!(data.required[0].to, RequiredTo::Pin("SW".to_owned()));
+    }
+
+    #[test]
+    fn a_variant_with_a_light_load_mode() {
+        let text = FILE.replace(
+            "match = [\"EX10033*\"]\n",
+            "match = [\"EX10033*\"]\nlight_load_skips = { is = true, doc = \"DS1 p. 9\" }\n",
+        );
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let skips = |number: &str| entries[0].data_of(number).light_load_skips.map(|b| b.is);
+        assert_eq!(skips("EX10033DBVR"), Some(true));
+        assert_eq!(skips("EX100ADJ"), None);
+        // Its document is checked like any other
+        let (count, errors) = errors_of(&text.replace("DS1 p. 9", "DS2 p. 9"));
+        assert_eq!((count, errors.len()), (0, 1), "{errors:?}");
+        assert!(
+            errors[0].contains("variant[0].light_load_skips.doc"),
+            "{errors:?}"
+        );
     }
 
     #[test]
@@ -1262,6 +1594,23 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
                 "{key}: {errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn markings_by_order_code() {
+        let with = |codes: &str| {
+            format!(
+                "{FILE}\n[[part.marking]]\nmatch = [\"EX10033D*\"]\ncodes = {codes}\ndoc = \"DS1 p. 9\"\n"
+            )
+        };
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &with("[\"X1%\"]"), &mut errors);
+        assert_eq!(errors, []);
+        let codes = |number: &str| entries[0].data_of(number).markings.len();
+        assert_eq!((codes("EX10033DBVR"), codes("EX100ADJ")), (1, 0));
+        let (entries, errors) = errors_of(&with("[]"));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("marking[0].codes"), "{errors:?}");
     }
 
     #[test]
@@ -1507,6 +1856,8 @@ vbus_detect = "VBUS_DET"
 mode = ["SEL0", "SEL1"]
 straps_when_low = "SEL0"
 non_removable = ["NR0"]
+bus_powered_when_high = "SEL1"
+charging = { pins = ["BC1", "BC2"], amps = 1.5, doc = "DS1 table 9 p. 13" }
 doc = "DS1 table 9 p. 13"
 
 [[part.required]]"#;
@@ -1523,6 +1874,12 @@ doc = "DS1 table 9 p. 13"
                 "low = \"SEL2\"",
                 "usb_hub.straps_when_low",
             ),
+            (
+                "high = \"SEL1\"",
+                "high = \"SEL2\"",
+                "usb_hub.bus_powered_when_high",
+            ),
+            ("[\"BC1\", \"BC2\"]", "[\"BC1\"]", "usb_hub.charging.pins"),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
             assert_eq!(entries, 0, "{key}");
@@ -1531,6 +1888,95 @@ doc = "DS1 table 9 p. 13"
                 "{errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn the_wrong_level_of_a_strap() {
+        let table = r#"[[part.pin]]
+names = ["IO0"]
+strap = { wrong = { level = "low", effect = "it starts its ROM", starts_rom = true } }
+doc = "DS1 table 4 p. 3"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", table, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let wrong = entries[0]
+            .data
+            .pins
+            .iter()
+            .find_map(|p| p.strap.as_ref()?.wrong.as_ref());
+        assert!(wrong.is_some_and(|w| w.starts_rom));
+        let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("strap.wrong.effect"), "{errors:?}");
+    }
+
+    #[test]
+    fn configuration_modes_of_an_fpga() {
+        let tables = r#"[part.config_modes]
+flash_select = "SS"
+open = "high"
+against_open_max = 8000.0
+doc = "DS1 table 9 p. 12"
+
+[[part.config_modes.mode]]
+name = "active"
+high = ["SS", "M0"]
+flash_data = ["D0"]
+
+[[part.config_modes.mode]]
+name = "passive"
+high = ["M0"]
+low = ["SS"]
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let modes = entries[0].data.config_modes.as_ref().unwrap();
+        assert_eq!(modes.modes[1].low, ["SS"]);
+        assert_eq!(modes.against_open_max, Some(8000.0));
+        let (entries, errors) = errors_of(&text.replacen("max = 8000.0", "max = 0.0", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("against_open_max"), "{errors:?}");
+        let (entries, errors) = errors_of(&text.replacen("low = [\"SS\"]", "low = [\"M0\"]", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.config_modes.mode[1]: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn banks_of_an_fpga() {
+        let tables = r#"[[part.io_bank]]
+supply = "VCCIO1"
+pins = [{ prefix = "IO_", first = 0, last = 9 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.io_bank]]
+supply = "VCCIO2"
+pins = [{ prefix = "IO_", first = 10, last = 19 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let banks = &entries[0].data.io_banks;
+        assert!(banks[1].has_plain("IO_10"));
+        assert!(!banks[1].has_plain("IO_9"));
+        assert!(!banks[1].has_plain("IO_10_CLK"));
+        let (entries, errors) = errors_of(&text.replacen("first = 10", "first = 9", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.io_bank[1].pins: "),
+            "{errors:?}"
+        );
     }
 
     #[test]
@@ -1590,6 +2036,34 @@ doc = "DS1 section 9 p. 13"
         assert_eq!(errors, []);
         assert_eq!(entries[0].data_of("EX10033T7").errata.len(), 2);
         assert_eq!(entries[0].data_of("EX10033U7").errata.len(), 1);
+        for (when, right) in [
+            ("{ jtag_without_reset = { reset = \"IO4\" } }", true),
+            ("{ jtag_without_reset = { reset = \" \" } }", false),
+            (
+                "{ own_reference_beside_signal = { reference = \"REF\", signal = [\"IO1\"] } }",
+                true,
+            ),
+            (
+                "{ own_reference_beside_signal = { reference = \"REF\", signal = [] } }",
+                false,
+            ),
+            (
+                "{ backup_supply = { backup = \"BAT\", supply = [\"VDD\"], crystal = [\"X1\"], shared = true } }",
+                true,
+            ),
+            (
+                "{ backup_supply = { backup = \"BAT\", supply = [], crystal = [\"X1\"], shared = true } }",
+                false,
+            ),
+            ("{ phy_on = { pins = [\"IO2\"] } }", true),
+            ("{ phy_on = { pins = [] } }", false),
+        ] {
+            let other = text.replacen("\"i2c_controller\"", when, 1);
+            let mut errors = Vec::new();
+            let entries = read("ex.toml", &other, &mut errors);
+            assert_eq!(errors.is_empty(), right, "{when}: {errors:?}");
+            assert_eq!(entries.len(), usize::from(right), "{when}");
+        }
         for (from, to, key) in [
             ("8200.0", "0.0", "erratum[0].when"),
             ("??T*", "[", "erratum[0].match"),
@@ -1629,6 +2103,88 @@ doc = "DS1 p. 5"
     }
 
     #[test]
+    fn power_classes() {
+        let device = r#"[part.powered_device]
+inputs = ["VDD", "VSS"]
+output = "RTN"
+doc = "DS1 p. 5"
+
+[part.powered_device.classes]
+pin = "CLS"
+to = "VSS"
+rows = [{ class = 0, watts = 12.95 }, { class = 1, ohms = 124.0, watts = 3.84 }, { class = 4, ohms = 30.9 }]
+doc = "DS1 table 2 p. 12"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", device, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let device = entries[0].data.powered_device.as_ref().unwrap();
+        let rows = &device.classes.as_ref().unwrap().rows;
+        assert_eq!((rows[0].ohms, rows[2].watts), (None, None));
+        for (from, to) in [
+            ("ohms = 124.0", "ohms = -124.0"),
+            ("class = 4", "class = 1"),
+        ] {
+            let (entries, errors) = errors_of(&text.replacen(from, to, 1));
+            assert_eq!(entries, 0);
+            assert!(
+                errors[0].starts_with("ex.toml: part.EX100.powered_device.classes.rows["),
+                "{errors:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn supplies_of_centre_taps() {
+        let phy = r#"[part.ethernet_phy]
+lines = ["TXP", "TXN"]
+centre_taps = "supply"
+tap_supply = { pins = ["VDDA"], volts = { min = 2.5, max = 3.3, doc = "DS1 p. 5" }, doc = "DS1 p. 5" }
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", phy, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let phy = entries[0].data.ethernet_phy.as_ref().unwrap();
+        assert_eq!(phy.tap_supply.as_ref().unwrap().pins, ["VDDA"]);
+        for (from, to) in [
+            ("min = 2.5, ", ""),
+            ("centre_taps = \"supply\"", "centre_taps = \"capacitors\""),
+        ] {
+            let (entries, errors) = errors_of(&text.replacen(from, to, 1));
+            assert_eq!(entries, 0);
+            assert!(
+                errors[0].starts_with("ex.toml: part.EX100.ethernet_phy.tap_supply"),
+                "{errors:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_reset_held_after_power_up() {
+        let pin = r#"[[part.pin]]
+names = ["nRST"]
+reset_hold = { seconds = 25e-3, released_at = 1.9, doc = "DS1 p. 5" }
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", pin, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let pins = &entries[0].data.pins;
+        let hold = pins.iter().find_map(|p| p.reset_hold.as_ref()).unwrap();
+        assert_eq!((hold.seconds, hold.released_at), (25e-3, 1.9));
+        let (entries, errors) = errors_of(&text.replacen("25e-3", "0.0", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains(".reset_hold: "), "{errors:?}");
+    }
+
+    #[test]
     fn supplies_that_are_off() {
         let data = r#"[[part.supply_order]]
 first = ["VDD"]
@@ -1651,6 +2207,53 @@ doc = "DS1 p. 5"
         assert_eq!(entries, 0);
         assert!(
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn supplies_in_any_order() {
+        let data = r#"[part.any_supply_order]
+is = true
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert!(entries[0].data.any_supply_order.as_ref().unwrap().is);
+        let order = r#"[[part.supply_order]]
+first = ["VDD"]
+then = ["VDDIO"]
+doc = "DS1 p. 5"
+
+[part.any_supply_order]"#;
+        let (entries, errors) = errors_of(&text.replacen("[part.any_supply_order]", order, 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.any_supply_order: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn a_precision_grade() {
+        let data = r#"[part.precision]
+match = ["EX100??T*"]
+doc = "DS1 p. 1"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert!(entries[0].data_of("EX10033T7").precision.is_some());
+        assert_eq!(entries[0].data_of("EX10033U7").precision, None);
+        let (entries, errors) = errors_of(&text.replacen("??T*", "[", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.precision.match: "),
             "{errors:?}"
         );
     }

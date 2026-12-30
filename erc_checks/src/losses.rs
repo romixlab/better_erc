@@ -3,13 +3,14 @@
 //!
 //! Only a stated current counts. A rail's current goes through a series part when the part is the only way in: the
 //! rail has no regulator of its own and no path around the part. A second supply behind a diode of its own is no way
-//! around, because it may be off. In front of the part, the net's current counts when nothing else takes any of it.
+//! around, because it may be off. In front of the part, the net's current counts when nothing else takes any of it and
+//! the net is on the way from the supply to the part: what is stated for a branch beside the part flows in that branch.
 
 use crate::Ctx;
 use crate::finding::FindingBuilder;
 use crate::meta::CheckMeta;
 use crate::project_file::nets::toml_key;
-use erc_analysis::conduction::Element;
+use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
@@ -27,7 +28,8 @@ pub(crate) struct Stated {
 }
 
 impl Stated {
-    fn largest(cx: &Ctx, nets: &BTreeSet<NetId>) -> Option<Stated> {
+    /// The largest current stated for one of the nets
+    pub(crate) fn largest(cx: &Ctx, nets: &BTreeSet<NetId>) -> Option<Stated> {
         let (net, amperes) = nets
             .iter()
             .filter_map(|n| Some((*n, cx.project_net(*n)?.current?)))
@@ -193,6 +195,54 @@ pub(crate) fn switched_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> 
     current_through(cx, link, &BTreeSet::from([part]))
 }
 
+/// The stated current of the load behind one transistor of a package with several, from its drain or collector to its
+/// source or emitter net. The current stated for the supply does not count, because the others of the package may take
+/// a part of it. `None` when another transistor may feed the load too.
+pub(crate) fn switched_current_in(
+    cx: &Ctx,
+    part: PartId,
+    (a, b): (NetId, NetId),
+) -> Option<SeriesCurrent> {
+    let parts = BTreeSet::from([part]);
+    let transistors = || {
+        cx.conduction()
+            .edges
+            .iter()
+            .filter(|e| matches!(e.element, Element::Transistor { .. }))
+    };
+    let is_own = |e: &Edge| e.part == part && (e.a, e.b) == (a, b);
+    if transistors().filter(|e| is_own(e)).count() != 1 {
+        return None;
+    }
+    // The feeds have no link for a package whose pins are `D1`, `S1`, `D2`, `S2`
+    let link = Link {
+        part,
+        kind: LinkKind::Transistor,
+        a,
+        b,
+        ohms: None,
+        forward: None,
+    };
+    let SeriesCurrent { from, to, .. } = current_through(cx, &link, &parts)?;
+    let load = rail_beside(cx, to, &parts);
+    let beside = transistors().filter(|e| !is_own(e)).any(|e| {
+        let far = match (load.contains(&e.a), load.contains(&e.b)) {
+            (true, false) => e.b,
+            (false, true) => e.a,
+            _ => return false,
+        };
+        !cx.power().is_ground(far)
+    });
+    if beside {
+        return None;
+    }
+    Some(SeriesCurrent {
+        stated: Stated::largest(cx, &load)?,
+        from,
+        to,
+    })
+}
+
 /// The stated current through a link that is, with the others of `parts` in parallel, the only way between its two
 /// rails
 fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<SeriesCurrent> {
@@ -214,13 +264,49 @@ fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<Se
                 return None;
             }
             let taken = Stated::largest(cx, &load);
-            let given = Stated::largest(cx, &supply).filter(|_| only_way_out(cx, &supply, parts));
+            let before: BTreeSet<NetId> = supply
+                .iter()
+                .copied()
+                .filter(|net| cx.project_net(*net).is_some_and(|n| n.current.is_some()))
+                .filter(|net| on_the_way(cx, &supply, *net, from, parts))
+                .collect();
+            let given = Stated::largest(cx, &before).filter(|_| only_way_out(cx, &supply, parts));
             let stated = taken
                 .into_iter()
                 .chain(given)
                 .max_by(|a, b| a.amperes.total_cmp(&b.amperes))?;
             Some(SeriesCurrent { stated, from, to })
         })
+}
+
+/// Whether what flows from the supply of a rail to its net `from`, where `parts` are, passes `net`: without `net` no
+/// supply is joined to `from`. Any other net of the rail is in a branch beside them.
+fn on_the_way(
+    cx: &Ctx,
+    rail: &BTreeSet<NetId>,
+    net: NetId,
+    from: NetId,
+    parts: &BTreeSet<PartId>,
+) -> bool {
+    if net == from {
+        return true;
+    }
+    let past = cx.feeds().region([from], &|l: &Link| {
+        !parts.contains(&l.part)
+            && l.kind != LinkKind::Diode
+            && l.a != net
+            && l.b != net
+            && carries(cx, l)
+    });
+    !past.into_keys().any(|n| {
+        net_pins(cx.board(), n).any(|pin| {
+            let other = cx.board().pin(pin).part;
+            !parts.contains(&other)
+                && cx.fitted(other)
+                && !takes_nothing(cx, rail, n, other)
+                && supplies_rail(cx, n, pin, other)
+        })
+    })
 }
 
 /// Whether all current of a rail leaves through `parts`: one supply is on it, and besides that nothing that takes
@@ -281,9 +367,8 @@ fn takes_nothing(cx: &Ctx, rail: &BTreeSet<NetId>, net: NetId, part: PartId) -> 
         }
 }
 
-/// The current out of a regulator at its output net: the largest one the project states for a net of its rail.
-/// `None` when another supply is on the rail too.
-pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Option<Stated> {
+/// The nets of a regulator's output rail. `None` when another supply is on the rail too.
+pub(crate) fn own_rail(cx: &Ctx, regulator: PartId, output: NetId) -> Option<BTreeSet<NetId>> {
     let rail = rail_of(cx, output, None);
     let alone = rail.iter().all(|net| {
         cx.power_tree()
@@ -296,10 +381,13 @@ pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Opti
                 .iter()
                 .all(|s| s.part == regulator || s.kind == SourceKind::Connector)
     });
-    if !alone {
-        return None;
-    }
-    Stated::largest(cx, &rail)
+    alone.then_some(rail)
+}
+
+/// The current out of a regulator at its output net: the largest one the project states for a net of its rail.
+/// `None` when another supply is on the rail too.
+pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Option<Stated> {
+    Stated::largest(cx, &own_rail(cx, regulator, output)?)
 }
 
 /// The hottest ambient the project states, °C

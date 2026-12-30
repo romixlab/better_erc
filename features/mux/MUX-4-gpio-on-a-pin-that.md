@@ -7,4 +7,4 @@ code:
   - erc_checks/src/mux/mux_4.rs
 ---
 
-Missing: reset and boot pins of MCUs other than STM32.
+Missing: reset and boot pins of MCUs other than STM32 and the ESP32-WROOM-32E.

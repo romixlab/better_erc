@@ -1,0 +1,145 @@
+# What better_erc finds on usb-8_hub_ports.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net +5V", "part J2", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board usb-8_hub_ports"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /NR0_1", "pin U1.28"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /NR0_2", "pin U2.28"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /NR1_1", "pin U1.22"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /NR1_2", "pin U2.22"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS_3", "part J3"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J2.A4", "pin J2.A9", "pin J2.B4", "pin J2.B9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J4.A4", "pin J4.A9", "pin J4.B4", "pin J4.B9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J2.A4", "pin J2.A9", "pin J2.B4", "pin J2.B9"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J4.A4", "pin J4.A9", "pin J4.B4", "pin J4.B9"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board usb-8_hub_ports"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "USB-8"
+subjects = ["part J1", "part R1", "part R2"]
+
+[[finding]]
+check = "USB-8"
+subjects = ["part J2", "part R3", "part R4"]

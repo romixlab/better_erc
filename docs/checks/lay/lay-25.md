@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, RPT-2, NET-7 |
 
-**Missing:** the heat of switching regulators, transistors and diodes; thermistors; slots, airflow, board edges.
+**Missing:** the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, layout, project file: nets.current.
 
@@ -20,7 +20,7 @@
 
 **Example.** A TMP117 (±0.1 °C sensor) placed 3 mm from an LDO dissipating 0.3 W: the sensor reads the LDO's temperature rise. The TMP117 datasheet warns that even the I2C pull-up resistor can be a heat source and asks for some distance between it and the sensor.
 
-**How to check.** Give the nets their current under `[nets]` in the project file. A linear regulator then turns (Vin − Vout) · I into heat, a resistor in series with a supply I² · R. The board is taken as a large sheet whose copper (`copper`, all layers together) spreads the heat evenly and whose two faces give it to still air, with the figures of AN-2020: 71.4 °C/W for a square of 35 µm copper, and 1 mW/°C for each cm² of a face. At a distance r from the part the board is then P · θ / 2π · K0(r · √(2 · h · θ)) warmer: with 70 µm of copper about 12 °C for each watt at 5 mm and 5 °C at 20 mm. A temperature sensor that gets more than `sensor_rise`, or another sensitive part that gets more than `rise`, is reported with the hot part. References, ADCs and sensors are known by the description of the part or its symbol. The estimate knows no slots, gaps in the pours, airflow or board edges. The heat of switching regulators, transistors and diodes needs a look by eye, and so do thermistors, which often sit at a hot part on purpose. The 5 °C of `rise` and the 1 °C of `sensor_rise` are chosen values.
+**How to check.** Give the nets their current under `[nets]` in the project file. A linear regulator then turns (Vin − Vout) · I into heat, a resistor in series with a supply I² · R, and a diode there Vf · I, with the forward voltage of the [part data](../../part-database.md). The board is taken as a large sheet whose copper (`copper`, all layers together) spreads the heat evenly and whose two faces give it to still air, with the figures of AN-2020: 71.4 °C/W for a square of 35 µm copper, and 1 mW/°C for each cm² of a face. At a distance r from the part the board is then P · θ / 2π · K0(r · √(2 · h · θ)) warmer: with 70 µm of copper about 12 °C for each watt at 5 mm and 5 °C at 20 mm. A temperature sensor that gets more than `sensor_rise`, or another sensitive part that gets more than `rise`, is reported with the hot part. References, ADCs and sensors are known by the description of the part or its symbol. The estimate knows no slots, gaps in the pours, airflow or board edges. The heat of switching regulators and transistors needs a look by eye, and so do thermistors, which often sit at a hot part on purpose. The 5 °C of `rise` and the 1 °C of `sensor_rise` are chosen values.
 
 **Fix.** Move the sensitive part away, cut the copper between them (a slot or a thermal gap in the pour), or move the hot part to the far side of the board.
 
@@ -41,6 +41,26 @@ Set them in the project file under `[checks."LAY-25"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-25` reports on it.
+
+### `lay-25_hot_diode`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-25_hot_diode](../../assets/schematics/lay-25_hot_diode.svg#only-light){ width="1743" }
+![The test schematic lay-25_hot_diode](../../assets/schematics/lay-25_hot_diode-dark.svg#only-dark){ width="1743" }
+</div>
+
+```text
+  suggestion LAY-25 #75a    D1 turns up to 658 mW into heat at the 1.4 A of /+5V and warms the board at the temperature sensor U2, 6 mm away, by about 7.3 °C (estimate)
+                            part D1
+                            related: net /+5V, part U2
+                            positions = middle to middle (pcb lay-25_hot_diode.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            D1 forward voltage = 470 mV (datasheet CUS15S40 section 5 p. 2, 1.5 A, 25 °C)
+                            sensor_rise = at most 1 °C (derived LAY-25 default)
+                            /+5V current = 1.4 A (project lay-25_hot_diode.berc.toml nets."/+5V".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage
+                            input in1:c0c8b3a3c5f3054b
+```
 
 ### `lay-25_hot_neighbours`
 

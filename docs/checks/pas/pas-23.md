@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-23, NET-24, RPT-6 |
 
-**Missing:** dividers whose voltage is not known.
+**Missing:** dividers whose voltage nothing states, in front of an ADC whose reference is not known either.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, signal following, passive roles, passive technology.
 
@@ -22,7 +22,7 @@
 
 **How to check.** For dividers found by `RPT-6` whose top end sits on a net above a threshold (default 50 V), compute the voltage per resistor and, with the series' voltage coefficient (or a thick-film default as an estimate), the ratio error; report above the role's budget.
 
-better_erc (`erc_checks/src/pas/pas_23.rs`) takes the dividers in front of an ADC whose upper end is 50 V or more (`volts_min`) from ground, above or below it, from the rail voltages or the project file. For each thick film resistor of the upper leg it multiplies the voltage across it, its voltage coefficient and its share in the ratio, and reports a sum above 0.2 % (`error_max`). A thick film part without a stated coefficient is taken at 25 ppm/V (`thick_film_vcr`), the upper end of what high-voltage series specify, and the finding is an estimate: a general-purpose part can be worse. In the example above each resistor has 100 V across it, and the reading moves by about 0.25 %.
+better_erc (`erc_checks/src/pas/pas_23.rs`) takes the dividers in front of an ADC whose upper end is 50 V or more (`volts_min`) from ground, above or below it, from the rail voltages or the project file. For each thick film resistor of the upper leg it multiplies the voltage across it, its voltage coefficient and its share in the ratio, and reports a sum above 0.2 % (`error_max`). A thick film part without a stated coefficient is taken at 25 ppm/V (`thick_film_vcr`), the upper end of what high-voltage series specify, and the finding is an estimate: a general-purpose part can be worse. Where nothing states the voltage, the one that brings the ADC to its reference is taken, and the finding is a candidate. In the example above each resistor has 100 V across it, and the reading moves by about 0.25 %.
 
 The defaults of `volts_min` and `error_max` are chosen values: no source states them.
 
@@ -76,6 +76,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             R4 voltage coefficient = 25 ppm/V (assumed PAS-23.thick_film_vcr)
                             fix: thin film or high-voltage resistors with a stated voltage coefficient, or more resistors in series
                             input in1:290eb4c332f85357
+```
+
+### `pas-23_unknown_voltage`
+
+<div class="berc-sheet" markdown>
+![The test schematic pas-23_unknown_voltage](../../assets/schematics/pas-23_unknown_voltage.svg#only-light){ width="2138" }
+![The test schematic pas-23_unknown_voltage](../../assets/schematics/pas-23_unknown_voltage-dark.svg#only-dark){ width="2138" }
+</div>
+
+```text
+  warning    PAS-23 #t7s    R1, R2, R3 and R4 are thick film resistors with up to 330 V across in the divider from /BUS (1.323 kV at the full scale of the ADC) to U1: at about 25 ppm/V the reading moves by 0.82 % with the voltage, more than 0.2 %
+                            part R1, part R2, part R3, part R4
+                            related: net /BUS, part U1
+                            /BUS voltage = 1.323 kV (assumed the divider brings the full scale of the ADC)
+                            error_max = 0.2 % (derived PAS-23 default)
+                            R1 voltage coefficient = 25 ppm/V (assumed PAS-23.thick_film_vcr)
+                            R2 voltage coefficient = 25 ppm/V (assumed PAS-23.thick_film_vcr)
+                            R3 voltage coefficient = 25 ppm/V (assumed PAS-23.thick_film_vcr)
+                            R4 voltage coefficient = 25 ppm/V (assumed PAS-23.thick_film_vcr)
+                            use of the divider = ADC input (assumed passive role: ADC divider)
+                            fix: thin film or high-voltage resistors with a stated voltage coefficient, or more resistors in series
+                            input in1:0267a50c004502fd
 ```
 
 <!-- berc:generated-end -->

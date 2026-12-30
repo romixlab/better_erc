@@ -76,4 +76,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 µF or more on the supply of the port, in front of its VBUS switch
 ```
 
+USB-6 also fires on the test schematics of other checks: `usb-14_hub_power_modes`.
+
 <!-- berc:generated-end -->

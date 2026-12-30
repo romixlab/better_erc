@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_25.rs
 ---
 
-Missing: the heat of switching regulators, transistors and diodes; thermistors; slots, airflow, board edges.
+Missing: the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.

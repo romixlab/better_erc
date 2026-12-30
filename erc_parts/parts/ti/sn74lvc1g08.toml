@@ -8,6 +8,7 @@ match = ["SN74LVC1G08*"]
 [part.figures]
 vin = { min = 1.65, max = 5.5, doc = "SCES217AA table 5.3 p. 5" }
 vin_abs_max = { max = 6.5, doc = "SCES217AA table 5.1 p. 4" }
+supply_current = { max = 1e-05, doc = "SCES217AA p. 6, static, highest over temperature" }
 
 [part.pads]
 names = { 1 = "A", 2 = "B", 3 = "GND", 4 = "Y" }
@@ -24,3 +25,13 @@ doc = "SCES217AA table 5.1 p. 4, table 5.3 p. 5, power-down current p. 6"
 [[part.variant]]
 match = ["SN74LVC1G08DPW*"]
 pads = { names = { 1 = "B", 2 = "A", 3 = "GND", 4 = "Y" }, doc = "SCES217AA p. 3, DPW" }
+
+[[part.marking]]
+match = ["SN74LVC1G08DBVR"]
+codes = ["C085", "C08F", "C08J", "C08K", "C08R", "C08T", "C08P", "C08S"]
+doc = "SCES217AA orderable parts p. 19"
+
+[[part.pin]]
+names = ["A", "B"]
+leakage = 5e-6
+doc = "SCES217AA p. 6"

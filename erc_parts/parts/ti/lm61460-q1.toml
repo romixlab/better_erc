@@ -17,6 +17,7 @@ frequency_resistor = { min = 1.267e10, typ = 1.328e10, max = 1.33e10, doc = "SNV
 on_time_min = { typ = 55e-9, max = 70e-9, doc = "SNVSB70F table 8.6 p. 9" }
 duty_max = { max = 0.95, doc = "SNVSB70F table 8.3 p. 5, output range" }
 ripple_ratio = { min = 0.1, max = 0.4, doc = "SNVSB70F p. 32 and 33" }
+supply_current_sleep = { typ = 6e-07, max = 6e-06, doc = "SNVSB70F table 7.5 p. 6, disabled, 25 °C" }
 
 [[part.pin]]
 names = ["EN/SYNC"]
@@ -53,6 +54,18 @@ to = "ground"
 value = { typ = 1e-6, doc = "SNVSB70F p. 4" }
 doc = "SNVSB70F p. 4"
 
+[[part.required.select]]
+param = "technology"
+any = ["mlcc"]
+says = "requires a 1-μF, 16-V ceramic capacitor connected from VCC to AGND for proper operation"
+doc = "SNVSB70F section 10.2.2.8 p. 34"
+
+[[part.required.select]]
+param = "rated_voltage"
+min = 16.0
+says = "requires a 1-μF, 16-V ceramic capacitor connected from VCC to AGND for proper operation"
+doc = "SNVSB70F section 10.2.2.8 p. 34"
+
 [[part.required]]
 pins = ["CBOOT"]
 kind = "capacitor"
@@ -60,9 +73,29 @@ to = { pin = "SW" }
 value = { typ = 100e-9, doc = "SNVSB70F p. 4" }
 doc = "SNVSB70F p. 4"
 
+[[part.required.select]]
+param = "dielectric"
+any = ["class1", "class2"]
+says = "A high-quality (X7R) ceramic capacitor of 100 nF and at least 10 V is required."
+doc = "SNVSB70F section 10.2.2.6 p. 34"
+
+[[part.required.select]]
+param = "rated_voltage"
+min = 10.0
+says = "A high-quality (X7R) ceramic capacitor of 100 nF and at least 10 V is required."
+doc = "SNVSB70F section 10.2.2.6 p. 34"
+
 [[part.required]]
 pins = ["RT"]
 kind = "resistor"
 to = "ground"
 value = { min = 5.76e3, max = 66.5e3, doc = "SNVSB70F p. 4" }
 doc = "SNVSB70F p. 4"
+
+[[part.variant]]
+match = ["LM61460AAN*", "LM61460AAS*"]
+light_load_skips = { is = true, doc = "SNVSB70F device comparison p. 3, auto mode section 9.4.3.2 p. 25" }
+
+[[part.variant]]
+match = ["LM61460AFS*"]
+light_load_skips = { is = false, doc = "SNVSB70F device comparison p. 3, FPWM mode section 9.4.3.3 p. 27" }

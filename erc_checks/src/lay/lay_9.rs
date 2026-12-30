@@ -52,8 +52,29 @@ static META: CheckMeta = CheckMeta {
 /// The edges in the order of [`clearances`]
 const EDGES: [&str; 4] = ["left", "right", "top", "bottom"];
 
-/// The box around the board's outline: its smallest and largest corner. An arc counts with its three points.
-fn outline_box(layout: &Layout) -> Option<(Pt, Pt)> {
+/// The points of an arc that lie farthest left, right, up and down on its circle, those that the arc runs through
+fn arc_extremes(start: Pt, mid: Pt, end: Pt) -> Vec<Pt> {
+    let from_start = |p: Pt| ((p.x - start.x) as f64, (p.y - start.y) as f64);
+    let ((mx, my), (ex, ey)) = (from_start(mid), from_start(end));
+    let twice = 2.0 * (mx * ey - my * ex);
+    if twice.abs() < 1.0 {
+        return Vec::new();
+    }
+    // The centre of the circle through the three points, from `start`
+    let (m, e) = (mx * mx + my * my, ex * ex + ey * ey);
+    let (cx, cy) = ((ey * m - my * e) / twice, (mx * e - ex * m) / twice);
+    let r = cx.hypot(cy);
+    // The arc is the part of the circle on the same side of the line from start to end as its middle
+    let side = |x: f64, y: f64| ex * y - ey * x;
+    [(cx - r, cy), (cx + r, cy), (cx, cy - r), (cx, cy + r)]
+        .into_iter()
+        .filter(|(x, y)| side(*x, *y) * side(mx, my) > 0.0)
+        .map(|(x, y)| Pt::new(start.x + x.round() as i64, start.y + y.round() as i64))
+        .collect()
+}
+
+/// The box around the board's outline: its smallest and largest corner
+pub(super) fn outline_box(layout: &Layout) -> Option<(Pt, Pt)> {
     let mut points: Vec<Pt> = Vec::new();
     for shape in layout.outline() {
         match &shape.geom {
@@ -62,7 +83,10 @@ fn outline_box(layout: &Layout) -> Option<(Pt, Pt)> {
                 Pt::new(center.x - radius, center.y - radius),
                 Pt::new(center.x + radius, center.y + radius),
             ]),
-            Geom::Arc { start, mid, end } => points.extend([*start, *mid, *end]),
+            Geom::Arc { start, mid, end } => {
+                points.extend([*start, *mid, *end]);
+                points.extend(arc_extremes(*start, *mid, *end));
+            }
             Geom::Poly(corners) => points.extend(corners),
             Geom::Bezier(controls) => points.extend(controls),
         }
@@ -237,6 +261,8 @@ inventory::submit!(Registered(&Lay9));
 mod tests {
     use crate::RunOptions;
     use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
+    use erc_model::layout::{Geom, Layout, Shape};
+    use erc_model::pt_mm;
 
     // A 40 by 25 mm board: R1 2 mm from the left edge, R2 from the right, U1 from the top. The bottom edge is
     // free, with the through-hole J1 near it, which no machine places. The outline is drawn in a footprint.
@@ -246,6 +272,36 @@ mod tests {
     fn parts_at_the_edges() {
         let found = fingerprints(&super::Lay9, SCHEMATIC);
         assert_eq!(found, ["LAY-9:board lay-9_no_free_edges"], "{found:?}");
+    }
+
+    // A round board of two half circles whose ends lie at 45 degrees
+    #[test]
+    fn a_round_outline() {
+        let (r, at) = (10.0, 10.0 * std::f64::consts::FRAC_1_SQRT_2);
+        let half = |mid: f64| Shape {
+            layer: "Edge.Cuts".into(),
+            geom: Geom::Arc {
+                start: pt_mm(-at, -at),
+                mid: pt_mm(mid, -mid),
+                end: pt_mm(at, at),
+            },
+            width: 100_000,
+            filled: false,
+        };
+        let layout = Layout {
+            graphics: vec![half(at), half(-at)],
+            ..Layout::default()
+        };
+        let (low, high) = super::outline_box(&layout).unwrap();
+        for (found, wanted) in [(low.x, -r), (low.y, -r), (high.x, r), (high.y, r)] {
+            assert!(
+                (found as f64 - wanted * 1e6).abs() < 10.0,
+                "{low:?} {high:?}"
+            );
+        }
+        // The half circle to the upper right alone
+        let straight = super::arc_extremes(pt_mm(-at, -at), pt_mm(at, -at), pt_mm(at, at));
+        assert_eq!(straight.len(), 2, "{straight:?}");
     }
 
     #[test]

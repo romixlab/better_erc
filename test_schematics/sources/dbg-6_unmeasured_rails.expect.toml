@@ -42,6 +42,11 @@ check = "CONN-2"
 subjects = ["net /WAKE", "pin J2.1", "pin U1.14"]
 
 [[finding]]
+check = "DBG-24"
+subjects = ["part U1"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

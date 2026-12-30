@@ -1,0 +1,11 @@
+[docs]
+RB168MM150TF = "Rohm RB168MM150TF, Rev. 003, 18 January 2022"
+
+[[part]]
+name = "RB168MM150TF"
+match = ["RB168MM150TF*"]
+
+[part.figures]
+forward_current_max = { max = 1.0, doc = "RB168MM150TF absolute maximum ratings p. 1, average" }
+forward_voltage = { typ = 0.76, max = 0.84, doc = "RB168MM150TF characteristics p. 1, 1 A, 25 °C" }
+reverse_voltage_max = { max = 150.0, doc = "RB168MM150TF absolute maximum ratings p. 1" }

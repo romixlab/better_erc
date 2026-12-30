@@ -1,0 +1,55 @@
+# What better_erc finds on pas-23_unknown_voltage.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R10", "part R11", "part R2", "part R3", "part R4", "part R6", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pas-23_unknown_voltage"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R1", "part R10", "part R11", "part R12", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+confidence = "estimate"
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "PAS-23"
+subjects = ["part R1", "part R2", "part R3", "part R4"]
+confidence = "candidate"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-19"
+subjects = ["net +3V3", "pin U1.5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

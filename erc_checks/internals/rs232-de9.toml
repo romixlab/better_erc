@@ -1,0 +1,16 @@
+# RS-232 on a 9-pin D-sub (DE-9, often called DB9). Source: TI, SLLA037A "Interface Circuits for TIA/EIA-232-F",
+# Sep 2002, figure 6, p. 7, "Signal Ground (pin 5)", p. 8, and figure 7, p. 9 (1 DCD, 2 RD, 3 TD, 4 DTR, 5 GND, 6 DSR,
+# 7 RTS, 8 CTS, 9 RI). Named from the terminal's side (DTE). At a modem (DCE) the same contacts carry the same circuits
+# the other way, so the directions are not fixed here and the pins are passive.
+description = "RS-232 on a DE-9 (DB9) connector, named from the terminal's side"
+
+[pins]
+"1" = { role = "passive", signal = "DCD" }
+"2" = { role = "passive", signal = "RXD" }
+"3" = { role = "passive", signal = "TXD" }
+"4" = { role = "passive", signal = "DTR" }
+"5" = { role = "ground", signal = "GND" }
+"6" = { role = "passive", signal = "DSR" }
+"7" = { role = "passive", signal = "RTS" }
+"8" = { role = "passive", signal = "CTS" }
+"9" = { role = "passive", signal = "RI" }

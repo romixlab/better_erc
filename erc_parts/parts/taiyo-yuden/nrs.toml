@@ -1,0 +1,10 @@
+[docs]
+NRS5030T100 = "Taiyo Yuden spec sheet NRS5030T100MMGJ, SMD power inductors NR series S type (20 August 2013)"
+
+[[part]]
+name = "NRS5030T100MMGJ"
+match = ["NRS5030T100MMGJ*"]
+
+[part.passive]
+isat = { is = 2.1, doc = "NRS5030T100 products characteristics table, the loss of inductance not stated" }
+srf = { is = 20e6, doc = "NRS5030T100 products characteristics table, minimum" }

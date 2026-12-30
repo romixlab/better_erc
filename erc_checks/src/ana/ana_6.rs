@@ -227,4 +227,11 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn a_reference_above_the_range() {
+        // The reference U1 gives 2.5 V: U2 on +3V3 works up to 2.3 V. Right: U3 on +5V.
+        let found = crate::testing::fingerprints(&super::Ana6, "ana-6_reference_input");
+        assert_eq!(found, ["ANA-6:part U2|pin U2.3"], "{found:?}");
+    }
 }

@@ -1,5 +1,6 @@
 //! `USB-18` CC or SBU protection clamps in range or loads the line
 
+use super::usb_vbus::cc_pulls;
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, cc_controllers, port_vbus};
 use super::{cc_path, connected, type_c, vbus_nets};
 use crate::component::SAME_REL;
@@ -11,8 +12,10 @@ use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::connector::{TypeCPin, is_plug, type_c_pins};
+use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartId, PinId, Provenance, Unit};
+use erc_model::part_data::Figure;
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Usb18;
@@ -46,6 +49,13 @@ static META: CheckMeta = CheckMeta {
             default: 600e-12,
             unit: "F",
             doc: "the most capacitance on a CC line for Power Delivery signalling (cReceiver)",
+            choices: &[],
+        },
+        Param {
+            name: "cc_capacitance_min",
+            default: 200e-12,
+            unit: "F",
+            doc: "the least capacitance on a CC line for Power Delivery signalling (cReceiver)",
             choices: &[],
         },
     ],
@@ -276,7 +286,8 @@ struct Load {
     parts: BTreeSet<PartId>,
 }
 
-/// The capacitors to ground on a CC line, and the clamps whose capacitance the part database has
+/// The capacitors to ground on a CC line, and the clamps, protectors and controllers whose capacitance the part
+/// database has
 fn load(cx: &Ctx, line: &BTreeSet<NetId>) -> Load {
     let mut out = Load::default();
     for net in line {
@@ -300,7 +311,130 @@ fn load(cx: &Ctx, line: &BTreeSet<NetId>) -> Load {
             }
         }
     }
+    for part in parts_on(cx, line) {
+        if let Some(farads) = cc_figure(cx, part).and_then(|f| f.typ.or(f.max)) {
+            out.farads += farads;
+            out.parts.insert(part);
+        }
+    }
     out
+}
+
+/// The fitted parts with a pin on a line
+fn parts_on(cx: &Ctx, line: &BTreeSet<NetId>) -> BTreeSet<PartId> {
+    let b = cx.board();
+    line.iter()
+        .flat_map(|net| net_pins(b, *net))
+        .map(|pin| b.pin(pin).part)
+        .filter(|part| cx.fitted(*part))
+        .collect()
+}
+
+/// What a protector or controller puts on a CC line, by its part data
+fn cc_figure<'c>(cx: &'c Ctx, part: PartId) -> Option<&'c Figure> {
+    cx.part_data().get(part)?.data.figures.get("cc_capacitance")
+}
+
+/// The most capacitance on a CC line at a UCPD, whose guide asks for a capacitor there: `None` when a part on the line
+/// has one that nothing states
+fn at_most(cx: &Ctx, line: &BTreeSet<NetId>, ucpd: &BTreeSet<PartId>) -> Option<f64> {
+    let mut sum = 0.0;
+    for net in line {
+        for edge in cx.conduction().edges_at(*net) {
+            if let Element::Capacitor(farads) = edge.element {
+                sum += farads?;
+            }
+        }
+    }
+    for part in parts_on(cx, line) {
+        let class = cx.classes().get(part);
+        if ucpd.contains(&part)
+            || class.is_connector()
+            || class.is_resistor()
+            || class.is_dc_tie()
+            || matches!(class, PartClass::Capacitor { .. } | PartClass::TestPoint)
+        {
+            continue;
+        }
+        let entry = cx.part_data().get(part)?;
+        let figures = &entry.data.figures;
+        let figure = figures
+            .get("cc_capacitance")
+            .or_else(|| figures.get("line_capacitance"))?;
+        sum += figure.max.or(figure.typ)?;
+    }
+    Some(sum)
+}
+
+/// The finding on the CC lines of a connector at the UCPD of an MCU that carry too little capacitance, if any. With a
+/// fixed Rd or Rp on the board the UCPD may only measure the line and send no messages, so such a port is left out.
+fn too_little(cx: &Ctx, connector: PartId) -> Option<Finding> {
+    let pulls = cc_pulls(cx, connector);
+    if !pulls.up.is_empty() || !pulls.down.is_empty() {
+        return None;
+    }
+    let b = cx.board();
+    let min = cx.param(&META, "cc_capacitance_min");
+    let farads = |v: f64| format_si(v, Unit::Farad);
+    let roles: &[TypeCPin] = if is_plug(b, connector) {
+        &[TypeCPin::Cc1]
+    } else {
+        &[TypeCPin::Cc1, TypeCPin::Cc2]
+    };
+    let mut under: BTreeMap<NetId, f64> = BTreeMap::new();
+    let mut controllers: BTreeSet<PartId> = BTreeSet::new();
+    for contact in roles
+        .iter()
+        .flat_map(|role| type_c_pins(b, connector, *role))
+    {
+        let Some(net) = connected(cx, contact).filter(|n| !cx.power().is_power_net(*n)) else {
+            continue;
+        };
+        let line = cc_path(cx, net);
+        let own = cc_controllers(cx, &line);
+        if own.is_empty() || own.iter().any(|c| !c.ucpd) {
+            continue;
+        }
+        let own: BTreeSet<PartId> = own.into_iter().map(|c| c.part).collect();
+        if let Some(sum) = at_most(cx, &line, &own).filter(|sum| *sum < min * (1.0 - SAME_REL)) {
+            under.insert(net, sum);
+            controllers.extend(own);
+        }
+    }
+    let highest = under.values().copied().reduce(f64::max)?;
+    let nets: BTreeSet<NetId> = under.keys().copied().collect();
+    let has = if highest > 0.0 {
+        format!("carry at most {}", farads(highest))
+    } else {
+        "carry no capacitor".to_owned()
+    };
+    let mut f = cx
+        .finding(&META)
+        .part(connector)
+        .nets(nets.iter().copied())
+        .related_parts(controllers.iter().copied())
+        .message(format!(
+            "Type-C {}: the CC lines to {} {has} ({}), less than the {} that Power Delivery signalling needs: noise \
+             gets into the messages",
+            b.part(connector).designator,
+            designators(cx, controllers),
+            net_names(cx, &nets),
+            farads(min),
+        ))
+        .fact(
+            "least capacitance on a CC line",
+            farads(min),
+            cx.param_source(&META, "cc_capacitance_min"),
+        );
+    for (net, sum) in &under {
+        f = f.input(&b.net(*net).name, *sum);
+    }
+    Some(
+        f.fix(
+            "390 pF to ground on each CC line at the connector (ST AN5225), less what a port protector there adds",
+        )
+        .build(),
+    )
 }
 
 /// The finding on the CC lines of a connector with a controller that carry too much capacitance, if any
@@ -370,7 +504,7 @@ impl Check for Usb18 {
     /// The protection on the CC and SBU contacts of each Type-C connector: a TVS or zener right on a contact that
     /// conducts below VCONN or below the highest VBUS, one finding per connector and part number, a port protector whose
     /// circuit opens below VCONN on a line that carries it, one per connector and part, and the capacitance to ground of
-    /// the CC lines, one finding per connector
+    /// the CC lines, one finding per connector for too much and one for too little
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for connector in type_c(cx, false).into_iter().chain(type_c(cx, true)) {
@@ -386,6 +520,7 @@ impl Check for Usb18 {
                     .map(|(part, cuts)| cuts_finding(cx, connector, *part, cuts)),
             );
             out.extend(capacitance(cx, connector));
+            out.extend(too_little(cx, connector));
         }
         out
     }
@@ -410,6 +545,100 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_ucpd_port_without_capacitors() {
+        // J1 straight to U1. Right: J2 with 220 pF and the protector U2, J3 with 390 pF
+        let found = crate::testing::fingerprints(&super::Usb18, "usb-18_ucpd_capacitance");
+        assert_eq!(found, ["USB-18:net /CC1_1|net /CC2_1|part J1"], "{found:?}");
+    }
+
+    #[test]
+    fn ports_with_a_resistor_on_cc() {
+        // No port has a capacitor. J2 has 22 Ω in series with its lines; J3 has a fixed Rp and is left out
+        let found = crate::testing::fingerprints(&super::Usb18, "usb-20_dead_battery");
+        let has = |port: &str| found.iter().any(|f| f.ends_with(&format!("|part {port}")));
+        assert!(has("J2"), "{found:?}");
+        assert!(!has("J3"), "{found:?}");
+    }
+
+    /// The findings on a port whose CC1 goes to an MCU's UCPD with this capacitor on it, behind the protector `U2` or
+    /// not
+    fn at_a_ucpd(capacitor: &str, protected: bool) -> Vec<String> {
+        at_a_ucpd_with(capacitor, protected, None)
+    }
+
+    /// [`at_a_ucpd`] with a resistor of this value from CC1 to ground
+    fn at_a_ucpd_with(capacitor: &str, protected: bool, rd: Option<&str>) -> Vec<String> {
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        let pads = [("1", P, "/C_CC1"), ("2", P, "GND")];
+        let controller = [
+            (
+                "PA8/UCPD1_CC1",
+                IO,
+                if protected { "/CC1" } else { "/C_CC1" },
+            ),
+            ("VDD", "power_in", "+3V3"),
+            ("GND", "power_in", "GND"),
+        ];
+        let mut rows: Vec<crate::testing::Row> = vec![
+            (
+                "J1",
+                "Connector:USB_C_Receptacle_USB2.0_16P",
+                "USB_C_Receptacle",
+                &[("GND", P, "GND"), ("VBUS", P, "+5V"), ("CC1", IO, "/C_CC1")],
+            ),
+            ("U1", "MCU_Fixture:MCU_UCPD", "MCU_UCPD", &controller),
+        ];
+        if protected {
+            rows.push((
+                "U2",
+                "Power_Protection:TPD6S300A",
+                "TPD6S300A",
+                &[
+                    ("C_CC1", IO, "/C_CC1"),
+                    ("CC1", IO, "/CC1"),
+                    ("VPWR", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ));
+        }
+        if !capacitor.is_empty() {
+            rows.push(("C1", "Device:C", capacitor, &pads));
+        }
+        if let Some(ohms) = rd {
+            rows.push(("R1", "Device:R", ohms, &pads));
+        }
+        let design = crate::testing::netlist(&rows);
+        let report = crate::run_with(&[&super::Usb18], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        found.into_iter().map(|f| f.message).collect()
+    }
+
+    #[test]
+    fn a_ucpd_line_needs_its_capacitor() {
+        for (capacitor, protected, has) in [
+            ("", false, "carry no capacitor"),
+            ("100p", false, "carry at most 100 pF"),
+            // 120 pF of the protector at most
+            ("", true, "carry at most 120 pF"),
+        ] {
+            let found = at_a_ucpd(capacitor, protected);
+            let [found] = &found[..] else {
+                panic!("one finding for {capacitor:?}: {found:?}");
+            };
+            assert!(found.contains(has), "{found}");
+        }
+        // Right, or a capacitor without a value
+        for (capacitor, protected) in [("390p", false), ("220p", true), ("C", false)] {
+            let found = at_a_ucpd(capacitor, protected);
+            assert!(found.is_empty(), "{capacitor}: {found:?}");
+        }
+        // A fixed Rd: the UCPD may only measure the line
+        let found = at_a_ucpd_with("", false, Some("5.1k"));
+        assert!(found.is_empty(), "{found:?}");
     }
 
     /// A port whose CC1 goes through a TPD6S300A, with these pins on its two sides, to a controller that feeds VCONN;

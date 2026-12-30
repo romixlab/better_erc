@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-23, NET-24, CFG-5, RPT-26 |
 
-**Missing:** capacitors (C0G beside X7R).
+**Missing:** capacitors: a C0G beside an X7R in one filter is not named as a mix, `PAS-6` reports the X7R alone.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology. **Folds in:** [`BOM-19`](../bom/bom-19.md).
 

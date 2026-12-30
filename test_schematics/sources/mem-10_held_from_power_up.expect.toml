@@ -1,0 +1,70 @@
+# What better_erc finds on mem-10_held_from_power_up.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board mem-10_held_from_power_up"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /DDR_RESETN", "pin U2.4"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /DDR_RESETN2", "pin U3.4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V35"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V35"]
+
+[[finding]]
+check = "MEM-10"
+subjects = ["net /DDR_CKE2", "part U3", "pin U3.5"]
+
+[[finding]]
+check = "MEM-10"
+subjects = ["net /DDR_RESETN2", "part U3", "pin U3.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /DDR_RESETN", "pin U2.4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /DDR_RESETN2", "pin U3.4"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +1V35"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V35"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /DDR_RESETN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /DDR_RESETN2"]

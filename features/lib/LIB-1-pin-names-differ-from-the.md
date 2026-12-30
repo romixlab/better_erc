@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lib/lib_1.rs
 ---
 
-Missing: part data holds pin names without numbers, so parts other than MCUs are compared only within the design.
+Missing: parts other than MCUs without pad names in the part data are compared only within the design.

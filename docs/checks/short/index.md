@@ -23,7 +23,7 @@ References used throughout:
 | [`SHORT-1` Net shorts out a part](short-1.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`SHORT-2` Accidental net name collision](short-2.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`SHORT-3` Mounted part shorts out another mounted part](short-3.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-4` Power to ground through low-value resistors](short-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SHORT-4` Power to ground through low-value resistors](short-4.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`SHORT-5` Supply pin shorted to ground, or ground pin to a rail](short-5.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`SHORT-6` Input shorted to ground or power without a resistor](short-6.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`SHORT-7` IO pins shorted together](short-7.md) | warning | <span class="berc-dot berc-done">●</span> done |

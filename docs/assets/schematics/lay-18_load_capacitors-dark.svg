@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="173.16mm" height="57.18mm" viewBox="2627 2706 17316 5718" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:end}.e{fill:#ECECEC;text-anchor:middle}.f{fill:#D0D0D0;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="56" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M8636 7620h-127m635 0h127M19050 4064v127m0 3683v127M3810 7874v127M3556 3810h-127m635 0h127m4699 254v127m5080-127v127m0 3683v127"/>
+<use href="#a" x="19050" y="3556"/>
+<use href="#b" x="19050" y="7366"/>
+<use href="#b" x="3810" y="7366"/>
+<use href="#a" x="8890" y="3556"/>
+<use href="#a" x="13970" y="3556"/>
+<use href="#b" x="13970" y="7366"/>
+<g transform="scale(1.15 1)">
+<text x="7554" y="7683" class="b">1</text>
+<text x="7455" y="7584" class="c">1</text>
+<text x="7907" y="7683" class="d">2</text>
+<text x="8007" y="7584" class="c">2</text>
+<text x="7510" y="7049" class="e">Y2</text>
+<text x="7510" y="7303" class="f">16MHz</text>
+<text x="16786" y="3747" class="e">R1</text>
+<text x="16786" y="4001" class="f">10k</text>
+<text x="16786" y="7557" class="e">C4</text>
+<text x="16786" y="7811" class="f">12p</text>
+<text x="3534" y="7557" class="e">R2</text>
+<text x="3534" y="7811" class="f">10k</text>
+<text x="3137" y="3874" class="b">1</text>
+<text x="3037" y="3774" class="c">1</text>
+<text x="3490" y="3874" class="d">2</text>
+<text x="3590" y="3774" class="c">2</text>
+<text x="3092" y="3239" class="e">Y1</text>
+<text x="3092" y="3492" class="f">16MHz</text>
+<text x="7951" y="3747" class="e">C1</text>
+<text x="7951" y="4001" class="f">12p</text>
+<text x="12369" y="3747" class="e">C2</text>
+<text x="12369" y="4001" class="f">12p</text>
+<text x="12369" y="7557" class="e">C3</text>
+<text x="12369" y="7811" class="f">12p</text>
+<text x="3313" y="7268" class="e">SIG</text>
+<text x="16565" y="3458" class="e">SIG</text>
+<text x="16565" y="4220" class="e">GND</text>
+<text x="16565" y="7268" textLength="896" lengthAdjust="spacingAndGlyphs" class="e">XTAL2_OUT</text>
+<text x="16565" y="8030" class="e">GND</text>
+<text x="12148" y="8030" class="e">GND</text>
+<text x="3644" y="3839" textLength="896" lengthAdjust="spacingAndGlyphs" class="e">XTAL1_OUT</text>
+<text x="2982" y="3839" class="e">XTAL1_IN</text>
+<text x="12148" y="4220" class="e">GND</text>
+<text x="3313" y="8030" class="e">GND</text>
+<text x="12148" y="3458" textLength="896" lengthAdjust="spacingAndGlyphs" class="e">XTAL1_OUT</text>
+<text x="8062" y="7649" textLength="896" lengthAdjust="spacingAndGlyphs" class="e">XTAL2_OUT</text>
+<text x="7399" y="7649" class="e">XTAL2_IN</text>
+<text x="7730" y="4220" class="e">GND</text>
+<text x="12148" y="7268" class="e">XTAL2_IN</text>
+<text x="7730" y="3458" class="e">XTAL1_IN</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-3590" y="19014" class="c">2</text>
+<text x="-6903" y="19014" class="c">2</text>
+<text x="-6903" y="3774" class="c">2</text>
+<text x="-3590" y="8854" class="c">2</text>
+<text x="-3590" y="13934" class="c">2</text>
+<text x="-6903" y="13934" class="c">2</text>
+</g>
+</svg>

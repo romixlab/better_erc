@@ -156,6 +156,21 @@ pub struct Strap {
     /// The voltages a strap of more than two levels is read at, lowest first; empty for a plain high or low
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub windows: Vec<StrapWindow>,
+    /// The level at which the part does not start as a finished board needs it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wrong: Option<WrongLevel>,
+}
+
+/// The level of a strap that is only for service, or for another supply than the part has
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WrongLevel {
+    pub level: StrapLevel,
+    /// What it does, as the end of a sentence: `the chip starts its ROM bootloader instead of the flash`
+    pub effect: String,
+    /// It starts the ROM bootloader, so something on the board should be able to set it
+    #[serde(default)]
+    pub starts_rom: bool,
 }
 
 /// The range of voltages at a strap pin that the part reads as one mode, as shares of the pin's supply
@@ -197,6 +212,17 @@ pub enum RfDc {
     BlockOrZero,
     /// The part takes its supply through the pin, over a choke, and the signal goes on through a series capacitor
     Supplied,
+}
+
+/// How long a reset input has to stay low after the supplies are valid
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResetHold {
+    /// Seconds
+    pub seconds: f64,
+    /// The highest voltage at which the rising input ends the reset, volts
+    pub released_at: f64,
+    pub doc: String,
 }
 
 /// The datasheet facts of some pins of a part
@@ -242,6 +268,9 @@ pub struct PinData {
     /// A reset that the datasheet wants held until every supply of the part is valid
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub held_until_powered: Option<bool>,
+    /// How long the datasheet wants this reset held after the supplies are valid
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reset_hold: Option<ResetHold>,
     /// The chip select of the memory a boot ROM starts the part from, where it has no flash of its own
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub boot_select: Option<bool>,
@@ -293,8 +322,21 @@ pub struct PinData {
     /// What the datasheet says of DC at an RF pin
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rf_dc: Option<RfDc>,
+    /// What the maker says of a capacitor on a reset input, where the usual one straight on the pin is wrong
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reset_capacitor: Option<ResetCapacitor>,
     /// Document, table and page of everything above that names none
     pub doc: String,
+}
+
+/// Where the capacitor of a reset input goes that takes none straight on the pin
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ResetCapacitor {
+    /// On the far side of a series resistor: a programmer has to move the pin fast
+    BehindResistor,
+    /// Nowhere: the input needs a fast edge
+    None,
 }
 
 /// The kind of part a required network is made of
@@ -619,6 +661,9 @@ pub struct CardDetect {
     /// How many solder pads the one contact has, for a switch to the shell
     #[serde(default = "one")]
     pub pads: u8,
+    /// Whether the switch is closed with a card in the socket, and open without one; `false` for the reverse
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub closed_with_card: Option<bool>,
     pub doc: String,
 }
 
@@ -846,7 +891,22 @@ pub struct EthernetPhy {
     /// The delay the PHY adds to RX_CLK, which clocks the data to the MAC, out of reset
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rgmii_rx_delay: Option<RgmiiSkew>,
+    /// The supply that the datasheet wants the centre taps on, for [`CentreTaps::Supply`]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tap_supply: Option<TapSupply>,
     /// Of `lines` and `centre_taps`
+    pub doc: String,
+}
+
+/// The supply for the centre taps of a PHY whose line drivers get their bias through them
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TapSupply {
+    /// The analog supply pins of the PHY, by name: the taps may be on their rail
+    pub pins: Vec<String>,
+    /// The voltage of any other supply the datasheet allows for them, volts, as `min` and `max`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub volts: Option<Figure>,
     pub doc: String,
 }
 
@@ -910,6 +970,9 @@ pub struct Magnetics {
     /// Which pads or contacts each pair of the PHY's side goes to
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub windings: Vec<Winding>,
+    /// The pad that the termination inside a jack returns to; `shell` when it is the jack's metal shell
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub termination: Option<String>,
     pub doc: String,
 }
 
@@ -971,7 +1034,35 @@ pub struct PoweredDevice {
     /// Absent when the datasheet allows the pin open
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub classification: Option<PoeResistor>,
+    /// The power classes by the resistor that selects them
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classes: Option<PoeClasses>,
     pub doc: String,
+}
+
+/// The table of classification resistors of a PoE powered device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PoeClasses {
+    /// The pin the resistor is on, by name
+    pub pin: String,
+    /// The pin at its other end, by name
+    pub to: String,
+    pub rows: Vec<PoeClass>,
+    pub doc: String,
+}
+
+/// One class of a PoE powered device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PoeClass {
+    pub class: u8,
+    /// The nominal resistor, ohms; absent for the class of an open pin
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ohms: Option<f64>,
+    /// The highest power the device may draw, watts; absent for a class that the datasheet forbids
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub watts: Option<f64>,
 }
 
 /// Pins of an FPGA that its configuration reads or drives, and what the guide wants outside
@@ -989,6 +1080,69 @@ pub struct ConfigPins {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pull_down_max: Option<f64>,
     pub doc: String,
+}
+
+/// The general I/O pins of an FPGA that one supply feeds
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct IoBank {
+    /// The supply pin
+    pub supply: String,
+    pub pins: Vec<PinRange>,
+    pub doc: String,
+}
+
+/// Numbered pins, `GPIOL_62` to `GPIOL_75`
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PinRange {
+    /// What stands before the number
+    pub prefix: String,
+    pub first: u16,
+    pub last: u16,
+}
+
+impl IoBank {
+    /// Whether a pin of this name is in the bank and has no other function: `GPIOL_62`, not `GPIOL_24_CLK0`
+    pub fn has_plain(&self, name: &str) -> bool {
+        self.pins.iter().any(|range| {
+            name.strip_prefix(range.prefix.as_str())
+                .and_then(|number| number.parse::<u16>().ok())
+                .is_some_and(|number| (range.first..=range.last).contains(&number))
+        })
+    }
+}
+
+/// How the mode pins of an FPGA choose where its configuration comes from
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigModes {
+    /// The chip select of the flash memory that the FPGA loads itself from
+    pub flash_select: String,
+    /// The level a mode pin reads with nothing outside
+    pub open: StrapLevel,
+    /// The highest resistance, ohms, that is sure to take a mode pin to the other level than `open`, against the pull
+    /// inside
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub against_open_max: Option<f64>,
+    #[serde(rename = "mode")]
+    pub modes: Vec<ConfigMode>,
+    pub doc: String,
+}
+
+/// One configuration mode of an FPGA and the levels of the mode pins that select it
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConfigMode {
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub high: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub low: Vec<String>,
+    /// The data lines to the flash memory that the FPGA reads in this mode; none for a mode in which a controller or
+    /// a cable sends the configuration
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub flash_data: Vec<String>,
 }
 
 /// The pins of a USB hub that configure it, and its ports
@@ -1010,6 +1164,26 @@ pub struct UsbHub {
     /// The number of ports with soldered devices, port 1 first, as a binary number, its lowest bit first
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub non_removable: Vec<String>,
+    /// The mode pin that makes a hub that reads its straps report itself as bus-powered when it is high, and as
+    /// self-powered when it is low
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bus_powered_when_high: Option<String>,
+    /// Pull-ups on both data lines of a port turn the port off at reset
+    #[serde(default)]
+    pub lines_high_disable: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub charging: Option<HubCharging>,
+    pub doc: String,
+}
+
+/// The straps of a USB hub that let a port charge a device
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HubCharging {
+    /// The strap of each port, on when it is high, port 1 first
+    pub pins: Vec<String>,
+    /// The current that VBUS of such a port has to give, amperes
+    pub amps: f64,
     pub doc: String,
 }
 
@@ -1055,6 +1229,24 @@ pub enum ErratumWhen {
     BusWithoutHeldReset { bus: Vec<String>, reset: String },
     /// The part is the controller of an I2C bus
     I2cController,
+    /// One connector carries all of TMS, TCK, TDI and TDO, while the test reset `reset` serves another purpose
+    JtagWithoutReset { reset: String },
+    /// Nothing but capacitors is on the pin `reference`, which the reference buffer inside the part then drives, while
+    /// one of the `signal` pins carries a signal
+    OwnReferenceBesideSignal {
+        reference: String,
+        signal: Vec<String>,
+    },
+    /// The pin `backup` has the net of one of the `supply` pins (`shared`), or a supply of its own, while a crystal on
+    /// the `crystal` pins shows that the backup domain is in use
+    BackupSupply {
+        backup: String,
+        supply: Vec<String>,
+        crystal: Vec<String>,
+        shared: bool,
+    },
+    /// An Ethernet PHY is on one of the pins
+    PhyOn { pins: Vec<String> },
 }
 
 /// A documented fault of the silicon, with the circuit it shows in
@@ -1192,6 +1384,76 @@ pub struct PartData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub rom_interfaces: Vec<RomInterface>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub config_modes: Option<ConfigModes>,
+    #[serde(default, rename = "io_bank", skip_serializing_if = "Vec::is_empty")]
+    pub io_banks: Vec<IoBank>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transformer: Option<ConverterTransformer>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary_sense: Option<PrimarySense>,
+    /// The mark of a precision part or grade
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub precision: Option<PrecisionGrade>,
+    /// What is printed on the part where its number does not fit
+    #[serde(default, rename = "marking", skip_serializing_if = "Vec::is_empty")]
+    pub markings: Vec<Marking>,
+    /// Whether the supplies of the part may come up in any order
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub any_supply_order: Option<Behaviour>,
+}
+
+/// The transformer or coupled inductor of a switching converter
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConverterTransformer {
+    /// The inductance of the primary winding, henries
+    pub primary: Figure,
+    /// The turns of the primary winding for each turn of the main secondary one
+    pub ratio: Figure,
+}
+
+/// A flyback converter with its switch inside that measures its output at the primary winding, without an optocoupler.
+/// Its output voltage is `vref` times the feedback resistor over the reference resistor, divided by the turns ratio,
+/// less the drop of the rectifier. The figure `on_time_min` belongs to it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrimarySense {
+    /// The pin with the feedback resistor to the switching node, by name
+    pub feedback: String,
+    /// The pin with the reference resistor to ground, by name
+    pub reference: String,
+    pub vref: Figure,
+    /// The shortest time the switch stays off, seconds
+    pub off_time_min: Figure,
+    /// The lowest peak current of the switch, amperes
+    pub peak_min: Figure,
+    /// The absolute maximum voltage of the switching node
+    pub switch_max: Figure,
+    pub doc: String,
+}
+
+/// The mark of a part that its maker sells as a precision part, or as the better grade of its family
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PrecisionGrade {
+    /// The part numbers of the entry that are of that grade, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// Where the datasheet says so
+    pub doc: String,
+}
+
+/// The codes printed on the parts of some order codes
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Marking {
+    /// The part numbers of the entry that carry it, all when empty: a code is often for one package
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// As the datasheet writes them; a part carries one of them. `%` stands for a character that tells the factory
+    pub codes: Vec<String>,
+    pub doc: String,
 }
 
 /// What a capacitor keeps of its capacitance at a DC voltage, by its maker's curve

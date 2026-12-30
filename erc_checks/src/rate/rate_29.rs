@@ -1,13 +1,15 @@
 //! `RATE-29` Zero-ohm jumper above its current rating
 
 use crate::component::{SAME_REL, candidates, case_code};
-use crate::losses::{SeriesCurrent, assumed, series_current};
+use crate::losses::{SeriesCurrent, assumed, parallel_current};
 use crate::meta::*;
+use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::LinkKind;
 use erc_analysis::package::{CaseSize, Package};
 use erc_analysis::value::format_si;
-use erc_model::{PartId, Provenance, Unit};
+use erc_model::{NetId, PartId, Provenance, Unit};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Rate29;
 
@@ -71,13 +73,19 @@ impl Check for Rate29 {
     }
 
     /// Each fitted 0 Ω resistor in series with a supply whose current the project states: the current against the
-    /// lowest rating of its MPNs, else the usual one of its case
+    /// lowest rating of its MPNs, else the usual one of its case. Those between the same two nets share the current,
+    /// so it counts against the sum of their ratings.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        cx.feeds()
-            .links
-            .iter()
-            .filter(|l| l.kind == LinkKind::Resistor && l.ohms == Some(0.0))
-            .filter_map(|l| judge(cx, l.part))
+        let mut jumpers: BTreeMap<(NetId, NetId), BTreeSet<PartId>> = BTreeMap::new();
+        for l in &cx.feeds().links {
+            if l.kind == LinkKind::Resistor && l.ohms == Some(0.0) {
+                let ends = (l.a.min(l.b), l.a.max(l.b));
+                jumpers.entry(ends).or_default().insert(l.part);
+            }
+        }
+        jumpers
+            .values()
+            .filter_map(|parts| judge(cx, parts))
             .collect()
     }
 }
@@ -122,38 +130,66 @@ fn rated(cx: &Ctx, part: PartId) -> Option<Rated> {
     })
 }
 
-fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
-    let SeriesCurrent { stated, from, to } = series_current(cx, part)?;
-    let rated = rated(cx, part)?;
-    if stated.amperes <= rated.amperes * (1.0 + SAME_REL) {
+fn judge(cx: &Ctx, parts: &BTreeSet<PartId>) -> Option<Finding> {
+    let SeriesCurrent { stated, from, to } = parallel_current(cx, parts)?;
+    let ratings: Vec<(PartId, Rated)> = parts
+        .iter()
+        .map(|part| Some((*part, rated(cx, *part)?)))
+        .collect::<Option<_>>()?;
+    let together: f64 = ratings.iter().map(|(_, r)| r.amperes).sum();
+    if stated.amperes <= together * (1.0 + SAME_REL) {
         return None;
     }
     let b = cx.board();
-    let limit = format_si(rated.amperes, Unit::Ampere);
-    let limit = match rated.by_case {
-        Some(case) => format!("a 0 Ω chip of case {case} is usually rated for {limit}"),
-        None => format!("it is rated for {limit}"),
+    let limit = format_si(together, Unit::Ampere);
+    let who = designators(cx, parts.iter().copied());
+    let (from_name, to_name) = (&b.net(from).name, &b.net(to).name);
+    let current = stated.describe(cx);
+    let message = match &ratings[..] {
+        [(_, one)] => {
+            let limit = match one.by_case {
+                Some(case) => format!("a 0 Ω chip of case {case} is usually rated for {limit}"),
+                None => format!("it is rated for {limit}"),
+            };
+            format!(
+                "0 Ω resistor {who} between {from_name} and {to_name} carries the {current}, and {limit}"
+            )
+        }
+        several => {
+            let ratings = if several.iter().any(|(_, r)| r.by_case.is_some()) {
+                "usual ratings"
+            } else {
+                "ratings"
+            };
+            format!(
+                "0 Ω resistors {who} side by side between {from_name} and {to_name} carry the {current}, and their {ratings} add up to {limit}"
+            )
+        }
     };
-    let finding = cx
-        .finding(&META)
-        .part(part)
-        .nets([from, to])
-        .message(format!(
-            "0 Ω resistor {} between {} and {} carries the {}, and {limit}",
-            b.part(part).designator,
-            b.net(from).name,
-            b.net(to).name,
-            stated.describe(cx),
-        ));
-    Some(
-        stated
-            .state(cx, finding)
+    let mut finding = stated.state(
+        cx,
+        cx.finding(&META)
+            .parts(parts.iter().copied())
+            .nets([from, to])
+            .message(message),
+    );
+    for (part, rated) in ratings {
+        // Two of one part number or case have ratings of the same name
+        let name = if parts.len() > 1 {
+            format!("{} {}", b.part(part).designator, rated.name)
+        } else {
+            rated.name
+        };
+        finding = finding
             .fact(
-                rated.name.as_str(),
+                name.as_str(),
                 format_si(rated.amperes, Unit::Ampere),
                 rated.source,
             )
-            .input(rated.name.as_str(), rated.amperes)
+            .input(name, rated.amperes);
+    }
+    Some(
+        finding
             .fix("a larger case, a jumper with a higher rated current, or a copper bridge or solder jumper")
             .build(),
     )
@@ -181,6 +217,19 @@ mod tests {
                 "RATE-29:net +5V|net +5V_A|part R1",
                 "RATE-29:net +5V|net +5V_B|part R2",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn jumpers_side_by_side() {
+        // R1 and R2 are 0402 at 3 A, rated for 1 A each. Right: R3 and R4, 0805 at 3 A, rated for 2 A each; R5 with R6
+        // of 10 Ω beside it is not judged
+        let name = "rate-29_parallel_jumpers";
+        let found = fingerprints_with(&Rate29, name, &with_project(name));
+        assert_eq!(
+            found,
+            ["RATE-29:net +5V|net +5V_A|part R1|part R2"],
             "{found:?}"
         );
     }

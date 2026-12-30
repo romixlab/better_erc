@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-12 |
-
-**Missing:** a GPIO held high only by a pull-up or rail.
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-12 |
 
 **Data it needs:** graph, part classes, rail voltages, pin roles, pin functions, part data, signal following. **Folds in:** [`LVL-10`](../lvl/lvl-10.md).
 
@@ -20,7 +18,7 @@
 
 **Example.** A 5 V-pulled open-drain fault line from a motor driver on PA4 of an STM32G0B1: PA4 is the one TT_a pin of the package, 3.6 V tolerant, while every neighbouring pin is FT (STM32G0B1 Tables 11, 12). Moving the line one pin over removes the problem.
 
-**How to check.** For nets at 5 V (`NET-5`) on controller pins, look up the pin's absolute maximum. If the level is above it and an unused pin takes the level, the finding names up to three such pins. It then stands in for the finding of `LVL-10` on the same line. If an alternate function is chosen for the pin, the other pin must have it too. Pins with a reset, boot or debug function are not offered.
+**How to check.** For nets at 5 V (`NET-5`) on controller pins, look up the pin's absolute maximum. If the level is above it and an unused pin takes the level, the finding names up to three such pins. It then stands in for the finding of `LVL-10` on the same line. If an alternate function is chosen for the pin, the other pin must have it too. Pins with a reset, boot or debug function are not offered. A pin that the symbol names by a function (`PA4/SPI1_NSS`) counts as well as a plain GPIO; the pins of a crystal do not.
 
 A resistor or a clamp diode that limits the current counts as in `LVL-10`; `own_clamp_current` and `clamp_resistor` are chosen values. Where no unused pin takes the level, this check says nothing. A part without pin limits in the part database is not checked.
 
@@ -42,6 +40,25 @@ Set them in the project file under `[checks."MUX-8"]`, or for one run with `--se
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only MUX-8` reports on it.
+
+### `mux-8_named_functions`
+
+<div class="berc-sheet" markdown>
+![The test schematic mux-8_named_functions](../../assets/schematics/mux-8_named_functions.svg#only-light){ width="1247" }
+![The test schematic mux-8_named_functions](../../assets/schematics/mux-8_named_functions-dark.svg#only-dark){ width="1247" }
+</div>
+
+```text
+  error      MUX-8 #1mz     +5V puts 5 V on U1.15 (PA1/ADC1_IN1) and U1.20 (PA4/SPI1_NSS), above the absolute maximum of 4 V, while U1.34 (PB13) would take it and is free
+                            net +5V, net /SLAVE_CS, part U1
+                            related: net +3V3, pin U1.15, pin U1.20, pin U1.34
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            +5V voltage = 5 V (derived voltage from the net name)
+                            U1.15 supply = +3V3 (partdb builtin:st/stm32f103xc-xe.toml STM32F103xC/xD/xE)
+                            U1.15 absolute maximum = 4 V (partdb builtin:st/stm32f103xc-xe.toml STM32F103xC/xD/xE)
+                            fix: move the signal to a pin that takes the voltage, and use that pin as a digital input or open drain without its internal pull
+                            input in1:5a5e0b7ef766be7c
+```
 
 ### `mux-8_tolerant_pins`
 

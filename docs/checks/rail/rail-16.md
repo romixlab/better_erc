@@ -85,6 +85,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:5e729baea3e1d7f9
 ```
 
-RAIL-16 also fires on the test schematics of other checks: `rail-17_open_mode_pins`.
+RAIL-16 also fires on the test schematics of other checks: `dec-6_set_frequency`, `rail-17_open_mode_pins`.
 
 <!-- berc:generated-end -->

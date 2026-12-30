@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-4, NET-7 |
 
-**Missing:** translators with internal pull-ups only; parts without VIH data.
+**Missing:** parts without VIH data.
 
 **Data it needs:** graph, part classes, rails, rail voltages, pin thresholds.
 
@@ -22,7 +22,7 @@
 
 **How to check.** For each I2C translator found by `NET-4`, an IC or a MOSFET per line, read VIH of every device on the high side (`NET-7`) and compare it with the low-side pull-up voltage minus `margin`. Also check that no high-side device needs its pull-up at its own VDD for some other reason (a 5 V tolerance limit on the low side is then irrelevant, as the bus never exceeds the low rail).
 
-The check reports nothing when a part on the high side has no VIH in the part database, when that side has a connector or a second translator, or when a side has no pull-up resistors on the board. Isolators are left out. The `margin` of 0.1 is a chosen value.
+The check reports nothing when a part on the high side has no VIH in the part database, when that side has a connector or a second translator, or when a side has no pull-ups. The pull-ups inside a translator such as the TXS0102 count, on a side whose lines have no resistors to another rail; the bus then needs resistors once the translator is gone. Isolators are left out. The `margin` of 0.1 is a chosen value.
 
 **Fix.** Remove the translator, pull the whole bus to the lower rail, and note the threshold assumption in the schematic so a later part swap does not break it.
 
@@ -68,6 +68,29 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U2.6 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
                             fix: pull the whole bus up to +1V8 and drop U1, with a note on the sheet that a later part must accept that level
                             input in1:57d7df0987a458ee
+```
+
+### `lvl-3_inner_pull_ups`
+
+<div class="berc-sheet" markdown>
+![The test schematic lvl-3_inner_pull_ups](../../assets/schematics/lvl-3_inner_pull_ups.svg#only-light){ width="997" }
+![The test schematic lvl-3_inner_pull_ups](../../assets/schematics/lvl-3_inner_pull_ups-dark.svg#only-dark){ width="997" }
+</div>
+
+```text
+  suggestion LVL-3 #evd     U2 translates I2C from +1V8 (1.8 V) to +3V3 (3.3 V), but U3 reads 1.2 V as high: one bus at 1.8 V would do without U2
+                            net /SCL_PWR_H, net /SDA_PWR_H, part U2
+                            related: net +1V8, net +3V3, part U3
+                            +1V8 voltage = 1.8 V (derived voltage from the net name)
+                            U2.3 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U2.4 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            U2.7 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U2.8 = pull-up inside the part (partdb builtin:ti/txs0102.toml TXS0102)
+                            U3.5 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            U3.6 VIH = 1.2 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            fix: pull the whole bus up to +1V8 with resistors of its own and drop U2, with a note on the sheet that a later part must accept that level
+                            input in1:14a8d83c3a686cc9
 ```
 
 <!-- berc:generated-end -->

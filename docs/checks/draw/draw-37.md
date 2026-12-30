@@ -6,25 +6,25 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-26 |
 
-**Missing:** notes about a block, free texts and lists; where the leader ends.
+**Missing:** notes about a block, notes that start as a list; whether a leader that ends at a wire or a label ends at the right one.
 
 **Data it needs:** drawing geometry.
 
 <!-- berc:facts-end -->
 
-**Looks at.** Text boxes, graphic lines, symbols.
+**Looks at.** Text boxes, free texts, graphic lines, symbols.
 
-**What it catches.** A note box about one part of its sheet that stands more than `beside` away from the part and has no leader. One candidate per sheet, with all such notes.
+**What it catches.** A note box or a free text about one part of its sheet that stands more than `beside` away from the part and has no leader, or one that ends at another part. One candidate per sheet, with all such notes.
 
 **Why it matters.** A note about a part that does not point at it makes the reader match references by eye.
 
-**How to check.** A note is about a part when its text starts with the part's reference, after its kind if it names one (`Critical: Q1 ...`), and names no other part of the sheet. The distance runs from the box to the nearest thing drawn of the part. A leader is a dotted or dashed line of any colour that starts on the box's border and ends away from any note box. A note that frames the part, or is grouped with it, needs none.
+**How to check.** A note is about a part when its text starts with the part's reference, after its kind if it names one (`Critical: Q1 ...`), and names no other part of the sheet. A free text of three words or fewer is a caption, no note. The distance runs from the note to the nearest thing drawn of the part. A leader is a dotted or dashed line of any colour that starts on the border of a note box and ends away from any note box, or that starts beside a free text and ends at a part, a label or a wire. It ends at another part when that part, and not the note's, is within a grid step of its tip. A note that frames the part, or is grouped with it, needs none.
 
 The default of `beside` (10 mm) is a chosen value, not taken from a standard.
 
-**Fix.** Draw a dotted leader from the note box to the part, or move the note beside it.
+**Fix.** Draw a dotted leader from the note to the part, or move the note beside it.
 
-**Scope.** Notes that only mention a part, name several, or start as a list are left out, and so are free texts and notes about a block. Where the leader ends is not checked here.
+**Scope.** Notes that only mention a part, name several, or start as a list are left out, and so are notes about a block. A leader that ends at a wire or a label is taken as right.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -34,11 +34,25 @@ Set them in the project file under `[checks."DRAW-37"]`, or for one run with `--
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `DRAW-37.beside` | 10 mm | a note box no farther than this from its part stands beside it and needs no leader |
+| `DRAW-37.beside` | 10 mm | a note no farther than this from its part stands beside it and needs no leader |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRAW-37` reports on it.
+
+### `draw-37_free_texts`
+
+<div class="berc-sheet" markdown>
+![The test schematic draw-37_free_texts](../../assets/schematics/draw-37_free_texts.svg#only-light){ width="2231" }
+![The test schematic draw-37_free_texts](../../assets/schematics/draw-37_free_texts-dark.svg#only-dark){ width="2231" }
+</div>
+
+```text
+  suggestion DRAW-37 #djc   2 notes about a part on the sheet, away from it and with no leader to it: text box "R2 must stay an anti-sur..." (R2, its leader ends at R3), text "R1 must stay an anti-sur..." (R1, 40.22 mm away)
+                            sheet /, item text "R1 must stay an anti-sur...", item text box "R2 must stay an anti-sur..."
+                            related: part R1, part R2, part R3
+                            fix: draw a dotted leader from the note to the part, or move the note beside it
+```
 
 ### `draw-37_note_without_leader`
 

@@ -1,13 +1,16 @@
 //! The copper of a board file: the shapes of pads, tracks and vias, the fills of zones, how far apart two of them are,
-//! and what lies near a place on the board. A place is an outline of corners, or one point. A zone that was never
-//! filled counts by its outline.
+//! and what lies near a place on the board. A place is an outline of corners, or one point. A zone without a fill, or
+//! with one older than the copper around it, counts by its outline.
 
 use super::lay_12::{TEARDROP, copper_layers, holds, lists};
 use draw_check::{Rect, Segment};
 use erc_analysis::outline;
 use erc_model::footprint::rotate;
-use erc_model::layout::{FootprintId, Geom, Layout, Pad, Pt, Shape, Track, Via, Zone};
+use erc_model::layout::{
+    Footprint, FootprintId, Geom, Layout, Pad, Pt, Shape, Track, Via, Zone, ZoneFill,
+};
 use erc_model::pt_mm;
+use std::collections::BTreeSet;
 use std::f64::consts::TAU;
 use std::ops::RangeInclusive;
 
@@ -29,7 +32,7 @@ const PIECE_NM: f64 = 1_000_000.0;
 
 /// One piece of copper: everything within `radius` of a line through `points`, or of the area they enclose
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Copper {
+pub(crate) struct Copper {
     pub points: Vec<Pt>,
     pub radius: i64,
     /// The points enclose an area, which is copper too
@@ -38,7 +41,7 @@ pub(super) struct Copper {
 
 /// The gap between two pieces of copper, nm, negative where they overlap, and a point on each where it is
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(super) struct Near {
+pub(crate) struct Near {
     pub gap: f64,
     pub from: Pt,
     pub to: Pt,
@@ -200,7 +203,7 @@ fn pieces(s: Segment, longest: f64) -> impl Iterator<Item = Segment> {
 
 /// An area with many corners, such as the fill of a zone. Its edges are kept by the rows across it that they run
 /// through, so that a look at one place reads few of them.
-pub(super) struct Area {
+pub(crate) struct Area {
     edges: Vec<Segment>,
     /// By row from the top: which edges
     rows: Vec<Vec<usize>>,
@@ -233,6 +236,19 @@ impl Area {
 
     pub fn bbox(&self) -> Rect {
         self.bbox
+    }
+
+    /// How much it covers, mm²; a hole cut into the outline by a slit is left out
+    pub fn covers_mm2(&self) -> f64 {
+        // From a corner of its own, so that the products keep their digits
+        let from = self.bbox.min;
+        let turn = |a: Pt, b: Pt| {
+            let (ax, ay) = ((a.x - from.x) as f64, (a.y - from.y) as f64);
+            let (bx, by) = ((b.x - from.x) as f64, (b.y - from.y) as f64);
+            ax * by - bx * ay
+        };
+        let twice: f64 = self.edges.iter().map(|e| turn(e.a, e.b)).sum();
+        twice.abs() / 2.0 / super::NM_PER_MM.powi(2)
     }
 
     fn rows_across(&self, place: Rect) -> RangeInclusive<usize> {
@@ -343,8 +359,17 @@ impl Area {
     }
 }
 
-/// Copper of a zone on one layer: one polygon of its fill, or its outline where the zone was never filled
-pub(super) struct Pour<'l> {
+/// Why a zone counts by its outline
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Unfilled {
+    /// The zone was never filled
+    Missing,
+    /// The fill lies over copper of other nets: it is older than that copper
+    Stale,
+}
+
+/// Copper of a zone on one layer: one polygon of its fill, or its outline where that fill is missing or stale
+pub(crate) struct Pour<'l> {
     pub zone: &'l Zone,
     pub layer: &'l str,
     /// The area is the fill, not the outline
@@ -354,35 +379,88 @@ pub(super) struct Pour<'l> {
 
 /// What the zones of a board pour on its copper layers, rule areas left out
 pub(super) fn pours(layout: &Layout) -> Vec<Pour<'_>> {
+    pours_and_gaps(layout).0
+}
+
+/// The pours, and each zone that counts by its outline, by its net or name
+pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfilled, &str)>) {
     let layers = stack(layout);
     let mut out = Vec::new();
+    let mut gaps = BTreeSet::new();
     for zone in all_zones(layout).filter(|z| z.keepout.is_empty()) {
-        let copper = zone.fills.iter().filter(|f| f.layer.ends_with(".Cu"));
-        out.extend(copper.filter_map(|fill| {
-            Some(Pour {
+        let copper: Vec<(&ZoneFill, Area)> = zone
+            .fills
+            .iter()
+            .filter(|f| f.layer.ends_with(".Cu"))
+            .filter_map(|f| Some((f, Area::new(f.corners().collect())?)))
+            .collect();
+        // One that was filled and has no polygon came out empty: there is no copper
+        let why = if zone.fills.is_empty() && !zone.filled {
+            Unfilled::Missing
+        } else if !is_teardrop(zone)
+            && copper
+                .iter()
+                .any(|(f, a)| is_stale(layout, zone, &f.layer, a))
+        {
+            Unfilled::Stale
+        } else {
+            out.extend(copper.into_iter().map(|(fill, area)| Pour {
                 zone,
                 layer: &fill.layer,
                 filled: true,
-                area: Area::new(fill.corners().collect())?,
+                area,
+            }));
+            continue;
+        };
+        if !is_teardrop(zone) {
+            let name = zone.net_name.as_deref().or(zone.name.as_deref());
+            gaps.insert((why, name.filter(|n| !n.is_empty()).unwrap_or("no net")));
+        }
+        let on = layers.iter().filter(|l| lists(&zone.layers, l));
+        out.extend(on.filter_map(|layer| {
+            Some(Pour {
+                zone,
+                layer,
+                filled: false,
+                area: Area::new(zone.outline.clone())?,
             })
         }));
-        if zone.fills.is_empty() {
-            let on = layers.iter().filter(|l| lists(&zone.layers, l));
-            out.extend(on.filter_map(|layer| {
-                Some(Pour {
-                    zone,
-                    layer,
-                    filled: false,
-                    area: Area::new(zone.outline.clone())?,
-                })
-            }));
-        }
     }
-    out
+    (out, gaps)
+}
+
+/// Whether the middle of a track, via or pad of another net lies inside a fill: KiCad would have kept the fill off
+/// it, so the copper came later. Items without a net and the pads of net ties say nothing.
+fn is_stale(layout: &Layout, zone: &Zone, layer: &str, fill: &Area) -> bool {
+    let named = |net: &Option<String>| net.as_deref().is_some_and(|n| !n.is_empty());
+    if !named(&zone.net_name) {
+        return false;
+    }
+    let foreign = |net: &Option<String>| named(net) && *net != zone.net_name;
+    let ties = |f: &Footprint| !f.net_tie_pad_groups.is_empty();
+    let middle = |t: &Track| {
+        t.mid
+            .unwrap_or_else(|| at(Segment::new(t.start, t.end), 0.5))
+    };
+    layout
+        .tracks
+        .iter()
+        .any(|t| t.layer == layer && foreign(&t.net_name) && fill.holds(middle(t)))
+        || layout
+            .vias
+            .iter()
+            .any(|v| foreign(&v.net_name) && via_on(v, layer) && fill.holds(v.at))
+        || layout.pads.iter().any(|p| {
+            foreign(&p.net_name)
+                && p.kind != "np_thru_hole"
+                && lists(&p.layers, layer)
+                && fill.holds(p.at)
+                && !ties(layout.footprint(p.footprint))
+        })
 }
 
 /// The zones of the board and those that footprints bring
-fn all_zones(layout: &Layout) -> impl Iterator<Item = &Zone> {
+pub(super) fn all_zones(layout: &Layout) -> impl Iterator<Item = &Zone> {
     let brought = layout.footprints.iter().flat_map(|f| &f.zones);
     layout.zones.iter().chain(brought)
 }
@@ -839,6 +917,15 @@ mod tests {
     }
 
     #[test]
+    fn what_an_area_covers() {
+        let square = Area::new(square(100.0, 100.0, 5.0)).unwrap();
+        assert!((square.covers_mm2() - 100.0).abs() < 1e-6);
+        // 40 by 40 mm, less the hole of 10 by 10 mm and the teeth
+        let holed = holed().covers_mm2();
+        assert!((1498.0..1500.0).contains(&holed), "{holed}");
+    }
+
+    #[test]
     fn joints_with_an_area() {
         let area = holed();
         // A track that ends 0.05 mm into the hole's edge, one along the edge, and one that goes on
@@ -870,6 +957,55 @@ mod tests {
         assert!(area.nearest_area(&other, 5e6, &|_: &Near| false).is_none());
         let inside = Area::new(square(10.0, 0.0, 1.0)).unwrap();
         assert!(area.nearest_area(&inside, 1.0, &any).unwrap().gap <= 0.0);
+    }
+
+    #[test]
+    fn stale_fills() {
+        let zone = |net: &str, at: f64| Zone {
+            name: None,
+            net_name: Some(net.into()),
+            layers: vec!["F.Cu".into()],
+            outline: square(at, 0.0, 5.0),
+            priority: 0,
+            connect_pads: "thermal".into(),
+            clearance: None,
+            min_thickness: None,
+            thermal_gap: None,
+            thermal_bridge_width: None,
+            keepout: Vec::new(),
+            filled: true,
+            fills: vec![ZoneFill::new("F.Cu", &square(at, 0.0, 4.0)).unwrap()],
+        };
+        let via = |net: &str, at: f64| Via {
+            at: pt_mm(at, 0.0),
+            size: 600_000,
+            drill: 300_000,
+            layers: vec!["F.Cu".into(), "B.Cu".into()],
+            kind: "through".into(),
+            net_name: Some(net.into()),
+        };
+        let empty = Zone {
+            filled: false,
+            fills: Vec::new(),
+            ..zone("/C", 40.0)
+        };
+        let no_copper_left = Zone {
+            fills: Vec::new(),
+            ..zone("/D", 60.0)
+        };
+        let layout = Layout {
+            zones: vec![zone("/A", 0.0), zone("/B", 20.0), empty, no_copper_left],
+            // In a fill of its own net, in one of another net, and beside every fill
+            vias: vec![via("/A", 0.0), via("/A", 20.0), via("/A", 10.0)],
+            ..Layout::default()
+        };
+        let (pours, gaps) = pours_and_gaps(&layout);
+        let filled: Vec<bool> = pours.iter().map(|p| p.filled).collect();
+        assert_eq!(filled, [true, false, false]);
+        // By its outline
+        assert_eq!(pours[1].area.bbox().width(), 10_000_000);
+        let gaps: Vec<(Unfilled, &str)> = gaps.into_iter().collect();
+        assert_eq!(gaps, [(Unfilled::Missing, "/C"), (Unfilled::Stale, "/B")]);
     }
 
     #[test]

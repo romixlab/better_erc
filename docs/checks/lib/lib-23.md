@@ -59,4 +59,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:477309cefaa5d580
 ```
 
+LIB-23 also fires on the test schematics of other checks: `lay-3_uneven_courtyards`.
+
 <!-- berc:generated-end -->

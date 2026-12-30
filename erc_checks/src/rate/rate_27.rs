@@ -334,7 +334,7 @@ fn judge_pulse(cx: &Ctx, pulse: &Pulse) -> Option<Finding> {
 }
 
 /// `23.5 ms`, to three digits
-fn time(seconds: f64) -> String {
+pub(super) fn time(seconds: f64) -> String {
     let (value, unit) = match seconds {
         s if s >= 1.0 => (s, "s"),
         s if s >= 1e-3 => (s * 1e3, "ms"),

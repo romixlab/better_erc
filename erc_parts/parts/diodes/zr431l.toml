@@ -1,0 +1,20 @@
+[docs]
+DS33256 = "Diodes Incorporated ZR431L, DS33256 Rev. 4, April 2015"
+
+[[part]]
+name = "ZR431L"
+match = ["ZR431L*"]
+
+[part.pads]
+names = { 1 = "VREF", 2 = "VZ", 3 = "GND" }
+doc = "DS33256 pin assignments p. 1"
+
+[part.figures]
+junction_max = { max = 125.0, doc = "DS33256 absolute maximum ratings p. 3" }
+theta_ja = { max = 380.0, doc = "DS33256 absolute maximum ratings p. 3, SOT23" }
+
+[[part.pin]]
+names = ["VZ", "K", "CATHODE"]
+abs_max = { volts = 10.0 }
+operating_max = { volts = 10.0 }
+doc = "DS33256 absolute maximum ratings and recommended operating conditions p. 3"

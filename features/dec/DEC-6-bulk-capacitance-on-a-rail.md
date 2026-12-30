@@ -7,4 +7,4 @@ code:
   - erc_checks/src/dec/dec_6.rs
 ---
 
-Missing: a load step where a resistor sets the frequency, on linear and on boost converters; needs of the load itself.
+Missing: a load step on linear regulators and on flyback converters; needs of the load itself.

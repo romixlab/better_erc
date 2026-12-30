@@ -1,0 +1,10 @@
+[nets."+V_A"]
+current = "3 A"
+[nets."+V_B"]
+current = "5 A"
+[nets."+V_C"]
+current = "3 A"
+[nets."+V_D"]
+current = "4 A"
+[nets."+V_E"]
+current = "4 A"

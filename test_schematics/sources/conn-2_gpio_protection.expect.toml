@@ -73,6 +73,10 @@ check = "TEST-4"
 subjects = ["net VBUS"]
 
 [[finding]]
+check = "USB-12"
+subjects = ["part J2", "pin U1.8"]
+
+[[finding]]
 check = "WIRE-8"
 subjects = ["part U1", "pin U1.6"]
 also = ["TEST-1"]

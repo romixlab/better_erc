@@ -1,5 +1,6 @@
 //! `MUX-7` Signal on two pins, or a shared peripheral used twice
 
+use super::mux_7_roles::both_roles;
 use super::mux_pins::{functions, reached, shown, usb_links};
 use crate::meta::*;
 use crate::ser::can_links::can_lines;
@@ -14,7 +15,7 @@ use std::collections::BTreeMap;
 
 pub struct Mux7;
 
-static META: CheckMeta = CheckMeta {
+pub(super) static META: CheckMeta = CheckMeta {
     id: "MUX-7",
     category: "MUX",
     severity: Severity::Error,
@@ -32,7 +33,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// Most parts between an MCU pin and the part it serves: series resistors, a choke, a switch
-const PARTS_MAX: usize = 4;
+pub(super) const PARTS_MAX: usize = 4;
 
 /// The peripherals whose signals serve one line each. A timer channel or a clock output may be wanted on two pins.
 const BUSES: &[&str] = &[
@@ -41,8 +42,8 @@ const BUSES: &[&str] = &[
 ];
 
 /// The signal a pin surely carries, and what says so
-struct Carried<'a> {
-    signal: &'a PeripheralSignal,
+pub(super) struct Carried<'a> {
+    pub signal: &'a PeripheralSignal,
     source: Provenance,
 }
 
@@ -56,11 +57,12 @@ impl Check for Mux7 {
 
     /// The MCU pins that surely carry a signal of a peripheral: by the alternate function chosen in the schematic, or
     /// as the only CAN function of a pin on a transceiver's line. Two of them with one signal of a bus peripheral, on
-    /// two lines, are a finding. So are two peripherals in use, USB by its connector or hub too, that the part
+    /// two lines, are a finding. So is one peripheral in two roles, SPI and I2S or a ULPI PHY and its own USB pins. So are two peripherals in use, USB by its connector or hub too, that the part
     /// database says exclude each other.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let carried = carried(cx);
         let mut out = doubled(cx, &carried);
+        out.extend(both_roles(cx, &carried));
         for (part, entry) in &cx.part_data().entries {
             for group in &entry.data.exclusive {
                 out.extend(excluded(cx, *part, entry, group, &carried));
@@ -74,11 +76,19 @@ impl Check for Mux7 {
 pub(super) fn chosen<'a>(cx: &'a Ctx, pin: PinId) -> Option<&'a PeripheralSignal> {
     let signals = functions(cx, pin)?;
     let alt = cx.board().pin(pin).alt.as_deref()?;
-    alt.split('/').map(str::trim).find_map(|name| {
-        signals
-            .iter()
-            .find(|s| format!("{}_{}", s.peripheral, s.signal) == name)
-    })
+    alt.split('/')
+        .map(str::trim)
+        .find_map(|name| signals.iter().find(|s| is_named(s, name)))
+}
+
+/// Whether a symbol's alternate function is this signal: `USART1_TX`, and `I2S2_CK` for the `I2S_CK` of `SPI2`
+fn is_named(s: &PeripheralSignal, name: &str) -> bool {
+    let as_i2s = || {
+        let number = s.peripheral.strip_prefix("SPI")?;
+        let signal = s.signal.strip_prefix("I2S_")?;
+        Some(format!("I2S{number}_{signal}") == name)
+    };
+    format!("{}_{}", s.peripheral, s.signal) == name || as_i2s() == Some(true)
 }
 
 /// Whether an IC or a connector is on the line of an MCU's pin
@@ -297,6 +307,41 @@ mod tests {
         for p in ["TIM1", "RCC", "ADC1", "PIO0", "COMP1", "LPTIM1"] {
             assert!(!is_bus(p), "{p}");
         }
+    }
+
+    #[test]
+    fn names_of_alternate_functions() {
+        let signal = |peripheral: &str, signal: &str| PeripheralSignal {
+            peripheral: peripheral.to_owned(),
+            signal: signal.to_owned(),
+            af: None,
+        };
+        assert!(is_named(&signal("USART1", "TX"), "USART1_TX"));
+        assert!(is_named(&signal("SPI2", "I2S_CK"), "I2S2_CK"));
+        assert!(!is_named(&signal("SPI2", "SCK"), "I2S2_CK"));
+        assert!(!is_named(&signal("SPI1", "I2S_CK"), "I2S2_CK"));
+    }
+
+    #[test]
+    fn one_peripheral_in_two_roles() {
+        // U1 has SPI2 as SPI to U2 and as I2S to U3, U4 its one USB controller on the PHY U5 and on J1. Right: U6 with
+        // SPI1 as SPI and SPI2 as I2S, U9 with the PHY alone
+        let found = crate::testing::fingerprints(&Mux7, "mux-7_two_roles");
+        assert_eq!(
+            found,
+            [
+                "MUX-7:net /AUDIO_WS|net /FLASH_SCK|part U1",
+                "MUX-7:net /PHY_DIR|net /USB_FS_DP|part U4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn i2s_data_pin_with_its_spi_name() {
+        // SPI2 of U1 as I2S to U2, with PB15 set to SPI2_MOSI, the same pin as I2S2_SD
+        let found = crate::testing::fingerprints(&Mux7, "mux-7_i2s_data_pin");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

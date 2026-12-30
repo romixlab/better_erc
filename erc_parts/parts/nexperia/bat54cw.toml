@@ -9,3 +9,11 @@ match = ["BAT54CW,*"]
 forward_voltage = { max = 0.8, doc = "BAT54CW table 1 p. 1, 100 mA, 25 °C" }
 forward_current_max = { max = 0.2, doc = "BAT54CW table 5 p. 2, per diode" }
 reverse_voltage_max = { max = 30.0, doc = "BAT54CW table 5 p. 2" }
+
+[[part.marking]]
+codes = ["43%"]
+doc = "BAT54CW table 4 p. 2"
+
+[part.pads]
+names = { 1 = "A1", 2 = "A2", 3 = "K1, K2" }
+doc = "BAT54CW table 2"

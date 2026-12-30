@@ -1,6 +1,6 @@
 //! `BOOT-5` No way to force the ROM bootloader
 
-use super::boot_pins::{level, role_source, with_role};
+use super::boot_pins::{level, role_source, with_role, wrong_straps};
 use crate::meta::*;
 use crate::mux::mux_pins::shown;
 use crate::text::designators;
@@ -8,7 +8,7 @@ use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::part_data::ResetRole;
+use erc_model::part_data::{ResetRole, StrapLevel};
 use erc_model::{NetId, PartClass, PinId, Provenance};
 use std::collections::BTreeSet;
 
@@ -28,7 +28,7 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Rails,
         Need::PinRoles,
-        Need::PinFunctions,
+        Need::BootPins,
         Need::Conduction,
         Need::Project(KEY),
     ],
@@ -50,15 +50,26 @@ impl Check for Boot5 {
         // An open BOOT0 floats, which is BOOT-1's
         let high = with_role(cx, ResetRole::Boot0).filter(|pin| connected(cx, *pin).is_some());
         let low = with_role(cx, ResetRole::BootLow);
-        high.map(|pin| (pin, true))
-            .chain(low.map(|pin| (pin, false)))
-            .filter_map(|(pin, high)| judge(cx, pin, high))
+        let straps = wrong_straps(cx)
+            .into_iter()
+            .filter(|strap| strap.wrong.starts_rom)
+            .map(|strap| {
+                (
+                    strap.pin,
+                    strap.wrong.level == StrapLevel::High,
+                    strap.source,
+                )
+            });
+        high.map(|pin| (pin, true, role_source()))
+            .chain(low.map(|pin| (pin, false, role_source())))
+            .chain(straps)
+            .filter_map(|(pin, high, source)| judge(cx, pin, high, source))
             .collect()
     }
 }
 
 /// A finding for a boot pin with no way to set it to the level that starts the ROM bootloader, `high` or low
-fn judge(cx: &Ctx, pin: PinId, high: bool) -> Option<Finding> {
+fn judge(cx: &Ctx, pin: PinId, high: bool, source: Provenance) -> Option<Finding> {
     let b = cx.board();
     let name = shown(b, pin);
     let mut around = BTreeSet::new();
@@ -104,7 +115,7 @@ fn judge(cx: &Ctx, pin: PinId, high: bool) -> Option<Finding> {
             .fact(
                 format!("{name} at reset"),
                 format!("{wanted} starts the ROM bootloader"),
-                role_source(),
+                source,
             )
             .fact(
                 KEY,
@@ -179,6 +190,13 @@ mod tests {
             ["BOOT-5:pin U1.94", "BOOT-5:pin U2.60", "BOOT-5:pin U3.94"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn straps_from_the_part_data() {
+        // IO0 of U2 and U4 is open. Right or not judged: U1 pulled to the bootloader's level, U3 with a button
+        let found = fingerprints(&super::Boot5, "boot-3_module_straps");
+        assert_eq!(found, ["BOOT-5:pin U2.25", "BOOT-5:pin U4.25"], "{found:?}");
     }
 
     #[test]

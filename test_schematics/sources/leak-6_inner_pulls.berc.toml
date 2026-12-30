@@ -1,0 +1,8 @@
+[intent]
+leakage = "very_low"
+
+[nets."/DRV_ON"]
+sleep = "high"
+
+[nets."/DRV_OFF"]
+sleep = "low"

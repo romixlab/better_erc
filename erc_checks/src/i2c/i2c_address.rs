@@ -8,7 +8,7 @@ use crate::finding::FindingBuilder;
 use crate::text::and_list;
 use erc_analysis::i2c::BusIdx;
 use erc_analysis::i2c_address::{AddressInputs, I2cDevice};
-use erc_model::{NetId, PartId};
+use erc_model::{NetId, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The highest 7-bit address
@@ -133,6 +133,65 @@ pub(super) fn clashes<'a>(devices: &[&'a I2cDevice]) -> Vec<Clash<'a>> {
             .push(address);
     }
     found.into_values().collect()
+}
+
+/// Parts that meet at one address however the straps that the design leaves open are set
+pub(super) enum OpenClash<'a> {
+    /// Every address that the straps of `device` can give belongs to one of `others`
+    Cornered {
+        device: &'a I2cDevice,
+        others: Vec<&'a I2cDevice>,
+    },
+    /// Parts of one type with every open strap on the same net
+    Twins(Vec<&'a I2cDevice>),
+}
+
+/// The clashes among `devices` that no setting of a strap on a jumper or a controller pin avoids
+pub(super) fn open_clashes<'a>(cx: &Ctx, devices: &[&'a I2cDevice]) -> Vec<OpenClash<'a>> {
+    let mut out = Vec::new();
+    let mut twins: Vec<Vec<&'a I2cDevice>> = Vec::new();
+    for device in devices.iter().copied().filter(|d| d.address().is_none()) {
+        let mut others: Vec<&'a I2cDevice> = Vec::new();
+        let taken = device.possible.iter().all(|address| {
+            let owner = devices
+                .iter()
+                .copied()
+                .find(|d| d.part != device.part && d.owns(*address));
+            if let Some(owner) = owner
+                && others.iter().all(|o| o.part != owner.part)
+            {
+                others.push(owner);
+            }
+            owner.is_some()
+        });
+        if taken && !others.is_empty() {
+            out.push(OpenClash::Cornered { device, others });
+            continue;
+        }
+        match twins
+            .iter_mut()
+            .find(|group| are_twins(cx, group[0], device))
+        {
+            Some(group) => group.push(device),
+            None => twins.push(vec![device]),
+        }
+    }
+    let twins = twins.into_iter().filter(|group| group.len() > 1);
+    out.extend(twins.map(OpenClash::Twins));
+    out
+}
+
+/// Whether two parts have the same address at any time: one entry of the part database, with each strap at the same
+/// level or on the same net
+fn are_twins(cx: &Ctx, a: &I2cDevice, b: &I2cDevice) -> bool {
+    let net = |pin: PinId| cx.board().pin(pin).net;
+    a.source == b.source
+        && a.possible == b.possible
+        && a.straps.len() == b.straps.len()
+        && a.straps.iter().zip(&b.straps).all(|(x, y)| {
+            let same_net = net(x.pin).is_some() && net(x.pin) == net(y.pin);
+            same_net || x.connection.is_some() && x.connection == y.connection
+        })
 }
 
 /// `0x40` or `0x50 to 0x57`: addresses in ascending order

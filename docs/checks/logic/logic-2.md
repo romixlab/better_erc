@@ -63,4 +63,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:bd3e791de079ebc4
 ```
 
+LOGIC-2 also fires on the test schematics of other checks: `boot-10_mode_pins`.
+
 <!-- berc:generated-end -->

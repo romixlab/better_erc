@@ -149,6 +149,30 @@ pub(crate) fn selections<'c>(cx: &'c Ctx<'_>) -> Vec<(Case<'c>, Vec<PartId>)> {
     out
 }
 
+/// The parts that a datasheet gives for a pin and the circuit works without, one case for each. No check of [`Owner`]
+/// asks for them; `BOM-18` lists those that are left out.
+pub(crate) fn optional_cases<'c>(cx: &'c Ctx<'_>) -> Vec<Case<'c>> {
+    let b = cx.board();
+    let mut out = Vec::new();
+    for (part, entry) in &cx.part_data().entries {
+        for required in entry.data.required.iter().filter(|r| r.optional) {
+            let pins = named_pins(cx.view(), *part, &required.pins);
+            if pins.is_empty() {
+                continue;
+            }
+            out.push(Case {
+                owner: owner_of(cx, *part, required, &pins).unwrap_or(Owner::Filter),
+                part: *part,
+                required,
+                entry,
+                nets: pins.iter().filter_map(|p| b.pin(*p).net).collect(),
+                pins,
+            });
+        }
+    }
+    out
+}
+
 fn owner_of(cx: &Ctx, part: PartId, required: &Required, pins: &[PinId]) -> Option<Owner> {
     let uses: Vec<PinUse> = pins.iter().filter_map(|p| cx.pins().what(*p)).collect();
     let timing = uses
@@ -326,6 +350,7 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
     near.retain(|n| own.contains(n) || !cx.power().is_power_net(*n));
 
     let capacitor = case.required.kind == RequiredKind::Capacitor;
+    let inductor = case.required.kind == RequiredKind::Inductor;
     let mut fitted: BTreeMap<PartId, Option<f64>> = BTreeMap::new();
     let mut elsewhere: Vec<(PartId, NetId)> = Vec::new();
     let nets = if capacitor { &near } else { &own };
@@ -333,7 +358,8 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
         for edge in cx.conduction().edges_at(*net) {
             let value = match edge.element {
                 Element::Capacitor(farads) if capacitor => farads,
-                Element::Resistor(ohms) if !capacitor && ohms != Some(0.0) => ohms,
+                Element::Inductor if inductor => None,
+                Element::Resistor(ohms) if !capacitor && !inductor && ohms != Some(0.0) => ohms,
                 _ => continue,
             };
             let far = edge.far(*net);
@@ -358,7 +384,10 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
             across: case.to_other_ground(cx, &elsewhere),
         });
     }
-    if !capacitor && let Some(series) = in_series(cx, case, &own, &goal) {
+    if !capacitor
+        && !inductor
+        && let Some(series) = in_series(cx, case, &own, &goal)
+    {
         return Found::Fitted(series);
     }
     if unclear(cx, case, &near) {
@@ -506,12 +535,16 @@ impl Case<'_> {
     }
 
     /// `a resistor of 8.06 kΩ to ground`: what the datasheet asks for
-    fn asked(&self) -> String {
+    pub(crate) fn asked(&self) -> String {
         let what = kind_name(self.required.kind);
         let to = goal_name(&self.required.to);
+        let article = match self.required.kind {
+            RequiredKind::Inductor => "an",
+            _ => "a",
+        };
         match self.value_text() {
-            Some(value) => format!("a {what} of {value} to {to}"),
-            None => format!("a {what} to {to}"),
+            Some(value) => format!("{article} {what} of {value} to {to}"),
+            None => format!("{article} {what} to {to}"),
         }
     }
 
@@ -534,12 +567,17 @@ impl Case<'_> {
         cx: &'x Ctx<'a>,
         meta: &'static CheckMeta,
     ) -> FindingBuilder<'x, 'a> {
+        self.on(cx.finding(meta))
+    }
+
+    /// Adds the pins of the case and the datasheet's requirement to a finding
+    pub fn on<'x, 'a>(&self, finding: FindingBuilder<'x, 'a>) -> FindingBuilder<'x, 'a> {
         let doc = self
             .required
             .value
             .as_ref()
             .map_or(&self.required.doc, |figure| &figure.doc);
-        cx.finding(meta)
+        finding
             .pins(self.pins.iter().copied())
             .fact(
                 format!("required at {}", self.required.pins.join(", ")),

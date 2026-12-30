@@ -1,0 +1,77 @@
+# What better_erc finds on logic-4_register_total.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board logic-4_register_total"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D11", "part D12", "part D13", "part D14", "part D15", "part D16", "part D17", "part D18", "part D21", "part D22", "part D23", "part D24", "part D25", "part D26", "part D27", "part D28"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /DATA", "pin J2.3", "pin U1.14"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LATCH", "pin J2.2", "pin U1.12", "pin U2.12"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SCK", "pin J2.1", "pin U1.11", "pin U2.11"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /DATA", "pin U1.14"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /LATCH", "pin U1.12", "pin U2.12"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SCK", "pin U1.11", "pin U2.11"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LOGIC-4"
+subjects = ["part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D18", "part D21"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R18", "part R21"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

@@ -6,8 +6,11 @@ name = "SN74LVC125A"
 match = ["SN74LVC125A*"]
 
 [part.figures]
+io_sink_total = { max = 0.1, doc = "SCAS290T table 5.1 p. 4, through VCC or GND" }
+io_source_total = { max = 0.1, doc = "SCAS290T table 5.1 p. 4, through VCC or GND" }
 vin = { min = 1.65, max = 3.6, doc = "SCAS290T table 5.3 p. 5" }
 vin_abs_max = { max = 6.5, doc = "SCAS290T table 5.1 p. 4" }
+supply_current = { max = 4e-05, doc = "SCAS290T table 5.5 p. 6, static, highest over temperature" }
 
 [part.pads]
 names = { 1 = "~{1OE}", 2 = "1A", 3 = "1Y", 4 = "~{2OE}", 5 = "2A", 6 = "2Y", 7 = "GND", 8 = "3Y", 9 = "3A", 10 = "~{3OE}", 11 = "4Y", 12 = "4A", 13 = "~{4OE}", 14 = "VCC" }
@@ -19,3 +22,13 @@ abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "forbidden"
 doc = "SCAS290T table 5.1 p. 4, table 5.3 p. 5"
+
+[[part.pin]]
+names = ["1A", "2A", "3A", "4A", "1OE", "2OE", "3OE", "4OE"]
+leakage = 5e-6
+doc = "SCAS290T table 5.5 p. 6, up to 85 °C; 20 µA up to 125 °C"
+
+[[part.pin]]
+names = ["1Y", "2Y", "3Y", "4Y"]
+leakage = 10e-6
+doc = "SCAS290T table 5.5 p. 6, output off, up to 85 °C; 20 µA up to 125 °C"

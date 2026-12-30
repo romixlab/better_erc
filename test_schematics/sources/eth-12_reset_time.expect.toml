@@ -1,0 +1,110 @@
+# What better_erc finds on eth-12_reset_time.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board eth-12_reset_time"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /P3_RST", "pin U3.19"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /P4_RST", "pin U4.19"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U1.19"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U3.19"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /P1_RST", "part U1"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /P2_RST", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /P3_RST", "part U3"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /P4_RST", "part U4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /P1_RST", "pin U1.19"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /P2_RST", "pin U2.19"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /P3_RST", "pin U3.19"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /P4_RST", "pin U4.19"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /P1_RST"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /P2_RST"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /P3_RST"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /P4_RST"]

@@ -1,4 +1,5 @@
 [docs]
+FPGA-DS-02008 = "Lattice iCE40 UltraPlus Family Data Sheet, FPGA-DS-02008-2.4, February 2025"
 FPGA-TN-02001 = "Lattice iCE40 Programming and Configuration, FPGA-TN-02001-3.5, August 2026"
 
 [[part]]
@@ -10,3 +11,42 @@ match = ["ICE40*"]
 pins = ["CRESET_B"]
 pull = "up"
 doc = "FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it"
+
+[part.config_modes]
+flash_select = "SPI_SS"
+open = "high"
+doc = "FPGA-TN-02001 section 3 p. 10, table 9.1 p. 19"
+
+[[part.config_modes.mode]]
+name = "SPI master"
+high = ["SPI_SS"]
+flash_data = ["SPI_SI"]
+
+[[part.config_modes.mode]]
+name = "SPI slave"
+low = ["SPI_SS"]
+
+[[part]]
+name = "iCE40 UltraPlus"
+class = "FPGA"
+match = ["ICE40UP*"]
+
+[[part.config_pins]]
+pins = ["CRESET_B"]
+pull = "up"
+doc = "FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it"
+
+[part.config_modes]
+flash_select = "SPI_SS"
+open = "high"
+against_open_max = 6e3
+doc = "FPGA-TN-02001 section 3 p. 10, table 9.1 p. 19; 6 kΩ stays below 0.8 V (FPGA-DS-02008 table 4.13 p. 34) with the largest pull-up current of 128 µA (table 4.5 p. 32)"
+
+[[part.config_modes.mode]]
+name = "SPI master"
+high = ["SPI_SS"]
+flash_data = ["SPI_SI"]
+
+[[part.config_modes.mode]]
+name = "SPI slave"
+low = ["SPI_SS"]

@@ -5,14 +5,12 @@ use super::net_pulls;
 use crate::Ctx;
 use erc_analysis::access::series_neighbours;
 use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::default_state::{Ports, level};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::part_data::{ResetState, WhenOpen};
+use erc_model::part_data::WhenOpen;
 use erc_model::{EcadPinType, Fact, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeMap;
-
-/// The part property that states the level of a controller's pins from reset until firmware sets them
-const DEFAULT_STATE: &str = "default_gpio_state";
 
 /// What can set the level of a net
 #[derive(Debug, Default)]
@@ -127,12 +125,7 @@ fn is_loose(cx: &Ctx, pin: PinId) -> bool {
     let pins = cx.pins();
     let part = cx.board().pin(pin).part;
     let drive = pins.drive(pin);
-    if matches!(drive, None | Some(Drive::Input)) {
-        return false;
-    }
-    let switched = matches!(drive, Some(Drive::Bidirectional | Drive::Tristate));
-    if pins.what(pin) == Some(PinUse::Gpio) || switched && cx.classes().get(part).is_programmable()
-    {
+    if ports(cx).is_port(pin) {
         return true;
     }
     drive == Some(Drive::Tristate)
@@ -192,7 +185,7 @@ pub(crate) fn on_i2c(cx: &Ctx, part: PartId) -> bool {
 }
 
 /// The level all of `drivers` give their net from reset until firmware sets them (`true` for high), by the part
-/// property [`DEFAULT_STATE`] or the part data; `None` when one of them states none or they disagree
+/// property `default_gpio_state` or the part data; `None` when one of them states none or they disagree
 pub(crate) fn reset_level(cx: &Ctx, drivers: &[PinId]) -> Option<Fact<bool>> {
     let mut levels = drivers.iter().map(|p| pin_reset_level(cx, *p));
     let first = levels.next()??;
@@ -202,36 +195,17 @@ pub(crate) fn reset_level(cx: &Ctx, drivers: &[PinId]) -> Option<Fact<bool>> {
 }
 
 fn pin_reset_level(cx: &Ctx, pin: PinId) -> Option<Fact<bool>> {
-    let part = cx.board().pin(pin).part;
-    if let Some(text) = cx.view().field_fact(part, DEFAULT_STATE)
-        && let Some(state) = state_named(&text.value)
-    {
-        let high = is_high(state)?;
-        return Some(text.clone().map(|_| high));
-    }
-    let reset = cx.pins().get(pin)?.reset.as_ref()?;
-    let high = is_high(reset.value)?;
-    Some(reset.clone().map(|_| high))
+    let state = ports(cx).stated(pin)?;
+    let high = level(state.value)?;
+    Some(state.map(|_| high))
 }
 
-/// A state as the part database writes it
-fn state_named(text: &str) -> Option<ResetState> {
-    Some(match text.trim().to_lowercase().as_str() {
-        "high_z" => ResetState::HighZ,
-        "low" => ResetState::Low,
-        "high" => ResetState::High,
-        "pull_up" => ResetState::PullUp,
-        "pull_down" => ResetState::PullDown,
-        "analog" => ResetState::Analog,
-        _ => return None,
-    })
-}
-
-fn is_high(state: ResetState) -> Option<bool> {
-    match state {
-        ResetState::High | ResetState::PullUp => Some(true),
-        ResetState::Low | ResetState::PullDown => Some(false),
-        ResetState::HighZ | ResetState::Analog => None,
+/// The ports of the board, for what they do until firmware sets them up
+pub(crate) fn ports<'c>(cx: &'c Ctx) -> Ports<'c> {
+    Ports {
+        view: cx.view(),
+        classes: cx.classes(),
+        pins: cx.pins(),
     }
 }
 

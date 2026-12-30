@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-2 |
 
-**Missing:** supplies that can be off while the input is driven (NET-8).
+**Missing:** supplies that can be off while the input is driven (NET-8), for op-amps without part data; `BKF-1`, `BKF-2` and `BKF-9` report the others.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages.
 
@@ -20,7 +20,7 @@
 
 **Example.** The 5 V supply of a TLV9004 input buffer has no source, so every input driven by an external device feeds the op-amp supply through the input clamps. An input with only 255 Ω in series lets a 5 V logic output push up to about 17 mA through, above the TLV9004's 10 mA input current rating; 1.25 kΩ in series keeps the current below it.
 
-**How to check.** For each op-amp input, take the voltage of its net, from the project file (`CFG-2`: one voltage or a range) or a rail name (`NET-5`), or that of the net at the end of up to `max_chain` series resistors. A net on the way that holds anything but op-amp inputs, capacitors and test points (a divider, a clamp, a feedback resistor) ends the search: the input's voltage is then not known. Flag the input when the voltage goes beyond the highest positive or lowest negative supply by more than `margin` and no resistance is in the way, or so little that the current through the clamp exceeds `max_input_current`. An input whose source has no stated voltage, such as a bare connector pin, is not judged, nor is a part whose description says its inputs are protected. An op-amp whose own supply is off while its inputs are driven waits for power states (`NET-8`).
+**How to check.** For each op-amp input, take the voltage of its net, from the project file (`CFG-2`: one voltage or a range) or a rail name (`NET-5`), or that of the net at the end of up to `max_chain` series resistors. A net on the way that holds anything but op-amp inputs, capacitors and test points (a divider, a clamp, a feedback resistor) ends the search: the input's voltage is then not known. Flag the input when the voltage goes beyond the highest positive or lowest negative supply by more than `margin` and no resistance is in the way, or so little that the current through the clamp exceeds `max_input_current`. An input whose source has no stated voltage, such as a bare connector pin, is not judged, nor is a part whose description says its inputs are protected. An op-amp whose own supply can be off while its inputs are driven is reported by `BKF-1`, `BKF-2` and `BKF-9`, if the part data says that its inputs have diodes to the supply.
 
 The defaults of `margin` and `max_chain` are chosen values, not datasheet figures.
 

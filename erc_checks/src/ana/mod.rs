@@ -20,6 +20,8 @@ mod ana_21;
 mod ana_22;
 mod ana_23;
 pub(crate) mod ana_23_taps;
+mod ana_24;
+mod ana_25;
 mod ana_26;
 mod ana_3;
 mod ana_4;
@@ -29,6 +31,7 @@ mod ana_7;
 mod ana_8;
 mod ana_9;
 mod ana_amp_levels;
+mod ana_grades;
 pub(crate) mod analog_path;
 mod supply_span;
 

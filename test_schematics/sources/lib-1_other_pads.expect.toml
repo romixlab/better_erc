@@ -1,0 +1,77 @@
+# What better_erc finds on lib-1_other_pads.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /IN1", "pin U1.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /IN2", "pin U2.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /IN3", "pin U3.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.2", "pin U1.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.2", "pin U3.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /IN1", "pin U1.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /IN2", "pin U2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /IN3", "pin U3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT1", "pin U1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT2", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT3", "pin U3.4"]

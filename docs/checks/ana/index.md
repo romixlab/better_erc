@@ -50,8 +50,8 @@ References used throughout:
 | [`ANA-21` AC-coupled input with no DC return path](ana-21.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`ANA-22` Mid-rail bias divider without a capacitor](ana-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`ANA-23` Shunt sensed through copper or not at Kelvin points](ana-23.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`ANA-24` Weakest link wastes a precise part of its chain](ana-24.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
-| [`ANA-25` Over-specified part a chain cannot use](ana-25.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`ANA-24` Weakest link wastes a precise part of its chain](ana-24.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`ANA-25` Over-specified part a chain cannot use](ana-25.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`ANA-26` Signal beyond the supply of an analog switch or mux](ana-26.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

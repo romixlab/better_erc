@@ -1,3 +1,4 @@
+use super::holds::{CardPresent, Hold};
 use super::intent::{
     ConnectorFacts, Debounce, Environment, Intent, UsbRole, UsbUse, absent_connectors,
 };
@@ -587,6 +588,7 @@ fn intent_and_connectors() {
 [intent]
 ambient = { min = -20, max = 60.5 }
 isolation_voltage = "1.5 kV"
+isolation_working_voltage = 230
 keeps_time = true
 field_updatable = true
 environment = ["sulfur", "industrial"]
@@ -619,6 +621,7 @@ cable_length = 0
         Intent {
             ambient: Some((-20.0, 60.5)),
             isolation_voltage: Some(1500.0),
+            isolation_working_voltage: Some(230.0),
             field_updatable: Some(true),
             keeps_time: Some(true),
             environment: Some([Environment::Industrial, Environment::Sulfur].into()),
@@ -816,6 +819,27 @@ fn rgmii_delays() {
 }
 
 #[test]
+fn holds_of_pins_and_the_level_of_a_card() {
+    let c = config(
+        "[parts.U1.holds]\nPA0 = \"pull_up\"\n7 = \"pull_down\"\nCKE = \"low\"\nCS = \"high\"\n[parts.J1]\ncard_present = \"low\"\n",
+    );
+    let holds = &c.parts["U1"].holds;
+    assert_eq!(holds["PA0"], Hold::PullUp);
+    assert_eq!(holds["7"], Hold::PullDown);
+    assert_eq!(holds["CKE"], Hold::Low);
+    assert_eq!(holds["CS"], Hold::High);
+    assert_eq!(c.parts["J1"].card_present, Some(CardPresent::Low));
+    assert_eq!(c.parts["U1"].card_present, None);
+    assert_eq!(
+        err("[parts.U1.holds]\nPA0 = \"up\"\n"),
+        "b.berc.toml: parts.U1.holds.PA0: pull_up, pull_down, low or high, not \"up\""
+    );
+    assert!(
+        err("[parts.J1]\ncard_present = true\n").starts_with("b.berc.toml: parts.J1.card_present")
+    );
+}
+
+#[test]
 fn keys_a_need_may_name() {
     let c = config(
         "[nets.\"+5V\"]\ncurrent = 1\n[intent]\nambient = { min = 0, max = 40 }\n[connectors.J1]\nhot_plug = false\n",
@@ -938,12 +962,13 @@ fn connectors_no_board_has() {
 
 #[test]
 fn availability_follows_the_analyses() {
-    const NEEDS: [Need; 5] = [
+    const NEEDS: [Need; 6] = [
         Need::Conduction,
         Need::PinRoles,
         Need::PinThresholds,
         Need::PinFunctions,
         Need::PartDb,
+        Need::BootPins,
     ];
     let c = config("[intent]\nambient = { min = 0, max = 40 }\n");
     let empty = Design::single(Board::default());
@@ -964,6 +989,11 @@ fn availability_follows_the_analyses() {
     ] {
         assert_eq!(cx.availability(need), Availability::Available, "{need:?}");
     }
+    // An ESP32 module, whose straps only the part data gives
+    let module = crate::testing::design("boot-3_module_straps");
+    let cx = Ctx::new(&module, BoardId(0), None, &c);
+    assert_eq!(cx.availability(Need::BootPins), Availability::Available);
+    let cx = Ctx::new(&design, BoardId(0), None, &c);
     assert_eq!(
         cx.availability(Need::Project("nets.current")),
         Availability::Missing {

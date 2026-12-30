@@ -1,0 +1,10 @@
+[connectors.J1]
+contact_current = "10 A"
+[connectors.J2]
+contact_current = "1 A"
+[connectors.J3]
+contact_current = "1 A"
+[connectors.J5]
+contact_current = "1 A"
+[connectors.J6]
+contact_current = "1 A"

@@ -53,4 +53,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: type the pin power_in in the library
 ```
 
+LIB-4 also fires on the test schematics of other checks: `short-6_shared_supply_pins`.
+
 <!-- berc:generated-end -->

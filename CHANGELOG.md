@@ -11,6 +11,207 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A variant of a part entry states `light_load_skips` for the part numbers whose order code selects the mode (CFG-5).
+- PAS-1 judges inductors; nine part entries state more of the kind of part their pins take (PAS-1).
+- PAS-3 knows the soft-start current of the TPS6213x converters (PAS-3).
+- PAS-4 knows the backup current of STM32G474, H725 and H743 (PAS-4).
+- PAS-9 knows the light load mode of the LT8304, LM61460 and RT5760 converters (PAS-9).
+- PAS-1 names only the capacitors that serve the part, and gives what the pin takes in plain words (PAS-1).
+- PAS-1 also runs where the circuit shows no role of any passive (PAS-1).
+- PAS-1 quotes a sentence of the datasheet once when it asks for two things (PAS-1).
+- PAS-1 judges stated voltages and resistances where no dielectric is known, and notes parts it cannot judge (PAS-1).
+- A transformer whose ratio or primary inductance does not suit its flyback converter is reported (PAS-37).
+- An inductor that feeds a signal line or filters a converter above its self-resonance is reported (PAS-33).
+- Resistors whose current noise takes too much of the noise budget of an ADC are reported (PAS-24).
+- Thick film shunts with four terminals are reported (PAS-25).
+- Wirewound resistors in an antenna line are reported (PAS-26).
+- Measuring dividers of unknown voltage are candidates by the full scale of the ADC (PAS-23).
+- A regulator without a stated load is judged by the summed supply currents of the parts on its rail (RATE-6).
+- Jumpers of 0 Ω side by side are judged by the sum of their ratings (RATE-29).
+- Each transistor of a dual package that drives a relay or motor is judged (RATE-18).
+- Shunts are judged at the current a fuse in front lets through, and at ambients above 70 °C (RATE-3).
+- The heating current of a converter's inductor counts its ripple (RATE-28).
+- MOSFETs that share a current, dual high-side switches and stated switching edges are judged for heat (RATE-5).
+- An LED that a PWM dims is no longer reported as too bright (RATE-7).
+
+### Fixed
+
+- AP22652 and AP22653 count as load switches also where the symbol has no description (USB-14).
+- An MCU that runs straight from a battery is no longer listed as losing its backup registers (DBG-24).
+- `own_supply = false` leaves USB and HDMI connectors out of the isolation check of PoE devices (ETH-10).
+- A resistor between D+ and D- no longer makes a straight USB pair count as crossed (HS-7).
+- The capacitors of an Ethernet port that are rated too low are one finding (ETH-5).
+- A debug connector on the cable side of a PoE device is a warning, unless its `own_supply` is stated (ETH-10).
+- A precision amplifier before a converter with a programmable gain is no longer compared with the reference (ANA-24).
+- A precision part whose buffer or filter also feeds another circuit is no longer reported (ANA-24, ANA-25).
+- A reset button with a capacitor beside it, behind a series resistor to the pin, is no longer reported (CLK-6).
+- The hub decides the role of a Type-C port only where the power circuit shows none (USB-8).
+- Devices with VBUS open or on a battery are judged on boards without part data too (USB-12).
+- D+ and D- tied or bridged to each other are no longer reported as crossed as well (HS-7).
+- The message on unequal delays names each pin once (HS-3).
+- Current noise from an assumed noise index is a candidate, no longer a warning (PAS-24).
+- A shunt whose controller drives a MOSFET is no longer judged at the current of the fuse in front (RATE-3).
+- The stated input voltage is the one that the ripple current of the inductor was taken at (RATE-28).
+- Pull resistors against the sleep level are judged on boards without any known pin role too (LEAK-6).
+- The two sides of an isolator no longer count as supplies whose order matters (SEQ-1).
+- Tri-state outputs that share one enable line, such as buffers in parallel, are no longer reported (IO-4, IO-5).
+- `USB-14` names every charging port behind a power switch that is too weak, not only the first.
+- `LAY-5` takes the fills of two ground zones that meet as one piece of copper.
+- `LAY-6` and `LAY-9` know how far a curved board edge reaches.
+- `LAY-19` finds marking codes in the drawing that have a date letter or a sign.
+- A reset capacitor behind a series resistor of up to 1 kΩ counts for every part, as at a button (CLK-7).
+- A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
+- A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
+- A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
+- ERR-1: the MII erratum of the STM32H7 is found with series resistors before the PHY.
+- DBG-12: a resistor array that pulls up both sides of a translator no longer counts as a bypass.
+- DBG-15: an EEPROM that a build leaves out no longer hides builds that look the same.
+- DBG-6: the fix no longer says that no ADC pin is free where the ADC pins are unknown.
+- LVL-6: a free FPGA pin counts for one finding only, so two translators are not offered the same pins.
+- BOOT-10: a pull too weak against the one inside no longer counts as a certain level of a mode pin.
+
+- A resistor above the rating in the parts snapshot is reported once, by RATE-2 and no longer by SHORT-4 too.
+- Resistors in a chain with a branch between them are no longer judged by the current of the whole chain (SHORT-4).
+- A fuse finding above 70 °C says that its rerating is the one for 70 °C (PIN-7).
+- A fixed-voltage name on a rail that is set over I2C is a candidate, no longer a warning (NAME-8).
+- The heating of an inductor is judged on a board without part data too (RATE-28).
+- A stated current behind a second regulator counts for the first one without other known loads (RATE-6).
+- A zone whose fill came out empty no longer counts by its outline, and one never filled does (LAY-5).
+- A do not populate part that the position files leave out is no longer reported as fitted on the board (LAY-1).
+- A pull at an SN74LVC125A is judged by its leakage up to 85 °C, no longer up to 125 °C (IO-17).
+### Fixed
+
+- A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).
+
+### Changed
+
+- A fuse's load is judged at the hottest ambient, by the temperature rerating in the part data (PIN-7).
+- The part database holds the Bel 0685T fuses with their melting I²t and rerating (NET-7).
+- A fuse rated above a connector's contacts is found through diodes and transistors in series (PIN-11).
+- Part numbers of one regulator that switch at different frequencies are reported (RAIL-23).
+- The bulk capacitance check covers converters whose frequency a resistor sets, and step-up and buck-boost ones (DEC-6).
+- A resistor from a rail to ground is judged by its rated power, or that of its case size (SHORT-4).
+- An STM32 or RP2350 GPIO that the symbol draws as an input is found when tied to a rail (SHORT-6).
+- Centre taps of a current-mode Ethernet PHY on a rail of a voltage its drivers do not take are found (ETH-1).
+- Jacks with the termination inside are checked for its return; PoE capacitors to the chassis for their rating (ETH-5).
+- A PoE class below the stated power, a reserved class, and a cable side on a chassis or debug header are found (ETH-10).
+- LAN8740A outputs without series resistors are found (ETH-11).
+- A project file states pulls and levels inside a part, and the card-detect level firmware expects (CFG-2).
+- A switch contact with a stated pull inside the MCU is no finding (MEM-3).
+- A card-detect level with a card that firmware does not expect is found (MEM-5).
+- A DRAM reset or clock enable that the controller holds low from power-up is no finding (MEM-10).
+- An Ethernet PHY reset that ends before the time the datasheet asks for is found (ETH-12).
+- `SER-21`: Transistors between RTS, DTR and an MCU that cannot reset it or start its bootloader; channels of an FT2232H.
+- `DRV-21`: Gates with a Zener or a diode that stays off are judged.
+- `DRV-15`: Bridges of bipolar transistors and bridges with a current-sense resistor are judged.
+- `LVL-3`: Translators whose only pull-ups are inside them, such as the TXS0102, are judged too.
+- `I2C-5`: Collisions that no setting of an address pin on a jumper or a controller avoids.
+- `GND-6`: The working voltage of isolation parts against `intent.isolation_working_voltage`; ratings of ISOM8600, TLP2270 and VO1400AEF.
+- Part data: `reset_capacitor` for reset inputs that take no capacitor straight on the pin, with the PIC32 and AM62x.
+
+### Changed
+
+- `CLK-6`, `CLK-7`: No capacitor asked for straight on the reset pin of a PIC32 or an AM62x.
+- Ports of controllers have a default state until firmware runs, and the supplies follow it (NET-9).
+- Two supplies on one rail or two outputs on one line before firmware runs are reported (IO-4, IO-5).
+- An output that fights the ROM bootloader of an MCU is reported (IO-9).
+- The buttons of a matrix without a capacitor are reported as one finding (IO-18).
+- Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
+- Outputs are also judged on a board where no connector or battery brings a rail in (IO-4, IO-5, LOGIC-1).
+- An output whose chip select is not active no longer counts as driving (IO-4, IO-5).
+- Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
+- Part data states that supplies may come up in any order, with `any_supply_order`: TUSB8041 (CFG-5).
+- Symbols that repeat a pin name on a pad open inside the part are no longer reported (LIB-1, LIB-11).
+- Negative rails are checked on boards whose rail names state no voltage (NAME-11).
+- Lead counts of order codes are compared without part data (BOM-23).
+- The T8 FPGA in BGA49 and BGA81 has its supply order in the part data (SEQ-7).
+- A controller whose own firmware switches its supply through a transistor or load switch is listed (LOGIC-5).
+- The total current of SN74AC595, SN74LVC595A, SN74LVC125A and TCA6408A is checked (LOGIC-4).
+- Spare ports of a TCA6408A are reported as floating inputs (LEAK-3).
+- A pull inside a part against the sleep level of its line is reported (LEAK-6).
+- CC lines of an STM32 UCPD with less than 200 pF in all are a finding; part data takes `cc_capacitance` (USB-18).
+- Part data: line capacitance of the TPD12S016, so HDMI protection in series with it is added up (HS-8).
+- USB hubs: power-mode, port-disable and charging straps are checked against the supply, ports and power switches (USB-14).
+
+### Changed
+
+- PCIe coupling capacitors are checked for their value, 75 to 265 nF (HS-1).
+- The clock of a quad SPI memory is compared with IO1 to IO3 too (HS-3).
+- The path from radio to antenna is followed through filters and baluns (RF-4).
+- Type-C terminations are checked at the ports of a USB hub and on linked boards (USB-8).
+- Self-powered USB devices: a port with VBUS open is a finding; a pull-up on D- counts too (USB-12).
+- USB D+ and D- swapped is followed through chokes and analog switches; pairs crossed twice are no finding (HS-7).
+
+### Added
+
+- FPGA mode pins that keep an Efinix T8, ECP5 or iCE40 from reading its configuration flash are reported (BOOT-10).
+- Translators and dividers on FPGA lines are listed when a bank at the right voltage has free pins (LVL-6).
+- An SPI used as SPI and I2S, or a USB controller on two PHYs, is reported (MUX-7).
+- The straps IO0 and IO12 of the ESP32-WROOM-32E are judged at their wrong level (BOOT-3, BOOT-5, MUX-4).
+- BOOT-6 follows switches whose select rests on another throw and parts whose supply the firmware has to turn on.
+- MUX-3 lists the unused pins of a GreenPAK beside the enables, power-goods and resets of its sheet.
+
+### Fixed
+
+- An I2S data pin set to its SPI name is no longer reported as two uses of the SPI (MUX-7).
+- MCU pins that a symbol names by a function are checked for a 5 V pull-up or rail too (MUX-8).
+
+### Changed
+
+- BOOT-2 leaves out an output whose part stays disabled or in reset until the strapped MCU wakes it.
+- `ANA-24` reports an amplifier or buffer that adds more error, drift or noise than a precision reference of its chain.
+- `ANA-25` reports a precision part whose chains cannot use its error, drift and noise.
+- `ANA-26` judges a switch channel by its absolute maximum from the part data, and warns above its specified range.
+- `ANA-6` knows the level that a voltage reference puts on an op-amp input.
+- Part data: accuracy, drift and noise figures of references, amplifiers and ADCs, and a mark for precision grades (CFG-8).
+- An analysis follows each ADC input back to its signal and its reference through amplifiers and dividers (NET-25).
+- STM32 errata on JTAG without NJTRST, VREFBUF beside signals, VBAT dips and MII pins are found (ERR-1).
+- The fix names a free ADC pin of the MCU, or says that none is free (DBG-6).
+- Variants that differ only in the type of an IC are listed; an MCU with an EEPROM is not (DBG-15).
+- Translators without a bypass footprint and straps without a resistor are listed as one candidate per board (DBG-12).
+- MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
+- Contact ratings also come from the part data, with figures for six connector types (CONN-6, CONN-11).
+- Test points for a fixture are held against tall parts beside them, by the heights of the 3D models (TEST-7).
+- Fast pairs are checked on flat cable connectors whose footprint name states no rows (CONN-5, CONN-19).
+- The one section without a heading beside others with one is listed as a candidate (DRAW-31).
+- Notes in free texts, and leaders that end at another part, are listed as candidates (DRAW-37).
+- Leaders that start at a free text or a table are checked for crossings too (DRAW-38).
+- `LAY-2`: parts in rule areas that allow no footprints, and parts outside the areas that the project file sets.
+- `LAY-3`: courtyards that leave out a pad, or leave uneven room around pads and 3D body.
+- `LAY-19`: candidates for look-alike parts in small packages without marking codes in the drawing.
+- Part data: `[[part.marking]]` holds the marking codes of a part by order code.
+
+### Changed
+
+- Zones whose fill is missing or lies over other nets count by their outline; one note names them (LAY-5, LAY-14, LAY-15, LAY-18).
+- `LAY-4` and `LAY-12` go by the fill of zones, no longer by their outline.
+- `LAY-5` wants ground vias in each large piece of a filled pour, not only near it.
+- `LAY-22` measures the fill of zones to the board edge and to V-score lines.
+- `LAY-1` compares the DNP flags and finds a part that is on the board twice.
+- `LAY-1` suggests a board update where parts are DNP only by the old property of KiCad 7.
+- `LAY-6` finds marks past the edge of the board.
+- `LAY-15` finds the body of a part under a screw.
+- `LAY-18` finds signals under the load capacitors of a crystal.
+- `LAY-25` counts the heat of diodes in series with a supply.
+- `LIB-2` compares HDMI type A connectors and RS-232 ports on a DE-9 with their pinouts (`hdmi-a`, `rs232-de9`).
+- `NAME-5` lists the gaps of a later revision too with `later_revisions = "report"`.
+- `NAME-8` reports rails named for one voltage whose regulator is set over I2C.
+- `NAME-11` reports rails that an inverting converter or a negative regulator makes and whose name has no sign.
+- `NAME-4` covers UART nets at MCU pins named by their port only, by the vendor's pin data.
+- `BOM-23` reports order codes of one part whose pads carry different pins.
+- `BOM-16` judges the tolerance of the shunts that set the current limit of a regulator.
+- `BOM-7` lists debug connectors and firmware LEDs that every build places.
+- `BOM-18` lists optional datasheet parts that the board leaves out.
+- `LIB-1` reports symbols with a datasheet's pin names at other pads.
+- `LIB-11` compares the pins of transistors, diodes and shunt references with the pads their datasheet names.
+- `LIB-11` reports diodes, LEDs and polarized capacitors turned round on footprints of KiCad's libraries.
+- `LIB-18` reports mirrored footprints of packages with a tab: TO-252, TO-263, SOT-223.
+- `CFG-5`: part data in 34 new files: diodes, transistors, references, relays, crystals, fuses and inductors.
+- `CFG-5`: supply current, pin leakage, offset, on-resistance, gate charge and thermal resistance of many listed parts.
+- `CFG-5`: saturation and heating currents of the MLZ2012 and DFE252010F inductors, decoded from their order codes.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

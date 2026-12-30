@@ -35,6 +35,7 @@ doc = "DS12110 table 11 p. 103, table 14 p. 105"
 [[part.pin]]
 names = ["VBAT"]
 abs_max = { volts = 4.0 }
+backup_current = { typ = 0.75e-6, doc = "DS12110 table 126 p. 219, 3 V, 25 °C, RTC on a low-speed crystal, backup SRAM off, revision V" }
 doc = "DS12110 table 11 p. 103"
 
 [[part.pin]]
@@ -154,6 +155,29 @@ when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }
 effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wrong"
 fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"
 doc = "ES0392 section 2.2.30 p. 18"
+
+[[part.erratum]]
+id = "2.2.27"
+when = { phy_on = { pins = ["PC2_C", "PC3_C"] } }
+effect = "MII does not work on these two pins"
+fix = "RMII instead of MII, or a package that has PC2 and PC3 themselves"
+doc = "ES0392 section 2.2.27 p. 17"
+
+[[part.erratum]]
+id = "2.2.32"
+when = { backup_supply = { backup = "VBAT", supply = ["VDD"], crystal = ["PC14", "PC15"], shared = true } }
+effect = "after a dip of the supply to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values"
+fix = "firmware that resets the backup domain after each power-on reset, or a supply that falls below 100 mV for more than 200 ms before it rises again"
+by_firmware = true
+doc = "ES0392 section 2.2.32 p. 18"
+
+[[part.erratum]]
+id = "2.2.33"
+when = { backup_supply = { backup = "VBAT", supply = ["VDD"], crystal = ["PC14", "PC15"], shared = false } }
+effect = "after VBAT dips to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values"
+fix = "firmware that turns on the monitoring of the backup domain (MONEN), or a VBAT that falls below 100 mV for more than 200 ms before it rises again"
+by_firmware = true
+doc = "ES0392 section 2.2.33 p. 19"
 
 [[part.rom_interface]]
 name = "USART1"

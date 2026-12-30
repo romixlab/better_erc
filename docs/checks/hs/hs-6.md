@@ -72,4 +72,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:3239378f6f5e9e92
 ```
 
+HS-6 also fires on the test schematics of other checks: `usb-12_vbus_open`, `usb-14_hub_power_modes`.
+
 <!-- berc:generated-end -->

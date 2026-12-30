@@ -11,3 +11,12 @@ vgs_max = { max = 20.0, doc = "VISHAY-72380 p. 1" }
 vgs_th = { min = 2.0, max = 4.0, doc = "VISHAY-72380 p. 2" }
 rds_on_vgs = { min = 6.0, doc = "VISHAY-72380 p. 1" }
 switch_current_max = { max = 1.2, doc = "VISHAY-72380 p. 1" }
+gate_charge = { typ = 5.4e-09, max = 8e-09, doc = "VISHAY-72380 p. 2, VGS = 10 V, VDS = 75 V" }
+junction_max = { max = 150.0, doc = "VISHAY-72380 p. 1" }
+rds_on = { max = 0.4, typ = 0.33, doc = "VISHAY-72380 p. 2, 6 V, 25 °C" }
+rds_on_10v = { max = 0.375, typ = 0.31, doc = "VISHAY-72380 p. 2, 25 °C" }
+theta_ja = { max = 110.0, doc = "VISHAY-72380 p. 1, steady state, on 1 inch square FR4" }
+
+[part.pads]
+names = { 1 = "D", 2 = "D", 3 = "G", 4 = "S", 5 = "D", 6 = "D" }
+doc = "VISHAY-72380 p. 1"

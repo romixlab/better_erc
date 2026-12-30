@@ -1,7 +1,9 @@
 //! `LIB-11` Symbol pins mapped to wrong pads on a polarized part
 
+use super::lib_11_pads::{FirstPad, against_the_datasheet, first_pad, turned_round};
 use super::model_entries::board_file;
 use crate::meta::*;
+use crate::package_pins::from_entry;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::pins::PinUse;
@@ -311,6 +313,122 @@ fn three_leads(cx: &Ctx, part: PartId) -> bool {
     named && on_board.all(|(l, f)| f.pads.iter().any(|id| l.pad(*id).number == "3"))
 }
 
+/// The symbols of transistors, diodes and shunt references with other pins on the pads than the part data names
+fn datasheet_findings(cx: &Ctx) -> Vec<Finding> {
+    against_the_datasheet(cx)
+        .into_iter()
+        .map(|(wrong, parts)| {
+            let mut finding = cx.finding(&META);
+            if let Some(entry) = parts.first().and_then(|p| cx.part_data().get(*p)) {
+                let pads = entry.data.pads.as_ref();
+                finding = finding.fact(
+                    "pads",
+                    pads.map_or("", |pads| pads.doc.as_str()),
+                    from_entry(entry),
+                );
+            }
+            finding
+                .parts(parts.iter().copied())
+                .message(format!(
+                    "{} (symbol {}): {}",
+                    designators(cx, parts),
+                    wrong.symbol,
+                    wrong.what.join("; ")
+                ))
+                .input("footprint", &wrong.footprint)
+                .input("part data", &wrong.entry)
+                .input("pads", wrong.what.join("; "))
+                .fix(
+                    "use a symbol with the pinout of the part's datasheet for this package, then check the nets on \
+                     its pins and route them again",
+                )
+                .build()
+        })
+        .collect()
+}
+
+/// Whether the part is on a footprint of the board file
+fn is_placed(cx: &Ctx, part: PartId) -> bool {
+    let layout = cx.board().layout.as_ref();
+    layout.is_some_and(|l| l.footprints.iter().any(|f| f.part == Some(part)))
+}
+
+/// Whether an LED as it is mounted, the other way round than its symbol says, conducts from a net to ground: then only
+/// the symbol names its pins wrong
+fn lights_as_mounted(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let net = |number: &str| {
+        let pins = &b.part(part).pins;
+        pins.iter()
+            .find(|p| b.pin(**p).number == number)
+            .and_then(|p| b.pin(*p).net)
+    };
+    // Pad 1 is the cathode of the part, and the anode in the symbol
+    net("1").is_some_and(|n| cx.power().is_ground(n))
+        && net("2").is_some_and(|n| !cx.power().is_ground(n) && !below_ground(cx, n))
+}
+
+/// Two-pin parts on a footprint of KiCad's libraries whose symbol numbers its pins the other way round. A diode that
+/// is placed on a board is judged by the bar on its footprint.
+fn library_findings(cx: &Ctx, diodes: &[Diode]) -> Vec<Finding> {
+    let mut found: BTreeMap<(String, bool), Vec<PartId>> = BTreeMap::new();
+    for part in cx.view().fitted_components() {
+        let Some(footprint) = cx.view().field(part, "Footprint") else {
+            continue;
+        };
+        let Some(first) = first_pad(footprint) else {
+            continue;
+        };
+        let class = cx.classes().get(part);
+        let diode = diodes.iter().find(|d| d.part == part);
+        let judged = match first {
+            FirstPad::Positive => class.is_capacitor(),
+            FirstPad::Cathode => class.is_led() || (diode.is_some() && !is_placed(cx, part)),
+        };
+        if !judged || !turned_round(cx, part, first) {
+            continue;
+        }
+        let only_names = match diode {
+            Some(d) => blocks_as_mounted(cx, d),
+            None => class.is_led() && lights_as_mounted(cx, part),
+        };
+        found
+            .entry((footprint.to_owned(), only_names))
+            .or_default()
+            .push(part);
+    }
+    found
+        .into_iter()
+        .map(|((footprint, only_names), parts)| {
+            let (real, drawn) = match first_pad(&footprint) {
+                Some(FirstPad::Positive) => ("positive", "negative"),
+                _ => ("cathode", "anode"),
+            };
+            let (severity, mounted) = if only_names {
+                (
+                    Severity::Warning,
+                    "; the part itself is connected right, as mounted: the symbol names its pins the wrong way round",
+                )
+            } else {
+                (Severity::Error, "")
+            };
+            cx.finding(&META)
+                .parts(parts.iter().copied())
+                .severity(severity)
+                .message(format!(
+                    "{} on footprint {footprint}: pad 1 of this library is the {real} end, and pin 1 of the symbol \
+                     the {drawn} end{mounted}",
+                    designators(cx, parts)
+                ))
+                .input("footprint", &footprint)
+                .fix(format!(
+                    "use a symbol with the {real} end on pin 1, then check the nets on both pins"
+                ))
+                .build()
+        })
+        .collect()
+}
+
 /// Whether no diode of a three-lead package can be drawn as this one: one diode is on pads 1 and 3 or 2 and 3, and
 /// of two in series pad 1 is the anode and pad 2 the cathode. A Zener is left out, as a shunt reference drawn as
 /// one may have its cathode on pad 1 and its anode on pad 2.
@@ -319,6 +437,10 @@ fn never_in_three_leads(cx: &Ctx, d: &Diode) -> bool {
     matches!(d.kind, Some(DiodeKind::Schottky | DiodeKind::Rectifier))
         && b.pin(d.cathode).number == "1"
         && b.pin(d.anode).number == "2"
+        && cx
+            .part_data()
+            .get(d.part)
+            .is_none_or(|e| e.data.pads.is_none())
         && three_leads(cx, d.part)
 }
 
@@ -329,11 +451,14 @@ impl Check for Lib11 {
 
     /// Fitted two-pin diodes, LEDs and bidirectional parts left out. On a placed footprint with a cathode bar on the
     /// silkscreen: the bar against the pad of the symbol's anode, one finding per footprint. And a Schottky or
-    /// rectifier diode with cathode 1 and anode 2 in a three-lead package.
+    /// rectifier diode with cathode 1 and anode 2 in a three-lead package. Transistors, diodes and shunt references
+    /// with pad names in the part data: each pin against the pad of its number. Diodes, LEDs and polarized capacitors
+    /// on KiCad's own footprints: pin 1 against the library's rule.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let diodes = diodes(cx);
-        let mut out = Vec::new();
+        let mut out = datasheet_findings(cx);
+        out.extend(library_findings(cx, &diodes));
         if let Some(layout) = b.layout.as_ref() {
             for ((lib_id, pad, blocks), group) in against_the_bar(cx, layout, &diodes) {
                 let parts: BTreeSet<PartId> = group.iter().map(|d| d.part).collect();
@@ -406,6 +531,37 @@ mod tests {
                 "LIB-11:part D2|part D3",
                 "LIB-11:part D7",
                 "LIB-11:part D9"
+            ]
+        );
+    }
+
+    // On SOT-23: Q1 and Q2 have source and gate changed, Q3 is right. Q4 has the same symbol as Q1 on a footprint whose
+    // name states its pin order: not judged. Q5 pairs the gate of one transistor with the source of the other, Q6 is
+    // right. D1: a Zener with two pins on a three-lead package, D2 right. D3 and C1: LED and capacitor of KiCad's
+    // libraries with pin 1 for the other end, D4 the same LED with its symbol's anode at ground: only the names.
+    #[test]
+    fn pads_of_transistors_and_libraries() {
+        use crate::meta::Severity;
+        let report = crate::testing::report_with(
+            &super::Lib11,
+            "lib-11_transistor_pads",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<(&str, Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint.as_str(), f.severity()))
+            .collect();
+        found.sort_unstable();
+        assert_eq!(
+            found,
+            [
+                ("LIB-11:part C1", Severity::Error),
+                ("LIB-11:part D21", Severity::Error),
+                ("LIB-11:part D3", Severity::Error),
+                ("LIB-11:part D4", Severity::Warning),
+                ("LIB-11:part Q1|part Q2", Severity::Error),
+                ("LIB-11:part Q5", Severity::Error),
             ]
         );
     }

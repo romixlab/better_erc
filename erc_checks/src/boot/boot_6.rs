@@ -131,6 +131,14 @@ mod tests {
     }
 
     #[test]
+    fn switches_on_the_wrong_throw_or_without_supply() {
+        // U1 behind a switch whose select rests on the open throw, U5 behind one whose supply U7 holds off. Right: U3
+        // whose select rests on the connector, U8 whose supply U10 is on by itself
+        let found = crate::testing::fingerprints(&super::Boot6, "boot-6_switch_defaults");
+        assert_eq!(found, ["BOOT-6:part U1", "BOOT-6:part U5"], "{found:?}");
+    }
+
+    #[test]
     fn a_header_mated_to_nothing_is_no_way_out() {
         // U4's UART header J5 plugs into a second board that has only the header fitted
         let source = || Provenance::Manual { who: "test".into() };

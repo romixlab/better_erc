@@ -1,0 +1,456 @@
+[docs]
+BZX585 = "Nexperia BZX585 series, Rev. 9, 11 September 2026"
+
+[[part]]
+name = "BZX585"
+
+[part.pads]
+names = { 1 = "K", 2 = "A" }
+doc = "BZX585 table 2 p. 1"
+
+[part.figures]
+power_max = { max = 0.3, doc = "BZX585 table 5 p. 3, 25 °C, 35 mm² of copper at the cathode" }
+
+[[part.variant]]
+match = ["BZX585-B2V4*"]
+figures.zener_voltage = { min = 2.35, typ = 2.4, max = 2.45, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 50e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C2V4*"]
+figures.zener_voltage = { min = 2.28, typ = 2.4, max = 2.52, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 50e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B2V7*"]
+figures.zener_voltage = { min = 2.65, typ = 2.7, max = 2.75, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 20e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C2V7*"]
+figures.zener_voltage = { min = 2.57, typ = 2.7, max = 2.84, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 20e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B3V0*"]
+figures.zener_voltage = { min = 2.94, typ = 3.0, max = 3.06, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 10e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C3V0*"]
+figures.zener_voltage = { min = 2.85, typ = 3.0, max = 3.15, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 10e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B3V3*"]
+figures.zener_voltage = { min = 3.23, typ = 3.3, max = 3.37, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C3V3*"]
+figures.zener_voltage = { min = 3.14, typ = 3.3, max = 3.47, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B3V6*"]
+figures.zener_voltage = { min = 3.53, typ = 3.6, max = 3.67, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C3V6*"]
+figures.zener_voltage = { min = 3.42, typ = 3.6, max = 3.78, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 5e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B3V9*"]
+figures.zener_voltage = { min = 3.82, typ = 3.9, max = 3.98, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C3V9*"]
+figures.zener_voltage = { min = 3.71, typ = 3.9, max = 4.1, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B4V3*"]
+figures.zener_voltage = { min = 4.21, typ = 4.3, max = 4.39, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C4V3*"]
+figures.zener_voltage = { min = 4.09, typ = 4.3, max = 4.52, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B4V7*"]
+figures.zener_voltage = { min = 4.61, typ = 4.7, max = 4.79, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C4V7*"]
+figures.zener_voltage = { min = 4.47, typ = 4.7, max = 4.94, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B5V1*"]
+figures.zener_voltage = { min = 5.0, typ = 5.1, max = 5.2, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C5V1*"]
+figures.zener_voltage = { min = 4.85, typ = 5.1, max = 5.36, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B5V6*"]
+figures.zener_voltage = { min = 5.49, typ = 5.6, max = 5.71, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C5V6*"]
+figures.zener_voltage = { min = 5.32, typ = 5.6, max = 5.88, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B6V2*"]
+figures.zener_voltage = { min = 6.08, typ = 6.2, max = 6.32, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C6V2*"]
+figures.zener_voltage = { min = 5.89, typ = 6.2, max = 6.51, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 3e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B6V8*"]
+figures.zener_voltage = { min = 6.66, typ = 6.8, max = 6.94, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C6V8*"]
+figures.zener_voltage = { min = 6.46, typ = 6.8, max = 7.14, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 2e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B7V5*"]
+figures.zener_voltage = { min = 7.35, typ = 7.5, max = 7.65, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C7V5*"]
+figures.zener_voltage = { min = 7.13, typ = 7.5, max = 7.88, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 1e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B8V2*"]
+figures.zener_voltage = { min = 8.04, typ = 8.2, max = 8.36, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 0.7e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-C8V2*"]
+figures.zener_voltage = { min = 7.79, typ = 8.2, max = 8.61, doc = "BZX585 table 8 p. 4" }
+figures.reverse_leakage = { max = 0.7e-6, doc = "BZX585 table 8 p. 4, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "BZX585 table 8 p. 4" }
+
+[[part.variant]]
+match = ["BZX585-B9V1*"]
+figures.zener_voltage = { min = 8.92, typ = 9.1, max = 9.28, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C9V1*"]
+figures.zener_voltage = { min = 8.65, typ = 9.1, max = 9.56, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.5e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B10*"]
+figures.zener_voltage = { min = 9.8, typ = 10.0, max = 10.2, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.2e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C10*"]
+figures.zener_voltage = { min = 9.5, typ = 10.0, max = 10.5, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.2e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B11*"]
+figures.zener_voltage = { min = 10.78, typ = 11.0, max = 11.22, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C11*"]
+figures.zener_voltage = { min = 10.45, typ = 11.0, max = 11.55, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B12*"]
+figures.zener_voltage = { min = 11.76, typ = 12.0, max = 12.24, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C12*"]
+figures.zener_voltage = { min = 11.4, typ = 12.0, max = 12.6, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B13*"]
+figures.zener_voltage = { min = 12.74, typ = 13.0, max = 13.26, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C13*"]
+figures.zener_voltage = { min = 12.35, typ = 13.0, max = 13.65, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B15*"]
+figures.zener_voltage = { min = 14.7, typ = 15.0, max = 15.3, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 10.5, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C15*"]
+figures.zener_voltage = { min = 14.25, typ = 15.0, max = 15.75, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 10.5, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B16*"]
+figures.zener_voltage = { min = 15.68, typ = 16.0, max = 16.32, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.2, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C16*"]
+figures.zener_voltage = { min = 15.2, typ = 16.0, max = 16.8, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.2, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B18*"]
+figures.zener_voltage = { min = 17.64, typ = 18.0, max = 18.36, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.6, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C18*"]
+figures.zener_voltage = { min = 17.1, typ = 18.0, max = 18.9, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.6, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B20*"]
+figures.zener_voltage = { min = 19.6, typ = 20.0, max = 20.4, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C20*"]
+figures.zener_voltage = { min = 19.0, typ = 20.0, max = 21.0, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B22*"]
+figures.zener_voltage = { min = 21.56, typ = 22.0, max = 22.44, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.4, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C22*"]
+figures.zener_voltage = { min = 20.9, typ = 22.0, max = 23.1, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.4, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B24*"]
+figures.zener_voltage = { min = 23.52, typ = 24.0, max = 24.48, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.8, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-C24*"]
+figures.zener_voltage = { min = 22.8, typ = 24.0, max = 25.2, doc = "BZX585 table 9 p. 5" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 5, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.8, doc = "BZX585 table 9 p. 5" }
+
+[[part.variant]]
+match = ["BZX585-B27*"]
+figures.zener_voltage = { min = 26.46, typ = 27.0, max = 27.54, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.9, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C27*"]
+figures.zener_voltage = { min = 25.65, typ = 27.0, max = 28.35, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.9, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B30*"]
+figures.zener_voltage = { min = 29.4, typ = 30.0, max = 30.6, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C30*"]
+figures.zener_voltage = { min = 28.5, typ = 30.0, max = 31.5, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 21.0, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B33*"]
+figures.zener_voltage = { min = 32.34, typ = 33.0, max = 33.66, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.1, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C33*"]
+figures.zener_voltage = { min = 31.35, typ = 33.0, max = 34.65, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.1, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B36*"]
+figures.zener_voltage = { min = 35.28, typ = 36.0, max = 36.72, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.2, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C36*"]
+figures.zener_voltage = { min = 34.2, typ = 36.0, max = 37.8, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.2, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B39*"]
+figures.zener_voltage = { min = 38.22, typ = 39.0, max = 39.78, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.3, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C39*"]
+figures.zener_voltage = { min = 37.05, typ = 39.0, max = 40.95, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.3, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B43*"]
+figures.zener_voltage = { min = 42.14, typ = 43.0, max = 43.86, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 30.1, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C43*"]
+figures.zener_voltage = { min = 40.85, typ = 43.0, max = 45.15, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 30.1, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B47*"]
+figures.zener_voltage = { min = 46.06, typ = 47.0, max = 47.94, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 32.9, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C47*"]
+figures.zener_voltage = { min = 44.65, typ = 47.0, max = 49.35, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 32.9, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B51*"]
+figures.zener_voltage = { min = 49.98, typ = 51.0, max = 52.02, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 35.7, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C51*"]
+figures.zener_voltage = { min = 48.45, typ = 51.0, max = 53.55, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 35.7, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B56*"]
+figures.zener_voltage = { min = 54.88, typ = 56.0, max = 57.12, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 39.2, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C56*"]
+figures.zener_voltage = { min = 53.2, typ = 56.0, max = 58.8, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 39.2, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B62*"]
+figures.zener_voltage = { min = 60.76, typ = 62.0, max = 63.24, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 43.4, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C62*"]
+figures.zener_voltage = { min = 58.9, typ = 62.0, max = 65.1, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 43.4, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B68*"]
+figures.zener_voltage = { min = 66.64, typ = 68.0, max = 69.36, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 47.6, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C68*"]
+figures.zener_voltage = { min = 64.6, typ = 68.0, max = 71.4, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 47.6, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-B75*"]
+figures.zener_voltage = { min = 73.5, typ = 75.0, max = 76.5, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 52.5, doc = "BZX585 table 9 p. 6" }
+
+[[part.variant]]
+match = ["BZX585-C75*"]
+figures.zener_voltage = { min = 71.25, typ = 75.0, max = 78.75, doc = "BZX585 table 9 p. 6" }
+figures.reverse_leakage = { max = 0.05e-6, doc = "BZX585 table 9 p. 6, 25 °C" }
+figures.reverse_leakage_volts = { max = 52.5, doc = "BZX585 table 9 p. 6" }

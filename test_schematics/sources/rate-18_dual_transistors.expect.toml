@@ -1,0 +1,29 @@
+# What better_erc finds on rate-18_dual_transistors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1", "part M2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rate-18_dual_transistors"]
+
+[[finding]]
+check = "RATE-18"
+subjects = ["part M1", "part Q1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

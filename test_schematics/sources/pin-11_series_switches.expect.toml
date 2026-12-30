@@ -1,0 +1,153 @@
+# What better_erc finds on pin-11_series_switches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-11_series_switches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1", "part F2", "part F4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_B"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_A", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_C", "part Q3"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D1", "part D4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J3", "part J5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part Q1", "part Q3"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board pin-11_series_switches"]
+
+[[finding]]
+check = "PIN-11"
+subjects = ["part F1", "part J2"]
+
+[[finding]]
+check = "PIN-11"
+subjects = ["part F2", "part J3"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pin-11_series_switches"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

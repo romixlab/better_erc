@@ -46,7 +46,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-6 Switching node finder](features/net/NET-6-switching-node-finder.md): Switching node finder by part class.
 - 🚧 [NET-7 Pin model](features/net/NET-7-pin-model.md): Pin model: what each pin is for, how it drives, its supply, pulls, thresholds and limits, each with its source.
 - 🚧 [NET-8 Power states](features/net/NET-8-power-states.md): Power states: which rails are on in each state, which parts are powered.
-- 📋 [NET-9 Tristate MCU IOs](features/net/NET-9-tristate-mcu-ios.md): MCU IOs treated as tristate by default (needed by `IO-4`).
+- ✅ [NET-9 Tristate MCU IOs](features/net/NET-9-tristate-mcu-ios.md): Each port has a default state from the part property, the part data or high-Z; the supplies that leaves on.
 - ✅ [NET-10 Signal following](features/net/NET-10-signal-following.md): Follows a signal through resistors, capacitors, FETs, diodes, switches, translators, isolators and connectors.
 - 📋 [NET-11 I2C addresses from straps](features/net/NET-11-i2c-addresses-from-straps.md): I2C addresses from straps (needs `NET-7`).
 - 🚧 [NET-12 MCU alternate functions](features/net/NET-12-mcu-alternate-functions.md): MCU alternate functions of STM32 and RP2350 pins, from stm32-data and the RP2350 datasheet.
@@ -62,7 +62,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-22 Pin functions by name](features/net/NET-22-pin-functions-by-name.md): Pin functions by name and probe access.
 - 🚧 [NET-23 Passive roles](features/net/NET-23-passive-roles.md): Passive roles: what each resistor, capacitor, inductor and bead is for; the PAS checks key on them.
 - 🚧 [NET-24 Passive technology](features/net/NET-24-passive-technology.md): Passive technology and parameters per part, from part data, the MPN's series and fields.
-- 📋 [NET-25 Chains](features/net/NET-25-chains.md): Chains: the stages a quantity passes through, for the grade checks (`ANA-24`, `ANA-25`).
+- 🚧 [NET-25 Chains](features/net/NET-25-chains.md): Chains: the stages a quantity passes through, for the grade checks (`ANA-24`, `ANA-25`).
 - ✅ [NET-26 Drawing geometry](features/net/NET-26-drawing-geometry.md): Drawing geometry: sheets, wires, fields, text, symbol bodies and pin sides; read by the `DRAW` checks.
 - ✅ [NET-27 Signal-level database](features/net/NET-27-signal-level-database.md): Signal-level database: logic families, buses and differential standards, each value with its source.
 - 🚧 [NET-28 Interface recogniser](features/net/NET-28-interface-recogniser.md): Interfaces such as SPI, UART, CAN and USB recognised from pin functions and the circuit, not only from the names of nets.
@@ -165,7 +165,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [RF-1 RF port without a tuning network](features/rf/RF-1-rf-port-without-tuning-network.md): RF port without a tuning network.
 - ✅ [RF-2 RF net to a connector without a PI network](features/rf/RF-2-rf-net-to-connector-without.md): RF net to a connector without a PI network.
 - 🚧 [RF-3 No DC block capacitor between RF parts](features/rf/RF-3-suggest-dc-block-caps-between.md): No DC block capacitor between RF parts.
-- 🚧 [RF-4 No inline RF test connector](features/rf/RF-4-suggest-an-inline-rf-test.md): No inline RF test connector.
+- ✅ [RF-4 No inline RF test connector](features/rf/RF-4-suggest-an-inline-rf-test.md): No inline RF test connector.
 - ✅ [RF-5 RF switch, LNA or PA control pin floating](features/rf/RF-5-rf-switch-lna-or-pa.md): RF switch, LNA or PA control pin floating.
 - ✅ [RF-6 Crystal or TCXO tolerance too loose for the radio](features/rf/RF-6-radio-crystal-or-tcxo-tolerance.md): Crystal or TCXO tolerance too loose for the radio.
 - 🚧 [RF-7 RF pin wired on a module that has its own antenna](features/rf/RF-7-module-ant-pin-wired-to.md): RF pin wired on a module that has its own antenna.
@@ -174,6 +174,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 ## Checks: Sequencing, enables, inrush, discharge (`SEQ`)
 
+- 🚧 [SEQ-1 Power sequence that causes faults at power on or off](features/seq/SEQ-1-supplies-without-an-order.md): One candidate per board lists the supplies that start in any order and the parts that take both.
 - ✅ [SEQ-2 Regulator enabled by its own output never starts](features/seq/SEQ-2-feedback-or-bootstrap-loops-en.md): Regulator enabled by its own output never starts.
 - ✅ [SEQ-3 SD card supply without inrush limiting](features/seq/SEQ-3-sd-card-insertion-inrush.md): SD card insertion inrush: no switch or resistor in the card's supply, or no capacitor behind it.
 - 🚧 [SEQ-4 Soft start too fast for its load, or too slow for its MOSFET](features/seq/SEQ-4-soft-start-circuit-with-a.md): Soft start of a MOSFET switch: too fast for its supply, or too slow for the MOSFET.
@@ -219,6 +220,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [PAS-21 Mains or barrier capacitor without a safety rating](features/pas/PAS-21-capacitor-across-mains-or-an.md): Capacitor across the mains or an isolation barrier that is not safety rated.
 - 🚧 [PAS-22 Precision resistor drifts beyond its role's budget](features/pas/PAS-22-precision-resistor-whose-drift-over.md): Precision resistor drifts beyond its role's budget.
 - 🚧 [PAS-23 Thick-film resistors in a high-voltage measuring divider](features/pas/PAS-23-thick-film-resistors-in-a.md): Thick-film resistors in a high-voltage measuring divider.
+- 🚧 [PAS-24 Resistor current noise above its share of the budget](features/pas/PAS-24-resistor-current-noise.md): Resistor current noise above its share of the budget.
 - 🚧 [PAS-25 Current-sense shunt whose technology limits the accuracy](features/pas/PAS-25-current-sense-shunt-whose-technology.md): Current-sense shunt whose technology limits the accuracy.
 - 🚧 [PAS-26 Wirewound resistor where its inductance matters](features/pas/PAS-26-wirewound-resistor-where-its-inductance.md): Wirewound resistor where its inductance matters.
 - ✅ [PAS-27 Resistor array with mixed potentials or roles](features/pas/PAS-27-resistor-array-whose-elements-sit.md): Resistor array with mixed potentials or roles.
@@ -227,9 +229,11 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [PAS-30 Ferrite-core inductor saturates below the current limit](features/pas/PAS-30-ferrite-core-inductor-whose-saturation.md): Ferrite-core inductor whose saturation current is below the converter's switch current limit.
 - 🚧 [PAS-31 Inductor core loss too high at the switching frequency](features/pas/PAS-31-inductor-core-loss-at-the.md): Inductor core loss too high at the switching frequency.
 - 🚧 [PAS-32 Unshielded inductor near a magnetically sensitive circuit](features/pas/PAS-32-unshielded-or-semi-shielded-power.md): Unshielded inductor near a magnetically sensitive circuit.
+- 🚧 [PAS-33 Inductor self-resonance below the frequencies it blocks](features/pas/PAS-33-inductor-self-resonance.md): Inductor self-resonance below the frequencies it blocks.
 - 🚧 [PAS-34 Ferrite bead where an inductance is needed](features/pas/PAS-34-ferrite-bead-where-an-inductance.md): Ferrite bead where an inductance is needed.
 - 🚧 [PAS-35 Ferrite bead and low-ESR ceramics resonate undamped](features/pas/PAS-35-ferrite-bead-feeding-a-low.md): Ferrite bead and low-ESR ceramics resonate undamped.
 - 🚧 [PAS-36 Common-mode choke wrong for the interface it sits on](features/pas/PAS-36-common-mode-choke-wrong-for.md): Common-mode choke whose leakage inductance is too much for the bit rate of its pair.
+- 🚧 [PAS-37 Coupled inductor and topology do not match](features/pas/PAS-37-coupled-inductor-and-topology.md): Coupled inductor and topology do not match.
 - 🚧 [PAS-38 Inductor DCR sensing without temperature compensation](features/pas/PAS-38-inductor-dcr-current-sensing-without.md): Inductor DCR sensing without temperature compensation.
 - 🚧 [PAS-39 Iron-powder inductor run hot](features/pas/PAS-39-iron-powder-inductor-run-hot-thermal-ageing.md): Iron-powder inductor run hot.
 - 🚧 [PAS-40 Precision circuit with general-grade passives](features/pas/PAS-40-one-precision-circuit-mixing-precision.md): Precision circuit with general-grade passives.
@@ -264,7 +268,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [SHORT-1 Net shorts out a part](features/short/SHORT-1-shorted-part.md): Two-terminal part or transistor shorted by one net.
 - ✅ [SHORT-2 Accidental net name collision](features/short/SHORT-2-chain-back-to-its.md): Chain of passives back to its start; a translator's two sides on one net.
 - ✅ [SHORT-3 Mounted part shorts out another mounted part](features/short/SHORT-3-link-across-a-part.md): Fitted link across another fitted part, or two links from one net to two rails of different supplies.
-- 🚧 [SHORT-4 Power to ground through low-value resistors](features/short/SHORT-4-low-resistance-path-to.md): Low-resistance series path from a rail to ground.
+- ✅ [SHORT-4 Power to ground through low-value resistors](features/short/SHORT-4-low-resistance-path-to.md): Low-resistance series path from a rail to ground.
 - ✅ [SHORT-5 Supply pin shorted to ground, or ground pin to a rail](features/short/SHORT-5-supply-pin-on-a.md): Supply pin on a ground, or ground pin on a positive rail.
 - 🚧 [SHORT-6 Input shorted to ground or power without a resistor](features/short/SHORT-6-io-pin-on-a.md): Bidirectional or tri-state IC pin straight on a rail or ground; a warning on a power IC.
 - ✅ [SHORT-7 IO pins shorted together](features/short/SHORT-7-io-pins-tied-together.md): IO pins of MCUs, SoCs, FPGAs tied together; a suggestion between two parts.
@@ -327,6 +331,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [LVL-3 I2C translator that the thresholds may make unnecessary](features/lvl/LVL-3-i2c-thresholds-may-allow-skipping.md): I2C translator that the thresholds may make unnecessary.
 - ✅ [LVL-4 I2C translator pull-up to the wrong voltage](features/lvl/LVL-4-bss138-shifter-pull-ups.md): BSS138-pair shifter pulled to wrong rails.
 - 🚧 [LVL-5 Bidirectional level shifter on unidirectional signals](features/lvl/LVL-5-bidirectional-level-shifter-used-for.md): Auto-direction level shifter on signals that go one way.
+- 🚧 [LVL-6 Better suited IO bank free for the net's voltage](features/lvl/LVL-6-better-suited-io-bank-free.md): Better suited IO bank free for the net's voltage.
 - ✅ [LVL-7 Part with several power rails and no banks defined](features/lvl/LVL-7-several-supplies-without-bank.md): Part with power-input pins on several rails and no bank data.
 - 🚧 [LVL-8 Signal not referenced to GND](features/lvl/LVL-8-signal-not-referenced-to-gnd.md): Signal not referenced to GND.
 - ✅ [LVL-9 Discrete translator with a wrong gate reference](features/lvl/LVL-9-bss138-shifter-gates.md): BSS138-pair shifter gates on no rail or above the low side.
@@ -342,6 +347,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IO-1 Input pin without a drive source](features/io/IO-1-floating-input.md): Input pins on a net nothing drives.
 - ✅ [IO-2 IO drives an input without a pull-up or pull-down](features/io/IO-2-io-to-an-input-without.md): Select inputs of an analog switch that only ports drive, with no pull: the path through the switch is undefined during reset.
 - ✅ [IO-3 Enable driven by a GPIO without a pull](features/io/IO-3-enable-driven-by-an-mcu.md): Enable driven by an MCU or SoC GPIO without a pull: undefined during reset and boot.
+- 🚧 [IO-4 Fault under an assumed default state of an IO pin](features/io/IO-4-assumed-default-state.md): Two supplies on one rail, or two outputs on one line, while every port is high-Z.
+- 🚧 [IO-5 Fault under the known default state of an IO pin](features/io/IO-5-known-default-state.md): The faults of `IO-4` where the project or the part data states what each port does until firmware runs.
 - ✅ [IO-6 High-impedance net that acts as a touch button](features/io/IO-6-floating-touch-input.md): Undriven input reached by a test point, connector or switch: a touch sensor.
 - ✅ [IO-7 Button and pull resistor on the same side](features/io/IO-7-switch-pulled-to-its.md): Switch with a pull to the same level it switches to.
 - ✅ [IO-8 Pull-up or pull-down missing where one is needed](features/io/IO-8-switch-without-an-external.md): Switch or open-drain output that needs an internal pull.
@@ -354,10 +361,11 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IO-15 Open-drain interrupt or fault output without a pull-up](features/io/IO-15-flag-without-a-pull.md): Open-drain interrupt, fault or power-good flag with no pull-up.
 - ✅ [IO-16 Pull-up and pull-down both on one net](features/io/IO-16-pull-up-and-pull.md): Signal net with both a pull-up and a pull-down.
 - ✅ [IO-17 Pull resistor too weak for leakage or too strong to drive](features/io/IO-17-pull-value-too-weak-for.md): Pull value too weak for the leakage on the net, or too strong for the driver.
-- 🚧 [IO-18 Button without a debounce capacitor](features/io/IO-18-button-without-a-debounce-capacitor-where.md): Button without a debounce capacitor.
+- ✅ [IO-18 Button without a debounce capacitor](features/io/IO-18-button-without-a-debounce-capacitor-where.md): Button without a debounce capacitor.
 
 ## Checks: Pin logic and fan-out (`LOGIC`)
 
+- 🚧 [LOGIC-1 GPIO connections that contradict each other](features/logic/LOGIC-1-contradicting-outputs.md): Candidates where one output turns one part on and another off, or two outputs can join two supplies.
 - 🚧 [LOGIC-2 IO shared by two MCUs or SoCs](features/logic/LOGIC-2-io-going-to-two-mcus.md): IO shared by two MCUs or SoCs.
 - ✅ [LOGIC-3 High fan-out signal without a buffer](features/logic/LOGIC-3-high-fan-out.md): High fan-out on a driver or clock.
 - 🚧 [LOGIC-4 Total IO current of an IC or bank too high](features/logic/LOGIC-4-total-io-current-per-ic.md): Sum of the pin currents above the total an MCU allows.
@@ -370,11 +378,12 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - ✅ [MUX-1 Bus signal on a pin named for another signal](features/mux/MUX-1-signal-on-the-wrong.md): Interface signal on a pin named for another (SCL and SDA, TX and TX).
 - ✅ [MUX-2 Pin lacks the alternate function its net needs](features/mux/MUX-2-mcus-with-svd-pin-data.md): The MCU pin does not support the function its symbol, or the part on its net, asks for.
+- 🚧 [MUX-3 GreenPAK with unused pins](features/mux/MUX-3-greenpak-with-unused-pins.md): Unused pins of a configurable mixed-signal part on a sheet with enables, power-goods or resets.
 - 🚧 [MUX-4 GPIO on a reset, boot or other reset-time pin](features/mux/MUX-4-gpio-on-a-pin-that.md): GPIO on a reset, boot or other reset-time pin.
 - ✅ [MUX-5 Debug pins reused as GPIO](features/mux/MUX-5-debug-pins-reused-as-gpio.md): Debug pins reused as GPIO.
 - ✅ [MUX-6 Analog signal on a pin without an analog function](features/mux/MUX-6-analog-signal-on-a-pin.md): Analog signal on a pin without an analog function.
-- 🚧 [MUX-7 Signal on two pins, or a shared peripheral used twice](features/mux/MUX-7-one-peripheral-signal-on-two.md): One peripheral signal on two pins, or two peripherals in use that exclude each other.
-- 🚧 [MUX-8 5 V net on a pin that is not 5 V tolerant](features/mux/MUX-8-5-v-net-on-a.md): 5 V net on a pin that is not 5 V tolerant where the part has tolerant pins to choose from.
+- 🚧 [MUX-7 Signal on two pins, or a shared peripheral used twice](features/mux/MUX-7-one-peripheral-signal-on-two.md): One peripheral signal on two pins, two peripherals in use that exclude each other, or one in two roles.
+- ✅ [MUX-8 5 V net on a pin that is not 5 V tolerant](features/mux/MUX-8-5-v-net-on-a.md): 5 V net on a pin that is not 5 V tolerant where the part has tolerant pins to choose from.
 
 ## Checks: Boot configuration (`BOOT`)
 
@@ -471,7 +480,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 ## Checks: Ethernet (`ETH`)
 
-- 🚧 [ETH-1 Magnetics centre taps terminated for the wrong PHY type](features/eth/ETH-1-magnetics-centre-taps-terminated-for.md): Magnetics centre taps terminated for the wrong PHY type.
+- ✅ [ETH-1 Magnetics centre taps terminated for the wrong PHY type](features/eth/ETH-1-magnetics-centre-taps-terminated-for.md): Magnetics centre taps terminated for the wrong PHY type.
 - 🚧 [ETH-2 RGMII delay missing or doubled](features/eth/ETH-2-rgmii-delay-missing-or-doubled.md): RGMII delay missing or doubled.
 - ✅ [ETH-3 MDIO without a pull-up](features/eth/ETH-3-mdio-pull-up.md): MDIO line without a proper pull-up.
 - ✅ [ETH-4 PHY address strap unset, duplicate or 0](features/eth/ETH-4-phy-address-straps-unset-duplicate.md): PHY address strap unset, duplicate or 0.
@@ -480,7 +489,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [ETH-7 PHY LED pulls its strap pin to the wrong level](features/eth/ETH-7-phy-led-pins-that-double.md): PHY LED pulls its strap pin to the wrong level.
 - 🚧 [ETH-8 MDI pair polarity or order wrong at the jack](features/eth/ETH-8-mdi-pair-polarity-or-order.md): MDI pair polarity or order wrong at the jack.
 - ✅ [ETH-9 PHY crystal tolerance above ±50 ppm](features/eth/ETH-9-phy-crystal-tolerance-above-50.md): PHY crystal tolerance above ±50 ppm.
-- 🚧 [ETH-10 PoE device without isolation or a classification resistor](features/eth/ETH-10-poe-pd-without-isolation-or.md): PoE powered device without isolation or without its classification or detection resistor.
+- 🚧 [ETH-10 PoE device without isolation or a classification resistor](features/eth/ETH-10-poe-pd-without-isolation-or.md): PoE powered device without isolation or without its classification or detection resistor, or of too low a class.
 - 🚧 [ETH-11 RGMII / RMII lines without series resistors](features/eth/ETH-11-rgmii-rmii-lines-without-series.md): RGMII, RMII and MII lines without the series resistors the PHY's datasheet asks for.
 - 🚧 [ETH-12 PHY reset released early, or without a pull](features/eth/ETH-12-phy-reset-released-before-its.md): PHY reset released early, or without a pull.
 - 🚧 [ETH-13 Ethernet magnetics not rated for the design](features/eth/ETH-13-magnetics-not-rated-for-the.md): Ethernet magnetics not rated for the design.
@@ -490,14 +499,14 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - ✅ [MEM-1 SD or eMMC CMD or DAT line without a pull-up](features/mem/MEM-1-sd-and-emmc-pull.md): SD or eMMC CMD or DAT line without a proper pull-up.
 - 🚧 [MEM-2 DDR pins swapped across bytes, or wired wrong](features/mem/MEM-2-ddr-pin-swap-across-bytes.md): DDR pins swapped across bytes, or wired wrong.
-- 🚧 [MEM-3 Pull-up on SD or eMMC CLK, or none on CD or WP](features/mem/MEM-3-sd-clock-and-card.md): SD CLK with a pull-up, or card-detect without a pull.
+- ✅ [MEM-3 Pull-up on SD or eMMC CLK, or none on CD or WP](features/mem/MEM-3-sd-clock-and-card.md): SD CLK with a pull-up, or card-detect without a pull.
 - ✅ [MEM-4 SPI flash WP#, HOLD# or RESET# floating](features/mem/MEM-4-spi-qspi-flash-wp-hold.md): SPI flash WP#, HOLD# or RESET# floating.
 - 🚧 [MEM-5 SD card detect wired to the wrong pins](features/mem/MEM-5-sd-card-detect-wired-to.md): SD card detect wired to the wrong pins.
 - 🚧 [MEM-6 eMMC VCCQ off the host's voltage, or RST_n not pulled up](features/mem/MEM-6-emmc-vccq-on-another-voltage.md): eMMC VCCQ on another voltage than the host's IO bank, or RST_n without a pull-up.
 - ✅ [MEM-7 SD host IO voltage does not allow the card mode](features/mem/MEM-7-sd-host-io-voltage-vs.md): SD host IO voltage vs card mode: a stated UHS-I speed on pins fixed at 3.3 V.
 - ✅ [MEM-8 DDR ZQ pin without its 240 Ω to VSS](features/mem/MEM-8-dram-zq-resistor.md): DRAM ZQ resistor missing, wrong or shared.
 - 🚧 [MEM-9 DDR VREF not at VDD/2, or VTT termination missing](features/mem/MEM-9-ddr-vref-not-at-vdd.md): DDR VREF not at VDD/2, or VTT termination missing.
-- 🚧 [MEM-10 DDR RESET_n or CKE without a defined level at power-up](features/mem/MEM-10-ddr-reset-pull-down.md): DDR RESET or CKE line with no pull-down.
+- ✅ [MEM-10 DDR RESET_n or CKE without a defined level at power-up](features/mem/MEM-10-ddr-reset-pull-down.md): DDR RESET or CKE line with no pull-down.
 - ✅ [MEM-11 EEPROM or flash write-protect pin floating](features/mem/MEM-11-eeprom-or-flash-write-protect.md): EEPROM or flash write-protect pin floating.
 - 🚧 [MEM-12 SD card power not switchable](features/mem/MEM-12-sd-card-power-not-switchable.md): SD card power not switchable.
 
@@ -509,10 +518,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [HS-4 Differential pair asymmetry](features/hs/HS-4-unequal-pair-parts.md): Differential pair with different parts on its two lines.
 - ✅ [HS-5 USB D+/D- series resistors missing or not wanted](features/hs/HS-5-series-resistors-on-usb-d.md): Series resistors on USB D+ and D- that the transceiver does not ask for, or without the one it asks for.
 - ✅ [HS-6 USB D+ pull-up doubled or missing](features/hs/HS-6-usb-d-pull-up-doubled.md): USB D+ pull-up doubled or missing.
-- 🚧 [HS-7 USB D+ and D- swapped](features/hs/HS-7-swapped-usb-pair.md): USB D+ and D- swapped.
+- ✅ [HS-7 USB D+ and D- swapped](features/hs/HS-7-swapped-usb-pair.md): USB D+ and D- swapped.
 - 🚧 [HS-8 Protection capacitance too high for the data rate](features/hs/HS-8-protection-capacitance-too-high-for.md): Protection part with too much capacitance for the line it is on.
 - ✅ [HS-9 Common-mode choke on USB 3 or PCIe lanes](features/hs/HS-9-choke-on-a-fast.md): Common-mode choke on a multi-gigabit lane.
-- 🚧 [HS-10 Differential pair polarity swapped](features/hs/HS-10-differential-pair-polarity-swapped.md): Differential pair P and N swapped between two parts of a link that cannot invert polarity.
+- ✅ [HS-10 Differential pair polarity swapped](features/hs/HS-10-differential-pair-polarity-swapped.md): Differential pair P and N swapped between two parts of a link that cannot invert polarity.
 - 🚧 [HS-11 PCIe sideband signals missing or unpulled](features/hs/HS-11-pcie-sideband-signals-missing-or.md): PCIe sideband signals missing, without a pull-up, or a card without its presence loop.
 - 🚧 [HS-12 TX and RX not crossed between host and device](features/hs/HS-12-tx-and-rx-not-crossed.md): PCIe, USB 3 and SATA: a transmitter wired to the other side's transmitter.
 - ✅ [HS-13 HDMI +5V, DDC or HPD wired wrong](features/hs/HS-13-hdmi-5v-ddc-and-hpd.md): HDMI source: +5 V, the DDC lines and hot plug detect.
@@ -529,11 +538,11 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [USB-5 USB device with more than 10 µF on VBUS](features/usb/USB-5-usb-device-with-more-than.md): USB device with more than 10 µF on VBUS.
 - ✅ [USB-6 USB host port with less than 120 µF bulk on VBUS](features/usb/USB-6-usb-host-port-with-less.md): USB host port with little bulk capacitance on VBUS; 10 µF is enough for a lone Power Delivery source.
 - ✅ [USB-7 More than one Rd or Rp on a CC line](features/usb/USB-7-more-than-one-rd-or.md): More than one Rd or Rp on a CC line.
-- 🚧 [USB-8 CC resistor against the port role](features/usb/USB-8-cc-resistors-against-the-port.md): CC resistors against the port's role.
+- ✅ [USB-8 CC resistor against the port role](features/usb/USB-8-cc-resistors-against-the-port.md): CC resistors against the port's role.
 - ✅ [USB-9 CC1 and CC2 tied together on a receptacle](features/usb/USB-9-cc-pins-tied-together.md): Type-C CC1 and CC2 tied together.
 - ✅ [USB-10 Plug or captive cable with Rd on both CC pins](features/usb/USB-10-plug-with-two-pull.md): Type-C plug with pull-downs on both CC and VCONN.
 - ✅ [USB-11 Type-C USB 2.0 wired to one orientation only](features/usb/USB-11-one-orientation-data-rows.md): Type-C data rows not joined: works in one orientation only.
-- 🚧 [USB-12 Self-powered USB device without VBUS detection](features/usb/USB-12-self-powered-usb-device-without.md): Self-powered USB device without VBUS detection.
+- ✅ [USB-12 Self-powered USB device without VBUS detection](features/usb/USB-12-self-powered-usb-device-without.md): Self-powered USB device without VBUS detection.
 - ✅ [USB-13 VBUS straight into a sense pin above its rating](features/usb/USB-13-vbus-straight-into-a-sense.md): VBUS straight into a sense pin above its rating.
 - 🚧 [USB-14 USB hub straps or VBUS detect not per the datasheet](features/usb/USB-14-hub-straps-and-upstream-vbus.md): USB hub straps or VBUS detect not per the datasheet.
 - ✅ [USB-15 Type-C SuperSpeed pairs without an orientation mux](features/usb/USB-15-superspeed-pairs-without-an-orientation.md): Type-C SuperSpeed pairs without an orientation mux.
@@ -550,7 +559,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [CONN-3 Unipolar protector on a bipolar signal](features/conn/CONN-3-unipolar-protector-on-a-bipolar.md): Unipolar protector on a bipolar signal.
 - ✅ [CONN-4 Connector without a ground pin](features/conn/CONN-4-connector-without-ground.md): Fitted connector with no ground pin.
 - 🚧 [CONN-5 High-speed pairs on a connector without a ground each](features/conn/CONN-5-high-speed-on-a-connector.md): High-speed pairs on a connector without a ground each.
-- 🚧 [CONN-6 Spare connector pins that could carry power](features/conn/CONN-6-spare-pins-spread-power-over.md): Connectors with spare pins: spread power over more of them.
+- ✅ [CONN-6 Spare connector pins that could carry power](features/conn/CONN-6-spare-pins-spread-power-over.md): Connectors with spare pins: spread power over more of them.
 - 🚧 [CONN-7 Connector that shorts power when plugged in reversed](features/conn/CONN-7-reverse-or-flipped-insertion-a.md): Connector that shorts power when plugged in reversed.
 - ✅ [CONN-8 MicroHDMI wired with the full-size HDMI pinout](features/conn/CONN-8-micro-hdmi-pinout.md): Micro HDMI wired with the type A pinout.
 - ✅ [CONN-9 Bipolar protector on a unipolar signal](features/conn/CONN-9-bipolar-protector-on-a-unipolar.md): Bipolar protector on a unipolar signal.
@@ -592,6 +601,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [ANA-21 AC-coupled input with no DC return path](features/ana/ANA-21-op-amp-input-without.md): Op-amp input with no DC return.
 - ✅ [ANA-22 Mid-rail bias divider without a capacitor](features/ana/ANA-22-bias-divider-without-a.md): Bias divider into an op-amp with no capacitor to ground.
 - 🚧 [ANA-23 Shunt sensed through copper or not at Kelvin points](features/ana/ANA-23-sense-path-through-copper-or.md): Shunt sensed through copper or not at Kelvin points.
+- 🚧 [ANA-24 Weakest link wastes a precise part of its chain](features/ana/ANA-24-weakest-link-wastes-a-precise-part-of-its-chain.md): Weakest link wastes a precise part of its chain.
+- 🚧 [ANA-25 Over-specified part a chain cannot use](features/ana/ANA-25-over-specified-part-a-chain-cannot-use.md): Over-specified part a chain cannot use.
 - 🚧 [ANA-26 Signal beyond the supply of an analog switch or mux](features/ana/ANA-26-signal-beyond-the-switch.md): Signal on an analog switch or mux pin beyond the switch's supply.
 
 ## Checks: Ratings and derating (`RATE`)
@@ -641,6 +652,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DBG-9 No unfitted 0R bypass on a power switch](features/dbg/DBG-9-suggest-dnm-0r-bypasses-on.md): No unfitted 0R bypass on a power switch.
 - ✅ [DBG-10 Many loads on one power net without 0R links](features/dbg/DBG-10-rail-feeding-too-many.md): Rail feeding too many parts directly.
 - ✅ [DBG-11 No 0R in series with UART or SPI lines](features/dbg/DBG-11-data-line-without-a.md): UART or SPI data line with no series resistor.
+- 🚧 [DBG-12 No 0R series resistor where one would help debugging](features/dbg/DBG-12-no-0r-where-one-would.md): Translators without a bypass footprint and straps without a resistor, as candidates.
 - ✅ [DBG-13 No early power-fail signal on a board that writes storage](features/dbg/DBG-13-no-early-power-fail-signal.md): No early power-fail signal on a board that writes storage.
 - ✅ [DBG-14 No UART console reachable on a header or test points](features/dbg/DBG-14-no-uart-console.md): No UART console reaching a header or test points.
 - 🚧 [DBG-15 Board revision and variant not readable by firmware](features/dbg/DBG-15-board-revision-and-variant-not.md): Board revision and variant not readable by firmware.
@@ -652,6 +664,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [DBG-21 JTAG pull missing on TCK, TMS, TDI or nTRST](features/dbg/DBG-21-jtag-pulls-tck-without-a.md): JTAG pull missing on TCK, TMS, TDI or nTRST.
 - ✅ [DBG-22 SWDIO without a pull-up or SWCLK without a pull-down](features/dbg/DBG-22-swdio-without-a-pull-up.md): SWDIO without a pull-up or SWCLK without a pull-down.
 - ✅ [DBG-23 Spare GPIOs not brought to pads or a header](features/dbg/DBG-23-spare-gpios-not-brought-to.md): Spare GPIOs not brought to pads or a header.
+- ✅ [DBG-24 No storage for reset cause and crash logs](features/dbg/DBG-24-no-storage-for-crash-logs.md): VBAT on the main supply and no memory on the board, as a candidate.
 
 ## Checks: Test points and testability (`TEST`)
 
@@ -661,7 +674,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TEST-4 Power rail or ground without a test point](features/test/TEST-4-rail-without-a-test.md): Rail or ground with no test point.
 - ✅ [TEST-5 Bring-up bus without test points](features/test/TEST-5-bring-up-line-without.md): Bring-up line (UART, SWD, I2C, SPI) with no test point or header pin.
 - ✅ [TEST-6 Clock, reset or enable net without a test point](features/test/TEST-6-clock-reset-or-enable-net.md): Clock, reset or enable net without a test point.
-- 🚧 [TEST-7 Test point too small or too close for its probe](features/test/TEST-7-test-points-too-small-or.md): Test point too small or too close for its probe.
+- ✅ [TEST-7 Test point too small or too close for its probe](features/test/TEST-7-test-points-too-small-or.md): Test point too small or too close for its probe.
 - ✅ [TEST-8 Comparison of edges and findings](features/test/TEST-8-lost-edges-and-findings.md): A test fails when an edge of a test schematic is lost without a reason in the list of lost ones.
 
 ## Checks: BOM hygiene (`BOM`)
@@ -672,6 +685,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [BOM-4 Identical resistors that could be a resistor network](features/bom/BOM-4-resistor-array-candidates.md): Identical resistors that could be an array.
 - ✅ [BOM-5 TODO or "calculate later" value left](features/bom/BOM-5-placeholder-values.md): Placeholder values (`?`, `TBD`, `calc`), grouped by what is done with the parts.
 - ✅ [BOM-6 "Calculate later" part mounted](features/bom/BOM-6-placeholder-on-a-fitted.md): Placeholder value on a fitted part; a warning when the part has an order code that is no placeholder.
+- ✅ [BOM-7 Bring-up parts in every build](features/bom/BOM-7-bring-up-parts-in-every.md): Debug connectors and firmware LEDs that every build places, as candidates.
 - ✅ [BOM-8 LED polarity swapped](features/bom/BOM-8-reversed-led.md): LED turned round.
 - ✅ [BOM-9 Part without a value](features/bom/BOM-9-missing-value.md): Part without a value; an error only when it has no order code either, or a placeholder as one.
 - ✅ [BOM-10 Value that does not parse or is not a standard one](features/bom/BOM-10-unreadable-or-odd-value.md): R, C or L value unreadable, oddly written or in no E series.
@@ -682,6 +696,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [BOM-15 MPN obsolete, not for new designs, or single-source](features/bom/BOM-15-mpn-not-recommended-for-new.md): MPN not recommended for new designs, on its last order or obsolete.
 - 🚧 [BOM-16 Tolerance missing or loose on a part in a precision role](features/bom/BOM-16-tolerance-missing-or-loose-on.md): Tolerance missing or loose on a part in a precision role.
 - ✅ [BOM-17 One MPN with two different values (a copy-paste part)](features/bom/BOM-17-one-mpn-several-values.md): One MPN with different values; names as values are compared for all parts but resistors, capacitors and inductors.
+- 🚧 [BOM-18 Optional datasheet parts left out](features/bom/BOM-18-optional-parts-left-out.md): Resistors and capacitors the datasheet shows as optional and the board lacks, as candidates.
 - 🚧 [BOM-19 Odd one out within a circuit block](features/bom/BOM-19-odd-one-out-within-a.md): Odd one out within a circuit block.
 - ✅ [BOM-20 MPN on the board but not in the parts snapshot](features/bom/BOM-20-mpn-not-in-the.md): MPN not in the parts snapshot.
 - ✅ [BOM-21 MPN whose maker is not settled](features/bom/BOM-21-mpn-with-an-unsettled.md): MPN whose maker is not settled.
@@ -694,13 +709,13 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [NAME-2 Differential pairs named in several notations](features/name/NAME-2-mixed-pair-naming.md): Differential pairs in several naming styles.
 - ✅ [NAME-3 Fixed-voltage power net without its voltage in the name](features/name/NAME-3-power-net-names-without-voltage.md): Fixed-voltage power net without its voltage in the name.
 - 🚧 [NAME-4 UART nets not named by both ends](features/name/NAME-4-uart-net-naming.md): UART nets named by one end, or joining two TX or two RX pins.
-- 🚧 [NAME-5 Gap in a designator series](features/name/NAME-5-designator-gaps.md): Gaps in designator series on a first revision.
+- ✅ [NAME-5 Gap in a designator series](features/name/NAME-5-designator-gaps.md): Gaps in designator series on a first revision, on later ones if the project asks.
 - ✅ [NAME-6 Designators not numbered per page](features/name/NAME-6-designator-outside-its-series.md): Parts outside their sheet's designator series.
 - ✅ [NAME-7 No power net name that strict mode can read](features/name/NAME-7-rail-names-in-strict.md): No rail named `+xVy` in strict mode.
 - 🚧 [NAME-8 Fixed-voltage name on a net that is not fixed](features/name/NAME-8-fixed-voltage-name-on-a.md): Fixed-voltage name on a net that is not fixed.
 - ✅ [NAME-9 IO numbering out of order against the part's pins](features/name/NAME-9-net-family-out-of.md): Numbered net family out of order against an IC's GPIO numbers.
 - ✅ [NAME-10 Active-low signal without a marker in its name](features/name/NAME-10-active-low-net-without.md): Net on an active-low pin without a marker.
-- 🚧 [NAME-11 Negative rail named without its sign](features/name/NAME-11-negative-rail-without-a.md): Negative rail named without a clear sign.
+- ✅ [NAME-11 Negative rail named without its sign](features/name/NAME-11-negative-rail-without-a.md): Negative rail named without a clear sign.
 - ✅ [NAME-12 Unannotated or duplicate reference designator](features/name/NAME-12-unannotated-designators.md): Unannotated or duplicate designators.
 - ✅ [NAME-13 Power net name without its source or group](features/name/NAME-13-power-net-name-form.md): Power net name not in the `+<voltage>_<source>` form.
 
@@ -743,7 +758,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DRAW-35 Capacitor between a rail and ground drawn horizontal](features/draw/DRAW-35-horizontal-capacitor.md): Capacitor between a rail and ground drawn horizontal.
 - ✅ [DRAW-36 Near-miss alignment](features/draw/DRAW-36-near-miss-alignment.md): Near-miss alignment under the snap distance.
 - 🚧 [DRAW-37 Note box about a part without a leader to it](features/draw/DRAW-37-note-without-a-leader.md): Note box naming a part with no leader to it (candidates only).
-- 🚧 [DRAW-38 Leader line crosses a wire, a part or text](features/draw/DRAW-38-leader-crossing-items.md): Leader line crossing a wire, part, label or text.
+- ✅ [DRAW-38 Leader line crosses a wire, a part or text](features/draw/DRAW-38-leader-crossing-items.md): Leader line crossing a wire, part, label or text.
 - ✅ [DRAW-39 Nets that run together drawn as single labels](features/draw/DRAW-39-labels-instead-of-a.md): Three or more nets with related names running between the same blocks as single labels, where the arrangement draws a bus.
 - ✅ [DRAW-40 Wiring much longer than it needs to be](features/draw/DRAW-40-long-wiring.md): Tie wiring much longer than a cheaper drawing would need; a signal wire from a pin against the routed one.
 - ✅ [DRAW-41 Wire bending right at a pin or a power symbol](features/draw/DRAW-41-wire-bending-at-a.md): Wire bending right at a pin or a power symbol.
@@ -801,6 +816,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 ## Checks: Layout, placement and fabrication (`LAY`)
 
 - 🚧 [LAY-1 Schematic and layout do not match](features/lay/LAY-1-schematic-and-layout-match.md): Schematic and layout do not match.
+- 🚧 [LAY-2 Part or test point outside its area](features/lay/LAY-2-part-or-test-point-outside.md): Parts in rule areas that allow no footprints, and parts and test points outside the areas that the project file gives them.
+- 🚧 [LAY-3 Courtyard missing or uneven around its part](features/lay/LAY-3-courtyard-missing-or-uneven.md): Courtyards that leave out a pad, or leave much more room on one side of pads and 3D body than on another.
 - 🚧 [LAY-4 Signal layer without a ground plane beside it](features/lay/LAY-4-check-stackup.md): Signal layer without a ground plane beside it.
 - 🚧 [LAY-5 Ground pours joined by too few stitching vias](features/lay/LAY-5-stitching-vias.md): Ground pours joined by too few stitching vias.
 - 🚧 [LAY-6 Polarized part without a pin-1 mark on the silk](features/lay/LAY-6-polarized-part-without-a-pin.md): Polarized part without a pin-1 mark on the silk.
@@ -809,13 +826,14 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [LAY-9 No tooling holes or panel rails](features/lay/LAY-9-no-tooling-holes-or-panel.md): No tooling holes or panel rails.
 - ✅ [LAY-10 Large pad with a full paste aperture](features/lay/LAY-10-large-pads-with-a-full.md): Large pad with a full paste aperture.
 - 🚧 [LAY-11 Small parts too close for hand assembly](features/lay/LAY-11-small-parts-too-close-for.md): Small parts too close for hand assembly.
-- 🚧 [LAY-12 Big through-hole pad in a plane without thermal relief](features/lay/LAY-12-big-tht-pads-into-a.md): Big through-hole pad in a plane without thermal relief.
+- ✅ [LAY-12 Big through-hole pad in a plane without thermal relief](features/lay/LAY-12-big-tht-pads-into-a.md): Big through-hole pad in a plane without thermal relief.
 - 🚧 [LAY-13 Track barely touching a via or pad](features/lay/LAY-13-track-barely-touching-a-via.md): Track barely touching a via or pad.
 - 🚧 [LAY-14 Creepage or clearance too small across high voltage](features/lay/LAY-14-creepage-and-clearance-across-high.md): Creepage or clearance too small across high voltage.
-- 🚧 [LAY-15 Mounting hole without a ground or isolation decision](features/lay/LAY-15-mounting-holes-without-a-decision.md): Mounting holes without a decision, or without clearance for the screw head and washer.
+- ✅ [LAY-15 Mounting hole without a ground or isolation decision](features/lay/LAY-15-mounting-holes-without-a-decision.md): Mounting holes without a decision, or without clearance for the screw head and washer.
 - 🚧 [LAY-16 Trace width below the current it carries](features/lay/LAY-16-trace-width-below-the-current.md): Trace width below the current it carries.
 - 🚧 [LAY-17 Decoupling capacitor far from its pin](features/lay/LAY-17-decoupling-capacitor-far-from-its.md): Decoupling capacitor far from its pin.
 - 🚧 [LAY-18 No keep-out under the antenna or around the crystal](features/lay/LAY-18-no-keep-out-under-the.md): No keep-out under the antenna or around the crystal.
+- 🚧 [LAY-19 Assembly drawing without marking codes](features/lay/LAY-19-assembly-drawing-without-marking-codes.md): Candidates, parts with different part numbers in one small package, whose marking codes no text on the board gives.
 - ✅ [LAY-20 Pin 1 turned differently on connectors of one type](features/lay/LAY-20-pin-1-orientation-differs-between.md): Pin 1 turned differently on connectors of one type.
 - 🚧 [LAY-21 Silk without revision, date code or serial blank](features/lay/LAY-21-silk-without-revision-date-code.md): Silk without revision, date code or serial blank.
 - 🚧 [LAY-22 Copper or parts too close to the board edge or V-score](features/lay/LAY-22-copper-or-parts-too-close.md): Copper or parts too close to the board edge or V-score.
@@ -832,7 +850,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [CFG-5 Custom part rules](features/cfg/CFG-5-custom-part-rules.md): Part database: datasheet figures, pin limits and required networks as TOML entries, with entries of a project over the embedded ones ([docs/part-database.md](docs/part-database.md)).
 - 📋 [CFG-6 Selection constraints](features/cfg/CFG-6-selection-constraints.md): Selection constraints in the part database: typed passive parameters, conditions on project intent, pin profiles.
 - 🚧 [CFG-7 Series table](features/cfg/CFG-7-series-table.md): Series table: the meaning of a passive series (Murata GRM, KEMET T491, Vishay CRCW) as TOML data.
-- 📋 [CFG-8 Class figure table](features/cfg/CFG-8-class-figure-table.md): Class figure table: per part class, its figures, how they pass through stages and grade bands.
+- 🚧 [CFG-8 Class figure table](features/cfg/CFG-8-class-figure-table.md): Class figure table: per part class, its figures, how they pass through stages and grade bands.
 - ✅ [CFG-9 Parts snapshot](features/cfg/CFG-9-parts-snapshot.md): Parts snapshot `parts.lock.toml`: the part facts and footprint reviews the checks use, written by `berc parts refresh` from a part source.
 - ✅ [CFG-10 Position units](features/cfg/CFG-10-position-units.md): Units of positions in messages: mm, mil or in.
 - ✅ [CFG-11 Part internals](features/cfg/CFG-11-part-internals.md): Part internals: pin roles of connectors and modules from the `Internals` field, built-ins, `[parts.REF]` and pinouts of your own ([docs/part-internals.md](docs/part-internals.md)).

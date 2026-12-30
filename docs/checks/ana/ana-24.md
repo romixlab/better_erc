@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on NET-5, NET-10, NET-25, CFG-5, CFG-8 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-5, NET-10, NET-25, CFG-5, CFG-8 |
+
+**Missing:** a passive as the weak stage (`PAS-40`, `BOM-16`); a converter as the precise part; bandwidth, slew, jitter, PSRR and leakage; power and clock chains; DACs; inputs behind a multiplexer; a not-run entry that names the missing figures.
+
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data. **Folds in:** [`PAS-40`](../pas/pas-40.md), [`BOM-19`](../bom/bom-19.md).
 
 <!-- berc:facts-end -->
 
@@ -16,7 +20,13 @@
 
 **Example.** A 2 ppm/K, 3 µVpp reference buffered by a general-purpose op-amp with 3 mV offset and 10 µV/K drift: the buffer sets the reference's accuracy a hundred times over.
 
-**How to check.** No pair-specific rules. For each chain from `NET-25`, take each stage's figures from part data (`CFG-5`, the lab's part store; datasheet maxima, typicals marked as such) and the class figure table (`CFG-8`), which says which figures a part class has, how each is referred through a stage (gain, attenuation by PSRR) and how stages combine on it (root sum of squares for noise and jitter, sum for offset, initial error and drift in the worst case, minimum for bandwidth). Refer every stage's contribution to one point (the chain's sink input) and report a stage whose contribution exceeds `dominance` (default 3×) that of the best-specified stage of the chain on the same figure when that best stage is of a precision grade, or exceeds what the sink can resolve (its own noise floor or LSB). The message names the figure, the weak stage, the precise part it wastes and the totals. Stages without data make the chain not run on that figure with the data that would decide it.
+**How to check.** No pair-specific rules. For each ADC input, take the signal path and the reference path (`NET-25`): op-amps with their gain, current-sense amplifiers, dividers, the reference. Refer the error, the drift and the noise from 0.1 Hz to 10 Hz of each stage to the full scale of the converter with the class figure table (`CFG-8`). Report a stage that adds more than `dominance` (default 3×) times what a part marked as a [precision grade](../../part-database.md#precision-grades) adds, more than the converter itself adds and more than one step of the converter. A drift counts over `intent.ambient` of the project file, or over `temperature_swing` (default 30 K) from 25 °C without it. A typical figure of the precise part or of the converter counts three times where the datasheet gives no limit.
+
+- A part is wasted only when every chain it serves has such a stage. A reference that also feeds a connector or another circuit, directly or behind its buffer, is not judged.
+- A stage whose error alone is too large gives a suggestion, as a calibration removes it. A drift or a noise gives a warning.
+- The reference path is not judged where the sensor may move with the reference: a bridge or a thermistor divider fed from it.
+- A precision amplifier before a converter with a programmable gain is not compared with the reference path, as the netlist does not tell the gain.
+- A figure that the part data does not have is never guessed, and nothing is said about that quantity.
 
 **Fix.** Raise the weak stage to the chain's grade (a precision buffer, a quieter reference, a post-regulator, a jitter cleaner), or drop the precise part to the grade the chain can deliver (`ANA-25`).
 
@@ -25,4 +35,49 @@
 **References.** ADI MT-047 (op-amp noise, RSS of noise sources), MT-037 (offset and drift), MT-031 (ADC reference and its noise), MT-200 (clock jitter and ADC SNR), LT3045 datasheet (PSRR, post-regulating a switcher); catalogue `ANA-25`.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."ANA-24"]`, or for one run with `--set ANA-24.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `ANA-24.dominance` | 3 | how many times what the precision part adds a weaker stage adds |
+| `ANA-24.temperature_swing` | 30 K | how far the board goes from 25 °C when the project states no ambient temperatures |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ANA-24` reports on it.
+
+### `ana-24_weakest_stage`
+
+<div class="berc-sheet" markdown>
+![The test schematic ana-24_weakest_stage](../../assets/schematics/ana-24_weakest_stage.svg#only-light){ width="1968" }
+![The test schematic ana-24_weakest_stage](../../assets/schematics/ana-24_weakest_stage-dark.svg#only-dark){ width="1968" }
+</div>
+
+```text
+  warning    ANA-24 #av4    U6 wastes the precision of U4 in the readings of U5: error 4.1 % from U6 against 0.025 % from U4, drift with temperature 0.037 % from U6 against 75 ppm from U4 and noise below 10 Hz 96 ppm from U6 against 0.5 ppm from U4 of full scale (estimate)
+                            part U6
+                            related: part U4, part U5
+                            U6 offset_voltage = 2 mV (datasheet SBOS833R section 7.10 p. 17, 5 V, -40 °C to 125 °C)
+                            U4 reference_error = 0.025 % (datasheet SBOS410O table 6.6 p. 9)
+                            U6 offset_drift (typical) = 600 nV/K (datasheet SBOS833R section 7.10 p. 17)
+                            U4 reference_drift = 2.5 ppm/K (datasheet SBOS410O table 6.6 p. 9, -40 °C to 125 °C)
+                            U6 noise_low_frequency (typical) = 4.7 µV (datasheet SBOS833R section 7.10 p. 17, 5 V)
+                            U4 reference_noise (typical) = 0.5 ppm (datasheet SBOS410O table 6.6 p. 9, 0.1 Hz to 10 Hz)
+                            farthest from 25 °C = 30 K (assumed ANA-24.temperature_swing)
+                            dominance = 3 (derived ANA-24 default)
+                            fix: a part of a better grade for U6, or a general grade for U4 where its precision is not needed
+                            input in1:03e296b6863925df
+  suggestion ANA-24 #d2b    U2 wastes the precision of U1 in the readings of U3: error 0.2 % from U2 against 0.025 % from U1 of full scale
+                            part U2
+                            related: part U1, part U3
+                            U2 offset_voltage = 5 mV (datasheet SBOS923I section 5.7 p. 7, 5 V, -40 °C to 125 °C)
+                            U1 reference_error = 0.025 % (datasheet SBOS410O table 6.6 p. 9)
+                            dominance = 3 (derived ANA-24 default)
+                            fix: a part of a better grade for U2, or a general grade for U1 where its precision is not needed
+                            input in1:00665bbedf5c3be4
+```
+
 <!-- berc:generated-end -->

@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-23, NET-24, RPT-11 |
 
-**Missing:** the error of the whole measurement; shunt symbols with four pins have no role yet.
+**Missing:** the error of the whole measurement.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles.
 
@@ -22,7 +22,7 @@
 
 **How to check.** For resistors with role `Shunt`, report thick-film technology, and values below a threshold (default 10 mΩ) in a two-terminal part; include the whole-part TCR in the measurement error with `RPT-11`.
 
-better_erc (`erc_checks/src/pas/pas_25.rs`) takes the resistors below 1 Ω that sense inputs or an ADC measure across. A part with a thick film order code is a warning. A part below 10 mΩ (`two_terminal_min`) with two terminals is a suggestion when that is all: sense lines from the inner edges of its pads make up for most of it. A shunt that only a converter reads sets its current limit, which needs no such accuracy, and is not reported. The temperature coefficient of the part is among the facts of the finding; the error of the whole measurement is not computed.
+better_erc (`erc_checks/src/pas/pas_25.rs`) takes the resistors below 1 Ω that sense inputs or an ADC measure across. Of a four-terminal symbol the sense terminals count too, also behind filter resistors up to 1 kΩ. A part with a thick film order code is a warning. A part below 10 mΩ (`two_terminal_min`) with two terminals is a suggestion when that is all: sense lines from the inner edges of its pads make up for most of it. A shunt that only a converter reads sets its current limit, which needs no such accuracy, and is not reported. The temperature coefficient of the part is among the facts of the finding; the error of the whole measurement is not computed.
 
 The default of `two_terminal_min` is a chosen value: no source states it.
 
@@ -43,6 +43,28 @@ Set them in the project file under `[checks."PAS-25"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PAS-25` reports on it.
+
+### `pas-25_sense_terminals`
+
+<div class="berc-sheet" markdown>
+![The test schematic pas-25_sense_terminals](../../assets/schematics/pas-25_sense_terminals.svg#only-light){ width="2159" }
+![The test schematic pas-25_sense_terminals](../../assets/schematics/pas-25_sense_terminals-dark.svg#only-dark){ width="2159" }
+</div>
+
+```text
+  warning    PAS-25 #44q    R1 is the 2 mΩ shunt that U1 measures across: it is a thick film part, whose value moves with temperature and after overloads
+                            part R1
+                            related: part U1
+                            technology = thick film (sch pas-25_sense_terminals.kicad_sch)
+                            fix: a metal strip or metal plate shunt
+                            input in1:487df96f97f0e0ab
+  warning    PAS-25 #r4p    R3 is the 2 mΩ shunt that U3 measures across: it is a thick film part, whose value moves with temperature and after overloads
+                            part R3
+                            related: part U3
+                            technology = thick film (sch pas-25_sense_terminals.kicad_sch)
+                            fix: a metal strip or metal plate shunt
+                            input in1:487df96f97f0e0ab
+```
 
 ### `pas-25_shunt_technology`
 

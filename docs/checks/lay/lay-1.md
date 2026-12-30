@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-2, TOOL-3 |
 
-**Missing:** DNP and BOM flags; a part placed twice.
+**Missing:** BOM flags.
 
 **Data it needs:** graph, layout.
 
@@ -14,7 +14,7 @@
 
 **Looks at.** The schematic's parts, values and nets, and the board file's footprints, values and pad nets.
 
-**What it catches.** Differences between the schematic and the board: a part on one side only, a pad on a different net than its pin, a net that has another name on the board, a value changed on one side only. A different footprint is `LIB-20`, and pins and pads whose numbers do not match are `LIB-16`.
+**What it catches.** Differences between the schematic and the board: a part on one side only, a pad on a different net than its pin, a net that has another name on the board, a value changed on one side only, a part that only one side fits, a part placed twice. A different footprint is `LIB-20`, and pins and pads whose numbers do not match are `LIB-16`.
 
 **Why it matters.** Every other check reviews the schematic; the board is what gets built. A late fix made in the schematic and never pushed to the layout (or a net edited by hand in the layout) means the reviewed design is not the manufactured one. KiCad warns when the update is run, but nothing forces anyone to run it before the Gerbers are plotted, and Altium and OrCAD flows have the same gap when the PCB comes from another person.
 
@@ -27,6 +27,8 @@
 - **Net names.** A net with the same pins and another name on the board is a warning, one level lower: the copper is right. One finding lists them all.
 - **Open pins.** A pin left open in the schematic whose pad has a net with nothing else on it is a warning too: only an old name is left on the board. One finding lists them all.
 - **Values.** One warning for each pair of values that differ. `~` counts as empty. A value with a text variable or an expression is not compared, since the board holds its result.
+- **Fitted or not.** One warning for the parts whose "Do not populate" flag differs, without any variant: the BOM leaves the part out and the placement file places it, or the other way round. A part that the schematic does not fit and the position files leave out is no fault. KiCad 7 wrote the flag into the board as an empty property `dnp`, which the placement file does not go by. Where the board has only that, the finding is a suggestion.
+- **Copies.** One warning for the parts with more than one footprint on the board. A board on which at least half of the parts have several is a panel and is left out.
 
 A board file with none of the schematic's parts yet is not looked at, and one without a net on any pad has no nets to compare. A pick-and-place file read as the layout is no board.
 
@@ -84,6 +86,31 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pin U1.7
                             pad nets = differ from the schematic (pcb lay-1_board_out_of_step.kicad_pcb)
                             fix: update the board from the schematic
+```
+
+### `lay-1_flags_and_copies`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-1_flags_and_copies](../../assets/schematics/lay-1_flags_and_copies.svg#only-light){ width="1330" }
+![The test schematic lay-1_flags_and_copies](../../assets/schematics/lay-1_flags_and_copies-dark.svg#only-dark){ width="1330" }
+</div>
+
+```text
+  warning    LAY-1 #jxj     R1: do not populate in the schematic, fitted on the board; R2: fitted in the schematic, do not populate on the board
+                            part R1, part R2
+                            DNP flags = differ from the schematic (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: update the board from the schematic: the placement file takes the board's flag, the BOM the schematic's
+                            input in1:648e2b4d6524ead1
+  warning    LAY-1 #qae     one part of the schematic, more than once on the board: R4 (2 footprints)
+                            part R4
+                            footprints = more than one for a part (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: delete the copy that is left over, or give it a symbol of its own: the BOM counts the part once, the placement file each footprint
+                            input in1:087b4eba9e237e69
+  suggestion LAY-1 #3h7     R7 and R8: the board marks do not populate only by an old field `dnp`, so the placement file still lists the parts
+                            part R7, part R8
+                            DNP flags = only the property `dnp` of KiCad 7 (pcb lay-1_flags_and_copies.kicad_pcb)
+                            fix: update the board from the schematic with a current KiCad, which sets the footprints' attribute
+                            input in1:a8d551a8bcdecadb
 ```
 
 LAY-1 also fires on the test schematics of other checks: `lay-24_no_stackup`, `lay-24_stackup_stated`, `lib-11_diode_polarity`.

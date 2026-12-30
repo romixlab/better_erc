@@ -1,0 +1,12 @@
+# Both devices draw 6.0 W at the lowest voltage that a power source of IEEE 802.3af leaves at the device
+[nets."/PD1_VP"]
+voltage = { min = 37, max = 57, nominal = 48 }
+current = 0.162
+
+[nets."/PD4_VP"]
+voltage = { min = 37, max = 57, nominal = 48 }
+current = 0.162
+
+# The device on this USB socket has no supply of its own
+[connectors.J2]
+own_supply = false

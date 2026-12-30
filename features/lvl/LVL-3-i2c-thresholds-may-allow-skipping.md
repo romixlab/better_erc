@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lvl/lvl_3.rs
 ---
 
-Missing: translators with internal pull-ups only; parts without VIH data.
+Missing: parts without VIH data.

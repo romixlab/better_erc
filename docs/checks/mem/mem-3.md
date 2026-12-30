@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist, NET-5 |
-
-**Missing:** MCU pins the project marks as pulled (`CFG-2`).
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist, NET-5 |
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -20,7 +18,14 @@
 
 **Example.** Two 4 × 10 kΩ resistor arrays pull up every line of an SD socket, CLK included. Or the opposite: a Hirose DM3AT socket's detect switch, open with no card, has no pull and leaves the MCU input floating. The intended pattern is 33 Ω in series on CLK with no pull-up there, and 10 kΩ on DET.
 
-**How to check.** A resistor from the CLK net to a rail (not counting a series resistor); a socket pin whose function is CD, DET or WP with no resistor to a rail and no MCU pin that the project marks as pulled.
+**How to check.** A resistor from the CLK net to a rail (not counting a series resistor); a socket pin whose function is CD, DET or WP with no resistor to a rail and no pin that the project file marks as pulled from inside its part:
+
+```toml
+[parts.U1.holds]
+PA0 = "pull_up"
+```
+
+`pull_up` and `pull_down` both count; the [project file page](../../project-file.md#say-what-holds-a-line-from-inside-a-part) describes the table.
 
 **Fix.** Remove the CLK pull-up (keep a 22-33 Ω series resistor at the host if needed); 10-100 kΩ pulls on CD and WP to the logic rail, matching the switch's other side (to ground or to the shell, see `MEM-5`).
 
@@ -47,6 +52,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part J1, part R6, pin J1.5
                             related: net /SD1_CK
                             fix: remove the CLK pull-up; keep a 22-33 Ω series resistor at the host if needed
+```
+
+### `mem-3_internal_pulls`
+
+<div class="berc-sheet" markdown>
+![The test schematic mem-3_internal_pulls](../../assets/schematics/mem-3_internal_pulls.svg#only-light){ width="1202" }
+![The test schematic mem-3_internal_pulls](../../assets/schematics/mem-3_internal_pulls-dark.svg#only-dark){ width="1202" }
+</div>
+
+```text
+  warning    MEM-3 #6fp     switch contact J2.9 (DET_B) (/DET2) has no pull: the input floats whenever the switch is open
+                            net /DET2, part J2, pin J2.9
+                            fix: 10-100 kΩ to the logic rail (or to ground), matching the switch's other side (MEM-5)
 ```
 
 <!-- berc:generated-end -->

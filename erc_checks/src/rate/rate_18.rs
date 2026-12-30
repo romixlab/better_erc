@@ -262,4 +262,12 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn transistors_of_one_package() {
+        // Q1 has two transistors of 180 mA: one switches M1 with a stated 400 mA, the other K1 with 31 mA. Not judged:
+        // Q2, whose two transistors share M2
+        let found = crate::testing::fingerprints(&Rate18, "rate-18_dual_transistors");
+        assert_eq!(found, ["RATE-18:part M1|part Q1"], "{found:?}");
+    }
 }

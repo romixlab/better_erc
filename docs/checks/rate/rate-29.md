@@ -6,13 +6,13 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, CFG-2, CFG-7, RPT-2 |
 
-**Missing:** parallel jumpers, solder jumpers, net ties.
+**Missing:** solder jumpers, net ties.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
 <!-- berc:facts-end -->
 
-**Looks at.** Each 0 Ω resistor in series with a supply whose current the project file states. The current is compared with the lowest rated current among its MPNs in the parts snapshot. Without one, it is compared with the usual rating of the case: `rated_0201` up to 0201, `rated_0402` for 0402 and 0603, and `rated_0805` for larger cases. The defaults of 0.5 A, 1 A and 2 A are what Panasonic (ERJ-U and ERJ-S) and Yageo (AF) state. A finding that rests on the case is an estimate. The check is quiet without a stated current or a known case, and where two jumpers in parallel share the current.
+**Looks at.** Each 0 Ω resistor in series with a supply whose current the project file states. The current is compared with the lowest rated current among its MPNs in the parts snapshot. Without one, it is compared with the usual rating of the case: `rated_0201` up to 0201, `rated_0402` for 0402 and 0603, and `rated_0805` for larger cases. The defaults of 0.5 A, 1 A and 2 A are what Panasonic (ERJ-U and ERJ-S) and Yageo (AF) state. A finding that rests on the case is an estimate. Jumpers between the same two nets share the current, so it is compared with the sum of their ratings, and one finding names them all. The check is quiet without a stated current or a known case, and where another part than a 0 Ω resistor is in parallel.
 
 **What it catches.** A 0 Ω resistor used as a jumper, option link or net bridge in a power path whose current exceeds the jumper's rating for its case size.
 
@@ -20,7 +20,7 @@
 
 **Example.** A 0402 0 Ω as the option link between a 5 V input and a 2 A USB host port.
 
-**How to check.** State the current of the rail with `nets.NET.current` in the project file, and compare it with the jumper rating of the series for the case. For jumpers in parallel, divide the current among them. Check solder jumpers and net ties by their copper width.
+**How to check.** State the current of the rail with `nets.NET.current` in the project file, and compare it with the jumper rating of the series for the case. For jumpers in parallel, compare it with the sum of their ratings. Their few milliohms differ from part to part, so the current never divides evenly, and a margin is needed on top. Check solder jumpers and net ties by their copper width.
 
 **Fix.** A larger case, two in parallel, a wide-terminal jumper, or a copper bridge or solder jumper.
 
@@ -41,6 +41,23 @@ Set them in the project file under `[checks."RATE-29"]`, or for one run with `--
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-29` reports on it.
+
+### `rate-29_parallel_jumpers`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-29_parallel_jumpers](../../assets/schematics/rate-29_parallel_jumpers.svg#only-light){ width="1859" }
+![The test schematic rate-29_parallel_jumpers](../../assets/schematics/rate-29_parallel_jumpers-dark.svg#only-dark){ width="1859" }
+</div>
+
+```text
+  warning    RATE-29 #c27   0 Ω resistors R1 and R2 side by side between +5V and +5V_A carry the 3 A of +5V_A, and their usual ratings add up to 2 A (estimate)
+                            net +5V, net +5V_A, part R1, part R2
+                            +5V_A current = 3 A (project rate-29_parallel_jumpers.berc.toml nets."+5V_A".current)
+                            R1 usual rating of a 0402 jumper = 1 A (assumed RATE-29.rated_0402)
+                            R2 usual rating of a 0402 jumper = 1 A (assumed RATE-29.rated_0402)
+                            fix: a larger case, a jumper with a higher rated current, or a copper bridge or solder jumper
+                            input in1:3c6b14179f95be68
+```
 
 ### `rate-29_zero_ohm_current`
 

@@ -2,13 +2,15 @@
 //! `LOGIC-5`: the connectors, test points and other controllers they reach, and the parts on the way that only that
 //! firmware wakes or configures
 
+use super::boot_6_supply::{Unsupplied, unsupplied};
 use super::boot_8;
 use super::boot_pins::{Level, level};
 use crate::Ctx;
 use crate::io::io_levels::{control, level_name, on_level, reset_level};
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
-use erc_analysis::conduction::{Limits, Mode};
+use erc_analysis::conduction::inner::When;
+use erc_analysis::conduction::{Edge, Element, Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;
 use erc_model::part_data::PullSide;
@@ -21,7 +23,8 @@ const PARTS_MAX: usize = 4;
 /// Most USB hubs in a row
 const HUBS_MAX: usize = 3;
 
-/// An enable, output enable, shutdown or reset pin that keeps its part off until a controller drives it
+/// An enable, output enable, shutdown or reset pin that keeps its part off until a controller drives it, or a select pin
+/// that keeps one throw of a switch open
 #[derive(Clone)]
 pub(crate) struct HeldOff {
     pub pin: PinId,
@@ -65,7 +68,11 @@ impl HeldOff {
 /// What holds a pin at the level that keeps its part off. `None` when it is on, may be on, or when anything but ports
 /// that wait for firmware or an enable can drive it.
 pub(crate) fn held_off(cx: &Ctx, pin: PinId) -> Option<HeldOff> {
-    let on = on_level(cx, pin)?;
+    held_against(cx, pin, on_level(cx, pin)?)
+}
+
+/// What holds a pin at the level opposite to `on` until a port drives it, as [`held_off`] does for an enable
+fn held_against(cx: &Ctx, pin: PinId, on: bool) -> Option<HeldOff> {
     let net = connected(cx, pin)?;
     let levels = control(cx, net, &[pin]);
     if levels.held || levels.loose.is_empty() {
@@ -103,6 +110,10 @@ pub(crate) enum Cause {
     HeldOff(HeldOff),
     /// Strapped, by these pins, to wait for its configuration
     Unconfigured(Vec<PinId>),
+    /// All its supplies are switched off
+    Unsupplied(Unsupplied),
+    /// A select pin leads the common pin of a switch to another throw
+    OtherThrow(HeldOff),
 }
 
 impl Cause {
@@ -110,6 +121,8 @@ impl Cause {
     pub(crate) fn text(&self, cx: &Ctx, part: PartId, mcu: PartId) -> String {
         match self {
             Cause::HeldOff(held) => held.text(cx),
+            Cause::OtherThrow(held) => format!("{}, which selects another throw", held.text(cx)),
+            Cause::Unsupplied(off) => format!("{} {}", designators(cx, [part]), off.text(cx)),
             Cause::Unconfigured(_) => format!(
                 "{} waits for {} to write its configuration",
                 designators(cx, [part]),
@@ -121,41 +134,130 @@ impl Cause {
     /// The pins that the reason rests on
     pub(crate) fn pins(&self) -> Vec<PinId> {
         match self {
-            Cause::HeldOff(held) => {
+            Cause::HeldOff(held) | Cause::OtherThrow(held) => {
                 let mut pins = held.drivers.clone();
                 pins.push(held.pin);
                 pins
             }
             Cause::Unconfigured(straps) => straps.clone(),
+            Cause::Unsupplied(off) => off.pins(),
         }
     }
 
+    /// The parts that the reason rests on, but for the one that does not work
     pub(crate) fn parts(&self) -> BTreeSet<PartId> {
         match self {
-            Cause::HeldOff(held) => held.pulls.clone(),
+            Cause::HeldOff(held) | Cause::OtherThrow(held) => held.pulls.clone(),
             Cause::Unconfigured(_) => BTreeSet::new(),
+            Cause::Unsupplied(off) => off.parts.clone(),
         }
     }
 }
 
-/// Why a part does not work until the firmware of `mcu` runs; empty for one that may work
+/// Why a part does not work until the firmware of `mcu` runs; empty for one that may work. For a switch that works, the
+/// select pins that keep one of its throws open.
 pub(crate) fn causes(cx: &Ctx, part: PartId, mcu: PartId) -> Vec<Cause> {
-    if part == mcu || cx.classes().get(part).is_programmable() {
-        return Vec::new();
+    let whole = Asleep::of(cx, mcu).causes(part);
+    if whole.is_empty() {
+        open_throws(cx, part, mcu)
+    } else {
+        whole
     }
-    let mut out: Vec<Cause> = cx
-        .pins()
-        .of_part(cx.view(), part, |what| what.runs_high().is_some())
-        .filter_map(|pin| held_off(cx, pin))
-        .filter(|held| held.driver_part(cx) == Some(mcu))
-        .map(Cause::HeldOff)
-        .collect();
-    if let Some((straps, controllers)) = boot_8::waits_for(cx, part)
-        && controllers == BTreeSet::from([mcu])
+}
+
+/// The parts that do not work while the firmware of an MCU does not run
+struct Asleep<'c, 'a> {
+    cx: &'c Ctx<'a>,
+    mcu: PartId,
+    unsupplied: BTreeMap<PartId, Unsupplied>,
+}
+
+impl<'c, 'a> Asleep<'c, 'a> {
+    fn of(cx: &'c Ctx<'a>, mcu: PartId) -> Asleep<'c, 'a> {
+        Asleep {
+            cx,
+            mcu,
+            unsupplied: unsupplied(cx, mcu),
+        }
+    }
+
+    /// Why the whole part does not work; empty for one that may work
+    fn causes(&self, part: PartId) -> Vec<Cause> {
+        let Asleep { cx, mcu, .. } = *self;
+        if part == mcu || cx.classes().get(part).is_programmable() {
+            return Vec::new();
+        }
+        let mut out: Vec<Cause> = cx
+            .pins()
+            .of_part(cx.view(), part, |what| what.runs_high().is_some())
+            .filter_map(|pin| held_off(cx, pin))
+            .filter(|held| held.driver_part(cx) == Some(mcu))
+            .map(Cause::HeldOff)
+            .collect();
+        if let Some((straps, controllers)) = boot_8::waits_for(cx, part)
+            && controllers == BTreeSet::from([mcu])
+        {
+            out.push(Cause::Unconfigured(straps));
+        }
+        if let Some(off) = self.unsupplied.get(&part) {
+            out.push(Cause::Unsupplied(off.clone()));
+        }
+        out
+    }
+
+    /// Whether a line does not get through a channel of a part
+    fn blocks(&self, edge: &Edge) -> bool {
+        !self.causes(edge.part).is_empty() || !opened(self.cx, edge, self.mcu).is_empty()
+    }
+}
+
+/// The levels that a channel needs at pins of its part to conduct, all of them. Empty for one without data, and where
+/// one of several conditions is enough.
+fn needed(cx: &Ctx, edge: &Edge) -> Vec<(PinId, bool)> {
+    fn add(when: &When, out: &mut Vec<(PinId, bool)>) {
+        match when {
+            When::High(pin) => out.push((*pin, true)),
+            When::Low(pin) => out.push((*pin, false)),
+            When::All(terms) => terms.iter().for_each(|term| add(term, out)),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    if edge.element == Element::PassGate
+        && let Some((_, inner)) = cx.conduction().inner_of(edge)
     {
-        out.push(Cause::Unconfigured(straps));
+        add(&inner.when, &mut out);
     }
     out
+}
+
+/// The pins that keep a channel of a switch open until the firmware of `mcu` drives them
+fn opened(cx: &Ctx, edge: &Edge, mcu: PartId) -> Vec<HeldOff> {
+    needed(cx, edge)
+        .into_iter()
+        .filter_map(|(pin, on)| held_against(cx, pin, on))
+        .filter(|held| held.driver_part(cx) == Some(mcu))
+        .collect()
+}
+
+/// The pins that keep a throw of a part open, each once
+fn open_throws(cx: &Ctx, part: PartId, mcu: PartId) -> Vec<Cause> {
+    let edges = || cx.conduction().edges.iter().filter(move |e| e.part == part);
+    let closed_by =
+        |held: &HeldOff| edges().any(|edge| needed(cx, edge).contains(&(held.pin, held.high)));
+    let held: BTreeMap<PinId, HeldOff> = edges()
+        .flat_map(|edge| opened(cx, edge, mcu))
+        .map(|held| (held.pin, held))
+        .collect();
+    held.into_values()
+        .map(|held| {
+            if closed_by(&held) {
+                Cause::OtherThrow(held)
+            } else {
+                Cause::HeldOff(held)
+            }
+        })
+        .collect()
 }
 
 /// Where the lines of an interface go with the firmware of its MCU not running
@@ -174,12 +276,13 @@ type Ends = BTreeMap<PartId, BTreeSet<PartId>>;
 
 /// Where the interface on `lines`, pins of `mcu`, goes: all lines to one part, or each to a test point
 pub(crate) fn exit(cx: &Ctx, mcu: PartId, lines: &[PinId]) -> Exit {
+    let asleep = Asleep::of(cx, mcu);
     let ends: Vec<Ends> = lines
         .iter()
         .map(|pin| {
             let mut out = Ends::new();
             if let Some(net) = connected(cx, *pin) {
-                follow(cx, mcu, net, &BTreeSet::new(), HUBS_MAX, &mut out);
+                follow(&asleep, net, &BTreeSet::new(), HUBS_MAX, &mut out);
             }
             out
         })
@@ -214,13 +317,13 @@ pub(crate) fn exit(cx: &Ctx, mcu: PartId, lines: &[PinId]) -> Exit {
 
 /// Adds the ends of a line that has reached `net` through the parts `blocks` that do not work
 fn follow(
-    cx: &Ctx,
-    mcu: PartId,
+    asleep: &Asleep<'_, '_>,
     net: NetId,
     blocks: &BTreeSet<PartId>,
     hubs_left: usize,
     out: &mut Ends,
 ) {
+    let Asleep { cx, mcu, .. } = *asleep;
     let b = cx.board();
     let power = cx.power();
     if power.is_power_net(net) {
@@ -237,9 +340,11 @@ fn follow(
         }
         let mut blocks = blocks.clone();
         blocks.extend(
-            cx.conduction()
-                .parts(&path)
-                .filter(|part| !causes(cx, *part, mcu).is_empty()),
+            path.edges
+                .iter()
+                .map(|i| &cx.conduction().edges[*i])
+                .filter(|edge| asleep.blocks(edge))
+                .map(|edge| edge.part),
         );
         places.push((path.end, blocks));
     }
@@ -252,15 +357,15 @@ fn follow(
             let upstream = to_host(cx, pin);
             if !upstream.is_empty() {
                 let mut blocks = blocks.clone();
-                if !causes(cx, part, mcu).is_empty() {
+                if !asleep.causes(part).is_empty() {
                     blocks.insert(part);
                 }
                 if hubs_left > 0 {
                     for net in upstream {
-                        follow(cx, mcu, net, &blocks, hubs_left - 1, out);
+                        follow(asleep, net, &blocks, hubs_left - 1, out);
                     }
                 }
-            } else if is_end(cx, part, mcu) {
+            } else if is_end(asleep, part) {
                 let shortest = out.entry(part).or_insert_with(|| blocks.clone());
                 if blocks.len() < shortest.len() {
                     shortest.clone_from(&blocks);
@@ -298,11 +403,11 @@ fn to_host(cx: &Ctx, pin: PinId) -> Vec<NetId> {
 /// Whether a host may be at the part: a connector, a test point, another controller, or a transceiver that works. A
 /// transceiver in standby until its controller wakes it is no end, nor a mistake (`SER-15`). Nor is a mated connector: what
 /// the other board has behind it is on the same net.
-fn is_end(cx: &Ctx, part: PartId, mcu: PartId) -> bool {
-    let class = cx.classes().get(part);
+fn is_end(asleep: &Asleep<'_, '_>, part: PartId) -> bool {
+    let class = asleep.cx.classes().get(part);
     match class {
         PartClass::TestPoint => true,
-        PartClass::Transceiver { .. } => causes(cx, part, mcu).is_empty(),
+        PartClass::Transceiver { .. } => asleep.causes(part).is_empty(),
         _ => class.is_connector() || class.is_programmable(),
     }
 }

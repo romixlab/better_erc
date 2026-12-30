@@ -57,6 +57,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:7801686c82f1cd0a
 ```
 
-RAIL-17 also fires on the test schematics of other checks: `rail-16_soft_start_and_timing`.
+RAIL-17 also fires on the test schematics of other checks: `dec-6_set_frequency`, `rail-16_soft_start_and_timing`.
 
 <!-- berc:generated-end -->

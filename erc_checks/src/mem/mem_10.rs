@@ -1,7 +1,8 @@
 //! `MEM-10` DDR RESET_n or CKE without a defined level at power-up
 
-use super::line_pulls;
+use super::{line_holds, line_pulls};
 use crate::meta::*;
+use crate::project_file::holds::Hold;
 use crate::text::pin_list;
 use crate::usb::connected;
 use crate::{Ctx, Finding};
@@ -28,7 +29,8 @@ impl Check for Mem10 {
     }
 
     /// A fitted DRAM with a reset pin (DDR3, DDR4: SDR and DDR2 parts have none) whose RESET or CKE line (the net and
-    /// one series resistor away) has no pull-down to a ground
+    /// one series resistor away) has no pull-down to a ground, and no pin that the project file says is low from
+    /// power-up on
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -53,7 +55,9 @@ impl Check for Mem10 {
             for (pin, function) in pins {
                 let net = connected(cx, pin);
                 if net.is_some_and(|n| {
-                    cx.power().is_ground(n) || !line_pulls(cx, n, false).is_empty()
+                    cx.power().is_ground(n)
+                        || !line_pulls(cx, n, false).is_empty()
+                        || line_holds(cx, n).contains(&Hold::Low)
                 }) {
                     continue;
                 }
@@ -93,6 +97,21 @@ mod tests {
             found,
             [
                 "MEM-10:net /DDR_CKE|part U2|pin U2.5",
+                "MEM-10:net /DDR_RESETN2|part U3|pin U3.4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn lines_that_the_controller_holds() {
+        // U3: a clock enable that only firmware pulls down, and a reset that nothing is said about. Right: U2, whose
+        // two lines the controller holds low from power-up
+        let found = crate::testing::fingerprints(&super::Mem10, "mem-10_held_from_power_up");
+        assert_eq!(
+            found,
+            [
+                "MEM-10:net /DDR_CKE2|part U3|pin U3.5",
                 "MEM-10:net /DDR_RESETN2|part U3|pin U3.4",
             ],
             "{found:?}"

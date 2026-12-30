@@ -6,13 +6,13 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, NET-7 |
 
-**Missing:** working, repetitive and surge ratings, creepage, capacitors with no Y class.
+**Missing:** repetitive and surge ratings, creepage, capacitors with no Y class.
 
 **Data it needs:** graph, part classes, values, rails, signal following, project file: intent.isolation_voltage.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The voltage that the barrier must hold, `isolation_voltage` under `[intent]` in the project file, and the isolation ratings of the parts between two isolated grounds: `isolation_rms` or `isolation_dc` from the part database, or the voltage that a capacitor states.
+**Looks at.** The voltage that the barrier must hold, `isolation_voltage` under `[intent]` in the project file, and the isolation ratings of the parts between two isolated grounds: `isolation_rms` or `isolation_dc` from the part database, or the voltage that a capacitor states. With `isolation_working_voltage` in the project file it also looks at `isolation_working_rms`, the working voltage of the parts.
 
 **What it catches.** Isolators, isolated converters, transformers and capacitors across the barrier that are rated for less than the project needs.
 
@@ -20,7 +20,7 @@
 
 **Example.** On an isolated CAN adapter the barrier is the isolated DC/DC converter, the isolated signal path and the Y capacitor; the weakest of their ratings is the board's. The capacitor has to be a Y-rated part: a generic 1 nF 2 kV ceramic of the same size is not safety rated, and when it fails short it bridges the barrier.
 
-**How to check.** Set `isolation_voltage` in volts RMS; without it the check does not run. Each part across the barrier is compared by its one-minute withstand voltage. An RMS rating (VISO) is compared directly, and a DC rating with the peak, √2 times the required voltage. A capacitor between the two grounds with no Y class and no entry in the part database is compared by the voltage in its value or its `Voltage` field, as a DC rating. Barrier parts without a known rating are listed in a note. Check the working voltage (VIOWM), the surge voltage (VIOSM) and the creepage distance by hand.
+**How to check.** Set `isolation_voltage` in volts RMS; without it the check does not run. Each part across the barrier is compared by its one-minute withstand voltage. An RMS rating (VISO) is compared directly, and a DC rating with the peak, √2 times the required voltage. A capacitor between the two grounds with no Y class and no entry in the part database is compared by the voltage in its value or its `Voltage` field, as a DC rating. `isolation_working_voltage` states what stands across the barrier all the time, such as the mains; a part whose working voltage (VIOWM) is lower is reported too. Barrier parts without a known rating are listed in a note. Check the repetitive peak voltage (VIORM), the surge voltage (VIOSM) and the creepage distance by hand.
 
 **Fix.** Parts with matching ratings (and creepage on the layout, `SLLA284` §4.3); Y1 or Y2 class capacitors as the application's standard asks.
 
@@ -54,6 +54,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             isolation voltage = 4 kV RMS (project gnd-6_barrier_ratings.berc.toml intent.isolation_voltage)
                             fix: a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks
                             input in1:d8407bae3835b101
+```
+
+### `gnd-6_coupler_ratings`
+
+<div class="berc-sheet" markdown>
+![The test schematic gnd-6_coupler_ratings](../../assets/schematics/gnd-6_coupler_ratings.svg#only-light){ width="1293" }
+![The test schematic gnd-6_coupler_ratings](../../assets/schematics/gnd-6_coupler_ratings-dark.svg#only-dark){ width="1293" }
+</div>
+
+```text
+  suggestion GND-6 #b2p     isolator U1 holds 707 V RMS between GND and GND_ISO, and the barrier must hold 1 kV RMS
+                            part U1
+                            related: net GND, net GND_ISO
+                            U1 rating = 707 V RMS (datasheet SLLSFZ4 absolute maximum ratings p. 4, transient, 60 s)
+                            isolation voltage = 1 kV RMS (project gnd-6_coupler_ratings.berc.toml intent.isolation_voltage)
+                            fix: a part rated for the voltage of the barrier; for a capacitor a Y1 or Y2 class one, as the standard of the application asks
+                            input in1:9884c45b716021c0
 ```
 
 <!-- berc:generated-end -->

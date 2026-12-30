@@ -1,6 +1,8 @@
 //! `LIB-1` Symbol pin names differ from the same part elsewhere
 
+use super::lib_11_pads::{has_the_numbers_of_its_package, is_compared};
 use crate::meta::*;
+use crate::package_pins::from_entry;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::names::active_low;
@@ -220,6 +222,90 @@ fn other_package(cx: &Ctx, part: PartId, pinouts: &[&OtherPinout]) -> Finding {
     finding.build()
 }
 
+/// The pins of a part whose name the datasheet gives to another pad of the package and not to theirs, with the
+/// datasheet's name: `U1.2 (Y), A in the datasheet`. A name that the datasheet has nowhere is another way to write it.
+fn at_other_pads(cx: &Ctx, part: PartId, names: &BTreeMap<String, String>) -> Vec<(PinId, String)> {
+    let b = cx.board();
+    let pins = &b.part(part).pins;
+    let drawn: Vec<(&str, &str)> = pins
+        .iter()
+        .map(|&pin| (b.pin(pin).number.as_str(), b.pin(pin).name.as_str()))
+        .collect();
+    pins.iter()
+        .zip(&drawn)
+        .filter_map(|(&pin, (number, name))| {
+            let real = real_name(&drawn, number, name, names)?;
+            Some((pin, real.to_owned()))
+        })
+        .collect()
+}
+
+/// The datasheet's name of the pad `number` when the symbol, whose pins are `drawn`, gives it the name of another pad.
+/// A pad that is open inside the part may repeat the name of a pad that is drawn right: on an ESD array a line goes
+/// straight through both.
+fn real_name<'n>(
+    drawn: &[(&str, &str)],
+    number: &str,
+    name: &str,
+    names: &'n BTreeMap<String, String>,
+) -> Option<&'n str> {
+    let real = names.get(number)?;
+    let (here, there) = (functions(name), functions(real));
+    let elsewhere = names
+        .values()
+        .any(|name| !functions(name).is_disjoint(&here));
+    if there.is_empty() || !here.is_disjoint(&there) || !elsewhere {
+        return None;
+    }
+    let is_drawn_right = || {
+        drawn.iter().any(|(number, name)| {
+            let drawn = functions(name);
+            !drawn.is_disjoint(&here)
+                && names
+                    .get(*number)
+                    .is_some_and(|real| !functions(real).is_disjoint(&drawn))
+        })
+    };
+    let is_repeated = there == functions("NC") && is_drawn_right();
+    (!is_repeated).then_some(real.as_str())
+}
+
+/// The finding of a part whose symbol has names of its datasheet at other pads. The ends of transistors, diodes and
+/// shunt references are `LIB-11`'s. Without a part number the package is not known, and without a footprint the numbers
+/// of the pads are not.
+fn against_part_data(cx: &Ctx, part: PartId) -> Option<Finding> {
+    let entry = cx.part_data().get(part)?;
+    let pads = entry.data.pads.as_ref()?;
+    if mpns(cx.view(), part).is_empty() || is_compared(cx, part, &pads.names) {
+        return None;
+    }
+    let wrong = at_other_pads(cx, part, &pads.names);
+    if wrong.is_empty() || !has_the_numbers_of_its_package(cx, part) {
+        return None;
+    }
+    let said: Vec<String> = wrong
+        .iter()
+        .take(NAMED_MAX)
+        .map(|(pin, real)| format!("{} is {real}", pin_list(cx, &[*pin])))
+        .collect();
+    let mut finding = cx
+        .finding(&META)
+        .part(part)
+        .related_pins(wrong.iter().map(|(pin, _)| *pin))
+        .message(format!(
+            "The symbol of {} does not have the pinout of its part number: in the datasheet, {}{}",
+            cx.board().part(part).designator,
+            and_list(&said),
+            more(wrong.len())
+        ))
+        .fact("pads", &pads.doc, from_entry(entry))
+        .fix("give the part a symbol with the pinout of its package");
+    for (pin, real) in &wrong {
+        finding = finding.input(cx.board().pin_name(*pin), real);
+    }
+    Some(finding.build())
+}
+
 impl Check for Lib1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -227,10 +313,20 @@ impl Check for Lib1 {
 
     /// Fitted parts that share a part number and are drawn with different symbols: the pin numbers whose names have
     /// no function in common, one finding per pair of symbols. And each MCU the vendor's pin data covers: the GPIOs
-    /// the symbol names at pin numbers where the package of one of its part numbers has something else.
+    /// the symbol names at pin numbers where the package of one of its part numbers has something else. And each other
+    /// part with pad names in the part data: the pins that have the name of another pad. A symbol wrong by that is
+    /// not compared with the others of its part number.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
+        let astray: BTreeMap<PartId, Finding> = cx
+            .view()
+            .fitted_components()
+            .filter_map(|part| Some((part, against_part_data(cx, part)?)))
+            .collect();
+        // Two symbols of which one is wrong by the datasheet are that one's finding
+        let told = |parts: &BTreeSet<PartId>| parts.iter().all(|p| astray.contains_key(p));
         let mut out: Vec<Finding> = drawn_twice(cx)
             .iter()
+            .filter(|(_, drawn)| !told(&drawn.one) && !told(&drawn.other))
             .filter_map(|(pinouts, drawn)| two_symbols(cx, pinouts, drawn))
             .collect();
         let mut by_part: BTreeMap<PartId, Vec<&OtherPinout>> = BTreeMap::new();
@@ -242,6 +338,7 @@ impl Check for Lib1 {
                 .into_iter()
                 .map(|(part, pinouts)| other_package(cx, part, &pinouts)),
         );
+        out.extend(astray.into_values());
         out
     }
 }
@@ -250,7 +347,8 @@ inventory::submit!(Registered(&Lib1));
 
 #[cfg(test)]
 mod tests {
-    use super::functions;
+    use super::{functions, real_name};
+    use std::collections::BTreeMap;
 
     // U1, U2: one part number, pin 3 PG and PGOOD. U3, U4: one part number, names that differ in case, an
     // active-low mark and an added function only (right). U5: the symbol of the standard pinout with a part number of
@@ -262,6 +360,39 @@ mod tests {
             crate::testing::fingerprints(&super::Lib1, "lib-1_pin_names"),
             ["LIB-1:part U1|part U2", "LIB-1:part U5"]
         );
+    }
+
+    // U1: a gate whose symbol has A and Y changed. Right: U2, with the same part number, and U3, whose symbol writes the
+    // supply and the output in another way than the datasheet.
+    #[test]
+    fn names_at_other_pads() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Lib1, "lib-1_other_pads"),
+            ["LIB-1:part U1"]
+        );
+    }
+
+    #[test]
+    fn names_repeated_on_open_pads() {
+        let pads = [("1", "IO1"), ("2", "IO2"), ("3", "GND"), ("4", "NC")];
+        let names: BTreeMap<String, String> = pads
+            .map(|(pad, name)| (pad.to_owned(), name.to_owned()))
+            .into();
+        let astray = |drawn: &[(&str, &str)]| -> Vec<String> {
+            drawn
+                .iter()
+                .filter(|(number, name)| real_name(drawn, number, name, &names).is_some())
+                .map(|(number, _)| (*number).to_owned())
+                .collect()
+        };
+        // The line goes straight through pads 1 and 4
+        let through = [("1", "IO1"), ("2", "IO2"), ("3", "GND"), ("4", "IO1")];
+        assert!(astray(&through).is_empty());
+        // The line is on the open pad alone
+        let moved = [("1", "NC"), ("2", "IO2"), ("3", "GND"), ("4", "IO1")];
+        assert_eq!(astray(&moved), ["1", "4"]);
+        let changed = [("1", "IO2"), ("2", "IO1"), ("3", "GND"), ("4", "NC")];
+        assert_eq!(astray(&changed), ["1", "2"]);
     }
 
     #[test]

@@ -105,7 +105,7 @@ These checks read the drawing, not the netlist: positions, angles, fields, text,
 | [`DRAW-35` Capacitor between a rail and ground drawn horizontal](draw-35.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-36` Near-miss alignment](draw-36.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-37` Note box about a part without a leader to it](draw-37.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`DRAW-38` Leader line crosses a wire, a part or text](draw-38.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DRAW-38` Leader line crosses a wire, a part or text](draw-38.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-40` Wiring much longer than it needs to be](draw-40.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-39` Nets that run together drawn as single labels](draw-39.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-41` Wire bending right at a pin or a power symbol](draw-41.md) | suggestion | <span class="berc-dot berc-done">●</span> done |

@@ -6,13 +6,13 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-7 |
 
-**Missing:** pulls inside parts, such as those the firmware turns on in an MCU.
+**Missing:** pulls that the firmware turns on in an MCU.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, project file: nets.sleep.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The nets whose level in sleep the project file states, and the resistors that pull them to a rail or ground.
+**Looks at.** The nets whose level in sleep the project file states, and the resistors that pull them to a rail or ground, on the board or inside a part.
 
 **What it catches.** A pull-up on a line that some part holds low in a low-power state (or a pull-down on a line held high): the resistor carries V / R for the whole sleep.
 
@@ -27,7 +27,7 @@
 sleep = "low"
 ```
 
-The check takes each resistor that pulls such a net to the opposite level and computes the current that it carries. A current above `max_current`, 50 µA by default, is reported. A net without `sleep` is not judged, and the check does not run on a project that states none. A pull-up inside a part, such as the one that the firmware turns on in an MCU, is not known to the check.
+The check takes each resistor that pulls such a net to the opposite level and computes the current that it carries. A current above `max_current`, 50 µA by default, is reported. A net without `sleep` is not judged, and the check does not run on a project that states none. A resistor inside a part at an enable, reset or sleep input counts too, with the resistance that the [part database](../../part-database.md) gives. The pulls that firmware turns on in an MCU are not known to the check.
 
 The budget is `max_current` when the project file sets it. Otherwise it follows the supply that `[intent]` states: 5 µA with `leakage = "very_low"`, and 500 µA for a board that no battery or solar cell supplies.
 
@@ -58,6 +58,25 @@ Why this hides no damage: nothing on the board is stressed: the energy is what i
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LEAK-6` reports on it.
+
+### `leak-6_inner_pulls`
+
+<div class="berc-sheet" markdown>
+![The test schematic leak-6_inner_pulls](../../assets/schematics/leak-6_inner_pulls.svg#only-light){ width="1193" }
+![The test schematic leak-6_inner_pulls](../../assets/schematics/leak-6_inner_pulls-dark.svg#only-dark){ width="1193" }
+</div>
+
+```text
+  suggestion LEAK-6 #a16    /DRV_ON is held high in sleep, and the pull-down inside U2.1 (nSLEEP) (500 kΩ) carries 6.6 µA all that time
+                            net /DRV_ON, pin U2.1
+                            related: net +3V3, part U2
+                            level of /DRV_ON in sleep = high (project leak-6_inner_pulls.berc.toml nets."/DRV_ON".sleep)
+                            pull-down of U2.1 = 500 kΩ (partdb builtin:ti/drv8833.toml DRV8833)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            max_current = 5 µA (project leak-6_inner_pulls.berc.toml intent.leakage)
+                            fix: firmware that leaves the line at the level of the pull, or a supply of the part that is off in sleep
+                            input in1:6e01757a901b4711
+```
 
 ### `leak-6_pulls_in_sleep`
 

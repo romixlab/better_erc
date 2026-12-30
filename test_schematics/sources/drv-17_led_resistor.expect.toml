@@ -33,6 +33,11 @@ check = "BOM-14"
 subjects = ["part U2"]
 
 [[finding]]
+check = "BOM-7"
+subjects = ["part D1", "part D3", "part D4"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 

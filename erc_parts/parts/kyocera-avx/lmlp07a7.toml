@@ -1,0 +1,182 @@
+[docs]
+TDS-SMDPIND-0002 = "Kyocera AVX LMLP Series, style D, low profile high current power inductors, TDS-SMDPIND-0002 Rev 1"
+
+[[part]]
+name = "LMLP07A7MR22"
+match = ["LMLP07A7MR22*"]
+
+[part.passive]
+dcr = { is = 0.0028, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 23, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 40, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7MR33"
+match = ["LMLP07A7MR33*"]
+
+[part.passive]
+dcr = { is = 0.0039, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 20, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 30, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7MR47"
+match = ["LMLP07A7MR47*"]
+
+[part.passive]
+dcr = { is = 0.0042, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 17.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 26, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7MR56"
+match = ["LMLP07A7MR56*"]
+
+[part.passive]
+dcr = { is = 0.005, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 16.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 25.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7MR68"
+match = ["LMLP07A7MR68*"]
+
+[part.passive]
+dcr = { is = 0.0055, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 15.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 25, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7MR82"
+match = ["LMLP07A7MR82*"]
+
+[part.passive]
+dcr = { is = 0.008, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 13, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 20, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M1R0"
+match = ["LMLP07A7M1R0*"]
+
+[part.passive]
+dcr = { is = 0.01, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 11, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 20, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M1R5"
+match = ["LMLP07A7M1R5*"]
+
+[part.passive]
+dcr = { is = 0.015, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 9, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 16, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M2R2"
+match = ["LMLP07A7M2R2*"]
+
+[part.passive]
+dcr = { is = 0.02, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 8, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 12, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M3R3"
+match = ["LMLP07A7M3R3*"]
+
+[part.passive]
+dcr = { is = 0.03, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 6, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 10, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M4R7"
+match = ["LMLP07A7M4R7*"]
+
+[part.passive]
+dcr = { is = 0.04, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 5.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 7, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M5R6"
+match = ["LMLP07A7M5R6*"]
+
+[part.passive]
+dcr = { is = 0.044, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 5.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 6, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M6R8"
+match = ["LMLP07A7M6R8*"]
+
+[part.passive]
+dcr = { is = 0.06, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 4.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 6.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M8R2"
+match = ["LMLP07A7M8R2*"]
+
+[part.passive]
+dcr = { is = 0.06, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 4.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 6, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }
+
+[[part]]
+name = "LMLP07A7M100"
+match = ["LMLP07A7M100*"]
+
+[part.passive]
+dcr = { is = 0.068, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4" }
+irms = { is = 4, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+irms_rise = { is = 40, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+isat = { is = 5.5, doc = "TDS-SMDPIND-0002 style 07A7 table p. 4, typical" }
+isat_drop = { is = 25, doc = "TDS-SMDPIND-0002 p. 4, typical" }
+shielding = { is = "full", doc = "TDS-SMDPIND-0002 p. 1" }

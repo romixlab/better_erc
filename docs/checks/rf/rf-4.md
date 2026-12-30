@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7 |
-
-**Missing:** paths through filters and baluns.
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
 **Data it needs:** graph, part classes, values, rails, signal following.
 
@@ -20,13 +18,12 @@
 
 **Example.** An ESP32-C3 board with a PCB antenna. Espressif asks for the load capacitors of the 40 MHz crystal to be tuned until the frequency offset, read on a spectrum analyzer, is within ±10 ppm. With a switch connector between the matching network and the antenna that takes one probe. Without it, every board measured needs rework.
 
-**How to check.** From each antenna follow the signal through capacitors, inductors and resistors up to `series_max`, and through RF switches and amplifiers to their other ports. If a radio that transmits is reached, there must be a connector or a test point on one of the nets passed.
+**How to check.** From each antenna follow the signal through capacitors, inductors and resistors up to `series_max`, and through RF switches, amplifiers, filters, baluns, couplers and splitters to their other ports. A filter or balun is known by the words of its symbol or description. If a radio that transmits is reached, there must be a connector or a test point on one of the nets passed.
 
 - The footprint of a connector that is not fitted counts, also behind a two-pin part that is not fitted.
 - A connector at another port of an RF switch on the path counts.
 - Not reported: a receiver, such as a GNSS module, and a module that radiates by itself.
 - A path that ends at a coaxial connector has no antenna on the board and needs nothing.
-- A path through a filter or a balun is not followed.
 
 **Fix.** A switch connector in series between the radio's matching network and the antenna's, on the 50 Ω section. On a small board, the footprint of a coaxial connector behind a 0 Ω resistor that is fitted for the measurement instead of the one towards the antenna.
 
@@ -46,6 +43,21 @@ Set them in the project file under `[checks."RF-4"]`, or for one run with `--set
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RF-4` reports on it.
+
+### `rf-4_filter_and_balun`
+
+<div class="berc-sheet" markdown>
+![The test schematic rf-4_filter_and_balun](../../assets/schematics/rf-4_filter_and_balun.svg#only-light){ width="2539" }
+![The test schematic rf-4_filter_and_balun](../../assets/schematics/rf-4_filter_and_balun-dark.svg#only-dark){ width="2539" }
+</div>
+
+```text
+  suggestion RF-4 #2y5      the RF path from U1.3 (RF_P) and U1.4 (RF_N) to AE1 has no test connector: output power, frequency error and sensitivity cannot be measured over a cable
+                            part AE1
+                            related: pin U1.3, pin U1.4
+                            RF source = U1.3 (RF_P) and U1.4 (RF_N) (derived RF pin of a radio by the part data or the pin's name)
+                            fix: a coaxial switch connector in series between the radio's matching network and the antenna's, or the footprint of a coaxial connector on the path
+```
 
 ### `rf-4_test_access`
 
@@ -67,6 +79,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a coaxial switch connector in series between the radio's matching network and the antenna's, or the footprint of a coaxial connector on the path
 ```
 
-RF-4 also fires on the test schematics of other checks: `rf-1_tuning_network`, `rf-2_pi_network`, `rf-3_dc_blocks`, `rf-7_module_antenna`, `rf-8_dc_feeds`, `rf-9_open_ports`.
+RF-4 also fires on the test schematics of other checks: `pas-26_antenna_line`, `rf-1_tuning_network`, `rf-2_pi_network`, `rf-3_dc_blocks`, `rf-7_module_antenna`, `rf-8_dc_feeds`, `rf-9_open_ports`.
 
 <!-- berc:generated-end -->

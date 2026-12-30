@@ -1,4 +1,5 @@
-//! Leaders: dotted or dashed lines from the border of a note box to what the note is about, in any colour
+//! Leaders: dotted or dashed lines from a note to what the note is about, in any colour. The note is a text box, a table
+//! or a free text.
 
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
 use erc_model::Pt;
@@ -7,22 +8,31 @@ use erc_model::geometry::{DrawnGraphic, Rect, Segment};
 /// How far off a note box's border a leader may start and still count as starting on it, in nanometres
 const BORDER_SLACK: i64 = 150_000;
 
-/// A leader, from its note box to its tip
+/// How far from a free text a leader may start, in nanometres: one grid step
+const TEXT_REACH: i64 = 1_270_000;
+
+/// How near a leader's tip a part or a label is what it points at, in nanometres
+pub(super) const TIP_REACH: i64 = 1_270_000;
+
+/// How near a leader's tip a wire is what it points at, in nanometres
+const WIRE_REACH: i64 = 2_540_000;
+
+/// A leader, from its note to its tip
 #[derive(Debug)]
 pub(super) struct Leader<'s> {
-    /// The note box it starts at
+    /// The text box, table or free text it starts at
     pub note: &'s Item,
-    /// Two points or more, the one on the note box first
+    /// Two points or more, the one at the note first
     pub points: Vec<Pt>,
 }
 
 impl Leader<'_> {
-    /// The end away from the note box
+    /// The end away from the note
     pub fn tip(&self) -> Option<Pt> {
         self.points.last().copied()
     }
 
-    /// Its straight pieces, the one at the note box first
+    /// Its straight pieces, the one at the note first
     pub fn legs(&self) -> impl Iterator<Item = Segment> + '_ {
         self.points.windows(2).map(|w| Segment::new(w[0], w[1]))
     }
@@ -77,7 +87,62 @@ fn follow(mut points: Vec<Pt>, left: &mut Vec<&[Pt]>) -> Vec<Pt> {
     points
 }
 
-/// The leaders of a sheet, in file order of the piece at the note box
+/// Whether a line can start at a table or a free text: on the table's border, or close to the text
+fn starts_at(p: Pt, note: &Item) -> bool {
+    if note.kind == K::Table {
+        on_border(p, note.rect)
+    } else {
+        note.rect.grown(TEXT_REACH).contains(p)
+    }
+}
+
+/// Whether a point is at something a leader points at: a part, a power symbol, a label or a wire
+fn is_target(scene: &Scene, tip: Pt) -> bool {
+    let at_item = scene.items.iter().any(|i| {
+        matches!(i.kind, K::Body | K::Pin | K::Power | K::Label)
+            && i.rect.grown(TIP_REACH).contains(tip)
+    });
+    let at_wire = |w: Segment| w.distance_to(tip) <= WIRE_REACH as f64;
+    at_item || scene.geometry.wires.iter().any(|w| at_wire(w.segment()))
+}
+
+/// The leaders of tables and free texts among the lines that start at no text box. A broken line beside a text may as
+/// well be a divider or a frame, so it is a leader only when it ends at something drawn of the circuit.
+fn loose_leaders<'s>(scene: &'s Scene, mut left: Vec<&[Pt]>) -> Vec<Leader<'s>> {
+    let notes: Vec<&Item> = scene
+        .items
+        .iter()
+        .filter(|i| matches!(i.kind, K::Table | K::Text))
+        .collect();
+    let note_at = |p: Option<&Pt>| {
+        let p = *p?;
+        notes.iter().copied().find(|n| starts_at(p, n))
+    };
+    let start = |line: &[Pt]| match (note_at(line.first()), note_at(line.last())) {
+        (Some(note), None) => Some((note, line.to_vec())),
+        (None, Some(note)) => Some((note, line.iter().rev().copied().collect())),
+        _ => None,
+    };
+    let mut out = Vec::new();
+    loop {
+        let mut lines = left.iter().enumerate();
+        let first = lines.find_map(|(i, l)| Some((i, start(l)?)));
+        let Some((i, (note, points))) = first else {
+            return out;
+        };
+        left.remove(i);
+        let points = follow(points, &mut left);
+        let ends_at_target = points
+            .last()
+            .is_some_and(|tip| !starts_at(*tip, note) && is_target(scene, *tip));
+        if ends_at_target {
+            out.push(Leader { note, points });
+        }
+    }
+}
+
+/// The leaders of a sheet: those of its text boxes in file order of the piece at the box, then those of its tables and
+/// free texts
 pub(super) fn leaders<'s>(scene: &'s Scene) -> Vec<Leader<'s>> {
     let boxes = scene.items.iter().filter(|i| i.kind == K::TextBox);
     let notes: Vec<&Item> = boxes.collect();
@@ -88,6 +153,7 @@ pub(super) fn leaders<'s>(scene: &'s Scene) -> Vec<Leader<'s>> {
         let mut lines = left.iter().enumerate();
         let first = lines.find_map(|(i, l)| Some((i, start(l, &notes)?)));
         let Some((i, (note, points))) = first else {
+            out.extend(loose_leaders(scene, left));
             return out;
         };
         left.remove(i);

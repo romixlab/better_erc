@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75.13mm" height="21.97mm" viewBox="2491 3341 7513 2197" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">K</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M3175 5080h-127m5207 0h-127"/>
+<use href="#a" x="3175" y="4826"/>
+<use href="#a" x="8255" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="2805" y="5144" class="b">A</text>
+<text x="2706" y="5044" class="c">2</text>
+<text x="3534" y="3874" class="d">D1</text>
+<text x="3534" y="4128" textLength="838" lengthAdjust="spacingAndGlyphs" class="e">SCHOTTKY</text>
+<text x="7223" y="5144" class="b">A</text>
+<text x="7123" y="5044" class="c">2</text>
+<text x="7951" y="3874" class="d">D2</text>
+<text x="7951" y="4128" textLength="838" lengthAdjust="spacingAndGlyphs" class="e">SCHOTTKY</text>
+<text x="7068" y="5109" class="d">IN</text>
+<text x="2650" y="4855" class="d">OUT</text>
+<text x="2650" y="5109" class="d">IN</text>
+<text x="7068" y="4855" class="d">OUT</text>
+</g>
+</svg>

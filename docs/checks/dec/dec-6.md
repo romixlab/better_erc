@@ -6,18 +6,18 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on RPT-1, NET-5, CFG-2 |
 
-**Missing:** a load step where a resistor sets the frequency, on linear and on boost converters; needs of the load itself.
+**Missing:** a load step on linear regulators and on flyback converters; needs of the load itself.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The capacitors from the output rail of each switching converter to ground, with their voltage rating and dielectric, the minimum output capacitance and the switching frequency in the [part data](../../part-database.md), and the current that the project file states for the rail.
+**Looks at.** The capacitors from the output rail of each switching converter to ground, with their voltage rating and dielectric, the minimum output capacitance and the switching frequency in the [part data](../../part-database.md), the resistor that sets the frequency, and the current that the project file states for the rail.
 
 **What it catches.** The output rail of a switching converter with less capacitance than one of these:
 
 - the least that the converter's datasheet asks for
-- what a load step takes from a buck converter with a fixed frequency until its control loop answers
+- what a load step takes from a buck, boost or buck-boost converter until its control loop answers
 
 For a load step, and for a minimum that the datasheet states as effective capacitance, ceramic capacitors count with what a DC voltage leaves of them. A minimum for the rated value already allows for that loss and is compared with the rated values.
 
@@ -27,9 +27,9 @@ For a load step, and for a minimum that the datasheet states as effective capaci
 
 **How to check.** Sum the capacitance on the rail, after ferrite beads, fuses and switches too. A capacitor with a bias curve in the part data counts with what the curve leaves. Another class 2 ceramic capacitor (X5R, X7R, or 1 µF and more with no dielectric stated) counts with less: it loses `bias_loss` of its value at its rated voltage, and in proportion below that. The real loss depends on the part and its case size, so such a finding is an estimate. A capacitor with no voltage rating counts in full. Where the rated values or the curves alone prove an effective minimum missed, [RAIL-21](../rail/rail-21.md) reports it and this check does not.
 
-For a load step ΔI, the output needs C ≥ n × ΔI / (f × ΔV): the capacitors alone supply the step for the n switching cycles (`loop_cycles`) that the loop takes to answer. ΔI is `load_step` of the `current` that the project file states for a net of the rail, and ΔV is `max_droop` of the output voltage. The LV14360 datasheet gives three cycles and, in its design example, 5 %. `bias_loss` (0.5) and `load_step` (0.5) are chosen values. Without a stated current, only the datasheet's minimum is checked.
+For a load step ΔI, the output needs C ≥ n × ΔI / (f × ΔV): the capacitors alone supply the step for the n switching cycles (`loop_cycles`) that the loop takes to answer. The frequency is the one in the part data, or the one that the resistor at the timing pin sets. A boost converter answers later than a buck converter, so it needs at least as much. ΔI is `load_step` of the `current` that the project file states for a net of the rail, and ΔV is `max_droop` of the output voltage. The LV14360 datasheet gives three cycles and, in its design example, 5 %. `bias_loss` (0.5) and `load_step` (0.5) are chosen values. Without a stated current, only the datasheet's minimum is checked.
 
-The check says nothing about a rail with a capacitor whose value does not read, about a load step on a converter whose frequency a resistor sets, or about linear regulators: their output capacitors are checked by [RAIL-8](../rail/rail-8.md).
+The check says nothing about a rail with a capacitor whose value does not read, about a load step on a converter whose frequency is not known, or about linear regulators: their output capacitors are checked by [RAIL-8](../rail/rail-8.md).
 
 **Fix.** More or larger-case capacitors, a polymer or tantalum bulk capacitor; check the regulator's maximum too (`RAIL-21`).
 
@@ -64,7 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net +3V3_A, part U1
                             related: part C1
                             ceramic capacitor loss at its rated voltage = 50 % (assumed DEC-6.bias_loss)
-                            switching frequency = 2.2 MHz (datasheet DS5760-04 p. 10)
+                            U1 switching frequency = 2.2 MHz (datasheet DS5760-04 p. 10)
                             load step = 50 % of the 1 A of +3V3_A (assumed DEC-6.load_step)
                             largest droop = 5 % (assumed DEC-6.max_droop)
                             control loop response = 3 cycles (assumed DEC-6.loop_cycles)
@@ -74,13 +74,43 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DEC-6 #cr8     U3 has C3 (100 µF) at its output +5V_C, and needs about 120 µF to fall by no more than 250 mV in a load step of 1.5 A, which its loop answers after 3 cycles at 150 kHz (estimate)
                             net +5V_C, part U3
                             related: part C3
-                            switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            U3 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
                             load step = 50 % of the 3 A of +5V_C (assumed DEC-6.load_step)
                             largest droop = 5 % (assumed DEC-6.max_droop)
                             control loop response = 3 cycles (assumed DEC-6.loop_cycles)
                             +5V_C current = 3 A (project dec-6_bulk_capacitance.berc.toml nets."+5V_C".current)
                             fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
                             input in1:b19d2431960919c3
+```
+
+### `dec-6_set_frequency`
+
+<div class="berc-sheet" markdown>
+![The test schematic dec-6_set_frequency](../../assets/schematics/dec-6_set_frequency.svg#only-light){ width="2601" }
+![The test schematic dec-6_set_frequency](../../assets/schematics/dec-6_set_frequency-dark.svg#only-dark){ width="2601" }
+</div>
+
+```text
+  warning    DEC-6 #c5m     U3 has C3 (22 µF) at its output +12V_C, and needs about 37.5 µF to fall by no more than 600 mV in a load step of 1.5 A, which its loop answers after 3 cycles at 200 kHz (estimate)
+                            net +12V_C, part U3
+                            related: part C3, part R30
+                            U3 switching frequency = 200 kHz (derived R30 of 100 kΩ, SLVSF01B table 6.5 p. 7, 100 kΩ and 9.09 kΩ)
+                            load step = 50 % of the 3 A of +12V_C (assumed DEC-6.load_step)
+                            largest droop = 5 % (assumed DEC-6.max_droop)
+                            control loop response = 3 cycles (assumed DEC-6.loop_cycles)
+                            +12V_C current = 3 A (project dec-6_set_frequency.berc.toml nets."+12V_C".current)
+                            fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
+                            input in1:41d49acc19bfaf66
+  warning    DEC-6 #ke7     U1 has C1 (22 µF) at its output +5V_A, and needs about 48.5 µF to fall by no more than 247 mV in a load step of 1 A, which its loop answers after 3 cycles at 250 kHz (estimate)
+                            net +5V_A, part U1
+                            related: part C1, part R10
+                            U1 switching frequency = 250 kHz (derived R10 of 100 kΩ, SNVSAZ1A table 8-1 p. 13 and 14, 11 kΩ to 133 kΩ)
+                            load step = 50 % of the 2 A of +5V_A (assumed DEC-6.load_step)
+                            largest droop = 5 % (assumed DEC-6.max_droop)
+                            control loop response = 3 cycles (assumed DEC-6.loop_cycles)
+                            +5V_A current = 2 A (project dec-6_set_frequency.berc.toml nets."+5V_A".current)
+                            fix: more output capacitance near the load: ceramic capacitors of a higher voltage rating, or a polymer capacitor beside them
+                            input in1:2c7df18cb5562392
 ```
 
 DEC-6 also fires on the test schematics of other checks: `rate-26_electrolytic_life`.

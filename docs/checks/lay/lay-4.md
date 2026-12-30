@@ -20,7 +20,7 @@
 
 **Example.** A 4-layer board stacked signal / ground / 3.3 V / signal, with the 3.3 V plane split into 3.3 V, 1.8 V and 5 V areas: bottom-layer signals that cross the splits have no continuous return. With SGGS the same board has a solid reference under every layer.
 
-**How to check.** A layer is a signal layer if it carries at least `signal_share` of the board's track length, and a ground plane if ground zones cover at least `plane_share` of the area between the pads of the board. Where zones overlap, the one with the higher priority counts. Each signal layer needs a ground plane on the layer above or below. A board on which no layer has a plane yet is not reported. The distances between the layers are not judged. The 50 % of `plane_share` and the 10 % of `signal_share` are chosen values.
+**How to check.** A layer is a signal layer if it carries at least `signal_share` of the board's track length, and a ground plane if ground zones cover at least `plane_share` of the area between the pads of the board. Zones count by their fill. One whose fill is missing or lies over copper of another net counts by its outline, and where outlines overlap the one with the higher priority counts; a note names such zones. Each signal layer needs a ground plane on the layer above or below. A board on which no layer has a plane yet is not reported. The distances between the layers are not judged. The 50 % of `plane_share` and the 10 % of `signal_share` are chosen values.
 
 **Fix.** For 4 layers, SGGS with power on the outer layers as pours and wide traces; for more layers, every signal layer next to a ground plane.
 
@@ -41,6 +41,24 @@ Set them in the project file under `[checks."LAY-4"]`, or for one run with `--se
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-4` reports on it.
 
+### `lay-4_cut_ground_planes`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-4_cut_ground_planes](../../assets/schematics/lay-4_cut_ground_planes.svg#only-light){ width="1131" }
+![The test schematic lay-4_cut_ground_planes](../../assets/schematics/lay-4_cut_ground_planes-dark.svg#only-dark){ width="1131" }
+</div>
+
+```text
+  suggestion LAY-4 #3hk     the signals on F.Cu and B.Cu have no ground plane on a layer next to them: In1.Cu has no plane, In2.Cu has no plane
+                            board lay-4_cut_ground_planes
+                            F.Cu share of the track length = 57 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            B.Cu share of the track length = 43 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            In1.Cu share under ground zones = 40 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            In2.Cu share under ground zones = 40 % (pcb lay-4_cut_ground_planes.kicad_pcb)
+                            fix: give each signal layer a ground plane next to it (signal, ground, ground, signal on four layers) and route the supplies as wide tracks and areas on the signal layers
+                            input in1:6ca7ad4cee437f82
+```
+
 ### `lay-4_split_power_plane`
 
 <div class="berc-sheet" markdown>
@@ -57,5 +75,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: give each signal layer a ground plane next to it (signal, ground, ground, signal on four layers) and route the supplies as wide tracks and areas on the signal layers
                             input in1:4c651eed787a22c1
 ```
+
+LAY-4 also fires on the test schematics of other checks: `lay-18_load_capacitors`.
 
 <!-- berc:generated-end -->

@@ -4,23 +4,21 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on a layout import (none yet), `CFG-2` |
-
-**Missing:** distance to tall parts.
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on a layout import (none yet), `CFG-2` |
 
 **Data it needs:** graph, part classes, layout.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pads of the test points on the board (width, spacing, mask layers), and what probes them, from the project file.
+**Looks at.** The pads of the test points on the board (width, spacing, mask layers), the height of the parts by their 3D models, and what probes them, from the project file.
 
-**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, and test pads under solder mask.
+**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, test pads under solder mask, and, for a fixture, test points beside a tall part.
 
 **Why it matters.** A test point the fixture cannot hit reliably is worse than none: it gives intermittent failures on good boards. Spring probes on a bed of nails need pad size and pitch matched to the probe type; flying probes allow less but still have limits. Hand probing at the bench needs a pad large enough not to slip onto the neighbour.
 
 **Example.** 0.6 mm test pads at 1.27 mm pitch next to a 6 mm tall electrolytic on a board meant for a bed-of-nails fixture with standard 2.54 mm probes: half the pads need the expensive fine-pitch probes and two cannot be reached.
 
-**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. Distances to tall parts need a look by eye.
+**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. For a `fixture`, a test point whose centre is closer than `tall_gap` (2.54 mm, a chosen value) to a part higher than `tall_part` on its side is a finding too, one for each tall part. The limit of 5 mm is PCBCart's. Heights come from the 3D models of the footprints, so this part runs only with `read = "yes"` under `[libraries]`; a part without a readable STEP model is not judged.
 
 **Fix.** Bigger pads, more spacing, test points away from tall parts, mask open; agree the fixture type with the assembler before layout.
 
@@ -30,7 +28,7 @@
 
 ## Settings
 
-Set them in the project file under `[checks."TEST-7"]`, or for one run with `--set TEST-7.NAME=VALUE`.
+Set them in the project file under `[checks."TEST-7"]`, or for one run with `--set TEST-7.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -39,6 +37,9 @@ Set them in the project file under `[checks."TEST-7"]`, or for one run with `--s
 | `TEST-7.hand_gap` | 0.3 mm | the smallest gap between the pads of two test points that the tip of a hand probe does not bridge |
 | `TEST-7.fixture_pad` | 0.9 mm | the narrowest pad a fixture needle hits |
 | `TEST-7.fixture_spacing` | 2.54 mm | the smallest distance between the centres of two test points with a needle each |
+| `TEST-7.tall_part` | 5 mm | a part that stands higher than this off the board is in the way of a fixture's needles |
+| `TEST-7.tall_gap` | 2.54 mm | the smallest distance from the centre of a test point to a tall part beside it |
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
 
 ## Test schematics
 
@@ -69,6 +70,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             mask layers = none on the pads (pcb test-7_small_and_close_points.kicad_pcb)
                             probe = hand (derived TEST-7 default)
                             fix: add the mask layer of its side to the pad
+```
+
+### `test-7_tall_parts`
+
+<div class="berc-sheet" markdown>
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts.svg#only-light){ width="945" }
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts-dark.svg#only-dark){ width="945" }
+</div>
+
+```text
+  suggestion TEST-7 #ab7    too little room for a needle beside J1, 8 mm high: TP1 as near as 1.5 mm to it, less than 2.54
+                            part J1, part TP1
+                            distance to the tall part = 1.5 mm (pcb test-7_tall_parts.kicad_pcb)
+                            probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
+                            tall_gap = 2.54 mm (derived TEST-7 default)
+                            fix: move the test point away from the tall part, or to the other side of the board
+  suggestion TEST-7 #r77    too little room for a needle beside J3, 8 mm high: TP3 as near as 2 mm to it, less than 2.54
+                            part J3, part TP3
+                            distance to the tall part = 2 mm (pcb test-7_tall_parts.kicad_pcb)
+                            probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
+                            tall_gap = 2.54 mm (derived TEST-7 default)
+                            fix: move the test point away from the tall part, or to the other side of the board
 ```
 
 TEST-7 also fires on the test schematics of other checks: `test-8_pogo_needles`.

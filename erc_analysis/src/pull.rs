@@ -125,7 +125,7 @@ pub fn pulls(
 }
 
 /// The resistance of a series part: a resistor's value, 0 Ω for a ferrite, net tie or jumper
-fn series_ohms(classes: &PartClasses, values: &Values, part: PartId) -> Option<f64> {
+pub fn series_ohms(classes: &PartClasses, values: &Values, part: PartId) -> Option<f64> {
     if classes.get(part).is_dc_tie() {
         Some(0.0)
     } else {

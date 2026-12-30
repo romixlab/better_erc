@@ -16,7 +16,13 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph],
     overlaps: &[],
-    params: &[],
+    params: &[Param {
+        name: "later_revisions",
+        default: 0.0,
+        unit: "",
+        doc: "keep: a board past its first revision keeps its gaps, as the numbers of removed parts are not used again; report: its gaps are listed too",
+        choices: &["keep", "report"],
+    }],
 };
 
 /// Whether a title block revision is a first one: `A`, `A1`, `A.2`, `Rev A`, `1`, `1.0`, `V1`, `0.3`
@@ -39,11 +45,12 @@ impl Check for Name5 {
     }
 
     /// Missing numbers inside each designator series (per sheet block when the board numbers per sheet, NAME-6),
-    /// on a board whose root title block gives a first revision or none; later revisions keep their gaps
+    /// on a board whose root title block gives a first revision or none; later revisions keep their gaps, unless the project asks for them
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let rev = b.sheets.first().and_then(|s| s.rev.clone());
-        if rev.as_deref().is_some_and(|r| !first_revision(r)) {
+        let keeps_gaps = cx.param(&META, "later_revisions") < 0.5;
+        if keeps_gaps && rev.as_deref().is_some_and(|r| !first_revision(r)) {
             return Vec::new();
         }
         let scheme = numbering(cx);
@@ -118,6 +125,8 @@ inventory::submit!(Registered(&Name5));
 #[cfg(test)]
 mod tests {
     use super::first_revision;
+    use crate::RunOptions;
+    use crate::testing::fingerprints_of_with;
 
     #[test]
     fn revisions() {
@@ -129,6 +138,21 @@ mod tests {
         for r in ["B", "Rev C", "2", "2.0", "V3", "B1"] {
             assert!(!first_revision(r), "{r}");
         }
+    }
+
+    #[test]
+    fn gaps_of_a_later_revision() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/name-5_designator_gaps.kicad_sch");
+        let sheet = sheet.replace("(rev \"A\")", "(rev \"C\")");
+        assert!(sheet.contains("(rev \"C\")"));
+        let found = |opts: &RunOptions| fingerprints_of_with(&super::Name5, &sheet, opts);
+        assert!(found(&RunOptions::default()).is_empty());
+        let mut opts = RunOptions::default();
+        opts.config
+            .set_text("NAME-5.later_revisions", "report")
+            .unwrap();
+        assert_eq!(found(&opts), ["NAME-5:part R2|part R4"]);
     }
 
     #[test]

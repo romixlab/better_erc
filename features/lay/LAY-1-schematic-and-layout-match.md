@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_1.rs
 ---
 
-Missing: DNP and BOM flags; a part placed twice.
+Missing: BOM flags.

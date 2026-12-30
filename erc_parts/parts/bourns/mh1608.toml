@@ -1,0 +1,122 @@
+[docs]
+MH = "Bourns MH Series, high current chip ferrite beads, REV. 12/18"
+
+[[part]]
+name = "MH1608-100Y"
+match = ["MH1608-100Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.01, doc = "MH electrical specifications p. 1" }
+impedance = { is = 10, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 6, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-300Y"
+match = ["MH1608-300Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.04, doc = "MH electrical specifications p. 1" }
+impedance = { is = 30, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 3, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-600Y"
+match = ["MH1608-600Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.04, doc = "MH electrical specifications p. 1" }
+impedance = { is = 60, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 3, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-800Y"
+match = ["MH1608-800Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.04, doc = "MH electrical specifications p. 1" }
+impedance = { is = 80, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 3, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-101Y"
+match = ["MH1608-101Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.04, doc = "MH electrical specifications p. 1" }
+impedance = { is = 100, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 3, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-121Y"
+match = ["MH1608-121Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.1, doc = "MH electrical specifications p. 1" }
+impedance = { is = 120, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 2, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-151Y"
+match = ["MH1608-151Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.1, doc = "MH electrical specifications p. 1" }
+impedance = { is = 150, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 2, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-181Y"
+match = ["MH1608-181Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.1, doc = "MH electrical specifications p. 1" }
+impedance = { is = 180, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 2, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-601Y"
+match = ["MH1608-601Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.2, doc = "MH electrical specifications p. 1" }
+impedance = { is = 600, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 1, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-221Y"
+match = ["MH1608-221Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.1, doc = "MH electrical specifications p. 1" }
+impedance = { is = 220, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 2, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-301Y"
+match = ["MH1608-301Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.2, doc = "MH electrical specifications p. 1" }
+impedance = { is = 300, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 1, doc = "MH electrical specifications p. 1, 40 K rise" }
+
+[[part]]
+name = "MH1608-471Y"
+match = ["MH1608-471Y*"]
+
+[part.passive]
+core = { is = "ferrite", doc = "MH p. 1" }
+dcr = { is = 0.2, doc = "MH electrical specifications p. 1" }
+impedance = { is = 470, doc = "MH electrical specifications p. 1, ±25 %" }
+rated_current = { is = 1, doc = "MH electrical specifications p. 1, 40 K rise" }

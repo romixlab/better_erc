@@ -11,3 +11,7 @@ vgs_max = { max = 8.0, doc = "NX3008PBKS p. 3" }
 vgs_th = { min = 0.6, typ = 0.9, max = 1.1, doc = "NX3008PBKS p. 7" }
 rds_on_vgs = { min = 2.5, doc = "NX3008PBKS p. 7" }
 switch_current_max = { max = 0.2, doc = "NX3008PBKS p. 3" }
+
+[part.pads]
+names = { 1 = "S1", 2 = "G1", 3 = "D2", 4 = "S2", 5 = "G2", 6 = "D1" }
+doc = "NX3008PBKS table 2"

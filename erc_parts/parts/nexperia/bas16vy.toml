@@ -1,0 +1,16 @@
+[docs]
+BAS16VY = "Nexperia BAS16VY, 16 July 2026"
+
+[[part]]
+name = "BAS16VY"
+match = ["BAS16VY*"]
+
+[part.pads]
+names = { 1 = "A1", 2 = "A2", 3 = "A3", 4 = "K3", 5 = "K2", 6 = "K1" }
+doc = "BAS16VY table 2 p. 1"
+
+[part.figures]
+forward_current_max = { max = 0.2, doc = "BAS16VY table 5 p. 2, per diode" }
+forward_voltage = { max = 1.25, doc = "BAS16VY table 7 p. 3, 150 mA, 25 °C" }
+reverse_recovery = { max = 4e-9, doc = "BAS16VY table 1 p. 1, 10 mA" }
+reverse_voltage_max = { max = 100.0, doc = "BAS16VY table 5 p. 2" }

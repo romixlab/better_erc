@@ -8,4 +8,5 @@ match = ["MEM2061-01*"]
 [part.card_detect]
 closes_to = "shell"
 pads = 2
+closed_with_card = false
 doc = "MEM2061 p. 1, card detect switch circuit and recommended PCB layout"

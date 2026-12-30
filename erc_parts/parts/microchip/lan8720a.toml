@@ -11,6 +11,7 @@ clock_error_max = { max = 50e-6, doc = "DS00002165B table 5-13 p. 63, total budg
 [part.ethernet_phy]
 lines = ["TXP", "TXN", "RXP", "RXN"]
 centre_taps = "supply"
+tap_supply = { pins = ["VDD1A", "VDD2A"], volts = { min = 2.5, max = 3.3, doc = "DS00002165B figure 3-19 p. 40" }, doc = "DS00002165B figure 3-18 p. 39" }
 doc = "DS00002165B figure 3-18 p. 39, section 7.1 p. 71"
 
 [[part.pin]]
@@ -62,6 +63,7 @@ doc = "DS00002165B table 2-5 p. 10, table 3-6 p. 28"
 [[part.pin]]
 names = ["nRST"]
 held_until_powered = true
+reset_hold = { seconds = 25e-3, released_at = 1.90, doc = "DS00002165B table 5-8 p. 59, table 5-4 p. 56" }
 doc = "DS00002165B section 5.5.3 p. 58, table 5-8 p. 59"
 
 [[part.required]]

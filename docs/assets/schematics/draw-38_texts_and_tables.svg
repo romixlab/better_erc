@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="223.94mm" height="63.71mm" viewBox="4680 4189 22394 6371" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:#4A4A4A;text-anchor:middle}.c{fill:#FCF3F4;stroke:none}.d{fill:none;stroke:#C8141C;stroke-width:25.4}.e{fill:none;stroke:#966C00;stroke-width:15.24}.f{fill:#1A1A1A;text-anchor:end}.g{fill:#6E6E6E;text-anchor:middle}.h{fill:#1A1A1A;text-anchor:middle}.i{fill:#1A1A1A}.j{fill:none;stroke:none}.k{fill:none;stroke:#1A1A1A;stroke-width:15.24}.l{fill:none;stroke:#8E5CCD;stroke-width:15.24;stroke-dasharray:3.05,60.96}.m{fill:none;stroke:#5A5A5A;stroke-width:15.24}.n{fill:none;stroke:#8E5CCD;stroke-width:15.24;stroke-dasharray:167.64,60.96}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="b">GND</text>
+</g>
+</g>
+<g id="b">
+<path class="e" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-44" y="63" class="f">~</text>
+<text x="55" y="-36" class="g">1</text>
+</g>
+</g>
+<g id="c">
+<path class="e" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="191" class="b">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="i">~</text>
+<text x="-56" y="-36" class="g">2</text>
+</g>
+</g>
+</defs>
+<g class="c">
+<path d="M12598 4826h203v508h-203z"/>
+<path d="M6248 4826h203v508h-203z"/>
+<path d="M25298 4826h203v508h-203z"/>
+<path d="M18948 4826h203v508h-203z"/>
+</g>
+<path class="a" d="M12624 5588l76 127 76-127m-6502 0 76 127 76-127m18898 0 76 127 76-127m-6502 0 76 127 76-127"/>
+<path class="d" d="M12598 4826h203v508h-203zm-6350 0h203v508h-203zm19050 0h203v508h-203zm-6350 0h203v508h-203z"/>
+<path class="e" d="M12700 5334v127M6350 5334v127M25400 5334v127M19050 5334v127M6350 5334v127"/>
+<path class="j" d="M12700 9144h1270v508h-1270zm1270 0h1270v508h-1270zm-1270 508h1270v508h-1270zm1270 0h1270v508h-1270z"/>
+<path class="k" d="M13970 9144v508 508m0-508h-1270m2540 0h-1270M12700 9144h2540v1016h-2540v-1016"/>
+<path class="l" d="M20320 5080h-1118M12954 9144l-762-762v-3302h356M6350 8890l-508-508v-3302h356"/>
+<path class="m" d="M17780 7112h2540m3810 0h2540m-21590 0h2540m3810 0h2540"/>
+<path class="n" d="M25400 9017h889v-5461l1651-1016"/>
+<use href="#a" x="12700" y="5461"/>
+<use href="#b" x="12700" y="4826"/>
+<use href="#a" x="6350" y="5461"/>
+<use href="#b" x="6350" y="4826"/>
+<use href="#a" x="25400" y="5461"/>
+<use href="#b" x="25400" y="4826"/>
+<use href="#b" x="19050" y="4826"/>
+<use href="#b" x="6350" y="4826"/>
+<use href="#b" x="19050" y="4826"/>
+<use href="#c" x="19050" y="5334"/>
+<use href="#b" x="25400" y="4826"/>
+<use href="#c" x="25400" y="5334"/>
+<use href="#b" x="12700" y="4826"/>
+<use href="#c" x="12700" y="5334"/>
+<g transform="scale(1.15 1)">
+<text x="11271" y="5044" class="h">R2</text>
+<text x="11313" y="5244" class="b">10k</text>
+<text x="5750" y="5044" class="h">R1</text>
+<text x="5791" y="5244" class="b">10k</text>
+<text x="22315" y="5044" class="h">R4</text>
+<text x="22357" y="5244" class="b">10k</text>
+<text x="16793" y="5044" class="h">R3</text>
+<text x="16835" y="5244" class="b">10k</text>
+<text x="16565" y="5525" class="b">GND</text>
+<text x="22087" y="4728" class="h">SIG_4</text>
+<text x="11043" y="4728" class="h">SIG_2</text>
+<text x="5522" y="4728" class="h">SIG_1</text>
+<text x="16565" y="4728" class="h">SIG_3</text>
+<text x="11126" y="9366" class="i">Mode</text>
+<text x="12230" y="9366" class="i">Pull</text>
+<text x="11126" y="9874" class="i">Run</text>
+<text x="12230" y="9874" class="i">10k</text>
+<text x="17670" y="5055" textLength="1669" lengthAdjust="spacingAndGlyphs" class="i">Text beside its part</text>
+<text x="22087" y="8865" textLength="1132" lengthAdjust="spacingAndGlyphs" class="i">Divider below</text>
+<text x="5522" y="9119" textLength="1380" lengthAdjust="spacingAndGlyphs" class="i">Text over a wire</text>
+<text x="5522" y="5525" class="b">GND</text>
+<text x="5750" y="5044" class="h">R1</text>
+<text x="5791" y="5244" class="b">10k</text>
+<text x="16793" y="5044" class="h">R3</text>
+<text x="16835" y="5244" class="b">10k</text>
+<text x="22315" y="5044" class="h">R4</text>
+<text x="22357" y="5244" class="b">10k</text>
+<text x="11271" y="5044" class="h">R2</text>
+<text x="11313" y="5244" class="b">10k</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4594" y="12764" class="i">~</text>
+<text x="-4694" y="12664" class="g">2</text>
+<text x="-4594" y="6414" class="i">~</text>
+<text x="-4694" y="6314" class="g">2</text>
+<text x="-4594" y="25464" class="i">~</text>
+<text x="-4694" y="25364" class="g">2</text>
+<text x="-4594" y="19114" class="i">~</text>
+<text x="-4694" y="19014" class="g">2</text>
+<text x="-4594" y="6414" class="i">~</text>
+<text x="-4694" y="6314" class="g">2</text>
+</g>
+</svg>

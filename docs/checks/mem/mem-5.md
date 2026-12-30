@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7 |
 
-**Missing:** the detect polarity the firmware assumes; sockets without part data.
+**Missing:** sockets without part data.
 
 **Data it needs:** graph, part classes, values, rails.
 
@@ -21,13 +21,22 @@
 - The switch lies between two contacts, and both are on one net, or one is connected to nothing.
 - The input is pulled to the level that the switch closes to.
 
+Also an input that works, but has another level with a card than the firmware expects.
+
 The last case is also found on a socket without part data, when one detect pin is on ground or a rail and the other one is pulled to the same level. A detect contact that reaches no signal is taken as not used.
 
 **Why it matters.** Micro-SD sockets implement detect in several ways: a switch between two dedicated pins, a contact that closes against the grounded shell, normally open or normally closed. The generic library symbol (two DET pins and a shield) hides which one the footprint really has. Wired against the socket, the input reads the same with and without a card, and firmware either never mounts the card or keeps polling a card that is not there.
 
 **Example.** The drawing of a GCT MEM2061-01 shows a card-detect contact with two solder pads. The contact closes to the grounded shell without a card and opens when one is inserted. A schematic uses KiCad's generic `Micro_SD_Card_Det2` symbol for it, with DET_A on an MCU input with a 10 kΩ pull-up, and DET_B and the shield on GND. The symbol shows a switch between two pins, but on this socket both pins are the same contact: the input is always low.
 
-**How to check.** Read in the socket's drawing which pins form the switch and what it closes to. The detect contact needs a pull to the opposite level and an input, and no other pad of the same contact may be on ground. The firmware needs to know the polarity: whether the switch is open or closed with a card is not checked.
+**How to check.** Read in the socket's drawing which pins form the switch and what it closes to. The detect contact needs a pull to the opposite level and an input, and no other pad of the same contact may be on ground. The firmware needs to know the polarity. State the level at the contact that it takes as a card, and it is compared with the switch, where the part data says whether the switch is closed with a card:
+
+```toml
+[parts.J3]
+card_present = "low"
+```
+
+The closed switch gives the level of its other side; the open one gives the level of the pull, on the board or [inside a part](../../project-file.md#say-what-holds-a-line-from-inside-a-part).
 
 **Fix.** Wire per the socket's switch circuit, pull the detect contact up to the IO rail, and write down the polarity (low = card present or absent) on the schematic for the firmware.
 
@@ -79,6 +88,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J8 detect switch = between two contacts (datasheet SD-104031-001 p. 1, card detect switch table)
                             fix: one contact on ground, the other on the input with a pull-up
                             input in1:80fce684a903b4de
+```
+
+### `mem-5_detect_polarity`
+
+<div class="berc-sheet" markdown>
+![The test schematic mem-5_detect_polarity](../../assets/schematics/mem-5_detect_polarity.svg#only-light){ width="1303" }
+![The test schematic mem-5_detect_polarity](../../assets/schematics/mem-5_detect_polarity-dark.svg#only-dark){ width="1303" }
+</div>
+
+```text
+  warning    MEM-5 #xd4     J1.9 (DET_B) and J1.10 (DET_A) is high with a card in the socket, as its switch opens then, and firmware takes low as a card
+                            net /DET1, part J1, pin J1.9, pin J1.10
+                            J1 detect switch = closes to the shell (datasheet MEM2061 p. 1, card detect switch circuit and recommended PCB layout)
+                            level firmware takes as a card = low (project mem-5_detect_polarity.berc.toml parts.J1.card_present)
+                            fix: the other level in the firmware, or a socket with the other kind of switch
+                            input in1:1fdf8992a107c894
+  warning    MEM-5 #aea     J3.9 (DET_B) is low with a card in the socket, as its switch closes then, and firmware takes high as a card
+                            net /DET3, part J3, pin J3.9
+                            J3 detect switch = closes to the shell (datasheet MSD-1-A p. 3, pin connections and card status)
+                            level firmware takes as a card = high (project mem-5_detect_polarity.berc.toml parts.J3.card_present)
+                            fix: the other level in the firmware, or a socket with the other kind of switch
+                            input in1:f70348a3bc6111d2
 ```
 
 <!-- berc:generated-end -->

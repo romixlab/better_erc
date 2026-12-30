@@ -109,4 +109,11 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Leak3, "leak-3_spare_pins");
         assert_eq!(found, ["LEAK-3:part U1"], "{found:?}");
     }
+
+    #[test]
+    fn spare_expander_pins() {
+        // U1: an I/O expander with six spare ports, inputs from power-on on. U2: all of its ports are held (right)
+        let found = crate::testing::fingerprints(&super::Leak3, "leak-3_expander_pins");
+        assert_eq!(found, ["LEAK-3:part U1"], "{found:?}");
+    }
 }

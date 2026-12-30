@@ -1,6 +1,6 @@
 //! `DRV-15` Half bridge driven without dead time
 
-use super::drv_gate::{Fet, NETS_MAX, fet};
+use super::drv_gate::{Fet, NETS_MAX, base, fet};
 use super::logic_drivers;
 use crate::meta::*;
 use crate::text::designators;
@@ -23,6 +23,7 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::PartClasses,
         Need::Rails,
+        Need::PinRoles,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -54,8 +55,9 @@ impl Check for Drv15 {
         &META
     }
 
-    /// The nodes with a MOSFET to a rail and one to ground, their gates followed back through resistors, NOT gates and
-    /// transistor inverters to one signal: those whose two MOSFETs conduct at opposite levels of it, with an inverter
+    /// The nodes with a transistor to a rail and one of the same kind to ground, straight or over a current-sense
+    /// resistor, their gates or bases followed back through resistors, NOT gates and transistor inverters to one
+    /// signal: those whose two transistors conduct at opposite levels of it, with an inverter
     /// on the way and no capacitor or diode that could delay an edge
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -69,7 +71,7 @@ impl Check for Drv15 {
                     return None;
                 }
                 let rail = if high.channel == Channel::P {
-                    high.source
+                    high.base
                 } else {
                     high.drain
                 };
@@ -79,7 +81,7 @@ impl Check for Drv15 {
                         .parts([high.part, low.part])
                         .net(node)
                         .related_parts(common.inverters.iter().copied())
-                        .related_nets([common.signal, rail, low.source, high.gate, low.gate])
+                        .related_nets([common.signal, rail, low.source, low.base, high.gate, low.gate])
                         .message(format!(
                             "{} and {} switch {} in turn, both from {} with {} in between and no dead time: at each edge both conduct, a short from {} to {}",
                             b.part(high.part).designator,
@@ -88,7 +90,7 @@ impl Check for Drv15 {
                             names(common.signal),
                             designators(cx, common.inverters.iter().copied()),
                             names(rail),
-                            names(low.source),
+                            names(low.base),
                         ))
                         .fix("a half-bridge driver with dead time, or two complementary timer outputs with dead time")
                         .build(),
@@ -98,25 +100,69 @@ impl Check for Drv15 {
     }
 }
 
-/// Pairs of a MOSFET from a rail and one to ground on the same node
+/// The transistors of the board: the MOSFETs, and the bipolar ones with a known polarity, an NPN as an N-channel one
+fn switches(cx: &Ctx) -> Vec<Fet> {
+    let b = cx.board();
+    let mut out: Vec<Fet> = cx
+        .conduction()
+        .edges
+        .iter()
+        .filter_map(|e| fet(cx, e))
+        .collect();
+    for part in cx.view().fitted_components() {
+        let PartClass::Bjt {
+            polarity: Some(polarity),
+        } = cx.classes().get(part)
+        else {
+            continue;
+        };
+        for pins in cx.pins().transistors(cx.view(), part) {
+            let one = |pins: &[PinId]| -> Option<NetId> {
+                let nets: BTreeSet<NetId> = pins.iter().filter_map(|p| b.pin(*p).net).collect();
+                nets.first().copied().filter(|_| nets.len() == 1)
+            };
+            let (Some(gate), Some(source), Some(drain)) =
+                (b.pin(pins.control).net, one(&pins.source), one(&pins.drain))
+            else {
+                continue;
+            };
+            out.push(Fet {
+                part,
+                channel: match polarity {
+                    BjtPolarity::Npn => Channel::N,
+                    BjtPolarity::Pnp => Channel::P,
+                },
+                gate,
+                drain,
+                source,
+                base: base(cx, source),
+            });
+        }
+    }
+    out
+}
+
+/// Pairs of a transistor from a rail and one to ground on the same node, both MOSFETs or both bipolar. Either may
+/// have a current-sense resistor at its source or emitter.
 fn half_bridges(cx: &Ctx) -> Vec<(Fet, Fet)> {
     let power = cx.power();
+    let all = switches(cx);
+    let is_mosfet = |t: &Fet| cx.classes().get(t.part).is_mosfet();
     let mut out = Vec::new();
-    for low in cx.conduction().edges.iter().filter_map(|e| fet(cx, e)) {
+    for low in &all {
         let node = low.drain;
-        if low.channel != Channel::N || !power.is_ground(low.source) || power.is_ground(node) {
+        if low.channel != Channel::N || !power.is_ground(low.base) || power.is_ground(node) {
             continue;
         }
-        let high = cx
-            .conduction()
-            .edges_at(node)
-            .filter_map(|e| fet(cx, e))
-            .find(|high| match high.channel {
-                Channel::N => high.source == node && power.is_rail(high.drain),
-                Channel::P => high.drain == node && power.is_rail(high.source),
-            });
+        let high = all.iter().find(|high| {
+            is_mosfet(high) == is_mosfet(low)
+                && match high.channel {
+                    Channel::N => high.source == node && power.is_rail(high.drain),
+                    Channel::P => high.drain == node && power.is_rail(high.base),
+                }
+        });
         if let Some(high) = high {
-            out.push((high, low));
+            out.push((*high, *low));
         }
     }
     out
@@ -126,10 +172,7 @@ fn half_bridges(cx: &Ctx) -> Vec<(Fet, Fet)> {
 /// without a delay
 fn common(cx: &Ctx, high: &Fet, low: &Fet) -> Option<Common> {
     let bridge = [high.part, low.part];
-    let (of_high, of_low) = (
-        trace(cx, high.gate, &bridge)?,
-        trace(cx, low.gate, &bridge)?,
-    );
+    let (of_high, of_low) = (trace(cx, high, &bridge)?, trace(cx, low, &bridge)?);
     let (i, j) = (0..of_high.len())
         .flat_map(|i| (0..of_low.len()).map(move |j| (i, j)))
         .filter(|(i, j)| !of_high[*i].nets.is_disjoint(&of_low[*j].nets))
@@ -155,13 +198,13 @@ fn common(cx: &Ctx, high: &Fet, low: &Fet) -> Option<Common> {
 }
 
 /// The stages from a gate back to the first net that no inverter drives. `None` for a gate on a rail or ground and
-/// for a network that is too large.
-fn trace(cx: &Ctx, gate: NetId, bridge: &[PartId]) -> Option<Vec<Stage>> {
+/// for a network that is too large. A resistor from the gate to the source leads nowhere.
+fn trace(cx: &Ctx, of: &Fet, bridge: &[PartId]) -> Option<Vec<Stage>> {
     let mut stages = Vec::new();
-    let mut at = gate;
+    let mut at = of.gate;
     let mut by = None;
     while stages.len() < STAGES_MAX {
-        let (nets, delayed) = joined(cx, at)?;
+        let (nets, delayed) = joined(cx, at, of.source)?;
         let inverter = inverter(cx, &nets, bridge);
         stages.push(Stage {
             nets,
@@ -181,8 +224,8 @@ fn trace(cx: &Ctx, gate: NetId, bridge: &[PartId]) -> Option<Vec<Stage>> {
     Some(stages)
 }
 
-/// The nets joined to `net` through resistors, and whether a capacitor, a diode or an inductor is on them
-fn joined(cx: &Ctx, net: NetId) -> Option<(BTreeSet<NetId>, bool)> {
+/// The nets joined to `net` through resistors, without `source`, and whether a capacitor, a diode or an inductor is on them
+fn joined(cx: &Ctx, net: NetId, source: NetId) -> Option<(BTreeSet<NetId>, bool)> {
     let power = cx.power();
     if power.is_power_net(net) {
         return None;
@@ -195,7 +238,7 @@ fn joined(cx: &Ctx, net: NetId) -> Option<(BTreeSet<NetId>, bool)> {
             let far = edge.far(at);
             match edge.element {
                 Element::Resistor(_) | Element::Short | Element::Ferrite => {
-                    if !power.is_power_net(far) && nets.insert(far) {
+                    if far != source && !power.is_power_net(far) && nets.insert(far) {
                         open.push(far);
                     }
                 }
@@ -308,6 +351,22 @@ mod tests {
         // upper gate and a NOT gate for the lower one. Right: two signals (Q5, Q6), a gate driver (Q7, Q8), a delay
         // of resistor, diode and capacitor at both gates (Q9, Q10)
         let found = crate::testing::fingerprints(&super::Drv15, "drv-15_no_dead_time");
+        assert_eq!(
+            found,
+            [
+                "DRV-15:net /NODE_1|part Q1|part Q2",
+                "DRV-15:net /NODE_2|part Q3|part Q4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn shunts_and_bipolar_bridges() {
+        // Q1 and Q2 with a NOT gate between their gates and 50 mΩ under Q2; the PNP Q3, which Q5 pulls on, and the
+        // NPN Q4 behind a NOT gate. Right: Q6 and Q7 over the same kind of shunt from two signals, Q8 and Q9 with Q10
+        // from two signals
+        let found = crate::testing::fingerprints(&super::Drv15, "drv-15_shunt_and_bipolar");
         assert_eq!(
             found,
             [

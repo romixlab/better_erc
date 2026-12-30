@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-5 |
-
-**Missing:** whether the feeding rail is the PHY's analog supply.
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, NET-5 |
 
 **Data it needs:** graph, part classes, rails, signal following, part data.
 
@@ -14,13 +12,13 @@
 
 **Looks at.** Ethernet PHYs whose part data says where the transformer's centre taps go, the transformer or jack on their line pins, and what a direct current reaches from its centre taps on the PHY's side. The taps come from the part data of the magnetics, else from their names (`TXCT` beside `TX+` and `TX-`).
 
-**What it catches.** The PHY-side centre taps of the Ethernet transformer wired the way a different kind of PHY wants them, or only two of four taps handled on a gigabit design.
+**What it catches.** The PHY-side centre taps of the Ethernet transformer wired the way a different kind of PHY wants them, only two of four taps handled on a gigabit design, or the taps of a current-mode PHY on a rail whose voltage its drivers do not take.
 
 **Why it matters.** The two driver families need opposite things. A *current-mode* driver (DP83848, LAN8720A, LAN8740A) only sinks current: the line is biased from outside, through the centre tap tied to the PHY's analog supply (DP83848C §7.2, typical application: "center tap is pulled to VDD"). A *voltage-mode* driver (KSZ9031, DP83867) sets the common-mode voltage itself: each centre tap must go to ground through its own capacitor and to nothing else, because the four pairs can sit at different common-mode voltages depending on the link speed (KSZ9031 §12.0). Swap them and a current-mode PHY transmits nothing (no bias), while a voltage-mode PHY fights a supply on its outputs. Taps tied together on a gigabit board copied from a 10/100 one short the pairs' common modes.
 
 **Example.** A design moves from a LAN8720A (10/100, current mode) to a KSZ9031 (gigabit, voltage mode) and keeps the old magnetics block: centre taps joined and fed from 3.3 V through a ferrite. Gigabit link fails or flaps; 100 Mbit/s may even come up, which hides the fault.
 
-**How to check.** The datasheet of the PHY says which way it is. For a current-mode PHY every tap must reach a supply rail, directly or through resistors, ferrites or inductors. For a voltage-mode PHY a tap must reach no rail and no ground, share its net with no other tap, and have a capacitor to ground. Taps with the same fault make one finding. A tap that another active part may drive is not judged, nor is a PHY or a transformer whose taps the part data and the pin names do not tell. Which rail feeds a current-mode PHY's taps is not compared with its analog supply.
+**How to check.** The datasheet of the PHY says which way it is. For a current-mode PHY every tap must reach a supply rail, directly or through resistors, ferrites or inductors. For a voltage-mode PHY a tap must reach no rail and no ground, share its net with no other tap, and have a capacitor to ground. Taps with the same fault make one finding. A tap that another active part may drive is not judged, nor is a PHY or a transformer whose taps the part data and the pin names do not tell. Where the part data names the analog supply pins, a tap may be on their rail, also in front of a bead, or on another rail of a voltage the datasheet allows there (2.5 V to 3.3 V for the LAN8740A), within 5 %. A tap on a rail of any other voltage is a finding; one on a rail of unknown voltage is not.
 
 **Fix.** Follow the PHY's datasheet: separate 100 nF per tap to ground for voltage-mode PHYs, a common tap to the analog supply with its decoupling for current-mode ones; pick magnetics with separate tap pins for gigabit.
 
@@ -64,6 +62,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             centre taps for U5 = each through a capacitor of its own to ground (datasheet DS00002117F section 12.0 p. 67)
                             centre tap pins = T5.1 (CD1), T5.4 (CD2), T5.7 (CD3) and T5.10 (CD4) (datasheet 749020023A schematic p. 1, no PoE rating among the properties p. 2)
                             fix: the centre taps on the side of the PHY each through a capacitor of its own to ground, as the datasheet of U5 shows
+```
+
+### `eth-1_tap_supply`
+
+<div class="berc-sheet" markdown>
+![The test schematic eth-1_tap_supply](../../assets/schematics/eth-1_tap_supply.svg#only-light){ width="1296" }
+![The test schematic eth-1_tap_supply](../../assets/schematics/eth-1_tap_supply-dark.svg#only-dark){ width="1296" }
+</div>
+
+```text
+  error      ETH-1 #972     centre taps of the magnetics T1 on the side of the Ethernet PHY U1: T1.2 (CTD) and T1.7 (CRD) on a supply of 1.8 V, and the line drivers need 2.5 V to 3.3 V there (+1V8)
+                            part U1, pin T1.2, pin T1.7
+                            related: net +1V8, part T1
+                            centre taps for U1 = to the analog supply (VDD1A, VDD2A) (datasheet LAN8740A-1.1 figure 3.20 p. 66)
+                            centre tap pins = T1.2 (CTD) and T1.7 (CRD) (datasheet 749010012A schematic p. 1, no current rating for PoE among the properties p. 2)
+                            supply of the centre taps = 2.5 V to 3.3 V (datasheet LAN8740A-1.1 figure 3.21 p. 67)
+                            fix: the centre taps on the side of the PHY to the analog supply (VDD1A, VDD2A), as the datasheet of U1 shows
 ```
 
 <!-- berc:generated-end -->

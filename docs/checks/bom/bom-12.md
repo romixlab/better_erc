@@ -150,6 +150,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:558008421553fa35
 ```
 
-BOM-12 also fires on the test schematics of other checks: `bom-15_lifecycle`, `bom-21_mpn_makers`, `lib-8_chip_pads`, `pas-39_thermal_ageing`, `rate-26_electrolytic_life`, `rate-3_shunt_power`.
+BOM-12 also fires on the test schematics of other checks: `bom-15_lifecycle`, `bom-21_mpn_makers`, `lib-8_chip_pads`, `pas-1_converter_parts`, `pas-39_thermal_ageing`, `rate-26_electrolytic_life`, `rate-3_shunt_power`.
 
 <!-- berc:generated-end -->

@@ -52,7 +52,7 @@
 	(segment (start 148.5 141) (end 154 141) (width 0.4) (layer "F.Cu") (net 4) (uuid "1a140000-0000-4000-8000-000000000073"))
 	(segment (start 156 145) (end 162 145) (width 0.2) (layer "F.Cu") (net 4) (uuid "1a140000-0000-4000-8000-000000000074"))
 	(segment (start 156 145.7) (end 162 145.7) (width 0.2) (layer "F.Cu") (net 5) (uuid "1a140000-0000-4000-8000-000000000075"))
-	(zone (net 3) (net_name "/GND") (layer "F.Cu") (uuid "1a140000-0000-4000-8000-000000000076") (hatch edge 0.5) (connect_pads (clearance 0.3)) (min_thickness 0.25) (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 130 105) (xy 147.5 105) (xy 147.5 150) (xy 130 150))))
+	(zone (net 3) (net_name "/GND") (layer "F.Cu") (uuid "1a140000-0000-4000-8000-000000000076") (hatch edge 0.5) (connect_pads (clearance 0.3)) (min_thickness 0.25) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 130 105) (xy 147.5 105) (xy 147.5 150) (xy 130 150))))
 	(zone (net 3) (net_name "/GND") (layer "F.Cu") (uuid "1a140000-0000-4000-8000-000000000077") (hatch edge 0.5) (connect_pads (clearance 0.3)) (min_thickness 0.25) (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy 156.8 147) (xy 163.2 147) (xy 163.2 150.2) (xy 156.8 150.2))) (filled_polygon (layer "F.Cu") (pts (xy 157 147.2) (xy 163 147.2) (xy 163 150) (xy 157 150))))
 	(gr_rect (start 128 100) (end 175 152) (stroke (width 0.1) (type default)) (fill none) (layer "Edge.Cuts") (uuid "1a140000-0000-4000-8000-000000000078"))
 	(gr_rect (start 149.5 121.5) (end 150.5 128.5) (stroke (width 0.1) (type default)) (fill none) (layer "Edge.Cuts") (uuid "1a140000-0000-4000-8000-000000000079"))

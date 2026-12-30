@@ -6,13 +6,13 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, RPT-2, CFG-2 |
 
-**Missing:** fault current, the time-current curve, derating over temperature.
+**Missing:** fault current, the time-current curve, derating above 70 °C and of fuses without `fuse_rerating_70`.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The rated current of a one-time fuse and the current that the project file states for the net behind it.
+**Looks at.** The rated current of a one-time fuse, its temperature rerating in the [part data](../../part-database.md), the hottest ambient, and the current that the project file states for the net behind it.
 
 **What it catches.** A fuse that does not sit between the two currents it has to tell apart: rated so low that the worst-case normal load (all loads on, hot, low input voltage, inrush) ages or blows it, or so high that the fault it is there for (a shorted output, a shorted cable) does not open it in time.
 
@@ -24,11 +24,11 @@
 
 The project file has to state a current: `[nets."NAME"] current`. Without one the check does not run. It goes through the fuse when the fuse is the only way into the net's rail: no regulator on that side and no path around it. When the direction is not clear, nothing is reported.
 
-`max_load` is for 25 °C: set a lower one for a hot enclosure. Whether the fuse opens at the lowest fault current is not checked, because neither the fault current nor the time-current curve is known. Resettable fuses are in [`PIN-10`](pin-10.md).
+`max_load` is for 25 °C. The `max` of `[intent] ambient` is the hottest ambient. Above 25 °C the fuse carries less by its rerating in the part data (`fuse_rerating_70`), on a straight line from 25 °C to 70 °C; between the two the finding is an estimate. Above 70 °C the figure for 70 °C counts and the finding says so, so a fuse that passes there may still be too small. For a fuse without that figure, set a lower `max_load` for a hot enclosure. Whether the fuse opens at the lowest fault current is not checked, because neither the fault current nor the time-current curve is known. Resettable fuses are in [`PIN-10`](pin-10.md).
 
 **Fix.** Rating ≥ worst-case normal current / (0.75 × temperature rerating), and an opening time at the expected fault current short enough for the cable and connector (`PIN-11`).
 
-**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current).
+**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current); Littelfuse 466 and 468 datasheets, temperature re-rating curve (0.80 at 70 °C).
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -68,6 +68,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:29659b2fedf0f454
 ```
 
-PIN-7 also fires on the test schematics of other checks: `pin-10_polyfuse_hold`.
+### `pin-7_hot_fuses`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-7_hot_fuses](../../assets/schematics/pin-7_hot_fuses.svg#only-light){ width="1930" }
+![The test schematic pin-7_hot_fuses](../../assets/schematics/pin-7_hot_fuses-dark.svg#only-dark){ width="1930" }
+</div>
+
+```text
+  warning    PIN-7 #5f7     Fuse F1 between +5V and +5V_A is rated 1 A and carries the 650 mA of +5V_A: a fuse carries 75 % of its rating for good, 600 mA here at 70 °C
+                            net +5V, net +5V_A, part F1
+                            ambient = 70 °C (project pin-7_hot_fuses.berc.toml intent.ambient)
+                            current at 70 °C against 25 °C = 80 % (datasheet LITTELFUSE-468 p. 2, temperature re-rating curve)
+                            +5V_A current = 650 mA (project pin-7_hot_fuses.berc.toml nets."+5V_A".current)
+                            F1 value = 1 A (sch pin-7_hot_fuses.kicad_sch)
+                            max_load = 0.75 (derived PIN-7 default)
+                            fix: a fuse rated for at least 1.08 A that still opens at the lowest fault current
+                            input in1:dd8ec80eecc3b5f2
+```
+
+PIN-7 also fires on the test schematics of other checks: `pin-10_polyfuse_hold`, `rate-3_fault_current`.
 
 <!-- berc:generated-end -->

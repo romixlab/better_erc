@@ -1,4 +1,5 @@
 [docs]
+AN006 = "Efinix AN 006: Configuring Trion FPGAs, version 6.3, January 2025"
 DST8 = "Efinix Trion T8 Data Sheet, DST8-v5.1, February 2024"
 
 [[part]]
@@ -27,3 +28,51 @@ names = ["VCC"]
 abs_max = { volts = 1.42 }
 operating_max = { volts = 1.15 }
 doc = "DST8 table 30 and table 31 p. 32"
+
+[part.config_modes]
+flash_select = "SS_N"
+open = "high"
+against_open_max = 8e3
+doc = "AN006 table 5 p. 10, table 3 p. 8; DST8 table 29 p. 31: SS_N and CBUS are read with a weak pull-up inside; 8 kΩ stays below 0.8 V (table 33 p. 33) against 27 kΩ (table 36 p. 33) to 3.47 V"
+
+[[part.config_modes.mode]]
+name = "SPI active x1"
+high = ["SS_N", "CBUS2", "CBUS1", "CBUS0"]
+flash_data = ["CDI0", "CDI1"]
+
+[[part.config_modes.mode]]
+name = "SPI active x2"
+high = ["SS_N", "CBUS2", "CBUS1"]
+low = ["CBUS0"]
+flash_data = ["CDI0", "CDI1"]
+
+[[part.config_modes.mode]]
+name = "SPI active x4"
+high = ["SS_N", "CBUS2", "CBUS0"]
+low = ["CBUS1"]
+flash_data = ["CDI0", "CDI1", "CDI2", "CDI3"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x1"
+high = ["CBUS2", "CBUS1", "CBUS0"]
+low = ["SS_N"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x2"
+high = ["CBUS2", "CBUS1"]
+low = ["SS_N", "CBUS0"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x4"
+high = ["CBUS2", "CBUS0"]
+low = ["SS_N", "CBUS1"]
+
+[[part.config_modes.mode]]
+name = "SPI passive x8"
+high = ["CBUS2"]
+low = ["SS_N", "CBUS1", "CBUS0"]
+
+[[part.supply_order]]
+first = ["VCC", "VCCA_PLL"]
+then = ["VCCIO1A", "VCCIO1B", "VCCIO1C", "VCCIO2A", "VCCIO2B"]
+doc = "DST8 power up sequence p. 28, banks table 10 p. 13"

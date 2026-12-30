@@ -187,7 +187,7 @@ pub(crate) fn adc_inputs(cx: &Ctx, net: NetId) -> Vec<AdcInput> {
 }
 
 /// The pin as an ADC input: an MCU's by the vendor's pin data, another IC's by its use beside one reference
-fn adc_input(cx: &Ctx, pin: PinId) -> Option<AdcInput> {
+pub(super) fn adc_input(cx: &Ctx, pin: PinId) -> Option<AdcInput> {
     let b = cx.board();
     let part = b.pin(pin).part;
     if !cx.fitted(part) {

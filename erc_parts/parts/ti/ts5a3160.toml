@@ -8,6 +8,7 @@ match = ["TS5A3160*"]
 [part.figures]
 vin = { min = 1.65, max = 5.5, doc = "SCDS216E table 6.3 p. 4" }
 vin_abs_max = { max = 6.5, doc = "SCDS216E table 6.1 p. 4" }
+supply_current = { max = 5e-07, doc = "SCDS216E p. 6, 5.5 V, highest over temperature" }
 
 [[part.pin]]
 names = ["COM", "NO", "NC"]
@@ -43,3 +44,13 @@ ohms = { typ = 0.8, max = 15.0, doc = "SCDS216E peak, typical at 4.5 V table 6.5
 on = { high = ["IN"], powered = ["V+"] }
 off = "blocks"
 doc = "SCDS216E table 1 p. 18, isolation without supply p. 1, leakage p. 5"
+
+[[part.marking]]
+match = ["TS5A3160DCKR"]
+codes = ["JKK", "JKR"]
+doc = "SCDS216E orderable parts p. 23"
+
+[[part.pin]]
+names = ["IN"]
+leakage = 100e-9
+doc = "SCDS216E p. 5, over temperature"

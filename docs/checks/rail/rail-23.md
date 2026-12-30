@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-7, RPT-6 |
 
-**Missing:** siblings that differ in pinout or frequency.
+**Missing:** siblings that differ in pinout.
 
 **Data it needs:** graph, part classes, values, rails, pin roles. **Folds in:** [`RAIL-2`](rail-2.md).
 
@@ -14,13 +14,13 @@
 
 **Looks at.** Every part number of a regulator (`Mpn1`, `Mpn2`, ...) and its value. For each, the fixed output voltage or the feedback reference, from the part database or from the digits of the number (`TLV70233`, `AP2112K-3.3`). The feedback divider and the voltage of the rail show what each choice would make.
 
-**What it catches.** A regulator whose part numbers, or whose value and part number, set different voltages: fixed outputs of 1.8 V and 3.3 V, references of 0.6 V and 0.8 V, or a fixed and an adjustable part. The divider or the net was then computed for one of them only. Differences up to `options_apart_max` (2 %) pass. A part number that neither the database nor its digits explain is not judged, nor is a regulator without a part number or with several outputs.
+**What it catches.** A regulator whose part numbers, or whose value and part number, set different voltages: fixed outputs of 1.8 V and 3.3 V, references of 0.6 V and 0.8 V, or a fixed and an adjustable part. The divider or the net was then computed for one of them only. Differences up to `options_apart_max` (2 %) pass. Where the voltages agree, part numbers whose switching frequencies in the part data are more than `frequencies_apart_max` (10 %) apart are reported: the inductor and the output capacitors were chosen for one of them. A part number that neither the database nor its digits explain is not judged, nor is a regulator without a part number or with several outputs.
 
 **Why it matters.** Vendors sell families on one datasheet: 0.6 V and 0.8 V reference options, 1.8 V and 3.3 V fixed outputs, pins that are PG on one option and NC on another. The symbol says "RT5760" or "TLV702", the divider matches one sibling, and the BOM orders another.
 
 **Example.** The AP64060 (VFB 800 mV, 2 MHz) and AP64062 (810 mV, 1.2 MHz) share a datasheet. The RT5760A/B have PG on pin 6, the RT5760C/D have it NC, so a BOM line that allows A, C and D mixes two pinouts. A 3.3 V LDO on a 1.8 V net (`RAIL-4`) is the same story with fixed outputs.
 
-**How to check.** For each part number of the BOM line, find its reference or fixed output, compute the output with the divider on the board, and compare the results with each other and with the rail. Compare the pinouts and switching frequencies in the ordering information by hand. The limits of 2 % (`options_apart_max`) and 5 % (`voltage_tolerance`) are chosen values.
+**How to check.** For each part number of the BOM line, find its reference or fixed output, compute the output with the divider on the board, and compare the results with each other and with the rail. Compare the switching frequencies as well. Compare the pinouts in the ordering information by hand. The limits of 2 % (`options_apart_max`), 5 % (`voltage_tolerance`) and 10 % (`frequencies_apart_max`) are chosen values.
 
 **Fix.** Pin the BOM to the options that match, and put the deciding letter in the symbol's value.
 
@@ -36,10 +36,27 @@ Set them in the project file under `[checks."RAIL-23"]`, or for one run with `--
 |---|---|---|
 | `RAIL-23.options_apart_max` | 0.02 | how far the outputs or references of a regulator's part numbers may be apart, as a fraction of the higher |
 | `RAIL-23.voltage_tolerance` | 0.05 | how far an output may be from the voltage of its rail, as a fraction of it |
+| `RAIL-23.frequencies_apart_max` | 0.1 | how far the switching frequencies of a regulator's part numbers may be apart, as a fraction of the higher |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-23` reports on it.
+
+### `rail-23_sibling_frequencies`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-23_sibling_frequencies](../../assets/schematics/rail-23_sibling_frequencies.svg#only-light){ width="1272" }
+![The test schematic rail-23_sibling_frequencies](../../assets/schematics/rail-23_sibling_frequencies-dark.svg#only-dark){ width="1272" }
+</div>
+
+```text
+  warning    RAIL-23 #96z   the parts named for U1 switch at different frequencies: Mpn1 LV2862XLVDDCR at 770 kHz and Mpn2 LV2862YLVDDCR at 2.1 MHz; its inductor and output capacitors fit one of them
+                            part U1
+                            U1 Mpn1 LV2862XLVDDCR = 770 kHz (partdb builtin:ti/lv2862.toml LV2862)
+                            U1 Mpn2 LV2862YLVDDCR = 2.1 MHz (partdb builtin:ti/lv2862.toml LV2862)
+                            fix: part numbers of one switching frequency, or an inductor and output capacitors that fit each of them
+                            input in1:3845c75628fba9cf
+```
 
 ### `rail-23_sibling_voltages`
 

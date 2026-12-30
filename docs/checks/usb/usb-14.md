@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-7, CFG-2, CFG-5 |
 
-**Missing:** self- or bus-powered mode against the supply; port-disable and charging straps; hubs other than USB2512B/13B/14B.
+**Missing:** `[part.usb_hub]` data for hubs other than USB2512B, USB2513B and USB2514B.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
 
@@ -23,22 +23,66 @@
 | VBUS detect is held high from the hub's own supply, although the host is behind a USB connector | warning |
 | The straps mark a port as non-removable that goes to a USB connector | warning |
 | The straps mark a port as removable that goes to an MCU, SoC, FPGA or hub on the board | suggestion |
+| Pull-ups on both data lines turn a port off that goes to a USB connector or a device | error |
+| The straps say self-powered, but the hub and the VBUS of its ports have only the VBUS of the host | warning |
+| The straps say bus-powered, but the supply comes from a battery or a supply jack | warning |
+| A port's strap offers charging behind a power switch that gives less than the 1.5 A it needs | warning |
 
 **Why it matters.** Hubs read their straps once at reset and then behave accordingly. A pin with no pull inside and none outside reads at random, and the hub may wait for a controller or an EEPROM that is not there. With VBUS detect tied high, the hub signals a connection without a host, and the host can no longer reset it by switching VBUS. Wrong non-removable straps give the host a false description of the ports, which also counts in USB compliance tests.
 
+The host plans its power by what the hub reports. A self-powered hub may give 500 mA at each port and a bus-powered one 100 mA. A hub with the wrong strap overloads the host's port, or its devices are refused although the supply could feed them.
+
 **Example.** A self-powered USB2514B has its upstream port on a Type-C receptacle, and VBUS_DET goes to 3.3 V through 10 kΩ. The datasheet asks for a 2:1 divider from the upstream VBUS on a detachable hub.
 
-**How to check.** Take the strap table and the pin rules from the hub's datasheet and compare them with the nets. better_erc knows the USB2512B, USB2513B and USB2514B; other hubs need a `[part.usb_hub]` table, see [The part database](../../part-database.md#usb-hubs). VBUS detect on the hub's supply is right if the host is soldered to the same board, and also if that supply is made from the upstream VBUS alone. The non-removable straps are judged only while the hub reads its straps, that is, without SMBus or EEPROM configuration. Not judged: whether the self-powered or bus-powered mode fits the board's supply, and the port disable and battery charging straps. A hub that waits for a controller is `BOOT-8`.
+**How to check.** Take the strap table and the pin rules from the hub's datasheet and compare them with the nets. better_erc knows the USB2512B, USB2513B and USB2514B; other hubs need a `[part.usb_hub]` table, see [The part database](../../part-database.md#usb-hubs). VBUS detect on the hub's supply is right if the host is soldered to the same board, and also if that supply is made from the upstream VBUS alone. The non-removable straps are judged only while the hub reads its straps, that is, without SMBus or EEPROM configuration.
+
+- The power mode is compared with the supply only while the hub reads its straps. The supply is followed back through regulators and power switches. Another connector, a diode or a switch on the way leaves it unjudged.
+- A pull-up turns a port off if it is on both data lines and is 2 kΩ or more: a device's own pull-up is 1.5 kΩ, on one line.
+- The current of a power switch is the lower of its rating and the limit set by its resistor, both from the part data. A switch without either is not judged.
+
+A hub that waits for a controller is `BOOT-8`.
 
 **Fix.** Wire each strap per the datasheet for the intended mode, and VBUS detect from the upstream VBUS through the datasheet's divider. Soldered devices belong on the first ports, because the straps count from port 1.
 
-**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0]), §3.3.1 and table 5-1; USB2514B hardware design checklist DS00004541A, §5.1 and §8.
+**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0], PRT_DIS, BC_EN), §3.3.1, §4.1 (1.5 A), table 5-1 and §5.1.7 (100 mA and 500 mA); USB2514B hardware design checklist DS00004541A, §5.1 and §8.
 
 <!-- berc:generated (written by `just book`) -->
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only USB-14` reports on it.
+
+### `usb-14_hub_power_modes`
+
+<div class="berc-sheet" markdown>
+![The test schematic usb-14_hub_power_modes](../../assets/schematics/usb-14_hub_power_modes.svg#only-light){ width="2753" }
+![The test schematic usb-14_hub_power_modes](../../assets/schematics/usb-14_hub_power_modes-dark.svg#only-dark){ width="2753" }
+</div>
+
+```text
+  error      USB-14 #zhr    pull-ups on both data lines turn port 1 of U6 off at reset (U6.1 (USBDM_DN1/PRT_DIS_M1) and U6.2 (USBDP_DN1/PRT_DIS_P1)), but it goes to J6: nothing connects there
+                            part U6
+                            related: part J6, pin U6.1, pin U6.2
+                            U6 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: no pull-ups at the data lines of a port in use
+  warning    USB-14 #zh9    U1.25 (HS_IND/CFG_SEL1) makes U1 report itself as self-powered, but the hub and the VBUS of J2 have no supply other than the host's VBUS at J1: the host allows 500 mA at each port, more than it gives to the hub
+                            part U1
+                            related: net /+3V3_1, part J1, part J2, pin U1.25
+                            U1 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: the level at this pin that selects bus-powered operation, or a supply of the board's own
+  warning    USB-14 #eap    U4.25 (HS_IND/CFG_SEL1) makes U4 report itself as bus-powered, but its supply /+3V3_4 comes from J4: the host gives each port 100 mA only and refuses devices that ask for more
+                            part U4
+                            related: net /+3V3_4, part J4, pin U4.25
+                            U4 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            fix: the level at this pin that selects self-powered operation
+  warning    USB-14 #mev    U8.12 (PRTPWR1/BC_EN1) lets U8 offer charging at J9, where a device may take 1.5 A, but U9 gives 0.93 A at most: the port turns off when a phone starts to charge
+                            part U8
+                            related: part J9, part U9, pin U8.12
+                            U8 configuration = DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11 (partdb builtin:microchip/usb251xb.toml USB251xB)
+                            U9 highest current = 0.93 A (partdb builtin:diodes/ap22652.toml AP22652)
+                            fix: a power switch and a limit for the charging current, or the strap left low
+                            input in1:ff3e6f0cc252a033
+```
 
 ### `usb-14_hub_straps`
 

@@ -31,7 +31,7 @@ References used throughout:
 | [`CONN-3` Unipolar protector on a bipolar signal](conn-3.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-4` Connector without a ground pin](conn-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-5` High-speed pairs on a connector without a ground each](conn-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`CONN-6` Spare connector pins that could carry power](conn-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`CONN-6` Spare connector pins that could carry power](conn-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-7` Connector that shorts power when plugged in reversed](conn-7.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`CONN-8` MicroHDMI wired with the full-size HDMI pinout](conn-8.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-9` Bipolar protector on a unipolar signal](conn-9.md) | warning | <span class="berc-dot berc-done">●</span> done |

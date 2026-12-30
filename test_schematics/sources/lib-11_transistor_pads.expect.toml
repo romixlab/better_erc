@@ -1,0 +1,185 @@
+# What better_erc finds on lib-11_transistor_pads.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3", "part D4", "part D5"]
+
+[[finding]]
+check = "BOM-8"
+subjects = ["net /GND", "part D4"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE1", "pin Q1.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE2", "pin Q2.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE3", "pin Q3.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE4", "pin Q4.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE5", "pin Q5.5"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE6", "pin Q5.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE7", "pin Q6.2"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /GATE8", "pin Q6.5"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE1", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE2", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE3", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE4", "part Q4"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part D21", "part D22"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part Q5", "part Q6"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part C1"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part D21"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part D3"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part D4"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D21", "part D5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE1", "pin Q1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE2", "pin Q2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE3", "pin Q3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE4", "pin Q4.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE5", "pin Q5.5"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE6", "pin Q5.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE7", "pin Q6.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /GATE8", "pin Q6.5"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LED_A3", "pin D3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LED_A4", "pin D4.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LED_A5", "pin D5.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD1", "pin Q1.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD2", "pin Q2.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD3", "pin Q3.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD4", "pin Q4.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD5", "net /LOAD6", "pin Q5.3", "pin Q5.6"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD7", "net /LOAD8", "pin Q6.3", "pin Q6.6"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG2", "pin D22.3"]

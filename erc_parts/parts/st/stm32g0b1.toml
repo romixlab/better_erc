@@ -8,6 +8,8 @@ name = "STM32G0B1"
 match = ["STM32G0B1*"]
 
 [part.figures]
+adc_bits = { typ = 12.0, doc = "DS13560 p. 1" }
+adc_error = { max = 1.83e-3, doc = "DS13560 table 65 p. 103, 7.5 LSB at 12 bits" }
 adc_in_max = { max = 4.0, doc = "DS13560 table 21 p. 66, note 3" }
 adc_sample_cap = { typ = 5e-12, doc = "DS13560 table 63 p. 100" }
 adc_source_ohms = { max = 50e3, doc = "DS13560 table 64 p. 102, 12 bits, 160.5 cycles at 35 MHz" }
@@ -130,6 +132,14 @@ when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }
 effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wrong"
 fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"
 doc = "ES0548 section 2.2.6 p. 6"
+
+[[part.erratum]]
+id = "2.2.11"
+when = { backup_supply = { backup = "VBAT", supply = ["VDD"], crystal = ["PC14", "PC15"], shared = true } }
+effect = "after a dip of the supply to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values"
+fix = "firmware that resets the backup domain after each power-on reset, or a supply that falls below 100 mV for more than 200 ms before it rises again"
+by_firmware = true
+doc = "ES0548 section 2.2.11 p. 8"
 
 [[part.rom_interface]]
 name = "USART1"

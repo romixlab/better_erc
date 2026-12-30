@@ -1,6 +1,6 @@
 //! `LAY-18` No keep-out under the antenna or around the crystal
 
-use super::copper::{Pour, pad_outlines, pads, poured, pours, stack, tracks};
+use super::copper::{Pour, pad_outlines, pads, poured, stack, tracks};
 use super::{NM_PER_MM, prefix};
 use crate::meta::*;
 use crate::rf::rf_ports::is_antenna;
@@ -228,11 +228,60 @@ fn ids(cx: &Ctx, nets: &BTreeSet<&str>) -> Vec<NetId> {
         .collect()
 }
 
+/// The load capacitors of a crystal: the fitted capacitors with one pin on a net of the crystal and the other on
+/// ground
+fn load_capacitors(cx: &Ctx, crystal: PartId) -> Vec<PartId> {
+    let b = cx.board();
+    let nets = |part: PartId| -> Vec<NetId> {
+        let pins = b.part(part).pins.iter();
+        pins.filter_map(|p| b.pin(*p).net).collect()
+    };
+    let is_ground = |n: &NetId| cx.power().is_ground(*n);
+    let own: Vec<NetId> = nets(crystal)
+        .into_iter()
+        .filter(|n| !is_ground(n))
+        .collect();
+    cx.components()
+        .filter(|p| cx.fitted(*p) && cx.classes().get(*p).is_capacitor())
+        .filter(|p| {
+            let ends = nets(*p);
+            ends.len() == 2 && ends.iter().any(|n| own.contains(n)) && ends.iter().any(is_ground)
+        })
+        .collect()
+}
+
 fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Finding> {
     let place = Placed::of(layout, part)?;
     let clearance = cx.param(&META, "crystal_clearance");
-    let (found, nets) = beside_crystal(cx, layout, pours, &place, clearance * NM_PER_MM);
-    if found.is_empty() {
+    let (found, mut nets) = beside_crystal(cx, layout, pours, &place, clearance * NM_PER_MM);
+    let mut said = Vec::new();
+    if !found.is_empty() {
+        said.push(format!(
+            "signals run under or beside the crystal {} with no ground between: {}",
+            cx.board().part(part).designator,
+            named(&found)
+        ));
+    }
+    let mut loads = Vec::new();
+    for load in load_capacitors(cx, part) {
+        let Some(mut under) = Placed::of(layout, load) else {
+            continue;
+        };
+        under.nets.extend(place.nets.iter().copied());
+        let (found, here) = beside_crystal(cx, layout, pours, &under, TOUCHING_NM);
+        if found.is_empty() {
+            continue;
+        }
+        said.push(format!(
+            "signals run under {}, a load capacitor of the crystal {}, with no ground between: {}",
+            cx.board().part(load).designator,
+            cx.board().part(part).designator,
+            named(&found)
+        ));
+        nets.extend(here);
+        loads.push(load);
+    }
+    if said.is_empty() {
         return None;
     }
     let source = Provenance::Board {
@@ -242,11 +291,8 @@ fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Fi
         cx.finding(&META)
             .part(part)
             .related_nets(ids(cx, &nets))
-            .message(format!(
-                "signals run under or beside the crystal {} with no ground between: {}",
-                cx.board().part(part).designator,
-                named(&found)
-            ))
+            .related_parts(loads)
+            .message(said.join("; "))
             .fact("signals", nets.len(), source)
             .fact(
                 "crystal_clearance",
@@ -308,20 +354,21 @@ impl Check for Lay18 {
         &META
     }
 
-    /// Each fitted crystal with a track of another signal under it or within `crystal_clearance`, with no ground pour
-    /// on a layer between, and each antenna with a pour, a track or a pad of another part under it. Patch antennas,
-    /// which need a ground plane, and antennas soldered to one pad are left out.
+    /// Each fitted crystal with a track of another signal under it or within `crystal_clearance`, or under one of its
+    /// load capacitors, with no ground pour on a layer between, and each antenna with a pour, a track or a pad of
+    /// another part under it. Patch antennas, which need a ground plane, and antennas soldered to one pad are left
+    /// out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
-        let pours = pours(layout);
+        let pours = cx.pours();
         let mut out = Vec::new();
         for part in cx.components() {
             if cx.fitted(part) && cx.classes().get(part) == PartClass::Crystal {
-                out.extend(crystal(cx, layout, &pours, part));
+                out.extend(crystal(cx, layout, pours, part));
             } else if is_antenna(cx, part) && !wants_ground(cx, layout, part) {
-                out.extend(antenna(cx, layout, &pours, part));
+                out.extend(antenna(cx, layout, pours, part));
             }
         }
         out
@@ -346,6 +393,14 @@ mod tests {
             ["LAY-18:part AE1", "LAY-18:part Y1", "LAY-18:part Y2"],
             "{found:?}"
         );
+    }
+
+    // C1 of Y1: /SIG between its pads. Y2: /SIG 1 mm beside C3, and under C4 on the bottom with a ground pour between
+    // (right).
+    #[test]
+    fn tracks_under_load_capacitors() {
+        let found = crate::testing::fingerprints(&super::Lay18, "lay-18_load_capacitors");
+        assert_eq!(found, ["LAY-18:part Y1"], "{found:?}");
     }
 
     #[test]

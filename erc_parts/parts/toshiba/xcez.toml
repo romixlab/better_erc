@@ -1,0 +1,132 @@
+[docs]
+XCEZ = "Toshiba XCEZ series, Rev. 1.0.A, 7 April 2026"
+
+[[part]]
+name = "XCEZ"
+
+[part.pads]
+names = { 1 = "K", 2 = "A" }
+doc = "XCEZ section 3 p. 1"
+
+[part.figures]
+power_max = { max = 0.15, doc = "XCEZ section 4 p. 1, 25 °C, pads of 16 mm²" }
+
+[[part.variant]]
+match = ["XCEZ5V6*"]
+figures.zener_voltage = { min = 5.3, typ = 5.6, max = 6.0, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 3.5, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ6V2*"]
+figures.zener_voltage = { min = 5.8, typ = 6.2, max = 6.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 2.5e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ6V8*"]
+figures.zener_voltage = { min = 6.4, typ = 6.8, max = 7.2, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 1.5e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.5, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ7V5*"]
+figures.zener_voltage = { min = 7.0, typ = 7.5, max = 7.9, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ8V2*"]
+figures.zener_voltage = { min = 7.7, typ = 8.2, max = 8.7, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ9V1*"]
+figures.zener_voltage = { min = 8.5, typ = 9.1, max = 9.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.5, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ10V*"]
+figures.zener_voltage = { min = 9.4, typ = 10.0, max = 10.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ11V*"]
+figures.zener_voltage = { min = 10.4, typ = 11.0, max = 11.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 9.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ12V*"]
+figures.zener_voltage = { min = 11.4, typ = 12.0, max = 12.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 10.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ13V*"]
+figures.zener_voltage = { min = 12.4, typ = 13.0, max = 14.1, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ15V*"]
+figures.zener_voltage = { min = 13.8, typ = 15.0, max = 15.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ16V*"]
+figures.zener_voltage = { min = 15.3, typ = 16.0, max = 17.1, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 14.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ18V*"]
+figures.zener_voltage = { min = 16.8, typ = 18.0, max = 19.1, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ20V*"]
+figures.zener_voltage = { min = 18.8, typ = 20.0, max = 21.2, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 17.6, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ22V*"]
+figures.zener_voltage = { min = 20.8, typ = 22.0, max = 23.3, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ24V*"]
+figures.zener_voltage = { min = 22.8, typ = 24.0, max = 25.6, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 19.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ27V*"]
+figures.zener_voltage = { min = 25.1, typ = 27.0, max = 28.9, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 23.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ30V*"]
+figures.zener_voltage = { min = 28.0, typ = 30.0, max = 32.0, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ33V*"]
+figures.zener_voltage = { min = 31.0, typ = 33.0, max = 35.0, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 30.0, doc = "XCEZ section 6 p. 3" }
+
+[[part.variant]]
+match = ["XCEZ36V*"]
+figures.zener_voltage = { min = 34.0, typ = 36.0, max = 38.0, doc = "XCEZ section 6 p. 3" }
+figures.reverse_leakage = { max = 0.1e-6, doc = "XCEZ section 6 p. 3, 25 °C" }
+figures.reverse_leakage_volts = { max = 32.5, doc = "XCEZ section 6 p. 3" }

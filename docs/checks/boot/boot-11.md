@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-12, CFG-5 |
 
-**Missing:** straps of parts other than STM32 BOOT0, bipolar transistors, slow supply ramps, an IC on the strap's net.
+**Missing:** straps of parts other than STM32 BOOT0, bipolar transistors (their base current changes the time constant), slow supply ramps, an IC on the strap's net.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, pin functions, signal following, part data.
 

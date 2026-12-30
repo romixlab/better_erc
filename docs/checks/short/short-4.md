@@ -4,11 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on NET-5, IMP-6 |
+| error | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5, IMP-6 |
 
-**Missing:** the package's power rating (part data, `CFG-5`).
-
-**Data it needs:** graph, part classes, values, rails.
+**Data it needs:** graph, part classes, values, rails, signal following.
 
 <!-- berc:facts-end -->
 
@@ -20,11 +18,11 @@
 
 **Example.** A divider for an ADC drawn as 100k / 10k, entered as `100k` and `10` (the `k` lost): 33 mA through the lower resistor, still a working rail, and the ADC reads 0.
 
-**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above the package's rating.
+**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above a resistor's rating. The rating is the lowest one of its order codes, its `Power` field or its value (`1/4W`). Without any, the check assumes what a usual thick-film resistor of the case size takes (0.125 W in an 0603, 0.25 W in a 1206) and marks the finding as an estimate. In a chain, the power is judged only where nothing else carries current between its resistors. The power of a resistor that [RATE-2](../rate/rate-2.md) reports by the parts snapshot is left to that check.
 
 **Fix.** Correct the value or the wiring; if a real load is meant, size it.
 
-**References.** Catalogue `RATE-2` (resistor power rating); FEATURES `IMP-6` (value parsing).
+**References.** KOA RK73B datasheet p. 2 (power rating by case size); Catalogue `RATE-2` (resistor power rating); FEATURES `IMP-6` (value parsing).
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -63,6 +61,35 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
 ```
 
-SHORT-4 also fires on the test schematics of other checks: `ana-14_common_mode`, `ana-8_input_beyond_supply`, `rate-22_zener_power`.
+### `short-4_power_rating`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-4_power_rating](../../assets/schematics/short-4_power_rating.svg#only-light){ width="1569" }
+![The test schematic short-4_power_rating](../../assets/schematics/short-4_power_rating-dark.svg#only-dark){ width="1569" }
+</div>
+
+```text
+  error      SHORT-4 #hfe   +24V to GND through R15, R16 (2 kΩ): 12 mA from 24 V; R15 dissipates 144 mW and is rated for 125 mW; R16 dissipates 144 mW and is rated for 125 mW (estimate)
+                            net +24V, net GND, part R15, part R16
+                            path resistance = 2 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 24 V (derived voltage from the net name)
+                            R15 rated power = 125 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            R16 rated power = 125 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
+  error      SHORT-4 #bj2   +24V to GND through R8 (1 kΩ): 24 mA from 24 V; R8 dissipates 576 mW and is rated for 125 mW (estimate)
+                            net +24V, net GND, part R8
+                            path resistance = 1 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 24 V (derived voltage from the net name)
+                            R8 rated power = 125 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
+  error      SHORT-4 #ed0   +24V to GND through R9 (2 kΩ): 12 mA from 24 V; R9 dissipates 288 mW and is rated for 250 mW
+                            net +24V, net GND, part R9
+                            path resistance = 2 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 24 V (derived voltage from the net name)
+                            R9 rated power = 250 mW (sch short-4_power_rating.kicad_sch)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
+```
+
+SHORT-4 also fires on the test schematics of other checks: `ana-14_common_mode`, `ana-8_input_beyond_supply`, `rate-22_zener_power`, `rate-2_supply_shunts`.
 
 <!-- berc:generated-end -->

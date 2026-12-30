@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_28.rs
 ---
 
-Missing: ripple current and core loss.
+Missing: core loss.

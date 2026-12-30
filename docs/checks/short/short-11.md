@@ -77,6 +77,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
 ```
 
-SHORT-11 also fires on the test schematics of other checks: `bom-4_two_groups`, `conn-15_debug_pinouts`, `eth-6_ref_clk_direction`, `name-4_uart_names`, `rail-1_unpowered_pins`.
+SHORT-11 also fires on the test schematics of other checks: `bom-4_two_groups`, `conn-15_debug_pinouts`, `eth-6_ref_clk_direction`, `io-4_shared_enable`, `name-4_uart_names`, `rail-1_unpowered_pins`.
 
 <!-- berc:generated-end -->

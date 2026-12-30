@@ -5,6 +5,15 @@ SBAS890D = "Texas Instruments ADS131M04, SBAS890D, May 2021"
 name = "ADS131M04"
 match = ["ADS131M04*"]
 
+[part.figures]
+adc_noise_low_frequency = { typ = 1.90e-6, doc = "SBAS890D table 7-1 p. 16, 250 SPS, gain 1" }
+adc_bits = { typ = 24.0, doc = "SBAS890D table 6.5 p. 7" }
+adc_gain_max = { max = 128.0, doc = "SBAS890D table 6.5 p. 7" }
+adc_noise = { min = 1.9e-6, max = 75.34e-6, doc = "SBAS890D table 7-1 p. 16" }
+gain_drift = { typ = 1e-6, doc = "SBAS890D table 6.5 p. 7, without the internal reference" }
+gain_error = { typ = 1e-3, doc = "SBAS890D table 6.5 p. 7" }
+offset_drift = { typ = 300e-9, doc = "SBAS890D table 6.5 p. 7" }
+
 [[part.pin]]
 names = ["DVDD"]
 abs_max = { volts = 3.9 }
@@ -22,3 +31,25 @@ kind = "capacitor"
 to = "ground"
 value = { min = 100e-9, typ = 220e-9, doc = "SBAS890D section 10.1 p. 90, 100 nF where CAP is tied to a DVDD of 2 V or less" }
 doc = "SBAS890D p. 4, section 10.1 p. 90"
+
+[[part.pin]]
+names = ["CS", "CLKIN", "DIN", "SCLK", "SYNC/RESET"]
+supply = "DVDD"
+abs_max = { above_supply = 0.3 }
+vih = { of_supply = 0.8 }
+vil = { of_supply = 0.2 }
+when_open = "forbidden"
+leakage = 1e-6
+doc = "SBAS890D table 6.1 p. 5, table 6.5 p. 8, unused inputs p. 75"
+
+[[part.pin]]
+names = ["AIN0P", "AIN0N", "AIN1P", "AIN1N", "AIN2P", "AIN2N", "AIN3P", "AIN3N"]
+supply = "AVDD"
+abs_max = { above_supply = 0.3 }
+doc = "SBAS890D table 6.1 p. 5"
+
+[[part.pin]]
+names = ["AVDD"]
+abs_max = { volts = 3.9 }
+operating_max = { volts = 3.6 }
+doc = "SBAS890D table 6.1 p. 5, table 6.3 p. 6"

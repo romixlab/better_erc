@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lib/lib_2.rs
 ---
 
-Missing: HDMI type A, RS-232 on DE-9, RJ45.
+Missing: RJ45 (`ETH-8` compares the pairs of a PHY with part data).

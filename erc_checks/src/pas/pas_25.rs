@@ -3,11 +3,14 @@
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::graph::net_pins;
 use erc_analysis::passive_role::PassiveRole;
 use erc_analysis::passive_tech::{Passive, Stated};
+use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::passive::{PassiveParam, Technology};
-use erc_model::{PartClass, PartId, PinId, Unit};
+use erc_model::{NetId, PartClass, PartId, PinId, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Pas25;
@@ -37,6 +40,9 @@ static META: CheckMeta = CheckMeta {
     }],
 };
 
+/// The largest resistor between a sense terminal and the pin that measures there, ohms: a filter
+const FILTER_OHMS_MAX: f64 = 1e3;
+
 impl Check for Pas25 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -52,12 +58,70 @@ impl Check for Pas25 {
             let measuring = fact.value.serves.iter().filter(|p| measures(cx, **p));
             shunts.entry(part).or_default().extend(measuring);
         }
+        for part in cx.view().fitted_components() {
+            if cx.classes().get(part).is_resistor() {
+                shunts
+                    .entry(part)
+                    .or_default()
+                    .extend(at_terminals(cx, part));
+            }
+        }
         shunts
             .into_iter()
             .filter(|(_, pins)| !pins.is_empty())
             .filter_map(|(part, pins)| judge(cx, part, &pins))
             .collect()
     }
+}
+
+/// The pins of the parts that measure across the two sense terminals of a four-terminal shunt, where these have nets
+/// of their own
+fn at_terminals(cx: &Ctx, part: PartId) -> Vec<PinId> {
+    let (mut element, mut sense): (Option<&Edge>, Vec<&Edge>) = (None, Vec::new());
+    for edge in cx.conduction().edges.iter().filter(|e| e.part == part) {
+        match edge.element {
+            Element::Resistor(_) => element = Some(edge),
+            Element::Short => sense.push(edge),
+            _ => return Vec::new(),
+        }
+    }
+    let (Some(element), [a, b]) = (element, &sense[..]) else {
+        return Vec::new();
+    };
+    let own = |edge: &Edge| {
+        let current = |n: NetId| n == element.a || n == element.b;
+        if current(edge.a) { edge.b } else { edge.a }
+    };
+    let (a, b) = (readers(cx, own(a)), readers(cx, own(b)));
+    let parts = |pins: &[PinId]| -> BTreeSet<PartId> {
+        pins.iter().map(|p| cx.board().pin(*p).part).collect()
+    };
+    let both: BTreeSet<PartId> = parts(&a).intersection(&parts(&b)).copied().collect();
+    a.into_iter()
+        .chain(b)
+        .filter(|p| both.contains(&cx.board().pin(*p).part) && measures(cx, *p))
+        .collect()
+}
+
+/// The sense and analog inputs on a net, or behind a filter resistor from it
+fn readers(cx: &Ctx, net: NetId) -> Vec<PinId> {
+    let behind = cx
+        .conduction()
+        .edges_at(net)
+        .filter(|e| matches!(e.element, Element::Resistor(Some(ohms)) if (1.0..=FILTER_OHMS_MAX).contains(&ohms)))
+        .map(|e| e.far(net))
+        .filter(|far| !cx.power().is_power_net(*far));
+    std::iter::once(net)
+        .chain(behind)
+        .flat_map(|n| net_pins(cx.board(), n))
+        .filter(|pin| {
+            cx.fitted(cx.board().pin(*pin).part)
+                && matches!(
+                    cx.pins().what(*pin),
+                    Some(PinUse::Sense | PinUse::AnalogInput)
+                )
+        })
+        .collect()
 }
 
 /// Whether a pin's part gives a reading of the current, and does not just limit it
@@ -164,5 +228,13 @@ mod tests {
             ["PAS-25:part R1", "PAS-25:part R2", "PAS-25:part R3"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn four_terminals_with_nets_of_their_own() {
+        // R1 is a thick film part of four terminals that U1 measures across, R3 one behind the filter resistors R4 and
+        // R5 of U3. Right: R2 a metal strip part, R6 whose sense terminals go to a connector
+        let found = crate::testing::fingerprints(&super::Pas25, "pas-25_sense_terminals");
+        assert_eq!(found, ["PAS-25:part R1", "PAS-25:part R3"], "{found:?}");
     }
 }

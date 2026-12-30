@@ -1,0 +1,11 @@
+[nets."+5V_A"]
+current = "450 mA"
+
+[nets."+5V_B"]
+current = "450 mA"
+
+[nets."+24V_C"]
+current = "20 A"
+
+[nets."+5V_D"]
+current = "450 mA"

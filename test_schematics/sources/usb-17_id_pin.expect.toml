@@ -257,6 +257,18 @@ check = "TEST-4"
 subjects = ["net GND"]
 
 [[finding]]
+check = "USB-12"
+subjects = ["part J1", "pin U1.3"]
+
+[[finding]]
+check = "USB-12"
+subjects = ["part J3", "pin U3.3"]
+
+[[finding]]
+check = "USB-12"
+subjects = ["part J7", "pin U7.3"]
+
+[[finding]]
 check = "USB-17"
 subjects = ["part J1", "pin J1.4"]
 

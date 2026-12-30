@@ -25,6 +25,11 @@ check = "BOM-14"
 subjects = ["part U4"]
 
 [[finding]]
+check = "DBG-24"
+subjects = ["part U4"]
+confidence = "candidate"
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U4"]
 
@@ -87,6 +92,11 @@ subjects = ["net /VCORE_SEL", "part U4"]
 [[finding]]
 check = "RAIL-19"
 subjects = ["net /VBAT", "net /VDDA", "part R3", "part R4", "pin U4.2"]
+
+[[finding]]
+check = "SEQ-1"
+subjects = ["board short-3_branches"]
+confidence = "candidate"
 
 [[finding]]
 check = "SHORT-3"

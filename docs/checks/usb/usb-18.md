@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, IMP-6 |
 
-**Missing:** a chip's clamp whose circuit states no lowest voltage, totals below 200 pF, snapback, the controller's own capacitance.
+**Missing:** a chip's clamp whose circuit states no lowest voltage; snapback; `cc_capacitance` of controllers other than a UCPD, and totals below 200 pF at those and at a UCPD beside a fixed Rd or Rp.
 
 **Data it needs:** graph, part classes, values, rails, signal following. **Folds in:** [`USB-2`](usb-2.md).
 
@@ -20,11 +20,11 @@
 
 **Example.** A board has 330 pF on each CC line in front of a port protector and an STM32 UCPD pin. Adding the 390 pF that ST's AN5225 recommends next to it takes the line past 600 pF. A USB-C board using an ESDA6V1-class 6 V TVS on CC survives on a 5 V charger and dies the first time a 20 V VBUS shorts to CC.
 
-**How to check.** For each TVS or Zener diode on a CC or SBU contact with no resistor between, compare the voltage it stays off at with the highest VBUS of the port, if that can go above 5.5 V: by the project file, or 20 V with a Power Delivery controller. Where VCONN can be on the contact (the VCONN contact of a plug, or a controller with a connected VCONN pin), compare it with 5.5 V too. For a CC line with a controller, add up the capacitors to ground and the capacitance of the protectors that the part database has, and compare the sum with 600 pF (`cc_capacitance_max`). The sum leaves out the controller's own capacitance, so a total below 200 pF is not reported. Snapback of a clamp is not known and not judged. A clamp inside a chip has the voltage that [the circuit of the chip](../../part-circuits.md) states. Only the lowest voltage of the clamp (`min`) is read: if the circuit states only a typical or a highest one, it is not used. A port protector on a CC line that carries VCONN is a finding if its circuit says that it may open below 5.5 V (`vconn_max`), because it then cuts off the supply of an active cable.
+**How to check.** For each TVS or Zener diode on a CC or SBU contact with no resistor between, compare the voltage it stays off at with the highest VBUS of the port, if that can go above 5.5 V: by the project file, or 20 V with a Power Delivery controller. Where VCONN can be on the contact (the VCONN contact of a plug, or a controller with a connected VCONN pin), compare it with 5.5 V too. For a CC line with a controller, add up the capacitors to ground and the capacitance of the protectors and the controller that the part database has, and compare the sum with 600 pF (`cc_capacitance_max`). A sum below 200 pF (`cc_capacitance_min`) is a finding if the controller is the UCPD of an STM32, whose guide asks for 390 pF at each line, if the capacitance of every other part on the line is known, and if the board has no fixed Rd or Rp on the CC lines: with one, the UCPD may only measure them. Other controllers may have the capacitance inside. Snapback of a clamp is not known and not judged. A clamp inside a chip has the voltage that [the circuit of the chip](../../part-circuits.md) states. Only the lowest voltage of the clamp (`min`) is read: if the circuit states only a typical or a highest one, it is not used. A port protector on a CC line that carries VCONN is a finding if its circuit says that it may open below 5.5 V (`vconn_max`), because it then cuts off the supply of an active cable.
 
 **Fix.** CC and SBU protection rated for 24 V standoff (or a port protector that does both), no deep-snapback parts; size the CC capacitor so the total stays inside 200-600 pF.
 
-**References.** TPD6S300A §9.2.2.3 (CC line capacitance, cReceiver 200-600 pF from USB PD §5.8.6), §9.2.2.4 (24 V standoff, no deep-snapback diodes); AN5225 §14.1 (ESDA25L for 20 V, ESDA6V1 only for 5 V), §14.2 (capacitors on CC lines); Type-C Table 4-5 (VCONN 3.0-5.5 V), Table 4-40 (vCC-Clamp ≥ 2.9 V).
+**References.** TPD6S300A §9.2.2.3 (CC line capacitance, cReceiver 200-600 pF from USB PD §5.8.6), §9.2.2.4 (24 V standoff, no deep-snapback diodes); TPD6S300A table 7.6 (60 to 120 pF on a CC line); AN5225 §14.1 (ESDA25L for 20 V, ESDA6V1 only for 5 V), §14.2 (390 pF on each CC line); Type-C Table 4-5 (VCONN 3.0-5.5 V), Table 4-40 (vCC-Clamp ≥ 2.9 V).
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -38,6 +38,7 @@ Set them in the project file under `[checks."USB-18"]`, or for one run with `--s
 | `USB-18.pd_vbus_max` | 20 V | the highest VBUS taken for a port with a USB Power Delivery controller on CC, unless the project file states the net's voltage |
 | `USB-18.vconn_max` | 5.5 V | the highest VCONN that a CC contact carries (USB Type-C) |
 | `USB-18.cc_capacitance_max` | 0.0000000006 F | the most capacitance on a CC line for Power Delivery signalling (cReceiver) |
+| `USB-18.cc_capacitance_min` | 0.0000000002 F | the least capacitance on a CC line for Power Delivery signalling (cReceiver) |
 
 ## Test schematics
 
@@ -72,5 +73,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: protection with a standoff voltage above the highest VBUS on CC and SBU, or a Type-C port protector
                             input in1:a07bd28d4e85c58b
 ```
+
+### `usb-18_ucpd_capacitance`
+
+<div class="berc-sheet" markdown>
+![The test schematic usb-18_ucpd_capacitance](../../assets/schematics/usb-18_ucpd_capacitance.svg#only-light){ width="1919" }
+![The test schematic usb-18_ucpd_capacitance](../../assets/schematics/usb-18_ucpd_capacitance-dark.svg#only-dark){ width="1919" }
+</div>
+
+```text
+  warning    USB-18 #6vv    Type-C J1: the CC lines to U1 carry no capacitor (/CC1_1 and /CC2_1), less than the 200 pF that Power Delivery signalling needs: noise gets into the messages
+                            net /CC1_1, net /CC2_1, part J1
+                            related: part U1
+                            least capacitance on a CC line = 200 pF (derived USB-18 default)
+                            fix: 390 pF to ground on each CC line at the connector (ST AN5225), less what a port protector there adds
+                            input in1:ebdd8f50827293e8
+```
+
+USB-18 also fires on the test schematics of other checks: `rate-19_pd_vbus_ratings`, `usb-13_vbus_sense`, `usb-1_no_rd`, `usb-20_dead_battery`, `usb-2_side_contacts`, `usb-7_two_terminations`.
 
 <!-- berc:generated-end -->

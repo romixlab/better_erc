@@ -4,11 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on `NET-5` |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on `NET-5` |
 
-**Missing:** rails a negative regulator feeds (`NET-5`).
-
-**Data it needs:** graph, rails.
+**Data it needs:** graph, part classes, rails.
 
 <!-- berc:facts-end -->
 
@@ -20,7 +18,7 @@
 
 **Example.** An op-amp supply `+5V0` and `5V0_NEG`: a parser that finds `5V0` in both gives the negative supply +5 V and the op-amp's V− pin looks shorted to V+ in every voltage check.
 
-**How to check.** Rails whose name contains `NEG`, `VEE`, `VSS_A` style markers or which a negative regulator (by part class) feeds, and whose parsed voltage is positive or missing. The negative half of a pair (`BR_N` beside `BR_P`) is left out: its suffix names the half, not the sign.
+**How to check.** Rails whose name contains `NEG`, `VEE`, `VSS_A` style markers or which a converter makes below ground, and whose parsed voltage is positive or missing. A converter makes a rail below ground if its inductor goes from the switching node to ground only, or if it is a linear regulator that its symbol describes as negative (`Negative 1A 35V Linear Regulator`). The negative half of a pair (`BR_N` beside `BR_P`) is left out: its suffix names the half, not the sign.
 
 **Fix.** Name negative rails with a leading minus (`-5V0`, `-12V`) and make sure the parser reads it.
 
@@ -46,6 +44,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name negative rails with a leading minus (`-5V0`, `-12V`)
   suggestion NAME-11 #10k   VAUX carries negative supply pins U2.4 (V-) but reads without a sign
                             net VAUX, pin U2.4
+                            fix: name negative rails with a leading minus (`-5V0`, `-12V`)
+```
+
+### `name-11_negative_regulators`
+
+<div class="berc-sheet" markdown>
+![The test schematic name-11_negative_regulators](../../assets/schematics/name-11_negative_regulators.svg#only-light){ width="1832" }
+![The test schematic name-11_negative_regulators](../../assets/schematics/name-11_negative_regulators-dark.svg#only-dark){ width="1832" }
+</div>
+
+```text
+  suggestion NAME-11 #rgc   /+5V_INV is made below ground by U1 but reads +5 V
+                            net /+5V_INV
+                            related: part U1
+                            voltage = 5 (derived voltage from the net name)
+                            fix: name negative rails with a leading minus (`-5V0`, `-12V`)
+  suggestion NAME-11 #8zq   /VCC_BIAS is made below ground by U3 but reads without a sign
+                            net /VCC_BIAS
+                            related: part U3
                             fix: name negative rails with a leading minus (`-5V0`, `-12V`)
 ```
 

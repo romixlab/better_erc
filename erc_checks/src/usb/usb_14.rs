@@ -1,5 +1,6 @@
 //! `USB-14` USB hub straps or VBUS detect not per the datasheet
 
+use super::hub_modes::{charging_ports, disabled_ports, power_mode};
 use super::usb_vbus::joined;
 use super::usb_vbus_ports::usb_kind;
 use crate::boot::boot_pins::{Level, level};
@@ -9,7 +10,7 @@ use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Limits, Mode};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::named_pins;
+use erc_analysis::pins::{PinUse, named_pins};
 use erc_model::part_data::{PartEntry, UsbHub};
 use erc_model::{NetId, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
@@ -45,19 +46,19 @@ const LINE: Limits = Limits {
 const CONVERTERS_MAX: usize = 4;
 
 /// A hub on the board
-struct Hub<'a> {
-    part: PartId,
-    data: &'a UsbHub,
+pub(super) struct Hub<'a> {
+    pub part: PartId,
+    pub data: &'a UsbHub,
     entry: &'a PartEntry,
 }
 
 /// What the data lines of a port reach
 #[derive(Default)]
-struct Reached {
+pub(super) struct Reached {
     /// USB connectors
-    connectors: BTreeSet<PartId>,
+    pub connectors: BTreeSet<PartId>,
     /// MCUs, SoCs, FPGAs and other hubs
-    devices: BTreeSet<PartId>,
+    pub devices: BTreeSet<PartId>,
 }
 
 impl Check for Usb14 {
@@ -65,24 +66,18 @@ impl Check for Usb14 {
         &META
     }
 
-    /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and the straps
-    /// of the soldered ports against what each port goes to
+    /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and what the
+    /// straps say of the soldered ports, the supply, the ports that are off and those that charge
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        cx.part_data()
-            .entries
-            .iter()
-            .filter_map(|(part, entry)| {
-                Some(Hub {
-                    part: *part,
-                    data: entry.data.usb_hub.as_ref()?,
-                    entry,
-                })
-            })
+        hubs(cx)
             .flat_map(|hub| {
                 [
                     vbus_detect(cx, &hub),
                     open_straps(cx, &hub),
                     soldered_ports(cx, &hub),
+                    power_mode(cx, &hub),
+                    disabled_ports(cx, &hub),
+                    charging_ports(cx, &hub),
                 ]
             })
             .flatten()
@@ -90,8 +85,19 @@ impl Check for Usb14 {
     }
 }
 
+/// The hubs of the board that have part data
+pub(super) fn hubs<'c>(cx: &'c Ctx) -> impl Iterator<Item = Hub<'c>> {
+    cx.part_data().entries.iter().filter_map(|(part, entry)| {
+        Some(Hub {
+            part: *part,
+            data: entry.data.usb_hub.as_ref()?,
+            entry,
+        })
+    })
+}
+
 impl Hub<'_> {
-    fn pin(&self, cx: &Ctx, name: &str) -> Option<PinId> {
+    pub fn pin(&self, cx: &Ctx, name: &str) -> Option<PinId> {
         match named_pins(cx.view(), self.part, &[name.to_owned()])[..] {
             [pin] => Some(pin),
             _ => None,
@@ -108,7 +114,7 @@ impl Hub<'_> {
     }
 
     /// Whether resistors hold a strap high; `None` for one pulled both ways, held by nothing or by another part
-    fn reads(&self, cx: &Ctx, name: &str) -> Option<bool> {
+    pub fn reads(&self, cx: &Ctx, name: &str) -> Option<bool> {
         let held = self.level(cx, self.pin(cx, name)?);
         match (held.up.is_empty(), held.down.is_empty()) {
             (false, true) => Some(true),
@@ -118,12 +124,26 @@ impl Hub<'_> {
     }
 
     /// The hub configures itself from its straps
-    fn reads_straps(&self, cx: &Ctx) -> bool {
+    pub fn reads_straps(&self, cx: &Ctx) -> bool {
         let selects = self.data.straps_when_low.as_ref();
         selects.is_some_and(|pin| self.reads(cx, pin) == Some(false))
     }
 
-    fn reached(&self, cx: &Ctx, lines: &[String]) -> Reached {
+    /// The one rail on the hub's supply pins
+    pub fn supply(&self, cx: &Ctx) -> Option<NetId> {
+        let b = cx.board();
+        let rails: BTreeSet<NetId> = b
+            .part(self.part)
+            .pins
+            .iter()
+            .filter(|p| cx.pins().what(**p) == Some(PinUse::Supply))
+            .filter_map(|p| b.pin(*p).net)
+            .filter(|net| cx.power().is_rail(*net))
+            .collect();
+        rails.first().copied().filter(|_| rails.len() == 1)
+    }
+
+    pub fn reached(&self, cx: &Ctx, lines: &[String]) -> Reached {
         let b = cx.board();
         let mut out = Reached::default();
         for net in named_pins(cx.view(), self.part, lines)
@@ -157,7 +177,7 @@ impl Hub<'_> {
         out
     }
 
-    fn finding<'c, 'a>(&self, cx: &'c Ctx<'a>, key: &str) -> FindingBuilder<'c, 'a> {
+    pub fn finding<'c, 'a>(&self, cx: &'c Ctx<'a>, key: &str) -> FindingBuilder<'c, 'a> {
         let name = &cx.board().part(self.part).designator;
         cx.finding(&META).part(self.part).key(key).fact(
             format!("{name} configuration"),
@@ -222,17 +242,21 @@ fn vbus_detect(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     )
 }
 
-/// Whether a rail comes from a connector's VBUS and nothing else: through converters with one power input each
-fn made_from_vbus(cx: &Ctx, connector: PartId, rail: NetId) -> bool {
+/// The nets of a connector's VBUS contacts
+pub(super) fn vbus_contacts(cx: &Ctx, connector: PartId) -> Vec<NetId> {
     let b = cx.board();
-    let contacts = b
-        .part(connector)
+    b.part(connector)
         .pins
         .iter()
         .map(|pin| b.pin(*pin))
         .filter(|pin| pin.name.to_uppercase().starts_with("VBUS"))
-        .filter_map(|pin| pin.net);
-    let vbus = joined(cx, contacts, true);
+        .filter_map(|pin| pin.net)
+        .collect()
+}
+
+/// Whether a rail comes from a connector's VBUS and nothing else: through converters with one power input each
+fn made_from_vbus(cx: &Ctx, connector: PartId, rail: NetId) -> bool {
+    let vbus = joined(cx, vbus_contacts(cx, connector), true);
     let mut net = rail;
     for _ in 0..=CONVERTERS_MAX {
         if vbus.contains(&net) {
@@ -355,5 +379,139 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn hub_power_and_ports() {
+        // U1: self-powered by its straps, but the hub and the port J2 have the host's VBUS alone. U4: bus-powered, on
+        // the supply jack J4. U6: port 1 turned off by pull-ups, with J6 on it. U8: charging at J9 behind the switch
+        // U9 with a limit below 1.5 A. Right: U10 bus-powered from VBUS, U12 on a jack with charging behind U13
+        let found = crate::testing::fingerprints(&super::Usb14, "usb-14_hub_power_modes");
+        assert_eq!(
+            found,
+            [
+                "USB-14:part U1",
+                "USB-14:part U4",
+                "USB-14:part U6",
+                "USB-14:part U8"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn every_weak_charging_port_is_named() {
+        const P: &str = "passive";
+        const I: &str = "input";
+        const IO: &str = "bidirectional";
+        const IN: &str = "power_in";
+        const OUT: &str = "power_out";
+        // R1 and R2 let the hub offer charging at J1 and J2; R3 and R4 set the limits of U2 and U3 below 1.5 A
+        let design = crate::testing::netlist(&[
+            (
+                "U1",
+                "Interface_USB:USB2514B",
+                "USB2514B",
+                &[
+                    ("VDD33", IN, "+3V3"),
+                    ("VSS", IN, "GND"),
+                    ("SCL/SMBCLK/CFG_SEL0", IO, "/SEL0"),
+                    ("USBDM_DN1/PRT_DIS_M1", IO, "/DM_1"),
+                    ("USBDP_DN1/PRT_DIS_P1", IO, "/DP_1"),
+                    ("PRTPWR1/BC_EN1", IO, "/PWR_1"),
+                    ("USBDM_DN2/PRT_DIS_M2", IO, "/DM_2"),
+                    ("USBDP_DN2/PRT_DIS_P2", IO, "/DP_2"),
+                    ("PRTPWR2/BC_EN2", IO, "/PWR_2"),
+                ],
+            ),
+            (
+                "U2",
+                "Power_Management:AP22652",
+                "AP22652",
+                &[
+                    ("IN", IN, "+5V"),
+                    ("EN", I, "/PWR_1"),
+                    ("ILIM", P, "/LIM_1"),
+                    ("OUT", OUT, "/VPORT_1"),
+                    ("GND", IN, "GND"),
+                ],
+            ),
+            (
+                "J1",
+                "Connector:USB_A",
+                "USB_A",
+                &[
+                    ("VBUS", P, "/VPORT_1"),
+                    ("D-", IO, "/DM_1"),
+                    ("D+", IO, "/DP_1"),
+                    ("GND", P, "GND"),
+                ],
+            ),
+            (
+                "R1",
+                "Device:R",
+                "10k",
+                &[("~", P, "+3V3"), ("~", P, "/PWR_1")],
+            ),
+            (
+                "R3",
+                "Device:R",
+                "30k",
+                &[("~", P, "/LIM_1"), ("~", P, "GND")],
+            ),
+            (
+                "U3",
+                "Power_Management:AP22652",
+                "AP22652",
+                &[
+                    ("IN", IN, "+5V"),
+                    ("EN", I, "/PWR_2"),
+                    ("ILIM", P, "/LIM_2"),
+                    ("OUT", OUT, "/VPORT_2"),
+                    ("GND", IN, "GND"),
+                ],
+            ),
+            (
+                "J2",
+                "Connector:USB_A",
+                "USB_A",
+                &[
+                    ("VBUS", P, "/VPORT_2"),
+                    ("D-", IO, "/DM_2"),
+                    ("D+", IO, "/DP_2"),
+                    ("GND", P, "GND"),
+                ],
+            ),
+            (
+                "R2",
+                "Device:R",
+                "10k",
+                &[("~", P, "+3V3"), ("~", P, "/PWR_2")],
+            ),
+            (
+                "R4",
+                "Device:R",
+                "30k",
+                &[("~", P, "/LIM_2"), ("~", P, "GND")],
+            ),
+            (
+                "R5",
+                "Device:R",
+                "10k",
+                &[("~", P, "/SEL0"), ("~", P, "GND")],
+            ),
+        ]);
+        let report = crate::run_with(&[&super::Usb14], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        let charging: Vec<_> = found
+            .iter()
+            .filter(|f| f.message.contains("offer charging"))
+            .collect();
+        let [charging] = &charging[..] else {
+            panic!("one finding: {found:?}");
+        };
+        for part in ["at J1", "U2 gives", "at J2", "U3 gives"] {
+            assert!(charging.message.contains(part), "{}", charging.message);
+        }
     }
 }

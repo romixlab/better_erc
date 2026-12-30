@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_29.rs
 ---
 
-Missing: parallel jumpers, solder jumpers, net ties.
+Missing: solder jumpers, net ties.

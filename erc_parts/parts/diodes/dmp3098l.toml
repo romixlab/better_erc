@@ -15,3 +15,7 @@ rds_on_10v = { max = 0.07, doc = "DS31447 p. 2" }
 theta_ja = { max = 115.0, doc = "DS31447 p. 2, SOT-23, note 5" }
 junction_max = { max = 150.0, doc = "DS31447 p. 2" }
 switch_current_max = { max = 3.8, doc = "DS31447 p. 2, up to 5 s" }
+
+[part.pads]
+names = { 1 = "G", 2 = "S", 3 = "D" }
+doc = "DS31447 p. 1, top view"

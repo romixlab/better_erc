@@ -26,7 +26,7 @@ References used throughout:
 | [`RF-1` RF port without a tuning network](rf-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RF-2` RF net to a connector without a PI network](rf-2.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RF-3` No DC block capacitor between RF parts](rf-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`RF-4` No inline RF test connector](rf-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`RF-4` No inline RF test connector](rf-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`RF-5` RF switch, LNA or PA control pin floating](rf-5.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RF-6` Crystal or TCXO tolerance too loose for the radio](rf-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RF-7` RF pin wired on a module that has its own antenna](rf-7.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |

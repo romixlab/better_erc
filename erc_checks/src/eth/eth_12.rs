@@ -1,7 +1,8 @@
 //! `ETH-12` PHY reset released early, or without a pull
 
-use super::eth_straps::pin_of;
-use crate::boot::boot_pins::{Level, level};
+use super::eth_ports::{carries_supply, joined};
+use super::eth_straps::{datasheet, pin_of};
+use crate::boot::boot_pins::{Level, Tie, level};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
@@ -10,8 +11,10 @@ use erc_analysis::conduction::{Element, Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::is_mdio;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::part_data::RefClkPin;
-use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
+use erc_analysis::value::format_si;
+use erc_model::class::SwitchKind;
+use erc_model::part_data::{RefClkPin, ResetHold};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Eth12;
@@ -31,7 +34,7 @@ static META: CheckMeta = CheckMeta {
         Need::PartDb,
         Need::Conduction,
     ],
-    overlaps: &[],
+    overlaps: &["SEQ-8"],
     params: &[],
 };
 
@@ -57,16 +60,20 @@ impl Check for Eth12 {
     }
 
     /// The Ethernet PHYs clocked by an MCU, or by an oscillator that an MCU has to enable, whose reset pin nothing holds
-    /// low until then
+    /// low until then; and those whose reset a resistor and a capacitor alone release before the time that the
+    /// datasheet asks for
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for part in cx.view().fitted_components().filter(|p| is_phy(cx, *p)) {
+            let early = released_early(cx, part);
             let Some((input, clock)) = clock_inputs(cx, part)
                 .into_iter()
                 .find_map(|pin| Some((pin, late_clock(cx, pin)?)))
             else {
+                out.extend(early);
                 continue;
             };
+            let before = out.len();
             let resets = cx.pins().of_part(cx.view(), part, |what| {
                 what == PinUse::Reset { active_low: true }
             });
@@ -74,6 +81,10 @@ impl Check for Eth12 {
                 if let Reset::Released { by } = reset(cx, pin) {
                     out.push(finding(cx, pin, &by, input, &clock));
                 }
+            }
+            // A reset that rises ahead of the clock is one fault, however long the datasheet wants it held
+            if out.len() == before {
+                out.extend(early);
             }
         }
         out
@@ -212,6 +223,173 @@ fn supervised(cx: &Ctx, level: &Level, pin: PinId) -> bool {
     })
 }
 
+/// The finding on a reset that only passive parts act on and that ends before the time the datasheet asks for
+fn released_early(cx: &Ctx, phy: PartId) -> Option<Finding> {
+    let entry = cx.part_data().get(phy)?;
+    entry.data.pins.iter().find_map(|data| {
+        let hold = data.reset_hold.as_ref()?;
+        let pin = pin_of(cx, phy, data)?;
+        let release = release(cx, phy, pin, hold)?;
+        (release.seconds < hold.seconds).then(|| too_early(cx, pin, hold, &release))
+    })
+}
+
+/// When a resistor and a capacitor let a reset rise
+struct Release {
+    /// After the supply is valid
+    seconds: f64,
+    parts: Vec<PartId>,
+    rail: Option<NetId>,
+}
+
+/// The time by which a reset has risen that nothing but resistors, capacitors, diodes and buttons act on. The supply
+/// is taken to rise at once and the pull-up inside the PHY is left out, so the real time is shorter. `None` where
+/// something else may hold the reset, or a value is missing.
+fn release(cx: &Ctx, phy: PartId, pin: PinId, hold: &ResetHold) -> Option<Release> {
+    let at_once = |rail| {
+        Some(Release {
+            seconds: 0.0,
+            parts: Vec::new(),
+            rail,
+        })
+    };
+    let Some(net) = connected(cx, pin) else {
+        return at_once(None);
+    };
+    if cx.power().is_rail(net) {
+        return supplies(cx, phy)
+            .contains(&net)
+            .then(|| at_once(Some(net)))?;
+    }
+    if cx.power().is_ground(net) {
+        return None;
+    }
+    let level = level(cx, net);
+    let acts = |other: PinId| {
+        let class = cx.classes().get(cx.board().pin(other).part);
+        !(class.is_resistor()
+            || class.is_capacitor()
+            || class.is_dc_tie()
+            || matches!(
+                class,
+                PartClass::Diode { .. }
+                    | PartClass::TestPoint
+                    | PartClass::Switch {
+                        kind: Some(SwitchKind::Momentary)
+                    }
+            ))
+    };
+    if level.others(cx, pin).any(acts) || !level.down.is_empty() {
+        return None;
+    }
+    let mut parts: Vec<PartId> = Vec::new();
+    let mut farads = 0.0;
+    for net in &level.nets {
+        for edge in cx.conduction().edges_at(*net) {
+            if let Element::Capacitor(value) = edge.element {
+                // One to a supply lifts the reset with it, which is another circuit
+                if !cx.power().is_ground(edge.far(*net)) {
+                    return None;
+                }
+                farads += value?;
+                parts.push(edge.part);
+            }
+        }
+    }
+    let [
+        Tie {
+            to,
+            parts: resistors,
+            ohms,
+        },
+    ] = &level.up[..]
+    else {
+        // Without a resistor outside, the pull-up inside charges the capacitor with a current of wide spread
+        return if level.up.is_empty() && parts.is_empty() {
+            at_once(None)
+        } else {
+            None
+        };
+    };
+    // A rail that is no supply of the PHY may come up later
+    if !supplies(cx, phy).contains(to) {
+        return None;
+    }
+    let seconds = if parts.is_empty() {
+        0.0
+    } else {
+        let volts = cx.power().volts(*to).filter(|v| *v > hold.released_at)?;
+        (*ohms)? * farads * (volts / (volts - hold.released_at)).ln()
+    };
+    parts.extend(resistors.iter().copied());
+    Some(Release {
+        seconds,
+        parts,
+        rail: Some(*to),
+    })
+}
+
+/// The nets on the supply pins of a part, with what beads and ties join to them
+fn supplies(cx: &Ctx, part: PartId) -> BTreeSet<NetId> {
+    cx.pins()
+        .of_part(cx.view(), part, |what| what == PinUse::Supply)
+        .filter_map(|pin| cx.board().pin(pin).net)
+        .flat_map(|net| joined(cx, net, carries_supply, |n| cx.power().is_ground(n)))
+        .collect()
+}
+
+/// `0.86 ms`
+fn time(seconds: f64) -> String {
+    format!("{:.3}", seconds * 1e3)
+        .trim_end_matches('0')
+        .trim_end_matches('.')
+        .to_owned()
+        + " ms"
+}
+
+fn too_early(cx: &Ctx, pin: PinId, hold: &ResetHold, release: &Release) -> Finding {
+    let b = cx.board();
+    let who = pin_list(cx, &[pin]);
+    let wanted = time(hold.seconds);
+    let message = if release.seconds > 0.0 {
+        format!(
+            "{} release {who} within {} of the supply, and the datasheet wants the reset held for at least {wanted}",
+            designators(cx, release.parts.iter().copied()),
+            time(release.seconds)
+        )
+    } else {
+        format!(
+            "nothing holds {who} low at power-up, and the datasheet wants the reset held for at least {wanted} after \
+             the supply is valid"
+        )
+    };
+    let mut f = cx
+        .finding(&META)
+        .pin(pin)
+        .related_parts(release.parts.iter().copied())
+        .related_nets(release.rail)
+        .message(message)
+        .fact("least reset time", wanted, datasheet(&hold.doc))
+        .fact(
+            "reset ends by",
+            format_si(hold.released_at, Unit::Volt),
+            datasheet(&hold.doc),
+        );
+    for part in &release.parts {
+        let value = cx.values().get(*part);
+        let name = b.part(*part).designator.as_str();
+        if let Some(source) = &value.source {
+            f = f.fact(name, &value.text, source.clone());
+        }
+        f = f.input(name, &value.text);
+    }
+    f.fix(format!(
+        "a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after {}",
+        time(hold.seconds)
+    ))
+    .build()
+}
+
 fn finding(cx: &Ctx, reset: PinId, by: &[PartId], input: PinId, clock: &Clock) -> Finding {
     let b = cx.board();
     let one = |pin: PinId| pin_list(cx, &[pin]);
@@ -279,8 +457,31 @@ mod tests {
     #[test]
     fn resets_ahead_of_the_clock() {
         // U1 takes the MCU's MCO with its reset pulled up, U2 an oscillator that is off until the MCU enables it with
-        // nothing on its reset. Right: U3 like U1 with a pull-down, U4 on a free-running oscillator, U5 on a crystal
+        // nothing on its reset. Right: U3 like U1 with a pull-down. U4 on a free-running oscillator and U5 on a
+        // crystal have a clock in time, but only a pull-up on the reset that the datasheet wants held for 25 ms
         let found = crate::testing::fingerprints(&super::Eth12, "eth-12_reset_before_clock");
-        assert_eq!(found, ["ETH-12:pin U1.15", "ETH-12:pin U2.15"], "{found:?}");
+        assert_eq!(
+            found,
+            [
+                "ETH-12:pin U1.15",
+                "ETH-12:pin U2.15",
+                "ETH-12:pin U4.15",
+                "ETH-12:pin U5.15"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn resets_of_too_short_a_time() {
+        // U1: 10 kΩ and 100 nF, 0.86 ms; U3: a pull-up alone. Right: U2 with 10 µF, 86 ms; U4, which an MCU resets
+        let found = crate::testing::fingerprints(&super::Eth12, "eth-12_reset_time");
+        assert_eq!(found, ["ETH-12:pin U1.19", "ETH-12:pin U3.19"], "{found:?}");
+    }
+
+    #[test]
+    fn times() {
+        assert_eq!(super::time(25e-3), "25 ms");
+        assert_eq!(super::time(0.857e-3), "0.857 ms");
     }
 }

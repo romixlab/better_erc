@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on CFG-2, CFG-5, RPT-4 |
 
-**Missing:** switching losses, high-side switches in packages with two FETs, parallel FETs to ground, gates with an unknown state.
+**Missing:** switching losses without a stated `edge_time` (from the gate charge and the gate resistor) and those of a converter's MOSFETs, parallel FETs on the high side, parallel FETs of different part numbers, gates with an unknown state.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data, project file: nets.current.
 
@@ -24,9 +24,13 @@
 
 I²·R times the thermal resistance from junction to ambient, on top of the hottest `ambient` of the project (25 °C when none is stated, a chosen value), must not exceed the highest junction temperature. The thermal resistance holds for the datasheet's board, often a square inch of copper, so a small footprint gets hotter than this says.
 
-The MOSFETs of one package heat each other. With loads to ground on two of them, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
+The MOSFETs of one package heat each other. On the high side of such a package only the current stated for the load of each MOSFET counts, not that of their common supply. When two of them carry a stated current, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
 
-Switching losses are not counted, so a converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about a high-side switch in a package with two MOSFETs, about MOSFETs in parallel from one net to ground, whose share of the current is not known, or about a MOSFET without these figures in the part database.
+MOSFETs of one part number in parallel from one net to ground, with one gate net, are taken to share the current evenly. The hottest of them carries at least that much, so a finding holds however they really share it. MOSFETs of different part numbers or with different gate nets are not judged.
+
+Switching losses count only when the project states both numbers they need: `speed` of the gate net, and `edge_time`, how long voltage and current overlap at each edge, which depends on the gate charge and the gate resistor. They are V·I·t·f, a triangle at the turn-on and one at the turn-off, for a MOSFET to ground whose drain has a diode to the supply of the load. A load without that diode is taken as resistive, which loses a third of this, and its switching losses are left out.
+
+A converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about two MOSFETs of one package in parallel or back to back on the high side, or about a MOSFET without these figures in the part database.
 
 **Fix.** A FET with lower Rds(on) at the actual gate drive, more gate drive, a larger package or more copper.
 
@@ -42,6 +46,7 @@ Set them in the project file under `[checks."RATE-5"]`, or for one run with `--s
 |---|---|---|
 | `RATE-5.ambient` | 25 °C | the ambient temperature when the project file states none |
 | `RATE-5.hot_ohms` | 1.5 | the on-resistance of a MOSFET with a hot junction over the one at 25 °C |
+| `RATE-5.edge_time` | 0 s | how long voltage and current overlap at each turn-on and each turn-off of a MOSFET whose gate net has a `speed` in the project file; 0 leaves its switching losses out |
 
 ## Test schematics
 
@@ -68,7 +73,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q1 highest junction temperature = 150 °C (datasheet AO3401A p. 1)
                             ambient = 60 °C (project rate-5_mosfet_heat.berc.toml intent.ambient)
                             fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
-                            input in1:4b83b3b92987b322
+                            input in1:644f59aa08f3d5b5
   warning    RATE-5 #8py    Q9 (AO4800) carries the 3 A of /DRAIN8 with 3.3 V at its gate (up to 50 mΩ) and the 3 A of /DRAIN9 with 3.3 V at its gate (up to 50 mΩ): 1.5 times that resistance when hot turns this into 1.35 W, and at 60 °C ambient that puts its junction at about 182 °C, above the 150 °C it may reach (estimate)
                             net /GATE3, net /GATE4, part Q9
                             related: net /DRAIN8, net /DRAIN9, net GND, pin U1.5, pin U1.6
@@ -83,7 +88,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q9 highest junction temperature = 150 °C (datasheet AO4800 p. 1)
                             ambient = 60 °C (project rate-5_mosfet_heat.berc.toml intent.ambient)
                             fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
-                            input in1:84df87f53ebe9095
+                            input in1:892450488f4b001f
   warning    RATE-5 #5rr    Q3 (AO3400A) carries the 4 A of /DRAIN3 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.15 W, and at 60 °C ambient that puts its junction at about 204 °C, above the 150 °C it may reach (estimate)
                             net /GATE3, part Q3
                             related: net /DRAIN3, net GND, pin U1.5
@@ -96,7 +101,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q3 highest junction temperature = 150 °C (datasheet AO3400A p. 1)
                             ambient = 60 °C (project rate-5_mosfet_heat.berc.toml intent.ambient)
                             fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
-                            input in1:c9be165754b3c326
+                            input in1:5c7b1278f8b9d817
   warning    RATE-5 #9tk    Q11 (AO4800) carries the 4 A of /DRAIN12 with 3.3 V at its gate (up to 50 mΩ): 1.5 times that resistance when hot turns this into 1.2 W, and at 60 °C ambient that puts its junction at about 168 °C, above the 150 °C it may reach; the heat of its other MOSFET, whose current or gate voltage is not known, comes on top (estimate)
                             net /GATE5, part Q11
                             related: net /DRAIN12, net GND, pin U1.7
@@ -109,7 +114,75 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q11 highest junction temperature = 150 °C (datasheet AO4800 p. 1)
                             ambient = 60 °C (project rate-5_mosfet_heat.berc.toml intent.ambient)
                             fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
-                            input in1:19b8bf8969aa5462
+                            input in1:049571d70a8119ec
+```
+
+### `rate-5_shared_and_switched`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-5_shared_and_switched](../../assets/schematics/rate-5_shared_and_switched.svg#only-light){ width="2464" }
+![The test schematic rate-5_shared_and_switched](../../assets/schematics/rate-5_shared_and_switched-dark.svg#only-dark){ width="2464" }
+</div>
+
+```text
+  warning    RATE-5 #sd1    Q1 (AO3400A) carries 4 A in each transistor, side by side in Q1 and Q2, of the 8 A of /DRAIN1 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.15 W, and at 60 °C ambient that puts its junction at about 204 °C, above the 150 °C it may reach (estimate)
+                            net /GATE1, part Q1, part Q2
+                            related: net /DRAIN1, net GND, pin U1.3
+                            Q1 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q1 on-resistance from 2.5 V at /GATE1 = 48 mΩ (datasheet AO3400A p. 2, at 2.5 V)
+                            /DRAIN1 current = 8 A (project rate-5_shared_and_switched.berc.toml nets."/DRAIN1".current)
+                            on-resistance when hot = 1.5 (assumed RATE-5.hot_ohms)
+                            Q1 thermal resistance = 125 °C/W (datasheet AO3400A p. 1, SOT-23, steady state, 1 in² of 2 oz copper)
+                            Q1 highest junction temperature = 150 °C (datasheet AO3400A p. 1)
+                            ambient = 60 °C (project rate-5_shared_and_switched.berc.toml intent.ambient)
+                            fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
+                            input in1:6aaeda613cded1e9
+  warning    RATE-5 #sfy    Q5 (AO4800) carries 1/2 in each transistor of the 8 A of /DRAIN3 with 3.3 V at its gate (up to 50 mΩ): 1.5 times that resistance when hot turns this into 2.4 W, and at 60 °C ambient that puts its junction at about 276 °C, above the 150 °C it may reach (estimate)
+                            net /GATE1, part Q5
+                            related: net /DRAIN3, net GND, pin U1.3
+                            Q5 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q5 on-resistance from 2.5 V at /GATE1 = 50 mΩ (datasheet AO4800 p. 2, at 2.5 V)
+                            /DRAIN3 current = 8 A (project rate-5_shared_and_switched.berc.toml nets."/DRAIN3".current)
+                            on-resistance when hot = 1.5 (assumed RATE-5.hot_ohms)
+                            Q5 thermal resistance = 90 °C/W (datasheet AO4800 p. 1, SOIC-8, steady state, 1 in² of 2 oz copper)
+                            Q5 highest junction temperature = 150 °C (datasheet AO4800 p. 1)
+                            ambient = 60 °C (project rate-5_shared_and_switched.berc.toml intent.ambient)
+                            fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
+                            input in1:dee3cc11b2244663
+  warning    RATE-5 #6d2    Q9 (AO3400A) carries the 2 A of /DRAIN5 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.25 W, 960 mW of it at the switching edges, and at 60 °C ambient that puts its junction at about 216 °C, above the 150 °C it may reach (estimate)
+                            net /GATE4, part Q9
+                            related: net +24V, net /DRAIN5, net GND, pin U1.6
+                            Q9 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q9 on-resistance from 2.5 V at /GATE4 = 48 mΩ (datasheet AO3400A p. 2, at 2.5 V)
+                            /GATE4 speed = 200 kHz (project rate-5_shared_and_switched.berc.toml nets."/GATE4".speed)
+                            time of a switching edge = 0.10 µs (project rate-5_shared_and_switched.berc.toml checks.RATE-5.edge_time)
+                            /DRAIN5 current = 2 A (project rate-5_shared_and_switched.berc.toml nets."/DRAIN5".current)
+                            on-resistance when hot = 1.5 (assumed RATE-5.hot_ohms)
+                            Q9 thermal resistance = 125 °C/W (datasheet AO3400A p. 1, SOT-23, steady state, 1 in² of 2 oz copper)
+                            Q9 highest junction temperature = 150 °C (datasheet AO3400A p. 1)
+                            ambient = 60 °C (project rate-5_shared_and_switched.berc.toml intent.ambient)
+                            fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
+                            input in1:b37a334c29ecb531
+  warning    RATE-5 #t19    Q8 (AO4800) carries the 4 A of +5V_B with 7 V at its gate (up to 32 mΩ) and the 4 A of +5V_A with 7 V at its gate (up to 32 mΩ): 1.5 times that resistance when hot turns this into 1.54 W, and at 60 °C ambient that puts its junction at about 198 °C, above the 150 °C it may reach (estimate)
+                            net /GATE7, net /GATE8, part Q8
+                            related: net +5V, net +5V_A, net +5V_B
+                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            +5V_B voltage = 5 V (derived voltage from the net name)
+                            +12V voltage = 12 V (derived voltage from the net name)
+                            Q8 on-resistance from 4.5 V at /GATE8 = 32 mΩ (datasheet AO4800 p. 2)
+                            +5V_B current = 4 A (project rate-5_shared_and_switched.berc.toml nets."+5V_B".current)
+                            +5V_A voltage = 5 V (derived voltage from the net name)
+                            Q8 on-resistance from 4.5 V at /GATE7 = 32 mΩ (datasheet AO4800 p. 2)
+                            +5V_A current = 4 A (project rate-5_shared_and_switched.berc.toml nets."+5V_A".current)
+                            on-resistance when hot = 1.5 (assumed RATE-5.hot_ohms)
+                            Q8 thermal resistance = 90 °C/W (datasheet AO4800 p. 1, SOIC-8, steady state, 1 in² of 2 oz copper)
+                            Q8 highest junction temperature = 150 °C (datasheet AO4800 p. 1)
+                            ambient = 60 °C (project rate-5_shared_and_switched.berc.toml intent.ambient)
+                            fix: a MOSFET with less on-resistance at this gate drive, more gate drive, or a larger package with copper under it
+                            input in1:239e3479e943491c
 ```
 
 <!-- berc:generated-end -->

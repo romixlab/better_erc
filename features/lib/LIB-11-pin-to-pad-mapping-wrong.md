@@ -5,6 +5,9 @@ status: wip
 summary: Symbol pins mapped to wrong pads on a polarized part.
 code:
   - erc_checks/src/lib/lib_11.rs
+  - erc_checks/src/lib/lib_11_pads.rs
+  - erc_checks/src/lib/terminals.rs
 ---
 
-Missing: LEDs, transistors, polarized capacitors, Zeners in three-lead packages, diodes with more than two pins.
+Missing: transistors, Zeners and diodes with three or more leads without pad names in the part data, LEDs and polarized
+capacitors on footprints outside KiCad's libraries.

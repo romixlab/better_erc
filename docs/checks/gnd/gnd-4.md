@@ -52,4 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a ground net of its own for the isolated side (GND_ISO), on every part of that side
 ```
 
+GND-4 also fires on the test schematics of other checks: `seq-1_isolator_supplies`.
+
 <!-- berc:generated-end -->

@@ -8,6 +8,7 @@ match = ["TS3A5223*"]
 [part.figures]
 vin = { min = 1.65, max = 3.6, doc = "SCDS339B table 6.3 p. 4" }
 vin_abs_max = { max = 4.3, doc = "SCDS339B table 6.1 p. 4" }
+supply_current = { typ = 7e-07, max = 2e-06, doc = "SCDS339B p. 5, 3.6 V" }
 
 [[part.pin]]
 names = ["COM1", "COM2", "NO1", "NO2", "NC1", "NC2"]
@@ -44,3 +45,8 @@ between = ["COM", "NO"]
 ohms = { typ = 0.45, max = 1.2, doc = "SCDS339B table 6.5 p. 5, typical at 3.6 V, maximum at 1.8 V" }
 on = { high = ["SEL"], powered = ["VCC"] }
 doc = "SCDS339B table 1 p. 11"
+
+[[part.pin]]
+names = ["SEL1", "SEL2"]
+leakage = 100e-9
+doc = "SCDS339B p. 5"

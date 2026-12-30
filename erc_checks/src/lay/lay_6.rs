@@ -1,6 +1,7 @@
 //! `LAY-6` Polarized part without a pin-1 mark on the silk
 
 use super::lay_6_marks::{Turnable, fab_box, has_orientation, is_under, mark_name};
+use super::lay_9::outline_box;
 use super::on_layer;
 use crate::meta::*;
 use crate::text::and_list;
@@ -24,18 +25,32 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
-/// What of another footprint hides silk
+/// What hides silk
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Cover {
-    Body,
-    /// The mask opening of a pad: the fab clips the silk there
-    Pad,
+    /// The body of another footprint
+    Body(FootprintId),
+    /// The mask opening of another footprint's pad: the fab clips the silk there
+    Pad(FootprintId),
+    /// Nothing is printed past the edge of the board
+    Edge,
+}
+
+impl Cover {
+    fn footprint(self) -> Option<FootprintId> {
+        match self {
+            Cover::Body(id) | Cover::Pad(id) => Some(id),
+            Cover::Edge => None,
+        }
+    }
 }
 
 /// What hides silk on one side of the board, each with the footprint it belongs to
 struct Covers<'l> {
     bodies: Vec<(FootprintId, &'l Footprint, Rect)>,
     pads: Vec<(FootprintId, &'l Pad)>,
+    /// The box around the board's outline: past it there is surely no board
+    board: Option<(Pt, Pt)>,
 }
 
 impl<'l> Covers<'l> {
@@ -62,28 +77,34 @@ impl<'l> Covers<'l> {
                 .flat_map(|(id, f)| f.pads.iter().map(move |p| (id, layout.pad(*p))))
                 .filter(|(_, p)| on_layer(p, own.side, "Cu") && on_layer(p, own.side, "Mask"))
                 .collect(),
+            board: outline_box(layout),
         }
     }
 
     /// What hides the silk at `p`
-    fn over(&self, p: Pt) -> Option<(FootprintId, Cover)> {
+    fn over(&self, p: Pt) -> Option<Cover> {
+        let off =
+            |(low, high): (Pt, Pt)| p.x < low.x || p.x > high.x || p.y < low.y || p.y > high.y;
+        if self.board.is_some_and(off) {
+            return Some(Cover::Edge);
+        }
         let body = self
             .bodies
             .iter()
             .find(|(_, f, body)| is_under(f, *body, p))
-            .map(|(id, _, _)| (*id, Cover::Body));
+            .map(|(id, _, _)| Cover::Body(*id));
         body.or_else(|| {
             self.pads
                 .iter()
                 .find(|(_, pad)| inside(pad, p))
-                .map(|(id, _)| (*id, Cover::Pad))
+                .map(|(id, _)| Cover::Pad(*id))
         })
     }
 }
 
 /// What hides the mark the footprint of a part has; `None` where a mark is seen, where none is needed, and for a
 /// footprint without a mark that shows beside its body (`LIB-9`)
-fn hidden_by(cx: &Ctx, layout: &Layout, f: &Footprint) -> Option<BTreeSet<(FootprintId, Cover)>> {
+fn hidden_by(cx: &Ctx, layout: &Layout, f: &Footprint) -> Option<BTreeSet<Cover>> {
     let turnable = Turnable::of(layout, f)?;
     let marks = turnable.silk_marks(&turnable.silk());
     let beside_body = |p: Pt| !turnable.under_body(p);
@@ -104,20 +125,13 @@ fn hidden_by(cx: &Ctx, layout: &Layout, f: &Footprint) -> Option<BTreeSet<(Footp
     )
 }
 
-fn finding(
-    cx: &Ctx,
-    layout: &Layout,
-    part: PartId,
-    hiding: &BTreeSet<(FootprintId, Cover)>,
-) -> Finding {
+fn finding(cx: &Ctx, layout: &Layout, part: PartId, hiding: &BTreeSet<Cover>) -> Finding {
     let by: Vec<String> = hiding
         .iter()
-        .map(|(id, cover)| {
-            let reference = &layout.footprint(*id).reference;
-            match cover {
-                Cover::Body => format!("under {reference}"),
-                Cover::Pad => format!("over a pad of {reference}"),
-            }
+        .map(|cover| match cover {
+            Cover::Body(id) => format!("under {}", layout.footprint(*id).reference),
+            Cover::Pad(id) => format!("over a pad of {}", layout.footprint(*id).reference),
+            Cover::Edge => "past the edge of the board".to_owned(),
         })
         .collect();
     let by = and_list(&by);
@@ -127,7 +141,7 @@ fn finding(
         .related_parts(
             hiding
                 .iter()
-                .filter_map(|(id, _)| layout.footprint(*id).part),
+                .filter_map(|cover| layout.footprint(cover.footprint()?).part),
         )
         .message(format!(
             "the {mark} of {} cannot be seen on the assembled board: it is {by}",
@@ -151,8 +165,8 @@ impl Check for Lay6 {
     }
 
     /// Each fitted diode, polarized capacitor, transistor, IC or connector that also fits its pads turned, whose
-    /// footprint has a mark that shows beside the body, but every place of it lies under another part or over
-    /// another part's pad, and nothing the board's own silk draws beside the pads stands in for it
+    /// footprint has a mark that shows beside the body, but every place of it lies under another part, over another
+    /// part's pad or past the board's edge, and nothing the board's own silk draws beside the pads stands in for it
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -185,5 +199,19 @@ mod tests {
     fn hidden_marks() {
         let found = crate::testing::fingerprints(&super::Lay6, "lay-6_hidden_marks");
         assert_eq!(found, ["LAY-6:part D1", "LAY-6:part U1"], "{found:?}");
+    }
+
+    // D1: the cathode bar 1 mm past the edge of the board. Right: D2, the same diode away from the edge.
+    #[test]
+    fn a_mark_past_the_edge() {
+        let schematic = "lay-6_mark_past_the_edge";
+        let opts = crate::RunOptions::default();
+        let report = crate::testing::report_with(&super::Lay6, schematic, &opts);
+        let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        let [message] = messages.as_slice() else {
+            panic!("{messages:?}");
+        };
+        assert!(message.contains(" of D1 "), "{message}");
+        assert!(message.ends_with("past the edge of the board"), "{message}");
     }
 }

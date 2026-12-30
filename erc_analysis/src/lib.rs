@@ -21,6 +21,7 @@
 //! - [`passive_tech`]: the technology and ratings of each passive, with the source of every figure.
 //! - [`conduction`]: which nets conduct to which, through which parts.
 //! - [`controller`]: the pins a controller's ROM bootloader uses, and what the signal of a pin ends at.
+//! - [`default_state`]: what a port does until firmware sets it up, and the supplies that leaves on.
 //! - [`pull`]: the fitted pull-up and pull-down resistors on a net.
 //! - [`power`]: rails and grounds by name grammar, power symbols and pins, ground groups, switching nodes.
 //! - [`supply`]: power-input pins on a net and the capacitors from it to a ground.
@@ -28,6 +29,8 @@
 //! - [`names`]: the name grammar beyond power: active-low markers, differential halves, numbered families, GPIO
 //!   numbers and UART lines of pin names, names normalised for comparison.
 //! - [`divider`]: resistive voltage dividers with their ratios.
+//! - [`chain`]: the stages a measured quantity passes through on its way to a converter.
+//! - [`class_figures`]: which figures a stage of a chain has, how each is referred to the converter and combined.
 //! - [`fixed_output`]: the output voltage a regulator's part number states.
 //! - [`i2c_address`]: the addresses a part answers at, from its straps and the part data.
 //! - [`i2c_capacitance`]: the estimated capacitance of an I2C bus segment.
@@ -41,10 +44,13 @@ pub mod analog;
 pub mod bundle;
 pub mod buses;
 pub mod calc;
+pub mod chain;
 pub mod class;
+pub mod class_figures;
 pub mod conduction;
 pub mod connector;
 pub mod controller;
+pub mod default_state;
 pub mod divider;
 pub mod drawing;
 pub mod feed;

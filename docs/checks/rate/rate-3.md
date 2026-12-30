@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, CFG-5 |
 
-**Missing:** fault current through a fuse or limiter, temperature derating.
+**Missing:** the fault current that a current limiter IC lets through; the temperature at which a part's own derating ends.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
@@ -20,9 +20,13 @@
 
 **Example.** A 10 mΩ shunt in a 1206 package rated 0.5 W in an 8 A path: 0.64 W, over the rating at room temperature already; at a 10 A fault limit it is 1 W. A 2512 shunt rated 1 W or more, or 5 mΩ with more amplifier gain (`ANA-15`), fixes it.
 
-**How to check.** State the maximum current of the path with `nets.NET.current` in the project file. Behind a current limiter or a fuse, state the current that it lets through in a fault, because the check does not read that limit itself. Then compare I²R with the rating from the MPN, derated for temperature.
+**How to check.** State the maximum current of the path with `nets.NET.current` in the project file. Then compare I²R with the rating from the MPN, derated for temperature.
 
-`max_shunt` (1 Ω) and `derating.resistor_p` (2) are chosen values, not datasheet limits.
+A fuse opens only above its rated current, and a resettable one above its hold current, so an overload up to that current heats the shunt behind it for good. The check takes the lowest such current of the fuses in front of the shunt and asks for a rating of at least I²R at it, without the margin. A fuse counts only when a connector or a battery feeds it, because a supply made on the board may limit its current first. With a hot-swap or eFuse controller at the shunt, a part with a pin on each side of it that also drives the gate of a MOSFET, the fuse does not count. State the current that the controller lets through in a fault: the check does not read that limit.
+
+The rated power of a chip resistor holds up to an ambient of 70 °C and falls in a straight line from there. When the hottest `ambient` of the project is above 70 °C, what is left of the rating must be at least I²R, again without the margin.
+
+`max_shunt` (1 Ω), `derating.resistor_p` (2) and `zero_power` (155 °C, the end of the line above) are chosen values, not datasheet limits.
 
 **Fix.** A larger or higher-rated shunt, a lower value with more gain, or a shunt with Kelvin terminals in a package meant for power.
 
@@ -37,10 +41,39 @@ Set them in the project file under `[checks."RATE-3"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `RATE-3.max_shunt` | 1 ohm | a resistor below this value is a current shunt |
+| `RATE-3.zero_power` | 155 °C | the ambient temperature at which the rated power of a shunt, which holds up to 70 °C, is down to nothing |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-3` reports on it.
+
+### `rate-3_fault_current`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-3_fault_current](../../assets/schematics/rate-3_fault_current.svg#only-light){ width="2294" }
+![The test schematic rate-3_fault_current](../../assets/schematics/rate-3_fault_current-dark.svg#only-dark){ width="2294" }
+</div>
+
+```text
+  warning    RATE-3 #hc5    shunt R1 (10 mΩ) can carry the 10 A that fuse F1 lets through for good, and then dissipates 1 W, above the 500 mW it is rated for
+                            part R1
+                            related: net +V_A, part F1
+                            +V_A current = 3 A (project rate-3_fault_current.berc.toml nets."+V_A".current)
+                            R1 rated power (Power) = 500 mW (sch rate-3_fault_current.kicad_sch)
+                            F1 carries = 10 A (sch rate-3_fault_current.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:bde44c6060258b73
+  warning    RATE-3 #cgn    shunt R5 (10 mΩ) can carry the 10 A that fuse F5 lets through for good, and then dissipates 1 W, above the 500 mW it is rated for
+                            part R5
+                            related: net +V_E, part F5
+                            +V_E current = 4 A (project rate-3_fault_current.berc.toml nets."+V_E".current)
+                            R5 rated power (Power) = 500 mW (sch rate-3_fault_current.kicad_sch)
+                            F5 carries = 10 A (sch rate-3_fault_current.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:dae5d92739069cf9
+```
 
 ### `rate-3_shunt_power`
 

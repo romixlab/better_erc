@@ -97,9 +97,26 @@ impl Check for Mux8 {
 fn held(cx: &Ctx, known: &BTreeSet<PinId>) -> Vec<Link> {
     let ports = cx.mcu_pins().pins.keys().copied();
     ports
-        .filter(|pin| !known.contains(pin) && cx.pins().what(*pin) == Some(PinUse::Gpio))
+        .filter(|pin| !known.contains(pin) && is_port(cx.pins().what(*pin)))
         .filter_map(|pin| held_link(cx, pin))
         .collect()
+}
+
+/// Whether a GPIO by its pin data is used as a port or a line of a peripheral. A symbol may name the pin by such a line
+/// (`PA4/SPI1_NSS`). The crystal's pins and what the chip drives by itself are left out.
+fn is_port(what: Option<PinUse>) -> bool {
+    matches!(
+        what,
+        None | Some(
+            PinUse::Gpio
+                | PinUse::Data
+                | PinUse::ChipSelect { .. }
+                | PinUse::Interrupt
+                | PinUse::ClockIn
+                | PinUse::ClockOut
+                | PinUse::AnalogInput
+        )
+    )
 }
 
 fn held_link(cx: &Ctx, pin: PinId) -> Option<Link> {
@@ -223,6 +240,13 @@ inventory::submit!(Registered(&Mux8));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn pins_named_by_their_function() {
+        // On U1, PA4/SPI1_NSS is pulled up to 5 V and PA1/ADC1_IN1 is on the +5V rail. Right: PB12/SPI2_NSS is tolerant
+        let found = crate::testing::fingerprints(&super::Mux8, "mux-8_named_functions");
+        assert_eq!(found, ["MUX-8:net +5V|net /SLAVE_CS|part U1"], "{found:?}");
+    }
+
     #[test]
     fn high_levels_beside_tolerant_pins() {
         // On U1, PA4 is pulled up to 5 V, PA5 is driven by U5 on 5 V, and PA6 is on the +5V rail itself. Right: PB12 of

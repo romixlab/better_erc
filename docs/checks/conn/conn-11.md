@@ -6,11 +6,11 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on CFG-2 |
 
-**Data it needs:** graph, part classes, values, rails, signal following, project file: nets.current, project file: connectors.contact_current.
+**Data it needs:** graph, part classes, values, rails, signal following, project file: nets.current.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The contact rating of each connector (`contact_current` under `[connectors.REF]` in the project file), the current of each net (`current` under `[nets]`), and the number of contacts on each net.
+**Looks at.** The contact rating of each connector (`contact_current` under `[connectors.REF]` in the project file, else in the [part data](../../part-database.md)), the current of each net (`current` under `[nets]`), and the number of contacts on each net.
 
 **What it catches.** A power or ground net whose current, divided over the pins that carry it, exceeds the contact rating of the connector.
 
@@ -64,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:626a638f1c35efec
 ```
 
-CONN-11 also fires on the test schematics of other checks: `conn-6_spare_contacts`.
+CONN-11 also fires on the test schematics of other checks: `conn-6_rated_types`, `conn-6_spare_contacts`.
 
 <!-- berc:generated-end -->

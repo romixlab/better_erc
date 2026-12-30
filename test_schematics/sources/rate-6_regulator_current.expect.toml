@@ -67,6 +67,16 @@ subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
 check = "RATE-21"
+subjects = ["net +3V3_A", "net +5V", "part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "RATE-21"
+subjects = ["net +3V3_B", "net +5V", "part U2"]
+confidence = "estimate"
+
+[[finding]]
+check = "RATE-21"
 subjects = ["net +3V3_C", "net +5V", "part U3"]
 confidence = "estimate"
 

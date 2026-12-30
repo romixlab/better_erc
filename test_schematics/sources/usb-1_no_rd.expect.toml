@@ -181,6 +181,10 @@ check = "USB-1"
 subjects = ["net /CC2_J1", "part J1", "pin J1.B5"]
 
 [[finding]]
+check = "USB-18"
+subjects = ["net /CC1_5", "net /CC2_5", "part J5"]
+
+[[finding]]
 check = "USB-2"
 subjects = ["part J5", "part U5", "pin J5.A5", "pin J5.B5"]
 confidence = "estimate"

@@ -1,6 +1,6 @@
 //! `LAY-5` Ground pours joined by too few stitching vias
 
-use super::copper::{Pour, is_teardrop, pours, stack, via_on};
+use super::copper::{Copper, Groups, Pour, is_teardrop, pad_copper, stack, via_on};
 use super::lay_12::{holds, lists};
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_model::layout::{Layout, Pt};
 use erc_model::{NetId, Provenance};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::SQRT_2;
 
 pub struct Lay5;
@@ -69,9 +69,30 @@ struct Pair<'p, 'l> {
 struct Gap<'l> {
     layers: [&'l str; 2],
     at: Pt,
-    /// To the nearest via, nm; `None` where no via joins the two layers
+    /// To the nearest via that joins the copper there, nm; `None` without one
     reach: Option<f64>,
+    /// The two layers have vias between them, but none in the pieces of copper at the place
+    island: bool,
 }
+
+/// Copper through the board that joins the two layers of a pair
+struct Stitch {
+    at: Pt,
+    /// By layer: which of the pair's pours it touches, itself or through others that they touch
+    touches: [Vec<bool>; 2],
+}
+
+impl Stitch {
+    fn joins(&self, pieces: [usize; 2]) -> bool {
+        self.touches[0][pieces[0]] && self.touches[1][pieces[1]]
+    }
+}
+
+/// Copper closer than this touches, nm
+const TOUCHING_NM: f64 = 1_000.0;
+
+/// Two fills of one net closer than this are one piece of copper, nm: twice the 5 µm that KiCad draws curves to
+const JOINT_NM: f64 = 10_000.0;
 
 /// The ground nets with pours on two layers or more, a pair for each two layers that follow one another
 fn pairs<'p, 'l>(
@@ -84,7 +105,6 @@ fn pairs<'p, 'l>(
     for pour in pours {
         let zone = pour.zone;
         if let Some(net) = zone.net_name.as_deref()
-            && zone.filled
             && !is_teardrop(zone)
         {
             nets.entry(net).or_default().push(pour);
@@ -118,25 +138,53 @@ fn pairs<'p, 'l>(
     out
 }
 
-/// The places where copper through the board joins the two layers of a pair: vias and plated holes of the net
-fn stitches(layout: &Layout, pair: &Pair) -> Vec<Pt> {
+/// By pour of one layer: the piece of copper it belongs to. The fills of two zones of a net that meet are one piece.
+fn joined(pours: &[&Pour]) -> Vec<usize> {
+    let mut groups = Groups::new(pours.len());
+    for (i, pour) in pours.iter().enumerate() {
+        for (j, other) in pours[..i].iter().enumerate() {
+            let near = pour.area.nearest_area(&other.area, JOINT_NM, &|_| true);
+            if near.is_some() {
+                groups.join(i, j);
+            }
+        }
+    }
+    (0..pours.len()).map(|i| groups.of(i)).collect()
+}
+
+/// Vias and plated holes of the net that join the two layers of a pair
+fn stitches(layout: &Layout, pair: &Pair) -> Vec<Stitch> {
     let of_net = |net: &Option<String>| net.as_deref() == Some(pair.net);
     let vias = layout
         .vias
         .iter()
         .filter(|v| of_net(&v.net_name) && pair.layers.iter().all(|l| via_on(v, l)))
-        .map(|v| v.at);
+        .map(|v| (v.at, vec![Copper::via(v)]));
     let holes = layout
         .pads
         .iter()
         .filter(|p| p.kind == "thru_hole" && of_net(&p.net_name))
-        .map(|p| p.at);
-    vias.chain(holes).collect()
+        .map(|p| (p.at, pad_copper(p)));
+    let pieces = [0, 1].map(|side: usize| joined(&pair.pours[side]));
+    vias.chain(holes)
+        .map(|(at, copper)| Stitch {
+            at,
+            touches: [0, 1].map(|side: usize| {
+                let touched: BTreeSet<usize> = pair.pours[side]
+                    .iter()
+                    .zip(&pieces[side])
+                    .filter(|(p, _)| p.area.nearest_of(&copper, TOUCHING_NM).is_some())
+                    .map(|(_, piece)| *piece)
+                    .collect();
+                pieces[side].iter().map(|p| touched.contains(p)).collect()
+            }),
+        })
+        .collect()
 }
 
-/// Whether both layers have copper of the net at a place: a fill, or the outline of a zone that was never filled, with
-/// no zone of another net and no rule area there
-fn both_poured(layout: &Layout, pair: &Pair, at: Pt) -> bool {
+/// Which pour of each layer has copper of the net at a place, when both have: a fill, or the outline of a zone
+/// without a current fill, with no zone of another net and no rule area there
+fn both_poured(layout: &Layout, pair: &Pair, at: Pt) -> Option<[usize; 2]> {
     let taken = |layer: &str| {
         layout.zones.iter().any(|z| {
             z.net_name.as_deref() != Some(pair.net)
@@ -144,24 +192,33 @@ fn both_poured(layout: &Layout, pair: &Pair, at: Pt) -> bool {
                 && holds(&z.outline, at)
         })
     };
-    pair.pours.iter().all(|pours| {
-        let mut here = pours.iter().filter(|p| p.area.holds(at));
-        here.any(|p| p.filled || !taken(p.layer))
-    })
+    let piece = |pours: &[&Pour]| {
+        pours
+            .iter()
+            .position(|p| p.area.holds(at) && (p.filled || !taken(p.layer)))
+    };
+    Some([piece(&pair.pours[0])?, piece(&pair.pours[1])?])
 }
 
-/// The place in the overlap of a pair's pours farthest from its vias, on a grid of `spacing` / [`STEPS_PER_SPACING`]
+/// The place in the overlap of a pair's pours farthest from its vias, on a grid of `spacing` / [`STEPS_PER_SPACING`].
+/// In a piece of a fill as long as `spacing`, only the vias that touch it count; for a shorter one, every via.
 fn widest_gap<'l>(layout: &Layout, pair: &Pair<'_, 'l>, spacing: f64) -> Option<Gap<'l>> {
     let around = |pours: &[&Pour]| {
         let boxes = pours.iter().map(|p| p.area.bbox());
         boxes.reduce(Rect::union)
     };
     let shared = around(&pair.pours[0])?.intersection(around(&pair.pours[1])?)?;
-    let longer = shared.width().max(shared.height()) as f64;
+    let longer = |r: Rect| r.width().max(r.height()) as f64;
     let step = (spacing / STEPS_PER_SPACING)
-        .max(longer / STEPS_MAX)
+        .max(longer(shared) / STEPS_MAX)
         .max(1.0) as i64;
-    let vias = stitches(layout, pair);
+    let stitches = stitches(layout, pair);
+    let on_its_own = |pieces: [usize; 2]| {
+        [0, 1].iter().all(|side: &usize| {
+            let pour = pair.pours[*side][pieces[*side]];
+            pour.filled && longer(pour.area.bbox()) >= spacing
+        })
+    };
     let mut worst: Option<Gap> = None;
     // From the middle of the first step, off the outlines, which often run through round numbers
     let mut x = shared.min.x + step / 2;
@@ -169,19 +226,25 @@ fn widest_gap<'l>(layout: &Layout, pair: &Pair<'_, 'l>, spacing: f64) -> Option<
         let mut y = shared.min.y + step / 2;
         while y < shared.max.y {
             let at = Pt::new(x, y);
-            let reach = vias.iter().map(|v| distance(*v, at)).min_by(f64::total_cmp);
-            let farther = worst.as_ref().is_none_or(|w| match (reach, w.reach) {
-                (Some(new), Some(old)) => new > old,
-                _ => false,
-            });
-            if farther && both_poured(layout, pair, at) {
+            y += step;
+            let Some(pieces) = both_poured(layout, pair, at) else {
+                continue;
+            };
+            let own = on_its_own(pieces);
+            let reach = stitches
+                .iter()
+                .filter(|s| !own || s.joins(pieces))
+                .map(|s| distance(s.at, at))
+                .min_by(f64::total_cmp);
+            let far = |reach: Option<f64>| reach.unwrap_or(f64::INFINITY);
+            if worst.as_ref().is_none_or(|w| far(reach) > far(w.reach)) {
                 worst = Some(Gap {
                     layers: pair.layers,
                     at,
                     reach,
+                    island: reach.is_none() && !stitches.is_empty(),
                 });
             }
-            y += step;
         }
         x += step;
     }
@@ -218,8 +281,9 @@ impl Check for Lay5 {
 
     /// For each ground net with pours on two layers or more: a place where both of two pours that follow one another
     /// in the stack have copper, farther from every via and plated hole joining them than the middle of a square of
-    /// vias `per_wavelength` to the wavelength would be. One finding for a net, at its widest gap. A zone that was
-    /// never filled counts by its outline, less the zones of other nets and rule areas.
+    /// vias `per_wavelength` to the wavelength would be. In a piece of a fill
+    /// as long as the via spacing only its own vias count. One finding for a net, at its widest gap. A zone without
+    /// a current fill counts by its outline, less the zones of other nets and rule areas.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -234,8 +298,7 @@ impl Check for Lay5 {
         // The middle of a square of four vias `spacing` apart
         let allowed = spacing / SQRT_2;
         let mut widest: BTreeMap<NetId, Gap> = BTreeMap::new();
-        let pours = pours(layout);
-        for (net, pair) in pairs(cx, layout, &pours) {
+        for (net, pair) in pairs(cx, layout, cx.pours()) {
             let Some(gap) = widest_gap(layout, &pair, spacing) else {
                 continue;
             };
@@ -257,6 +320,9 @@ impl Check for Lay5 {
                     Some(reach) => format!(
                         "the {name} pours on {upper} and {lower} have no via between them within {} of {place}",
                         mm(reach)
+                    ),
+                    None if gap.island => format!(
+                        "the pieces of the {name} pours on {upper} and {lower} at {place} have no via between them"
                     ),
                     None => format!("no via joins the {name} pours on {upper} and {lower}"),
                 };
@@ -302,6 +368,44 @@ mod tests {
     fn a_wide_gap() {
         let found = fingerprints(&super::Lay5, SCHEMATIC);
         assert_eq!(found, ["LAY-5:net /GND"], "{found:?}");
+    }
+
+    // /GND on the top is filled in two pieces. The right one, 26 by 26 mm, has vias all round it but none in it.
+    #[test]
+    fn an_island() {
+        const ISLANDS: &str = "lay-5_ground_islands";
+        let report = report_with(&super::Lay5, ISLANDS, &with_project(ISLANDS));
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["LAY-5:net /GND"], "{found:?}");
+        assert!(
+            report.findings[0]
+                .message
+                .contains("the pieces of the /GND pours")
+        );
+    }
+
+    // The same with the right piece as the fill of a second /GND zone, which meets the fill around it that has the vias
+    #[test]
+    fn fills_that_meet() {
+        const FILLS: &str = "lay-5_touching_fills";
+        let report = report_with(&super::Lay5, FILLS, &with_project(FILLS));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    // Zones that were filled and hold no polygon came out empty: there are no pours to join
+    #[test]
+    fn fills_without_copper() {
+        let mut design = crate::testing::design(SCHEMATIC);
+        for zone in &mut design.boards[0].layout.as_mut().unwrap().zones {
+            assert!(!zone.filled, "never filled in the file");
+            zone.filled = true;
+        }
+        let report = crate::run_with(&[&super::Lay5], &design, &with_project(SCHEMATIC)).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 
     #[test]

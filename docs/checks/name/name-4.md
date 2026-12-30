@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist (`NET-12` for pins named by port only |
 
-**Missing:** pins named by their port only (`NET-12`).
+**Missing:** two outputs or two inputs at pins named by their port only, on a net named by both ends.
 
 **Data it needs:** graph.
 
@@ -22,6 +22,8 @@
 
 **How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin. The data lanes of an Ethernet PHY (`TXD0` on a part with a `TXEN` pin) and the halves of a differential pair (`RX1-` of a USB-C connector) are no UART pins.
 
+On a net where no pin name says UART, an MCU pin named by its port only (`PA9`) counts by the vendor's data (`NET-12`), if it can be only TX or only RX. Its function is the firmware's choice, so such a net is reported only when its name ends with the line (`LOG_TX`, not `TX_LED`), it reaches a connector or another programmable part, and no other IC is on it. Port pins on a net named by both ends are not judged: many UARTs can swap TX and RX in firmware.
+
 **Fix.** Name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`).
 
 **References.** SparkFun serial ("Rules and wiring"); catalogue `MUX-1`, `DBG-11`.
@@ -31,6 +33,22 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only NAME-4` reports on it.
+
+### `name-4_port_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic name-4_port_pins](../../assets/schematics/name-4_port_pins.svg#only-light){ width="1897" }
+![The test schematic name-4_port_pins](../../assets/schematics/name-4_port_pins-dark.svg#only-dark){ width="1897" }
+</div>
+
+```text
+  suggestion NAME-4 #gz0    /LOG_RX joins U1.32 (PA10) and names one end only: whose RX is it?
+                            net /LOG_RX, pin U1.32
+                            fix: name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`): a crossed wire reads wrong
+  suggestion NAME-4 #2pw    /LOG_TX joins U1.29 (PA9) and names one end only: whose TX is it?
+                            net /LOG_TX, pin U1.29
+                            fix: name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`): a crossed wire reads wrong
+```
 
 ### `name-4_uart_names`
 
@@ -54,6 +72,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`): a crossed wire reads wrong
 ```
 
-NAME-4 also fires on the test schematics of other checks: `bom-4_resistor_arrays`, `bom-4_two_groups`, `boot-9_loaded_straps`, `conn-3_one_way_on_bus`, `dbg-11_uart_spi_resistors`, `dbg-14_fine_pitch_console`, `dbg-14_uart_console`, `eth-11_series_resistors`, `lib-2_standard_pinouts`, `lvl-11_loaded_shifters`, `lvl-12_direction_pins`, `lvl-5_one_way_signals`, `lvl-7_supplies_without_signals`, `mux-1_swapped_signals`, `mux-7_signal_on_two_pins`, `rate-20_termination_fault`, `ser-13_can_termination_place`, `ser-21_modem_lines`, `ser-25_termination_without_power`, `test-5_bring_up_test_points`, `wire-1_single_pin_nets`.
+NAME-4 also fires on the test schematics of other checks: `bom-4_resistor_arrays`, `bom-4_two_groups`, `boot-6_blocked_bootloader`, `boot-9_loaded_straps`, `conn-3_one_way_on_bus`, `dbg-11_uart_spi_resistors`, `dbg-14_fine_pitch_console`, `dbg-14_uart_console`, `err-1_mcu_errata`, `err-1_mii_series_resistors`, `eth-11_rmii_outputs`, `eth-11_series_resistors`, `lib-2_standard_pinouts`, `lvl-11_loaded_shifters`, `lvl-12_direction_pins`, `lvl-5_one_way_signals`, `lvl-6_shared_free_pins`, `lvl-7_supplies_without_signals`, `mux-1_swapped_signals`, `mux-7_signal_on_two_pins`, `rate-20_termination_fault`, `ser-13_can_termination_place`, `ser-21_modem_lines`, `ser-21_transistor_circuits`, `ser-25_termination_without_power`, `test-5_bring_up_test_points`, `wire-1_single_pin_nets`.
 
 <!-- berc:generated-end -->

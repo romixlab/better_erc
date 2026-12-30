@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-5`, `CFG-2` |
 
-**Missing:** regulators set over I2C; an external supply without a range in the project file.
+**Missing:** regulators set over I2C without `output_volts_i2c` in the part data; an external supply without a range in the project file.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following. **Folds in:** [`RAIL-3`](../rail/rail-3.md).
 
@@ -25,9 +25,10 @@
 - a net that the project file gives a range (`voltage = { min = 9, max = 36 }`), where an end of the range is further from the name's voltage than `voltage_tolerance`. Ferrites, fuses, filter inductors and load switches pass the range on;
 - the VBUS of a Type-C connector with a Power Delivery controller on CC, directly or behind a fuse, diode, transistor or load switch. The controller is a UCPD peripheral of an MCU, or a part whose description names Power Delivery. If on-board power may also drive VBUS, only the nets joined to the contacts without a switch count;
 - a battery terminal, unless the name says battery (`VBAT_3V7`);
+- a regulator that a controller sets over I2C: its part data gives the range (`output_volts_i2c`), and an IC or a connector is on its SDA line. The design does not say what the firmware writes, so the finding is a candidate. A net kept at one voltage by the firmware is stated in the project file (`voltage = 5`);
 - a regulator with a branch off its feedback divider that a transistor or an IC output drives, where the branch moves the output by more than `voltage_tolerance`.
 
-A net that the project file gives one voltage counts as fixed. A regulator set over I2C, and a supply on a connector without a range in the project file, are not found.
+A net that the project file gives one voltage counts as fixed. A regulator set over I2C whose part data does not give the range, and a supply on a connector without a range in the project file, are not found.
 
 The default of `voltage_tolerance` (10 %) is a chosen value, not taken from a standard.
 
@@ -85,6 +86,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J1 VBUS = up to 20 V (assumed U1 can negotiate Power Delivery: VBUS up to `pd_vbus_max` unless the project file states less)
                             fix: a name that says what the net is and no voltage (VBUS_SW, VBAT, VIN), on the net and the silkscreen, and parts rated for the full range
                             input in1:155658f11b556f69
+```
+
+### `name-8_set_over_i2c`
+
+<div class="berc-sheet" markdown>
+![The test schematic name-8_set_over_i2c](../../assets/schematics/name-8_set_over_i2c.svg#only-light){ width="1872" }
+![The test schematic name-8_set_over_i2c](../../assets/schematics/name-8_set_over_i2c-dark.svg#only-dark){ width="1872" }
+</div>
+
+```text
+  warning    NAME-8 #1bt    /+5V is named for 5 V, but U2 makes it and is set over I2C, anywhere from 800 mV to 22 V
+                            net /+5V, part U2
+                            /+5V voltage by name = 5 V (derived voltage from the net name)
+                            U2 output voltage over I2C = 800 mV to 22 V (partdb builtin:ti/tps55288.toml TPS55288)
+                            fix: a name that says what the net is and no voltage (VBUS_SW, VBAT, VIN), on the net and the silkscreen, and parts rated for the full range
+                            input in1:afb8f84061ad01bf
 ```
 
 NAME-8 also fires on the test schematics of other checks: `pin-12_joined_sources`, `pin-8_tvs_standoff`, `rate-25_ripple_current`.

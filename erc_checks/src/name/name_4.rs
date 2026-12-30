@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::{Uart, uart_pin, uart_words};
-use erc_model::PinId;
+use erc_model::{NetId, PinId};
 
 pub struct Name4;
 
@@ -35,6 +35,55 @@ fn other_bus(cx: &Ctx, pin: PinId) -> bool {
     name.ends_with(['+', '-']) || lane(name) && pins.any(|q| enable(&b.pin(*q).name))
 }
 
+/// The UART line an MCU pin named by its port only (`PA9`) can be, by the vendor's data (NET-12): none when it can be
+/// both, or neither
+fn port_line(cx: &Ctx, pin: PinId) -> Option<Uart> {
+    // A function the project file states is one by name
+    if cx.board().pin(pin).function.is_some() {
+        return None;
+    }
+    let signals = &cx.mcu_pins().pins.get(&pin)?.signals;
+    let mut lines = signals
+        .iter()
+        .filter(|s| s.peripheral.contains("UART") || s.peripheral.contains("USART"))
+        .filter_map(|s| match s.signal.as_str() {
+            "TX" => Some(Uart::Tx),
+            "RX" => Some(Uart::Rx),
+            _ => None,
+        });
+    let first = lines.next()?;
+    lines.all(|line| line == first).then_some(first)
+}
+
+/// The MCU pins named by their port only on a net that no pin name makes a UART's. What a port pin does is the
+/// firmware's choice, so the net has to speak for a UART too: its name ends with the line (`LOG_TX`, not `TX_LED`)
+/// and it goes to a connector or a second programmable part, with no other IC on it.
+fn port_pins(cx: &Ctx, net: NetId) -> Vec<(PinId, Uart)> {
+    let b = cx.board();
+    let name = &b.net(net).name;
+    let last = name.rsplit(['/', '_', '-', '.', ' ']).next();
+    if last.is_none_or(|word| uart_words(word).len() != 1) {
+        return Vec::new();
+    }
+    let pins: Vec<(PinId, Uart)> = net_pins(b, net)
+        .filter_map(|q| Some((q, port_line(cx, q)?)))
+        .collect();
+    let Some((first, _)) = pins.first() else {
+        return pins;
+    };
+    let mcu = b.pin(*first).part;
+    let mut leads_out = false;
+    for part in net_pins(b, net).map(|q| b.pin(q).part) {
+        let class = cx.classes().get(part);
+        if class.is_connector() || class.is_programmable() && part != mcu {
+            leads_out = true;
+        } else if part != mcu && b.part(part).pins.len() > 2 {
+            return Vec::new();
+        }
+    }
+    if leads_out { pins } else { Vec::new() }
+}
+
 impl Check for Name4 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -43,7 +92,8 @@ impl Check for Name4 {
     /// Nets on UART pins (by pin name: `TX`, `RXD`, `USART1_TX`, `U0TXD`) whose name says `TX` or `RX` once,
     /// not by both ends; and a net named by both ends (`MCU_TX_GPS_RX`) that does not join one TX and one RX pin.
     /// MII data lanes and halves of a differential pair are no UART pins ([`other_bus`]).
-    /// Pins named by their port only (`PA9`) wait for pin functions (NET-12).
+    /// On a net without such a pin, MCU pins named by their port only (`PA9`) count by the vendor's data
+    /// ([`port_pins`]), for the first of the two alone: which port is which line is the firmware's choice.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -52,10 +102,14 @@ impl Check for Name4 {
             if words.is_empty() {
                 continue;
             }
-            let pins: Vec<(PinId, Uart)> = net_pins(b, net)
+            let both = words.contains(&Uart::Tx) && words.contains(&Uart::Rx);
+            let mut pins: Vec<(PinId, Uart)> = net_pins(b, net)
                 .filter_map(|q| Some((q, uart_pin(b.pin(q).function_text())?)))
                 .filter(|(q, _)| !other_bus(cx, *q))
                 .collect();
+            if pins.is_empty() && !both {
+                pins = port_pins(cx, net);
+            }
             if pins.is_empty() {
                 continue;
             }
@@ -64,7 +118,6 @@ impl Check for Name4 {
                 .iter()
                 .map(|(q, _)| format!("{} ({})", b.pin_name(*q), b.pin(*q).name))
                 .collect();
-            let both = words.contains(&Uart::Tx) && words.contains(&Uart::Rx);
             let message = if !both {
                 format!(
                     "{} joins {} and names one end only: whose {} is it?",
@@ -110,6 +163,21 @@ mod tests {
                 "NAME-4:net /GPS_TX|pin U1.1|pin U2.2",
                 "NAME-4:net /MCU_TX_DBG_RX|pin U1.5|pin U4.1",
             ]
+        );
+    }
+
+    // U1's pins carry port names only. Findings: LOG_TX (PA9) and LOG_RX (PA10) at a connector. Right: MCU_TX_DBG_RX
+    // (PA2) names both ends, TX_LED (PC6) lights an LED, RF_TX (PB6) goes to another IC.
+    #[test]
+    fn ports_by_vendor_data() {
+        let found = crate::testing::fingerprints(&super::Name4, "name-4_port_pins");
+        assert_eq!(
+            found,
+            [
+                "NAME-4:net /LOG_RX|pin U1.32",
+                "NAME-4:net /LOG_TX|pin U1.29"
+            ],
+            "{found:?}"
         );
     }
 

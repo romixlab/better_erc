@@ -7,9 +7,14 @@ match = ["INA240"]
 
 [part.figures]
 cap_load_max = { max = 1e-9, doc = "SBOS662C table 7.5 p. 5, no sustained oscillation" }
+gain_drift = { typ = 0.5e-6, max = 2.5e-6, doc = "SBOS662C table 7.5 p. 5" }
+gain_error = { typ = 5e-4, max = 2e-3, doc = "SBOS662C table 7.5 p. 5, 25 °C" }
+offset_drift = { typ = 50e-9, max = 250e-9, doc = "SBOS662C table 7.5 p. 5" }
+offset_voltage = { typ = 5e-6, max = 25e-6, doc = "SBOS662C table 7.5 p. 5, 25 °C" }
 out_headroom = { typ = 0.05, max = 0.2, doc = "SBOS662C table 7.5 p. 5, 10 kΩ to ground" }
 vin = { min = 2.7, max = 5.5, doc = "SBOS662C table 7.3 p. 4" }
 vin_abs_max = { max = 6.0, doc = "SBOS662C table 7.1 p. 4" }
+supply_current = { max = 0.0026, doc = "SBOS662C table 7.5 p. 5, highest over temperature" }
 
 [[part.pin]]
 names = ["IN+", "IN-", "+", "-"]
@@ -32,3 +37,6 @@ figures.gain = { typ = 100.0, doc = "SBOS662C table 7.5 p. 5" }
 [[part.variant]]
 match = ["INA240A4", "INA240A4D*", "INA240A4P*"]
 figures.gain = { typ = 200.0, doc = "SBOS662C table 7.5 p. 5" }
+
+[part.precision]
+doc = "SBOS662C title p. 1, ultra-precise"

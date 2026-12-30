@@ -1,0 +1,272 @@
+[docs]
+CMZ59 = "Central Semiconductor CMZ5913B thru CMZ5956B, R12, 5 June 2023"
+
+[[part]]
+name = "CMZ59xxB"
+
+[part.figures]
+power_max = { max = 1.5, doc = "CMZ59 maximum ratings p. 1, 75 °C at the leads" }
+
+[[part.variant]]
+match = ["CMZ5913B*"]
+figures.zener_voltage = { min = 3.135, typ = 3.3, max = 3.465, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 100e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5914B*"]
+figures.zener_voltage = { min = 3.42, typ = 3.6, max = 3.78, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 75e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5915B*"]
+figures.zener_voltage = { min = 3.705, typ = 3.9, max = 4.095, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 25e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5916B*"]
+figures.zener_voltage = { min = 4.085, typ = 4.3, max = 4.515, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5917B*"]
+figures.zener_voltage = { min = 4.465, typ = 4.7, max = 4.935, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 1.5, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5918B*"]
+figures.zener_voltage = { min = 4.845, typ = 5.1, max = 5.355, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 2.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5919B*"]
+figures.zener_voltage = { min = 5.32, typ = 5.6, max = 5.88, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 3.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5920B*"]
+figures.zener_voltage = { min = 5.89, typ = 6.2, max = 6.51, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 4.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5921B*"]
+figures.zener_voltage = { min = 6.46, typ = 6.8, max = 7.14, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 5.2, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5922B*"]
+figures.zener_voltage = { min = 7.125, typ = 7.5, max = 7.875, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5923B*"]
+figures.zener_voltage = { min = 7.79, typ = 8.2, max = 8.61, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 6.5, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5924B*"]
+figures.zener_voltage = { min = 8.645, typ = 9.1, max = 9.555, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 7.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5925B*"]
+figures.zener_voltage = { min = 9.5, typ = 10.0, max = 10.5, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 5e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.0, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5926B*"]
+figures.zener_voltage = { min = 10.45, typ = 11.0, max = 11.55, doc = "CMZ59 electrical characteristics p. 1" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 1, 25 °C" }
+figures.reverse_leakage_volts = { max = 8.4, doc = "CMZ59 electrical characteristics p. 1" }
+
+[[part.variant]]
+match = ["CMZ5927B*"]
+figures.zener_voltage = { min = 11.4, typ = 12.0, max = 12.6, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 9.1, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5928B*"]
+figures.zener_voltage = { min = 12.35, typ = 13.0, max = 13.65, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 9.9, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5929B*"]
+figures.zener_voltage = { min = 14.25, typ = 15.0, max = 15.75, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 11.4, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5930B*"]
+figures.zener_voltage = { min = 15.2, typ = 16.0, max = 16.8, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 12.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5931B*"]
+figures.zener_voltage = { min = 17.1, typ = 18.0, max = 18.9, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 13.7, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5932B*"]
+figures.zener_voltage = { min = 19.0, typ = 20.0, max = 21.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 15.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5933B*"]
+figures.zener_voltage = { min = 20.9, typ = 22.0, max = 23.1, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 16.7, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5934B*"]
+figures.zener_voltage = { min = 22.8, typ = 24.0, max = 25.2, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 18.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5935B*"]
+figures.zener_voltage = { min = 25.65, typ = 27.0, max = 28.35, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 20.6, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5936B*"]
+figures.zener_voltage = { min = 28.5, typ = 30.0, max = 31.5, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 22.8, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5937B*"]
+figures.zener_voltage = { min = 31.35, typ = 33.0, max = 34.65, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 25.1, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5938B*"]
+figures.zener_voltage = { min = 34.2, typ = 36.0, max = 37.8, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 27.4, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5939B*"]
+figures.zener_voltage = { min = 37.05, typ = 39.0, max = 40.95, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 29.7, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5940B*"]
+figures.zener_voltage = { min = 40.85, typ = 43.0, max = 45.15, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 32.7, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5941B*"]
+figures.zener_voltage = { min = 44.65, typ = 47.0, max = 49.35, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 35.8, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5942B*"]
+figures.zener_voltage = { min = 48.45, typ = 51.0, max = 53.55, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 38.8, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5943B*"]
+figures.zener_voltage = { min = 53.2, typ = 56.0, max = 58.8, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 42.6, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5944B*"]
+figures.zener_voltage = { min = 58.9, typ = 62.0, max = 65.1, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 47.1, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5945B*"]
+figures.zener_voltage = { min = 64.6, typ = 68.0, max = 71.4, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 51.7, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5946B*"]
+figures.zener_voltage = { min = 71.25, typ = 75.0, max = 78.75, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 56.0, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5947B*"]
+figures.zener_voltage = { min = 77.9, typ = 82.0, max = 86.1, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 62.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5948B*"]
+figures.zener_voltage = { min = 86.45, typ = 91.0, max = 95.55, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 69.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5949B*"]
+figures.zener_voltage = { min = 95.0, typ = 100.0, max = 105.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 76.0, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5950B*"]
+figures.zener_voltage = { min = 104.5, typ = 110.0, max = 115.5, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 83.6, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5951B*"]
+figures.zener_voltage = { min = 114.0, typ = 120.0, max = 126.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 91.2, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5952B*"]
+figures.zener_voltage = { min = 123.5, typ = 130.0, max = 136.5, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 98.8, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5953B*"]
+figures.zener_voltage = { min = 142.5, typ = 150.0, max = 157.5, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 114.0, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5954B*"]
+figures.zener_voltage = { min = 152.0, typ = 160.0, max = 168.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 121.6, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5955B*"]
+figures.zener_voltage = { min = 171.0, typ = 180.0, max = 189.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 136.8, doc = "CMZ59 electrical characteristics p. 2" }
+
+[[part.variant]]
+match = ["CMZ5956B*"]
+figures.zener_voltage = { min = 190.0, typ = 200.0, max = 210.0, doc = "CMZ59 electrical characteristics p. 2" }
+figures.reverse_leakage = { max = 1e-6, doc = "CMZ59 electrical characteristics p. 2, 25 °C" }
+figures.reverse_leakage_volts = { max = 152.0, doc = "CMZ59 electrical characteristics p. 2" }

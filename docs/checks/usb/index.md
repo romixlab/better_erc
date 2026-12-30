@@ -33,11 +33,11 @@ References used throughout:
 | [`USB-5` USB device with more than 10 µF on VBUS](usb-5.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`USB-6` USB host port with less than 120 µF bulk on VBUS](usb-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`USB-7` More than one Rd or Rp on a CC line](usb-7.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`USB-8` CC resistor against the port role](usb-8.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`USB-8` CC resistor against the port role](usb-8.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`USB-9` CC1 and CC2 tied together on a receptacle](usb-9.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`USB-10` Plug or captive cable with Rd on both CC pins](usb-10.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`USB-11` Type-C USB 2.0 wired to one orientation only](usb-11.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`USB-12` Self-powered USB device without VBUS detection](usb-12.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`USB-12` Self-powered USB device without VBUS detection](usb-12.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`USB-13` VBUS straight into a sense pin above its rating](usb-13.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`USB-14` USB hub straps or VBUS detect not per the datasheet](usb-14.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`USB-15` Type-C SuperSpeed pairs without an orientation mux](usb-15.md) | error | <span class="berc-dot berc-done">●</span> done |

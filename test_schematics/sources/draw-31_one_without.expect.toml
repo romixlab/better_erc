@@ -1,0 +1,294 @@
+# What better_erc finds on draw-31_one_without.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board draw-31_one_without"]
+
+[[finding]]
+check = "DRAW-17"
+subjects = ["sheet /"]
+
+[[finding]]
+check = "DRAW-19"
+subjects = ["sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_1", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_1", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_1", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_1", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_13", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_5", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_9", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_9", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_9", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_9", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG_9", "sheet /"]
+
+[[finding]]
+check = "DRAW-31"
+subjects = ["item R9 body", "sheet /"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRAW-53"
+subjects = ["sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C1.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C1.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C3.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C3.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C4.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C4.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C5.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C5.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C6.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C6.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C7.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item C7.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R1.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R1.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R10.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R10.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R11.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R11.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R12.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R12.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R13.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R13.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R14.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R14.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R15.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R15.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R16.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R16.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R2.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R2.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R3.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R3.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R4.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R4.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R5.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R5.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R6.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R6.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R7.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R7.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R8.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R8.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R9.2 number", "item power GND", "sheet /"]
+
+[[finding]]
+check = "DRAW-9"
+subjects = ["item R9.2 pin", "item power GND", "sheet /"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C1", "part C3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

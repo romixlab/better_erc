@@ -375,6 +375,8 @@ impl Check for Lay16 {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
+        // Notes the zones whose fill is missing or stale
+        cx.pours();
         let copper = BoardCopper::of(layout);
         let limits = Limits {
             copper: &copper,

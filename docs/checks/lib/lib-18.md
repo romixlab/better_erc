@@ -24,7 +24,9 @@
 
 Ball and land grids (names with `BGA`, `CSP`, `WLP` or `LGA`) have letters for rows and numbers for columns. With row A at the top, the numbers go from left to right. A grid where every ball has them the other way around is reported.
 
-There is one finding per library footprint. A footprint whose pads follow neither direction, or whose name states no such package, is not judged. Check these by hand against the view that the datasheet drawing states: connectors, where the mating face mirrors the solder side, and transistors in packages such as TO-92 or TO-220. Test case `lib-18_mirrored_footprint`.
+Packages with a tab (TO-252, TO-263, SOT-223, DPAK, D2PAK) have their leads in one row. With the tab at the top, seen from the top, the numbers go from left to right. The tab is the pad with at least twice the area of a lead, whatever its number. A row that goes from right to left is reported.
+
+There is one finding per library footprint. A footprint whose pads follow neither direction, or whose name states no such package, is not judged. Check these by hand against the view that the datasheet drawing states: connectors, where the mating face mirrors the solder side, and transistors in packages such as TO-92 or TO-220. Test cases `lib-18_mirrored_footprint` and `lib-18_tabbed_footprint`.
 
 **Fix.** Redraw the footprint from the top-view land pattern; most datasheets give a "recommended land pattern, top view". Print the layout 1:1 and place the real part on it before ordering.
 
@@ -69,6 +71,26 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pad order = mirrored (pcb lib-18_mirrored_footprint.kicad_pcb)
                             fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
                             input in1:cdc68b9739077b89
+```
+
+### `lib-18_tabbed_footprint`
+
+<div class="berc-sheet" markdown>
+![The test schematic lib-18_tabbed_footprint](../../assets/schematics/lib-18_tabbed_footprint.svg#only-light){ width="1793" }
+![The test schematic lib-18_tabbed_footprint](../../assets/schematics/lib-18_tabbed_footprint-dark.svg#only-dark){ width="1793" }
+</div>
+
+```text
+  error      LIB-18 #sx3    Fixture:TO-252-2_FromBelow (Q1) is the mirror image of its package: with the tab at the top, the leads are numbered from right to left seen from the top, and those of this package from left to right
+                            part Q1
+                            pad order = mirrored (pcb lib-18_tabbed_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:01b905a2da872d49
+  error      LIB-18 #kwr    Fixture:SOT-223-3_TabPin2_FromBelow (U1) is the mirror image of its package: with the tab at the top, the leads are numbered from right to left seen from the top, and those of this package from left to right
+                            part U1
+                            pad order = mirrored (pcb lib-18_tabbed_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:003899917e11d563
 ```
 
 <!-- berc:generated-end -->

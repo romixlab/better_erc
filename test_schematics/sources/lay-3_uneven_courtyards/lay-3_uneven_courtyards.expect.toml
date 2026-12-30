@@ -1,0 +1,81 @@
+# What better_erc finds on lay-3_uneven_courtyards.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-11"
+subjects = ["part L1", "part L2", "part L3", "part L4", "part L5", "part L6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-3_uneven_courtyards"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part L2"]
+
+[[finding]]
+check = "LAY-3"
+subjects = ["part L1", "part L2"]
+
+[[finding]]
+check = "LAY-3"
+subjects = ["part L6"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part L5"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part J1", "part L1", "part L2", "part L3", "part L4", "part L5", "part L6"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part L1", "part L2", "part L3", "part L4", "part L5", "part L6"]
+
+[[finding]]
+check = "LIB-23"
+subjects = ["part L4"]
+
+[[finding]]
+check = "LIB-24"
+subjects = ["part L6"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J1", "pin J1.1", "pin J1.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L1", "pin L1.1", "pin L1.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L2", "pin L2.1", "pin L2.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L3", "pin L3.1", "pin L3.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L4", "pin L4.1", "pin L4.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L5", "pin L5.1", "pin L5.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part L6", "pin L6.1", "pin L6.2"]

@@ -1,0 +1,114 @@
+# What better_erc finds on usb-12_vbus_open.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board usb-12_vbus_open"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R1", "part R2"]
+confidence = "estimate"
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_2"]
+
+[[finding]]
+check = "DBG-6"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /J3_DM", "net /J3_DP", "part R3"]
+
+[[finding]]
+check = "HS-6"
+subjects = ["net /J3_DM", "part R3", "part U3"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS_2", "part J2"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J4.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board usb-12_vbus_open"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "USB-12"
+subjects = ["part J1", "pin U1.34"]

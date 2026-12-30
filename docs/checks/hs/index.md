@@ -28,10 +28,10 @@ References used throughout:
 | [`HS-4` Differential pair asymmetry](hs-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`HS-5` USB D+/D- series resistors missing or not wanted](hs-5.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`HS-6` USB D+ pull-up doubled or missing](hs-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`HS-7` USB D+ and D- swapped](hs-7.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`HS-7` USB D+ and D- swapped](hs-7.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`HS-8` Protection capacitance too high for the data rate](hs-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`HS-9` Common-mode choke on USB 3 or PCIe lanes](hs-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`HS-10` Differential pair polarity swapped](hs-10.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`HS-10` Differential pair polarity swapped](hs-10.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`HS-11` PCIe sideband signals missing or unpulled](hs-11.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`HS-12` TX and RX not crossed between host and device](hs-12.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`HS-13` HDMI +5V, DDC or HPD wired wrong](hs-13.md) | error | <span class="berc-dot berc-done">●</span> done |

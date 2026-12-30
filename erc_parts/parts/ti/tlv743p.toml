@@ -11,6 +11,11 @@ vin = { min = 1.4, max = 5.5, doc = "SBVS310C table 6.3 p. 5" }
 vin_abs_max = { max = 6.0, doc = "SBVS310C table 6.1 p. 5" }
 output_cap = { typ = 1e-6, doc = "SBVS310C p. 1" }
 iout_max = { max = 0.3, doc = "SBVS310C table 6.3 p. 5" }
+junction_max = { max = 125.0, doc = "SBVS310C table 6.3 p. 5" }
+supply_current = { typ = 3.4e-05, max = 6e-05, doc = "SBVS310C table 6.5 p. 6, no load" }
+supply_current_sleep = { typ = 1e-07, max = 1e-06, doc = "SBVS310C table 6.5 p. 6, disabled" }
+output_discharge = { typ = 120.0, doc = "SBVS310C table 6.5 p. 7" }
+theta_ja = { max = 228.4, doc = "SBVS310C table 6.4 p. 5, SOT-23, the higher of the two packages" }
 
 [[part.pin]]
 names = ["EN"]
@@ -20,6 +25,19 @@ operating_max = { of_supply = 1.0 }
 vih = { volts = 0.9 }
 vil = { volts = 0.35 }
 doc = "SBVS310C tables 6.1 and 6.3 p. 5, table 6.5 p. 6"
+
+[[part.required]]
+pins = ["OUT"]
+kind = "capacitor"
+to = "ground"
+optional = true
+doc = "SBVS310C section 8.1.1 p. 16"
+
+[[part.required.select]]
+param = "dielectric"
+any = ["class1", "class2"]
+says = "Use X5R- and X7R-type ceramic capacitors because these capacitors have minimal variation in value and equivalent series resistance (ESR) over temperature."
+doc = "SBVS310C section 8.1.1 p. 16"
 
 [[part.variant]]
 match = ["TLV74310P*"]
@@ -57,3 +75,8 @@ figures.vout = { typ = 3.0, doc = "SBVS310C naming p. 20, orderable parts p. 26"
 match = ["TLV74333P*"]
 figures.vout = { typ = 3.3, doc = "SBVS310C naming p. 20, orderable parts p. 26" }
 figures.dropout = { typ = 0.125, max = 0.27, doc = "SBVS310C table 6.5 p. 6, 125 °C" }
+
+[[part.marking]]
+match = ["TLV74311PDBV*"]
+codes = ["1DAT"]
+doc = "SBVS310C orderable parts p. 25"

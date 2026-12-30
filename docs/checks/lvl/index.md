@@ -27,7 +27,7 @@ References used throughout:
 | [`LVL-3` I2C translator that the thresholds may make unnecessary](lvl-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LVL-4` I2C translator pull-up to the wrong voltage](lvl-4.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`LVL-5` Bidirectional level shifter on unidirectional signals](lvl-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LVL-6` Better suited IO bank free for the net's voltage](lvl-6.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LVL-6` Better suited IO bank free for the net's voltage](lvl-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LVL-7` Part with several power rails and no banks defined](lvl-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LVL-8` Signal not referenced to GND](lvl-8.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LVL-9` Discrete translator with a wrong gate reference](lvl-9.md) | error | <span class="berc-dot berc-done">●</span> done |

@@ -1,6 +1,7 @@
 //! `USB` - USB and Type-C: CC terminations, shield terminations, CC pins tied, Rd on a plug's VCONN, USB 2.0 rows,
 //! VBUS and ground contacts, UCPD dead-battery straps; Type-C contacts by number or name ([`erc_analysis::connector`])
 
+mod hub_modes;
 mod usb_1;
 mod usb_10;
 mod usb_11;
@@ -158,7 +159,7 @@ pub(crate) fn port_role(cx: &Ctx, connector: PartId, cc_nets: &BTreeSet<NetId>) 
             pulls
                 .up
                 .iter()
-                .chain(&pulls.switched)
+                .chain(usb_vbus::switched_onto(&pulls, cc_nets))
                 .map(|p| p.part)
                 .filter(|p| !role.parts.contains(p)),
         );

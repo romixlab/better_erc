@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3 |
-
-**Missing:** the zone's outline stands in for its fill.
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
 **Data it needs:** graph, part classes, layout.
 
@@ -20,7 +18,7 @@
 
 **Example.** The ground pins of a DB-9 connector connect solidly to the plane: soldering them by hand is hard, and thermal relief on those pins fixes it.
 
-**How to check.** Each plated hole of at least `drill` on a fitted part: on every copper layer, take the zone of the highest priority over the pad's centre. It counts when it is on the pad's net, its outline has an area of at least `plane`, and the connection in effect is solid: the pad's own setting, else the footprint's, else the zone's. One finding for each part lists the pads, the net and the number of layers. Teardrops, press-fit pins, castellated edges, mounting holes and test points are left out, and so are thinner holes (thin leads, shell tabs, thermal vias). The 0.8 mm of `drill` and the 200 mm² of `plane` are chosen values.
+**How to check.** Each plated hole of at least `drill` on a fitted part: on every copper layer, take the copper of the zones over the pad's centre. A zone counts by its fill. One whose fill is missing or lies over copper of another net (an old fill) counts by its outline, the one of the highest priority, and a note names it. It counts when it is on the pad's net, the piece of copper there has an area of at least `plane`, and the connection in effect is solid: the pad's own setting, else the footprint's, else the zone's. One finding for each part lists the pads, the net and the number of layers. Teardrops, press-fit pins, castellated edges, mounting holes and test points are left out, and so are thinner holes (thin leads, shell tabs, thermal vias). The 0.8 mm of `drill` and the 200 mm² of `plane` are chosen values.
 
 **Fix.** Thermal relief on through-hole pads: `Reliefs for PTH` as the zone's pad connection keeps SMD pads solid. Solid connection only for high-current or RF pads where it is needed, with the extra soldering effort planned.
 
@@ -35,11 +33,27 @@ Set them in the project file under `[checks."LAY-12"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LAY-12.drill` | 0.8 mm | hole width from which a through-hole pad counts as big; below it are thin leads, shell tabs and thermal vias |
-| `LAY-12.plane` | 200 mm² | zone outline area from which a zone counts as a plane that draws the heat away |
+| `LAY-12.plane` | 200 mm² | area of one piece of a zone's copper from which it counts as a plane that draws the heat away |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-12` reports on it.
+
+### `lay-12_filled_planes`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-12_filled_planes](../../assets/schematics/lay-12_filled_planes.svg#only-light){ width="1394" }
+![The test schematic lay-12_filled_planes](../../assets/schematics/lay-12_filled_planes-dark.svg#only-dark){ width="1394" }
+</div>
+
+```text
+  warning    LAY-12 #0rq    J1 joins planes without thermal relief: pad 2 into /GND on 1 layer
+                            part J1
+                            related: net /GND, pin J1.2
+                            solid connection = set by the zone (pcb lay-12_filled_planes.kicad_pcb)
+                            plane = from 200 mm² (derived LAY-12 default)
+                            fix: thermal relief on through-hole pads: the zone's pad connection `Reliefs for PTH`, or the pad's own setting; keep a solid joint only where the current needs it
+```
 
 ### `lay-12_solid_pads`
 

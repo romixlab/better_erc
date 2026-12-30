@@ -101,13 +101,15 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `strap` | The pin is read at reset to configure the part, see [Strap pins](https://berc.vhrd.tech/part-database/#strap-pins) |
 | `dead_battery_rd` | `true` for a Type-C CC pin that shows Rd to the port while the part has no supply, as port protectors with dead battery support do |
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
+| `reset_hold` | How long a reset input has to stay low after the supplies are valid: `{ seconds = 25e-3, released_at = 1.9, doc = "..." }`. `released_at` is the highest voltage at which the rising input ends the reset |
+| `reset_capacitor` | For a reset input that takes no capacitor straight on the pin: `"behind_resistor"` if the maker wants it on the far side of a series resistor, `"none"` if the input needs an edge that a capacitor makes too slow. Leave it out for every other reset. |
 | `boot_select` | `true` for the chip select that a boot ROM reads its external memory through, on an MCU without flash of its own |
 | `external_rectifier` | `true` for the switching pin of a converter that is not synchronous: it needs a rectifier diode outside the part |
 | `rmii_ref_clk` | `"in"` or `"out"`: the pin of an Ethernet PHY that takes or gives the 50 MHz reference clock in RMII mode |
 | `source_current` | The current that the pin drives into its own network, as a figure without a sign: the reference current of a SET pin, or the charge current of a soft-start or timing pin. `min` and `max` give its spread over temperature |
 | `ramp_end` | The voltage that a ramp on such a pin has to reach, in volts |
 | `backup_current` | The current that a backup supply pin (VBAT) draws, as a figure, while it alone keeps the part's clock or memory alive. `doc` names the voltage and what stays on |
-| `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign |
+| `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign. Where the datasheet gives one per temperature range, it is the figure up to 85 °C, and `doc` names the range |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |
@@ -128,6 +130,7 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 | `sets` | What the pin sets: `{ phy_address = 0 }` for this bit of an Ethernet PHY's MDIO address, `{ rmii = "high" }` for RMII in place of MII when the pin is read at this level, `{ ref_clk_out = "low" }` for a PHY that gives the RMII reference clock at this level, `{ host_config = "low" }` for a part that waits for a controller to configure it over a bus when the pin is read at this level |
 | `led_follows` | `true` if the pin drives an LED after reset, active low when strapped high and active high when strapped low |
 | `resistor_with_load` | `true` if the datasheet asks for an external resistor as soon as the pin is connected to a load |
+| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader |
 | `windows` | The voltages that a strap of more than two levels is read at, lowest first, as shares of the supply in `supply`: `[{ min = 0.0, max = 0.098 }, { min = 0.14, max = 0.191 }]`. Give the pin's internal pull with its spread in `pull` |
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
@@ -138,7 +141,7 @@ When several pins set `rmii`, the part is in RMII mode if each of them is at its
 
 <!-- berc:from section part-database.md#variants -->
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A variant may state [`light_load_skips`](https://berc.vhrd.tech/part-database/#light-load) for its part numbers. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 <!-- berc:from-end -->
 

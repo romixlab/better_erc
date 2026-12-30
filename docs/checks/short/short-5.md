@@ -59,6 +59,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: rewire the pin; check the symbol's pin numbers against the datasheet pinout
 ```
 
-SHORT-5 also fires on the test schematics of other checks: `gnd-3_split_ground_joints`, `lib-2_standard_pinouts`.
+SHORT-5 also fires on the test schematics of other checks: `gnd-3_split_ground_joints`, `lib-2_standard_pinouts`, `name-11_negative_regulators`.
 
 <!-- berc:generated-end -->

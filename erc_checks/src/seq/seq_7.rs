@@ -109,7 +109,7 @@ fn supplies(cx: &Ctx, part: PartId, names: &[String]) -> Vec<Supply> {
 }
 
 /// The nets one with a rail through parts that switch nothing
-fn joined(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
+pub(super) fn joined(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
     let passes = |l: &Link| match l.kind {
         LinkKind::Ferrite | LinkKind::Fuse | LinkKind::Inductor => true,
         _ => l.transparent(),
@@ -147,7 +147,12 @@ fn judge(
 
 /// Whether a net comes up only once one of `rail` has: every feed that brings it up comes from there or is enabled
 /// from there. `None` when nothing new brings it up, for a net that was passed before.
-fn waits(cx: &Ctx, net: NetId, rail: &BTreeSet<NetId>, seen: &mut BTreeSet<NetId>) -> Option<bool> {
+pub(super) fn waits(
+    cx: &Ctx,
+    net: NetId,
+    rail: &BTreeSet<NetId>,
+    seen: &mut BTreeSet<NetId>,
+) -> Option<bool> {
     if rail.contains(&net) {
         return Some(true);
     }
@@ -199,7 +204,7 @@ fn maker<'c>(cx: &'c Ctx, supply: &Supply) -> Option<&'c Converter> {
 }
 
 /// Whether every feed behind a net is on by itself or by a rail
-fn starts_by_itself(cx: &Ctx, net: NetId) -> bool {
+pub(super) fn starts_by_itself(cx: &Ctx, net: NetId) -> bool {
     let mut seen = BTreeSet::from([net]);
     let mut open = vec![net];
     while let Some(net) = open.pop() {
@@ -231,7 +236,7 @@ fn starts_by_itself(cx: &Ctx, net: NetId) -> bool {
 }
 
 /// Whether a capacitor is on the enable of a converter
-fn delayed(cx: &Ctx, c: &Converter) -> bool {
+pub(super) fn delayed(cx: &Ctx, c: &Converter) -> bool {
     let net = c.enable.and_then(|pin| cx.board().pin(pin).net);
     net.is_some_and(|net| {
         !cx.power().is_rail(net)

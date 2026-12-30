@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150.04mm" height="128.65mm" viewBox="1961 3341 15004 12865" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#4A4A4A;text-anchor:middle}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#FCF3F4;stroke:none}.e{fill:none;stroke:#C8141C;stroke-width:25.4}.f{fill:none;stroke:#966C00;stroke-width:15.24}.g{fill:#1A1A1A;text-anchor:end}.h{fill:#1A1A1A;text-anchor:middle}.i{fill:none;stroke:#5A5A5A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="-190" class="a">+3V3</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+3V3</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="318" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="c">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VSS</text>
+<text x="-110" y="-36" class="c">23</text>
+</g>
+</g>
+<g id="d">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VDD</text>
+<text x="-110" y="-36" class="c">24</text>
+</g>
+</g>
+<g id="e">
+<path class="f" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="g">PA11</text>
+<text x="110" y="-36" class="c">32</text>
+</g>
+</g>
+<g id="f">
+<path class="f" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="g">PA12</text>
+<text x="110" y="-36" class="c">33</text>
+</g>
+</g>
+<g id="g">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">VSS</text>
+<text x="-110" y="-36" class="c">23</text>
+</g>
+</g>
+<g id="h">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_1</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="i">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_2</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="j">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_3</text>
+<text x="-110" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="k">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_4</text>
+<text x="-110" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="l">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_5</text>
+<text x="-110" y="-36" class="c">5</text>
+</g>
+</g>
+<g id="m">
+<g transform="scale(1.15 1)">
+<text x="0" y="-190" class="a">+5V</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+5V</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="n">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VIN</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="o">
+<path class="f" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="p">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+3V3</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+3V3</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<g class="d">
+<path d="M5334 9652h2032v1016h-2032z"/>
+<path d="M5334 14732h2032v1016h-2032z"/>
+<path d="M3048 4318h1524v762h-1524z"/>
+</g>
+<path class="e" d="M5334 9652h2032v1016h-2032zm0 5080h2032v1016h-2032zM3048 4318h1524v762h-1524z"/>
+<path class="f" d="M5334 10160h-254m254 5080h-254M16002 10668h-254M8382 5334h-254M3048 4826h-254m5588 508h-254M5334 10160h-254m254 5080h-254M16002 10668h-254"/>
+<path class="i" d="M15748 9652h-254M2794 4572h-254m254 254h-254m5588 0h-254m254 254h-254m7874 4318h-254M8128 5334h-254M5080 9906h-254m10922 508h-254m254-254h-254m254-254h-254M5080 15240h-254M15748 10668h-254M7620 9906h254m-254 5334h254m-254-254h254m-2794 0h-254M7620 10160h254m-2794 0h-254m254 5334h-254m254-5080h-254"/>
+<use href="#a" x="15494" y="9398"/>
+<use href="#a" x="4826" y="14986"/>
+<use href="#b" x="4826" y="10414"/>
+<use href="#a" x="4826" y="15240"/>
+<use href="#a" x="4826" y="10160"/>
+<use href="#b" x="4826" y="15494"/>
+<use href="#a" x="4826" y="9906"/>
+<use href="#c" x="5334" y="10414"/>
+<use href="#d" x="5334" y="9906"/>
+<use href="#e" x="7366" y="9906"/>
+<use href="#f" x="7366" y="10160"/>
+<use href="#g" x="5334" y="15494"/>
+<use href="#d" x="5334" y="14986"/>
+<use href="#e" x="7366" y="14986"/>
+<use href="#f" x="7366" y="15240"/>
+<use href="#h" x="16002" y="9398"/>
+<use href="#i" x="16002" y="9652"/>
+<use href="#j" x="16002" y="9906"/>
+<use href="#k" x="16002" y="10160"/>
+<use href="#l" x="16002" y="10414"/>
+<use href="#b" x="15494" y="9652"/>
+<use href="#a" x="7874" y="5334"/>
+<use href="#m" x="7874" y="4826"/>
+<use href="#n" x="8382" y="4826"/>
+<use href="#o" x="8382" y="5080"/>
+<use href="#b" x="7874" y="5080"/>
+<use href="#b" x="2540" y="4826"/>
+<use href="#m" x="2540" y="4572"/>
+<use href="#n" x="3048" y="4572"/>
+<use href="#n" x="8382" y="4826"/>
+<use href="#o" x="8382" y="5080"/>
+<use href="#c" x="5334" y="10414"/>
+<use href="#d" x="5334" y="9906"/>
+<use href="#e" x="7366" y="9906"/>
+<use href="#f" x="7366" y="10160"/>
+<use href="#p" x="4826" y="9906"/>
+<use href="#p" x="4826" y="14986"/>
+<use href="#g" x="5334" y="15494"/>
+<use href="#d" x="5334" y="14986"/>
+<use href="#e" x="7366" y="14986"/>
+<use href="#f" x="7366" y="15240"/>
+<use href="#h" x="16002" y="9398"/>
+<use href="#i" x="16002" y="9652"/>
+<use href="#j" x="16002" y="9906"/>
+<use href="#k" x="16002" y="10160"/>
+<use href="#l" x="16002" y="10414"/>
+<g transform="scale(1.15 1)">
+<text x="4683" y="10224" class="b">VDDIO2</text>
+<text x="4528" y="10124" class="c">36</text>
+<text x="5973" y="10097" class="h">U1</text>
+<text x="6536" y="10351" class="a">STM32F072CBT6</text>
+<text x="4683" y="15304" class="b">VDDIO2</text>
+<text x="4528" y="15204" class="c">36</text>
+<text x="5973" y="15176" class="h">U2</text>
+<text x="6536" y="15431" class="a">STM32F072CBT6</text>
+<text x="13959" y="10732" class="b">Pin_6</text>
+<text x="13804" y="10632" class="c">6</text>
+<text x="13577" y="8700" class="h">J1</text>
+<text x="13706" y="8954" class="a">HUBS</text>
+<text x="7333" y="5398" class="b">VOUT</text>
+<text x="7178" y="5298" class="c">3</text>
+<text x="8182" y="5017" class="h">U3</text>
+<text x="8423" y="5271" class="a">LDO_3V3</text>
+<text x="2695" y="4890" class="b">GND</text>
+<text x="2540" y="4790" class="c">2</text>
+<text x="2534" y="3874" class="h">J2</text>
+<text x="2915" y="4128" textLength="970" lengthAdjust="spacingAndGlyphs" class="a">Barrel_Jack</text>
+<text x="13473" y="10379" class="g">USB2_DM</text>
+<text x="13473" y="10125" class="g">USB1_DP</text>
+<text x="6847" y="14951" class="b">USB2_DM</text>
+<text x="6847" y="15205" class="b">USB2_DP</text>
+<text x="13473" y="10633" class="g">USB2_DP</text>
+<text x="13473" y="9871" class="g">USB1_DM</text>
+<text x="6847" y="9871" class="b">USB1_DM</text>
+<text x="6847" y="10125" class="b">USB1_DP</text>
+<text x="6847" y="5398" class="a">GND</text>
+<text x="8182" y="5017" class="h">U3</text>
+<text x="8423" y="5271" class="a">LDO_3V3</text>
+<text x="7333" y="5398" class="b">VOUT</text>
+<text x="7178" y="5298" class="c">3</text>
+<text x="6847" y="5144" class="a">+3V3</text>
+<text x="5973" y="10097" class="h">U1</text>
+<text x="6536" y="10351" class="a">STM32F072CBT6</text>
+<text x="4683" y="10224" class="b">VDDIO2</text>
+<text x="4528" y="10124" class="c">36</text>
+<text x="4197" y="9716" class="a">+3V3</text>
+<text x="4197" y="14796" class="a">+3V3</text>
+<text x="5973" y="15176" class="h">U2</text>
+<text x="6536" y="15431" class="a">STM32F072CBT6</text>
+<text x="4683" y="15304" class="b">VDDIO2</text>
+<text x="4528" y="15204" class="c">36</text>
+<text x="13577" y="8700" class="h">J1</text>
+<text x="13706" y="8954" class="a">HUBS</text>
+<text x="13959" y="10732" class="b">Pin_6</text>
+<text x="13804" y="10632" class="c">6</text>
+<text x="13473" y="9208" class="a">+3V3</text>
+<text x="13473" y="9970" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4373" y="7938" class="b">GND</text>
+<text x="-4417" y="7838" class="c">1</text>
+<text x="-4594" y="7938" class="b">+3V3</text>
+<text x="-4638" y="7838" class="c">1</text>
+<text x="-8790" y="4890" class="b">+3V3</text>
+<text x="-8835" y="4790" class="c">1</text>
+<text x="-13208" y="4890" class="b">+3V3</text>
+<text x="-13252" y="4790" class="c">1</text>
+<text x="-8128" y="15558" class="b">+3V3</text>
+<text x="-8172" y="15458" class="c">1</text>
+<text x="-8349" y="15558" class="b">GND</text>
+<text x="-8393" y="15458" class="c">1</text>
+</g>
+</svg>

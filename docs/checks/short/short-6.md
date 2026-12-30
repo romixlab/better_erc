@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist (NET-7 to tell configurable pins |
 
-**Missing:** inputs of parts with configurable IO (`NET-7`).
+**Missing:** input pins of FPGAs and of other parts with configurable IO that have no pin data (`NET-7`).
 
 **Data it needs:** graph, part classes, rails.
 
@@ -20,7 +20,7 @@
 
 **Example.** An unused STM32 GPIO tied to GND "so it does not float". A later firmware maps an LED to that pin and drives it high: the pin sinks its short-circuit current, the port's IO current budget is gone, and the pin is degraded.
 
-**How to check.** Pins of IO or bidirectional type, or input pins of parts with configurable IO (`NET-7`), whose net is a rail or ground with no series resistor (`NET-10`). A sense, set-point or discharge net named after its rail (`VIO_S`, `VIO_SP`, `VIO_DISCH`) is no rail: an ADC input on a divider or a DAC output there is the design. Such a name makes a rail again with a power pin, power symbol or regulator on the net. A net named like a rail that logic outputs alone drive is a signal (`SW_5V` from a GPIO, `USB_VBUS` from a hub's `PRTPWR`), unless a power pin is on it or a regulator drives it. A pin of a regulator or load switch is a warning, because often only the symbol types an input as bidirectional. A pin of such a part named `GPIO1` or `IO2` stays an error: firmware sets it over the bus.
+**How to check.** Pins of IO or bidirectional type whose net is a rail or ground with no series resistor. A GPIO of an MCU whose pins better_erc knows (STM32, RP2350) counts too when its symbol types it as an input, except a pin with a role at reset such as `PB8-BOOT0`. A pin that is a supply belongs on its rail: pin 31 of an STM32G0B1CET6N is VDDIO2, although the symbol of the standard package names PC7 there. A pin with both names (`VDDIO2/PC7`) is judged by the part number, and not at all when none tells the package. A sense, set-point or discharge net named after its rail (`VIO_S`, `VIO_SP`, `VIO_DISCH`) is no rail: an ADC input on a divider or a DAC output there is the design. Such a name makes a rail again with a power pin, power symbol or regulator on the net. A net named like a rail that logic outputs alone drive is a signal (`SW_5V` from a GPIO, `USB_VBUS` from a hub's `PRTPWR`), unless a power pin is on it or a regulator drives it. A pin of a regulator or load switch is a warning, because often only the symbol types an input as bidirectional. A pin of such a part named `GPIO1` or `IO2` stays an error: firmware sets it over the bus.
 
 **Fix.** Tie through 1-10 kΩ, or leave the GPIO unconnected and configure it as analog or output-low in firmware (`LEAK-3`).
 
@@ -93,6 +93,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
 ```
 
-SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_tolerant_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
+### `short-6_shared_supply_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-6_shared_supply_pins](../../assets/schematics/short-6_shared_supply_pins.svg#only-light){ width="1806" }
+![The test schematic short-6_shared_supply_pins](../../assets/schematics/short-6_shared_supply_pins-dark.svg#only-dark){ width="1806" }
+</div>
+
+```text
+  error      SHORT-6 #ahd   U3.31 (PC7, bidirectional) is tied straight to the rail +3V3: a short when it drives the other level
+                            net +3V3, part U3, pin U3.31
+                            fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
+  error      SHORT-6 #zc7   U5.21 (PB2, input) is tied straight to the ground GND: a short when it drives the other level
+                            net GND, part U5, pin U5.21
+                            fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
+```
+
+SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_absolute_maximum`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
 
 <!-- berc:generated-end -->

@@ -1,0 +1,165 @@
+# What better_erc finds on lib-18_tabbed_footprint.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part Q3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /G1", "pin Q1.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /G2", "pin Q2.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /G3", "pin Q3.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G1", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G2", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G3", "part Q3"]
+
+[[finding]]
+check = "LAY-10"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LAY-10"
+subjects = ["part Q2", "part Q3"]
+
+[[finding]]
+check = "LAY-10"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LAY-10"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lib-18_tabbed_footprint"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["part Q2", "part Q3"]
+
+[[finding]]
+check = "LIB-18"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LIB-18"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part Q2", "part Q3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U2"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lib-18_tabbed_footprint"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /VIN"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /D1", "pin Q1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /D2", "pin Q2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /D3", "pin Q3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /G1", "pin Q1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /G2", "pin Q2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /G3", "pin Q3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /VOUT1", "pin U1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /VOUT2", "pin U2.2"]

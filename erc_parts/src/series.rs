@@ -370,6 +370,10 @@ mod tests {
             ("T520V157M006ATK045", PassiveParam::LeakageCv, "0.05"),
             ("UWT1C100MCL1GB", PassiveParam::LeakageFloor, "0.000003"),
             ("CL05B104KO5NNNC", PassiveParam::InsulationRc, "100"),
+            ("MLZ2012A3R3WT000", PassiveParam::Isat, "0.2"),
+            ("DFE252010F-1R0M=P2", PassiveParam::Isat, "4.1"),
+            ("DFE252010F-1R0M=P2", PassiveParam::IrmsRise, "40"),
+            ("NRS5030T100MMGJ", PassiveParam::Dcr, "0.091"),
         ] {
             assert_eq!(word(mpn, param).as_deref(), Some(want), "{mpn} {param}");
         }

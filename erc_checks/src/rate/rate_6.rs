@@ -1,8 +1,9 @@
 //! `RATE-6` LDO current above its rating
 
+use super::rate_6_load::Summed;
 use super::rate_11_supply::part_number;
 use crate::component::SAME_REL;
-use crate::losses::{datasheet, output_current};
+use crate::losses::{Stated, datasheet, output_current};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::power_tree::{Converter, ConverterKind};
@@ -17,13 +18,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::PinRoles,
-        Need::PartDb,
-        Need::Project("nets.current"),
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::PinRoles, Need::PartDb],
     overlaps: &[],
     params: &[],
 };
@@ -34,7 +29,7 @@ impl Check for Rate6 {
     }
 
     /// Each linear regulator with a rated output current in the part data: the current the project states for its
-    /// output rail against that rating
+    /// output rail, else the sum of what the part data say its loads take, against that rating
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.power_tree()
             .converters
@@ -45,12 +40,25 @@ impl Check for Rate6 {
     }
 }
 
+/// What a regulator has to give
+enum Load<'a> {
+    Stated(Stated),
+    Summed(Summed<'a>),
+}
+
 fn overloaded(cx: &Ctx, c: &Converter) -> Option<Finding> {
     let output = c.output?;
     let figure = cx.part_data().get(c.part)?.data.figures.get("iout_max")?;
     let rated = figure.max?;
-    let load = output_current(cx, c.part, output)?;
-    if load.amperes <= rated * (1.0 + SAME_REL) {
+    let load = match output_current(cx, c.part, output) {
+        Some(stated) => Load::Stated(stated),
+        None => Load::Summed(Summed::of(cx, c.part, output)?),
+    };
+    let (amperes, feeds) = match &load {
+        Load::Stated(stated) => (stated.amperes, format!("the {}", stated.describe(cx))),
+        Load::Summed(summed) => (summed.amperes(), summed.describe(cx)),
+    };
+    if amperes <= rated * (1.0 + SAME_REL) {
         return None;
     }
     let b = cx.board();
@@ -61,10 +69,9 @@ fn overloaded(cx: &Ctx, c: &Converter) -> Option<Finding> {
         .part(c.part)
         .net(output)
         .message(format!(
-            "{who} ({}) is rated for {limit} at its output {} and feeds the {}: beyond its rating it limits the current and the rail sags",
+            "{who} ({}) is rated for {limit} at its output {} and feeds {feeds}: beyond its rating it limits the current and the rail sags",
             part_number(cx, c.part),
             b.net(output).name,
-            load.describe(cx),
         ))
         .fact(
             format!("{who} rated output current"),
@@ -72,8 +79,12 @@ fn overloaded(cx: &Ctx, c: &Converter) -> Option<Finding> {
             datasheet(figure),
         )
         .input("iout_max", rated);
+    let finding = match &load {
+        Load::Stated(stated) => stated.state(cx, finding),
+        Load::Summed(summed) => summed.state(cx, finding),
+    };
     Some(
-        load.state(cx, finding)
+        finding
             .fix("a regulator with a higher rated current, a switching regulator, or the loads split over two rails")
             .build(),
     )
@@ -94,6 +105,76 @@ mod tests {
             found,
             ["RATE-6:net +3V3_A|part U1", "RATE-6:net +3V3_C|part U3"],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn loads_from_the_part_data() {
+        // Each hub takes 145 mA. U1 (300 mA) feeds three of them; U3 (600 mA) three and U4, whose rail has a stated
+        // 250 mA. Right: U2 (300 mA) with two, U5 (300 mA) with three on a rail with a stated 200 mA, and U4
+        let found = crate::testing::fingerprints(&Rate6, "rate-6_summed_loads");
+        assert_eq!(
+            found,
+            ["RATE-6:net +3V3_A|part U1", "RATE-6:net +3V3_C|part U3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_stated_current_behind_another_regulator() {
+        // U1 (300 mA) feeds U2 alone, whose supply current is not in the part data: the stated 450 mA of +1V8 counts
+        let ldo = "Regulator_Linear:LDO_Test";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Conn_01x02",
+                &[("1", "passive", "+5V"), ("2", "passive", "GND")],
+            ),
+            (
+                "U1",
+                ldo,
+                "TLV70233DBVR",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "+3V3"),
+                ],
+            ),
+            (
+                "U2",
+                ldo,
+                "AP2112K-1.8TRG1",
+                &[
+                    ("VIN", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "+1V8"),
+                ],
+            ),
+            (
+                "U3",
+                "Test:Load",
+                "LOAD",
+                &[("VDD", "power_in", "+1V8"), ("GND", "power_in", "GND")],
+            ),
+        ]);
+        let text = "[nets.\"+1V8\"]\ncurrent = \"450 mA\"\n";
+        let file = crate::project_file::ProjectFile::parse("t.berc.toml", text).unwrap();
+        let opts = crate::RunOptions {
+            config: file.config,
+            ..crate::RunOptions::default()
+        };
+        let report = crate::run_with(&[&Rate6], &design, &opts).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        assert_eq!(found.fingerprint_names(), "RATE-6:net +3V3|part U1");
+        assert!(
+            found
+                .message
+                .contains("feeds the 450 mA of +1V8 behind U2: beyond"),
+            "{}",
+            found.message
         );
     }
 }

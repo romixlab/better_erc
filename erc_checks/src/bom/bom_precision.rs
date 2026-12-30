@@ -3,21 +3,68 @@
 
 use super::mpns;
 use crate::Ctx;
-use crate::pas::pasres_net::networks;
+use crate::pas::pasres_net::{Network, networks};
 use crate::text::and_list;
+use erc_analysis::passive_role::PassiveRole;
 use erc_model::passive::PassiveParam;
 use erc_model::{PartId, Provenance, natural_cmp};
+use std::collections::{BTreeMap, BTreeSet};
 
-pub(super) use crate::pas::pasres_net::{Network as Circuit, Purpose as Role};
+pub(super) use crate::pas::pasres_net::Purpose as Role;
 
 /// The most parts a message lists by name
 const LISTED_MAX: usize = 8;
 
-/// The circuits of the board whose tolerances are judged: all but the resistors at setting pins
+/// Resistors that set one accuracy together
+pub(super) struct Circuit {
+    pub role: Role,
+    /// The IC that uses what they set
+    pub reader: PartId,
+    pub resistors: Vec<PartId>,
+    /// What says that the reader is one, when that is assumed
+    pub assumed: Option<Provenance>,
+}
+
+impl From<Network> for Circuit {
+    fn from(n: Network) -> Circuit {
+        Circuit {
+            role: n.role,
+            reader: n.reader,
+            resistors: n.resistors,
+            assumed: n.assumed,
+        }
+    }
+}
+
+/// The circuits of the board whose tolerances are judged: all but the resistors at setting pins, and with them the
+/// shunts by which a regulator limits its current
 pub(super) fn circuits(cx: &Ctx) -> Vec<Circuit> {
-    let mut out = networks(cx);
+    let mut out: Vec<Circuit> = networks(cx).into_iter().map(Circuit::from).collect();
     out.retain(|c| c.role != Role::Setting);
+    let measured: BTreeSet<PartId> = out.iter().flat_map(|c| c.resistors.clone()).collect();
+    out.extend(limit_shunts(cx).filter(|c| !c.resistors.iter().any(|r| measured.contains(r))));
     out
+}
+
+/// The current-sense resistors that a regulator's own sense pins read, those of one regulator together
+fn limit_shunts(cx: &Ctx) -> impl Iterator<Item = Circuit> {
+    let b = cx.board();
+    let mut by_regulator: BTreeMap<PartId, Vec<PartId>> = BTreeMap::new();
+    for (shunt, fact) in cx.passive_roles().with_role(PassiveRole::Shunt) {
+        let readers = fact.value.serves.iter().map(|pin| b.pin(*pin).part);
+        let regulator = readers
+            .filter(|part| cx.classes().get(*part).is_regulator())
+            .min();
+        if let Some(regulator) = regulator {
+            by_regulator.entry(regulator).or_default().push(shunt);
+        }
+    }
+    by_regulator.into_iter().map(|(reader, resistors)| Circuit {
+        role: Role::Shunt,
+        reader,
+        resistors,
+        assumed: None,
+    })
 }
 
 /// What a part states of its tolerance

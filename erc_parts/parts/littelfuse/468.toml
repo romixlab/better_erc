@@ -4,6 +4,9 @@ LITTELFUSE-468 = "Littelfuse 468 Series 1206 Slo-Blo fuse, revised 11/24/22"
 [[part]]
 name = "Littelfuse 468"
 
+[part.figures]
+fuse_rerating_70 = { typ = 0.8, doc = "LITTELFUSE-468 p. 2, temperature re-rating curve" }
+
 [[part.variant]]
 match = ["0468.500*"]
 figures.melting_i2t = { typ = 0.031, doc = "LITTELFUSE-468 p. 1, nominal" }

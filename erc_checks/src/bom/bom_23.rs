@@ -2,6 +2,7 @@
 
 use super::written_value::labels_codes;
 use crate::component::{self, SAME_REL};
+use crate::library::terminals::{Ends, Family, Terminal, alike, ends};
 use crate::meta::*;
 use crate::package_pins::PackagePins;
 use crate::package_pins::from_entry;
@@ -23,7 +24,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartDb],
+    needs: &[Need::Graph, Need::PartClasses],
     overlaps: &[],
     params: &[
         Param {
@@ -184,6 +185,69 @@ impl Difference {
     }
 }
 
+/// The pad names of one order code
+struct Pads<'e> {
+    code: &'e str,
+    names: &'e BTreeMap<String, String>,
+    source: Provenance,
+}
+
+/// The first pad on which two order codes have different ends of a transistor, a diode or a shunt reference, or for
+/// other ICs different names out of one set. Names are free text, so other names say nothing; neither does a pad that
+/// one of the two leaves open, nor two parts whose pads have different numbers.
+fn moved_pad<'e>(
+    one: &'e BTreeMap<String, String>,
+    other: &'e BTreeMap<String, String>,
+    family: Option<Family>,
+) -> Option<&'e str> {
+    if !one.keys().eq(other.keys()) {
+        return None;
+    }
+    let read = |names: &BTreeMap<String, String>| -> Option<Vec<Ends>> {
+        names.values().map(|name| ends(name, family?)).collect()
+    };
+    if let Some((mine, theirs)) = read(one).zip(read(other)) {
+        let open = |e: &Ends| e.iter().any(|(t, _)| *t == Terminal::Open);
+        let differ = |a: &Ends, b: &Ends| !open(a) && !open(b) && !alike(a, b);
+        return one
+            .keys()
+            .zip(mine.iter().zip(&theirs))
+            .find(|(_, (a, b))| differ(a, b))
+            .map(|(pad, _)| pad.as_str());
+    }
+    let sorted = |names: &'e BTreeMap<String, String>| {
+        let mut all: Vec<&String> = names.values().collect();
+        all.sort();
+        all
+    };
+    if sorted(one) != sorted(other) {
+        return None;
+    }
+    one.iter()
+        .zip(other.values())
+        .find(|((_, a), b)| a != b)
+        .map(|((pad, _), _)| pad.as_str())
+}
+
+/// The pinout, when the pads of an order code carry something else than those of the first one with pad names
+fn pinout(part_family: Option<Family>, pads: &[Pads]) -> Option<Difference> {
+    let (first, rest) = pads.split_first()?;
+    let (other, pad) = rest
+        .iter()
+        .find_map(|p| Some((p, moved_pad(first.names, p.names, part_family)?)))?;
+    let side = |p: &Pads| format!("{} ({})", p.names[pad], p.code);
+    let list = |p: &Pads| {
+        let named = p.names.iter().map(|(pad, name)| format!("{pad} {name}"));
+        named.collect::<Vec<_>>().join(", ")
+    };
+    Some(Difference {
+        text: format!("pad {pad} is {} and {}", side(first), side(other)),
+        facts: [first, other]
+            .map(|p| (format!("{} pads", p.code), list(p), p.source.clone()))
+            .into(),
+    })
+}
+
 /// What the order codes of `part` differ in, by the part database and the parts snapshot
 fn differences(cx: &Ctx, part: PartId, codes: &[PartKey]) -> Vec<Difference> {
     let numbers: Vec<&str> = codes.iter().map(|c| c.mpn.as_str()).collect();
@@ -208,6 +272,19 @@ fn differences(cx: &Ctx, part: PartId, codes: &[PartKey]) -> Vec<Difference> {
             })
         })
         .collect();
+    let pads: Vec<Pads> = numbers
+        .iter()
+        .zip(&entries)
+        .filter_map(|(code, entry)| {
+            let entry = entry.as_ref()?;
+            Some(Pads {
+                code,
+                names: &entry.data.pads.as_ref()?.names,
+                source: from_entry(entry),
+            })
+        })
+        .collect();
+    out.extend(pinout(Family::of(cx.classes().get(part)), &pads));
     let candidates = component::candidates(cx, part);
     let counts: Vec<Stated> = codes
         .iter()
@@ -328,6 +405,61 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn moved_pads() {
+        let pads = |names: &[&str]| -> BTreeMap<String, String> {
+            let numbered = names.iter().enumerate();
+            numbered
+                .map(|(i, name)| ((i + 1).to_string(), (*name).to_owned()))
+                .collect()
+        };
+        let moved = |one: &[&str], other: &[&str], family| {
+            moved_pad(&pads(one), &pads(other), family).map(str::to_owned)
+        };
+        let fet = Some(Family::Mosfet);
+        assert_eq!(
+            moved(&["G", "S", "D"], &["G", "D", "S"], fet).as_deref(),
+            Some("2")
+        );
+        assert_eq!(
+            moved(&["G", "S", "D"], &["Gate", "Source", "Drain"], fet),
+            None
+        );
+        // which transistor of the two is on which side says nothing
+        assert_eq!(moved(&["S1", "G1"], &["S2", "G2"], fet), None);
+        let diode = Some(Family::Diode);
+        assert_eq!(moved(&["A", "NC", "K"], &["A", "A", "K"], diode), None);
+        assert_eq!(moved(&["A", "K"], &["K", "A"], diode).as_deref(), Some("1"));
+        // names of an IC: one set in another order, other names, other pads
+        assert_eq!(
+            moved(&["IN", "GND"], &["GND", "IN"], None).as_deref(),
+            Some("1")
+        );
+        assert_eq!(moved(&["IN", "GND"], &["VSS", "A"], None), None);
+        assert_eq!(moved(&["IN", "GND"], &["GND", "IN", "EN"], None), None);
+    }
+
+    // Q1 lists two MOSFETs with drain and source exchanged. Right: Q2, two with the same pads
+    #[test]
+    fn pinouts() {
+        let found = fingerprints(&Bom23, "bom-23_pinouts_differ");
+        assert_eq!(found, ["BOM-23:part Q1"], "{found:?}");
+    }
+
+    // No order code has part data: the numbers of leads of U5 and U7 are still compared
+    #[test]
+    fn without_part_data() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/bom-23_order_codes_differ.kicad_sch");
+        let sheet = sheet
+            .replace("TLV702", "EXA-")
+            .replace("INA181", "EXB-")
+            .replace("MM5Z", "EXC-")
+            .replace("SMAJ", "EXD-");
+        let found = crate::testing::fingerprints_of_with(&Bom23, &sheet, &with_lock(SCH));
+        assert_eq!(found, ["BOM-23:part U5", "BOM-23:part U7"], "{found:?}");
     }
 
     // The number of leads comes from the snapshot, the rest does not need it

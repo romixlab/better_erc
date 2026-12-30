@@ -17,6 +17,8 @@ frequency_resistor = { min = 2.2e10, typ = 2.5e10, max = 2.66e10, doc = "SNVSAZ1
 on_time_min = { typ = 100e-9, doc = "SNVSAZ1A table 7.6 p. 6" }
 duty_max = { max = 0.9, doc = "SNVSAZ1A table 7.6 p. 6, at 200 kHz" }
 ripple_ratio = { min = 0.2, max = 0.4, doc = "SNVSAZ1A p. 18" }
+supply_current = { typ = 0.0003, doc = "SNVSAZ1A table 7.5 p. 5, not switching, 25 °C" }
+supply_current_sleep = { typ = 1e-06, max = 3e-06, doc = "SNVSAZ1A table 7.5 p. 5, disabled, 25 °C" }
 
 [[part.pin]]
 names = ["EN"]
@@ -66,6 +68,13 @@ param = "dielectric"
 any = ["class1", "class2"]
 says = "must be a high-quality ceramic type with an X7R or X5R grade dielectric for temperature stability"
 doc = "SNVSAZ1A p. 20, bootstrap capacitor selection"
+
+[[part.required.select]]
+param = "rated_voltage"
+min = 16.0
+prefer = true
+says = "TI recommends a ceramic capacitor with an X7R or X5R grade dielectric with a voltage rating of 16 V or greater"
+doc = "SNVSAZ1A p. 11"
 
 [[part.required]]
 pins = ["SS"]
