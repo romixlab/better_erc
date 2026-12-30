@@ -12,12 +12,12 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The capacitors from the output rail of each switching converter to ground, with their voltage rating and dielectric, the minimum output capacitance and the switching frequency in the [part data](../../part-database.md), and the current that the project file states for the rail.
+**Looks at.** The capacitors from the output rail of each switching converter to ground, with their voltage rating and dielectric, the minimum output capacitance and the switching frequency in the [part data](../../part-database.md), the resistor that sets the frequency, and the current that the project file states for the rail.
 
 **What it catches.** The output rail of a switching converter with less capacitance than one of these:
 
 - the least that the converter's datasheet asks for
-- what a load step takes from a buck converter with a fixed frequency until its control loop answers
+- what a load step takes from a buck, boost or buck-boost converter until its control loop answers
 
 For a load step, and for a minimum that the datasheet states as effective capacitance, ceramic capacitors count with what a DC voltage leaves of them. A minimum for the rated value already allows for that loss and is compared with the rated values.
 
@@ -27,9 +27,9 @@ For a load step, and for a minimum that the datasheet states as effective capaci
 
 **How to check.** Sum the capacitance on the rail, after ferrite beads, fuses and switches too. A capacitor with a bias curve in the part data counts with what the curve leaves. Another class 2 ceramic capacitor (X5R, X7R, or 1 µF and more with no dielectric stated) counts with less: it loses `bias_loss` of its value at its rated voltage, and in proportion below that. The real loss depends on the part and its case size, so such a finding is an estimate. A capacitor with no voltage rating counts in full. Where the rated values or the curves alone prove an effective minimum missed, [RAIL-21](../rail/rail-21.md) reports it and this check does not.
 
-For a load step ΔI, the output needs C ≥ n × ΔI / (f × ΔV): the capacitors alone supply the step for the n switching cycles (`loop_cycles`) that the loop takes to answer. ΔI is `load_step` of the `current` that the project file states for a net of the rail, and ΔV is `max_droop` of the output voltage. The LV14360 datasheet gives three cycles and, in its design example, 5 %. `bias_loss` (0.5) and `load_step` (0.5) are chosen values. Without a stated current, only the datasheet's minimum is checked.
+For a load step ΔI, the output needs C ≥ n × ΔI / (f × ΔV): the capacitors alone supply the step for the n switching cycles (`loop_cycles`) that the loop takes to answer. The frequency is the one in the part data, or the one that the resistor at the timing pin sets. A boost converter answers later than a buck converter, so it needs at least as much. ΔI is `load_step` of the `current` that the project file states for a net of the rail, and ΔV is `max_droop` of the output voltage. The LV14360 datasheet gives three cycles and, in its design example, 5 %. `bias_loss` (0.5) and `load_step` (0.5) are chosen values. Without a stated current, only the datasheet's minimum is checked.
 
-The check says nothing about a rail with a capacitor whose value does not read, about a load step on a converter whose frequency a resistor sets, or about linear regulators: their output capacitors are checked by [RAIL-8](../rail/rail-8.md).
+The check says nothing about a rail with a capacitor whose value does not read, about a load step on a converter whose frequency is not known, or about linear regulators: their output capacitors are checked by [RAIL-8](../rail/rail-8.md).
 
 **Fix.** More or larger-case capacitors, a polymer or tantalum bulk capacitor; check the regulator's maximum too (`RAIL-21`).
 

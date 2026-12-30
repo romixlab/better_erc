@@ -3,6 +3,7 @@
 use crate::component::{self, SAME_REL, default_var, quantity};
 use crate::losses::{Stated, about, assumed, datasheet, output_current, rail_of};
 use crate::meta::*;
+use crate::rail::rail_switching::Frequency;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::calc::bias::Bias;
@@ -239,13 +240,18 @@ impl<'c> Bank<'c> {
         )
     }
 
-    /// The finding on a step-down converter whose capacitors cannot supply a load step until the control loop answers
+    /// The finding on a converter whose capacitors cannot supply a load step until the control loop answers. The loop of
+    /// a step-up converter is slower than that of a step-down one, so what the latter needs is the least for it.
     fn below_step(&self, cx: &Ctx) -> Option<Finding> {
-        if self.converter.kind != ConverterKind::Buck || self.volts <= 0.0 {
+        let is_judged = matches!(
+            self.converter.kind,
+            ConverterKind::Buck | ConverterKind::Boost | ConverterKind::BuckBoost
+        );
+        if !is_judged || self.volts <= 0.0 {
             return None;
         }
-        let figure = self.figure(cx, "frequency")?;
-        let hertz = figure.typ.or(figure.min).or(figure.max)?;
+        let frequency = Frequency::of(cx, self.converter.part)?;
+        let hertz = frequency.hertz;
         let stated: Stated = output_current(cx, self.converter.part, self.output)?;
         let (share, droop) = (cx.param(&META, "load_step"), cx.param(&META, "max_droop"));
         let cycles = cx.param(&META, "loop_cycles");
@@ -262,12 +268,11 @@ impl<'c> Bank<'c> {
             format_si(hertz, Unit::Hertz)
         );
         let percent = |share: f64| format!("{:.0} %", 100.0 * share);
-        let f = self
-            .finding(cx, least, &why)
-            .fact(
-                "switching frequency",
-                format_si(hertz, Unit::Hertz),
-                datasheet(figure),
+        let f = frequency
+            .state(
+                cx,
+                self.converter.part,
+                self.finding(cx, least, &why),
             )
             .fact(
                 "load step",
@@ -284,8 +289,7 @@ impl<'c> Bank<'c> {
                 format!("{cycles} cycles"),
                 assumed(cx, &META, "loop_cycles"),
             )
-            .input("step", step)
-            .input("frequency", hertz);
+            .input("step", step);
         Some(
             stated
                 .state(cx, f)
@@ -353,6 +357,20 @@ mod tests {
         assert_eq!(
             found,
             ["DEC-6:net +3V3_A|part U1", "DEC-6:net +5V_C|part U3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_resistor_sets_the_frequency() {
+        // U1 has 22 µF for a step of 1 A at 250 kHz by 100 kΩ; U3, a buck-boost converter, 22 µF for a step of 1.5 A at
+        // 200 kHz by 100 kΩ. Right or not judged: U2 (as U1 at 2.27 MHz by 11 kΩ), U4 (as U3 with 100 µF), U5 (no
+        // resistor)
+        let sch = "dec-6_set_frequency";
+        let found = fingerprints_with(&Dec6, sch, &with_project(sch));
+        assert_eq!(
+            found,
+            ["DEC-6:net +12V_C|part U3", "DEC-6:net +5V_A|part U1"],
             "{found:?}"
         );
     }

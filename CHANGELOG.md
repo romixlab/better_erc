@@ -17,6 +17,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- The bulk capacitance check covers converters whose frequency a resistor sets, and step-up and buck-boost ones (DEC-6).
 - A resistor from a rail to ground is judged by its rated power, or that of its case size (SHORT-4).
 - An STM32 or RP2350 GPIO that the symbol draws as an input is found when tied to a rail (SHORT-6).
 
