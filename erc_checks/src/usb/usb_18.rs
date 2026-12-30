@@ -1,5 +1,6 @@
 //! `USB-18` CC or SBU protection clamps in range or loads the line
 
+use super::usb_vbus::cc_pulls;
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, cc_controllers, port_vbus};
 use super::{cc_path, connected, type_c, vbus_nets};
 use crate::component::SAME_REL;
@@ -31,7 +32,6 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &["USB-2"],
     params: &[
@@ -366,8 +366,13 @@ fn at_most(cx: &Ctx, line: &BTreeSet<NetId>, ucpd: &BTreeSet<PartId>) -> Option<
     Some(sum)
 }
 
-/// The finding on the CC lines of a connector at the UCPD of an MCU that carry too little capacitance, if any
+/// The finding on the CC lines of a connector at the UCPD of an MCU that carry too little capacitance, if any. With a
+/// fixed Rd or Rp on the board the UCPD may only measure the line and send no messages, so such a port is left out.
 fn too_little(cx: &Ctx, connector: PartId) -> Option<Finding> {
+    let pulls = cc_pulls(cx, connector);
+    if !pulls.up.is_empty() || !pulls.down.is_empty() {
+        return None;
+    }
     let b = cx.board();
     let min = cx.param(&META, "cc_capacitance_min");
     let farads = |v: f64| format_si(v, Unit::Farad);
@@ -552,6 +557,11 @@ mod tests {
     /// The findings on a port whose CC1 goes to an MCU's UCPD with this capacitor on it, behind the protector `U2` or
     /// not
     fn at_a_ucpd(capacitor: &str, protected: bool) -> Vec<String> {
+        at_a_ucpd_with(capacitor, protected, None)
+    }
+
+    /// [`at_a_ucpd`] with a resistor of this value from CC1 to ground
+    fn at_a_ucpd_with(capacitor: &str, protected: bool, rd: Option<&str>) -> Vec<String> {
         const P: &str = "passive";
         const IO: &str = "bidirectional";
         let pads = [("1", P, "/C_CC1"), ("2", P, "GND")];
@@ -589,6 +599,9 @@ mod tests {
         if !capacitor.is_empty() {
             rows.push(("C1", "Device:C", capacitor, &pads));
         }
+        if let Some(ohms) = rd {
+            rows.push(("R1", "Device:R", ohms, &pads));
+        }
         let design = crate::testing::netlist(&rows);
         let report = crate::run_with(&[&super::Usb18], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings;
@@ -614,6 +627,9 @@ mod tests {
             let found = at_a_ucpd(capacitor, protected);
             assert!(found.is_empty(), "{capacitor}: {found:?}");
         }
+        // A fixed Rd: the UCPD may only measure the line
+        let found = at_a_ucpd_with("", false, Some("5.1k"));
+        assert!(found.is_empty(), "{found:?}");
     }
 
     /// A port whose CC1 goes through a TPD6S300A, with these pins on its two sides, to a controller that feeds VCONN;
