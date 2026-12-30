@@ -1,14 +1,16 @@
 //! `NAME-8` Fixed-voltage name on a net that is not fixed
 
 use crate::meta::*;
+use crate::package_pins::from_entry;
 use crate::text::{and_list, designators};
 use crate::usb::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, port_vbus};
-use crate::usb::{port_role, type_c, vbus_nets};
+use crate::usb::{connected, port_role, type_c, vbus_nets};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::divider::{Divider, Leg};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
+use erc_analysis::names::{Signal, name_signals};
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::power::{NameRole, RailKind, name_voltage, name_voltage_fact, read_name};
 use erc_analysis::power_tree::{Converter, ConverterKind, VoltageBy};
@@ -56,7 +58,7 @@ impl Check for Name8 {
     }
 
     /// The rails whose name states a voltage and whose source does not hold it: a range in the project file, the VBUS
-    /// of a Type-C port with a Power Delivery controller, a battery, or a regulator whose feedback the board moves.
+    /// of a Type-C port with a Power Delivery controller, a battery, a regulator set over I2C, or one whose feedback the board moves.
     /// One finding per source; a rail is reported for the first that applies.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut named: Named = cx
@@ -74,6 +76,7 @@ impl Check for Name8 {
         });
         out.extend(ports(cx, &mut named));
         out.extend(batteries(cx, &mut named));
+        out.extend(set_over_i2c(cx, &mut named));
         out.extend(steered(cx, &named));
         out
     }
@@ -332,6 +335,70 @@ fn batteries(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
     out
 }
 
+/// The rails of regulators whose part data gives a range that I2C sets, where something is on their SDA pin. What the
+/// firmware writes is not in the design; without a controller the output stays where the part starts.
+fn set_over_i2c(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
+    let mut out = Vec::new();
+    for c in &cx.power_tree().converters {
+        let Some((output, entry)) = c.output.zip(cx.part_data().get(c.part)) else {
+            continue;
+        };
+        let figure = entry.data.figures.get("output_volts_i2c");
+        let Some((min, max)) = figure.and_then(|f| f.min.zip(f.max)) else {
+            continue;
+        };
+        if !has_i2c_partner(cx, c.part) {
+            continue;
+        }
+        let reached = cx.feeds().reach([output], &carries);
+        let nets = take(named, |net, volts| {
+            reached.contains_key(&net) && (off(cx, volts, min) || off(cx, volts, max))
+        });
+        if nets.is_empty() {
+            continue;
+        }
+        let who = designators(cx, [c.part]);
+        let range = format!(
+            "{} to {}",
+            format_si(min, Unit::Volt),
+            format_si(max, Unit::Volt)
+        );
+        out.push(
+            finding(cx, &nets)
+                .part(c.part)
+                .message(format!(
+                    "{}, but {who} makes it and is set over I2C, anywhere from {range}",
+                    named_for(cx, &nets)
+                ))
+                .fact(
+                    format!("{who} output voltage over I2C"),
+                    &range,
+                    from_entry(entry),
+                )
+                .input("min", min)
+                .input("max", max)
+                .build(),
+        );
+    }
+    out
+}
+
+/// Whether an IC or a connector is on the SDA line of a part, directly
+fn has_i2c_partner(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let sda = b.part(part).pins.iter().copied().filter(|pin| {
+        name_signals(b.pin(*pin).function_text()).contains(&Signal::Sda)
+    });
+    sda.filter_map(|pin| connected(cx, pin))
+        .flat_map(|net| net_pins(b, net))
+        .map(|pin| b.pin(pin).part)
+        .filter(|other| *other != part && cx.fitted(*other))
+        .any(|other| {
+            let class = cx.classes().get(other);
+            class.is_ic() || class.is_connector()
+        })
+}
+
 /// The rails of regulators whose feedback something on the board moves
 fn steered(cx: &Ctx, named: &Named) -> Vec<Finding> {
     let mut out = Vec::new();
@@ -478,6 +545,14 @@ inventory::submit!(Registered(&Name8));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn rails_set_over_i2c() {
+        // U2 set by the MCU U1 over I2C makes +5V. Right or not judged: U3 with the same part and SDA on nothing but
+        // its pull-up makes +9V, U4 on the bus makes VBUS_OUT, which names no voltage
+        let found = crate::testing::fingerprints(&super::Name8, "name-8_set_over_i2c");
+        assert_eq!(found, ["NAME-8:net /+5V|part U2"], "{found:?}");
+    }
+
     #[test]
     fn names_of_moving_rails() {
         // J1 with the Power Delivery controller U1: +5V_HDR behind Q1. BT1 is +3V0_RTC; U3's feedback is moved by Q2;

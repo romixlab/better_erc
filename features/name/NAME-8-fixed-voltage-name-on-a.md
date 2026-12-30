@@ -7,4 +7,4 @@ code:
   - erc_checks/src/name/name_8.rs
 ---
 
-Missing: regulators set over I2C; an external supply without a range in the project file.
+Missing: regulators set over I2C without `output_volts_i2c` in the part data; an external supply without a range in the project file.

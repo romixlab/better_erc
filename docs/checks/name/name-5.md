@@ -20,7 +20,7 @@
 
 **Example.** A rev A board whose resistors run R1-R40 with R17 missing: a pull-up was deleted while moving a block and never placed again.
 
-**How to check.** Per prefix and per sheet block (`NAME-6`), list missing numbers; only on rev A or when the project says so.
+**How to check.** Per prefix and per sheet block (`NAME-6`), list missing numbers; only on a first revision (`A`, `1`, or none stated), or on every one with `later_revisions = "report"` in the project file.
 
 **Fix.** Re-annotate before the first release; afterwards keep gaps and document removals in the change list.
 

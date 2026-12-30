@@ -727,13 +727,13 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 22
 - <a id="name-2" class="berc-done"></a>💡 `NAME-2` Differential pairs named in several notations · impl: easy (netlist) · [📖](checks/name/name-2.md) <!-- CHK-64 -->
 - <a id="name-3" class="berc-done"></a>💡 `NAME-3` Fixed-voltage power net without its voltage in the name · impl: mid (`NET-5` (sources, missing today), MPN decoding for fixed regulators) · [📖](checks/name/name-3.md) <!-- CHK-77 -->
 - <a id="name-4" class="berc-in-progress"></a>💡 `NAME-4` UART nets not named by both ends · impl: easy (netlist (`NET-12` for pins named by port only)) · [📖](checks/name/name-4.md) <!-- CHK-165 -->
-- <a id="name-5" class="berc-in-progress"></a>💡 `NAME-5` Gap in a designator series ≈ NAME-6 · impl: easy (netlist) · [📖](checks/name/name-5.md) <!-- CHK-49 -->
+- <a id="name-5" class="berc-done"></a>💡 `NAME-5` Gap in a designator series ≈ NAME-6 · impl: easy (netlist) · [📖](checks/name/name-5.md) <!-- CHK-49 -->
 - <a id="name-6" class="berc-done"></a>💡 `NAME-6` Designators not numbered per page · impl: easy (netlist (sheet path per component)) · [📖](checks/name/name-6.md) <!-- CHK-54 -->
 - <a id="name-7" class="berc-done"></a>💡 `NAME-7` No power net name that strict mode can read · impl: easy (`NET-5`) · [📖](checks/name/name-7.md) <!-- CHK-204 -->
 - <a id="name-8" class="berc-in-progress"></a>⚠️ `NAME-8` Fixed-voltage name on a net that is not fixed ≈ RAIL-3 · impl: mid (`NET-5`, `CFG-2`) · [📖](checks/name/name-8.md) <!-- 21 Oct 2026 -->
 - <a id="name-9" class="berc-done"></a>💡 `NAME-9` IO numbering out of order against the part's pins · impl: easy (netlist) · [📖](checks/name/name-9.md) <!-- 21 Oct 2026 -->
 - <a id="name-10" class="berc-done"></a>💡 `NAME-10` Active-low signal without a marker in its name · impl: easy (netlist (`NET-7` for pins whose names carry no marker)) · [📖](checks/name/name-10.md) <!-- 21 Oct 2026 -->
-- <a id="name-11" class="berc-in-progress"></a>💡 `NAME-11` Negative rail named without its sign · impl: easy (`NET-5`) · [📖](checks/name/name-11.md) <!-- 21 Oct 2026 -->
+- <a id="name-11" class="berc-done"></a>💡 `NAME-11` Negative rail named without its sign · impl: easy (`NET-5`) · [📖](checks/name/name-11.md) <!-- 21 Oct 2026 -->
 - <a id="name-12" class="berc-done"></a>🛑 `NAME-12` Unannotated or duplicate reference designator · impl: easy (netlist) · [📖](checks/name/name-12.md) <!-- 21 Oct 2026 -->
 - <a id="name-13" class="berc-done"></a>💡 `NAME-13` Power net name without its source or group ≈ NAME-3 · impl: mid (`NET-5`) · [📖](checks/name/name-13.md) <!-- 31 Oct 2026 -->
 
