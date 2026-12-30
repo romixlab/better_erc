@@ -80,6 +80,21 @@ impl Rerating {
             source,
         })
     }
+
+    /// The temperature that the share is for: the ambient, and [`WARM`] above it
+    fn judged_at(&self) -> f64 {
+        self.celsius.min(WARM)
+    }
+
+    /// ` at 60 °C`, or ` at 70 °C, and less at 85 °C`
+    fn describe(&self) -> String {
+        let judged_at = self.judged_at();
+        if self.celsius > judged_at {
+            format!(" at {judged_at} °C, and less at {} °C", self.celsius)
+        } else {
+            format!(" at {judged_at} °C")
+        }
+    }
 }
 
 /// The share at `celsius` on the straight line from 1 at [`ROOM`] to `warm` at [`WARM`]. Above [`WARM`] it stays at
@@ -150,15 +165,20 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
         stated.describe(cx),
         percent(share),
         about(carries, Unit::Ampere),
-        hot.as_ref()
-            .map_or_else(String::new, |hot| format!(" at {} °C", hot.celsius)),
+        hot.as_ref().map_or_else(String::new, Rerating::describe),
     ));
-    let is_rerated = hot.is_some();
+    let more = match &hot {
+        None => ", and more in a hot enclosure,".to_owned(),
+        Some(hot) if hot.celsius > hot.judged_at() => {
+            format!(", and more at {} °C,", hot.celsius)
+        }
+        Some(_) => String::new(),
+    };
     let finding = match hot {
         Some(hot) => finding
             .fact("ambient", format!("{} °C", hot.celsius), hot.ambient)
             .fact(
-                format!("current at {} °C against 25 °C", hot.celsius),
+                format!("current at {} °C against 25 °C", hot.judged_at()),
                 percent(hot.share),
                 hot.source,
             )
@@ -174,13 +194,8 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
             .input(rated.name.as_str(), rated.amperes)
             .input("max_load", share)
             .fix(format!(
-                "a fuse rated for at least {}{} that still opens at the lowest fault current",
+                "a fuse rated for at least {}{more} that still opens at the lowest fault current",
                 about(stated.amperes / (share * rerating), Unit::Ampere),
-                if is_rerated {
-                    ""
-                } else {
-                    ", and more in a hot enclosure,"
-                },
             ))
             .build(),
     )
@@ -195,7 +210,7 @@ inventory::submit!(Registered(&Pin7));
 #[cfg(test)]
 mod tests {
     use super::Pin7;
-    use crate::testing::{fingerprints_with, with_lock, with_project};
+    use crate::testing::{fingerprints_with, report_with, with_lock, with_project};
 
     #[test]
     fn loads_on_one_time_fuses() {
@@ -228,6 +243,20 @@ mod tests {
         opts.config.intent.ambient = None;
         let found = fingerprints_with(&Pin7, name, &opts);
         assert!(found.is_empty(), "no ambient: {found:?}");
+    }
+
+    #[test]
+    fn hotter_than_the_data() {
+        // The part data has the share at 70 °C, none at 85 °C
+        let name = "pin-7_hot_fuses";
+        let mut opts = with_project(name);
+        opts.config.intent.ambient = Some((-20.0, 85.0));
+        let report = report_with(&Pin7, name, &opts);
+        let [finding] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        let said = "600 mA here at 70 °C, and less at 85 °C";
+        assert!(finding.message.ends_with(said), "{}", finding.message);
     }
 
     #[test]
