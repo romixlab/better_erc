@@ -1394,6 +1394,9 @@ pub struct PartData {
     /// What is printed on the part where its number does not fit
     #[serde(default, rename = "marking", skip_serializing_if = "Vec::is_empty")]
     pub markings: Vec<Marking>,
+    /// Whether the supplies of the part may come up in any order
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub any_supply_order: Option<Behaviour>,
 }
 
 /// The transformer or coupled inductor of a switching converter

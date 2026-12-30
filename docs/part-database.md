@@ -863,6 +863,12 @@ then = ["VDDIO"]
 doc = "DS1234 section 5.5 p. 26"
 ```
 
+`any_supply_order` marks a part whose datasheet lets its supplies come up in any order, so that [SEQ-1](checks/seq/seq-1.md) does not list it. Leave the key out if the datasheet does not say. It cannot stand beside a `supply_order`.
+
+```toml
+any_supply_order = { is = true, doc = "DS1234 section 8.3 p. 15" }
+```
+
 ## Precision grades
 
 `[part.precision]` marks a part that its maker sells as a precision part or as the better grade of its family. [ANA-24](checks/ana/ana-24.md) and [ANA-25](checks/ana/ana-25.md) judge only marked parts. Leave it out for the standard grade and for a part whose datasheet claims nothing of the kind.

@@ -4,6 +4,7 @@ SLLSEE4E = "Texas Instruments TUSB8041, SLLSEE4E, June 2016"
 [[part]]
 name = "TUSB8041"
 match = ["TUSB8041", "TUSB8041RGC*", "TUSB8041IRGC*"]
+any_supply_order = { is = true, doc = "SLLSEE4E section 8.3.7 p. 15" }
 
 [[part.pin]]
 names = ["VDD"]
