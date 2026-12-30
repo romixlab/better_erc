@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- CC lines of an STM32 UCPD with less than 200 pF in all are a finding; part data takes `cc_capacitance` (USB-18).
+- Part data: line capacitance of the TPD12S016, so HDMI protection in series with it is added up (HS-8).
 - USB hubs: power-mode, port-disable and charging straps are checked against the supply, ports and power switches (USB-14).
 
 ### Changed
