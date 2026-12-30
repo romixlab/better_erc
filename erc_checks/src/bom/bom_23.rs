@@ -24,7 +24,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::PartDb],
+    needs: &[Need::Graph, Need::PartClasses],
     overlaps: &[],
     params: &[
         Param {
@@ -446,6 +446,20 @@ mod tests {
     fn pinouts() {
         let found = fingerprints(&Bom23, "bom-23_pinouts_differ");
         assert_eq!(found, ["BOM-23:part Q1"], "{found:?}");
+    }
+
+    // No order code has part data: the numbers of leads of U5 and U7 are still compared
+    #[test]
+    fn without_part_data() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/bom-23_order_codes_differ.kicad_sch");
+        let sheet = sheet
+            .replace("TLV702", "EXA-")
+            .replace("INA181", "EXB-")
+            .replace("MM5Z", "EXC-")
+            .replace("SMAJ", "EXD-");
+        let found = crate::testing::fingerprints_of_with(&Bom23, &sheet, &with_lock(SCH));
+        assert_eq!(found, ["BOM-23:part U5", "BOM-23:part U7"], "{found:?}");
     }
 
     // The number of leads comes from the snapshot, the rest does not need it

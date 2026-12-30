@@ -16,14 +16,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Values,
-        Need::Rails,
-        Need::RailVoltages,
-        Need::PinRoles,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
     overlaps: &[],
     params: &[],
 };
@@ -215,6 +208,20 @@ mod tests {
             include_str!("../../../test_schematics/sources/name-11_negative_rail_names.kicad_sch");
         let sheet = sheet.replace("+5V0", positive).replace("5V0_NEG", negative);
         crate::testing::fingerprints_of(&super::Name11, &sheet)
+    }
+
+    #[test]
+    fn a_board_whose_rails_name_no_voltage() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/name-11_negative_rail_names.kicad_sch");
+        let sheet = sheet
+            .replace("5V0_NEG", "VBR_N")
+            .replace("+5V0", "VBR")
+            .replace("-12V", "VEE")
+            .replace("+12V", "VAA");
+        let found = crate::testing::fingerprints_of(&super::Name11, &sheet);
+        let wanted = "NAME-11:net VAUX|pin U2.4";
+        assert!(found.iter().any(|f| f == wanted), "{found:?}");
     }
 
     #[test]
