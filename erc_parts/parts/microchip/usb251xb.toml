@@ -87,6 +87,18 @@ effect = "while its supply rises it pulls the bus low for a moment, which can up
 fix = "RESET_N held low through power-up: 100 kΩ to 3.3 V with 220 nF to ground, or a controller that drives it"
 doc = "DS80000627D module 3 p. 3"
 
+[[part.variant]]
+match = ["USB2512B*"]
+figures.supply_current = { typ = 0.085, max = 0.095, doc = "DS00001692E table 6-4 p. 41, high-speed host, two ports in use, industrial grade" }
+
+[[part.variant]]
+match = ["USB2513B*"]
+figures.supply_current = { typ = 0.115, max = 0.125, doc = "DS00001692E table 6-4 p. 41, high-speed host, three ports in use, industrial grade" }
+
+[[part.variant]]
+match = ["USB2514B*"]
+figures.supply_current = { typ = 0.145, max = 0.16, doc = "DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade" }
+
 [[part]]
 name = "USB2514"
 match = ["USB2514*"]

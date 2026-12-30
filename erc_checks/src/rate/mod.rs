@@ -34,6 +34,7 @@ mod rate_3_rating;
 mod rate_4;
 mod rate_5;
 mod rate_6;
+mod rate_6_load;
 mod rate_7;
 mod rate_8;
 mod rate_9;
