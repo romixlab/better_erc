@@ -430,8 +430,20 @@ fn not_isolated(
         return None;
     }
     let names: Vec<&str> = shared.iter().map(|n| b.net(*n).name.as_str()).collect();
+    // A debug port may serve only on the bench, where nothing else is plugged in
+    let is_certain = connectors.iter().any(|connector| {
+        let facts = cx.config().connectors.get(&b.part(*connector).designator);
+        brings_ground(cx.classes().get(*connector))
+            || facts.and_then(|facts| facts.own_supply) == Some(true)
+    });
+    let severity = if is_certain {
+        META.severity
+    } else {
+        Severity::Warning
+    };
     Some(
         cx.finding(&META)
+            .severity(severity)
             .part(part)
             .parts(connectors.iter().copied())
             .related_nets(shared.iter().copied())
@@ -492,6 +504,8 @@ inventory::submit!(Registered(&Eth10));
 
 #[cfg(test)]
 mod tests {
+    use crate::Severity;
+
     #[test]
     fn powered_devices() {
         // Right: U1 with both resistors on an isolated supply; U4, whose interface has them inside or needs none
@@ -505,6 +519,23 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_debug_port_alone_is_a_warning() {
+        // The debug header J1 on the cable side of U1; that its probe has a supply of its own is assumed
+        let report = crate::testing::report_with(
+            &super::Eth10,
+            "eth-10_power_class",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<Severity> = report
+            .findings
+            .iter()
+            .filter(|f| f.message.contains("not isolated from J1"))
+            .map(|f| f.severity)
+            .collect();
+        assert_eq!(found, [Severity::Warning]);
     }
 
     #[test]

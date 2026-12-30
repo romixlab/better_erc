@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- A debug connector on the cable side of a PoE device is a warning, unless its `own_supply` is stated (ETH-10).
 - A precision amplifier before a converter with a programmable gain is no longer compared with the reference (ANA-24).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
