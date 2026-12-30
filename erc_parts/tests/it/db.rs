@@ -211,7 +211,11 @@ fn figures_by_order_code() {
         let stated = [figure.min, figure.typ, figure.max];
         assert!(stated.contains(&Some(want)), "{number}: {figure:?}");
     }
-    assert!(!data("TLV70233DBVR").figures.contains_key("output_discharge"));
+    assert!(
+        !data("TLV70233DBVR")
+            .figures
+            .contains_key("output_discharge")
+    );
 }
 
 /// The grade for cars has a sheet of its own, with a higher limit at the inputs
@@ -219,7 +223,9 @@ fn figures_by_order_code() {
 fn a_grade_with_its_own_sheet() {
     let input = |number: &str| {
         let pins = data(number).pins;
-        let found = pins.into_iter().find(|p| p.names.iter().any(|n| n == "IN+"));
+        let found = pins
+            .into_iter()
+            .find(|p| p.names.iter().any(|n| n == "IN+"));
         found.expect("the input").abs_max
     };
     assert_eq!(input("INA181A2QDBVRQ1"), Some(Level::Volts(28.0)));
@@ -239,6 +245,12 @@ fn a_relay_coil_by_its_voltage() {
 fn currents_of_an_inductor() {
     let inductor = data("LMLP07A7MR22DTAS");
     let number = |key: &str| inductor.passive[key].is.number();
-    assert_eq!((number("isat"), number("isat_drop")), (Some(40.0), Some(25.0)));
-    assert_eq!((number("irms"), number("irms_rise")), (Some(23.0), Some(40.0)));
+    assert_eq!(
+        (number("isat"), number("isat_drop")),
+        (Some(40.0), Some(25.0))
+    );
+    assert_eq!(
+        (number("irms"), number("irms_rise")),
+        (Some(23.0), Some(40.0))
+    );
 }
