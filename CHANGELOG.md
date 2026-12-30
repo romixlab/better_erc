@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `LAY-2`: parts in rule areas that allow no footprints, and parts outside the areas that the project file sets.
+
 ### Changed
 
 - Zones whose fill is missing or lies over other nets count by their outline; one note names them (LAY-5, LAY-14, LAY-15, LAY-18).

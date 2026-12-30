@@ -453,7 +453,7 @@ fn is_stale(layout: &Layout, zone: &Zone, layer: &str, fill: &Area) -> bool {
 }
 
 /// The zones of the board and those that footprints bring
-fn all_zones(layout: &Layout) -> impl Iterator<Item = &Zone> {
+pub(super) fn all_zones(layout: &Layout) -> impl Iterator<Item = &Zone> {
     let brought = layout.footprints.iter().flat_map(|f| &f.zones);
     layout.zones.iter().chain(brought)
 }
