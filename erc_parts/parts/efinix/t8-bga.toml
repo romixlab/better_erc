@@ -70,3 +70,8 @@ low = ["SS_N", "CBUS1"]
 name = "SPI passive x8"
 high = ["CBUS2"]
 low = ["SS_N", "CBUS1", "CBUS0"]
+
+[[part.supply_order]]
+first = ["VCC", "VCCA_PLL"]
+then = ["VCCIO1A", "VCCIO1B", "VCCIO1C", "VCCIO2A", "VCCIO2B"]
+doc = "DST8 power up sequence p. 28, banks table 10 p. 13"

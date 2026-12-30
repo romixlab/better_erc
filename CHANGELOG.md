@@ -77,6 +77,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The buttons of a matrix without a capacitor are reported as one finding (IO-18).
 - Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
 - Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
+- Part data states that supplies may come up in any order, with `any_supply_order`: TUSB8041 (CFG-5).
+- The T8 FPGA in BGA49 and BGA81 has its supply order in the part data (SEQ-7).
 - A controller whose own firmware switches its supply through a transistor or load switch is listed (LOGIC-5).
 - The total current of SN74AC595, SN74LVC595A, SN74LVC125A and TCA6408A is checked (LOGIC-4).
 - Spare ports of a TCA6408A are reported as floating inputs (LEAK-3).

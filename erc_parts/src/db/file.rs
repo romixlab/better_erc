@@ -114,6 +114,8 @@ struct PartTable {
     /// The inside of the part: the name of a file with it, or its text form, which [`Source`] reads
     #[serde(default, rename = "circuit")]
     _circuit: Option<serde::de::IgnoredAny>,
+    #[serde(default)]
+    any_supply_order: Option<Behaviour>,
 }
 
 /// One `[[part.variant]]` table
@@ -608,6 +610,7 @@ impl Problems<'_> {
                 directions: part.directions,
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
+                any_supply_order: part.any_supply_order,
             },
             variants,
         }
@@ -1036,10 +1039,15 @@ impl Problems<'_> {
             ("load_disconnect", &part.load_disconnect),
             ("light_load_skips", &part.light_load_skips),
             ("i2c_stretch_unsupported", &part.i2c_stretch_unsupported),
+            ("any_supply_order", &part.any_supply_order),
         ] {
             if let Some(behaviour) = behaviour {
                 self.doc(key, &behaviour.doc);
             }
+        }
+        if part.any_supply_order.as_ref().is_some_and(|any| any.is) && !part.supply_order.is_empty()
+        {
+            self.add("any_supply_order", "not together with supply_order");
         }
         for (i, order) in part.supply_order.iter().enumerate() {
             let key = format!("supply_order[{i}]");
@@ -2185,6 +2193,32 @@ doc = "DS1 p. 5"
         assert_eq!(entries, 0);
         assert!(
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn supplies_in_any_order() {
+        let data = r#"[part.any_supply_order]
+is = true
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert!(entries[0].data.any_supply_order.as_ref().unwrap().is);
+        let order = r#"[[part.supply_order]]
+first = ["VDD"]
+then = ["VDDIO"]
+doc = "DS1 p. 5"
+
+[part.any_supply_order]"#;
+        let (entries, errors) = errors_of(&text.replacen("[part.any_supply_order]", order, 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.any_supply_order: "),
             "{errors:?}"
         );
     }
