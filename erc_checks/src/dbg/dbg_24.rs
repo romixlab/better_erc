@@ -1,6 +1,7 @@
 //! `DBG-24` No storage for reset cause and crash logs
 
 use super::power_paths::supply;
+use crate::leak::battery::battery_rails;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -32,7 +33,8 @@ impl Check for Dbg24 {
 
     /// The MCUs whose backup supply pin is on their main supply, on a board without an EEPROM, FRAM, flash or memory
     /// card. Whether the firmware keeps pages of its own flash for a log is not in a schematic, so this is a
-    /// candidate. An MCU without a backup supply pin is not judged.
+    /// candidate. An MCU without a backup supply pin is not judged, and one that a
+    /// battery feeds with no switch between keeps its backup registers.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         if cx
             .view()
@@ -41,11 +43,12 @@ impl Check for Dbg24 {
         {
             return Vec::new();
         }
+        let battery: BTreeSet<NetId> = battery_rails(cx).into_keys().collect();
         let backup: Vec<PinId> = cx
             .view()
             .fitted_components()
             .filter(|part| cx.classes().get(*part) == PartClass::Mcu)
-            .filter_map(|part| backup_on_main(cx, part))
+            .filter_map(|part| backup_on_main(cx, part, &battery))
             .collect();
         if backup.is_empty() {
             return Vec::new();
@@ -77,13 +80,16 @@ fn stores(class: PartClass) -> bool {
     }
 }
 
-/// The backup supply pin of an MCU when it has the MCU's own supply
-fn backup_on_main(cx: &Ctx, part: PartId) -> Option<PinId> {
+/// The backup supply pin of an MCU when it has the MCU's own supply, and that is not on a `battery` rail
+fn backup_on_main(cx: &Ctx, part: PartId, battery: &BTreeSet<NetId>) -> Option<PinId> {
     let b = cx.board();
     let pin = named_pins(cx.view(), part, &[BACKUP.to_owned()])
         .into_iter()
         .next()?;
     let own = supply(cx, [b.pin(pin).net?]);
+    if !own.is_disjoint(battery) {
+        return None;
+    }
     let main: BTreeSet<NetId> = cx
         .pins()
         .of_part(cx.view(), part, |u| u == PinUse::Supply)
@@ -101,7 +107,8 @@ mod tests {
 
     #[test]
     fn no_place_for_a_log() {
-        // U1 has VBAT on its supply. Right: U2 has it on a cell
+        // U1 has VBAT on its supply. Right: U2 has it on a cell; U3 runs from the cell BT3 with both
+        // pins
         let found = fingerprints(&super::Dbg24, "dbg-24_no_log_storage");
         assert_eq!(found, ["DBG-24:part U1"], "{found:?}");
     }
