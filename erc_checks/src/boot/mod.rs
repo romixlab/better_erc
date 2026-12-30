@@ -11,6 +11,7 @@ mod boot_5;
 mod boot_6;
 pub(crate) mod boot_6_exit;
 pub(crate) mod boot_6_rom;
+mod boot_6_supply;
 mod boot_7;
 mod boot_8;
 mod boot_9;
