@@ -1,12 +1,14 @@
 //! `LVL-3` I2C translator that the thresholds may make unnecessary
 
 use super::level_links::rail;
+use crate::io::net_pulls;
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::i2c::{BusIdx, Node};
 use erc_analysis::value::format_si;
+use erc_model::part_data::PullSide;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -46,6 +48,8 @@ struct Side {
     bus: BusIdx,
     rail: NetId,
     volts: f64,
+    /// The pins of the translator with the pull-ups, when they are inside it
+    inner: Vec<PinId>,
 }
 
 /// The high threshold of a pin on SCL or SDA, from a datasheet
@@ -68,7 +72,7 @@ impl Check for Lvl3 {
             .iter()
             .filter_map(|translator| {
                 let [a, b] = translator.sides;
-                let (a, b) = (side(cx, a)?, side(cx, b)?);
+                let (a, b) = (side(cx, translator, a)?, side(cx, translator, b)?);
                 let (low, high) = if a.volts < b.volts { (a, b) } else { (b, a) };
                 let highest = low.volts * (1.0 - cx.param(&META, "margin"));
                 if high.volts <= low.volts {
@@ -124,20 +128,55 @@ fn segment(cx: &Ctx, bus: BusIdx) -> BTreeSet<BusIdx> {
         .unwrap_or_else(|| BTreeSet::from([bus]))
 }
 
-/// The one rail a side of a translator is pulled up to; `None` without pull-ups on the board, with several, or
-/// without a voltage
-fn side(cx: &Ctx, bus: BusIdx) -> Option<Side> {
+/// The one rail a side of a translator is pulled up to, by resistors or inside the translator; `None` without
+/// pull-ups, with several rails, or without a voltage
+fn side(cx: &Ctx, translator: &Translator, bus: BusIdx) -> Option<Side> {
     let rails: BTreeSet<NetId> = cx
         .i2c()
         .pull_ups(&segment(cx, bus))
         .into_iter()
         .map(|(_, pull_up)| pull_up.rail)
         .collect();
-    let rail = *rails.first()?;
+    let Some(&rail) = rails.first() else {
+        return inner_side(cx, translator, bus);
+    };
     (rails.len() == 1).then_some(Side {
         bus,
         rail,
         volts: cx.power_tree().volts(rail)?,
+        inner: Vec::new(),
+    })
+}
+
+/// A side without a pair of resistors whose two lines have a pull-up inside the translator, by the part data. A
+/// resistor from either line to another rail leaves the level open.
+fn inner_side(cx: &Ctx, translator: &Translator, bus: BusIdx) -> Option<Side> {
+    let b = cx.board();
+    let lines = cx.i2c().segment_nets(&segment(cx, bus));
+    let mut inner = Vec::new();
+    let mut rails = Vec::new();
+    for line in &lines {
+        let pin = line
+            .iter()
+            .flat_map(|net| net_pins(b, *net))
+            .find(|pin| translator.parts.contains(&b.pin(*pin).part))?;
+        let pull = cx.pins().get(pin)?.pull.as_ref()?;
+        if pull.value.side != PullSide::Up {
+            return None;
+        }
+        inner.push(pin);
+        rails.push(rail(cx, pin)?);
+    }
+    let own = rails.first()?;
+    let elsewhere = lines.iter().flatten().any(|net| {
+        let pulls = net_pulls(cx, *net);
+        !pulls.switched.is_empty() || pulls.up.iter().any(|pull| pull.to != own.net)
+    });
+    (rails.iter().all(|r| r.net == own.net) && !elsewhere).then_some(Side {
+        bus,
+        rail: own.net,
+        volts: own.volts,
+        inner,
     })
 }
 
@@ -227,6 +266,15 @@ fn finding(
             );
         }
         f = f.input(name(side), side.volts);
+        for pin in &side.inner {
+            if let Some(pull) = cx.pins().get(*pin).and_then(|p| p.pull.as_ref()) {
+                f = f.fact(
+                    b.pin_name(*pin),
+                    "pull-up inside the part",
+                    pull.source.clone(),
+                );
+            }
+        }
     }
     for t in thresholds {
         let pin = b.pin_name(t.pin);
@@ -238,8 +286,13 @@ fn finding(
             )
             .input(format!("{pin}.VIH"), t.volts);
     }
+    let own = if low.inner.is_empty() {
+        ""
+    } else {
+        " with resistors of its own"
+    };
     f.fix(format!(
-        "pull the whole bus up to {} and drop {who}, with a note on the sheet that a later part must accept that level",
+        "pull the whole bus up to {}{own} and drop {who}, with a note on the sheet that a later part must accept that level",
         name(low)
     ))
     .build()
@@ -261,6 +314,18 @@ mod tests {
                 "LVL-3:net /SCL_AUX_H|net /SDA_AUX_H|part Q1|part Q2",
                 "LVL-3:net /SCL_PWR_H|net /SDA_PWR_H|part U1"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn pull_ups_inside_the_translator() {
+        // Both sides of U2, a TXS0102, have only its pull-ups, and the converter U3 behind it reads 1.2 V as high.
+        // Kept: U4, as the expander U5 wants 0.7 of 3.3 V; U6, with a resistor from one line to a third rail
+        let found = crate::testing::fingerprints(&super::Lvl3, "lvl-3_inner_pull_ups");
+        assert_eq!(
+            found,
+            ["LVL-3:net /SCL_PWR_H|net /SDA_PWR_H|part U2"],
             "{found:?}"
         );
     }

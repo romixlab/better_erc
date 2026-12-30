@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `SER-21`: Transistors between RTS, DTR and an MCU that cannot reset it or start its bootloader; channels of an FT2232H.
+- `LVL-3`: Translators whose only pull-ups are inside them, such as the TXS0102, are judged too.
 - `I2C-5`: Collisions that no setting of an address pin on a jumper or a controller avoids.
 - `GND-6`: The working voltage of isolation parts against `intent.isolation_working_voltage`; ratings of ISOM8600, TLP2270 and VO1400AEF.
 - Part data: `reset_capacitor` for reset inputs that take no capacitor straight on the pin, with the PIC32 and AM62x.
