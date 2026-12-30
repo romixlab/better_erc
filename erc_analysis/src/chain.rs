@@ -580,7 +580,11 @@ impl<'a> Circuit<'a> {
     fn volts(self, path: &Path) -> Option<f64> {
         let mut gain = Some(1.0);
         for stage in &path.stages {
-            if let Some(volts) = self.tree.volts(stage.output) {
+            let stated = || {
+                let entry = self.data.get(&stage.part?)?;
+                entry.data.figures.get("reference_voltage")?.typ
+            };
+            if let Some(volts) = self.tree.volts(stage.output).or_else(stated) {
                 return Some(volts * gain?);
             }
             gain = gain.zip(stage.gain).map(|(a, b)| a * b);
