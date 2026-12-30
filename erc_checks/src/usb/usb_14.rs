@@ -398,4 +398,95 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn every_weak_charging_port_is_named() {
+        const P: &str = "passive";
+        const I: &str = "input";
+        const IO: &str = "bidirectional";
+        const IN: &str = "power_in";
+        const OUT: &str = "power_out";
+        // R1 and R2 let the hub offer charging at J1 and J2; R3 and R4 set the limits of U2 and U3 below 1.5 A
+        let design = crate::testing::netlist(&[
+            (
+                "U1",
+                "Interface_USB:USB2514B",
+                "USB2514B",
+                &[
+                    ("VDD33", IN, "+3V3"),
+                    ("VSS", IN, "GND"),
+                    ("SCL/SMBCLK/CFG_SEL0", IO, "/SEL0"),
+                    ("USBDM_DN1/PRT_DIS_M1", IO, "/DM_1"),
+                    ("USBDP_DN1/PRT_DIS_P1", IO, "/DP_1"),
+                    ("PRTPWR1/BC_EN1", IO, "/PWR_1"),
+                    ("USBDM_DN2/PRT_DIS_M2", IO, "/DM_2"),
+                    ("USBDP_DN2/PRT_DIS_P2", IO, "/DP_2"),
+                    ("PRTPWR2/BC_EN2", IO, "/PWR_2"),
+                ],
+            ),
+            (
+                "U2",
+                "Power_Management:AP22652",
+                "AP22652",
+                &[
+                    ("IN", IN, "+5V"),
+                    ("EN", I, "/PWR_1"),
+                    ("ILIM", P, "/LIM_1"),
+                    ("OUT", OUT, "/VPORT_1"),
+                    ("GND", IN, "GND"),
+                ],
+            ),
+            (
+                "J1",
+                "Connector:USB_A",
+                "USB_A",
+                &[
+                    ("VBUS", P, "/VPORT_1"),
+                    ("D-", IO, "/DM_1"),
+                    ("D+", IO, "/DP_1"),
+                    ("GND", P, "GND"),
+                ],
+            ),
+            ("R1", "Device:R", "10k", &[("~", P, "+3V3"), ("~", P, "/PWR_1")]),
+            ("R3", "Device:R", "30k", &[("~", P, "/LIM_1"), ("~", P, "GND")]),
+            (
+                "U3",
+                "Power_Management:AP22652",
+                "AP22652",
+                &[
+                    ("IN", IN, "+5V"),
+                    ("EN", I, "/PWR_2"),
+                    ("ILIM", P, "/LIM_2"),
+                    ("OUT", OUT, "/VPORT_2"),
+                    ("GND", IN, "GND"),
+                ],
+            ),
+            (
+                "J2",
+                "Connector:USB_A",
+                "USB_A",
+                &[
+                    ("VBUS", P, "/VPORT_2"),
+                    ("D-", IO, "/DM_2"),
+                    ("D+", IO, "/DP_2"),
+                    ("GND", P, "GND"),
+                ],
+            ),
+            ("R2", "Device:R", "10k", &[("~", P, "+3V3"), ("~", P, "/PWR_2")]),
+            ("R4", "Device:R", "30k", &[("~", P, "/LIM_2"), ("~", P, "GND")]),
+            ("R5", "Device:R", "10k", &[("~", P, "/SEL0"), ("~", P, "GND")]),
+        ]);
+        let report = crate::run_with(&[&super::Usb14], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        let charging: Vec<_> = found
+            .iter()
+            .filter(|f| f.message.contains("offer charging"))
+            .collect();
+        let [charging] = &charging[..] else {
+            panic!("one finding: {found:?}");
+        };
+        for part in ["at J1", "U2 gives", "at J2", "U3 gives"] {
+            assert!(charging.message.contains(part), "{}", charging.message);
+        }
+    }
 }

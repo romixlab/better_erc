@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- `USB-14` names every charging port behind a power switch that is too weak, not only the first.
 - `LAY-5` takes the fills of two ground zones that meet as one piece of copper.
 - `LAY-6` and `LAY-9` know how far a curved board edge reaches.
 - `LAY-19` finds marking codes in the drawing that have a date letter or a sign.

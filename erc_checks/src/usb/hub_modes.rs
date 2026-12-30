@@ -247,52 +247,89 @@ pub(super) fn disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     )
 }
 
-/// A port that its strap lets charge a device, behind a power switch that gives less than the hub asks for
+/// The ports that their straps let charge a device, each behind a power switch that gives less than the hub asks for
 pub(super) fn charging_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     let charging = hub.data.charging.as_ref()?;
     if !hub.reads_straps(cx) {
         return None;
     }
     let b = cx.board();
-    let (strap, connector, switch, amps, entry) = charging
-        .pins
-        .iter()
-        .zip(&hub.data.ports)
-        .filter(|(strap, _)| hub.reads(cx, strap) == Some(true))
-        .find_map(|(strap, lines)| {
-            let connector = hub.reached(cx, lines).connectors.into_iter().next()?;
-            let near = joined(cx, vbus_contacts(cx, connector), false);
-            let switch = near.iter().find_map(|n| cx.power_tree().made_by(*n))?.part;
-            let entry = cx.part_data().get(switch)?;
-            let amps = most_amps(cx, switch, entry)?;
-            (amps < charging.amps).then_some((hub.pin(cx, strap)?, connector, switch, amps, entry))
-        })?;
     let name = &b.part(hub.part).designator;
-    let who = &b.part(switch).designator;
-    Some(
-        hub.finding(cx, "charging")
-            .severity(Severity::Warning)
-            .related_pins([strap])
-            .related_parts([connector, switch])
-            .fact(
+    let mut said = Vec::new();
+    let mut found = hub.finding(cx, "charging").severity(Severity::Warning);
+    let mut switches = BTreeSet::new();
+    let ports = charging.pins.iter().zip(&hub.data.ports);
+    for (strap, lines) in ports.filter(|(strap, _)| hub.reads(cx, strap) == Some(true)) {
+        let Some(weak) = weak_switch(cx, hub, strap, lines, charging.amps) else {
+            continue;
+        };
+        let who = &b.part(weak.switch).designator;
+        let amps = weak.amps;
+        said.push(format!(
+            "{} lets {name} offer charging at {}, where a device may take {} A, but {who} gives {amps:.2} A at most",
+            pin_list(cx, &[weak.strap]),
+            b.part(weak.connector).designator,
+            charging.amps
+        ));
+        found = found
+            .related_pins([weak.strap])
+            .related_parts([weak.connector, weak.switch]);
+        // One switch can feed several ports
+        if switches.insert(weak.switch) {
+            found = found.fact(
                 format!("{who} highest current"),
                 format!("{amps:.2} A"),
                 Provenance::PartDb {
-                    file: entry.file.clone(),
-                    entry: entry.entry.clone(),
+                    file: weak.entry.file.clone(),
+                    entry: weak.entry.entry.clone(),
                 },
-            )
+            );
+        }
+    }
+    if said.is_empty() {
+        return None;
+    }
+    Some(
+        found
             .input("charging current", charging.amps)
             .message(format!(
-                "{} lets {name} offer charging at {}, where a device may take {} A, but {who} gives {amps:.2} A at \
-                 most: the port turns off when a phone starts to charge",
-                pin_list(cx, &[strap]),
-                b.part(connector).designator,
-                charging.amps
+                "{}: the port turns off when a phone starts to charge",
+                said.join("; ")
             ))
             .fix("a power switch and a limit for the charging current, or the strap left low")
             .build(),
     )
+}
+
+/// The power switch of a port that gives less than charging takes
+struct WeakSwitch<'a> {
+    strap: PinId,
+    connector: PartId,
+    switch: PartId,
+    amps: f64,
+    entry: &'a PartEntry,
+}
+
+/// The switch that feeds the port on `lines`, when it gives less than `needed` amperes
+fn weak_switch<'a>(
+    cx: &'a Ctx,
+    hub: &Hub,
+    strap: &str,
+    lines: &[String],
+    needed: f64,
+) -> Option<WeakSwitch<'a>> {
+    let connector = hub.reached(cx, lines).connectors.into_iter().next()?;
+    let near = joined(cx, vbus_contacts(cx, connector), false);
+    let switch = near.iter().find_map(|n| cx.power_tree().made_by(*n))?.part;
+    let entry = cx.part_data().get(switch)?;
+    let amps = most_amps(cx, switch, entry)?;
+    (amps < needed).then_some(WeakSwitch {
+        strap: hub.pin(cx, strap)?,
+        connector,
+        switch,
+        amps,
+        entry,
+    })
 }
 
 /// The highest current a power switch gives: its rating, or the limit that the resistor at its limit pin sets
