@@ -93,10 +93,19 @@ pub(super) fn is_compared(cx: &Ctx, part: PartId, names: &BTreeMap<String, Strin
     compared(cx, part, names).is_some_and(|pins| !pins.is_empty())
 }
 
+/// Whether a pad is open inside the part and the symbol repeats on it the end of a pad that is drawn right
+fn is_repeated(pins: &[Compared], c: &Compared) -> bool {
+    let is_open = c.real.iter().all(|(t, _)| *t == Terminal::Open);
+    is_open
+        && pins
+            .iter()
+            .any(|o| alike(&o.drawn, &c.drawn) && alike(&o.drawn, &o.real))
+}
+
 /// The pins whose name tells another end than the datasheet does, `pad 1 is D in the symbol and G in the datasheet`
 fn misplaced(cx: &Ctx, pins: &[Compared]) -> Vec<String> {
     pins.iter()
-        .filter(|c| !alike(&c.drawn, &c.real))
+        .filter(|c| !alike(&c.drawn, &c.real) && !is_repeated(pins, c))
         .map(|c| {
             let pin = cx.board().pin(c.pin);
             format!(
@@ -266,6 +275,27 @@ pub(super) fn turned_round(cx: &Ctx, part: PartId, first: FirstPad) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ends_repeated_on_open_pads() {
+        let of = |names: [(&str, &'static str); 3]| -> Vec<Compared<'static>> {
+            names
+                .into_iter()
+                .enumerate()
+                .map(|(i, (drawn, real))| Compared {
+                    pin: PinId::from_index(i),
+                    drawn: ends(drawn, Family::Diode).unwrap(),
+                    real: ends(real, Family::Diode).unwrap(),
+                    real_name: real,
+                })
+                .collect()
+        };
+        let twice = of([("A", "A"), ("A", "NC"), ("K", "K")]);
+        assert!(is_repeated(&twice, &twice[1]));
+        // The anode is on the open pad alone
+        let moved = of([("K", "A"), ("A", "NC"), ("K", "K")]);
+        assert!(!is_repeated(&moved, &moved[1]) && !is_repeated(&moved, &moved[0]));
+    }
 
     #[test]
     fn names_with_a_pin_order() {

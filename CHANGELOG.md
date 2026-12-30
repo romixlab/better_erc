@@ -78,6 +78,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
 - Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
 - Part data states that supplies may come up in any order, with `any_supply_order`: TUSB8041 (CFG-5).
+- Symbols that repeat a pin name on a pad open inside the part are no longer reported (LIB-1, LIB-11).
+- Negative rails are checked on boards whose rail names state no voltage (NAME-11).
+- Lead counts of order codes are compared without part data (BOM-23).
 - The T8 FPGA in BGA49 and BGA81 has its supply order in the part data (SEQ-7).
 - A controller whose own firmware switches its supply through a transistor or load switch is listed (LOGIC-5).
 - The total current of SN74AC595, SN74LVC595A, SN74LVC125A and TCA6408A is checked (LOGIC-4).

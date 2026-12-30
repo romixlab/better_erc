@@ -226,19 +226,48 @@ fn other_package(cx: &Ctx, part: PartId, pinouts: &[&OtherPinout]) -> Finding {
 /// datasheet's name: `U1.2 (Y), A in the datasheet`. A name that the datasheet has nowhere is another way to write it.
 fn at_other_pads(cx: &Ctx, part: PartId, names: &BTreeMap<String, String>) -> Vec<(PinId, String)> {
     let b = cx.board();
-    b.part(part)
-        .pins
+    let pins = &b.part(part).pins;
+    let drawn: Vec<(&str, &str)> = pins
         .iter()
-        .filter_map(|&pin| {
-            let real = names.get(&b.pin(pin).number)?;
-            let (here, there) = (functions(&b.pin(pin).name), functions(real));
-            let elsewhere = names
-                .values()
-                .any(|name| !functions(name).is_disjoint(&here));
-            (!there.is_empty() && here.is_disjoint(&there) && elsewhere)
-                .then(|| (pin, real.clone()))
+        .map(|&pin| (b.pin(pin).number.as_str(), b.pin(pin).name.as_str()))
+        .collect();
+    pins.iter()
+        .zip(&drawn)
+        .filter_map(|(&pin, (number, name))| {
+            let real = real_name(&drawn, number, name, names)?;
+            Some((pin, real.to_owned()))
         })
         .collect()
+}
+
+/// The datasheet's name of the pad `number` when the symbol, whose pins are `drawn`, gives it the name of another pad.
+/// A pad that is open inside the part may repeat the name of a pad that is drawn right: on an ESD array a line goes
+/// straight through both.
+fn real_name<'n>(
+    drawn: &[(&str, &str)],
+    number: &str,
+    name: &str,
+    names: &'n BTreeMap<String, String>,
+) -> Option<&'n str> {
+    let real = names.get(number)?;
+    let (here, there) = (functions(name), functions(real));
+    let elsewhere = names
+        .values()
+        .any(|name| !functions(name).is_disjoint(&here));
+    if there.is_empty() || !here.is_disjoint(&there) || !elsewhere {
+        return None;
+    }
+    let is_drawn_right = || {
+        drawn.iter().any(|(number, name)| {
+            let drawn = functions(name);
+            !drawn.is_disjoint(&here)
+                && names
+                    .get(*number)
+                    .is_some_and(|real| !functions(real).is_disjoint(&drawn))
+        })
+    };
+    let is_repeated = there == functions("NC") && is_drawn_right();
+    (!is_repeated).then_some(real.as_str())
 }
 
 /// The finding of a part whose symbol has names of its datasheet at other pads. The ends of transistors, diodes and
@@ -318,7 +347,8 @@ inventory::submit!(Registered(&Lib1));
 
 #[cfg(test)]
 mod tests {
-    use super::functions;
+    use super::{functions, real_name};
+    use std::collections::BTreeMap;
 
     // U1, U2: one part number, pin 3 PG and PGOOD. U3, U4: one part number, names that differ in case, an
     // active-low mark and an added function only (right). U5: the symbol of the standard pinout with a part number of
@@ -340,6 +370,29 @@ mod tests {
             crate::testing::fingerprints(&super::Lib1, "lib-1_other_pads"),
             ["LIB-1:part U1"]
         );
+    }
+
+    #[test]
+    fn names_repeated_on_open_pads() {
+        let pads = [("1", "IO1"), ("2", "IO2"), ("3", "GND"), ("4", "NC")];
+        let names: BTreeMap<String, String> = pads
+            .map(|(pad, name)| (pad.to_owned(), name.to_owned()))
+            .into();
+        let astray = |drawn: &[(&str, &str)]| -> Vec<String> {
+            drawn
+                .iter()
+                .filter(|(number, name)| real_name(drawn, number, name, &names).is_some())
+                .map(|(number, _)| (*number).to_owned())
+                .collect()
+        };
+        // The line goes straight through pads 1 and 4
+        let through = [("1", "IO1"), ("2", "IO2"), ("3", "GND"), ("4", "IO1")];
+        assert!(astray(&through).is_empty());
+        // The line is on the open pad alone
+        let moved = [("1", "NC"), ("2", "IO2"), ("3", "GND"), ("4", "IO1")];
+        assert_eq!(astray(&moved), ["1", "4"]);
+        let changed = [("1", "IO2"), ("2", "IO1"), ("3", "GND"), ("4", "NC")];
+        assert_eq!(astray(&changed), ["1", "2"]);
     }
 
     #[test]
