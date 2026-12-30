@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Fixed
+
+- A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

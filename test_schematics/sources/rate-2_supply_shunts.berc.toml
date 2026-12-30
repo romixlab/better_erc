@@ -1,0 +1,6 @@
+[nets."+VIN"]
+voltage = { min = 5, max = 28 }
+[nets."+VIN_S"]
+voltage = { min = 5, max = 28 }
+[nets."+VIN_F"]
+voltage = { min = 5, max = 28 }

@@ -12,6 +12,7 @@ pub(crate) mod dielectric;
 use crate::Ctx;
 use crate::finding::Finding;
 use crate::meta::{CheckMeta, Param, Severity};
+use erc_analysis::feed::MAX_FEED_OHMS;
 use erc_analysis::passive_tech::{self, Passive, PassiveKind};
 use erc_analysis::power::{GroundKind, Power};
 use erc_analysis::value::format_si;
@@ -306,9 +307,45 @@ fn across_grounds(power: &Power, a: erc_model::NetId, b: erc_model::NetId) -> bo
         && (group(a) != group(b) || group(a).is_none())
 }
 
+/// The resistance below which a resistor between two nets of known voltage is a shunt or a link, not a load, Ω: it
+/// holds no such voltage apart. `RATE-3` judges a shunt by its current, `SHORT-4` one from a rail to a ground.
+const LOAD_OHMS_MIN: f64 = 1.0;
+
+/// How the voltages of a part's two nets go together
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Ends {
+    /// Each net moves in its range on its own
+    Apart,
+    /// The part carries one supply on to the other, so both are at the high or at the low end of their ranges
+    Together,
+}
+
+/// How the ends of a part between `a` and `b` go together; `None` for a resistor too small to hold two voltages apart
+fn ends(cx: &Ctx, p: PartId, a: erc_model::NetId, b: erc_model::NetId) -> Option<Ends> {
+    if !cx.classes().get(p).is_resistor() {
+        return Some(Ends::Apart);
+    }
+    let value = cx.values().get(p);
+    let Some(ohms) = value.value.filter(|_| value.unit == Some(Unit::Ohm)) else {
+        return Some(Ends::Apart);
+    };
+    if ohms < LOAD_OHMS_MIN {
+        return None;
+    }
+    let power = cx.power();
+    let in_series = ohms <= MAX_FEED_OHMS && !power.is_ground(a) && !power.is_ground(b);
+    Some(if in_series {
+        Ends::Together
+    } else {
+        Ends::Apart
+    })
+}
+
 /// The working voltage of a two-terminal part: its `Vworking` field, else the larger difference between the
 /// voltages of its two nets (a rail's range when the project states one, 0 V for a ground). `None` when neither
 /// is known, and between two grounds that nothing joins, one of them isolated: the barrier takes what no net states.
+/// A resistor below [`LOAD_OHMS_MIN`] has none either, and one that passes a supply on (up to [`MAX_FEED_OHMS`]
+/// between two rails) sees the difference of the two high or the two low ends of their ranges.
 pub(crate) fn working_voltage(cx: &Ctx, p: PartId) -> Option<Working> {
     let reference = &cx.board().part(p).designator;
     if let Some(f) = field(cx, p, "Vworking") {
@@ -355,7 +392,10 @@ pub(crate) fn working_voltage(cx: &Ctx, p: PartId) -> Option<Working> {
     };
     let ((amin, amax), asrc) = range(a)?;
     let ((bmin, bmax), bsrc) = range(b)?;
-    let volts = (amax - bmin).abs().max((bmax - amin).abs());
+    let volts = match ends(cx, p, a, b)? {
+        Ends::Apart => (amax - bmin).abs().max((bmax - amin).abs()),
+        Ends::Together => (amax - bmax).abs().max((amin - bmin).abs()),
+    };
     let (na, nb) = (&board.net(a).name, &board.net(b).name);
     // The rail's source decides how sure the voltage is: a voltage read from a net name is an assumption
     let source = if asrc.is_estimate() || (power.is_ground(b) && !bsrc.is_estimate()) {

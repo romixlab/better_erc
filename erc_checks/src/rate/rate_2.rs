@@ -104,3 +104,31 @@ fn from_voltage(cx: &Ctx, p: PartId) -> Option<Stress> {
 }
 
 inventory::submit!(Registered(&Rate2));
+
+#[cfg(test)]
+mod tests {
+    use crate::testing::{fingerprints_with, with_lock, with_project};
+
+    #[test]
+    fn shunts_and_filters_between_supplies() {
+        // R4 from +5V to GND, R5 and R6 between two supplies are loads. Right: the 10 mΩ shunts R1 (both nets 5..28 V)
+        // and R3, and R2, 33 Ω to the filtered net of the same supply
+        let opts = crate::RunOptions {
+            parts: with_lock("rate-2_supply_shunts").parts,
+            ..with_project("rate-2_supply_shunts")
+        };
+        let found = fingerprints_with(&super::Rate2, "rate-2_supply_shunts", &opts);
+        assert_eq!(
+            found,
+            [
+                "RATE-2:item R4 Mpn1|part R4",
+                "RATE-2:item R5 Mpn1|part R5",
+                "RATE-2:item R6 Mpn1|part R6"
+            ],
+            "{found:?}"
+        );
+        // R2 has a rating of 25 V, less than 1.25 times the 23 V between the far ends of the two ranges
+        let found = fingerprints_with(&crate::rate::rate_9::Rate9, "rate-2_supply_shunts", &opts);
+        assert!(found.is_empty(), "{found:?}");
+    }
+}
