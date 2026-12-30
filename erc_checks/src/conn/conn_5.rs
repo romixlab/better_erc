@@ -189,4 +189,15 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn flat_cables() {
+        // The footprints do not state the rows. The pair on J1 has no ground beside it; right: the pair on J2
+        let found = crate::testing::fingerprints(&super::Conn5, "conn-5_flat_cable");
+        assert_eq!(
+            found,
+            ["CONN-5:net /DSI_D0_N|net /DSI_D0_P|part J1"],
+            "{found:?}"
+        );
+    }
 }

@@ -12,19 +12,19 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Text boxes, graphic lines, symbols.
+**Looks at.** Text boxes, free texts, graphic lines, symbols.
 
-**What it catches.** A note box about one part of its sheet that stands more than `beside` away from the part and has no leader. One candidate per sheet, with all such notes.
+**What it catches.** A note box or a free text about one part of its sheet that stands more than `beside` away from the part and has no leader, or one that ends at another part. One candidate per sheet, with all such notes.
 
 **Why it matters.** A note about a part that does not point at it makes the reader match references by eye.
 
-**How to check.** A note is about a part when its text starts with the part's reference, after its kind if it names one (`Critical: Q1 ...`), and names no other part of the sheet. The distance runs from the box to the nearest thing drawn of the part. A leader is a dotted or dashed line of any colour that starts on the box's border and ends away from any note box. A note that frames the part, or is grouped with it, needs none.
+**How to check.** A note is about a part when its text starts with the part's reference, after its kind if it names one (`Critical: Q1 ...`), and names no other part of the sheet. A free text of three words or fewer is a caption, no note. The distance runs from the note to the nearest thing drawn of the part. A leader is a dotted or dashed line of any colour that starts on the border of a note box and ends away from any note box, or that starts beside a free text and ends at a part, a label or a wire. It ends at another part when that part, and not the note's, is within a grid step of its tip. A note that frames the part, or is grouped with it, needs none.
 
 The default of `beside` (10 mm) is a chosen value, not taken from a standard.
 
-**Fix.** Draw a dotted leader from the note box to the part, or move the note beside it.
+**Fix.** Draw a dotted leader from the note to the part, or move the note beside it.
 
-**Scope.** Notes that only mention a part, name several, or start as a list are left out, and so are free texts and notes about a block. Where the leader ends is not checked here.
+**Scope.** Notes that only mention a part, name several, or start as a list are left out, and so are notes about a block. A leader that ends at a wire or a label is taken as right.
 
 <!-- berc:generated (written by `just book`) -->
 

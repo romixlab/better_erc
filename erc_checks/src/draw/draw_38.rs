@@ -81,7 +81,7 @@ fn runs_through(leg: Segment, item: &Item, inset: i64) -> bool {
     }
 }
 
-/// What a leader runs through, in the scene's order, without its note box and what it points at
+/// What a leader runs through, in the scene's order, without its note and what it points at
 fn crossed<'s>(scene: &'s Scene, leader: &Leader, limits: Limits) -> Vec<&'s Item> {
     let Some(tip) = leader.tip() else {
         return Vec::new();
@@ -122,7 +122,7 @@ impl Check for Draw38 {
         &META
     }
 
-    /// Per note box, what its leaders run through
+    /// Per note, what its leaders run through
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let limits = Limits {
             target: nm(cx, &META, &TARGET_REACH),
@@ -207,5 +207,15 @@ mod tests {
             over_part.message
         );
         assert!(!over_part.message.contains("R4"), "{}", over_part.message);
+    }
+
+    #[test]
+    fn leaders_of_free_texts_and_tables() {
+        // The leaders of a text and of a table run through a wire. Right: a leader past everything, a broken line
+        // under a text that ends at nothing, though it runs through a wire
+        let found = fingerprints(&Draw38, "draw-38_texts_and_tables");
+        assert_eq!(found.len(), 2, "{found:?}");
+        assert!(found[0].starts_with("DRAW-38:item table"), "{found:?}");
+        assert_eq!(found[1], "DRAW-38:item text \"Text over a wire\"|sheet /");
     }
 }

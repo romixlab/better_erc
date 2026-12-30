@@ -1,0 +1,9 @@
+[docs]
+FFC2A32 = "Global Connector Technology FFC2A32, drawing revision A7, 6 November 2025"
+
+[[part]]
+name = "FFC2A32"
+match = ["FFC2A32-*"]
+
+[part.figures]
+contact_current = { max = 0.5, doc = "FFC2A32 p. 1, 60 contacts powered" }

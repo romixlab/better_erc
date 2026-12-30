@@ -1,0 +1,9 @@
+[docs]
+XT30PW-M = "Changzhou Amass XT30PW-M, V1.2"
+
+[[part]]
+name = "XT30PW-M"
+match = ["XT30PW-M*"]
+
+[part.figures]
+contact_current = { max = 15, doc = "XT30PW-M p. 1, RC" }

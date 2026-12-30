@@ -24,7 +24,7 @@
 
 A ground is beside a line when it is on the next contact along the row, straight across the rows, or next in number, which is the next conductor of a ribbon cable. For a pair one ground beside either line is enough. All pairs and lines without one on a connector are one finding.
 
-Not judged: connectors whose pins a standard fixes, connectors whose numbering the names do not give (more than two rows, two-row families without a numbering in the symbol name), and pairs of other kinds without a stated speed, USB 2.0 and Ethernet among them.
+Not judged: connectors whose pins a standard fixes, connectors whose numbering the names do not give (more than two rows, two-row families without a numbering in the symbol name, footprints without a size but for a flat cable connector with a `Conn_01x..` symbol), and pairs of other kinds without a stated speed, USB 2.0 and Ethernet among them.
 
 **Fix.** Signal-ground-signal or pair-ground-pair pinouts (G-S-S-G for differential); for ribbon cables every other conductor ground for fast lines; a connector made for the data rate when the pin count runs out.
 

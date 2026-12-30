@@ -1,5 +1,6 @@
 //! The debug pins of a part (SWD, JTAG), and what holds a pin's level while no probe is connected
 
+use super::pin_reach;
 use crate::meta::CheckMeta;
 use crate::mux::pin_names;
 use crate::text::{and_list, pin_list};
@@ -57,6 +58,23 @@ impl DebugPort {
             .iter()
             .filter(move |(_, l)| *l == line)
             .map(|(pin, _)| *pin)
+    }
+
+    /// The connectors that each carry the whole JTAG port: TMS, TCK, TDI and TDO
+    pub(crate) fn jtag_connectors(&self, cx: &Ctx) -> BTreeSet<PartId> {
+        let b = cx.board();
+        let connectors = |line: DebugLine| -> BTreeSet<PartId> {
+            self.of_line(line)
+                .flat_map(|pin| pin_reach(cx, pin))
+                .map(|reach| b.pin(reach.pin).part)
+                .filter(|part| cx.classes().get(*part).is_connector())
+                .collect()
+        };
+        let others = [DebugLine::Clock, DebugLine::Tdi, DebugLine::Tdo].map(connectors);
+        connectors(DebugLine::Data)
+            .into_iter()
+            .filter(|part| others.iter().all(|set| set.contains(part)))
+            .collect()
     }
 }
 

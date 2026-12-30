@@ -1,4 +1,4 @@
-//! What `DBG-9` and `DBG-13` share: the nets that are one supply, joined by parts that carry it on
+//! What `DBG-6`, `DBG-9`, `DBG-13` and `ERR-1` share: the nets that are one supply, joined by parts that carry it on
 
 use crate::Ctx;
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
@@ -21,6 +21,6 @@ pub(super) fn carries(link: &Link) -> bool {
 }
 
 /// `nets` and the nets joined to them by parts that carry a supply on
-pub(super) fn supply(cx: &Ctx, nets: impl IntoIterator<Item = NetId>) -> BTreeSet<NetId> {
+pub(crate) fn supply(cx: &Ctx, nets: impl IntoIterator<Item = NetId>) -> BTreeSet<NetId> {
     cx.feeds().region(nets, &carries).into_keys().collect()
 }

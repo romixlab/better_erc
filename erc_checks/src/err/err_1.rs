@@ -1,5 +1,6 @@
 //! `ERR-1` Known hardware erratum touches this circuit
 
+use super::err_1_mcu::{backup_supply, jtag_without_reset, own_reference_beside_signal, phy_on};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -88,13 +89,13 @@ fn fixed(cx: &Ctx, part: PartId, erratum: &Erratum) -> bool {
 }
 
 /// The circuit an erratum shows in, as found on the board
-struct Circuit {
+pub(super) struct Circuit {
     /// The pins of the part it is about
-    pins: Vec<PinId>,
+    pub pins: Vec<PinId>,
     /// The other parts the text names
-    parts: BTreeSet<PartId>,
+    pub parts: BTreeSet<PartId>,
     /// What the pins do, to read after their list
-    text: String,
+    pub text: String,
 }
 
 fn circuit(cx: &Ctx, part: PartId, when: &ErratumWhen) -> Option<Circuit> {
@@ -108,6 +109,17 @@ fn circuit(cx: &Ctx, part: PartId, when: &ErratumWhen) -> Option<Circuit> {
             bus_without_held_reset(cx, part, bus, reset)
         }
         ErratumWhen::I2cController => i2c_controller(cx, part),
+        ErratumWhen::JtagWithoutReset { reset } => jtag_without_reset(cx, part, reset),
+        ErratumWhen::OwnReferenceBesideSignal { reference, signal } => {
+            own_reference_beside_signal(cx, part, reference, signal)
+        }
+        ErratumWhen::BackupSupply {
+            backup,
+            supply,
+            crystal,
+            shared,
+        } => backup_supply(cx, part, backup, supply, crystal, *shared),
+        ErratumWhen::PhyOn { pins } => phy_on(cx, part, pins),
     }
 }
 
@@ -205,15 +217,13 @@ fn held_low(cx: &Ctx, net: NetId, ohms_max: f64) -> bool {
         .any(|path| path.ohms.is_none_or(|ohms| ohms <= ohms_max))
 }
 
-/// The signal pins that something beside passives is on, when the part runs a crystal on the crystal pins
-fn beside_crystal(
+/// The pins of `names` that the part runs a crystal on, and the crystals there
+pub(super) fn crystals_at(
     cx: &Ctx,
     part: PartId,
-    crystal: &[String],
-    signal: &[String],
-) -> Option<Circuit> {
-    let view = cx.view();
-    let runs: Vec<PinId> = named_pins(view, part, crystal)
+    names: &[String],
+) -> (Vec<PinId>, BTreeSet<PartId>) {
+    let runs: Vec<PinId> = named_pins(cx.view(), part, names)
         .into_iter()
         .filter(|pin| {
             matches!(
@@ -230,14 +240,31 @@ fn beside_crystal(
         .map(|pin| b.pin(pin).part)
         .filter(|p| cx.classes().get(*p) == PartClass::Crystal)
         .collect();
-    let pins: Vec<PinId> = named_pins(view, part, signal)
+    (runs, crystals)
+}
+
+/// The pins of `names` that carry a signal
+pub(super) fn signal_pins(cx: &Ctx, part: PartId, names: &[String]) -> Vec<PinId> {
+    named_pins(cx.view(), part, names)
         .into_iter()
         .filter(|pin| {
-            b.pin(*pin)
+            cx.board()
+                .pin(*pin)
                 .net
                 .is_some_and(|net| carries_signal(cx, part, net))
         })
-        .collect();
+        .collect()
+}
+
+/// The signal pins that something beside passives is on, when the part runs a crystal on the crystal pins
+fn beside_crystal(
+    cx: &Ctx,
+    part: PartId,
+    crystal: &[String],
+    signal: &[String],
+) -> Option<Circuit> {
+    let (runs, crystals) = crystals_at(cx, part, crystal);
+    let pins = signal_pins(cx, part, signal);
     if crystals.is_empty() || pins.is_empty() {
         return None;
     }
@@ -373,6 +400,26 @@ mod tests {
                 "ERR-1:part U10",
                 "ERR-1:part U4",
                 "ERR-1:part U7"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn errata_of_the_mcu_pins() {
+        // U1: PB4 drives a transistor beside a JTAG connector. U4: only a capacitor on VREF+, and PB10 is in use. U7: a
+        // 32 kHz crystal and VBAT on VDD. U9: a PHY on PC2_C and PC3_C, and VBAT on a cell beside the crystal. Right:
+        // U2 (PB4 is NJTRST), U3 (SWD only), U5 (VREF+ on the supply), U6 (no signal on PB10 and PB13), U8 (VBAT on a
+        // cell), U11 (a transistor on PC2_C)
+        let found = crate::testing::fingerprints(&super::Err1, "err-1_mcu_errata");
+        assert_eq!(
+            found,
+            [
+                "ERR-1:part U1",
+                "ERR-1:part U4",
+                "ERR-1:part U7",
+                "ERR-1:part U9",
+                "ERR-1:part U9"
             ],
             "{found:?}"
         );

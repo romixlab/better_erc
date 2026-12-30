@@ -12,15 +12,15 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pads of the test points on the board (width, spacing, mask layers), and what probes them, from the project file.
+**Looks at.** The pads of the test points on the board (width, spacing, mask layers), the height of the parts by their 3D models, and what probes them, from the project file.
 
-**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, and test pads under solder mask.
+**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, test pads under solder mask, and, for a fixture, test points beside a tall part.
 
 **Why it matters.** A test point the fixture cannot hit reliably is worse than none: it gives intermittent failures on good boards. Spring probes on a bed of nails need pad size and pitch matched to the probe type; flying probes allow less but still have limits. Hand probing at the bench needs a pad large enough not to slip onto the neighbour.
 
 **Example.** 0.6 mm test pads at 1.27 mm pitch next to a 6 mm tall electrolytic on a board meant for a bed-of-nails fixture with standard 2.54 mm probes: half the pads need the expensive fine-pitch probes and two cannot be reached.
 
-**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. Distances to tall parts need a look by eye.
+**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. For a `fixture`, a test point whose centre is closer than `tall_gap` (2.54 mm, a chosen value) to a part higher than `tall_part` on its side is a finding too, one for each tall part. The limit of 5 mm is PCBCart's. Heights come from the 3D models of the footprints, so this part runs only with `read = "yes"` under `[libraries]`; a part without a readable STEP model is not judged.
 
 **Fix.** Bigger pads, more spacing, test points away from tall parts, mask open; agree the fixture type with the assembler before layout.
 

@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Memory parts and MCU features, firmware plan.
+**Looks at.** The memories and card sockets of the board, and the backup supply pin (VBAT) of its MCUs.
 
 **What it catches.** A design with no place to keep a crash record across a reset or power cycle: no backup registers kept alive, no FRAM or EEPROM, no flash pages set aside.
 
@@ -16,7 +16,7 @@
 
 **Example.** A motor controller that browns out and resets in the field: without a stored reset cause, support cannot tell a brown-out from a watchdog from a hard fault.
 
-**How to check.** A judgement on the firmware plan; better_erc can at most report whether a backup supply pin (VBAT) is wired and whether a small non-volatile memory exists.
+**How to check.** better_erc lists the MCUs whose VBAT is on their main supply, on a board without an EEPROM, FRAM, flash or card socket, as candidates. An MCU without a VBAT pin is not judged. The rest is a judgement on the firmware plan: pages of the MCU's own flash can hold the log, and no schematic shows them.
 
 **Fix.** Keep VBAT or the backup domain powered, add a small FRAM/EEPROM where a log must survive power cycles, and reserve flash pages for it.
 

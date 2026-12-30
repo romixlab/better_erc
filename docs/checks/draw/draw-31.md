@@ -14,17 +14,17 @@
 
 **Looks at.** The schematic drawing (geometry).
 
-**What it catches.** A sheet with two or more sections (groups of parts and wires separated by gaps of at least `drawing.section_gap`) that draw different circuits, and no heading anywhere on it. One candidate per sheet, with the first parts of each section.
+**What it catches.** A sheet with two or more sections (groups of parts and wires separated by gaps of at least `drawing.section_gap`) that draw different circuits, and no heading anywhere on it. One candidate per sheet, with the first parts of each section. Also the one section without a heading on a sheet where two or more others have their own.
 
 **Why it matters.** A heading says what a group of parts is before the reader works it out; without it the sheet is a puzzle.
 
-**How to check.** Sections are clusters of symbols, labels and wires closer than the section gap, with `parts_min` parts or more. Sections with the same number of parts of each kind are taken for one circuit drawn several times and need no heading of their own. A heading is a free text of `drawing.group_heading_size` or larger, or a bold one outside a note box; a cost line is none.
+**How to check.** Sections are clusters of symbols, labels and wires closer than the section gap, with `parts_min` parts or more. Sections with the same number of parts of each kind are taken for one circuit drawn several times and need no heading of their own. A heading is a free text of `drawing.group_heading_size` or larger, or a bold one outside a note box; a cost line is none. On a sheet with headings, each belongs to the section nearest to it, and to every section inside a drawn rectangle with it. A single section left without one is a candidate, unless it has the parts of a section with a heading.
 
 The default of `parts_min` (4) is a chosen value, not taken from a standard.
 
 **Fix.** Put a heading above each section that names its function.
 
-**Scope.** A sheet with any heading is quiet: one heading may stand for several groups, so a single section without its own is not reported. Whether a heading names the function is for the reader to judge.
+**Scope.** Two or more sections without their own on a sheet with headings are not reported: one heading may stand for several groups. Whether a heading names the function is for the reader to judge.
 
 <!-- berc:generated (written by `just book`) -->
 

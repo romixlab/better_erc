@@ -4,6 +4,7 @@
 mod dbg_1;
 mod dbg_10;
 mod dbg_11;
+mod dbg_12;
 mod dbg_13;
 mod dbg_14;
 mod dbg_15;
@@ -16,6 +17,7 @@ mod dbg_20;
 mod dbg_21;
 mod dbg_22;
 mod dbg_23;
+mod dbg_24;
 mod dbg_3;
 mod dbg_4;
 mod dbg_5;
@@ -24,7 +26,7 @@ mod dbg_7;
 pub(crate) mod dbg_8;
 mod dbg_9;
 pub(crate) mod debug_pins;
-mod power_paths;
+pub(crate) mod power_paths;
 pub(crate) mod probe_points;
 
 use crate::Ctx;

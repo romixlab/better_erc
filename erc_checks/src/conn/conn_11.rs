@@ -1,6 +1,6 @@
 //! `CONN-11` Connector pin current rating below the current on that pin
 
-use super::conn_12_rating::connector_fact;
+use super::conn_12_rating::{ContactRating, contact_rating};
 use super::contacts;
 use crate::component::{SAME_REL, fitted_sorted};
 use crate::meta::*;
@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Conduction,
         Need::Project("nets.current"),
-        Need::Project("connectors.contact_current"),
     ],
     overlaps: &[],
     params: &[],
@@ -40,17 +39,14 @@ impl Check for Conn11 {
         &META
     }
 
-    /// Each fitted connector with `contact_current` in the project file: the stated current of each of its nets whose
-    /// whole current goes through it, shared by the contacts on that net, against the rating. The current of the
-    /// supplies it brings in comes back through its ground contacts.
+    /// Each fitted connector with a contact rating in the project file or the part data: the stated current of each of
+    /// its nets whose whole current goes through it, shared by the contacts on that net, against the rating. The
+    /// current of the supplies it brings in comes back through its ground contacts.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         fitted_sorted(cx)
             .into_iter()
             .filter(|p| is_connector(cx, *p))
-            .filter_map(|p| {
-                let facts = cx.config().connectors.get(&cx.board().part(p).designator)?;
-                judge(cx, p, facts.contact_current?)
-            })
+            .filter_map(|p| judge(cx, p, contact_rating(cx, p)?))
             .collect()
     }
 }
@@ -77,7 +73,8 @@ impl Load {
     }
 }
 
-fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
+fn judge(cx: &Ctx, part: PartId, rating: ContactRating) -> Option<Finding> {
+    let rated = rating.amperes;
     let b = cx.board();
     let over: Vec<Load> = loads(cx, part)
         .into_iter()
@@ -112,7 +109,7 @@ fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
         .fact(
             format!("{reference} contact rating"),
             amperes(rated),
-            connector_fact(cx, part, "contact_current"),
+            rating.source,
         )
         .input(format!("{reference}.contact_current"), rated);
     for load in over {
@@ -319,5 +316,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_rating_from_the_part_data() {
+        // J3 (XT30PW-M, 15 A) brings in 20 A
+        let found = crate::testing::fingerprints(&super::Conn11, "conn-6_rated_types");
+        assert_eq!(found, ["CONN-11:net +24V_C|net GND|part J3"], "{found:?}");
     }
 }

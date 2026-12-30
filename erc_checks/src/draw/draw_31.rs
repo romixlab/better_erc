@@ -8,6 +8,7 @@ use super::{location, nm, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
+use erc_model::geometry::Rect;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Draw31;
@@ -39,6 +40,8 @@ struct Section<'s> {
     /// The first item drawn of it, to point at
     first: &'s Item,
     parts: BTreeSet<&'s str>,
+    /// The box around everything drawn of it
+    rect: Rect,
 }
 
 impl Section<'_> {
@@ -103,20 +106,55 @@ fn sections<'s>(scene: &'s Scene, gap: i64, parts_min: usize) -> Vec<Section<'s>
         let mut own = group.iter().map(|i| items[*i]);
         let first = own.find(|i| i.kind == K::Body)?;
         let parts: BTreeSet<&str> = group.iter().filter_map(|i| part_of(items[*i])).collect();
-        (parts.len() >= parts_min).then_some(Section { first, parts })
+        let rect = group.iter().map(|i| items[*i].rect).reduce(Rect::union)?;
+        (parts.len() >= parts_min).then_some(Section { first, parts, rect })
     };
     groups(&items, gap).into_iter().filter_map(of).collect()
 }
 
-/// Whether a sheet has a heading of any sort: a free text of `size` or larger, or a bold one that heads no note box
-fn has_heading(scene: &Scene, size: i64) -> bool {
+/// The headings of a sheet: free texts of `size` or larger, and bold ones that head no note box
+fn headings(scene: &Scene, size: i64) -> Vec<&Item> {
     let boxes = || scene.items.iter().filter(|i| i.kind == K::TextBox);
     let texts = scene.items.iter().filter(|i| i.kind == K::Text);
-    texts.zip(&scene.geometry.texts).any(|(item, t)| {
+    let headings = texts.zip(&scene.geometry.texts).filter(|(item, t)| {
         let of_note = || boxes().any(|b| b.rect.contains(t.text.at) || scene.grouped(item, b));
         let stands_out = t.text.size.0 >= size || t.text.bold && !of_note();
         stands_out && !t.text.text.trim().is_empty() && !is_cost(&t.text.text)
-    })
+    });
+    headings.map(|(item, _)| item).collect()
+}
+
+/// The fewest sections with a heading of their own from which one without is an exception
+const HEADED_MIN: usize = 2;
+
+/// The one section without a heading on a sheet where every other one has its own; `None` when there is no such rule
+/// on the sheet, or when the section draws the circuit of one with a heading once more. A heading belongs to the
+/// section nearest to it, and to each section in a frame with it.
+fn unheaded<'a, 's>(
+    scene: &Scene,
+    all: &'a [Section<'s>],
+    headings: &[&Item],
+) -> Option<&'a Section<'s>> {
+    let mut headed: BTreeSet<usize> = BTreeSet::new();
+    for heading in headings {
+        let nearest = (0..all.len()).min_by_key(|i| all[*i].rect.gap(heading.rect));
+        headed.extend(nearest);
+        let frames = scene
+            .geometry
+            .graphics
+            .iter()
+            .filter(|g| g.kind == "rectangle" && g.bbox.encloses(heading.rect));
+        for frame in frames {
+            headed.extend((0..all.len()).filter(|i| frame.bbox.encloses(all[*i].rect)));
+        }
+    }
+    let mut without = (0..all.len()).filter(|i| !headed.contains(i));
+    let (one, more) = (without.next()?, without.next());
+    if more.is_some() || headed.len() < HEADED_MIN {
+        return None;
+    }
+    let same = |i: &usize| all[*i].make_up() == all[one].make_up();
+    (!headed.iter().any(same)).then(|| &all[one])
 }
 
 /// `R1, R2, R3 and 4 more`
@@ -128,22 +166,48 @@ fn named(parts: &BTreeSet<&str>) -> String {
     }
 }
 
+/// The finding for the one section without a heading
+fn exception(cx: &Ctx, scene: &Scene, section: &Section) -> Finding {
+    let sheet = sheet_subject(cx, scene);
+    let parts = section.parts.iter();
+    let parts = parts.filter_map(|r| cx.board().part_by_designator(r));
+    cx.finding(&META)
+        .subject(sheet)
+        .scene_item(sheet, section.first)
+        .related_parts(parts)
+        .location(location(
+            scene,
+            section.first,
+            section.first.rect.center(),
+        ))
+        .message(format!(
+            "the one section without a heading on a sheet where the others have one: {}",
+            named(&section.parts)
+        ))
+        .fix("put a heading above it that names its function")
+        .candidate()
+        .build()
+}
+
 impl Check for Draw31 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// Per sheet: two sections or more, not all the same circuit, and no heading anywhere
+    /// Per sheet: two sections or more, not all the same circuit, and no heading anywhere; or a single section without
+    /// one beside two or more with their own
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let gap = nm(cx, &META, &SECTION_GAP);
         let size = nm(cx, &META, &GROUP_HEADING_SIZE);
         let parts_min = cx.param(&META, PARTS_MIN.name).max(1.0) as usize;
         let mut out = Vec::new();
         for scene in cx.scenes() {
-            if has_heading(scene, size) {
+            let all = sections(scene, gap, parts_min);
+            let headings = headings(scene, size);
+            if !headings.is_empty() {
+                out.extend(unheaded(scene, &all, &headings).map(|s| exception(cx, scene, s)));
                 continue;
             }
-            let all = sections(scene, gap, parts_min);
             let kinds: BTreeSet<BTreeMap<&str, usize>> = all.iter().map(Section::make_up).collect();
             if kinds.len() < 2 {
                 continue;
@@ -194,6 +258,15 @@ mod tests {
         assert_eq!(
             fingerprints(&Draw31, "draw-31_no_headings"),
             ["DRAW-31:sheet /"]
+        );
+    }
+
+    #[test]
+    fn one_section_without_a_heading() {
+        // R9 to R12 with C1. Right: the two others, and R13 to R16 in a frame with a heading at its far end
+        assert_eq!(
+            fingerprints(&Draw31, "draw-31_one_without"),
+            ["DRAW-31:item R9 body|sheet /"]
         );
     }
 

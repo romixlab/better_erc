@@ -1,0 +1,9 @@
+[docs]
+PH1-XX-UA = "Adam Tech PH1-XX-UA, .100 single row pin header, 28 March 2006"
+
+[[part]]
+name = "PH1-xx-UA"
+match = ["PH1-??-UA*"]
+
+[part.figures]
+contact_current = { max = 3, doc = "PH1-XX-UA p. 1, electrical" }

@@ -1,0 +1,9 @@
+[docs]
+SFV-SERIES = "Amphenol FCI SFV series, 0.5 mm pitch ZIF right angle FFC-FPC connector"
+
+[[part]]
+name = "SFVxxR"
+match = ["SFV??R-*"]
+
+[part.figures]
+contact_current = { max = 0.5, doc = "SFV-SERIES p. 2, current rating" }

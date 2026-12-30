@@ -142,6 +142,29 @@ effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wro
 fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"
 doc = "ES0430 section 2.2.8 p. 10"
 
+[[part.erratum]]
+id = "2.2.1"
+when = { jtag_without_reset = { reset = "PB4" } }
+effect = "a debugger on four-wire JTAG loses its connection once firmware takes the pin"
+fix = "debug over SWD, or leave the pin to NJTRST"
+by_firmware = true
+doc = "ES0430 section 2.2.1 p. 7"
+
+[[part.erratum]]
+id = "2.2.5"
+when = { backup_supply = { backup = "VBAT", supply = ["VDD"], crystal = ["PC14", "PC15"], shared = true } }
+effect = "after a dip of the supply to between 100 mV and 700 mV the reset of the backup domain can be missed, and its registers hold random values"
+fix = "firmware that resets the backup domain after each power-on reset, or a supply that falls below 100 mV for more than 200 ms before it rises again"
+by_firmware = true
+doc = "ES0430 section 2.2.5 p. 9"
+
+[[part.erratum]]
+id = "2.8.1"
+when = { own_reference_beside_signal = { reference = "VREF+", signal = ["PB10", "PB11", "PB13", "PB14", "PD14"] } }
+effect = "each edge on them disturbs the reference voltage; on silicon revision X only those on PB10 and PB13 do"
+fix = "other pins for the signals, with these held low, or an external reference on VREF+"
+doc = "ES0430 section 2.8.1 p. 18"
+
 [[part.rom_interface]]
 name = "USART1"
 pins = ["PA9", "PA10"]

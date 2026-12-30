@@ -87,6 +87,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `clock_error_max` | | `max` | The largest frequency error of the clock that a part may be given, with tolerance, drift over temperature and ageing together, as a fraction: 40e-6 for ±40 ppm |
 | `clock_error_usb` | | `max` | The same for USB. Left out for an MCU that trims an internal clock by the USB frames, unless its datasheet states the trimmed error |
 | `clock_tolerance_max` | | `max` | The same for the crystal at 25 °C alone, for a datasheet that limits only that |
+| `contact_current` | A | `max` | The current that one contact of a connector is rated for. Where the datasheet gives several ratings by the number of loaded contacts, the one for all contacts of the part |
 | `core_flux_per_amp` | T/A | | The flux swing in the core of a power inductor for each ampere of ripple, both from peak to peak. A data sheet that gives a K-factor in gauss has it as K · L · 10⁻⁴ |
 | `core_loss` | W | | The core loss of a power inductor at 1 MHz and a flux swing of 0.1 T from peak to peak |
 | `core_loss_b_exp` | | | The power of the flux swing that the core loss grows with: the slope of the lines in a graph of loss over flux |
@@ -593,6 +594,10 @@ doc = "ER1234 section 2.3 p. 7"
 | `{ beside_crystal = { crystal, signal } }` | A crystal is on the pins `crystal` while one of the pins `signal` carries a signal |
 | `{ bus_without_held_reset = { bus, reset } }` | Another part is on the pins `bus`, and nothing holds the pin `reset` low while the supply rises |
 | `"i2c_controller"` | The part is the controller of an I2C bus |
+| `{ jtag_without_reset = { reset } }` | One connector carries TMS, TCK, TDI and TDO, while the test reset pin `reset` carries another signal |
+| `{ own_reference_beside_signal = { reference, signal } }` | The pin `reference` has capacitors and nothing else on it, so the reference buffer inside the part drives it, while one of the pins `signal` carries a signal |
+| `{ backup_supply = { backup, supply, crystal, shared } }` | A crystal is on the pins `crystal`, and the pin `backup` is on the supply of the pins `supply` (`shared = true`) or on another one (`shared = false`) |
+| `{ phy_on = { pins } }` | An Ethernet PHY is on one of `pins` |
 
 ## Gate drivers
 

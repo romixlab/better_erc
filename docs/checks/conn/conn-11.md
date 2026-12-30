@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The contact rating of each connector (`contact_current` under `[connectors.REF]` in the project file), the current of each net (`current` under `[nets]`), and the number of contacts on each net.
+**Looks at.** The contact rating of each connector (`contact_current` under `[connectors.REF]` in the project file, else in the [part data](../../part-database.md)), the current of each net (`current` under `[nets]`), and the number of contacts on each net.
 
 **What it catches.** A power or ground net whose current, divided over the pins that carry it, exceeds the contact rating of the connector.
 

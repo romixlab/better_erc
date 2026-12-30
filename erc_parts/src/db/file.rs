@@ -978,6 +978,24 @@ impl Problems<'_> {
                     self.names(&when, std::slice::from_ref(reset));
                 }
                 ErratumWhen::I2cController => {}
+                ErratumWhen::JtagWithoutReset { reset } => {
+                    self.names(&when, std::slice::from_ref(reset));
+                }
+                ErratumWhen::OwnReferenceBesideSignal { reference, signal } => {
+                    self.names(&when, std::slice::from_ref(reference));
+                    self.names(&when, signal);
+                }
+                ErratumWhen::BackupSupply {
+                    backup,
+                    supply,
+                    crystal,
+                    shared: _,
+                } => {
+                    self.names(&when, std::slice::from_ref(backup));
+                    self.names(&when, supply);
+                    self.names(&when, crystal);
+                }
+                ErratumWhen::PhyOn { pins } => self.names(&when, pins),
             }
             self.doc(&key, &erratum.doc);
         }
@@ -1947,6 +1965,34 @@ doc = "DS1 section 9 p. 13"
         assert_eq!(errors, []);
         assert_eq!(entries[0].data_of("EX10033T7").errata.len(), 2);
         assert_eq!(entries[0].data_of("EX10033U7").errata.len(), 1);
+        for (when, right) in [
+            ("{ jtag_without_reset = { reset = \"IO4\" } }", true),
+            ("{ jtag_without_reset = { reset = \" \" } }", false),
+            (
+                "{ own_reference_beside_signal = { reference = \"REF\", signal = [\"IO1\"] } }",
+                true,
+            ),
+            (
+                "{ own_reference_beside_signal = { reference = \"REF\", signal = [] } }",
+                false,
+            ),
+            (
+                "{ backup_supply = { backup = \"BAT\", supply = [\"VDD\"], crystal = [\"X1\"], shared = true } }",
+                true,
+            ),
+            (
+                "{ backup_supply = { backup = \"BAT\", supply = [], crystal = [\"X1\"], shared = true } }",
+                false,
+            ),
+            ("{ phy_on = { pins = [\"IO2\"] } }", true),
+            ("{ phy_on = { pins = [] } }", false),
+        ] {
+            let other = text.replacen("\"i2c_controller\"", when, 1);
+            let mut errors = Vec::new();
+            let entries = read("ex.toml", &other, &mut errors);
+            assert_eq!(errors.is_empty(), right, "{when}: {errors:?}");
+            assert_eq!(entries.len(), usize::from(right), "{when}");
+        }
         for (from, to, key) in [
             ("8200.0", "0.0", "erratum[0].when"),
             ("??T*", "[", "erratum[0].match"),

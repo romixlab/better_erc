@@ -113,6 +113,17 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `ANA-6` knows the level that a voltage reference puts on an op-amp input.
 - Part data: accuracy, drift and noise figures of references, amplifiers and ADCs, and a mark for precision grades (CFG-8).
 - An analysis follows each ADC input back to its signal and its reference through amplifiers and dividers (NET-25).
+- STM32 errata on JTAG without NJTRST, VREFBUF beside signals, VBAT dips and MII pins are found (ERR-1).
+- The fix names a free ADC pin of the MCU, or says that none is free (DBG-6).
+- Variants that differ only in the type of an IC are listed; an MCU with an EEPROM is not (DBG-15).
+- Translators without a bypass footprint and straps without a resistor are listed as candidates (DBG-12).
+- MCUs that lose a crash log with the power, on a board without a memory, are listed as candidates (DBG-24).
+- Contact ratings also come from the part data, with figures for six connector types (CONN-6, CONN-11).
+- Test points for a fixture are held against tall parts beside them, by the heights of the 3D models (TEST-7).
+- Fast pairs are checked on flat cable connectors whose footprint name states no rows (CONN-5, CONN-19).
+- The one section without a heading beside others with one is listed as a candidate (DRAW-31).
+- Notes in free texts, and leaders that end at another part, are listed as candidates (DRAW-37).
+- Leaders that start at a free text or a table are checked for crossings too (DRAW-38).
 
 ## [0.35.0] - 2026-12-30
 
