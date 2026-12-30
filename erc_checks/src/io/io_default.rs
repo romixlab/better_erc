@@ -56,13 +56,38 @@ pub(super) fn faults(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<F
 }
 
 /// A supply that reaches a rail
-struct Supply {
+pub(crate) struct Supply {
     /// The net it comes from, before the switches on the way
-    origin: NetId,
+    pub origin: NetId,
     /// The feeds from the origin to the rail, by index, the last one first
-    way: Vec<usize>,
+    pub way: Vec<usize>,
     /// Whether current surely passes the way from the rail to the origin too
     passes_back: bool,
+}
+
+/// What passes power at one moment
+pub(crate) struct Live {
+    /// The feeds that surely do, by index
+    pub feeds: BTreeSet<usize>,
+    /// Those of them that a line switches on
+    pub switched: BTreeSet<usize>,
+    /// The nets that surely have power
+    pub nets: BTreeSet<NetId>,
+}
+
+impl Live {
+    fn by_default(cx: &Ctx, power: &DefaultPower) -> Live {
+        let settled = power.feeds.iter().enumerate();
+        let on = settled.filter_map(|(i, s)| Some((i, s.as_ref().filter(|s| s.is_on)?)));
+        let on: Vec<(usize, &Settled)> = on.collect();
+        let switched = on.iter().filter(|(_, s)| !s.ports.is_empty());
+        let nets = (0..cx.board().nets.len()).map(NetId::from_index);
+        Live {
+            feeds: on.iter().map(|(i, _)| *i).collect(),
+            switched: switched.map(|(i, _)| *i).collect(),
+            nets: nets.filter(|net| power.is_on(*net)).collect(),
+        }
+    }
 }
 
 /// The rails that two supplies are switched onto, in the first of the listed states that has it
@@ -86,13 +111,13 @@ fn joined_supplies(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
         let Some(power) = DefaultPower::of(ports(cx), states, tree, graph(cx), &causes) else {
             continue;
         };
-        for (i, feed) in states.feeds.iter().enumerate() {
-            let is_switched = |s: &Settled| s.is_on && !s.ports.is_empty();
-            if !power.feeds[i].as_ref().is_some_and(is_switched) || reported.contains(&feed.to) {
+        let live = Live::by_default(cx, &power);
+        for feed in live.switched.iter().map(|i| &states.feeds[*i]) {
+            if reported.contains(&feed.to) {
                 continue;
             }
             let rail = one_rail(cx, feed.to);
-            let supplies = clashing(cx, supplies(cx, &power, &rail));
+            let supplies = clashing(cx, supplies(cx, &live, &rail));
             if supplies.is_empty() {
                 continue;
             }
@@ -117,7 +142,7 @@ fn joined_supplies(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
 }
 
 /// The nets one with a rail through parts that switch nothing; a jumper may be open
-fn one_rail(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
+pub(crate) fn one_rail(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
     let passes = |l: &Link| match l.kind {
         LinkKind::Ferrite | LinkKind::Fuse | LinkKind::Inductor => true,
         LinkKind::Resistor => l.ohms.is_some_and(|ohms| ohms <= MAX_FEED_OHMS),
@@ -128,17 +153,16 @@ fn one_rail(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
 }
 
 /// The supplies that surely reach a rail
-fn supplies(cx: &Ctx, power: &DefaultPower, rail: &BTreeSet<NetId>) -> Vec<Supply> {
+pub(crate) fn supplies(cx: &Ctx, live: &Live, rail: &BTreeSet<NetId>) -> Vec<Supply> {
     let states = cx.power_states();
-    let is_on = |i: usize| power.feeds[i].as_ref().is_some_and(|s| s.is_on);
     let mut out = Vec::new();
     for (i, feed) in states.feeds.iter().enumerate() {
         if rail.contains(&feed.to)
             && !rail.contains(&feed.from)
-            && is_on(i)
-            && power.is_on(feed.from)
+            && live.feeds.contains(&i)
+            && live.nets.contains(&feed.from)
         {
-            out.push(supply(cx, power, i));
+            out.push(supply(cx, live, i));
         }
     }
     // A connector that only hands the rail out is no supply: one that brings power has something behind it
@@ -147,7 +171,7 @@ fn supplies(cx: &Ctx, power: &DefaultPower, rail: &BTreeSet<NetId>) -> Vec<Suppl
         feeds.any(|f| rail.contains(&f.from) && !rail.contains(&f.to))
     };
     let mut brought = states.sources.iter().flat_map(|s| s.nets.iter());
-    if let Some(origin) = brought.find(|net| rail.contains(net) && power.is_on(**net))
+    if let Some(origin) = brought.find(|net| rail.contains(net) && live.nets.contains(net))
         && is_input()
     {
         out.push(Supply {
@@ -160,7 +184,7 @@ fn supplies(cx: &Ctx, power: &DefaultPower, rail: &BTreeSet<NetId>) -> Vec<Suppl
 }
 
 /// The supply that a feed brings, followed back over the switches in front of it to a net of known voltage
-fn supply(cx: &Ctx, power: &DefaultPower, feed: usize) -> Supply {
+fn supply(cx: &Ctx, live: &Live, feed: usize) -> Supply {
     let states = cx.power_states();
     let mut way = vec![feed];
     let mut origin = states.feeds[feed].from;
@@ -170,8 +194,7 @@ fn supply(cx: &Ctx, power: &DefaultPower, feed: usize) -> Supply {
         let (Some((i, before)), None) = (into.next(), into.next()) else {
             break;
         };
-        let is_on = power.feeds[i].as_ref().is_some_and(|s| s.is_on);
-        if !is_on || !carries_on(cx, before) {
+        if !live.feeds.contains(&i) || !carries_on(cx, before) {
             break;
         }
         way.push(i);
@@ -179,7 +202,7 @@ fn supply(cx: &Ctx, power: &DefaultPower, feed: usize) -> Supply {
     }
     let passes_back = way
         .iter()
-        .all(|i| passes_back(cx, power, &states.feeds[*i], &way));
+        .all(|i| passes_back(cx, live, &states.feeds[*i], &way));
     Supply {
         origin,
         way,
@@ -196,7 +219,7 @@ fn carries_on(cx: &Ctx, feed: &Feed) -> bool {
 }
 
 /// Whether a feed that is on surely lets current pass from its output to its input
-fn passes_back(cx: &Ctx, power: &DefaultPower, feed: &Feed, way: &[usize]) -> bool {
+fn passes_back(cx: &Ctx, live: &Live, feed: &Feed, way: &[usize]) -> bool {
     let class = cx.classes().get(feed.part);
     if class.is_mosfet() {
         // Along its body diode a transistor feeds with its channel open too. The channel is closed when the gate is
@@ -211,9 +234,8 @@ fn passes_back(cx: &Ctx, power: &DefaultPower, feed: &Feed, way: &[usize]) -> bo
         let states = cx.power_states();
         let is_partner = |i: &usize| {
             let other = &states.feeds[*i];
-            let is_switched = power.feeds[*i].as_ref().is_some_and(|s| !s.ports.is_empty());
             (other.from, other.to) != (feed.from, feed.to)
-                && is_switched
+                && live.switched.contains(i)
                 && gate(other).is_some()
                 && gate(other) == gate(feed)
                 && cx.classes().get(other.part) == class
@@ -231,7 +253,7 @@ fn passes_back(cx: &Ctx, power: &DefaultPower, feed: &Feed, way: &[usize]) -> bo
 }
 
 /// Those of the supplies of one rail that drive current into another one, or get it
-fn clashing(cx: &Ctx, supplies: Vec<Supply>) -> Vec<Supply> {
+pub(crate) fn clashing(cx: &Ctx, supplies: Vec<Supply>) -> Vec<Supply> {
     let mut found: BTreeSet<usize> = BTreeSet::new();
     for (i, one) in supplies.iter().enumerate() {
         for (k, other) in supplies.iter().enumerate().skip(i + 1) {

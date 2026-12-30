@@ -17,6 +17,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Two supplies on one rail or two outputs on one line before firmware runs are reported (IO-4, IO-5).
 - An output that fights the ROM bootloader of an MCU is reported (IO-9).
 - The buttons of a matrix without a capacitor are reported as one finding (IO-18).
+- Outputs that turn one part on and another off, or can join two supplies, are listed as candidates (LOGIC-1).
+- Supplies that start in any order at a part that takes both are listed as a candidate (SEQ-1).
 
 ## [0.35.0] - 2026-12-30
 
