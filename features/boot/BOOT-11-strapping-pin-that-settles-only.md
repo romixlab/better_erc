@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_11.rs
 ---
 
-Missing: straps of parts other than STM32 BOOT0, bipolar transistors, slow supply ramps, an IC on the strap's net.
+Missing: straps of parts other than STM32 BOOT0, bipolar transistors (their base current changes the time constant), slow supply ramps, an IC on the strap's net.

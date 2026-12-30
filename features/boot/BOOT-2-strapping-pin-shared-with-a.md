@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_2.rs
 ---
 
-Missing: whether the other part is powered or in reset; i.MX straps; PHY LEDs.
+Missing: whether the other part has its supply when the strap is read; a part that a supervisor or another controller holds in reset; i.MX straps; PHY LEDs.

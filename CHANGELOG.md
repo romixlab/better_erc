@@ -24,6 +24,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - MCU pins that a symbol names by a function are checked for a 5 V pull-up or rail too (MUX-8).
 
+### Changed
+
+- BOOT-2 leaves out an output whose part stays disabled or in reset until the strapped MCU wakes it.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
