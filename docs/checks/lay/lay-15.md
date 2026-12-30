@@ -14,13 +14,13 @@
 
 **Looks at.** Mounting holes on the board (by the part's class, or by the name of a footprint that is not in the schematic), their nets and no-connect flags, and the pads, tracks, vias, zones and rule areas around them.
 
-**What it catches.** A mounting hole whose connection was never decided (plated but on no net, so neither grounded nor isolated on purpose), and copper of another net on an outer layer under the screw's washer or head.
+**What it catches.** A mounting hole whose connection was never decided (plated but on no net, so neither grounded nor isolated on purpose), and copper of another net or the body of a part under the screw's washer or head.
 
 **Why it matters.** A screw connects the board to the chassis whether intended or not. A plated hole with copper around it but no net is an unplanned antenna or an unplanned ground path; a track under the washer is shorted to the chassis when the screw is tightened or cut through over time. The grounding decision (chassis ground, through an RC, or isolated) belongs in the design, not to whoever assembles the box.
 
 **Example.** An M3 screw (washer 7 mm in diameter) in a hole with a 6 mm keep-out: the washer overlaps a ground-adjacent 3.3 V track on the top layer; the solder mask is the only insulation and the screw's rotation scrapes it.
 
-**How to check.** A plated hole on no net is a finding, unless its pin in the schematic has a no-connect flag. The screw size comes from the footprint's name (`M3`), else from the largest screw that fits the hole with little play. Pads, tracks, vias and zones of another net within the radius of the washer around the hole, on the top or the bottom, are a finding; `fastener = "head"` takes the bare screw head instead. Zones count by their fill. One without a fill, or with one that lies over copper of another net, counts by its outline: not where a rule area keeps the pour out, nor where the hole's own pad and the clearance hold it back. Ground copper around a hole on no net is left out. Both faults of one hole are one finding.
+**How to check.** A plated hole on no net is a finding, unless its pin in the schematic has a no-connect flag. The screw size comes from the footprint's name (`M3`), else from the largest screw that fits the hole with little play. Pads, tracks, vias and zones of another net within the radius of the washer around the hole, on the top or the bottom, are a finding; `fastener = "head"` takes the bare screw head instead. So is the body of a fitted part there, by the lines of its fab layer, when it reaches more than 0.1 mm under the washer. A body that covers the hole itself is left out, because a module may have a hole of its own there. Zones count by their fill. One without a fill, or with one that lies over copper of another net, counts by its outline: not where a rule area keeps the pour out, nor where the hole's own pad and the clearance hold it back. Ground copper around a hole on no net is left out. Both faults of one hole are one finding.
 
 **Fix.** Decide per hole: on the chassis or ground net with a pad for the washer, or NPTH with a keep-out sized for the washer plus tolerance.
 
