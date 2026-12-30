@@ -67,6 +67,7 @@ const STOPS: &[(&str, &str, &str)] = &[
     ("TXU0304", "gate to A", DRIVEN),
     (
         "INA181",
+        "INA181-Q1",
         "switch OUTPUT_OFF",
         "what the output does with a supply is the amplifier's, not in the circuit",
     ),

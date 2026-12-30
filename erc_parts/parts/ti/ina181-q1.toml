@@ -6,8 +6,12 @@ name = "INA181-Q1"
 
 [part.figures]
 cap_load_max = { max = 1e-9, doc = "SLYS018F table 6.5 p. 8, no sustained oscillation" }
+gain_drift = { typ = 1.5e-6, max = 20e-6, doc = "SLYS018F table 6.5 p. 8" }
+gain_error = { typ = 1e-3, max = 0.01, doc = "SLYS018F table 6.5 p. 8, -40 °C to 125 °C" }
+offset_drift = { typ = 0.2e-6, max = 1e-6, doc = "SLYS018F table 6.5 p. 8" }
 offset_voltage = { typ = 100e-6, max = 500e-6, doc = "SLYS018F table 6.5 p. 8, 12 V common mode, 25 °C" }
 out_headroom = { typ = 0.02, max = 0.03, doc = "SLYS018F table 6.5 p. 8, 10 kΩ to ground" }
+ref_ohms = { typ = 500e3, doc = "SLYS018F section 7.4.5 p. 22, more than 500 kΩ from each input" }
 vin = { min = 2.7, max = 5.5, doc = "SLYS018F table 6.3 p. 7" }
 vin_abs_max = { max = 6.0, doc = "SLYS018F table 6.1 p. 7" }
 
@@ -28,6 +32,38 @@ names = ["VS"]
 abs_max = { volts = 6.0 }
 operating_max = { volts = 5.5 }
 doc = "SLYS018F tables 6.1 and 6.3 p. 7"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SLYS018F p. 3 to p. 6"
+
+# Inside: the feedback and gain resistors of each channel, and the way from the output to ground while the part has no
+# supply. What the amplifier drives with a supply is not in it. A symbol may call the inputs of the single part + and -.
+[part.circuit]
+pins = ["IN+", "IN+1", "IN+2", "IN+3", "IN+4", "IN-", "IN-1", "IN-2", "IN-3", "IN-4", "+", "-",
+    "OUT", "OUT1", "OUT2", "OUT3", "OUT4", "REF", "REF1", "REF2", "REF3", "REF4", "VS", "GND"]
+[[part.circuit.pin]]
+name = "+"
+node = "IN+"
+[[part.circuit.pin]]
+name = "-"
+node = "IN-"
+[[part.circuit.repeat]]
+names = { INP = ["IN+", "IN+1", "IN+2", "IN+3", "IN+4"], INN = ["IN-", "IN-1", "IN-2", "IN-3", "IN-4"], OUTPUT = [
+  "OUT", "OUT1", "OUT2", "OUT3", "OUT4"], REFERENCE = ["REF", "REF1", "REF2", "REF3", "REF4"] }
+[[part.circuit.repeat.resistor]]
+between = ["INN", "OUTPUT"]
+ohms = { min = 500e3, doc = "SLYS018F section 7.4.5 p. 22" }
+doc = "SLYS018F section 7.4.5 p. 22, block diagram p. 16"
+[[part.circuit.repeat.resistor]]
+between = ["INP", "REFERENCE"]
+ohms = { min = 500e3, doc = "SLYS018F section 7.4.5 p. 22" }
+doc = "SLYS018F section 7.4.5 p. 22, block diagram p. 16"
+[[part.circuit.repeat.switch]]
+name = "OUTPUT_OFF"
+between = ["OUTPUT", "GND"]
+on = { unpowered = ["VS"] }
+doc = "SLYS018F section 7.4.5 p. 22, the output stage of a disabled part is a good path to ground"
 
 [[part.variant]]
 match = ["INA181A1*Q1", "INA2181A1*Q1", "INA4181A1*Q1"]
