@@ -25,9 +25,10 @@
 - a net that the project file gives a range (`voltage = { min = 9, max = 36 }`), where an end of the range is further from the name's voltage than `voltage_tolerance`. Ferrites, fuses, filter inductors and load switches pass the range on;
 - the VBUS of a Type-C connector with a Power Delivery controller on CC, directly or behind a fuse, diode, transistor or load switch. The controller is a UCPD peripheral of an MCU, or a part whose description names Power Delivery. If on-board power may also drive VBUS, only the nets joined to the contacts without a switch count;
 - a battery terminal, unless the name says battery (`VBAT_3V7`);
+- a regulator that a controller sets over I2C: its part data gives the range (`output_volts_i2c`), and an IC or a connector is on its SDA line. A net kept at one voltage by the firmware is stated in the project file (`voltage = 5`);
 - a regulator with a branch off its feedback divider that a transistor or an IC output drives, where the branch moves the output by more than `voltage_tolerance`.
 
-A net that the project file gives one voltage counts as fixed. A regulator set over I2C, and a supply on a connector without a range in the project file, are not found.
+A net that the project file gives one voltage counts as fixed. A regulator set over I2C whose part data does not give the range, and a supply on a connector without a range in the project file, are not found.
 
 The default of `voltage_tolerance` (10 %) is a chosen value, not taken from a standard.
 

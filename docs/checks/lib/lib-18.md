@@ -24,7 +24,9 @@
 
 Ball and land grids (names with `BGA`, `CSP`, `WLP` or `LGA`) have letters for rows and numbers for columns. With row A at the top, the numbers go from left to right. A grid where every ball has them the other way around is reported.
 
-There is one finding per library footprint. A footprint whose pads follow neither direction, or whose name states no such package, is not judged. Check these by hand against the view that the datasheet drawing states: connectors, where the mating face mirrors the solder side, and transistors in packages such as TO-92 or TO-220. Test case `lib-18_mirrored_footprint`.
+Packages with a tab (TO-252, TO-263, SOT-223, DPAK, D2PAK) have their leads in one row. With the tab at the top, seen from the top, the numbers go from left to right. The tab is the pad with at least twice the area of a lead, whatever its number. A row that goes from right to left is reported.
+
+There is one finding per library footprint. A footprint whose pads follow neither direction, or whose name states no such package, is not judged. Check these by hand against the view that the datasheet drawing states: connectors, where the mating face mirrors the solder side, and transistors in packages such as TO-92 or TO-220. Test cases `lib-18_mirrored_footprint` and `lib-18_tabbed_footprint`.
 
 **Fix.** Redraw the footprint from the top-view land pattern; most datasheets give a "recommended land pattern, top view". Print the layout 1:1 and place the real part on it before ordering.
 

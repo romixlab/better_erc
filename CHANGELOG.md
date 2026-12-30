@@ -140,6 +140,19 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `LAY-15` finds the body of a part under a screw.
 - `LAY-18` finds signals under the load capacitors of a crystal.
 - `LAY-25` counts the heat of diodes in series with a supply.
+- `LIB-2` compares HDMI type A connectors and RS-232 ports on a DE-9 with their pinouts (`hdmi-a`, `rs232-de9`).
+- `NAME-5` lists the gaps of a later revision too with `later_revisions = "report"`.
+- `NAME-8` reports rails named for one voltage whose regulator is set over I2C.
+- `NAME-11` reports rails that an inverting converter or a negative regulator makes and whose name has no sign.
+- `NAME-4` covers UART nets at MCU pins named by their port only, by the vendor's pin data.
+- `BOM-23` reports order codes of one part whose pads carry different pins.
+- `BOM-16` judges the tolerance of the shunts that set the current limit of a regulator.
+- `BOM-7` lists debug connectors and firmware LEDs that every build places.
+- `BOM-18` lists optional datasheet parts that the board leaves out.
+- `LIB-1` reports symbols with a datasheet's pin names at other pads.
+- `LIB-11` compares the pins of transistors, diodes and shunt references with the pads their datasheet names.
+- `LIB-11` reports diodes, LEDs and polarized capacitors turned round on footprints of KiCad's libraries.
+- `LIB-18` reports mirrored footprints of packages with a tab: TO-252, TO-263, SOT-223.
 
 ## [0.35.0] - 2026-12-30
 

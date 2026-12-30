@@ -21,3 +21,7 @@ gate_charge = { typ = 7e-9, doc = "AO3401A p. 2, at 4.5 V" }
 [part.pulse_power]
 watts = [[1e-4, 100.0], [1e-3, 27.0], [1e-2, 13.0], [0.1, 4.0], [1.0, 1.8], [10.0, 1.45]]
 doc = "AO3401A figure 10 p. 4, read from the graph, TA = 25 °C, on 1 in² of 2 oz copper"
+
+[part.pads]
+names = { 1 = "G", 2 = "S", 3 = "D" }
+doc = "AO3401A p. 1, top view"

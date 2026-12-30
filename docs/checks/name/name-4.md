@@ -22,6 +22,8 @@
 
 **How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin. The data lanes of an Ethernet PHY (`TXD0` on a part with a `TXEN` pin) and the halves of a differential pair (`RX1-` of a USB-C connector) are no UART pins.
 
+On a net where no pin name says UART, an MCU pin named by its port only (`PA9`) counts by the vendor's data (`NET-12`), if it can be only TX or only RX. Its function is the firmware's choice, so such a net is reported only when its name ends with the line (`LOG_TX`, not `TX_LED`), it reaches a connector or another programmable part, and no other IC is on it. Port pins on a net named by both ends are not judged: many UARTs can swap TX and RX in firmware.
+
 **Fix.** Name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`).
 
 **References.** SparkFun serial ("Rules and wiring"); catalogue `MUX-1`, `DBG-11`.

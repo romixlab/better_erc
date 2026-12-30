@@ -149,6 +149,30 @@ pub(crate) fn selections<'c>(cx: &'c Ctx<'_>) -> Vec<(Case<'c>, Vec<PartId>)> {
     out
 }
 
+/// The parts that a datasheet gives for a pin and the circuit works without, one case for each. No check of [`Owner`]
+/// asks for them; `BOM-18` lists those that are left out.
+pub(crate) fn optional_cases<'c>(cx: &'c Ctx<'_>) -> Vec<Case<'c>> {
+    let b = cx.board();
+    let mut out = Vec::new();
+    for (part, entry) in &cx.part_data().entries {
+        for required in entry.data.required.iter().filter(|r| r.optional) {
+            let pins = named_pins(cx.view(), *part, &required.pins);
+            if pins.is_empty() {
+                continue;
+            }
+            out.push(Case {
+                owner: owner_of(cx, *part, required, &pins).unwrap_or(Owner::Filter),
+                part: *part,
+                required,
+                entry,
+                nets: pins.iter().filter_map(|p| b.pin(*p).net).collect(),
+                pins,
+            });
+        }
+    }
+    out
+}
+
 fn owner_of(cx: &Ctx, part: PartId, required: &Required, pins: &[PinId]) -> Option<Owner> {
     let uses: Vec<PinUse> = pins.iter().filter_map(|p| cx.pins().what(*p)).collect();
     let timing = uses
@@ -511,7 +535,7 @@ impl Case<'_> {
     }
 
     /// `a resistor of 8.06 kΩ to ground`: what the datasheet asks for
-    fn asked(&self) -> String {
+    pub(crate) fn asked(&self) -> String {
         let what = kind_name(self.required.kind);
         let to = goal_name(&self.required.to);
         let article = match self.required.kind {

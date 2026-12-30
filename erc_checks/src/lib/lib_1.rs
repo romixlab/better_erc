@@ -1,6 +1,8 @@
 //! `LIB-1` Symbol pin names differ from the same part elsewhere
 
+use super::lib_11_pads::{has_the_numbers_of_its_package, is_compared};
 use crate::meta::*;
+use crate::package_pins::from_entry;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::names::active_low;
@@ -220,6 +222,61 @@ fn other_package(cx: &Ctx, part: PartId, pinouts: &[&OtherPinout]) -> Finding {
     finding.build()
 }
 
+/// The pins of a part whose name the datasheet gives to another pad of the package and not to theirs, with the
+/// datasheet's name: `U1.2 (Y), A in the datasheet`. A name that the datasheet has nowhere is another way to write it.
+fn at_other_pads(cx: &Ctx, part: PartId, names: &BTreeMap<String, String>) -> Vec<(PinId, String)> {
+    let b = cx.board();
+    b.part(part)
+        .pins
+        .iter()
+        .filter_map(|&pin| {
+            let real = names.get(&b.pin(pin).number)?;
+            let (here, there) = (functions(&b.pin(pin).name), functions(real));
+            let elsewhere = names
+                .values()
+                .any(|name| !functions(name).is_disjoint(&here));
+            (!there.is_empty() && here.is_disjoint(&there) && elsewhere)
+                .then(|| (pin, real.clone()))
+        })
+        .collect()
+}
+
+/// The finding of a part whose symbol has names of its datasheet at other pads. The ends of transistors, diodes and
+/// shunt references are `LIB-11`'s. Without a part number the package is not known, and without a footprint the numbers
+/// of the pads are not.
+fn against_part_data(cx: &Ctx, part: PartId) -> Option<Finding> {
+    let entry = cx.part_data().get(part)?;
+    let pads = entry.data.pads.as_ref()?;
+    if mpns(cx.view(), part).is_empty() || is_compared(cx, part, &pads.names) {
+        return None;
+    }
+    let wrong = at_other_pads(cx, part, &pads.names);
+    if wrong.is_empty() || !has_the_numbers_of_its_package(cx, part) {
+        return None;
+    }
+    let said: Vec<String> = wrong
+        .iter()
+        .take(NAMED_MAX)
+        .map(|(pin, real)| format!("{} is {real}", pin_list(cx, &[*pin])))
+        .collect();
+    let mut finding = cx
+        .finding(&META)
+        .part(part)
+        .related_pins(wrong.iter().map(|(pin, _)| *pin))
+        .message(format!(
+            "The symbol of {} does not have the pinout of its part number: in the datasheet, {}{}",
+            cx.board().part(part).designator,
+            and_list(&said),
+            more(wrong.len())
+        ))
+        .fact("pads", &pads.doc, from_entry(entry))
+        .fix("give the part a symbol with the pinout of its package");
+    for (pin, real) in &wrong {
+        finding = finding.input(cx.board().pin_name(*pin), real);
+    }
+    Some(finding.build())
+}
+
 impl Check for Lib1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -227,7 +284,8 @@ impl Check for Lib1 {
 
     /// Fitted parts that share a part number and are drawn with different symbols: the pin numbers whose names have
     /// no function in common, one finding per pair of symbols. And each MCU the vendor's pin data covers: the GPIOs
-    /// the symbol names at pin numbers where the package of one of its part numbers has something else.
+    /// the symbol names at pin numbers where the package of one of its part numbers has something else. And each other
+    /// part with pad names in the part data: the pins that have the name of another pad.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out: Vec<Finding> = drawn_twice(cx)
             .iter()
@@ -241,6 +299,11 @@ impl Check for Lib1 {
             by_part
                 .into_iter()
                 .map(|(part, pinouts)| other_package(cx, part, &pinouts)),
+        );
+        out.extend(
+            cx.view()
+                .fitted_components()
+                .filter_map(|part| against_part_data(cx, part)),
         );
         out
     }
@@ -261,6 +324,16 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Lib1, "lib-1_pin_names"),
             ["LIB-1:part U1|part U2", "LIB-1:part U5"]
+        );
+    }
+
+    // U1: a gate whose symbol has A and Y changed. Right: U2, and U3, whose symbol writes the supply and the output in
+    // another way than the datasheet.
+    #[test]
+    fn names_at_other_pads() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Lib1, "lib-1_other_pads"),
+            ["LIB-1:part U1"]
         );
     }
 

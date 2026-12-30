@@ -14,15 +14,15 @@
 
 **Looks at.** The MPN fields of each fitted part that names two or more order codes (`Mpn1`, `Mpn2`), the part data of each code, and its package in the parts snapshot (`parts.lock.toml`, key `case`).
 
-**What it catches.** Order codes of one part that cannot replace each other: a different fixed output voltage, gain, zener voltage, crystal load capacitance, or stand-off voltage, or a different number of leads.
+**What it catches.** Order codes of one part that cannot replace each other: a different fixed output voltage, gain, zener voltage, crystal load capacitance, or stand-off voltage, a different number of leads, or a different pinout.
 
 **Why it matters.** Whoever buys the parts takes any of the listed codes. When one of them is another part, some boards of a batch carry a wrong supply voltage or a wrong gain, or the part does not fit its footprint. The schematic shows one value and one symbol, so nobody sees the difference before assembly.
 
 **Example.** A regulator lists `TLV70233DBVR` and, as an alternative, `TLV70218DBVR`. The first makes 3.3 V and the second 1.8 V.
 
-**How to check.** better_erc (`erc_checks/src/bom/bom_23.rs`) looks up each order code on its own in the [part database](../../part-database.md) and compares the typical values. Two of them may differ by `difference` (5 %), two stand-off voltages by `standoff_difference` (25 %), because makers grade TVS diodes in different steps. Both limits are chosen values. The number of leads is read from the distributor's package name (`SOT-23-6`, `16-VFQFN Exposed Pad`, `SOIC-8`). Ratings such as voltage, current, and on-resistance are not compared here: they differ between good second sources. There is one finding for all parts with the same codes. A code that the data does not know is not compared. A part whose Value gives each of its order codes a label of its own (`high: SMAJ58CA; low: SMAJ36CA`) passes: the text says which code goes where. A bare list of the codes does not pass.
+**How to check.** better_erc (`erc_checks/src/bom/bom_23.rs`) looks up each order code on its own in the [part database](../../part-database.md) and compares the typical values. Two of them may differ by `difference` (5 %), two stand-off voltages by `standoff_difference` (25 %), because makers grade TVS diodes in different steps. Both limits are chosen values. The number of leads is read from the distributor's package name (`SOT-23-6`, `16-VFQFN Exposed Pad`, `SOIC-8`). Ratings such as voltage, current, and on-resistance are not compared here: they differ between good second sources. Where the part data names the pads of two codes (`[part.pads]`), the pads are compared by number: for transistors, diodes and shunt references by what the name means (gate, source, cathode), for other ICs only if both codes use the same names in another order. There is one finding for all parts with the same codes. A code that the data does not know is not compared. A part whose Value gives each of its order codes a label of its own (`high: SMAJ58CA; low: SMAJ36CA`) passes: the text says which code goes where. A bare list of the codes does not pass.
 
-The pinout is not compared, because the part data names pins without their numbers, nor are two packages with the same number of leads. Test case `bom-23_order_codes_differ`.
+The pinout of codes without pad names in the part data is not compared, nor are two packages with the same number of leads. Test case `bom-23_order_codes_differ`.
 
 **Fix.** Keep the order codes that fit the circuit, and take the others off the part. When a variant needs another part, write it in the fields of that variant.
 

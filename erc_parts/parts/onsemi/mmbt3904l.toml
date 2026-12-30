@@ -7,3 +7,7 @@ match = ["MMBT3904LT*", "SMMBT3904LT*"]
 
 [part.figures]
 switch_current_max = { max = 0.2, doc = "MMBT3904LT1 maximum ratings p. 1" }
+
+[part.pads]
+names = { 1 = "B", 2 = "E", 3 = "C" }
+doc = "MMBT3904LT1 p. 1"

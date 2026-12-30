@@ -15,3 +15,7 @@ switch_current_max = { max = 0.18, doc = "NX3020NAKS p. 3" }
 [[part.marking]]
 codes = ["Ua%"]
 doc = "NX3020NAKS table 4 p. 2"
+
+[part.pads]
+names = { 1 = "S1", 2 = "G1", 3 = "D2", 4 = "S2", 5 = "G2", 6 = "D1" }
+doc = "NX3020NAKS table 2"

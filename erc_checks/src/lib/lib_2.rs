@@ -6,8 +6,9 @@ use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::connector::is_shell_pin;
+use erc_analysis::graph::net_pins;
 use erc_analysis::names::{Half, Interface, Signal, diff_half, name_signals, pair_halves};
-use erc_model::class::ConnectorKind;
+use erc_model::class::{ConnectorKind, TransceiverKind};
 use erc_model::system::primary_name;
 use erc_model::{
     Facts, NetId, PartClass, PartId, PinId, PinRole, Provenance, RoleKind, natural_cmp,
@@ -30,8 +31,16 @@ static META: CheckMeta = CheckMeta {
 /// Built-in pinouts of debug headers, which `CONN-15` compares
 const DEBUG_HEADERS: [&str; 3] = ["swd-10", "jtag-20", "tc2030"];
 
+/// The built-in pinout of an HDMI type A connector
+const HDMI_A: &str = "hdmi-a";
+
+/// The built-in pinout of an RS-232 port on a DE-9
+const RS232_DE9: &str = "rs232-de9";
+
 /// The pinout a connector should have
 struct Pinout {
+    /// The built-in it is, or the internals the project names
+    entry: Option<String>,
     /// For the message: `the SATA pinout`
     name: String,
     /// The role of each pin that has one, and where it is stated
@@ -101,15 +110,17 @@ fn stated(cx: &Ctx, part: PartId) -> Option<Pinout> {
             Some((*pin, (role.value.clone(), role.source.clone())))
         })
         .collect();
-    let name = entry.map_or_else(
+    let name = entry.as_ref().map_or_else(
         || "the pinout stated for it".to_owned(),
         |spec| format!("the {spec} pinout"),
     );
-    (!roles.is_empty()).then_some(Pinout { name, roles })
+    let entry = entry.map(|spec| spec.name);
+    (!roles.is_empty()).then_some(Pinout { entry, name, roles })
 }
 
 /// The built-in pinout a connector claims by what it is: a SATA or DisplayPort connector by its symbol or footprint
-/// and its number of contacts, a 4-pin JST SH that carries SDA, SCL, a supply and a ground by its form
+/// and its number of contacts, an HDMI connector by a name that says type A, a DE-9 by an RS-232 transceiver or its own
+/// name, a 4-pin JST SH that carries SDA, SCL, a supply and a ground by its form
 fn claimed(cx: &Ctx, part: PartId) -> Option<Pinout> {
     let b = cx.board();
     let numbers: BTreeSet<&str> = b
@@ -125,6 +136,18 @@ fn claimed(cx: &Ctx, part: PartId) -> Option<Pinout> {
             "qwiic",
             "the Qwiic and STEMMA QT pinout",
             "a 4-pin JST SH connector with SDA, SCL, a supply and a ground",
+        )
+    } else if is_hdmi_a(cx, part) {
+        (
+            HDMI_A,
+            "the HDMI type A pinout",
+            "symbol or footprint named HDMI type A",
+        )
+    } else if is_rs232(cx, part) {
+        (
+            RS232_DE9,
+            "the RS-232 pinout",
+            "9-pin D-sub named RS-232 or wired to an RS-232 transceiver",
         )
     } else {
         let words = words(cx, part);
@@ -159,6 +182,7 @@ fn claimed(cx: &Ctx, part: PartId) -> Option<Pinout> {
         })
         .collect();
     same_pins.then(|| Pinout {
+        entry: Some(entry.to_owned()),
         name: what.to_owned(),
         roles,
     })
@@ -180,6 +204,45 @@ fn words(cx: &Ctx, part: PartId) -> Vec<String> {
     .filter(|w| !w.is_empty())
     .map(str::to_lowercase)
     .collect()
+}
+
+/// An HDMI connector whose symbol or footprint says type A and no other type
+fn is_hdmi_a(cx: &Ctx, part: PartId) -> bool {
+    let kind = Some(ConnectorKind::Hdmi);
+    cx.classes().get(part) == PartClass::Connector { kind } && says_type_a(&words(cx, part))
+}
+
+fn says_type_a(words: &[String]) -> bool {
+    let has = |list: &[&str]| words.iter().any(|w| list.contains(&w.as_str()));
+    let named = words
+        .windows(2)
+        .any(|w| matches!(w[0].as_str(), "hdmi" | "type") && w[1] == "a");
+    (named || has(&["typea"]))
+        && !has(&["c", "d", "e", "typec", "typed", "typee", "mini", "micro"])
+}
+
+/// A D-sub that says RS-232, or with an RS-232 transceiver on one of its lines
+fn is_rs232(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let kind = Some(ConnectorKind::DSub);
+    if cx.classes().get(part) != (PartClass::Connector { kind }) {
+        return false;
+    }
+    let value = cx.view().value_text(part).unwrap_or("").to_lowercase();
+    let words = words(cx, part);
+    let named = ["rs232", "rs-232"].iter().any(|n| value.contains(n))
+        || words.iter().any(|w| w.starts_with("rs232"))
+        || words.windows(2).any(|w| w[0] == "rs" && w[1] == "232");
+    let transceiver = PartClass::Transceiver {
+        kind: Some(TransceiverKind::Rs232),
+    };
+    named
+        || contacts(cx, part)
+            .into_iter()
+            .filter(|(_, net)| !cx.power().is_power_net(*net))
+            .flat_map(|(_, net)| net_pins(b, net))
+            .map(|pin| b.pin(pin).part)
+            .any(|other| cx.fitted(other) && cx.classes().get(other) == transceiver)
 }
 
 fn is_qwiic(cx: &Ctx, part: PartId) -> bool {
@@ -230,13 +293,17 @@ fn clashes(cx: &Ctx, part: PartId, pinout: &Pinout) -> Vec<Clash> {
     let b = cx.board();
     let contacts = contacts(cx, part);
     let halves = halves(cx, &contacts);
+    let entry = pinout.entry.as_deref();
+    let astray = entry == Some(RS232_DE9) && !has_both_data_lines(cx, pinout, &contacts);
     let mut out: Vec<Clash> = contacts
         .iter()
         .filter_map(|&(pin, net)| {
             let (role, _) = pinout.roles.get(&pin)?;
             let clash = kind_clashes(cx, role, net)
                 || signal_clashes(cx, role, net)
-                || half_clashes(role, &b.pin(pin).name, halves.get(&net).copied());
+                || half_clashes(role, &b.pin(pin).name, halves.get(&net).copied())
+                || (entry == Some(HDMI_A) && hdmi_clashes(cx, role, net))
+                || (astray && !is_uart(&name_signals(&role.signal)) && is_uart(&signals(cx, net)));
             let wanted = if role.signal.is_empty() {
                 role.kind.name().to_owned()
             } else {
@@ -249,8 +316,58 @@ fn clashes(cx: &Ctx, part: PartId, pinout: &Pinout) -> Vec<Clash> {
     out
 }
 
+fn is_uart(signals: &[Signal]) -> bool {
+    signals.iter().any(|s| s.interface() == Interface::Uart)
+}
+
+/// Whether both data contacts of an RS-232 port carry a data line. If not, a data line on another contact is one that
+/// belongs there; if so, it is a second port on the same connector.
+fn has_both_data_lines(cx: &Ctx, pinout: &Pinout, contacts: &[(PinId, NetId)]) -> bool {
+    let data = contacts.iter().filter(|(pin, net)| {
+        let role = pinout.roles.get(pin);
+        role.is_some_and(|(role, _)| is_uart(&name_signals(&role.signal)))
+            && is_uart(&signals(cx, *net))
+    });
+    data.count() >= 2
+}
+
+/// Another line of HDMI than the pinout has: a pair on the contacts of another pair, on a shield or on the supply, and
+/// CEC or hot plug detect on another contact
+fn hdmi_clashes(cx: &Ctx, role: &PinRole, net: NetId) -> bool {
+    if cx.power().is_power_net(net) {
+        return false;
+    }
+    let name = primary_name(&cx.board().net(net).name);
+    hdmi_net_line(name).is_some_and(|line| hdmi_line(&role.signal) != Some(line))
+}
+
+/// The line of HDMI a net's name states. The number of a pair counts only in a name with HDMI or TMDS and as a data
+/// line (`HDMI_D2_P`, `TMDS_DATA2+`): a transmitter may number its outputs (`TX0`, `LANE0`) in another order.
+fn hdmi_net_line(name: &str) -> Option<&'static str> {
+    let line = hdmi_line(name)?;
+    let upper = name.to_uppercase();
+    (diff_half(name).is_none() || upper.contains("HDMI") || upper.contains("TMDS")).then_some(line)
+}
+
+fn hdmi_line(name: &str) -> Option<&'static str> {
+    let half = diff_half(name);
+    let stem = half.as_ref().map_or(name, |h| h.base.as_str()).to_uppercase();
+    let last = stem
+        .rsplit(|c: char| !c.is_ascii_alphanumeric())
+        .find(|w| !w.is_empty())?;
+    match (half.is_some(), last) {
+        (true, "D0" | "DAT0" | "DATA0") => Some("D0"),
+        (true, "D1" | "DAT1" | "DATA1") => Some("D1"),
+        (true, "D2" | "DAT2" | "DATA2") => Some("D2"),
+        (true, "CK" | "CLK" | "CLOCK") => Some("CK"),
+        (false, "HPD" | "HOTPLUG") => Some("HPD"),
+        (false, "CEC") => Some("CEC"),
+        _ => None,
+    }
+}
+
 /// A supply or a known signal on a ground pin, a ground or a known signal on a supply pin, and a supply or ground on
-/// an output or on the pin of a known signal. A ground pin on a net of any other name may be switched (a fan's).
+/// an output, on the pin of a known signal or on a data pin of a port with no fixed direction. A ground pin on a net of any other name may be switched (a fan's).
 fn kind_clashes(cx: &Ctx, role: &PinRole, net: NetId) -> bool {
     let power = cx.power();
     let signal = !signals(cx, net).is_empty();
@@ -262,7 +379,9 @@ fn kind_clashes(cx: &Ctx, role: &PinRole, net: NetId) -> bool {
         _ => {
             let bus = |s: &Signal| matches!(s.interface(), Interface::I2c | Interface::Can);
             let differential = diff_half(&role.signal).is_some();
-            power.is_power_net(net) && (differential || name_signals(&role.signal).iter().any(bus))
+            let wanted = name_signals(&role.signal);
+            let data = role.kind == RoleKind::Passive && is_uart(&wanted);
+            power.is_power_net(net) && (differential || data || wanted.iter().any(bus))
         }
     }
 }
@@ -342,6 +461,54 @@ inventory::submit!(Registered(&Lib2));
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
+    #[test]
+    fn hdmi_lines() {
+        for (name, line) in [
+            ("HDMI_D2_P", Some("D2")),
+            ("TMDS_DATA0+", Some("D0")),
+            ("HDMI_CLK_N", Some("CK")),
+            ("HDMI_HPD", Some("HPD")),
+            ("CEC", Some("CEC")),
+            // the order of a transmitter's outputs is its own
+            ("HDMI_TX0_P", None),
+            ("DDI1_LANE0_P", None),
+            // no HDMI in the name
+            ("SD_D2_P", None),
+            ("HDMI_SCL", None),
+        ] {
+            assert_eq!(hdmi_net_line(name), line, "{name}");
+        }
+    }
+
+    #[test]
+    fn hdmi_types() {
+        let says = |text: &str| {
+            let words: Vec<String> = text.split(' ').map(str::to_owned).collect();
+            says_type_a(&words)
+        };
+        assert!(says("connector hdmi a"));
+        assert!(says("hdmi typea receptacle"));
+        assert!(!says("hdmi c mini"));
+        assert!(!says("hdmi connector"));
+        // a type A symbol on a micro HDMI footprint is `CONN-8`'s
+        assert!(!says("connector hdmi a hdmi micro d"));
+    }
+
+    // J1 HDMI with two pairs exchanged and hot plug detect on the +5 V contact, J3 RS-232 with the contacts of its
+    // plug mirrored (ground on 1, the receive line on 4), J5 RS-232 with a supply on contact 5. Right: J2 and J4; J6, a
+    // DE-9 without RS-232, is not judged
+    #[test]
+    fn hdmi_and_rs232() {
+        let found = crate::testing::fingerprints(&Lib2, "lib-2_hdmi_and_rs232");
+        assert_eq!(
+            found,
+            ["LIB-2:part J1", "LIB-2:part J3", "LIB-2:part J5"],
+            "{found:?}"
+        );
+    }
+
     #[test]
     fn standard_pinouts() {
         // J1 a Qwiic connector the other way round, J3 SATA with the receive lines exchanged, J6 a UART cable header

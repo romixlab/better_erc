@@ -25,15 +25,17 @@
 1. The internals or pin roles stated for it ([part internals](../../part-internals.md)), such as `ftdi-uart-6`, `pmod-12` or a fan header.
 2. `sata-data` for a connector with contacts 1 to 7 and SATA in its symbol or footprint name.
 3. `displayport` for a connector with contacts 1 to 20 and DisplayPort in its symbol or footprint name, except Mini DisplayPort and embedded DisplayPort.
-4. `qwiic` for a 4-pin JST SH connector that carries SDA, SCL, a supply and a ground.
+4. `hdmi-a` for an HDMI connector with contacts 1 to 19 whose symbol or footprint name says type A (`HDMI_A`) and no other type.
+5. `rs232-de9` for a D-sub with contacts 1 to 9 that has RS-232 in its name or a line of an RS-232 transceiver on a contact.
+6. `qwiic` for a 4-pin JST SH connector that carries SDA, SCL, a supply and a ground.
 
-A pin is wrong when it has a supply or a known interface signal where the pinout has ground, a ground or a known signal where it has a supply, a supply or ground where it has an output, a bus line or a line of a pair, another interface signal, or the other line of a differential pair. TX and RX, chip selects and SPI data are named from either side and are not compared. All wrong pins of a connector are one finding.
+A pin is wrong when it has a supply or a known interface signal where the pinout has ground, a ground or a known signal where it has a supply, a supply or ground where it has an output, a bus line or a line of a pair, another interface signal, or the other line of a differential pair. TX and RX, chip selects and SPI data are named from either side and are not compared. On an HDMI connector, a TMDS pair, CEC or hot plug detect on the contact of another line is wrong too, by the net names: a pair counts if its name has HDMI or TMDS and ends in a data line number or a clock (`HDMI_D2_P`). On an RS-232 port, a supply or ground on contact 2 or 3 is wrong, and so is a TX or RX line on another contact while 2 and 3 do not both carry one. RX on 3 and TX on 2 is right for a modem (DCE), so an exchange of the two is not reported. All wrong pins of a connector are one finding.
 
-Other checks judge USB connectors, card sockets, Micro HDMI (`CONN-8`), mating pairs of boards (`CONN-13`), debug headers (`CONN-15`) and CAN lines (`SER-12`). There is no built-in pinout yet for HDMI, RJ45 and RS-232 on a DE-9.
+Other checks judge USB connectors, card sockets, Micro HDMI (`CONN-8`), mating pairs of boards (`CONN-13`), debug headers (`CONN-15`) and CAN lines (`SER-12`). There is no built-in pinout yet for RJ45; `ETH-8` compares the pairs of a PHY with the contacts of its jack.
 
 **Fix.** Rewire the connector to the standard's table. For a pinout of its own, use a connector that no standard cable fits, or state the pin roles in the project file.
 
-**References.** VESA *DisplayPort Standard*, version 1, revision 1a (2008), tables 4-3 and 4-4, pp. 195-196; PICMG *COM Express Carrier Board Design Guide*, rev. 2.0 (2013), table 25, p. 87 (SATA); the sources of the other pinouts are in their files in `erc_checks/internals`; CiA 303-1, *Cabling and connector pin assignment* (CAN in Automation), by title.
+**References.** VESA *DisplayPort Standard*, version 1, revision 1a (2008), tables 4-3 and 4-4, pp. 195-196; PICMG *COM Express Carrier Board Design Guide*, rev. 2.0 (2013), table 25, p. 87 (SATA); ST *AN5121 HDMI ESD protection, filtering and signal conditioning products*, rev 3, figure 35, p. 14 (HDMI type A); TI SLLA037A *Interface Circuits for TIA/EIA-232-F*, figures 6 and 7, pp. 7 to 9 (RS-232 on a DE-9); the sources of the other pinouts are in their files in `erc_checks/internals`; CiA 303-1, *Cabling and connector pin assignment* (CAN in Automation), by title.
 
 <!-- berc:generated (written by `just book`) -->
 

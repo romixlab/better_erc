@@ -75,22 +75,32 @@ fn makers_leads(word: &str) -> Option<u32> {
     count.strip_prefix(['N', 'G']).unwrap_or(count).parse().ok()
 }
 
+/// Packages with their leads in a row at one side and a tab at the other, by what stands before the count of leads
+const TABBED: &[&str] = &[
+    "TO-252", "TO-263", "SOT-223", "DPAK", "D2PAK", "PG-TO252", "PG-TO263",
+];
+
+/// How much larger than a lead's pad the pad of a tab is at least
+const TAB_MIN: f64 = 2.0;
+
 /// The smallest turn from one lead to the next that has a direction, radians
 const TURN_MIN: f64 = 1e-6;
 
 /// How the pads of a package are numbered, by its name
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Numbering {
+pub(super) enum Numbering {
     /// 1 to this number, counter-clockwise around the package seen from the top
     Around(u32),
     /// A letter for the row and a number for the column: with A1 at the top left, letters go down and numbers to the
     /// right
     Grid,
+    /// From the left to the right with the tab away from the reader, seen from the top; the tab has any number
+    Tabbed,
 }
 
 impl Numbering {
     /// `None` for a name that tells no package with a common order, or that states the other order
-    fn of(lib_id: &str) -> Option<Numbering> {
+    pub(super) fn of(lib_id: &str) -> Option<Numbering> {
         let name = lib_id.rsplit(':').next()?;
         let lower = name.to_lowercase();
         if lower.contains("reverse") || lower.contains("clockwise") {
@@ -105,6 +115,15 @@ impl Numbering {
         }
         if name.split('_').any(|word| THREE_LEADS.contains(&word)) {
             return Some(Numbering::Around(3));
+        }
+        let tabbed = |word: &str| {
+            TABBED.iter().any(|family| {
+                word.strip_prefix(family)
+                    .is_some_and(|rest| rest.is_empty() || rest.starts_with('-'))
+            })
+        };
+        if name.split('_').any(tabbed) {
+            return Some(Numbering::Tabbed);
         }
         let fixed = |word: &str| FIXED_LEADS.iter().find(|(name, _)| *name == word);
         if let Some((_, leads)) = name.split('_').find_map(fixed) {
@@ -186,7 +205,6 @@ fn mirrored_grid(balls: &BTreeMap<(&str, u32), Pt>) -> Option<bool> {
 
 /// The largest copper pad of each number: beside it a lead may have a via or a second land pattern
 fn largest(pads: &[Pad]) -> BTreeMap<&str, &Pad> {
-    let area = |p: &Pad| p.size.x as f64 * p.size.y as f64;
     let mut out: BTreeMap<&str, &Pad> = BTreeMap::new();
     for pad in pads.iter().filter(|p| {
         matches!(p.kind.as_str(), "smd" | "thru_hole")
@@ -201,32 +219,105 @@ fn largest(pads: &[Pad]) -> BTreeMap<&str, &Pad> {
     out
 }
 
-/// What is wrong with a footprint's numbers when they are the mirror image of its package's
-fn mirrored(numbering: Numbering, pads: &[Pad]) -> Option<String> {
-    let pads = largest(pads);
+fn area(pad: &Pad) -> f64 {
+    pad.size.x as f64 * pad.size.y as f64
+}
+
+/// Whether the leads of a package with a tab go from right to left with the tab away from the reader, seen from the top
+/// (y points down); `None` without a tab or without two leads beside it
+fn mirrored_row(pads: &BTreeMap<&str, &Pad>) -> Option<bool> {
+    let (tab_number, tab) = pads
+        .iter()
+        .max_by(|(_, a), (_, b)| area(a).total_cmp(&area(b)))?;
+    let leads: BTreeMap<u32, Pt> = pads
+        .iter()
+        .filter(|(number, pad)| *number != tab_number && area(pad) * TAB_MIN <= area(tab))
+        .filter_map(|(number, pad)| Some((number.parse().ok()?, pad.at)))
+        .collect();
+    let (&first, &last) = (leads.values().next()?, leads.values().next_back()?);
+    // Every lead must follow the one before it
+    let along = |p: &Pt| {
+        let (dx, dy) = ((last.x - first.x) as f64, (last.y - first.y) as f64);
+        (p.x - first.x) as f64 * dx + (p.y - first.y) as f64 * dy
+    };
+    let places: Vec<f64> = leads.values().map(along).collect();
+    if places.len() < 2 || !places.windows(2).all(|w| w[0] < w[1]) {
+        return None;
+    }
+    let (ax, ay) = ((last.x - first.x) as f64, (last.y - first.y) as f64);
+    let middle = ((first.x + last.x) as f64 / 2.0, (first.y + last.y) as f64 / 2.0);
+    let (tx, ty) = (tab.at.x as f64 - middle.0, tab.at.y as f64 - middle.1);
+    let side = ax * ty - ay * tx;
+    (side != 0.0).then_some(side > 0.0)
+}
+
+/// The number of the pad that stands alone of three, opposite the two that are nearest to each other
+fn lone_lead(pads: &BTreeMap<&str, &Pad>) -> Option<String> {
+    let all: Vec<(&str, Pt)> = pads.iter().map(|(n, p)| (*n, p.at)).collect();
+    let &[a, b, c] = all.as_slice() else {
+        return None;
+    };
+    let far = |p: Pt, q: Pt| ((p.x - q.x) as f64).hypot((p.y - q.y) as f64);
+    let mut opposite = [
+        (far(b.1, c.1), a.0),
+        (far(a.1, c.1), b.0),
+        (far(a.1, b.1), c.0),
+    ];
+    opposite.sort_by(|x, y| x.0.total_cmp(&y.0));
+    (opposite[0].0 < opposite[1].0).then(|| opposite[0].1.to_owned())
+}
+
+/// Whether a footprint's numbers are the mirror image of its package's; `None` where the pads follow neither order
+fn is_mirrored(numbering: Numbering, pads: &BTreeMap<&str, &Pad>) -> Option<bool> {
     match numbering {
         Numbering::Around(leads) => {
             let at: Vec<Pt> = (1..=leads)
                 .map(|n| pads.get(n.to_string().as_str()).map(|p| p.at))
                 .collect::<Option<_>>()?;
-            clockwise(&at)?.then(|| {
-                format!(
-                    "pads 1 to {leads} go clockwise seen from the top, and the leads of this package counter-clockwise"
-                )
-            })
+            clockwise(&at)
         }
         Numbering::Grid => {
             let balls: BTreeMap<(&str, u32), Pt> = pads
                 .iter()
                 .filter_map(|(number, pad)| Some((row_and_column(number)?, pad.at)))
                 .collect();
-            mirrored_grid(&balls)?.then(|| {
-                "with row A at the top, the column numbers go from right to left seen from the top, and those of \
-                 this package from left to right"
-                    .to_owned()
-            })
+            mirrored_grid(&balls)
         }
+        Numbering::Tabbed => mirrored_row(pads),
     }
+}
+
+/// Whether each pad of a footprint is known to be the lead of its number, as the maker of its package counts them:
+/// `Some(false)` for the mirror image and for three leads counted from another one
+pub(super) fn numbered_as_package(numbering: Numbering, pads: &[Pad]) -> Option<bool> {
+    let pads = largest(pads);
+    let right = !is_mirrored(numbering, &pads)?;
+    if numbering == Numbering::Around(3) {
+        return Some(right && lone_lead(&pads)? == "3");
+    }
+    Some(right)
+}
+
+/// What is wrong with a footprint's numbers when they are the mirror image of its package's
+fn mirrored(numbering: Numbering, pads: &[Pad]) -> Option<String> {
+    if !is_mirrored(numbering, &largest(pads))? {
+        return None;
+    }
+    Some(match numbering {
+        Numbering::Around(leads) => format!(
+            "pads 1 to {leads} go clockwise seen from the top, and the leads of this package counter-clockwise"
+        ),
+        Numbering::Grid => {
+            "with row A at the top, the column numbers go from right to left seen from the top, and those of this \
+             package from left to right"
+                .to_owned()
+        }
+        Numbering::Tabbed => {
+            "with the tab at the top, the leads are numbered from right to left seen from the top, and those of this \
+             package from left to right"
+                .to_owned()
+        }
+    })
 }
 
 impl Check for Lib18 {
@@ -312,11 +403,16 @@ mod tests {
             ),
             ("Vendor:Infineon_PG-DSO-8-27", Some(Numbering::Around(8))),
             ("Vendor:Texas_S-PBGA-N64", Some(Numbering::Grid)),
-            ("Vendor:Infineon_PG-TO252-3", None),
+            ("Vendor:Infineon_PG-TO252-3", Some(Numbering::Tabbed)),
             ("Package_TO_SOT_SMD:SOT-143R", None),
             ("Package_SO:TSOP-I-32_18.4x8mm_P0.5mm_Reverse", None),
             ("Package_DFN_QFN:DFN-3_1x1mm_P0.65mm", None),
-            ("Package_TO_SOT_SMD:TO-263-2", None),
+            ("Package_TO_SOT_SMD:TO-263-2", Some(Numbering::Tabbed)),
+            (
+                "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+                Some(Numbering::Tabbed),
+            ),
+            ("Package_TO_SOT_SMD:TO-252AA", None),
         ] {
             assert_eq!(Numbering::of(name), wanted, "{name}");
         }
@@ -358,6 +454,15 @@ mod tests {
                 "LIB-18:part U6"
             ],
             "{found:?}"
+        );
+    }
+
+    // Q1 and U1: a TO-252 and a SOT-223 drawn from below. Right: Q2, Q3 (on the back of the board) and U2.
+    #[test]
+    fn mirrored_packages_with_a_tab() {
+        assert_eq!(
+            crate::testing::fingerprints(&Lib18, "lib-18_tabbed_footprint"),
+            ["LIB-18:part Q1", "LIB-18:part U1"]
         );
     }
 }

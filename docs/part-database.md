@@ -158,6 +158,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `output_cap_effective` | F | | The capacitance that a regulator needs at its output after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value. `output_cap` is the nominal one |
 | `output_discharge` | Ω | | The resistance that a load switch or a regulator puts from its output to ground while it is off. Leave it out for a part without a discharge |
 | `output_esr` | Ω | | The equivalent series resistance (ESR) that the output capacitor of a regulator needs (`min`) or allows (`max`) |
+| `output_volts_i2c` | V | | The output voltages, from `min` to `max`, that a regulator can be set to over I2C while it runs. Leave it out for a part whose I2C only reads values or whose output stays at the voltage of its resistors |
 | `phy_address_reserved` | | | The MDIO address, as `typ`, that an Ethernet PHY gives a special meaning when strapped to it: broadcast, or isolation from the MAC |
 | `power_max` | W | `max` | The power that a zener is rated to dissipate at 25 °C |
 | `power_off_volts` | V | `max` | The voltage that the supply of a part has to fall below, so that the next power-on resets the part for certain. If the datasheet asks for a margin below the power-on reset threshold, subtract it from the lowest threshold |
@@ -262,7 +263,7 @@ When several pins set `rmii`, the part is in RMII mode if each of them is at its
 
 ## Pin names of the pads
 
-Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays.
+Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays. For a transistor, a diode or a shunt reference, [LIB-11](checks/lib/lib-11.md) compares the symbol's names with these.
 
 ```toml
 [part.pads]
@@ -765,7 +766,7 @@ Each `[[part.required]]` table describes a part that the datasheet requires at a
 - `kind` is `"capacitor"`, `"resistor"`, `"inductor"` or `"tie"`. A tie is a direct connection and has no value.
 - `to` is the other end: `"ground"`, `"supply"` for any supply, or `{ pin = "SW" }` for another pin of the part.
 - `value` is a figure with the allowed values.
-- `optional` is `true` if the circuit works without the part. Its absence and its value are then not reported, only a part of the wrong kind.
+- `optional` is `true` if the circuit works without the part. A part of the wrong kind is then reported, but not its value. If the part is absent, [BOM-18](checks/bom/bom-18.md) lists it as a candidate.
 
 ### What kind of part
 

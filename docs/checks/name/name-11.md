@@ -20,7 +20,7 @@
 
 **Example.** An op-amp supply `+5V0` and `5V0_NEG`: a parser that finds `5V0` in both gives the negative supply +5 V and the op-amp's V− pin looks shorted to V+ in every voltage check.
 
-**How to check.** Rails whose name contains `NEG`, `VEE`, `VSS_A` style markers or which a negative regulator (by part class) feeds, and whose parsed voltage is positive or missing. The negative half of a pair (`BR_N` beside `BR_P`) is left out: its suffix names the half, not the sign.
+**How to check.** Rails whose name contains `NEG`, `VEE`, `VSS_A` style markers or which a converter makes below ground, and whose parsed voltage is positive or missing. A converter makes a rail below ground if its inductor goes from the switching node to ground only, or if it is a linear regulator that its symbol describes as negative (`Negative 1A 35V Linear Regulator`). The negative half of a pair (`BR_N` beside `BR_P`) is left out: its suffix names the half, not the sign.
 
 **Fix.** Name negative rails with a leading minus (`-5V0`, `-12V`) and make sure the parser reads it.
 

@@ -15,3 +15,7 @@ switch_current_max = { max = 0.2, doc = "DS30144 p. 2" }
 [[part.marking]]
 codes = ["K38"]
 doc = "DS30144 marking information p. 1"
+
+[part.pads]
+names = { 1 = "G", 2 = "S", 3 = "D" }
+doc = "DS30144 p. 1, top view"

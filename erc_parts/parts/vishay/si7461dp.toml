@@ -11,3 +11,7 @@ vgs_max = { max = 20.0, doc = "VISHAY-72567 p. 1" }
 vgs_th = { min = 1.0, max = 3.0, doc = "VISHAY-72567 p. 2" }
 rds_on_vgs = { min = 4.5, doc = "VISHAY-72567 p. 2" }
 switch_current_max = { max = 8.6, doc = "VISHAY-72567 p. 1, steady state" }
+
+[part.pads]
+names = { 1 = "S", 2 = "S", 3 = "S", 4 = "G", 5 = "D", 6 = "D", 7 = "D", 8 = "D" }
+doc = "VISHAY-72567 p. 1"

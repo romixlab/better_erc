@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The resistors that set an accuracy: feedback dividers of regulators, dividers on reference pins, dividers on ADC inputs, shunts between the inputs of a current-sense amplifier or monitor, and the gain network of an op-amp whose output an ADC reads. For each, the tolerance: the widest among its part numbers, from the parts snapshot, the part files or the order code itself; else the `Tolerance` field (`1%`, or the letter of an order code: `B` 0.1 %, `C` 0.25 %, `D` 0.5 %, `F` 1 %, `J` 5 %, `K` 10 %), else the value (`10k 1%`).
+**Looks at.** The resistors that set an accuracy: feedback dividers of regulators, dividers on reference pins, dividers on ADC inputs, shunts between the inputs of a current-sense amplifier or monitor, shunts at the sense pins of a regulator, which set its current limit, and the gain network of an op-amp whose output an ADC reads. For each, the tolerance: the widest among its part numbers, from the parts snapshot, the part files or the order code itself; else the `Tolerance` field (`1%`, or the letter of an order code: `B` 0.1 %, `C` 0.25 %, `D` 0.5 %, `F` 1 %, `J` 5 %, `K` 10 %), else the value (`10k 1%`).
 
 **What it catches.** Resistors in such a circuit that state no tolerance at all, and ones that are wider than `tolerance_max` (1 %). Missing tolerances are one finding per kind of circuit, wide ones one finding per kind and IC. Not judged: a part number whose tolerance none of these sources tells, and a divider from the ADC's own supply, which tells board revisions apart and measures nothing.
 

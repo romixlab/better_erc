@@ -8,4 +8,4 @@ code:
 related: [NET-12]
 ---
 
-Missing: pins named by their port only (`NET-12`).
+Missing: two outputs or two inputs at pins named by their port only, on a net named by both ends.

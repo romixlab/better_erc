@@ -11,3 +11,7 @@ vgs_max = { max = 20.0, doc = "BSS138BKS p. 3" }
 vgs_th = { min = 0.48, typ = 1.1, max = 1.6, doc = "BSS138BKS p. 7" }
 rds_on_vgs = { min = 2.5, doc = "BSS138BKS p. 7" }
 switch_current_max = { max = 0.32, doc = "BSS138BKS p. 3" }
+
+[part.pads]
+names = { 1 = "S1", 2 = "G1", 3 = "D2", 4 = "S2", 5 = "G2", 6 = "D1" }
+doc = "BSS138BKS table 2"
