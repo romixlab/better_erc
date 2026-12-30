@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- Pull resistors against the sleep level are judged on boards without any known pin role too (LEAK-6).
 - The two sides of an isolator no longer count as supplies whose order matters (SEQ-1).
 - Tri-state outputs that share one enable line, such as buffers in parallel, are no longer reported (IO-4, IO-5).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
