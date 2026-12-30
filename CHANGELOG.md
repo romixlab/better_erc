@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `LIB-2` compares HDMI type A connectors and RS-232 ports on a DE-9 with their pinouts (`hdmi-a`, `rs232-de9`).
 - `BOM-7` lists debug connectors and firmware LEDs that every build places.
 - `BOM-18` lists optional datasheet parts that the board leaves out.
 - `LIB-1` reports symbols with a datasheet's pin names at other pads.

@@ -1,0 +1,25 @@
+# HDMI type A receptacle, 19 contacts. Source: ST, AN5121 "HDMI ESD protection, filtering and signal conditioning
+# products", rev 3, figure 35, p. 14 (connector HDMI_A). Seen from neither end: a source feeds +5V and a sink takes it,
+# so its direction is not fixed. The lines of the TMDS pairs are passive for the same reason.
+description = "HDMI type A connector, 19-pin, source or sink"
+
+[pins]
+"1" = { role = "passive", signal = "D2+" }
+"2" = { role = "ground", signal = "GND" }
+"3" = { role = "passive", signal = "D2-" }
+"4" = { role = "passive", signal = "D1+" }
+"5" = { role = "ground", signal = "GND" }
+"6" = { role = "passive", signal = "D1-" }
+"7" = { role = "passive", signal = "D0+" }
+"8" = { role = "ground", signal = "GND" }
+"9" = { role = "passive", signal = "D0-" }
+"10" = { role = "passive", signal = "CK+" }
+"11" = { role = "ground", signal = "GND" }
+"12" = { role = "passive", signal = "CK-" }
+"13" = { role = "passive", signal = "CEC" }
+"14" = { role = "passive", signal = "UTILITY" }
+"15" = { role = "bidirectional", signal = "SCL" }
+"16" = { role = "bidirectional", signal = "SDA" }
+"17" = { role = "ground", signal = "GND" }
+"18" = { role = "supply", volts = 5, signal = "+5V" }
+"19" = { role = "passive", signal = "HPD" }
