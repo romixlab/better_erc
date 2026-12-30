@@ -16,7 +16,7 @@
 
 **Example.** A 0 Ω bypass across a level shifter is DNP in every variant and must stay so: fitted together with the shifter enabled, the MCU and the target drive each other at different levels. A BOM export that ignores the variant shows it as placed (`BOM-13`).
 
-**How to check.** better_erc lists two kinds of candidates, one finding for each kind, and a person confirms:
+**How to check.** better_erc lists two kinds of parts in one candidate for the board, and a person confirms:
 
 - connectors that carry the data and the clock line of an SWD or JTAG port; Tag-Connect pads are left out, because no part is placed on them
 - LEDs that a port pin of an MCU drives, straight or through a series resistor

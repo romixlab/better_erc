@@ -30,6 +30,9 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// How many places a message names before it counts the rest
+const NAMED_MAX: usize = 6;
+
 /// The parts of the kind that are drawn at the pins of the case and not fitted
 fn drawn_only(cx: &Ctx, case: &Case) -> BTreeSet<PartId> {
     let b = cx.board();
@@ -55,10 +58,11 @@ impl Check for Bom18 {
     }
 
     /// Each resistor or capacitor that the part data gives for a pin as one the circuit works without
-    /// ([`Required::optional`](erc_model::part_data::Required::optional)), where the board has none. A pin that is not
-    /// wired is of a function that the board does not use.
+    /// ([`Required::optional`](erc_model::part_data::Required::optional)), where the board has none, all in one
+    /// candidate for the board. A pin that is not wired is of a function that the board does not use.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        optional_cases(cx)
+        let cases = optional_cases(cx);
+        let left_out: Vec<(&Case, BTreeSet<PartId>)> = cases
             .iter()
             .filter(|case| {
                 matches!(
@@ -66,29 +70,46 @@ impl Check for Bom18 {
                     RequiredKind::Capacitor | RequiredKind::Resistor
                 )
             })
-            .filter(|case| {
-                matches!(find(cx, case), Found::Missing { open: false, .. })
-                    || !drawn_only(cx, case).is_empty()
-                        && matches!(find(cx, case), Found::Missing { .. })
-            })
-            .map(|case| {
+            .filter_map(|case| {
                 let drawn = drawn_only(cx, case);
-                let there = if drawn.is_empty() {
-                    "the board has none".to_owned()
-                } else {
-                    format!("{} is not fitted", designators(cx, drawn.iter().copied()))
+                let is_left_out = match find(cx, case) {
+                    Found::Missing { open, .. } => !open || !drawn.is_empty(),
+                    _ => false,
                 };
-                case.finding(cx, &META)
-                    .related_parts(drawn)
-                    .message(format!(
-                        "{}: the datasheet shows {}, and {there}",
-                        case.pin_text(cx),
-                        case.asked(),
-                    ))
-                    .fix("fit the part, or write next to the pin why it is left out")
-                    .build()
+                is_left_out.then_some((case, drawn))
             })
-            .collect()
+            .collect();
+        if left_out.is_empty() {
+            return Vec::new();
+        }
+        let said: Vec<String> = left_out
+            .iter()
+            .take(NAMED_MAX)
+            .map(|(case, drawn)| {
+                let there = if drawn.is_empty() {
+                    "none on the board".to_owned()
+                } else {
+                    format!("{} not fitted", designators(cx, drawn.iter().copied()))
+                };
+                format!("{} at {} ({there})", case.asked(), case.pin_text(cx))
+            })
+            .collect();
+        let more = match left_out.len().saturating_sub(NAMED_MAX) {
+            0 => String::new(),
+            n => format!("; and {n} more"),
+        };
+        let mut finding = cx
+            .finding(&META)
+            .message(format!(
+                "the datasheets show parts that the board leaves out: {}{more}",
+                said.join("; ")
+            ))
+            .fix("fit each part, or write next to the pin why it is left out")
+            .candidate();
+        for (case, drawn) in left_out {
+            finding = case.on(finding).related_parts(drawn);
+        }
+        vec![finding.build()]
     }
 }
 
@@ -100,6 +121,6 @@ mod tests {
     #[test]
     fn parts_the_datasheet_shows() {
         let found = crate::testing::fingerprints(&super::Bom18, "bom-18_left_out");
-        assert_eq!(found, ["BOM-18:pin U1.3", "BOM-18:pin U3.3"], "{found:?}");
+        assert_eq!(found, ["BOM-18:pin U1.3|pin U3.3"], "{found:?}");
     }
 }

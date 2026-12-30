@@ -78,46 +78,46 @@ impl Check for Bom7 {
         &META
     }
 
-    /// Candidates of two kinds, one finding for each kind: the connectors of debug ports, and the LEDs that firmware
-    /// drives. Only parts that every build places. `SHORT-3` reports a link fitted across a part.
+    /// One candidate for the board with the parts of two kinds: the connectors of debug ports, and the LEDs that
+    /// firmware drives. Only parts that every build places. `SHORT-3` reports a link fitted across a part.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let placed = |parts: BTreeSet<PartId>| -> BTreeSet<PartId> {
             let kept = parts.into_iter().filter(|p| in_every_build(cx, *p));
             kept.collect()
         };
-        let candidate = |parts: &BTreeSet<PartId>, what: &str, fix: &str| {
-            cx.finding(&META)
-                .parts(parts.iter().copied())
-                .message(format!(
-                    "{} {what}: placed in every build",
-                    designators(cx, parts.iter().copied())
-                ))
-                .fix(fix)
-        };
-        let mut out = Vec::new();
         let headers = placed(debug_headers(cx));
-        if !headers.is_empty() {
-            out.push(
-                candidate(
-                    &headers,
-                    "for a debug probe",
-                    "leave the connector out of the production build, unless production or service uses it",
-                )
-                .build(),
-            );
-        }
         let leds = placed(firmware_leds(cx));
-        if !leds.is_empty() {
-            out.push(
-                candidate(
-                    &leds,
-                    "driven by firmware",
-                    "leave out the LEDs that only bring-up needs",
-                )
-                .build(),
-            );
+        let kinds = [
+            (
+                &headers,
+                "for a debug probe",
+                "leave the debug connector out of the production build, unless production or service uses it",
+            ),
+            (
+                &leds,
+                "driven by firmware",
+                "leave out the LEDs that only bring-up needs",
+            ),
+        ];
+        let (said, fixes): (Vec<String>, Vec<&str>) = kinds
+            .into_iter()
+            .filter(|(parts, ..)| !parts.is_empty())
+            .map(|(parts, what, fix)| {
+                let refs = designators(cx, parts.iter().copied());
+                (format!("{refs} {what}"), fix)
+            })
+            .unzip();
+        if said.is_empty() {
+            return Vec::new();
         }
-        out
+        vec![
+            cx.finding(&META)
+                .parts(headers.union(&leds).copied())
+                .message(format!("placed in every build: {}", said.join("; ")))
+                .fix(fixes.join("; "))
+                .candidate()
+                .build(),
+        ]
     }
 }
 
@@ -125,11 +125,11 @@ inventory::submit!(Registered(&Bom7));
 
 #[cfg(test)]
 mod tests {
-    // Candidates: J1 on the SWD pins, D1 behind R2 on a port pin. Not: J2, a connector for other signals, D2 at the
+    // One candidate: J1 on the SWD pins, D1 behind R2 on a port pin. Not: J2, a connector for other signals, D2 at the
     // supply, and D3 on a port pin, which the build `Release` leaves out.
     #[test]
     fn bring_up_parts() {
         let found = crate::testing::fingerprints(&super::Bom7, "bom-7_bring_up_parts");
-        assert_eq!(found, ["BOM-7:part D1", "BOM-7:part J1"], "{found:?}");
+        assert_eq!(found, ["BOM-7:part D1|part J1"], "{found:?}");
     }
 }
