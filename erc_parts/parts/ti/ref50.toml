@@ -49,6 +49,7 @@ match = ["REF5025I*"]
 figures.reference_drift = { typ = 2.5e-6, max = 3e-6, doc = "SBOS410O table 6.5 p. 7, high grade" }
 figures.reference_error = { max = 5e-4, doc = "SBOS410O table 6.5 p. 7, high grade" }
 figures.reference_voltage = { typ = 2.5, doc = "SBOS410O section 4 p. 3" }
+figures.vin = { min = 2.7, max = 18.0, doc = "SBOS410O table 6.5 p. 8" }
 
 [[part.pin]]
 names = ["DNC"]
