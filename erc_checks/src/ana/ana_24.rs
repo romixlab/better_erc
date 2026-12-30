@@ -108,6 +108,10 @@ fn weakest(cx: &Ctx, graded: &Graded, precise: PartId, quantity: Quantity) -> Op
         .stages(quantity)
         .into_iter()
         .filter(|stage| *stage != precise && !is_precise(cx, *stage))
+        // Before an unknown gain the precision part adds more than its figures say, unless the stage is there too
+        .filter(|stage| {
+            !graded.behind_unknown_gain(precise) || graded.behind_unknown_gain(*stage)
+        })
         .filter_map(|stage| Some((stage, graded.at_least(stage, quantity)?)))
         .max_by(|a, b| a.1.share.total_cmp(&b.1.share))
         .filter(|(_, adds)| adds.share > floor)
@@ -278,6 +282,103 @@ mod tests {
             ],
         )]);
         assert!(found.is_empty(), "{found:?}");
+    }
+
+    /// Made-up parts: a precision op-amp, a reference that drifts, and a converter whose gain is set by its registers
+    const PARTS: &str = r#"[docs]
+TEST = "Made up for this test"
+
+[[part]]
+name = "EXOPA"
+match = ["EXOPA"]
+
+[part.figures]
+offset_drift = { max = 50e-9, doc = "TEST p. 1" }
+
+[part.precision]
+doc = "TEST p. 1"
+
+[[part]]
+name = "EXREF"
+match = ["EXREF"]
+
+[part.figures]
+reference_drift = { max = 20e-6, doc = "TEST p. 1" }
+reference_voltage = { typ = 2.5, doc = "TEST p. 1" }
+
+[[part]]
+name = "EXADC"
+match = ["EXADC"]
+
+[part.figures]
+adc_bits = { typ = 24.0, doc = "TEST p. 1" }
+adc_gain_max = { max = 128.0, doc = "TEST p. 1" }
+gain_drift = { max = 1e-7, doc = "TEST p. 1" }
+offset_drift = { max = 10e-9, doc = "TEST p. 1" }
+"#;
+
+    /// What the check says of the precision op-amp U1 before the converter U3, which measures against U2
+    fn before_a_converter(parts: &str) -> Vec<String> {
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Sensor",
+                &[("Pin_1", P, "/IN"), ("Pin_2", P, "GND")],
+            ),
+            (
+                "U1",
+                "Amplifier_Operational:EXOPA",
+                "EXOPA",
+                &[
+                    ("~", "output", "/SIG"),
+                    ("V-", "power_in", "GND"),
+                    ("+", "input", "/IN"),
+                    ("-", "input", "/SIG"),
+                    ("V+", "power_in", "+5V"),
+                ],
+            ),
+            (
+                "U2",
+                "Reference_Voltage:EXREF",
+                "EXREF",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "/REF"),
+                ],
+            ),
+            (
+                "U3",
+                "Analog_ADC:EXADC",
+                "EXADC",
+                &[
+                    ("AVDD", "power_in", "+5V"),
+                    ("AIN0", "input", "/SIG"),
+                    ("REFP", "input", "/REF"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+        ]);
+        let mut opts = crate::RunOptions::default();
+        opts.config
+            .part_files
+            .insert("own.toml".to_owned(), parts.to_owned());
+        let report = crate::run_with(&[&super::Ana24], &design, &opts).unwrap();
+        report.findings.into_iter().map(|f| f.message).collect()
+    }
+
+    #[test]
+    fn a_gain_that_the_netlist_does_not_tell() {
+        // At a gain of 128 the op-amp drifts by 2.6 ppm/K, not by 0.02 ppm/K, against the 20 ppm/K of the reference
+        let found = before_a_converter(PARTS);
+        assert!(found.is_empty(), "{found:?}");
+        let fixed = PARTS.replace("adc_gain_max = { max = 128.0, doc = \"TEST p. 1\" }\n", "");
+        let found = before_a_converter(&fixed);
+        assert!(
+            matches!(&found[..], [says] if says.starts_with("U2 ")),
+            "{found:?}"
+        );
     }
 
     #[test]

@@ -25,6 +25,7 @@
 - A part is wasted only when every chain it serves has such a stage. A reference that also feeds a connector or another circuit, directly or behind its buffer, is not judged.
 - A stage whose error alone is too large gives a suggestion, as a calibration removes it. A drift or a noise gives a warning.
 - The reference path is not judged where the sensor may move with the reference: a bridge or a thermistor divider fed from it.
+- A precision amplifier before a converter with a programmable gain is not compared with the reference path, as the netlist does not tell the gain.
 - A figure that the part data does not have is never guessed, and nothing is said about that quantity.
 
 **Fix.** Raise the weak stage to the chain's grade (a precision buffer, a quieter reference, a post-regulator, a jitter cleaner), or drop the precise part to the grade the chain can deliver (`ANA-25`).
