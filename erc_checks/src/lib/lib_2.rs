@@ -500,7 +500,7 @@ mod tests {
 
     // J1 HDMI with two pairs exchanged and hot plug detect on the +5 V contact, J3 RS-232 with the contacts of its
     // plug mirrored (ground on 1, the receive line on 4), J5 RS-232 with a supply on contact 5. Right: J2 and J4; J6, a
-    // DE-9 without RS-232, is not judged
+    // DE-9 without RS-232, is not judged. J7 and J8 are the other ends of the HDMI lines
     #[test]
     fn hdmi_and_rs232() {
         let found = crate::testing::fingerprints(&Lib2, "lib-2_hdmi_and_rs232");
