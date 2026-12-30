@@ -25,7 +25,7 @@
 - A supply input is a net that feeds a converter and gets its power from a connector or battery. One measurement anywhere along it is enough, in front of its diodes and switches or behind them. An input on a ground isolated from the MCU's is left out.
 - A switched rail is the output of a load switch, regulator, transistor or analog switch that a port of the MCU or of an expander controls. It counts when it leaves the board on a connector, or when it comes from two or more rails. A power-good or fault output wired to the MCU is enough for a load switch or regulator.
 - A rail that the MCU itself runs from is left out, and so is a switched rail that stays on the board and comes from one rail.
-- The fix names ADC pins of the MCU that nothing is connected to, or says that none is free.
+- The fix names ADC pins of the MCU that nothing is connected to, or says that none is free. It says neither where the ADC pins of the MCU are not known.
 
 **Fix.** A divider into a free ADC pin (high-impedance with a small cap at the pin), or a supply monitor with an I2C interface (INA2xx class) where current is wanted too.
 

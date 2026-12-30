@@ -450,6 +450,15 @@ fn names(cx: &Ctx, nets: &BTreeSet<NetId>) -> String {
     and_list(&names)
 }
 
+/// Whether all ADC pins of an MCU are known, those in no use too: the vendor's pin data has it, or the pin names of its
+/// symbol tell
+fn states_adc_pins(cx: &Ctx, meter: PartId) -> bool {
+    let b = cx.board();
+    b.part(meter).pins.iter().any(|pin| {
+        cx.mcu_pins().pins.contains_key(pin) || b.pin(*pin).name.to_uppercase().contains("ADC")
+    })
+}
+
 /// The way to measure a rail or an input (`what`), with the ADC pins that nothing is connected to
 fn how_to_measure(cx: &Ctx, meters: &BTreeSet<PartId>, what: &str) -> String {
     let b = cx.board();
@@ -465,6 +474,11 @@ fn how_to_measure(cx: &Ctx, meters: &BTreeSet<PartId>, what: &str) -> String {
             open && converts(cx, *pin)
         })
         .collect();
+    if free.is_empty() && !meters.iter().all(|meter| states_adc_pins(cx, *meter)) {
+        return format!(
+            "a divider from the {what} to a free ADC pin, with a small capacitor at the pin; or a supply monitor on I2C where the current matters too"
+        );
+    }
     if free.is_empty() {
         return format!(
             "a supply monitor on I2C, since no ADC pin of {} is free; or a divider from the {what} to an ADC pin that something else can leave",
@@ -562,5 +576,20 @@ mod tests {
         );
         let none = fix("dbg-6_unmeasured_rails");
         assert!(none.contains("no ADC pin of U1 is free"), "{none}");
+    }
+
+    #[test]
+    fn unknown_adc_pins_are_not_called_used() {
+        // Nothing tells whether the open pins P1 and P2 of U1 have an ADC
+        let report = crate::testing::report_with(
+            &super::Dbg6,
+            "dbg-6_unknown_adc_pins",
+            &crate::RunOptions::default(),
+        );
+        let fix = report.findings[0].fix.clone().unwrap();
+        assert!(
+            fix.starts_with("a divider from the input to a free ADC pin, with"),
+            "{fix}"
+        );
     }
 }
