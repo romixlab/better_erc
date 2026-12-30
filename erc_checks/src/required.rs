@@ -567,12 +567,17 @@ impl Case<'_> {
         cx: &'x Ctx<'a>,
         meta: &'static CheckMeta,
     ) -> FindingBuilder<'x, 'a> {
+        self.on(cx.finding(meta))
+    }
+
+    /// Adds the pins of the case and the datasheet's requirement to a finding
+    pub fn on<'x, 'a>(&self, finding: FindingBuilder<'x, 'a>) -> FindingBuilder<'x, 'a> {
         let doc = self
             .required
             .value
             .as_ref()
             .map_or(&self.required.doc, |figure| &figure.doc);
-        cx.finding(meta)
+        finding
             .pins(self.pins.iter().copied())
             .fact(
                 format!("required at {}", self.required.pins.join(", ")),

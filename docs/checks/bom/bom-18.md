@@ -16,7 +16,7 @@
 
 **Example.** A USB hub's filter capacitors on CRFILT and PLLFILT, 1 µF, are fitted in one variant and DNP in another, as on the vendor's evaluation board, while the vendor's checklist asks for 1 µF. With no reason stated, a reviewer cannot tell which is right.
 
-**How to check.** better_erc lists each [optional part](../../part-database.md#required-parts) of the part data that the board does not have, or has as DNP. A pin that is not wired is not listed, because its function is not used. A pin that leads to a connector is not listed either, because the part can be on the other board. Parts that the datasheet requires are errors of other checks, such as `RAIL-16` and `DEC-5`. A person decides whether the omission is right. A part without an entry in the part data needs a comparison with the datasheet's typical application by hand. Test case `bom-18_left_out`.
+**How to check.** better_erc lists each [optional part](../../part-database.md#required-parts) of the part data that the board does not have, or has as DNP, in one candidate for the board. A pin that is not wired is not listed, because its function is not used. A pin that leads to a connector is not listed either, because the part can be on the other board. Parts that the datasheet requires are errors of other checks, such as `RAIL-16` and `DEC-5`. A person decides whether the omission is right. A part without an entry in the part data needs a comparison with the datasheet's typical application by hand. Test case `bom-18_left_out`.
 
 **Fix.** Fit the part, or write the reason on the sheet next to it.
 
