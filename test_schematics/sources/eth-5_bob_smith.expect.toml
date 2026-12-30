@@ -109,6 +109,26 @@ check = "DBG-11"
 subjects = ["net /TXN8", "pin J8.2", "pin T7.13"]
 
 [[finding]]
+check = "ETH-5"
+subjects = ["net GND", "part C3"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part C4"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part C5", "pin T4.7"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part J2", "pin J2.4", "pin J2.5", "pin J2.7", "pin J2.8", "pin T2.12", "pin T2.9"]
+
+[[finding]]
+check = "ETH-5"
+subjects = ["part J7", "pin J7.4", "pin J7.5", "pin J7.7", "pin J7.8", "pin T6.12", "pin T6.9"]
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part C1", "part C3"]
 

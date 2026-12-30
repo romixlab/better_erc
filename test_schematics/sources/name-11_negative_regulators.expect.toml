@@ -58,6 +58,10 @@ subjects = ["net /SW2", "part U2"]
 
 [[finding]]
 check = "NAME-11"
+subjects = ["net /+5V_INV"]
+
+[[finding]]
+check = "NAME-11"
 subjects = ["net /VCC_BIAS"]
 
 [[finding]]

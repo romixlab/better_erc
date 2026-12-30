@@ -94,6 +94,11 @@ check = "RAIL-19"
 subjects = ["net /VBAT", "net /VDDA", "part R3", "part R4", "pin U4.2"]
 
 [[finding]]
+check = "SEQ-1"
+subjects = ["board short-3_branches"]
+confidence = "candidate"
+
+[[finding]]
 check = "SHORT-3"
 subjects = ["net /BOOT", "net GND", "part JP1", "part SW2"]
 

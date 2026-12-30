@@ -18,12 +18,7 @@ subjects = ["part U4"]
 
 [[finding]]
 check = "DBG-12"
-subjects = ["part U1"]
-confidence = "candidate"
-
-[[finding]]
-check = "DBG-12"
-subjects = ["part U4"]
+subjects = ["part U1", "part U4"]
 confidence = "candidate"
 
 [[finding]]

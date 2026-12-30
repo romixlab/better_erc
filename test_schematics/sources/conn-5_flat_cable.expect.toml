@@ -1,17 +1,47 @@
 # What better_erc finds on conn-5_flat_cable.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BKF-9"
+subjects = ["part J1"]
+confidence = "estimate"
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J2"]
+confidence = "estimate"
+
+[[finding]]
 check = "BOM-14"
 subjects = ["part J1", "part J2"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "CONN-5"
+subjects = ["net /DSI_D0_N", "net /DSI_D0_P", "part J1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-15"
+subjects = ["net /DSI_D0_N", "net /DSI_D0_P", "net /DSI_D1_N", "net /DSI_D1_P", "part U1"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net +3V3", "part U1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /DSI_D0_N", "net /DSI_D0_P", "net /IO_1", "net /IO_2", "pin J1.2", "pin J1.3", "pin J1.4", "pin J1.5"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /DSI_D1_N", "net /DSI_D1_P", "net /IO_3", "pin J2.3", "pin J2.4", "pin J2.5"]

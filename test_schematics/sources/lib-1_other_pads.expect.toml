@@ -28,18 +28,6 @@ check = "LIB-1"
 subjects = ["part U1"]
 
 [[finding]]
-check = "LIB-1"
-subjects = ["part U1", "part U2"]
-
-[[finding]]
-check = "LIB-1"
-subjects = ["part U1", "part U3"]
-
-[[finding]]
-check = "LIB-1"
-subjects = ["part U2", "part U3"]
-
-[[finding]]
 check = "RAIL-5"
 subjects = ["net /+3V3"]
 also = ["RAIL-1"]

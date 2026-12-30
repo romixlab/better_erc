@@ -174,10 +174,6 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "USB-18"
-subjects = ["net /CC1_1", "net /CC2_1", "part J1"]
-
-[[finding]]
-check = "USB-18"
 subjects = ["net /CC1_5", "net /CC2_5", "part J5"]
 
 [[finding]]

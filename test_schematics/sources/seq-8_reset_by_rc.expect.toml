@@ -165,6 +165,11 @@ check = "RATE-11"
 subjects = ["net +1V2", "part U6"]
 
 [[finding]]
+check = "SEQ-1"
+subjects = ["board seq-8_reset_by_rc"]
+confidence = "candidate"
+
+[[finding]]
 check = "SEQ-8"
 subjects = ["pin U1.3"]
 

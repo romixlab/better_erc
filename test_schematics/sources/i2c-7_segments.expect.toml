@@ -31,6 +31,7 @@ subjects = ["part U404"]
 [[finding]]
 check = "BOM-7"
 subjects = ["part J401"]
+confidence = "candidate"
 
 [[finding]]
 check = "BOOT-1"

@@ -109,6 +109,11 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-1"
+subjects = ["board boot-8_waiting_hubs"]
+confidence = "candidate"
+
+[[finding]]
 check = "SHORT-6"
 subjects = ["net GND", "part U2", "pin U2.5"]
 

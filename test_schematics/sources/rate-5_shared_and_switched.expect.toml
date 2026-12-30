@@ -138,6 +138,11 @@ subjects = ["net /GATE4", "part Q9"]
 confidence = "estimate"
 
 [[finding]]
+check = "RATE-5"
+subjects = ["net /GATE7", "net /GATE8", "part Q8"]
+confidence = "estimate"
+
+[[finding]]
 check = "SEQ-10"
 subjects = ["board rate-5_shared_and_switched"]
 

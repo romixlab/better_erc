@@ -74,15 +74,15 @@ subjects = ["net /+3V3"]
 
 [[finding]]
 check = "DRV-7"
-subjects = ["net /ILIM_1", "part U2"]
+subjects = ["net /SW1_1", "part U2"]
 
 [[finding]]
 check = "DRV-7"
-subjects = ["net /ILIM_2", "part U3"]
+subjects = ["net /SW1_2", "part U3"]
 
 [[finding]]
 check = "DRV-7"
-subjects = ["net /ILIM_3", "part U4"]
+subjects = ["net /SW1_3", "part U4"]
 
 [[finding]]
 check = "I2C-5"
@@ -112,15 +112,15 @@ also = ["RAIL-1"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U2", "pin U2.1", "pin U2.2"]
+subjects = ["part U2", "pin U2.1", "pin U2.17", "pin U2.2"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U3", "pin U3.1", "pin U3.2"]
+subjects = ["part U3", "pin U3.1", "pin U3.17", "pin U3.2"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U4", "pin U4.1", "pin U4.2"]
+subjects = ["part U4", "pin U4.1", "pin U4.17", "pin U4.2"]
 
 [[finding]]
 check = "TEST-4"
@@ -180,36 +180,12 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /DR1H_1", "net /DR1L_1", "pin U2.1", "pin U2.2"]
+subjects = ["net /DR1H_1", "net /DR1L_1", "net /ILIM_1", "pin U2.1", "pin U2.17", "pin U2.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /DR1H_2", "net /DR1L_2", "pin U3.1", "pin U3.2"]
+subjects = ["net /DR1H_2", "net /DR1L_2", "net /ILIM_2", "pin U3.1", "pin U3.17", "pin U3.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /DR1H_3", "net /DR1L_3", "pin U4.1", "pin U4.2"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label ILIM_1", "item label SW1_1", "sheet /"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label ILIM_2", "item label SW1_2", "sheet /"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label ILIM_3", "item label SW1_3", "sheet /"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin C12.1", "pin U2.16"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin C22.1", "pin U3.16"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin C32.1", "pin U4.16"]
+subjects = ["net /DR1H_3", "net /DR1L_3", "net /ILIM_3", "pin U4.1", "pin U4.17", "pin U4.2"]

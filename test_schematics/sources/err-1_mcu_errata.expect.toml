@@ -37,6 +37,11 @@ check = "BOM-14"
 subjects = ["part Y7", "part Y8", "part Y9"]
 
 [[finding]]
+check = "BOM-7"
+subjects = ["part J1", "part J2", "part J3"]
+confidence = "candidate"
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /A_TCK", "pin J1.3", "pin U1.6"]
 
@@ -81,12 +86,44 @@ check = "CONN-2"
 subjects = ["net /C_TMS", "pin J3.2", "pin U3.5"]
 
 [[finding]]
+check = "DBG-1"
+subjects = ["part U4", "pin U4.5", "pin U4.6"]
+
+[[finding]]
+check = "DBG-1"
+subjects = ["part U5", "pin U5.5", "pin U5.6"]
+
+[[finding]]
+check = "DBG-1"
+subjects = ["part U6", "pin U6.5", "pin U6.6"]
+
+[[finding]]
+check = "DBG-1"
+subjects = ["part U7", "pin U7.5", "pin U7.6"]
+
+[[finding]]
+check = "DBG-1"
+subjects = ["part U8", "pin U8.5", "pin U8.6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-11"
 subjects = ["net /K_TXCLK", "pin U10.4", "pin U9.5"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J1", "part U1", "pin U1.5", "pin U1.6", "pin U1.7", "pin U1.8"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J2", "part U2", "pin U2.5", "pin U2.6", "pin U2.7", "pin U2.8"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J3", "part U3", "pin U3.5", "pin U3.6"]
 
 [[finding]]
 check = "DBG-24"
@@ -138,6 +175,10 @@ cause = "RAIL-5"
 check = "DEC-10"
 subjects = ["net /F_REF"]
 cause = "RAIL-5"
+
+[[finding]]
+check = "ERR-1"
+subjects = ["part U1"]
 
 [[finding]]
 check = "ERR-1"
@@ -292,3 +333,43 @@ subjects = ["net /K_VBAT"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U4-PA13{slash}JTMS-SWDIO-Pad5)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U4-PA14{slash}JTCK-SWCLK-Pad6)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U5-PA13{slash}JTMS-SWDIO-Pad5)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U5-PA14{slash}JTCK-SWCLK-Pad6)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U6-PA13{slash}JTMS-SWDIO-Pad5)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U6-PA14{slash}JTCK-SWCLK-Pad6)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U7-PA13{slash}JTMS-SWDIO-Pad5)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U7-PA14{slash}JTCK-SWCLK-Pad6)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U8-PA13{slash}JTMS-SWDIO-Pad5)"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net unconnected-(U8-PA14{slash}JTCK-SWCLK-Pad6)"]

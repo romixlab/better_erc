@@ -1,6 +1,15 @@
 # What better_erc finds on ana-24_weakest_stage.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "ANA-24"
+subjects = ["part U2"]
+
+[[finding]]
+check = "ANA-24"
+subjects = ["part U6"]
+confidence = "estimate"
+
+[[finding]]
 check = "BOM-10"
 subjects = ["part R2"]
 

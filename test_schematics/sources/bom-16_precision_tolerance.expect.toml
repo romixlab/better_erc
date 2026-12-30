@@ -106,10 +106,6 @@ subjects = ["net /SENSOR", "pin U2.1"]
 also = ["IO-6"]
 
 [[finding]]
-check = "IO-9"
-subjects = ["net /CURRENT", "pin U1.17"]
-
-[[finding]]
 check = "LEAK-1"
 subjects = ["net +3V3", "part R7", "part R8"]
 

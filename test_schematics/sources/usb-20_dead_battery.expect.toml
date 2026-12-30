@@ -328,10 +328,6 @@ subjects = ["net /CC1_1", "net /CC2_1", "part J1"]
 
 [[finding]]
 check = "USB-18"
-subjects = ["net /CC1_3", "net /CC2_3", "part J3"]
-
-[[finding]]
-check = "USB-18"
 subjects = ["net /CC1_4", "net /CC2_4", "part J4"]
 
 [[finding]]
@@ -345,10 +341,6 @@ subjects = ["net /CC1_7", "net /CC2_7", "part J7"]
 [[finding]]
 check = "USB-18"
 subjects = ["net /CC1_8", "net /CC2_8", "part J8"]
-
-[[finding]]
-check = "USB-18"
-subjects = ["net /CC1_J2", "net /CC2_J2", "part J2"]
 
 [[finding]]
 check = "USB-2"

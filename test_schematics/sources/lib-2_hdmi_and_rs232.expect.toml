@@ -13,20 +13,8 @@ check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
-check = "CONN-16"
-subjects = ["part J1", "pin J1.SH"]
-
-[[finding]]
-check = "CONN-16"
-subjects = ["part J2", "pin J2.SH"]
-
-[[finding]]
-check = "CONN-4"
-subjects = ["part J3"]
-
-[[finding]]
-check = "CONN-4"
-subjects = ["part J4"]
+check = "DBG-18"
+subjects = ["net /HDMI1_SCL", "net /HDMI1_SDA"]
 
 [[finding]]
 check = "DBG-18"
@@ -41,8 +29,8 @@ check = "DEC-1"
 subjects = ["net /+3V3"]
 
 [[finding]]
-check = "DEC-1"
-subjects = ["net /+5V"]
+check = "I2C-1"
+subjects = ["net /HDMI1_SCL", "net /HDMI1_SDA"]
 
 [[finding]]
 check = "I2C-1"
@@ -73,13 +61,13 @@ check = "LIB-2"
 subjects = ["part J3"]
 
 [[finding]]
+check = "LIB-2"
+subjects = ["part J5"]
+
+[[finding]]
 check = "RAIL-1"
 subjects = ["net /+3V3", "part U1"]
 cause = "WIRE-1"
-
-[[finding]]
-check = "SHORT-5"
-subjects = ["net /+5V", "part U1", "pin U1.15"]
 
 [[finding]]
 check = "TEST-1"
@@ -92,6 +80,20 @@ subjects = ["net /+3V3"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /HDMI1_SCL"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /HDMI1_SDA"]
+cause = "DBG-18"
 
 [[finding]]
 check = "TEST-5"
@@ -109,6 +111,10 @@ subjects = ["net /+3V3", "pin U1.16"]
 
 [[finding]]
 check = "WIRE-1"
+subjects = ["net /AUX_TX", "pin J6.2"]
+
+[[finding]]
+check = "WIRE-1"
 subjects = ["net /A_RXD", "net /B_RXD", "pin U1.12", "pin U1.9"]
 
 [[finding]]
@@ -121,56 +127,12 @@ subjects = ["net /B_TXD", "pin U1.10"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /HDMI1_CEC", "net /HDMI1_CK_N", "net /HDMI1_CK_P", "net /HDMI1_D0_N", "net /HDMI1_D0_P", "net /HDMI1_D1_N", "net /HDMI1_D1_P", "net /HDMI1_D2_N", "net /HDMI1_D2_P", "net /HDMI1_SCL", "pin J1.1", "pin J1.10", "pin J1.12", "pin J1.13", "pin J1.15", "pin J1.3", "pin J1.4", "pin J1.6", "pin J1.7", "pin J1.9"]
+subjects = ["net /HDMI1_CEC", "net /HDMI1_CK_N", "net /HDMI1_CK_P", "net /HDMI1_D0_N", "net /HDMI1_D0_P", "net /HDMI1_D1_N", "net /HDMI1_D1_P", "net /HDMI1_D2_N", "net /HDMI1_D2_P", "net /HDMI1_HPD", "net /HDMI1_SCL", "net /HDMI1_SDA", "pin J1.1", "pin J1.10", "pin J1.12", "pin J1.13", "pin J1.15", "pin J1.16", "pin J1.18", "pin J1.3", "pin J1.4", "pin J1.6", "pin J1.7", "pin J1.9"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /HDMI2_CEC", "net /HDMI2_CK_N", "net /HDMI2_CK_P", "net /HDMI2_D0_N", "net /HDMI2_D0_P", "net /HDMI2_D1_N", "net /HDMI2_D1_P", "net /HDMI2_D2_N", "net /HDMI2_D2_P", "net /HDMI2_SCL", "pin J2.1", "pin J2.10", "pin J2.12", "pin J2.13", "pin J2.15", "pin J2.3", "pin J2.4", "pin J2.6", "pin J2.7", "pin J2.9"]
+subjects = ["net /HDMI2_CEC", "net /HDMI2_CK_N", "net /HDMI2_CK_P", "net /HDMI2_D0_N", "net /HDMI2_D0_P", "net /HDMI2_D1_N", "net /HDMI2_D1_P", "net /HDMI2_D2_N", "net /HDMI2_D2_P", "net /HDMI2_HPD", "net /HDMI2_SCL", "net /HDMI2_SDA", "pin J2.1", "pin J2.10", "pin J2.12", "pin J2.13", "pin J2.15", "pin J2.16", "pin J2.19", "pin J2.3", "pin J2.4", "pin J2.6", "pin J2.7", "pin J2.9"]
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /PORT_RX", "net /PORT_TX", "pin J5.2", "pin J5.3"]
-
-[[finding]]
-check = "WIRE-14"
-subjects = ["net /+5V", "part U1", "pin U1.15"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label +5V", "item label GND", "sheet /"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label AUX_TX", "item label GND", "sheet /"]
-
-[[finding]]
-check = "WIRE-18"
-subjects = ["item label GND", "item label HDMI1_SDA", "sheet /"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["net /+5V", "pin J1.19", "pin J6.4"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["net /+5V", "pin J2.17", "pin U1.2"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["net /+5V", "pin J2.18", "pin U1.3"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["net /+5V", "pin J2.SH", "pin U1.5"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin J1.18", "pin J6.3"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin J2.16", "pin U1.1"]
-
-[[finding]]
-check = "WIRE-7"
-subjects = ["pin J2.19", "pin U1.4"]
