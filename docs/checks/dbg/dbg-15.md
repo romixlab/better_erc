@@ -20,7 +20,7 @@
 
 **Example.** Two assembly variants of a USB hub board carry different hubs. The firmware tells them apart by a 10 kΩ pull-down on a GPIO, fitted on one variant only and read at boot. The board revision is still not readable; an ID divider on a free ADC pin would give it.
 
-**How to check.** better_erc compares the variants in pairs, or the base design with the only variant, and lists those that look the same to the MCU as candidates. An IC is of another type when neither of its two values begins with the other, so `TLV70233` and `TLV70233DBVR` are the same. An IC with an output or a bidirectional pin on the MCU's nets is left out, because firmware can ask whether it is there. So is an MCU with an EEPROM or FRAM, which production can write the build into. Not covered: the board revision, which a single version of a design does not show.
+**How to check.** better_erc compares the variants in pairs, or the base design with the only variant, and lists those that look the same to the MCU as candidates. An IC is of another type when neither of its two values begins with the other, so `TLV70233` and `TLV70233DBVR` are the same. An IC with an output or a bidirectional pin on the MCU's nets is left out, because firmware can ask whether it is there. So is an MCU with an EEPROM or FRAM that every build fits, which production can write the build into. Not covered: the board revision, which a single version of a design does not show.
 
 **Fix.** A resistor divider per board on a free ADC pin (one resistor per revision or variant, values spaced so tolerances never overlap), or strap resistors on GPIOs, or an ID EEPROM as Raspberry Pi HATs use.
 
