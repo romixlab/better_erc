@@ -7,4 +7,4 @@ code:
   - erc_checks/src/gnd/gnd_6.rs
 ---
 
-Missing: working, repetitive and surge ratings, creepage, capacitors with no Y class.
+Missing: repetitive and surge ratings, creepage, capacitors with no Y class.
