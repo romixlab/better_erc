@@ -8,6 +8,8 @@ name = "STM32G0B1"
 match = ["STM32G0B1*"]
 
 [part.figures]
+adc_bits = { typ = 12.0, doc = "DS13560 p. 1" }
+adc_error = { max = 1.83e-3, doc = "DS13560 table 65 p. 103, 7.5 LSB at 12 bits" }
 adc_in_max = { max = 4.0, doc = "DS13560 table 21 p. 66, note 3" }
 adc_sample_cap = { typ = 5e-12, doc = "DS13560 table 63 p. 100" }
 adc_source_ohms = { max = 50e3, doc = "DS13560 table 64 p. 102, 12 bits, 160.5 cycles at 35 MHz" }

@@ -8,6 +8,8 @@ name = "STM32G474"
 match = ["STM32G474*"]
 
 [part.figures]
+adc_bits = { typ = 12.0, doc = "DS12288 p. 1" }
+adc_error = { max = 2.05e-3, doc = "DS12288 table 69 p. 145, 8.4 LSB at 12 bits, supply of 2 V or more" }
 clock_error_can = { max = 0.02, doc = "DS12288 table 43 p. 120, drift over temperature" }
 dac_load_cap = { max = 50e-12, doc = "DS12288 table 74 p. 153, buffer on" }
 dac_load_ohms = { min = 5e3, doc = "DS12288 table 74 p. 153, buffer on, to ground; 25 kΩ to the supply" }

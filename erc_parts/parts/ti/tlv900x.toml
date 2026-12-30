@@ -7,8 +7,12 @@ match = ["TLV900x", "TLV900[124]", "TLV900[124][ISTUXZ]*"]
 
 [part.figures]
 cap_load_max = { max = 500e-12, doc = "SBOS833R section 3 p. 1, capacitive-load drive" }
+gain_bandwidth = { typ = 1e6, doc = "SBOS833R section 7.10 p. 17, 5 V" }
 in_footroom = { max = -0.1, doc = "SBOS833R section 7.10 p. 17" }
 in_headroom = { max = -0.1, doc = "SBOS833R section 7.10 p. 17" }
+noise_low_frequency = { typ = 4.7e-6, doc = "SBOS833R section 7.10 p. 17, 5 V" }
+offset_drift = { typ = 0.6e-6, doc = "SBOS833R section 7.10 p. 17" }
+offset_voltage = { typ = 4e-4, max = 2e-3, doc = "SBOS833R section 7.10 p. 17, 5 V, -40 °C to 125 °C" }
 out_footroom = { typ = 0.01, max = 0.02, doc = "SBOS833R section 7.10 p. 17, 10 kΩ to half the supply" }
 out_headroom = { typ = 0.01, max = 0.02, doc = "SBOS833R section 7.10 p. 17, 10 kΩ to half the supply" }
 

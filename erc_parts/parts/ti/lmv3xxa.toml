@@ -7,8 +7,12 @@ match = ["LMV3xxA", "LMV321A", "LMV321AI*", "LMV321AU*", "LMV358A", "LMV358AI*",
 
 [part.figures]
 cap_load_max = { max = 500e-12, doc = "SBOS923I section 3 p. 1, capacitive-load drive" }
+gain_bandwidth = { typ = 1e6, doc = "SBOS923I section 5.7 p. 7, 5 V" }
 in_footroom = { max = -0.1, doc = "SBOS923I section 5.7 p. 7" }
 in_headroom = { max = 1.0, doc = "SBOS923I section 5.7 p. 7" }
+noise_low_frequency = { typ = 5.1e-6, doc = "SBOS923I section 5.7 p. 7, 5 V" }
+offset_drift = { typ = 1e-6, doc = "SBOS923I section 5.7 p. 7" }
+offset_voltage = { typ = 1e-3, max = 5e-3, doc = "SBOS923I section 5.7 p. 7, 5 V, -40 °C to 125 °C" }
 out_footroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
 out_headroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
 
