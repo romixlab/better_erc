@@ -102,7 +102,6 @@ fn pairs<'p, 'l>(
     for pour in pours {
         let zone = pour.zone;
         if let Some(net) = zone.net_name.as_deref()
-            && zone.filled
             && !is_teardrop(zone)
         {
             nets.entry(net).or_default().push(pour);
@@ -366,6 +365,18 @@ mod tests {
                 .message
                 .contains("the pieces of the /GND pours")
         );
+    }
+
+    // Zones that were filled and hold no polygon came out empty: there are no pours to join
+    #[test]
+    fn fills_without_copper() {
+        let mut design = crate::testing::design(SCHEMATIC);
+        for zone in &mut design.boards[0].layout.as_mut().unwrap().zones {
+            assert!(!zone.filled, "never filled in the file");
+            zone.filled = true;
+        }
+        let report = crate::run_with(&[&super::Lay5], &design, &with_project(SCHEMATIC)).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 
     #[test]

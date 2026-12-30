@@ -40,6 +40,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
 - The heating of an inductor is judged on a board without part data too (RATE-28).
 - A stated current behind a second regulator counts for the first one without other known loads (RATE-6).
+- A zone whose fill came out empty no longer counts by its outline, and one never filled does (LAY-5).
 ### Fixed
 
 - A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).

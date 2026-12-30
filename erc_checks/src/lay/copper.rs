@@ -362,7 +362,7 @@ impl Area {
 /// Why a zone counts by its outline
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Unfilled {
-    /// The board file holds no fill of the zone
+    /// The zone was never filled
     Missing,
     /// The fill lies over copper of other nets: it is older than that copper
     Stale,
@@ -394,7 +394,8 @@ pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfil
             .filter(|f| f.layer.ends_with(".Cu"))
             .filter_map(|f| Some((f, Area::new(f.corners().collect())?)))
             .collect();
-        let why = if zone.fills.is_empty() {
+        // One that was filled and has no polygon came out empty: there is no copper
+        let why = if zone.fills.is_empty() && !zone.filled {
             Unfilled::Missing
         } else if !is_teardrop(zone)
             && copper
@@ -984,11 +985,16 @@ mod tests {
             net_name: Some(net.into()),
         };
         let empty = Zone {
+            filled: false,
             fills: Vec::new(),
             ..zone("/C", 40.0)
         };
+        let no_copper_left = Zone {
+            fills: Vec::new(),
+            ..zone("/D", 60.0)
+        };
         let layout = Layout {
-            zones: vec![zone("/A", 0.0), zone("/B", 20.0), empty],
+            zones: vec![zone("/A", 0.0), zone("/B", 20.0), empty, no_copper_left],
             // In a fill of its own net, in one of another net, and beside every fill
             vias: vec![via("/A", 0.0), via("/A", 20.0), via("/A", 10.0)],
             ..Layout::default()
