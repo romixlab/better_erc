@@ -991,6 +991,37 @@ pub struct ConfigPins {
     pub doc: String,
 }
 
+/// The general I/O pins of an FPGA that one supply feeds
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct IoBank {
+    /// The supply pin
+    pub supply: String,
+    pub pins: Vec<PinRange>,
+    pub doc: String,
+}
+
+/// Numbered pins, `GPIOL_62` to `GPIOL_75`
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PinRange {
+    /// What stands before the number
+    pub prefix: String,
+    pub first: u16,
+    pub last: u16,
+}
+
+impl IoBank {
+    /// Whether a pin of this name is in the bank and has no other function: `GPIOL_62`, not `GPIOL_24_CLK0`
+    pub fn has_plain(&self, name: &str) -> bool {
+        self.pins.iter().any(|range| {
+            name.strip_prefix(range.prefix.as_str())
+                .and_then(|number| number.parse::<u16>().ok())
+                .is_some_and(|number| (range.first..=range.last).contains(&number))
+        })
+    }
+}
+
 /// How the mode pins of an FPGA choose where its configuration comes from
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1222,6 +1253,8 @@ pub struct PartData {
     pub rom_interfaces: Vec<RomInterface>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub config_modes: Option<ConfigModes>,
+    #[serde(default, rename = "io_bank", skip_serializing_if = "Vec::is_empty")]
+    pub io_banks: Vec<IoBank>,
 }
 
 /// What a capacitor keeps of its capacitance at a DC voltage, by its maker's curve

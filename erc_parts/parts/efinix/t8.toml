@@ -88,3 +88,43 @@ low = ["SS_N", "CBUS1"]
 name = "SPI passive x8"
 high = ["CBUS2"]
 low = ["SS_N", "CBUS1", "CBUS0"]
+
+[[part.io_bank]]
+supply = "VCCIO1A"
+pins = [{ prefix = "GPIOL_", first = 0, last = 9 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1B"
+pins = [{ prefix = "GPIOL_", first = 10, last = 27 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1C_1D"
+pins = [{ prefix = "GPIOL_", first = 28, last = 61 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO1E"
+pins = [{ prefix = "GPIOL_", first = 62, last = 75 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3A"
+pins = [{ prefix = "GPIOR_", first = 76, last = 89 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3B_3C"
+pins = [{ prefix = "GPIOR_", first = 90, last = 123 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3D"
+pins = [{ prefix = "GPIOR_", first = 124, last = 141 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"
+
+[[part.io_bank]]
+supply = "VCCIO3E"
+pins = [{ prefix = "GPIOR_", first = 143, last = 158 }]
+doc = "DST8 figure 30 p. 51, table 10 p. 13"

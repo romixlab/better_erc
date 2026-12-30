@@ -96,6 +96,8 @@ struct PartTable {
     rom_interfaces: Vec<RomInterface>,
     #[serde(default)]
     config_modes: Option<erc_model::part_data::ConfigModes>,
+    #[serde(default, rename = "io_bank")]
+    io_banks: Vec<erc_model::part_data::IoBank>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
     #[serde(default)]
@@ -473,6 +475,7 @@ impl Problems<'_> {
         if let Some(modes) = &part.config_modes {
             self.config_modes(modes);
         }
+        self.io_banks(&part.io_banks);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -549,6 +552,7 @@ impl Problems<'_> {
                 usb_hub: part.usb_hub,
                 rom_interfaces: part.rom_interfaces,
                 config_modes: part.config_modes,
+                io_banks: part.io_banks,
                 i2c: part.i2c,
                 gate_driver: part.gate_driver,
                 fuel_gauge: part.fuel_gauge,
@@ -808,6 +812,32 @@ impl Problems<'_> {
             }
         }
         self.doc("config_modes", &modes.doc);
+    }
+
+    /// A named supply, and ranges that run upwards and share no pin
+    fn io_banks(&mut self, banks: &[erc_model::part_data::IoBank]) {
+        let mut seen: Vec<&erc_model::part_data::PinRange> = Vec::new();
+        for (i, bank) in banks.iter().enumerate() {
+            let key = format!("io_bank[{i}]");
+            self.names(&format!("{key}.supply"), std::slice::from_ref(&bank.supply));
+            if bank.pins.is_empty() {
+                self.add(format!("{key}.pins"), "empty");
+            }
+            for range in &bank.pins {
+                if range.prefix.trim().is_empty() || range.first > range.last {
+                    self.add(format!("{key}.pins"), "a range needs a prefix, and `first` up to `last`");
+                }
+                if seen.iter().any(|other| {
+                    other.prefix == range.prefix
+                        && other.first <= range.last
+                        && range.first <= other.last
+                }) {
+                    self.add(format!("{key}.pins"), "a pin is in two ranges");
+                }
+                seen.push(range);
+            }
+            self.doc(&key, &bank.doc);
+        }
     }
 
     /// Named pins, and a strap pin that is one of the mode pins
@@ -1593,6 +1623,35 @@ low = ["SS"]
         assert_eq!(entries, 0);
         assert!(
             errors[0].starts_with("ex.toml: part.EX100.config_modes.mode[1]: "),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn banks_of_an_fpga() {
+        let tables = r#"[[part.io_bank]]
+supply = "VCCIO1"
+pins = [{ prefix = "IO_", first = 0, last = 9 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.io_bank]]
+supply = "VCCIO2"
+pins = [{ prefix = "IO_", first = 10, last = 19 }]
+doc = "DS1 figure 3 p. 7"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let banks = &entries[0].data.io_banks;
+        assert!(banks[1].has_plain("IO_10"));
+        assert!(!banks[1].has_plain("IO_9"));
+        assert!(!banks[1].has_plain("IO_10_CLK"));
+        let (entries, errors) = errors_of(&text.replacen("first = 10", "first = 9", 1));
+        assert_eq!(entries, 0);
+        assert!(
+            errors[0].starts_with("ex.toml: part.EX100.io_bank[1].pins: "),
             "{errors:?}"
         );
     }

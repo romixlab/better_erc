@@ -444,6 +444,15 @@ Each `[[part.config_modes.mode]]` table is one mode:
 | `high`, `low` | The mode pins read at that level. Names that symbols use for one pin stand together, as in `CFGMDN0/CFG_0` |
 | `flash_data` | The data lines to the flash memory in this mode. Leave the key out for a mode in which a controller sends the configuration |
 
+## FPGA I/O banks
+
+Each `[[part.io_bank]]` table names the general I/O pins that one supply feeds. `LVL-6` looks for free pins with it. Leave out pins with a fixed function only.
+
+| Key | Meaning |
+|---|---|
+| `supply` | The supply pin of the bank, or of the banks that share it |
+| `pins` | Ranges of numbered pins: `{ prefix = "GPIOL_", first = 62, last = 75 }` is `GPIOL_62` to `GPIOL_75` |
+
 ## USB hubs
 
 `[part.usb_hub]` names the pins that configure a USB hub, and those of its ports.
