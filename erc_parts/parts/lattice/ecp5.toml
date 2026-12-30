@@ -10,3 +10,28 @@ match = ["LFE5U-*", "LFE5UM-*", "LFE5UM5G-*"]
 pins = ["CFGMDN0", "CFGMDN1", "CFGMDN2", "CFG_0", "CFG_1", "CFG_2"]
 pull_down_max = 500.0
 doc = "FPGA-TN-02039 section 4.6.1 p. 15"
+
+[part.config_modes]
+flash_select = "CSSPIN"
+open = "high"
+doc = "FPGA-TN-02039 section 4.6.1 and table 4.6 p. 15, section 4.7.1 p. 18"
+
+[[part.config_modes.mode]]
+name = "slave SPI"
+high = ["CFGMDN0/CFG_0"]
+low = ["CFGMDN2/CFG_2", "CFGMDN1/CFG_1"]
+
+[[part.config_modes.mode]]
+name = "master SPI"
+high = ["CFGMDN1/CFG_1"]
+low = ["CFGMDN2/CFG_2", "CFGMDN0/CFG_0"]
+flash_data = ["MISO"]
+
+[[part.config_modes.mode]]
+name = "slave serial"
+high = ["CFGMDN2/CFG_2", "CFGMDN0/CFG_0"]
+low = ["CFGMDN1/CFG_1"]
+
+[[part.config_modes.mode]]
+name = "slave parallel"
+high = ["CFGMDN2/CFG_2", "CFGMDN1/CFG_1", "CFGMDN0/CFG_0"]

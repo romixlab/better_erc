@@ -10,3 +10,17 @@ match = ["ICE40*"]
 pins = ["CRESET_B"]
 pull = "up"
 doc = "FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it"
+
+[part.config_modes]
+flash_select = "SPI_SS"
+open = "high"
+doc = "FPGA-TN-02001 section 3 p. 10, table 9.1 p. 19"
+
+[[part.config_modes.mode]]
+name = "SPI master"
+high = ["SPI_SS"]
+flash_data = ["SPI_SI"]
+
+[[part.config_modes.mode]]
+name = "SPI slave"
+low = ["SPI_SS"]

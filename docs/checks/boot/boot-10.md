@@ -12,24 +12,27 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The configuration pins that the part data of an FPGA gives a rule for, the resistors on them, and what else is on their nets.
+**Looks at.** The configuration pins that the part data of an FPGA gives a rule for, the resistors on them, and what else is on their nets. For the mode pins, also the flash memory whose chip select is on the configuration port.
 
-**What it catches.** Two faults, each as one finding per FPGA:
+**What it catches.** Three faults, each as one finding per FPGA:
 
 - a configuration pin without the external pull that the configuration guide asks for, with nothing else on its net that could hold it. A pin pulled the wrong way counts too.
 - a mode pin with a pull-down above the value that the guide allows for a low.
+- a flash memory on the configuration port that the FPGA does not read: the mode pins select a mode in which a controller sends the configuration, or no mode at all, or a bus width with data lines that do not reach the flash.
 
 | FPGA | Pins |
 |---|---|
-| Efinix T8 | CDONE, CRESET_N, TEST_N and CSI need a pull-up |
-| Lattice ECP5 | CFGMDN[2:0] need a pull-down of 500 Ω or less for a low |
-| Lattice iCE40 | CRESET_B needs a pull-up when nothing drives it |
+| Efinix T8 | CDONE, CRESET_N, TEST_N and CSI need a pull-up. SS_N high reads the flash, SS_N low waits for a controller, and CBUS[2:0] sets the width |
+| Lattice ECP5 | CFGMDN[2:0] need a pull-down of 500 Ω or less for a low. They read the flash at 010 |
+| Lattice iCE40 | CRESET_B needs a pull-up when nothing drives it. SPI_SS high reads the flash |
 
 **Why it matters.** FPGA configuration is a handshake on open-drain and weakly pulled pins. The CFGMDN pins of an ECP5 have weak internal pull-ups, so a low needs an external pull-down under 500 Ω. CRESET_B of an iCE40 has no internal pull-up at all. CDONE of a T8 is an open drain, and the FPGA enters user mode only once it reads high. Missing pulls give an FPGA that configures on the bench and not in the cold, or a DONE that never reaches the level a supervisor waits for. Other FPGAs have the same kinds of pins under other names: the mode selects MSEL or CFG, nCONFIG or PROGRAM_B, nSTATUS or INIT_B, CONF_DONE or DONE, PUDC_B, nCE and nCEO.
 
 **Example.** An ECP5 board has CFGMDN0 and CFGMDN2 at ground through 10 kΩ. Against the internal pull-ups the pins can read high, and the FPGA does not start from its SPI flash.
 
-**How to check.** Read the configuration guide's pin table, and compare each pull with it: present, in the right direction and within the stated value. An open-drain output needs its resistor even if an MCU reads it, because the pull-up inside the MCU depends on firmware. For an input, another IC, a connector, a transistor or a latching switch on the net counts as a driver, and better_erc then stays quiet. A push button does not: it leaves the pin open at power-up. It knows only the families above: other FPGAs, such as AMD 7 series and Intel, need a `[[part.config_pins]]` table first, see [The part database](../../part-database.md#fpga-configuration-pins). Whether the mode pins together select the mode the board needs is left to the reader.
+**How to check.** Read the configuration guide's pin table, and compare each pull with it: present, in the right direction and within the stated value. An open-drain output needs its resistor even if an MCU reads it, because the pull-up inside the MCU depends on firmware. For an input, another IC, a connector, a transistor or a latching switch on the net counts as a driver, and better_erc then stays quiet. A push button does not: it leaves the pin open at power-up. It knows only the families above: other FPGAs, such as AMD 7 series and Intel, need a `[[part.config_pins]]` table first, see [The part database](../../part-database.md#fpga-configuration-pins).
+
+A flash memory with its chip select on the configuration port says which mode the board needs. The mode pins are read at power-up: a pin without anything outside reads the level of its pull inside, and a connector or a button leaves the level to the resistors. A mode pin that another chip or a transistor can set has no certain level, and the finding then stays away unless the other mode pins decide it. A board without a flash on the configuration port is not judged: whether its mode pins fit the controller or the cable that loads the FPGA is left to the reader.
 
 **Fix.** The pulls from the configuration guide's reference schematic, with values as stated there.
 

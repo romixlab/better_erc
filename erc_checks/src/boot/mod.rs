@@ -2,6 +2,7 @@
 
 mod boot_1;
 mod boot_10;
+mod boot_10_mode;
 mod boot_11;
 mod boot_2;
 mod boot_3;
