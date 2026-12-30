@@ -119,4 +119,62 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn a_stated_current_behind_another_regulator() {
+        // U1 (300 mA) feeds U2 alone, whose supply current is not in the part data: the stated 450 mA of +1V8 counts
+        let ldo = "Regulator_Linear:LDO_Test";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Conn_01x02",
+                &[("1", "passive", "+5V"), ("2", "passive", "GND")],
+            ),
+            (
+                "U1",
+                ldo,
+                "TLV70233DBVR",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "+3V3"),
+                ],
+            ),
+            (
+                "U2",
+                ldo,
+                "AP2112K-1.8TRG1",
+                &[
+                    ("VIN", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "+1V8"),
+                ],
+            ),
+            (
+                "U3",
+                "Test:Load",
+                "LOAD",
+                &[("VDD", "power_in", "+1V8"), ("GND", "power_in", "GND")],
+            ),
+        ]);
+        let text = "[nets.\"+1V8\"]\ncurrent = \"450 mA\"\n";
+        let file = crate::project_file::ProjectFile::parse("t.berc.toml", text).unwrap();
+        let opts = crate::RunOptions {
+            config: file.config,
+            ..crate::RunOptions::default()
+        };
+        let report = crate::run_with(&[&Rate6], &design, &opts).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        assert_eq!(found.fingerprint_names(), "RATE-6:net +3V3|part U1");
+        assert!(
+            found
+                .message
+                .contains("feeds the 450 mA of +1V8 behind U2: beyond"),
+            "{}",
+            found.message
+        );
+    }
 }

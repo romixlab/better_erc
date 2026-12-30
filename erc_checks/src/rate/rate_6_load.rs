@@ -34,7 +34,7 @@ impl<'a> Summed<'a> {
         let mut summed = Summed::default();
         let rail = own_rail(cx, regulator, output)?;
         summed.add_rail(cx, &rail, &mut BTreeSet::from([regulator]));
-        (!summed.parts.is_empty()).then_some(summed)
+        (!summed.parts.is_empty() || !summed.stated.is_empty()).then_some(summed)
     }
 
     /// Adds the loads on a rail, and on those that linear regulators and load switches make from it
@@ -85,7 +85,7 @@ impl<'a> Summed<'a> {
         parts.chain(stated).sum()
     }
 
-    /// `U2, U3 and U4, whose supply currents add up to 435 mA`
+    /// `U2, U3 and U4, whose supply currents add up to 435 mA`, `the 450 mA of +1V8 behind U2`
     pub(super) fn describe(&self, cx: &Ctx) -> String {
         let who = designators(cx, self.parts.iter().map(|(part, ..)| *part));
         let currents = if self.parts.len() > 1 {
@@ -109,6 +109,14 @@ impl<'a> Summed<'a> {
                 format!("the {} behind {switch}", stated.describe(cx))
             })
             .collect();
+        if self.parts.is_empty() {
+            let together = if behind.len() > 1 {
+                format!(", {sum} together")
+            } else {
+                String::new()
+            };
+            return behind.join(" and ") + &together;
+        }
         format!(
             "{who}, whose {currents} and {} add up to {sum}",
             behind.join(" and ")
