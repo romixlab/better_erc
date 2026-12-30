@@ -11,6 +11,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Fixed
+
+- A supply pin that shares its number or name with a GPIO (`VDDIO2/PC7`) is no short on its rail (SHORT-6).
+
+### Changed
+
+- An STM32 or RP2350 GPIO that the symbol draws as an input is found when tied to a rail (SHORT-6).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

@@ -8,4 +8,4 @@ code:
 related: [NET-7]
 ---
 
-Missing: inputs of parts with configurable IO (`NET-7`).
+Missing: input pins of FPGAs and of other parts with configurable IO that have no pin data (`NET-7`).
