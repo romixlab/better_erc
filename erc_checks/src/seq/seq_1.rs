@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
 use erc_analysis::power_tree::Converter;
-use erc_model::{NetId, PartId, PinId, Subject, natural_cmp};
+use erc_model::{NetId, PartClass, PartId, PinId, Subject, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Seq1;
@@ -42,7 +42,7 @@ impl Check for Seq1 {
 
     /// One candidate per board: the pairs of supplies that start by themselves in any order, with the parts that take
     /// both. Left out are parts whose data states an order, which `SEQ-7` checks, or that any order will do, and level
-    /// translators, which stand either side first.
+    /// translators and isolators, which stand either side first.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut free: BTreeMap<Pair, BTreeSet<PartId>> = BTreeMap::new();
         for (part, rails) in taken(cx) {
@@ -89,6 +89,7 @@ fn is_sensitive(cx: &Ctx, part: PartId) -> bool {
     cx.fitted(part)
         && class.is_ic()
         && !class.is_translator()
+        && class != PartClass::Isolator
         && !class.is_regulator()
         && cx.power_tree().of_part(part).next().is_none()
         && data.is_none_or(|entry| {
@@ -185,6 +186,13 @@ mod tests {
             let found = crate::testing::fingerprints(&super::Seq1, sheet);
             assert!(found.is_empty(), "{sheet}: {found:?}");
         }
+    }
+
+    #[test]
+    fn the_two_sides_of_an_isolator() {
+        // U1 takes 3.3 V and 5 V from two regulators that start by themselves, one for each side
+        let found = crate::testing::fingerprints(&super::Seq1, "seq-1_isolator_supplies");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

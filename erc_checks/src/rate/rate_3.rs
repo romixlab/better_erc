@@ -1,6 +1,6 @@
 //! `RATE-3` Shunt power above its rating
 
-use super::rate_3_fault::{Fuse, fuse_before};
+use super::rate_3_fault::{Fuse, fuse_before, is_limited};
 use super::rate_3_rating::RatedPower;
 use crate::ana::shunts;
 use crate::component::{SAME_REL, field};
@@ -63,7 +63,7 @@ impl Check for Rate3 {
 
     /// Each fitted resistor below `max_shunt` with a stated current through it and a power rating: rated power at
     /// least `derating.resistor_p` times I²R, at least I²R at the hottest ambient, and at least what the current of a
-    /// fuse in front makes of it. A part with a `Pworking` field is `RATE-2`'s.
+    /// fuse in front makes of it, unless a controller at the shunt limits the current. A part with a `Pworking` field is `RATE-2`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let all = shunts(cx, cx.param(&META, "max_shunt"));
         all.iter()
@@ -180,7 +180,9 @@ fn derated(cx: &Ctx, watts: f64) -> Option<Miss> {
 }
 
 /// What is wrong with the rating of a shunt, the margin at the stated current first
-fn miss(cx: &Ctx, rated: f64, ohms: f64, through: &Through, factor: f64) -> Option<Miss> {
+fn miss(cx: &Ctx, rated: f64, shunt: Shunt, through: &Through, factor: f64) -> Option<Miss> {
+    let (part, one, other) = shunt;
+    let ohms = cx.values().get(part).value?;
     let amperes = through.stated.amperes * through.share;
     let watts = amperes * amperes * ohms;
     if rated * (1.0 + SAME_REL) < factor * watts {
@@ -190,6 +192,9 @@ fn miss(cx: &Ctx, rated: f64, ohms: f64, through: &Through, factor: f64) -> Opti
         && matches!(hot, Miss::Hot { watts: left, .. } if left * (1.0 + SAME_REL) < watts)
     {
         return Some(hot);
+    }
+    if is_limited(cx, one, other) {
+        return None;
     }
     let fuse = fuse_before(cx, through.from?)?;
     let most = fuse.amperes * through.share;
@@ -205,7 +210,7 @@ fn judge(cx: &Ctx, shunt: Shunt, all: &[Shunt]) -> Option<Finding> {
         .derating()
         .get(DERATING)
         .expect("resistor_p is a derating key");
-    let miss = miss(cx, rated.watts, ohms, &through, factor)?;
+    let miss = miss(cx, rated.watts, shunt, &through, factor)?;
     let Through { stated, share, .. } = through;
     let amperes = stated.amperes * share;
     let watts = amperes * amperes * ohms;
@@ -320,14 +325,19 @@ mod tests {
     #[test]
     fn overloads_and_heat() {
         // 10 mΩ of 0.5 W each. R1 carries 3 A behind a 10 A fuse: 1 W before that opens. Right: R2 (5 A behind a 5 A
-        // fuse, 0.25 W), R3 (behind a 10 A fuse from a regulator of the board)
+        // fuse, 0.25 W), R3 (behind a 10 A fuse from a regulator of the board), R4 (4 A behind a 10 A fuse, at a
+        // controller that drives the gate of Q1). R5 is R4 with nothing at the gate output
         let name = "rate-3_fault_current";
         let mut opts = with_project(name);
         let found = fingerprints_with(&Rate3, name, &opts);
-        assert_eq!(found, ["RATE-3:part R1"], "{found:?}");
+        assert_eq!(found, ["RATE-3:part R1", "RATE-3:part R5"], "{found:?}");
         // At 120 °C 0.21 W of the 0.5 W are left
         opts.config.intent.ambient = Some((0.0, 120.0));
         let found = fingerprints_with(&Rate3, name, &opts);
-        assert_eq!(found, ["RATE-3:part R1", "RATE-3:part R2"], "{found:?}");
+        assert_eq!(
+            found,
+            ["RATE-3:part R1", "RATE-3:part R2", "RATE-3:part R5"],
+            "{found:?}"
+        );
     }
 }

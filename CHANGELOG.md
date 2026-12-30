@@ -51,6 +51,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - D+ and D- tied or bridged to each other are no longer reported as crossed as well (HS-7).
 - The message on unequal delays names each pin once (HS-3).
 - Current noise from an assumed noise index is a candidate, no longer a warning (PAS-24).
+- A shunt whose controller drives a MOSFET is no longer judged at the current of the fuse in front (RATE-3).
+- The stated input voltage is the one that the ripple current of the inductor was taken at (RATE-28).
+- Pull resistors against the sleep level are judged on boards without any known pin role too (LEAK-6).
+- The two sides of an isolator no longer count as supplies whose order matters (SEQ-1).
+- Tri-state outputs that share one enable line, such as buffers in parallel, are no longer reported (IO-4, IO-5).
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).

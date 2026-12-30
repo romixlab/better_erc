@@ -407,6 +407,11 @@ fn opposed_outputs(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
         if parts.len() < 2 || on.iter().all(|o| o.ports.is_empty()) {
             continue;
         }
+        // Outputs with one enable line are always on together, as buffers in parallel are: no pull changes that
+        let lines: BTreeSet<Option<NetId>> = on.iter().map(|o| b.pin(o.enable).net).collect();
+        if lines.len() < 2 {
+            continue;
+        }
         let enables = on.iter().map(|o| o.enable).collect();
         let (nets, outputs) = by_enables.entry(enables).or_default();
         nets.push(net);

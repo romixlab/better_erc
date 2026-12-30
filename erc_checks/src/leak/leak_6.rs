@@ -23,13 +23,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
+    // The pin roles add the pulls inside parts: the resistors on the board are judged without them
     needs: &[
         Need::Graph,
         Need::PartClasses,
         Need::Values,
         Need::Rails,
         Need::RailVoltages,
-        Need::PinRoles,
         Need::Project("nets.sleep"),
     ],
     overlaps: &[],
@@ -276,6 +276,11 @@ mod tests {
             ["LEAK-6:net /EN_B|part R5", "LEAK-6:net /INT_A|part R1"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn runs_without_pin_roles() {
+        assert!(!super::META.needs.contains(&crate::meta::Need::PinRoles));
     }
 
     #[test]
