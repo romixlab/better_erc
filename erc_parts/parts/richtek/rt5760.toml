@@ -80,3 +80,11 @@ between = ["PG", "GND"]
 ohms = { typ = 10.0, doc = "DS5760-04 p. 6" }
 on = { low = ["READY"], powered = ["VIN"] }
 doc = "DS5760-04 table 1 p. 6, low while EN is low p. 3"
+
+[[part.variant]]
+match = ["RT5760A*", "RT5760C*"]
+light_load_skips = { is = true, doc = "DS5760-04 ordering information p. 2, power saving mode p. 5" }
+
+[[part.variant]]
+match = ["RT5760B*", "RT5760D*"]
+light_load_skips = { is = false, doc = "DS5760-04 ordering information p. 2, forced PWM" }

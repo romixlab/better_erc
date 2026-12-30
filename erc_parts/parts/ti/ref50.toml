@@ -15,6 +15,12 @@ to = "ground"
 value = { min = 1e-6, max = 50e-6, doc = "SBOS410O section 8.4.1, figure 8-6 p. 26" }
 doc = "SBOS410O section 8.4.1 p. 26"
 
+[[part.required.select]]
+param = "esr"
+max = 1.5
+says = "verify that the equivalent series resistance (ESR) value of CL less than or equal to 1.5Ω"
+doc = "SBOS410O section 8.4.1 p. 26"
+
 [[part]]
 name = "REF50xxE"
 match = ["REF50??E*"]
@@ -27,4 +33,10 @@ pins = ["VOUT"]
 kind = "capacitor"
 to = "ground"
 value = { min = 1e-6, max = 100e-6, doc = "SBOS410O section 8.4.1, figure 8-6 p. 26" }
+doc = "SBOS410O section 8.4.1 p. 26"
+
+[[part.required.select]]
+param = "esr"
+max = 1.5
+says = "verify that the equivalent series resistance (ESR) value of CL less than or equal to 1.5Ω"
 doc = "SBOS410O section 8.4.1 p. 26"

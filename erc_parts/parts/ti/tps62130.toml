@@ -20,6 +20,12 @@ vih = { volts = 0.9 }
 vil = { volts = 0.3 }
 doc = "SLVSAG7F table 7.1 p. 4, table 7.5 p. 5"
 
+[[part.pin]]
+names = ["SS/TR"]
+source_current = { min = 2.3e-6, typ = 2.5e-6, max = 2.7e-6, doc = "SLVSAG7F table 7.5 p. 5" }
+ramp_end = 1.25
+doc = "SLVSAG7F table 7.5 p. 5, equation 10 section 9.2.2.2.2.3 p. 16"
+
 [[part.variant]]
 match = ["TPS62130*"]
 figures.vfb = { min = 0.7856, typ = 0.8, max = 0.8144, doc = "SLVSAG7F table 7.5 p. 5, PWM mode" }

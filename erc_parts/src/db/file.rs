@@ -116,9 +116,11 @@ struct VariantTable {
     /// Values of the circuit's parameters
     #[serde(default)]
     values: BTreeMap<String, Figure>,
+    #[serde(default)]
+    light_load_skips: Option<Behaviour>,
 }
 
-/// Part numbers of an entry with figures or pads of their own
+/// Part numbers of an entry with figures, pads or a light load mode of their own
 #[derive(Clone, Debug, PartialEq)]
 pub struct Variant {
     pub patterns: Vec<Pattern>,
@@ -127,6 +129,8 @@ pub struct Variant {
     pub pads: Option<PadNames>,
     /// Values of the circuit's parameters, in place of the entry's
     pub values: BTreeMap<String, Figure>,
+    /// Whether these part numbers leave out pulses at light load, in place of what the entry says
+    pub light_load_skips: Option<Behaviour>,
 }
 
 /// An entry as its file gives it
@@ -222,6 +226,9 @@ impl Entry {
             data.figures.extend(variant.figures.clone());
             if variant.pads.is_some() {
                 data.pads.clone_from(&variant.pads);
+            }
+            if variant.light_load_skips.is_some() {
+                data.light_load_skips.clone_from(&variant.light_load_skips);
             }
             if let Some(circuit) = data.circuit.as_ref().filter(|_| !variant.values.is_empty()) {
                 data.circuit = Some(Arc::new(circuit.with_values(&variant.values)));
@@ -506,14 +513,25 @@ impl Problems<'_> {
                 for (name, value) in &v.values {
                     self.figure(&format!("{key}.values.{name}"), value);
                 }
-                if v.figures.is_empty() && v.pads.is_none() && v.values.is_empty() {
-                    self.add(key.as_str(), "neither `figures` nor `pads` nor `values`");
+                if let Some(skips) = &v.light_load_skips {
+                    self.doc(&format!("{key}.light_load_skips"), &skips.doc);
+                }
+                let says_nothing = v.figures.is_empty()
+                    && v.pads.is_none()
+                    && v.values.is_empty()
+                    && v.light_load_skips.is_none();
+                if says_nothing {
+                    self.add(
+                        key.as_str(),
+                        "none of `figures`, `pads`, `values` and `light_load_skips`",
+                    );
                 }
                 Variant {
                     patterns: self.patterns(&format!("{key}.match"), &v.patterns),
                     figures: v.figures,
                     pads: v.pads,
                     values: v.values,
+                    light_load_skips: v.light_load_skips,
                 }
             })
             .collect();
@@ -1233,6 +1251,27 @@ figures.vout = { typ = 3.3, doc = "DS1 ordering p. 12" }
         assert_eq!(data.figures["vout"].typ, Some(3.3));
         assert_eq!(data.figures["vin"].max, Some(5.5));
         assert_eq!(data.required[0].to, RequiredTo::Pin("SW".to_owned()));
+    }
+
+    #[test]
+    fn a_variant_with_a_light_load_mode() {
+        let text = FILE.replace(
+            "match = [\"EX10033*\"]\n",
+            "match = [\"EX10033*\"]\nlight_load_skips = { is = true, doc = \"DS1 p. 9\" }\n",
+        );
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let skips = |number: &str| entries[0].data_of(number).light_load_skips.map(|b| b.is);
+        assert_eq!(skips("EX10033DBVR"), Some(true));
+        assert_eq!(skips("EX100ADJ"), None);
+        // Its document is checked like any other
+        let (count, errors) = errors_of(&text.replace("DS1 p. 9", "DS2 p. 9"));
+        assert_eq!((count, errors.len()), (0, 1), "{errors:?}");
+        assert!(
+            errors[0].contains("variant[0].light_load_skips.doc"),
+            "{errors:?}"
+        );
     }
 
     #[test]

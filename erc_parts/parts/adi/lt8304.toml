@@ -4,6 +4,7 @@
 [[part]]
 name = "LT8304"
 match = ["LT8304*"]
+light_load_skips = { is = true, doc = "8304FA low ripple Burst Mode operation p. 9" }
 
 [part.figures]
 vin = { min = 3.0, max = 100.0, doc = "8304FA p. 3" }

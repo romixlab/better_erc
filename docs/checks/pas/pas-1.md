@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The kind of part that the part data asks for at a pin (`[[part.required.select]]`), and what the order codes, part files and fields say of the capacitor or resistor fitted there.
+**Looks at.** The kind of part that the part data asks for at a pin (`[[part.required.select]]`), and what the order codes, part files and fields say of the capacitor, resistor or inductor fitted there.
 
 **What it catches.** A capacitor, resistor or inductor on a pin whose datasheet asks for a kind of part (a technology, a dielectric, an ESR window, a tolerance, a TCR, a termination), when the part fitted does not meet it and no more specific PAS, RATE, RAIL or DEC check covers that parameter.
 
@@ -20,7 +20,7 @@
 
 **Example.** An ADP7118 with a 2.2 µF Y5V output capacitor: the value is right, and the datasheet says that Y5V and Z5U capacitors are not recommended for use with any LDO. Or a converter's bootstrap capacitor in Y5V, where the datasheet asks for X7R or X5R.
 
-**How to check.** For each requirement of each part that states a kind, find the capacitors or resistors fitted between the pin and the place it names, and compare what is known of them with each selection. A pin is reported when every part there is known to be of another kind: one capacitor of the right kind beside others is enough. With several order codes each has to meet the selection, and the finding names the one that does not. A part of which nothing is known is not judged.
+**How to check.** For each requirement of each part that states a kind, find the capacitors, resistors or inductors fitted between the pin and the place it names, and compare what is known of them with each selection. A pin is reported when every part there is known to be of another kind: one capacitor of the right kind beside others is enough. With several order codes each has to meet the selection, and the finding names the one that does not. A part of which nothing is known is not judged.
 
 A parameter with a check of its own is reported there: leakage under `PAS-2` and `PAS-3`, a temperature coefficient under `PAS-22`, the ESR at a regulator's output under `RAIL-8`, and what holds only for a board with a stated environment under `PAS-8`. The finding quotes the sentence and the page of the datasheet. It is a suggestion where the datasheet only recommends the kind.
 

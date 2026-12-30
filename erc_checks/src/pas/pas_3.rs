@@ -122,4 +122,20 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn a_converter_with_a_tracking_pin() {
+        // The same capacitors at the SS/TR pin of a TPS62130, which charges them with 2.5 µA up to 1.25 V
+        let sheet =
+            include_str!("../../../test_schematics/sources/pas-3_soft_start_leakage.kicad_sch")
+                .replace("ADP7118ARDZ-5.0", "TPS62130RGTR")
+                .replace("ADP7118", "TPS62130")
+                .replace("(name \"SS\"", "(name \"SS/TR\"");
+        let found = crate::testing::fingerprints_of(&super::Pas3, &sheet);
+        assert_eq!(
+            found,
+            ["PAS-3:part C1|pin U1.5", "PAS-3:part C2|pin U2.5"],
+            "{found:?}"
+        );
+    }
 }

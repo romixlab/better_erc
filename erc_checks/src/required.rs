@@ -326,6 +326,7 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
     near.retain(|n| own.contains(n) || !cx.power().is_power_net(*n));
 
     let capacitor = case.required.kind == RequiredKind::Capacitor;
+    let inductor = case.required.kind == RequiredKind::Inductor;
     let mut fitted: BTreeMap<PartId, Option<f64>> = BTreeMap::new();
     let mut elsewhere: Vec<(PartId, NetId)> = Vec::new();
     let nets = if capacitor { &near } else { &own };
@@ -333,7 +334,8 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
         for edge in cx.conduction().edges_at(*net) {
             let value = match edge.element {
                 Element::Capacitor(farads) if capacitor => farads,
-                Element::Resistor(ohms) if !capacitor && ohms != Some(0.0) => ohms,
+                Element::Inductor if inductor => None,
+                Element::Resistor(ohms) if !capacitor && !inductor && ohms != Some(0.0) => ohms,
                 _ => continue,
             };
             let far = edge.far(*net);
@@ -358,7 +360,10 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
             across: case.to_other_ground(cx, &elsewhere),
         });
     }
-    if !capacitor && let Some(series) = in_series(cx, case, &own, &goal) {
+    if !capacitor
+        && !inductor
+        && let Some(series) = in_series(cx, case, &own, &goal)
+    {
         return Found::Fitted(series);
     }
     if unclear(cx, case, &near) {
@@ -509,9 +514,13 @@ impl Case<'_> {
     fn asked(&self) -> String {
         let what = kind_name(self.required.kind);
         let to = goal_name(&self.required.to);
+        let article = match self.required.kind {
+            RequiredKind::Inductor => "an",
+            _ => "a",
+        };
         match self.value_text() {
-            Some(value) => format!("a {what} of {value} to {to}"),
-            None => format!("a {what} to {to}"),
+            Some(value) => format!("{article} {what} of {value} to {to}"),
+            None => format!("{article} {what} to {to}"),
         }
     }
 

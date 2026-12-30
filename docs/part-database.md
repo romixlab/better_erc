@@ -710,7 +710,7 @@ doc = "DS1234 DC bias characteristic p. 2"
 
 ## Light load
 
-`light_load_skips` says whether a switching converter leaves out pulses at light load (PFM, burst, power-save or sleep mode), so that its switching frequency falls into the audible band. It is `false` for a part with forced PWM alone. Leave it out if a pin or an option of the order code selects the mode.
+`light_load_skips` says whether a switching converter leaves out pulses at light load (PFM, burst, power-save or sleep mode), so that its switching frequency falls into the audible band. It is `false` for a part with forced PWM alone. Leave it out if a pin selects the mode. If the order code selects it, the [variants](#variants) state it.
 
 ```toml
 light_load_skips = { is = true, doc = "DS1234 section 7.4.2 p. 11" }
@@ -750,7 +750,7 @@ A part file can also hold the switches, resistors, and diodes between the pins o
 
 ## Variants
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A variant may state [`light_load_skips`](#light-load) for its part numbers. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 ## Patterns
 

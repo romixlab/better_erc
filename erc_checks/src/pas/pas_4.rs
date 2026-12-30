@@ -173,4 +173,13 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Pas4, "pas-4_backup_leakage");
         assert_eq!(found, ["PAS-4:part C1|pin U1.4"], "{found:?}");
     }
+
+    #[test]
+    fn another_family() {
+        // An STM32G474 takes 525 nA from VBAT, less than the 2 µA that U1's supercapacitor leaks
+        let sheet = include_str!("../../../test_schematics/sources/pas-4_backup_leakage.kicad_sch")
+            .replace("STM32G0B1CB", "STM32G474CB");
+        let found = crate::testing::fingerprints_of(&super::Pas4, &sheet);
+        assert_eq!(found, ["PAS-4:part C1|pin U1.4"], "{found:?}");
+    }
 }
