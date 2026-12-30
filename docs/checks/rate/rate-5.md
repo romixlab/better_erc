@@ -24,9 +24,13 @@
 
 I²·R times the thermal resistance from junction to ambient, on top of the hottest `ambient` of the project (25 °C when none is stated, a chosen value), must not exceed the highest junction temperature. The thermal resistance holds for the datasheet's board, often a square inch of copper, so a small footprint gets hotter than this says.
 
-The MOSFETs of one package heat each other. With loads to ground on two of them, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
+The MOSFETs of one package heat each other. When two of them carry a stated current, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
 
-Switching losses are not counted, so a converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about a high-side switch in a package with two MOSFETs, about MOSFETs in parallel from one net to ground, whose share of the current is not known, or about a MOSFET without these figures in the part database.
+MOSFETs of one part number in parallel from one net to ground, with one gate net, are taken to share the current evenly. The hottest of them carries at least that much, so a finding holds however they really share it. MOSFETs of different part numbers or with different gate nets are not judged.
+
+Switching losses count only when the project states both numbers they need: `speed` of the gate net, and `edge_time`, how long voltage and current overlap at each edge, which depends on the gate charge and the gate resistor. They are V·I·t·f, a triangle at the turn-on and one at the turn-off, for a MOSFET to ground whose drain has a diode to the supply of the load. A load without that diode is taken as resistive, which loses a third of this, and its switching losses are left out.
+
+A converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about two MOSFETs of one package in parallel or back to back on the high side, or about a MOSFET without these figures in the part database.
 
 **Fix.** A FET with lower Rds(on) at the actual gate drive, more gate drive, a larger package or more copper.
 

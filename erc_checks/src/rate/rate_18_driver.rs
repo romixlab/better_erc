@@ -30,7 +30,7 @@ pub(super) fn pad_net(cx: &Ctx, part: PartId, pad: &str) -> Option<(PinId, NetId
 /// Empty when two share the current or one of unknown kind sits there.
 pub(super) fn drivers(cx: &Ctx, net: NetId) -> Vec<Driver> {
     let b = cx.board();
-    let switches = switches_on(cx, net);
+    let mut switches = switches_on(cx, net);
     let mut pins = Vec::new();
     for pin in net_pins(b, net) {
         let part = b.pin(pin).part;
@@ -39,7 +39,11 @@ pub(super) fn drivers(cx: &Ctx, net: NetId) -> Vec<Driver> {
         }
         let class = cx.classes().get(part);
         if class.is_transistor() && !switches.iter().any(|(p, ..)| *p == part) {
-            return Vec::new();
+            let several = several_on(cx, part, net);
+            if several.is_empty() {
+                return Vec::new();
+            }
+            switches.extend(several);
         }
         if class.is_ic() {
             match cx.pins().drive(pin) {
@@ -58,6 +62,31 @@ pub(super) fn drivers(cx: &Ctx, net: NetId) -> Vec<Driver> {
             .collect(),
         _ => Vec::new(),
     }
+}
+
+/// The transistors of a package with several (`D1`, `D2`) that have a main terminal on `net`, as [`switches_on`] lists
+/// those with one. Empty when the other terminal of one is not clear.
+fn several_on(cx: &Ctx, part: PartId, net: NetId) -> Vec<(PartId, NetId, NetId)> {
+    let b = cx.board();
+    let nets = |pins: &[PinId]| -> BTreeSet<NetId> {
+        pins.iter().filter_map(|pin| b.pin(*pin).net).collect()
+    };
+    let far: Option<Vec<_>> = cx
+        .pins()
+        .transistors(cx.view(), part)
+        .iter()
+        .map(|t| (nets(&t.source), nets(&t.drain)))
+        .filter(|(source, drain)| source.contains(&net) || drain.contains(&net))
+        .map(|(source, drain)| {
+            let other = if drain.contains(&net) { source } else { drain };
+            let mut other = other.into_iter().filter(|n| *n != net);
+            match (other.next(), other.next()) {
+                (Some(far), None) => Some((part, net, far)),
+                _ => None,
+            }
+        })
+        .collect();
+    far.unwrap_or_default()
 }
 
 impl Driver {

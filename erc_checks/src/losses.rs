@@ -27,7 +27,8 @@ pub(crate) struct Stated {
 }
 
 impl Stated {
-    fn largest(cx: &Ctx, nets: &BTreeSet<NetId>) -> Option<Stated> {
+    /// The largest current stated for one of the nets
+    pub(crate) fn largest(cx: &Ctx, nets: &BTreeSet<NetId>) -> Option<Stated> {
         let (net, amperes) = nets
             .iter()
             .filter_map(|n| Some((*n, cx.project_net(*n)?.current?)))
@@ -193,6 +194,26 @@ pub(crate) fn switched_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> 
     current_through(cx, link, &BTreeSet::from([part]))
 }
 
+/// The current through one transistor of a package with several, between two nets, as [`switched_current`] has it for a
+/// package with one. `None` when another transistor of the package is at the load's net too.
+pub(crate) fn switched_current_in(
+    cx: &Ctx,
+    part: PartId,
+    ends: (NetId, NetId),
+) -> Option<SeriesCurrent> {
+    let own = || cx.feeds().links.iter().filter(|l| l.part == part);
+    let mut between = own().filter(|l| (l.a, l.b) == ends || (l.b, l.a) == ends);
+    let (Some(link), None) = (between.next(), between.next()) else {
+        return None;
+    };
+    if link.kind != LinkKind::Transistor {
+        return None;
+    }
+    let current = current_through(cx, link, &BTreeSet::from([part]))?;
+    let at_load = own().filter(|l| l.a == current.to || l.b == current.to);
+    (at_load.count() == 1).then_some(current)
+}
+
 /// The stated current through a link that is, with the others of `parts` in parallel, the only way between its two
 /// rails
 fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<SeriesCurrent> {
@@ -281,9 +302,8 @@ fn takes_nothing(cx: &Ctx, rail: &BTreeSet<NetId>, net: NetId, part: PartId) -> 
         }
 }
 
-/// The current out of a regulator at its output net: the largest one the project states for a net of its rail.
-/// `None` when another supply is on the rail too.
-pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Option<Stated> {
+/// The nets of a regulator's output rail. `None` when another supply is on the rail too.
+pub(crate) fn own_rail(cx: &Ctx, regulator: PartId, output: NetId) -> Option<BTreeSet<NetId>> {
     let rail = rail_of(cx, output, None);
     let alone = rail.iter().all(|net| {
         cx.power_tree()
@@ -296,10 +316,13 @@ pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Opti
                 .iter()
                 .all(|s| s.part == regulator || s.kind == SourceKind::Connector)
     });
-    if !alone {
-        return None;
-    }
-    Stated::largest(cx, &rail)
+    alone.then_some(rail)
+}
+
+/// The current out of a regulator at its output net: the largest one the project states for a net of its rail.
+/// `None` when another supply is on the rail too.
+pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Option<Stated> {
+    Stated::largest(cx, &own_rail(cx, regulator, output)?)
 }
 
 /// The hottest ambient the project states, °C

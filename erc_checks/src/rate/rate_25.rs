@@ -1,6 +1,7 @@
 //! `RATE-25` Capacitor ripple current above its rating
 
 use crate::component::SAME_REL;
+use crate::finding::FindingBuilder;
 use crate::losses::{Stated as Load, about, output_current};
 use crate::meta::*;
 use crate::pas::paspower_circuit::{OutputCaps, order_code};
@@ -179,6 +180,51 @@ impl Power {
             })
             .chain([usual])
             .collect()
+    }
+
+    /// The ripple of the inductor current from peak to peak, A: the largest one inside the input range of a step-down
+    /// converter, and that at the lowest input of a step-up one, where the inductor carries the most
+    pub fn coil_ripple(&self) -> f64 {
+        match self.stage.topology {
+            Topology::Buck => self
+                .points(Inputs::Worst)
+                .iter()
+                .map(|p| p.ripple)
+                .fold(self.ripple, f64::max),
+            Topology::Boost => self.ripple,
+        }
+    }
+
+    /// Adds what the ripple of the inductor current rests on to a finding
+    pub fn state_coil<'c, 'f>(
+        &self,
+        cx: &Ctx,
+        converter: PartId,
+        f: FindingBuilder<'c, 'f>,
+    ) -> FindingBuilder<'c, 'f> {
+        let b = cx.board();
+        let coil = &b.part(self.coil.part).designator;
+        let rail = &b.net(self.input.net).name;
+        let highest = match self.stage.topology {
+            Topology::Buck => self.range.max,
+            Topology::Boost => self.input.volts,
+        };
+        let f = f
+            .related_parts([converter])
+            .related_nets([self.input.net])
+            .fact(
+                format!("{coil} inductance"),
+                format_si(self.coil.henries, Unit::Henry),
+                self.coil.source.clone(),
+            )
+            .input("inductance", self.coil.henries)
+            .fact(
+                format!("{rail} voltage for the ripple"),
+                format_si(highest, Unit::Volt),
+                self.input.source.clone(),
+            )
+            .input("ripple volts", highest);
+        self.frequency.state(cx, converter, f)
     }
 
     pub fn sides(&self, inputs: Inputs) -> Vec<Side> {

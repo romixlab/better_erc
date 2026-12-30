@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The current the project states for a linear regulator's output rail, and the regulator's rated output current from the part database.
+**Looks at.** The current the project states for a linear regulator's output rail, else the supply currents of the parts on it, and the regulator's rated output current. The last two come from the [part database](../../part-database.md).
 
 **What it catches.** A linear regulator whose output rail draws more than its rated output current, when the loads' consumption is known.
 
@@ -20,7 +20,11 @@
 
 **Example.** A TLV702 (300 mA) feeding an ESP32 module: Wi-Fi transmit peaks reach several hundred milliamps, so the rail dips and the module resets during transmission, although the average consumption is well below 300 mA.
 
-**How to check.** The load is the largest `current` stated under `[nets.NET]` for the regulator's output or a net behind beads and small resistors on the same rail; state the peak, not the average. It must not exceed the rated output current. A rail with a second supply is left out, because the two may share the load. The loads are not added up from part data, so a rail without a stated current is not judged.
+**How to check.** The load is the largest `current` stated under `[nets.NET]` for the regulator's output or a net behind beads and small resistors on the same rail; state the peak, not the average. It must not exceed the rated output current. A rail with a second supply is left out, because the two may share the load.
+
+Without a stated current the check adds up the `supply_current` of the parts on the rail: the typical value, or the highest one where the datasheet gives no typical one. A linear regulator or load switch on the rail adds the current stated for its own output, or the sum of the parts there. All parts count as running at the same time, so the finding is an estimate; a stated current replaces it.
+
+The sum leaves out what it cannot know: a part without this figure, a part that also runs from another supply, what the outputs of a part drive, and the input current of a switching converter. The real load is higher by these, so a rail that passes is not proven right.
 
 **Fix.** A regulator with a higher rating (or a buck converter), splitting the loads over two rails, or bulk capacitance sized for short peaks.
 

@@ -1,0 +1,4 @@
+[nets."+1V8"]
+current = "250 mA"
+[nets."+3V3_D"]
+current = "200 mA"

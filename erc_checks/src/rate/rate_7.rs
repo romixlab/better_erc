@@ -11,7 +11,8 @@ use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::value::format_si;
-use erc_model::{PartId, Provenance, Unit};
+use erc_model::{NetId, NetKind, PartId, Provenance, Unit};
+use std::collections::BTreeSet;
 
 pub struct Rate7;
 
@@ -46,7 +47,7 @@ impl Check for Rate7 {
     }
 
     /// Each LED with a luminous intensity and a forward voltage in the part database, lit from rails or an IC pin
-    /// through resistors: the intensity at the current it then carries
+    /// through resistors: the intensity at the current it then carries. One that a PWM dims is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut worst = Worst::default();
         for led in &cx.conduction().edges {
@@ -83,6 +84,46 @@ impl Light {
     }
 }
 
+/// Whether a PWM may dim the LED: a net on the way to it, or one that controls a transistor there, has a `speed` in the
+/// project file or a name that says PWM. Its duty cycle, and with it the light, is not known then.
+fn is_dimmed(cx: &Ctx, led: &Edge) -> bool {
+    let mut seen = BTreeSet::new();
+    let mut open = vec![led.a, led.b];
+    while let Some(net) = open.pop() {
+        if cx.power().is_power_net(net) || !seen.insert(net) {
+            continue;
+        }
+        if has_pwm(cx, net) {
+            return true;
+        }
+        for edge in cx.conduction().edges_at(net) {
+            match edge.element {
+                Element::Resistor(_) | Element::Short | Element::Ferrite | Element::Fuse => {
+                    open.push(edge.far(net));
+                }
+                Element::Transistor { control } => {
+                    open.push(edge.far(net));
+                    open.extend(control);
+                }
+                _ => {}
+            }
+        }
+    }
+    false
+}
+
+fn has_pwm(cx: &Ctx, net: NetId) -> bool {
+    let stated = cx.project_net(net).is_some_and(|facts| facts.speed.is_some());
+    let name = &cx.board().net(net).name;
+    // A net without a label is named after a pin, which may have a PWM among its functions
+    let labelled = cx.board().net(net).kind == NetKind::Named;
+    let last = name.rsplit('/').next().unwrap_or(name).to_uppercase();
+    let says = last
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .any(|word| word.starts_with("PWM") || word.ends_with("PWM"));
+    stated || labelled && says
+}
+
 /// The LED's intensity in millicandela with the finding on it, when it is too bright
 fn judge(cx: &Ctx, led: &Edge) -> Option<(f64, Finding)> {
     let light = Light::of(cx, led.part)?;
@@ -105,7 +146,7 @@ fn judge(cx: &Ctx, led: &Edge) -> Option<(f64, Finding)> {
     // The light of an LED grows about as its current does
     let millicandela = 1e3 * light.candela * amperes / light.amperes;
     let brightest = cx.param(&META, "brightness_max");
-    if millicandela <= brightest {
+    if millicandela <= brightest || is_dimmed(cx, led) {
         return None;
     }
     let b = cx.board();
@@ -178,5 +219,13 @@ mod tests {
         // with 2.2 kΩ), D4 (a dim green one with 150 Ω, 40 mcd), D5 (no part data), D6 (no resistor)
         let found = crate::testing::fingerprints(&Rate7, "rate-7_led_brightness");
         assert_eq!(found, ["RATE-7:part D1", "RATE-7:part D3"], "{found:?}");
+    }
+
+    #[test]
+    fn dimmed_by_pwm() {
+        // Three red LEDs with 150 Ω on 5 V, each switched by a MOSFET. The gate of D2's has a stated speed, that of
+        // D3's a name that says PWM; D1's is on or off
+        let found = crate::testing::fingerprints(&Rate7, "rate-7_dimmed_leds");
+        assert_eq!(found, ["RATE-7:part D1"], "{found:?}");
     }
 }

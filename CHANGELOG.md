@@ -24,6 +24,17 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Thick film shunts with four terminals are reported (PAS-25).
 - Wirewound resistors in an antenna line are reported (PAS-26).
 - Measuring dividers of unknown voltage are candidates by the full scale of the ADC (PAS-23).
+- A regulator without a stated load is judged by the summed supply currents of the parts on its rail (RATE-6).
+- Jumpers of 0 Ω side by side are judged by the sum of their ratings (RATE-29).
+- Each transistor of a dual package that drives a relay or motor is judged (RATE-18).
+- Shunts are judged at the current a fuse in front lets through, and at ambients above 70 °C (RATE-3).
+- The heating current of a converter's inductor counts its ripple (RATE-28).
+- MOSFETs that share a current, dual high-side switches and stated switching edges are judged for heat (RATE-5).
+- An LED that a PWM dims is no longer reported as too bright (RATE-7).
+
+### Fixed
+
+- A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).
 
 ## [0.35.0] - 2026-12-30
 

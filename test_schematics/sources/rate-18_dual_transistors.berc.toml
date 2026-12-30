@@ -1,0 +1,4 @@
+[nets."/M1_LOW"]
+current = "400 mA"
+[nets."/M2_LOW"]
+current = "400 mA"

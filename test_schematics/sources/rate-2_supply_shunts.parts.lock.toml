@@ -1,0 +1,70 @@
+# The parts snapshot of rate-2_supply_shunts.kicad_sch: R1 and R3 are 10 mΩ shunts, R2 a filter resistor between two nets of one supply; R4 (2.5 W), R5 (1.5 W) and R6 (529 mW) are loads in 100 mW parts
+version = 1
+source = "file parts.toml"
+keys = ["case_eia", "power", "rated_voltage", "resistance", "technology", "tolerance"]
+unknown_keys = []
+
+[[part]]
+mpn = "TEST-10R-0603"
+match = "found"
+missing = []
+facts = [
+    { key = "case_eia", text = "0603", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "power", value = 0.1, unit = "W", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "rated_voltage", value = 75.0, unit = "V", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "resistance", value = 10.0, unit = "Ω", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "technology", text = "thick_film", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "tolerance", minus = 1.0, plus = 1.0, unit = "%", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+]
+
+[[part]]
+mpn = "TEST-1K-0603"
+match = "found"
+missing = []
+facts = [
+    { key = "case_eia", text = "0603", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "power", value = 0.1, unit = "W", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "rated_voltage", value = 75.0, unit = "V", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "resistance", value = 1000.0, unit = "Ω", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "technology", text = "thick_film", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "tolerance", minus = 1.0, plus = 1.0, unit = "%", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+]
+
+[[part]]
+mpn = "TEST-33R-0402"
+match = "found"
+missing = []
+facts = [
+    { key = "case_eia", text = "0402", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "power", value = 0.063, unit = "W", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "rated_voltage", value = 25.0, unit = "V", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "resistance", value = 33.0, unit = "Ω", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "technology", text = "thick_film", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "tolerance", minus = 1.0, plus = 1.0, unit = "%", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+]
+
+[[part]]
+mpn = "TEST-33R-0603"
+match = "found"
+missing = []
+facts = [
+    { key = "case_eia", text = "0603", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "power", value = 0.1, unit = "W", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "rated_voltage", value = 75.0, unit = "V", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "resistance", value = 33.0, unit = "Ω", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "technology", text = "thick_film", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "tolerance", minus = 1.0, plus = 1.0, unit = "%", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+]
+
+[[part]]
+mpn = "TEST-R010-2512"
+match = "found"
+missing = []
+facts = [
+    { key = "case_eia", text = "2512", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "power", value = 2.0, unit = "W", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "rated_voltage", value = 200.0, unit = "V", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "resistance", value = 0.01, unit = "Ω", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "technology", text = "thick_film", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+    { key = "tolerance", minus = 1.0, plus = 1.0, unit = "%", source = "manual", rank = 100, at = "2026-12-30T00:00:00Z" },
+]

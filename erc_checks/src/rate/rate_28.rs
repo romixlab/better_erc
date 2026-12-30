@@ -1,5 +1,6 @@
 //! `RATE-28` Inductor RMS current above its thermal rating
 
+use super::rate_25::Power;
 use crate::component::{SAME_REL, fitted_sorted};
 use crate::losses::{Stated, about, hottest_ambient, output_current, series_current};
 use crate::meta::*;
@@ -25,10 +26,12 @@ static META: CheckMeta = CheckMeta {
     needs: &[
         Need::Graph,
         Need::PartClasses,
+        Need::Values,
         Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
         Need::PassiveTech,
+        Need::PartDb,
         Need::Project("nets.current"),
     ],
     overlaps: &["RATE-15"],
@@ -44,7 +47,7 @@ impl Check for Rate28 {
     }
 
     /// Each inductor of a step-down or step-up converter, or in series with a supply, whose current the project
-    /// states: each order code's heating current against that current with `derating.inductor_irms`, and the
+    /// states: each order code's heating current against that current and its ripple with `derating.inductor_irms`, and the
     /// temperature the current gives it at the hottest ambient against the highest it may have
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         fitted_sorted(cx)
@@ -121,6 +124,42 @@ pub(crate) fn load(cx: &Ctx, inductor: PartId) -> Option<Load> {
             })
         }
         _ => None,
+    }
+}
+
+/// The alternating current in the inductor of a converter
+struct Ripple {
+    converter: PartId,
+    power: Power,
+    /// From peak to peak, A
+    swing: f64,
+}
+
+impl Ripple {
+    /// `None` for an inductor outside a converter, and where the frequency, the inductance or a voltage is not known
+    fn of(cx: &Ctx, inductor: PartId) -> Option<Ripple> {
+        let edges = || {
+            cx.conduction()
+                .edges
+                .iter()
+                .filter(|e| e.part == inductor && e.element == Element::Inductor)
+        };
+        let converter = cx.power_tree().converters.iter().find(|c| {
+            c.switch_node
+                .is_some_and(|n| edges().any(|e| n == e.a || n == e.b))
+        })?;
+        let power = Power::of(cx, converter)?;
+        let swing = power.coil_ripple();
+        Some(Ripple {
+            converter: converter.part,
+            power,
+            swing,
+        })
+    }
+
+    /// The RMS of a direct current with the triangle of the ripple on top
+    fn rms(&self, amperes: f64) -> f64 {
+        (amperes * amperes + self.swing * self.swing / 12.0).sqrt()
     }
 }
 
@@ -203,7 +242,11 @@ fn judge(cx: &Ctx, inductor: PartId) -> Option<Finding> {
         .derating()
         .get(DERATING)
         .expect("inductor_irms is a derating key");
-    let short = shorts(cx, inductor, load.amperes, factor);
+    let ripple = Ripple::of(cx, inductor);
+    let rms = ripple
+        .as_ref()
+        .map_or(load.amperes, |r| r.rms(load.amperes));
+    let short = shorts(cx, inductor, rms, factor);
     if short.is_empty() {
         return None;
     }
@@ -218,6 +261,14 @@ fn judge(cx: &Ctx, inductor: PartId) -> Option<Finding> {
             b.net(boost.volts[0].0).name,
         ),
         None => format!("the {}", load.stated.describe(cx)),
+    };
+    let from = match &ripple {
+        Some(ripple) => format!(
+            "{from} with a ripple of {}, {} RMS together",
+            about(ripple.swing, Unit::Ampere),
+            about(rms, Unit::Ampere),
+        ),
+        None => from,
     };
     let misses: Vec<String> = short
         .iter()
@@ -249,6 +300,9 @@ fn judge(cx: &Ctx, inductor: PartId) -> Option<Finding> {
             cx.derating().source(DERATING),
         )
         .input(format!("derating.{DERATING}"), factor);
+    if let Some(ripple) = &ripple {
+        f = ripple.power.state_coil(cx, ripple.converter, f);
+    }
     if let Some(boost) = load.boost {
         f = f.related_parts([boost.part]);
         for (net, volts, source) in boost.volts {
@@ -330,5 +384,13 @@ mod tests {
         opts.config.intent.ambient = Some((-40.0, 125.0));
         let found = fingerprints_with(&Rate28, SCH, &opts);
         assert!(!found.contains(&"RATE-28:part L2".to_owned()), "{found:?}");
+    }
+
+    #[test]
+    fn ripple_on_top() {
+        // Two inductors of 15 µH with a heating current of 3.5 A and 1.77 A of ripple from peak to peak. L1 carries
+        // 2.78 A, which 1.25 times fits, but 2.83 A RMS, which it does not. Right: L2 with 2.6 A, 2.65 A RMS
+        let found = fingerprints(&Rate28, "rate-28_ripple_heating");
+        assert_eq!(found, ["RATE-28:part L1"], "{found:?}");
     }
 }

@@ -1,0 +1,26 @@
+[nets."/DRAIN1"]
+current = "8 A"
+[nets."/DRAIN2"]
+current = "8 A"
+[nets."/DRAIN3"]
+current = "8 A"
+[nets."/DRAIN4"]
+current = "5 A"
+[nets."+5V_A"]
+current = "4 A"
+[nets."+5V_B"]
+current = "4 A"
+[nets."/DRAIN5"]
+current = "2 A"
+[nets."/DRAIN6"]
+current = "2 A"
+[nets."/DRAIN7"]
+current = "2 A"
+[nets."/GATE4"]
+speed = "200 kHz"
+
+[intent]
+ambient = { min = -20, max = 60 }
+
+[checks."RATE-5"]
+edge_time = 100e-9

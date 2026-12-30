@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_7.rs
 ---
 
-Missing: PWM, light pipes.
+Missing: the light at the duty cycle of a PWM, light pipes.

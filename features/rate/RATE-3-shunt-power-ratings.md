@@ -5,6 +5,7 @@ status: wip
 summary: Shunt power above its rating.
 code:
   - erc_checks/src/rate/rate_3.rs
+  - erc_checks/src/rate/rate_3_fault.rs
 ---
 
-Missing: fault current through a fuse or limiter, temperature derating.
+Missing: the fault current that a current limiter IC lets through; the temperature at which a part's own derating ends.
