@@ -223,6 +223,56 @@ fn a_reload_is_whole_or_not_at_all() {
     assert_eq!(net_names(&mended), renamed);
 }
 
+/// The file of each board, in the design's order
+fn board_files(snapshot: &Snapshot) -> Vec<(String, Option<PathBuf>)> {
+    let boards = snapshot.design.boards.iter().enumerate();
+    boards
+        .map(|(at, board)| {
+            let file = snapshot.board_source(BoardId::from_index(at));
+            (board.name.clone(), file.map(Path::to_path_buf))
+        })
+        .collect()
+}
+
+#[test]
+fn a_board_and_its_project_opened_alone_have_one_file() {
+    const FIXTURE: &str = "short-5_fixture_short";
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("workspace-board-files");
+    let _ = std::fs::remove_dir_all(&dir);
+    copy_dir(&sources().join(FIXTURE), &dir);
+    let dir = dir.canonicalize().unwrap();
+    let main = dir.join(format!("{FIXTURE}.kicad_sch"));
+    let project_file = main.with_extension("berc.toml");
+    let entries = "[internals.dut]\nproject = \"dut\"\n\n\
+                   [internals.probe]\nschematic = \"boards/../boards/probe.kicad_sch\"\n\n";
+
+    // The probe is plugged into the device, which is plugged into the fixture
+    let chain = "[parts.J2]\ninternals = \"pc-fan-4pin\"\n\n\
+                 [parts.\"dut/J2\"]\ninternals = \"probe:J1\"\n";
+    std::fs::write(&project_file, format!("{entries}{chain}")).unwrap();
+    let (workspace, _events) = unwatched();
+    let host = workspace.open(OpenSpec::new(&main));
+    let dut = workspace.open(OpenSpec::new(dir.join("dut/dut.kicad_sch")));
+    let system = loaded(&workspace, &host);
+    let device = dir.join("dut/dut.kicad_pro");
+    let files: Vec<Option<PathBuf>> = board_files(&system).into_iter().map(|(_, f)| f).collect();
+    let probe = dir.join("boards/probe.kicad_sch");
+    assert_eq!(files, [Some(main), Some(device.clone()), Some(probe)]);
+    let alone = loaded(&workspace, &dut);
+    let own = BoardId::from_index(0);
+    assert_eq!(alone.board_source(own), Some(device.as_path()));
+    assert_eq!(alone.board_source(BoardId::from_index(1)), None);
+
+    let twice = "[parts.J1]\ninternals = \"dut@A:J1\"\n\n\
+                 [parts.J2]\ninternals = \"dut@B:J1\"\n";
+    std::fs::write(&project_file, format!("{entries}{twice}")).unwrap();
+    workspace.files_changed(&[project_file]);
+    let system = loaded(&workspace, &host);
+    let linked = &board_files(&system)[1..];
+    let instance = |name: &str| (name.to_owned(), Some(device.clone()));
+    assert_eq!(linked, [instance("dut@A"), instance("dut@B")]);
+}
+
 #[test]
 fn a_changed_project_file_is_read() {
     let (main, _) = linked_copy("project-file");

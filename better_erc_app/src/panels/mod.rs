@@ -2,7 +2,7 @@
 
 mod board_facts;
 pub(crate) mod inspector;
-mod projects;
+pub(crate) mod projects;
 
 pub(crate) use board_facts::FactsDialog;
 pub(crate) use inspector::Inspector;

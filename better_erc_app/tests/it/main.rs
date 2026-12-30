@@ -19,6 +19,7 @@ mod icons;
 mod inspector;
 mod joined_voltage;
 mod launcher;
+mod linked_tabs;
 mod mcu;
 mod nets;
 mod page_filters;

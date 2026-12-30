@@ -3,7 +3,7 @@
 use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
-use crate::panels::{FactsDialog, Inspector, ProjectTabs};
+use crate::panels::{FactsDialog, Inspector, ProjectTabs, projects};
 use crate::puck::{Puck, PuckOptions};
 use crate::session::{self, Focus, Request, Session, SessionOptions, Way};
 use crate::views::CircuitView;
@@ -181,6 +181,9 @@ impl BetterErcApp {
             },
             &cc.egui_ctx,
         );
+        if let Some(opens) = cc.storage.and_then(session::load_open_linked) {
+            session.set_opens_linked(opens);
+        }
         for project in cc.storage.map(session::load).unwrap_or_default() {
             session.reopen(project);
         }
@@ -323,6 +326,7 @@ impl eframe::App for BetterErcApp {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.session.offer_linked();
         self.set_menus();
         self.follow_mouse(ui.ctx());
         let session = &self.session;
@@ -336,6 +340,7 @@ impl eframe::App for BetterErcApp {
             .settings(|s| {
                 crate::views::sheets::settings(s, &ctx);
                 self.puck.settings(s);
+                projects::settings(s, session);
             })
             .documents(tabs.strip())
             .bottom_content(SELECTOR, |ui| {
@@ -426,6 +431,7 @@ impl eframe::App for BetterErcApp {
         eframe::App::save(&mut self.shell, storage);
         session::save(storage, &self.session.saved());
         session::save_page_panel(storage, self.session.shows_page_panel());
+        session::save_open_linked(storage, self.session.opens_linked());
     }
 
     fn persist_egui_memory(&self) -> bool {
