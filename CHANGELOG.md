@@ -56,6 +56,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Pull resistors against the sleep level are judged on boards without any known pin role too (LEAK-6).
 - The two sides of an isolator no longer count as supplies whose order matters (SEQ-1).
 - Tri-state outputs that share one enable line, such as buffers in parallel, are no longer reported (IO-4, IO-5).
+- `USB-14` names every charging port behind a power switch that is too weak, not only the first.
+- `LAY-5` takes the fills of two ground zones that meet as one piece of copper.
+- `LAY-6` and `LAY-9` know how far a curved board edge reaches.
+- `LAY-19` finds marking codes in the drawing that have a date letter or a sign.
 - A series resistor between a CC contact and an MCU no longer counts as Rp (USB-8, USB-18).
 - A current stated for one branch of a rail no longer counts for the fuses and beads of the others (PIN-7).
 - A shunt or filter resistor between two supplies no longer counts as a load across their voltage ranges (RATE-2, RATE-9).

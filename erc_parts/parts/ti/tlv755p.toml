@@ -104,12 +104,12 @@ figures.dropout = { typ = 0.15, max = 0.238, doc = "SBVS320D table 5.5 p. 6, 125
 [[part.marking]]
 match = ["TLV75518PDBV*"]
 codes = ["1FSF"]
-doc = "SBVS320D orderable parts p. 28"
+doc = "SBVS320D orderable parts p. 26"
 
 [[part.marking]]
 match = ["TLV75525PDBV*"]
 codes = ["1FTF"]
-doc = "SBVS320D orderable parts p. 28"
+doc = "SBVS320D orderable parts p. 27"
 
 [[part.marking]]
 match = ["TLV75533PDBV*"]
