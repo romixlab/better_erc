@@ -22,7 +22,7 @@
 
 **How to check.** State the maximum current of the path with `nets.NET.current` in the project file. Then compare I²R with the rating from the MPN, derated for temperature.
 
-A fuse opens only above its rated current, and a resettable one above its hold current, so an overload up to that current heats the shunt behind it for good. The check takes the lowest such current of the fuses in front of the shunt and asks for a rating of at least I²R at it, without the margin. A fuse counts only when a connector or a battery feeds it, because a supply made on the board may limit its current first. Behind a current limiter IC, state the current that it lets through in a fault: the check does not read that limit.
+A fuse opens only above its rated current, and a resettable one above its hold current, so an overload up to that current heats the shunt behind it for good. The check takes the lowest such current of the fuses in front of the shunt and asks for a rating of at least I²R at it, without the margin. A fuse counts only when a connector or a battery feeds it, because a supply made on the board may limit its current first. With a hot-swap or eFuse controller at the shunt, a part with a pin on each side of it that also drives the gate of a MOSFET, the fuse does not count. State the current that the controller lets through in a fault: the check does not read that limit.
 
 The rated power of a chip resistor holds up to an ambient of 70 °C and falls in a straight line from there. When the hottest `ambient` of the project is above 70 °C, what is left of the rating must be at least I²R, again without the margin.
 

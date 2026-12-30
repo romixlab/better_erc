@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- A shunt whose controller drives a MOSFET is no longer judged at the current of the fuse in front (RATE-3).
 - The stated input voltage is the one that the ripple current of the inductor was taken at (RATE-28).
 - Pull resistors against the sleep level are judged on boards without any known pin role too (LEAK-6).
 - The two sides of an isolator no longer count as supplies whose order matters (SEQ-1).
