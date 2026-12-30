@@ -16,7 +16,12 @@
 
 **Example.** A 2 ppm/K, 3 µVpp reference buffered by a general-purpose op-amp with 3 mV offset and 10 µV/K drift: the buffer sets the reference's accuracy a hundred times over.
 
-**How to check.** No pair-specific rules. For each chain from `NET-25`, take each stage's figures from part data (`CFG-5`, the lab's part store; datasheet maxima, typicals marked as such) and the class figure table (`CFG-8`), which says which figures a part class has, how each is referred through a stage (gain, attenuation by PSRR) and how stages combine on it (root sum of squares for noise and jitter, sum for offset, initial error and drift in the worst case, minimum for bandwidth). Refer every stage's contribution to one point (the chain's sink input) and report a stage whose contribution exceeds `dominance` (default 3×) that of the best-specified stage of the chain on the same figure when that best stage is of a precision grade, or exceeds what the sink can resolve (its own noise floor or LSB). The message names the figure, the weak stage, the precise part it wastes and the totals. Stages without data make the chain not run on that figure with the data that would decide it.
+**How to check.** No pair-specific rules. For each ADC input, take the signal path and the reference path (`NET-25`): op-amps with their gain, current-sense amplifiers, dividers, the reference. Refer the error, the drift and the noise from 0.1 Hz to 10 Hz of each stage to the full scale of the converter with the class figure table (`CFG-8`). Report a stage that adds more than `dominance` (default 3×) times what a part marked as a [precision grade](../../part-database.md#precision-grades) adds, more than the converter itself adds and more than one step of the converter. A drift counts over `intent.ambient` of the project file, or over `temperature_swing` (default 30 K) from 25 °C without it. A typical figure of the precise part or of the converter counts three times where the datasheet gives no limit.
+
+- A part is wasted only when every chain it serves has such a stage. A reference that also feeds a connector or another circuit is not judged.
+- A stage whose error alone is too large gives a suggestion, as a calibration removes it. A drift or a noise gives a warning.
+- The reference path is not judged where the sensor may move with the reference: a bridge or a thermistor divider fed from it.
+- A figure that the part data does not have is never guessed, and nothing is said about that quantity.
 
 **Fix.** Raise the weak stage to the chain's grade (a precision buffer, a quieter reference, a post-regulator, a jitter cleaner), or drop the precise part to the grade the chain can deliver (`ANA-25`).
 

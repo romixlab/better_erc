@@ -11,6 +11,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `ANA-24` reports an amplifier or buffer that adds more error, drift or noise than a precision reference of its chain.
+- `ANA-25` reports a precision part whose chains cannot use its error, drift and noise.
+- Part data: accuracy, drift and noise figures of references, amplifiers and ADCs, and a mark for precision grades (CFG-8).
+- An analysis follows each ADC input back to its signal and its reference through amplifiers and dividers (NET-25).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

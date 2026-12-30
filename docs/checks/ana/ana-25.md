@@ -16,7 +16,13 @@
 
 **Example.** A 24-bit-class 1 ppm/K reference for an MCU's 12-bit ADC with ±2 LSB INL: the ADC's own error is a hundred times larger.
 
-**How to check.** As `ANA-24`, on the same chains and figures; report a part whose contribution is negligible on every figure it is graded on, naming the stage that sets the chain's total. Only parts the data marks as a precision or premium grade of their class (`CFG-8`: the grade figures per class, or part-store alternatives in the same family) are reported; without that, nothing is said (an estimate is not enough to call something waste).
+**How to check.** As `ANA-24`, on the same chains and figures. Report a part that the part data marks as a [precision grade](../../part-database.md#precision-grades) when all of these hold in every chain it serves:
+
+- Its error, its drift and its noise are all known, and each is at most `negligible` (default 10 %) of what the rest of the chain adds, one step of the converter included. The resistors of dividers and gain networks count with their tolerance and temperature coefficient.
+- Each is below what the converter tells apart: its own error for the error, one step for the drift, one step or its own noise for the noise.
+- It serves nothing but chains that were read. A reference that also feeds a connector is not judged.
+
+An amplifier before a converter with a programmable gain is not judged, as the netlist does not tell the gain.
 
 **Fix.** A general grade of the same family, or raise the stage that limits the chain if the precision is wanted.
 
