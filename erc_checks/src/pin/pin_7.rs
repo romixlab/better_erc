@@ -60,13 +60,14 @@ struct Rerating {
 }
 
 impl Rerating {
-    /// By the part data, on a straight line through [`ROOM`] and [`WARM`]. `None` without an ambient above [`ROOM`] and
+    /// By the part data, on a straight line from [`ROOM`] to [`WARM`]. `None` without an ambient above [`ROOM`] and
     /// without data.
     fn of(cx: &Ctx, fuse: PartId) -> Option<Rerating> {
         let (celsius, ambient) = hottest_ambient(cx).filter(|(celsius, _)| *celsius > ROOM)?;
-        let figure = cx.part_data().get(fuse)?.data.figures.get("fuse_rerating_70")?;
+        let entry = cx.part_data().get(fuse)?;
+        let figure = entry.data.figures.get("fuse_rerating_70")?;
         let warm = figure.typ.or(figure.min)?;
-        let source = if (celsius - WARM).abs() < f64::EPSILON {
+        let source = if celsius >= WARM {
             datasheet(figure)
         } else {
             Provenance::Assumed {
@@ -82,9 +83,10 @@ impl Rerating {
     }
 }
 
-/// The share at `celsius` on the straight line through 1 at [`ROOM`] and `warm` at [`WARM`], and on past that
+/// The share at `celsius` on the straight line from 1 at [`ROOM`] to `warm` at [`WARM`]. Above [`WARM`] it stays at
+/// `warm`: the fuse carries less there, but the data does not say how much.
 fn rerated(warm: f64, celsius: f64) -> f64 {
-    (1.0 + (warm - 1.0) * (celsius - ROOM) / (WARM - ROOM)).max(0.0)
+    1.0 + (warm - 1.0) * (celsius.min(WARM) - ROOM) / (WARM - ROOM)
 }
 
 impl Check for Pin7 {
@@ -134,7 +136,8 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
     let rated = rated(cx, part).filter(|r| r.amperes > 0.0)?;
     let share = cx.param(&META, "max_load");
     let hot = Rerating::of(cx, part);
-    let carries = rated.amperes * share * hot.as_ref().map_or(1.0, |hot| hot.share);
+    let rerating = hot.as_ref().map_or(1.0, |hot| hot.share);
+    let carries = rated.amperes * share * rerating;
     if stated.amperes <= carries * (1.0 + SAME_REL) {
         return None;
     }
@@ -152,7 +155,6 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
             .map_or_else(String::new, |hot| format!(" at {} °C", hot.celsius)),
     ));
     let is_rerated = hot.is_some();
-    let rerating = carries / (rated.amperes * share);
     let finding = match hot {
         Some(hot) => finding
             .fact("ambient", format!("{} °C", hot.celsius), hot.ambient)
@@ -211,6 +213,7 @@ mod tests {
         let found = fingerprints_with(&Pin7, name, &with_lock(name));
         assert!(found.is_empty(), "no stated current: {found:?}");
     }
+
     #[test]
     fn hot_fuses() {
         // At 70 °C F1 (0468001, 1 A) carries 600 mA for good and has 650 mA through it. Right: F2 (0685T1000, 735 mA)
@@ -226,10 +229,15 @@ mod tests {
 
     #[test]
     fn rerating() {
-        for (celsius, share) in [(25.0, 1.0), (47.5, 0.9), (70.0, 0.8), (115.0, 0.6)] {
+        for (celsius, share) in [(25.0, 1.0), (47.5, 0.9), (70.0, 0.8)] {
             let found = super::rerated(0.8, celsius);
             assert!((found - share).abs() < 1e-9, "{celsius} °C: {found}");
         }
-        assert_eq!(super::rerated(0.0, 200.0), 0.0);
+    }
+
+    #[test]
+    fn rerating_past_the_data() {
+        let found = super::rerated(0.8, 115.0);
+        assert!((found - 0.8).abs() < 1e-9, "115 °C: {found}");
     }
 }
