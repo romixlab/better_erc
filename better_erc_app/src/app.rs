@@ -330,6 +330,8 @@ impl eframe::App for BetterErcApp {
         self.set_menus();
         self.follow_mouse(ui.ctx());
         let session = &self.session;
+        crate::draw::share_board_colours(ui.ctx(), session);
+        let inks = crate::draw::BoardInks::of(ui);
         let tabs = ProjectTabs::of(session);
         let mut closed = None;
         let mut asked = Vec::new();
@@ -342,7 +344,7 @@ impl eframe::App for BetterErcApp {
                 self.puck.settings(s);
                 projects::settings(s, session);
             })
-            .documents(tabs.strip())
+            .documents(tabs.strip(&inks))
             .bottom_content(SELECTOR, |ui| {
                 self.selector.show(ui, session, &mut switched);
             });

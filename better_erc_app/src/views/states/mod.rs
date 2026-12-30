@@ -168,7 +168,10 @@ fn project(
     let of_project: Vec<_> = known.iter().filter(|t| t.project == of.project).collect();
     for (at, table) in of_project.iter().enumerate() {
         if of_project.len() > 1 {
-            ui.muted_label(&table.board);
+            ui.horizontal(|ui| {
+                draw::board_mark_named(ui, &of.project, &table.board);
+                ui.muted_label(&table.board);
+            });
         }
         ui.push_id(at, |ui| table::compare(ui, focus, (table, text), out));
     }

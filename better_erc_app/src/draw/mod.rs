@@ -5,6 +5,7 @@
 //! |---|---|
 //! | A view's rows, or why there are none | [`content`] |
 //! | A part, pin, net or board to click and to find in the other views | [`name`], [`net_name`], [`names`] |
+//! | The colour of a board beside its name, in a text or in a diagram | [`board_mark`], [`board_mark_named`], [`on_board`], [`board_text`], [`BoardInks`] |
 //! | Whether a net has its supply | [`supply`] |
 //! | A voltage, or a dash with what is missing | [`volts`], [`net_volts`] |
 //! | Where a value comes from, in words | [`source`] |
@@ -20,6 +21,7 @@
 //! | Whether a click is the second of a double click | [`is_double`] |
 
 mod all;
+mod board;
 mod click;
 mod content;
 mod group;
@@ -32,6 +34,8 @@ mod source;
 mod supply;
 
 pub use all::{ALL, All};
+pub use board::{BoardInks, board_mark, board_mark_named, board_text, on_board};
+pub(crate) use board::{MARK, paint_mark, share_board_colours};
 pub use click::is_double;
 pub use content::content;
 pub use group::{Filtered, Group, GroupCount, PanelRow};

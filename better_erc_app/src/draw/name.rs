@@ -1,5 +1,6 @@
 //! The name of an item: a click selects it, and the pointer on it lights it in every view.
 
+use super::board::{board_mark, board_text};
 use crate::session::{Focus, Request};
 use better_erc::workspace::query::{Named, NetRow};
 use better_erc::workspace::{Item, ItemRef};
@@ -12,7 +13,7 @@ use ve_theme::UiExt;
 /// A part, pin, net or board by its name, cut to the room it has.
 ///
 /// `members` are the items it stands for: a net's on every board it runs over ([`net_name`]), `&[]` for an item that
-/// is alone.
+/// is alone. The name of a linked board before that of its item has the colour of the board.
 pub fn name(
     ui: &mut Ui,
     focus: &Focus,
@@ -25,10 +26,19 @@ pub fn name(
         members => members,
     };
     let t = ui.tokens();
-    let mut text = RichText::new(&named.name).color(t.colors.text);
-    if focus.selects(items) {
-        text = text.background_color(t.colors.selection);
-    }
+    let is_selected = focus.selects(items);
+    let style = |text: RichText| {
+        let text = text.color(t.colors.text);
+        match is_selected {
+            true => text.background_color(t.colors.selection),
+            false => text,
+        }
+    };
+    let ground = is_selected.then_some((t.colors.selection, t.colors.text));
+    let text = match board_text(ui, &named.item.project, &named.name, ground, style) {
+        Some(text) => WidgetText::from(text),
+        None => style(RichText::new(&named.name)).into(),
+    };
     let label = Label::new(text)
         .truncate()
         .show_tooltip_when_elided(false)
@@ -86,6 +96,9 @@ pub fn names<'a>(
             // A name that does not fit starts a line: the label would be cut instead
             if at > 0 && name_width(ui, &named.name) > ui.available_size_before_wrap().x {
                 ui.end_row();
+            }
+            if named.item.item == Item::Board {
+                board_mark(ui, &named.item);
             }
             name(ui, focus, named, members, out);
         }

@@ -14,7 +14,7 @@ use ve_theme::{ActionButton, UiExt};
 
 /// One that stands for nothing else
 pub(super) fn show(ui: &mut Ui, focus: &Focus, drawn: &Clicked, out: &mut Vec<Request>) {
-    title(ui, drawn.detail.kind.title(), "drawn item", "");
+    title(ui, (drawn.detail.kind.title(), None), "drawn item", "");
     details(ui, focus, drawn, out);
 }
 

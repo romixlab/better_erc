@@ -194,6 +194,8 @@ pub(super) fn tail(ui: &mut Ui, all: Shared<'_>, finding: &Row) {
     if all.boards {
         ui.muted_label(&finding.found.board)
             .on_hover_text(format!("Board, of {}", finding.found.project));
+        // From the right edge on: the mark is before the name
+        draw::board_mark_named(ui, &finding.found.project, &finding.found.board);
     }
     for (word, help) in finding.marks() {
         ui.badge(word, Tone::Neutral, help.as_ref());

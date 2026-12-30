@@ -14,7 +14,7 @@ pub use query::BusesQuery;
 
 use query::{BusTree, Buses};
 
-use crate::draw::{self, Filtered};
+use crate::draw::{self, BoardInks, Filtered};
 use crate::session::{Focus, Request, Session, ViewScope};
 use better_erc::workspace::ItemRef;
 use diagram::TreeDiagram;
@@ -77,7 +77,15 @@ struct Map {
     selection: Arc<BTreeSet<ItemRef>>,
     /// The page's filter in the last frame
     filter: Option<BusesFilter>,
-    drawn: Option<(Arc<Buses>, usize, TreeDiagram)>,
+    drawn: Option<Drawn>,
+}
+
+/// The diagram of a tree of an answer, by its place there, in the colours of the boards
+struct Drawn {
+    of: Arc<Buses>,
+    tree: usize,
+    inks: BoardInks,
+    diagram: TreeDiagram,
 }
 
 impl Default for Map {
@@ -129,17 +137,21 @@ impl Map {
         let Some(tree) = self.tree((focus, filter), buses) else {
             return;
         };
-        let is_drawn =
-            |(of, at, _): &(Arc<Buses>, usize, TreeDiagram)| Arc::ptr_eq(of, buses) && *at == tree;
+        let inks = BoardInks::of(ui);
+        let is_drawn = |d: &Drawn| Arc::ptr_eq(&d.of, buses) && d.tree == tree && d.inks == inks;
         if !self.drawn.as_ref().is_some_and(is_drawn) {
-            if self.drawn.as_ref().is_some_and(|(_, at, _)| *at != tree) {
+            if self.drawn.as_ref().is_some_and(|d| d.tree != tree) {
                 self.view.fit();
             }
-            let diagram = TreeDiagram::new(&buses.trees[tree]);
-            self.drawn = Some((buses.clone(), tree, diagram));
+            self.drawn = Some(Drawn {
+                of: buses.clone(),
+                tree,
+                diagram: TreeDiagram::new(&buses.trees[tree], &inks),
+                inks,
+            });
         }
-        if let Some((_, _, diagram)) = &self.drawn {
-            diagram.show(ui, &mut self.view, focus, out);
+        if let Some(drawn) = &self.drawn {
+            drawn.diagram.show(ui, &mut self.view, focus, out);
         }
     }
 }

@@ -11,7 +11,7 @@ pub(in crate::views) mod switch;
 
 pub use panel::PowerFilter;
 
-use crate::draw::{self, Filtered};
+use crate::draw::{self, BoardInks, Filtered};
 use crate::session::{Focus, Request, Session, StateChange, ViewScope};
 use crate::views::states::words;
 use better_erc::workspace::states::ALL_ON;
@@ -64,6 +64,7 @@ struct Canvas {
 struct Drawn {
     of: Arc<Vec<PowerMap>>,
     turned: BTreeSet<String>,
+    inks: BoardInks,
     picture: Picture,
 }
 
@@ -162,12 +163,14 @@ impl Canvas {
         turned: &mut BTreeSet<String>,
         out: &mut Vec<Request>,
     ) {
-        let is_same = |d: &Drawn| Arc::ptr_eq(&d.of, maps) && d.turned == *turned;
+        let inks = BoardInks::of(ui);
+        let is_same = |d: &Drawn| Arc::ptr_eq(&d.of, maps) && d.turned == *turned && d.inks == inks;
         if !self.drawn.as_ref().is_some_and(is_same) {
             self.drawn = Some(Drawn {
                 of: maps.clone(),
                 turned: turned.clone(),
-                picture: Picture::new(maps, turned),
+                picture: Picture::new(maps, turned, &inks),
+                inks,
             });
         }
         let Some(Drawn { picture, .. }) = &self.drawn else {

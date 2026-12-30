@@ -26,6 +26,8 @@ A **page** shows one side of the design. The icons at the left edge of the windo
 
 A dash in place of a count means that the count is not known. The hover text gives the reason. The app never shows an unknown value as zero.
 
+When a design has linked boards, or several projects are open, each board has a colour of its own. A small square of that colour is beside the name of the board on every page, and the tab of a project has it too. A board keeps its colour in every project that links it and when you open it by itself. With more than eight boards the colours repeat, so go by the name.
+
 A part or net that you select on one page is selected on all of them. The inspector at the right shows its details and where each value comes from.
 
 | Page | What it shows | Groups in its panel |
@@ -115,6 +117,10 @@ The app never changes the schematic. Some of its controls write to the project f
 
 When the project file changed on the disk in the meantime, the app writes nothing and says so. It then reads the file again.
 
+### Find the links of one board
+
+The Boards page draws every board in scope with its links. Click a board in the panel to bring it out with its links and the boards at their ends. The page dims the others and keeps them in the picture, so a board behind an adapter stays in sight. A click on a dimmed link still shows its pins. Click the board again to dim nothing.
+
 ### Link two open projects
 
 A carrier board and the module that plugs into it are often two KiCad projects. Link them to follow a net from one board to the other:
@@ -175,7 +181,7 @@ If nobody has described the circuit of a chip, the inspector says that the circu
 
 ## Look at a schematic sheet
 
-The Sheets page draws each sheet as it is in the schematic. Its panel lists the sheets as a tree. Drag to move the sheet, turn the wheel to zoom at the pointer, and choose "Fit" to see all of it. A double click on a sheet symbol opens that sheet.
+The Sheets page draws each sheet as it is in the schematic. Its panel lists the sheets as a tree. When the design has several boards, each has a row over its sheets with the name of the board; click it to fold the sheets away. Drag to move the sheet, turn the wheel to zoom at the pointer, and choose "Fit" to see all of it. A double click on a sheet symbol opens that sheet.
 
 A click selects anything drawn: a part, a pin, a net, also a text, a table cell, or a graphic. On a wire or a label it selects the whole net, and the inspector says which segment or label it was. Where several lie on each other, click again to select the next one; the tooltip says which it is. Drag with Shift to select in a frame: to the right it takes what is whole in it, to the left also what it touches. Escape clears the selection. While the inspector is closed, the bottom bar names what is selected, and a click there opens the inspector. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
 

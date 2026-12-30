@@ -174,14 +174,18 @@ fn boards_follow() {
     boards.sort();
     boards.dedup();
     assert_eq!(boards.len(), 3);
-    let mut shown = Vec::new();
     for item in boards {
+        let board = item.board.name.clone();
         let name = item.to_string();
         filter(&mut h, BoardsFilter(Named { item, name }));
-        shown.push(h.query_all_by_label("2 boards, 1 link").count());
+        // The rest is dimmed and stays; the pins are those of a link of the board
+        h.get_by_label("3 boards, 2 links");
+        let heads = h.query_all_by_label_contains(" – ");
+        let heads: Vec<String> = heads
+            .filter_map(|n| n.accesskit_node().value().or(n.accesskit_node().label()))
+            .collect();
+        assert!(heads.iter().any(|h| h.contains(&board)), "{heads:?}");
     }
-    shown.sort_unstable();
-    assert_eq!(shown, [0, 1, 1], "the host has both links");
 }
 
 #[test]

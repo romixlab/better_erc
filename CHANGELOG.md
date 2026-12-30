@@ -14,6 +14,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Each board that a design links opens once as a project with a tab of its own; a setting turns it off (APP-14).
+- Each board of a design has a colour beside its name on every page; the Sheets panel names the boards (VIEW-68).
+
+### Changed
+
+- Boards: a click in the panel dims the boards without a link to that one and removes none (VIEW-68).
 
 ## [0.34.0] - 2026-12-30
 

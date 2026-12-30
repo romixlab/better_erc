@@ -28,7 +28,7 @@ pub(crate) fn show(
     out: &mut Vec<Request>,
 ) {
     let row = &part.row;
-    title(ui, &row.part.name, "part", "");
+    title(ui, (&row.part.name, Some(&row.part.item)), "part", "");
     if !row.fitted {
         let help = "The checked variant leaves it out";
         ui.badge("not fitted", Tone::Neutral, help);

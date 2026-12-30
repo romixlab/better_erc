@@ -1,8 +1,10 @@
 //! The Boards view on test schematics with linked boards.
 
 use crate::support::{app, copy, options, schematic, settle, settle_until};
+use better_erc::workspace::query::Named;
 use better_erc_app::BetterErcApp;
-use better_erc_app::views::BoardsView;
+use better_erc_app::session::Request;
+use better_erc_app::views::{BoardsFilter, BoardsView};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -201,16 +203,33 @@ fn the_panel_lists_the_boards_with_their_links() {
 }
 
 #[test]
-fn a_click_on_a_board_of_the_panel_shows_its_links() {
+fn a_click_on_a_board_of_the_panel_brings_it_out() {
     let mut h = page(vec![in_dir(TWO_LINKS)]);
     let at = row(&h, "fan");
     click(&mut h, at);
     assert_eq!(filtered(&h).as_deref(), Some("fan"));
-    h.get_by_label("2 boards, 1 link");
+    // The others are dimmed and stay
+    h.get_by_label("3 boards, 2 links");
+    assert!(h.query_all_by_label("mezz").count() > 1, "row and node");
+    h.get_by_label(&format!("{TWO_LINKS} J2 – fan P1"));
     let at = row(&h, "fan");
     click(&mut h, at);
     assert_eq!(filtered(&h), None);
     h.get_by_label("3 boards, 2 links");
+}
+
+#[test]
+fn a_click_on_a_dimmed_link_opens_it() {
+    let mut h = boards(TWO_LINKS);
+    let session = h.state().session().clone();
+    let item = format!("{TWO_LINKS}:fan").parse().unwrap();
+    let name = "fan".to_owned();
+    let filter = BoardsFilter(Named { item, name });
+    session.apply([Request::Filter(session.focus().scope, filter.into())]);
+    settle(&mut h);
+    h.get_by_label(&format!("{TWO_LINKS} J2 – fan P1"));
+    open_link(&mut h, "mezz", &format!("{TWO_LINKS} J1 – mezz P1"));
+    assert_eq!(filtered(&h).as_deref(), Some("fan"), "the filter stays");
 }
 
 #[test]

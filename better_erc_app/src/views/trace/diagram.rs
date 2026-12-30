@@ -3,7 +3,7 @@
 
 use super::circuit;
 use super::query::{Contact, Direction, Effect, End, EndSupply, Rail, Side, Through, Trace, Way};
-use crate::draw;
+use crate::draw::{self, BoardInks};
 use crate::session::{Focus, Request};
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Supply;
@@ -101,6 +101,7 @@ impl Canvas {
             targets: Vec::new(),
             rails: Vec::new(),
             has_frames: trace.boards.len() > 1,
+            inks: BoardInks::of(ui),
             net: categories[1],
             end: categories[0],
         };
@@ -184,6 +185,7 @@ struct Drawing {
     /// The rows that name a rail, with its net on every board: a double click there starts its trace
     rails: Vec<(NodeId, usize, Vec<ItemRef>)>,
     has_frames: bool,
+    inks: BoardInks,
     /// The header of a net
     net: Color32,
     /// The header of a pin the signal ends at
@@ -194,8 +196,12 @@ impl Drawing {
     fn trace(&mut self, trace: &Trace, flipped: &BTreeSet<NodeId>) {
         if self.has_frames {
             for (at, board) in trace.boards.iter().enumerate() {
-                let frame = Frame::new(frame(at), board.as_str());
-                self.diagram.frame(frame.tooltip("Board"));
+                let mut frame = Frame::new(frame(at), board.as_str()).tooltip("Board");
+                let project = trace.wires.first().map(|w| &w.net.item.project);
+                if let Some(color) = project.and_then(|p| self.inks.text_named(p, board)) {
+                    frame = frame.color(color);
+                }
+                self.diagram.frame(frame);
             }
         }
         if let Some(start) = &trace.start {

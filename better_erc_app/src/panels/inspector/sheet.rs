@@ -11,7 +11,12 @@ const CARRIES_BUS: &str = "It carries a bus: a click on the pin itself lists the
 const NOT_FILLED: &str = "The title block leaves it empty";
 
 pub(super) fn show(ui: &mut Ui, focus: &Focus, sheet: &SheetFacts, out: &mut Vec<Request>) {
-    title(ui, &sheet.sheet.name, "sheet", "");
+    title(
+        ui,
+        (&sheet.sheet.name, Some(&sheet.sheet.item)),
+        "sheet",
+        "",
+    );
     facts(ui, |f| {
         f.fact("File", &sheet.file, "Relative to the project directory");
         f.fact(

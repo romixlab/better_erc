@@ -333,6 +333,7 @@ impl<'a> Known<'a> {
             is_on: !parts.is_empty(),
             is_current: !parts.is_empty()
                 && parts.iter().all(|p| focus.selection.contains(&p.item)),
+            about: None,
         };
         let response = row
             .show(ui)

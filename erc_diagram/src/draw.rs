@@ -6,6 +6,7 @@ use crate::words;
 use crate::{BlockPicture, Meaning, Minor, Shown, Stands, harness_color, kind_color};
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{Block, BlockDiagram, BlockId, BlockKind, HarnessFlow};
+use egui::Color32;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ve_diagram::{Arrow, Edge, Frame, Item, Node, Port, PortPlace, Row, Side};
 use ve_theme::Tokens;
@@ -15,11 +16,14 @@ const WIDTH_MIN: f32 = 1.5;
 /// The most a line with many signals gets, points
 const WIDTH_MAX: f32 = 5.0;
 
+/// The colour of a board, for its frame
+pub(crate) type BoardColor<'a> = &'a dyn Fn(&ItemRef) -> Option<Color32>;
+
 pub(crate) fn draw(
     picture: &mut BlockPicture,
     diagrams: &[BlockDiagram],
     shown: &Shown,
-    tokens: &Tokens,
+    (tokens, board_color): (&Tokens, BoardColor<'_>),
 ) {
     let boards: usize = diagrams.iter().map(|d| d.boards.len()).sum();
     let mut sheets = sheets(diagrams, shown);
@@ -33,6 +37,7 @@ pub(crate) fn draw(
             diagram,
             shown,
             tokens,
+            board_color,
             has_boards: boards > 1,
             folds: Folds::new(diagram, own),
             ports: HashMap::new(),
@@ -47,6 +52,7 @@ struct Draw<'a, 'p> {
     diagram: &'a BlockDiagram,
     shown: &'a Shown,
     tokens: &'a Tokens,
+    board_color: BoardColor<'a>,
     /// Whether each board gets a frame
     has_boards: bool,
     folds: Folds<'a>,
@@ -59,7 +65,10 @@ impl<'a> Draw<'a, '_> {
         let diagram = self.diagram;
         if self.has_boards {
             for board in &diagram.boards {
-                let frame = Frame::new(board.item.to_string(), board.name.as_str());
+                let mut frame = Frame::new(board.item.to_string(), board.name.as_str());
+                if let Some(color) = (self.board_color)(&board.item) {
+                    frame = frame.color(color);
+                }
                 let item = Item::Frame(frame.id.clone());
                 self.picture.diagram.frame(frame);
                 self.stands(item, None, vec![board.item.clone()], Vec::new());

@@ -6,12 +6,14 @@
 //! | The rows of a query | [`Session::ask`] with a [`Query`] |
 //! | What is selected or hovered, the shared scope | [`Session::focus`] |
 //! | What a page is filtered by | [`Session::filters`] |
+//! | Which board has which colour | [`Session::board_colours`] |
 //! | To change something | [`Session::apply`] with [`Request`]s |
 //! | The projects and their state | [`Session::workspace`] |
 //! | The steps back and forward | `history.rs` |
 //! | The boards of a design as projects | `linked.rs` |
 
 mod answers;
+mod board_colours;
 mod bridge;
 mod calc;
 mod datasheet;
@@ -27,6 +29,8 @@ mod theme;
 mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
+pub use board_colours::BoardColours;
+pub(crate) use board_colours::board_of;
 use bridge::Bridge;
 pub(crate) use bridge::{Bar, reload_asked};
 pub use calc::CalcEntry;
@@ -110,6 +114,8 @@ struct Inner {
     sheet_theme: theme::State,
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
+    /// The boards in the order they were first seen
+    board_colours: Mutex<board_colours::State>,
     answers: answers::Answers,
     /// The sheet files that are changed, with their undo lists
     sheet_files: SheetFiles,
@@ -167,6 +173,7 @@ impl Session {
             sheet_theme: theme::State::new(options.sheet_theme),
             opened: Mutex::default(),
             focus: Mutex::default(),
+            board_colours: Mutex::default(),
             answers: answers::Answers::new(options.answers),
             sheet_files: SheetFiles::default(),
             agents: Agents::new(options.agent),

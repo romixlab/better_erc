@@ -3,7 +3,7 @@
 use super::diagram::{Asked, counted};
 use super::query::Traced;
 use super::rail::{Group, Kind, RailTrace, Stop, Way};
-use crate::draw;
+use crate::draw::{self, BoardInks};
 use crate::session::{Focus, Request, Session};
 use crate::views::power::diagram::{Draw, Picture};
 use crate::views::power::switch::Menu;
@@ -35,6 +35,7 @@ pub(super) struct RailCanvas {
 struct Drawn {
     of: Arc<Traced>,
     turned: BTreeSet<String>,
+    inks: BoardInks,
     picture: Picture,
     asks: HashMap<NodeId, Asked>,
 }
@@ -53,12 +54,15 @@ impl RailCanvas {
         (of, trace): (&Arc<Traced>, &RailTrace),
         out: &mut Vec<Request>,
     ) -> Option<Asked> {
-        let is_same = |d: &Drawn| Arc::ptr_eq(&d.of, of) && d.turned == self.turned;
+        let inks = BoardInks::of(ui);
+        let is_same =
+            |d: &Drawn| Arc::ptr_eq(&d.of, of) && d.turned == self.turned && d.inks == inks;
         if !self.drawn.as_ref().is_some_and(is_same) {
-            let (picture, asks) = draw(trace, &self.turned);
+            let (picture, asks) = draw(trace, &self.turned, &inks);
             self.drawn = Some(Drawn {
                 of: of.clone(),
                 turned: self.turned.clone(),
+                inks,
                 picture,
                 asks,
             });
@@ -116,9 +120,13 @@ impl RailCanvas {
 }
 
 /// The picture of a trace, and what its nodes ask for: a rail on a double click, a stop on a click
-fn draw(trace: &RailTrace, turned: &BTreeSet<String>) -> (Picture, HashMap<NodeId, Asked>) {
+fn draw(
+    trace: &RailTrace,
+    turned: &BTreeSet<String>,
+    inks: &BoardInks,
+) -> (Picture, HashMap<NodeId, Asked>) {
     let mut asks = HashMap::new();
-    let picture = Picture::with(&trace.maps, turned, |draw| {
+    let picture = Picture::with(&trace.maps, turned, inks, |draw| {
         for (at, rail) in trace.map().rails.iter().enumerate() {
             for (place, on) in rail.places.iter().enumerate() {
                 let id = draw.rail_id((at, place));

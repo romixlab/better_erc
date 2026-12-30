@@ -160,9 +160,9 @@ impl Session {
     pub(super) fn take_over(&self, path: &Path) -> Option<ProjectName> {
         let file = design_file(path)?;
         let mut opened = lock(&self.0.opened);
-        let (name, project) = opened.iter_mut().find(|(_, o)| {
-            o.links.opened_by.is_some() && o.links.file.as_ref() == Some(&file)
-        })?;
+        let (name, project) = opened
+            .iter_mut()
+            .find(|(_, o)| o.links.opened_by.is_some() && o.links.file.as_ref() == Some(&file))?;
         project.links.opened_by = None;
         project.links.looked_at = None;
         let name = name.clone();

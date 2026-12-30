@@ -1,10 +1,12 @@
 //! What a board was read from.
 
 use better_erc::model::Subject;
+use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Selected;
 
 #[derive(Debug)]
 pub(crate) struct BoardFacts {
+    pub item: Option<ItemRef>,
     pub name: String,
     pub project: String,
     /// Not the project's own, but one linked to it
@@ -23,6 +25,7 @@ pub(super) fn board_facts(selected: &Selected, subject: Subject) -> BoardFacts {
     let id = subject.board();
     let board = snapshot.design.board(id);
     BoardFacts {
+        item: snapshot.item(Subject::Board(id)),
         name: board.name.clone(),
         project: snapshot.project.to_string(),
         is_linked: id.index() >= snapshot.own_boards,

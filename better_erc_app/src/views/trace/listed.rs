@@ -30,7 +30,12 @@ pub(super) struct Listed {
 #[derive(Clone, Debug, PartialEq)]
 pub(super) enum Line {
     /// The board of the nets under it, when several are open
-    Board(String),
+    Board {
+        project: ProjectName,
+        board: String,
+        /// The name that tells it from those of every open project
+        name: String,
+    },
     Net(Box<Listing>),
 }
 
@@ -54,7 +59,7 @@ impl Listed {
     pub(super) fn place(&self, items: &[ItemRef]) -> Option<usize> {
         self.lines.iter().position(|line| match line {
             Line::Net(net) => net.items.iter().any(|i| items.contains(i)),
-            Line::Board(_) => false,
+            Line::Board { .. } => false,
         })
     }
 
@@ -131,7 +136,12 @@ fn listed(query: &ListQuery, nets: &[NetRow], boards: &[(ProjectName, String, St
         if boards.len() > 1
             && let Some(at) = at
         {
-            lines.push(Line::Board(boards[at].2.clone()));
+            let (project, board, name) = boards[at].clone();
+            lines.push(Line::Board {
+                project,
+                board,
+                name,
+            });
         }
         lines.extend(nets);
     }

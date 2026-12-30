@@ -118,12 +118,22 @@ pub struct BlockPicture {
 impl BlockPicture {
     /// The picture of `diagrams`, side by side
     pub fn new(diagrams: &[BlockDiagram], shown: &Shown, tokens: &Tokens) -> BlockPicture {
+        BlockPicture::with_boards(diagrams, shown, tokens, &|_| None)
+    }
+
+    /// The same, where the frame of a board and its title have the colour that `board_color` gives it
+    pub fn with_boards(
+        diagrams: &[BlockDiagram],
+        shown: &Shown,
+        tokens: &Tokens,
+        board_color: &dyn Fn(&ItemRef) -> Option<Color32>,
+    ) -> BlockPicture {
         let mut picture = BlockPicture {
             diagram: Diagram::new(),
             stands: HashMap::new(),
             minor: Vec::new(),
         };
-        draw::draw(&mut picture, diagrams, shown, tokens);
+        draw::draw(&mut picture, diagrams, shown, (tokens, board_color));
         picture
     }
 

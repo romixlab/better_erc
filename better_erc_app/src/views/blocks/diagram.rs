@@ -4,7 +4,7 @@
 use super::doors::Doors;
 use super::keys::{self, Step};
 use super::{BlocksFilter, minor};
-use crate::draw;
+use crate::draw::{self, BoardInks};
 use crate::pages::Page;
 use crate::session::{Focus, Request};
 use crate::views::SheetsFilter;
@@ -48,11 +48,13 @@ enum Own {
     Key,
 }
 
-/// The picture of an answer, made again only when that, what is shown of it or the theme changes
+/// The picture of an answer, made again only when that, what is shown of it, the theme or the colours of the boards
+/// change
 struct Drawn {
     of: Arc<Vec<BlockDiagram>>,
     shown: Shown,
     is_dark: bool,
+    inks: BoardInks,
     tokens: Arc<Tokens>,
     picture: BlockPicture,
     /// What is selected of it, and the picture with that standing out
@@ -157,8 +159,13 @@ impl Canvas {
     /// Makes the picture and its mark again when what they show has changed
     fn draw(&mut self, ui: &Ui, diagrams: &Arc<Vec<BlockDiagram>>, shown: &Shown, focus: &Focus) {
         let is_dark = ui.visuals().dark_mode;
-        let is_same =
-            |d: &Drawn| Arc::ptr_eq(&d.of, diagrams) && d.shown == *shown && d.is_dark == is_dark;
+        let inks = BoardInks::of(ui);
+        let is_same = |d: &Drawn| {
+            Arc::ptr_eq(&d.of, diagrams)
+                && d.shown == *shown
+                && d.is_dark == is_dark
+                && d.inks == inks
+        };
         let mut is_new = false;
         if !self.drawn.as_ref().is_some_and(is_same) {
             is_new = true;
@@ -167,7 +174,8 @@ impl Canvas {
                 of: diagrams.clone(),
                 shown: shown.clone(),
                 is_dark,
-                picture: BlockPicture::new(diagrams, shown, &tokens),
+                picture: BlockPicture::with_boards(diagrams, shown, &tokens, &|b| inks.text(b)),
+                inks,
                 tokens,
                 marked: None,
             });

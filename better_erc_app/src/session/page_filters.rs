@@ -13,13 +13,23 @@ use crate::views::{
     BlocksFilter, BoardsFilter, BusesFilter, CompareFilter, FindingsFilter, McuFilter, NetsFilter,
     PartsFilter, PowerFilter, ReviewFilter, SheetsFilter, TraceFilter,
 };
-use better_erc::workspace::Scope;
+use better_erc::workspace::{ItemRef, Scope};
 use serde::{Deserialize, Serialize};
 
 /// What a page's panel can filter by
 pub trait GroupFilter: Clone + PartialEq + Into<PageFilter> {
     /// The group's name, as the panel's row and the view's toolbar show it
     fn label(&self) -> String;
+
+    /// The item the group is about, for the colour of its board
+    fn item(&self) -> Option<&ItemRef> {
+        None
+    }
+
+    /// Whether the page keeps the rest and only dims it
+    fn is_dimming(&self) -> bool {
+        false
+    }
 
     /// The filter without what leaves rows out, for one that says more of the page than that; `None`: nothing of it is
     /// kept

@@ -1,6 +1,7 @@
 //! The boards diagram: each board a node with its connectors as ports, each link an edge.
 
 use super::query::{BoardBox, Boards, End, Link};
+use crate::draw::BoardInks;
 use crate::session::{Focus, Request};
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Supply;
@@ -14,7 +15,15 @@ use ve_diagram::{
 /// The canvas with the diagram of the answer drawn last
 pub(super) struct Canvas {
     view: DiagramView,
-    drawn: Option<(Arc<Boards>, Diagram)>,
+    drawn: Option<(Arc<Boards>, Look, Diagram)>,
+}
+
+/// What the diagram shows beside the answer
+#[derive(Clone, Debug, PartialEq)]
+struct Look {
+    /// The board that is brought out, with its links and the boards at their far ends; the rest is dimmed
+    picked: Option<ItemRef>,
+    inks: BoardInks,
 }
 
 impl Default for Canvas {
@@ -27,19 +36,27 @@ impl Default for Canvas {
 }
 
 impl Canvas {
-    /// Draws the boards; the link that was clicked. `open` is the one whose pins show below.
+    /// Draws the boards; the link that was clicked. `open` is the one whose pins show below, `picked` the board that is
+    /// brought out.
     pub(super) fn show(
         &mut self,
         ui: &mut Ui,
         focus: &Focus,
-        (boards, open): (&Arc<Boards>, Option<&Link>),
+        (boards, open, picked): (&Arc<Boards>, Option<&Link>, Option<&ItemRef>),
         out: &mut Vec<Request>,
     ) -> Option<usize> {
-        let is_same = |(of, _): &(Arc<Boards>, Diagram)| Arc::ptr_eq(of, boards);
+        let look = Look {
+            // A board that is not among them would leave the whole picture dim
+            picked: picked.filter(|p| boards.has(p)).cloned(),
+            inks: BoardInks::of(ui),
+        };
+        let is_same =
+            |(of, by, _): &(Arc<Boards>, Look, Diagram)| Arc::ptr_eq(of, boards) && *by == look;
         if !self.drawn.as_ref().is_some_and(is_same) {
-            self.drawn = Some((boards.clone(), diagram(boards)));
+            let diagram = diagram(boards, &look);
+            self.drawn = Some((boards.clone(), look, diagram));
         }
-        let (_, diagram) = self.drawn.as_ref()?;
+        let (_, _, diagram) = self.drawn.as_ref()?;
         let board = |b: &&BoardBox| focus.selects(std::slice::from_ref(&b.board.item));
         let selected = match boards.boards.iter().find(board) {
             Some(board) => Some(node_item(&board.board.item)),
@@ -60,15 +77,23 @@ impl Canvas {
     }
 }
 
-fn diagram(boards: &Boards) -> Diagram {
+fn diagram(boards: &Boards, look: &Look) -> Diagram {
     let mut out = Diagram::new();
+    let picked = look.picked.as_ref();
     for board in &boards.boards {
-        out.node(node(board, &boards.links));
+        let item = &board.board.item;
+        let is_dimmed = picked.is_some_and(|picked| !boards.is_near(item, picked));
+        let mut node = node(board, &boards.links).dimmed(is_dimmed);
+        if let Some(color) = look.inks.mark(item) {
+            node = node.color(color);
+        }
+        out.node(node);
     }
     for link in &boards.links {
         let edge = Edge::new(end_id(&link.host), end_id(&link.far))
             .arrow(Arrow::None)
             .state(state(link))
+            .dimmed(picked.is_some_and(|picked| !link.is_of(picked)))
             .tooltip(format!(
                 "{} of {} to {} of {}. Click: show the pins that meet.",
                 link.host.port, link.host.board_name, link.far.port, link.far.board_name
@@ -175,4 +200,55 @@ fn hovered_elsewhere(focus: &Focus, boards: &Boards) -> Option<Item> {
     let mut links = boards.links.iter();
     let link = links.find(|l| l.parts().any(|p| focus.hover.contains(p)))?;
     Some(Item::Edge(edge_id(link)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::query::BoardsQuery;
+    use super::*;
+    use crate::views::findings::panel::answer;
+
+    /// A fixture with a board under test and a probe: the way from one to the other is through the fixture
+    const FIXTURE: &str = "short-5_fixture_short";
+
+    /// The dimmed boards and how many links are dimmed, with `picked` brought out
+    fn dimmed(boards: &Boards, picked: Option<&str>) -> (Vec<String>, usize) {
+        let item = |name: &str| {
+            let found = boards.boards.iter().find(|b| b.board.name == name);
+            found.expect("a board of the design").board.item.clone()
+        };
+        let look = Look {
+            picked: picked.map(item),
+            inks: BoardInks::default(),
+        };
+        let diagram = diagram(boards, &look);
+        assert_eq!(diagram.nodes().len(), boards.boards.len(), "none goes away");
+        assert_eq!(diagram.edges().len(), boards.links.len(), "none goes away");
+        let names = boards.boards.iter().zip(diagram.nodes());
+        let names = names.filter(|(_, node)| node.dimmed);
+        let names = names.map(|(b, _)| b.board.name.clone()).collect();
+        let links = diagram.edges().iter().filter(|e| e.dimmed).count();
+        (names, links)
+    }
+
+    #[test]
+    fn a_board_behind_an_adapter_is_dimmed_and_stays() {
+        let boards = answer(&format!("{FIXTURE}/{FIXTURE}"), &BoardsQuery);
+        assert_eq!(boards.boards.len(), 3);
+        assert_eq!(boards.links.len(), 2);
+        assert_eq!(dimmed(&boards, None), (Vec::new(), 0));
+        assert_eq!(dimmed(&boards, Some(FIXTURE)), (Vec::new(), 0));
+        assert_eq!(dimmed(&boards, Some("dut")), (vec!["probe".to_owned()], 1));
+        assert_eq!(dimmed(&boards, Some("probe")), (vec!["dut".to_owned()], 1));
+    }
+
+    #[test]
+    fn the_link_shown_first_is_one_of_the_board_brought_out() {
+        let boards = answer(&format!("{FIXTURE}/{FIXTURE}"), &BoardsQuery);
+        for board in &boards.boards {
+            let item = &board.board.item;
+            let link = boards.first(Some(item)).expect("the design has links");
+            assert!(link.is_of(item), "{}", board.board.name);
+        }
+    }
 }

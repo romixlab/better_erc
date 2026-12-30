@@ -2,11 +2,11 @@
 
 use super::diagram::counted;
 use super::listed::{Line, ListQuery, Listed, Listing};
-use crate::draw::{ALL, Filtered, content};
+use crate::draw::{ALL, BoardInks, Filtered, MARK, content, paint_mark};
 use crate::session::{GroupFilter, Request, Session};
 use crate::views::NetsFilter;
 use crate::views::nets::panel::{GroupsQuery, groups};
-use better_erc::workspace::{ItemRef, Scope};
+use better_erc::workspace::{ItemRef, ProjectName, Scope};
 use egui::{
     ComboBox, CornerRadius, Id, Key, Modifiers, Rect, Response, RichText, Sense, Stroke,
     StrokeKind, TextStyle, TextWrapMode, Ui, WidgetInfo, WidgetText, WidgetType, pos2, vec2,
@@ -242,8 +242,12 @@ impl Kept {
             let mut clicked = None;
             for (at, line) in listed.lines.iter().enumerate().take(end).skip(first) {
                 let net = match line {
-                    Line::Board(name) => {
-                        header(list.ui(), name, height);
+                    Line::Board {
+                        project,
+                        board,
+                        name,
+                    } => {
+                        header(list.ui(), (project, board, name), height);
                         continue;
                     }
                     Line::Net(net) => net,
@@ -311,17 +315,20 @@ fn row(list: &mut ListUi<'_>, net: &Listing, is_traced: bool) -> Response {
 }
 
 /// The board of the nets under it
-fn header(ui: &mut Ui, name: &str, height: f32) {
+fn header(ui: &mut Ui, (project, board, name): (&ProjectName, &str, &str), height: f32) {
     let size = vec2(ui.available_width(), height);
     let (rect, response) = ui.allocate_exact_size(size, Sense::hover());
     let t = ui.tokens();
     let text = WidgetText::from(RichText::new(name).color(t.colors.title));
-    let wide = rect.width() - 2.0 * t.space.m;
+    let mut left = rect.left() + t.space.m;
+    if let Some(color) = BoardInks::of(ui).mark_named(project, board) {
+        let at = pos2(left + MARK / 2.0, rect.center().y);
+        paint_mark(ui.painter(), at, color);
+        left += MARK + t.space.s;
+    }
+    let wide = rect.right() - t.space.m - left;
     let text = text.into_galley(ui, Some(TextWrapMode::Truncate), wide, TextStyle::Body);
-    let at = pos2(
-        rect.left() + t.space.m,
-        rect.center().y - text.size().y / 2.0,
-    );
+    let at = pos2(left, rect.center().y - text.size().y / 2.0);
     ui.painter().galley(at, text, t.colors.title);
     response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, name));
     response.on_hover_text(format!("The nets of board {name}"));
