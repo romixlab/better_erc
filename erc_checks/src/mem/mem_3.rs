@@ -1,7 +1,8 @@
 //! `MEM-3` Pull-up on SD or eMMC CLK, or none on CD or WP
 
-use super::{card_parts, line_pulls, sd_pins_of};
+use super::{card_parts, line_holds, line_pulls, sd_pins_of};
 use crate::meta::*;
+use crate::project_file::holds::Hold;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
@@ -26,7 +27,8 @@ impl Check for Mem3 {
     }
 
     /// The CLK line of an SD socket or eMMC with a pull-up (a series resistor is no pull); a socket's card-detect or
-    /// write-protect switch pin (not `DAT3/CD`, a data line) on a signal net with no pull-up or pull-down on its line.
+    /// write-protect switch pin (not `DAT3/CD`, a data line) on a signal net with no pull-up or pull-down on its line,
+    /// nor one inside a part that the project file states.
     /// A switch pin on a ground or rail is the switch's other side.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -72,6 +74,9 @@ impl Check for Mem3 {
                 if power.is_power_net(net)
                     || !line_pulls(cx, net, true).is_empty()
                     || !line_pulls(cx, net, false).is_empty()
+                    || line_holds(cx, net)
+                        .iter()
+                        .any(|hold| matches!(hold, Hold::PullUp | Hold::PullDown))
                 {
                     continue;
                 }
@@ -109,5 +114,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn pulls_that_firmware_turns_on() {
+        // J2: no pull stated. Right: J1, whose detect input has the pull-up of the MCU by the project file
+        let found = crate::testing::fingerprints(&super::Mem3, "mem-3_internal_pulls");
+        assert_eq!(found, ["MEM-3:net /DET2|part J2|pin J2.9"], "{found:?}");
     }
 }

@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A PoE class below the stated power, a reserved class, and a cable side on a chassis or debug header are found (ETH-10).
 - LAN8740A outputs without series resistors are found (ETH-11).
 - A project file states pulls and levels inside a part, and the card-detect level firmware expects (CFG-2).
+- A switch contact with a stated pull inside the MCU is no finding (MEM-3).
 - An Ethernet PHY reset that ends before the time the datasheet asks for is found (ETH-12).
 
 ## [0.35.0] - 2026-12-30
