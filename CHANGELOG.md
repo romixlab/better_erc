@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Ports of controllers have a default state until firmware runs, and the supplies follow it (NET-9).
+
 ## [0.35.0] - 2026-12-30
 
 ### Added

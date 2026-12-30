@@ -21,6 +21,7 @@
 //! - [`passive_tech`]: the technology and ratings of each passive, with the source of every figure.
 //! - [`conduction`]: which nets conduct to which, through which parts.
 //! - [`controller`]: the pins a controller's ROM bootloader uses, and what the signal of a pin ends at.
+//! - [`default_state`]: what a port does until firmware sets it up, and the supplies that leaves on.
 //! - [`pull`]: the fitted pull-up and pull-down resistors on a net.
 //! - [`power`]: rails and grounds by name grammar, power symbols and pins, ground groups, switching nodes.
 //! - [`supply`]: power-input pins on a net and the capacitors from it to a ground.
@@ -45,6 +46,7 @@ pub mod class;
 pub mod conduction;
 pub mod connector;
 pub mod controller;
+pub mod default_state;
 pub mod divider;
 pub mod drawing;
 pub mod feed;
