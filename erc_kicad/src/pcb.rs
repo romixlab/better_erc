@@ -375,6 +375,7 @@ impl<'a> Reader<'a> {
                             ctx = format!("footprint {v}");
                         }
                         "Value" => fp.value = v.to_string(),
+                        "dnp" if v.is_empty() => fp.attrs.dnp_property = true,
                         _ if v.is_empty() => {}
                         // A footprint may state a property twice: one field with both facts, as the dump reads it back
                         _ => {
@@ -840,6 +841,19 @@ mod tests {
         };
         assert_eq!(f.map(pt_mm(1.0, 0.0)), pt_mm(10.0, 9.0));
         assert_eq!(f.map(pt_mm(0.0, 1.0)), pt_mm(11.0, 10.0));
+    }
+
+    #[test]
+    fn dnp_as_attribute_and_as_an_old_property() {
+        let text = r#"(kicad_pcb (version 20240108)
+            (footprint "R" (layer "F.Cu") (at 0 0) (property "Reference" "R1") (property "dnp" "") (attr smd))
+            (footprint "R" (layer "F.Cu") (at 5 0) (property "Reference" "R2") (attr smd dnp)))"#;
+        let (lay, _) = read(text, "b.kicad_pcb").unwrap();
+        let flags = |i: usize| {
+            let attrs = &lay.footprints[i].attrs;
+            (attrs.dnp, attrs.dnp_property)
+        };
+        assert_eq!((flags(0), flags(1)), ((false, true), (true, false)));
     }
 
     #[test]

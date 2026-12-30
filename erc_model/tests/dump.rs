@@ -269,6 +269,7 @@ fn sample() -> Design {
         attrs: FootprintAttrs {
             mount: Some("smd".into()),
             dnp: true,
+            dnp_property: true,
             ..FootprintAttrs::default()
         },
         fields: vec![Field::new(
