@@ -522,5 +522,11 @@ mod tests {
         opts.config.params.clear();
         let found = fingerprints_with(&Rate5, sch, &opts);
         assert_eq!(found, [shared[0], shared[1], high_side], "{found:?}");
+        // How the halves of Q8 share the current of their supply is not known
+        let load = opts.config.nets.remove("+5V_A").expect("a stated current");
+        opts.config.nets.remove("+5V_B");
+        opts.config.nets.insert("+5V".to_owned(), load);
+        let found = fingerprints_with(&Rate5, sch, &opts);
+        assert_eq!(found, shared, "{found:?}");
     }
 }
