@@ -16,6 +16,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A variant of a part entry states `light_load_skips` for the part numbers whose order code selects the mode (CFG-5).
 - PAS-1 judges inductors; nine part entries state more of the kind of part their pins take (PAS-1).
 - PAS-3 knows the soft-start current of the TPS6213x converters (PAS-3).
+- PAS-4 knows the backup current of STM32G474, H725 and H743 (PAS-4).
 
 ## [0.35.0] - 2026-12-30
 

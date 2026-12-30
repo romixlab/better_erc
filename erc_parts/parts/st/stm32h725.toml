@@ -32,6 +32,7 @@ doc = "DS13311 table 10 p. 114, table 13 p. 116"
 [[part.pin]]
 names = ["VBAT"]
 abs_max = { volts = 4.0 }
+backup_current = { typ = 0.75e-6, doc = "DS13311 table 32 p. 133, 3 V, 25 °C, RTC on a low-speed crystal, backup SRAM off" }
 doc = "DS13311 table 10 p. 114"
 
 [[part.pin]]
