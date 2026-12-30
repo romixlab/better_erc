@@ -287,7 +287,7 @@ fn open_finding(cx: &Ctx, port: PartId, device: &Device) -> Finding {
         .related_parts([own])
         .related_nets([device.supply])
         .message(format!(
-            "{name} is the USB device at {connector}, whose VBUS contact is not connected: nothing tells {name} that \
+            "{name} is the USB device at {connector}, whose supply contact is not connected: nothing tells {name} that \
              a host is there, so {} keeps its pull-up on from {} and feeds an unpowered host",
             pin_list(cx, &[device.pin]),
             b.net(device.supply).name,

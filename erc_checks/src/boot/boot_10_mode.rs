@@ -41,6 +41,7 @@ pub(super) fn unread_flash(cx: &Ctx, fpga: PartId, entry: &PartEntry) -> Option<
         .iter()
         .filter(|mode| agrees(mode, &read))
         .collect();
+    let mut open = Vec::new();
     let why = match possible.as_slice() {
         [] => "select none of the modes in its configuration guide".to_owned(),
         all if all.iter().all(|mode| mode.flash_data.is_empty()) => format!(
@@ -48,7 +49,7 @@ pub(super) fn unread_flash(cx: &Ctx, fpga: PartId, entry: &PartEntry) -> Option<
             either(all)
         ),
         [mode] => {
-            let open = unreached(cx, fpga, &mode.flash_data, &flashes)?;
+            open = unreached(cx, fpga, &mode.flash_data, &flashes)?;
             format!(
                 "select {}, but {} {} the flash",
                 mode.name,
@@ -62,7 +63,15 @@ pub(super) fn unread_flash(cx: &Ctx, fpga: PartId, entry: &PartEntry) -> Option<
         }
         _ => return None,
     };
-    Some(finding(cx, fpga, entry, modes, &flashes, &read, &why))
+    Some(finding(
+        cx,
+        fpga,
+        entry,
+        modes,
+        &flashes,
+        &read,
+        (&why, &open),
+    ))
 }
 
 /// `SPI passive x1`, `one of SPI passive x1 and SPI passive x2`
@@ -243,7 +252,7 @@ fn finding(
     modes: &ConfigModes,
     flashes: &BTreeSet<PartId>,
     read: &BTreeMap<&str, Read>,
-    why: &str,
+    (why, open): (&str, &[PinId]),
 ) -> Finding {
     let name = &cx.board().part(fpga).designator;
     let flash = designators(cx, flashes.iter().copied());
@@ -253,6 +262,7 @@ fn finding(
         .key("mode")
         .related_parts(flashes.iter().copied())
         .related_pins(read.values().map(|r| r.pin))
+        .related_pins(open.iter().copied())
         .related_parts(read.values().flat_map(|r| r.by.iter().copied()))
         .message(format!(
             "{name} does not load its configuration from the flash {flash} at its {}: its mode pins {why}",

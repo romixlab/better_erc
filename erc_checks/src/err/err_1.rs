@@ -92,6 +92,8 @@ fn fixed(cx: &Ctx, part: PartId, erratum: &Erratum) -> bool {
 pub(super) struct Circuit {
     /// The pins of the part it is about
     pub pins: Vec<PinId>,
+    /// The other pins of the part that the text names
+    pub named: Vec<PinId>,
     /// The other parts the text names
     pub parts: BTreeSet<PartId>,
     /// What the pins do, to read after their list
@@ -135,7 +137,7 @@ fn finding(
         .finding(&META)
         .part(part)
         .key(&*erratum.id)
-        .related_pins(circuit.pins.iter().copied())
+        .related_pins(circuit.pins.iter().chain(&circuit.named).copied())
         .related_parts(circuit.parts)
         .message(format!(
             "{name} has erratum {}, which touches this circuit: {} {}; {}",
@@ -181,6 +183,7 @@ fn switched_high(cx: &Ctx, part: PartId, names: &[String], pull_down_max: f64) -
     );
     (!pins.is_empty()).then_some(Circuit {
         pins,
+        named: Vec::new(),
         parts: switches,
         text,
     })
@@ -275,6 +278,7 @@ fn beside_crystal(
     );
     Some(Circuit {
         pins: pins.into_iter().chain(runs).collect(),
+        named: Vec::new(),
         parts: crystals,
         text,
     })
@@ -346,6 +350,7 @@ fn bus_without_held_reset(cx: &Ctx, part: PartId, bus: &[String], reset: &str) -
     );
     Some(Circuit {
         pins: pins.into_iter().chain([reset_pin]).collect(),
+        named: Vec::new(),
         parts: others,
         text,
     })
@@ -377,6 +382,7 @@ fn i2c_controller(cx: &Ctx, part: PartId) -> Option<Circuit> {
         .collect();
     (!pins.is_empty()).then(|| Circuit {
         pins,
+        named: Vec::new(),
         parts: BTreeSet::new(),
         text: "wired as an I2C controller".to_owned(),
     })

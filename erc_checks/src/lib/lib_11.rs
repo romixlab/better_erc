@@ -557,7 +557,7 @@ mod tests {
             found,
             [
                 ("LIB-11:part C1", Severity::Error),
-                ("LIB-11:part D1", Severity::Error),
+                ("LIB-11:part D21", Severity::Error),
                 ("LIB-11:part D3", Severity::Error),
                 ("LIB-11:part D4", Severity::Warning),
                 ("LIB-11:part Q1|part Q2", Severity::Error),

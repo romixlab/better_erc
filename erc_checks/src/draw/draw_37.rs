@@ -119,16 +119,22 @@ fn other_target<'s>(scene: &'s Scene, own: &[&Leader], part: &str) -> Option<BTr
     (!out.is_empty()).then_some(out)
 }
 
-/// What is wrong with a note about `part`, in words
-fn fault(cx: &Ctx, scene: &Scene, led: &[Leader], note: &Item, part: &str) -> Option<String> {
+/// What is wrong with a note about `part`, in words, and the parts its leader ends at instead
+fn fault<'s>(
+    cx: &Ctx,
+    scene: &'s Scene,
+    led: &[Leader],
+    note: &Item,
+    part: &str,
+) -> Option<(String, Vec<&'s str>)> {
     let own: Vec<&Leader> = led.iter().filter(|l| std::ptr::eq(l.note, note)).collect();
     // `None` too for a note that frames the part
     let away = gap(scene, note, part).filter(|d| *d > nm(cx, &META, &BESIDE))?;
     if own.is_empty() {
-        return Some(format!("{} away", cx.units().len(away)));
+        return Some((format!("{} away", cx.units().len(away)), Vec::new()));
     }
     let others: Vec<&str> = other_target(scene, &own, part)?.into_iter().collect();
-    Some(format!("its leader ends at {}", others.join(", ")))
+    Some((format!("its leader ends at {}", others.join(", ")), others))
 }
 
 impl Check for Draw37 {
@@ -145,7 +151,7 @@ impl Check for Draw37 {
             let parts = g.symbols.iter().filter(|s| !s.power);
             let references: BTreeSet<&str> = parts.map(|s| s.reference.as_str()).collect();
             let led = leaders(scene);
-            let far: Vec<(&Item, &str, String)> = notes(scene)
+            let far: Vec<(&Item, &str, (String, Vec<&str>))> = notes(scene)
                 .filter_map(|(note, text)| {
                     let part = about(text, &references)?;
                     Some((note, part, fault(cx, scene, &led, note, part)?))
@@ -157,7 +163,7 @@ impl Check for Draw37 {
             let sheet = sheet_subject(cx, scene);
             let list: Vec<String> = far
                 .iter()
-                .map(|(note, part, why)| format!("{} ({part}, {why})", note.name))
+                .map(|(note, part, (why, _))| format!("{} ({part}, {why})", note.name))
                 .collect();
             let what = match far.len() {
                 1 => "note about a part".to_owned(),
@@ -165,7 +171,8 @@ impl Check for Draw37 {
             };
             let named = far
                 .iter()
-                .filter_map(|(_, part, _)| cx.board().part_by_designator(part));
+                .flat_map(|(_, part, (_, others))| others.iter().chain([part]))
+                .filter_map(|part| cx.board().part_by_designator(part));
             let mut f = cx.finding(&META).subject(sheet).related_parts(named);
             for (note, _, _) in &far {
                 f = f

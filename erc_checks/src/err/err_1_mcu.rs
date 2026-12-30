@@ -48,6 +48,7 @@ pub(super) fn jtag_without_reset(cx: &Ctx, part: PartId, reset: &str) -> Option<
     );
     Some(Circuit {
         pins,
+        named: lines,
         parts: connectors,
         text,
     })
@@ -89,6 +90,7 @@ pub(super) fn own_reference_beside_signal(
     );
     Some(Circuit {
         pins,
+        named: vec![pin],
         parts: others,
         text,
     })
