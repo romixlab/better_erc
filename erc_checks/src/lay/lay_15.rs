@@ -1,6 +1,6 @@
 //! `LAY-15` Mounting hole without a ground or isolation decision
 
-use super::copper::{Pour, pads, poured, pours, tracks, vias};
+use super::copper::{Pour, pads, poured, tracks, vias};
 use super::{NM_PER_MM, SIDES, prefix, side_name};
 use crate::meta::*;
 use crate::text::first_of;
@@ -318,10 +318,9 @@ impl Check for Lay15 {
         if holes.is_empty() {
             return Vec::new();
         }
-        let pours = pours(layout);
         holes
             .iter()
-            .filter_map(|h| judge(cx, layout, &pours, h))
+            .filter_map(|h| judge(cx, layout, cx.pours(), h))
             .collect()
     }
 }

@@ -1,14 +1,14 @@
 //! `LAY-22` Copper or parts too close to the board edge or V-score
 
-use super::copper::{Copper, bbox, measured_copper, nearest};
+use super::copper::{Area, Copper, bbox, is_teardrop, measured_copper, nearest};
 use super::lay_6_marks::polyline;
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
-use crate::text::first_of;
+use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use erc_model::layout::{Footprint, Geom, Layout, Shape};
 use erc_model::{PartClass, PartId, Provenance, Subject};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lay22;
 
@@ -25,7 +25,7 @@ static META: CheckMeta = CheckMeta {
             name: "copper",
             default: 0.5,
             unit: "mm",
-            doc: "least distance from tracks, vias and pads to the board edge or a V-score line",
+            doc: "least distance from tracks, vias, pads and zone fills to the board edge or a V-score line",
             choices: &[],
         },
         Param {
@@ -48,6 +48,12 @@ static META: CheckMeta = CheckMeta {
 
 /// A shortfall the message would not show, nm: a distance written as the limit is not below it
 const ROUNDING_NM: f64 = 1_000.0;
+
+/// How far KiCad's straight pieces for the curves of a fill may be off, nm: twice the 5 µm it draws them to
+const FILL_ERROR_NM: f64 = 10_000.0;
+
+/// How far the straight pieces of [`polyline`] stand off a curve, as a share of its radius: 32 to the full circle
+const SAG: f64 = 0.0049;
 
 /// How far a text `V-CUT` may stand from an end of the line it names, nm
 const LABEL_REACH_NM: f64 = 10e6;
@@ -102,6 +108,27 @@ struct Cuts {
     /// The outline and the V-score lines
     all: Vec<Copper>,
     scores: Vec<Copper>,
+    /// How far each of `all` may be off the drawn line, nm; `None` for a curve that is not known so well
+    off: Vec<Option<f64>>,
+    /// How many of `all` come first and are the edge of the board, which a fill never crosses
+    edges: usize,
+}
+
+/// How far the line of a shape may be off the shape, nm
+fn off(shape: &Shape) -> Option<f64> {
+    match shape.geom {
+        Geom::Line(..) | Geom::Rect(..) | Geom::Poly(_) => Some(0.0),
+        Geom::Circle { radius, .. } => Some(radius as f64 * SAG),
+        Geom::Arc { start, mid, end } => {
+            // The radius of the circle through three points: the product of the sides over four times the area
+            let (a, b, c) = (distance(start, mid), distance(mid, end), distance(start, end));
+            let twice = (mid.x - start.x) as f64 * (end.y - start.y) as f64
+                - (mid.y - start.y) as f64 * (end.x - start.x) as f64;
+            let radius = a * b * c / (2.0 * twice.abs());
+            radius.is_finite().then_some(radius * SAG)
+        }
+        Geom::Bezier(_) => None,
+    }
 }
 
 impl Cuts {
@@ -113,11 +140,21 @@ impl Cuts {
             .map(line)
             .collect();
         let mut all: Vec<Copper> = layout.outline().map(line).collect();
+        let edges = all.len();
+        let mut off: Vec<Option<f64>> = layout.outline().map(off).collect();
+        // The lines drawn as V-scores are straight; of a scored outline the edge itself is measured already
+        off.extend(scores.iter().map(|_| Some(0.0)));
+        let drawn = scores.clone();
         if cx.choice(&META, "edge") == "scored" {
             scores.extend(all.iter().cloned());
         }
-        all.extend(scores.iter().cloned());
-        Cuts { all, scores }
+        all.extend(drawn);
+        Cuts {
+            all,
+            scores,
+            off,
+            edges,
+        }
     }
 }
 
@@ -141,6 +178,55 @@ fn short_of(copper: &[Copper], cuts: &[Copper], limit: f64) -> Option<f64> {
         .map(|n| n.gap.max(0.0))
         .min_by(f64::total_cmp)
         .filter(|gap| *gap < limit - ROUNDING_NM)
+}
+
+/// The distance from a fill to the nearest of the cuts, nm, when it is less than `limit` for sure. `Err` where it lies
+/// over the edge of the board: the outline has changed since.
+fn fill_short_of(fill: &Area, cuts: &Cuts, limit: f64) -> Result<Option<f64>, Moved> {
+    let mut least: Option<f64> = None;
+    for (i, (cut, off)) in cuts.all.iter().zip(&cuts.off).enumerate() {
+        let Some(off) = off else { continue };
+        let Some(near) = fill.nearest(cut, limit) else {
+            continue;
+        };
+        if near.gap <= 0.0 && i < cuts.edges {
+            return Err(Moved);
+        }
+        if near.gap < limit - FILL_ERROR_NM - off {
+            least = Some(least.map_or(near.gap, |l| l.min(near.gap)).max(0.0));
+        }
+    }
+    Ok(least)
+}
+
+/// The edge of the board runs through a fill
+struct Moved;
+
+/// The zones whose fill is below the limit, by net. Those that lie over the edge of the board are noted.
+fn fills<'l>(cx: &Ctx<'l>, cuts: &Cuts, limit: f64) -> BTreeMap<&'l str, f64> {
+    let mut nets: BTreeMap<&str, f64> = BTreeMap::new();
+    let mut moved: BTreeSet<&str> = BTreeSet::new();
+    let filled = cx.pours().iter().filter(|p| p.filled);
+    for pour in filled.filter(|p| !is_teardrop(p.zone)) {
+        let net = pour.zone.net_name.as_deref().filter(|n| !n.is_empty());
+        let net = net.unwrap_or("no net");
+        match fill_short_of(&pour.area, cuts, limit) {
+            Ok(Some(gap)) => note(&mut nets, net, gap),
+            Ok(None) => {}
+            Err(Moved) => {
+                moved.insert(net);
+            }
+        }
+    }
+    if !moved.is_empty() {
+        let names: Vec<&str> = moved.into_iter().collect();
+        cx.note(format!(
+            "LAY-22: the fill of zones of {} lies over the edge of the board, so the outline is newer; fill all \
+             zones and save the board to have their distance to the edge measured",
+            and_list(&names)
+        ));
+    }
+    nets
 }
 
 /// The copper of each soldered pad of a footprint; a castellated pad belongs on the edge
@@ -202,7 +288,7 @@ fn tidy(gap: f64) -> i64 {
 
 /// Copper below the limit, one finding for the board: the cause is one design rule. A pad over the edge is made to
 /// be there (an edge contact) and is left out.
-fn copper(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
+fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> {
     let b = cx.board();
     let limit = cx.param(&META, "copper") * NM_PER_MM;
     let mut nets: BTreeMap<&str, f64> = BTreeMap::new();
@@ -229,11 +315,13 @@ fn copper(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
         }
     }
     let nets = by_distance(&nets);
+    let fills = by_distance(&fills(cx, cuts, limit));
     let parts = by_distance(&parts);
-    if nets.is_empty() && parts.is_empty() {
+    if nets.is_empty() && fills.is_empty() && parts.is_empty() {
         return None;
     }
     let net_names: Vec<String> = nets.iter().map(|(n, gap)| named(cx, n, *gap)).collect();
+    let fill_names: Vec<String> = fills.iter().map(|(n, gap)| named(cx, n, *gap)).collect();
     let part_names: Vec<String> = parts
         .iter()
         .map(|(p, gap)| named(cx, &b.part(*p).designator, *gap))
@@ -245,15 +333,22 @@ fn copper(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
             first_of(&net_names, NAMED_MAX)
         ));
     }
+    if !fill_names.is_empty() {
+        said.push(format!("zones of {}", first_of(&fill_names, NAMED_MAX)));
+    }
     if !part_names.is_empty() {
         said.push(format!("pads of {}", first_of(&part_names, NAMED_MAX)));
     }
     let said = said.join("; ");
+    let mut input = format!("{}; {}", net_names.join(", "), part_names.join(", "));
+    if !fill_names.is_empty() {
+        input.push_str(&format!("; {}", fill_names.join(", ")));
+    }
     let limit = cx.units().len(limit.round() as i64);
     Some(
         cx.finding(&META)
             .subject(Subject::Board(cx.board_id))
-            .related_nets(nets.iter().filter_map(|(n, _)| b.net_by_name(n)))
+            .related_nets(nets.iter().chain(&fills).filter_map(|(n, _)| b.net_by_name(n)))
             .related_parts(parts.iter().map(|(p, _)| *p))
             .key("copper")
             .message(format!(
@@ -267,7 +362,7 @@ fn copper(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
                 },
             )
             .fact("limit", &limit, cx.param_source(&META, "copper"))
-            .input("copper", format!("{}; {}", net_names.join(", "), part_names.join(", ")))
+            .input("copper", input)
             .input("limit", &limit)
             .fix(
                 "move the copper back, and set the board edge clearance in the design rules so that zones keep it \
@@ -337,8 +432,8 @@ impl Check for Lay22 {
         &META
     }
 
-    /// Tracks, vias and the pads of parts closer than `copper` to the board outline or a V-score line, in one
-    /// finding, and the parts closer than `parts` to a V-score line in another. A board file without an outline is a
+    /// Tracks, vias, zone fills and the pads of parts closer than `copper` to the board outline or a V-score line, in
+    /// one finding, and the parts closer than `parts` to a V-score line in another. A board file without an outline is a
     /// draft and is left alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
@@ -360,7 +455,7 @@ inventory::submit!(Registered(&Lay22));
 #[cfg(test)]
 mod tests {
     use super::says_score;
-    use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
 
     const SCHEMATIC: &str = "lay-22_board_edge";
 
@@ -376,6 +471,22 @@ mod tests {
             ["LAY-22:board lay-22_board_edge", "LAY-22:part C1"],
             "{found:?}"
         );
+    }
+
+    // The fill of /GND ends 0.2 mm from the edge. Right: that of /SDA, at 0.5 mm. The fill of /SIG lies over the edge:
+    // it is older than the outline.
+    #[test]
+    fn zone_fills() {
+        const FILLS: &str = "lay-22_zone_fill";
+        let report = report_with(&super::Lay22, FILLS, &with_project(FILLS));
+        let mut found: Vec<&str> = report.findings.iter().map(|f| f.fingerprint_names()).collect();
+        found.sort_unstable();
+        assert_eq!(found, ["LAY-22:board lay-22_zone_fill", "LAY-22:part C1"]);
+        let of_board = |f: &&crate::Finding| f.message.starts_with("copper closer");
+        let copper = report.findings.iter().find(of_board).unwrap();
+        assert!(copper.message.ends_with("zones of /GND (0.2 mm)"), "{}", copper.message);
+        let moved = |n: &str| n.starts_with("LAY-22: the fill of zones of /SIG lies over the edge");
+        assert!(report.notes.iter().any(|n| moved(&n.message)), "{:?}", report.notes);
     }
 
     #[test]

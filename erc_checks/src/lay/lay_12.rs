@@ -1,6 +1,7 @@
 //! `LAY-12` Big through-hole pad in a plane without thermal relief
 
 use super::NM_PER_MM;
+use super::copper::{Pour, is_teardrop};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
@@ -31,7 +32,7 @@ static META: CheckMeta = CheckMeta {
             name: "plane",
             default: 200.0,
             unit: "mm²",
-            doc: "zone outline area from which a zone counts as a plane that draws the heat away",
+            doc: "area of one piece of a zone's copper from which it counts as a plane that draws the heat away",
             choices: &[],
         },
     ],
@@ -42,17 +43,6 @@ const SOLID: i32 = 2;
 
 /// How KiCad names the zones it makes for teardrops
 pub(super) const TEARDROP: &str = "$teardrop";
-
-/// The area of a zone's outline, mm²
-fn area(outline: &[Pt]) -> f64 {
-    let next = outline.iter().cycle().skip(1);
-    let twice: f64 = outline
-        .iter()
-        .zip(next)
-        .map(|(a, b)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64)
-        .sum();
-    twice.abs() / 2.0 / NM_PER_MM.powi(2)
-}
 
 /// Whether `at` is inside the outline (an even-odd count of the edges to its right)
 pub(super) fn holds(outline: &[Pt], at: Pt) -> bool {
@@ -98,6 +88,29 @@ fn zone_at<'l>(layout: &'l Layout, pad: &Pad, layer: &str) -> Option<&'l Zone> {
         .max_by_key(|z| (z.priority, z.net_name == pad.net_name))
 }
 
+/// The zones of the pad's net whose copper on a layer lies around the pad's centre and is at least `plane` mm²: by the
+/// fill, or by the outline of a zone without a current one
+fn planes_at<'p, 'l>(
+    layout: &'p Layout,
+    pours: &'p [Pour<'l>],
+    pad: &'p Pad,
+    layer: &'p str,
+    plane: f64,
+) -> impl Iterator<Item = &'l Zone> {
+    pours
+        .iter()
+        .filter(move |p| {
+            p.layer == layer
+                && !is_teardrop(p.zone)
+                && p.zone.net_name == pad.net_name
+                && p.area.holds(pad.at)
+                && p.area.covers_mm2() >= plane
+                && (p.filled
+                    || zone_at(layout, pad, layer).is_some_and(|z| std::ptr::eq(z, p.zone)))
+        })
+        .map(|p| p.zone)
+}
+
 /// Whether the pad joins the zone without spokes: the pad's own setting, else its footprint's, else the zone's
 fn solid(f: &Footprint, pad: &Pad, zone: &Zone) -> bool {
     match pad.zone_connect.or(f.settings.zone_connect) {
@@ -140,6 +153,7 @@ struct Solid {
 /// The pads of `f` that join planes solidly, by net
 fn solid_pads(
     layout: &Layout,
+    pours: &[Pour],
     f: &Footprint,
     copper: &BTreeSet<&str>,
     drill: f64,
@@ -151,9 +165,7 @@ fn solid_pads(
             continue;
         };
         for layer in copper.iter().filter(|l| lists(&pad.layers, l)) {
-            let joined = zone_at(layout, pad, layer).is_some_and(|z| {
-                z.net_name.as_ref() == Some(net) && solid(f, pad, z) && area(&z.outline) >= plane
-            });
+            let joined = planes_at(layout, pours, pad, layer, plane).any(|z| solid(f, pad, z));
             if joined {
                 let s = out.entry(net.clone()).or_default();
                 s.numbers.insert(pad.number.clone());
@@ -234,9 +246,9 @@ impl Check for Lay12 {
         &META
     }
 
-    /// Each fitted part with a plated hole of at least `drill` on a net whose zone of at least `plane` joins the
-    /// pad solidly, by the setting of the pad, its footprint or the zone. Mounting holes and test points take no
-    /// lead and are left out.
+    /// Each fitted part with a plated hole of at least `drill` on a net whose zone joins the pad solidly to at
+    /// least `plane` of copper in one piece, by the setting of the pad, its footprint or the zone. Mounting
+    /// holes and test points take no lead and are left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -256,7 +268,7 @@ impl Check for Lay12 {
                     && class != PartClass::TestPoint
             })
             .filter_map(|(part, f)| {
-                let nets = solid_pads(layout, f, &copper, drill, plane);
+                let nets = solid_pads(layout, cx.pours(), f, &copper, drill, plane);
                 (!nets.is_empty()).then(|| finding(cx, layout, part, &nets))
             })
             .collect()
@@ -267,7 +279,8 @@ inventory::submit!(Registered(&Lay12));
 
 #[cfg(test)]
 mod tests {
-    use super::{area, holds};
+    use super::holds;
+    use crate::testing::{report_with, with_project};
     use erc_model::pt_mm;
 
     // J1: pin 2 in the solid /GND plane. J3: pin 1 in the thermal /VMAIN plane, solid by the footprint. Right: J1
@@ -277,6 +290,22 @@ mod tests {
     fn solid_pads_in_planes() {
         let found = crate::testing::fingerprints(&super::Lay12, "lay-12_solid_pads");
         assert_eq!(found, ["LAY-12:part J1", "LAY-12:part J3"], "{found:?}");
+    }
+
+    // The outlines of the board above, filled: /GND in two pieces, J1 pin 2 in the large one and J5 pin 2 in one of
+    // 9 mm² (right); the fill of /VMAIN keeps off J3 (right); that of /AUX lies over a pad of /OUT.
+    #[test]
+    fn filled_planes() {
+        const SCHEMATIC: &str = "lay-12_filled_planes";
+        let report = report_with(&super::Lay12, SCHEMATIC, &with_project(SCHEMATIC));
+        let found: Vec<&str> = report.findings.iter().map(|f| f.fingerprint_names()).collect();
+        assert_eq!(found, ["LAY-12:part J1"], "{found:?}");
+        let stale = |n: &str| n.starts_with("zones of /AUX have a fill older");
+        assert!(
+            report.notes.iter().any(|n| stale(&n.message)),
+            "{:?}",
+            report.notes
+        );
     }
 
     #[test]
@@ -289,7 +318,6 @@ mod tests {
             pt_mm(10.0, 20.0),
             pt_mm(0.0, 20.0),
         ];
-        assert!((area(&l) - 300.0).abs() < 1e-6);
         assert!(holds(&l, pt_mm(5.0, 15.0)) && holds(&l, pt_mm(15.0, 5.0)));
         assert!(!holds(&l, pt_mm(15.0, 15.0)));
     }

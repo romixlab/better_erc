@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_15.rs
 ---
 
-Missing: part bodies under the screw; zones count by their outline.
+Missing: part bodies under the screw.

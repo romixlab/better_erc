@@ -1,13 +1,12 @@
 //! `LAY-4` Signal layer without a ground plane beside it
 
-use super::copper::stack;
+use super::copper::{Pour, is_teardrop, stack};
 use super::distance;
-use super::lay_12::{TEARDROP, holds, lists};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_model::layout::{Layout, Pt, Zone};
+use erc_model::layout::{Layout, Pt};
 use erc_model::{NetId, Provenance, Subject};
 use std::collections::BTreeMap;
 
@@ -83,31 +82,26 @@ fn places(layout: &Layout) -> Vec<Pt> {
         .collect()
 }
 
-/// The net of the zone that fills around each place on a layer: the one of the highest priority there
-fn filled<'l>(layout: &'l Layout, layer: &str, places: &[Pt]) -> Vec<Option<&'l str>> {
-    let zones: Vec<&Zone> = layout
-        .zones
+/// The net poured at each place on a layer: that of the fill there, else that of the zone of the highest priority among
+/// those without a current fill, by their outlines
+fn filled<'l>(pours: &[Pour<'l>], layer: &str, places: &[Pt]) -> Vec<Option<&'l str>> {
+    let on: Vec<&Pour<'l>> = pours
         .iter()
-        .filter(|z| {
-            z.keepout.is_empty()
-                && lists(&z.layers, layer)
-                && !z.name.as_deref().is_some_and(|n| n.starts_with(TEARDROP))
-        })
+        .filter(|p| p.layer == layer && !is_teardrop(p.zone))
         .collect();
     places
         .iter()
         .map(|at| {
-            zones
-                .iter()
-                .filter(|z| holds(&z.outline, *at))
-                .max_by_key(|z| z.priority)
-                .and_then(|z| z.net_name.as_deref())
+            on.iter()
+                .filter(|p| p.area.holds(*at))
+                .max_by_key(|p| (p.filled, p.zone.priority))
+                .and_then(|p| p.zone.net_name.as_deref())
         })
         .collect()
 }
 
 /// The copper layers from the top to the bottom, with what is on them
-fn filled_stack<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<Copper<'l>> {
+fn filled_stack<'l>(cx: &Ctx<'l>, layout: &'l Layout) -> Vec<Copper<'l>> {
     let places = places(layout);
     let ground = |net: &str| {
         cx.board()
@@ -124,7 +118,7 @@ fn filled_stack<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<Copper<'l>> {
         .into_iter()
         .map(|layer| {
             let mut shares: BTreeMap<&str, f64> = BTreeMap::new();
-            for net in filled(layout, layer, &places).into_iter().flatten() {
+            for net in filled(cx.pours(), layer, &places).into_iter().flatten() {
                 *shares.entry(net).or_default() += part;
             }
             let (grounds, others): (BTreeMap<&str, f64>, BTreeMap<&str, f64>) =
@@ -250,6 +244,13 @@ mod tests {
     fn signals_beside_a_power_plane() {
         let found = fingerprints(&super::Lay4, "lay-4_split_power_plane");
         assert_eq!(found, ["LAY-4:board lay-4_split_power_plane"], "{found:?}");
+    }
+
+    // The same layers as below, but the fills of the two ground planes cover less than half of the board.
+    #[test]
+    fn ground_planes_cut_away() {
+        let found = fingerprints(&super::Lay4, "lay-4_cut_ground_planes");
+        assert_eq!(found, ["LAY-4:board lay-4_cut_ground_planes"], "{found:?}");
     }
 
     // Signal, ground, ground, signal, the supplies poured on the bottom.

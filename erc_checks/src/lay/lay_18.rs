@@ -1,6 +1,6 @@
 //! `LAY-18` No keep-out under the antenna or around the crystal
 
-use super::copper::{Pour, pad_outlines, pads, poured, pours, stack, tracks};
+use super::copper::{Pour, pad_outlines, pads, poured, stack, tracks};
 use super::{NM_PER_MM, prefix};
 use crate::meta::*;
 use crate::rf::rf_ports::is_antenna;
@@ -315,13 +315,13 @@ impl Check for Lay18 {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
-        let pours = pours(layout);
+        let pours = cx.pours();
         let mut out = Vec::new();
         for part in cx.components() {
             if cx.fitted(part) && cx.classes().get(part) == PartClass::Crystal {
-                out.extend(crystal(cx, layout, &pours, part));
+                out.extend(crystal(cx, layout, pours, part));
             } else if is_antenna(cx, part) && !wants_ground(cx, layout, part) {
-                out.extend(antenna(cx, layout, &pours, part));
+                out.extend(antenna(cx, layout, pours, part));
             }
         }
         out

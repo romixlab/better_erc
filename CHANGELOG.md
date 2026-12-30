@@ -11,6 +11,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- Zones whose fill is missing or lies over other nets count by their outline; one note names them (LAY-5, LAY-14, LAY-15, LAY-18).
+- `LAY-4` and `LAY-12` go by the fill of zones, no longer by their outline.
+- `LAY-5` wants ground vias in each large piece of a filled pour, not only near it.
+- `LAY-22` measures the fill of zones to the board edge and to V-score lines.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
