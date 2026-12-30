@@ -8,6 +8,18 @@ Start the app with a design, such as `better_erc board.kicad_pro`, or choose *Fi
 
 Each open design is a **project** with a tab at the top of the window. A click on a tab brings its project to the front. The app opens the same projects again at the next start.
 
+### Tabs for the linked boards
+
+When you open a design that links other boards, each of these boards opens as a project of its own, behind the design. So you can look at a board with its links, and at the same board alone. A board that is linked through another board gets a tab too.
+
+Each board opens this way once. A tab that you close stays closed, also after a restart. To open the closed ones again, choose "Open linked boards" in the menu of the design's tab, which a right click shows. A board that you link later gets its tab then.
+
+- The hover text of such a tab names the design that opened it.
+- Its own links open no further tabs, until you open its file yourself.
+- When you close the design, the tabs of its boards stay.
+
+To open no tabs for linked boards, turn off "Open linked boards as projects" on the page "Projects" of the settings.
+
 ## Pages and their panels
 
 A **page** shows one side of the design. The icons at the left edge of the window choose the page. Many pages have a **panel** beside the icons. It lists the groups of the page with their counts, such as the findings of each check. A click on a group filters the page, and a second click shows everything again.

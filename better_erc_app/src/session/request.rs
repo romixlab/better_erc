@@ -54,6 +54,8 @@ pub enum Request {
     OpenFiles,
     /// Read a project again
     Reload(ProjectName),
+    /// Open the boards that a design links and that are not open, each as a project of its own
+    OpenLinked(ProjectName),
     /// Close a project, after a question when its program on the Agent page works
     Close(ProjectName),
     /// What a view asks for by itself after a change elsewhere, such as the sheet of a new selection. It belongs to the
@@ -127,6 +129,7 @@ impl Session {
             Request::Reload(project) => {
                 self.workspace().reload(&project);
             }
+            Request::OpenLinked(design) => self.open_linked(&design),
             Request::Close(project) if self.agents().works(&project) => {
                 self.agents().question(|question| question.add(project));
             }

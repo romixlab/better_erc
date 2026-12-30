@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Each board that a design links opens once as a project with a tab of its own; a setting turns it off (APP-14).
+
 ## [0.34.0] - 2026-12-30
 
 ### Changed

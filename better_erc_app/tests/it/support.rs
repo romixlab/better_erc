@@ -135,6 +135,8 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
                 program: "no-library-in-tests".to_owned(),
                 args: Vec::new(),
             },
+            // The tests of the pages count the projects they open; `linked_tabs.rs` turns it on
+            open_linked: false,
         },
         paths,
         // Neither the spacenavd nor the mapping of this PC
@@ -159,7 +161,7 @@ pub fn settle(h: &mut Harness<'static, BetterErcApp>) {
 }
 
 /// [`settle`], and how long the drawing may take to come to rest. A thread that still works, such as the write of an
-/// edit, can start a load after the wait for the loads. Each of its events asks for a frame, more of them than one
+/// edit, can start a load after the wait for the loads, and so can a frame that opens the boards of a design. Each of its events asks for a frame, more of them than one
 /// `run` takes, so the waits start again.
 fn settle_within(h: &mut Harness<'static, BetterErcApp>, patience: Duration) {
     let session = h.state().session().clone();
@@ -171,7 +173,11 @@ fn settle_within(h: &mut Harness<'static, BetterErcApp>, patience: Duration) {
             h.run_steps(2);
             assert!(session.wait_answers(PATIENCE), "a query hangs");
         }
-        let Err(why) = h.try_run() else { return };
+        let why = match h.try_run() {
+            Ok(_) if session.workspace().wait_idle(Duration::ZERO) => return,
+            Ok(_) => "a load began".to_owned(),
+            Err(why) => why.to_string(),
+        };
         assert!(
             start.elapsed() < patience,
             "the drawing does not come to rest: {why}"

@@ -66,6 +66,7 @@ fn app(file: PathBuf) -> App {
             answers: AnswerOptions::default(),
             library: LibraryCommand::default(),
             agent: AgentOptions::default(),
+            open_linked: false,
         },
         paths: vec![file],
         puck: PuckOptions::none(),

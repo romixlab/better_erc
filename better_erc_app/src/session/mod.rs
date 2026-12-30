@@ -9,6 +9,7 @@
 //! | To change something | [`Session::apply`] with [`Request`]s |
 //! | The projects and their state | [`Session::workspace`] |
 //! | The steps back and forward | `history.rs` |
+//! | The boards of a design as projects | `linked.rs` |
 
 mod answers;
 mod bridge;
@@ -17,6 +18,7 @@ mod datasheet;
 mod edit;
 mod focus;
 mod history;
+mod linked;
 mod page_filters;
 mod request;
 mod saved;
@@ -31,10 +33,13 @@ pub use calc::CalcEntry;
 pub use datasheet::LibraryCommand;
 pub use focus::{Focus, ViewScope};
 pub(crate) use history::Way;
+pub(crate) use linked::LinkedTabs;
 pub use page_filters::{FilteredPage, GroupFilter, PageFilter, PageFilters};
 pub use request::Request;
 pub use saved::SavedProject;
-pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
+pub(crate) use saved::{
+    load, load_open_linked, load_page_panel, save, save_open_linked, save_page_panel,
+};
 pub use state::StateChange;
 pub use theme::SheetTheme;
 
@@ -71,6 +76,8 @@ pub struct SessionOptions {
     pub agent: AgentOptions,
     /// What opens a datasheet
     pub library: LibraryCommand,
+    /// Whether the boards that a design links open as projects of their own, until the person sets it
+    pub open_linked: bool,
 }
 
 impl Default for SessionOptions {
@@ -87,6 +94,7 @@ impl Default for SessionOptions {
             answers: AnswerOptions::default(),
             agent: AgentOptions::default(),
             library: LibraryCommand::default(),
+            open_linked: true,
         }
     }
 }
@@ -120,6 +128,8 @@ struct Inner {
     circuit: Mutex<Option<ItemRef>>,
     /// A page with a panel shows it, not the list of pages
     page_panel: Mutex<bool>,
+    /// The boards that a design links open as projects
+    open_linked: Mutex<bool>,
     /// Wakes the window, once there is one; the shell keeps its context
     repainter: OnceLock<Repainter>,
     /// What shows the workspace's events, once there is a window and until [`Session::end`]
@@ -138,6 +148,8 @@ struct Opened {
     filters: PageFilters,
     /// What the Compare page compares it with
     older: Option<Revision>,
+    /// What it has to do with the boards that designs link
+    links: linked::Links,
 }
 
 /// The lock, also after a panic in another holder: every change under these locks is a single step
@@ -166,6 +178,7 @@ impl Session {
             page: Mutex::default(),
             circuit: Mutex::default(),
             page_panel: Mutex::new(true),
+            open_linked: Mutex::new(options.open_linked),
             repainter: OnceLock::new(),
             bridge: Arc::default(),
             reader: Mutex::default(),
@@ -204,27 +217,37 @@ impl Session {
     /// workspace's threads
     pub fn open(&self, path: PathBuf, others: Vec<PathBuf>) -> ProjectName {
         self.note_step();
+        if others.is_empty()
+            && let Some(name) = self.take_over(&path)
+        {
+            return name;
+        }
         self.reopen(SavedProject {
             path,
             others,
-            name: None,
-            state: ProjectState::default(),
-            filters: PageFilters::default(),
-            older: None,
             in_front: true,
+            ..SavedProject::default()
         })
     }
 
     /// Opens a project as an earlier session had it. The first one stays in front until one comes that was.
     pub fn reopen(&self, saved: SavedProject) -> ProjectName {
+        let is_in_front = saved.in_front || self.focus().scope.project().is_none();
+        self.add(saved, is_in_front)
+    }
+
+    /// Opens a project, in front of the others or behind them
+    fn add(&self, saved: SavedProject, is_in_front: bool) -> ProjectName {
         // A path of the command line stays right when the next start is in another directory
         let absolute = |p: PathBuf| std::path::absolute(&p).unwrap_or(p);
         let others: Vec<PathBuf> = saved.others.into_iter().map(absolute).collect();
+        let path = absolute(saved.path);
+        let links = linked::Links::new(&path, saved.offered, saved.opened_by);
         let spec = OpenSpec {
             others: others.clone(),
             name: saved.name,
             open: self.0.open.clone(),
-            ..OpenSpec::new(absolute(saved.path))
+            ..OpenSpec::new(path)
         };
         // Held over the open, so that the load's event finds the entry
         let mut opened = lock(&self.0.opened);
@@ -234,10 +257,10 @@ impl Session {
             state: saved.state,
             filters: saved.filters,
             older: saved.older,
+            links,
         });
-        let mut focus = lock(&self.0.focus);
-        if saved.in_front || focus.scope().project().is_none() {
-            focus.set_scope(Scope::System(name.clone()));
+        if is_in_front {
+            lock(&self.0.focus).set_scope(Scope::System(name.clone()));
         }
         name
     }
@@ -344,6 +367,8 @@ impl Session {
                     state,
                     filters: known.filters,
                     older: known.older,
+                    offered: known.links.offered,
+                    opened_by: known.links.opened_by,
                 }
             })
             .collect()
