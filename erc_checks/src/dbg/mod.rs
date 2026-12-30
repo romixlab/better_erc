@@ -24,7 +24,7 @@ mod dbg_7;
 pub(crate) mod dbg_8;
 mod dbg_9;
 pub(crate) mod debug_pins;
-mod power_paths;
+pub(crate) mod power_paths;
 pub(crate) mod probe_points;
 
 use crate::Ctx;

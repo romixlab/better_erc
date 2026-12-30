@@ -1,12 +1,10 @@
 //! `DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST
 
 use super::debug_pins::{DebugLine, DebugPort, Held, floating_pins, floats_inside};
-use super::pin_reach;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::part_data::PullSide;
-use erc_model::{PartId, PinId};
-use std::collections::BTreeSet;
+use erc_model::PinId;
 
 pub struct Dbg21;
 
@@ -54,7 +52,7 @@ impl Check for Dbg21 {
             let Some(port) = DebugPort::of(cx, part) else {
                 continue;
             };
-            if port.swd && !brought_out(cx, &port) {
+            if port.swd && port.jtag_connectors(cx).is_empty() {
                 continue;
             }
             let bare = |up: bool| -> Vec<PinId> {
@@ -81,22 +79,6 @@ impl Check for Dbg21 {
         }
         out
     }
-}
-
-/// Whether one connector carries TMS, TCK, TDI and TDO
-fn brought_out(cx: &Ctx, port: &DebugPort) -> bool {
-    let b = cx.board();
-    let connectors = |line: DebugLine| -> BTreeSet<PartId> {
-        port.of_line(line)
-            .flat_map(|pin| pin_reach(cx, pin))
-            .map(|reach| b.pin(reach.pin).part)
-            .filter(|part| cx.classes().get(*part).is_connector())
-            .collect()
-    };
-    let others = [DebugLine::Clock, DebugLine::Tdi, DebugLine::Tdo].map(connectors);
-    connectors(DebugLine::Data)
-        .iter()
-        .any(|part| others.iter().all(|set| set.contains(part)))
 }
 
 inventory::submit!(Registered(&Dbg21));
