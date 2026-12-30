@@ -336,7 +336,7 @@ fn batteries(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
 }
 
 /// The rails of regulators whose part data gives a range that I2C sets, where something is on their SDA pin. What the
-/// firmware writes is not in the design; without a controller the output stays where the part starts.
+/// firmware writes is not in the design, so each is a candidate; without a controller the output stays where the part starts.
 fn set_over_i2c(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
     let mut out = Vec::new();
     for c in &cx.power_tree().converters {
@@ -377,6 +377,7 @@ fn set_over_i2c(cx: &Ctx, named: &mut Named) -> Vec<Finding> {
                 )
                 .input("min", min)
                 .input("max", max)
+                .candidate()
                 .build(),
         );
     }
@@ -554,6 +555,18 @@ mod tests {
         // its pull-up makes +9V, U4 on the bus makes VBUS_OUT, which names no voltage
         let found = crate::testing::fingerprints(&super::Name8, "name-8_set_over_i2c");
         assert_eq!(found, ["NAME-8:net /+5V|part U2"], "{found:?}");
+    }
+
+    #[test]
+    fn a_rail_set_over_i2c_is_a_candidate() {
+        // The design does not say what the firmware writes
+        let report = crate::testing::report_with(
+            &super::Name8,
+            "name-8_set_over_i2c",
+            &crate::RunOptions::default(),
+        );
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        assert_eq!(report.candidates.len(), 1, "{:?}", report.candidates);
     }
 
     #[test]
