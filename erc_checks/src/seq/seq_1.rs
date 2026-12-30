@@ -24,7 +24,6 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::PowerStates,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[],
@@ -42,8 +41,8 @@ impl Check for Seq1 {
     }
 
     /// One candidate per board: the pairs of supplies that start by themselves in any order, with the parts that take
-    /// both. Left out are parts whose data states an order, which `SEQ-7` checks, and level translators, which stand
-    /// either side first.
+    /// both. Left out are parts whose data states an order, which `SEQ-7` checks, or that any order will do, and level
+    /// translators, which stand either side first.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut free: BTreeMap<Pair, BTreeSet<PartId>> = BTreeMap::new();
         for (part, rails) in taken(cx) {
@@ -92,7 +91,10 @@ fn is_sensitive(cx: &Ctx, part: PartId) -> bool {
         && !class.is_translator()
         && !class.is_regulator()
         && cx.power_tree().of_part(part).next().is_none()
-        && data.is_none_or(|entry| entry.data.supply_order.is_empty())
+        && data.is_none_or(|entry| {
+            let any = entry.data.any_supply_order.as_ref();
+            entry.data.supply_order.is_empty() && !any.is_some_and(|any| any.is)
+        })
 }
 
 /// Whether two rails come from two converters that start by themselves, neither after the other
@@ -174,6 +176,15 @@ mod tests {
         // the first), U3 (the second one enabled by the first)
         let found = crate::testing::fingerprints(&super::Seq1, "seq-1_free_supplies");
         assert_eq!(found, ["SEQ-1:board seq-1_free_supplies"], "{found:?}");
+    }
+
+    #[test]
+    fn parts_whose_data_tells() {
+        // The hubs stand any order, and the order of the FPGAs is left to SEQ-7
+        for sheet in ["boot-8_waiting_hubs", "seq-8_reset_by_rc"] {
+            let found = crate::testing::fingerprints(&super::Seq1, sheet);
+            assert!(found.is_empty(), "{sheet}: {found:?}");
+        }
     }
 
     #[test]
