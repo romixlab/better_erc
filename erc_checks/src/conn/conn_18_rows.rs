@@ -63,6 +63,23 @@ fn is_pin_header(footprint: &str) -> bool {
     footprint.contains("PinHeader") || footprint.contains("PinSocket")
 }
 
+/// The contacts of a flat cable connector in a footprint without a size in its name (`GCT_FFC2A32-12-T`): one row, as
+/// its symbol says (`Conn_01x12`). They are numbered along the cable, whose conductors lie side by side even where the
+/// solder tails are staggered.
+fn flat_cable(footprint: &str, symbol: &str) -> Option<Rows> {
+    let names_cable = ["FFC", "FPC"].iter().any(|word| footprint.contains(word));
+    if !names_cable || !symbol.starts_with("Conn_") {
+        return None;
+    }
+    match (grid(footprint), grid(symbol)?) {
+        (None, (1, columns)) => Some(Rows {
+            columns,
+            order: Order::Single,
+        }),
+        _ => None,
+    }
+}
+
 impl Rows {
     /// The rows a footprint and a symbol name (both without their library) state. The footprint decides where there
     /// is one: a two-row header or box header is numbered odd-even; another two-row family numbers its own way, so
@@ -96,8 +113,10 @@ impl Rows {
     pub(super) fn of(cx: &Ctx, part: PartId) -> Option<Rows> {
         let b = cx.board();
         let bare = |name: &'_ str| name.rsplit(':').next().unwrap_or("").trim().to_owned();
-        let footprint = bare(cx.view().field(part, "Footprint").unwrap_or(""));
-        let rows = Rows::read(&footprint, &bare(&b.part(part).lib_id))?;
+        let footprint = cx.view().field(part, "Footprint").unwrap_or("");
+        let symbol = bare(&b.part(part).lib_id);
+        let rows =
+            Rows::read(&bare(footprint), &symbol).or_else(|| flat_cable(footprint, &symbol))?;
         b.part(part)
             .pins
             .iter()
@@ -225,6 +244,27 @@ mod tests {
             ("XT30U-M", "Conn_01x02", None),
         ] {
             assert_eq!(Rows::read(footprint, symbol), want, "{footprint} {symbol}");
+        }
+    }
+
+    #[test]
+    fn a_flat_cable_has_one_row() {
+        let row = |columns| {
+            Some(Rows {
+                columns,
+                order: Order::Single,
+            })
+        };
+        for (footprint, symbol, want) in [
+            ("GCT_FFC2A32-12-T", "Conn_01x12", row(12)),
+            ("Connector_FFC-FPC:FH28K-60S", "Conn_01x60", row(60)),
+            // A size in the footprint name, two rows, no size, and no flat cable
+            ("Connector_FFC-FPC:Stack_2x10", "Conn_01x20", None),
+            ("GCT_FFC2A32-12-T", "Conn_02x06_Odd_Even", None),
+            ("GCT_FFC2A32-12-T", "FFC12", None),
+            ("XT30U-M", "Conn_01x02", None),
+        ] {
+            assert_eq!(flat_cable(footprint, symbol), want, "{footprint} {symbol}");
         }
     }
 

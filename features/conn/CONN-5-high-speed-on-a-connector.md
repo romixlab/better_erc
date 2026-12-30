@@ -7,4 +7,4 @@ code:
   - erc_checks/src/conn/conn_5.rs
 ---
 
-Missing: connectors whose numbering is not in the names; other pairs without a stated speed.
+Missing: connectors whose numbering is not in the names, but for flat cable connectors in one row; other pairs without a stated speed.
