@@ -32,7 +32,6 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::PinRoles,
-        Need::PartDb,
         Need::Conduction,
         Need::PowerStates,
     ],
@@ -317,5 +316,49 @@ mod tests {
         // of the low-speed device U3 on its PA0
         let found = crate::testing::fingerprints(&super::Usb12, "usb-12_vbus_open");
         assert_eq!(found, ["USB-12:part J1|pin U1.34"], "{found:?}");
+    }
+
+    #[test]
+    fn a_board_without_part_data() {
+        // No part here has part data, which only tells hubs apart
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        const IN: &str = "power_in";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_B_Micro",
+                "USB_B_Micro",
+                &[
+                    ("VBUS", P, "/VBUS_OPEN"),
+                    ("D-", P, "/D_N"),
+                    ("D+", P, "/D_P"),
+                    ("GND", P, "GND"),
+                ],
+            ),
+            (
+                "U1",
+                "MCU_Fixture:MCU_USB",
+                "MCU_USB",
+                &[
+                    ("PA12/USB_DP", IO, "/D_P"),
+                    ("PA11/USB_DM", IO, "/D_N"),
+                    ("VDD", IN, "+3V3"),
+                    ("VSS", IN, "GND"),
+                ],
+            ),
+            (
+                "BT1",
+                "Device:Battery_Cell",
+                "Battery_Cell",
+                &[("+", P, "+3V3"), ("-", P, "GND")],
+            ),
+        ]);
+        let report = crate::run_with(&[&super::Usb12], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert_eq!(found.fingerprint_names(), "USB-12:part J1|pin U1.1");
     }
 }
