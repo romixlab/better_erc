@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-23, NET-24 |
 
-**Missing:** RF nets.
+**Missing:** the RF nets of a radio without an antenna in the schematic, or behind an RF switch, a filter or a balun.
 
 **Data it needs:** graph, part classes, values, pin roles, signal following, passive roles, passive technology.
 
@@ -22,7 +22,9 @@
 
 **How to check.** For resistors in roles `GateResistor`, `Snubber`, `Shunt` with a fast signal, or on nets of a high-speed class, report wirewound technology without the non-inductive flag.
 
-better_erc (`erc_checks/src/pas/pas_26.rs`) reports a resistor of which an order code is wirewound and not known as non-inductive, in series with a gate or base, in a snubber or in the damping across a rail, at the end or in series of a fast line, and as the shunt that a switching converter reads. The order codes of Vishay's RS and NS series tell the two windings apart; for others the `Technology` field says wirewound and the winding counts as inductive. Nets of an RF path are not judged by themselves.
+better_erc (`erc_checks/src/pas/pas_26.rs`) reports a resistor of which an order code is wirewound and not known as non-inductive, in series with a gate or base, in a snubber or in the damping across a rail, at the end or in series of a fast line, and as the shunt that a switching converter reads. The order codes of Vishay's RS and NS series tell the two windings apart; for others the `Technology` field says wirewound and the winding counts as inductive. The line to an antenna is followed through capacitors, resistors up to 300 Ω and inductors up to `antenna_series_max`. A wirewound resistor in series with it, or from it to ground, is reported. A larger resistor to ground only takes charge off, and one behind a larger inductor belongs to a supply fed into the line.
+
+The default of `antenna_series_max` is a chosen value: no source states it.
 
 **Fix.** A non-inductive wirewound, a metal-film or thick-film pulse-rated part, or a metal-strip shunt.
 

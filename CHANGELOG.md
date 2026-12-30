@@ -16,6 +16,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A transformer whose ratio or primary inductance does not suit its flyback converter is reported (PAS-37).
 - An inductor that feeds a signal line or filters a converter above its self-resonance is reported (PAS-33).
 - Resistors whose current noise takes too much of the noise budget of an ADC are reported (PAS-24).
+- Thick film shunts with four terminals are reported (PAS-25).
+- Wirewound resistors in an antenna line are reported (PAS-26).
 
 ## [0.35.0] - 2026-12-30
 
