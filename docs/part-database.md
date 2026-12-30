@@ -133,6 +133,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_current` | A | | The forward current that `luminous_intensity` is given at, as `typ` |
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
+| `noise_low_frequency` | V | | An ADC's input-referred noise from 0.1 Hz to 10 Hz, as an RMS value. Without a figure for that band, use the one of the lowest data rate that covers it, and name the rate and the gain in `doc` |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |

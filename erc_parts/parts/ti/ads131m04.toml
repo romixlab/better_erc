@@ -5,6 +5,9 @@ SBAS890D = "Texas Instruments ADS131M04, SBAS890D, May 2021"
 name = "ADS131M04"
 match = ["ADS131M04*"]
 
+[part.figures]
+noise_low_frequency = { typ = 1.90e-6, doc = "SBAS890D table 7-1 p. 16, 250 SPS, gain 1" }
+
 [[part.pin]]
 names = ["DVDD"]
 abs_max = { volts = 3.9 }

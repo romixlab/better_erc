@@ -18,6 +18,13 @@
 
 **How to check.** For inductors in roles `Choke`, `BiasTee` and `EmiFilter`, take the frequency to block (the net class, the RF band in the project, the converter's switching frequency and harmonics) and report when it is above 0.7 × SRF (configurable).
 
+better_erc (`erc_checks/src/pas/pas_33.rs`) judges two places, where part data, a parts snapshot or the maker's series states the self-resonant frequency of the inductor:
+
+- **An inductor that feeds DC into a line with a signal.** The project states the bit rate or clock of the line, or of the net behind its coupling capacitor (`speed` in `[nets]`). Bits that alternate make half the bit rate, and the inductor must block at least that.
+- **An inductor between two rails with a switching converter on one side.** It must block the frequency of the converter. With several converters there, the slowest counts, and with converters on both sides nothing is reported.
+
+The finding comes when the frequency is above `srf_share` of the self-resonance. An inductor of unknown self-resonance is not reported.
+
 **Fix.** A smaller inductance with a higher SRF, an RF-rated part, or two inductors in series for broadband blocking.
 
 **References.** CC363; CC469.
