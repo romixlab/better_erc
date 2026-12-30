@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `LIB-18` reports mirrored footprints of packages with a tab: TO-252, TO-263, SOT-223.
+
 ## [0.35.0] - 2026-12-30
 
 ### Added
