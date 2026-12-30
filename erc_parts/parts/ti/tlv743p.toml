@@ -21,6 +21,19 @@ vih = { volts = 0.9 }
 vil = { volts = 0.35 }
 doc = "SBVS310C tables 6.1 and 6.3 p. 5, table 6.5 p. 6"
 
+[[part.required]]
+pins = ["OUT"]
+kind = "capacitor"
+to = "ground"
+optional = true
+doc = "SBVS310C section 8.1.1 p. 16"
+
+[[part.required.select]]
+param = "dielectric"
+any = ["class1", "class2"]
+says = "Use X5R- and X7R-type ceramic capacitors because these capacitors have minimal variation in value and equivalent series resistance (ESR) over temperature."
+doc = "SBVS310C section 8.1.1 p. 16"
+
 [[part.variant]]
 match = ["TLV74310P*"]
 figures.vout = { typ = 1.0, doc = "SBVS310C naming p. 20, orderable parts p. 25" }

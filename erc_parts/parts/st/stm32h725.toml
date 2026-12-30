@@ -112,6 +112,12 @@ to = "ground"
 value = { min = 100e-9, typ = 2.2e-6, doc = "DS13311 table 15 p. 119, 100 nF where the regulator is bypassed" }
 doc = "DS13311 table 15 p. 119, 100 nF where the regulator is bypassed"
 
+[[part.required.select]]
+param = "esr"
+max = 0.1
+says = "ESR of external capacitor < 100 mΩ"
+doc = "DS13311 table 15 p. 119"
+
 [[part.erratum]]
 id = "2.2.6"
 match = ["STM32H725??T*"]

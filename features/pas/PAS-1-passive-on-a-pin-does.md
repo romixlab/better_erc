@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pas/pas_1.rs
 ---
 
-Missing: inductors; most part entries state no selection yet.
+Missing: most part entries state no selection yet.

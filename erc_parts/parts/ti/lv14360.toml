@@ -67,6 +67,13 @@ any = ["class1", "class2"]
 says = "must be a high-quality ceramic type with an X7R or X5R grade dielectric for temperature stability"
 doc = "SNVSAZ1A p. 20, bootstrap capacitor selection"
 
+[[part.required.select]]
+param = "rated_voltage"
+min = 16.0
+prefer = true
+says = "TI recommends a ceramic capacitor with an X7R or X5R grade dielectric with a voltage rating of 16 V or greater"
+doc = "SNVSAZ1A p. 11"
+
 [[part.required]]
 pins = ["SS"]
 kind = "capacitor"

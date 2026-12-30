@@ -208,6 +208,9 @@ inventory::submit!(Registered(&Pas1));
 
 #[cfg(test)]
 mod tests {
+    use crate::Severity;
+    use crate::testing::{report_with, with_lock};
+
     #[test]
     fn kinds_the_datasheets_ask_for() {
         // U1's output has a Y5V capacitor alone, U4's bootstrap capacitor is Y5V, and the second order code of C7 at
@@ -219,6 +222,29 @@ mod tests {
                 "PAS-1:part C1|pin U1.1",
                 "PAS-1:part C5|pin U4.1",
                 "PAS-1:part C7|pin U6.1",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn parts_around_converters() {
+        // L1 has 120 mΩ where U1's datasheet recommends less than 70 mΩ, C34 at U3's VCC is rated for 10 V and C51 at
+        // U5's VBIAS for 16 V. Right: L2 with 45 mΩ, C44 with 25 V, C61 with 50 V; nothing is known of L3 and L4
+        let sch = "pas-1_converter_parts";
+        let report = report_with(&super::Pas1, sch, &with_lock(sch));
+        let mut found: Vec<(&str, Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.severity))
+            .collect();
+        found.sort_by_key(|(name, _)| *name);
+        assert_eq!(
+            found,
+            [
+                ("PAS-1:part C34|pin U3.6", Severity::Warning),
+                ("PAS-1:part C51|pin U5.3", Severity::Warning),
+                ("PAS-1:part L1|pin U1.3", Severity::Suggestion),
             ],
             "{found:?}"
         );

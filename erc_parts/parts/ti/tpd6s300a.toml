@@ -49,6 +49,12 @@ to = "ground"
 value = { typ = 0.1e-6, doc = "SLVSEL8 p. 4" }
 doc = "SLVSEL8 p. 4"
 
+[[part.required.select]]
+param = "rated_voltage"
+min = 35.0
+says = "The VBIAS pin requires a minimum 35-VDC rated capacitor."
+doc = "SLVSEL8 table 7.4 note 2 p. 7"
+
 # Inside: a transistor for each line of CC and SBU, Rd for a dead battery and two clamps
 [part.circuit]
 undervoltage = { VPWR = { min = 2.1, typ = 2.3, max = 2.5 }, doc = "SLVSEL8 p. 8" }

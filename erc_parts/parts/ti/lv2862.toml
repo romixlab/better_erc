@@ -39,6 +39,20 @@ to = { pin = "SW" }
 value = { min = 0.1e-6, max = 1e-6, doc = "SNVSA49B section 8.2.2.5.1 p. 13" }
 doc = "SNVSA49B p. 3"
 
+[[part.required.select]]
+param = "dielectric"
+any = ["class1", "class2"]
+prefer = true
+says = "A ceramic capacitor with an X7R or X5R grade dielectric with a voltage rating of 10 V or higher is recommended"
+doc = "SNVSA49B section 8.2.2.5.1 p. 13"
+
+[[part.required.select]]
+param = "rated_voltage"
+min = 10.0
+prefer = true
+says = "A ceramic capacitor with an X7R or X5R grade dielectric with a voltage rating of 10 V or higher is recommended"
+doc = "SNVSA49B section 8.2.2.5.1 p. 13"
+
 [[part.variant]]
 match = ["LV2862X*"]
 figures.frequency = { min = 560e3, typ = 770e3, max = 980e3, doc = "SNVSA49B table 6.5 p. 5" }
