@@ -22,9 +22,10 @@
 
 **How to check.** No pair-specific rules. For each ADC input, take the signal path and the reference path (`NET-25`): op-amps with their gain, current-sense amplifiers, dividers, the reference. Refer the error, the drift and the noise from 0.1 Hz to 10 Hz of each stage to the full scale of the converter with the class figure table (`CFG-8`). Report a stage that adds more than `dominance` (default 3×) times what a part marked as a [precision grade](../../part-database.md#precision-grades) adds, more than the converter itself adds and more than one step of the converter. A drift counts over `intent.ambient` of the project file, or over `temperature_swing` (default 30 K) from 25 °C without it. A typical figure of the precise part or of the converter counts three times where the datasheet gives no limit.
 
-- A part is wasted only when every chain it serves has such a stage. A reference that also feeds a connector or another circuit is not judged.
+- A part is wasted only when every chain it serves has such a stage. A reference that also feeds a connector or another circuit, directly or behind its buffer, is not judged.
 - A stage whose error alone is too large gives a suggestion, as a calibration removes it. A drift or a noise gives a warning.
 - The reference path is not judged where the sensor may move with the reference: a bridge or a thermistor divider fed from it.
+- A precision amplifier before a converter with a programmable gain is not compared with the reference path, as the netlist does not tell the gain.
 - A figure that the part data does not have is never guessed, and nothing is said about that quantity.
 
 **Fix.** Raise the weak stage to the chain's grade (a precision buffer, a quieter reference, a post-regulator, a jitter cleaner), or drop the precise part to the grade the chain can deliver (`ANA-25`).

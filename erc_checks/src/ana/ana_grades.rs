@@ -141,10 +141,29 @@ impl Grades {
                     !follows_itself && !outputs.contains(&net)
                 })
             });
-        let served = outputs.iter().flat_map(|net| net_pins(b, *net)).all(|pin| {
+        // What the part gives goes on through a buffer or a bead: whoever takes it behind one uses the part too
+        let onward: BTreeSet<NetId> = uses
+            .iter()
+            .flat_map(|g| [&g.chain.signal, &g.chain.reference])
+            .filter_map(|path| {
+                let at = path.stages.iter().position(|s| s.part == Some(part))?;
+                Some(path.stages.iter().take(at + 1).map(|s| s.output))
+            })
+            .flatten()
+            .collect();
+        // A diode from the way to a rail or to ground protects a pin and takes nothing
+        let is_clamp = |diode: PartId| {
+            b.part(diode).pins.iter().all(|pin| {
+                b.pin(*pin)
+                    .net
+                    .is_none_or(|net| cx.power().is_power_net(net) || onward.contains(&net))
+            })
+        };
+        let served = onward.iter().flat_map(|net| net_pins(b, *net)).all(|pin| {
             let other = b.pin(pin).part;
             let class = cx.classes().get(other);
             other == part
+                || (class.is_diode() && !class.is_led() && is_clamp(other))
                 || !cx.fitted(other)
                 || class.is_capacitor()
                 || class == PartClass::TestPoint
