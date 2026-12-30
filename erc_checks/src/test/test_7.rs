@@ -462,7 +462,7 @@ mod tests {
     }
 
     // J1 is 8 mm high, J2 2 mm, J3 8 mm and turned by 90 degrees, J4 8 mm on the back. 1.5 mm beside the bodies: TP1
-    // at J1, TP2 at J2 (right), TP3 at J3, TP5 on the other side than J4 (right). TP4 is 4 mm from J1 (right).
+    // at J1, TP2 at J2 (right), TP5 on the other side than J4 (right). TP3 is 2 mm from J3, TP4 4 mm from J1 (right).
     #[test]
     fn tall_parts() {
         let found = fingerprints(&super::Test7, "test-7_tall_parts");

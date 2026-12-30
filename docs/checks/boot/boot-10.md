@@ -32,11 +32,11 @@
 
 **How to check.** Read the configuration guide's pin table, and compare each pull with it: present, in the right direction and within the stated value. An open-drain output needs its resistor even if an MCU reads it, because the pull-up inside the MCU depends on firmware. For an input, another IC, a connector, a transistor or a latching switch on the net counts as a driver, and better_erc then stays quiet. A push button does not: it leaves the pin open at power-up. It knows only the families above: other FPGAs, such as AMD 7 series and Intel, need a `[[part.config_pins]]` table first, see [The part database](../../part-database.md#fpga-configuration-pins).
 
-A flash memory with its chip select on the configuration port says which mode the board needs. The mode pins are read at power-up: a pin without anything outside reads the level of its pull inside, and a connector or a button leaves the level to the resistors. A mode pin that another chip or a transistor can set has no certain level, and the finding then stays away unless the other mode pins decide it. A board without a flash on the configuration port is not judged: whether its mode pins fit the controller or the cable that loads the FPGA is left to the reader.
+A flash memory with its chip select on the configuration port says which mode the board needs. The mode pins are read at power-up: a pin without anything outside reads the level of its pull inside, and a connector or a button leaves the level to the resistors. A mode pin that another chip or a transistor can set has no certain level. Neither has one with a resistor too weak to be sure against the pull inside: above 8 kΩ for the T8, 6 kΩ for the iCE40 UltraPlus, 500 Ω for the ECP5. For the other iCE40 only a straight tie counts. The finding then stays away unless the other mode pins decide it. A board without a flash on the configuration port is not judged: whether its mode pins fit the controller or the cable that loads the FPGA is left to the reader.
 
 **Fix.** The pulls from the configuration guide's reference schematic, with values as stated there.
 
-**References.** Efinix T8 data sheet DST8 v5.1, tables 71 and 72; Efinix AN 006 "Configuring Trion FPGAs", table 5; Lattice FPGA-TN-02039 §4.6.1; Lattice FPGA-TN-02001 §5.
+**References.** Efinix T8 data sheet DST8 v5.1, tables 33, 36, 71 and 72; Lattice FPGA-DS-02008 tables 4.5 and 4.13; Efinix AN 006 "Configuring Trion FPGAs", table 5; Lattice FPGA-TN-02039 §4.6.1; Lattice FPGA-TN-02001 §5.
 
 <!-- berc:generated (written by `just book`) -->
 

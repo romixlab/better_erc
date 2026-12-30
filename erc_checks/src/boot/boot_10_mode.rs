@@ -128,7 +128,7 @@ fn levels<'c>(
         let [pin] = config_pins(cx, fpga, std::slice::from_ref(name))[..] else {
             continue;
         };
-        if let Some(read) = read(cx, pin, entry, modes.open, flashes) {
+        if let Some(read) = read(cx, pin, entry, modes, flashes) {
             out.insert(name.as_str(), read);
         }
     }
@@ -140,12 +140,12 @@ fn read(
     cx: &Ctx,
     pin: PinId,
     entry: &PartEntry,
-    open: StrapLevel,
+    modes: &ConfigModes,
     flashes: &BTreeSet<PartId>,
 ) -> Option<Read> {
     let at = |level, by| Some(Read { pin, level, by });
     let Some(net) = connected(cx, pin) else {
-        return at(open, BTreeSet::new());
+        return at(modes.open, BTreeSet::new());
     };
     let held = level(cx, net);
     if held.others(cx, pin).any(|p| {
@@ -156,7 +156,7 @@ fn read(
         return None;
     }
     if held.up.is_empty() && held.down.is_empty() {
-        return at(open, BTreeSet::new());
+        return at(modes.open, BTreeSet::new());
     }
     let share = held.share()?;
     let (level, ties) = if share >= HIGH_MIN {
@@ -167,18 +167,28 @@ fn read(
         return None;
     };
     let tie = Level::strongest(ties)?;
-    // A resistor against the level of the open pin has to be known, and strong enough where the guide gives a limit
-    if level != open {
+    // Against the pull inside, a resistor decides only below a limit that the part data states
+    if level != modes.open {
         let ohms = tie.ohms?;
-        let too_weak = entry.data.config_pins.iter().any(|group| {
-            group.pull_down_max.is_some_and(|max| ohms > max)
-                && config_pins(cx, cx.board().pin(pin).part, &group.pins).contains(&pin)
-        });
-        if too_weak {
+        if ohms > 0.0 && ohms > against_open_max(cx, pin, entry, modes)? {
             return None;
         }
     }
     at(level, tie.parts.iter().copied().collect())
+}
+
+/// The highest resistance that is sure to take a mode pin to the other level than the open one: the pin's own limit, else
+/// that of all mode pins; `None` when the part data has neither
+fn against_open_max(cx: &Ctx, pin: PinId, entry: &PartEntry, modes: &ConfigModes) -> Option<f64> {
+    let fpga = cx.board().pin(pin).part;
+    entry
+        .data
+        .config_pins
+        .iter()
+        .filter(|group| config_pins(cx, fpga, &group.pins).contains(&pin))
+        .find_map(|group| group.pull_down_max)
+        .filter(|_| modes.open == StrapLevel::High)
+        .or(modes.against_open_max)
 }
 
 /// Whether a part on a mode pin's net leaves its level to the resistors at power-up: nothing is plugged into a

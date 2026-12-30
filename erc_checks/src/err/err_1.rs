@@ -291,6 +291,19 @@ fn carries_signal(cx: &Ctx, part: PartId, net: NetId) -> bool {
     if cx.power().is_power_net(net) || b.net(net).kind == NetKind::Unconnected {
         return false;
     }
+    on_line(cx, part, net).into_iter().any(|other| {
+        let class = cx.classes().get(other);
+        class.is_ic()
+            || class.is_transistor()
+            || class.is_connector()
+            || class.is_switch()
+            || class.is_led()
+    })
+}
+
+/// The other fitted parts on a net and behind its series parts, no rail in between
+pub(super) fn on_line(cx: &Ctx, part: PartId, net: NetId) -> BTreeSet<PartId> {
+    let b = cx.board();
     cx.conduction()
         .reach(cx.power(), net, Mode::Dc, LINE)
         .iter()
@@ -299,16 +312,8 @@ fn carries_signal(cx: &Ctx, part: PartId, net: NetId) -> bool {
         .chain([net])
         .flat_map(|net| net_pins(b, net))
         .map(|pin| b.pin(pin).part)
-        .any(|other| {
-            let class = cx.classes().get(other);
-            other != part
-                && cx.fitted(other)
-                && (class.is_ic()
-                    || class.is_transistor()
-                    || class.is_connector()
-                    || class.is_switch()
-                    || class.is_led())
-        })
+        .filter(|other| *other != part && cx.fitted(*other))
+        .collect()
 }
 
 /// The bus pins that share their nets with other ICs, when the reset pin rises with the supply: no capacitor and no
@@ -429,5 +434,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_phy_behind_series_resistors() {
+        // U1: 33 Ω in the MII lines on PC2_C and PC3_C
+        let found = crate::testing::fingerprints(&super::Err1, "err-1_mii_series_resistors");
+        assert_eq!(found, ["ERR-1:part U1"], "{found:?}");
     }
 }

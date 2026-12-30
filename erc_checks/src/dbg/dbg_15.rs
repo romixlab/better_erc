@@ -56,7 +56,7 @@ struct Pair {
 }
 
 fn unreadable(cx: &Ctx, mcu: PartId, builds: &[View]) -> Option<Finding> {
-    if has_id_memory(cx, mcu) {
+    if has_id_memory(cx, mcu, builds) {
         return None;
     }
     let served = served(cx, mcu);
@@ -108,17 +108,18 @@ fn other_type(x: &View, y: &View, part: PartId) -> bool {
     !a.starts_with(&b) && !b.starts_with(&a)
 }
 
-/// Whether an EEPROM or FRAM is on the MCU's nets: production can write the build into it
-fn has_id_memory(cx: &Ctx, mcu: PartId) -> bool {
+/// Whether an EEPROM or FRAM that every build has is on the MCU's nets: production can write the build into it
+fn has_id_memory(cx: &Ctx, mcu: PartId, builds: &[View]) -> bool {
     let b = cx.board();
     ports(cx, mcu).into_keys().any(|net| {
         net_pins(b, net).any(|pin| {
+            let part = b.pin(pin).part;
             matches!(
-                cx.classes().get(b.pin(pin).part),
+                cx.classes().get(part),
                 PartClass::Memory {
                     kind: Some(MemoryKind::Eeprom | MemoryKind::Fram)
                 }
-            )
+            ) && builds.iter().all(|build| build.fitted(part))
         })
     })
 }
@@ -230,5 +231,12 @@ mod tests {
         // differs), U6 of another type beside an EEPROM on U5
         let found = crate::testing::fingerprints(&super::Dbg15, "dbg-15_values");
         assert_eq!(found, ["DBG-15:part U1"], "{found:?}");
+    }
+
+    #[test]
+    fn an_unfitted_memory_holds_no_build() {
+        // U5 enables U6, of another type in each build, and neither build fits the EEPROM U7
+        let found = crate::testing::fingerprints(&super::Dbg15, "dbg-15_unfitted_memory");
+        assert_eq!(found, ["DBG-15:part U5"], "{found:?}");
     }
 }

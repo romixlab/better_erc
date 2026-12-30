@@ -852,6 +852,15 @@ impl Problems<'_> {
             "config_modes.flash_select",
             std::slice::from_ref(&modes.flash_select),
         );
+        if modes
+            .against_open_max
+            .is_some_and(|m| !m.is_finite() || m <= 0.0)
+        {
+            self.add(
+                "config_modes.against_open_max",
+                "not a resistance above zero",
+            );
+        }
         if modes.modes.is_empty() {
             self.add("config_modes.mode", "no mode");
         }
@@ -1909,6 +1918,7 @@ doc = "DS1 table 4 p. 3"
         let tables = r#"[part.config_modes]
 flash_select = "SS"
 open = "high"
+against_open_max = 8000.0
 doc = "DS1 table 9 p. 12"
 
 [[part.config_modes.mode]]
@@ -1928,6 +1938,10 @@ low = ["SS"]
         assert_eq!(errors, []);
         let modes = entries[0].data.config_modes.as_ref().unwrap();
         assert_eq!(modes.modes[1].low, ["SS"]);
+        assert_eq!(modes.against_open_max, Some(8000.0));
+        let (entries, errors) = errors_of(&text.replacen("max = 8000.0", "max = 0.0", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("against_open_max"), "{errors:?}");
         let (entries, errors) = errors_of(&text.replacen("low = [\"SS\"]", "low = [\"M0\"]", 1));
         assert_eq!(entries, 0);
         assert!(

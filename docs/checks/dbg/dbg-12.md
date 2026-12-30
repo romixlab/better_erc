@@ -22,7 +22,7 @@
 
 **How to check.** better_erc lists candidates for a reviewer or an LLM to rank; the decision stays with a person. All places of a board are one candidate that names the parts. There are two kinds:
 
-- a channel in use of a translator that finds the direction by itself or is a pass gate, with no resistor or jumper footprint from one side to the other. A translator with a direction pin and a buffer are left out.
+- a channel in use of a translator that finds the direction by itself or is a pass gate, with no resistor or jumper footprint from one side to the other. An array that only pulls up both sides is no such footprint. A translator with a direction pin and a buffer are left out.
 - a strap pin that is tied straight to a rail or ground, with no resistor between. A strap with a pull is left out, because that resistor can move.
 
 A signal that may need inverting, and a net to a part that is new to the team, are not in a schematic.
