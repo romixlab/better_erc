@@ -12,7 +12,7 @@
 
 **Example.** A changeover relay puts a 24 V motor on the supply to run and on ground to brake. At the first stop under full load the arc reaches the ground contact, and the relay is welded.
 
-**How to check.** The pole comes from the part data, from the contact numbers of EN 50005 (11, 12 and 14 beside a coil at A1 and A2), or from the symbol of a switch. A fixed contact counts straight on the supply or ground, or behind a fuse or a ferrite. From `arc_volts` (10 V) between the two contacts it is reported. Below that, only with a stated `current` of the load from `arc_amperes` (0.1 A). At a higher voltage a load below that current, stated or set by resistors alone, is left out: ECSS is stricter there. A resistor in either fixed contact limits the arc, and a supply of unknown voltage decides nothing, so both are left out too.
+**How to check.** The pole comes from the part data, from the contact numbers of EN 50005 (11, 12 and 14 beside a coil at A1 and A2), or from the symbol of a switch. A fixed contact counts straight on the supply or ground, or behind a fuse or a ferrite. From `arc_volts` (10 V) between the two contacts it is reported. Below that, only with a stated `current` of the load from `arc_amperes` (0.1 A). At a higher voltage a load below that current, stated or set by resistors alone, is left out: ECSS is stricter there. The gate of a MOSFET and a logic input take no current. A resistor in either fixed contact limits the arc, and a supply of unknown voltage decides nothing, so both are left out too.
 
 Some relays are made for reversing motors, and their datasheets say so, usually for 12 V. Waive the finding with the place in the datasheet.
 
