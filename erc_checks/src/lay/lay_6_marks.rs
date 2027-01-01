@@ -213,11 +213,7 @@ pub(super) fn box_on(f: &Footprint, kind: LayerKind) -> Option<Rect> {
 
 /// The box around drawn shapes of a footprint in its own frame
 fn box_of<'f>(f: &Footprint, shapes: impl Iterator<Item = &'f Shape>) -> Option<Rect> {
-    Rect::around(
-        shapes
-            .flat_map(|s| polyline(&s.geom))
-            .map(|p| local(f, p)),
-    )
+    Rect::around(shapes.flat_map(|s| polyline(&s.geom)).map(|p| local(f, p)))
 }
 
 /// Whether a point of the board is inside a box of the footprint's own frame, not on its edge

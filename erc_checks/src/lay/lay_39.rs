@@ -445,7 +445,11 @@ mod tests {
         let listed: Vec<&str> = listed.collect();
         assert_eq!(listed, ["LAY-39:part J1", "LAY-39:part J2"]);
         let notes: Vec<&str> = report.notes.iter().map(|n| n.message.as_str()).collect();
-        let said = |part: &str| notes.iter().any(|n| n.contains(&format!("body of {part} ends")));
+        let said = |part: &str| {
+            notes
+                .iter()
+                .any(|n| n.contains(&format!("body of {part} ends")))
+        };
         assert!(said("J4"), "{notes:?}");
         assert!(!said("J3"), "{notes:?}");
     }

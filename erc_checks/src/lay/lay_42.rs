@@ -338,12 +338,7 @@ fn has_heights(board: &BoardCopper) -> bool {
 }
 
 /// The finding for one fast net or pair beside the lines of one connector, or beside a line of several
-fn finding(
-    cx: &Ctx,
-    connectors: &BTreeSet<PartId>,
-    rule: Rule,
-    all: &[Beside],
-) -> Option<Finding> {
+fn finding(cx: &Ctx, connectors: &BTreeSet<PartId>, rule: Rule, all: &[Beside]) -> Option<Finding> {
     let b = cx.board();
     let layout = b.layout.as_ref()?;
     let u = cx.units();
