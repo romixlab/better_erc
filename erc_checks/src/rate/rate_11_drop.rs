@@ -11,7 +11,7 @@ use erc_model::{NetId, PartId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 /// The voltage lost in a part in front of a net
-pub(super) struct Drop {
+pub(super) struct SeriesDrop {
     part: PartId,
     current: Stated,
     ohms: f64,
@@ -19,10 +19,10 @@ pub(super) struct Drop {
     source: Provenance,
 }
 
-impl Drop {
+impl SeriesDrop {
     /// The part in series in front of a net. `None` when the voltage is stated or made at the net itself, when the
     /// project states no current, and when the resistance or the way of the current is not known.
-    pub(super) fn in_front_of(cx: &Ctx, net: NetId) -> Option<Drop> {
+    pub(super) fn in_front_of(cx: &Ctx, net: NetId) -> Option<SeriesDrop> {
         match cx.power_tree().voltage(net)?.value.1 {
             VoltageBy::Name | VoltageBy::Passed(_) => {}
             VoltageBy::Project | VoltageBy::FixedOutput(_) | VoltageBy::Divider(_) => return None,
@@ -71,7 +71,7 @@ impl Drop {
 }
 
 /// The load switch whose output the net is
-fn load_switch(cx: &Ctx, net: NetId) -> Option<Drop> {
+fn load_switch(cx: &Ctx, net: NetId) -> Option<SeriesDrop> {
     let switch = cx
         .power_tree()
         .made_by(net)
@@ -82,7 +82,7 @@ fn load_switch(cx: &Ctx, net: NetId) -> Option<Drop> {
         .data
         .figures
         .get("on_resistance")?;
-    Some(Drop {
+    Some(SeriesDrop {
         part: switch.part,
         current: output_current(cx, switch.part, net)?,
         ohms: figure.max?,
@@ -91,7 +91,7 @@ fn load_switch(cx: &Ctx, net: NetId) -> Option<Drop> {
 }
 
 /// A part with two ends in the supply, or a transistor, that feeds the net
-fn series(cx: &Ctx, part: PartId, net: NetId) -> Option<Drop> {
+fn series(cx: &Ctx, part: PartId, net: NetId) -> Option<SeriesDrop> {
     let element = cx
         .conduction()
         .edges_at(net)
@@ -122,7 +122,7 @@ fn series(cx: &Ctx, part: PartId, net: NetId) -> Option<Drop> {
         Element::Transistor { .. } => switched_current(cx, part)?,
         _ => series_current(cx, part)?,
     };
-    (ohms > 0.0 && through.to == net).then_some(Drop {
+    (ohms > 0.0 && through.to == net).then_some(SeriesDrop {
         part,
         current: through.stated,
         ohms,

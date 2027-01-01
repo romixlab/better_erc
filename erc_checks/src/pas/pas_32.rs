@@ -37,7 +37,7 @@ static META: CheckMeta = CheckMeta {
             name: "unshielded",
             default: 10.0,
             unit: "mm",
-            doc: "how far an unshielded inductor stays from a sensitive part, from pad edge to pad edge",
+            doc: "how far an unshielded inductor stays from a sensitive part or another unshielded inductor, from pad edge to pad edge",
             choices: &[],
         },
         Param {

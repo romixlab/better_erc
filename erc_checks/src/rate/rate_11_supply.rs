@@ -2,7 +2,7 @@
 //! limits the part database states for the supply pins on it. `RATE-12` takes the regulators ([`is_regulator`]),
 //! `RATE-11` every other part, so no part is reported by both. `PIN-9` reads the absolute maximums here.
 
-use super::rate_11_drop::Drop;
+use super::rate_11_drop::SeriesDrop;
 use crate::component::SAME_REL;
 use crate::meta::{CheckMeta, Severity};
 use crate::{Ctx, Finding};
@@ -170,7 +170,7 @@ pub(crate) struct Supply {
     /// The voltage across the part, the lowest one behind what is lost on the way
     volts: Span,
     /// What a part in series with the supply takes off it
-    drop: Option<Drop>,
+    drop: Option<SeriesDrop>,
     limits: Limits,
 }
 
@@ -205,8 +205,8 @@ pub(crate) fn supplies(cx: &Ctx, part: PartId) -> Vec<Supply> {
         .into_iter()
         .filter_map(|(net, limits)| {
             let rail = cx.power_tree().voltage(net)?.value.0;
-            let drop = Drop::in_front_of(cx, net);
-            let lost = drop.as_ref().map_or(0.0, Drop::volts);
+            let drop = SeriesDrop::in_front_of(cx, net);
+            let lost = drop.as_ref().map_or(0.0, SeriesDrop::volts);
             (rail.min >= 0.0).then_some(Supply {
                 part,
                 net,
