@@ -37,6 +37,7 @@ members = [
     "erc_model",
     "erc_parts",
     "erc_puck",
+    "erc_site",
     "erc_step",
     "erc_fake_mx3",
     "paint_canvas",

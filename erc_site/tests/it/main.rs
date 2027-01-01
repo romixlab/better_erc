@@ -1,0 +1,40 @@
+//! What the site shows against what the checker says.
+
+use erc_site::demo::Demo;
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+
+fn website() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../website")
+}
+
+/// Each `demo.toml` states which checks report with each option; the checker has the last word
+#[test]
+fn demos_agree_with_the_checker() {
+    let mut wrong = Vec::new();
+    for demo in Demo::all(&website()).unwrap() {
+        wrong.extend(demo.open().unwrap().disagreements().unwrap());
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The text of the pages is filled from the recordings, so a finding that a page names and no run gives fails here
+#[test]
+fn pages_fill() {
+    let repo = website().join("..");
+    let site = erc_site::pages::Site::read(&repo).unwrap();
+    let pages = site.pages().unwrap();
+    for (path, html) in &pages {
+        assert!(!html.contains("{{"), "{} has a slot left", path.display());
+    }
+}
+
+/// An option that names what the demo does not have is an error, not the good option
+#[test]
+fn an_unknown_option_is_refused() {
+    let demo = Demo::load(&website().join("demos/pump-controller")).unwrap();
+    let at = |c: &str, o: &str| BTreeMap::from([(c.to_owned(), o.to_owned())]);
+    assert!(demo.setting(&at("pu", "470")).is_ok());
+    assert!(demo.setting(&at("pu", "471")).is_err());
+    assert!(demo.setting(&at("pull", "470")).is_err());
+}

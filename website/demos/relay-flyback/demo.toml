@@ -1,0 +1,26 @@
+title = "Where does the current go?"
+summary = "A relay coil keeps its current going when the transistor turns off. Choose a way for it, or leave the transistor to it."
+checks = ["DRV-9"]
+
+[[control]]
+id = "d"
+label = "Against the kick"
+kind = "choice"
+start = "none"
+good = "right"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["DRV-9"]
+sheet = { remove = ["D1", "R2", "C1"] }
+
+[[control.option]]
+id = "rc"
+label = "100 Ω and 100 nF"
+sheet = { remove = ["D1"] }
+
+[[control.option]]
+id = "right"
+label = "across the coil"
+sheet = { remove = ["R2", "C1"] }

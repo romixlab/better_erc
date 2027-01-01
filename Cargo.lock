@@ -2287,6 +2287,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "erc_site"
+version = "0.37.0"
+dependencies = [
+ "erc_checks",
+ "erc_kicad",
+ "erc_model",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
 name = "erc_step"
 version = "0.37.0"
 dependencies = [

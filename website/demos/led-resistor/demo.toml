@@ -1,0 +1,111 @@
+title = "How bright is too bright?"
+summary = "Pick the resistor of an indicator LED, from none at all to far too much light."
+checks = ["DRV-17", "RATE-10", "RATE-7"]
+
+[[control]]
+id = "r"
+label = "Series resistor"
+kind = "range"
+start = "none"
+good = "4.7k"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["DRV-17"]
+sheet = { remove = ["R1"], net = [{ at = [109.22, 93.98], to = "+5V" }] }
+
+[[control.option]]
+id = "22"
+label = "22 Ω"
+finds = ["RATE-10"]
+sheet = { value = { R1 = "22" } }
+
+[[control.option]]
+id = "47"
+label = "47 Ω"
+finds = ["RATE-10"]
+sheet = { value = { R1 = "47" } }
+
+[[control.option]]
+id = "68"
+label = "68 Ω"
+finds = ["RATE-10"]
+sheet = { value = { R1 = "68" } }
+
+[[control.option]]
+id = "100"
+label = "100 Ω"
+finds = ["RATE-7"]
+sheet = { value = { R1 = "100" } }
+
+[[control.option]]
+id = "150"
+label = "150 Ω"
+finds = ["RATE-7"]
+sheet = { value = { R1 = "150" } }
+
+[[control.option]]
+id = "220"
+label = "220 Ω"
+finds = ["RATE-7"]
+sheet = { value = { R1 = "220" } }
+
+[[control.option]]
+id = "330"
+label = "330 Ω"
+finds = ["RATE-7"]
+sheet = { value = { R1 = "330" } }
+
+[[control.option]]
+id = "470"
+label = "470 Ω"
+sheet = { value = { R1 = "470" } }
+
+[[control.option]]
+id = "1k"
+label = "1 kΩ"
+
+[[control.option]]
+id = "2.2k"
+label = "2.2 kΩ"
+sheet = { value = { R1 = "2.2k" } }
+
+[[control.option]]
+id = "4.7k"
+label = "4.7 kΩ"
+sheet = { value = { R1 = "4.7k" } }
+
+[[control.option]]
+id = "10k"
+label = "10 kΩ"
+sheet = { value = { R1 = "10k" } }
+
+[[control]]
+id = "v"
+label = "Supply"
+kind = "choice"
+start = "5"
+good = "5"
+
+[[control.option]]
+id = "3.3"
+label = "3.3 V"
+sheet = { net = [{ at = [63.5, 78.74], to = "+3V3" }, { at = [109.22, 66.04], to = "+3V3" }] }
+
+[[control.option]]
+id = "5"
+label = "5 V"
+
+[[control.option]]
+id = "12"
+label = "12 V"
+sheet = { net = [{ at = [63.5, 78.74], to = "+12V" }, { at = [109.22, 66.04], to = "+12V" }] }
+
+[[expect]]
+at = { r = "220", v = "12" }
+finds = ["RATE-10"]
+
+[[expect]]
+at = { r = "100", v = "3.3" }
+finds = ["RATE-7"]
