@@ -1,5 +1,7 @@
 //! `LAY-23` Silk over pads, text too small, bottom text not mirrored
 
+mod legend;
+
 use super::lay_6_marks::{places, polyline};
 use super::{NM_PER_MM, side_name};
 use crate::meta::*;
@@ -41,7 +43,14 @@ static META: CheckMeta = CheckMeta {
             name: "overlap",
             default: 0.2,
             unit: "mm",
-            doc: "length of a silk line on a pad from which it counts",
+            doc: "length of a silk line on a pad or an open via from which it counts",
+            choices: &[],
+        },
+        Param {
+            name: "line_width",
+            default: 0.1,
+            unit: "mm",
+            doc: "least width of a silk line, and of the lines of a silk text, that the fab prints",
             choices: &[],
         },
     ],
@@ -431,7 +440,9 @@ impl Check for Lay23 {
     /// Silk lines that run over at least `overlap` of a pad open in the solder mask, and silk texts placed on one:
     /// a finding per library footprint that draws them, one for its own pads and one for pads of others, and one
     /// for the board's own silk. Silk texts lower than `text_height`, in one finding. Texts on the silk or copper
-    /// of a side that read backwards from it, in one finding per side.
+    /// of a side that read backwards from it, in one finding per side. Silk lines over vias that the mask leaves
+    /// open, and silk thinner than `line_width`, in one finding each. Designators nearer to another part than to
+    /// their own are one candidate.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -440,6 +451,9 @@ impl Check for Lay23 {
             .into_iter()
             .map(|(owner, group)| pads_finding(cx, layout, owner, &group))
             .chain(small(cx, layout))
+            .chain(legend::thin(cx, layout))
+            .chain(legend::on_vias(cx, layout))
+            .chain(legend::astray(cx, layout))
             .chain(
                 Side::BOTH
                     .into_iter()
@@ -476,6 +490,22 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    // R2: its designator stands beside C1. R3: silk lines of 0.08 mm, and so are the lines of the text REV A. A silk
+    // line of the board crosses an open via. Right: R1 and C1, and the silk line over a via under the mask.
+    #[test]
+    fn thin_silk_open_vias_and_stray_designators() {
+        let sheet = "lay-23_silk_lines";
+        let report = crate::testing::report_with(&super::Lay23, sheet, &with_project(sheet));
+        let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(messages.len(), 2, "{messages:?}");
+        for part in ["down to 0.08 mm", "over 1 open via"] {
+            assert!(messages.iter().any(|m| m.contains(part)), "{messages:?}");
+        }
+        let listed: Vec<&str> = report.candidates.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(listed.len(), 1, "{listed:?}");
+        assert!(listed[0].contains("R2 (beside C1)"), "{listed:?}");
     }
 
     #[test]

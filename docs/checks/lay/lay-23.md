@@ -12,19 +12,25 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Silk lines and texts of the board and its footprints, the pads open in the solder mask, and the height and mirror flag of texts.
+**Looks at.** Silk lines and texts of the board and its footprints, the pads and vias open in the solder mask, the width of silk lines, the height and mirror flag of texts, and where the designators stand.
 
-**What it catches.** Silkscreen on pads (clipped by the fab, or printed on solderable copper), silk text below the fab's minimum height, and text that reads backwards: not mirrored on the bottom side, or mirrored on the top.
+**What it catches.** Silkscreen on pads (clipped by the fab, or printed on solderable copper), silk text below the fab's minimum height, text that reads backwards: not mirrored on the bottom side, or mirrored on the top, silk lines over open vias or thinner than the fab prints, and a designator beside another part.
 
 **Why it matters.** Silk on a pad hinders soldering; the fab clips it, so the reference designator or pin-1 mark the designer counted on disappears. Text below the minimum becomes an illegible smear. Unmirrored bottom text is a sign the item is on the wrong layer or was flipped by hand.
 
 **Example.** Reference designators at 0.6 mm height with 0.1 mm lines, sent to a fab whose minimum is 1.0 mm text and 0.15 mm lines: the assembly house sees blurred blobs and works from the drawing only.
 
-**How to check.** Follow each silk line and count its length on a pad that is open in the mask on that side: from `overlap` on, it is reported, once per library footprint that draws it, apart for its own pads and for pads of others. A text counts when its anchor lies on a pad. Silk texts lower than `text_height` are one finding for the board. Texts on the silk or outer copper of a side that read backwards from it are one finding per side. A footprint kept out of the BOM, such as a logo of silk and copper, may draw over its own pads. The 0.2 mm of `overlap` is a chosen value.
+**How to check.** Follow each silk line and count its length on a pad that is open in the mask on that side: from `overlap` on, it is reported, once per library footprint that draws it, apart for its own pads and for pads of others. A text counts when its anchor lies on a pad. Silk texts lower than `text_height` are one finding for the board. Texts on the silk or outer copper of a side that read backwards from it are one finding per side. A footprint kept out of the BOM, such as a logo of silk and copper, may draw over its own pads.
 
-**Fix.** Keep silk clear of pads (KLC asks for 0.2 mm), text at or above the fab's minimum, bottom text mirrored.
+Silk lines that run over a via for `overlap` or more are one finding for the board. Only a via that the board file says is free of solder mask counts. Lines and texts drawn thinner than `line_width` are one finding too. Its default of 0.1 mm is the least width of KLC F5.1, since the KiCad libraries draw at 0.12 mm. Raise it for a fab that asks for more, such as 0.15 mm. The edge of a filled area does not count.
 
-**References.** KLC F5.1 (silkscreen line width 0.10 to 0.15 mm, never over pads, 0.2 mm recommended clearance); JLCPCB capabilities (legend: minimum line width 0.15 mm, minimum text height 1.0 mm, pad to silkscreen 0.15 mm).
+A designator is a candidate when its anchor is nearer to another part on the same side than to its own, by more than 0.25 mm (a chosen value). A part is the box around its fab outline and its pads. A part that stands around the designator's own part, such as a module, is left out.
+
+The 0.2 mm of `overlap` is a chosen value.
+
+**Fix.** Keep silk clear of pads (KLC asks for 0.2 mm), text at or above the fab's minimum, bottom text mirrored, designators beside their own parts.
+
+**References.** KLC F5.1 (silkscreen line width 0.10 to 0.15 mm, never over pads, 0.2 mm recommended clearance); JLCPCB capabilities (legend: minimum line width 0.15 mm, minimum text height 1.0 mm, pad to silkscreen 0.15 mm); Altair PollEx DFM, *Min silk width* and *U-name overlap*.
 
 <!-- berc:generated (written by `just book`) -->
 
