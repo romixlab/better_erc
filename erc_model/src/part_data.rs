@@ -1408,6 +1408,18 @@ pub struct PcieLanes {
     pub doc: String,
 }
 
+/// Differential inputs without a bias of their own: behind coupling capacitors they need one from outside
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct UnbiasedInputs {
+    /// The pairs, positive then negative pin, by name
+    pub pairs: Vec<[String; 2]>,
+    /// The pin that gives the bias voltage for them, by name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference: Option<String>,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1531,6 +1543,9 @@ pub struct PartData {
     /// Its PCIe lanes
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pcie_lanes: Option<PcieLanes>,
+    /// Its differential inputs that have no bias of their own
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unbiased_inputs: Option<UnbiasedInputs>,
 }
 
 /// The transformer or coupled inductor of a switching converter

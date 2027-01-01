@@ -900,6 +900,14 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/ti/cdce913.toml"),
     ),
     (
+        "ti/cdclvd1204.toml",
+        include_str!("../../parts/ti/cdclvd1204.toml"),
+    ),
+    (
+        "ti/cdclvp1204.toml",
+        include_str!("../../parts/ti/cdclvp1204.toml"),
+    ),
+    (
         "ti/csd23382f4.toml",
         include_str!("../../parts/ti/csd23382f4.toml"),
     ),

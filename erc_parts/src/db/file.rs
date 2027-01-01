@@ -14,7 +14,7 @@ use erc_model::part_data::{
     OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice,
     PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind,
     RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow,
-    SupplyOrder, TapSupply, UsbHub,
+    SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -129,6 +129,8 @@ struct PartTable {
     function_clocks: Vec<FunctionClock>,
     #[serde(default)]
     pcie_lanes: Option<PcieLanes>,
+    #[serde(default)]
+    unbiased_inputs: Option<UnbiasedInputs>,
 }
 
 /// One `[[part.variant]]` table
@@ -633,6 +635,7 @@ impl Problems<'_> {
                 rail_clamps: part.rail_clamps,
                 function_clocks: part.function_clocks,
                 pcie_lanes: part.pcie_lanes,
+                unbiased_inputs: part.unbiased_inputs,
             },
             variants,
         }
@@ -1067,6 +1070,14 @@ impl Problems<'_> {
                 self.add("pcie_lanes.rate_max", "not a PCIe rate in transfers per second");
             }
             self.doc("pcie_lanes", &lanes.doc);
+        }
+        if let Some(inputs) = &part.unbiased_inputs {
+            let names: Vec<String> = inputs.pairs.iter().flatten().cloned().collect();
+            self.names("unbiased_inputs.pairs", &names);
+            if let Some(reference) = &inputs.reference {
+                self.names("unbiased_inputs.reference", std::slice::from_ref(reference));
+            }
+            self.doc("unbiased_inputs", &inputs.doc);
         }
     }
 
@@ -1664,7 +1675,8 @@ doc = "DS1 p. 10"
              [[part.gpio_limit]]\nnames = [\"IO34\"]\nlimit = \"input_only\"\ndoc = \"DS1 p. 3\"\n\n\
              [[part.function_clock]]\nfunction = \"USB\"\nfrequencies = [12e6]\npins = [\"DP\"]\n\
              doc = \"DS1 p. 4\"\n\n\
-             [part.pcie_lanes]\nrate_max = 8e9\ndoc = \"DS1 p. 1\"\n"
+             [part.pcie_lanes]\nrate_max = 8e9\ndoc = \"DS1 p. 1\"\n\n\
+             [part.unbiased_inputs]\npairs = [[\"INP\", \"INN\"]]\nreference = \"VREF\"\ndoc = \"DS1 p. 5\"\n"
         );
         let mut errors = Vec::new();
         let entries = read("ex.toml", &text, &mut errors);
@@ -1678,6 +1690,15 @@ doc = "DS1 p. 10"
         assert!(entries[0].data_of("EX100S-1").spread_spectrum.is_some());
         assert_eq!(plain.function_clocks[0].frequencies, [12e6]);
         assert_eq!(plain.pcie_lanes.as_ref().unwrap().rate_max, 8e9);
+        assert_eq!(
+            plain.unbiased_inputs.as_ref().unwrap().pairs,
+            [["INP".to_owned(), "INN".to_owned()]]
+        );
+        let (_, errors) = errors_of(&text.replace("[[\"INP\", \"INN\"]]", "[]"));
+        assert!(
+            errors.iter().any(|e| e.contains("unbiased_inputs.pairs")),
+            "{errors:?}"
+        );
         let (_, errors) = errors_of(&text.replace("rate_max = 8e9", "rate_max = 8.0"));
         assert!(
             errors.iter().any(|e| e.contains("pcie_lanes.rate_max")),

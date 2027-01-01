@@ -553,6 +553,19 @@ doc = "SPRSP92F section 1 p. 2"
 
 Leave the table out for a part whose rate depends on its configuration, such as an FPGA.
 
+## Inputs without a bias of their own
+
+`[part.unbiased_inputs]` lists differential inputs that need a bias from outside when coupling capacitors are in their lines.
+
+```toml
+[part.unbiased_inputs]
+pairs = [["INP0", "INN0"], ["INP1", "INN1"]]
+reference = "VAC_REF"
+doc = "SCAS898C section 7.4.2 p. 11"
+```
+
+`reference` is the pin that gives the bias voltage. Leave it out if the part has none. Leave the table out for a part that biases its inputs inside, or whose datasheet does not say.
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.
