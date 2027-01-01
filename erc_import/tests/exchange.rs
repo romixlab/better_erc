@@ -6,7 +6,7 @@
 
 use erc_import::Registry;
 use erc_model::layout::{Layout, StackupRole};
-use erc_model::{Board, DirFiles, ImportError, ImportOptions, Source};
+use erc_model::{Board, DirFiles, ImportError, ImportOptions, NetKind, Source};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
@@ -133,7 +133,9 @@ fn facts(board: &Board) -> BTreeSet<String> {
         let drill = p.drill.as_ref()?;
         Some(format!("hole at {} {}: {drill:?}", p.at.x, p.at.y))
     });
-    let nets = board.nets.iter().flat_map(|net| {
+    // KiCad exports a pin without a connection with no net at all
+    let connected = board.nets.iter().filter(|n| n.kind != NetKind::Unconnected);
+    let nets = connected.flat_map(|net| {
         let pins = net.pins.iter().map(|pin| board.pin_name(*pin));
         pins.map(|pin| format!("{pin} on {}", net.name))
     });
