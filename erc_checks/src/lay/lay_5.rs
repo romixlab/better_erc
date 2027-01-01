@@ -1,11 +1,11 @@
 //! `LAY-5` Ground pours joined by too few stitching vias
 
-use super::copper::{Copper, Groups, Pour, is_teardrop, pad_copper};
-use super::lay_12::holds;
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::copper::{Copper, Groups, Pour, is_teardrop, pad_copper};
+use erc_analysis::board::holds;
 use erc_model::layout::{Layer, LayerRole, Layout, Pt, StackupRole};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};

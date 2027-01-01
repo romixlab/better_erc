@@ -1,10 +1,10 @@
 //! `LAY-13` Track barely touching a via or pad
 
-use super::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest};
 use crate::meta::*;
 use crate::text::{first_of, pin_list};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest};
 use erc_model::layout::{Layer, LayerKind, LayerRole, Layout, Pad, Pt, Track, Via};
 use erc_model::{PinId, Provenance, Subject, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};

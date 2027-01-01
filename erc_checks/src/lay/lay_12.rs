@@ -1,11 +1,12 @@
 //! `LAY-12` Big through-hole pad in a plane without thermal relief
 
 use super::NM_PER_MM;
-use super::copper::{Pour, is_teardrop};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layer, LayerRole, Layout, Pad, Pt, Zone};
+use erc_analysis::board::copper::{Pour, is_teardrop};
+use erc_analysis::board::{TEARDROP, holds};
+use erc_model::layout::{Footprint, Layer, LayerRole, Layout, Pad, Zone};
 use erc_model::{PartClass, PartId, PinId, Provenance, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -40,21 +41,6 @@ static META: CheckMeta = CheckMeta {
 
 /// KiCad's zone connection setting for a solid one, on a pad or a footprint
 const SOLID: i32 = 2;
-
-/// How KiCad names the zones it makes for teardrops
-pub(super) const TEARDROP: &str = "$teardrop";
-
-/// Whether `at` is inside the outline (an even-odd count of the edges to its right)
-pub(super) fn holds(outline: &[Pt], at: Pt) -> bool {
-    let next = outline.iter().cycle().skip(1);
-    let crossed = outline.iter().zip(next).filter(|(a, b)| {
-        (a.y > at.y) != (b.y > at.y) && {
-            let along = (at.y - a.y) as f64 / (b.y - a.y) as f64;
-            (at.x as f64) < a.x as f64 + along * (b.x - a.x) as f64
-        }
-    });
-    crossed.count() % 2 == 1
-}
 
 /// The zone that fills around the pad on a layer: the one of the highest priority over the pad's centre. `None`
 /// where a rule area keeps copper out. Teardrops lie over the zone they belong to and do not count.
@@ -259,8 +245,8 @@ inventory::submit!(Registered(&Lay12));
 
 #[cfg(test)]
 mod tests {
-    use super::holds;
     use crate::testing::{report_with, with_project};
+    use erc_analysis::board::holds;
     use erc_model::pt_mm;
 
     // J1: pin 2 in the solid /GND plane. J3: pin 1 in the thermal /VMAIN plane, solid by the footprint. Right: J1

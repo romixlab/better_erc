@@ -1,12 +1,12 @@
 //! `LAY-2` Part or test point outside its area
 
-use super::copper::pad_outlines;
 use super::lay_6_marks::{places, polyline};
 use super::side_name;
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
+use erc_analysis::board::copper::pad_outlines;
 use erc_model::layout::{Footprint, LayerKind, LayerRole, Layout, Nm, Pt, Side, Zone};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeMap;

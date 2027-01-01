@@ -1,11 +1,11 @@
 //! `LAY-4` Signal layer without a ground plane beside it
 
-use super::copper::{Pour, is_teardrop};
 use super::distance;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::copper::{Pour, is_teardrop};
 use erc_model::layout::{Layer, LayerRole, Layout, Pt};
 use erc_model::{NetId, Provenance, Subject};
 use std::collections::BTreeMap;

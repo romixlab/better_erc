@@ -1,11 +1,11 @@
 //! `ANA-23` Shunt sensed through copper or not at Kelvin points
 
 use super::ana_23_taps::{SensedEnd, SensedShunt, current_pins, sensed_shunts};
-use crate::lay::lay_16_copper::{BoardCopper, NetCopper, Node};
 use crate::losses::{about, assumed};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::board::graph::{BoardCopper, NetCopper, Node};
 use erc_analysis::outline::pad_copper;
 use erc_analysis::value::format_si;
 use erc_model::layout::{LayerRole, Layout, Pad, PadId};
@@ -166,7 +166,7 @@ impl Board<'_, '_> {
     /// was never filled.
     fn fault(&self, cx: &Ctx, shunt: &SensedShunt, end: &SensedEnd, other: &Pad) -> Option<Fault> {
         let copper = self.copper.net(end.net).filter(|c| c.filled)?;
-        let [pad] = copper.of_pin(cx, end.pin)[..] else {
+        let [pad] = copper.of_pin(cx.board(), end.pin)[..] else {
             return None;
         };
         let Node::Pad(id) = copper.nodes[pad] else {
@@ -180,7 +180,7 @@ impl Board<'_, '_> {
             .into_iter()
             .filter(|p| *p != end.pin && !end.taps.contains(p))
         {
-            for node in copper.of_pin(cx, pin) {
+            for node in copper.of_pin(cx.board(), pin) {
                 if ways.reaches(node) {
                     carrying.extend(ways.back(node));
                 }
@@ -192,7 +192,7 @@ impl Board<'_, '_> {
         }
         let mut worst: Option<Fault> = None;
         for tap in &end.taps {
-            for node in copper.of_pin(cx, *tap) {
+            for node in copper.of_pin(cx.board(), *tap) {
                 if !ways.reaches(node) {
                     continue;
                 }

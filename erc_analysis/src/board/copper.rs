@@ -2,9 +2,9 @@
 //! and what lies near a place on the board. A place is an outline of corners, or one point. A zone without a fill, or
 //! with one older than the copper around it, counts by its outline.
 
-use super::lay_12::{TEARDROP, holds};
+use super::{TEARDROP, holds};
+use crate::outline;
 use draw_check::{Rect, Segment};
-use erc_analysis::outline;
 use erc_model::footprint::rotate;
 use erc_model::layout::{
     Footprint, FootprintId, Geom, Layer, LayerRole, Layout, Pad, Pt, Shape, Track, Via, Zone,
@@ -33,7 +33,7 @@ const PIECE_NM: f64 = 1_000_000.0;
 
 /// One piece of copper: everything within `radius` of a line through `points`, or of the area they enclose
 #[derive(Clone, Debug, PartialEq)]
-pub(crate) struct Copper {
+pub struct Copper {
     pub points: Vec<Pt>,
     pub radius: i64,
     /// The points enclose an area, which is copper too
@@ -42,7 +42,7 @@ pub(crate) struct Copper {
 
 /// The gap between two pieces of copper, nm, negative where they overlap, and a point on each where it is
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct Near {
+pub struct Near {
     pub gap: f64,
     pub from: Pt,
     pub to: Pt,
@@ -204,7 +204,7 @@ fn pieces(s: Segment, longest: f64) -> impl Iterator<Item = Segment> {
 
 /// An area with many corners, such as the fill of a zone. Its edges are kept by the rows across it that they run
 /// through, so that a look at one place reads few of them.
-pub(crate) struct Area {
+pub struct Area {
     edges: Vec<Segment>,
     /// By row from the top: which edges
     rows: Vec<Vec<usize>>,
@@ -362,7 +362,7 @@ impl Area {
 
 /// Why a zone counts by its outline
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) enum Unfilled {
+pub enum Unfilled {
     /// The zone was never filled
     Missing,
     /// The fill lies over copper of other nets: it is older than that copper
@@ -370,7 +370,7 @@ pub(crate) enum Unfilled {
 }
 
 /// Copper of a zone on one layer: one polygon of its fill, or its outline where that fill is missing or stale
-pub(crate) struct Pour<'l> {
+pub struct Pour<'l> {
     pub zone: &'l Zone,
     pub layer: Layer,
     /// The area is the fill, not the outline
@@ -379,12 +379,12 @@ pub(crate) struct Pour<'l> {
 }
 
 /// What the zones of a board pour on its copper layers, rule areas left out
-pub(super) fn pours(layout: &Layout) -> Vec<Pour<'_>> {
+pub fn pours(layout: &Layout) -> Vec<Pour<'_>> {
     pours_and_gaps(layout).0
 }
 
 /// The pours, and each zone that counts by its outline, by its net or name
-pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfilled, &str)>) {
+pub fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfilled, &str)>) {
     let layers = layout.copper();
     let mut out = Vec::new();
     let mut gaps = BTreeSet::new();
@@ -461,14 +461,14 @@ fn is_stale(layout: &Layout, zone: &Zone, layer: LayerRole, fill: &Area) -> bool
 }
 
 /// Where the pieces of two items come closest
-pub(super) fn nearest(a: &[Copper], b: &[Copper]) -> Option<Near> {
+pub fn nearest(a: &[Copper], b: &[Copper]) -> Option<Near> {
     a.iter()
         .flat_map(|x| b.iter().filter_map(|y| x.nearest(y)))
         .min_by(|x, y| x.gap.total_cmp(&y.gap))
 }
 
 /// The box around the pieces of an item
-pub(super) fn bbox(copper: &[Copper]) -> Option<Rect> {
+pub fn bbox(copper: &[Copper]) -> Option<Rect> {
     copper
         .iter()
         .filter_map(Copper::bbox)
@@ -538,7 +538,7 @@ fn arc(start: Pt, mid: Pt, end: Pt) -> Vec<Pt> {
 }
 
 /// The outlines of a pad's copper: its shape, then the closed shapes of a custom pad, with straight edges for curves
-pub(super) fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
+pub fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
     let corner = |[x, y]: [f64; 2]| pt_mm(x, y);
     outline::pad_copper(pad)
         .into_iter()
@@ -548,7 +548,7 @@ pub(super) fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
 
 /// The copper of a pad. Of a padstack it is the shape the pad states for all layers, and the arcs and curves of a
 /// custom pad are left out: [`measured_copper`] gives neither.
-pub(super) fn pad_copper(pad: &Pad) -> Vec<Copper> {
+pub fn pad_copper(pad: &Pad) -> Vec<Copper> {
     let offset = pad.details.drill_offset.unwrap_or_default();
     let place = |p: Pt| {
         let turned = rotate(Pt::new(p.x + offset.x, p.y + offset.y), pad.rotation);
@@ -590,7 +590,7 @@ pub(super) fn pad_copper(pad: &Pad) -> Vec<Copper> {
 }
 
 /// The copper of a pad where [`pad_copper`] is all of it; `None` for a pad with a shape per layer or drawn with arcs
-pub(super) fn measured_copper(pad: &Pad) -> Option<Vec<Copper>> {
+pub fn measured_copper(pad: &Pad) -> Option<Vec<Copper>> {
     let curved = |s: &Shape| matches!(s.geom, Geom::Arc { .. } | Geom::Bezier(_));
     let whole = pad.details.padstack.is_none() && !pad.primitives.iter().any(curved);
     whole.then(|| pad_copper(pad))
@@ -619,7 +619,7 @@ fn primitive(shape: &Shape, place: &dyn Fn(Pt) -> Pt) -> Option<Copper> {
 }
 
 /// Which items hang together, by index
-pub(super) struct Groups(Vec<usize>);
+pub struct Groups(Vec<usize>);
 
 impl Groups {
     /// `count` items, each on its own
@@ -649,12 +649,12 @@ fn place_gap(place: &[Pt], copper: &[Copper]) -> f64 {
 }
 
 /// The distance between the copper of two pads
-pub(crate) fn pads_gap(a: &Pad, b: &Pad) -> f64 {
+pub fn pads_gap(a: &Pad, b: &Pad) -> f64 {
     nearest(&pad_copper(a), &pad_copper(b)).map_or(f64::INFINITY, |n| n.gap.max(0.0))
 }
 
 /// The tracks on a layer closer than `within` to a place
-pub(super) fn tracks<'l>(
+pub fn tracks<'l>(
     layout: &'l Layout,
     layer: LayerRole,
     place: &[Pt],
@@ -667,11 +667,7 @@ pub(super) fn tracks<'l>(
 }
 
 /// The vias closer than `within` to a place, on whatever layers
-pub(super) fn vias<'l>(
-    layout: &'l Layout,
-    place: &[Pt],
-    within: f64,
-) -> impl Iterator<Item = &'l Via> {
+pub fn vias<'l>(layout: &'l Layout, place: &[Pt], within: f64) -> impl Iterator<Item = &'l Via> {
     layout
         .vias
         .iter()
@@ -679,7 +675,7 @@ pub(super) fn vias<'l>(
 }
 
 /// The pads of the other footprints on a layer closer than `within` to a place
-pub(super) fn pads<'l>(
+pub fn pads<'l>(
     layout: &'l Layout,
     own: FootprintId,
     layer: LayerRole,
@@ -696,7 +692,7 @@ pub(super) fn pads<'l>(
 
 /// The pours on a layer closer than `within` to a place, teardrops left out. Of a zone that was never filled that is
 /// its outline, and none where a rule area keeps the pour out of all of the place.
-pub(super) fn poured<'p, 'l>(
+pub fn poured<'p, 'l>(
     layout: &Layout,
     pours: &'p [Pour<'l>],
     layer: LayerRole,
@@ -721,7 +717,7 @@ pub(super) fn poured<'p, 'l>(
 }
 
 /// Whether KiCad made the zone for a teardrop
-pub(super) fn is_teardrop(zone: &Zone) -> bool {
+pub fn is_teardrop(zone: &Zone) -> bool {
     zone.name
         .as_deref()
         .is_some_and(|n| n.starts_with(TEARDROP))

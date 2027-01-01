@@ -1,12 +1,12 @@
 //! `TEST-7` Test point too small or too close for its probe
 
 use super::test_points;
-use crate::lay::copper::pads_gap;
 use crate::libraries::{ModelFile, READ};
 use crate::meta::*;
 use crate::model3d::{Extents, board_placement};
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::board::copper::pads_gap;
 use erc_model::layout::{Footprint, LayerKind, Layout, Pad, Side};
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};

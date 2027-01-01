@@ -1,12 +1,12 @@
 //! `LAY-14` Creepage or clearance too small across high voltage
 
-use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
 use super::{NM_PER_MM, side_name};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
+use erc_analysis::board::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
 use erc_analysis::conduction::Element;
 use erc_model::layout::{FootprintId, Geom, LayerKind, LayerRole, Layout, PadId, Pt, Side};
 use erc_model::{NetId, PinId, Provenance};

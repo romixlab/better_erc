@@ -1,12 +1,12 @@
 //! `LAY-23` Silk over pads, text too small, bottom text not mirrored
 
-use super::copper::{Copper, bbox, measured_copper};
 use super::lay_6_marks::{places, polyline};
 use super::{NM_PER_MM, side_name};
 use crate::meta::*;
 use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::copper::{Copper, bbox, measured_copper};
 use erc_model::layout::{BoardText, Footprint, FootprintId, LayerKind, Layout, Pt, Shape, Side};
 use erc_model::{PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
@@ -77,7 +77,7 @@ fn depth(copper: &Copper, p: Pt) -> f64 {
     };
     let to_line = line.nearest(&at).map_or(f64::INFINITY, |n| n.gap);
     let radius = copper.radius as f64;
-    if copper.closed && super::lay_12::holds(&copper.points, p) {
+    if copper.closed && erc_analysis::board::holds(&copper.points, p) {
         to_line + radius
     } else {
         radius - to_line
@@ -96,7 +96,7 @@ impl Opening {
             .filter(|p| self.holds(*p))
             .count() as f64
             * STEP_NM;
-        if shape.filled && super::lay_12::holds(line, self.around.center()) {
+        if shape.filled && erc_analysis::board::holds(line, self.around.center()) {
             let (w, h) = (
                 self.around.max.x - self.around.min.x,
                 self.around.max.y - self.around.min.y,

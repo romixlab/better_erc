@@ -1,11 +1,11 @@
 //! `LAY-18` No keep-out under the antenna or around the crystal
 
 use super::NM_PER_MM;
-use super::copper::{Pour, pad_outlines, pads, poured, tracks};
 use crate::meta::*;
 use crate::rf::rf_ports::is_antenna;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
+use erc_analysis::board::copper::{Pour, pad_outlines, pads, poured, tracks};
 use erc_model::layout::{Footprint, FootprintId, Geom, LayerKind, Layout, Pt, Side};
 use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};

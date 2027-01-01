@@ -1,11 +1,11 @@
 //! `LAY-22` Copper or parts too close to the board edge or V-score
 
-use super::copper::{Area, Copper, bbox, is_teardrop, measured_copper, nearest};
 use super::lay_6_marks::polyline;
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
+use erc_analysis::board::copper::{Area, Copper, bbox, is_teardrop, measured_copper, nearest};
 use erc_model::layout::{Footprint, Geom, LayerKind, Layout, Shape};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};

@@ -1,10 +1,10 @@
 //! `PAS-32` Unshielded inductor near a magnetically sensitive circuit
 
 use crate::ana::ana_23_taps::sensed_shunts;
-use crate::lay::copper::pads_gap;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
+use erc_analysis::board::copper::pads_gap;
 use erc_analysis::passive_role::PassiveRole;
 use erc_analysis::passive_tech::Stated;
 use erc_model::layout::{Layout, Pad};

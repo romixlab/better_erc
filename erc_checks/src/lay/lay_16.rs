@@ -1,12 +1,12 @@
 //! `LAY-16` Trace width below the current it carries
 
 use super::NM_PER_MM;
-use super::lay_16_copper::{BoardCopper, NetCopper, Run};
 use super::lay_16_flow::{Network, carry};
 use crate::losses::{Stated, about, assumed, net_current, series_current};
 use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
+use erc_analysis::board::graph::{BoardCopper, NetCopper, Run};
 use erc_analysis::feed::{MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
@@ -206,7 +206,7 @@ fn sides(cx: &Ctx, net: NetId, copper: &NetCopper) -> Option<Sides> {
         if !cx.fitted(part) || takes_none(cx, pin) {
             continue;
         }
-        let nodes = copper.of_pin(cx, pin);
+        let nodes = copper.of_pin(cx.board(), pin);
         if nodes.is_empty() {
             return None;
         }

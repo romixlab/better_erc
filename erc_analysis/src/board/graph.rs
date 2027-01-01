@@ -2,10 +2,9 @@
 //! and the filled polygons of zones conduct as one node each, tracks are cut where something touches them.
 
 use super::copper::{Copper, Pour, nearest, pad_copper, pours};
-use crate::Ctx;
 use draw_check::Rect;
 use erc_model::layout::{Layer, LayerRole, Layout, Pad, PadId, Pt, StackupRole, Track, Via};
-use erc_model::{NetId, PinId};
+use erc_model::{Board, NetId, PinId};
 use std::collections::BTreeSet;
 
 /// Copper closer than this touches, nm
@@ -17,7 +16,7 @@ const STEPS_MAX: f64 = 2_000.0;
 
 /// What conducts as one
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Node {
+pub enum Node {
     Pad(PadId),
     Via,
     /// One filled polygon of a zone
@@ -28,7 +27,7 @@ pub(crate) enum Node {
 
 /// A piece of a track between two nodes
 #[derive(Clone, Copy)]
-pub(crate) struct Run<'l> {
+pub struct Run<'l> {
     pub track: &'l Track,
     /// nm
     pub length: f64,
@@ -36,7 +35,7 @@ pub(crate) struct Run<'l> {
 
 /// What joins two nodes: a piece of a track, or copper on copper
 #[derive(Clone, Copy)]
-pub(crate) struct Link<'l> {
+pub struct Link<'l> {
     pub ends: [usize; 2],
     /// Where it meets each end
     pub at: [Pt; 2],
@@ -60,7 +59,7 @@ impl Link<'_> {
 }
 
 /// A board with the fills of its zones ready to look at
-pub(crate) struct BoardCopper<'l> {
+pub struct BoardCopper<'l> {
     layout: &'l Layout,
     pours: Vec<Pour<'l>>,
     layers: Vec<Layer>,
@@ -119,7 +118,7 @@ impl<'l> BoardCopper<'l> {
 }
 
 /// The copper of a net and what joins it
-pub(crate) struct NetCopper<'l> {
+pub struct NetCopper<'l> {
     layout: &'l Layout,
     pub nodes: Vec<Node>,
     pub links: Vec<Link<'l>>,
@@ -202,8 +201,8 @@ impl<'l> NetCopper<'l> {
     }
 
     /// The nodes of a pin's pads
-    pub fn of_pin(&self, cx: &Ctx, pin: PinId) -> Vec<usize> {
-        let p = cx.board().pin(pin);
+    pub fn of_pin(&self, board: &Board, pin: PinId) -> Vec<usize> {
+        let p = board.pin(pin);
         let is_pin = |id: PadId| {
             let pad = self.layout.pad(id);
             pad.number == p.number && self.layout.footprint(pad.footprint).part == Some(p.part)

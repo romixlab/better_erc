@@ -1,8 +1,8 @@
 //! How much current the copper of a net can carry from its supply to its loads (`LAY-16`): the most that flows through
 //! the graph of the net when each piece of a track carries no more than its width allows
 
-use super::copper::Groups;
-use super::lay_16_copper::{NetCopper, Node, Run};
+use erc_analysis::board::copper::Groups;
+use erc_analysis::board::graph::{NetCopper, Node, Run};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// Less current than this left on a way counts as none, A

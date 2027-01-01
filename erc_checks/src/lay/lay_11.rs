@@ -1,12 +1,12 @@
 //! `LAY-11` Small parts too close for hand assembly
 
 use super::NM_PER_MM;
-use super::copper::{Copper, Groups, bbox, measured_copper, nearest};
 use super::lay_8;
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::copper::{Copper, Groups, bbox, measured_copper, nearest};
 use erc_analysis::package::{CaseSize, Package};
 use erc_model::layout::{Footprint, LayerKind, Layout, Side};
 use erc_model::{PartId, Provenance, Subject};

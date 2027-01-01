@@ -1,12 +1,12 @@
 //! `LAY-15` Mounting hole without a ground or isolation decision
 
-use super::copper::{Pour, pads, poured, tracks, vias};
 use super::lay_6_marks::{fab_box, is_under, polyline};
 use super::{NM_PER_MM, side_name};
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
 use draw_check::Segment;
+use erc_analysis::board::copper::{Pour, pads, poured, tracks, vias};
 use erc_model::layout::{
     Footprint, FootprintId, LayerKind, LayerRole, Layout, Pad, PadId, Pt, Side, Via,
 };

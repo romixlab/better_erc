@@ -4,7 +4,6 @@
 
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
-use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
@@ -18,6 +17,7 @@ use crate::project_file::states::{self, StateDef};
 use crate::states::{LinkedBoards, Switchboard};
 use crate::text::and_list;
 use crate::units::Units;
+use erc_analysis::board::copper::{Pour, Unfilled, pours_and_gaps};
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
