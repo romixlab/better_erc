@@ -12,7 +12,11 @@ U1,Sensor,QFN-16,30.0,-10.0,0.0,bottom
 ";
 
 fn placement() -> Design {
-    let files = MemFiles::default().with("pos.csv", PLACEMENT);
+    placement_of(PLACEMENT)
+}
+
+fn placement_of(text: &str) -> Design {
+    let files = MemFiles::default().with("pos.csv", text);
     let registry = erc_import::Registry::default();
     let source = Source::new("pos.csv", &files);
     registry
@@ -68,11 +72,84 @@ fn a_placement_file_alone_runs_the_checks_that_need_positions() {
         "{found:?}"
     );
     assert!(
-        found
-            .iter()
-            .any(|(c, m)| *c == "LAY-8" && m.contains("0 on the top and 0 on the bottom")),
-        "{found:?}"
+        found.iter().all(|(c, _)| *c != "LAY-8"),
+        "a file without fiducials may leave them out: {found:?}"
     );
+    assert!(
+        report
+            .notes
+            .iter()
+            .any(|n| n.message.contains("pos.csv lists no fiducials")),
+        "{:?}",
+        report.notes
+    );
+}
+
+fn messages(check: &str, text: &str, settings: &[(&str, &str)]) -> Vec<String> {
+    let mut options = RunOptions::default();
+    for (key, value) in settings {
+        options.config.set_text(key, value).unwrap();
+    }
+    let checks: Vec<_> = registered()
+        .into_iter()
+        .filter(|c| c.meta().id == check)
+        .collect();
+    let report = run_with(&checks, &placement_of(text), &options).unwrap();
+    let found = report.findings.iter().map(|f| f.message.clone());
+    found.collect()
+}
+
+const HEAD: &str = "Ref,Val,Package,PosX,PosY,Rot,Side\n";
+
+// U1: 0.4 mm pitch and a fiducial of its side 30 mm away. U2: the same with one at 5 mm (right). U3: one at 14.5 mm,
+// which is less than 10 mm from a pad at the worst (right). U4: 1.27 mm pitch (right).
+#[test]
+fn fiducials_of_a_placement_file_count_from_the_body() {
+    let qfn = "QFN-56-1EP_7x7mm_P0.4mm_EP5.6x5.6mm";
+    let text = format!(
+        "{HEAD}FID1,,Fiducial_1mm,0,0,0,top\nU1,MCU,{qfn},30,0,0,top\nU2,MCU,{qfn},5,0,0,top\n\
+         U3,MCU,{qfn},0,14.5,45,top\nU4,Driver,SOIC-8_3.9x4.9mm_P1.27mm,60,0,0,top\n"
+    );
+    let settings = [("LAY-8.assembly", "machine"), ("LAY-8.global", "0")];
+    assert_eq!(
+        messages("LAY-8", &text, &settings),
+        ["U1 has a pad pitch of 0.4 mm and no fiducial within 10 mm on its side"]
+    );
+}
+
+// R1 to R4: 0402 parts side by side, 0.8 mm between their middles, so at most 0.3 mm between the bodies. R5 to R8: the
+// same with 1 mm (right, as they can be 0.5 mm apart).
+#[test]
+fn small_parts_of_a_placement_file_count_from_the_body() {
+    let mut text = HEAD.to_owned();
+    for (i, x) in [0.0, 0.8, 1.6, 2.4, 20.0, 21.0, 22.0, 23.0].iter().enumerate() {
+        text += &format!("R{},10k,R_0402_1005Metric,{x},5,90,top\n", i + 1);
+    }
+    let found = messages("LAY-11", &text, &[("LAY-8.assembly", "hand")]);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.starts_with("4 parts of 0402"), "{message}");
+    assert!(message.ends_with("R1, R2, R3 and R4"), "{message}");
+}
+
+// U1: its middle 1 mm beside the area and its body 3.9 mm wide. U2: 3 mm beside it (right).
+#[test]
+fn a_body_reaches_into_an_area() {
+    let text = format!(
+        "{HEAD}U1,Driver,SOIC-8_3.9x4.9mm_P1.27mm,11,5,0,top\nU2,Driver,SOIC-8_3.9x4.9mm_P1.27mm,13,5,0,top\n"
+    );
+    let found = messages("LAY-2", &text, &[("LAY-2.outside", "U* in 0,0 to 10,10")]);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.starts_with("U1 in the area"), "{message}");
+}
+
+#[test]
+fn a_board_file_alone_has_no_schematic() {
+    let why = why(&placement(), Need::Schematic);
+    assert!(why.contains("--board FILE"), "{why}");
 }
 
 #[test]
