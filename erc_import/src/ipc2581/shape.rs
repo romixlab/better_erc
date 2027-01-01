@@ -53,10 +53,11 @@ pub(super) enum Piece {
         radius: f64,
         width: f64,
     },
-    /// A filled area: its outer edge and its holes
+    /// A filled area: its outer edge and its holes, and the width of the line along them, which makes it larger
     Area {
         outer: Vec<P>,
         holes: Vec<Vec<P>>,
+        width: f64,
     },
 }
 
@@ -111,12 +112,7 @@ impl Form {
 
     /// The shape as pieces around its own origin
     fn pieces(&self) -> Vec<Piece> {
-        let area = |outer| {
-            vec![Piece::Area {
-                outer,
-                holes: Vec::new(),
-            }]
-        };
+        let area = |outer| vec![plain(outer)];
         match self {
             Form::Circle(diameter) => area(ring::circle(P::default(), diameter / 2.0)),
             Form::Rect(size) => area(rounded(*size, 0.0, [false; 4])),
@@ -197,7 +193,9 @@ fn chamfered([w, h]: Size, chamfer: f64, corners: [bool; 4]) -> Vec<P> {
 impl Piece {
     fn corners(&self) -> usize {
         match self {
-            Piece::Area { outer, holes } => outer.len() + holes.iter().map(Vec::len).sum::<usize>(),
+            Piece::Area { outer, holes, .. } => {
+                outer.len() + holes.iter().map(Vec::len).sum::<usize>()
+            }
             _ => CORNERS_PER_LINE,
         }
     }
@@ -224,9 +222,14 @@ impl Piece {
                 radius: radius * scale,
                 width: width * scale,
             },
-            Piece::Area { outer, holes } => Piece::Area {
+            Piece::Area {
+                outer,
+                holes,
+                width,
+            } => Piece::Area {
                 outer: all(outer),
                 holes: holes.iter().map(all).collect(),
+                width: width * scale,
             },
         }
     }
@@ -237,18 +240,7 @@ impl Piece {
             Piece::Line {
                 ends: [a, b],
                 width,
-            } => {
-                let along = b.minus(*a);
-                let length = along.x * along.x + along.y * along.y;
-                let share = if length > 0.0 {
-                    ((at.x - a.x) * along.x + (at.y - a.y) * along.y) / length
-                } else {
-                    0.0
-                };
-                let share = share.clamp(0.0, 1.0);
-                let foot = a.plus(P::new(along.x * share, along.y * share));
-                foot.distance(at) <= width / 2.0
-            }
+            } => ring::off_line(*a, *b, at) <= width / 2.0,
             // Pads and openings are areas; a curved line in one decides nothing
             Piece::Arc { .. } => false,
             Piece::Ring {
@@ -256,14 +248,42 @@ impl Piece {
                 radius,
                 width,
             } => (center.distance(at) - radius).abs() <= width / 2.0,
-            Piece::Area { outer, holes } => {
-                ring::holds(outer, at) && !holes.iter().any(|h| ring::holds(h, at))
+            Piece::Area {
+                outer,
+                holes,
+                width,
+            } => {
+                let is_inside = ring::holds(outer, at) && !holes.iter().any(|h| ring::holds(h, at));
+                let mut edges = std::iter::once(outer).chain(holes);
+                is_inside || *width > 0.0 && edges.any(|e| ring::off_edge(e, at) <= width / 2.0)
             }
         }
     }
 
+    /// Whether it covers a place or lies around it, as a pad with an opening does with its drill
+    pub fn surrounds(&self, at: P) -> bool {
+        match self {
+            Piece::Area { outer, .. } => ring::holds(outer, at) || self.holds(at),
+            Piece::Ring {
+                center,
+                radius,
+                width,
+            } => center.distance(at) <= radius + width / 2.0,
+            _ => self.holds(at),
+        }
+    }
+
+    fn width(&self) -> f64 {
+        match self {
+            Piece::Line { width, .. }
+            | Piece::Arc { width, .. }
+            | Piece::Ring { width, .. }
+            | Piece::Area { width, .. } => *width,
+        }
+    }
+
     /// The places that decide how far it reaches, its line width left out
-    fn extent(&self) -> Vec<P> {
+    fn spine(&self) -> Vec<P> {
         match self {
             Piece::Line { ends, .. } => ends.to_vec(),
             Piece::Arc { through, .. } => through.to_vec(),
@@ -278,16 +298,27 @@ impl Piece {
 
 /// The box around some pieces, by its lower left and upper right corner
 pub(super) fn extent(pieces: &[Piece]) -> Option<[P; 2]> {
-    pieces
-        .iter()
-        .flat_map(Piece::extent)
-        .map(|p| [p, p])
-        .reduce(|[low, high], [p, _]| {
-            [
-                P::new(low.x.min(p.x), low.y.min(p.y)),
-                P::new(high.x.max(p.x), high.y.max(p.y)),
-            ]
-        })
+    around(pieces, |p| p.width() / 2.0)
+}
+
+/// The box around the middle of the lines of some pieces: a letter is as high as the way of its pen
+pub(super) fn spine(pieces: &[Piece]) -> Option<[P; 2]> {
+    around(pieces, |_| 0.0)
+}
+
+/// The box around some pieces, each larger by `more` on every side
+fn around(pieces: &[Piece], more: impl Fn(&Piece) -> f64) -> Option<[P; 2]> {
+    let boxes = pieces.iter().flat_map(|piece| {
+        let more = P::new(more(piece), more(piece));
+        let places = piece.spine().into_iter();
+        places.map(move |p| [p.minus(more), p.plus(more)])
+    });
+    boxes.reduce(|[low, high], [from, to]| {
+        [
+            P::new(low.x.min(from.x), low.y.min(from.y)),
+            P::new(high.x.max(to.x), high.y.max(to.y)),
+        ]
+    })
 }
 
 impl Drawing {
@@ -531,11 +562,7 @@ impl<'d> Shapes<'d> {
         let paint = self.paint(node, unit);
         Some(match (paint.is_filled, paint.width > 0.0) {
             (true, false) => form,
-            (true, true) => {
-                let mut pieces = form.pieces();
-                pieces.extend(closed(&edge, paint.width));
-                Form::Drawn(pieces)
-            }
+            (true, true) => lined(form, edge, paint.width),
             (false, _) => Form::Drawn(closed(&edge, paint.width)),
         })
     }
@@ -601,7 +628,12 @@ impl<'d> Shapes<'d> {
             Vec::new()
         };
         let outer = ring(outer);
-        Some(Form::Drawn(vec![Piece::Area { outer, holes }]))
+        let width = self.paint(node, unit).width;
+        Some(Form::Drawn(vec![Piece::Area {
+            outer,
+            holes,
+            width,
+        }]))
     }
 
     /// A polygon with its cutouts
@@ -613,16 +645,17 @@ impl<'d> Shapes<'d> {
             .all("Cutout")
             .filter_map(|c| self.ring(c, unit))
             .collect();
-        let mut pieces = Vec::new();
-        if !paint.is_filled || paint.width > 0.0 {
-            for edge in std::iter::once(&outer).chain(&holes) {
-                pieces.extend(closed(edge, paint.width));
-            }
-        }
-        if paint.is_filled {
-            pieces.push(Piece::Area { outer, holes });
-        }
-        Some(Form::Drawn(pieces))
+        let width = paint.width;
+        Some(Form::Drawn(if paint.is_filled {
+            vec![Piece::Area {
+                outer,
+                holes,
+                width,
+            }]
+        } else {
+            let edges = std::iter::once(&outer).chain(&holes);
+            edges.flat_map(|edge| closed(edge, width)).collect()
+        }))
     }
 
     /// The steps of a polyline or a polygon after its beginning, as straight lines and arcs
@@ -715,11 +748,33 @@ impl<'d> Shapes<'d> {
     }
 }
 
-fn filled(outer: Vec<P>) -> Form {
-    Form::Drawn(vec![Piece::Area {
+/// An area without holes and without a line along its edge
+fn plain(outer: Vec<P>) -> Piece {
+    Piece::Area {
         outer,
         holes: Vec::new(),
-    }])
+        width: 0.0,
+    }
+}
+
+fn filled(outer: Vec<P>) -> Form {
+    Form::Drawn(vec![plain(outer)])
+}
+
+/// A filled shape with a line along its edge, whose round ends round the corners
+fn lined(form: Form, edge: Vec<P>, width: f64) -> Form {
+    let larger = |[w, h]: Size| [w + width, h + width];
+    match form {
+        Form::Circle(diameter) => Form::Circle(diameter + width),
+        Form::Rect(size) => Form::Round(larger(size), width / 2.0),
+        Form::Oval(size) => Form::Oval(larger(size)),
+        Form::Round(size, radius) => Form::Round(larger(size), radius + width / 2.0),
+        Form::Cham(..) | Form::Drawn(_) => Form::Drawn(vec![Piece::Area {
+            outer: edge,
+            holes: Vec::new(),
+            width,
+        }]),
+    }
 }
 
 fn arc_piece(arc: Arc, width: f64) -> Piece {
@@ -826,7 +881,7 @@ mod tests {
         let Form::Drawn(pieces) = form(shape) else {
             panic!("pieces");
         };
-        let [Piece::Area { outer, holes }] = pieces.as_slice() else {
+        let [Piece::Area { outer, holes, .. }] = pieces.as_slice() else {
             panic!("one area, not {} pieces", pieces.len());
         };
         assert!(outer.len() > 20 && holes.len() == 1 && holes[0].len() == 3);
