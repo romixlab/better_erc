@@ -13,7 +13,7 @@ use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::surge::surge_part;
 use erc_model::layout::{BoardData, PadId};
 use erc_model::{NetId, PartClass, PartId, Provenance};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 pub struct Lay30;
 
@@ -160,23 +160,100 @@ fn guards_on(cx: &Ctx, net: NetId) -> BTreeSet<PartId> {
         .collect()
 }
 
-/// Whether a part lets a strike on `net` through to its other end, and that end is no rail or ground
-fn leads_on(cx: &Ctx, edge: &Edge, net: NetId) -> bool {
+/// What a part puts in the way of a strike from `net` to its other end, Ω; `None` where it lets none through, or the
+/// other end is a ground or the rail of a signal. A resistor from a rail to a signal biases it.
+fn series_ohms(cx: &Ctx, edge: &Edge, net: NetId) -> Option<f64> {
     let power = cx.power();
     let far = edge.far(net);
-    let is_series = match edge.element {
-        Element::Resistor(Some(ohms)) => ohms < SERIES_OHMS_MAX,
-        Element::Inductor | Element::Ferrite | Element::Short | Element::Fuse => true,
-        _ => false,
+    let (from_rail, to_rail) = (power.is_power_net(net), power.is_power_net(far));
+    let ohms = match edge.element {
+        Element::Resistor(Some(ohms)) if ohms <= 0.0 => 0.0,
+        Element::Resistor(Some(ohms)) if ohms < SERIES_OHMS_MAX && from_rail == to_rail => ohms,
+        Element::Inductor | Element::Ferrite | Element::Short | Element::Fuse => 0.0,
+        _ => return None,
     };
-    is_series
-        && !power.is_ground(far)
-        && !power.switching_nodes.contains(&far)
-        && (power.is_power_net(net) || !power.is_power_net(far))
+    let is_open = !power.is_ground(far) && !power.switching_nodes.contains(&far);
+    (is_open && (from_rail || !to_rail)).then_some(ohms)
+}
+
+/// How a strike on a connector spreads over the parts in series: every net takes it over the least resistance. So a
+/// terminating resistor between two lines of the connector leads nowhere.
+struct Spread {
+    /// By net: the resistance from the nearest contact, Ω, and the parts in series
+    least: BTreeMap<NetId, (f64, usize)>,
+    /// The nets from which it gets to a chip, on them or farther on
+    to_chip: BTreeSet<NetId>,
+}
+
+impl Spread {
+    fn of(cx: &Ctx, connector: PartId, lines: &BTreeSet<NetId>) -> Spread {
+        let mut out = Spread {
+            least: lines.iter().map(|net| (*net, (0.0, 0))).collect(),
+            to_chip: BTreeSet::new(),
+        };
+        let mut open: VecDeque<NetId> = lines.iter().copied().collect();
+        while let Some(net) = open.pop_front() {
+            for edge in cx.conduction().edges_at(net) {
+                if edge.part == connector || !cx.fitted(edge.part) {
+                    continue;
+                }
+                let Some(new) = out.over(cx, edge, net) else {
+                    continue;
+                };
+                let far = edge.far(net);
+                if out.least.get(&far).is_none_or(|old| new < *old) {
+                    out.least.insert(far, new);
+                    open.push_back(far);
+                }
+            }
+        }
+        let b = cx.board();
+        let has_chip = |net: NetId| {
+            let mut parts = net_pins(b, net).map(|pin| b.pin(pin).part);
+            parts.any(|part| cx.classes().get(part).is_ic() && cx.fitted(part))
+        };
+        // From the far ends back to the contacts
+        let all = out.least.iter().map(|(net, least)| (*net, *least));
+        let mut nets: Vec<(NetId, (f64, usize))> = all.collect();
+        nets.sort_by(|a, b| b.1.0.total_cmp(&a.1.0).then(b.1.1.cmp(&a.1.1)));
+        for (net, _) in nets {
+            let mut edges = cx.conduction().edges_at(net);
+            let goes_on = edges.any(|edge| {
+                edge.part != connector
+                    && out.leads_on(cx, edge, net)
+                    && out.to_chip.contains(&edge.far(net))
+            });
+            if goes_on || has_chip(net) {
+                out.to_chip.insert(net);
+            }
+        }
+        out
+    }
+
+    /// The way from the contacts to the other end of a part, over its end on `net`
+    fn over(&self, cx: &Ctx, edge: &Edge, net: NetId) -> Option<(f64, usize)> {
+        let (ohms, parts) = self.least.get(&net)?;
+        Some((ohms + series_ohms(cx, edge, net)?, parts + 1))
+    }
+
+    /// Whether a strike on `net` gets to the other end of a part over this part first
+    fn leads_on(&self, cx: &Ctx, edge: &Edge, net: NetId) -> bool {
+        let least = self.least.get(&edge.far(net));
+        cx.fitted(edge.part)
+            && self
+                .over(cx, edge, net)
+                .is_some_and(|new| least.is_some_and(|least| new <= *least))
+    }
 }
 
 /// The protection parts that a strike on one contact net gets to first, each with its way
-fn guards(cx: &Ctx, board: &BoardCopper, connector: PartId, line: NetId) -> Vec<Guard> {
+fn guards(
+    cx: &Ctx,
+    board: &BoardCopper,
+    spread: &Spread,
+    connector: PartId,
+    line: NetId,
+) -> Vec<Guard> {
     let mut out = Vec::new();
     let mut seen = BTreeSet::from([line]);
     let mut open = vec![Entry {
@@ -189,7 +266,8 @@ fn guards(cx: &Ctx, board: &BoardCopper, connector: PartId, line: NetId) -> Vec<
         if parts.is_empty() {
             for edge in cx.conduction().edges_at(entry.net) {
                 let far = edge.far(entry.net);
-                if edge.part == connector || !leads_on(cx, edge, entry.net) || !seen.insert(far) {
+                let goes_on = edge.part != connector && spread.leads_on(cx, edge, entry.net);
+                if !goes_on || !seen.insert(far) {
                     continue;
                 }
                 let near = pads_on(board, edge.part, entry.net);
@@ -222,8 +300,8 @@ fn guards(cx: &Ctx, board: &BoardCopper, connector: PartId, line: NetId) -> Vec<
 }
 
 /// The parts on a net that a strike should not get to before the protection part: chips, and parts in series that
-/// lead on to others
-fn behind(cx: &Ctx, board: &BoardCopper, guard: &Guard) -> BTreeSet<PartId> {
+/// lead on to one
+fn behind(cx: &Ctx, board: &BoardCopper, spread: &Spread, guard: &Guard) -> BTreeSet<PartId> {
     let b = cx.board();
     let net = guard.entry.net;
     let chips = net_pins(b, net)
@@ -232,7 +310,8 @@ fn behind(cx: &Ctx, board: &BoardCopper, guard: &Guard) -> BTreeSet<PartId> {
     let series = cx
         .conduction()
         .edges_at(net)
-        .filter(|edge| leads_on(cx, edge, net))
+        .filter(|edge| spread.leads_on(cx, edge, net))
+        .filter(|edge| spread.to_chip.contains(&edge.far(net)))
         .map(|edge| edge.part);
     let layout = board.layout();
     let part_of = |pad: &PadId| layout.footprint(layout.pad(*pad).footprint).part;
@@ -245,7 +324,7 @@ fn behind(cx: &Ctx, board: &BoardCopper, guard: &Guard) -> BTreeSet<PartId> {
 }
 
 /// Where a protection part sits on the ways from the connector to the parts behind it
-fn fault(cx: &Ctx, board: &BoardCopper, guard: &Guard) -> Option<Found> {
+fn fault(cx: &Ctx, board: &BoardCopper, spread: &Spread, guard: &Guard) -> Option<Found> {
     let nm = |name: &str| cx.param(&META, name) * NM_PER_MM;
     let (branch_max, distance) = (nm("branch"), nm("distance"));
     let net = guard.entry.net;
@@ -265,7 +344,7 @@ fn fault(cx: &Ctx, board: &BoardCopper, guard: &Guard) -> Option<Found> {
             worst = Some(new);
         }
     };
-    for part in behind(cx, board, guard) {
+    for part in behind(cx, board, spread, guard) {
         let pads = pads_on(board, part, net);
         for from in &guard.entry.pads {
             let Some(path) = shortest(board, net, &[*from], &pads) else {
@@ -345,6 +424,7 @@ impl Check for Lay30 {
             return Vec::new();
         };
         let mut all: Vec<Guard> = Vec::new();
+        let mut spreads: BTreeMap<PartId, Spread> = BTreeMap::new();
         for connector in connectors(cx) {
             if !external(cx, connector) {
                 continue;
@@ -354,9 +434,11 @@ impl Check for Lay30 {
                 .map(|(_, net)| net)
                 .filter(|net| !cx.power().is_ground(*net))
                 .collect();
+            let spread = Spread::of(cx, connector, &lines);
             for line in lines {
-                all.extend(guards(cx, board, connector, line));
+                all.extend(guards(cx, board, &spread, connector, line));
             }
+            spreads.insert(connector, spread);
         }
         // A part on a line of two connectors belongs to the nearer one
         let mut nearest: BTreeMap<(PartId, NetId), (f64, PartId)> = BTreeMap::new();
@@ -377,10 +459,11 @@ impl Check for Lay30 {
             }
         }
         let mut out = Vec::new();
-        for own in by_part.values() {
+        for ((_, connector), own) in &by_part {
+            let spread = &spreads[connector];
             let found: Vec<Found> = own
                 .iter()
-                .filter_map(|guard| fault(cx, board, guard))
+                .filter_map(|guard| fault(cx, board, spread, guard))
                 .collect();
             if found.is_empty() {
                 out.extend(far(cx, own));
@@ -560,5 +643,13 @@ mod tests {
             "LAY-30:part D8|part J8",
         ];
         assert_eq!(found, wanted);
+    }
+
+    // D6 comes after a resistor in series. Right, all before the chip: D1 and D2 after the 120 Ω between their lines,
+    // D3 before the 680 Ω that biases its line from a contact of the connector, D4 and D5 after a split termination.
+    #[test]
+    fn resistors_that_lead_nowhere() {
+        let found = fingerprints(&super::Lay30, "lay-30_line_resistors");
+        assert_eq!(found, ["LAY-30:part D6|part J4"]);
     }
 }

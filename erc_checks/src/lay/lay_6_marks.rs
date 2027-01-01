@@ -202,8 +202,19 @@ pub(super) fn fab_shapes(f: &Footprint) -> impl Iterator<Item = &Shape> {
 
 /// The box around the footprint's fab outline in its own frame
 pub(super) fn fab_box(f: &Footprint) -> Option<Rect> {
+    box_of(f, fab_shapes(f))
+}
+
+/// The box around what the footprint draws on a layer of its side, in its own frame
+pub(super) fn box_on(f: &Footprint, kind: LayerKind) -> Option<Rect> {
+    let shapes = f.graphics.iter();
+    box_of(f, shapes.filter(|s| s.layer.is(kind, f.side)))
+}
+
+/// The box around drawn shapes of a footprint in its own frame
+fn box_of<'f>(f: &Footprint, shapes: impl Iterator<Item = &'f Shape>) -> Option<Rect> {
     Rect::around(
-        fab_shapes(f)
+        shapes
             .flat_map(|s| polyline(&s.geom))
             .map(|p| local(f, p)),
     )
