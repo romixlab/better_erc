@@ -24,7 +24,7 @@
 
 Where the board file has the tracks, three more things are compared:
 
-- The track from the pin to a capacitor may not be longer than `distance` either. Pours and vias count as no track, and for a capacitor on the other side of the board the thickness of the board is added. A pin that no copper joins to a capacitor is left to the straight distance.
+- The track from the pin to a capacitor may not be longer than `distance` either. Pours and vias count as no track, as the limit is one of the track alone: a capacitor on the other side of the board is right with a short track to its via. A pin that no copper joins to a capacitor is left to the straight distance.
 - The supply should reach the capacitor before the pin. A pin is reported as a suggestion where each capacitor within `distance` gets its supply only over the pad of the pin.
 - The track from the ground pad of a capacitor to a ground pour, over a via or not, should be shorter than `ground_via`. Longer ones are listed as one candidate for the board. A board without a ground pour has none.
 
