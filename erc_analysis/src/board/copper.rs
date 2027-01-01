@@ -11,9 +11,10 @@ use erc_model::layout::{
     ZoneFill,
 };
 use erc_model::pt_mm;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::TAU;
 use std::ops::RangeInclusive;
+use std::sync::OnceLock;
 
 /// How many straight pieces an arc track is measured with
 const ARC_PIECES: u32 = 16;
@@ -96,6 +97,11 @@ impl Copper {
     }
 
     /// The area inside an outline
+    /// One place, for a look at what is near it
+    pub fn point(at: Pt) -> Copper {
+        Copper::line(vec![at], 0)
+    }
+
     pub fn area(points: Vec<Pt>) -> Copper {
         Copper {
             points,
@@ -211,6 +217,8 @@ pub struct Area {
     /// The height of a row, nm
     pitch: i64,
     bbox: Rect,
+    /// The outer edge, when it was asked for
+    rim: OnceLock<Vec<Segment>>,
 }
 
 impl Area {
@@ -224,6 +232,7 @@ impl Area {
             rows: vec![Vec::new(); rows],
             pitch: bbox.height() / rows as i64 + 1,
             bbox,
+            rim: OnceLock::new(),
         };
         for (i, edge) in edges.iter().enumerate() {
             let across = area.rows_across(edge.bbox());
@@ -349,6 +358,13 @@ impl Area {
         best
     }
 
+    /// From a place to the outer edge, nm, whichever side of it the place is on; openings inside the area are no edge
+    pub fn to_rim(&self, at: Pt) -> f64 {
+        let rim = self.rim.get_or_init(|| outer_edges(&self.edges));
+        let off = rim.iter().map(|e| e.distance_to(at));
+        off.fold(f64::INFINITY, f64::min)
+    }
+
     /// How far the part of an item that lies in the area reaches, nm, within two steps of `pitch`: the width of the
     /// joint where an item only touches the area
     pub fn span(&self, copper: &[Copper], pitch: f64) -> f64 {
@@ -358,6 +374,41 @@ impl Area {
             .filter(|p| self.holds(*p));
         Rect::around(inside).map_or(0.0, |r| super::distance(r.min, r.max))
     }
+}
+
+/// The edges of the outer ring of an outline whose holes are joined to it by slits: a slit is an edge that is there
+/// twice, once each way. The ring with the largest box is the outer one.
+fn outer_edges(edges: &[Segment]) -> Vec<Segment> {
+    type Place = (i64, i64);
+    let key = |p: Pt| -> Place { (p.x, p.y) };
+    let ways: BTreeSet<(Place, Place)> = edges.iter().map(|e| (key(e.a), key(e.b))).collect();
+    let slit = |e: &Segment| ways.contains(&(key(e.b), key(e.a)));
+    let solid: Vec<Segment> = edges.iter().copied().filter(|e| !slit(e)).collect();
+    let mut from: BTreeMap<(i64, i64), Vec<usize>> = BTreeMap::new();
+    for (i, e) in solid.iter().enumerate() {
+        from.entry(key(e.a)).or_default().push(i);
+    }
+    let mut used = vec![false; solid.len()];
+    let mut best: (i128, Vec<Segment>) = (-1, Vec::new());
+    for start in 0..solid.len() {
+        if used[start] {
+            continue;
+        }
+        let mut ring = Vec::new();
+        let mut next = Some(start);
+        while let Some(i) = next {
+            used[i] = true;
+            ring.push(solid[i]);
+            let on = from.get(&key(solid[i].b));
+            next = on.and_then(|on| on.iter().copied().find(|j| !used[*j]));
+        }
+        let size = Rect::around(ring.iter().flat_map(|e| [e.a, e.b]))
+            .map_or(0, |b| i128::from(b.width()) * i128::from(b.height()));
+        if size > best.0 {
+            best = (size, ring);
+        }
+    }
+    best.1
 }
 
 /// Why a zone counts by its outline

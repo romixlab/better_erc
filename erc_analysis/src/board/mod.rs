@@ -1,7 +1,16 @@
-//! The geometry of a board: the shapes of its copper ([`copper`]) and the copper of a net as a graph ([`graph`])
+//! The geometry of a board, worked out once and shared by all checks: the shapes of its copper ([`copper`]), the
+//! copper of a net as a graph ([`graph`]), the way between two pads with its branches ([`path`]), the planes beside a
+//! track ([`planes`]), and copper side by side ([`beside`]).
+//!
+//! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
+//! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
+//! says so, and the planes of a track are not given at all then.
 
+pub mod beside;
 pub mod copper;
 pub mod graph;
+pub mod path;
+pub mod planes;
 
 use erc_model::layout::Pt;
 
@@ -27,3 +36,6 @@ pub fn holds(outline: &[Pt], at: Pt) -> bool {
     });
     crossed.count() % 2 == 1
 }
+
+#[cfg(test)]
+mod tests;

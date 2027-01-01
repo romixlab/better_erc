@@ -176,7 +176,7 @@ impl Board<'_, '_> {
         let Node::Pad(id) = copper.nodes[pad] else {
             return None;
         };
-        let ways = Ways::to(&copper, pad);
+        let ways = Ways::to(copper, pad);
         // The copper on the ways from the shunt to everything that takes or gives current
         let mut carrying = BTreeSet::new();
         let current = current_pins(cx, end.net);
@@ -201,11 +201,11 @@ impl Board<'_, '_> {
                     continue;
                 }
                 let found = self
-                    .shared(&copper, &ways, &carrying, node, self.layout.pad(id))
+                    .shared(copper, &ways, &carrying, node, self.layout.pad(id))
                     .filter(|f| matches!(f, Fault::Shared { ohms, .. } if *ohms > self.share * shunt.ohms))
                     .or_else(|| {
                         let low = shunt.ohms < self.inner_edge_max;
-                        low.then(|| outer(&copper, &ways, &carrying, node, self.layout.pad(id), other))
+                        low.then(|| outer(copper, &ways, &carrying, node, self.layout.pad(id), other))
                             .flatten()
                     });
                 if worse(found.as_ref(), worst.as_ref()) {
@@ -240,7 +240,7 @@ impl Board<'_, '_> {
                     let squares = run.length / run.track.width.max(1) as f64;
                     ohms += self.square(run.track.layer.role) * squares;
                 }
-                if copper.nodes[node] == Node::Pour {
+                if matches!(copper.nodes[node], Node::Pour(_)) {
                     let (reach, across) = if next == ways.pad {
                         (pad_radius(pad), pad_gap(pad, at))
                     } else {
@@ -464,17 +464,16 @@ impl Check for Ana23 {
     /// from or goes to, when that copper adds more than `share` to the shunt; and, below `inner_edge_max`, a line that
     /// leaves a pad on the side away from the other pad
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let Some(layout) = cx.board().layout.as_ref() else {
+        let (Some(layout), Some(copper)) = (cx.board().layout.as_ref(), cx.copper()) else {
             return Vec::new();
         };
         let shunts = sensed_shunts(cx);
         if shunts.is_empty() {
             return Vec::new();
         }
-        let copper = BoardCopper::of(layout);
         let board = Board {
             layout,
-            copper: &copper,
+            copper,
             thickness: (cx.param(&META, "copper") * NM_PER_UM).max(1.0),
             inner_edge_max: cx.param(&META, "inner_edge_max"),
             share: cx.param(&META, "share") / 100.0,

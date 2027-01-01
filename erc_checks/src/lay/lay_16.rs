@@ -237,10 +237,10 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
         return None;
     }
     let of_net = limits.copper.net(net)?;
-    let sides = sides(cx, net, &of_net)?;
+    let sides = sides(cx, net, of_net)?;
     let sinks: BTreeSet<usize> = sides.loads.iter().flat_map(|(_, n)| n).copied().collect();
     let network = Network {
-        copper: &of_net,
+        copper: of_net,
         from: &sides.sources,
         to: &sinks,
         needed: stated.amperes,
@@ -265,7 +265,7 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
             from: sides.from,
             behind,
             carries: cut.amperes,
-            copper: &of_net,
+            copper: of_net,
             links: narrow,
         },
     ))
@@ -379,14 +379,13 @@ impl Check for Lay16 {
     /// of the supply and those of all loads together can carry. Zone fills, vias and pads limit nothing, nor does a
     /// narrow stretch shorter than `neck`. A net with a load that no copper reaches yet is not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let Some(layout) = cx.board().layout.as_ref() else {
+        let (Some(layout), Some(copper)) = (cx.board().layout.as_ref(), cx.copper()) else {
             return Vec::new();
         };
         // Notes the zones whose fill is missing or stale
         cx.pours();
-        let copper = BoardCopper::of(layout);
         let limits = Limits {
-            copper: &copper,
+            copper,
             rise: cx.param(&META, "rise"),
             thickness: cx.param(&META, "copper") * NM_PER_UM,
         };

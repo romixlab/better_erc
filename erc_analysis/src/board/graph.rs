@@ -2,10 +2,14 @@
 //! and the filled polygons of zones conduct as one node each, tracks are cut where something touches them.
 
 use super::copper::{Copper, Pour, Unfilled, nearest, pad_copper, pours_and_gaps};
+use super::planes::is_plane;
 use draw_check::Rect;
-use erc_model::layout::{Layer, LayerRole, Layout, Pad, PadId, Pt, StackupRole, Track, Via};
+use erc_model::layout::{
+    Layer, LayerRole, Layout, Pad, PadId, Pt, StackupLayer, StackupRole, Track, Via,
+};
 use erc_model::{Board, NetId, PinId};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
+use std::sync::OnceLock;
 
 /// Copper closer than this touches, nm
 const TOUCHING_NM: f64 = 1_000.0;
@@ -18,19 +22,48 @@ const STEPS_MAX: f64 = 2_000.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Node {
     Pad(PadId),
-    Via,
-    /// One filled polygon of a zone
-    Pour,
+    /// By index in [`Layout::vias`]
+    Via(usize),
+    /// One filled polygon of a zone, by index in [`BoardCopper::pours`]
+    Pour(usize),
     /// A place on a track where another one meets it
     Spot,
+    /// The end of a track that touches nothing
+    End,
 }
 
 /// A piece of a track between two nodes
 #[derive(Clone, Copy)]
 pub struct Run<'l> {
     pub track: &'l Track,
+    /// Where on the track it starts, nm from the track's start
+    pub from: f64,
     /// nm
     pub length: f64,
+}
+
+impl Run<'_> {
+    /// Places along it no farther apart than `pitch` nm, its corners and ends among them, each with its distance from
+    /// its start
+    pub fn places(&self, pitch: f64) -> Vec<(f64, Pt)> {
+        let Some(line) = Line::of(self.track) else {
+            return Vec::new();
+        };
+        let to = self.from + self.length;
+        let mut stops = vec![self.from];
+        let corners = line.along.iter().copied();
+        stops.extend(corners.filter(|s| *s > self.from && *s < to));
+        stops.push(to);
+        let mut out = vec![(0.0, line.at(self.from))];
+        for two in stops.windows(2) {
+            let count = ((two[1] - two[0]) / pitch).ceil().max(1.0) as u32;
+            out.extend((1..=count).map(|i| {
+                let s = two[0] + (two[1] - two[0]) * f64::from(i) / f64::from(count);
+                (s - self.from, line.at(s))
+            }));
+        }
+        out
+    }
 }
 
 /// What joins two nodes: a piece of a track, or copper on copper
@@ -53,69 +86,188 @@ impl Link<'_> {
         self.at[usize::from(self.ends[0] != node)]
     }
 
+    /// Along its track, nm; 0 where copper lies on copper
+    pub fn length(&self) -> f64 {
+        self.run.map_or(0.0, |r| r.length)
+    }
+
     pub fn middle(&self) -> Pt {
         Rect::of(self.at[0], self.at[1]).center()
     }
 }
 
-/// A board with the fills of its zones ready to look at
+/// What a board has of one net, by index
+#[derive(Debug, Default)]
+pub(super) struct Items {
+    pub pads: Vec<PadId>,
+    pub vias: Vec<usize>,
+    pub tracks: Vec<usize>,
+    pub pours: Vec<usize>,
+}
+
+/// The side of a cell of the index of tracks, nm
+const CELL_NM: i64 = 2_000_000;
+
+/// The copper of a board, with what was worked out on it: the zones' copper at once, all else when it is asked for
 pub struct BoardCopper<'l> {
-    layout: &'l Layout,
+    pub(super) layout: &'l Layout,
     /// The copper of the zones
     pub pours: Vec<Pour<'l>>,
     /// The zones that count by their outline, by net or name, and why
     pub gaps: BTreeSet<(Unfilled, &'l str)>,
-    layers: Vec<Layer>,
+    /// The copper layers from the top to the bottom
+    pub layers: Vec<Layer>,
+    /// The pours that can be a plane, by the rank of their layer
+    on_layer: Vec<Vec<usize>>,
+    by_name: OnceLock<HashMap<&'l str, Items>>,
+    /// The name on the board of each schematic net with a pad, and its graph when it was asked for
+    nets: OnceLock<HashMap<NetId, NetSlot<'l>>>,
+    /// The tracks in each cell of each layer
+    cells: OnceLock<HashMap<(LayerRole, i64, i64), Vec<usize>>>,
+}
+
+/// A net of the schematic on the board
+struct NetSlot<'l> {
+    name: &'l str,
+    copper: OnceLock<NetCopper<'l>>,
 }
 
 impl<'l> BoardCopper<'l> {
     pub fn of(layout: &'l Layout) -> BoardCopper<'l> {
         let (pours, gaps) = pours_and_gaps(layout);
+        let layers = layout.copper();
+        let planes = |layer: &Layer| {
+            let on = pours.iter().enumerate();
+            on.filter(|(_, p)| p.layer.role == layer.role && is_plane(p))
+                .map(|(i, _)| i)
+                .collect()
+        };
         BoardCopper {
             layout,
+            on_layer: layers.iter().map(planes).collect(),
             pours,
             gaps,
-            layers: layout.copper(),
+            layers,
+            by_name: OnceLock::new(),
+            nets: OnceLock::new(),
+            cells: OnceLock::new(),
         }
     }
 
-    /// The zones that count by their outline for one reason, by net or name
-    pub fn unfilled(&self, why: Unfilled) -> Vec<&'l str> {
-        let of = self.gaps.iter().filter(|(of, _)| *of == why);
-        of.map(|(_, name)| *name).collect()
+    /// Where a copper layer lies, 0 for the top one
+    pub fn rank(&self, layer: LayerRole) -> Option<usize> {
+        self.layers.iter().position(|l| l.role == layer)
+    }
+
+    pub(super) fn pours_on(&self, layer: LayerRole) -> &[usize] {
+        self.rank(layer).map_or(&[], |r| &self.on_layer[r])
+    }
+
+    /// What the board has of a net, by the board's name of it
+    pub(super) fn items(&self, name: &str) -> &Items {
+        static NONE: Items = Items {
+            pads: Vec::new(),
+            vias: Vec::new(),
+            tracks: Vec::new(),
+            pours: Vec::new(),
+        };
+        let all = self.by_name.get_or_init(|| {
+            let mut out: HashMap<&'l str, Items> = HashMap::new();
+            for (i, pad) in self.layout.pads.iter().enumerate() {
+                if let Some(name) = pad.net_name.as_deref() {
+                    out.entry(name).or_default().pads.push(PadId::from_index(i));
+                }
+            }
+            for (i, via) in self.layout.vias.iter().enumerate() {
+                if let Some(name) = via.net_name.as_deref() {
+                    out.entry(name).or_default().vias.push(i);
+                }
+            }
+            for (i, track) in self.layout.tracks.iter().enumerate() {
+                if let Some(name) = track.net_name.as_deref() {
+                    out.entry(name).or_default().tracks.push(i);
+                }
+            }
+            for (i, pour) in self.pours.iter().enumerate() {
+                if let Some(name) = pour.zone.net_name.as_deref() {
+                    out.entry(name).or_default().pours.push(i);
+                }
+            }
+            out
+        });
+        all.get(name).unwrap_or(&NONE)
+    }
+
+    fn slot(&self, net: NetId) -> Option<&NetSlot<'l>> {
+        let all = self.nets.get_or_init(|| {
+            let mut out = HashMap::new();
+            for pad in self.layout.pads.iter().filter(|p| p.kind != "np_thru_hole") {
+                if let (Some(net), Some(name)) = (pad.net, pad.net_name.as_deref()) {
+                    out.entry(net).or_insert_with(|| NetSlot {
+                        name,
+                        copper: OnceLock::new(),
+                    });
+                }
+            }
+            out
+        });
+        all.get(&net)
+    }
+
+    /// The board's name of a schematic net; `None` for a net without a pad on the board
+    pub fn net_name(&self, net: NetId) -> Option<&'l str> {
+        self.slot(net).map(|s| s.name)
     }
 
     /// The copper of a schematic net; `None` for a net without a pad on the board
-    pub fn net(&self, net: NetId) -> Option<NetCopper<'l>> {
-        let pads = || {
-            let all = self.layout.pads.iter().enumerate();
-            all.filter(move |(_, p)| p.net == Some(net) && p.kind != "np_thru_hole")
-        };
-        let name = pads().find_map(|(_, p)| p.net_name.as_deref())?;
-        let mut places: Vec<Place> = pads()
+    pub fn net(&self, net: NetId) -> Option<&NetCopper<'l>> {
+        let slot = self.slot(net)?;
+        Some(slot.copper.get_or_init(|| self.graph(net, slot.name)))
+    }
+
+    fn graph(&self, net: NetId, name: &str) -> NetCopper<'l> {
+        let items = self.items(name);
+        // The pads the schematic puts on the net, whatever the board calls it there
+        let pads = self.layout.pads.iter().enumerate();
+        let mut places: Vec<Place> = pads
+            .filter(|(_, p)| p.net == Some(net) && p.kind != "np_thru_hole")
             .filter_map(|(i, pad)| Place::of(Body::Pad(PadId::from_index(i), pad)))
             .collect();
-        let vias = self.layout.vias.iter();
-        places.extend(
-            vias.filter(|v| v.net_name.as_deref() == Some(name))
-                .filter_map(|v| Place::of(Body::Via(v))),
-        );
-        let poured = || {
-            let all = self.pours.iter();
-            all.filter(move |p| p.zone.net_name.as_deref() == Some(name))
-        };
-        places.extend(poured().filter_map(|p| Place::of(Body::Pour(p))));
-        let tracks = self.layout.tracks.iter();
-        let lines: Vec<Line> = tracks
-            .filter(|t| t.net_name.as_deref() == Some(name))
-            .filter_map(Line::of)
+        let via = |i: &usize| Place::of(Body::Via(*i, &self.layout.vias[*i]));
+        places.extend(items.vias.iter().filter_map(via));
+        let pour = |i: &usize| Place::of(Body::Pour(*i, &self.pours[*i]));
+        places.extend(items.pours.iter().filter_map(pour));
+        let tracks = items.tracks.iter().map(|i| &self.layout.tracks[*i]);
+        let lines: Vec<Line> = tracks.filter_map(Line::of).collect();
+        let filled = items.pours.iter().all(|i| self.pours[*i].filled);
+        NetCopper::joined(self, &places, &lines, filled)
+    }
+
+    /// The tracks of a layer whose cells a place touches
+    pub(super) fn tracks_in(
+        &self,
+        layer: LayerRole,
+        place: Rect,
+    ) -> impl Iterator<Item = &'l Track> {
+        let cells = self.cells.get_or_init(|| {
+            let mut out: HashMap<(LayerRole, i64, i64), Vec<usize>> = HashMap::new();
+            for (i, track) in self.layout.tracks.iter().enumerate() {
+                if let Some(bbox) = Copper::track(track).bbox() {
+                    for (x, y) in cells_of(bbox) {
+                        out.entry((track.layer.role, x, y)).or_default().push(i);
+                    }
+                }
+            }
+            out
+        });
+        let mut found: Vec<usize> = cells_of(place)
+            .filter_map(|(x, y)| cells.get(&(layer, x, y)))
+            .flatten()
+            .copied()
             .collect();
-        Some(NetCopper::joined(
-            self,
-            &places,
-            &lines,
-            poured().all(|p| p.filled),
-        ))
+        found.sort_unstable();
+        found.dedup();
+        found.into_iter().map(|i| &self.layout.tracks[i])
     }
 
     /// The thickness of the copper of a layer, where the board's stackup states it, nm
@@ -126,12 +278,77 @@ impl<'l> BoardCopper<'l> {
             .thickness
             .filter(|t| *t > 0)
     }
+
+    /// What the stackup has between two copper layers, neither of them included
+    fn stack_between(&self, a: LayerRole, b: LayerRole) -> Option<&'l [StackupLayer]> {
+        let stack = &self.layout.stackup;
+        let find = |role| {
+            stack
+                .iter()
+                .position(|l| l.role == StackupRole::Layer(role))
+        };
+        let (a, b) = (find(a)?, find(b)?);
+        (a != b).then(|| &stack[a.min(b) + 1..a.max(b)])
+    }
+
+    /// From the face of one copper layer to that of another, nm: all that lies between them. `None` where the
+    /// stackup does not state it.
+    pub fn height(&self, a: LayerRole, b: LayerRole) -> Option<f64> {
+        let between = self.stack_between(a, b)?;
+        let thickness = |l: &StackupLayer| l.thickness.filter(|t| *t > 0).map(|t| t as f64);
+        between.iter().map(thickness).sum()
+    }
+
+    /// The permittivity between two copper layers, by the thickness of each dielectric; `None` where the stackup
+    /// does not state it
+    pub fn epsilon_between(&self, a: LayerRole, b: LayerRole) -> Option<f64> {
+        let between = self.stack_between(a, b)?;
+        let (mut whole, mut sum) = (0.0, 0.0);
+        for l in between.iter().filter(|l| l.role == StackupRole::Dielectric) {
+            let thickness = l.thickness.filter(|t| *t > 0)? as f64;
+            whole += thickness;
+            sum += thickness * l.epsilon_r.filter(|e| *e >= 1.0)?;
+        }
+        (whole > 0.0).then_some(sum / whole)
+    }
+
+    /// The zones that count by their outline for one reason, by net or name
+    pub fn unfilled(&self, why: Unfilled) -> Vec<&'l str> {
+        let of = self.gaps.iter().filter(|(of, _)| *of == why);
+        of.map(|(_, name)| *name).collect()
+    }
+}
+
+/// The cells a place touches
+fn cells_of(place: Rect) -> impl Iterator<Item = (i64, i64)> {
+    let cell = |v: i64| v.div_euclid(CELL_NM);
+    let (low, high) = (place.min, place.max);
+    (cell(low.x)..=cell(high.x))
+        .flat_map(move |x| (cell(low.y)..=cell(high.y)).map(move |y| (x, y)))
+}
+
+/// The pairs of boxes that touch, each pair once and in order
+fn touching(boxes: &[Rect]) -> Vec<(usize, usize)> {
+    let mut by_left: Vec<usize> = (0..boxes.len()).collect();
+    by_left.sort_by_key(|i| boxes[*i].min.x);
+    let mut out = Vec::new();
+    for (k, i) in by_left.iter().enumerate() {
+        let near = by_left[k + 1..]
+            .iter()
+            .take_while(|j| boxes[**j].min.x <= boxes[*i].max.x);
+        let pairs = near.filter(|j| boxes[*i].touches(boxes[**j]));
+        out.extend(pairs.map(|j| (*i.min(j), *i.max(j))));
+    }
+    out.sort_unstable();
+    out
 }
 
 /// The copper of a net and what joins it
 pub struct NetCopper<'l> {
     layout: &'l Layout,
     pub nodes: Vec<Node>,
+    /// Where each node is: the middle of a pad or a via, a place on a track, the middle of the box of a pour
+    pub at: Vec<Pt>,
     pub links: Vec<Link<'l>>,
     /// No zone of the net waits for its fill, so what the graph joins is joined
     pub filled: bool,
@@ -147,24 +364,22 @@ impl<'l> NetCopper<'l> {
         let mut out = NetCopper {
             layout: board.layout,
             nodes: places.iter().map(Place::node).collect(),
+            at: places.iter().map(Place::middle).collect(),
             links: Vec::new(),
             filled,
         };
-        for (i, a) in places.iter().enumerate() {
-            for (j, b) in places.iter().enumerate().skip(i + 1) {
-                if a.bbox.touches(b.bbox)
-                    && board
-                        .layers
-                        .iter()
-                        .any(|l| a.is_on(l.role) && b.is_on(l.role))
-                    && let Some(at) = a.joint(b)
-                {
-                    out.links.push(Link {
-                        ends: [i, j],
-                        at: [at, at],
-                        run: None,
-                    });
-                }
+        let boxes: Vec<Rect> = places.iter().map(|p| p.bbox).collect();
+        for (i, j) in touching(&boxes) {
+            let (a, b) = (&places[i], &places[j]);
+            let mut layers = board.layers.iter();
+            if layers.any(|l| a.is_on(l.role) && b.is_on(l.role))
+                && let Some(at) = a.joint(b)
+            {
+                out.links.push(Link {
+                    ends: [i, j],
+                    at: [at, at],
+                    run: None,
+                });
             }
         }
         // The places along each track where a node touches it
@@ -179,20 +394,33 @@ impl<'l> NetCopper<'l> {
                     .collect()
             })
             .collect();
-        for (i, a) in lines.iter().enumerate() {
-            for (j, b) in lines.iter().enumerate().skip(i + 1) {
-                if a.track.layer.role != b.track.layer.role || !a.bbox.touches(b.bbox) {
-                    continue;
-                }
-                for (on_a, on_b) in a.meets(b) {
-                    cuts[i].push((on_a, out.nodes.len()));
-                    cuts[j].push((on_b, out.nodes.len()));
-                    out.nodes.push(Node::Spot);
-                }
+        let boxes: Vec<Rect> = lines.iter().map(|l| l.bbox).collect();
+        for (i, j) in touching(&boxes) {
+            let (a, b) = (&lines[i], &lines[j]);
+            if a.track.layer.role != b.track.layer.role {
+                continue;
+            }
+            for (on_a, on_b) in a.meets(b) {
+                cuts[i].push((on_a, out.nodes.len()));
+                cuts[j].push((on_b, out.nodes.len()));
+                out.nodes.push(Node::Spot);
+                out.at.push(a.at(on_a));
             }
         }
         for (line, mut cuts) in lines.iter().zip(cuts) {
             cuts.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+            // An end that reaches past the last copper it touches by more than its round tip
+            let tip = (line.copper.radius as f64).max(TOUCHING_NM);
+            if let (Some(first), Some(last)) = (cuts.first().copied(), cuts.last().copied()) {
+                for (end, off) in [(0.0, first.0), (line.length(), line.length() - last.0)] {
+                    if off > tip {
+                        cuts.push((end, out.nodes.len()));
+                        out.nodes.push(Node::End);
+                        out.at.push(line.at(end));
+                    }
+                }
+                cuts.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+            }
             for pair in cuts.windows(2) {
                 let [(from, a), (to, b)] = [pair[0], pair[1]];
                 if a != b {
@@ -202,6 +430,7 @@ impl<'l> NetCopper<'l> {
                         at: [line.at(from), line.at(to)],
                         run: (length > 0.0).then_some(Run {
                             track: line.track,
+                            from,
                             length,
                         }),
                     });
@@ -209,6 +438,11 @@ impl<'l> NetCopper<'l> {
             }
         }
         out
+    }
+
+    /// The node of a pad
+    pub fn of_pad(&self, pad: PadId) -> Option<usize> {
+        self.nodes.iter().position(|n| *n == Node::Pad(pad))
     }
 
     /// The nodes of a pin's pads
@@ -254,8 +488,8 @@ impl<'l> NetCopper<'l> {
 /// A pad, a via or a pour
 enum Body<'p, 'l> {
     Pad(PadId, &'l Pad),
-    Via(&'l Via),
-    Pour(&'p Pour<'l>),
+    Via(usize, &'l Via),
+    Pour(usize, &'p Pour<'l>),
 }
 
 struct Place<'p, 'l> {
@@ -270,11 +504,11 @@ impl<'p, 'l> Place<'p, 'l> {
     fn of(body: Body<'p, 'l>) -> Option<Place<'p, 'l>> {
         let copper = match &body {
             Body::Pad(_, pad) => pad_copper(pad),
-            Body::Via(via) => vec![Copper::via(via)],
-            Body::Pour(_) => Vec::new(),
+            Body::Via(_, via) => vec![Copper::via(via)],
+            Body::Pour(..) => Vec::new(),
         };
         let bbox = match &body {
-            Body::Pour(pour) => pour.area.bbox(),
+            Body::Pour(_, pour) => pour.area.bbox(),
             _ => super::copper::bbox(&copper)?,
         };
         Some(Place { body, copper, bbox })
@@ -283,16 +517,24 @@ impl<'p, 'l> Place<'p, 'l> {
     fn node(&self) -> Node {
         match self.body {
             Body::Pad(id, _) => Node::Pad(id),
-            Body::Via(_) => Node::Via,
-            Body::Pour(_) => Node::Pour,
+            Body::Via(i, _) => Node::Via(i),
+            Body::Pour(i, _) => Node::Pour(i),
+        }
+    }
+
+    fn middle(&self) -> Pt {
+        match self.body {
+            Body::Pad(_, pad) => pad.at,
+            Body::Via(_, via) => via.at,
+            Body::Pour(..) => self.bbox.center(),
         }
     }
 
     fn is_on(&self, layer: LayerRole) -> bool {
         match self.body {
             Body::Pad(_, pad) => pad.on(layer),
-            Body::Via(via) => via.on(layer),
-            Body::Pour(pour) => pour.layer.role == layer,
+            Body::Via(_, via) => via.on(layer),
+            Body::Pour(_, pour) => pour.layer.role == layer,
         }
     }
 
@@ -303,14 +545,14 @@ impl<'p, 'l> Place<'p, 'l> {
             near.map(|_| at)
         };
         match (&self.body, &other.body) {
-            (Body::Pour(a), Body::Pour(b)) => a
+            (Body::Pour(_, a), Body::Pour(_, b)) => a
                 .area
                 .nearest_area(&b.area, TOUCHING_NM, &|_| true)
                 .map(|n| n.middle()),
-            (Body::Pour(pour), Body::Pad(_, pad)) => on_pour(pour, other, pad.at),
-            (Body::Pour(pour), Body::Via(via)) => on_pour(pour, other, via.at),
-            (Body::Pad(_, pad), Body::Pour(pour)) => on_pour(pour, self, pad.at),
-            (Body::Via(via), Body::Pour(pour)) => on_pour(pour, self, via.at),
+            (Body::Pour(_, pour), Body::Pad(_, pad)) => on_pour(pour, other, pad.at),
+            (Body::Pour(_, pour), Body::Via(_, via)) => on_pour(pour, other, via.at),
+            (Body::Pad(_, pad), Body::Pour(_, pour)) => on_pour(pour, self, pad.at),
+            (Body::Via(_, via), Body::Pour(_, pour)) => on_pour(pour, self, via.at),
             _ => nearest(&self.copper, &other.copper)
                 .filter(|n| n.gap <= TOUCHING_NM)
                 .map(|n| n.middle()),
@@ -328,7 +570,7 @@ impl<'p, 'l> Place<'p, 'l> {
             closed: false,
         };
         match self.body {
-            Body::Pour(pour) => pour.area.holds(at),
+            Body::Pour(_, pour) => pour.area.holds(at),
             _ => nearest(&[point], &self.copper).is_some_and(|n| n.gap <= 0.0),
         }
     }
@@ -336,7 +578,7 @@ impl<'p, 'l> Place<'p, 'l> {
     /// Where on its centreline a track touches it, when it does
     fn meets(&self, track: &Copper) -> Option<Pt> {
         let near = match self.body {
-            Body::Pour(pour) => pour.area.nearest(track, TOUCHING_NM),
+            Body::Pour(_, pour) => pour.area.nearest(track, TOUCHING_NM),
             _ => nearest(std::slice::from_ref(track), &self.copper),
         };
         near.filter(|n| n.gap <= TOUCHING_NM).map(|n| n.from)
@@ -501,7 +743,7 @@ mod tests {
             cover: Default::default(),
             net_name: None,
         };
-        let place = Place::of(Body::Via(&via)).unwrap();
+        let place = Place::of(Body::Via(0, &via)).unwrap();
         let met = Line::of(&level).unwrap().contacts(&place);
         assert_eq!(met.len(), 2, "{met:?}");
         assert!((met[0] - 3.5e6).abs() < 2e5 && (met[1] - 4.5e6).abs() < 2e5);
