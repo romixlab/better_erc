@@ -88,6 +88,10 @@ fn said(text: &str, kind: Kind) -> Option<Side> {
         ),
         Kind::Bjt => (names("n", &["npn"]), names("p", &["pnp"])),
     };
+    // `N and P-Channel`, `N/P-CH`: a complementary pair, whose words name one side in full only
+    if kind == Kind::Mosfet && words.contains(&"n") && words.contains(&"p") {
+        return None;
+    }
     match (n, p) {
         (true, false) => Some(Side::N),
         (false, true) => Some(Side::P),
@@ -196,6 +200,8 @@ mod tests {
             ("N-CH 30V 5.7A", Kind::Mosfet, Some(Side::N)),
             ("P MOSFET", Kind::Mosfet, Some(Side::P)),
             ("Dual N-channel and P-channel MOSFET", Kind::Mosfet, None),
+            ("Dual N and P-Channel MOSFET", Kind::Mosfet, None),
+            ("N/P-CH 30V", Kind::Mosfet, None),
             ("AO3400A", Kind::Mosfet, None),
             ("NPN transistor", Kind::Mosfet, None),
             ("Q_NPN_BEC", Kind::Bjt, Some(Side::N)),
