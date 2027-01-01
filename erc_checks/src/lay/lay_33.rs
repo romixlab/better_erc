@@ -25,7 +25,6 @@ static META: CheckMeta = CheckMeta {
     needs: &[
         Need::Graph,
         Need::PartClasses,
-        Need::PinRoles,
         Need::Layout,
         Need::Board(BoardData::Pads),
         Need::Board(BoardData::Nets),

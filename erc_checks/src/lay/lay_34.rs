@@ -24,7 +24,6 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[
         Need::Graph,
-        Need::PinRoles,
         Need::Layout,
         Need::Board(BoardData::Pads),
         Need::Board(BoardData::Nets),
@@ -234,26 +233,37 @@ fn finding(cx: &Ctx, layout: &Layout, stated_open: bool, g: &Group) -> Finding {
             format!("{count} vias")
         }
     };
+    let pads = format!(
+        "the solder {} {}",
+        if g.pads.len() == 1 { "pad" } else { "pads" },
+        first_of(&names, NAMED_MAX)
+    );
     let what = match (g.inside, g.beside) {
-        (inside, 0) => format!("{} in", vias(inside)),
-        (0, beside) => format!("{} with no solder mask between it and", vias(beside)),
+        (inside, 0) => format!("{} in {pads}", vias(inside)),
+        (0, beside) => format!(
+            "{} beside {pads} with no solder mask in between",
+            vias(beside)
+        ),
         (inside, beside) => format!(
-            "{} in, and {} with no solder mask between it and,",
+            "{} in and {} beside {pads}, with no solder mask in between",
             vias(inside),
             vias(beside)
         ),
     };
-    let pads = if g.pads.len() == 1 {
-        "the solder pad"
-    } else {
-        "the solder pads"
-    };
+    let b = cx.board();
+    let pins = g.pads.iter().flat_map(|id| {
+        let pad = layout.pad(*id);
+        let part = layout.footprint(pad.footprint).part;
+        part.into_iter()
+            .flat_map(move |part| b.pins_by_number(part, &pad.number))
+    });
     let source = Provenance::Board {
         file: layout.file.clone(),
     };
     let f = cx
         .finding(&META)
         .parts(g.parts.iter().copied())
+        .related_pins(pins)
         .fact("pads with a via", names.join(", "), source.clone())
         .fact(
             "area",
@@ -261,9 +271,8 @@ fn finding(cx: &Ctx, layout: &Layout, stated_open: bool, g: &Group) -> Finding {
             cx.param_source(&META, "area"),
         );
     let start = format!(
-        "{}: {what} {pads} {}",
-        designators(cx, g.parts.iter().copied()),
-        first_of(&names, NAMED_MAX)
+        "{}: {what}",
+        designators(cx, g.parts.iter().copied())
     );
     if stated_open {
         return f
@@ -374,9 +383,13 @@ mod tests {
         assert_eq!(fingerprints(&Lay34, sheet), ["LAY-34:part C1|part C4"]);
         let report = report_with(&Lay34, sheet, &RunOptions::default());
         assert!(report.candidates.is_empty());
+        let message = &report.findings[0].message;
+        let said = "one via in and one via beside the solder pads C1.2 and C4.2, with no solder mask in between";
+        assert!(message.contains(said), "{message}");
     }
 
     // The file of KiCad 8 does not say how the via in the pad of C1 is closed: a candidate. C2 has its via outside.
+    // No part of this sheet has pin data, and the check runs all the same.
     #[test]
     fn filling_not_stated() {
         let report = report_with(&Lay34, "lay-34_filling_not_stated", &RunOptions::default());
