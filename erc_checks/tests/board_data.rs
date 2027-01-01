@@ -59,7 +59,7 @@ fn a_placement_file_alone_runs_the_checks_that_need_positions() {
         .filter(|c| matches!(c.status, Status::Ran { .. }))
         .map(|c| c.id.as_str())
         .collect();
-    assert_eq!(ran, ["LAY-2", "LAY-8"]);
+    assert_eq!(ran, ["LAY-2", "LAY-8", "LAY-11"]);
     let found: Vec<(&str, &str)> = report
         .findings
         .iter()
@@ -144,6 +144,27 @@ fn a_body_reaches_into_an_area() {
         panic!("{found:?}");
     };
     assert!(message.starts_with("U1 in the area"), "{message}");
+}
+
+#[test]
+fn a_kicad_board_alone_runs_the_checks_on_nets() {
+    let board = r#"(kicad_pcb (version 20260206) (generator "pcbnew")
+ (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10)
+  (property "Reference" "R1") (property "Value" "10k")
+  (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "GND") (pintype "passive"))
+  (pad "2" smd rect (at 2 0) (size 1 1) (layers "F.Cu") (net "OUT") (pintype "passive"))))"#;
+    let files = MemFiles::default().with("b.kicad_pcb", board);
+    let source = Source::new("b.kicad_pcb", &files);
+    let read = erc_import::Registry::default().import(&source, &ImportOptions::default());
+    let design = read.unwrap().design;
+    for need in [Need::Graph, Need::Conduction, Need::Values, Need::Layout] {
+        let found = availability(&design, need);
+        assert_eq!(found, Availability::Available, "{need:?}");
+    }
+    for need in [Need::Drawing, Need::Schematic, Need::Libraries] {
+        assert!(!why(&design, need).is_empty(), "{need:?}");
+    }
 }
 
 #[test]
