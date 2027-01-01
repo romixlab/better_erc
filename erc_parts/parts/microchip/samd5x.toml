@@ -1,0 +1,23 @@
+[docs]
+DS60001507N = "Microchip SAM D5x/E5x Family Data Sheet, DS60001507N, 2026"
+
+[[part]]
+name = "SAM D51, SAM E51, SAM E53, SAM E54"
+match = ["ATSAMD51*", "ATSAME51*", "ATSAME53*", "ATSAME54*"]
+
+[[part.supply_relation]]
+pins = ["VDDIO"]
+level = "equal"
+to = ["VDDANA"]
+ramp = true
+doc = "DS60001507N table 54-2 note 2 p. 1859, section 8 p. 45, connected together with one supply sequence"
+
+[[part.supply_relation]]
+pins = ["VDDIO", "VDDANA"]
+level = "not_below"
+to = ["VDDIOB"]
+doc = "DS60001507N table 54-2 note 2 p. 1859"
+
+[[part.supply_ramp]]
+pins = ["VDDIO", "VDDIOB", "VDDANA"]
+rate = { min = 200.0, max = 100e3, doc = "DS60001507N table 54-4 p. 1860, from simulation" }

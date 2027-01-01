@@ -81,3 +81,17 @@ names = [
 ]
 reset_input = true
 doc = "RM0008 section 9.1.1 p. 160"
+
+[[part.supply_relation]]
+pins = ["VDDA"]
+level = "equal"
+to = ["VDD"]
+within = 0.3
+ramp = true
+doc = "DS5319 table 9 note 2 p. 38"
+
+[[part.function_supply]]
+function = "USB"
+pins = ["PA11", "PA12"]
+supplies = ["VDD"]
+volts = { min = 3.0, doc = "DS5319 table 45 p. 73" }

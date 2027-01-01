@@ -1,0 +1,18 @@
+[docs]
+SLVSD76C = "Texas Instruments TPS22918, SLVSD76C, July 2017"
+
+[[part]]
+name = "TPS22918"
+match = ["TPS22918*"]
+class = "load switch"
+
+[part.figures]
+vin = { min = 1.0, max = 5.5, doc = "SLVSD76C section 1 p. 1, table 6.3 p. 4" }
+vin_abs_max = { max = 6.0, doc = "SLVSD76C table 6.1 p. 4" }
+iout_max = { max = 2.0, doc = "SLVSD76C table 6.1 p. 4, at 70 °C" }
+
+[part.output_ramp]
+pin = "CT"
+open = 30e-6
+per_farad = 0.55e6
+doc = "SLVSD76C equation 3 p. 14, 10 % to 90 %; table 2 gives 29 µs/V at 3.3 V with nothing at CT"

@@ -70,3 +70,9 @@ doc = "DS10198 p. 87, on after reset"
 names = ["PA14"]
 pull = { side = "down", doc = "DS10198 p. 87, on after reset" }
 doc = "DS10198 p. 87, on after reset"
+
+[[part.function_supply]]
+function = "USB"
+pins = ["PA11", "PA12"]
+supplies = ["VDDUSB"]
+volts = { min = 3.0, doc = "DS10198 table 23 p. 113" }

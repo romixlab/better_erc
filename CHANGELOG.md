@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Part entries state supervisors, limits between supplies, supply ramps, and supplies that a function needs (SEQ-11, SEQ-13, SEQ-14, PIN-18).
+- Nine entries for voltage supervisors, load switches, EFM32 Series 1 and SAM D5x/E5x (SEQ-11, SEQ-13, SEQ-14).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
