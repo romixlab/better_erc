@@ -378,7 +378,15 @@ impl<'a, 'd> Builder<'a, 'd> {
         let features = self.src.features;
         let held = self.pins_that_hold();
         let covers = self.covers();
+        let plated = features.holes.iter().filter(|h| h.plating != Plating::None);
+        let plated: BTreeSet<Spot> = plated.map(|h| spot(h.at)).collect();
         for (i, hole) in features.holes.iter().enumerate() {
+            let is_again = plated.contains(&spot(hole.at));
+            let is_partial = hole.span.is_some_and(|s| s != self.outer());
+            if hole.plating == Plating::None && (is_again || is_partial) {
+                self.second_drill(hole, is_again);
+                continue;
+            }
             if let Some(outline) = &hole.outline
                 && hole.plating == Plating::None
             {
@@ -407,6 +415,18 @@ impl<'a, 'd> Builder<'a, 'd> {
             let text = format!("pads of vias without a hole, not read: {bare}");
             self.notes.missing(self.src.file, "LayerFeature", text);
         }
+    }
+
+    /// A hole that takes the plating out of a part of another, or one that ends inside the board
+    fn second_drill(&mut self, hole: &Hole<'d>, is_again: bool) {
+        let text = if is_again {
+            "the board model has no second drills: a hole at the place of a plated one is not read"
+        } else {
+            self.gaps.holes = true;
+            "a hole without plating that does not go through the board is not read"
+        };
+        let net = hole.owner.net.unwrap_or("Hole");
+        self.notes.once(self.src.file, net, NoteKind::Ignored, text);
     }
 
     fn lost(&mut self, hole: &Hole<'d>) {

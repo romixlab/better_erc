@@ -731,3 +731,53 @@ fn the_height_of_letters() {
         assert_eq!(height(text, w, h), wanted, "{text}");
     }
 }
+
+/// A set of `net` with what is in it, on the layer
+fn on(layer: &str, net: &str, inner: &str) -> String {
+    feature(layer, &format!(r#"<Set net="{net}">{inner}</Set>"#))
+}
+
+/// A hole that takes the plating out of a part of a via or of a pin is no hole of its own, wherever its layer stands
+#[test]
+fn backdrills_are_noted_and_left_out() {
+    let inner = layer("IN", "CONDUCTOR", "INTERNAL");
+    let back = r#"<Layer name="BD" layerFunction="DRILL" side="ALL" polarity="POSITIVE"><Span fromLayer="IN" toLayer="BOT"/></Layer>"#;
+    let layers = layers() + &inner + back;
+    let part = r#"<Component refDes="J1" packageRef="J" layerRef="TOP"><Location x="15" y="5"/></Component>"#;
+    let pin = r#"<Pad><Location x="15" y="5"/><Circle diameter="1.8"/><PinRef componentRef="J1" pin="1"/></Pad>"#;
+    let pads = [
+        on("TOP", "A", &format!("{VIA_PAD}{pin}")),
+        on("BOT", "A", &format!("{VIA_PAD}{pin}")),
+    ];
+    let hole = |x: u32, diameter: f64, plating: &str| {
+        format!(r#"<Hole name="H" diameter="{diameter}" platingStatus="{plating}" x="{x}" y="5"/>"#)
+    };
+    let second = on(
+        "BD",
+        "A",
+        &(hole(5, 0.5, "NONPLATED") + &hole(15, 1.2, "NONPLATED")),
+    );
+    let first = on("DR", "A", &(hole(5, 0.3, "VIA") + &hole(15, 1.0, "PLATED")));
+    for holes in [second.clone() + &first, first + &second] {
+        let text = board(&layers, &(part.to_owned() + &pads.concat() + &holes));
+        let notes = import(&text).unwrap().notes;
+        assert!(
+            notes.iter().any(|n| n.message.contains("second drills")),
+            "{notes:?}"
+        );
+        let layout = layout(&text);
+        assert_eq!(layout.vias.len(), 1);
+        let [pad] = layout.pads.as_slice() else {
+            panic!("one pad, not {}", layout.pads.len());
+        };
+        assert_eq!(
+            (pad.kind.as_str(), pad.drill),
+            ("thru_hole", Some(Pt::new(MM, MM)))
+        );
+        assert!(layout.states.has(BoardData::Drills));
+    }
+    // One that ends inside the board where no other hole is
+    let alone = on("BD", "A", &hole(25, 1.0, "NONPLATED"));
+    let layout = layout(&board(&layers, &alone));
+    assert!(layout.pads.is_empty() && !layout.states.has(BoardData::Drills));
+}
