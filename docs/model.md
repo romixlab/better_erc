@@ -122,12 +122,13 @@ A kind the source does not tell is `None`, never a guess. `PartClass::value_unit
 
 **Layers have a role, not a name.** A `Layer` is a `LayerRole` and the name that the source gives it. The role says what the layer is for and on which side: `Copper(Depth)`, `Mask(Side)`, `Paste(Side)`, `Silk(Side)`, `Courtyard(Side)`, `Fab(Side)`, `Outline` or `Other`. A `Depth` is the place of a copper layer in the board, from the top to the bottom. Checks compare roles and use the name in messages only, so a board from any tool is checked alike. The names `F.Cu` and `Edge.Cuts` are read in one place, `erc_model::layer::kicad`.
 
-**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. A check names the data it needs in its `needs`:
+**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards, texts and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. A check names the data it needs in its `needs`:
 
 | Need | The check runs when |
 |---|---|
 | `Need::Layout` | there is a board, if only with positions |
 | `Need::Board(BoardData::Copper)` | the source states that kind of data |
+| `Need::Schematic` | the parts and nets come from a schematic or netlist, not from the board file |
 | `Need::CurrentFills` | every zone is filled, and as the board is now |
 
 A check whose need is not met is "not run", with the reason and what would give the data.
@@ -194,7 +195,7 @@ A board file counts from the page's top left corner with y down, a pick-and-plac
 
 ## How the KiCad reader works
 
-`erc_kicad::project::read`, also the `KicadImporter`, reads a project from its `.kicad_pro`, its root `.kicad_sch` or its `.kicad_pcb`. It joins the schematic hierarchy, the project file and the board (unless `ImportOptions::no_layout`) into one board; a board without a schematic is read alone. `NetlistImporter` reads a `kicad-cli sch export netlist` file.
+`erc_kicad::project::read`, also the `KicadImporter`, reads a project from its `.kicad_pro`, its root `.kicad_sch` or its `.kicad_pcb`. It joins the schematic hierarchy, the project file and the board (unless `ImportOptions::no_layout`) into one board; a board without a schematic is read alone, as a layout without parts. `KicadBoardImporter` of `erc_import` comes before it for such a board and makes [parts, pins and nets](importers.md#a-kicad-board-without-its-schematic) from the layout. `NetlistImporter` reads a `kicad-cli sch export netlist` file.
 
 The reader's modules:
 

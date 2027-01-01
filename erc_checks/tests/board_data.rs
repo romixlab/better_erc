@@ -198,3 +198,87 @@ fn every_kind_of_board_data_is_a_need() {
     }
     assert!(Stated::all().has(BoardData::Library));
 }
+
+/// The row of `docs/importers.md` for a check, from what it needs
+fn importers_row(check: &erc_checks::CheckMeta) -> String {
+    let id = check.id;
+    let has = |need: Need| check.needs.contains(&need);
+    let data: Vec<BoardData> = check
+        .needs
+        .iter()
+        .filter_map(|n| match n {
+            Need::Board(data) => Some(*data),
+            _ => None,
+        })
+        .collect();
+    let not_exchanged: Vec<&str> = [
+        (BoardData::Zones, "zone settings"),
+        (BoardData::ViaFill, "via filling"),
+        (BoardData::Library, "library data"),
+        (BoardData::Texts, "texts"),
+    ]
+    .into_iter()
+    .filter_map(|(d, what)| data.contains(&d).then_some(what))
+    .collect();
+    let positions_do = [
+        Need::Layout,
+        Need::PartClasses,
+        Need::Values,
+        Need::Board(BoardData::Positions),
+    ];
+    let of_the_sheet = [
+        Need::Schematic,
+        Need::Drawing,
+        Need::Geometry,
+        Need::Variant,
+        Need::Libraries,
+    ];
+    let setting = |n: &Need| matches!(n, Need::Project(_));
+    let placement = if data.iter().any(|d| *d != BoardData::Positions) || has(Need::CurrentFills) {
+        "no"
+    } else if check.needs.iter().all(|n| positions_do.contains(n) || setting(n)) {
+        "yes"
+    } else {
+        "with the schematic"
+    };
+    let exchange = if !not_exchanged.is_empty() {
+        "no"
+    } else if of_the_sheet.iter().any(|n| has(*n)) {
+        "with the schematic"
+    } else {
+        "yes"
+    };
+    let mut besides: Vec<String> = not_exchanged.into_iter().map(str::to_owned).collect();
+    if has(Need::Libraries) {
+        besides.push("KiCad libraries".to_owned());
+    }
+    if has(Need::Drawing) || has(Need::Geometry) {
+        besides.push("the drawing of the sheet".to_owned());
+    }
+    besides.extend(check.needs.iter().filter_map(|n| match n {
+        Need::Project(key) => Some(format!("`{key}`")),
+        _ => None,
+    }));
+    let (category, file) = (check.category.to_lowercase(), id.to_lowercase());
+    format!(
+        "| [`{id}`](checks/{category}/{file}.md) | {placement} | {exchange} | {} |",
+        besides.join(", ")
+    )
+}
+
+#[test]
+fn the_docs_say_which_checks_run_on_which_file() {
+    let docs = include_str!("../../docs/importers.md");
+    let wrong: Vec<String> = registered()
+        .iter()
+        .map(|c| c.meta())
+        .filter(|m| ["LAY", "LIB", "TEST"].contains(&m.category))
+        .map(importers_row)
+        .filter(|row| !docs.lines().any(|l| l == row))
+        .collect();
+    assert!(
+        wrong.is_empty(),
+        "docs/importers.md needs these rows:\n{}",
+        wrong.join("\n")
+    );
+}

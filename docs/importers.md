@@ -1,6 +1,6 @@
 # The importers
 
-better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, IPC-2581 and ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
+better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, KiCad boards without their schematic, pick-and-place files, IPC-2581 and ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
 
 ## Picking the importer for a file
 
@@ -17,7 +17,7 @@ for importer in registry.importers() {
 
 The registry's calls:
 
-- `Registry::default()` registers KiCad's importers (the project and the netlist), Altium, OrCAD, pick-and-place, PDF, IPC-2581 and ODB++; `register` adds others.
+- `Registry::default()` registers KiCad's importers (the lone board, the project and the netlist), Altium, OrCAD, pick-and-place, PDF, IPC-2581 and ODB++; `register` adds others.
 - `pick` asks each importer to sniff the main file and takes the surest one, the earlier one on a tie.
 - `import` imports with the picked importer.
 - `scan` lists every file of a directory or file set that some importer reads.
@@ -47,11 +47,19 @@ OrCAD Capture's pstxnet, pstxprt and pstchip files are read together, any of the
 
 Nets named `N` plus digits are Capture's automatic names.
 
+### A KiCad board without its schematic
+
+A `.kicad_pcb` with no `.kicad_sch` of its name beside it is read as a board of its own (importer `kicad-board`). Its footprints are the parts, with their fields, and its pads are the pins, with the net, the pin name and the pin type that the board file states. A `.kicad_pro` of the same name gives the net classes.
+
+- KiCad 10 writes the pad number after the pin name (`IN_3`). The importer takes it off, except where all names of a part are alike without it, as the `Pin_1` and `Pin_2` of a connector are.
+- DNP, "exclude from BOM" and "exclude from position files" are kept where they are set. Where they are not set nothing is stated, because files of older versions do not have all of them.
+- Footprints with the reference `REF**` are drawings and no parts.
+
 ### Pick-and-place files
 
-A pick-and-place CSV from KiCad, Altium or Allegro becomes a board with a layout only: one footprint per row with reference, position, rotation, side, value and package, and the other columns as its fields.
+A pick-and-place file from KiCad (`.csv` or `.pos`), Altium or Allegro becomes a board of parts and their positions: one footprint and one part per row with reference, position, rotation, side, value and package, and the other columns as fields. It has no pads and no nets.
 
-The header row is the first row that names five of the known columns, and the separator is the one the file uses most. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the file writes them.
+The header row is the first row that names five of the known columns, and the separator is the one the file uses most. KiCad's own format has no separator: its columns start where those of the header do. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the file writes them.
 
 ### IPC-2581 and ODB++
 
@@ -68,6 +76,115 @@ Archives are unpacked in memory by `erc_import::archive`, never on disk. The lim
 The Altium and OrCAD readers are pest grammars (`erc_import/grammar`). They take any unknown element or line as such and report it, instead of failing the file. Files in an unknown 8-bit encoding, as Altium and OrCAD write the Windows code page, are decoded by detection.
 
 The tests in `erc_import/tests` import every fixture through the registry against a committed dump and notes (`BLESS=1` rewrites them). They also feed truncated and garbled copies of every fixture to every importer: an import fails with an error or gives a design that dumps and reads back, and never panics.
+
+## Joining a schematic with a board file
+
+An Altium or OrCAD design has its netlist in one file and its board in another. `--board` joins the two:
+
+```sh
+berc check design.edf --board placement.csv
+```
+
+The design can be any schematic or netlist, and the board any file that holds one: IPC-2581, ODB++, a placement file or a `.kicad_pcb`. It takes the place of the design's own board. Footprints go to the parts by designator, pads to the nets by name. A file with no designator of the design is refused, as it is the board of another one. Nets of the board that the schematic does not name are listed in a note. In the library the option is `OpenOptions::board_file`.
+
+## Which checks run on which board file
+
+A check that lacks data is listed as not run, with what would give it. This table covers the layout, library and test checks:
+
+- **yes**: the file alone is enough.
+- **with the schematic**: the check compares the two, or needs nets that the file does not have. Join them with `--board`.
+- **no**: the file cannot state what the check looks at.
+
+An exchange file is counted here as one exported with all its layers. Where a layer is missing, the checks that need it do not run. The last column names what the check needs besides, and the settings it runs with. A check that runs judges only the parts whose data is known.
+
+| Check | Placement file | IPC-2581, ODB++ | Needs besides |
+|---|---|---|---|
+| [`LAY-1`](checks/lay/lay-1.md) | with the schematic | with the schematic |  |
+| [`LAY-2`](checks/lay/lay-2.md) | yes | yes |  |
+| [`LAY-3`](checks/lay/lay-3.md) | no | no | library data, KiCad libraries |
+| [`LAY-4`](checks/lay/lay-4.md) | no | yes |  |
+| [`LAY-5`](checks/lay/lay-5.md) | no | yes | `LAY-5.frequency` |
+| [`LAY-6`](checks/lay/lay-6.md) | no | yes |  |
+| [`LAY-7`](checks/lay/lay-7.md) | no | no | texts |
+| [`LAY-8`](checks/lay/lay-8.md) | yes | yes | `LAY-8.assembly` |
+| [`LAY-9`](checks/lay/lay-9.md) | no | yes | `LAY-8.assembly` |
+| [`LAY-10`](checks/lay/lay-10.md) | no | yes |  |
+| [`LAY-11`](checks/lay/lay-11.md) | yes | yes | `LAY-8.assembly` |
+| [`LAY-12`](checks/lay/lay-12.md) | no | no | zone settings |
+| [`LAY-13`](checks/lay/lay-13.md) | no | yes |  |
+| [`LAY-14`](checks/lay/lay-14.md) | no | yes | `LAY-14.distance` |
+| [`LAY-15`](checks/lay/lay-15.md) | no | yes |  |
+| [`LAY-16`](checks/lay/lay-16.md) | no | yes | `nets.current` |
+| [`LAY-17`](checks/lay/lay-17.md) | no | yes |  |
+| [`LAY-18`](checks/lay/lay-18.md) | no | yes |  |
+| [`LAY-19`](checks/lay/lay-19.md) | no | no | texts |
+| [`LAY-20`](checks/lay/lay-20.md) | no | yes |  |
+| [`LAY-21`](checks/lay/lay-21.md) | no | no | texts |
+| [`LAY-22`](checks/lay/lay-22.md) | no | yes |  |
+| [`LAY-23`](checks/lay/lay-23.md) | no | yes |  |
+| [`LAY-24`](checks/lay/lay-24.md) | no | no | texts, `nets.impedance` |
+| [`LAY-25`](checks/lay/lay-25.md) | with the schematic | yes | `nets.current` |
+| [`LAY-26`](checks/lay/lay-26.md) | no | yes |  |
+| [`LAY-27`](checks/lay/lay-27.md) | no | yes |  |
+| [`LAY-28`](checks/lay/lay-28.md) | no | yes |  |
+| [`LAY-29`](checks/lay/lay-29.md) | no | yes |  |
+| [`LAY-30`](checks/lay/lay-30.md) | no | yes |  |
+| [`LAY-31`](checks/lay/lay-31.md) | no | yes |  |
+| [`LAY-32`](checks/lay/lay-32.md) | no | yes |  |
+| [`LAY-33`](checks/lay/lay-33.md) | no | yes |  |
+| [`LAY-34`](checks/lay/lay-34.md) | no | yes |  |
+| [`LAY-35`](checks/lay/lay-35.md) | no | yes |  |
+| [`LAY-36`](checks/lay/lay-36.md) | no | yes |  |
+| [`LAY-37`](checks/lay/lay-37.md) | no | yes | `LAY-37.fab` |
+| [`LAY-38`](checks/lay/lay-38.md) | no | yes |  |
+| [`LAY-40`](checks/lay/lay-40.md) | no | yes | `bends` |
+| [`LAY-41`](checks/lay/lay-41.md) | no | yes |  |
+| [`LAY-42`](checks/lay/lay-42.md) | no | yes |  |
+| [`LAY-47`](checks/lay/lay-47.md) | no | yes |  |
+| [`LIB-1`](checks/lib/lib-1.md) | with the schematic | yes |  |
+| [`LIB-2`](checks/lib/lib-2.md) | with the schematic | yes |  |
+| [`LIB-3`](checks/lib/lib-3.md) | with the schematic | yes |  |
+| [`LIB-4`](checks/lib/lib-4.md) | with the schematic | yes |  |
+| [`LIB-5`](checks/lib/lib-5.md) | with the schematic | yes |  |
+| [`LIB-6`](checks/lib/lib-6.md) | with the schematic | yes |  |
+| [`LIB-7`](checks/lib/lib-7.md) | with the schematic | yes |  |
+| [`LIB-8`](checks/lib/lib-8.md) | no | yes |  |
+| [`LIB-9`](checks/lib/lib-9.md) | no | yes |  |
+| [`LIB-10`](checks/lib/lib-10.md) | with the schematic | yes |  |
+| [`LIB-11`](checks/lib/lib-11.md) | with the schematic | yes |  |
+| [`LIB-12`](checks/lib/lib-12.md) | no | yes |  |
+| [`LIB-13`](checks/lib/lib-13.md) | with the schematic | with the schematic | the drawing of the sheet |
+| [`LIB-14`](checks/lib/lib-14.md) | with the schematic | with the schematic |  |
+| [`LIB-15`](checks/lib/lib-15.md) | with the schematic | with the schematic |  |
+| [`LIB-16`](checks/lib/lib-16.md) | no | yes |  |
+| [`LIB-17`](checks/lib/lib-17.md) | with the schematic | with the schematic | KiCad libraries |
+| [`LIB-18`](checks/lib/lib-18.md) | no | yes |  |
+| [`LIB-19`](checks/lib/lib-19.md) | with the schematic | with the schematic |  |
+| [`LIB-20`](checks/lib/lib-20.md) | no | no | library data |
+| [`LIB-21`](checks/lib/lib-21.md) | with the schematic | yes | `libraries.allowed` |
+| [`LIB-22`](checks/lib/lib-22.md) | no | no | library data, KiCad libraries |
+| [`LIB-23`](checks/lib/lib-23.md) | no | no | library data, KiCad libraries |
+| [`LIB-24`](checks/lib/lib-24.md) | no | no | library data, KiCad libraries |
+| [`LIB-25`](checks/lib/lib-25.md) | no | no | library data |
+| [`LIB-26`](checks/lib/lib-26.md) | no | no | library data, KiCad libraries |
+| [`LIB-27`](checks/lib/lib-27.md) | no | no | library data |
+| [`LIB-28`](checks/lib/lib-28.md) | no | no | library data |
+| [`LIB-29`](checks/lib/lib-29.md) | with the schematic | yes |  |
+| [`LIB-31`](checks/lib/lib-31.md) | no | no | library data |
+| [`LIB-32`](checks/lib/lib-32.md) | with the schematic | yes |  |
+| [`TEST-1`](checks/test/test-1.md) | with the schematic | yes |  |
+| [`TEST-2`](checks/test/test-2.md) | with the schematic | yes |  |
+| [`TEST-3`](checks/test/test-3.md) | with the schematic | yes | `connectors.self_test` |
+| [`TEST-4`](checks/test/test-4.md) | with the schematic | yes |  |
+| [`TEST-5`](checks/test/test-5.md) | with the schematic | yes |  |
+| [`TEST-6`](checks/test/test-6.md) | with the schematic | yes |  |
+| [`TEST-7`](checks/test/test-7.md) | no | yes |  |
+| [`TEST-8`](checks/test/test-8.md) | no | yes | `links` |
+| [`TEST-9`](checks/test/test-9.md) | no | yes | `links` |
+| [`TEST-10`](checks/test/test-10.md) | no | yes | `links` |
+| [`TEST-11`](checks/test/test-11.md) | no | yes | `links` |
+
+A placement file states where the middle of a part is, not how large it is. The distances then count from the body: its size comes from the part data (`body_length`, `body_width`), else from a package name that states it, such as `QFN-16_3x3mm` or `R_0402_1005Metric`. The finding names that source. Where neither gives a size, the check counts from the middle or leaves the part out, whichever cannot give a wrong finding.
 
 ## Checking a board from a schematic PDF
 
