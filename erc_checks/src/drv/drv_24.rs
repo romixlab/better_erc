@@ -79,9 +79,9 @@ struct Bridge {
     outputs: BTreeSet<NetId>,
 }
 
-/// The load of a bridge
+/// What a net with a load leads to
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Load {
+pub(super) enum Load {
     /// A motor or a coil
     Motor(PartId),
     /// A connector, with a load that the schematic does not show
@@ -237,7 +237,7 @@ fn described(cx: &Ctx, part: PartId, words: &[&str]) -> bool {
 }
 
 /// Whether a channel joins two nets with next to no resistance
-fn joins(edge: &Edge) -> bool {
+pub(super) fn joins(edge: &Edge) -> bool {
     match edge.element {
         Element::Short | Element::Ferrite | Element::Fuse => true,
         Element::Resistor(Some(ohms)) => ohms <= SENSE_OHMS_MAX,
@@ -246,7 +246,7 @@ fn joins(edge: &Edge) -> bool {
 }
 
 /// The motors, coils and connectors at an output of a bridge, straight or behind a fuse, a ferrite or a shunt
-fn loads(cx: &Ctx, output: NetId) -> BTreeSet<Load> {
+pub(super) fn loads(cx: &Ctx, output: NetId) -> BTreeSet<Load> {
     let b = cx.board();
     let mut nets = BTreeSet::from([output]);
     let mut open = vec![output];

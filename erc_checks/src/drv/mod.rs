@@ -19,6 +19,8 @@ pub(crate) mod drv_21_rest;
 mod drv_22;
 mod drv_23;
 mod drv_24;
+mod drv_25;
+mod drv_26;
 mod drv_3;
 mod drv_4;
 mod drv_5;
@@ -29,6 +31,7 @@ pub(crate) mod drv_9;
 mod drv_driver;
 pub(crate) mod drv_gate;
 mod relay_coil;
+mod relay_contacts;
 
 use crate::Ctx;
 use erc_analysis::graph::{net_pins, series_paths};
