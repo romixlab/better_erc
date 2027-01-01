@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 DS5319 = "STMicroelectronics STM32F103x8 and STM32F103xB, DS5319 Rev 20, July 2025"
 DocID13587 = "STMicroelectronics STM32F103x8 and STM32F103xB, DocID13587 Rev 17, August 2015"
@@ -82,3 +83,9 @@ names = [
 reset_input = true
 reset = "high_z"
 doc = "RM0008 section 9.1.1 p. 160"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 46 p. 120, TX push-pull with a pull-up"

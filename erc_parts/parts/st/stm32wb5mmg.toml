@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 DS13252 = "STMicroelectronics STM32WB5MMG, DS13252 Rev 8, June 2025"
 RM0434 = "STMicroelectronics STM32WB55 and STM32WB35 reference manual, RM0434 Rev 16, March 2026"
 
@@ -21,3 +22,29 @@ names = [
 ]
 reset = "analog"
 doc = "RM0434 section 10.4.1 p. 321, reset value of GPIOx_MODER p. 327"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 196 p. 469, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB7"]
+doc = "AN2606 table 196 p. 469"
+
+[[part.rom_interface]]
+name = "I2C3"
+pins = ["PC0", "PC1"]
+doc = "AN2606 table 196 p. 470"
+
+[[part.rom_interface]]
+name = "SPI1"
+pins = ["PA5", "PA6", "PA7"]
+doc = "AN2606 table 196 p. 470"
+
+[[part.rom_interface]]
+name = "SPI2"
+pins = ["PB13", "PB14", "PB15"]
+doc = "AN2606 table 196 p. 471"

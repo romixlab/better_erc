@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 DS5792 = "STMicroelectronics STM32F103xC, STM32F103xD, STM32F103xE, DS5792 Rev 13, July 2018"
 AN4879 = "STMicroelectronics Introduction to USB hardware and PCB guidelines using STM32 MCUs, AN4879 Rev. 6, April 2023"
@@ -103,3 +104,9 @@ effect = "after a power-on reset or an ESD event the analog filter can keep the 
 fix = "firmware that toggles SCL and SDA as open-drain outputs before it sets the peripheral up, then resets it with SWRST"
 by_firmware = true
 doc = "ES0340 section 2.9.7 p. 23"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 46 p. 120, TX push-pull with a pull-up"

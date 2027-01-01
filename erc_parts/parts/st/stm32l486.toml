@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 DS10199 = "STMicroelectronics STM32L486, DS10199 Rev 8, March 2024"
 RM0351 = "STMicroelectronics STM32L47xxx to STM32L4Axxx reference manual, RM0351 Rev 11, April 2026"
@@ -85,3 +86,38 @@ names = [
 ]
 reset = "analog"
 doc = "RM0351 section 8.4.1 p. 299, reset value of GPIOx_MODER p. 306"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+doc = "AN2606 table 181 p. 427"
+
+[[part.rom_interface]]
+name = "USART2"
+pins = ["PA2", "PA3"]
+doc = "AN2606 table 181 p. 427"
+
+[[part.rom_interface]]
+name = "USART3"
+pins = ["PC10", "PC11"]
+doc = "AN2606 table 181 p. 427"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB7"]
+doc = "AN2606 table 181 p. 427"
+
+[[part.rom_interface]]
+name = "I2C2"
+pins = ["PB10", "PB11"]
+doc = "AN2606 table 181 p. 427"
+
+[[part.rom_interface]]
+name = "I2C3"
+pins = ["PC0", "PC1"]
+doc = "AN2606 table 181 p. 428"
+
+[[part.rom_interface]]
+name = "USB"
+pins = ["PA11", "PA12"]
+doc = "AN2606 table 181 p. 428"

@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 AN4879 = "STMicroelectronics Introduction to USB hardware and PCB guidelines using STM32 MCUs, AN4879 Rev. 6, April 2023"
 DocID025832 = "STMicroelectronics STM32F042, DocID025832 Rev 5, January 2017"
@@ -66,3 +67,25 @@ names = [
 ]
 reset = "high_z"
 doc = "RM0091 section 8.3.1 p. 151, reset value of GPIOx_MODER p. 158"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 36 p. 102, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "USART2"
+pins = ["PA14", "PA15"]
+drives_high = ["PA14"]
+doc = "AN2606 table 36 p. 102, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB7"]
+doc = "AN2606 table 36 p. 102"
+
+[[part.rom_interface]]
+name = "USB"
+pins = ["PA11", "PA12"]
+doc = "AN2606 table 36 p. 103"

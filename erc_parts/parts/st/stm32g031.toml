@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 DS12992 = "STMicroelectronics STM32G031, DS12992 Rev. 4"
 RM0444 = "STMicroelectronics STM32G0x1 reference manual, RM0444 Rev 5, November 2020"
 
@@ -37,3 +38,25 @@ names = [
 ]
 reset = "analog"
 doc = "RM0444 section 7.3.1 p. 234, reset value of GPIOx_MODER p. 241"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 106 p. 256, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "USART2"
+pins = ["PA2", "PA3"]
+drives_high = ["PA2"]
+doc = "AN2606 table 106 p. 256, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB7"]
+doc = "AN2606 table 106 p. 256"
+
+[[part.rom_interface]]
+name = "I2C2"
+pins = ["PB10", "PB11"]
+doc = "AN2606 table 106 p. 257"

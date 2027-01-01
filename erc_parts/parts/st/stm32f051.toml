@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 DocID022265 = "STMicroelectronics STM32F051x4, STM32F051x6, STM32F051x8, DocID022265 Rev 6, December 2015"
 RM0091 = "STMicroelectronics STM32F0x1, STM32F0x2 and STM32F0x8 reference manual, RM0091 Rev 10, May 2022"
 
@@ -25,3 +26,15 @@ names = [
 ]
 reset = "high_z"
 doc = "RM0091 section 8.3.1 p. 151, reset value of GPIOx_MODER p. 158"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 34 p. 100, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "USART2"
+pins = ["PA14", "PA15"]
+drives_high = ["PA14"]
+doc = "AN2606 table 34 p. 100, TX push-pull with a pull-up"
