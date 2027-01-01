@@ -3,11 +3,12 @@
 
 use super::NM_PER_MM;
 use super::copper::Copper;
-use super::graph::BoardCopper;
+use super::graph::{BoardCopper, Node};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
 use erc_model::{NetId, Pt, pt_mm};
+use std::collections::BTreeSet;
 
 /// Top, the two inner layers, bottom
 const NAMES: [&str; 4] = ["top", "gnd", "pwr", "bottom"];
@@ -480,4 +481,83 @@ fn the_copper_of_a_net() {
     b.zones[1].filled = false;
     b.zones[1].fills.clear();
     assert_eq!(BoardCopper::of(&b).net_mm2(net(SIG)), None);
+}
+
+/// A pour on the top with a waist of 1 mm by `length` mm in its middle, between two pads
+fn waisted(length: f64) -> (Layout, [PadId; 2]) {
+    let mut b = board();
+    let ends = [
+        pad(&mut b, SIG, 0, (5.0, 20.0)),
+        pad(&mut b, SIG, 0, (55.0, 20.0)),
+    ];
+    let (left, right) = (30.0 - length / 2.0, 30.0 + length / 2.0);
+    let corners = [
+        (0.0, 10.0),
+        (left, 10.0),
+        (left, 19.5),
+        (right, 19.5),
+        (right, 10.0),
+        (60.0, 10.0),
+        (60.0, 30.0),
+        (right, 30.0),
+        (right, 20.5),
+        (left, 20.5),
+        (left, 30.0),
+        (0.0, 30.0),
+    ];
+    poured(&mut b, SIG, 0, &corners);
+    (b, ends)
+}
+
+/// The neck narrower than `needed` mm and longer than 2 mm between two pads in a pour
+fn neck_of(b: &Layout, ends: [PadId; 2], needed: f64) -> Option<(f64, usize)> {
+    let copper = BoardCopper::of(b);
+    let of_net = copper.net(net(SIG)).unwrap();
+    let pour = of_net
+        .nodes
+        .iter()
+        .position(|n| matches!(n, Node::Pour(_)))
+        .unwrap();
+    let [from, to] = ends.map(|id| BTreeSet::from([of_net.of_pad(id).unwrap()]));
+    let through = copper.through_pour(of_net, pour, &from, &to)?;
+    let neck = copper.neck(
+        of_net,
+        pour,
+        &through,
+        needed * NM_PER_MM,
+        2.0 * NM_PER_MM,
+    )?;
+    assert_eq!(neck.layer, layer(0).role);
+    for (_, at) in &neck.ways {
+        assert!((20.0..40.0).contains(&(at.x as f64 / NM_PER_MM)), "{neck:?}");
+    }
+    let width: f64 = neck.ways.iter().map(|(width, _)| width).sum();
+    Some((width / NM_PER_MM, neck.ways.len()))
+}
+
+#[test]
+fn a_waist_in_a_pour() {
+    let (b, ends) = waisted(8.0);
+    let (width, ways) = neck_of(&b, ends, 2.0).unwrap();
+    assert!((width - 1.0).abs() < 0.3, "{width} mm");
+    assert_eq!(ways, 1);
+    assert_eq!(neck_of(&b, ends, 0.8), None, "wide enough");
+    let (b, ends) = waisted(1.5);
+    assert_eq!(neck_of(&b, ends, 2.0), None, "a short one");
+}
+
+#[test]
+fn a_waist_beside_another_way() {
+    // A track of the same net beside the waist adds its width
+    let (mut b, ends) = waisted(8.0);
+    track(&mut b, SIG, 0, &[(20.0, 15.0), (40.0, 15.0)]);
+    let (width, ways) = neck_of(&b, ends, 2.0).unwrap();
+    assert!((1.1..1.8).contains(&width), "{width} mm");
+    assert_eq!(ways, 2);
+    // One on another layer leaves the share of the pour open
+    let (mut b, ends) = waisted(8.0);
+    via(&mut b, SIG, (10.0, 15.0));
+    via(&mut b, SIG, (50.0, 15.0));
+    track(&mut b, SIG, 3, &[(10.0, 15.0), (50.0, 15.0)]);
+    assert_eq!(neck_of(&b, ends, 2.0), None);
 }

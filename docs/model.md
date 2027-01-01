@@ -152,6 +152,7 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `under(net, &outline, side)` | the tracks of a net under a part with no plane between, or `NotFilled` |
 | `screened(a, b, at, &but)` | whether a plane lies between two layers at a place |
 | `reach(pad, pad)` | from pad edge to pad edge along the copper, straight where none joins them |
+| `through_pour(net, node, from, to)`, `neck(..)` | where a current enters and leaves a pour, and a place between that is narrower than it needs |
 | `net_mm2(net)` | the copper of a net on all layers, mm² |
 | `joined(pad)` | the tracks, vias and pours at a pad |
 | `copper_around(net, layer, at, radius)` | the area of a net's copper near a place, mm² |
