@@ -108,9 +108,19 @@ fn tidy(ring: &mut Vec<Pt>) {
 
 /// Twice the area inside an outline, nm²
 fn twice_area(ring: &[Pt]) -> f64 {
+    signed(ring).abs()
+}
+
+/// Twice the area inside an outline, nm², negative for one that turns from y to x
+fn signed(ring: &[Pt]) -> f64 {
     let next = ring.iter().cycle().skip(1);
     let turn = |(a, b): (&Pt, &Pt)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64;
-    ring.iter().zip(next).map(turn).sum::<f64>().abs()
+    ring.iter().zip(next).map(turn).sum()
+}
+
+/// Whether an outline turns from x to y
+fn turns_right(ring: &[Pt]) -> bool {
+    signed(ring) > 0.0
 }
 
 /// The area inside an outline, nm²
@@ -267,6 +277,12 @@ pub(super) fn join(outer: &[P], holes: &[Vec<P>]) -> Option<Vec<Pt>> {
         .collect();
     if holes.is_empty() {
         return Some(outer);
+    }
+    // A hole runs against its outline, so that the area of the whole is what is left: a file may have both run alike
+    for hole in &mut holes {
+        if turns_right(hole) == turns_right(&outer) {
+            hole.reverse();
+        }
     }
     // From the left: what lies to the left of a hole is joined before it
     holes.sort_by_key(|h| h.iter().map(|p| (p.x, p.y)).min());
