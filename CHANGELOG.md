@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
 - Check `LVL-16` finds isolators whose default output switches a load on while the input side has no supply.
 - Check `IO-21` finds push buttons whose two nets sit on legs that are one contact inside the part.
 - Check `IO-20` finds pulls too weak to change the level that a bus-hold input keeps on an open line.
@@ -20,6 +21,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
 - `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).
 - `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
+
+### Changed
+
+- Need `adc-inputs`: `ANA-15` and `ANA-17` run on a board whose only ADC is a separate IC.
 
 ## [0.37.0] - 2026-12-31
 

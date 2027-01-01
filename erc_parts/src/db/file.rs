@@ -846,6 +846,10 @@ impl Problems<'_> {
         if pin.bus_hold.windows(2).any(|w| w[0].supply >= w[1].supply) {
             self.add(format!("{key}.bus_hold"), "not lowest supply first");
         }
+        let empty = |name: &String| name.trim().is_empty();
+        if pin.adc_reference.as_ref().is_some_and(empty) {
+            self.add(format!("{key}.adc_reference"), "a pin name is empty");
+        }
     }
 
     /// Named pins, and a current and a voltage above zero

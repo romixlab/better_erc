@@ -29,7 +29,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::PinRoles,
-        Need::PinFunctions,
+        Need::AdcInputs,
         Need::Conduction,
         Need::PartDb,
         Need::Project("nets.current"),
@@ -333,5 +333,13 @@ mod tests {
             ["ANA-15:part R1|part U1", "ANA-15:part R2|part U2"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn separate_adc() {
+        // A board without an MCU: U2 (gain 20) gives 20 mV at 100 mA in the 10 mΩ of R9, and the MCP3208 U1 reads it
+        // against 2.5 V
+        let found = crate::testing::fingerprints(&super::Ana15, "ana-13_separate_adc");
+        assert_eq!(found, ["ANA-15:part R9|part U2"], "{found:?}");
     }
 }

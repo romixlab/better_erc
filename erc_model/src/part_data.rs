@@ -342,6 +342,9 @@ pub struct PinData {
     /// The highest leakage current above 85 °C, up to the temperature that `doc` names, A
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub leakage_hot: Option<f64>,
+    /// The pin whose voltage is the full scale of this ADC input, by name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adc_reference: Option<String>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }

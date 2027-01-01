@@ -23,14 +23,14 @@ use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
 use erc_analysis::passive_role::{Circuit, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
-use erc_analysis::pins::Pins;
+use erc_analysis::pins::{PinUse, Pins};
 use erc_analysis::power_states::PowerStates;
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::scene::Scene;
 use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions, Values};
 use erc_model::geometry::{Colour, Theme};
 use erc_model::part_data::McuPins;
-use erc_model::{Board, BoardId, Design, PartId, Provenance, VariantId, View};
+use erc_model::{Board, BoardId, Design, PartClass, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
 use erc_parts::db::BoardParts;
 use serde::{Deserialize, Serialize};
@@ -542,7 +542,8 @@ impl Availability {
             | Need::PinThresholds
             | Need::PinFunctions
             | Need::PartDb
-            | Need::BootPins => pin_and_part_data(need, cx, &components),
+            | Need::BootPins
+            | Need::AdcInputs => pin_and_part_data(need, cx, &components),
             Need::PowerStates => {
                 if cx.power_states().sources.is_empty() {
                     missing(
@@ -630,6 +631,28 @@ fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availabilit
                 !cx.mcu_pins().pins.is_empty()
                     || pins.any(|p| p.strap.as_ref().is_some_and(|s| s.wrong.is_some())),
                 "no MCU the vendor pin data covers, and no part data that gives the wrong level of a strap",
+                "NET-12",
+            )
+        }
+        Need::AdcInputs => {
+            let (board, pins) = (cx.board(), cx.pins());
+            let of_an_adc = |part: &PartId| {
+                let class = cx.classes().get(*part);
+                class.is_ic() && !matches!(class, PartClass::Opamp | PartClass::Comparator)
+            };
+            let by_data = |part: &PartId| {
+                let entry = cx.part_data().get(*part);
+                entry.is_some_and(|e| e.data.pins.iter().any(|p| p.adc_reference.is_some()))
+            };
+            let mut ics = components.iter().filter(|part| of_an_adc(part));
+            (
+                !cx.mcu_pins().pins.is_empty()
+                    || ics.any(|part| {
+                        let mut own = board.part(*part).pins.iter();
+                        by_data(part)
+                            || own.any(|pin| pins.what(*pin) == Some(PinUse::AnalogInput))
+                    }),
+                "no MCU the vendor pin data covers, and no pin named as the input of an ADC",
                 "NET-12",
             )
         }

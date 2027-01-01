@@ -309,6 +309,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/microchip/lan8740a.toml"),
     ),
     (
+        "microchip/mcp3208.toml",
+        include_str!("../../parts/microchip/mcp3208.toml"),
+    ),
+    (
         "microchip/pic32.toml",
         include_str!("../../parts/microchip/pic32.toml"),
     ),
