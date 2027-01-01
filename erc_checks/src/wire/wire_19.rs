@@ -84,6 +84,7 @@ const COVERED: &[(&str, Part, &str)] = &[
     ("multiple_net_names", Part::All, "WIRE-18"),
     ("net_not_bus_member", Part::All, "WIRE-16"),
     ("no_connect_connected", Part::All, "WIRE-7"),
+    ("pin_map_unmapped_pin", Part::All, "LIB-16"),
     ("pin_not_connected", Part::All, "WIRE-8"),
     ("power_pin_not_driven", Part::All, "RAIL-5"),
     ("same_local_global_label", Part::All, "WIRE-12"),

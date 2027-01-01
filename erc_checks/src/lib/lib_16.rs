@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::peg_name;
 use erc_model::layout::{Footprint, Layout, Pad, PadId};
-use erc_model::{Board, EcadPinType, NetId, PartId, PinId, Provenance, Subject};
+use erc_model::{Board, EcadPinType, NetId, PartId, PinId, PinMapChoice, Provenance, Subject, SymbolDef};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lib16;
@@ -83,11 +83,73 @@ fn mechanical(pad: &Pad) -> bool {
     pad.property.as_deref() == Some("pad_prop_mechanical") || peg_name(&pad.number)
 }
 
+/// The symbol of a part that uses a pin map, with its footprint and the choice of its first placed unit. The part's
+/// pins have the numbers of their pads then.
+fn mapped(b: &Board, part: PartId) -> Option<(&SymbolDef, &str, &PinMapChoice)> {
+    let p = b.part(part);
+    let def = &b.symbols[p.symbol?.index()];
+    let footprint = p.field("Footprint").unwrap_or("");
+    let choice = &p.units.first()?.pin_map;
+    def.is_mapped(footprint, choice)
+        .then_some((def, footprint, choice))
+}
+
+/// What a pin map names that the symbol has no pin for: `; its pin map DFN also names pin 7, which the symbol does not
+/// have`. Such an entry is left from an older symbol, and the pad it gives is without a pin.
+fn stale_entries(b: &Board, part: PartId) -> Option<String> {
+    let (def, footprint, choice) = mapped(b, part)?;
+    let map = def.pin_map(footprint, choice)?;
+    let stale: Vec<String> = map
+        .entries
+        .iter()
+        .filter(|(pin, _)| !def.pins.iter().any(|d| d.number == *pin))
+        .map(|(pin, _)| pin.clone())
+        .collect();
+    (!stale.is_empty()).then(|| {
+        format!(
+            "its pin map {} names {}, which the symbol does not have",
+            map.name,
+            list(&stale)
+        )
+    })
+}
+
+/// The pins that a pin map sends to one pad while their nets differ, by pad. Pins that the symbol says are joined inside
+/// the part are left out.
+fn on_one_pad(b: &Board, part: PartId) -> Vec<Vec<PinId>> {
+    let Some((def, footprint, choice)) = mapped(b, part) else {
+        return Vec::new();
+    };
+    let mut by_pad: BTreeMap<&str, Vec<PinId>> = BTreeMap::new();
+    for &pin in b.part(part).pins.iter().filter(|q| wired(b, **q)) {
+        by_pad.entry(&b.pin(pin).number).or_default().push(pin);
+    }
+    let goes_to = |number: &String, pad: &str| {
+        let pads = def.pads_of(footprint, choice, number);
+        pads.iter().any(|p| p == pad)
+    };
+    let joined = |pad: &str| {
+        let drawn = def.pins.iter().map(|d| &d.number);
+        let here: Vec<&String> = drawn.filter(|n| goes_to(n, pad)).collect();
+        let mut groups = def.jumper_pin_groups.iter();
+        groups.any(|g| here.iter().all(|n| g.contains(n)))
+    };
+    by_pad
+        .into_iter()
+        .filter(|(pad, pins)| {
+            let nets: BTreeSet<Option<NetId>> = pins.iter().map(|q| b.pin(*q).net).collect();
+            nets.len() > 1 && !joined(pad)
+        })
+        .map(|(_, pins)| pins)
+        .collect()
+}
+
 /// The electrical pads of `f` whose number the symbol of `part` does not have, one per number. A pad given a net on
 /// the board by hand is connected and left out. Empty when the symbol's numbers are not all known: an unplaced unit
 /// with stacked pin numbers (`[1,2]`).
 fn pads_without_pin(b: &Board, layout: &Layout, f: &Footprint, part: PartId) -> Vec<PadId> {
     let p = b.part(part);
+    let drawn: Vec<String>;
     let mut numbers: BTreeSet<&str> = p.pins.iter().map(|q| b.pin(*q).number.as_str()).collect();
     if let Some(def) = p.symbol.map(|s| &b.symbols[s.index()]) {
         let placed = |unit: u32| unit == 0 || p.units.iter().any(|u| u.unit == unit);
@@ -98,7 +160,16 @@ fn pads_without_pin(b: &Board, layout: &Layout, f: &Footprint, part: PartId) -> 
         {
             return Vec::new();
         }
-        numbers.extend(def.pins.iter().map(|d| d.number.as_str()));
+        // With a pin map the symbol's numbers are not those of its pads
+        drawn = match mapped(b, part) {
+            Some((def, footprint, choice)) => {
+                let pins = def.pins.iter();
+                pins.flat_map(|d| def.pads_of(footprint, choice, &d.number))
+                    .collect()
+            }
+            None => def.pins.iter().map(|d| d.number.clone()).collect(),
+        };
+        numbers.extend(drawn.iter().map(String::as_str));
     }
     if numbers.is_empty() {
         return Vec::new();
@@ -146,6 +217,7 @@ fn mismatch(cx: &Ctx, layout: &Layout, f: &Footprint, part: PartId) -> Option<Fi
             .collect();
         said.push(format!("no symbol pin for pad {}", list(&names)));
     }
+    said.extend(stale_entries(b, part));
     let severity = if pins.iter().any(|q| wired(b, *q)) {
         Severity::Error
     } else {
@@ -188,7 +260,7 @@ impl Check for Lib16 {
 
     /// Each part's placed footprint: its pad numbers against the symbol's pin numbers, one finding per part. An
     /// error when a pin without a pad is wired to another pin, else a warning. And a pin number drawn twice in one
-    /// unit on two nets, which one pad cannot carry. A footprint without pads (a position file's) is not looked at.
+    /// unit on two nets, or two pins that a pin map sends to one pad, which cannot carry both. A footprint without pads (a position file's) is not looked at.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -205,6 +277,27 @@ impl Check for Lib16 {
                 continue;
             }
             out.extend(mismatch(cx, layout, f, part));
+        }
+        for part in &seen {
+            for pins in on_one_pad(b, *part) {
+                let nets: BTreeSet<NetId> = pins.iter().filter_map(|q| b.pin(*q).net).collect();
+                let names: Vec<String> = pins.iter().map(|q| pin_text(b, *q)).collect();
+                let on: Vec<String> = nets.iter().map(|n| b.net(*n).name.clone()).collect();
+                out.push(
+                    cx.finding(&META)
+                        .part(*part)
+                        .pins(pins)
+                        .nets(nets)
+                        .message(format!(
+                            "The pin map of {} sends {} to one pad, on nets {}: the pad can carry only one of them",
+                            b.part(*part).designator,
+                            list(&names),
+                            list(&on)
+                        ))
+                        .fix("give each pin a pad of its own in the pin map")
+                        .build(),
+                );
+            }
         }
         for twice in repeated_pins(cx) {
             if !seen.contains(&twice.part) {
@@ -259,6 +352,20 @@ mod tests {
                 "LIB-16:pad U3.4|part U3",
                 "LIB-16:pad U4.EP|part U4|pin U4.3",
                 "LIB-16:part U1|pin U1.5",
+            ]
+        );
+    }
+
+    // One regulator symbol with a pin map per package. U1: the input on two pads, every pad with a pin (right). U2:
+    // the map names a pad 9 the footprint does not have and a pin 7 the symbol does not have. U3: input and enable on
+    // one pad, on two nets. U4: U3's map, with the enable pin moved to pad 4 on the placed symbol (right).
+    #[test]
+    fn pin_maps() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Lib16, "lib-16_pin_maps"),
+            [
+                "LIB-16:net /EN|net /VIN|part U3|pin U3.1|pin U3.1",
+                "LIB-16:pad U2.4|part U2|pin U2.9",
             ]
         );
     }

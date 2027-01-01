@@ -831,6 +831,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="lib-29" class="berc-done"></a>⚠️ `LIB-29` Placed symbol carrying a `ki_` field · impl: easy · [📖](checks/lib/lib-29.md) <!-- 26 Nov 2026 -->
 - <a id="lib-30" class="berc-planned"></a>⚠️ `LIB-30` Dropped: `mx3:` Datasheet link check · impl: easy · [📖](checks/lib/lib-30.md)
 - <a id="lib-31" class="berc-done"></a>⚠️ `LIB-31` Footprint attribute disagrees with its pads ≈ BOM-3 · impl: easy (TOOL-3) · [📖](checks/lib/lib-31.md) <!-- 29 Nov 2026 -->
+- <a id="lib-32" class="berc-done"></a>🛑 `LIB-32` Variant's symbol has other pins than the base symbol · impl: mid (IMP-8) · [📖](checks/lib/lib-32.md) <!-- 1 Jan 2027 -->
 
 ## Layout
 
