@@ -276,8 +276,16 @@ fn is_same(a: &Opening, b: &Opening) -> bool {
     (a.net.is_some() && a.net == b.net) || (a.pad.is_some() && pin(a) == pin(b))
 }
 
+/// Whether the footprint that both belong to says that its pads may share an opening in the mask
+fn may_bridge(layout: &Layout, a: &Opening, b: &Opening) -> bool {
+    a.pad.zip(b.pad).is_some_and(|(a, b)| {
+        a.footprint == b.footprint
+            && layout.footprint(a.footprint).attrs.allow_soldermask_bridges
+    })
+}
+
 /// The webs of solder mask narrower than `within` nm between two openings of different nets. Openings that run into
-/// each other have no web. One below the board's own least width (`solder_mask_min_width`) is none either: KiCad
+/// each other have no web, and the pads of a footprint that allows bridges in the mask need none. One below the board's own least width (`solder_mask_min_width`) is none either: KiCad
 /// leaves it out of the data for the fab.
 pub fn mask_webs(layout: &Layout, within: f64) -> Vec<Web<'_>> {
     let setup = layout.setup.iter();
@@ -294,7 +302,7 @@ pub fn mask_webs(layout: &Layout, within: f64) -> Vec<Web<'_>> {
                 if b.bbox.min.x > around.max.x {
                     break;
                 }
-                if !b.bbox.touches(around) || is_same(a, b) {
+                if !b.bbox.touches(around) || is_same(a, b) || may_bridge(layout, a, b) {
                     continue;
                 }
                 let Some(near) = nearest(&a.copper, &b.copper) else {

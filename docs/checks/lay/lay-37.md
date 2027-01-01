@@ -42,7 +42,7 @@ The limits are then those of the fab's page for the number of copper layers and 
 
 Thicker copper has coarser limits at JLCPCB and PCBWay. The thickness comes from the stackup of the board file; where it states none, the limits of the thinnest copper hold, which ask the least. Copper thicker than the page has is not compared. Eurocircuits counts the ring and the depth from the drill, which is 0.1 mm wider than the finished hole. JLCPCB drills 0.1 mm in boards up to 1 mm and makes 0.0762 mm tracks and gaps between the balls of a BGA.
 
-Left out: copper that touches, pads of a net tie, copper without a net, the holes of microvias, the depth of blind and buried vias, pads with a shape per layer, and the ring of a castellated pad or of a pad as small as its hole. A web counts between openings of different nets, and a via has an opening only where the file says that it is not tented. Openings that run into each other have no web. Zones count by their fill.
+Left out: copper that touches, pads of a net tie, copper without a net, the holes of microvias, the depth of blind and buried vias, pads with a shape per layer, and the ring of a castellated pad or of a pad as small as its hole. A web counts between openings of different nets, and a via has an opening only where the file says that it is not tented. Openings that run into each other have no web, and neither have two pads of a footprint that allows bridges in the solder mask. Zones count by their fill.
 
 A corner drawn sharper than the tool is a warning: the board is made, and the corner comes out rounder than drawn.
 
