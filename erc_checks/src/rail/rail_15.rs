@@ -79,8 +79,7 @@ fn judged(cx: &Ctx, pin: PinId) -> Option<Finding> {
     let supply = data
         .supply
         .as_ref()
-        .and_then(|s| cx.power_tree().voltage(s.value))
-        .map(|f| f.value.0);
+        .and_then(|s| net.ground.above(cx, s.value));
     // The limit and the level both with every rail at its maximum: a pin on its own supply stays within it
     if let Some(limit) = data.abs_max.as_ref().or(data.operating_max.as_ref())
         && let Some(volts) = limit.value.volts(supply.map(|s| s.max))
@@ -109,7 +108,7 @@ fn held_off(cx: &Ctx, pin: PinId) -> Option<Finding> {
         return None;
     }
     let level = net.highest(cx)?;
-    let all_ground = net.ends.iter().all(|n| cx.power().is_ground(*n));
+    let all_ground = net.ends.iter().all(|n| net.ground.is_low(cx, *n));
     let is_off = if on_high {
         all_ground && !pulled_up_inside(data)
     } else {
@@ -117,9 +116,10 @@ fn held_off(cx: &Ctx, pin: PinId) -> Option<Finding> {
         let high = data.vih.as_ref()?.value.volts(
             data.supply
                 .as_ref()
-                .and_then(|s| cx.power_tree().volts_max(s.value)),
+                .and_then(|s| net.ground.above(cx, s.value))
+                .map(|v| v.max),
         )?;
-        let no_ground = !net.ends.iter().any(|n| cx.power().is_ground(*n));
+        let no_ground = !net.ends.iter().any(|n| net.ground.is_low(cx, *n));
         no_ground && !net.pulled_low && data.pull.is_none() && level.volts >= high
     };
     if !is_off || has_option(cx, pin) {
@@ -226,7 +226,10 @@ fn finding(
     limit: &Fact<f64>,
     wrong: Wrong,
 ) -> Finding {
-    let shown = format_si(level.volts, Unit::Volt);
+    let over = net.ground.rail.map_or_else(String::new, |rail| {
+        format!(" above its own ground {}", cx.board().net(rail).name)
+    });
+    let shown = format!("{}{over}", format_si(level.volts, Unit::Volt));
     let limit_shown = format_si(limit.value, Unit::Volt);
     let part = cx.board().pin(pin).part;
     let who = format!(
@@ -258,6 +261,7 @@ fn finding(
         .pin(pin)
         .related_parts(net.parts.iter().copied())
         .related_pins(net.drivers.iter().copied())
+        .related_nets(net.ground.rail)
         .message(message)
         .fact(name, limit_text, limit.source.clone())
         .input("level", level.volts)
@@ -284,7 +288,7 @@ fn sources(cx: &Ctx, net: &ControlNet) -> BTreeSet<NetId> {
     net.ends
         .iter()
         .copied()
-        .filter(|n| !cx.power().is_ground(*n))
+        .filter(|n| !net.ground.is_low(cx, *n))
         .chain(net.drivers.iter().filter_map(|p| driver_supply(cx, *p)))
         .collect()
 }
@@ -357,5 +361,13 @@ mod tests {
             ["RAIL-15:pin U1.3", "RAIL-15:pin U2.3"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn levels_count_from_the_own_ground() {
+        // Three converters to a negative rail, their ground pins on it, whose enable takes 25 V at most. U3 has it on
+        // +15V, 27 V above its ground. Right for the maximum: U1 on its own ground, U2 on GND, 12 V above it
+        let found = crate::testing::fingerprints(&super::Rail15, "rail-15_negative_ground");
+        assert_eq!(found, ["RAIL-15:pin U3.3"], "{found:?}");
     }
 }

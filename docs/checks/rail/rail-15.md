@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The enable and shutdown pins of regulators and load switches: the highest voltage that reaches the pin itself, against the pin's absolute maximum and high threshold (VIH) in the part data. The voltage is that of the rail the pin is tied to, of the resistor network in front of it (a pull-up, a divider, a series resistor) with every rail at its maximum, or of the supply of the pin that drives it.
+**Looks at.** The enable and shutdown pins of regulators and load switches: the highest voltage that reaches the pin itself, against the pin's absolute maximum and high threshold (VIH) in the part data. The voltage is that of the rail the pin is tied to, of the resistor network in front of it (a pull-up, a divider, a series resistor) with every rail at its maximum, or of the supply of the pin that drives it. Levels count from the part's own ground pin: a buck converter that makes -12 V has its ground there, so an enable on GND is 12 V high.
 
 **What it catches.** An EN pin tied straight to a rail above its absolute maximum, or driven from a rail or GPIO whose high is below the EN high threshold.
 

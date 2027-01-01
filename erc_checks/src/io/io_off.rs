@@ -3,10 +3,11 @@
 use super::io_3::turned_on;
 use super::io_levels::{level_name, on_fact, on_level};
 use super::pulled_inside;
-use crate::boot::boot_pins::{Level, level};
+use crate::boot::boot_pins::{Level, Tie, level};
 use crate::clk::active_low_reset_nets;
 use crate::mem::card_parts;
 use crate::meta::{CheckMeta, Severity};
+use crate::rail::enable_net::OwnGround;
 use crate::rail::rail_15;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -108,12 +109,22 @@ fn held(cx: &Ctx, pin: PinId) -> Option<Held> {
     if !level.nets.iter().all(|net| nothing_else(cx, *net, pin)) {
         return None;
     }
-    let ties = match (&level.up[..], &level.down[..]) {
-        (up, []) if !on => up,
-        ([], down) if on => down,
-        _ => return None,
+    // The level counts from the part's own ground: an inverting converter has that on its negative rail
+    let ground = OwnGround::of(cx, cx.board().pin(pin).part);
+    let is_off = |tie: &Tie| {
+        if on {
+            ground.is_low(cx, tie.to)
+        } else {
+            ground.is_high(cx, tie.to)
+        }
     };
-    let tie = Level::strongest(ties)?;
+    if !level.up.iter().chain(&level.down).all(is_off) {
+        return None;
+    }
+    let tie = Level::strongest(&level.up)
+        .into_iter()
+        .chain(Level::strongest(&level.down))
+        .min_by_key(|tie| tie.parts.len())?;
     Some(Held {
         pin,
         high: !on,

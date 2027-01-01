@@ -77,12 +77,22 @@ struct Differences {
 
 impl Differences {
     /// The pads of the `base` symbol against those of the `other`. A name that one of them has nowhere is another way
-    /// to write it, or a function the other part lacks: nothing is said of it.
-    fn between(base: &Pads, other: &Pads, is_wired: impl Fn(&str) -> bool) -> Differences {
-        // Whether `side` has one of the functions at another pad
+    /// to write it, or a function the other part lacks: nothing is said of it. `net_at` gives the net of a wired pad:
+    /// a function that moved to a pad on the same net (`EN` tied to `IN`, a spare pin on ground) still has its net.
+    fn between<N: PartialEq>(
+        base: &Pads,
+        other: &Pads,
+        net_at: impl Fn(&str) -> Option<N>,
+    ) -> Differences {
+        let is_wired = |pad: &str| net_at(pad).is_some();
+        // Whether `side` has one of the functions at other pads, and none of them on the net of this one
         let elsewhere = |side: &Pads, pad: &str, wanted: &BTreeSet<String>| {
-            side.iter()
-                .any(|(p, pins)| p != pad && !words(pins).is_disjoint(wanted))
+            let here = net_at(pad);
+            let mut at = side
+                .iter()
+                .filter(|(p, pins)| *p != pad && !words(pins).is_disjoint(wanted))
+                .peekable();
+            at.peek().is_some() && !at.any(|(p, _)| here.is_some() && net_at(p) == here)
         };
         // Whether the variant's function also sits on a pad where the base part has it
         let is_served = |pad: &str, wanted: &BTreeSet<String>| {
@@ -103,8 +113,8 @@ impl Differences {
             if was.is_empty() || is.is_empty() || !was.is_disjoint(&is) || is_open(there) {
                 continue;
             }
-            let has_moved = if is_open(here) && !is_wired(pad) {
-                elsewhere(base, pad, &is) && !is_served(pad, &is)
+            let has_moved = if is_open(here) {
+                elsewhere(base, pad, &is) && (is_wired(pad) || !is_served(pad, &is))
             } else {
                 elsewhere(other, pad, &was) || elsewhere(base, pad, &is)
             };
@@ -187,11 +197,11 @@ fn finding(cx: &Ctx, part: PartId, variants: &[&PartVariant]) -> Option<Finding>
     if base.is_empty() || other.is_empty() {
         return None;
     }
-    let is_wired = |pad: &str| {
-        let mut pins = b.pins_by_number(part, pad);
-        pins.any(|q| b.pin(q).net.is_some_and(|n| b.net(n).pins.len() > 1))
+    let net_at = |pad: &str| {
+        let mut nets = b.pins_by_number(part, pad).filter_map(|q| b.pin(q).net);
+        nets.find(|n| b.net(*n).pins.len() > 1)
     };
-    let found = Differences::between(&base, &other, is_wired);
+    let found = Differences::between(&base, &other, net_at);
     if found.is_none() {
         return None;
     }
@@ -297,14 +307,25 @@ mod tests {
         }
     }
 
-    /// Moved, missing and extra pads, with every pad wired but those named NC
+    /// Moved, missing and extra pads, with every pad but those named NC on a net of its own
     fn between(base: &[(&str, &str)], other: &[(&str, &str)]) -> [Vec<String>; 3] {
+        between_on(base, other, |pad| {
+            let wired = |(number, name): &&(&str, &str)| *number == pad && *name != "NC";
+            base.iter().find(wired).map(|_| pad.to_owned())
+        })
+    }
+
+    fn between_on(
+        base: &[(&str, &str)],
+        other: &[(&str, &str)],
+        net_at: impl Fn(&str) -> Option<String>,
+    ) -> [Vec<String>; 3] {
         let (one, two) = (symbol(base), symbol(other));
         let choice = PinMapChoice::default();
         let found = Differences::between(
             &pads(&one, "", &choice),
             &pads(&two, "", &choice),
-            |pad| base.iter().any(|(number, name)| *number == pad && *name != "NC"),
+            net_at,
         );
         [found.moved, found.missing, found.extra]
     }
@@ -333,6 +354,36 @@ mod tests {
         let [moved, missing, extra] = between(&LDO, &other);
         assert_eq!(moved, ["1", "3"]);
         assert!(missing.is_empty() && extra.is_empty());
+    }
+
+    /// The board ties EN to IN and the spare pad 4 to ground: the variant's part gets the right nets all the same
+    #[test]
+    fn a_function_moved_on_its_net() {
+        let on_board = |pad: &str| {
+            let net = match pad {
+                "1" | "3" => "VIN",
+                "2" | "4" => "GND",
+                _ => "VOUT",
+            };
+            Some(net.to_owned())
+        };
+        let exchanged = [
+            ("1", "EN"),
+            ("2", "GND"),
+            ("3", "IN"),
+            ("4", "GND"),
+            ("5", "OUT"),
+        ];
+        assert_eq!(between_on(&LDO, &exchanged, on_board), none());
+        // Ground and output exchanged is wrong on the same board
+        let wrong = [
+            ("1", "IN"),
+            ("2", "OUT"),
+            ("3", "EN"),
+            ("4", "NC"),
+            ("5", "GND"),
+        ];
+        assert_eq!(between_on(&LDO, &wrong, on_board)[0], ["2", "5"]);
     }
 
     #[test]

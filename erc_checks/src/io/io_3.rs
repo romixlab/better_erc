@@ -198,4 +198,21 @@ mod tests {
             .collect();
         assert_eq!(found, ["IO-3:part U5"], "{found:?}");
     }
+
+    /// Converters to a negative rail, on with their `EN` low: U1 has it on its own ground, so it runs. U2 has it on GND,
+    /// 12 V above that, and is off. `RAIL-15` reports U3, whose pin is above its maximum.
+    #[test]
+    fn a_level_counts_from_the_parts_own_ground() {
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "rail-15_negative_ground",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["IO-3:part U2"], "{found:?}");
+    }
 }
