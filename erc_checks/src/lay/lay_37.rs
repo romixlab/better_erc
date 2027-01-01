@@ -95,8 +95,9 @@ const ROUNDING_NM: f64 = 1_000.0;
 /// How far KiCad's straight pieces for the curves of a fill may be off, nm: twice the 5 µm it draws them to
 const FILL_ERROR_NM: f64 = 10_000.0;
 
-/// How much deeper than the limit a hole must be to count, in widths of the hole
-const ASPECT_ROUNDING: f64 = 0.01;
+/// How much deeper than the limit a hole must be to count, in widths of the hole: less than that the message, with one
+/// decimal, would not show
+const ASPECT_ROUNDING: f64 = 0.05;
 
 /// How far outside the balls of a BGA its tracks still have the finer limit, nm
 const BGA_AROUND_NM: i64 = 1_000_000;
@@ -365,6 +366,17 @@ fn fab_drill(fab: &Fab, layout: &Layout, hole: &Drilled) -> Option<f64> {
     })
 }
 
+/// Whether the copper around a hole is meant to be there: a pad as large as its hole is a way to draw a hole without
+/// copper, with a number or without one
+fn is_ring_meant(hole: &Drilled, drawn: f64) -> bool {
+    hole.pad.is_none() || drawn > 0.0
+}
+
+/// Whether a hole is deeper than the limit, both in widths of the hole
+fn is_too_deep(depth: f64, limit: f64) -> bool {
+    depth > limit + ASPECT_ROUNDING
+}
+
 /// The drills, slots, rings and depths of the holes
 #[derive(Default)]
 struct Holes<'l> {
@@ -410,8 +422,7 @@ fn measure_holes<'l>(limits: &Limits, board: &BoardCopper<'l>) -> Holes<'l> {
         };
         if let Some(limit) = limits.length("ring", stated)
             && let Some(drawn) = hole.ring
-            // A pad as large as its hole is a way to draw a hole without copper
-            && (hole.via || drawn > 0.0)
+            && is_ring_meant(hole, drawn)
         {
             let value = (drawn - if limit.own { 0.0 } else { oversize / 2.0 }).max(0.0);
             if value < limit.value - ROUNDING_NM {
@@ -424,7 +435,7 @@ fn measure_holes<'l>(limits: &Limits, board: &BoardCopper<'l>) -> Holes<'l> {
         {
             let tool = width + if limit.own { 0.0 } else { oversize };
             let value = depth as f64 / tool;
-            if value > limit.value + ASPECT_ROUNDING {
+            if is_too_deep(value, limit.value) {
                 // The deepest hole is the worst one
                 let turned = Limit {
                     value: 1.0 / limit.value,
@@ -727,6 +738,53 @@ mod tests {
         let report = report_with(&super::Lay37, "lay-37_below_the_limits", &none);
         assert!(report.findings.is_empty());
         assert!(report.not_run().any(|n| n.check == "LAY-37"));
+    }
+
+    fn board_of(text: &str) -> erc_model::layout::Layout {
+        erc_kicad::pcb::read(text, "b.kicad_pcb").unwrap().0
+    }
+
+    // Two pads 0.06 mm apart, in a footprint that allows bridges in the mask and in one that does not
+    #[test]
+    fn webs_in_a_footprint_that_allows_bridges() {
+        let webs = |attr: &str| {
+            let layout = board_of(&format!(
+                r#"(kicad_pcb (version 20240108)
+                (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (39 "F.Mask" user)) (net 1 "A") (net 2 "B")
+                (footprint "U" (layer "F.Cu") (at 0 0) (attr smd{attr})
+                  (pad "1" smd rect (at 0 0) (size 0.2 1) (layers "F.Cu" "F.Mask") (net 1 "A"))
+                  (pad "2" smd rect (at 0.26 0) (size 0.2 1) (layers "F.Cu" "F.Mask") (net 2 "B"))))"#
+            ));
+            super::mask_webs(&layout, 100_000.0).len()
+        };
+        assert_eq!(webs(""), 1);
+        assert_eq!(webs(" allow_soldermask_bridges"), 0);
+    }
+
+    // A mechanical hole drawn as a pad without a number, as large as its drill, and a via without a ring
+    #[test]
+    fn a_pad_as_large_as_its_hole_has_no_ring() {
+        let layout = board_of(
+            r#"(kicad_pcb (version 20240108)
+            (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) (net 1 "A")
+            (footprint "H" (layer "F.Cu") (at 0 0)
+              (pad "" thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu")))
+            (via (at 9 0) (size 0.3) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1)))"#,
+        );
+        let meant: Vec<(bool, bool)> = super::holes(&layout)
+            .iter()
+            .map(|h| (h.pad.is_some(), super::is_ring_meant(h, 0.0)))
+            .collect();
+        assert_eq!(meant.len(), 2, "{meant:?}");
+        assert!(meant.contains(&(true, false)), "{meant:?}");
+        assert!(meant.contains(&(false, true)), "{meant:?}");
+    }
+
+    // 1.6062 mm through a hole of 0.2 mm reads as 8 times the width
+    #[test]
+    fn a_depth_that_reads_as_the_limit_is_within_it() {
+        assert!(!super::is_too_deep(8.031, 8.0));
+        assert!(super::is_too_deep(8.1, 8.0));
     }
 
     #[test]

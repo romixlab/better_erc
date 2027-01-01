@@ -220,8 +220,8 @@ struct Fault {
     message: String,
     /// What was measured on the board, by name
     measured: (&'static str, String),
-    /// The setting it is held against
-    limit: Option<&'static str>,
+    /// The settings it is held against
+    limits: Vec<&'static str>,
     fix: &'static str,
 }
 
@@ -240,7 +240,7 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, fault: Fault) -> Finding 
             },
         )
         .fact("probe", limits.probe, cx.param_source(&META, "probe"));
-    if let Some(limit) = fault.limit {
+    for limit in fault.limits {
         f = f.fact(
             limit,
             cx.units().len(nm(cx, limit)),
@@ -278,7 +278,7 @@ fn narrow(cx: &Ctx, limits: &Limits, points: &[Point]) -> Vec<Fault> {
             ),
             parts,
             measured: ("width", u.len(width)),
-            limit: Some(limits.pad),
+            limits: vec![limits.pad],
             fix: "a wider test pad: 1 mm suits hand probes and most fixtures",
         })
         .collect()
@@ -312,7 +312,7 @@ fn close(cx: &Ctx, limits: &Limits, points: &[Point]) -> Vec<Fault> {
                 ),
                 parts: g.parts,
                 measured: ("nearest", u.len(nearest)),
-                limit: Some(limits.spacing),
+                limits: vec![limits.spacing],
                 fix,
             }
         })
@@ -341,55 +341,72 @@ fn from_body(footprint: &Footprint, body: &Extents, pad: &Pad) -> f64 {
     gap * NM_PER_MM
 }
 
-/// For each part higher than `tall_part`, the test points on its side closer to it than `tall_gap`. The heights are
-/// those of the 3D models: without them nothing is known, and nothing said.
+/// For each part higher than `tall_part`, the test points on its side whose centres are closer to it than `tall_gap`,
+/// or whose pads are closer than `raised_gap`. The heights are those of the 3D models: without them nothing is known,
+/// and nothing said.
 fn beside_tall(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
     let u = cx.units();
-    let (tall, min) = (cx.param(&META, "tall_part"), nm(cx, "tall_gap"));
+    let tall = cx.param(&META, "tall_part");
+    let short = |gap: f64, limit: &str| gap < nm(cx, limit) as f64 - ROUNDING_NM;
     let mut out = Vec::new();
-    for (footprint, models) in layout.footprints.iter().zip(cx.footprint_models()) {
+    for (i, footprint) in layout.footprints.iter().enumerate() {
         let Some(part) = footprint.part.filter(|p| cx.fitted(*p)) else {
             continue;
         };
-        let bodies: Vec<&Extents> = models
-            .models
-            .iter()
-            .filter_map(|m| match &m.file {
-                ModelFile::Placed { extents, .. } => extents.as_ref(),
-                _ => None,
-            })
-            .filter(|e| e.height > tall)
-            .collect();
-        let gap = |pad: &Pad| {
-            bodies
-                .iter()
-                .map(|e| from_body(footprint, e, pad))
-                .min_by(f64::total_cmp)
+        let mut bodies = models(cx, i);
+        bodies.retain(|e| e.height > tall);
+        if bodies.is_empty() {
+            continue;
+        }
+        let drawn = body(footprint);
+        let from_centre = |pad: &Pad| {
+            let gaps = bodies.iter().map(|e| from_body(footprint, e, pad));
+            gaps.min_by(f64::total_cmp)
+                .filter(|gap| short(*gap, "tall_gap"))
         };
-        let near: Vec<(PartId, f64)> = points
+        let from_edge = |pad: &Pad| {
+            body_gap(footprint, drawn.as_ref(), &bodies, pad)
+                .filter(|gap| short(*gap, "raised_gap"))
+        };
+        let near: Vec<(PartId, [Option<f64>; 2])> = points
             .iter()
             .filter(|p| p.part != part && only_side(p.pad) == Some(footprint.side))
-            .filter_map(|p| Some((p.part, gap(p.pad)?)))
-            .filter(|(_, d)| *d < min as f64 - ROUNDING_NM)
+            .map(|p| (p.part, [from_centre(p.pad), from_edge(p.pad)]))
+            .filter(|(_, gaps)| gaps.iter().any(Option::is_some))
             .collect();
-        let Some(nearest) = near.iter().map(|(_, d)| *d).min_by(f64::total_cmp) else {
+        if near.is_empty() {
             continue;
-        };
-        let nearest = nearest.round() as i64;
+        }
+        let (mut said, mut measured, mut limits) = (Vec::new(), Vec::new(), Vec::new());
+        for (n, (place, limit)) in [("centre", "tall_gap"), ("edge", "raised_gap")]
+            .into_iter()
+            .enumerate()
+        {
+            let gaps = near.iter().filter_map(|(_, gaps)| gaps[n]);
+            let Some(nearest) = gaps.min_by(f64::total_cmp) else {
+                continue;
+            };
+            let nearest = u.len(nearest.round() as i64);
+            let least = u.len(nm(cx, limit));
+            said.push(format!(
+                "{nearest} from the {place} of a pad, less than {least}"
+            ));
+            measured.push(nearest);
+            limits.push(limit);
+        }
         let height = bodies.iter().map(|e| e.height).fold(0.0, f64::max);
         let beside: BTreeSet<PartId> = near.iter().map(|(p, _)| *p).collect();
         out.push(Fault {
             message: format!(
-                "too little room for a needle beside {}, {} high: {} as near as {} to it, less than {}",
+                "too little room for a needle beside {}, {} high: {} as near as {}",
                 cx.board().part(part).designator,
                 u.len((height * NM_PER_MM).round() as i64),
                 designators(cx, beside.iter().copied()),
-                u.len(nearest),
-                u.num(min)
+                said.join(", and ")
             ),
             parts: beside.into_iter().chain([part]).collect(),
-            measured: ("distance to the tall part", u.len(nearest)),
-            limit: Some("tall_gap"),
+            measured: ("distance to the tall part", measured.join(", ")),
+            limits,
             fix: "move the test point away from the tall part, or to the other side of the board",
         });
     }
@@ -408,15 +425,20 @@ fn models<'c>(cx: &'c Ctx, index: usize) -> Vec<&'c Extents> {
         .collect()
 }
 
-/// The gap between a pad and the body of a part, nm: to the box around its fab drawing, without one to that of its 3D
-/// models. Of a part with neither, only a pad inside the courtyard is near for sure.
-fn body_gap(f: &Footprint, models: &[&Extents], pad: &Pad) -> Option<f64> {
+/// The gap between a pad and the body of a part, nm: to the body that its fab layer draws, without one to the box
+/// around its 3D models. Of a part with neither, only a pad inside the courtyard is near for sure.
+fn body_gap(
+    f: &Footprint,
+    drawn: Option<&region::Region>,
+    models: &[&Extents],
+    pad: &Pad,
+) -> Option<f64> {
     let to = |area: &region::Region| {
         let gaps = pad_outlines(pad).into_iter().map(|o| area.gap(&o));
         gaps.min_by(f64::total_cmp)
     };
-    if let Some(body) = body(f) {
-        return to(&body);
+    if let Some(body) = drawn {
+        return to(body);
     }
     if !models.is_empty() {
         // The least a pad reaches towards the body from its centre
@@ -446,7 +468,7 @@ fn beside_body(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
         };
         let models = models(cx, i);
         let height = models.iter().map(|e| e.height).max_by(f64::total_cmp);
-        // Those are held to `tall_gap`
+        // Those are held to both limits by `beside_tall`
         if height.is_some_and(|h| h > tall) {
             continue;
         }
@@ -455,11 +477,11 @@ fn beside_body(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
         } else {
             "body_gap"
         };
-        let min = nm(cx, limit);
+        let (min, drawn) = (nm(cx, limit), body(f));
         let near: Vec<(PartId, f64)> = points
             .iter()
             .filter(|p| only_side(p.pad) == Some(f.side))
-            .filter_map(|p| Some((p.part, body_gap(f, &models, p.pad)?)))
+            .filter_map(|p| Some((p.part, body_gap(f, drawn.as_ref(), &models, p.pad)?)))
             .filter(|(_, gap)| *gap < min as f64 - ROUNDING_NM)
             .collect();
         let Some(nearest) = near.iter().map(|(_, gap)| *gap).min_by(f64::total_cmp) else {
@@ -481,7 +503,7 @@ fn beside_body(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
             },
             parts: beside.into_iter().chain([part]).collect(),
             measured: ("gap to the body", u.len(nearest)),
-            limit: Some(limit),
+            limits: vec![limit],
             fix: "move the test point away from the part, or to the other side of the board",
         });
     }
@@ -536,7 +558,7 @@ fn on_vias(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
             ),
             parts,
             measured: ("via hole", u.len(drill)),
-            limit: Some("via_hole"),
+            limits: vec!["via_hole"],
             fix: "move the via beside the pad, or have it filled and capped",
         })
         .collect()
@@ -558,7 +580,7 @@ fn masked(cx: &Ctx, points: &[Point]) -> Option<Fault> {
         ),
         parts,
         measured: ("mask layers", "none on the pads".to_owned()),
-        limit: None,
+        limits: Vec::new(),
         fix: "add the mask layer of its side to the pad",
     })
 }
@@ -570,9 +592,9 @@ impl Check for Test7 {
 
     /// On the test points of the board file: pads under solder mask, pads narrower than the probe needs, and points of
     /// different nets too close together on one side. `probe` picks the limits: `hand_pad` and `hand_gap`, or
-    /// `fixture_pad` and `fixture_spacing`. For a fixture, also points closer than `tall_gap` to a part higher than
-    /// `tall_part` by its 3D model, where the model files are read, points closer than `body_gap` to the body of any
-    /// other part, and pads with an open via hole wider than `via_hole` in them.
+    /// `fixture_pad` and `fixture_spacing`. For a fixture, also points closer than `tall_gap`, or pads closer than
+    /// `raised_gap`, to a part higher than `tall_part` by its 3D model, where the model files are read, points closer
+    /// than `body_gap` to the body of any other part, and pads with an open via hole wider than `via_hole` in them.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -638,12 +660,17 @@ mod tests {
 
     // J1 is 8 mm high, J2 2 mm, J3 8 mm and turned by 90 degrees, J4 8 mm on the back. 1.5 mm beside the bodies: TP1
     // at J1, TP2 at J2 (right), TP5 on the other side than J4 (right). TP3 is 2 mm from J3, TP4 4 mm from J1 (right).
+    // TP6 is 2.6 mm from J5, 8 mm high, and the edge of its pad 1.85 mm.
     #[test]
     fn tall_parts() {
         let found = fingerprints(&super::Test7, "test-7_tall_parts");
         assert_eq!(
             found,
-            ["TEST-7:part J1|part TP1", "TEST-7:part J3|part TP3"],
+            [
+                "TEST-7:part J1|part TP1",
+                "TEST-7:part J3|part TP3",
+                "TEST-7:part J5|part TP6"
+            ],
             "{found:?}"
         );
     }

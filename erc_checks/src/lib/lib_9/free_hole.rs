@@ -77,7 +77,8 @@ fn shift(own: &[Hole], free: &[Hole]) -> Option<(Pt, Hole)> {
         for lead in own {
             let by = Pt::new(hole.at.x - lead.at.x, hole.at.y - lead.at.y);
             let far = distance(Pt::default(), by);
-            if far > SHIFT_MAX_NM || found.is_some_and(|(f, ..)| f <= far) {
+            // A free hole in the middle of an own one is that hole drawn twice
+            if far <= OFF_NM || far > SHIFT_MAX_NM || found.is_some_and(|(f, ..)| f <= far) {
                 continue;
             }
             let goes_in = |l: &Hole| own.iter().chain(free).any(|h| h.takes(l, by));
@@ -149,6 +150,14 @@ mod tests {
         assert_eq!(by(hole(0.0, 5.08, 0.8)), None);
         assert_eq!(by(hole(0.0, 5.08, 3.2)), None);
         assert_eq!(by(hole(0.0, 6.0, 1.0)), None);
+    }
+
+    // A mounting-hole footprint on the place of the part's own hole
+    #[test]
+    fn a_hole_drawn_twice_is_no_shift() {
+        let header = [hole(0.0, 0.0, 1.0), hole(0.0, 2.54, 1.0)];
+        assert!(shift(&header, &[hole(0.0, 0.0, 1.0)]).is_none());
+        assert!(shift(&header, &[hole(0.1, 2.54, 1.0)]).is_none());
     }
 
     #[test]

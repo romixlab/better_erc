@@ -175,6 +175,11 @@ fn standard(link: Link, rate: Option<f64>, is_input: bool) -> Option<Limit> {
     Some(Limit { value, source })
 }
 
+/// Whether the limit of [`standard`] rests on a bit rate that nothing states
+fn is_assumed(link: Link, rate: Option<f64>, is_input: bool) -> bool {
+    link == Link::Hdmi && rate.is_none() && !is_input
+}
+
 /// How sure and how bad a fault is
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum Level {
@@ -306,6 +311,8 @@ struct Pair<'a> {
     sure: bool,
     /// What its standard allows, ps
     standard: Option<Limit>,
+    /// That is for the top bit rate of the link, as none is stated
+    assumed: bool,
 }
 
 /// The two lines of a pair, and the parts they begin or end at
@@ -337,13 +344,16 @@ impl Port {
     }
 }
 
-/// Whether the pins of an IC take the signal of one of these nets in
-fn is_input(cx: &Ctx, nets: &[NetId]) -> bool {
+/// Whether an IC at one of these ends takes the signal of a pair in. The other pairs of a port may run the other way.
+fn is_input(cx: &Ctx, lines: &[Line; 2], ends: [PartId; 2]) -> bool {
     let board = cx.board();
-    let mut pins = nets.iter().flat_map(|n| &board.net(*n).pins);
+    let nets = lines.iter().flat_map(|l| &l.nets);
+    let mut pins = nets.flat_map(|n| &board.net(*n).pins);
     pins.any(|pin| {
         let pin = board.pin(*pin);
-        pin.etype.get() == Some(&EcadPinType::Input) && cx.classes().get(pin.part).is_ic()
+        ends.contains(&pin.part)
+            && pin.etype.get() == Some(&EcadPinType::Input)
+            && cx.classes().get(pin.part).is_ic()
     })
 }
 
@@ -357,6 +367,14 @@ fn stated_rate(cx: &Ctx, nets: &[NetId]) -> Option<f64> {
         .filter(|n| !is_clock(**n))
         .filter_map(|n| cx.project_net(*n)?.speed)
         .reduce(f64::max)
+}
+
+/// How far two places on two ways are from each other along them, nm: as both count from the start, or by what lies
+/// side by side on the board, so that a difference in length before them does not count
+fn offset(own: &Way, other: &Way, at: f64, there: f64) -> f64 {
+    let along = (at - there).abs();
+    own.beside(at, other)
+        .map_or(along, |beside| along.min((beside - there).abs()))
 }
 
 /// What is wrong with a pair, as part of a sentence
@@ -414,10 +432,12 @@ impl Pair<'_> {
                 format!("more than the {} for {link}", length(cx, limit)),
             )
         } else if let Some(standard) = past {
-            (
-                Level::Limit,
-                format!("more than the {:.0} ps for {link}", standard.value),
-            )
+            let text = format!("more than the {:.0} ps for {link}", standard.value);
+            if self.assumed {
+                (Level::Guide, format!("{text} at its top rate"))
+            } else {
+                (Level::Limit, text)
+            }
         } else if name == OTHER {
             (
                 Level::Candidate,
@@ -465,7 +485,7 @@ impl Pair<'_> {
             .max_by(|x, y| x.0.total_cmp(&y.0));
         if let Some((far, at)) = longest.filter(|(far, _)| *far > nm("apart")) {
             out.texts.push(format!(
-                "run apart for {} from {} on",
+                "run apart for {} in all, first at {}",
                 length(cx, far),
                 cx.units().xy(at.x, at.y)
             ));
@@ -484,7 +504,7 @@ impl Pair<'_> {
             let (Some(x), Some(y)) = (starts[0].get(i + 1), starts[1].get(i + 1)) else {
                 continue;
             };
-            let off = (x - y).abs();
+            let off = offset(&self.ways[0], &self.ways[1], *x, *y);
             if a != b && off > most {
                 out.texts.push(format!(
                     "have {} and {} {} apart along the way",
@@ -499,7 +519,9 @@ impl Pair<'_> {
         for (own, other) in [(0, 1), (1, 0)] {
             let lone = |(_, at): &&(PartId, f64)| {
                 let mut theirs = points[other].iter();
-                !theirs.any(|(_, there)| (there - at).abs() <= most)
+                !theirs.any(|(_, there)| {
+                    offset(&self.ways[own], &self.ways[other], *at, *there) <= most
+                })
             };
             let lone: Vec<PartId> = points[own].iter().filter(lone).map(|p| p.0).collect();
             if !lone.is_empty() {
@@ -593,6 +615,15 @@ fn finding(cx: &Ctx, port: &[(Pair, Faults)]) -> Option<Finding> {
         let allowed = format!("{:.0} ps", standard.value);
         out = out.fact("limit", allowed, Provenance::Datasheet { doc });
     }
+    if worst.assumed && !set {
+        out = out.fact(
+            "rate",
+            format!("not known, counts as {:.0} Gbit/s", HDMI_TOP / 1e9),
+            Provenance::Derived {
+                rule: "no speed in the project file, so the top rate of HDMI 2.0".into(),
+            },
+        );
+    }
     if let Some(fast) = cx.fast_nets().get(worst.lines[0].nets[0]) {
         out = out.fact("fast", fast.reason(cx.board()), cx.fast_source(fast));
     }
@@ -621,7 +652,7 @@ fn finding(cx: &Ctx, port: &[(Pair, Faults)]) -> Option<Finding> {
 }
 
 /// How long a way runs in all at more than `spread` times the usual distance from the other one, nm, and where that
-/// begins; what is within `breakout` of a part in the line is left out
+/// begins; what is within `breakout` of a part in the line is left out. Where no layer has both, all of it is apart.
 fn stretches_apart(own: &Way, other: &Way, spread: f64, breakout: f64) -> Option<(f64, Pt)> {
     let places = own.apart(other);
     let mut near: Vec<f64> = places
@@ -630,7 +661,11 @@ fn stretches_apart(own: &Way, other: &Way, spread: f64, breakout: f64) -> Option
         .filter(|off| off.is_finite())
         .collect();
     near.sort_by(f64::total_cmp);
-    let (least, median) = (*near.first()?, *near.get(near.len() / 2)?);
+    let middle = near.get(near.len() / 2);
+    let (least, median) = near
+        .first()
+        .zip(middle)
+        .map_or((0.0, 0.0), |(a, b)| (*a, *b));
     // Two lines that are apart most of the way have no usual distance but the one they start at
     let usual = if median > spread * least {
         least
@@ -713,10 +748,10 @@ impl Check for Lay28 {
                 .flat_map(|l| &l.nets)
                 .copied()
                 .collect();
-            let standard = standard(link, stated_rate(cx, &nets), is_input(cx, &nets));
+            let rate = stated_rate(cx, &nets);
             let mut found: Vec<(Pair, Faults)> = members
                 .into_iter()
-                .filter_map(|(lines, ends)| worst_way(cx, board, link, lines, &ends, standard))
+                .filter_map(|(lines, ends)| worst_way(cx, board, link, lines, &ends, rate))
                 .collect();
             found.sort_by(|(a, x), (b, y)| {
                 let nm = |pair: &Pair| pair.difference().least_nm().unwrap_or(0.0);
@@ -736,7 +771,7 @@ fn worst_way<'a>(
     link: Link,
     lines: &'a [Line; 2],
     ends: &[PartId],
-    standard: Option<Limit>,
+    rate: Option<f64>,
 ) -> Option<(Pair<'a>, Faults)> {
     let (from, others) = ends.split_first()?;
     let mut sure = true;
@@ -756,13 +791,15 @@ fn worst_way<'a>(
         let (Some(a), Some(b)) = (way(&lines[0]), way(&lines[1])) else {
             continue;
         };
+        let input = is_input(cx, lines, [*from, *to]);
         let pair = Pair {
             link,
             lines,
             ends: [*from, *to],
             ways: [a, b],
             sure,
-            standard,
+            standard: standard(link, rate, input),
+            assumed: is_assumed(link, rate, input),
         };
         let faults = pair.faults(cx, board);
         let key = |pair: &Pair, faults: &Faults| {
@@ -795,6 +832,8 @@ mod tests {
     const HDMI: &str = "LAY-28:net /TMDS_D0_N|net /TMDS_D0_P|net /TMDS_D1_N|net /TMDS_D1_P|net /TMDS_D2_N|\
                         net /TMDS_D2_P";
     const HOST: &str = "LAY-28:net /USB_HOST_DM|net /USB_HOST_DP";
+    const RETIMER: &str = "LAY-28:net /HDMI_D0_N|net /HDMI_D0_P|net /HDMI_D1_N|net /HDMI_D1_P";
+    const LINK: &str = "LAY-28:net /USB_LINK_DM|net /USB_LINK_DP";
 
     /// The findings on the test board with this project file over its own, each with its severity, a candidate without
     fn levels(project: &str) -> Vec<(String, Option<Severity>)> {
@@ -820,17 +859,20 @@ mod tests {
     // TMDS_D0 is 5 mm longer on one line, TMDS_D1 has vias on one line only, the two lines of TMDS_D2 run apart: one
     // finding for the port. USB_HOST is 3 mm longer on one line, and so is USB_AUX, whose rate is not known. The
     // capacitors of SSTX are out of step. TMDS_CLK is right, and so is SSRX, whose longer line is as much shorter
-    // inside the package, and USB_SLOW at 12 Mbit/s.
+    // inside the package, and USB_SLOW at 12 Mbit/s. HDMI_D0 goes into its chip and is 10 mm longer on one line,
+    // HDMI_D1 comes out of it and is 6 mm longer. The two lines of USB_LINK run on different layers.
     #[test]
     fn a_standard_warns_and_a_guide_suggests() {
         let wanted = [
+            (RETIMER, Some(Severity::Suggestion)),
             (
                 "LAY-28:net /SSTX_C_N|net /SSTX_C_P|net /SSTX_N|net /SSTX_P",
                 None,
             ),
-            (HDMI, Some(Severity::Warning)),
+            (HDMI, Some(Severity::Suggestion)),
             ("LAY-28:net /USB_AUX_DM|net /USB_AUX_DP", None),
             (HOST, Some(Severity::Suggestion)),
+            (LINK, None),
         ];
         let wanted = wanted.map(|(names, severity)| (names.to_owned(), severity));
         assert_eq!(levels(""), wanted);
@@ -841,6 +883,42 @@ mod tests {
     fn a_stated_rate_sets_the_limit_of_hdmi() {
         let slow = "[nets.\"/TMDS_D0_P\"]\nspeed = \"1485M\"\n";
         assert_eq!(level(slow, HDMI), Some(Severity::Suggestion));
+        let fast = "[nets.\"/TMDS_D0_P\"]\nspeed = \"6000M\"\n";
+        assert_eq!(level(fast, HDMI), Some(Severity::Warning));
+    }
+
+    // The 10 mm of HDMI_D0 are 59 ps, which an input stands. The 6 mm of HDMI_D1 are 35 ps, too much for an output at
+    // 6 Gbit/s, though the other pair of the port goes into the chip.
+    #[test]
+    fn each_pair_has_the_limit_of_its_direction() {
+        let fast = "[nets.\"/HDMI_D1_P\"]\nspeed = \"6000M\"\n";
+        assert_eq!(level(fast, RETIMER), Some(Severity::Warning));
+    }
+
+    /// What the finding or candidate on these nets says, with the project file of the board
+    fn message(names: &str) -> String {
+        let report = report_with(&Lay28, SHEET, &with_project(SHEET));
+        let mut all = report.findings.iter().chain(&report.candidates);
+        let own = all.find(|f| f.fingerprint_names() == names);
+        own.expect("the board has the finding").message.clone()
+    }
+
+    #[test]
+    fn an_assumed_rate_is_said() {
+        assert!(message(HDMI).contains("at its top rate"));
+    }
+
+    // TP2 and TP3 stand side by side behind the 3 mm that one line is longer by
+    #[test]
+    fn skew_before_test_points_does_not_part_them() {
+        let text = message(HOST);
+        assert!(!text.contains("TP"), "{text}");
+    }
+
+    #[test]
+    fn lines_on_different_layers_run_apart() {
+        let text = message(LINK);
+        assert!(text.contains("run apart"), "{text}");
     }
 
     #[test]
@@ -871,6 +949,9 @@ mod tests {
         let source = standard(Link::Hdmi, None, false).expect("a limit").value;
         let input = standard(Link::Hdmi, None, true).expect("a limit").value;
         assert!(input > source, "{input} ps");
+        assert!(is_assumed(Link::Hdmi, None, false));
+        assert!(!is_assumed(Link::Hdmi, Some(HDMI_TOP), false));
+        assert!(!is_assumed(Link::Hdmi, None, true));
         for link in [Link::Pcie, Link::Usb3, Link::Ddr, Link::Mdi] {
             assert_eq!(standard(link, None, false), None);
         }

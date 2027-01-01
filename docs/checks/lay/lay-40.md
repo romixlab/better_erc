@@ -22,7 +22,7 @@
 - A via counts when its ring reaches into the strip.
 - A stiffener counts when any of it lies in the strip. One that ends right where the bend begins is fine.
 - A track counts when its middle line runs more than `angle` off a right angle to the bend line, or when it joins a track of another width inside the strip. These two findings are warnings. The 5° of `angle` are a chosen value.
-- The radius is held against the thickness: 6 times for a fixed bend with one or two copper layers and 12 times with more; 100, 150 and 200 times for a bend that moves in use, with one, two and more layers. Published guides do not agree on these multiples. These are the lowest ones that the references below give, so set `ratio` when the maker of the board asks for more, or allows less. A bend without `flexing` is judged as a fixed one. Without `thickness` the radius is not judged, and a note says so. Without `layers`, the layers with copper in the bend are counted.
+- The radius is held against the thickness: 6 times for a fixed bend with one or two copper layers and 12 times with more; 100, 150 and 200 times for a bend that moves in use, with one, two and more layers. Published guides do not agree on these multiples. These are the lowest ones that the references below give, so set `ratio` when the maker of the board asks for more, or allows less. A bend without `flexing` is judged as a fixed one. Without `thickness` the radius is not judged, and a note says so. Without `layers`, the layers with copper in the bend are counted. Zones without a current fill may add layers: when the radius is enough only without them, it is not judged, and a note says so.
 
 Zones poured across a bend are not reported. A hole without plating is no finding either.
 

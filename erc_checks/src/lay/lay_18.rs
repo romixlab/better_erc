@@ -8,7 +8,7 @@ use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::{Pour, pad_outlines, pads, pads_gap, poured, tracks, vias};
 use erc_analysis::board::path::{Hole, Leg};
-use erc_analysis::conduction::Element;
+use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
 use erc_model::layout::{
     BoardData, Footprint, FootprintId, Geom, LayerKind, Layout, PadId, Pt, Side,
@@ -327,6 +327,19 @@ fn vias_between(cx: &Ctx, from: PinId, to: PinId) -> Option<usize> {
     Some(path.holes().filter(is_via).count())
 }
 
+/// The resistors on a net of a crystal, each with the net behind it; none to a supply or ground
+fn series(cx: &Ctx, net: NetId) -> Vec<(Edge, NetId)> {
+    if cx.power().is_power_net(net) {
+        return Vec::new();
+    }
+    let edges = cx.conduction().edges_at(net);
+    let resistors = edges.filter(|e| matches!(e.element, Element::Resistor(_)));
+    resistors
+        .map(|e| (*e, e.far(net)))
+        .filter(|(_, far)| !cx.power().is_power_net(*far))
+        .collect()
+}
+
 /// The lines of a crystal to the nearest chip on each of its nets, straight or over one series resistor
 fn lines(cx: &Ctx, layout: &Layout, crystal: PartId) -> Vec<Line> {
     let b = cx.board();
@@ -359,19 +372,16 @@ fn lines(cx: &Ctx, layout: &Layout, crystal: PartId) -> Vec<Line> {
                 vias: vias_between(cx, *pin, chip),
             })
         });
-        let edges = cx.conduction().edges_at(net);
-        let resistors = edges.filter(|e| {
-            let far = e.far(net);
+        let resistors = series(cx, net).into_iter().filter(|(_, far)| {
             // The feedback resistor goes to the other net of the crystal
             let is_across = b
                 .part(crystal)
                 .pins
                 .iter()
-                .any(|p| b.pin(*p).net == Some(far));
-            matches!(e.element, Element::Resistor(_)) && !is_across && !cx.power().is_power_net(far)
+                .any(|p| b.pin(*p).net == Some(*far));
+            !is_across
         });
-        let over = resistors.flat_map(|edge| {
-            let far = edge.far(net);
+        let over = resistors.flat_map(|(edge, far)| {
             net_pins(b, far).filter(is_chip).filter_map(move |chip| {
                 let first = vias_between(cx, *pin, edge.pin_at(net));
                 let second = vias_between(cx, edge.pin_at(far), chip);
@@ -444,7 +454,14 @@ fn way_to_chip(cx: &Ctx, layout: &Layout, part: PartId) -> Way {
 }
 
 fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Finding> {
-    let place = Placed::of(layout, part)?;
+    let mut place = Placed::of(layout, part)?;
+    // Behind a resistor at the crystal the line is still that of its oscillator
+    let b = cx.board();
+    for net in b.part(part).pins.iter().filter_map(|pin| b.pin(*pin).net) {
+        for (_, far) in series(cx, net) {
+            place.nets.insert(b.net(far).name.as_str());
+        }
+    }
     let clearance = cx.param(&META, "crystal_clearance");
     let (found, mut nets) = beside_crystal(cx, layout, pours, &place, clearance * NM_PER_MM);
     let mut said = Vec::new();
@@ -612,7 +629,7 @@ mod tests {
     }
 
     // Y1: 20 mm from U1. Y2: both lines over vias to the other side and back. Y3: a via of /SIG at its edge. Right:
-    // Y4, close to U4 with nothing near.
+    // Y4, close to U4 with nothing near, and Y5, whose own line passes its edge behind the resistor R1.
     #[test]
     fn the_way_to_the_chip() {
         let found = crate::testing::fingerprints(&super::Lay18, "lay-18_way_to_chip");
