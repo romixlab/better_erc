@@ -64,7 +64,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-34_vias_in_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,via-fill,library,texts tented-front yes tented-back yes plugged no filled no capped no
+layout file lay-34_vias_in_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,via-fill,library,texts,part-silk tented-front yes tented-back yes plugged no filled no capped no
 net /+3V3 class = Default @ sch lay-34_vias_in_pads.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /+5V class = Default @ sch lay-34_vias_in_pads.kicad_sch note "effective net class"

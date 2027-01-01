@@ -109,7 +109,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file lay-36_closed_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-36_closed_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 nc / at 195.58,86.36 pin U6 2
 net /GND class = Default @ sch lay-36_closed_pads.kicad_sch note "effective net class"
 net /GND kind named

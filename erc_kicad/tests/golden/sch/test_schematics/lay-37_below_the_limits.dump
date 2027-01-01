@@ -44,7 +44,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-37_below_the_limits.kicad_pcb thickness 2.4 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-37_below_the_limits.kicad_pcb thickness 2.4 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch lay-37_below_the_limits.kicad_sch note "effective net class"
 net /GND kind named
 net /SIG_A class = Default @ sch lay-37_below_the_limits.kicad_sch note "effective net class"

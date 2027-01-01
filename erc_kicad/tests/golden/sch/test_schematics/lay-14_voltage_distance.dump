@@ -35,7 +35,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file lay-14_voltage_distance.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+layout file lay-14_voltage_distance.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
 nc / at 109.22,66.04 pin K1 4
 net /COIL class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
 net /COIL kind named

@@ -120,7 +120,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-38_bodies_in_one_place.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-38_bodies_in_one_place.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch lay-38_bodies_in_one_place.kicad_sch note "effective net class"
 net /GND kind named
 net /SIG class = Default @ sch lay-38_bodies_in_one_place.kicad_sch note "effective net class"

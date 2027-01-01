@@ -71,7 +71,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file test-7_bodies_and_vias.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,via-fill,library,texts filled no capped no
+layout file test-7_bodies_and_vias.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,via-fill,library,texts,part-silk filled no capped no
 net /CLK class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
 net /CLK kind named
 net /DAT class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"

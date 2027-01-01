@@ -219,7 +219,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-30_protection_order.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+layout file lay-30_protection_order.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
 nc / at 50.8,124.46 pin U4 4
 nc / at 127,58.42 pin U1 4
 nc / at 127,157.48 pin U6 4

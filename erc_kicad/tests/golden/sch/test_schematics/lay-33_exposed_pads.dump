@@ -100,7 +100,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-33_exposed_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+layout file lay-33_exposed_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
 net /+3V3_A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
 net /+3V3_A kind named
 net /+3V3_B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"

@@ -289,7 +289,7 @@ layer 46 B.CrtYd user user B.Courtyard
 layer 47 F.CrtYd user user F.Courtyard
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file lay-31_hot_loops.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+layout file lay-31_hot_loops.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
 net /+5V_1 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /+5V_1 kind named
 net /+5V_2 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"

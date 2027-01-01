@@ -31,7 +31,7 @@ label / local VOUT at 43.18,55.88 net /VOUT
 label / local VOUT at 93.98,55.88 net /VOUT
 label / local VOUT at 144.78,55.88 net /VOUT
 label / local VOUT at 195.58,55.88 net /VOUT
-layout file lib-16_pin_maps.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lib-16_pin_maps.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /EN class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
 net /EN kind named
 net /GND class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"

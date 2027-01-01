@@ -137,7 +137,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file pas-32_inductor_pairs.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file pas-32_inductor_pairs.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 nc / at 92.7,230 pin U9 4
 net +3V3 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
 net +3V3 kind power

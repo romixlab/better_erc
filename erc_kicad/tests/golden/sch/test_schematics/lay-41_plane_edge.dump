@@ -138,7 +138,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file lay-41_plane_edge.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+layout file lay-41_plane_edge.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
 nc / at 38.1,129.54 pin X6 2
 net /+3V3 class = Default @ sch lay-41_plane_edge.kicad_sch note "effective net class"
 net /+3V3 kind named

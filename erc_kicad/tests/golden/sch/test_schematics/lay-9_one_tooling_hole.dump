@@ -29,7 +29,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file lay-9_one_tooling_hole.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-9_one_tooling_hole.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /A class = Default @ sch lay-9_one_tooling_hole.kicad_sch note "effective net class"
 net /A kind named
 net /B class = Default @ sch lay-9_one_tooling_hole.kicad_sch note "effective net class"

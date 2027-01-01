@@ -79,7 +79,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file bom-24_fresh_exports.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file bom-24_fresh_exports.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch bom-24_fresh_exports.kicad_sch note "effective net class"
 net /GND kind named
 net /SIG class = Default @ sch bom-24_fresh_exports.kicad_sch note "effective net class"
