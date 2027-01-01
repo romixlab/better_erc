@@ -22,7 +22,7 @@
 
 **How to check.** Follow each silk line and count its length on a pad that is open in the mask on that side: from `overlap` on, it is reported, once per library footprint that draws it, apart for its own pads and for pads of others. A text counts when its anchor lies on a pad. Silk texts lower than `text_height` are one finding for the board. Texts on the silk or outer copper of a side that read backwards from it are one finding per side. A footprint kept out of the BOM, such as a logo of silk and copper, may draw over its own pads.
 
-Silk lines that run over a via for `overlap` or more are one finding for the board. Only a via that the board file says is free of solder mask counts. Lines and texts drawn thinner than `line_width` are one finding too. Its default of 0.1 mm is the least width of KLC F5.1, since the KiCad libraries draw at 0.12 mm. Raise it for a fab that asks for more, such as 0.15 mm. The edge of a filled area does not count.
+Silk lines that run over a via for `overlap` or more are one finding for the board. Only a via that the board file says is free of solder mask counts. Lines and texts drawn thinner than `line_width` are one finding too. Its default of 0.1 mm is the least width of KLC F5.1, since the KiCad libraries draw at 0.12 mm. Raise it for a fab that asks for more, such as 0.15 mm. The edge of a filled area does not count, and neither does a text in an outline font, which has no line width.
 
 A designator is a candidate when its anchor is nearer to another part on the same side than to its own, by more than 0.25 mm (a chosen value). A part is the box around its fab outline and its pads. A part that stands around the designator's own part, such as a module, is left out.
 

@@ -235,7 +235,9 @@ fn text(s: &Sexp, text: &str, frame: Frame) -> BoardText {
             .child("effects")
             .and_then(|e| e.child("justify"))
             .is_some_and(|j| j.args().iter().any(|a| a.text() == Some("mirror"))),
+        // KiCad draws the letters of an outline font (`face`) without regard to the thickness
         stroke: font
+            .filter(|f| f.child("face").is_none())
             .and_then(|f| f.child("thickness"))
             .and_then(|t| nm(t, 0))
             .filter(|t| *t > 0),
@@ -901,6 +903,17 @@ mod tests {
         };
         assert_eq!(f.map(pt_mm(1.0, 0.0)), pt_mm(10.0, 9.0));
         assert_eq!(f.map(pt_mm(0.0, 1.0)), pt_mm(11.0, 10.0));
+    }
+
+    #[test]
+    fn a_text_in_an_outline_font_has_no_stroke() {
+        let text = r#"(kicad_pcb (version 20240108)
+            (gr_text "A" (at 0 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.08))))
+            (gr_text "B" (at 0 5) (layer "F.SilkS")
+              (effects (font (face "Arial") (size 1 1) (thickness 0.08)))))"#;
+        let (lay, _) = read(text, "b.kicad_pcb").unwrap();
+        let strokes: Vec<Option<i64>> = lay.texts.iter().map(|t| t.stroke).collect();
+        assert_eq!(strokes, [Some(80_000), None]);
     }
 
     #[test]
