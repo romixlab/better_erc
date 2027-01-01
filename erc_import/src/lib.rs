@@ -1,6 +1,6 @@
 //! Every importer of better_erc behind one [`Registry`]: KiCad (through [`erc_kicad`]), Altium (EDIF plus
 //! WireList), OrCAD Capture (pstxnet, pstxprt, pstchip), pick-and-place CSV files from KiCad, Altium and Allegro,
-//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: IPC-2581 and ODB++, recognised and
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: IPC-2581, and ODB++, recognised and
 //! not read yet.
 //!
 //! Each importer implements [`erc_model::Importer`] and fills the same [`erc_model::Design`]: every attribute a
@@ -17,13 +17,15 @@
 pub mod altium;
 #[cfg(feature = "archive")]
 pub mod archive;
-#[cfg(feature = "pnp")]
+#[cfg(any(feature = "pnp", feature = "ipc2581", feature = "odb"))]
 mod board_parts;
 #[cfg(any(
     feature = "altium",
     feature = "orcad",
     feature = "pdf",
-    feature = "pnp"
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
 ))]
 mod build;
 #[cfg(feature = "ipc2581")]
@@ -162,7 +164,9 @@ fn dir_of(path: &str) -> &str {
         feature = "altium",
         feature = "orcad",
         feature = "pnp",
-        feature = "pdf"
+        feature = "pdf",
+        feature = "ipc2581",
+        feature = "odb"
     )),
     allow(dead_code)
 )]
