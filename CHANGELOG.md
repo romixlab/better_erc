@@ -16,6 +16,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
 - BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
 - `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
+- LIB-32 reports a variant whose symbol has its functions on other pads than the base symbol (LIB-32).
+- KiCad's pin maps are read: a part's pins have the numbers of their pads (IMP-13, LIB-16).
+- LIB-16 reports two nets that a pin map sends to one pad, and map entries without a pin (LIB-16).
 
 ### Fixed
 
