@@ -12,7 +12,7 @@ use erc_analysis::feed::Link;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;
 use erc_model::part_data::{CurrentLimit, Figure, LimitSense, ResistorCurrent};
-use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
+use erc_model::{Fact, NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Rail6;
@@ -87,6 +87,18 @@ struct Shunt {
     ohms: f64,
     /// How much lower it is than the one of the formula
     raises: f64,
+}
+
+/// The highest current that the resistor on a part's limit pin lets through, amperes. `None` without a formula for the
+/// highest limit, and where the resistor gives none.
+pub(crate) fn highest_limit(cx: &Ctx, part: PartId) -> Option<Fact<f64>> {
+    let formula = cx.part_data().get(part)?.data.current_limit.as_ref()?;
+    let limit = Limit::of(cx, part, formula)?;
+    let most = limit.amps(formula.max.as_ref()?);
+    let source = Provenance::Datasheet {
+        doc: formula.doc.clone(),
+    };
+    Some(Fact::new(most, source))
 }
 
 impl<'c> Limit<'c> {

@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The project file states the resistance of what feeds a net with `source_resistance` (CFG-2).
 - The supplies of the AM62x are checked for a discharge below 300 mV (SEQ-9).
 - A connector finding gives the total clamp current of a part, and says when it is above its limit (BKF-9).
+- A fuse that its current-limited source cannot open is reported (PIN-7).
 
 ### Fixed
 

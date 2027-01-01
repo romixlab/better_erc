@@ -26,7 +26,7 @@ mod rail_27;
 mod rail_3;
 mod rail_4;
 mod rail_5;
-mod rail_6;
+pub(crate) mod rail_6;
 mod rail_7;
 mod rail_8;
 mod rail_9;
