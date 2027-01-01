@@ -794,6 +794,28 @@ fn trickle_charges() {
 }
 
 #[test]
+fn loads_and_braking_energies() {
+    let c = config(
+        "[nets.\"+24V_M\"]\nbraking_energy = \"2.5 J\"\n[nets.VALVE]\nload = \"inductive\"\n[nets.BUS]\nbraking_energy = 4\n",
+    );
+    assert_eq!(c.nets["+24V_M"].braking_energy, Some(2.5));
+    assert_eq!(c.nets["BUS"].braking_energy, Some(4.0));
+    assert_eq!(
+        c.nets["VALVE"].load,
+        Some(erc_model::part_data::LoadKind::Inductive)
+    );
+    assert!(c.sets("nets.load") && !c.sets("nets.BUS.load"));
+    assert_eq!(
+        err("[nets.X]\nload = \"heater\"\n"),
+        "b.berc.toml: nets.X.load: resistive, inductive, motor or lamp, not \"heater\""
+    );
+    assert!(
+        err("[nets.X]\nbraking_energy = \"-1 J\"\n")
+            .starts_with("b.berc.toml: nets.X.braking_energy: joules above 0")
+    );
+}
+
+#[test]
 fn rgmii_delays() {
     let c = config(
         "[parts.U1]\nrgmii_delay = \"phy\"\n[parts.U2]\nrgmii_delay = { tx = \"mac\", rx = \"trace\" }\n[parts.U3]\nvalue = \"X\"\n",

@@ -1401,6 +1401,49 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// The contacts of a relay, by pad numbers: symbols seldom name them
+    #[serde(default, rename = "contact", skip_serializing_if = "Vec::is_empty")]
+    pub contacts: Vec<ContactData>,
+    /// The loads at DC that the contacts of a relay are rated to switch
+    #[serde(default, rename = "contact_load", skip_serializing_if = "Vec::is_empty")]
+    pub contact_loads: Vec<ContactLoad>,
+}
+
+/// One pole of a relay: its moving contact and the fixed ones
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ContactData {
+    pub common: String,
+    /// The pad that the moving contact reaches with the coil on, or with a latching relay set
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub normally_open: Option<String>,
+    /// The pad that it rests on with the coil off, or with a latching relay reset
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub normally_closed: Option<String>,
+    pub doc: String,
+}
+
+/// What kind of load a contact switches
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LoadKind {
+    Resistive,
+    /// A coil or a winding, whose current goes on through an arc when the contact opens
+    Inductive,
+    /// A motor, which takes several times its running current at the start
+    Motor,
+    /// A filament lamp, which takes more than ten times its current while it is cold
+    Lamp,
+}
+
+/// A load at DC that a contact is rated to switch
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ContactLoad {
+    pub kind: LoadKind,
+    pub volts: f64,
+    pub amperes: f64,
+    pub doc: String,
 }
 
 /// The transformer or coupled inductor of a switching converter
