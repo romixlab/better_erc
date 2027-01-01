@@ -17,14 +17,21 @@
 pub mod altium;
 #[cfg(feature = "archive")]
 pub mod archive;
-#[cfg(any(feature = "kicad", feature = "pnp"))]
+#[cfg(any(
+    feature = "kicad",
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
+))]
 mod board_parts;
 #[cfg(any(
     feature = "altium",
     feature = "kicad",
     feature = "orcad",
     feature = "pdf",
-    feature = "pnp"
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
 ))]
 mod build;
 #[cfg(feature = "ipc2581")]
@@ -169,7 +176,9 @@ fn dir_of(path: &str) -> &str {
         feature = "kicad",
         feature = "orcad",
         feature = "pnp",
-        feature = "pdf"
+        feature = "pdf",
+        feature = "ipc2581",
+        feature = "odb"
     )),
     allow(dead_code)
 )]
