@@ -1,13 +1,15 @@
 //! `TEST-7` Test point too small or too close for its probe
 
 use super::test_points;
+use crate::lay::lay_38::body;
 use crate::libraries::{ModelFile, READ};
 use crate::meta::*;
 use crate::model3d::{Extents, board_placement};
 use crate::text::designators;
 use crate::{Ctx, Finding};
-use erc_analysis::board::copper::pads_gap;
-use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, Side};
+use erc_analysis::board::copper::{pad_outlines, pads_gap};
+use erc_analysis::board::region;
+use erc_model::layout::{BoardData, Footprint, LayerKind, LayerRole, Layout, Pad, Side};
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -75,6 +77,34 @@ static META: CheckMeta = CheckMeta {
             default: 2.54,
             unit: "mm",
             doc: "the smallest distance from the centre of a test point to a tall part beside it",
+            choices: &[],
+        },
+        Param {
+            name: "body_gap",
+            default: 1.0,
+            unit: "mm",
+            doc: "the smallest gap between the pad of a test point for a fixture and the body of any part",
+            choices: &[],
+        },
+        Param {
+            name: "raised_part",
+            default: 2.6,
+            unit: "mm",
+            doc: "a part that stands higher than this off the board needs `raised_gap` to the test points",
+            choices: &[],
+        },
+        Param {
+            name: "raised_gap",
+            default: 2.0,
+            unit: "mm",
+            doc: "the smallest gap between the pad of a test point for a fixture and the body of a raised part",
+            choices: &[],
+        },
+        Param {
+            name: "via_hole",
+            default: 0.36,
+            unit: "mm",
+            doc: "the widest open via hole that the tip of a needle does not enter",
             choices: &[],
         },
         READ,
@@ -366,6 +396,150 @@ fn beside_tall(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
     out
 }
 
+/// The heights and boxes of the 3D models of each footprint, in the order of the layout; empty without the models
+fn models<'c>(cx: &'c Ctx, index: usize) -> Vec<&'c Extents> {
+    let of = cx.footprint_models().get(index);
+    of.into_iter()
+        .flat_map(|m| &m.models)
+        .filter_map(|m| match &m.file {
+            ModelFile::Placed { extents, .. } => extents.as_ref(),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The gap between a pad and the body of a part, nm: to the box around its fab drawing, without one to that of its 3D
+/// models. Of a part with neither, only a pad inside the courtyard is near for sure.
+fn body_gap(f: &Footprint, models: &[&Extents], pad: &Pad) -> Option<f64> {
+    let to = |area: &region::Region| {
+        let gaps = pad_outlines(pad).into_iter().map(|o| area.gap(&o));
+        gaps.min_by(f64::total_cmp)
+    };
+    if let Some(body) = body(f) {
+        return to(&body);
+    }
+    if !models.is_empty() {
+        // The least a pad reaches towards the body from its centre
+        let reach = pad.size.x.min(pad.size.y) as f64 / 2.0;
+        let gaps = models.iter().map(|e| (from_body(f, e, pad) - reach).max(0.0));
+        return gaps.min_by(f64::total_cmp);
+    }
+    let courtyard = region::courtyard(f, f.side)?;
+    courtyard.holds(pad.at).then_some(0.0)
+}
+
+/// For each part that is not tall, the test points on its side whose pads are closer to its body than `body_gap`, or
+/// than `raised_gap` when its 3D model is higher than `raised_part`
+fn beside_body(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
+    let u = cx.units();
+    let (tall, raised) = (cx.param(&META, "tall_part"), cx.param(&META, "raised_part"));
+    let mut out = Vec::new();
+    for (i, f) in layout.footprints.iter().enumerate() {
+        let is_test_point = |p: PartId| points.iter().any(|point| point.part == p);
+        let Some(part) = f
+            .part
+            .filter(|p| cx.fitted(*p) && !is_test_point(*p) && !f.attrs.exclude_from_bom)
+        else {
+            continue;
+        };
+        let models = models(cx, i);
+        let height = models.iter().map(|e| e.height).max_by(f64::total_cmp);
+        // Those are held to `tall_gap`
+        if height.is_some_and(|h| h > tall) {
+            continue;
+        }
+        let limit = if height.is_some_and(|h| h > raised) {
+            "raised_gap"
+        } else {
+            "body_gap"
+        };
+        let min = nm(cx, limit);
+        let near: Vec<(PartId, f64)> = points
+            .iter()
+            .filter(|p| only_side(p.pad) == Some(f.side))
+            .filter_map(|p| Some((p.part, body_gap(f, &models, p.pad)?)))
+            .filter(|(_, gap)| *gap < min as f64 - ROUNDING_NM)
+            .collect();
+        let Some(nearest) = near.iter().map(|(_, gap)| *gap).min_by(f64::total_cmp) else {
+            continue;
+        };
+        let nearest = nearest.round() as i64;
+        let beside: BTreeSet<PartId> = near.iter().map(|(p, _)| *p).collect();
+        let names = designators(cx, beside.iter().copied());
+        let designator = &cx.board().part(part).designator;
+        out.push(Fault {
+            message: if nearest == 0 {
+                format!("{names} lies under the body or in the courtyard of {designator}: no needle gets there")
+            } else {
+                format!(
+                    "the pad of {names} is as near as {} to the body of {designator}, less than the {} a needle needs",
+                    u.len(nearest),
+                    u.num(min)
+                )
+            },
+            parts: beside.into_iter().chain([part]).collect(),
+            measured: ("gap to the body", u.len(nearest)),
+            limit: Some(limit),
+            fix: "move the test point away from the part, or to the other side of the board",
+        });
+    }
+    out
+}
+
+/// The test pads for a needle with the open hole of a via in them, wider than `via_hole`. Where the board file does not
+/// say whether the hole is closed, a note names them.
+fn on_vias(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
+    let u = cx.units();
+    let max = nm(cx, "via_hole");
+    let mut open: BTreeMap<i64, BTreeSet<PartId>> = BTreeMap::new();
+    let mut unknown: BTreeSet<PartId> = BTreeSet::new();
+    for p in points.iter().filter(|p| p.pad.kind == "smd") {
+        let Some(side) = only_side(p.pad) else {
+            continue;
+        };
+        let outlines = pad_outlines(p.pad);
+        let inside = layout.vias.iter().filter(|v| {
+            v.drill > max
+                && v.on(LayerRole::on(LayerKind::Copper, side))
+                && outlines.iter().any(|o| erc_analysis::board::holds(o, v.at))
+        });
+        for via in inside {
+            let cover = layout.cover_of(via);
+            if [cover.filled, cover.capped, cover.plugged].contains(&Some(true)) {
+                continue;
+            }
+            if cover.filled == Some(false) {
+                open.entry(via.drill).or_default().insert(p.part);
+            } else {
+                unknown.insert(p.part);
+            }
+        }
+    }
+    if !unknown.is_empty() {
+        cx.note(format!(
+            "TEST-7: the pad of {} has a via hole wider than {} in it, and the board file does not say whether it is \
+             filled or capped",
+            designators(cx, unknown.iter().copied()),
+            u.len(max)
+        ));
+    }
+    open.into_iter()
+        .map(|(drill, parts)| Fault {
+            message: format!(
+                "the pad of {} has an open via hole of {} in it, wider than {}: the needle goes into the hole, and a \
+                 vacuum fixture leaks there",
+                designators(cx, parts.iter().copied()),
+                u.len(drill),
+                u.num(max)
+            ),
+            parts,
+            measured: ("via hole", u.len(drill)),
+            limit: Some("via_hole"),
+            fix: "move the via beside the pad, or have it filled and capped",
+        })
+        .collect()
+}
+
 /// The test points with no pad free of solder mask
 fn masked(cx: &Ctx, points: &[Point]) -> Option<Fault> {
     let open = |p: &&Point| p.pad.has(LayerKind::Mask);
@@ -395,7 +569,8 @@ impl Check for Test7 {
     /// On the test points of the board file: pads under solder mask, pads narrower than the probe needs, and points
     /// of different nets too close together on one side. `probe` picks the limits: `hand_pad` and `hand_gap`, or
     /// `fixture_pad` and `fixture_spacing`. For a fixture, also points closer than `tall_gap` to a part higher than
-    /// `tall_part` by its 3D model, where the model files are read.
+    /// `tall_part` by its 3D model, where the model files are read, points closer than `body_gap` to the body of any other
+    /// part, and pads with an open via hole wider than `via_hole` in them.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -407,6 +582,8 @@ impl Check for Test7 {
         faults.extend(masked(cx, &points));
         if limits.probe == "fixture" {
             faults.extend(beside_tall(cx, layout, &points));
+            faults.extend(beside_body(cx, layout, &points));
+            faults.extend(on_vias(cx, layout, &points));
         }
         faults
             .into_iter()
@@ -467,6 +644,26 @@ mod tests {
             ["TEST-7:part J1|part TP1", "TEST-7:part J3|part TP3"],
             "{found:?}"
         );
+    }
+
+    // R1 beside TP1, 0.4 mm from its pad; TP2 in the courtyard of U1, which has no fab drawing. TP3 has an open via hole of
+    // 0.5 mm in its pad. Right: TP4, 1.2 mm from R2; TP5 with a hole of 0.3 mm; TP6, whose via is filled and capped; TP7,
+    // on the other side than R1.
+    #[test]
+    fn bodies_and_via_holes() {
+        const SCHEMATIC: &str = "test-7_bodies_and_vias";
+        let found = fingerprints(&super::Test7, SCHEMATIC);
+        assert_eq!(
+            found,
+            [
+                "TEST-7:part R1|part TP1",
+                "TEST-7:part TP2|part U1",
+                "TEST-7:part TP3"
+            ],
+            "{found:?}"
+        );
+        let by_hand = fingerprints_with(&super::Test7, SCHEMATIC, &crate::RunOptions::default());
+        assert!(by_hand.is_empty(), "{by_hand:?}");
     }
 
     #[test]
