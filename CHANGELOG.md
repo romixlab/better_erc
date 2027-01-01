@@ -29,6 +29,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
 - Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
 - Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
+- Optocouplers with both sides on one ground are candidates where the project states an isolation voltage (GND-5).
 
 ### Fixed
 
