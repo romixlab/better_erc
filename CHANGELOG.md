@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- CONN-17 reports all connectors of a type that clash as one finding.
 - CONN-18 has the setting `keyed`, which also covers keyed connectors and those with only power.
 - CONN-17 compares upright and lying connectors of one series, which take the same plug.
 - CONN-11 suggests more margin for contacts above 70 % of their rating.
