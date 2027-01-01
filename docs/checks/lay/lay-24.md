@@ -29,7 +29,7 @@ impedance = "90 Ω"
 
 For a board with such nets, the check asks for two things in the board file. The first is a stackup with the thickness of each dielectric, which you enter in the board setup. The second is a text on any layer that states each target, such as "90 Ω differential, 0.2 mm on F.Cu".
 
-A finding is a reminder, because the notes may be in a document that better_erc does not see. The check does not read the cells of a KiCad table, so a target that is written only there is reported as missing. It does not look for the IPC-D-356 netlist: confirm by hand that the package contains one.
+A finding is a reminder, because the notes may be in a document that better_erc does not see. The check does not read the cells of a KiCad table, so a target that is written only there is reported as missing. It does not run on a file that draws its texts as lines, such as IPC-2581 and ODB++. It does not look for the IPC-D-356 netlist: confirm by hand that the package contains one.
 
 **Fix.** Add the stackup and impedance tables to the fab drawing (KiCad can place both as board items), export an IPC-D-356 netlist, and ask the fab to confirm the stack before production.
 

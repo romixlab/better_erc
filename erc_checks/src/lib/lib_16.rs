@@ -18,12 +18,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::Layout,
-        Need::Board(BoardData::Pads),
-        Need::Geometry,
-    ],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Pads)],
     overlaps: &[],
     params: &[],
 };
@@ -153,31 +148,32 @@ fn on_one_pad(b: &Board, part: PartId) -> Vec<Vec<PinId>> {
 
 /// The electrical pads of `f` whose number the symbol of `part` does not have, one per number. A pad given a net on
 /// the board by hand is connected and left out. Empty when the symbol's numbers are not all known: an unplaced unit
-/// with stacked pin numbers (`[1,2]`).
+/// with stacked pin numbers (`[1,2]`), or a netlist without its symbols, which lists the connected pins only.
 fn pads_without_pin(b: &Board, layout: &Layout, f: &Footprint, part: PartId) -> Vec<PadId> {
     let p = b.part(part);
-    let drawn: Vec<String>;
+    let symbol = p.symbol.map(|s| &b.symbols[s.index()]);
+    let Some(def) = symbol.filter(|def| !def.pins.is_empty()) else {
+        return Vec::new();
+    };
     let mut numbers: BTreeSet<&str> = p.pins.iter().map(|q| b.pin(*q).number.as_str()).collect();
-    if let Some(def) = p.symbol.map(|s| &b.symbols[s.index()]) {
-        let placed = |unit: u32| unit == 0 || p.units.iter().any(|u| u.unit == unit);
-        if def
-            .pins
-            .iter()
-            .any(|d| d.number.starts_with('[') && !placed(d.unit))
-        {
-            return Vec::new();
-        }
-        // With a pin map the symbol's numbers are not those of its pads
-        drawn = match mapped(b, part) {
-            Some((def, footprint, choice)) => {
-                let pins = def.pins.iter();
-                pins.flat_map(|d| def.pads_of(footprint, choice, &d.number))
-                    .collect()
-            }
-            None => def.pins.iter().map(|d| d.number.clone()).collect(),
-        };
-        numbers.extend(drawn.iter().map(String::as_str));
+    let placed = |unit: u32| unit == 0 || p.units.iter().any(|u| u.unit == unit);
+    if def
+        .pins
+        .iter()
+        .any(|d| d.number.starts_with('[') && !placed(d.unit))
+    {
+        return Vec::new();
     }
+    // With a pin map the symbol's numbers are not those of its pads
+    let drawn: Vec<String> = match mapped(b, part) {
+        Some((def, footprint, choice)) => {
+            let pins = def.pins.iter();
+            pins.flat_map(|d| def.pads_of(footprint, choice, &d.number))
+                .collect()
+        }
+        None => def.pins.iter().map(|d| d.number.clone()).collect(),
+    };
+    numbers.extend(drawn.iter().map(String::as_str));
     if numbers.is_empty() {
         return Vec::new();
     }

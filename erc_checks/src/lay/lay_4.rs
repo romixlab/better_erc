@@ -22,9 +22,9 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::Rails,
         Need::Layout,
+        Need::Board(BoardData::Pads),
         Need::Board(BoardData::Copper),
         Need::Board(BoardData::Fills),
-        Need::Board(BoardData::Zones),
     ],
     overlaps: &[],
     params: &[

@@ -26,7 +26,7 @@
 - **Date:** a month with a number, a date in digits, a year, or a variable such as `${ISSUE_DATE}`.
 - **Serial number:** a field labelled `S/N` or `Serial`, or a silk rectangle of at least `blank`. It is asked for only with `serial = "required"` under `[checks."LAY-21"]`.
 
-One finding lists what is missing. A variable without a known value may print a revision or a date, so it counts as both. A logo drawn as a shape cannot be read. A board file without an outline or without parts is a draft and is not looked at. The 40 mm² of `blank` is a chosen value.
+One finding lists what is missing. A variable without a known value may print a revision or a date, so it counts as both. A logo drawn as a shape cannot be read, nor can the texts of an IPC-2581 or ODB++ file, which draws them as lines: the check does not run on those. A board file without an outline or without parts is a draft and is not looked at. The 40 mm² of `blank` is a chosen value.
 
 **Fix.** Board name and revision on the silk (from the project's title block variables so they stay in sync), a date code, and a blank rectangle for serial number and assembly revision.
 
