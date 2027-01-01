@@ -1,11 +1,13 @@
 //! `LAY-41` Fast track along the edge of its plane
 
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::board::NM_PER_MM;
 use erc_analysis::board::edge::{AtEdge, Look};
 use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::board::planes::{NotFilled, pour_name};
+use erc_analysis::fast::Bundle;
 use erc_model::layout::{BoardData, LayerRole};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -64,6 +66,26 @@ impl Found {
     fn length(&self) -> f64 {
         self.pieces.iter().map(|(_, p)| p.length).sum()
     }
+
+    /// The plane at whose edge the most of it runs: layer, and net or name
+    fn plane<'l>(&self, board: &BoardCopper<'l>) -> Option<(LayerRole, &'l str)> {
+        let mut lengths: BTreeMap<(LayerRole, &'l str), f64> = BTreeMap::new();
+        for (_, piece) in &self.pieces {
+            *lengths.entry(plane_of(board, piece)).or_default() += piece.length;
+        }
+        let longest = lengths.into_iter().max_by(|a, b| a.1.total_cmp(&b.1));
+        longest.map(|(plane, _)| plane)
+    }
+
+    /// The piece closest to the edge of a plane, with the layer of the track
+    fn closest(&self, board: &BoardCopper, plane: (LayerRole, &str)) -> Option<&(LayerRole, AtEdge)> {
+        let at = self.pieces.iter().filter(|(_, p)| plane_of(board, p) == plane);
+        at.min_by(|a, b| a.1.off.total_cmp(&b.1.off))
+    }
+}
+
+fn plane_of<'l>(board: &BoardCopper<'l>, piece: &AtEdge) -> (LayerRole, &'l str) {
+    (piece.plane.role, pour_name(&board.pours[piece.pour]))
 }
 
 /// The pieces along the ways from the first pad of a net to the others, each once
@@ -100,8 +122,9 @@ impl Check for Lay41 {
     }
 
     /// For each fast net the ways from one of its pads to the others, and the plane beside them. The pieces that have
-    /// the edge of that plane closer beside them than `distance` are added up. One finding for a net, or for the two
-    /// lines of a pair, when they are longer than `length` together.
+    /// the edge of that plane closer beside them than `distance` are added up. A net counts when they are longer
+    /// than `length` together. One finding for the lines of a bus or a pair at the edge of one plane, or for a net of
+    /// its own.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -113,7 +136,7 @@ impl Check for Lay41 {
         };
         let allowed = nm("length");
         let fast = cx.fast_nets();
-        let mut found: BTreeMap<NetId, Vec<Found>> = BTreeMap::new();
+        let mut found: BTreeMap<(Bundle<'_>, (LayerRole, &str)), Vec<Found>> = BTreeMap::new();
         for net in fast.iter().map(|f| f.net) {
             let own = match pieces(board, net, &look) {
                 Ok(pieces) => Found { net, pieces },
@@ -125,58 +148,81 @@ impl Check for Lay41 {
                     continue;
                 }
             };
-            if own.length() > allowed {
-                let subject = fast
-                    .pair_of(net)
-                    .map_or(net, |p| p.positive.min(p.negative));
-                found.entry(subject).or_default().push(own);
+            if own.length() > allowed
+                && let Some(plane) = own.plane(board)
+            {
+                let of = (fast.bundle_of(net), plane);
+                found.entry(of).or_default().push(own);
             }
         }
         found
-            .values()
-            .filter_map(|lines| finding(cx, board, lines))
+            .into_iter()
+            .filter_map(|((_, plane), lines)| finding(cx, board, plane, lines))
             .collect()
     }
 }
 
-/// The finding on a net or on the lines of a pair
-fn finding(cx: &Ctx, board: &BoardCopper, lines: &[Found]) -> Option<Finding> {
-    let longest = lines
+/// The finding on a net or on the lines of a pair or a bus at the edge of a plane
+fn finding(
+    cx: &Ctx,
+    board: &BoardCopper,
+    plane: (LayerRole, &str),
+    mut lines: Vec<Found>,
+) -> Option<Finding> {
+    let name = |line: &Found| cx.board().net(line.net).name.as_str();
+    let names: Vec<&str> = lines.iter().map(name).collect();
+    lines.sort_by(|a, b| b.length().total_cmp(&a.length()));
+    let longest = lines.first()?;
+    let closest_of = |line: &Found| line.closest(board, plane).cloned();
+    let (role, closest) = lines
         .iter()
-        .max_by(|a, b| a.length().total_cmp(&b.length()))?;
-    let pieces = lines.iter().flat_map(|l| &l.pieces);
-    let (role, closest) = pieces.min_by(|a, b| a.1.off.total_cmp(&b.1.off))?;
-    let track = board.layers.iter().find(|l| l.role == *role)?;
+        .filter_map(closest_of)
+        .min_by(|a, b| a.1.off.total_cmp(&b.1.off))?;
+    let track = board.layers.iter().find(|l| l.role == role)?;
     let u = cx.units();
     let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);
     let limit = |name: &str| mm(cx.param(&META, name) * NM_PER_MM);
-    let names: Vec<&str> = lines
-        .iter()
-        .map(|l| cx.board().net(l.net).name.as_str())
-        .collect();
-    let verb = if names.len() > 1 { "run" } else { "runs" };
-    let plane = pour_name(&board.pours[closest.pour]);
+    let (verb, most) = if names.len() > 1 {
+        ("run", "up to ")
+    } else {
+        ("runs", "")
+    };
     let fast = cx.fast_nets().get(longest.net)?;
     let source = Provenance::Board {
         file: board.layout().file.clone(),
     };
+    // With several lines, which one each figure is of
+    let listed = |figure: &dyn Fn(&Found) -> Option<f64>| {
+        let each = lines.iter().filter_map(|l| {
+            let value = mm(figure(l)?);
+            Some(if lines.len() > 1 {
+                format!("{} {value}", name(l))
+            } else {
+                value
+            })
+        });
+        each.collect::<Vec<String>>().join(", ")
+    };
+    let lengths = listed(&|l| Some(l.length()));
+    let offs = listed(&|l| closest_of(l).map(|(_, piece)| piece.off));
     Some(
         cx.finding(&META)
             .nets(lines.iter().map(|l| l.net))
-            .related_nets(cx.board().net_by_name(plane))
+            .related_nets(cx.board().net_by_name(plane.1))
             .message(format!(
-                "{} {verb} along the edge of the plane beside the track for {}, closer than {}: the closest place is \
-                 on {track} at {}, {} from the edge of {plane} on {}",
-                names.join(" and "),
+                "{} {verb} along the edge of the plane beside the track for {most}{}, closer than {}: the closest \
+                 place is on {track} at {}, {} from the edge of {} on {}",
+                and_list(&names),
                 mm(longest.length()),
                 limit("distance"),
                 u.xy(closest.at.x, closest.at.y),
                 mm(closest.off),
+                plane.1,
                 closest.plane,
             ))
             .fact("fast", fast.reason(cx.board()), cx.fast_source(fast))
-            .fact("length at the edge", mm(longest.length()), source.clone())
-            .fact("from the edge", mm(closest.off), source)
+            .fact("length at the edge", lengths, source.clone())
+            .fact("from the edge", offs, source)
             .fact("distance", limit("distance"), cx.param_source(&META, "distance"))
             .fact("length", limit("length"), cx.param_source(&META, "length"))
             .fact("opening", limit("opening"), cx.param_source(&META, "opening"))
@@ -221,6 +267,14 @@ mod tests {
         let off = edge.facts.iter().find(|f| f.name == "from the edge");
         let off = off.unwrap().value.as_str();
         assert!(["0.9 mm", "1 mm", "1.1 mm"].contains(&off), "{off}");
+    }
+
+    // The clock and two data lines of a bus run 0.7 to 1.9 mm from the edge, the other two 5 mm and more
+    #[test]
+    fn a_bus_is_one_finding() {
+        let found = fingerprints(&Lay41, "lay-41_quad_spi");
+        let wanted = ["LAY-41:net /QSPI_IO0|net /QSPI_IO1|net /QSPI_SCK"];
+        assert_eq!(found, wanted);
     }
 
     #[test]
