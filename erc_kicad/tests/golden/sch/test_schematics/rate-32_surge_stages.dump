@@ -1,0 +1,680 @@
+board rate-32_surge_stages
+label / local IN1 at 29.92,35 net /IN1
+label / local IN1 at 60,29.92 net /IN1
+label / local IN1 at 120,31.19 net /IN1
+label / local IN3 at 289.92,35 net /IN3
+label / local IN3 at 320,29.92 net /IN3
+label / local IN3 at 350,31.19 net /IN3
+label / local IN5 at 29.92,130 net /IN5
+label / local IN5 at 60,124.92 net /IN5
+label / local IN5 at 90,126.19 net /IN5
+label / local IN6 at 159.92,130 net /IN6
+label / local IN6 at 190,124.92 net /IN6
+label / local IN6 at 220,126.19 net /IN6
+label / local IN7 at 289.92,130 net /IN7
+label / local IN7 at 320,124.92 net /IN7
+label / local IN7 at 350,126.19 net /IN7
+label / local IN8 at 29.92,175 net /IN8
+label / local IN8 at 60,171.19 net /IN8
+label / local IN8 at 120,171.19 net /IN8
+label / local IN9 at 159.92,175 net /IN9
+label / local IN9 at 190,169.92 net /IN9
+label / local IN9 at 250,171.19 net /IN9
+label / local IN10 at 289.92,175 net /IN10
+label / local IN10 at 320,169.92 net /IN10
+label / local IN10 at 380,171.19 net /IN10
+label / local OUT3 at 350,38.81 net /OUT3
+label / local OUT3 at 380,31.19 net /OUT3
+label / local OUT5 at 90,133.81 net /OUT5
+label / local OUT5 at 120,126.19 net /OUT5
+label / local OUT6 at 220,133.81 net /OUT6
+label / local OUT6 at 250,126.19 net /OUT6
+label / local OUT7 at 350,133.81 net /OUT7
+label / local OUT7 at 380,126.19 net /OUT7
+label / local PAIR_A at 22.3,80 net /PAIR_A
+label / local PAIR_A at 65,85.08 net /PAIR_A
+label / local PAIR_A at 100,76.19 net /PAIR_A
+label / local PAIR_B at 22.3,82.54 net /PAIR_B
+label / local PAIR_B at 65,74.92 net /PAIR_B
+label / local PAIR_B at 120,76.19 net /PAIR_B
+label / power +24V at 159.92,35 net +24V
+label / power +24V at 190,31.19 net +24V
+label / power +24V at 250,31.19 net +24V
+label / power Earth at 190,180.08 net Earth
+label / power GND at 22.3,85.08 net GND
+label / power GND at 29.92,37.54 net GND
+label / power GND at 29.92,132.54 net GND
+label / power GND at 29.92,177.54 net GND
+label / power GND at 59.92,80 net GND
+label / power GND at 60,40.08 net GND
+label / power GND at 60,135.08 net GND
+label / power GND at 60,178.81 net GND
+label / power GND at 100,83.81 net GND
+label / power GND at 120,38.81 net GND
+label / power GND at 120,83.81 net GND
+label / power GND at 120,133.81 net GND
+label / power GND at 120,178.81 net GND
+label / power GND at 159.92,37.54 net GND
+label / power GND at 159.92,132.54 net GND
+label / power GND at 159.92,177.54 net GND
+label / power GND at 190,38.81 net GND
+label / power GND at 190,135.08 net GND
+label / power GND at 250,38.81 net GND
+label / power GND at 250,133.81 net GND
+label / power GND at 250,178.81 net GND
+label / power GND at 289.92,37.54 net GND
+label / power GND at 289.92,132.54 net GND
+label / power GND at 289.92,177.54 net GND
+label / power GND at 320,40.08 net GND
+label / power GND at 320,135.08 net GND
+label / power GND at 320,180.08 net GND
+label / power GND at 380,38.81 net GND
+label / power GND at 380,133.81 net GND
+label / power GND at 380,178.81 net GND
+net +24V class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net +24V kind power
+net /IN1 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN1 kind named
+net /IN3 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN3 kind named
+net /IN5 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN5 kind named
+net /IN6 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN6 kind named
+net /IN7 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN7 kind named
+net /IN8 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN8 kind named
+net /IN9 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN9 kind named
+net /IN10 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /IN10 kind named
+net /OUT3 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /OUT3 kind named
+net /OUT5 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /OUT5 kind named
+net /OUT6 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /OUT6 kind named
+net /OUT7 class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /OUT7 kind named
+net /PAIR_A class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /PAIR_A kind named
+net /PAIR_B class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net /PAIR_B kind named
+net Earth class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net Earth kind power
+net GND class = Default @ sch rate-32_surge_stages.kicad_sch note "effective net class"
+net GND kind power
+part D1 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D1 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D1 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000014 line 1150 at 120,35 rot 0
+part D1 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D2 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D2 field Value = SMBJ24A @ sch rate-32_surge_stages.kicad_sch
+part D2 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D2 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D2 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D2 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D2 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D2 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000034 line 1218 at 250,35 rot 0
+part D2 value = text SMBJ24A @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D3 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D3 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D3 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D3 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D3 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D3 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D3 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D3 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000080 line 1348 at 100,80 rot 0
+part D3 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D4 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D4 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D4 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D4 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D4 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D4 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D4 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D4 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000086 line 1366 at 120,80 rot 0
+part D4 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D5 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D5 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D5 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D5 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D5 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D5 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D5 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D5 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000058 line 1290 at 380,35 rot 0
+part D5 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D6 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D6 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D6 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D6 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D6 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D6 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D6 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D6 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000110 line 1432 at 120,130 rot 0
+part D6 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D7 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D7 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D7 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D7 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D7 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D7 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D7 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D7 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000133 line 1497 at 250,130 rot 0
+part D7 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D8 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D8 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D8 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D8 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D8 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D8 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D8 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D8 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000156 line 1562 at 380,130 rot 0
+part D8 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D9 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D9 field Value = SMBJ24A @ sch rate-32_surge_stages.kicad_sch
+part D9 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D9 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D9 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D9 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D9 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D9 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000174 line 1616 at 120,175 rot 0
+part D9 value = text SMBJ24A @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D10 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D10 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D10 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D10 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D10 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D10 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D10 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D10 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000193 line 1671 at 250,175 rot 0
+part D10 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part D11 field Description = "Bidirectional transient-voltage-suppression diode" @ sch rate-32_surge_stages.kicad_sch
+part D11 field Value = SMBJ12CA @ sch rate-32_surge_stages.kicad_sch
+part D11 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part D11 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part D11 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part D11 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part D11 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D11 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000211 line 1725 at 380,175 rot 0
+part D11 value = text SMBJ12CA @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part F1 field Description = Fuse @ sch rate-32_surge_stages.kicad_sch
+part F1 field Value = 200mA @ sch rate-32_surge_stages.kicad_sch
+part F1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part F1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part F1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part F1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part F1 lib Device:Fuse sheet / symbol Device:Fuse
+part F1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000139 line 1515 at 350,130 rot 0
+part F1 value = qty 0.2 A @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD1 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD1 field Value = 2035-09-SM @ sch rate-32_surge_stages.kicad_sch
+part GD1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD1 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000008 line 1132 at 60,35 rot 0
+part GD1 value = text 2035-09-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD2 field Description = "Gas Discharge Tube with 3 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD2 field Value = 2038-15-SM @ sch rate-32_surge_stages.kicad_sch
+part GD2 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD2 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD2 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD2 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD2 lib Device:GDT_3Pin sheet / symbol Device:GDT_3Pin
+part GD2 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000072 line 1328 at 65,80 rot 0
+part GD2 value = text 2038-15-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD3 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD3 field Value = 90V @ sch rate-32_surge_stages.kicad_sch
+part GD3 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD3 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD3 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD3 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD3 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD3 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000052 line 1272 at 320,35 rot 0
+part GD3 value = qty 90 V @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD4 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD4 field Value = 2035-09-SM @ sch rate-32_surge_stages.kicad_sch
+part GD4 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD4 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD4 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD4 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD4 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD4 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000104 line 1414 at 60,130 rot 0
+part GD4 value = text 2035-09-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD5 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD5 field Value = 2035-09-SM @ sch rate-32_surge_stages.kicad_sch
+part GD5 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD5 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD5 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD5 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD5 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD5 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000127 line 1479 at 190,130 rot 0
+part GD5 value = text 2035-09-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD6 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD6 field Value = 2035-09-SM @ sch rate-32_surge_stages.kicad_sch
+part GD6 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD6 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD6 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD6 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD6 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD6 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000150 line 1544 at 320,130 rot 0
+part GD6 value = text 2035-09-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD7 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD7 field Value = 2035-09-SM @ sch rate-32_surge_stages.kicad_sch
+part GD7 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD7 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD7 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD7 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD7 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD7 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000187 line 1653 at 190,175 rot 0
+part GD7 value = text 2035-09-SM @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part GD8 field Description = "Gas Discharge Tube with 2 Pins" @ sch rate-32_surge_stages.kicad_sch
+part GD8 field Value = GDT @ sch rate-32_surge_stages.kicad_sch
+part GD8 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part GD8 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part GD8 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part GD8 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part GD8 lib Device:GDT_2Pin sheet / symbol Device:GDT_2Pin
+part GD8 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000205 line 1707 at 320,175 rot 0
+part GD8 value = text GDT @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J1 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000002 line 1114 at 35,35 rot 0
+part J1 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J2 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J2 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J2 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J2 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J2 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000020 line 1168 at 165,35 rot 0
+part J2 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J3 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J3 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J3 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J3 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J3 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J3 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000046 line 1254 at 295,35 rot 0
+part J3 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J4 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J4 field Value = PAIR @ sch rate-32_surge_stages.kicad_sch
+part J4 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J4 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J4 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J4 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J4 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J4 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000064 line 1308 at 35,80 rot 0
+part J4 value = text PAIR @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J5 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J5 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J5 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J5 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J5 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J5 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000098 line 1396 at 35,130 rot 0
+part J5 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J6 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J6 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J6 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J6 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J6 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J6 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000121 line 1461 at 165,130 rot 0
+part J6 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J7 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J7 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J7 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J7 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J7 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J7 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000144 line 1526 at 295,130 rot 0
+part J7 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J8 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J8 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J8 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J8 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J8 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J8 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J8 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000162 line 1580 at 35,175 rot 0
+part J8 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J9 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J9 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J9 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J9 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J9 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J9 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J9 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J9 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000181 line 1635 at 165,175 rot 0
+part J9 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part J10 field Description = "Generic connector, single row" @ sch rate-32_surge_stages.kicad_sch
+part J10 field Value = LINE @ sch rate-32_surge_stages.kicad_sch
+part J10 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part J10 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part J10 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part J10 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part J10 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J10 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000199 line 1689 at 295,175 rot 0
+part J10 value = text LINE @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part L1 field Description = Inductor @ sch rate-32_surge_stages.kicad_sch
+part L1 field Value = 10u @ sch rate-32_surge_stages.kicad_sch
+part L1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part L1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part L1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part L1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000116 line 1450 at 220,130 rot 0
+part L1 value = text 10u @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch rate-32_surge_stages.kicad_sch
+part R1 field Value = 0R47 @ sch rate-32_surge_stages.kicad_sch
+part R1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part R1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part R1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part R1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000041 line 1243 at 350,35 rot 0
+part R1 value = qty 0.47 ohm @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch rate-32_surge_stages.kicad_sch
+part R2 field Value = 10R @ sch rate-32_surge_stages.kicad_sch
+part R2 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part R2 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part R2 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part R2 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000093 line 1385 at 90,130 rot 0
+part R2 value = qty 10 ohm @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part RV1 field Description = "Voltage dependent resistor" @ sch rate-32_surge_stages.kicad_sch
+part RV1 field Value = 14D680K @ sch rate-32_surge_stages.kicad_sch
+part RV1 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part RV1 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part RV1 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part RV1 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part RV1 lib Device:Varistor sheet / symbol Device:Varistor
+part RV1 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000027 line 1193 at 190,35 rot 0
+part RV1 value = text 14D680K @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+part RV2 field Description = "Voltage dependent resistor" @ sch rate-32_surge_stages.kicad_sch
+part RV2 field Value = 14D220K @ sch rate-32_surge_stages.kicad_sch
+part RV2 flag dnp = no @ sch rate-32_surge_stages.kicad_sch
+part RV2 flag exclude_from_sim = no @ sch rate-32_surge_stages.kicad_sch
+part RV2 flag in_bom = yes @ sch rate-32_surge_stages.kicad_sch
+part RV2 flag on_board = yes @ sch rate-32_surge_stages.kicad_sch
+part RV2 lib Device:Varistor sheet / symbol Device:Varistor
+part RV2 unit 1 sheet / uuid 611f38cc-0000-4000-8000-000000000168 line 1598 at 60,175 rot 0
+part RV2 value = text 14D220K @ sch rate-32_surge_stages.kicad_sch note "from the Value field"
+pin D1 1 name A1 unit 1 net /IN1
+pin D1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D1 2 name A2 unit 1 net GND
+pin D1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D2 1 name A1 unit 1 net +24V
+pin D2 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D2 2 name A2 unit 1 net GND
+pin D2 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D3 1 name A1 unit 1 net /PAIR_A
+pin D3 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D3 2 name A2 unit 1 net GND
+pin D3 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D4 1 name A1 unit 1 net /PAIR_B
+pin D4 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D4 2 name A2 unit 1 net GND
+pin D4 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D5 1 name A1 unit 1 net /OUT3
+pin D5 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D5 2 name A2 unit 1 net GND
+pin D5 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D6 1 name A1 unit 1 net /OUT5
+pin D6 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D6 2 name A2 unit 1 net GND
+pin D6 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D7 1 name A1 unit 1 net /OUT6
+pin D7 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D7 2 name A2 unit 1 net GND
+pin D7 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D8 1 name A1 unit 1 net /OUT7
+pin D8 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D8 2 name A2 unit 1 net GND
+pin D8 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D9 1 name A1 unit 1 net /IN8
+pin D9 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D9 2 name A2 unit 1 net GND
+pin D9 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D10 1 name A1 unit 1 net /IN9
+pin D10 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D10 2 name A2 unit 1 net GND
+pin D10 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D11 1 name A1 unit 1 net /IN10
+pin D11 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin D11 2 name A2 unit 1 net GND
+pin D11 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin F1 1 name "" unit 1 net /IN7
+pin F1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin F1 2 name "" unit 1 net /OUT7
+pin F1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD1 1 name "" unit 1 net GND
+pin GD1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD1 2 name "" unit 1 net /IN1
+pin GD1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD2 1 name "" unit 1 net /PAIR_A
+pin GD2 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD2 2 name "" unit 1 net GND
+pin GD2 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD2 3 name "" unit 1 net /PAIR_B
+pin GD2 3 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD3 1 name "" unit 1 net GND
+pin GD3 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD3 2 name "" unit 1 net /IN3
+pin GD3 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD4 1 name "" unit 1 net GND
+pin GD4 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD4 2 name "" unit 1 net /IN5
+pin GD4 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD5 1 name "" unit 1 net GND
+pin GD5 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD5 2 name "" unit 1 net /IN6
+pin GD5 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD6 1 name "" unit 1 net GND
+pin GD6 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD6 2 name "" unit 1 net /IN7
+pin GD6 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD7 1 name "" unit 1 net Earth
+pin GD7 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD7 2 name "" unit 1 net /IN9
+pin GD7 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD8 1 name "" unit 1 net GND
+pin GD8 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin GD8 2 name "" unit 1 net /IN10
+pin GD8 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /IN1
+pin J1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +24V
+pin J2 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /IN3
+pin J3 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /PAIR_A
+pin J4 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /PAIR_B
+pin J4 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J4 3 name Pin_3 unit 1 net GND
+pin J4 3 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /IN5
+pin J5 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /IN6
+pin J6 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J6 2 name Pin_2 unit 1 net GND
+pin J6 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /IN7
+pin J7 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J7 2 name Pin_2 unit 1 net GND
+pin J7 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J8 1 name Pin_1 unit 1 net /IN8
+pin J8 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J8 2 name Pin_2 unit 1 net GND
+pin J8 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J9 1 name Pin_1 unit 1 net /IN9
+pin J9 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J9 2 name Pin_2 unit 1 net GND
+pin J9 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J10 1 name Pin_1 unit 1 net /IN10
+pin J10 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin J10 2 name Pin_2 unit 1 net GND
+pin J10 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin L1 1 name "" unit 1 net /IN6
+pin L1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin L1 2 name "" unit 1 net /OUT6
+pin L1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin R1 1 name "" unit 1 net /IN3
+pin R1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin R1 2 name "" unit 1 net /OUT3
+pin R1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin R2 1 name "" unit 1 net /IN5
+pin R2 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin R2 2 name "" unit 1 net /OUT5
+pin R2 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin RV1 1 name "" unit 1 net +24V
+pin RV1 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin RV1 2 name "" unit 1 net GND
+pin RV1 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin RV2 1 name "" unit 1 net /IN8
+pin RV2 1 type = passive @ sch rate-32_surge_stages.kicad_sch
+pin RV2 2 name "" unit 1 net GND
+pin RV2 2 type = passive @ sch rate-32_surge_stages.kicad_sch
+sheet / name "" file rate-32_surge_stages.kicad_sch uuid /
+source file rate-32_surge_stages.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash c48b45057ebf3e14
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:D_TVS description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Reference D
+symbol Device:D_TVS field Value D_TVS
+symbol Device:D_TVS hash d86434bc9ce9380c
+symbol Device:D_TVS pin 1 unit 1 body 1 name A1 type passive style line
+symbol Device:D_TVS pin 2 unit 1 body 1 name A2 type passive style line
+symbol Device:D_TVS units 1
+symbol Device:Fuse description Fuse
+symbol Device:Fuse field Description Fuse
+symbol Device:Fuse field Reference F
+symbol Device:Fuse field Value Fuse
+symbol Device:Fuse fp-filter *Fuse*
+symbol Device:Fuse hash 43229b785c7676e8
+symbol Device:Fuse keywords fuse
+symbol Device:Fuse pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse units 1
+symbol Device:GDT_2Pin description "Gas Discharge Tube with 2 Pins"
+symbol Device:GDT_2Pin field Description "Gas Discharge Tube with 2 Pins"
+symbol Device:GDT_2Pin field Reference GD
+symbol Device:GDT_2Pin field Value GDT_2Pin
+symbol Device:GDT_2Pin hash 74854f663cdeba0f
+symbol Device:GDT_2Pin keywords gdt
+symbol Device:GDT_2Pin pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:GDT_2Pin pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:GDT_2Pin units 1
+symbol Device:GDT_3Pin description "Gas Discharge Tube with 3 Pins"
+symbol Device:GDT_3Pin field Description "Gas Discharge Tube with 3 Pins"
+symbol Device:GDT_3Pin field Reference GD
+symbol Device:GDT_3Pin field Value GDT_3Pin
+symbol Device:GDT_3Pin hash 662ed757948f2b97
+symbol Device:GDT_3Pin keywords gdt
+symbol Device:GDT_3Pin pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:GDT_3Pin pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:GDT_3Pin pin 3 unit 1 body 1 name "" type passive style line
+symbol Device:GDT_3Pin units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash 202e71751be3bfbe
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Datasheet ""
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R fp-filter R_*
+symbol Device:R hash 87aa0c9880114c8e
+symbol Device:R keywords "R res resistor"
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Device:Varistor description "Voltage dependent resistor"
+symbol Device:Varistor field Description "Voltage dependent resistor"
+symbol Device:Varistor field Reference RV
+symbol Device:Varistor field Sim.Device SUBCKT
+symbol Device:Varistor field Sim.Library ${KICAD9_SYMBOL_DIR}/Simulation_SPICE.sp
+symbol Device:Varistor field Sim.Name kicad_builtin_varistor
+symbol Device:Varistor field Sim.Params threshold=1k
+symbol Device:Varistor field Sim.Pins "1=A 2=B"
+symbol Device:Varistor field Value Varistor
+symbol Device:Varistor fp-filter RV_*
+symbol Device:Varistor fp-filter Varistor*
+symbol Device:Varistor hash c7d8fcf17e0bcf7b
+symbol Device:Varistor keywords "VDR resistance"
+symbol Device:Varistor pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Varistor pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Varistor units 1
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 10b446be1a26a1b4
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:Earth description "Power symbol Earth"
+symbol power:Earth field Description "Power symbol Earth"
+symbol power:Earth field Reference "#PWR"
+symbol power:Earth field Value Earth
+symbol power:Earth hash 3b6fb5084f4e6869
+symbol power:Earth pin 1 unit 1 body 1 name Earth type power_in style line
+symbol power:Earth units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

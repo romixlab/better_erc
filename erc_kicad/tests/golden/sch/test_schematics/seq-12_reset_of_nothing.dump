@@ -1,0 +1,408 @@
+board seq-12_reset_of_nothing
+label / local GATE_E at 93.98,93.98 net /GATE_E
+label / local GATE_E at 144.78,93.98 net /GATE_E
+label / local LOAD_E at 144.78,99.06 net /LOAD_E
+label / local LOAD_E at 203.2,105.41 net /LOAD_E
+label / local NRST_C at 195.58,43.18 net /NRST_C
+label / local NRST_C at 254,54.61 net /NRST_C
+label / local NRST_C at 304.8,46.99 net /NRST_C
+label / local NRST_C at 335.28,50.8 net /NRST_C
+label / local NRST_D at 43.18,93.98 net /NRST_D
+label / local NRST_D at 93.98,53.34 net /NRST_D
+label / local NRST_F at 246.38,99.06 net /NRST_F
+label / local NRST_F at 297.18,104.14 net /NRST_F
+label / local NRST_G at 43.18,154.94 net /NRST_G
+label / local NRST_G at 347.98,99.06 net /NRST_G
+label / power +3V3 at 43.18,101.6 net +3V3
+label / power +3V3 at 43.18,149.86 net +3V3
+label / power +3V3 at 50.8,46.99 net +3V3
+label / power +3V3 at 93.98,48.26 net +3V3
+label / power +3V3 at 93.98,101.6 net +3V3
+label / power +3V3 at 144.78,50.8 net +3V3
+label / power +3V3 at 195.58,50.8 net +3V3
+label / power +3V3 at 203.2,97.79 net +3V3
+label / power +3V3 at 246.38,109.22 net +3V3
+label / power +3V3 at 254,46.99 net +3V3
+label / power +3V3 at 297.18,99.06 net +3V3
+label / power +3V3 at 347.98,109.22 net +3V3
+label / power GND at 43.18,96.52 net GND
+label / power GND at 43.18,152.4 net GND
+label / power GND at 50.8,54.61 net GND
+label / power GND at 93.98,50.8 net GND
+label / power GND at 93.98,96.52 net GND
+label / power GND at 144.78,45.72 net GND
+label / power GND at 144.78,96.52 net GND
+label / power GND at 195.58,45.72 net GND
+label / power GND at 246.38,101.6 net GND
+label / power GND at 246.38,106.68 net GND
+label / power GND at 297.18,101.6 net GND
+label / power GND at 304.8,54.61 net GND
+label / power GND at 347.98,101.6 net GND
+nc / at 43.18,99.06 pin U4 3
+nc / at 43.18,157.48 pin U9 4
+nc / at 93.98,55.88 pin U1 4
+nc / at 93.98,99.06 pin U5 3
+nc / at 144.78,43.18 pin U2 1
+nc / at 144.78,48.26 pin U2 3
+nc / at 195.58,48.26 pin U3 3
+nc / at 246.38,104.14 pin U6 3
+nc / at 297.18,106.68 pin U8 4
+nc / at 347.98,104.14 pin U7 3
+nc / at 347.98,106.68 pin U7 4
+net +3V3 class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net +3V3 kind power
+net /GATE_E class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /GATE_E kind named
+net /LOAD_E class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /LOAD_E kind named
+net /NRST_C class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /NRST_C kind named
+net /NRST_D class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /NRST_D kind named
+net /NRST_F class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /NRST_F kind named
+net /NRST_G class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net /NRST_G kind named
+net GND class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA0-Pad4) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U1-PA0-Pad4) kind unconnected
+net unconnected-(U2-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U2-~{MR}-Pad3) kind unconnected
+net unconnected-(U2-~{RESET}-Pad1) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U2-~{RESET}-Pad1) kind unconnected
+net unconnected-(U3-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U3-~{MR}-Pad3) kind unconnected
+net unconnected-(U4-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U4-~{MR}-Pad3) kind unconnected
+net unconnected-(U5-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U5-~{MR}-Pad3) kind unconnected
+net unconnected-(U6-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U6-~{MR}-Pad3) kind unconnected
+net unconnected-(U7-WDI-Pad4) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U7-WDI-Pad4) kind unconnected
+net unconnected-(U7-~{MR}-Pad3) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U7-~{MR}-Pad3) kind unconnected
+net unconnected-(U8-PA0-Pad4) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U8-PA0-Pad4) kind unconnected
+net unconnected-(U9-PA0-Pad4) class = Default @ sch seq-12_reset_of_nothing.kicad_sch note "effective net class"
+net unconnected-(U9-PA0-Pad4) kind unconnected
+part C1 field Value = 100n @ sch seq-12_reset_of_nothing.kicad_sch
+part C1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part C1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part C1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part C1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000047 line 253 at 304.8,50.8 rot 0
+part C1 value = text 100n @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part J1 field Value = PWR @ sch seq-12_reset_of_nothing.kicad_sch
+part J1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part J1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part J1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part J1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000001 line 137 at 50.8,50.8 rot 0
+part J1 value = text PWR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part J2 field Value = LOAD @ sch seq-12_reset_of_nothing.kicad_sch
+part J2 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part J2 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part J2 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part J2 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000086 line 347 at 203.2,101.6 rot 0
+part J2 value = text LOAD @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part Q1 field Value = 2N7002 @ sch seq-12_reset_of_nothing.kicad_sch
+part Q1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part Q1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part Q1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part Q1 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000078 line 329 at 152.4,101.6 rot 0
+part Q1 value = text 2N7002 @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch seq-12_reset_of_nothing.kicad_sch
+part R1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part R1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part R1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part R1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000041 line 237 at 254,50.8 rot 0
+part R1 value = text 10k @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part TP1 field Value = NRST @ sch seq-12_reset_of_nothing.kicad_sch
+part TP1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part TP1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part TP1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000053 line 269 at 355.6,50.8 rot 0
+part TP1 value = text NRST @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U1 field Value = STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch
+part U1 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U1 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U1 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U1 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U1 lib MCU_ST_STM32G0:MCU_NRST_Test sheet / symbol MCU_ST_STM32G0:MCU_NRST_Test
+part U1 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000008 line 159 at 101.6,50.8 rot 0
+part U1 value = text STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U2 field Value = SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch
+part U2 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U2 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U2 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U2 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U2 lib Power_Supervisor:OpenDrain_Fixture sheet / symbol Power_Supervisor:OpenDrain_Fixture
+part U2 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000019 line 185 at 152.4,50.8 rot 0
+part U2 value = text SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U3 field Value = SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch
+part U3 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U3 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U3 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U3 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U3 lib Power_Supervisor:OpenDrain_Fixture sheet / symbol Power_Supervisor:OpenDrain_Fixture
+part U3 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000030 line 211 at 203.2,50.8 rot 0
+part U3 value = text SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U4 field Value = SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch
+part U4 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U4 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U4 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U4 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U4 lib Power_Supervisor:PushPull_Fixture sheet / symbol Power_Supervisor:PushPull_Fixture
+part U4 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000056 line 277 at 50.8,101.6 rot 0
+part U4 value = text SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U5 field Value = SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch
+part U5 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U5 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U5 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U5 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U5 lib Power_Supervisor:PushPull_Fixture sheet / symbol Power_Supervisor:PushPull_Fixture
+part U5 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000067 line 303 at 101.6,101.6 rot 0
+part U5 value = text SUPERVISOR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U6 field Value = WATCHDOG @ sch seq-12_reset_of_nothing.kicad_sch
+part U6 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U6 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U6 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U6 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U6 lib Power_Supervisor:Watchdog_Test sheet / symbol Power_Supervisor:Watchdog_Test
+part U6 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000092 line 363 at 254,101.6 rot 0
+part U6 value = text WATCHDOG @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U7 field Value = TPS3823-33DBVR @ sch seq-12_reset_of_nothing.kicad_sch
+part U7 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U7 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U7 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U7 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U7 lib Power_Supervisor:Watchdog_Test sheet / symbol Power_Supervisor:Watchdog_Test
+part U7 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000117 line 423 at 355.6,101.6 rot 0
+part U7 value = text TPS3823-33DBVR @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U8 field Value = STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch
+part U8 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U8 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U8 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U8 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U8 lib MCU_ST_STM32G0:MCU_NRST_Test sheet / symbol MCU_ST_STM32G0:MCU_NRST_Test
+part U8 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000106 line 397 at 304.8,101.6 rot 0
+part U8 value = text STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+part U9 field Value = STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch
+part U9 flag dnp = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U9 flag exclude_from_sim = no @ sch seq-12_reset_of_nothing.kicad_sch
+part U9 flag in_bom = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U9 flag on_board = yes @ sch seq-12_reset_of_nothing.kicad_sch
+part U9 lib MCU_ST_STM32G0:MCU_NRST_Test sheet / symbol MCU_ST_STM32G0:MCU_NRST_Test
+part U9 unit 1 sheet / uuid a23c6998-0000-4000-8000-000000000130 line 451 at 50.8,152.4 rot 0
+part U9 value = text STM32G071KBT6 @ sch seq-12_reset_of_nothing.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /NRST_C
+pin C1 1 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +3V3
+pin J2 1 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /LOAD_E
+pin J2 2 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin Q1 1 name G unit 1 net /GATE_E
+pin Q1 1 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin Q1 3 name D unit 1 net /LOAD_E
+pin Q1 3 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin R1 2 name "" unit 1 net /NRST_C
+pin R1 2 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin TP1 1 name 1 unit 1 net /NRST_C
+pin TP1 1 type = passive @ sch seq-12_reset_of_nothing.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U1 3 name NRST unit 1 net /NRST_D
+pin U1 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U1 4 name PA0 unit 1 nc net unconnected-(U1-PA0-Pad4)
+pin U1 4 type = bidirectional @ sch seq-12_reset_of_nothing.kicad_sch
+pin U2 1 name ~{RESET} unit 1 nc net unconnected-(U2-~{RESET}-Pad1)
+pin U2 1 type = open_collector @ sch seq-12_reset_of_nothing.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U2 3 name ~{MR} unit 1 nc net unconnected-(U2-~{MR}-Pad3)
+pin U2 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U2 4 name VDD unit 1 net +3V3
+pin U2 4 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U3 1 name ~{RESET} unit 1 net /NRST_C
+pin U3 1 type = open_collector @ sch seq-12_reset_of_nothing.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U3 3 name ~{MR} unit 1 nc net unconnected-(U3-~{MR}-Pad3)
+pin U3 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U3 4 name VDD unit 1 net +3V3
+pin U3 4 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U4 1 name ~{RESET} unit 1 net /NRST_D
+pin U4 1 type = output @ sch seq-12_reset_of_nothing.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U4 3 name ~{MR} unit 1 nc net unconnected-(U4-~{MR}-Pad3)
+pin U4 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U4 4 name VDD unit 1 net +3V3
+pin U4 4 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U5 1 name ~{RESET} unit 1 net /GATE_E
+pin U5 1 type = output @ sch seq-12_reset_of_nothing.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U5 3 name ~{MR} unit 1 nc net unconnected-(U5-~{MR}-Pad3)
+pin U5 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U5 4 name VDD unit 1 net +3V3
+pin U5 4 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U6 1 name ~{RESET} unit 1 net /NRST_F
+pin U6 1 type = output @ sch seq-12_reset_of_nothing.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U6 3 name ~{MR} unit 1 nc net unconnected-(U6-~{MR}-Pad3)
+pin U6 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U6 4 name WDI unit 1 net GND
+pin U6 4 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U6 5 name VDD unit 1 net +3V3
+pin U6 5 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U7 1 name ~{RESET} unit 1 net /NRST_G
+pin U7 1 type = output @ sch seq-12_reset_of_nothing.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U7 3 name ~{MR} unit 1 nc net unconnected-(U7-~{MR}-Pad3)
+pin U7 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U7 4 name WDI unit 1 nc net unconnected-(U7-WDI-Pad4)
+pin U7 4 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U7 5 name VDD unit 1 net +3V3
+pin U7 5 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U8 1 name VDD unit 1 net +3V3
+pin U8 1 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U8 2 name VSS unit 1 net GND
+pin U8 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U8 3 name NRST unit 1 net /NRST_F
+pin U8 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U8 4 name PA0 unit 1 nc net unconnected-(U8-PA0-Pad4)
+pin U8 4 type = bidirectional @ sch seq-12_reset_of_nothing.kicad_sch
+pin U9 1 name VDD unit 1 net +3V3
+pin U9 1 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U9 2 name VSS unit 1 net GND
+pin U9 2 type = power_in @ sch seq-12_reset_of_nothing.kicad_sch
+pin U9 3 name NRST unit 1 net /NRST_G
+pin U9 3 type = input @ sch seq-12_reset_of_nothing.kicad_sch
+pin U9 4 name PA0 unit 1 nc net unconnected-(U9-PA0-Pad4)
+pin U9 4 type = bidirectional @ sch seq-12_reset_of_nothing.kicad_sch
+sheet / name "" file seq-12_reset_of_nothing.kicad_sch uuid /
+source file seq-12_reset_of_nothing.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "Test point"
+symbol Connector:TestPoint field Description "Test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash bb1b5d78f6eab1e0
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32G0:MCU_NRST_Test description "Microcontroller with a reset pin, test symbol"
+symbol MCU_ST_STM32G0:MCU_NRST_Test field Description "Microcontroller with a reset pin, test symbol"
+symbol MCU_ST_STM32G0:MCU_NRST_Test field Reference U
+symbol MCU_ST_STM32G0:MCU_NRST_Test field Value MCU_NRST_Test
+symbol MCU_ST_STM32G0:MCU_NRST_Test hash 2e6a710b49c03f88
+symbol MCU_ST_STM32G0:MCU_NRST_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:MCU_NRST_Test pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:MCU_NRST_Test pin 3 unit 1 body 1 name NRST type input style line
+symbol MCU_ST_STM32G0:MCU_NRST_Test pin 4 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_NRST_Test units 1
+symbol Power_Supervisor:OpenDrain_Fixture description "Voltage supervisor, open-drain reset output"
+symbol Power_Supervisor:OpenDrain_Fixture field Description "Voltage supervisor, open-drain reset output"
+symbol Power_Supervisor:OpenDrain_Fixture field Reference U
+symbol Power_Supervisor:OpenDrain_Fixture field Value OpenDrain_Fixture
+symbol Power_Supervisor:OpenDrain_Fixture hash 644a0d6478eec318
+symbol Power_Supervisor:OpenDrain_Fixture pin 1 unit 1 body 1 name ~{RESET} type open_collector style line
+symbol Power_Supervisor:OpenDrain_Fixture pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Supervisor:OpenDrain_Fixture pin 3 unit 1 body 1 name ~{MR} type input style line
+symbol Power_Supervisor:OpenDrain_Fixture pin 4 unit 1 body 1 name VDD type power_in style line
+symbol Power_Supervisor:OpenDrain_Fixture units 1
+symbol Power_Supervisor:PushPull_Fixture description "Voltage supervisor, push-pull reset output"
+symbol Power_Supervisor:PushPull_Fixture field Description "Voltage supervisor, push-pull reset output"
+symbol Power_Supervisor:PushPull_Fixture field Reference U
+symbol Power_Supervisor:PushPull_Fixture field Value PushPull_Fixture
+symbol Power_Supervisor:PushPull_Fixture hash 3157b4bac0b2e1cd
+symbol Power_Supervisor:PushPull_Fixture pin 1 unit 1 body 1 name ~{RESET} type output style line
+symbol Power_Supervisor:PushPull_Fixture pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Supervisor:PushPull_Fixture pin 3 unit 1 body 1 name ~{MR} type input style line
+symbol Power_Supervisor:PushPull_Fixture pin 4 unit 1 body 1 name VDD type power_in style line
+symbol Power_Supervisor:PushPull_Fixture units 1
+symbol Power_Supervisor:Watchdog_Test description "Voltage supervisor with a watchdog, test symbol"
+symbol Power_Supervisor:Watchdog_Test field Description "Voltage supervisor with a watchdog, test symbol"
+symbol Power_Supervisor:Watchdog_Test field Reference U
+symbol Power_Supervisor:Watchdog_Test field Value Watchdog_Test
+symbol Power_Supervisor:Watchdog_Test hash 054ad95ec6b368ec
+symbol Power_Supervisor:Watchdog_Test pin 1 unit 1 body 1 name ~{RESET} type output style line
+symbol Power_Supervisor:Watchdog_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Supervisor:Watchdog_Test pin 3 unit 1 body 1 name ~{MR} type input style line
+symbol Power_Supervisor:Watchdog_Test pin 4 unit 1 body 1 name WDI type input style line
+symbol Power_Supervisor:Watchdog_Test pin 5 unit 1 body 1 name VDD type power_in style line
+symbol Power_Supervisor:Watchdog_Test units 1
+symbol Transistor_FET:2N7002 description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Reference Q
+symbol Transistor_FET:2N7002 field Value 2N7002
+symbol Transistor_FET:2N7002 hash 3666a4680b5e54ae
+symbol Transistor_FET:2N7002 pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:2N7002 pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:2N7002 pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:2N7002 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

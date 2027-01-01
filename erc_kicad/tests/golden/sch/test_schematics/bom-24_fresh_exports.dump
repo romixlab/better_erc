@@ -1,0 +1,251 @@
+board bom-24_fresh_exports
+fp R1 gfx F.CrtYd width 0.05 rect 103.525,104.275 106.475,105.725
+fp R1 gfx F.Fab width 0.1 rect 104.2,104.6 105.8,105.4
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,105 rot 0 mount smd
+fp R1 text F.Fab 10k at 105,106.725 size 1
+fp R1 text F.SilkS R1 at 105,103.275 size 1
+fp R2 gfx F.CrtYd width 0.05 rect 110.525,104.275 113.475,105.725
+fp R2 gfx F.Fab width 0.1 rect 111.2,104.6 112.8,105.4
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 112,105 rot 0 mount smd dnp
+fp R2 text F.Fab 10k at 112,106.725 size 1
+fp R2 text F.SilkS R2 at 112,103.275 size 1
+fp R3 gfx F.CrtYd width 0.05 rect 117.525,104.275 120.475,105.725
+fp R3 gfx F.Fab width 0.1 rect 118.2,104.6 119.8,105.4
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,105 rot 0 mount smd dnp
+fp R3 text F.Fab 10k at 119,106.725 size 1
+fp R3 text F.SilkS R3 at 119,103.275 size 1
+fp R4 gfx F.CrtYd width 0.05 rect 103.525,114.275 106.475,115.725
+fp R4 gfx F.Fab width 0.1 rect 104.2,114.6 105.8,115.4
+fp R4 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,115 rot 0 mount smd
+fp R4 text F.Fab 10k at 105,116.725 size 1
+fp R4 text F.SilkS R4 at 105,113.275 size 1
+fp R5 gfx F.CrtYd width 0.05 rect 117.525,114.275 120.475,115.725
+fp R5 gfx F.Fab width 0.1 rect 118.2,114.6 119.8,115.4
+fp R5 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,115 rot 0 mount smd
+fp R5 text F.Fab 10k at 119,116.725 size 1
+fp R5 text F.SilkS R5 at 119,113.275 size 1
+fp R6 gfx F.CrtYd width 0.05 rect 124.525,114.275 127.475,115.725
+fp R6 gfx F.Fab width 0.1 rect 125.2,114.6 126.8,115.4
+fp R6 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 126,115 rot 0 mount smd
+fp R6 text F.Fab 10k at 126,116.725 size 1
+fp R6 text F.SilkS R6 at 126,113.275 size 1
+fp R7 gfx F.CrtYd width 0.05 rect 103.525,124.275 106.475,125.725
+fp R7 gfx F.Fab width 0.1 rect 104.2,124.6 105.8,125.4
+fp R7 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,125 rot 0 mount smd
+fp R7 text F.Fab 10k at 105,126.725 size 1
+fp R7 text F.SilkS R7 at 105,123.275 size 1
+fp R8 gfx F.CrtYd width 0.05 rect 110.525,124.275 113.475,125.725
+fp R8 gfx F.Fab width 0.1 rect 111.2,124.6 112.8,125.4
+fp R8 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 112,125 rot 0 mount smd
+fp R8 text F.Fab 10k at 112,126.725 size 1
+fp R8 text F.SilkS R8 at 112,123.275 size 1
+fp R9 gfx F.CrtYd width 0.05 rect 117.525,124.275 120.475,125.725
+fp R9 gfx F.Fab width 0.1 rect 118.2,124.6 119.8,125.4
+fp R9 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,125 rot 0 mount smd exclude_from_pos_files
+fp R9 text F.Fab 10k at 119,126.725 size 1
+fp R9 text F.SilkS R9 at 119,123.275 size 1
+fp R10 gfx F.CrtYd width 0.05 rect 124.525,124.275 127.475,125.725
+fp R10 gfx F.Fab width 0.1 rect 125.2,124.6 126.8,125.4
+fp R10 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 126,125 rot 0 mount smd
+fp R10 text F.Fab 10k at 126,126.725 size 1
+fp R10 text F.SilkS R10 at 126,123.275 size 1
+gfx Edge.Cuts width 0.1 rect 100,100 132,130
+label / local GND at 38.1,41.91 net /GND
+label / local GND at 38.1,80.01 net /GND
+label / local GND at 38.1,118.11 net /GND
+label / local GND at 88.9,41.91 net /GND
+label / local GND at 88.9,80.01 net /GND
+label / local GND at 88.9,118.11 net /GND
+label / local GND at 139.7,41.91 net /GND
+label / local GND at 139.7,80.01 net /GND
+label / local GND at 190.5,41.91 net /GND
+label / local GND at 190.5,80.01 net /GND
+label / local SIG at 38.1,34.29 net /SIG
+label / local SIG at 38.1,72.39 net /SIG
+label / local SIG at 38.1,110.49 net /SIG
+label / local SIG at 88.9,34.29 net /SIG
+label / local SIG at 88.9,72.39 net /SIG
+label / local SIG at 88.9,110.49 net /SIG
+label / local SIG at 139.7,34.29 net /SIG
+label / local SIG at 139.7,72.39 net /SIG
+label / local SIG at 190.5,34.29 net /SIG
+label / local SIG at 190.5,72.39 net /SIG
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file bom-24_fresh_exports.kicad_pcb
+net /GND class = Default @ sch bom-24_fresh_exports.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch bom-24_fresh_exports.kicad_sch note "effective net class"
+net /SIG kind named
+pad R1 1 kind smd shape rect at 104.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 105.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 111.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R2 2 kind smd shape rect at 112.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R3 1 kind smd shape rect at 118.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R3 2 kind smd shape rect at 119.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R4 1 kind smd shape rect at 104.175,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R4 2 kind smd shape rect at 105.825,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R5 1 kind smd shape rect at 118.175,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R5 2 kind smd shape rect at 119.825,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R6 1 kind smd shape rect at 125.175,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R6 2 kind smd shape rect at 126.825,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R7 1 kind smd shape rect at 104.175,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R7 2 kind smd shape rect at 105.825,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R8 1 kind smd shape rect at 111.175,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R8 2 kind smd shape rect at 112.825,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R9 1 kind smd shape rect at 118.175,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R9 2 kind smd shape rect at 119.825,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R10 1 kind smd shape rect at 125.175,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R10 2 kind smd shape rect at 126.825,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R1 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R1 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R1 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R1 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R1 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000002 line 17 at 38.1,38.1 rot 0
+part R1 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R2 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R2 flag dnp = yes @ sch bom-24_fresh_exports.kicad_sch
+part R2 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R2 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R2 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000007 line 26 at 88.9,38.1 rot 0
+part R2 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R3 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R3 flag dnp = yes @ sch bom-24_fresh_exports.kicad_sch
+part R3 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R3 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R3 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000012 line 35 at 139.7,38.1 rot 0
+part R3 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R4 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R4 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R4 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R4 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R4 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R4 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000017 line 44 at 190.5,38.1 rot 0
+part R4 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R5 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R5 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R5 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R5 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R5 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R5 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000022 line 53 at 38.1,76.2 rot 0
+part R5 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R6 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R6 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R6 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R6 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R6 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R6 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000027 line 62 at 88.9,76.2 rot 0
+part R6 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R7 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R7 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R7 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R7 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R7 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R7 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000032 line 71 at 139.7,76.2 rot 0
+part R7 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R8 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R8 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R8 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R8 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R8 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R8 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000037 line 80 at 190.5,76.2 rot 0
+part R8 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R9 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R9 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R9 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R9 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R9 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R9 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000042 line 89 at 38.1,114.3 rot 0
+part R9 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+part R10 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch bom-24_fresh_exports.kicad_sch
+part R10 field Value = 10k @ sch bom-24_fresh_exports.kicad_sch
+part R10 flag dnp = no @ sch bom-24_fresh_exports.kicad_sch
+part R10 flag exclude_from_sim = no @ sch bom-24_fresh_exports.kicad_sch
+part R10 flag in_bom = yes @ sch bom-24_fresh_exports.kicad_sch
+part R10 flag on_board = yes @ sch bom-24_fresh_exports.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 1a011000-0000-4000-8000-000000000047 line 98 at 88.9,114.3 rot 0
+part R10 value = text 10k @ sch bom-24_fresh_exports.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R2 1 name "" unit 1 net /SIG
+pin R2 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R3 1 name "" unit 1 net /SIG
+pin R3 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R4 1 name "" unit 1 net /SIG
+pin R4 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R4 2 name "" unit 1 net /GND
+pin R4 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R5 1 name "" unit 1 net /SIG
+pin R5 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R5 2 name "" unit 1 net /GND
+pin R5 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R6 1 name "" unit 1 net /SIG
+pin R6 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R6 2 name "" unit 1 net /GND
+pin R6 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R7 1 name "" unit 1 net /SIG
+pin R7 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R7 2 name "" unit 1 net /GND
+pin R7 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R8 1 name "" unit 1 net /SIG
+pin R8 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R8 2 name "" unit 1 net /GND
+pin R8 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R9 1 name "" unit 1 net /SIG
+pin R9 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R9 2 name "" unit 1 net /GND
+pin R9 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R10 1 name "" unit 1 net /SIG
+pin R10 1 type = passive @ sch bom-24_fresh_exports.kicad_sch
+pin R10 2 name "" unit 1 net /GND
+pin R10 2 type = passive @ sch bom-24_fresh_exports.kicad_sch
+sheet / name "" file bom-24_fresh_exports.kicad_sch uuid /
+source file bom-24_fresh_exports.kicad_pcb
+source file bom-24_fresh_exports.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1

@@ -73,6 +73,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-34 Power states and voltages through circuits](features/net/NET-34-supplies-through-circuits.md): Whether a way inside a chip conducts in a state of the board, and the voltage that comes through it.
 - 🚧 [NET-35 Scripts of circuits](features/net/NET-35-scripts-of-circuits.md): A script says which pins of a chip are joined in each state, worked out once as a table under limits.
 - 🚧 [NET-36 Pulls from circuits](features/net/NET-36-pulls-from-circuits.md): The internal pulls of a pin from the circuit of its chip, with the condition they are there on.
+- 📋 [NET-39 Parts with the same designator](features/net/NET-39-repeated-designators.md): Two parts with one designator, as a sheet used twice can give them, stay two parts with nets of their own.
 
 ## Checks and diagnostics (`DIAG`)
 

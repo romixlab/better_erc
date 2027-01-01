@@ -1,0 +1,608 @@
+board rate-6_switching_converters
+label / local FB_1 at 59.84,47.54 net /FB_1
+label / local FB_1 at 125,48.81 net /FB_1
+label / local FB_1 at 138,41.19 net /FB_1
+label / local FB_4 at 109.84,102.54 net /FB_4
+label / local FB_4 at 175,103.81 net /FB_4
+label / local FB_4 at 188,96.19 net /FB_4
+label / local FB_6 at 59.84,212.54 net /FB_6
+label / local FB_6 at 125,213.81 net /FB_6
+label / local FB_6 at 138,206.19 net /FB_6
+label / local FB_7 at 109.84,157.54 net /FB_7
+label / local FB_7 at 175,158.81 net /FB_7
+label / local FB_7 at 188,151.19 net /FB_7
+label / local SW_1 at 59.84,45 net /SW_1
+label / local SW_1 at 95,48.81 net /SW_1
+label / local SW_4 at 109.84,100 net /SW_4
+label / local SW_4 at 145,103.81 net /SW_4
+label / local SW_6 at 59.84,210 net /SW_6
+label / local SW_6 at 95,213.81 net /SW_6
+label / local SW_7 at 109.84,155 net /SW_7
+label / local SW_7 at 145,158.81 net /SW_7
+label / power +1V2_B at 145,96.19 net +1V2_B
+label / power +1V2_B at 160,96.19 net +1V2_B
+label / power +1V2_B at 175,96.19 net +1V2_B
+label / power +1V2_C at 145,151.19 net +1V2_C
+label / power +1V2_C at 160,151.19 net +1V2_C
+label / power +1V2_C at 175,151.19 net +1V2_C
+label / power +1V8_A at 232.06,47.54 net +1V8_A
+label / power +3V3_A at 95,41.19 net +3V3_A
+label / power +3V3_A at 110,41.19 net +3V3_A
+label / power +3V3_A at 125,41.19 net +3V3_A
+label / power +3V3_A at 152.3,42.46 net +3V3_A
+label / power +3V3_A at 180.3,42.46 net +3V3_A
+label / power +3V3_A at 208.3,42.46 net +3V3_A
+label / power +3V3_A at 249.84,42.46 net +3V3_A
+label / power +3V3_B at 42.06,102.54 net +3V3_B
+label / power +3V3_B at 109.84,94.92 net +3V3_B
+label / power +3V3_C at 42.06,157.54 net +3V3_C
+label / power +3V3_C at 109.84,149.92 net +3V3_C
+label / power +3V3_D at 95,206.19 net +3V3_D
+label / power +3V3_D at 110,206.19 net +3V3_D
+label / power +3V3_D at 125,206.19 net +3V3_D
+label / power +5V at 19.92,45 net +5V
+label / power +5V at 59.84,39.92 net +5V
+label / power +5V at 59.84,97.46 net +5V
+label / power +5V at 59.84,152.46 net +5V
+label / power +5V at 59.84,204.92 net +5V
+label / power GND at 19.92,47.54 net GND
+label / power GND at 47.14,42.46 net GND
+label / power GND at 47.14,207.46 net GND
+label / power GND at 49.68,100 net GND
+label / power GND at 49.68,155 net GND
+label / power GND at 97.14,97.46 net GND
+label / power GND at 97.14,152.46 net GND
+label / power GND at 110,48.81 net GND
+label / power GND at 110,213.81 net GND
+label / power GND at 138,48.81 net GND
+label / power GND at 138,213.81 net GND
+label / power GND at 152.3,45 net GND
+label / power GND at 160,103.81 net GND
+label / power GND at 160,158.81 net GND
+label / power GND at 180.3,45 net GND
+label / power GND at 188,103.81 net GND
+label / power GND at 188,158.81 net GND
+label / power GND at 208.3,45 net GND
+label / power GND at 239.68,45 net GND
+net +1V2_B class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +1V2_B kind power
+net +1V2_C class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +1V2_C kind power
+net +1V8_A class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +1V8_A kind power
+net +3V3_A class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +3V3_A kind power
+net +3V3_B class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +3V3_B kind power
+net +3V3_C class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +3V3_C kind power
+net +3V3_D class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +3V3_D kind power
+net +5V class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net +5V kind power
+net /FB_1 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /FB_1 kind named
+net /FB_4 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /FB_4 kind named
+net /FB_6 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /FB_6 kind named
+net /FB_7 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /FB_7 kind named
+net /SW_1 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /SW_1 kind named
+net /SW_4 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /SW_4 kind named
+net /SW_6 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /SW_6 kind named
+net /SW_7 class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net /SW_7 kind named
+net GND class = Default @ sch rate-6_switching_converters.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Description = "Unpolarized capacitor" @ sch rate-6_switching_converters.kicad_sch
+part C1 field Value = 22u @ sch rate-6_switching_converters.kicad_sch
+part C1 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part C1 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part C1 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part C1 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000027 line 727 at 110,45 rot 0
+part C1 value = text 22u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part C4 field Description = "Unpolarized capacitor" @ sch rate-6_switching_converters.kicad_sch
+part C4 field Value = 22u @ sch rate-6_switching_converters.kicad_sch
+part C4 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part C4 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part C4 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part C4 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000110 line 984 at 160,100 rot 0
+part C4 value = text 22u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part C6 field Description = "Unpolarized capacitor" @ sch rate-6_switching_converters.kicad_sch
+part C6 field Value = 22u @ sch rate-6_switching_converters.kicad_sch
+part C6 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part C6 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part C6 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part C6 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000198 line 1240 at 110,210 rot 0
+part C6 value = text 22u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part C7 field Description = "Unpolarized capacitor" @ sch rate-6_switching_converters.kicad_sch
+part C7 field Value = 22u @ sch rate-6_switching_converters.kicad_sch
+part C7 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part C7 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part C7 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part C7 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000160 line 1130 at 160,155 rot 0
+part C7 value = text 22u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch rate-6_switching_converters.kicad_sch
+part J1 field Value = "5V in" @ sch rate-6_switching_converters.kicad_sch
+part J1 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part J1 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part J1 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000001 line 653 at 25,45 rot 0
+part J1 value = qty 5 V @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part L1 field Description = Inductor @ sch rate-6_switching_converters.kicad_sch
+part L1 field Value = 1u @ sch rate-6_switching_converters.kicad_sch
+part L1 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part L1 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part L1 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part L1 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000021 line 709 at 95,45 rot 0
+part L1 value = text 1u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part L4 field Description = Inductor @ sch rate-6_switching_converters.kicad_sch
+part L4 field Value = 1u @ sch rate-6_switching_converters.kicad_sch
+part L4 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part L4 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part L4 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part L4 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000104 line 966 at 145,100 rot 0
+part L4 value = text 1u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part L6 field Description = Inductor @ sch rate-6_switching_converters.kicad_sch
+part L6 field Value = 1u @ sch rate-6_switching_converters.kicad_sch
+part L6 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part L6 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part L6 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part L6 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000192 line 1222 at 95,210 rot 0
+part L6 value = text 1u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part L7 field Description = Inductor @ sch rate-6_switching_converters.kicad_sch
+part L7 field Value = 1u @ sch rate-6_switching_converters.kicad_sch
+part L7 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part L7 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part L7 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part L7 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part L7 lib Device:L sheet / symbol Device:L
+part L7 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000154 line 1112 at 145,155 rot 0
+part L7 value = text 1u @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R11 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R11 field Value = 45k3 @ sch rate-6_switching_converters.kicad_sch
+part R11 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R11 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R11 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R11 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000034 line 752 at 125,45 rot 0
+part R11 value = text 45k3 @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R12 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R12 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R12 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R12 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R12 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R12 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000040 line 770 at 138,45 rot 0
+part R12 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R41 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R41 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R41 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R41 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R41 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R41 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000117 line 1009 at 175,100 rot 0
+part R41 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R42 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R42 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R42 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R42 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R42 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R42 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R42 lib Device:R sheet / symbol Device:R
+part R42 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000123 line 1027 at 188,100 rot 0
+part R42 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R61 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R61 field Value = 45k3 @ sch rate-6_switching_converters.kicad_sch
+part R61 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R61 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R61 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R61 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R61 lib Device:R sheet / symbol Device:R
+part R61 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000205 line 1265 at 125,210 rot 0
+part R61 value = text 45k3 @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R62 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R62 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R62 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R62 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R62 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R62 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R62 lib Device:R sheet / symbol Device:R
+part R62 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000211 line 1283 at 138,210 rot 0
+part R62 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R71 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R71 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R71 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R71 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R71 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R71 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R71 lib Device:R sheet / symbol Device:R
+part R71 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000167 line 1155 at 175,155 rot 0
+part R71 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part R72 field Description = Resistor @ sch rate-6_switching_converters.kicad_sch
+part R72 field Value = 10k @ sch rate-6_switching_converters.kicad_sch
+part R72 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part R72 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part R72 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part R72 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part R72 lib Device:R sheet / symbol Device:R
+part R72 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000173 line 1173 at 188,155 rot 0
+part R72 value = text 10k @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U1 field Description = "Step-down converter, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U1 field Value = RT5760A @ sch rate-6_switching_converters.kicad_sch
+part U1 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U1 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U1 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U1 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000009 line 679 at 70,45 rot 0
+part U1 value = text RT5760A @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U2 field Description = "Low dropout regulator, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U2 field Value = TLV70218DBVR @ sch rate-6_switching_converters.kicad_sch
+part U2 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U2 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U2 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U2 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000067 line 863 at 260,45 rot 0
+part U2 value = text TLV70218DBVR @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U3 field Description = "Low dropout regulator, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U3 field Value = TLV70233DBVR @ sch rate-6_switching_converters.kicad_sch
+part U3 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U3 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U3 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U3 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000080 line 900 at 70,100 rot 0
+part U3 value = text TLV70233DBVR @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U4 field Description = "Step-down converter, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U4 field Value = RT5760A @ sch rate-6_switching_converters.kicad_sch
+part U4 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U4 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U4 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U4 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000092 line 936 at 120,100 rot 0
+part U4 value = text RT5760A @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U5 field Description = "Low dropout regulator, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U5 field Value = TLV70233DBVR @ sch rate-6_switching_converters.kicad_sch
+part U5 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U5 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U5 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U5 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U5 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U5 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000130 line 1046 at 70,155 rot 0
+part U5 value = text TLV70233DBVR @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U6 field Description = "Step-down converter, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U6 field Value = RT5760A @ sch rate-6_switching_converters.kicad_sch
+part U6 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U6 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U6 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U6 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U6 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000180 line 1192 at 70,210 rot 0
+part U6 value = text RT5760A @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U7 field Description = "Step-down converter, test symbol" @ sch rate-6_switching_converters.kicad_sch
+part U7 field Value = RT5760A @ sch rate-6_switching_converters.kicad_sch
+part U7 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U7 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U7 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U7 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U7 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U7 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000142 line 1082 at 120,155 rot 0
+part U7 value = text RT5760A @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U11 field Description = "A load" @ sch rate-6_switching_converters.kicad_sch
+part U11 field Value = USB2514B @ sch rate-6_switching_converters.kicad_sch
+part U11 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U11 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U11 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U11 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U11 lib Test:Load sheet / symbol Test:Load
+part U11 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000046 line 788 at 165,45 rot 0
+part U11 value = text USB2514B @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U12 field Description = "A load" @ sch rate-6_switching_converters.kicad_sch
+part U12 field Value = USB2514B @ sch rate-6_switching_converters.kicad_sch
+part U12 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U12 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U12 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U12 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U12 lib Test:Load sheet / symbol Test:Load
+part U12 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000053 line 813 at 193,45 rot 0
+part U12 value = text USB2514B @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+part U13 field Description = "A load" @ sch rate-6_switching_converters.kicad_sch
+part U13 field Value = USB2514B @ sch rate-6_switching_converters.kicad_sch
+part U13 flag dnp = no @ sch rate-6_switching_converters.kicad_sch
+part U13 flag exclude_from_sim = no @ sch rate-6_switching_converters.kicad_sch
+part U13 flag in_bom = yes @ sch rate-6_switching_converters.kicad_sch
+part U13 flag on_board = yes @ sch rate-6_switching_converters.kicad_sch
+part U13 lib Test:Load sheet / symbol Test:Load
+part U13 unit 1 sheet / uuid 83ef2e0c-0000-4000-8000-000000000060 line 838 at 221,45 rot 0
+part U13 value = text USB2514B @ sch rate-6_switching_converters.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3_A
+pin C1 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C4 1 name "" unit 1 net +1V2_B
+pin C4 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C6 1 name "" unit 1 net +3V3_D
+pin C6 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C7 1 name "" unit 1 net +1V2_C
+pin C7 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L1 1 name 1 unit 1 net +3V3_A
+pin L1 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L1 2 name 2 unit 1 net /SW_1
+pin L1 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L4 1 name 1 unit 1 net +1V2_B
+pin L4 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L4 2 name 2 unit 1 net /SW_4
+pin L4 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L6 1 name 1 unit 1 net +3V3_D
+pin L6 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L6 2 name 2 unit 1 net /SW_6
+pin L6 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L7 1 name 1 unit 1 net +1V2_C
+pin L7 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin L7 2 name 2 unit 1 net /SW_7
+pin L7 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R11 1 name "" unit 1 net +3V3_A
+pin R11 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R11 2 name "" unit 1 net /FB_1
+pin R11 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R12 1 name "" unit 1 net /FB_1
+pin R12 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R41 1 name "" unit 1 net +1V2_B
+pin R41 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R41 2 name "" unit 1 net /FB_4
+pin R41 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R42 1 name "" unit 1 net /FB_4
+pin R42 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R42 2 name "" unit 1 net GND
+pin R42 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R61 1 name "" unit 1 net +3V3_D
+pin R61 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R61 2 name "" unit 1 net /FB_6
+pin R61 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R62 1 name "" unit 1 net /FB_6
+pin R62 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R62 2 name "" unit 1 net GND
+pin R62 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R71 1 name "" unit 1 net +1V2_C
+pin R71 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R71 2 name "" unit 1 net /FB_7
+pin R71 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R72 1 name "" unit 1 net /FB_7
+pin R72 1 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin R72 2 name "" unit 1 net GND
+pin R72 2 type = passive @ sch rate-6_switching_converters.kicad_sch
+pin U1 1 name VIN unit 1 net +5V
+pin U1 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U1 3 name SW unit 1 net /SW_1
+pin U1 3 type = output @ sch rate-6_switching_converters.kicad_sch
+pin U1 4 name FB unit 1 net /FB_1
+pin U1 4 type = input @ sch rate-6_switching_converters.kicad_sch
+pin U2 1 name VIN unit 1 net +3V3_A
+pin U2 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U2 3 name VOUT unit 1 net +1V8_A
+pin U2 3 type = power_out @ sch rate-6_switching_converters.kicad_sch
+pin U3 1 name VIN unit 1 net +5V
+pin U3 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U3 3 name VOUT unit 1 net +3V3_B
+pin U3 3 type = power_out @ sch rate-6_switching_converters.kicad_sch
+pin U4 1 name VIN unit 1 net +3V3_B
+pin U4 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U4 3 name SW unit 1 net /SW_4
+pin U4 3 type = output @ sch rate-6_switching_converters.kicad_sch
+pin U4 4 name FB unit 1 net /FB_4
+pin U4 4 type = input @ sch rate-6_switching_converters.kicad_sch
+pin U5 1 name VIN unit 1 net +5V
+pin U5 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U5 3 name VOUT unit 1 net +3V3_C
+pin U5 3 type = power_out @ sch rate-6_switching_converters.kicad_sch
+pin U6 1 name VIN unit 1 net +5V
+pin U6 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U6 3 name SW unit 1 net /SW_6
+pin U6 3 type = output @ sch rate-6_switching_converters.kicad_sch
+pin U6 4 name FB unit 1 net /FB_6
+pin U6 4 type = input @ sch rate-6_switching_converters.kicad_sch
+pin U7 1 name VIN unit 1 net +3V3_C
+pin U7 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U7 3 name SW unit 1 net /SW_7
+pin U7 3 type = output @ sch rate-6_switching_converters.kicad_sch
+pin U7 4 name FB unit 1 net /FB_7
+pin U7 4 type = input @ sch rate-6_switching_converters.kicad_sch
+pin U11 1 name VDD unit 1 net +3V3_A
+pin U11 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U12 1 name VDD unit 1 net +3V3_A
+pin U12 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U12 2 name GND unit 1 net GND
+pin U12 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U13 1 name VDD unit 1 net +3V3_A
+pin U13 1 type = power_in @ sch rate-6_switching_converters.kicad_sch
+pin U13 2 name GND unit 1 net GND
+pin U13 2 type = power_in @ sch rate-6_switching_converters.kicad_sch
+sheet / name "" file rate-6_switching_converters.kicad_sch uuid /
+source file rate-6_switching_converters.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C fp-filter C_*
+symbol Device:C hash 4b1dacf09c7db8f7
+symbol Device:C keywords "cap capacitor"
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L fp-filter *Coil*
+symbol Device:L fp-filter Choke_*
+symbol Device:L fp-filter Inductor_*
+symbol Device:L fp-filter L_*
+symbol Device:L hash 98e8e1fd5f1e4d8a
+symbol Device:L keywords "inductor choke coil reactor magnetic"
+symbol Device:L pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:L pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R fp-filter R_*
+symbol Device:R hash 940ebb30c6258aac
+symbol Device:R keywords "R res resistor"
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 5906fbf6f70af6ab
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Regulator_Switching:Buck_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash 33a0a7d5b33c953d
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol Test:Load description "A load"
+symbol Test:Load field Description "A load"
+symbol Test:Load field Reference U
+symbol Test:Load field Value Load
+symbol Test:Load hash de867bea95ce8656
+symbol Test:Load pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Test:Load pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:Load units 1
+symbol power:+1V2_B description "Power symbol +1V2_B"
+symbol power:+1V2_B field Description "Power symbol +1V2_B"
+symbol power:+1V2_B field Reference "#PWR"
+symbol power:+1V2_B field Value +1V2_B
+symbol power:+1V2_B hash b0275100772bbbc4
+symbol power:+1V2_B pin 1 unit 1 body 1 name +1V2_B type power_in style line
+symbol power:+1V2_B units 1 power global
+symbol power:+1V2_C description "Power symbol +1V2_C"
+symbol power:+1V2_C field Description "Power symbol +1V2_C"
+symbol power:+1V2_C field Reference "#PWR"
+symbol power:+1V2_C field Value +1V2_C
+symbol power:+1V2_C hash f9223aa99dd6a684
+symbol power:+1V2_C pin 1 unit 1 body 1 name +1V2_C type power_in style line
+symbol power:+1V2_C units 1 power global
+symbol power:+1V8_A description "Power symbol +1V8_A"
+symbol power:+1V8_A field Description "Power symbol +1V8_A"
+symbol power:+1V8_A field Reference "#PWR"
+symbol power:+1V8_A field Value +1V8_A
+symbol power:+1V8_A hash 632eb84d0e34df3c
+symbol power:+1V8_A pin 1 unit 1 body 1 name +1V8_A type power_in style line
+symbol power:+1V8_A units 1 power global
+symbol power:+3V3_A description "Power symbol +3V3_A"
+symbol power:+3V3_A field Description "Power symbol +3V3_A"
+symbol power:+3V3_A field Reference "#PWR"
+symbol power:+3V3_A field Value +3V3_A
+symbol power:+3V3_A hash 5642136870e32f5c
+symbol power:+3V3_A pin 1 unit 1 body 1 name +3V3_A type power_in style line
+symbol power:+3V3_A units 1 power global
+symbol power:+3V3_B description "Power symbol +3V3_B"
+symbol power:+3V3_B field Description "Power symbol +3V3_B"
+symbol power:+3V3_B field Reference "#PWR"
+symbol power:+3V3_B field Value +3V3_B
+symbol power:+3V3_B hash 5e31b335b60e4e1c
+symbol power:+3V3_B pin 1 unit 1 body 1 name +3V3_B type power_in style line
+symbol power:+3V3_B units 1 power global
+symbol power:+3V3_C description "Power symbol +3V3_C"
+symbol power:+3V3_C field Description "Power symbol +3V3_C"
+symbol power:+3V3_C field Reference "#PWR"
+symbol power:+3V3_C field Value +3V3_C
+symbol power:+3V3_C hash b5873e42a529f5a4
+symbol power:+3V3_C pin 1 unit 1 body 1 name +3V3_C type power_in style line
+symbol power:+3V3_C units 1 power global
+symbol power:+3V3_D description "Power symbol +3V3_D"
+symbol power:+3V3_D field Description "Power symbol +3V3_D"
+symbol power:+3V3_D field Reference "#PWR"
+symbol power:+3V3_D field Value +3V3_D
+symbol power:+3V3_D hash 608d34c8debfa204
+symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
+symbol power:+3V3_D units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 7d4d0dc7d961959e
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

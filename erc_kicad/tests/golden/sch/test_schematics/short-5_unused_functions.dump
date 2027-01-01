@@ -1,0 +1,219 @@
+board short-5_unused_functions
+label / local USB_DM at 185.24,42.46 net /USB_DM
+label / local USB_DM at 209.92,47.54 net /USB_DM
+label / local USB_DP at 185.24,39.92 net /USB_DP
+label / local USB_DP at 209.92,45 net /USB_DP
+label / power +1V8 at 24.92,60 net +1V8
+label / power +1V8 at 144.6,45 net +1V8
+label / power +3V3 at 24.92,40 net +3V3
+label / power +3V3 at 79.68,39.92 net +3V3
+label / power +3V3 at 79.68,94.92 net +3V3
+label / power +3V3 at 149.68,39.92 net +3V3
+label / power GND at 24.92,42.54 net GND
+label / power GND at 24.92,62.54 net GND
+label / power GND at 82.22,47.54 net GND
+label / power GND at 82.22,102.54 net GND
+label / power GND at 152.22,47.54 net GND
+nc / at 115.24,39.92 pin U1 5
+nc / at 115.24,42.46 pin U1 6
+nc / at 115.24,45 pin U1 7
+nc / at 115.24,47.54 pin U1 8
+nc / at 115.24,94.92 pin U3 5
+nc / at 115.24,97.46 pin U3 6
+nc / at 185.24,45 pin U2 7
+nc / at 185.24,47.54 pin U2 8
+net +1V8 class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net +3V3 kind power
+net /USB_DM class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net /USB_DM kind named
+net /USB_DP class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net /USB_DP kind named
+net GND class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-USB0_DM-Pad6) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U1-USB0_DM-Pad6) kind unconnected
+net unconnected-(U1-USB0_DP-Pad5) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U1-USB0_DP-Pad5) kind unconnected
+net unconnected-(U1-USB1_DM-Pad8) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U1-USB1_DM-Pad8) kind unconnected
+net unconnected-(U1-USB1_DP-Pad7) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U1-USB1_DP-Pad7) kind unconnected
+net unconnected-(U2-USB1_DM-Pad8) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U2-USB1_DM-Pad8) kind unconnected
+net unconnected-(U2-USB1_DP-Pad7) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U2-USB1_DP-Pad7) kind unconnected
+net unconnected-(U3-HSDM-Pad6) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U3-HSDM-Pad6) kind unconnected
+net unconnected-(U3-HSDP-Pad5) class = Default @ sch short-5_unused_functions.kicad_sch note "effective net class"
+net unconnected-(U3-HSDP-Pad5) kind unconnected
+part J1 field Description = "Generic connector, single row" @ sch short-5_unused_functions.kicad_sch
+part J1 field Value = PWR @ sch short-5_unused_functions.kicad_sch
+part J1 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part J1 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part J1 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000001 line 95 at 30,40 rot 0
+part J1 value = text PWR @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch short-5_unused_functions.kicad_sch
+part J2 field Value = PWR @ sch short-5_unused_functions.kicad_sch
+part J2 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part J2 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part J2 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part J2 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000008 line 120 at 30,60 rot 0
+part J2 value = text PWR @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+part J3 field Description = "Generic connector, single row" @ sch short-5_unused_functions.kicad_sch
+part J3 field Value = USB @ sch short-5_unused_functions.kicad_sch
+part J3 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part J3 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part J3 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part J3 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000015 line 145 at 215,45 rot 0
+part J3 value = text USB @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+part U1 field Description = "The USB pins of an AM62x" @ sch short-5_unused_functions.kicad_sch
+part U1 field Value = AM6254 @ sch short-5_unused_functions.kicad_sch
+part U1 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part U1 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part U1 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part U1 lib MCU_Fixture:AM62x_USB sheet / symbol MCU_Fixture:AM62x_USB
+part U1 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000021 line 157 at 100,45 rot 0
+part U1 value = text AM6254 @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+part U2 field Description = "The USB pins of an AM62x" @ sch short-5_unused_functions.kicad_sch
+part U2 field Value = AM6254 @ sch short-5_unused_functions.kicad_sch
+part U2 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part U2 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part U2 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part U2 lib MCU_Fixture:AM62x_USB sheet / symbol MCU_Fixture:AM62x_USB
+part U2 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000046 line 200 at 170,45 rot 0
+part U2 value = text AM6254 @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+part U3 field Description = "The USB pins of a SAM E70" @ sch short-5_unused_functions.kicad_sch
+part U3 field Value = ATSAME70N21 @ sch short-5_unused_functions.kicad_sch
+part U3 flag dnp = no @ sch short-5_unused_functions.kicad_sch
+part U3 flag exclude_from_sim = no @ sch short-5_unused_functions.kicad_sch
+part U3 flag in_bom = yes @ sch short-5_unused_functions.kicad_sch
+part U3 flag on_board = yes @ sch short-5_unused_functions.kicad_sch
+part U3 lib MCU_Fixture:SAME70_USB sheet / symbol MCU_Fixture:SAME70_USB
+part U3 unit 1 sheet / uuid 380c91ee-0000-4000-8000-000000000071 line 249 at 100,100 rot 0
+part U3 value = text ATSAME70N21 @ sch short-5_unused_functions.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch short-5_unused_functions.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch short-5_unused_functions.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +1V8
+pin J2 1 type = passive @ sch short-5_unused_functions.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch short-5_unused_functions.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /USB_DP
+pin J3 1 type = passive @ sch short-5_unused_functions.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /USB_DM
+pin J3 2 type = passive @ sch short-5_unused_functions.kicad_sch
+pin U1 1 name VDDSHV0 unit 1 net +3V3
+pin U1 1 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U1 2 name VDDA_3P3_USB unit 1 net GND
+pin U1 2 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U1 3 name VDDA_1P8_USB unit 1 net GND
+pin U1 3 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U1 4 name VSS unit 1 net GND
+pin U1 4 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U1 5 name USB0_DP unit 1 nc net unconnected-(U1-USB0_DP-Pad5)
+pin U1 5 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U1 6 name USB0_DM unit 1 nc net unconnected-(U1-USB0_DM-Pad6)
+pin U1 6 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U1 7 name USB1_DP unit 1 nc net unconnected-(U1-USB1_DP-Pad7)
+pin U1 7 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U1 8 name USB1_DM unit 1 nc net unconnected-(U1-USB1_DM-Pad8)
+pin U1 8 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U2 1 name VDDSHV0 unit 1 net +3V3
+pin U2 1 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U2 2 name VDDA_3P3_USB unit 1 net GND
+pin U2 2 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U2 3 name VDDA_1P8_USB unit 1 net +1V8
+pin U2 3 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U2 4 name VSS unit 1 net GND
+pin U2 4 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U2 5 name USB0_DP unit 1 net /USB_DP
+pin U2 5 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U2 6 name USB0_DM unit 1 net /USB_DM
+pin U2 6 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U2 7 name USB1_DP unit 1 nc net unconnected-(U2-USB1_DP-Pad7)
+pin U2 7 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U2 8 name USB1_DM unit 1 nc net unconnected-(U2-USB1_DM-Pad8)
+pin U2 8 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U3 1 name VDDIO unit 1 net +3V3
+pin U3 1 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U3 2 name VDDUTMII unit 1 net GND
+pin U3 2 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U3 3 name VDDUTMIC unit 1 net GND
+pin U3 3 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U3 4 name GND unit 1 net GND
+pin U3 4 type = power_in @ sch short-5_unused_functions.kicad_sch
+pin U3 5 name HSDP unit 1 nc net unconnected-(U3-HSDP-Pad5)
+pin U3 5 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+pin U3 6 name HSDM unit 1 nc net unconnected-(U3-HSDM-Pad6)
+pin U3 6 type = bidirectional @ sch short-5_unused_functions.kicad_sch
+sheet / name "" file short-5_unused_functions.kicad_sch uuid /
+source file short-5_unused_functions.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol MCU_Fixture:AM62x_USB description "The USB pins of an AM62x"
+symbol MCU_Fixture:AM62x_USB field Description "The USB pins of an AM62x"
+symbol MCU_Fixture:AM62x_USB field Reference U
+symbol MCU_Fixture:AM62x_USB field Value AM62x_USB
+symbol MCU_Fixture:AM62x_USB hash 7b8a4438008efca4
+symbol MCU_Fixture:AM62x_USB pin 1 unit 1 body 1 name VDDSHV0 type power_in style line
+symbol MCU_Fixture:AM62x_USB pin 2 unit 1 body 1 name VDDA_3P3_USB type power_in style line
+symbol MCU_Fixture:AM62x_USB pin 3 unit 1 body 1 name VDDA_1P8_USB type power_in style line
+symbol MCU_Fixture:AM62x_USB pin 4 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:AM62x_USB pin 5 unit 1 body 1 name USB0_DP type bidirectional style line
+symbol MCU_Fixture:AM62x_USB pin 6 unit 1 body 1 name USB0_DM type bidirectional style line
+symbol MCU_Fixture:AM62x_USB pin 7 unit 1 body 1 name USB1_DP type bidirectional style line
+symbol MCU_Fixture:AM62x_USB pin 8 unit 1 body 1 name USB1_DM type bidirectional style line
+symbol MCU_Fixture:AM62x_USB units 1
+symbol MCU_Fixture:SAME70_USB description "The USB pins of a SAM E70"
+symbol MCU_Fixture:SAME70_USB field Description "The USB pins of a SAM E70"
+symbol MCU_Fixture:SAME70_USB field Reference U
+symbol MCU_Fixture:SAME70_USB field Value SAME70_USB
+symbol MCU_Fixture:SAME70_USB hash b29b8ceb0db8e1fe
+symbol MCU_Fixture:SAME70_USB pin 1 unit 1 body 1 name VDDIO type power_in style line
+symbol MCU_Fixture:SAME70_USB pin 2 unit 1 body 1 name VDDUTMII type power_in style line
+symbol MCU_Fixture:SAME70_USB pin 3 unit 1 body 1 name VDDUTMIC type power_in style line
+symbol MCU_Fixture:SAME70_USB pin 4 unit 1 body 1 name GND type power_in style line
+symbol MCU_Fixture:SAME70_USB pin 5 unit 1 body 1 name HSDP type bidirectional style line
+symbol MCU_Fixture:SAME70_USB pin 6 unit 1 body 1 name HSDM type bidirectional style line
+symbol MCU_Fixture:SAME70_USB units 1
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash 609bea7ed2fa35c8
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 88f453791c40a748
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

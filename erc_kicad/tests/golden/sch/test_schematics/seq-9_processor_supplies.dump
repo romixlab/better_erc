@@ -1,0 +1,290 @@
+board seq-9_processor_supplies
+label / local SW_A at 93.98,48.26 net /SW_A
+label / local SW_A at 144.78,48.26 net /SW_A
+label / local SW_A at 203.2,54.61 net /SW_A
+label / local SW_B at 50.8,105.41 net /SW_B
+label / local SW_B at 93.98,50.8 net /SW_B
+label / local SW_B at 347.98,48.26 net /SW_B
+label / power +3V3 at 50.8,46.99 net +3V3
+label / power +3V3 at 50.8,97.79 net +3V3
+label / power +3V3 at 93.98,43.18 net +3V3
+label / power +3V3 at 144.78,50.8 net +3V3
+label / power +3V3 at 203.2,46.99 net +3V3
+label / power +3V3 at 347.98,50.8 net +3V3
+label / power +3V3_A at 144.78,53.34 net +3V3_A
+label / power +3V3_A at 254,46.99 net +3V3_A
+label / power +3V3_A at 297.18,43.18 net +3V3_A
+label / power +3V3_B at 101.6,97.79 net +3V3_B
+label / power +3V3_B at 144.78,93.98 net +3V3_B
+label / power +3V3_B at 203.2,97.79 net +3V3_B
+label / power +3V3_B at 347.98,53.34 net +3V3_B
+label / power GND at 50.8,54.61 net GND
+label / power GND at 93.98,45.72 net GND
+label / power GND at 101.6,105.41 net GND
+label / power GND at 144.78,96.52 net GND
+label / power GND at 203.2,105.41 net GND
+label / power GND at 254,54.61 net GND
+label / power GND at 297.18,45.72 net GND
+nc / at 93.98,53.34 pin U3 5
+nc / at 144.78,99.06 pin U2 3
+nc / at 144.78,101.6 pin U2 4
+nc / at 297.18,48.26 pin U1 3
+nc / at 297.18,50.8 pin U1 4
+net +3V3 class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net +3V3 kind power
+net +3V3_A class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net +3V3_A kind power
+net +3V3_B class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net +3V3_B kind power
+net /SW_A class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net /SW_A kind named
+net /SW_B class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net /SW_B kind named
+net GND class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-MCU_PORz{slash}~{RESET}-Pad3) class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net unconnected-(U1-MCU_PORz{slash}~{RESET}-Pad3) kind unconnected
+net unconnected-(U1-PA0-Pad4) class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net unconnected-(U1-PA0-Pad4) kind unconnected
+net unconnected-(U2-MCU_PORz{slash}~{RESET}-Pad3) class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net unconnected-(U2-MCU_PORz{slash}~{RESET}-Pad3) kind unconnected
+net unconnected-(U2-PA0-Pad4) class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net unconnected-(U2-PA0-Pad4) kind unconnected
+net unconnected-(U3-PA2-Pad5) class = Default @ sch seq-9_processor_supplies.kicad_sch note "effective net class"
+net unconnected-(U3-PA2-Pad5) kind unconnected
+part C2 field Value = 10uF @ sch seq-9_processor_supplies.kicad_sch
+part C2 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part C2 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part C2 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part C2 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000036 line 208 at 254,50.8 rot 0
+part C2 value = qty 0.00001 F @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part C4 field Value = 10uF @ sch seq-9_processor_supplies.kicad_sch
+part C4 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part C4 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part C4 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part C4 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000069 line 296 at 101.6,101.6 rot 0
+part C4 value = qty 0.00001 F @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part J1 field Value = PWR @ sch seq-9_processor_supplies.kicad_sch
+part J1 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part J1 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part J1 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part J1 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000001 line 118 at 50.8,50.8 rot 0
+part J1 value = text PWR @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401A @ sch seq-9_processor_supplies.kicad_sch
+part Q1 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part Q1 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part Q1 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q1 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000021 line 168 at 152.4,50.8 rot 0
+part Q1 value = text AO3401A @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part Q2 field Value = AO3401A @ sch seq-9_processor_supplies.kicad_sch
+part Q2 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part Q2 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part Q2 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part Q2 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q2 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000054 line 256 at 355.6,50.8 rot 0
+part Q2 value = text AO3401A @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch seq-9_processor_supplies.kicad_sch
+part R1 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part R1 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part R1 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part R1 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000030 line 192 at 203.2,50.8 rot 0
+part R1 value = text 10k @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch seq-9_processor_supplies.kicad_sch
+part R3 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part R3 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part R3 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part R3 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000063 line 280 at 50.8,101.6 rot 0
+part R3 value = text 10k @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part R5 field Value = 1k @ sch seq-9_processor_supplies.kicad_sch
+part R5 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part R5 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part R5 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part R5 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000087 line 344 at 203.2,101.6 rot 0
+part R5 value = text 1k @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part U1 field Value = AM6254ATCGGAALW @ sch seq-9_processor_supplies.kicad_sch
+part U1 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part U1 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part U1 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part U1 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part U1 lib MCU_Fixture:AM62x_Fixture sheet / symbol MCU_Fixture:AM62x_Fixture
+part U1 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000043 line 230 at 304.8,50.8 rot 0
+part U1 value = text AM6254ATCGGAALW @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part U2 field Value = AM6254ATCGGAALW @ sch seq-9_processor_supplies.kicad_sch
+part U2 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part U2 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part U2 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part U2 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part U2 lib MCU_Fixture:AM62x_Fixture sheet / symbol MCU_Fixture:AM62x_Fixture
+part U2 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000076 line 318 at 152.4,101.6 rot 0
+part U2 value = text AM6254ATCGGAALW @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+part U3 field Value = MCU_GPIO @ sch seq-9_processor_supplies.kicad_sch
+part U3 flag dnp = no @ sch seq-9_processor_supplies.kicad_sch
+part U3 flag exclude_from_sim = no @ sch seq-9_processor_supplies.kicad_sch
+part U3 flag in_bom = yes @ sch seq-9_processor_supplies.kicad_sch
+part U3 flag on_board = yes @ sch seq-9_processor_supplies.kicad_sch
+part U3 lib MCU_Fixture:MCU_IO3 sheet / symbol MCU_Fixture:MCU_IO3
+part U3 unit 1 sheet / uuid 1a585992-0000-4000-8000-000000000008 line 140 at 101.6,50.8 rot 0
+part U3 value = text MCU_GPIO @ sch seq-9_processor_supplies.kicad_sch note "from the Value field"
+pin C2 1 name "" unit 1 net +3V3_A
+pin C2 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin C4 1 name "" unit 1 net +3V3_B
+pin C4 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin Q1 1 name G unit 1 net /SW_A
+pin Q1 1 type = input @ sch seq-9_processor_supplies.kicad_sch
+pin Q1 2 name S unit 1 net +3V3
+pin Q1 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin Q1 3 name D unit 1 net +3V3_A
+pin Q1 3 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin Q2 1 name G unit 1 net /SW_B
+pin Q2 1 type = input @ sch seq-9_processor_supplies.kicad_sch
+pin Q2 2 name S unit 1 net +3V3
+pin Q2 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin Q2 3 name D unit 1 net +3V3_B
+pin Q2 3 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R1 2 name "" unit 1 net /SW_A
+pin R1 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R3 2 name "" unit 1 net /SW_B
+pin R3 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R5 1 name "" unit 1 net +3V3_B
+pin R5 1 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch seq-9_processor_supplies.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3_A
+pin U1 1 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U1 3 name MCU_PORz/~{RESET} unit 1 nc net unconnected-(U1-MCU_PORz{slash}~{RESET}-Pad3)
+pin U1 3 type = input @ sch seq-9_processor_supplies.kicad_sch
+pin U1 4 name PA0 unit 1 nc net unconnected-(U1-PA0-Pad4)
+pin U1 4 type = bidirectional @ sch seq-9_processor_supplies.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3_B
+pin U2 1 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U2 2 name VSS unit 1 net GND
+pin U2 2 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U2 3 name MCU_PORz/~{RESET} unit 1 nc net unconnected-(U2-MCU_PORz{slash}~{RESET}-Pad3)
+pin U2 3 type = input @ sch seq-9_processor_supplies.kicad_sch
+pin U2 4 name PA0 unit 1 nc net unconnected-(U2-PA0-Pad4)
+pin U2 4 type = bidirectional @ sch seq-9_processor_supplies.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U3 2 name VSS unit 1 net GND
+pin U3 2 type = power_in @ sch seq-9_processor_supplies.kicad_sch
+pin U3 3 name PA0 unit 1 net /SW_A
+pin U3 3 type = bidirectional @ sch seq-9_processor_supplies.kicad_sch
+pin U3 4 name PA1 unit 1 net /SW_B
+pin U3 4 type = bidirectional @ sch seq-9_processor_supplies.kicad_sch
+pin U3 5 name PA2 unit 1 nc net unconnected-(U3-PA2-Pad5)
+pin U3 5 type = bidirectional @ sch seq-9_processor_supplies.kicad_sch
+sheet / name "" file seq-9_processor_supplies.kicad_sch uuid /
+source file seq-9_processor_supplies.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:AM62x_Fixture description "Application processor"
+symbol MCU_Fixture:AM62x_Fixture field Description "Application processor"
+symbol MCU_Fixture:AM62x_Fixture field Reference U
+symbol MCU_Fixture:AM62x_Fixture field Value AM62x_Fixture
+symbol MCU_Fixture:AM62x_Fixture hash 0d26a9caf7bae570
+symbol MCU_Fixture:AM62x_Fixture pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:AM62x_Fixture pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:AM62x_Fixture pin 3 unit 1 body 1 name MCU_PORz/~{RESET} type input style line
+symbol MCU_Fixture:AM62x_Fixture pin 4 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:AM62x_Fixture units 1
+symbol MCU_Fixture:MCU_IO3 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO3 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO3 field Reference U
+symbol MCU_Fixture:MCU_IO3 field Value MCU_IO3
+symbol MCU_Fixture:MCU_IO3 hash baae4eea9f830e69
+symbol MCU_Fixture:MCU_IO3 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO3 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO3 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+3V3_A description "Power symbol +3V3_A"
+symbol power:+3V3_A field Description "Power symbol +3V3_A"
+symbol power:+3V3_A field Reference "#PWR"
+symbol power:+3V3_A field Value +3V3_A
+symbol power:+3V3_A hash cac8e9b52d0bdb07
+symbol power:+3V3_A pin 1 unit 1 body 1 name +3V3_A type power_in style line
+symbol power:+3V3_A units 1 power global
+symbol power:+3V3_B description "Power symbol +3V3_B"
+symbol power:+3V3_B field Description "Power symbol +3V3_B"
+symbol power:+3V3_B field Reference "#PWR"
+symbol power:+3V3_B field Value +3V3_B
+symbol power:+3V3_B hash 9c6019b51f184efc
+symbol power:+3V3_B pin 1 unit 1 body 1 name +3V3_B type power_in style line
+symbol power:+3V3_B units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

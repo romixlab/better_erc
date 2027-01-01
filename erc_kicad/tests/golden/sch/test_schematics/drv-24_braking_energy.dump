@@ -1,0 +1,1178 @@
+board drv-24_braking_energy
+label / local BRAKE at 187.96,306.07 net /BRAKE
+label / local BRAKE at 215.9,297.18 net /BRAKE
+label / local BRAKE_ON at 187.96,393.7 net /BRAKE_ON
+label / local BRAKE_ON at 215.9,292.1 net /BRAKE_ON
+label / local BRAKE_ON at 248.92,288.29 net /BRAKE_ON
+label / local FB4 at 40.64,142.24 net /FB4
+label / local FB4 at 101.6,146.05 net /FB4
+label / local FB4 at 129.54,128.27 net /FB4
+label / local GATE2 at 43.18,93.98 net /GATE2
+label / local GATE2 at 76.2,83.82 net /GATE2
+label / local GH4 at 185.42,191.77 net /GH4
+label / local GH4 at 241.3,180.34 net /GH4
+label / local GH5 at 185.42,247.65 net /GH5
+label / local GH5 at 241.3,236.22 net /GH5
+label / local GL4 at 213.36,191.77 net /GL4
+label / local GL4 at 269.24,180.34 net /GL4
+label / local GL5 at 213.36,247.65 net /GL5
+label / local GL5 at 269.24,236.22 net /GL5
+label / local HB4 at 96.52,196.85 net /HB4
+label / local HB4 at 129.54,173.99 net /HB4
+label / local HB4 at 157.48,173.99 net /HB4
+label / local HB5 at 96.52,252.73 net /HB5
+label / local HB5 at 129.54,229.87 net /HB5
+label / local HB5 at 157.48,229.87 net /HB5
+label / local HI4 at 96.52,181.61 net /HI4
+label / local HI4 at 187.96,383.54 net /HI4
+label / local HI5 at 96.52,237.49 net /HI5
+label / local HI5 at 187.96,388.62 net /HI5
+label / local HO4 at 96.52,194.31 net /HO4
+label / local HO4 at 185.42,173.99 net /HO4
+label / local HO5 at 96.52,250.19 net /HO5
+label / local HO5 at 185.42,229.87 net /HO5
+label / local LI4 at 96.52,184.15 net /LI4
+label / local LI4 at 187.96,386.08 net /LI4
+label / local LI5 at 96.52,240.03 net /LI5
+label / local LI5 at 187.96,391.16 net /LI5
+label / local LO4 at 96.52,189.23 net /LO4
+label / local LO4 at 213.36,173.99 net /LO4
+label / local LO5 at 96.52,245.11 net /LO5
+label / local LO5 at 213.36,229.87 net /LO5
+label / local OUT1A at 134.62,38.1 net /OUT1A
+label / local OUT1A at 160.02,31.75 net /OUT1A
+label / local OUT1B at 134.62,40.64 net /OUT1B
+label / local OUT1B at 160.02,49.53 net /OUT1B
+label / local OUT2A at 200.66,83.82 net /OUT2A
+label / local OUT2A at 226.06,77.47 net /OUT2A
+label / local OUT2B at 200.66,86.36 net /OUT2B
+label / local OUT2B at 226.06,95.25 net /OUT2B
+label / local OUT3A at 220.98,134.62 net /OUT3A
+label / local OUT3A at 246.38,128.27 net /OUT3A
+label / local OUT3B at 220.98,137.16 net /OUT3B
+label / local OUT3B at 246.38,146.05 net /OUT3B
+label / local OUT6A at 134.62,292.1 net /OUT6A
+label / local OUT6A at 160.02,288.29 net /OUT6A
+label / local OUT6B at 134.62,294.64 net /OUT6B
+label / local OUT6B at 160.02,306.07 net /OUT6B
+label / local OUT7A at 162.56,337.82 net /OUT7A
+label / local OUT7A at 187.96,334.01 net /OUT7A
+label / local OUT7B at 162.56,340.36 net /OUT7B
+label / local OUT7B at 187.96,351.79 net /OUT7B
+label / local OUT8A at 76.2,383.54 net /OUT8A
+label / local OUT8A at 101.6,377.19 net /OUT8A
+label / local OUT8B at 76.2,386.08 net /OUT8B
+label / local OUT8B at 101.6,394.97 net /OUT8B
+label / local PH4 at 96.52,191.77 net /PH4
+label / local PH4 at 157.48,191.77 net /PH4
+label / local PH4 at 241.3,182.88 net /PH4
+label / local PH4 at 269.24,185.42 net /PH4
+label / local PH4 at 302.26,173.99 net /PH4
+label / local PH5 at 96.52,247.65 net /PH5
+label / local PH5 at 157.48,247.65 net /PH5
+label / local PH5 at 241.3,238.76 net /PH5
+label / local PH5 at 269.24,241.3 net /PH5
+label / local PH5 at 302.26,229.87 net /PH5
+label / local SW4 at 40.64,139.7 net /SW4
+label / local SW4 at 73.66,128.27 net /SW4
+label / local VCAP2 at 43.18,83.82 net /VCAP2
+label / local VCAP2 at 109.22,77.47 net /VCAP2
+label / power +12V at 96.52,179.07 net +12V
+label / power +12V at 96.52,234.95 net +12V
+label / power +12V at 129.54,191.77 net +12V
+label / power +12V at 129.54,247.65 net +12V
+label / power +12V at 154.94,388.62 net +12V
+label / power +12V_C at 73.66,146.05 net +12V_C
+label / power +12V_C at 101.6,128.27 net +12V_C
+label / power +12V_C at 157.48,128.27 net +12V_C
+label / power +12V_C at 185.42,134.62 net +12V_C
+label / power +24V at 40.64,134.62 net +24V
+label / power +24V at 40.64,383.54 net +24V
+label / power +24V at 43.18,49.53 net +24V
+label / power +24V at 43.18,88.9 net +24V
+label / power +24V at 43.18,96.52 net +24V
+label / power +24V at 43.18,191.77 net +24V
+label / power +24V at 43.18,247.65 net +24V
+label / power +24V at 43.18,306.07 net +24V
+label / power +24V at 43.18,351.79 net +24V
+label / power +24V at 76.2,86.36 net +24V
+label / power +24V at 109.22,95.25 net +24V
+label / power +24V at 129.54,377.19 net +24V
+label / power +24V at 154.94,383.54 net +24V
+label / power +24V_A at 43.18,31.75 net +24V_A
+label / power +24V_A at 71.12,31.75 net +24V_A
+label / power +24V_A at 99.06,38.1 net +24V_A
+label / power +24V_B at 43.18,91.44 net +24V_B
+label / power +24V_B at 76.2,88.9 net +24V_B
+label / power +24V_B at 137.16,77.47 net +24V_B
+label / power +24V_B at 165.1,83.82 net +24V_B
+label / power +24V_D at 43.18,173.99 net +24V_D
+label / power +24V_D at 71.12,173.99 net +24V_D
+label / power +24V_D at 241.3,185.42 net +24V_D
+label / power +24V_E at 43.18,288.29 net +24V_E
+label / power +24V_E at 71.12,288.29 net +24V_E
+label / power +24V_E at 99.06,292.1 net +24V_E
+label / power +24V_E at 187.96,288.29 net +24V_E
+label / power +24V_F at 43.18,229.87 net +24V_F
+label / power +24V_F at 71.12,229.87 net +24V_F
+label / power +24V_F at 241.3,241.3 net +24V_F
+label / power +24V_G at 43.18,334.01 net +24V_G
+label / power +24V_G at 71.12,334.01 net +24V_G
+label / power +24V_G at 99.06,334.01 net +24V_G
+label / power +24V_G at 127,337.82 net +24V_G
+label / power GND at 40.64,137.16 net GND
+label / power GND at 40.64,386.08 net GND
+label / power GND at 43.18,86.36 net GND
+label / power GND at 71.12,49.53 net GND
+label / power GND at 71.12,191.77 net GND
+label / power GND at 71.12,247.65 net GND
+label / power GND at 71.12,306.07 net GND
+label / power GND at 71.12,351.79 net GND
+label / power GND at 96.52,186.69 net GND
+label / power GND at 96.52,242.57 net GND
+label / power GND at 99.06,40.64 net GND
+label / power GND at 99.06,294.64 net GND
+label / power GND at 99.06,351.79 net GND
+label / power GND at 127,340.36 net GND
+label / power GND at 129.54,146.05 net GND
+label / power GND at 129.54,394.97 net GND
+label / power GND at 137.16,95.25 net GND
+label / power GND at 154.94,386.08 net GND
+label / power GND at 157.48,146.05 net GND
+label / power GND at 165.1,86.36 net GND
+label / power GND at 185.42,137.16 net GND
+label / power GND at 215.9,294.64 net GND
+label / power GND at 248.92,306.07 net GND
+label / power GND at 269.24,182.88 net GND
+label / power GND at 269.24,238.76 net GND
+label / power GND at 302.26,191.77 net GND
+label / power GND at 302.26,247.65 net GND
+net +12V class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +12V kind power
+net +12V_C class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +12V_C kind power
+net +24V class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V kind power
+net +24V_A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_A kind power
+net +24V_B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_B kind power
+net +24V_D class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_D kind power
+net +24V_E class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_E kind power
+net +24V_F class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_F kind power
+net +24V_G class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net +24V_G kind power
+net /BRAKE class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /BRAKE kind named
+net /BRAKE_ON class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /BRAKE_ON kind named
+net /FB4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /FB4 kind named
+net /GATE2 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /GH4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /GH4 kind named
+net /GH5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /GH5 kind named
+net /GL4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /GL4 kind named
+net /GL5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /GL5 kind named
+net /HB4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HB4 kind named
+net /HB5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HB5 kind named
+net /HI4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HI4 kind named
+net /HI5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HI5 kind named
+net /HO4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HO4 kind named
+net /HO5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /HO5 kind named
+net /LI4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /LI4 kind named
+net /LI5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /LI5 kind named
+net /LO4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /LO4 kind named
+net /LO5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /LO5 kind named
+net /OUT1A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT1A kind named
+net /OUT1B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT1B kind named
+net /OUT2A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT2A kind named
+net /OUT2B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT2B kind named
+net /OUT3A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT3A kind named
+net /OUT3B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT3B kind named
+net /OUT6A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT6A kind named
+net /OUT6B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT6B kind named
+net /OUT7A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT7A kind named
+net /OUT7B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT7B kind named
+net /OUT8A class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT8A kind named
+net /OUT8B class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /OUT8B kind named
+net /PH4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /PH4 kind named
+net /PH5 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /PH5 kind named
+net /SW4 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /SW4 kind named
+net /VCAP2 class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net /VCAP2 kind named
+net GND class = Default @ sch drv-24_braking_energy.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 470u @ sch drv-24_braking_energy.kicad_sch
+part C1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C1 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C1 unit 1 sheet / uuid d240000c-0000-4000-8000-000000000000 line 326 at 71.12,40.64 rot 0
+part C1 value = text 470u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch drv-24_braking_energy.kicad_sch
+part C2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid d240004f-0000-4000-8000-000000000000 line 483 at 109.22,86.36 rot 0
+part C2 value = text 100n @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C3 field Value = 470u @ sch drv-24_braking_energy.kicad_sch
+part C3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C3 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C3 unit 1 sheet / uuid d2400057-0000-4000-8000-000000000000 line 503 at 137.16,86.36 rot 0
+part C3 value = text 470u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C4 field Value = 220u @ sch drv-24_braking_energy.kicad_sch
+part C4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C4 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C4 unit 1 sheet / uuid d240009e-0000-4000-8000-000000000000 line 670 at 157.48,137.16 rot 0
+part C4 value = text 220u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C5 field Value = 1m @ sch drv-24_braking_energy.kicad_sch
+part C5 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C5 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C5 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C5 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C5 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C5 unit 1 sheet / uuid d24000c7-0000-4000-8000-000000000000 line 771 at 71.12,182.88 rot 0
+part C5 value = text 1m @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C6 field Value = 2.2m @ sch drv-24_braking_energy.kicad_sch
+part C6 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C6 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C6 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C6 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C6 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C6 unit 1 sheet / uuid d2400130-0000-4000-8000-000000000000 line 996 at 71.12,238.76 rot 0
+part C6 value = text 2.2m @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C7 field Value = 470u @ sch drv-24_braking_energy.kicad_sch
+part C7 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C7 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C7 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C7 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C7 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C7 unit 1 sheet / uuid d2400199-0000-4000-8000-000000000000 line 1221 at 71.12,297.18 rot 0
+part C7 value = text 470u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C8 field Value = 470u @ sch drv-24_braking_energy.kicad_sch
+part C8 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C8 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C8 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C8 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C8 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C8 unit 1 sheet / uuid d24001dd-0000-4000-8000-000000000000 line 1385 at 71.12,342.9 rot 0
+part C8 value = text 470u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C9 field Value = 470u @ sch drv-24_braking_energy.kicad_sch
+part C9 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C9 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C9 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C9 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C9 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C9 unit 1 sheet / uuid d240021c-0000-4000-8000-000000000000 line 1532 at 129.54,386.08 rot 0
+part C9 value = text 470u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C14 field Value = 100n @ sch drv-24_braking_energy.kicad_sch
+part C14 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C14 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C14 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C14 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C14 lib Device:C sheet / symbol Device:C
+part C14 unit 1 sheet / uuid d24000f3-0000-4000-8000-000000000000 line 863 at 157.48,182.88 rot 0
+part C14 value = text 100n @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part C15 field Value = 100n @ sch drv-24_braking_energy.kicad_sch
+part C15 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part C15 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part C15 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part C15 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part C15 lib Device:C sheet / symbol Device:C
+part C15 unit 1 sheet / uuid d240015c-0000-4000-8000-000000000000 line 1088 at 157.48,238.76 rot 0
+part C15 value = text 100n @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D1 field Value = SS54 @ sch drv-24_braking_energy.kicad_sch
+part D1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid d2400003-0000-4000-8000-000000000000 line 299 at 43.18,40.64 rot 0
+part D1 value = text SS54 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D2 field Value = SS54 @ sch drv-24_braking_energy.kicad_sch
+part D2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid d24000be-0000-4000-8000-000000000000 line 744 at 43.18,182.88 rot 0
+part D2 value = text SS54 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D3 field Value = SS54 @ sch drv-24_braking_energy.kicad_sch
+part D3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid d2400127-0000-4000-8000-000000000000 line 969 at 43.18,238.76 rot 0
+part D3 value = text SS54 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D4 field Value = SS54 @ sch drv-24_braking_energy.kicad_sch
+part D4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D4 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D4 unit 1 sheet / uuid d2400190-0000-4000-8000-000000000000 line 1194 at 43.18,297.18 rot 0
+part D4 value = text SS54 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D5 field Value = SS54 @ sch drv-24_braking_energy.kicad_sch
+part D5 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D5 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D5 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D5 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D5 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D5 unit 1 sheet / uuid d24001d4-0000-4000-8000-000000000000 line 1358 at 43.18,342.9 rot 0
+part D5 value = text SS54 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D6 field Value = SMBJ26CA @ sch drv-24_braking_energy.kicad_sch
+part D6 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D6 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D6 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D6 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D6 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D6 unit 1 sheet / uuid d24001e6-0000-4000-8000-000000000000 line 1412 at 99.06,342.9 rot 0
+part D6 value = text SMBJ26CA @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D14 field Value = SS36 @ sch drv-24_braking_energy.kicad_sch
+part D14 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D14 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D14 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D14 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D14 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D14 unit 1 sheet / uuid d24000eb-0000-4000-8000-000000000000 line 843 at 129.54,182.88 rot 0
+part D14 value = text SS36 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part D15 field Value = SS36 @ sch drv-24_braking_energy.kicad_sch
+part D15 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part D15 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part D15 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part D15 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part D15 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D15 unit 1 sheet / uuid d2400154-0000-4000-8000-000000000000 line 1068 at 129.54,238.76 rot 0
+part D15 value = text SS36 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part J1 field Value = Supply @ sch drv-24_braking_energy.kicad_sch
+part J1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part J1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part J1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid d2400225-0000-4000-8000-000000000000 line 1559 at 167.64,391.16 rot 0
+part J1 value = text Supply @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part J2 field Value = Motor @ sch drv-24_braking_energy.kicad_sch
+part J2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part J2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part J2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part J2 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J2 unit 1 sheet / uuid d24000b6-0000-4000-8000-000000000000 line 730 at 246.38,137.16 rot 0
+part J2 value = text Motor @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part J3 field Value = Control @ sch drv-24_braking_energy.kicad_sch
+part J3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part J3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part J3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part J3 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J3 unit 1 sheet / uuid d2400232-0000-4000-8000-000000000000 line 1596 at 200.66,386.08 rot 0
+part J3 value = text Control @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part L1 field Value = 10u @ sch drv-24_braking_energy.kicad_sch
+part L1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part L1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part L1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part L1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid d2400086-0000-4000-8000-000000000000 line 610 at 73.66,137.16 rot 0
+part L1 value = text 10u @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M1 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M1 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M1 unit 1 sheet / uuid d2400024-0000-4000-8000-000000000000 line 386 at 160.02,40.64 rot 0
+part M1 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M2 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M2 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M2 unit 1 sheet / uuid d240006f-0000-4000-8000-000000000000 line 563 at 226.06,86.36 rot 0
+part M2 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M4 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M4 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M4 unit 1 sheet / uuid d240011e-0000-4000-8000-000000000000 line 948 at 302.26,182.88 rot 0
+part M4 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M5 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M5 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M5 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M5 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M5 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M5 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M5 unit 1 sheet / uuid d2400187-0000-4000-8000-000000000000 line 1173 at 302.26,238.76 rot 0
+part M5 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M6 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M6 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M6 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M6 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M6 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M6 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M6 unit 1 sheet / uuid d24001b1-0000-4000-8000-000000000000 line 1281 at 160.02,297.18 rot 0
+part M6 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M7 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M7 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M7 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M7 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M7 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M7 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M7 unit 1 sheet / uuid d24001fe-0000-4000-8000-000000000000 line 1472 at 187.96,342.9 rot 0
+part M7 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part M8 field Value = "24V DC" @ sch drv-24_braking_energy.kicad_sch
+part M8 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part M8 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part M8 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part M8 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part M8 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M8 unit 1 sheet / uuid d2400215-0000-4000-8000-000000000000 line 1519 at 101.6,386.08 rot 0
+part M8 value = qty 24 V @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q1 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid d2400043-0000-4000-8000-000000000000 line 453 at 88.9,86.36 rot 0
+part Q1 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q2 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid d2400108-0000-4000-8000-000000000000 line 902 at 254,182.88 rot 0
+part Q2 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q3 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid d2400113-0000-4000-8000-000000000000 line 925 at 281.94,182.88 rot 0
+part Q3 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q4 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q4 unit 1 sheet / uuid d2400171-0000-4000-8000-000000000000 line 1127 at 254,238.76 rot 0
+part Q4 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q5 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q5 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q5 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q5 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q5 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q5 unit 1 sheet / uuid d240017c-0000-4000-8000-000000000000 line 1150 at 281.94,238.76 rot 0
+part Q5 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part Q6 field Value = IRLZ44N @ sch drv-24_braking_energy.kicad_sch
+part Q6 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part Q6 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part Q6 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part Q6 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q6 unit 1 sheet / uuid d24001c0-0000-4000-8000-000000000000 line 1314 at 228.6,294.64 rot 0
+part Q6 value = text IRLZ44N @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R1 field Value = 140k @ sch drv-24_braking_energy.kicad_sch
+part R1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d240008e-0000-4000-8000-000000000000 line 630 at 101.6,137.16 rot 0
+part R1 value = text 140k @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch drv-24_braking_energy.kicad_sch
+part R2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d2400096-0000-4000-8000-000000000000 line 650 at 129.54,137.16 rot 0
+part R2 value = text 10k @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R3 field Value = 10 @ sch drv-24_braking_energy.kicad_sch
+part R3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d24001b8-0000-4000-8000-000000000000 line 1294 at 187.96,297.18 rot 0
+part R3 value = text 10 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R4 field Value = 100k @ sch drv-24_braking_energy.kicad_sch
+part R4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d24001cb-0000-4000-8000-000000000000 line 1337 at 248.92,297.18 rot 0
+part R4 value = text 100k @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R14 field Value = 10 @ sch drv-24_braking_energy.kicad_sch
+part R14 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R14 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R14 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R14 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid d24000fa-0000-4000-8000-000000000000 line 876 at 185.42,182.88 rot 0
+part R14 value = text 10 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R15 field Value = 10 @ sch drv-24_braking_energy.kicad_sch
+part R15 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R15 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R15 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R15 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid d2400163-0000-4000-8000-000000000000 line 1101 at 185.42,238.76 rot 0
+part R15 value = text 10 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R24 field Value = 10 @ sch drv-24_braking_energy.kicad_sch
+part R24 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R24 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R24 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R24 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R24 lib Device:R sheet / symbol Device:R
+part R24 unit 1 sheet / uuid d2400101-0000-4000-8000-000000000000 line 889 at 213.36,182.88 rot 0
+part R24 value = text 10 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part R25 field Value = 10 @ sch drv-24_braking_energy.kicad_sch
+part R25 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part R25 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part R25 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part R25 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part R25 lib Device:R sheet / symbol Device:R
+part R25 unit 1 sheet / uuid d240016a-0000-4000-8000-000000000000 line 1114 at 213.36,238.76 rot 0
+part R25 value = text 10 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U1 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U1 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U1 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U1 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U1 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U1 unit 1 sheet / uuid d2400015-0000-4000-8000-000000000000 line 353 at 116.84,40.64 rot 0
+part U1 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U2 field Value = LM74700 @ sch drv-24_braking_energy.kicad_sch
+part U2 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U2 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U2 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U2 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U2 lib T:LM74700 sheet / symbol T:LM74700
+part U2 unit 1 sheet / uuid d240002c-0000-4000-8000-000000000000 line 400 at 55.88,86.36 rot 0
+part U2 value = text LM74700 @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U3 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U3 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U3 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U3 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U3 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U3 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U3 unit 1 sheet / uuid d2400060-0000-4000-8000-000000000000 line 530 at 182.88,86.36 rot 0
+part U3 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U4 field Value = Buck_Test @ sch drv-24_braking_energy.kicad_sch
+part U4 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U4 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U4 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U4 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U4 unit 1 sheet / uuid d2400077-0000-4000-8000-000000000000 line 577 at 55.88,139.7 rot 0
+part U4 value = text Buck_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U5 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U5 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U5 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U5 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U5 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U5 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U5 unit 1 sheet / uuid d24000a7-0000-4000-8000-000000000000 line 697 at 203.2,137.16 rot 0
+part U5 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U6 field Value = LM5109B @ sch drv-24_braking_energy.kicad_sch
+part U6 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U6 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U6 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U6 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U6 lib Driver_FET:LM5109B sheet / symbol Driver_FET:LM5109B
+part U6 unit 1 sheet / uuid d24000d0-0000-4000-8000-000000000000 line 798 at 121.92,187.96 rot 0
+part U6 value = text LM5109B @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U7 field Value = LM5109B @ sch drv-24_braking_energy.kicad_sch
+part U7 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U7 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U7 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U7 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U7 lib Driver_FET:LM5109B sheet / symbol Driver_FET:LM5109B
+part U7 unit 1 sheet / uuid d2400139-0000-4000-8000-000000000000 line 1023 at 121.92,243.84 rot 0
+part U7 value = text LM5109B @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U8 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U8 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U8 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U8 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U8 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U8 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U8 unit 1 sheet / uuid d24001a2-0000-4000-8000-000000000000 line 1248 at 116.84,294.64 rot 0
+part U8 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U9 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U9 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U9 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U9 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U9 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U9 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U9 unit 1 sheet / uuid d24001ef-0000-4000-8000-000000000000 line 1439 at 144.78,340.36 rot 0
+part U9 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+part U10 field Value = HBridge_Test @ sch drv-24_braking_energy.kicad_sch
+part U10 flag dnp = no @ sch drv-24_braking_energy.kicad_sch
+part U10 flag exclude_from_sim = no @ sch drv-24_braking_energy.kicad_sch
+part U10 flag in_bom = yes @ sch drv-24_braking_energy.kicad_sch
+part U10 flag on_board = yes @ sch drv-24_braking_energy.kicad_sch
+part U10 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
+part U10 unit 1 sheet / uuid d2400206-0000-4000-8000-000000000000 line 1486 at 58.42,386.08 rot 0
+part U10 value = text HBridge_Test @ sch drv-24_braking_energy.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +24V_A
+pin C1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C2 1 name "" unit 1 net /VCAP2
+pin C2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C2 2 name "" unit 1 net +24V
+pin C2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C3 1 name "" unit 1 net +24V_B
+pin C3 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C4 1 name "" unit 1 net +12V_C
+pin C4 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C5 1 name "" unit 1 net +24V_D
+pin C5 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C6 1 name "" unit 1 net +24V_F
+pin C6 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C7 1 name "" unit 1 net +24V_E
+pin C7 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C8 1 name "" unit 1 net +24V_G
+pin C8 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C9 1 name "" unit 1 net +24V
+pin C9 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C14 1 name "" unit 1 net /HB4
+pin C14 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C14 2 name "" unit 1 net /PH4
+pin C14 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C15 1 name "" unit 1 net /HB5
+pin C15 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin C15 2 name "" unit 1 net /PH5
+pin C15 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D1 1 name K unit 1 net +24V_A
+pin D1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D1 2 name A unit 1 net +24V
+pin D1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D2 1 name K unit 1 net +24V_D
+pin D2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D2 2 name A unit 1 net +24V
+pin D2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D3 1 name K unit 1 net +24V_F
+pin D3 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D3 2 name A unit 1 net +24V
+pin D3 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D4 1 name K unit 1 net +24V_E
+pin D4 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D4 2 name A unit 1 net +24V
+pin D4 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D5 1 name K unit 1 net +24V_G
+pin D5 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D5 2 name A unit 1 net +24V
+pin D5 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D6 1 name A1 unit 1 net +24V_G
+pin D6 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D6 2 name A2 unit 1 net GND
+pin D6 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D14 1 name K unit 1 net /HB4
+pin D14 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D14 2 name A unit 1 net +12V
+pin D14 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D15 1 name K unit 1 net /HB5
+pin D15 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin D15 2 name A unit 1 net +12V
+pin D15 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +12V
+pin J1 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /OUT3A
+pin J2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /OUT3B
+pin J2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /HI4
+pin J3 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /LI4
+pin J3 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /HI5
+pin J3 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /LI5
+pin J3 4 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /BRAKE_ON
+pin J3 5 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin L1 1 name "" unit 1 net /SW4
+pin L1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin L1 2 name "" unit 1 net +12V_C
+pin L1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M1 1 name + unit 1 net /OUT1A
+pin M1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M1 2 name - unit 1 net /OUT1B
+pin M1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M2 1 name + unit 1 net /OUT2A
+pin M2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M2 2 name - unit 1 net /OUT2B
+pin M2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M4 1 name + unit 1 net /PH4
+pin M4 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M4 2 name - unit 1 net GND
+pin M4 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M5 1 name + unit 1 net /PH5
+pin M5 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M5 2 name - unit 1 net GND
+pin M5 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M6 1 name + unit 1 net /OUT6A
+pin M6 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M6 2 name - unit 1 net /OUT6B
+pin M6 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M7 1 name + unit 1 net /OUT7A
+pin M7 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M7 2 name - unit 1 net /OUT7B
+pin M7 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M8 1 name + unit 1 net /OUT8A
+pin M8 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin M8 2 name - unit 1 net /OUT8B
+pin M8 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q1 1 name G unit 1 net /GATE2
+pin Q1 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q1 2 name S unit 1 net +24V
+pin Q1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q1 3 name D unit 1 net +24V_B
+pin Q1 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q2 1 name G unit 1 net /GH4
+pin Q2 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q2 2 name S unit 1 net /PH4
+pin Q2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q2 3 name D unit 1 net +24V_D
+pin Q2 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q3 1 name G unit 1 net /GL4
+pin Q3 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q3 3 name D unit 1 net /PH4
+pin Q3 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q4 1 name G unit 1 net /GH5
+pin Q4 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q4 2 name S unit 1 net /PH5
+pin Q4 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q4 3 name D unit 1 net +24V_F
+pin Q4 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q5 1 name G unit 1 net /GL5
+pin Q5 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q5 2 name S unit 1 net GND
+pin Q5 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q5 3 name D unit 1 net /PH5
+pin Q5 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q6 1 name G unit 1 net /BRAKE_ON
+pin Q6 1 type = input @ sch drv-24_braking_energy.kicad_sch
+pin Q6 2 name S unit 1 net GND
+pin Q6 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin Q6 3 name D unit 1 net /BRAKE
+pin Q6 3 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R1 1 name "" unit 1 net +12V_C
+pin R1 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R1 2 name "" unit 1 net /FB4
+pin R1 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R2 1 name "" unit 1 net /FB4
+pin R2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R3 1 name "" unit 1 net +24V_E
+pin R3 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R3 2 name "" unit 1 net /BRAKE
+pin R3 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R4 1 name "" unit 1 net /BRAKE_ON
+pin R4 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R14 1 name "" unit 1 net /HO4
+pin R14 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R14 2 name "" unit 1 net /GH4
+pin R14 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R15 1 name "" unit 1 net /HO5
+pin R15 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R15 2 name "" unit 1 net /GH5
+pin R15 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R24 1 name "" unit 1 net /LO4
+pin R24 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R24 2 name "" unit 1 net /GL4
+pin R24 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R25 1 name "" unit 1 net /LO5
+pin R25 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin R25 2 name "" unit 1 net /GL5
+pin R25 2 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U1 1 name VM unit 1 net +24V_A
+pin U1 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U1 3 name OUT1 unit 1 net /OUT1A
+pin U1 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U1 4 name OUT2 unit 1 net /OUT1B
+pin U1 4 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U2 1 name VCAP unit 1 net /VCAP2
+pin U2 1 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U2 3 name EN unit 1 net +24V
+pin U2 3 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U2 4 name CATHODE unit 1 net +24V_B
+pin U2 4 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U2 5 name GATE unit 1 net /GATE2
+pin U2 5 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U2 6 name ANODE unit 1 net +24V
+pin U2 6 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U3 1 name VM unit 1 net +24V_B
+pin U3 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U3 3 name OUT1 unit 1 net /OUT2A
+pin U3 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U3 4 name OUT2 unit 1 net /OUT2B
+pin U3 4 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U4 1 name VIN unit 1 net +24V
+pin U4 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U4 3 name SW unit 1 net /SW4
+pin U4 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U4 4 name FB unit 1 net /FB4
+pin U4 4 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U5 1 name VM unit 1 net +12V_C
+pin U5 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U5 3 name OUT1 unit 1 net /OUT3A
+pin U5 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U5 4 name OUT2 unit 1 net /OUT3B
+pin U5 4 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U6 1 name VDD unit 1 net +12V
+pin U6 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U6 2 name HI unit 1 net /HI4
+pin U6 2 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U6 3 name LI unit 1 net /LI4
+pin U6 3 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U6 4 name VSS unit 1 net GND
+pin U6 4 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U6 5 name LO unit 1 net /LO4
+pin U6 5 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U6 6 name HS unit 1 net /PH4
+pin U6 6 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U6 7 name HO unit 1 net /HO4
+pin U6 7 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U6 8 name HB unit 1 net /HB4
+pin U6 8 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U7 1 name VDD unit 1 net +12V
+pin U7 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U7 2 name HI unit 1 net /HI5
+pin U7 2 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U7 3 name LI unit 1 net /LI5
+pin U7 3 type = input @ sch drv-24_braking_energy.kicad_sch
+pin U7 4 name VSS unit 1 net GND
+pin U7 4 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U7 5 name LO unit 1 net /LO5
+pin U7 5 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U7 6 name HS unit 1 net /PH5
+pin U7 6 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U7 7 name HO unit 1 net /HO5
+pin U7 7 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U7 8 name HB unit 1 net /HB5
+pin U7 8 type = passive @ sch drv-24_braking_energy.kicad_sch
+pin U8 1 name VM unit 1 net +24V_E
+pin U8 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U8 3 name OUT1 unit 1 net /OUT6A
+pin U8 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U8 4 name OUT2 unit 1 net /OUT6B
+pin U8 4 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U9 1 name VM unit 1 net +24V_G
+pin U9 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U9 3 name OUT1 unit 1 net /OUT7A
+pin U9 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U9 4 name OUT2 unit 1 net /OUT7B
+pin U9 4 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U10 1 name VM unit 1 net +24V
+pin U10 1 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch drv-24_braking_energy.kicad_sch
+pin U10 3 name OUT1 unit 1 net /OUT8A
+pin U10 3 type = output @ sch drv-24_braking_energy.kicad_sch
+pin U10 4 name OUT2 unit 1 net /OUT8B
+pin U10 4 type = output @ sch drv-24_braking_energy.kicad_sch
+sheet / name "" file drv-24_braking_energy.kicad_sch uuid /
+source file drv-24_braking_energy.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:Screw_Terminal_01x02 description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Reference J
+symbol Connector:Screw_Terminal_01x02 field Value Screw_Terminal_01x02
+symbol Connector:Screw_Terminal_01x02 hash 8d7f0f4e77ca8972
+symbol Connector:Screw_Terminal_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Screw_Terminal_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Screw_Terminal_01x02 units 1
+symbol Connector_Generic:Conn_01x03 description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 674cec87f5e4478a
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference U
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 4d4fbaabbea8394e
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:C_Polarized description "Polarized capacitor"
+symbol Device:C_Polarized field Description "Polarized capacitor"
+symbol Device:C_Polarized field Reference C
+symbol Device:C_Polarized field Value C_Polarized
+symbol Device:C_Polarized hash 4715d104940be009
+symbol Device:C_Polarized pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:D_TVS description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Reference D
+symbol Device:D_TVS field Value D_TVS
+symbol Device:D_TVS hash d86434bc9ce9380c
+symbol Device:D_TVS pin 1 unit 1 body 1 name A1 type passive style line
+symbol Device:D_TVS pin 2 unit 1 body 1 name A2 type passive style line
+symbol Device:D_TVS units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Driver_FET:LM5109B description "Half-bridge gate driver"
+symbol Driver_FET:LM5109B field Description "Half-bridge gate driver"
+symbol Driver_FET:LM5109B field Reference U
+symbol Driver_FET:LM5109B field Value LM5109B
+symbol Driver_FET:LM5109B hash 59c18bd69f171bc7
+symbol Driver_FET:LM5109B pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Driver_FET:LM5109B pin 2 unit 1 body 1 name HI type input style line
+symbol Driver_FET:LM5109B pin 3 unit 1 body 1 name LI type input style line
+symbol Driver_FET:LM5109B pin 4 unit 1 body 1 name VSS type power_in style line
+symbol Driver_FET:LM5109B pin 5 unit 1 body 1 name LO type output style line
+symbol Driver_FET:LM5109B pin 6 unit 1 body 1 name HS type passive style line
+symbol Driver_FET:LM5109B pin 7 unit 1 body 1 name HO type output style line
+symbol Driver_FET:LM5109B pin 8 unit 1 body 1 name HB type passive style line
+symbol Driver_FET:LM5109B units 1
+symbol Driver_Motor:HBridge_Test description "Dual half-bridge motor driver"
+symbol Driver_Motor:HBridge_Test field Description "Dual half-bridge motor driver"
+symbol Driver_Motor:HBridge_Test field Reference U
+symbol Driver_Motor:HBridge_Test field Value HBridge_Test
+symbol Driver_Motor:HBridge_Test hash c1fb0430bcd6da85
+symbol Driver_Motor:HBridge_Test pin 1 unit 1 body 1 name VM type power_in style line
+symbol Driver_Motor:HBridge_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Driver_Motor:HBridge_Test pin 3 unit 1 body 1 name OUT1 type output style line
+symbol Driver_Motor:HBridge_Test pin 4 unit 1 body 1 name OUT2 type output style line
+symbol Driver_Motor:HBridge_Test units 1
+symbol Motor:Motor_DC description "DC Motor"
+symbol Motor:Motor_DC field Description "DC Motor"
+symbol Motor:Motor_DC field Reference M
+symbol Motor:Motor_DC field Value Motor_DC
+symbol Motor:Motor_DC hash 202ed1e672fc89ef
+symbol Motor:Motor_DC pin 1 unit 1 body 1 name + type passive style line
+symbol Motor:Motor_DC pin 2 unit 1 body 1 name - type passive style line
+symbol Motor:Motor_DC units 1
+symbol Regulator_Switching:Buck_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash 33a0a7d5b33c953d
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol T:LM74700 description "Ideal diode controller, reverse battery protection"
+symbol T:LM74700 field Description "Ideal diode controller, reverse battery protection"
+symbol T:LM74700 field Reference U
+symbol T:LM74700 field Value LM74700
+symbol T:LM74700 hash e3202bbd8bd90bee
+symbol T:LM74700 pin 1 unit 1 body 1 name VCAP type passive style line
+symbol T:LM74700 pin 2 unit 1 body 1 name GND type power_in style line
+symbol T:LM74700 pin 3 unit 1 body 1 name EN type input style line
+symbol T:LM74700 pin 4 unit 1 body 1 name CATHODE type passive style line
+symbol T:LM74700 pin 5 unit 1 body 1 name GATE type output style line
+symbol T:LM74700 pin 6 unit 1 body 1 name ANODE type power_in style line
+symbol T:LM74700 units 1
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+12V_C description "Power symbol +12V_C"
+symbol power:+12V_C field Description "Power symbol +12V_C"
+symbol power:+12V_C field Reference "#PWR"
+symbol power:+12V_C field Value +12V_C
+symbol power:+12V_C hash 4f2c72e291503192
+symbol power:+12V_C pin 1 unit 1 body 1 name +12V_C type power_in style line
+symbol power:+12V_C units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 62e37999fe76aae9
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:+24V_A description "Power symbol +24V_A"
+symbol power:+24V_A field Description "Power symbol +24V_A"
+symbol power:+24V_A field Reference "#PWR"
+symbol power:+24V_A field Value +24V_A
+symbol power:+24V_A hash 0a473d23571a1170
+symbol power:+24V_A pin 1 unit 1 body 1 name +24V_A type power_in style line
+symbol power:+24V_A units 1 power global
+symbol power:+24V_B description "Power symbol +24V_B"
+symbol power:+24V_B field Description "Power symbol +24V_B"
+symbol power:+24V_B field Reference "#PWR"
+symbol power:+24V_B field Value +24V_B
+symbol power:+24V_B hash ddae1514261775da
+symbol power:+24V_B pin 1 unit 1 body 1 name +24V_B type power_in style line
+symbol power:+24V_B units 1 power global
+symbol power:+24V_D description "Power symbol +24V_D"
+symbol power:+24V_D field Description "Power symbol +24V_D"
+symbol power:+24V_D field Reference "#PWR"
+symbol power:+24V_D field Value +24V_D
+symbol power:+24V_D hash d4a851a1b21d6744
+symbol power:+24V_D pin 1 unit 1 body 1 name +24V_D type power_in style line
+symbol power:+24V_D units 1 power global
+symbol power:+24V_E description "Power symbol +24V_E"
+symbol power:+24V_E field Description "Power symbol +24V_E"
+symbol power:+24V_E field Reference "#PWR"
+symbol power:+24V_E field Value +24V_E
+symbol power:+24V_E hash 2b7d2197362daa2d
+symbol power:+24V_E pin 1 unit 1 body 1 name +24V_E type power_in style line
+symbol power:+24V_E units 1 power global
+symbol power:+24V_F description "Power symbol +24V_F"
+symbol power:+24V_F field Description "Power symbol +24V_F"
+symbol power:+24V_F field Reference "#PWR"
+symbol power:+24V_F field Value +24V_F
+symbol power:+24V_F hash c288994b5470f586
+symbol power:+24V_F pin 1 unit 1 body 1 name +24V_F type power_in style line
+symbol power:+24V_F units 1 power global
+symbol power:+24V_G description "Power symbol +24V_G"
+symbol power:+24V_G field Description "Power symbol +24V_G"
+symbol power:+24V_G field Reference "#PWR"
+symbol power:+24V_G field Value +24V_G
+symbol power:+24V_G hash 75f36ed38529caef
+symbol power:+24V_G pin 1 unit 1 body 1 name +24V_G type power_in style line
+symbol power:+24V_G units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

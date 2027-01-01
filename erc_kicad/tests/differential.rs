@@ -115,6 +115,15 @@ kicad /Sub/X.DP R12.2
 kicad /X.DP R2.1
 ",
     },
+    Known {
+        root: "test_schematics/sources/name-12_reused_sheets/name-12_reused_sheets.kicad_sch",
+        version: 10,
+        kicad: "10",
+        bug: "none: two instances of the sheet give their parts the same designators on purpose. The model has one part \
+              for each designator, so the second instance's pins are those of the first (NET-39)",
+        diff: "kicad /CH4/MID C1_C.1 R1_C.2 R2_C.1
+",
+    },
 ];
 
 /// A net difference as text, one net per line

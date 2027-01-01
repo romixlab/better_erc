@@ -1,0 +1,642 @@
+board dbg-25_two_hosts
+label / local +3V3 at 43.18,68.58 net /+3V3
+label / local +3V3 at 43.18,134.62 net /+3V3
+label / local +3V3 at 43.18,165.1 net /+3V3
+label / local +3V3 at 44.45,33.02 net /+3V3
+label / local +3V3 at 44.45,99.06 net /+3V3
+label / local +3V3 at 86.36,68.58 net /+3V3
+label / local +3V3 at 86.36,134.62 net /+3V3
+label / local +3V3 at 86.36,165.1 net /+3V3
+label / local +3V3 at 87.63,33.02 net /+3V3
+label / local +3V3 at 87.63,99.06 net /+3V3
+label / local +3V3 at 127,68.58 net /+3V3
+label / local +3V3 at 129.54,33.02 net /+3V3
+label / local +3V3 at 129.54,99.06 net /+3V3
+label / local +3V3 at 157.48,165.1 net /+3V3
+label / local GND at 43.18,71.12 net /GND
+label / local GND at 43.18,137.16 net /GND
+label / local GND at 43.18,167.64 net /GND
+label / local GND at 44.45,35.56 net /GND
+label / local GND at 44.45,101.6 net /GND
+label / local GND at 86.36,71.12 net /GND
+label / local GND at 86.36,137.16 net /GND
+label / local GND at 86.36,167.64 net /GND
+label / local GND at 87.63,35.56 net /GND
+label / local GND at 87.63,101.6 net /GND
+label / local GND at 127,71.12 net /GND
+label / local GND at 127,167.64 net /GND
+label / local GND at 129.54,35.56 net /GND
+label / local GND at 129.54,101.6 net /GND
+label / local GND at 157.48,167.64 net /GND
+label / local GND at 160.02,76.2 net /GND
+label / local GND at 162.56,40.64 net /GND
+label / local RX_3 at 43.18,76.2 net /RX_3
+label / local RX_3 at 86.36,78.74 net /RX_3
+label / local RX_3 at 127,73.66 net /RX_3
+label / local RX_7 at 43.18,142.24 net /RX_7
+label / local RX_7 at 86.36,144.78 net /RX_7
+label / local RX_7 at 127,134.62 net /RX_7
+label / local RX_9 at 43.18,172.72 net /RX_9
+label / local RX_9 at 86.36,175.26 net /RX_9
+label / local TCK_1 at 44.45,38.1 net /TCK_1
+label / local TCK_1 at 87.63,43.18 net /TCK_1
+label / local TCK_1 at 129.54,38.1 net /TCK_1
+label / local TCK_5 at 44.45,104.14 net /TCK_5
+label / local TCK_5 at 129.54,104.14 net /TCK_5
+label / local TCK_5 at 162.56,110.49 net /TCK_5
+label / local TCK_6 at 87.63,109.22 net /TCK_6
+label / local TCK_6 at 162.56,102.87 net /TCK_6
+label / local TDI_1 at 44.45,43.18 net /TDI_1
+label / local TDI_1 at 87.63,45.72 net /TDI_1
+label / local TDI_1 at 129.54,43.18 net /TDI_1
+label / local TDI_5 at 44.45,109.22 net /TDI_5
+label / local TDI_5 at 129.54,109.22 net /TDI_5
+label / local TDI_5 at 182.88,110.49 net /TDI_5
+label / local TDI_6 at 87.63,111.76 net /TDI_6
+label / local TDI_6 at 182.88,102.87 net /TDI_6
+label / local TDO_1 at 44.45,45.72 net /TDO_1
+label / local TDO_1 at 87.63,48.26 net /TDO_1
+label / local TDO_1 at 129.54,45.72 net /TDO_1
+label / local TDO_5 at 44.45,111.76 net /TDO_5
+label / local TDO_5 at 129.54,111.76 net /TDO_5
+label / local TDO_5 at 203.2,110.49 net /TDO_5
+label / local TDO_6 at 87.63,114.3 net /TDO_6
+label / local TDO_6 at 203.2,102.87 net /TDO_6
+label / local TMS_1 at 44.45,40.64 net /TMS_1
+label / local TMS_1 at 87.63,50.8 net /TMS_1
+label / local TMS_1 at 129.54,40.64 net /TMS_1
+label / local TMS_5 at 44.45,106.68 net /TMS_5
+label / local TMS_5 at 129.54,106.68 net /TMS_5
+label / local TMS_5 at 223.52,110.49 net /TMS_5
+label / local TMS_6 at 87.63,116.84 net /TMS_6
+label / local TMS_6 at 223.52,102.87 net /TMS_6
+label / local TX_3 at 43.18,73.66 net /TX_3
+label / local TX_3 at 86.36,81.28 net /TX_3
+label / local TX_3 at 127,76.2 net /TX_3
+label / local TX_7 at 43.18,139.7 net /TX_7
+label / local TX_7 at 86.36,147.32 net /TX_7
+label / local TX_7 at 152.4,134.62 net /TX_7
+label / local TX_9 at 43.18,170.18 net /TX_9
+label / local TX_9 at 86.36,177.8 net /TX_9
+label / local TX_9 at 127,165.1 net /TX_9
+label / local USB_N1 at 87.63,40.64 net /USB_N1
+label / local USB_N1 at 162.56,35.56 net /USB_N1
+label / local USB_N2 at 86.36,76.2 net /USB_N2
+label / local USB_N2 at 160.02,71.12 net /USB_N2
+label / local USB_N3 at 87.63,106.68 net /USB_N3
+label / local USB_N4 at 86.36,142.24 net /USB_N4
+label / local USB_N5 at 86.36,172.72 net /USB_N5
+label / local USB_P1 at 87.63,38.1 net /USB_P1
+label / local USB_P1 at 162.56,38.1 net /USB_P1
+label / local USB_P2 at 86.36,73.66 net /USB_P2
+label / local USB_P2 at 160.02,73.66 net /USB_P2
+label / local USB_P3 at 87.63,104.14 net /USB_P3
+label / local USB_P4 at 86.36,139.7 net /USB_P4
+label / local USB_P5 at 86.36,170.18 net /USB_P5
+label / local VBUS at 160.02,68.58 net /VBUS
+label / local VBUS at 162.56,33.02 net /VBUS
+net /+3V3 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /GND kind named
+net /RX_3 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /RX_3 kind named
+net /RX_7 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /RX_7 kind named
+net /RX_9 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /RX_9 kind named
+net /TCK_1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TCK_1 kind named
+net /TCK_5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TCK_5 kind named
+net /TCK_6 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TCK_6 kind named
+net /TDI_1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDI_1 kind named
+net /TDI_5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDI_5 kind named
+net /TDI_6 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDI_6 kind named
+net /TDO_1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDO_1 kind named
+net /TDO_5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDO_5 kind named
+net /TDO_6 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TDO_6 kind named
+net /TMS_1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TMS_1 kind named
+net /TMS_5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TMS_5 kind named
+net /TMS_6 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TMS_6 kind named
+net /TX_3 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TX_3 kind named
+net /TX_7 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TX_7 kind named
+net /TX_9 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /TX_9 kind named
+net /USB_N1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_N1 kind named
+net /USB_N2 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_N2 kind named
+net /USB_N3 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_N3 kind named
+net /USB_N4 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_N4 kind named
+net /USB_N5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_N5 kind named
+net /USB_P1 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_P1 kind named
+net /USB_P2 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_P2 kind named
+net /USB_P3 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_P3 kind named
+net /USB_P4 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_P4 kind named
+net /USB_P5 class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /USB_P5 kind named
+net /VBUS class = Default @ sch dbg-25_two_hosts.kicad_sch note "effective net class"
+net /VBUS kind named
+part J1 field Value = JTAG @ sch dbg-25_two_hosts.kicad_sch
+part J1 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J1 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J1 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid db250000-0000-4000-8000-00000000001f line 209 at 142.24,38.1 rot 0
+part J1 value = text JTAG @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J2 field Value = UART @ sch dbg-25_two_hosts.kicad_sch
+part J2 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J2 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J2 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid db250000-0000-4000-8000-00000000004b line 273 at 139.7,71.12 rot 0
+part J2 value = text UART @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J3 field Value = JTAG @ sch dbg-25_two_hosts.kicad_sch
+part J3 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J3 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J3 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J3 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J3 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J3 unit 1 sheet / uuid db250000-0000-4000-8000-00000000007b line 341 at 142.24,104.14 rot 0
+part J3 value = text JTAG @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J5 field Value = LOG @ sch dbg-25_two_hosts.kicad_sch
+part J5 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J5 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J5 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J5 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000ce line 479 at 139.7,165.1 rot 0
+part J5 value = text LOG @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J11 field Value = USB_B @ sch dbg-25_two_hosts.kicad_sch
+part J11 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J11 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J11 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J11 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J11 lib Connector:USB_B sheet / symbol Connector:USB_B
+part J11 unit 1 sheet / uuid db250000-0000-4000-8000-00000000002c line 227 at 175.26,35.56 rot 0
+part J11 value = text USB_B @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J12 field Value = USB_B @ sch dbg-25_two_hosts.kicad_sch
+part J12 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J12 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J12 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J12 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J12 lib Connector:USB_B sheet / symbol Connector:USB_B
+part J12 unit 1 sheet / uuid db250000-0000-4000-8000-000000000054 line 287 at 172.72,71.12 rot 0
+part J12 value = text USB_B @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part J13 field Value = PWR @ sch dbg-25_two_hosts.kicad_sch
+part J13 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part J13 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part J13 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part J13 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part J13 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J13 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000d3 line 489 at 170.18,165.1 rot 0
+part J13 value = text PWR @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part R1 field Value = 0R @ sch dbg-25_two_hosts.kicad_sch
+part R1 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part R1 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part R1 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part R1 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid db250000-0000-4000-8000-000000000088 line 359 at 162.56,106.68 rot 0
+part R1 value = qty 0 ohm @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part R2 field Value = 0R @ sch dbg-25_two_hosts.kicad_sch
+part R2 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part R2 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part R2 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part R2 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid db250000-0000-4000-8000-00000000008d line 369 at 182.88,106.68 rot 0
+part R2 value = qty 0 ohm @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part R3 field Value = 0R @ sch dbg-25_two_hosts.kicad_sch
+part R3 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part R3 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part R3 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part R3 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid db250000-0000-4000-8000-000000000092 line 379 at 203.2,106.68 rot 0
+part R3 value = qty 0 ohm @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part R4 field Value = 0R @ sch dbg-25_two_hosts.kicad_sch
+part R4 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part R4 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part R4 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part R4 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid db250000-0000-4000-8000-000000000097 line 389 at 223.52,106.68 rot 0
+part R4 value = qty 0 ohm @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part TP1 field Value = RX @ sch dbg-25_two_hosts.kicad_sch
+part TP1 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part TP1 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part TP1 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000b2 line 431 at 134.62,134.62 rot 0
+part TP1 value = text RX @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part TP2 field Value = TX @ sch dbg-25_two_hosts.kicad_sch
+part TP2 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part TP2 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part TP2 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part TP2 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part TP2 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP2 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000b5 line 439 at 160.02,134.62 rot 0
+part TP2 value = text TX @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U1 field Value = EX300 @ sch dbg-25_two_hosts.kicad_sch
+part U1 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U1 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U1 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U1 lib FPGA_Fixture:EX300 sheet / symbol FPGA_Fixture:EX300
+part U1 unit 1 sheet / uuid db250000-0000-4000-8000-000000000001 line 169 at 67.31,38.1 rot 0
+part U1 value = text EX300 @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U2 field Value = FT2232HQ @ sch dbg-25_two_hosts.kicad_sch
+part U2 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U2 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U2 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U2 lib Interface_USB:FT2232HQ sheet / symbol Interface_USB:FT2232HQ
+part U2 unit 1 sheet / uuid db250000-0000-4000-8000-00000000000e line 187 at 110.49,40.64 rot 0
+part U2 value = text FT2232HQ @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U3 field Value = MCU_UART @ sch dbg-25_two_hosts.kicad_sch
+part U3 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U3 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U3 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U3 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U3 lib MCU_Fixture:MCU_UART sheet / symbol MCU_Fixture:MCU_UART
+part U3 unit 1 sheet / uuid db250000-0000-4000-8000-000000000035 line 241 at 66.04,71.12 rot 0
+part U3 value = text MCU_UART @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U4 field Value = CP2102N @ sch dbg-25_two_hosts.kicad_sch
+part U4 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U4 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U4 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U4 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U4 lib Interface_USB:CP2102N sheet / symbol Interface_USB:CP2102N
+part U4 unit 1 sheet / uuid db250000-0000-4000-8000-00000000003e line 255 at 109.22,73.66 rot 0
+part U4 value = text CP2102N @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U5 field Value = EX300 @ sch dbg-25_two_hosts.kicad_sch
+part U5 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U5 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U5 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U5 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U5 lib FPGA_Fixture:EX300 sheet / symbol FPGA_Fixture:EX300
+part U5 unit 1 sheet / uuid db250000-0000-4000-8000-00000000005d line 301 at 67.31,104.14 rot 0
+part U5 value = text EX300 @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U6 field Value = FT2232HQ @ sch dbg-25_two_hosts.kicad_sch
+part U6 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U6 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U6 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U6 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U6 lib Interface_USB:FT2232HQ sheet / symbol Interface_USB:FT2232HQ
+part U6 unit 1 sheet / uuid db250000-0000-4000-8000-00000000006a line 319 at 110.49,106.68 rot 0
+part U6 value = text FT2232HQ @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U7 field Value = MCU_UART @ sch dbg-25_two_hosts.kicad_sch
+part U7 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U7 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U7 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U7 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U7 lib MCU_Fixture:MCU_UART sheet / symbol MCU_Fixture:MCU_UART
+part U7 unit 1 sheet / uuid db250000-0000-4000-8000-00000000009c line 399 at 66.04,137.16 rot 0
+part U7 value = text MCU_UART @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U8 field Value = CP2102N @ sch dbg-25_two_hosts.kicad_sch
+part U8 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U8 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U8 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U8 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U8 lib Interface_USB:CP2102N sheet / symbol Interface_USB:CP2102N
+part U8 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000a5 line 413 at 109.22,139.7 rot 0
+part U8 value = text CP2102N @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U9 field Value = MCU_UART @ sch dbg-25_two_hosts.kicad_sch
+part U9 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U9 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U9 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U9 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U9 lib MCU_Fixture:MCU_UART sheet / symbol MCU_Fixture:MCU_UART
+part U9 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000b8 line 447 at 66.04,167.64 rot 0
+part U9 value = text MCU_UART @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+part U10 field Value = CP2102N @ sch dbg-25_two_hosts.kicad_sch
+part U10 flag dnp = no @ sch dbg-25_two_hosts.kicad_sch
+part U10 flag exclude_from_sim = no @ sch dbg-25_two_hosts.kicad_sch
+part U10 flag in_bom = yes @ sch dbg-25_two_hosts.kicad_sch
+part U10 flag on_board = yes @ sch dbg-25_two_hosts.kicad_sch
+part U10 lib Interface_USB:CP2102N sheet / symbol Interface_USB:CP2102N
+part U10 unit 1 sheet / uuid db250000-0000-4000-8000-0000000000c1 line 461 at 109.22,170.18 rot 0
+part U10 value = text CP2102N @ sch dbg-25_two_hosts.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /+3V3
+pin J1 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /TCK_1
+pin J1 3 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /TMS_1
+pin J1 4 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /TDI_1
+pin J1 5 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J1 6 name Pin_6 unit 1 net /TDO_1
+pin J1 6 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+3V3
+pin J2 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /RX_3
+pin J2 3 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /TX_3
+pin J2 4 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /+3V3
+pin J3 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /GND
+pin J3 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /TCK_5
+pin J3 3 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /TMS_5
+pin J3 4 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /TDI_5
+pin J3 5 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J3 6 name Pin_6 unit 1 net /TDO_5
+pin J3 6 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /TX_9
+pin J5 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /GND
+pin J5 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J11 1 name VBUS unit 1 net /VBUS
+pin J11 1 type = power_out @ sch dbg-25_two_hosts.kicad_sch
+pin J11 2 name D- unit 1 net /USB_N1
+pin J11 2 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin J11 3 name D+ unit 1 net /USB_P1
+pin J11 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin J11 4 name GND unit 1 net /GND
+pin J11 4 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin J12 1 name VBUS unit 1 net /VBUS
+pin J12 1 type = power_out @ sch dbg-25_two_hosts.kicad_sch
+pin J12 2 name D- unit 1 net /USB_N2
+pin J12 2 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin J12 3 name D+ unit 1 net /USB_P2
+pin J12 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin J12 4 name GND unit 1 net /GND
+pin J12 4 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin J13 1 name Pin_1 unit 1 net /+3V3
+pin J13 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin J13 2 name Pin_2 unit 1 net /GND
+pin J13 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R1 1 name "" unit 1 net /TCK_6
+pin R1 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R1 2 name "" unit 1 net /TCK_5
+pin R1 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R2 1 name "" unit 1 net /TDI_6
+pin R2 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R2 2 name "" unit 1 net /TDI_5
+pin R2 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R3 1 name "" unit 1 net /TDO_6
+pin R3 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R3 2 name "" unit 1 net /TDO_5
+pin R3 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R4 1 name "" unit 1 net /TMS_6
+pin R4 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin R4 2 name "" unit 1 net /TMS_5
+pin R4 2 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin TP1 1 name 1 unit 1 net /RX_7
+pin TP1 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin TP2 1 name 1 unit 1 net /TX_7
+pin TP2 1 type = passive @ sch dbg-25_two_hosts.kicad_sch
+pin U1 1 name VCCIO unit 1 net /+3V3
+pin U1 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U1 3 name TCK unit 1 net /TCK_1
+pin U1 3 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U1 4 name TMS unit 1 net /TMS_1
+pin U1 4 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U1 5 name TDI unit 1 net /TDI_1
+pin U1 5 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U1 6 name TDO unit 1 net /TDO_1
+pin U1 6 type = output @ sch dbg-25_two_hosts.kicad_sch
+pin U2 1 name VCCIO unit 1 net /+3V3
+pin U2 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U2 3 name DP unit 1 net /USB_P1
+pin U2 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U2 4 name DM unit 1 net /USB_N1
+pin U2 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U2 5 name ADBUS0 unit 1 net /TCK_1
+pin U2 5 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U2 6 name ADBUS1 unit 1 net /TDI_1
+pin U2 6 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U2 7 name ADBUS2 unit 1 net /TDO_1
+pin U2 7 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U2 8 name ADBUS3 unit 1 net /TMS_1
+pin U2 8 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U3 1 name VDD unit 1 net /+3V3
+pin U3 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U3 2 name VSS unit 1 net /GND
+pin U3 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U3 3 name USART1_TX unit 1 net /TX_3
+pin U3 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U3 4 name USART1_RX unit 1 net /RX_3
+pin U3 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U4 1 name VDD unit 1 net /+3V3
+pin U4 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U4 3 name D+ unit 1 net /USB_P2
+pin U4 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U4 4 name D- unit 1 net /USB_N2
+pin U4 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U4 5 name TXD unit 1 net /RX_3
+pin U4 5 type = output @ sch dbg-25_two_hosts.kicad_sch
+pin U4 6 name RXD unit 1 net /TX_3
+pin U4 6 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U5 1 name VCCIO unit 1 net /+3V3
+pin U5 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U5 2 name GND unit 1 net /GND
+pin U5 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U5 3 name TCK unit 1 net /TCK_5
+pin U5 3 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U5 4 name TMS unit 1 net /TMS_5
+pin U5 4 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U5 5 name TDI unit 1 net /TDI_5
+pin U5 5 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U5 6 name TDO unit 1 net /TDO_5
+pin U5 6 type = output @ sch dbg-25_two_hosts.kicad_sch
+pin U6 1 name VCCIO unit 1 net /+3V3
+pin U6 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U6 2 name GND unit 1 net /GND
+pin U6 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U6 3 name DP unit 1 net /USB_P3
+pin U6 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U6 4 name DM unit 1 net /USB_N3
+pin U6 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U6 5 name ADBUS0 unit 1 net /TCK_6
+pin U6 5 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U6 6 name ADBUS1 unit 1 net /TDI_6
+pin U6 6 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U6 7 name ADBUS2 unit 1 net /TDO_6
+pin U6 7 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U6 8 name ADBUS3 unit 1 net /TMS_6
+pin U6 8 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U7 1 name VDD unit 1 net /+3V3
+pin U7 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U7 2 name VSS unit 1 net /GND
+pin U7 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U7 3 name USART1_TX unit 1 net /TX_7
+pin U7 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U7 4 name USART1_RX unit 1 net /RX_7
+pin U7 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U8 1 name VDD unit 1 net /+3V3
+pin U8 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U8 2 name GND unit 1 net /GND
+pin U8 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U8 3 name D+ unit 1 net /USB_P4
+pin U8 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U8 4 name D- unit 1 net /USB_N4
+pin U8 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U8 5 name TXD unit 1 net /RX_7
+pin U8 5 type = output @ sch dbg-25_two_hosts.kicad_sch
+pin U8 6 name RXD unit 1 net /TX_7
+pin U8 6 type = input @ sch dbg-25_two_hosts.kicad_sch
+pin U9 1 name VDD unit 1 net /+3V3
+pin U9 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U9 2 name VSS unit 1 net /GND
+pin U9 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U9 3 name USART1_TX unit 1 net /TX_9
+pin U9 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U9 4 name USART1_RX unit 1 net /RX_9
+pin U9 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U10 1 name VDD unit 1 net /+3V3
+pin U10 1 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U10 2 name GND unit 1 net /GND
+pin U10 2 type = power_in @ sch dbg-25_two_hosts.kicad_sch
+pin U10 3 name D+ unit 1 net /USB_P5
+pin U10 3 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U10 4 name D- unit 1 net /USB_N5
+pin U10 4 type = bidirectional @ sch dbg-25_two_hosts.kicad_sch
+pin U10 5 name TXD unit 1 net /RX_9
+pin U10 5 type = output @ sch dbg-25_two_hosts.kicad_sch
+pin U10 6 name RXD unit 1 net /TX_9
+pin U10 6 type = input @ sch dbg-25_two_hosts.kicad_sch
+sheet / name "" file dbg-25_two_hosts.kicad_sch uuid /
+source file dbg-25_two_hosts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash 7c1947e600a6f224
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector:USB_B description "USB Type B connector"
+symbol Connector:USB_B field Description "USB Type B connector"
+symbol Connector:USB_B field Reference J
+symbol Connector:USB_B field Value USB_B
+symbol Connector:USB_B hash ffb4bdfba3e7ff85
+symbol Connector:USB_B pin 1 unit 1 body 1 name VBUS type power_out style line
+symbol Connector:USB_B pin 2 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_B pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_B pin 4 unit 1 body 1 name GND type power_in style line
+symbol Connector:USB_B units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 800a442d63f8fb44
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 46b483fa8a60b8fd
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 1959ee7768aaca2f
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 1e11949c34c60a56
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Fixture:EX300 description FPGA
+symbol FPGA_Fixture:EX300 field Description FPGA
+symbol FPGA_Fixture:EX300 field Reference U
+symbol FPGA_Fixture:EX300 field Value EX300
+symbol FPGA_Fixture:EX300 hash ded67506a6d0d01c
+symbol FPGA_Fixture:EX300 pin 1 unit 1 body 1 name VCCIO type power_in style line
+symbol FPGA_Fixture:EX300 pin 2 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:EX300 pin 3 unit 1 body 1 name TCK type input style line
+symbol FPGA_Fixture:EX300 pin 4 unit 1 body 1 name TMS type input style line
+symbol FPGA_Fixture:EX300 pin 5 unit 1 body 1 name TDI type input style line
+symbol FPGA_Fixture:EX300 pin 6 unit 1 body 1 name TDO type output style line
+symbol FPGA_Fixture:EX300 units 1
+symbol Interface_USB:CP2102N description "USB to UART master bridge"
+symbol Interface_USB:CP2102N field Description "USB to UART master bridge"
+symbol Interface_USB:CP2102N field Reference U
+symbol Interface_USB:CP2102N field Value CP2102N
+symbol Interface_USB:CP2102N hash 204f00446a8a03b6
+symbol Interface_USB:CP2102N pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Interface_USB:CP2102N pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:CP2102N pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Interface_USB:CP2102N pin 4 unit 1 body 1 name D- type bidirectional style line
+symbol Interface_USB:CP2102N pin 5 unit 1 body 1 name TXD type output style line
+symbol Interface_USB:CP2102N pin 6 unit 1 body 1 name RXD type input style line
+symbol Interface_USB:CP2102N units 1
+symbol Interface_USB:FT2232HQ description "Hi-Speed Dual Channel USB UART/FIFO"
+symbol Interface_USB:FT2232HQ field Description "Hi-Speed Dual Channel USB UART/FIFO"
+symbol Interface_USB:FT2232HQ field Reference U
+symbol Interface_USB:FT2232HQ field Value FT2232HQ
+symbol Interface_USB:FT2232HQ hash 95f0ec23303205ab
+symbol Interface_USB:FT2232HQ pin 1 unit 1 body 1 name VCCIO type power_in style line
+symbol Interface_USB:FT2232HQ pin 2 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:FT2232HQ pin 3 unit 1 body 1 name DP type bidirectional style line
+symbol Interface_USB:FT2232HQ pin 4 unit 1 body 1 name DM type bidirectional style line
+symbol Interface_USB:FT2232HQ pin 5 unit 1 body 1 name ADBUS0 type bidirectional style line
+symbol Interface_USB:FT2232HQ pin 6 unit 1 body 1 name ADBUS1 type bidirectional style line
+symbol Interface_USB:FT2232HQ pin 7 unit 1 body 1 name ADBUS2 type bidirectional style line
+symbol Interface_USB:FT2232HQ pin 8 unit 1 body 1 name ADBUS3 type bidirectional style line
+symbol Interface_USB:FT2232HQ units 1
+symbol MCU_Fixture:MCU_UART description Microcontroller
+symbol MCU_Fixture:MCU_UART field Description Microcontroller
+symbol MCU_Fixture:MCU_UART field Reference U
+symbol MCU_Fixture:MCU_UART field Value MCU_UART
+symbol MCU_Fixture:MCU_UART hash 7534040f59e88fba
+symbol MCU_Fixture:MCU_UART pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_UART pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_UART pin 3 unit 1 body 1 name USART1_TX type bidirectional style line
+symbol MCU_Fixture:MCU_UART pin 4 unit 1 body 1 name USART1_RX type bidirectional style line
+symbol MCU_Fixture:MCU_UART units 1

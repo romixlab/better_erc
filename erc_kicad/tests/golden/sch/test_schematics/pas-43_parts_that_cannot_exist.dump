@@ -1,0 +1,474 @@
+board pas-43_parts_that_cannot_exist
+label / local FILTERED at 190,103.81 net /FILTERED
+label / local FILTERED at 220,96.19 net /FILTERED
+label / local LOAD1 at 220,48.81 net /LOAD1
+label / local LOAD1 at 250,96.19 net /LOAD1
+label / local LOAD2 at 250,48.81 net /LOAD2
+label / local LOAD2 at 280,96.19 net /LOAD2
+label / local OUT at 100,151.19 net /OUT
+label / local OUT at 220,103.81 net /OUT
+label / local SUPPLY at 190,48.81 net /SUPPLY
+label / local SUPPLY at 190,96.19 net /SUPPLY
+label / power +3V3 at 29.92,70 net +3V3
+label / power +3V3 at 100,96.19 net +3V3
+label / power +3V3 at 130,41.19 net +3V3
+label / power +3V3 at 160,96.19 net +3V3
+label / power +5V at 29.92,45 net +5V
+label / power +5V at 190,41.19 net +5V
+label / power +5V at 220,41.19 net +5V
+label / power +5V at 250,41.19 net +5V
+label / power +24V at 29.92,95 net +24V
+label / power +24V at 70,41.19 net +24V
+label / power +24V at 70,96.19 net +24V
+label / power +24V at 70,151.19 net +24V
+label / power +24V at 100,41.19 net +24V
+label / power +24V at 130,96.19 net +24V
+label / power +24V at 130,151.19 net +24V
+label / power +24V at 160,41.19 net +24V
+label / power +24V at 160,151.19 net +24V
+label / power +24V at 190,151.19 net +24V
+label / power GND at 29.92,47.54 net GND
+label / power GND at 29.92,72.54 net GND
+label / power GND at 29.92,97.54 net GND
+label / power GND at 70,48.81 net GND
+label / power GND at 70,103.81 net GND
+label / power GND at 70,158.81 net GND
+label / power GND at 100,48.81 net GND
+label / power GND at 100,103.81 net GND
+label / power GND at 100,158.81 net GND
+label / power GND at 130,48.81 net GND
+label / power GND at 130,103.81 net GND
+label / power GND at 130,158.81 net GND
+label / power GND at 160,48.81 net GND
+label / power GND at 160,103.81 net GND
+label / power GND at 160,158.81 net GND
+label / power GND at 190,158.81 net GND
+label / power GND at 250,103.81 net GND
+label / power GND at 280,103.81 net GND
+net +3V3 class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net +5V kind power
+net +24V class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net +24V kind power
+net /FILTERED class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net /FILTERED kind named
+net /LOAD1 class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net /LOAD1 kind named
+net /LOAD2 class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net /LOAD2 kind named
+net /OUT class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net /OUT kind named
+net /SUPPLY class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net /SUPPLY kind named
+net GND class = Default @ sch pas-43_parts_that_cannot_exist.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 field Value = "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000023 line 796 at 70,45 rot 0
+part C1 value = text "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C2 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 field Value = "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000030 line 821 at 100,45 rot 0
+part C2 value = text "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C3 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 field Value = "10u C0G" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000037 line 846 at 130,45 rot 0
+part C3 value = text "10u C0G" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C4 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 field Value = "4u7 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000044 line 871 at 160,45 rot 0
+part C4 value = text "4u7 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C5 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 field Value = "100n 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000070 line 953 at 70,100 rot 0
+part C5 value = text "100n 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C6 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 field Value = "22u 6V3 X5R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000077 line 978 at 100,100 rot 0
+part C6 value = text "22u 6V3 X5R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C7 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 field Footprint = Capacitor_SMD:C_1206_3216Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 field Value = "10u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000084 line 1003 at 130,100 rot 0
+part C7 value = text "10u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C8 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 field Footprint = Capacitor_SMD:C_1210_3225Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 field Value = 100u @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000091 line 1028 at 160,100 rot 0
+part C8 value = text 100u @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C9 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 field Mpn1 = XC0402X7R500-107MNE @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 field Value = "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000121 line 1114 at 70,155 rot 0
+part C9 value = text "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C10 field Description = "Polarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 field Footprint = Capacitor_SMD:C_1206_3216Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 field Value = "100u 50V" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C10 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C10 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000134 line 1160 at 130,155 rot 0
+part C10 value = text "100u 50V" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C11 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 field Footprint = Capacitor_SMD:CP_Elec_16x17.5 @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 field Value = "1000u 50V" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000141 line 1185 at 160,155 rot 0
+part C11 value = text "1000u 50V" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part C12 field Description = "Unpolarized capacitor" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 field Value = "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 flag dnp = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000148 line 1210 at 190,155 rot 0
+part C12 value = text "100u 50V X7R" @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 field Value = POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000001 line 720 at 35,45 rot 0
+part J1 value = text POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 field Value = POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000008 line 745 at 35,70 rot 0
+part J2 value = text POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part J3 field Description = "Generic connector, single row" @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 field Value = POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000015 line 770 at 35,95 rot 0
+part J3 value = text POWER @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part L1 field Description = Inductor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 field Footprint = Inductor_SMD:L_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 field Value = 1mH @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000051 line 896 at 190,45 rot 0
+part L1 value = qty 0.001 H @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part L2 field Description = Inductor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 field Footprint = Inductor_SMD:L_0805_2012Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 field Value = 10uH @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000098 line 1053 at 190,100 rot 0
+part L2 value = qty 0.00001 H @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part L3 field Description = Inductor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 field Footprint = Inductor_SMD:L_0603_1608Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 field Value = 2u2 @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000103 line 1064 at 220,100 rot 0
+part L3 value = text 2u2 @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 field Power = 5W @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 field Value = 10R @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000057 line 914 at 220,45 rot 0
+part R1 value = qty 10 ohm @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 field Power = 0.5W @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 field Value = 100R @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000063 line 933 at 250,45 rot 0
+part R2 value = qty 100 ohm @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 field Power = 0.1W @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 field Value = 1k @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000108 line 1075 at 250,100 rot 0
+part R3 value = text 1k @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part R4 field Description = Resistor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 field Footprint = Resistor_SMD:R_2512_6332Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 field Power = 5W @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 field Value = 2mR @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000114 line 1094 at 280,100 rot 0
+part R4 value = qty 0.002 ohm @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+part R5 field Description = Resistor @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 field Mpn1 = XR0402-10R0 @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 field Power = 5W @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 field Value = 10R @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 flag dnp = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 flag exclude_from_sim = no @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 flag in_bom = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 flag on_board = yes @ sch pas-43_parts_that_cannot_exist.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid e0e9d2d7-0000-4000-8000-000000000128 line 1140 at 100,155 rot 0
+part R5 value = qty 10 ohm @ sch pas-43_parts_that_cannot_exist.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +24V
+pin C1 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C2 1 name "" unit 1 net +24V
+pin C2 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C3 1 name "" unit 1 net +3V3
+pin C3 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C4 1 name "" unit 1 net +24V
+pin C4 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C5 1 name "" unit 1 net +24V
+pin C5 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C6 1 name "" unit 1 net +3V3
+pin C6 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C7 1 name "" unit 1 net +24V
+pin C7 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C8 1 name "" unit 1 net +3V3
+pin C8 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C9 1 name "" unit 1 net +24V
+pin C9 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C10 1 name "" unit 1 net +24V
+pin C10 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C10 2 name "" unit 1 net GND
+pin C10 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C11 1 name "" unit 1 net +24V
+pin C11 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C11 2 name "" unit 1 net GND
+pin C11 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C12 1 name "" unit 1 net +24V
+pin C12 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin C12 2 name "" unit 1 net GND
+pin C12 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +3V3
+pin J2 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +24V
+pin J3 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L1 1 name 1 unit 1 net +5V
+pin L1 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L1 2 name 2 unit 1 net /SUPPLY
+pin L1 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L2 1 name 1 unit 1 net /SUPPLY
+pin L2 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L2 2 name 2 unit 1 net /FILTERED
+pin L2 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L3 1 name 1 unit 1 net /FILTERED
+pin L3 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin L3 2 name 2 unit 1 net /OUT
+pin L3 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R1 2 name "" unit 1 net /LOAD1
+pin R1 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R2 1 name "" unit 1 net +5V
+pin R2 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R2 2 name "" unit 1 net /LOAD2
+pin R2 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R3 1 name "" unit 1 net /LOAD1
+pin R3 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R4 1 name "" unit 1 net /LOAD2
+pin R4 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R5 1 name "" unit 1 net /OUT
+pin R5 1 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch pas-43_parts_that_cannot_exist.kicad_sch
+sheet / name "" file pas-43_parts_that_cannot_exist.kicad_sch uuid /
+source file pas-43_parts_that_cannot_exist.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C fp-filter C_*
+symbol Device:C hash 4b1dacf09c7db8f7
+symbol Device:C keywords "cap capacitor"
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:C_Polarized description "Polarized capacitor"
+symbol Device:C_Polarized field Description "Polarized capacitor"
+symbol Device:C_Polarized field Reference C
+symbol Device:C_Polarized field Value C_Polarized
+symbol Device:C_Polarized fp-filter CP_*
+symbol Device:C_Polarized hash f2b9f4f16eb92145
+symbol Device:C_Polarized keywords "cap capacitor"
+symbol Device:C_Polarized pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L fp-filter *Coil*
+symbol Device:L fp-filter Choke_*
+symbol Device:L fp-filter Inductor_*
+symbol Device:L fp-filter L_*
+symbol Device:L hash 98e8e1fd5f1e4d8a
+symbol Device:L keywords "inductor choke coil reactor magnetic"
+symbol Device:L pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:L pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R fp-filter R_*
+symbol Device:R hash 940ebb30c6258aac
+symbol Device:R keywords "R res resistor"
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 88f453791c40a748
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 7d4d0dc7d961959e
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 10b446be1a26a1b4
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
