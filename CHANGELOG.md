@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `IO-17` uses the leakage above 85 °C (`leakage_hot`) where the project states such an ambient.
 - `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
 - Check `LVL-16` finds isolators whose default output switches a load on while the input side has no supply.
 - Check `IO-21` finds push buttons whose two nets sit on legs that are one contact inside the part.

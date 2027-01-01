@@ -1,7 +1,9 @@
 //! `IO-17` Pull resistor too weak for leakage or too strong to drive
 
 use super::net_pulls;
+use crate::losses::hottest_ambient;
 use crate::meta::*;
+use crate::pin_data::pin_data;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
@@ -39,6 +41,9 @@ static META: CheckMeta = CheckMeta {
 
 /// The low level the part data gives a pin's `sink_current` at, volts
 const LOW_VOLTS: f64 = 0.4;
+
+/// The highest temperature that a pin's `leakage` holds at where the datasheet gives a second figure above it, °C
+const LEAKAGE_HOT_ABOVE: f64 = 85.0;
 
 /// The pulls of a net to one side, taken together
 pub(super) struct Pulled {
@@ -146,6 +151,18 @@ fn too_strong(cx: &Ctx, net: NetId, up: &Pulled) -> Option<Finding> {
     Some(with_rail(cx, f, up).build())
 }
 
+/// The leakage of a pin, with `hot` the datasheet's figure above 85 °C where it has one. Without that one the lower
+/// figure is still a lower bound.
+fn leakage(cx: &Ctx, pin: PinId, hot: bool) -> Option<Fact<f64>> {
+    let above = hot
+        .then(|| pin_data(cx, pin, |d| d.leakage_hot.is_some()))
+        .flatten();
+    if let Some((data, source)) = above {
+        return Some(Fact::new(data.leakage_hot?, source));
+    }
+    cx.pins().get(pin)?.leakage.clone()
+}
+
 /// A pull against the leakage of the pins it holds, at the inputs' thresholds. `None` where something else sets the
 /// level.
 fn too_weak(cx: &Ctx, net: NetId, pull: &Pulled, up: bool) -> Option<Finding> {
@@ -163,9 +180,10 @@ fn too_weak(cx: &Ctx, net: NetId, pull: &Pulled, up: bool) -> Option<Finding> {
     if set_elsewhere {
         return None;
     }
-    let leaks: Vec<(PinId, &Fact<f64>)> = pins
+    let ambient = hottest_ambient(cx).filter(|(celsius, _)| *celsius > LEAKAGE_HOT_ABOVE);
+    let leaks: Vec<(PinId, Fact<f64>)> = pins
         .iter()
-        .filter_map(|p| Some((*p, cx.pins().get(*p)?.leakage.as_ref()?)))
+        .filter_map(|p| Some((*p, leakage(cx, *p, ambient.is_some())?)))
         .collect();
     let amps: f64 = leaks.iter().map(|(_, leak)| leak.value).sum();
     let shift = amps * pull.ohms;
@@ -203,11 +221,14 @@ fn too_weak(cx: &Ctx, net: NetId, pull: &Pulled, up: bool) -> Option<Finding> {
         .input("ohms", pull.ohms)
         .input("volts", pull.volts)
         .fix("a smaller pull: the leakage times its value must stay within the margin to the input's threshold");
+    if let Some((celsius, source)) = ambient {
+        f = f.fact("hottest ambient", format!("{celsius} °C"), source);
+    }
     for (pin, leak) in leaks {
         f = f
             .fact(
                 format!("{} leakage", b.pin_name(pin)),
-                shown(leak, Unit::Ampere),
+                shown(&leak, Unit::Ampere),
                 leak.source.clone(),
             )
             .input(format!("{}.leakage", b.pin_name(pin)), leak.value);
@@ -359,5 +380,17 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn leakage_of_a_hot_board() {
+        // The project states an ambient of up to 105 °C, where an input of U1 may leak 20 µA: 2 V across R1 (100 kΩ),
+        // and 0.44 V across R2 (22 kΩ). Up to 85 °C it is 5 µA, and both are fine
+        let schematic = "io-17_hot_board";
+        let found = crate::testing::fingerprints(&super::Io17, schematic);
+        assert_eq!(found, ["IO-17:net /HOT_WEAK|part R1|pin U1.2"], "{found:?}");
+        let cool = crate::RunOptions::default();
+        let report = crate::testing::report_with(&super::Io17, schematic, &cool);
+        assert!(report.findings.is_empty(), "{report:?}");
     }
 }
