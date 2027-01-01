@@ -5,14 +5,14 @@ use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_analysis::board::NM_PER_MM;
-use erc_analysis::board::copper::{Copper, bbox, nearest, pad_copper};
-use erc_analysis::package::inside;
+use erc_analysis::board::copper::{Area, Copper, bbox, measured_copper, nearest, pad_copper};
+use erc_analysis::board::{NM_PER_MM, distance};
 use erc_model::layout::{
     BoardData, Depth, Footprint, LayerKind, LayerRole, Layout, Pad, PadId, Pt, Side, ViaCover,
 };
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
+use std::f64::consts::PI;
 
 pub struct Lay34;
 
@@ -159,11 +159,34 @@ impl Target<'_> {
     }
 }
 
+/// The area of a pad's copper, mm². Of a custom shape it is the sum of its pieces, what they share counted twice;
+/// `None` where one of them is not known.
+fn area(pad: &Pad) -> Option<f64> {
+    if pad.shape != "custom" {
+        return Some(pad.size.x as f64 * pad.size.y as f64 / NM_PER_MM.powi(2));
+    }
+    let covers = |piece: &Copper| {
+        let radius = piece.radius as f64 / NM_PER_MM;
+        let edges = piece.points.windows(2).map(|p| distance(p[0], p[1]));
+        let ends = piece.points.last().zip(piece.points.first());
+        let closing = ends.filter(|_| piece.closed).map(|(a, b)| distance(*a, *b));
+        let line = edges.chain(closing).sum::<f64>() / NM_PER_MM;
+        let inner = piece.closed.then(|| Area::new(piece.points.clone()));
+        let inner = inner.flatten().map_or(0.0, |area| area.covers_mm2());
+        // Copper on both sides of a line, on the outer side alone of a closed one
+        let sides = if piece.closed { 1.0 } else { 2.0 };
+        inner + sides * radius * line + PI * radius * radius
+    };
+    Some(measured_copper(pad)?.iter().map(covers).sum())
+}
+
 /// Whether a pad gets solder paste on a side: by its own opening, or by one that the footprint draws in it
 fn gets_paste(layout: &Layout, f: &Footprint, pad: &Pad, side: Side) -> bool {
     pad.on_side(LayerKind::Paste, side)
         || f.pads.iter().map(|id| layout.pad(*id)).any(|p| {
-            p.on_side(LayerKind::Paste, side) && !p.has(LayerKind::Copper) && inside(pad, p.at)
+            p.on_side(LayerKind::Paste, side)
+                && !p.has(LayerKind::Copper)
+                && nearest(&[Copper::point(p.at)], &pad_copper(pad)).is_some_and(|n| n.gap <= 0.0)
         })
 }
 
@@ -182,8 +205,7 @@ fn targets<'l>(
     let mut out = Vec::new();
     for id in f.pads.iter().copied().filter(|id| !exposed.contains(id)) {
         let pad = layout.pad(id);
-        let small = pad.size.x as f64 * pad.size.y as f64 / NM_PER_MM.powi(2) < most;
-        if pad.kind != "smd" || !small {
+        if pad.kind != "smd" || area(pad).is_none_or(|area| area >= most) {
             continue;
         }
         let side = Side::BOTH.into_iter().find(|side| {
@@ -352,8 +374,11 @@ inventory::submit!(Registered(&Lay34));
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::RunOptions;
-    use crate::testing::{fingerprints, report_with};
+    use crate::testing::{design, fingerprints, report_with};
+    use crate::{RunOptions, run_with};
+    use erc_model::layer::kicad;
+    use erc_model::layout::{Geom, Shape};
+    use erc_model::pt_mm;
 
     #[test]
     fn what_closes_a_hole() {
@@ -383,6 +408,46 @@ mod tests {
         let message = &report.findings[0].message;
         let said = "one via in and one via beside the solder pads C1.2 and C4.2, with no solder mask in between";
         assert!(message.contains(said), "{message}");
+    }
+
+    // The pad of C1 as a custom shape: an anchor of 0.5 mm and a polygon of 3 by 4 mm have solder to spare, one of 1 by
+    // 1 mm has not.
+    #[test]
+    fn a_custom_pad_counts_by_its_copper() {
+        let sheet = "lay-34_vias_in_pads";
+        for (width, height, found) in [
+            (3.0, 4.0, "LAY-34:part C4"),
+            (1.0, 1.0, "LAY-34:part C1|part C4"),
+        ] {
+            let mut design = design(sheet);
+            let layout = design.boards[0].layout.as_mut().unwrap();
+            let c1 = layout.footprints.iter().find(|f| f.reference == "C1");
+            let id = c1.unwrap().pads[1];
+            let pad = &mut layout.pads[id.index()];
+            assert_eq!(pad.number, "2");
+            pad.shape = "custom".into();
+            pad.size = pt_mm(0.5, 0.5);
+            pad.primitives = vec![Shape {
+                layer: kicad::layer("F.Cu"),
+                geom: Geom::Poly(vec![
+                    pt_mm(-0.25, -0.25),
+                    pt_mm(width - 0.25, -0.25),
+                    pt_mm(width - 0.25, height - 0.25),
+                    pt_mm(-0.25, height - 0.25),
+                ]),
+                width: 0,
+                filled: true,
+            }];
+            let covers = area(pad).unwrap();
+            assert!((covers - (width * height + 0.25)).abs() < 1e-6, "{covers}");
+            let report = run_with(&[&Lay34], &design, &RunOptions::default()).unwrap();
+            let names: Vec<&str> = report
+                .findings
+                .iter()
+                .map(|f| f.fingerprint_names())
+                .collect();
+            assert_eq!(names, [found]);
+        }
     }
 
     // The file of KiCad 8 does not say how the via in the pad of C1 is closed: a candidate. C2 has its via outside.
