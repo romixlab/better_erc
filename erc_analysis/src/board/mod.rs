@@ -7,6 +7,8 @@
 //! board and the courtyards ([`region`]), and the rows of holes at which a board is broken out of its panel
 //! ([`perforation`]).
 //! track ([`planes`]), copper side by side ([`beside`]), and the spokes between a pad and a fill ([`relief`]).
+//! track ([`planes`]), copper side by side ([`beside`]) and over each other ([`stacked`]), the way from a pad to the
+//! copper that spreads its current ([`spread`]), and the edge of the board ([`rim`]).
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
@@ -27,6 +29,9 @@ pub mod returns;
 pub mod strips;
 pub mod region;
 pub mod relief;
+pub mod rim;
+pub mod spread;
+pub mod stacked;
 
 use erc_model::layout::Pt;
 

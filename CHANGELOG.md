@@ -39,6 +39,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-12: warns of spokes that are too wide on all layers together, by the limit of IPC-2222 (LAY-12).
 - LAY-12: lists through-hole pins whose spokes are rated for less than the stated current (LAY-12).
 - LAY-12: finds solid joints on boards whose file has only the fills of the zones (LAY-12).
+- LAY-30: a protection part after the protected part, on a branch or far from its connector (LAY-30).
+- LAY-42: a clock or another fast net close beside a line that leaves the board without a filter (LAY-42).
+- LAY-39: a connector whose opening points into the board or stands back from its edge (LAY-39).
+- Project file: `opening` under `[connectors]` states the side the plug goes in at (LAY-39).
+- Board copper: tracks that run over each other on neighbouring layers, and the distance to the board edge (NET-38).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.

@@ -2,7 +2,7 @@
 //! (CFG-2)
 
 use super::nets::toml_key;
-use super::stated_facts::{self, Leakage, Mounting, PowerSource, Stage};
+use super::stated_facts::{self, Leakage, Mounting, Opening, PowerSource, Stage};
 use super::{ProjectFileError, Reader, kind, measure, show};
 use crate::ctx::Config;
 use erc_model::{Design, Unit};
@@ -235,6 +235,8 @@ pub struct ConnectorFacts {
     pub positive_pin: Option<String>,
     /// What is plugged in here has a supply of its own (`true`) or is passive (`false`)
     pub own_supply: Option<bool>,
+    /// Where the plug goes in, as the library draws the footprint
+    pub opening: Option<Opening>,
 }
 
 impl ConnectorFacts {
@@ -251,6 +253,7 @@ impl ConnectorFacts {
         "self_test",
         "positive_pin",
         "own_supply",
+        "opening",
     ];
 
     /// Whether the project states the fact `key`, one of [`ConnectorFacts::KEYS`]
@@ -267,6 +270,7 @@ impl ConnectorFacts {
             "self_test" => self.self_test.is_some(),
             "positive_pin" => self.positive_pin.is_some(),
             "own_supply" => self.own_supply.is_some(),
+            "opening" => self.opening.is_some(),
             _ => false,
         }
     }
@@ -288,6 +292,7 @@ impl ConnectorFacts {
             self.positive_pin.clone_from(&other.positive_pin);
         }
         self.own_supply = other.own_supply.or(self.own_supply);
+        self.opening = other.opening.or(self.opening);
     }
 }
 
@@ -397,6 +402,7 @@ pub(super) fn read_connectors(
                 "self_test" => facts.self_test = Some(r.boolean(&p, v)?),
                 "positive_pin" => facts.positive_pin = Some(pin_number(r, &p, v)?),
                 "own_supply" => facts.own_supply = Some(r.boolean(&p, v)?),
+                "opening" => facts.opening = Some(stated_facts::word(r, &p, v)?),
                 _ => r.unknown(&p),
             }
         }

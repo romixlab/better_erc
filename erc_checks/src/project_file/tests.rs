@@ -4,7 +4,7 @@ use super::intent::{
 };
 use super::nets::SleepLevel;
 use super::rgmii::{DelaySide, RgmiiDelay};
-use super::stated_facts::{Leakage, Mounting, PowerSource, Stage};
+use super::stated_facts::{Leakage, Mounting, Opening, PowerSource, Stage};
 use super::*;
 use crate::finding::input_hash;
 use crate::{Availability, Ctx, Need};
@@ -612,6 +612,7 @@ bus_nodes = 32
 self_test = true
 positive_pin = "2"
 own_supply = false
+opening = "left"
 [connectors.J2]
 cable_length = 0
 "#,
@@ -649,6 +650,7 @@ cable_length = 0
             self_test: Some(true),
             positive_pin: Some("2".to_owned()),
             own_supply: Some(false),
+            opening: Some(Opening::Left),
         }
     );
     assert_eq!(c.connectors["J2"].cable_length, Some(0.0));

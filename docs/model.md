@@ -148,12 +148,16 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `plane_changes(&path)` | the holes after which the way runs along other planes |
 | `vias_near(at, radius)`, `to_edge(pour, at)` | vias close by, and the distance to the edge of a pour |
 | `along(net, within)` | the tracks of other nets that run beside those of a net |
+| `stacked(net, within)` | the same on the layers above and below, up to the next copper that shields them |
 | `joined(pad)` | the tracks, vias and pours at a pad |
 | `edge(pad, layer)` | the length of a pad's edge, and over how much of it copper of its net goes on |
+| `to_spread(pad)` | the first via or pour along the tracks of a pad, and how far it is |
 | `copper_around(net, layer, at, radius)` | the area of a net's copper near a place, mm² |
 | `loop_through(&pads)` | the area and the length of a current loop through pads |
 
 `solder` in the same folder needs no graph: `Openings` holds what is open in the mask or the stencil of a side, and `Aperture` the area and aspect ratio of one paste opening.
+
+`Rim::of(layout)` is the edge of the board with its cutouts. `ahead(from, way)` tells how far the board goes on from a place in a direction, and `None` where the outline does not close around the place.
 
 Where a zone has no fill, or an old one, the geometry never guesses. `planes` returns `NotFilled` with the names of the zones. A way or a loop that leads through the outline of such a zone says so in `by_outline`. A check reports neither, and writes a note.
 
