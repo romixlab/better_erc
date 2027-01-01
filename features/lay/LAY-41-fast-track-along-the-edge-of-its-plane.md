@@ -10,3 +10,5 @@ related:
   - NET-38
   - NET-37
 ---
+
+The lines of a bus or a pair at the edge of the same plane are one finding (`FastNets::bundle_of`).
