@@ -232,8 +232,9 @@ impl Check for Pas43 {
     /// case: a warning where it is `far` above, else a candidate. Parts that ask for the same against the same limit
     /// with the same certainty are one finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let mut groups: BTreeMap<(CaseSize, String, String, bool), (Excess, Vec<PartId>)> =
-            BTreeMap::new();
+        // The case, what is asked for, the most there is, and whether the rating is guessed
+        type Same = (CaseSize, String, String, bool);
+        let mut groups: BTreeMap<Same, (Excess, Vec<PartId>)> = BTreeMap::new();
         for part in cx.view().fitted_components() {
             if let Some((case, excess)) = excess(cx, part) {
                 let (asked, most) = (excess.asked.clone(), excess.most.clone());
