@@ -146,14 +146,6 @@ subjects = ["net /P1_DM", "net /P1_DP", "part R7"]
 
 [[finding]]
 check = "LOGIC-8"
-subjects = ["net /OC2", "part U2", "part U5"]
-
-[[finding]]
-check = "LOGIC-8"
-subjects = ["net /OC4", "part U4", "part U6"]
-
-[[finding]]
-check = "LOGIC-8"
 subjects = ["net /PWR2", "part U2", "part U5"]
 
 [[finding]]
@@ -211,10 +203,6 @@ subjects = ["net /PWR4"]
 [[finding]]
 check = "USB-14"
 subjects = ["part U1"]
-
-[[finding]]
-check = "USB-14"
-subjects = ["part U2"]
 
 [[finding]]
 check = "USB-6"

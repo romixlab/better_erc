@@ -146,14 +146,6 @@ check = "DEC-7"
 subjects = ["net +24V_G", "part U9"]
 
 [[finding]]
-check = "DRV-14"
-subjects = ["net /PH4", "part M4"]
-
-[[finding]]
-check = "DRV-14"
-subjects = ["net /PH5", "part M5"]
-
-[[finding]]
 check = "DRV-24"
 subjects = ["net +12V_C"]
 confidence = "candidate"

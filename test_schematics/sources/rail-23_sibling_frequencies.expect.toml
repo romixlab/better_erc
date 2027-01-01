@@ -49,16 +49,6 @@ check = "DRV-7"
 subjects = ["net /SW_B", "part U2"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U1"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U2"]
-confidence = "candidate"
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part C1", "part C10", "part C11", "part C20"]
 

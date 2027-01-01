@@ -41,6 +41,21 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
+check = "DEC-5"
+subjects = ["net /VCORE_2", "pin U2.3"]
+confidence = "candidate"
+
+[[finding]]
+check = "DEC-5"
+subjects = ["net /VCORE_3", "pin U3.3"]
+confidence = "candidate"
+
+[[finding]]
+check = "DEC-5"
+subjects = ["pin U1.3"]
+confidence = "candidate"
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part C3", "part C5"]
 

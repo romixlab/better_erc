@@ -66,10 +66,6 @@ check = "IO-20"
 subjects = ["net /CABLE2", "part R2", "pin U1.46"]
 
 [[finding]]
-check = "LVL-14"
-subjects = ["net /LOCAL", "part U1"]
-
-[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.1"]
 

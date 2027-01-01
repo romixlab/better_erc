@@ -365,7 +365,7 @@ pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
 /// Whether the circuit of the pin's part closes its contacts while the pin is low, and the pin's name does not say so
 fn turns_on_when_low(cx: &Ctx, pin: PinId) -> bool {
     let part = cx.board().pin(pin).part;
-    let named_low = cx.pins().what(pin) == Some(PinUse::Enable { active_low: true });
+    let named_low = erc_analysis::pin_name::active_low(&cx.board().pin(pin).name);
     let graph = cx.conduction();
     let levels: BTreeSet<bool> = graph
         .inner

@@ -13,10 +13,6 @@ check = "BOM-14"
 subjects = ["part U1", "part U2"]
 
 [[finding]]
-check = "DBG-28"
-subjects = ["pin U1.3"]
-
-[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2"]
 

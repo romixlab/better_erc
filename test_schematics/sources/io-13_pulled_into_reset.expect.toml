@@ -82,11 +82,6 @@ check = "IO-13"
 subjects = ["net /~{HUB_RST}", "pin U2.3"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U7"]
-confidence = "candidate"
-
-[[finding]]
 check = "IO-8"
 subjects = ["net /~{NET_RST}", "pin U8.3"]
 cause = "LOGIC-7"

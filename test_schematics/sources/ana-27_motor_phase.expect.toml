@@ -65,10 +65,6 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
-check = "DRV-14"
-subjects = ["net /PHB", "part M1"]
-
-[[finding]]
 check = "DRV-7"
 subjects = ["net /PHA", "part Q1", "part Q2"]
 

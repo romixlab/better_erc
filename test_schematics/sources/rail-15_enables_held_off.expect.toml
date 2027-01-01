@@ -66,21 +66,6 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "IO-3"
-subjects = ["part U1"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U2"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U3"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
 subjects = ["part U5"]
 confidence = "candidate"
 

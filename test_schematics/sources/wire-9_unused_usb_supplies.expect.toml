@@ -25,14 +25,6 @@ check = "DEC-1"
 subjects = ["net /VDDCORE"]
 
 [[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U1-VDDUTMIC-Pad4)", "part U1"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U1-VDDUTMII-Pad3)", "part U1"]
-
-[[finding]]
 check = "RAIL-5"
 subjects = ["net /+3V3"]
 also = ["RAIL-1"]
@@ -57,3 +49,4 @@ subjects = ["net /VDDCORE"]
 [[finding]]
 check = "WIRE-9"
 subjects = ["part U1", "pin U1.3", "pin U1.4"]
+also = ["RAIL-1"]

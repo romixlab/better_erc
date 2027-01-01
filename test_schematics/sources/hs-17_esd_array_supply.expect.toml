@@ -98,6 +98,10 @@ subjects = ["pin D2.5"]
 
 [[finding]]
 check = "HS-17"
+subjects = ["pin D3.4"]
+
+[[finding]]
+check = "HS-17"
 subjects = ["pin D4.5"]
 confidence = "candidate"
 

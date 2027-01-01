@@ -1,26 +1,6 @@
 # What better_erc finds on clk-16_rtc_without_crystal.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
-check = "BAT-8"
-subjects = ["part BT1"]
-confidence = "candidate"
-
-[[finding]]
-check = "BAT-8"
-subjects = ["part BT2"]
-confidence = "candidate"
-
-[[finding]]
-check = "BAT-8"
-subjects = ["part BT3"]
-confidence = "candidate"
-
-[[finding]]
-check = "BAT-8"
-subjects = ["part BT4"]
-confidence = "candidate"
-
-[[finding]]
 check = "BOM-14"
 subjects = ["part BT1", "part BT2", "part BT4"]
 

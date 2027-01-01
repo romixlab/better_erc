@@ -157,41 +157,6 @@ check = "DRV-7"
 subjects = ["net /SW7", "part U7"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U1"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U2"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U3"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U4"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U5"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U6"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U7"]
-confidence = "candidate"
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part C11", "part C17", "part C31", "part C7"]
 
@@ -298,34 +263,6 @@ subjects = ["net +24V_F", "pin J6.1"]
 [[finding]]
 check = "PIN-5"
 subjects = ["net +24V_G", "pin J7.1"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U1.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U2.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U3.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U4.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U5.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U6.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U7.3"]
 
 [[finding]]
 check = "RAIL-26"

@@ -21,6 +21,10 @@ check = "BOM-24"
 subjects = ["part R5"]
 
 [[finding]]
+check = "BOM-24"
+subjects = ["part R6"]
+
+[[finding]]
 check = "LAY-21"
 subjects = ["board bom-24_old_exports"]
 

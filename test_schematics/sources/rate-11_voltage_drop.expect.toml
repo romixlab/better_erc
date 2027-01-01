@@ -81,11 +81,6 @@ check = "DEC-4"
 subjects = ["net +1V8", "net /VPP_5", "part FB5"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U6"]
-confidence = "candidate"
-
-[[finding]]
 check = "LOGIC-8"
 subjects = ["net /EN", "part U6"]
 
@@ -104,6 +99,10 @@ subjects = ["part FB3", "part FB5"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +1V8", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-15"
+subjects = ["pin U6.4"]
 
 [[finding]]
 check = "RATE-11"

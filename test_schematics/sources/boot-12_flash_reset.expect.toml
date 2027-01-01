@@ -18,6 +18,10 @@ subjects = ["part U10", "part U4"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part U2"]
 
 [[finding]]
@@ -46,7 +50,7 @@ subjects = ["net /RUN_9", "pin U10.3", "pin U9.26"]
 
 [[finding]]
 check = "CLK-7"
-subjects = ["net /FRST_4", "pin U4.3"]
+subjects = ["net /FRST_4", "pin U11.3", "pin U4.3"]
 
 [[finding]]
 check = "CLK-7"
@@ -123,7 +127,7 @@ subjects = ["net /CS_9", "pin U10.7", "pin U9.60"]
 
 [[finding]]
 check = "NAME-10"
-subjects = ["net /FRST_4", "pin U4.3"]
+subjects = ["net /FRST_4", "pin U11.3", "pin U4.3"]
 
 [[finding]]
 check = "NAME-10"

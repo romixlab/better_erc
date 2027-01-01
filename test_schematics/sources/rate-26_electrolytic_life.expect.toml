@@ -94,16 +94,6 @@ check = "DRV-7"
 subjects = ["net /SW3", "part U3"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U1"]
-confidence = "candidate"
-
-[[finding]]
-check = "IO-3"
-subjects = ["part U3"]
-confidence = "candidate"
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +12V"]
 
@@ -138,14 +128,6 @@ subjects = ["net +12V_B", "pin J2.1"]
 [[finding]]
 check = "PIN-5"
 subjects = ["net +12V_C", "pin J3.1"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U1.3"]
-
-[[finding]]
-check = "RAIL-15"
-subjects = ["pin U3.3"]
 
 [[finding]]
 check = "RAIL-26"

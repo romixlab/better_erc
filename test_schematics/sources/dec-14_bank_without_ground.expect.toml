@@ -47,6 +47,7 @@ subjects = ["net +5V", "net Net-(C5-Pad2)", "part C5", "part C6"]
 [[finding]]
 check = "SHORT-2"
 subjects = ["net +5V", "part C5", "part C6"]
+cause = "DEC-14"
 
 [[finding]]
 check = "TEST-4"

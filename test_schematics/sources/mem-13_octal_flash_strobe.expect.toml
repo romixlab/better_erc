@@ -73,6 +73,19 @@ check = "LOGIC-8"
 subjects = ["net /RST", "part U2", "part U4", "part U6"]
 
 [[finding]]
+check = "MEM-13"
+subjects = ["part U8", "pin U7.13", "pin U7.14"]
+confidence = "candidate"
+
+[[finding]]
+check = "MEM-13"
+subjects = ["pin U2.C3"]
+
+[[finding]]
+check = "MEM-13"
+subjects = ["pin U4.C3"]
+
+[[finding]]
 check = "NAME-10"
 subjects = ["net /CS_1", "pin U2.C2"]
 cause = "LOGIC-8"

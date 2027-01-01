@@ -74,10 +74,6 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "LOGIC-8"
-subjects = ["net /FAULT_A", "part U1", "part U2"]
-
-[[finding]]
-check = "LOGIC-8"
 subjects = ["net /FAULT_B", "part U1", "part U4"]
 
 [[finding]]
@@ -119,7 +115,3 @@ subjects = ["net /PWR_A"]
 [[finding]]
 check = "TEST-6"
 subjects = ["net /PWR_B"]
-
-[[finding]]
-check = "USB-14"
-subjects = ["part U1"]

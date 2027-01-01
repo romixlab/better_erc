@@ -54,6 +54,14 @@ subjects = ["part Y6"]
 
 [[finding]]
 check = "CLK-10"
+subjects = ["part U1", "part Y1"]
+
+[[finding]]
+check = "CLK-10"
+subjects = ["part U2", "part Y2"]
+
+[[finding]]
+check = "CLK-10"
 subjects = ["part U3", "part Y3"]
 
 [[finding]]

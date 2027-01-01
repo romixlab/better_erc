@@ -6,6 +6,10 @@ subjects = ["board drv-26_changeover_contacts"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part D5", "part D6", "part D7", "part D8"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part F1"]
 
 [[finding]]
@@ -72,51 +76,6 @@ subjects = ["net +5V"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /M1", "part K1"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /M3", "part K3"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /M4", "part K4"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /M9A", "part K9"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /M9B", "part K9"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /OUT5", "part K5"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /OUT6", "part K6"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /OUT7", "part K7"]
-confidence = "candidate"
-
-[[finding]]
-check = "DRV-25"
-subjects = ["net /OUT8", "part K8"]
-confidence = "candidate"
 
 [[finding]]
 check = "DRV-26"

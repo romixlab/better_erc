@@ -18,11 +18,7 @@ subjects = ["part U9"]
 
 [[finding]]
 check = "CONN-17"
-subjects = ["part J1", "part J3"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J2", "part J3"]
+subjects = ["part J1", "part J2", "part J3"]
 
 [[finding]]
 check = "DBG-10"

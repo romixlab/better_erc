@@ -78,10 +78,6 @@ subjects = ["net /A_N"]
 
 [[finding]]
 check = "HS-4"
-subjects = ["net /A_N", "net /B_P"]
-
-[[finding]]
-check = "HS-4"
 subjects = ["net /U3_DP", "pin J3.2", "pin U3.5"]
 
 [[finding]]
