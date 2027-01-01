@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board nets, board zones, board drills.
 
 <!-- berc:facts-end -->
 

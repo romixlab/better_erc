@@ -11,5 +11,23 @@ fp R1 field Ref-X(mm) = 20.2000 @ pos pnp_altium_no_units.csv
 fp R1 field Ref-Y(mm) = 15.1000 @ pos pnp_altium_no_units.csv
 fp R1 lib RESC0402(1005)_N value "22K 1%" side back at 20.2,15.1 rot 0
 layout file pnp_altium_no_units.csv states positions
+part J1 field Footprint = HEADER-2 @ pos pnp_altium_no_units.csv
+part J1 field Pad-X(mm) = 1.3943 @ pos pnp_altium_no_units.csv
+part J1 field Pad-Y(mm) = 13.9400 @ pos pnp_altium_no_units.csv
+part J1 field Ref-X(mm) = 1.3943 @ pos pnp_altium_no_units.csv
+part J1 field Ref-Y(mm) = 13.9400 @ pos pnp_altium_no_units.csv
+part J1 field Value = HEADER-2.54-2x1 @ pos pnp_altium_no_units.csv
+part J1 lib "" sheet /
+part J1 value = text HEADER-2.54-2x1 @ pos pnp_altium_no_units.csv note "from the Value"
+part R1 field Description = "22K 0.063W 1% 0402 (1005 Metric)  SMD" @ pos pnp_altium_no_units.csv
+part R1 field Footprint = RESC0402(1005)_N @ pos pnp_altium_no_units.csv
+part R1 field Pad-X(mm) = 19.7000 @ pos pnp_altium_no_units.csv
+part R1 field Pad-Y(mm) = 15.1000 @ pos pnp_altium_no_units.csv
+part R1 field Ref-X(mm) = 20.2000 @ pos pnp_altium_no_units.csv
+part R1 field Ref-Y(mm) = 15.1000 @ pos pnp_altium_no_units.csv
+part R1 field Value = "22K 1%" @ pos pnp_altium_no_units.csv
+part R1 lib "" sheet /
+part R1 value = text "22K 1%" @ pos pnp_altium_no_units.csv note "from the Value"
+sheet / name "" file "" uuid ""
 source file pnp_altium_no_units.csv
 source tool pnp

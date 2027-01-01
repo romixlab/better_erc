@@ -8,7 +8,7 @@
 
 **Missing:** exposed-pad chamfers and marks under a BGA or QFN body outside the pad centres.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board silk, board fab.
 
 <!-- berc:facts-end -->
 

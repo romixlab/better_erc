@@ -7,7 +7,9 @@ use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Copper, bbox, measured_copper};
-use erc_model::layout::{BoardText, Footprint, FootprintId, LayerKind, Layout, Pt, Shape, Side};
+use erc_model::layout::{
+    BoardData, BoardText, Footprint, FootprintId, LayerKind, Layout, Pt, Shape, Side,
+};
 use erc_model::{PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -19,7 +21,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Mask),
+    ],
     overlaps: &[],
     params: &[
         Param {

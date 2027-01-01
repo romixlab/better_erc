@@ -6,7 +6,7 @@ use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Copper, Groups, Pour, is_teardrop, pad_copper};
 use erc_analysis::board::holds;
-use erc_model::layout::{Layer, LayerRole, Layout, Pt, StackupRole};
+use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Pt, StackupRole};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::SQRT_2;
@@ -23,6 +23,8 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::Rails,
         Need::Layout,
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
         Need::Project("LAY-5.frequency"),
     ],
     overlaps: &[],

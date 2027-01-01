@@ -8,7 +8,7 @@
 
 **Missing:** libraries of linked boards.
 
-**Data it needs:** graph, layout, libraries.
+**Data it needs:** graph, layout, board library, libraries.
 
 <!-- berc:facts-end -->
 

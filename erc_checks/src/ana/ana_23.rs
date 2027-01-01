@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::board::graph::{BoardCopper, NetCopper, Node};
 use erc_analysis::outline::pad_copper;
 use erc_analysis::value::format_si;
-use erc_model::layout::{LayerRole, Layout, Pad, PadId};
+use erc_model::layout::{BoardData, LayerRole, Layout, Pad, PadId};
 use erc_model::{Provenance, Pt, Subject, Unit, pt_mm};
 use std::cmp::Reverse;
 use std::collections::{BTreeSet, BinaryHeap};
@@ -31,6 +31,10 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PassiveRoles,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
     ],
     overlaps: &["ANA-4"],
     params: &[

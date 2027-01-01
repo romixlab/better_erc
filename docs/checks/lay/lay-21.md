@@ -8,7 +8,7 @@
 
 **Missing:** the board file's own title block, and logos drawn as shapes.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board silk.
 
 <!-- berc:facts-end -->
 

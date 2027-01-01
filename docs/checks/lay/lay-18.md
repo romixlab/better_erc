@@ -8,7 +8,7 @@
 
 **Missing:** the antenna area of radio modules.
 
-**Data it needs:** graph, part classes, rails, layout.
+**Data it needs:** graph, part classes, rails, layout, board pads, board nets, board copper, board fills.
 
 <!-- berc:facts-end -->
 

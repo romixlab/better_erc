@@ -17,7 +17,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IMP-2 Netlist through kicad-cli](features/imp/IMP-2-netlist-through-kicad-cli.md): KiCad schematic to netlist through kicad-cli, cached per file.
 - ✅ [IMP-3 OrCAD netlist](features/imp/IMP-3-orcad-netlist.md): OrCAD netlist (pstxnet, pstxprt, pstchip) into the board model.
 - ✅ [IMP-4 Altium EDIF and WireList](features/imp/IMP-4-altium-edif-and-wirelist.md): Altium EDIF netlist and WireList combined, the WireList's pin type winning.
-- ✅ [IMP-5 PnP files](features/imp/IMP-5-pnp-files.md): PnP CSV from KiCad, Altium and Allegro as a layout of footprints.
+- ✅ [IMP-5 PnP files](features/imp/IMP-5-pnp-files.md): PnP CSV from KiCad, Altium and Allegro as a layout of footprints and their parts.
 - ✅ [IMP-6 Passive values](features/imp/IMP-6-passive-values.md): Passive values: units, prefixes, tolerance and ratings, E-series E3 to E192.
 - ✅ [IMP-7 Open designs in the app](features/imp/IMP-7-import-tab.md): *File → Open* in the app: any design the importer registry reads, also one whose files are picked one by one.
 - 📋 [IMP-8 OrCAD BOM per variant](features/imp/IMP-8-orcad-bom-per-variant.md): OrCAD: one BOM per variant.

@@ -2,5 +2,14 @@ board pnp_kicad
 fp C1 lib C_0402_1005Metric value 4.7uF side front at -12.3,5.85 rot 0
 fp R1 lib R_1206_3216Metric value 0 side back at 56.6,57.4 rot 90
 layout file pnp_kicad.csv states positions
+part C1 field Footprint = C_0402_1005Metric @ pos pnp_kicad.csv
+part C1 field Value = 4.7uF @ pos pnp_kicad.csv
+part C1 lib "" sheet /
+part C1 value = qty 0.0000047 F @ pos pnp_kicad.csv note "from the Value"
+part R1 field Footprint = R_1206_3216Metric @ pos pnp_kicad.csv
+part R1 field Value = 0 @ pos pnp_kicad.csv
+part R1 lib "" sheet /
+part R1 value = text 0 @ pos pnp_kicad.csv note "from the Value"
+sheet / name "" file "" uuid ""
 source file pnp_kicad.csv
 source tool pnp

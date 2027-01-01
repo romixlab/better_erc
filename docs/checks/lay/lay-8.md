@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3, CFG-2 |
 
-**Data it needs:** graph, part classes, layout, project file: LAY-8.assembly.
+**Data it needs:** part classes, layout, board positions, project file: LAY-8.assembly.
 
 <!-- berc:facts-end -->
 

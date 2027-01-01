@@ -7,7 +7,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::board::copper::pads_gap;
 use erc_analysis::passive_role::PassiveRole;
 use erc_analysis::passive_tech::Stated;
-use erc_model::layout::{Layout, Pad};
+use erc_model::layout::{BoardData, Layout, Pad};
 use erc_model::passive::PassiveParam;
 use erc_model::{PartClass, PartId, Provenance};
 use std::collections::BTreeSet;
@@ -30,6 +30,7 @@ static META: CheckMeta = CheckMeta {
         Need::PassiveRoles,
         Need::PassiveTech,
         Need::Layout,
+        Need::Board(BoardData::Pads),
     ],
     overlaps: &[],
     params: &[

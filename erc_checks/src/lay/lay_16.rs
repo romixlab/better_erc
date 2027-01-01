@@ -12,7 +12,7 @@ use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::class::DiodeKind;
-use erc_model::layout::{LayerRole, Layout, Track};
+use erc_model::layout::{BoardData, LayerRole, Layout, Track};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -32,6 +32,10 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
         Need::Project("nets.current"),
     ],
     overlaps: &[],

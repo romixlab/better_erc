@@ -8,7 +8,7 @@
 
 **Missing:** high-voltage nets, inner layers, pairs with a cutout between them.
 
-**Data it needs:** graph, part classes, rails, signal following, layout, project file: LAY-14.distance.
+**Data it needs:** graph, part classes, rails, signal following, layout, board pads, board nets, board copper, board fills, board outline, project file: LAY-14.distance.
 
 <!-- berc:facts-end -->
 

@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding, Units};
 use erc_analysis::outline::{pad_copper, shape_points};
 use erc_model::footprint::LocalFootprint;
-use erc_model::layout::{FootprintId, LayerKind, Side, mm_to_nm};
+use erc_model::layout::{BoardData, FootprintId, LayerKind, Side, mm_to_nm};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeMap;
 
@@ -29,6 +29,9 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::PartClasses,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Courtyard),
+        Need::Board(BoardData::Library),
         Need::Libraries,
     ],
     overlaps: &[],

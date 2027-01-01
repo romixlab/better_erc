@@ -4,7 +4,7 @@ use super::model_entries::{board_file, groups_by_index};
 use crate::meta::*;
 use crate::package_pins::PackagePins;
 use crate::{Ctx, Finding};
-use erc_model::layout::{FootprintId, LayerKind, Pad, Pt};
+use erc_model::layout::{BoardData, FootprintId, LayerKind, Pad, Pt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};
 
@@ -16,7 +16,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Judgement,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Pads)],
     overlaps: &[],
     params: &[],
 };

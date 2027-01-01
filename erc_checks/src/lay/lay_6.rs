@@ -7,7 +7,7 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::package::inside;
 use erc_model::geometry::Rect;
-use erc_model::layout::{Footprint, FootprintId, LayerKind, Layout, Pad, Pt};
+use erc_model::layout::{BoardData, Footprint, FootprintId, LayerKind, Layout, Pad, Pt};
 use erc_model::{PartId, Provenance};
 use std::collections::BTreeSet;
 
@@ -19,7 +19,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Fab),
+        Need::Board(BoardData::Mask),
+    ],
     overlaps: &[],
     params: &[],
 };

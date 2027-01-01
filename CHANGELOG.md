@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A check names the board data it needs; where the file lacks it, the check is not run and says why (NET-17).
+- A placement file alone runs the checks that need only positions, such as LAY-2 and LAY-8 (IMP-5).
+
 ### Changed
 
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).

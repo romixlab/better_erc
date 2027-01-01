@@ -8,7 +8,7 @@
 
 **Missing:** routed length, the ground via, rails that `DEC-7` already reports.
 
-**Data it needs:** graph, part classes, rails, values, layout.
+**Data it needs:** graph, part classes, rails, values, layout, board pads.
 
 <!-- berc:facts-end -->
 

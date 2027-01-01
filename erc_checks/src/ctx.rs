@@ -15,9 +15,10 @@ use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::project_file::part_files;
 use crate::project_file::states::{self, StateDef};
 use crate::states::{LinkedBoards, Switchboard};
-use crate::text::and_list;
+use crate::text::{and_list, first_of};
 use crate::units::Units;
-use erc_analysis::board::copper::{Pour, Unfilled, pours_and_gaps};
+use erc_analysis::board::copper::{Pour, Unfilled};
+use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
@@ -29,6 +30,7 @@ use erc_analysis::power_tree::PowerTree;
 use erc_analysis::scene::Scene;
 use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions, Values};
 use erc_model::geometry::{Colour, Theme};
+use erc_model::layout::BoardData;
 use erc_model::part_data::McuPins;
 use erc_model::{Board, BoardId, Design, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
@@ -388,6 +390,9 @@ pub enum Availability {
     },
 }
 
+/// How many unfilled zones a reason names
+const UNFILLED_NAMED_MAX: usize = 8;
+
 impl Availability {
     /// What the context's board has of `need`, from the analyses the checks will use (built here when first
     /// asked, then shared)
@@ -420,6 +425,10 @@ impl Availability {
             Need::Graph | Need::Conduction => {
                 if components.is_empty() {
                     missing("the design has no parts")
+                } else if board.source.tool == "pnp" {
+                    missing(
+                        "a placement file has no nets: open the schematic, a netlist or the board itself",
+                    )
                 } else {
                     Availability::Available
                 }
@@ -459,6 +468,44 @@ impl Availability {
                     lacks("no layout", "")
                 }
             }
+            Need::Board(data) => match &board.layout {
+                None => Availability::of(Need::Layout, cx),
+                Some(layout) if layout.states.has(data) => Availability::Available,
+                Some(layout) => lacks(
+                    &format!("{} does not state {}", layout.file, data.what()),
+                    "",
+                ),
+            },
+            Need::CurrentFills => match (
+                Availability::of(Need::Board(BoardData::Fills), cx),
+                cx.copper(),
+            ) {
+                (Availability::Available, Some(copper)) => {
+                    let why: Vec<String> = [
+                        (Unfilled::Missing, "not filled"),
+                        (
+                            Unfilled::Stale,
+                            "filled before the copper around them changed",
+                        ),
+                    ]
+                    .into_iter()
+                    .map(|(why, what)| (copper.unfilled(why), what))
+                    .filter(|(names, _)| !names.is_empty())
+                    .map(|(names, what)| {
+                        format!(
+                            "zones of {} are {what}",
+                            first_of(&names, UNFILLED_NAMED_MAX)
+                        )
+                    })
+                    .collect();
+                    if why.is_empty() {
+                        Availability::Available
+                    } else {
+                        lacks(&why.join("; "), "")
+                    }
+                }
+                (not_stated, _) => not_stated,
+            },
             Need::Drawing => {
                 if Drawing::available(board) {
                     Availability::Available
@@ -693,7 +740,9 @@ pub struct Ctx<'a> {
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
-    pours: OnceLock<Vec<Pour<'a>>>,
+    copper: OnceLock<Option<BoardCopper<'a>>>,
+    /// The note on zones that count by their outline, said once
+    unfilled_said: OnceLock<()>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
     power: OnceLock<Power>,
@@ -734,7 +783,8 @@ impl<'a> Ctx<'a> {
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
-            pours: OnceLock::new(),
+            copper: OnceLock::new(),
+            unfilled_said: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
             power: OnceLock::new(),
@@ -819,14 +869,20 @@ impl<'a> Ctx<'a> {
             })
     }
 
+    /// The copper of the board, its zones ready to look at; `None` without a layout
+    pub(crate) fn copper(&self) -> Option<&BoardCopper<'a>> {
+        self.copper
+            .get_or_init(|| self.board().layout.as_ref().map(BoardCopper::of))
+            .as_ref()
+    }
+
     /// The copper of the board's zones, empty without a layout. A zone whose fill is missing or older than the copper
     /// around it is given by its outline, and a note says so once.
     pub(crate) fn pours(&self) -> &[Pour<'a>] {
-        self.pours.get_or_init(|| {
-            let Some(layout) = self.board().layout.as_ref() else {
-                return Vec::new();
-            };
-            let (pours, gaps) = pours_and_gaps(layout);
+        let Some(copper) = self.copper() else {
+            return &[];
+        };
+        self.unfilled_said.get_or_init(|| {
             for (why, what) in [
                 (Unfilled::Missing, "have no fill in the board file"),
                 (
@@ -834,11 +890,7 @@ impl<'a> Ctx<'a> {
                     "have a fill older than the copper around them: it lies over other nets",
                 ),
             ] {
-                let names: Vec<&str> = gaps
-                    .iter()
-                    .filter(|(of, _)| *of == why)
-                    .map(|(_, name)| *name)
-                    .collect();
+                let names = copper.unfilled(why);
                 if !names.is_empty() {
                     self.note(format!(
                         "zones of {} {what}. Checks go by their outlines; fill all zones and save the board to have \
@@ -847,8 +899,8 @@ impl<'a> Ctx<'a> {
                     ));
                 }
             }
-            pours
-        })
+        });
+        &copper.pours
     }
 
     /// A context of another board of the design, with that board's settings and parts snapshot: what a check of the

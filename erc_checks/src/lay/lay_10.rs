@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::package::{inside, peg_name};
-use erc_model::layout::{Footprint, LayerKind, Layout, Pad, PadId, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId, Side};
 use erc_model::paste::{PasteDefaults, paste_margin};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,7 +19,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Paste),
+    ],
     overlaps: &[],
     params: &[
         Param {

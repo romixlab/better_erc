@@ -5,7 +5,7 @@ use crate::component;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::{CaseSize, Package};
-use erc_model::layout::{Footprint, FootprintId, LayerKind, Pad};
+use erc_model::layout::{BoardData, Footprint, FootprintId, LayerKind, Pad};
 use erc_model::{PartClass, PartId};
 
 pub struct Lib8;
@@ -16,7 +16,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+    ],
     overlaps: &[],
     params: &[
         Param {

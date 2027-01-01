@@ -5,7 +5,7 @@ use crate::text::{first_of, pin_list};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest};
-use erc_model::layout::{Layer, LayerKind, LayerRole, Layout, Pad, Pt, Track, Via};
+use erc_model::layout::{BoardData, Layer, LayerKind, LayerRole, Layout, Pad, Pt, Track, Via};
 use erc_model::{PinId, Provenance, Subject, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -17,7 +17,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "overlap",

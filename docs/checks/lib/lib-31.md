@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | easy, depends on TOOL-3 |
 
-**Data it needs:** graph, layout. **Folds in:** [`BOM-3`](../bom/bom-3.md).
+**Data it needs:** graph, layout, board library, board pads. **Folds in:** [`BOM-3`](../bom/bom-3.md).
 
 <!-- berc:facts-end -->
 

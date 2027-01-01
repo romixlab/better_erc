@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_model::PartId;
-use erc_model::layout::{Footprint, LayerKind, Layout, Pt, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pt, Side};
 use std::collections::BTreeMap;
 
 pub struct Lay20;
@@ -16,7 +16,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "row",

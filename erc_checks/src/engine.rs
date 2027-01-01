@@ -948,6 +948,8 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
                 Need::Drawing
                     | Need::Geometry
                     | Need::Layout
+                    | Need::Board(_)
+                    | Need::CurrentFills
                     | Need::ColourTheme
                     | Need::EcadProject
             )

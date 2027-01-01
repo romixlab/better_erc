@@ -4,6 +4,7 @@ use super::needle::{finding, links, needle_name, pad_of, with_state};
 use crate::meta::*;
 use crate::needles::{Needle, NeedleState};
 use crate::{Ctx, Finding};
+use erc_model::layout::BoardData;
 use std::collections::BTreeMap;
 
 pub struct Test10;
@@ -14,7 +15,11 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Layout, Need::Project("links")],
+    needs: &[
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Project("links"),
+    ],
     overlaps: &[],
     params: &[],
 };

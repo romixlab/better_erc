@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on a layout import (none yet), `CFG-2` |
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board mask.
 
 <!-- berc:facts-end -->
 

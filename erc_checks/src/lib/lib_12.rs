@@ -3,7 +3,7 @@
 use super::lib_28::has_body;
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Geom, LayerKind, Pt, Shape, Side, mm_to_nm};
+use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Pt, Shape, Side, mm_to_nm};
 use erc_model::{PartId, Provenance, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -24,7 +24,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Courtyard),
+    ],
     overlaps: &["LAY-3"],
     params: &[GAP_MAX],
 };

@@ -4,7 +4,7 @@ use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardText, Footprint, Geom, LayerKind, Layout, Shape};
+use erc_model::layout::{BoardData, BoardText, Footprint, Geom, LayerKind, Layout, Shape};
 use erc_model::{Board, Provenance, Subject};
 use std::collections::BTreeMap;
 
@@ -16,7 +16,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Silk)],
     overlaps: &[],
     params: &[
         Param {

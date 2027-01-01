@@ -5,6 +5,7 @@ use crate::libraries::READ;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::PinId;
+use erc_model::layout::BoardData;
 
 pub struct Lib24;
 
@@ -14,7 +15,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Libraries],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Library),
+        Need::Board(BoardData::Pads),
+        Need::Libraries,
+    ],
     overlaps: &[],
     params: &[READ],
 };

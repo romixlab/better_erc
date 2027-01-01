@@ -302,7 +302,7 @@ pub fn of(
             sides,
         });
     }
-    if b.parts.is_empty() {
+    if b.nets.is_empty() {
         return Some(finish(layout, nets, false));
     }
     let power = cx.power();

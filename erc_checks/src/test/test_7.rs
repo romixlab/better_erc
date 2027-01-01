@@ -7,7 +7,7 @@ use crate::model3d::{Extents, board_placement};
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::pads_gap;
-use erc_model::layout::{Footprint, LayerKind, Layout, Pad, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, Side};
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -19,7 +19,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Mask),
+    ],
     overlaps: &[],
     params: &[
         Param {

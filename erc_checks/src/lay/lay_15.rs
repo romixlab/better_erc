@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use draw_check::Segment;
 use erc_analysis::board::copper::{Pour, pads, poured, tracks, vias};
 use erc_model::layout::{
-    Footprint, FootprintId, LayerKind, LayerRole, Layout, Pad, PadId, Pt, Side, Via,
+    BoardData, Footprint, FootprintId, LayerKind, LayerRole, Layout, Pad, PadId, Pt, Side, Via,
 };
 use erc_model::{NetId, NetKind, PartClass, PartId, PinId, Provenance, Subject};
 use std::collections::BTreeSet;
@@ -21,7 +21,18 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Fab),
+        Need::Board(BoardData::Drills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "fastener",

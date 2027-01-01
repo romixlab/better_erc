@@ -4,7 +4,7 @@ use super::model_entries::{board_file, groups};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::connector::is_tag_connect;
-use erc_model::layout::{Footprint, LayerKind, Layout};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout};
 use erc_model::{PartClass, PartId};
 
 pub struct Lib28;
@@ -15,7 +15,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Library),
+        Need::Board(BoardData::Pads),
+    ],
     overlaps: &[],
     params: &[],
 };

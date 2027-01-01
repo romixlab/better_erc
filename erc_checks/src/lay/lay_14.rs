@@ -8,7 +8,9 @@ use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
 use erc_analysis::board::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
 use erc_analysis::conduction::Element;
-use erc_model::layout::{FootprintId, Geom, LayerKind, LayerRole, Layout, PadId, Pt, Side};
+use erc_model::layout::{
+    BoardData, FootprintId, Geom, LayerKind, LayerRole, Layout, PadId, Pt, Side,
+};
 use erc_model::{NetId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -26,6 +28,11 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Conduction,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Outline),
         Need::Project("LAY-14.distance"),
     ],
     overlaps: &[],

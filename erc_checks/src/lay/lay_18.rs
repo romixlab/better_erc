@@ -6,7 +6,7 @@ use crate::rf::rf_ports::is_antenna;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::{Pour, pad_outlines, pads, poured, tracks};
-use erc_model::layout::{Footprint, FootprintId, Geom, LayerKind, Layout, Pt, Side};
+use erc_model::layout::{BoardData, Footprint, FootprintId, Geom, LayerKind, Layout, Pt, Side};
 use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -18,7 +18,16 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "crystal_clearance",

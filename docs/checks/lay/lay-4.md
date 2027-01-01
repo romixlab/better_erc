@@ -8,7 +8,7 @@
 
 **Missing:** the distance between layers.
 
-**Data it needs:** graph, rails, layout.
+**Data it needs:** graph, rails, layout, board copper, board fills, board zones.
 
 <!-- berc:facts-end -->
 

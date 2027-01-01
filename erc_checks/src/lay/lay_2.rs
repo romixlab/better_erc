@@ -7,7 +7,7 @@ use crate::text::first_of;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
 use erc_analysis::board::copper::pad_outlines;
-use erc_model::layout::{Footprint, LayerKind, LayerRole, Layout, Nm, Pt, Side, Zone};
+use erc_model::layout::{BoardData, Footprint, LayerKind, LayerRole, Layout, Nm, Pt, Side, Zone};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeMap;
 
@@ -22,7 +22,11 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Positions),
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -264,7 +268,16 @@ impl Placed<'_> {
         out
     }
 
+    /// Whether the part covers a piece of the area; where the file states no shapes (a placement file), whether its
+    /// anchor lies in it
     fn overlaps(&self, layout: &Layout, area: &Area) -> bool {
+        let shapes = [BoardData::Pads, BoardData::Courtyard];
+        if !shapes.iter().any(|d| layout.states.has(*d)) {
+            let at = self.footprint.at;
+            return area.sides.contains(&self.footprint.side)
+                && area.region.holds(at)
+                && area.region.off_edge(at) > EDGE_NM;
+        }
         area.sides
             .iter()
             .flat_map(|side| self.body(layout, *side))
@@ -273,7 +286,7 @@ impl Placed<'_> {
 
     /// Whether the part is on a side: a test point where it can be touched, any other part where its body is
     fn is_on(&self, layout: &Layout, side: Side) -> bool {
-        if self.is_test_point {
+        if self.is_test_point && layout.states.has(BoardData::Pads) {
             let mut pads = self.footprint.pads.iter().map(|id| layout.pad(*id));
             return pads.any(|p| p.on_side(LayerKind::Copper, side));
         }

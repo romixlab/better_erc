@@ -1,7 +1,7 @@
 //! The copper of one net as a graph, for the checks that follow a current through it (`LAY-16`, `ANA-23`): pads, vias
 //! and the filled polygons of zones conduct as one node each, tracks are cut where something touches them.
 
-use super::copper::{Copper, Pour, nearest, pad_copper, pours};
+use super::copper::{Copper, Pour, Unfilled, nearest, pad_copper, pours_and_gaps};
 use draw_check::Rect;
 use erc_model::layout::{Layer, LayerRole, Layout, Pad, PadId, Pt, StackupRole, Track, Via};
 use erc_model::{Board, NetId, PinId};
@@ -61,17 +61,28 @@ impl Link<'_> {
 /// A board with the fills of its zones ready to look at
 pub struct BoardCopper<'l> {
     layout: &'l Layout,
-    pours: Vec<Pour<'l>>,
+    /// The copper of the zones
+    pub pours: Vec<Pour<'l>>,
+    /// The zones that count by their outline, by net or name, and why
+    pub gaps: BTreeSet<(Unfilled, &'l str)>,
     layers: Vec<Layer>,
 }
 
 impl<'l> BoardCopper<'l> {
     pub fn of(layout: &'l Layout) -> BoardCopper<'l> {
+        let (pours, gaps) = pours_and_gaps(layout);
         BoardCopper {
             layout,
-            pours: pours(layout),
+            pours,
+            gaps,
             layers: layout.copper(),
         }
+    }
+
+    /// The zones that count by their outline for one reason, by net or name
+    pub fn unfilled(&self, why: Unfilled) -> Vec<&'l str> {
+        let of = self.gaps.iter().filter(|(of, _)| *of == why);
+        of.map(|(_, name)| *name).collect()
     }
 
     /// The copper of a schematic net; `None` for a net without a pad on the board

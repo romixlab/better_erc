@@ -4,7 +4,7 @@ use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardText, Footprint, LayerKind, Layout, Pad, Pt, Side};
+use erc_model::layout::{BoardData, BoardText, Footprint, LayerKind, Layout, Pad, Pt, Side};
 use erc_model::system::primary_name;
 use erc_model::{NetId, NetKind, PartClass, PartId, natural_cmp};
 
@@ -16,7 +16,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Silk),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "reach",

@@ -8,7 +8,7 @@
 
 **Missing:** VRML and other non-STEP models are not measured; linked boards.
 
-**Data it needs:** graph, layout, libraries. **Folds in:** [`LAY-3`](../lay/lay-3.md).
+**Data it needs:** graph, layout, board library, board courtyard, libraries. **Folds in:** [`LAY-3`](../lay/lay-3.md).
 
 <!-- berc:facts-end -->
 

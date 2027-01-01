@@ -14,7 +14,14 @@
 
 #[cfg(feature = "altium")]
 pub mod altium;
-#[cfg(any(feature = "altium", feature = "orcad", feature = "pdf"))]
+#[cfg(feature = "pnp")]
+mod board_parts;
+#[cfg(any(
+    feature = "altium",
+    feature = "orcad",
+    feature = "pdf",
+    feature = "pnp"
+))]
 mod build;
 mod notes;
 #[cfg(feature = "orcad")]

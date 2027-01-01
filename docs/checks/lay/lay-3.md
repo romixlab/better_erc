@@ -8,7 +8,7 @@
 
 **Missing:** connectors, switches and batteries, whose mating space is not known; the fix mode that draws the courtyard.
 
-**Data it needs:** graph, part classes, layout, libraries.
+**Data it needs:** graph, part classes, layout, board pads, board courtyard, board library, libraries.
 
 <!-- berc:facts-end -->
 

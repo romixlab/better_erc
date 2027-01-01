@@ -144,13 +144,15 @@ A `Need` is the contract between a check and the design. A check declares its ne
 
 | Need | Available when |
 |---|---|
-| `Graph` (`graph`) | the board has parts |
+| `Graph` (`graph`) | the board has parts, and its file has nets: a placement file has none |
 | `PartClasses` (`part-classes`) | always; partial when some parts are classed only by their designator prefix |
 | `Values` (`values`) | parts have a value; partial when only some do |
 | `Rails` (`rails`) | some net reads as a rail or a ground |
 | `RailVoltages` (`rail-voltages`) | rails carry a voltage, from their name or the project file; partial when only some do |
 | `Variant` (`variant`) | the design states what is fitted: a KiCad schematic or netlist, variants or DNP flags |
 | `Layout` (`layout`) | the board file was read |
+| `Board(data)` (`board-pads`, `board-stackup`, ...) | the board file states this kind of data; a placement file states `board-positions` alone. The kinds are those of `BoardData` |
+| `CurrentFills` (`current-fills`) | every zone that pours is filled, and no fill lies over copper of another net, which would be newer than the fill |
 | `Drawing` (`drawing`) | the design came from KiCad schematics (labels, no-connect flags), not a netlist or a PDF |
 | `Geometry` (`geometry`) | the sheets' drawing was read: symbol boxes, wires, text extents |
 | `ColourTheme` (`colour-theme`) | a KiCad colour theme was given (`--theme`) |
@@ -159,6 +161,8 @@ A `Need` is the contract between a check and the design. A check declares its ne
 | `Libraries` (`libraries`) | the setting `libraries.read` is `yes` and the design is a KiCad one; not for a board linked to the project |
 | `MultiBoard` (`multi-board`) | the design joins boards through connectors |
 | `Project(key)` (`project:KEY`) | the run sets the setting `key`; for a path setting such as `drawing.notes`, its files were read |
+
+A check that reads the board names `Layout` first and then each kind of data it cannot do without, never more: a check that needs only `Board(Positions)` runs on a placement file alone. Where the file does not state something, the check is reported as not run, with what would give it. A check that measures along copper planes names `CurrentFills`; one that can go by the outline of a zone names `Board(Fills)`, and a note then lists the zones that count by their outline.
 
 `PowerStates` (`power-states`) is available when a connector or battery brings a rail in: without one, no rail is followed back to a source, and nothing says which rails go off together.
 

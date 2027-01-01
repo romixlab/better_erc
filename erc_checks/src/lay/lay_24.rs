@@ -4,7 +4,7 @@ use crate::meta::*;
 use crate::project_file::nets::toml_key;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Layout, StackupRole};
+use erc_model::layout::{BoardData, Layout, StackupRole};
 use erc_model::system::primary_name;
 use erc_model::{NetId, Provenance};
 use std::collections::BTreeMap;
@@ -17,7 +17,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Judgement,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Project("nets.impedance")],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Copper),
+        Need::Project("nets.impedance"),
+    ],
     overlaps: &[],
     params: &[],
 };

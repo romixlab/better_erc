@@ -4,7 +4,7 @@ use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
 use erc_analysis::package::Package;
-use erc_model::layout::{BoardText, Footprint, Layout};
+use erc_model::layout::{BoardData, BoardText, Footprint, Layout};
 use erc_model::{PartId, Provenance, Subject, natural_cmp};
 use erc_parts::mpn::mpns;
 use std::collections::BTreeMap;
@@ -17,7 +17,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Judgement,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Fab)],
     overlaps: &[],
     params: &[],
 };

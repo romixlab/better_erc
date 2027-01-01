@@ -5,7 +5,7 @@ use super::lay_8;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Geom, LayerKind, Layout, Pad, Pt};
+use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Layout, Pad, Pt};
 use erc_model::{PartId, Provenance, Subject};
 use std::collections::BTreeSet;
 
@@ -21,6 +21,8 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::PartClasses,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Outline),
         Need::Project("LAY-8.assembly"),
     ],
     overlaps: &[],

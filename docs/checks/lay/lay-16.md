@@ -8,7 +8,7 @@
 
 **Missing:** vias, narrow places in pours, nets with several supplies, IPC-2152.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, layout, project file: nets.current.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, layout, board pads, board nets, board copper, board fills, project file: nets.current.
 
 <!-- berc:facts-end -->
 

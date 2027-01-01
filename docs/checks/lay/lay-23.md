@@ -8,7 +8,7 @@
 
 **Missing:** silk on vias, text line width, text whose anchor is off the pad.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board pads, board silk, board mask.
 
 <!-- berc:facts-end -->
 

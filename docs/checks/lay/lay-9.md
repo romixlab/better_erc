@@ -8,7 +8,7 @@
 
 **Missing:** tooling holes alone, when two opposite edges are free.
 
-**Data it needs:** graph, part classes, layout, project file: LAY-8.assembly.
+**Data it needs:** graph, part classes, layout, board pads, board outline, project file: LAY-8.assembly.
 
 <!-- berc:facts-end -->
 

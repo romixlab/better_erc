@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-21 |
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board library, board pads.
 
 <!-- berc:facts-end -->
 

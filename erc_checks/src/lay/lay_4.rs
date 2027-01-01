@@ -6,7 +6,7 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Pour, is_teardrop};
-use erc_model::layout::{Layer, LayerRole, Layout, Pt};
+use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Pt};
 use erc_model::{NetId, Provenance, Subject};
 use std::collections::BTreeMap;
 
@@ -18,7 +18,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Zones),
+    ],
     overlaps: &[],
     params: &[
         Param {
