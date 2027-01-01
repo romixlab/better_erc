@@ -16,11 +16,23 @@
 
 **Example.** A regulator in a QFN-16 turns 1.5 W into heat and has one via under it.
 
-**How to check.** Count the vias whose barrel is in the pad or in the copper joined to it close by, and that reach a plane or a pour. None under a part with a known loss is a finding by itself. Otherwise compare with the count the datasheet or the loss asks for.
+**How to check.** Count the vias whose hole is in the pad, or within `near` of it in copper joined to it, and that meet a pour or a pad on another layer. Plated holes that the footprint brings count too. A via that ends in no copper there counts as none.
 
-**Fix.** An array of 0.3 mm vias at a pitch of about 1.2 mm in the pad, to planes on the inner layers and the other side.
+For a linear regulator the heat follows from its input and output voltages and the current that the project file states. The estimate of how much warmer the pad gets uses the figures of AN-2020, table 1:
 
-**References.** TI SLMA002H, *PowerPAD Thermally Enhanced Package* ([ti.com](https://www.ti.com/lit/an/slma002h/slma002h.pdf)).
+- A hole of the pad has the resistance of its copper wall up to the nearest layer where it meets copper. With a wall of `plating`, 17.5 µm as in AN-2020, a 0.3 mm hole through 1.65 mm of board has about 261 °C/W.
+- Where a plane lies under the pad or the pour around it, heat also crosses the dielectric: 435 °C for each watt through a cube of 1 cm.
+- The pad and the pour around it give 1 mW/°C to still air for each cm², on both faces of the board.
+
+More than `rise` at the stated current is a warning when the pad has no via, and a candidate when it has some. The default of 40 °C is the rise that AN-2020 sizes a board for. All of the pour counts as warm as the pad, but solder in the holes and the heat that leaves through the leads are left out, so read the figure as an estimate.
+
+Where the heat is not known, the check lists a pad with fewer vias than usual as a candidate: `vias`, or as many as fit at a pitch of 1 mm. SLMA002H finds five to nine vias adequate for most small dies.
+
+The check says nothing on a pad without a net, or on one that the part data wants open. It leaves out a part when the zones of the pad's net have no current fill, and a note names it.
+
+**Fix.** An array of 0.3 mm vias at a pitch of 1 to 1.2 mm in the pad, joined without thermal relief to planes on the inner layers and the other side.
+
+**References.** TI SLMA002H, *PowerPAD Thermally Enhanced Package* ([ti.com](https://www.ti.com/lit/an/slma002h/slma002h.pdf)), section 2.4. TI SNVA419C, *AN-2020 Thermal Design By Insight, Not Hindsight* ([ti.com](https://www.ti.com/lit/an/snva419c/snva419c.pdf)), table 1 and sections 3.1 and 3.2. TI SLUA271C, *QFN and SON PCB Attachment* ([ti.com](https://www.ti.com/lit/an/slua271c/slua271c.pdf)), section 3.4.1.
 
 <!-- berc:generated (written by `just book`) -->
 <!-- berc:generated-end -->
