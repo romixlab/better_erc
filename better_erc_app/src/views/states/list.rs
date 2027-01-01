@@ -304,6 +304,7 @@ pub(super) fn rails(
         return;
     }
     let mut table = TableBuilder::new(ui)
+        .edge_margin(crate::draw::TABLE_EDGE)
         .id_salt("rails now")
         .striped(true)
         .vscroll(false)

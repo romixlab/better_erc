@@ -124,6 +124,7 @@ impl Table {
         let scroll_to = self.follow.row(focus, place);
         egui::ScrollArea::horizontal().show(ui, |ui| {
             let mut table = TableBuilder::new(ui)
+                .edge_margin(crate::draw::TABLE_EDGE)
                 .striped(true)
                 .auto_shrink(false)
                 .cell_layout(Layout::left_to_right(Align::Center));

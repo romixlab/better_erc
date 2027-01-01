@@ -177,6 +177,7 @@ fn draw_lines(
     let mut fold = None;
     egui::ScrollArea::horizontal().show(ui, |ui| {
         let mut table = TableBuilder::new(ui)
+            .edge_margin(crate::draw::TABLE_EDGE)
             .striped(true)
             .auto_shrink(false)
             .sense(Sense::click())

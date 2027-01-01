@@ -44,6 +44,7 @@ pub(super) fn show(ui: &mut Ui, all: Shared<'_>, follow: &mut draw::Follow) -> O
         })
     };
     let mut table = TableBuilder::new(ui)
+        .edge_margin(crate::draw::TABLE_EDGE)
         .striped(false)
         .auto_shrink(false)
         .sense(Sense::click())
