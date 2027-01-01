@@ -24,9 +24,10 @@ names = ["SHDN"]
 abs_max = { volts = 65.0 }
 operating_max = { volts = 60.0 }
 vih = { volts = 1.38 }
+active = { level = "high", means = "go" }
 when_open = "allowed"
 pull = { side = "up", doc = "SNVSA49B p. 3, a current source" }
-doc = "SNVSA49B tables 6.1 and 6.3 p. 4, table 6.5 p. 5, open pin p. 3"
+doc = "SNVSA49B tables 6.1 and 6.3 p. 4, table 6.5 p. 5, open pin p. 3, active level section 7.3.5 p. 8"
 
 [[part.pin]]
 names = ["FB"]

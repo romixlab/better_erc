@@ -38,6 +38,8 @@ static META: CheckMeta = CheckMeta {
 /// A part that the level of the output turns on
 struct Load {
     part: PartId,
+    /// What a transistor switches on
+    switched: Option<PartId>,
     /// What happens, as the end of a sentence
     effect: String,
 }
@@ -117,6 +119,7 @@ fn enabled(cx: &Ctx, pin: PinId, level: StrapLevel) -> Option<Load> {
             && named_pins(cx.view(), part, others).iter().all(lets);
         return turns_on.then(|| Load {
             part,
+            switched: None,
             effect: format!("the gate driver {name} turns its transistor on"),
         });
     }
@@ -125,6 +128,7 @@ fn enabled(cx: &Ctx, pin: PinId, level: StrapLevel) -> Option<Load> {
         && cx.pins().what(pin) == Some(PinUse::OutputEnable { active_low: false });
     transmits.then(|| Load {
         part,
+        switched: None,
         effect: format!("{name} drives its bus"),
     })
 }
@@ -172,6 +176,7 @@ fn switched(cx: &Ctx, edge: &Edge) -> Option<Load> {
         })?;
     Some(Load {
         part: edge.part,
+        switched: Some(load),
         effect: format!(
             "{} switches {} on",
             b.part(edge.part).designator,
@@ -201,6 +206,7 @@ fn finding(
         .net(net)
         .related_pins([pin])
         .related_parts(loads.iter().map(|l| l.part))
+        .related_parts(loads.iter().filter_map(|l| l.switched))
         .message(format!(
             "{} goes {} while the input side of {who} has no supply: {}",
             pin_list(cx, &[pin]),

@@ -5,7 +5,7 @@ use super::pin_text::{Same, alternates, plain, same_pin, stem};
 use super::{Drive, Pin, PinUse};
 use crate::names::{Signal, interface_signals};
 use erc_model::class::{LogicFamily, MemoryKind, PartClass};
-use erc_model::part_data::{Level, OutputType, PartEntry, PinData};
+use erc_model::part_data::{ActiveMeaning, Level, OutputType, PartEntry, PinData, StrapLevel};
 use erc_model::{Fact, Provenance};
 
 /// The data of a pin known by `names` (the symbol's name, the vendor's name of an MCU's port)
@@ -35,6 +35,9 @@ pub fn from_data(pin: &mut Pin, entry: &PartEntry, data: &PinData) {
     let fact = |level: Option<Level>| {
         level.map(|level| Fact::new(level, source()).with_note(data.doc.clone()))
     };
+    if let Some(what) = stated_polarity(pin, data) {
+        pin.what = Some(Fact::new(what, source()).with_note(data.doc.clone()));
+    }
     pin.vih = fact(data.vih);
     pin.vil = fact(data.vil);
     pin.abs_max = fact(data.abs_max);
@@ -72,6 +75,28 @@ pub fn from_data(pin: &mut Pin, entry: &PartEntry, data: &PinData) {
             let doc = pull.doc.clone();
             Fact::new(pull, source()).with_note(doc)
         });
+    }
+}
+
+/// The use of an enable, shutdown or reset input with the polarity that the part data states for it. A name without an
+/// active-low mark leaves it open: `SHDN` is active low on most parts.
+fn stated_polarity(pin: &Pin, data: &PinData) -> Option<PinUse> {
+    let active = data.active.as_ref().filter(|active| !active.drives)?;
+    let runs_high = (active.level == StrapLevel::High) == (active.means == ActiveMeaning::Go);
+    match pin.what.as_ref()?.value {
+        PinUse::Enable { .. } => Some(PinUse::Enable {
+            active_low: !runs_high,
+        }),
+        PinUse::OutputEnable { .. } => Some(PinUse::OutputEnable {
+            active_low: !runs_high,
+        }),
+        PinUse::Reset { .. } => Some(PinUse::Reset {
+            active_low: runs_high,
+        }),
+        PinUse::Standby { .. } => Some(PinUse::Standby {
+            active_low: runs_high,
+        }),
+        _ => None,
     }
 }
 

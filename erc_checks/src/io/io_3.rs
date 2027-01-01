@@ -152,7 +152,8 @@ mod tests {
 
     #[test]
     fn parts_held_off_for_good() {
-        // EN of U1 is on ground, R1 alone holds EN of U2 low, and R2 RESET of U3. Right: U4 with a test point and U5
+        // EN of U1 is on ground, R1 alone holds EN of U2 low, and RESET of U10 is on ground. Left out: U3, whose reset
+        // has only the pull-down R2, which CLK-5 reports. Right: U4 with a test point and U5
         // with a header on EN, U6 with a second resistor that is not fitted, the spare U7, U8 that is on with EN low by
         // the part data, and U9 on its supply
         let report = crate::testing::report_with(&super::Io3, "io-3_held_off", &crate::RunOptions::default());
@@ -163,9 +164,36 @@ mod tests {
             .collect();
         assert_eq!(
             found,
-            ["IO-3:part U1", "IO-3:part U2", "IO-3:part U3"],
+            ["IO-3:part U1", "IO-3:part U10", "IO-3:part U2"],
             "{found:?}"
         );
         assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    /// Quiet: an enable that `RAIL-15` reports, the reset of an eMMC, and parts that run with their `EN` low or their
+    /// unmarked `SHDN` high by the part data
+    #[test]
+    fn held_off_says_nothing_twice_and_nothing_wrong() {
+        for sheet in [
+            "mem-6_emmc_supply_and_reset",
+            "rail-23_sibling_frequencies",
+            "rate-25_ripple_current",
+            "rf-3_dc_blocks",
+        ] {
+            let report =
+                crate::testing::report_with(&super::Io3, sheet, &crate::RunOptions::default());
+            assert!(report.candidates.is_empty(), "{sheet}: {:?}", report.candidates);
+        }
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "rail-15_enables_held_off",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["IO-3:part U5"], "{found:?}");
     }
 }

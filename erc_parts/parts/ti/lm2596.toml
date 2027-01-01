@@ -23,6 +23,15 @@ names = ["OUTPUT", "OUT", "SW"]
 external_rectifier = true
 doc = "SNVS124G section 9.1.4 p. 18"
 
+[[part.pin]]
+names = ["ON/OFF", "EN"]
+operating_max = { volts = 25.0 }
+vih = { volts = 2.0 }
+vil = { volts = 0.6 }
+when_open = "allowed"
+active = { level = "low", means = "go" }
+doc = "SNVS124G section 6 p. 4, thresholds from -40 °C to 125 °C table 7.9 p. 7"
+
 [[part.variant]]
 match = ["LM2596S-ADJ*", "LM2596T-ADJ*"]
 figures.vfb = { min = 1.18, typ = 1.23, max = 1.28, doc = "SNVS124G table 7.8 p. 6" }

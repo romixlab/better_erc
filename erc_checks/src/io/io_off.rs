@@ -2,13 +2,18 @@
 
 use super::io_3::turned_on;
 use super::io_levels::{level_name, on_fact, on_level};
+use super::pulled_inside;
 use crate::boot::boot_pins::{Level, level};
+use crate::clk::active_low_reset_nets;
+use crate::mem::card_parts;
 use crate::meta::{CheckMeta, Severity};
+use crate::rail::rail_15;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::part_data::PullSide;
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
 
 /// A control pin that stands at the off level for good
@@ -32,24 +37,56 @@ pub(super) fn held_off(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Finding> {
         .collect()
 }
 
-/// The held enables of a part when all of them are, with its held resets
+/// The held enables of a part when all of them are, with its held resets. Without those that another check reports: an
+/// enable of `RAIL-15`, a reset of `CLK-5`, the reset of an eMMC, which does nothing until the host turns it on
+/// (`MEM-6`).
 fn held_pins(cx: &Ctx, part: PartId) -> Vec<Held> {
     let of = |wanted: fn(PinUse) -> bool| -> Vec<Option<Held>> {
         cx.pins()
             .of_part(cx.view(), part, wanted)
-            .filter(|pin| !is_debug_reset(cx, *pin))
+            .filter(|pin| !is_debug_reset(cx, *pin) && !names_no_polarity(cx, *pin))
             .map(|pin| held(cx, pin))
             .collect()
     };
     let enables = of(PinUse::is_enable)
         .into_iter()
         .collect::<Option<Vec<Held>>>()
+        .filter(|held| !held.iter().any(|h| rail_15::reports(cx, h.pin)))
         .unwrap_or_default();
-    let resets = of(|what| matches!(what, PinUse::Reset { .. }));
+    let resets = if card_parts(cx).contains(&part) {
+        Vec::new()
+    } else {
+        of(|what| matches!(what, PinUse::Reset { .. }))
+    };
     enables
         .into_iter()
-        .chain(resets.into_iter().flatten())
+        .chain(resets.into_iter().flatten().filter(|h| !lacks_pull_up(cx, h)))
         .collect()
+}
+
+/// Whether the name alone tells the level of a shutdown or standby pin, and has no active-low mark: many symbols leave
+/// it out (`SHDN` of a part that runs with the pin high)
+fn names_no_polarity(cx: &Ctx, pin: PinId) -> bool {
+    cx.pins()
+        .get(pin)
+        .and_then(|p| p.what.as_ref())
+        .is_some_and(|what| {
+            what.value == PinUse::Standby { active_low: false }
+                && !matches!(what.source, Provenance::PartDb { .. })
+        })
+}
+
+/// Whether the pin is an active-low reset on a signal net that nothing pulls up, which `CLK-5` reports. It leaves out a
+/// net with a pin of a controller, since a pull-down there may be meant.
+fn lacks_pull_up(cx: &Ctx, held: &Held) -> bool {
+    !held.high
+        && !held.parts.is_empty()
+        && cx.board().pin(held.pin).net.is_some_and(|net| {
+            let b = cx.board();
+            active_low_reset_nets(cx).contains_key(&net)
+                && !pulled_inside(cx, net, PullSide::Up)
+                && !net_pins(b, net).any(|p| cx.classes().get(b.pin(p).part).is_programmable())
+        })
 }
 
 /// The reset of a JTAG port may stay low for good
@@ -95,7 +132,8 @@ fn nothing_else(cx: &Ctx, net: NetId, own: PinId) -> bool {
     })
 }
 
-/// Whether every output of the part is open: a spare one, which is right to be off
+/// Whether every output of the part is open or has only capacitors and test points: a spare one, which is right to be
+/// off
 fn is_spare(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
     let mut outputs = b
@@ -115,7 +153,8 @@ fn is_spare(cx: &Ctx, part: PartId) -> bool {
             b.pin(*pin).net.is_none_or(|net| {
                 net_pins(b, net).all(|other| {
                     let part_there = b.pin(other).part;
-                    part_there == part || cx.classes().get(part_there) == PartClass::TestPoint
+                    let class = cx.classes().get(part_there);
+                    part_there == part || class.is_capacitor() || class == PartClass::TestPoint
                 })
             })
         })
@@ -146,6 +185,7 @@ fn finding(cx: &Ctx, meta: &'static CheckMeta, part: PartId, held: &[Held]) -> F
         .related_pins(held.iter().map(|h| h.pin))
         .related_parts(held.iter().flat_map(|h| h.parts.iter().copied()))
         .related_nets(rails)
+        .related_nets(held.iter().filter_map(|h| b.pin(h.pin).net))
         .message(format!(
             "{} and nothing on the board can change that, so {on} stays off for good",
             pins.join(", ")
