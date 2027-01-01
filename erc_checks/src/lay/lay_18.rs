@@ -1,13 +1,19 @@
 //! `LAY-18` No keep-out under the antenna or around the crystal
 
 use super::NM_PER_MM;
+use super::lay_43::{shown, way};
 use crate::meta::*;
 use crate::rf::rf_ports::is_antenna;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
-use erc_analysis::board::copper::{Pour, pad_outlines, pads, poured, tracks};
-use erc_model::layout::{BoardData, Footprint, FootprintId, Geom, LayerKind, Layout, Pt, Side};
-use erc_model::{NetId, PartClass, PartId, Provenance};
+use erc_analysis::board::copper::{Pour, pad_outlines, pads, pads_gap, poured, tracks, vias};
+use erc_analysis::board::path::{Hole, Leg};
+use erc_analysis::conduction::Element;
+use erc_analysis::graph::net_pins;
+use erc_model::layout::{
+    BoardData, Footprint, FootprintId, Geom, LayerKind, Layout, PadId, Pt, Side,
+};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lay18;
@@ -29,13 +35,22 @@ static META: CheckMeta = CheckMeta {
         Need::Board(BoardData::Fills),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "crystal_clearance",
-        default: 0.25,
-        unit: "mm",
-        doc: "how close to a crystal, from the edge of its pads, another signal may run with no ground between them",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "crystal_clearance",
+            default: 0.25,
+            unit: "mm",
+            doc: "how close to a crystal, from the edge of its pads, another signal may run with no ground between them",
+            choices: &[],
+        },
+        Param {
+            name: "pin_distance",
+            default: 12.0,
+            unit: "mm",
+            doc: "the farthest a crystal may be from the pins of its oscillator, from pad edge to pad edge",
+            choices: &[],
+        },
+    ],
 };
 
 /// Closer than this counts as touching, nm
@@ -180,6 +195,19 @@ fn beside_crystal<'l>(
                 .push(layer.name.to_string());
         }
         nets.extend(here);
+        let through: BTreeSet<&'l str> = vias(layout, &crystal.outline, within)
+            .filter(|v| v.on(layer.role))
+            .filter_map(|v| v.net_name.as_deref())
+            .filter(|net| !crystal.nets.contains(*net) && !ground(Some(*net)))
+            .collect();
+        for net in through {
+            // A net whose track is said already needs no second word
+            if !found.contains_key(net) {
+                let on = found.entry(format!("a via of {net}")).or_default();
+                on.push(layer.name.to_string());
+            }
+            nets.insert(net);
+        }
         let pour = poured(layout, pours, layer.role, &middle, TOUCHING_NM)
             .into_iter()
             .map(|p| p.zone)
@@ -265,6 +293,151 @@ fn load_capacitors(cx: &Ctx, crystal: PartId) -> Vec<PartId> {
         .collect()
 }
 
+/// A line between a crystal and the chip with its oscillator
+struct Line {
+    net: NetId,
+    chip: PinId,
+    /// From the crystal to the pin, pad edge to pad edge in a straight line, nm
+    gap: f64,
+    /// The vias on the way, over a series resistor too; `None` where no copper joins the two
+    vias: Option<usize>,
+}
+
+/// The pads of a pin on the board
+fn pads_of(cx: &Ctx, layout: &Layout, pin: PinId) -> Vec<PadId> {
+    let p = cx.board().pin(pin);
+    let placed = layout.footprints.iter().find(|f| f.part == Some(p.part));
+    let pads = placed.map_or(&[][..], |f| &f.pads[..]);
+    let is_own = |id: &PadId| layout.pad(*id).number == p.number;
+    pads.iter().copied().filter(is_own).collect()
+}
+
+/// The vias on the shortest way in copper between two pins of a net
+fn vias_between(cx: &Ctx, from: PinId, to: PinId) -> Option<usize> {
+    let path = way(cx, cx.copper()?, from, to)?;
+    let is_via = |leg: &&Leg| {
+        matches!(
+            leg,
+            Leg::Through {
+                hole: Hole::Via(_),
+                ..
+            }
+        )
+    };
+    Some(path.holes().filter(is_via).count())
+}
+
+/// The lines of a crystal to the nearest chip on each of its nets, straight or over one series resistor
+fn lines(cx: &Ctx, layout: &Layout, crystal: PartId) -> Vec<Line> {
+    let b = cx.board();
+    let is_chip = |pin: &PinId| {
+        let part = b.pin(*pin).part;
+        cx.fitted(part) && cx.classes().get(part).is_ic()
+    };
+    let mut out: Vec<Line> = Vec::new();
+    for pin in &b.part(crystal).pins {
+        let Some(net) = b.pin(*pin).net.filter(|n| !cx.power().is_power_net(*n)) else {
+            continue;
+        };
+        if out.iter().any(|line| line.net == net) {
+            continue;
+        }
+        let gap = |chip: PinId| {
+            let ends = pads_of(cx, layout, chip);
+            let own = pads_of(cx, layout, *pin);
+            let gaps = own.iter().flat_map(|a| {
+                let gap = move |b: &PadId| pads_gap(layout.pad(*a), layout.pad(*b));
+                ends.iter().map(gap)
+            });
+            gaps.min_by(f64::total_cmp)
+        };
+        let straight = net_pins(b, net).filter(is_chip).filter_map(|chip| {
+            Some(Line {
+                net,
+                chip,
+                gap: gap(chip)?,
+                vias: vias_between(cx, *pin, chip),
+            })
+        });
+        let edges = cx.conduction().edges_at(net);
+        let resistors = edges.filter(|e| {
+            let far = e.far(net);
+            // The feedback resistor goes to the other net of the crystal
+            let is_across = b.part(crystal).pins.iter().any(|p| b.pin(*p).net == Some(far));
+            matches!(e.element, Element::Resistor(_)) && !is_across && !cx.power().is_power_net(far)
+        });
+        let over = resistors.flat_map(|edge| {
+            let far = edge.far(net);
+            net_pins(b, far).filter(is_chip).filter_map(move |chip| {
+                let first = vias_between(cx, *pin, edge.pin_at(net));
+                let second = vias_between(cx, edge.pin_at(far), chip);
+                Some(Line {
+                    net,
+                    chip,
+                    gap: gap(chip)?,
+                    vias: first.zip(second).map(|(a, b)| a + b),
+                })
+            })
+        });
+        out.extend(straight.chain(over).min_by(|a, b| a.gap.total_cmp(&b.gap)));
+    }
+    out
+}
+
+/// What is wrong with the way from a crystal to its chip
+#[derive(Default)]
+struct Way {
+    said: Vec<String>,
+    fixes: Vec<&'static str>,
+    chips: Vec<PinId>,
+    nets: Vec<NetId>,
+    /// The farthest pin, nm
+    far: Option<f64>,
+}
+
+/// The pins of the oscillator farther than `pin_distance` from a crystal, and its lines that go through vias
+fn way_to_chip(cx: &Ctx, layout: &Layout, part: PartId) -> Way {
+    let b = cx.board();
+    let name = &b.part(part).designator;
+    let max = cx.param(&META, "pin_distance") * NM_PER_MM;
+    let lines = lines(cx, layout, part);
+    let mut out = Way::default();
+    let far: Vec<&Line> = lines.iter().filter(|l| l.gap > max).collect();
+    if !far.is_empty() {
+        let pins: Vec<String> = far
+            .iter()
+            .map(|l| format!("{} from {}", shown(cx, l.gap), b.pin_name(l.chip)))
+            .collect();
+        out.said
+            .push(format!("the crystal {name} is {}", and_list(&pins)));
+        out.fixes.push("move the crystal beside the pins of its oscillator");
+        out.far = far.iter().map(|l| l.gap).max_by(f64::total_cmp);
+    }
+    let changing: Vec<&Line> = lines
+        .iter()
+        .filter(|l| l.vias.is_some_and(|n| n > 0))
+        .collect();
+    if !changing.is_empty() {
+        let nets: Vec<&str> = changing
+            .iter()
+            .map(|l| b.net(l.net).name.as_str())
+            .collect();
+        out.said.push(format!(
+            "the lines between the crystal {name} and its chip go through vias: {}",
+            and_list(&nets)
+        ));
+        out.fixes
+            .push("keep the crystal, its lines and the chip on one side of the board, with no via between them");
+    }
+    for line in far.into_iter().chain(changing) {
+        if !out.chips.contains(&line.chip) {
+            out.chips.push(line.chip);
+            out.nets.push(line.net);
+        }
+    }
+    out
+}
+
 fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Finding> {
     let place = Placed::of(layout, part)?;
     let clearance = cx.param(&META, "crystal_clearance");
@@ -296,30 +469,46 @@ fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Fi
         nets.extend(here);
         loads.push(load);
     }
+    let mut fixes = Vec::new();
+    if !said.is_empty() {
+        fixes.push(
+            "route the signals around the crystal and its load capacitors, with a ground pour under them on the \
+             next layer",
+        );
+    }
+    let way = way_to_chip(cx, layout, part);
+    said.extend(way.said);
+    fixes.extend(way.fixes);
     if said.is_empty() {
         return None;
     }
     let source = Provenance::Board {
         file: layout.file.clone(),
     };
-    Some(
-        cx.finding(&META)
-            .part(part)
-            .related_nets(ids(cx, &nets))
-            .related_parts(loads)
-            .message(said.join("; "))
-            .fact("signals", nets.len(), source)
+    let mut f = cx
+        .finding(&META)
+        .part(part)
+        .related_nets(ids(cx, &nets).into_iter().chain(way.nets))
+        .related_parts(loads)
+        .related_pins(way.chips)
+        .message(said.join("; "));
+    if !nets.is_empty() {
+        f = f
+            .fact("signals", nets.len(), source.clone())
             .fact(
                 "crystal_clearance",
                 cx.units().len((clearance * NM_PER_MM).round() as i64),
                 cx.param_source(&META, "crystal_clearance"),
-            )
-            .fix(
-                "route the signals around the crystal and its load capacitors, with a ground pour under them on the \
-                 next layer",
-            )
-            .build(),
-    )
+            );
+    }
+    if let Some(far) = way.far {
+        f = f.fact("distance", shown(cx, far), source).fact(
+            "pin_distance",
+            shown(cx, cx.param(&META, "pin_distance") * NM_PER_MM),
+            cx.param_source(&META, "pin_distance"),
+        );
+    }
+    Some(f.fix(fixes.join("; ")).build())
 }
 
 fn antenna(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Finding> {
@@ -369,8 +558,9 @@ impl Check for Lay18 {
         &META
     }
 
-    /// Each fitted crystal with a track of another signal under it or within `crystal_clearance`, or under one of its
-    /// load capacitors, with no ground pour on a layer between, and each antenna with a pour, a track or a pad of
+    /// Each fitted crystal with a track or a via of another signal under it or within `crystal_clearance`, or under one
+    /// of its load capacitors, with no ground pour on a layer between, one farther than `pin_distance` from its chip or
+    /// joined to it over vias, and each antenna with a pour, a track or a pad of
     /// another part under it. Patch antennas, which need a ground plane, and antennas soldered to one pad are left
     /// out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -416,6 +606,18 @@ mod tests {
     fn tracks_under_load_capacitors() {
         let found = crate::testing::fingerprints(&super::Lay18, "lay-18_load_capacitors");
         assert_eq!(found, ["LAY-18:part Y1"], "{found:?}");
+    }
+
+    // Y1: 20 mm from U1. Y2: both lines over vias to the other side and back. Y3: a via of /SIG at its edge. Right:
+    // Y4, close to U4 with nothing near.
+    #[test]
+    fn the_way_to_the_chip() {
+        let found = crate::testing::fingerprints(&super::Lay18, "lay-18_way_to_chip");
+        assert_eq!(
+            found,
+            ["LAY-18:part Y1", "LAY-18:part Y2", "LAY-18:part Y3"],
+            "{found:?}"
+        );
     }
 
     #[test]

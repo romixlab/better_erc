@@ -12,19 +12,19 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Crystals and antennas on the board, and the tracks, pads, zones and rule areas under and beside them.
+**Looks at.** Crystals and antennas on the board, the tracks, vias, pads, zones and rule areas under and beside them, and the way from each crystal to its chip.
 
-**What it catches.** Copper, tracks or parts under a PCB or chip antenna, and signals routed under or next to a crystal.
+**What it catches.** Copper, tracks or parts under a PCB or chip antenna, signals routed under or next to a crystal, and a crystal far from its chip or joined to it over vias.
 
 **Why it matters.** Copper near an antenna detunes it and takes most of the range. A crystal is a high-impedance, low-level oscillator: fast signals near it couple into the oscillation (jitter, frequency shift, or failure to start), and the crystal's own pins radiate if the loop is large.
 
 **Example.** An ESP32 module with its PCB antenna over the base board's ground pour: range drops by a large factor. Espressif recommends placing the antenna outside the base board or cutting the board away under it, and a clearance of at least 15 mm in all directions inside the housing; for the crystal, a gap of at least 2.7 mm to the chip's clock pin and no signal traces under it.
 
-**How to check.** For each crystal, take the outline around its pads and go through the copper layers from its own side: a track of another signal under the outline or within `crystal_clearance` of it is a finding, down to the first layer with a ground pour under the crystal. The same holds for a track under one of its load capacitors, the capacitors from a net of the crystal to ground; a track beside them is not reported. For each antenna, a zone with copper at its middle, or a track or pad of another net under it, on any layer, is a finding. Zones count by their fill, and one without a fill, or with one that lies over copper of another net, by its outline, where no rule area keeps copper pour out. Patch antennas, which need a ground plane, and antennas soldered to a single pad are left out. The antenna area of a radio module is not known, so modules need a look by eye. The 0.25 mm of `crystal_clearance` is a chosen value.
+**How to check.** For each crystal, take the outline around its pads and go through the copper layers from its own side: a track of another signal under the outline or within `crystal_clearance` of it is a finding, down to the first layer with a ground pour under the crystal. A via of another signal counts as a track does. The same holds for a track or a via under one of its load capacitors, the capacitors from a net of the crystal to ground; one beside them is not reported. A crystal farther than `pin_distance` from the pins of its oscillator is a finding, from pad edge to pad edge in a straight line, and so is a line between the two that goes through a via, over a series resistor too. All that is wrong at one crystal is one finding. For each antenna, a zone with copper at its middle, or a track or pad of another net under it, on any layer, is a finding. Zones count by their fill, and one without a fill, or with one that lies over copper of another net, by its outline, where no rule area keeps copper pour out. Patch antennas, which need a ground plane, and antennas soldered to a single pad are left out. The antenna area of a radio module is not known, so modules need a look by eye. The 0.25 mm of `crystal_clearance` is a chosen value; the 12 mm of `pin_distance` is the limit of the Microchip data sheet, half an inch.
 
-**Fix.** Keep-out rule areas on all layers under the antenna; a ground guard ring around the crystal and its capacitors, nothing routed under them.
+**Fix.** Keep-out rule areas on all layers under the antenna; a ground guard ring around the crystal and its capacitors, nothing routed under them. The crystal beside its pins, on the side of the chip.
 
-**References.** ESP32 HW guide "PCB Layout Design", sections "Crystal", "RF" and "General Principles of PCB Layout for Modules"; AN2867 §7.1 (PCB design guidelines: guard ring, dedicated ground under the oscillator, no signals near it).
+**References.** ESP32 HW guide "PCB Layout Design", sections "Crystal", "RF" and "General Principles of PCB Layout for Modules"; AN2867 §7.1 (PCB design guidelines: guard ring, dedicated ground under the oscillator, no signals near it); Microchip DS60001320, *PIC32MZ EF Family* data sheet, 2.7: crystal on the side of the chip, at most 12 mm from its pins; ESP32 HW guide, "Crystal": no vias in the clock lines.
 
 <!-- berc:generated (written by `just book`) -->
 
