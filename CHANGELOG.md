@@ -15,6 +15,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - New check for a USB bridge and a connector that drive the same debug or serial line (DBG-25).
 - New check for capacitors on programming and debug lines and straight on MCLR (DBG-28).
+- New check for broken JTAG chains, missing bypass links and unlike IO voltages in them (DBG-26).
+- New check for a JTAG enable pin at the wrong level: MAX 10, SAM E70 (DBG-27).
+- BOOT-10 knows nCONFIG, nSTATUS and CONF_DONE of the Intel MAX 10 (BOOT-10).
+- DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
 
 ## [0.37.0] - 2026-12-31
 

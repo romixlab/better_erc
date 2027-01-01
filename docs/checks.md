@@ -683,6 +683,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="dbg-24" class="berc-done"></a>💡 `DBG-24` No storage for reset cause and crash logs · impl: judgement (netlist (candidates: no FRAM/EEPROM, no backup supply)) · [📖](checks/dbg/dbg-24.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-25" class="berc-in-progress"></a>⚠️ `DBG-25` Debug or serial line driven by two hosts · impl: mid (`NET-7`) · [📖](checks/dbg/dbg-25.md) <!-- 1 Jan 2027 -->
 - <a id="dbg-28" class="berc-in-progress"></a>⚠️ `DBG-28` Capacitor on a programming or debug line · impl: easy (`NET-7`) · [📖](checks/dbg/dbg-28.md) <!-- 1 Jan 2027 -->
+- <a id="dbg-26" class="berc-in-progress"></a>🛑 `DBG-26` JTAG chain broken or across unlike IO voltages · impl: mid (`NET-7`, `NET-10`) · [📖](checks/dbg/dbg-26.md) <!-- 1 Jan 2027 -->
+- <a id="dbg-27" class="berc-in-progress"></a>⚠️ `DBG-27` JTAG enable pin at the wrong level · impl: mid (`NET-7`, `CFG-5`) · [📖](checks/dbg/dbg-27.md) <!-- 1 Jan 2027 -->
 
 ### 🧪 TEST - Test points and testability
 - <a id="test-1" class="berc-done"></a>💡 `TEST-1` Unconnected pin without a test point · impl: easy (netlist) · [📖](checks/test/test-1.md) <!-- CHK-11 -->

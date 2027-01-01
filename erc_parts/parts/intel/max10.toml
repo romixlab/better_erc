@@ -1,0 +1,40 @@
+[docs]
+PCG01018 = "Intel MAX 10 FPGA Device Family Pin Connection Guidelines, PCG-01018, 30 June 2020"
+
+[[part]]
+name = "MAX 10"
+match = ["10M02*", "10M04*", "10M08*", "10M16*", "10M25*", "10M40*", "10M50*"]
+class = "FPGA"
+
+[[part.pin]]
+names = ["JTAGEN"]
+jtag_level = "high"
+pull = { side = "up", ohms = { typ = 25e3, doc = "PCG01018 table 2 p. 6" }, doc = "PCG01018 table 2 p. 6" }
+doc = "PCG01018 table 2 p. 6: with JTAG pin sharing on, the JTAG pins are I/O pins while the pin is low"
+
+[[part.pin]]
+names = ["TCK"]
+reset = "high_z"
+doc = "PCG01018 table 2 p. 7: no internal pull-down, 1 kΩ to 10 kΩ to ground outside"
+
+[[part.pin]]
+names = ["TMS", "TDI"]
+pull = { side = "up", doc = "PCG01018 table 2 p. 8, weak" }
+doc = "PCG01018 table 2 p. 8"
+
+[[part.config_pins]]
+pins = ["nCONFIG"]
+pull = "up"
+doc = "PCG01018 table 2 p. 7: high at power-up, straight or over 10 kΩ to VCCIO"
+
+[[part.config_pins]]
+pins = ["nSTATUS"]
+pull = "up"
+open_drain = true
+doc = "PCG01018 table 2 p. 7: 10 kΩ"
+
+[[part.config_pins]]
+pins = ["CONF_DONE"]
+pull = "up"
+open_drain = true
+doc = "PCG01018 table 2 p. 5: 10 kΩ to VCCIO of bank 8"

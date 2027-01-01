@@ -241,6 +241,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/infineon/irlz44n.toml"),
     ),
     (
+        "intel/max10.toml",
+        include_str!("../../parts/intel/max10.toml"),
+    ),
+    (
         "kemet/ec2-ee2.toml",
         include_str!("../../parts/kemet/ec2-ee2.toml"),
     ),
