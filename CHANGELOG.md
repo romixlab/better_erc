@@ -31,6 +31,26 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
 - DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.
 - DRV-10 compares a negative gate drive with the smaller rating for that direction.
+- Part entries state supervisors, limits between supplies, supply ramps, and supplies that a function needs (SEQ-11, SEQ-13, SEQ-14, PIN-18).
+- Nine entries for voltage supervisors, load switches, EFM32 Series 1 and SAM D5x/E5x (SEQ-11, SEQ-13, SEQ-14).
+- A supervisor whose threshold lies inside its rail's tolerance or below what a part needs is reported (SEQ-11).
+- Supervisors and watchdogs whose outputs reset nothing are reported, and watchdogs that nothing kicks listed (SEQ-12).
+- Supplies of one part whose levels break a relation of its datasheet are reported (SEQ-13).
+- Supplies that rise faster or slower than a part on them allows are reported (SEQ-14).
+- Supplies that have to rise together and come from separate sources are reported (SEQ-7).
+- A rail that only an open jumper or a selector header without a stated position supplies is reported (RAIL-27).
+- A supply below what USB needs is reported on boards that use the USB of the part (PIN-18).
+- Pins of one power terminal on different nets are reported, and those partly left open listed (PIN-19).
+- Controllers on a fixed battery that nothing can restart are listed (BAT-8).
+- Part entries state the hysteresis of lockouts and enables, and the injection current of inputs (BAT-6, PIN-16, BKF-9).
+- The project file states the resistance of what feeds a net with `source_resistance` (CFG-2).
+- The supplies of the AM62x are checked for a discharge below 300 mV (SEQ-9).
+- A connector finding gives the total clamp current of a part, and says when it is above its limit (BKF-9).
+- A fuse that its current-limited source cannot open is reported (PIN-7).
+- Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
+- An enable held off for good is reported when parts depend on the supply (RAIL-15).
+### Fixed
+- RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
 
 ## [0.37.0] - 2026-12-31
 

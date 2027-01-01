@@ -1,11 +1,18 @@
 //! `PIN-7` Fuse rating does not fit the expected current
 
 use crate::component::{self, SAME_REL, candidates};
-use crate::losses::{SeriesCurrent, about, datasheet, hottest_ambient, series_current};
+use crate::losses::{
+    SeriesCurrent, SupplySide, about, datasheet, hottest_ambient, series_current, supply_side,
+};
 use crate::meta::*;
+use crate::rail::rail_6::highest_limit;
+use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::feed::SourceKind;
+use erc_analysis::power_tree::ConverterKind;
 use erc_model::class::FuseKind;
-use erc_model::{PartClass, PartId, Provenance, Unit};
+use erc_model::{NetId, PartClass, PartId, Provenance, Unit};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Pin7;
 
@@ -25,13 +32,22 @@ static META: CheckMeta = CheckMeta {
         Need::Project("nets.current"),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "max_load",
-        default: 0.75,
-        unit: "",
-        doc: "the most of its rated current a one-time fuse may carry in normal operation at 25 °C, as a fraction",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "max_load",
+            default: 0.75,
+            unit: "",
+            doc: "the most of its rated current a one-time fuse may carry in normal operation at 25 °C, as a fraction",
+            choices: &[],
+        },
+        Param {
+            name: "fault_min",
+            default: 2.0,
+            unit: "",
+            doc: "the least current that the source must give into a short, as a multiple of the fuse's rated current",
+            choices: &[],
+        },
+    ],
 };
 
 /// The parts snapshot's key of a rated current
@@ -108,8 +124,9 @@ impl Check for Pin7 {
         &META
     }
 
-    /// Each fitted one-time fuse in series with a supply whose current the project states: the current against the
-    /// share of the rated current that the fuse carries for good
+    /// Each fitted one-time fuse in series with a supply: the current that the project states against the share of the
+    /// rated current that the fuse carries for good, then what its source gives into a short against the current that
+    /// opens the fuse
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let one_time = PartClass::Fuse {
             kind: Some(FuseKind::Fuse),
@@ -117,7 +134,7 @@ impl Check for Pin7 {
         component::fitted_sorted(cx)
             .into_iter()
             .filter(|p| cx.classes().get(*p) == one_time)
-            .filter_map(|p| judge(cx, p))
+            .filter_map(|p| judge(cx, p).or_else(|| stays_closed(cx, p)))
             .collect()
     }
 }
@@ -205,6 +222,112 @@ fn judge(cx: &Ctx, part: PartId) -> Option<Finding> {
     )
 }
 
+/// What limits the current of a source, for each of its parts
+type Limits = BTreeMap<PartId, (f64, Provenance)>;
+
+/// The highest current of everything that feeds the rail. `None` when one of its sources has no known limit: a
+/// connector, a battery, a supply behind a diode, or a regulator without the figure.
+fn limits(cx: &Ctx, side: &SupplySide) -> Option<Limits> {
+    if side.behind_diode {
+        return None;
+    }
+    let mut out = Limits::new();
+    for net in &side.rail {
+        for source in cx.feeds().sources_on(*net) {
+            match source.kind {
+                SourceKind::LoadSwitch | SourceKind::Regulator => {
+                    out.insert(source.part, limit_of(cx, source.part, &side.rail)?);
+                }
+                SourceKind::Connector | SourceKind::PowerOut | SourceKind::Battery => return None,
+            }
+        }
+        // The output pin of a switching converter is on the other side of its inductor
+        if let Some(converter) = cx.power_tree().made_by(*net) {
+            out.insert(converter.part, limit_of(cx, converter.part, &side.rail)?);
+        }
+    }
+    (!out.is_empty()).then_some(out)
+}
+
+/// The limit that a resistor sets, else the switch limit of a step-down converter, whose output current is never above
+/// the peak current of its inductor
+fn limit_of(cx: &Ctx, part: PartId, rail: &BTreeSet<NetId>) -> Option<(f64, Provenance)> {
+    if let Some(limit) = highest_limit(cx, part) {
+        return Some((limit.value, limit.source));
+    }
+    let mut converters = cx.power_tree().of_part(part);
+    let (Some(converter), None) = (converters.next(), converters.next()) else {
+        return None;
+    };
+    let makes_rail = converter.output.is_some_and(|n| rail.contains(&n));
+    if converter.kind != ConverterKind::Buck || !makes_rail {
+        return None;
+    }
+    let figure = cx
+        .part_data()
+        .get(part)?
+        .data
+        .figures
+        .get("switch_limit")?;
+    Some((figure.max?, datasheet(figure)))
+}
+
+/// A fuse whose source limits its current so low that a short behind the fuse does not open it in a stated time. The
+/// source protects the board then, so this is a suggestion.
+fn stays_closed(cx: &Ctx, part: PartId) -> Option<Finding> {
+    let side = supply_side(cx, part)?;
+    let rated = rated(cx, part).filter(|r| r.amperes > 0.0)?;
+    let limits = limits(cx, &side)?;
+    let most: f64 = limits.values().map(|(amperes, _)| amperes).sum();
+    let fault_min = cx.param(&META, "fault_min");
+    let opens_at = rated.amperes * fault_min;
+    if most >= opens_at * (1.0 - SAME_REL) {
+        return None;
+    }
+    let b = cx.board();
+    let limit = about(rated.amperes, Unit::Ampere);
+    let sources = designators(cx, limits.keys().copied());
+    let verb = if limits.len() == 1 { "gives" } else { "give" };
+    let mut f = cx
+        .finding(&META)
+        .severity(Severity::Suggestion)
+        .part(part)
+        .nets([side.from, side.to])
+        .related_parts(limits.keys().copied())
+        .message(format!(
+            "Fuse {} between {} and {} is rated {limit}, and {sources} {verb} at most {} into a short behind it: below {} the fuse opens late or never",
+            b.part(part).designator,
+            b.net(side.from).name,
+            b.net(side.to).name,
+            about(most, Unit::Ampere),
+            about(opens_at, Unit::Ampere),
+        ))
+        .fact(rated.name.as_str(), &limit, rated.source)
+        .fact("fault_min", fault_min, cx.param_source(&META, "fault_min"))
+        .fact(
+            "charge of the capacitors",
+            "does not open the fuse",
+            Provenance::Assumed {
+                rule: "the capacitors in front of a fuse are too small to open it".to_owned(),
+            },
+        )
+        .input(rated.name.as_str(), rated.amperes)
+        .input("fault_min", fault_min);
+    for (source, (amperes, from)) in limits {
+        let name = format!("{} current limit", b.part(source).designator);
+        f = f
+            .fact(name.as_str(), about(amperes, Unit::Ampere), from)
+            .input(name, amperes);
+    }
+    Some(
+        f.fix(format!(
+            "a fuse rated for at most {}, or none where the limit of the source protects what is behind it",
+            about(most / fault_min, Unit::Ampere),
+        ))
+        .build(),
+    )
+}
+
 fn percent(share: f64) -> String {
     format!("{} %", (share * 1000.0).round() / 10.0)
 }
@@ -271,6 +394,32 @@ mod tests {
         opts.config.nets.retain(|net, _| net == "+5V_B");
         let found = fingerprints_with(&Pin7, name, &opts);
         assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn sources_that_cannot_open_a_fuse() {
+        // U1, a load switch limited to 2.04 A at most, feeds F1 of 2 A, and U2, a step-down converter with a switch
+        // limit of 4.9 A, feeds F2 of 3 A. Right: F3 (500 mA behind the same limit as F1), F4 (1 A behind a converter
+        // as U2), F5 (on a connector)
+        let name = "pin-7_limited_source";
+        let found = fingerprints_with(&Pin7, name, &with_project(name));
+        assert_eq!(
+            found,
+            [
+                "PIN-7:net +3V3_B|net +3V3_BF|part F2",
+                "PIN-7:net +5V_A|net +5V_AF|part F1",
+            ],
+            "{found:?}"
+        );
+        let report = report_with(&Pin7, name, &with_project(name));
+        assert!(
+            report
+                .findings
+                .iter()
+                .all(|f| f.severity == crate::meta::Severity::Suggestion),
+            "{:?}",
+            report.findings
+        );
     }
 
     #[test]

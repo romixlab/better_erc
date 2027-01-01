@@ -12,9 +12,9 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The rated current of a one-time fuse, its temperature rerating in the [part data](../../part-database.md), the hottest ambient, and the current that the project file states for the net behind it.
+**Looks at.** The rated current of a one-time fuse, its temperature rerating in the [part data](../../part-database.md), the hottest ambient, and the current that the project file states for the net behind it. Also what the source of the fuse gives into a short: the limit of a load switch or the switch limit of a step-down converter.
 
-**What it catches.** A fuse that does not sit between the two currents it has to tell apart: rated so low that the worst-case normal load (all loads on, hot, low input voltage, inrush) ages or blows it, or so high that the fault it is there for (a shorted output, a shorted cable) does not open it in time.
+**What it catches.** A fuse that does not sit between the two currents it has to tell apart: rated so low that the worst-case normal load (all loads on, hot, low input voltage, inrush) ages or blows it, or so high that the fault it is there for (a shorted output, a shorted cable) does not open it in time. The same goes for a source that limits its own current: a 3 A fuse behind a supply that gives 3 A never opens.
 
 **Why it matters.** Fuses are derated: a fuse carries about 75 % of its rating indefinitely at 25 °C and less when hot. Above that it runs hot and fails early; far above the fault current it never opens and the cable becomes the fuse. The right value comes from two currents, both of which the designer has to know.
 
@@ -24,11 +24,11 @@
 
 The project file has to state a current: `[nets."NAME"] current`. Without one the check does not run. It goes through the fuse when the fuse is the only way into the net's rail: no regulator on that side and no path around it. When the direction is not clear, nothing is reported.
 
-`max_load` is for 25 °C. The `max` of `[intent] ambient` is the hottest ambient. Above 25 °C the fuse carries less by its rerating in the part data (`fuse_rerating_70`), on a straight line from 25 °C to 70 °C; between the two the finding is an estimate. Above 70 °C the figure for 70 °C counts and the finding says so, so a fuse that passes there may still be too small. For a fuse without that figure, set a lower `max_load` for a hot enclosure. Whether the fuse opens at the lowest fault current is not checked, because neither the fault current nor the time-current curve is known. Resettable fuses are in [`PIN-10`](pin-10.md).
+`max_load` is for 25 °C. The `max` of `[intent] ambient` is the hottest ambient. Above 25 °C the fuse carries less by its rerating in the part data (`fuse_rerating_70`), on a straight line from 25 °C to 70 °C; between the two the finding is an estimate. Above 70 °C the figure for 70 °C counts and the finding says so, so a fuse that passes there may still be too small. For a fuse without that figure, set a lower `max_load` for a hot enclosure. The source of a fuse is judged when everything that feeds its rail has a known limit: a load switch with the formula of its limit resistor (`RAIL-6`), or a step-down converter with `switch_limit` in the part data, whose output current is never above that. The highest limits of the sources together must be at least `fault_min` (2) times the rated current. The Bel C1T chip fuse, for example, opens within 1 s to 120 s at twice its rated current; ECSS-Q-ST-30-11C asks for three times. Below that the finding is a suggestion, because the source itself protects the board then. The charge of the capacitors in front of the fuse is assumed not to open it. A connector, a battery and a linear regulator have no known limit, and the time-current curve is not read. Resettable fuses are in [`PIN-10`](pin-10.md).
 
 **Fix.** Rating ≥ worst-case normal current / (0.75 × temperature rerating), and an opening time at the expected fault current short enough for the cable and connector (`PIN-11`).
 
-**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current); Littelfuse 466 and 468 datasheets, temperature re-rating curve (0.80 at 70 °C).
+**References.** Fuseology "Selection Factors" 1 (normal operating current, 25 % derating), 3 (ambient temperature), 4 and 5 (overload and maximum fault current); Littelfuse 466 and 468 datasheets, temperature re-rating curve (0.80 at 70 °C); Bel C1T datasheet, electrical characteristics (1 s to 120 s at 200 %); ECSS-Q-ST-30-11C Rev.2 6.17.3 c (a supply that delivers three times the fuse rating).
 
 <!-- berc:generated (written by `just book`) -->
 

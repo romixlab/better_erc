@@ -245,3 +245,9 @@ name = "FDCAN1"
 pins = ["PH13", "PH14"]
 drives_high = ["PH13"]
 doc = "AN2606 table 145 p. 345, TX push-pull with a pull-up"
+
+[[part.function_supply]]
+function = "USB"
+pins = ["PA11", "PA12", "PB14", "PB15"]
+supplies = ["VDD33USB"]
+volts = { min = 3.0, doc = "DS12110 table 102 p. 199; from 2.7 V on with weaker figures" }

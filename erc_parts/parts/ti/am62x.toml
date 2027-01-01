@@ -1,11 +1,22 @@
 [docs]
+SPRSP58D = "Texas Instruments AM625, AM623, AM620-Q1, SPRSP58D, December 2026"
 SPRAD21J = "Texas Instruments AM62x, AM62Ax, AM62D-Q1 and AM62Px hardware design considerations, SPRAD21J, October 2026"
 
 [[part]]
 name = "AM62x, AM62Ax, AM62D-Q1, AM62Px"
 match = ["AM620*", "AM623*", "AM625*", "AM62A*", "AM62D*", "AM62P*"]
+figures.power_off_volts = { max = 0.3, doc = "SPRAD21J section 6.1.1 p. 23, every supply before one of them rises again" }
 
 [[part.pin]]
 names = ["MCU_PORz", "MCU_RESETz", "RESET_REQz"]
 reset_capacitor = "none"
 doc = "SPRAD21J section 6.1.4.1 p. 33, slow edges not allowed"
+
+[[part.supply_ramp]]
+match = ["AM625*", "AM623*", "AM620*"]
+pins = [
+    "VDD_CORE", "VDDR_CORE", "VDD_CANUART", "VDDA_CORE_USB", "VDDA_CORE_CSIRX0", "VDDA_1P8_USB", "VDDA_3P3_USB",
+    "VDDA_MCU", "VDDA_PLL0", "VDDA_PLL1", "VDDA_PLL2", "VDDS_DDR", "VDDS_DDR_C", "VDDS_OSC0", "VDDS_MMC0",
+    "VDDSHV0", "VDDSHV1", "VDDSHV2", "VDDSHV3", "VDDSHV4", "VDDSHV5", "VDDSHV6", "VDDSHV_MCU", "VDDSHV_CANUART",
+]
+rate = { max = 18e3, doc = "SPRSP58D section 6.12.2.1 p. 103" }

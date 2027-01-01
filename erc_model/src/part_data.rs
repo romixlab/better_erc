@@ -1292,6 +1292,91 @@ pub struct SupplyOrder {
     pub doc: String,
 }
 
+/// A supply supervisor, reset generator or external watchdog. The figure `reset_threshold` belongs to it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Supervisor {
+    /// The pins that tell of a low supply or a missed kick, by name
+    pub outputs: Vec<String>,
+    /// The pin whose voltage is compared with the threshold, by name; without one the part watches its own supply
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sense: Option<String>,
+    /// The pin that firmware has to toggle in time, by name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub watchdog_input: Option<String>,
+    /// An open watchdog input turns the watchdog off
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub watchdog_off_open: bool,
+    pub doc: String,
+}
+
+/// How the voltages of two supplies of a part have to stand to each other
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SupplyLevel {
+    Equal,
+    /// The first is at least as high as the second
+    NotBelow,
+}
+
+/// A relation between the voltages of two supplies of a part that holds as long as it is powered
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SupplyRelation {
+    /// The supply pins the relation is about, by name
+    pub pins: Vec<String>,
+    pub level: SupplyLevel,
+    /// The supply pins they are compared with, by name
+    pub to: Vec<String>,
+    /// How far off the datasheet lets them be, volts; without it the datasheet gives no figure
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub within: Option<f64>,
+    /// The datasheet wants it while the supplies rise and fall too
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub ramp: bool,
+    pub doc: String,
+}
+
+/// How fast the supplies of a part may rise
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SupplyRamp {
+    /// The part numbers of the entry that it applies to, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// The supply pins, by name
+    pub pins: Vec<String>,
+    /// The slowest (`min`) and the fastest (`max`) rise, volts per second
+    pub rate: Figure,
+}
+
+/// A function of a part that needs a higher supply than the part itself
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FunctionSupply {
+    /// Its name in a message: `USB`
+    pub function: String,
+    /// The signal pins that only this function has, or that carry it, by name
+    pub pins: Vec<String>,
+    /// The supply pins it needs, by name
+    pub supplies: Vec<String>,
+    /// The lowest supply voltage it works at, as `min`
+    pub volts: Figure,
+}
+
+/// How fast a load switch raises its output: seconds per volt, with a capacitor at one pin that slows it
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OutputRamp {
+    /// The pin for the capacitor, by name
+    pub pin: String,
+    /// Seconds per volt with the pin open
+    pub open: f64,
+    /// What each farad at the pin adds, seconds per volt
+    pub per_farad: f64,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1401,6 +1486,16 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub supervisor: Option<Supervisor>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub supply_relation: Vec<SupplyRelation>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub supply_ramp: Vec<SupplyRamp>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub function_supply: Vec<FunctionSupply>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_ramp: Option<OutputRamp>,
     /// The contacts of a relay, by pad numbers: symbols seldom name them
     #[serde(default, rename = "contact", skip_serializing_if = "Vec::is_empty")]
     pub contacts: Vec<ContactData>,

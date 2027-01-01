@@ -54,6 +54,7 @@ pub const FILES: &[(&str, &str)] = &[
         "adi/max2659.toml",
         include_str!("../../parts/adi/max2659.toml"),
     ),
+    ("adi/max809.toml", include_str!("../../parts/adi/max809.toml")),
     (
         "amass/xt30pw-m.toml",
         include_str!("../../parts/amass/xt30pw-m.toml"),
@@ -313,6 +314,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/microchip/pic32.toml"),
     ),
     (
+        "microchip/samd5x.toml",
+        include_str!("../../parts/microchip/samd5x.toml"),
+    ),
+    (
         "microchip/same70.toml",
         include_str!("../../parts/microchip/same70.toml"),
     ),
@@ -547,6 +552,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "semtech/rclamp0502ba.toml",
         include_str!("../../parts/semtech/rclamp0502ba.toml"),
+    ),
+    (
+        "silabs/efm32-series1.toml",
+        include_str!("../../parts/silabs/efm32-series1.toml"),
     ),
     (
         "sitime/sit8008b.toml",
@@ -1046,6 +1055,8 @@ pub const FILES: &[(&str, &str)] = &[
         "ti/tlv755p.toml",
         include_str!("../../parts/ti/tlv755p.toml"),
     ),
+    ("ti/tlv803.toml", include_str!("../../parts/ti/tlv803.toml")),
+    ("ti/tlv809.toml", include_str!("../../parts/ti/tlv809.toml")),
     (
         "ti/tlv900x.toml",
         include_str!("../../parts/ti/tlv900x.toml"),
@@ -1074,10 +1085,15 @@ pub const FILES: &[(&str, &str)] = &[
         "ti/tpd6s300a.toml",
         include_str!("../../parts/ti/tpd6s300a.toml"),
     ),
+    ("ti/tps22918.toml", include_str!("../../parts/ti/tps22918.toml")),
+    ("ti/tps22965.toml", include_str!("../../parts/ti/tps22965.toml")),
     (
         "ti/tps2378.toml",
         include_str!("../../parts/ti/tps2378.toml"),
     ),
+    ("ti/tps3808.toml", include_str!("../../parts/ti/tps3808.toml")),
+    ("ti/tps382x.toml", include_str!("../../parts/ti/tps382x.toml")),
+    ("ti/tps3839.toml", include_str!("../../parts/ti/tps3839.toml")),
     (
         "ti/tps55288.toml",
         include_str!("../../parts/ti/tps55288.toml"),

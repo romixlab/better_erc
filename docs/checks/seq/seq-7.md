@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The supply order in the [part data](../../part-database.md) (`supply_order`), and the converters and switches that bring up the rails of the part, with their enables.
+**Looks at.** The supply order in the [part data](../../part-database.md) (`supply_order`, and `supply_relation` with `ramp` for supplies that have to rise together), and the converters and switches that bring up the rails of the part, with their enables.
 
 **What it catches.** A SoC, FPGA, DDR memory or PMIC-fed processor whose datasheet specifies the order of its supply rails (or a maximum difference between them during ramps), on a board where those rails start independently: all ENs tied to the input, no PG chain, no sequencer.
 
@@ -26,7 +26,9 @@
 - the earlier rail can be off while the later one is on, because of an absent source or a switch.
 - two converters make the rails and both start by themselves, so their soft starts decide.
 
-Quiet when an MCU, a sequencer or another part drives an enable on the way, because it may do so in the right order; when a capacitor on an enable delays one of the converters; and when both rails come straight from connectors. The order at power-down and a limit on the time or the voltage between two supplies are not checked.
+For two supplies that have to be equal while they rise and fall too, such as VDD and VDDA of many controllers, the same three findings hold in both directions. Two rails at different levels are [`SEQ-13`](seq-13.md).
+
+Quiet when an MCU, a sequencer or another part drives an enable on the way, because it may do so in the right order; when a capacitor on an enable delays one of the converters; and when both rails come straight from connectors. The order at power-down and the times that a datasheet gives between two supplies are not checked.
 
 **Fix.** A PMIC made for the part, or EN of each regulator from the previous one's PG (SLVA470 §2), or a sequencer; the power-down order too (AM335x §6.1.2).
 

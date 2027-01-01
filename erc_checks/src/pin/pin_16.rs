@@ -2,6 +2,7 @@
 
 use super::pin_14::{cable_length, stated};
 use super::power_input::{InputKind, PowerInput, power_inputs};
+use super::restart_loop::{RestartLoop, is_battery};
 use super::{designators, pin_list};
 use crate::meta::*;
 use crate::rail::enable_net::ControlNet;
@@ -47,8 +48,9 @@ impl Check for Pin16 {
         &META
     }
 
-    /// Each step-down converter on an input with a long cable that is still on when its input is below its output.
-    /// Batteries are BAT-6's.
+    /// Each step-down converter on an input with a long cable that is still on when its input is below its output, and
+    /// each converter that turns off and on again in a loop, because the cable drops more than its hysteresis. Batteries
+    /// are BAT-6's.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         let mut seen: BTreeSet<PartId> = BTreeSet::new();
@@ -60,10 +62,18 @@ impl Check for Pin16 {
                 continue;
             }
             for converter in &cx.power_tree().converters {
-                if let Some(sag) = sag(cx, &input, converter)
-                    && seen.insert(converter.part)
-                {
-                    out.push(finding(cx, &input, metres, converter.part, &sag));
+                if seen.contains(&converter.part) {
+                    continue;
+                }
+                let found = sag(cx, &input, converter)
+                    .map(|sag| finding(cx, &input, metres, converter.part, &sag))
+                    .or_else(|| {
+                        let restarts = RestartLoop::of(cx, &input, converter)?;
+                        (!is_battery(cx, &input)).then(|| restarts.finding(cx, &META))
+                    });
+                if let Some(found) = found {
+                    seen.insert(converter.part);
+                    out.push(found);
                 }
             }
         }
@@ -98,9 +108,10 @@ struct Sag<'c> {
 }
 
 /// What an input's divider on the enable adds to the lockout
-struct Divider {
-    parts: BTreeSet<PartId>,
-    threshold: Fact<f64>,
+pub(super) struct Divider {
+    pub parts: BTreeSet<PartId>,
+    /// The level at the enable pin, volts
+    pub threshold: Fact<f64>,
 }
 
 /// `None` for a converter that is not on the input, one whose lockout or output voltage is not known, and one that
@@ -142,7 +153,7 @@ fn sag<'c>(cx: &'c Ctx, input: &PowerInput, converter: &Converter) -> Option<Sag
 
 /// The divider from the input to ground on the enable, with the input voltage at the enable's threshold. `Some(None)`
 /// for an enable at the input's own voltage; `None` when anything else decides on it.
-fn divider(
+pub(super) fn divider(
     cx: &Ctx,
     input: &PowerInput,
     net: NetId,
@@ -259,6 +270,14 @@ mod tests {
             ["PIN-16:net +12V_A|part U1", "PIN-16:net +12V_B|part U2"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn converters_that_restart_in_a_loop() {
+        // 500 mA through 3 Ω of cable are 1.5 V, more than the 1.02 V of hysteresis at the divider of U1. Right: U2 with
+        // 1 Ω, U3 with no stated resistance, U4 whose divider lets go at 6.8 V, which the input never reaches
+        let found = fingerprints(&super::Pin16, "pin-16_restart_loop");
+        assert_eq!(found, ["PIN-16:net +12V_A|part U1"], "{found:?}");
     }
 
     #[test]

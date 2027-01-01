@@ -126,6 +126,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="pin-15" class="berc-done"></a>⚠️ `PIN-15` Fuse voltage rating below the supply voltage · impl: mid (NET-5, CFG-2) · [📖](checks/pin/pin-15.md) <!-- 21 Oct 2026 -->
 - <a id="pin-16" class="berc-in-progress"></a>⚠️ `PIN-16` No undervoltage lockout on an input whose source can sag · impl: mid (CFG-2, NET-7) · [📖](checks/pin/pin-16.md) <!-- 21 Oct 2026 -->
 - <a id="pin-17" class="berc-done"></a>🛑 `PIN-17` PMOS reverse-polarity switch with a wrong gate voltage ≈ DRV-10 · impl: mid (NET-5, NET-7) · [📖](checks/pin/pin-17.md) <!-- 21 Oct 2026 -->
+- <a id="pin-18" class="berc-in-progress"></a>🛑 `PIN-18` Supply too low for a function that is used · impl: mid (NET-7, CFG-2) · [📖](checks/pin/pin-18.md) <!-- 1 Jan 2027 -->
+- <a id="pin-19" class="berc-done"></a>⚠️ `PIN-19` Joined pins of one part on different nets · impl: mid (NET-5, NET-7) · [📖](checks/pin/pin-19.md) <!-- 1 Jan 2027 -->
 
 ### 🔋 RAIL - Rails and regulators
 - <a id="rail-1" class="berc-done"></a>🛑 `RAIL-1` Power input pin not powered · impl: easy (NET-5) · [📖](checks/rail/rail-1.md) <!-- CHK-69 -->
@@ -154,6 +156,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rail-24" class="berc-done"></a>🛑 `RAIL-24` Regulator EN pin floating without an internal pull · impl: mid (NET-7, NET-9) · [📖](checks/rail/rail-24.md) <!-- 21 Oct 2026 -->
 - <a id="rail-25" class="berc-done"></a>⚠️ `RAIL-25` Input range below the regulator's minimum Vin or UVLO ≈ RATE-12 · impl: mid (NET-5, NET-7, CFG-2) · [📖](checks/rail/rail-25.md) <!-- 21 Oct 2026 -->
 - <a id="rail-26" class="berc-done"></a>⚠️ `RAIL-26` Asynchronous converter without a Schottky rectifier · impl: mid (NET-6, NET-7) · [📖](checks/rail/rail-26.md) <!-- 21 Oct 2026 -->
+- <a id="rail-27" class="berc-done"></a>⚠️ `RAIL-27` Power selector without a default state · impl: mid (NET-5, NET-7) · [📖](checks/rail/rail-27.md) <!-- 1 Jan 2027 -->
 
 ### 🧱 DEC - Decoupling and datasheet passives
 - <a id="dec-1" class="berc-done"></a>⚠️ `DEC-1` No decoupling capacitor on a power net · impl: easy (NET-5) · [📖](checks/dec/dec-1.md) <!-- CHK-26 -->
@@ -181,6 +184,10 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="seq-8" class="berc-done"></a>⚠️ `SEQ-8` Reset of a multi-rail part released by an RC alone · impl: mid (NET-7) · [📖](checks/seq/seq-8.md) <!-- 21 Oct 2026 -->
 - <a id="seq-9" class="berc-in-progress"></a>💡 `SEQ-9` Rail not discharged at power-off for a part that needs it · impl: judgement (NET-8) · [📖](checks/seq/seq-9.md) <!-- 21 Oct 2026 -->
 - <a id="seq-10" class="berc-done"></a>💡 `SEQ-10` Switch that no listed state changes · impl: hard (NET-29) · [📖](checks/seq/seq-10.md) <!-- 24 Dec 2026 -->
+- <a id="seq-11" class="berc-done"></a>⚠️ `SEQ-11` Supervisor threshold wrong for its rail or load · impl: mid (NET-7, CFG-2) · [📖](checks/seq/seq-11.md) <!-- 1 Jan 2027 -->
+- <a id="seq-12" class="berc-done"></a>⚠️ `SEQ-12` Supervisor or watchdog output that resets nothing · impl: mid (NET-7) · [📖](checks/seq/seq-12.md) <!-- 1 Jan 2027 -->
+- <a id="seq-13" class="berc-done"></a>🛑 `SEQ-13` Supplies of one part at levels that do not go together · impl: mid (NET-7, CFG-2) · [📖](checks/seq/seq-13.md) <!-- 1 Jan 2027 -->
+- <a id="seq-14" class="berc-done"></a>⚠️ `SEQ-14` Supply ramp outside what the part allows · impl: mid (NET-7, NET-8, CFG-2) · [📖](checks/seq/seq-14.md) <!-- 1 Jan 2027 -->
 
 ### 🌐 GND - Grounds and isolation
 - <a id="gnd-1" class="berc-done"></a>⚠️ `GND-1` Split grounds without an isolated circuit · impl: mid (NET-5, NET-7) · [📖](checks/gnd/gnd-1.md) <!-- CHK-60 -->
@@ -230,6 +237,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="bat-5" class="berc-done"></a>💡 `BAT-5` Battery connector polarity against the usual convention · impl: judgement (netlist) · [📖](checks/bat/bat-5.md) <!-- 21 Oct 2026 -->
 - <a id="bat-6" class="berc-done"></a>⚠️ `BAT-6` Regulator on a battery without undervoltage lockout · impl: mid (NET-5, NET-7, CFG-2) · [📖](checks/bat/bat-6.md) <!-- 21 Oct 2026 -->
 - <a id="bat-7" class="berc-in-progress"></a>💡 `BAT-7` Fuel gauge sense resistor in the wrong leg · impl: mid (NET-5, NET-7) · [📖](checks/bat/bat-7.md) <!-- 21 Oct 2026 -->
+- <a id="bat-8" class="berc-done"></a>💡 `BAT-8` No way to restart a device with a fixed battery · impl: judgement (NET-5, NET-7) · [📖](checks/bat/bat-8.md) <!-- 1 Jan 2027 -->
 
 ## Shorts, leakage and wiring
 

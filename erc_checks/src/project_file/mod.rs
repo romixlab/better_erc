@@ -405,6 +405,9 @@ fn read_nets(
                     facts.braking_energy = Some(measure::joules(r, &path, v)?);
                 }
                 "load" => facts.load = Some(stated_facts::word(r, &path, v)?),
+                "source_resistance" => {
+                    facts.source_resistance = Some(measure::positive(r, &path, v, Unit::Ohm)?);
+                }
                 _ => r.unknown(&path),
             }
         }

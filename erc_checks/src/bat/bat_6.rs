@@ -3,6 +3,8 @@
 use super::lithium::{Pack, Protection, packs, wired};
 use super::pin_net::held;
 use crate::meta::*;
+use crate::pin::power_input::power_inputs;
+use crate::pin::restart_loop::{RestartLoop, is_battery};
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::power_tree::{Converter, ConverterKind};
@@ -43,15 +45,16 @@ impl Check for Bat6 {
         &META
     }
 
-    /// The converters on an unprotected lithium battery that run on below the cell's cut-off
+    /// The converters on an unprotected lithium battery that run on below the cell's cut-off, then those on a battery of
+    /// any type that turn off and on again in a loop, because the battery recovers by more than their hysteresis
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
+        let mut drains: BTreeSet<(PartId, NetId)> = BTreeSet::new();
         for pack in packs(cx) {
             if pack.is_iron_phosphate() || pack.protection(cx) != Protection::Missing {
                 continue;
             }
             let battery = wired(cx, pack.terminals.iter().copied());
-            let mut seen: BTreeSet<PartId> = BTreeSet::new();
             for converter in &cx.power_tree().converters {
                 if matches!(
                     converter.kind,
@@ -63,9 +66,22 @@ impl Check for Bat6 {
                     continue;
                 };
                 if let Some(drain) = drain(cx, converter, &battery)
-                    && seen.insert(converter.part)
+                    && drains.insert((converter.part, input))
                 {
                     out.push(finding(cx, &pack, converter.part, input, &drain));
+                }
+            }
+        }
+        let mut seen: BTreeSet<PartId> = drains.into_iter().map(|(part, _)| part).collect();
+        for input in power_inputs(cx) {
+            if !is_battery(cx, &input) {
+                continue;
+            }
+            for converter in &cx.power_tree().converters {
+                if let Some(restarts) = RestartLoop::of(cx, &input, converter)
+                    && seen.insert(converter.part)
+                {
+                    out.push(restarts.finding(cx, &META));
                 }
             }
         }
@@ -225,6 +241,18 @@ mod tests {
                 "BAT-6:net /CELL1|part U2",
                 "BAT-6:net /CELL1|part U3",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn converters_that_the_battery_restarts() {
+        // U1 stops at 2.8 V and starts 0.2 V above; 2 A through the 150 mΩ of the cell are 0.3 V. U4 is the same on a
+        // pack behind a connector. Right: U2 with 50 mΩ, U3 whose battery stays above 3.3 V
+        let found = fingerprints(&Bat6, "bat-6_restart_loop");
+        assert_eq!(
+            found,
+            ["BAT-6:net +BATT_A|part U1", "BAT-6:net +BATT_D|part U4"],
             "{found:?}"
         );
     }

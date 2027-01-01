@@ -1,4 +1,5 @@
 [docs]
+DS60001320H = "Microchip PIC32MZ EF Family Data Sheet, DS60001320H, 2021"
 DS70005439B = "Microchip Basic 32-Bit MCU Design and Troubleshooting Checklist, DS70005439B"
 
 [[part]]
@@ -9,3 +10,32 @@ match = ["PIC32MM*", "PIC32MX*", "PIC32MK*", "PIC32MZ*"]
 names = ["MCLR"]
 reset_capacitor = "behind_resistor"
 doc = "DS70005439B section 9 p. 26, p. 31, 470 Ω to 1 kΩ in between"
+
+[[part]]
+name = "PIC32MZ EF"
+match = ["PIC32MZ????EF*"]
+figures.injection_current = { max = 5e-3, doc = "DS60001320H table 37-10 p. 632, parameter DI60b" }
+figures.injection_current_total = { max = 20e-3, doc = "DS60001320H table 37-10 p. 632, parameter DI60c" }
+
+[[part.pin]]
+names = ["MCLR"]
+reset_capacitor = "behind_resistor"
+doc = "DS70005439B section 9 p. 26, p. 31, 470 Ω to 1 kΩ in between"
+
+[[part.supply_relation]]
+pins = ["AVDD"]
+level = "equal"
+to = ["VDD"]
+within = 0.3
+ramp = true
+doc = "DS60001320H table 37-38 p. 664, parameter AD01"
+
+[[part.supply_ramp]]
+pins = ["VDD"]
+rate = { min = 11.0, max = 1.1e6, doc = "DS60001320H p. 627, parameter DC17" }
+
+[[part.function_supply]]
+function = "USB"
+pins = ["D+", "D-"]
+supplies = ["VUSB3V3"]
+volts = { min = 3.0, doc = "DS60001320H table 37-45 p. 671, parameter USB313" }

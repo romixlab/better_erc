@@ -77,3 +77,21 @@ kind = "capacitor"
 to = "ground"
 value = { min = 100e-9, typ = 2.2e-6, doc = "AN4488 section 2.2 p. 9, 100 nF where the regulator is bypassed p. 7" }
 doc = "AN4488 section 2.2 p. 9"
+
+[[part.supply_relation]]
+pins = ["VDDA"]
+level = "equal"
+to = ["VDD"]
+within = 0.3
+ramp = true
+doc = "DS8626 table 14 note 5 p. 82"
+
+[[part.supply_ramp]]
+pins = ["VDD"]
+rate = { max = 50e3, doc = "DS8626 table 17 p. 84, 20 µs/V" }
+
+[[part.function_supply]]
+function = "USB"
+pins = ["PA11", "PA12"]
+supplies = ["VDD"]
+volts = { min = 3.0, doc = "DS8626 table 58 p. 130; from 2.7 V on with weaker figures" }

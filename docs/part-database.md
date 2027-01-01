@@ -104,6 +104,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `data_rate_max` | bit/s | `max` | The highest bit rate that a bus transceiver is specified for: 5e6 for a CAN FD transceiver with timing for 5 Mbit/s in the data phase, 1e6 for a classic CAN one |
 | `dropout` | V | | A linear regulator's dropout voltage at full load |
 | `duty_max` | | `max` | The highest duty cycle that a converter reaches, as a fraction |
+| `enable_hysteresis` | V | | How far the enable of a converter has to fall below the level that turned it on before it turns off: the rising threshold less the falling one |
 | `esr` | Ω | `max` | A crystal's equivalent series resistance |
 | `feedback_bias` | A | | The current into a regulator's feedback pin, as a magnitude |
 | `feedback_bottom` | Ω | | The recommended resistor from the feedback pin to ground |
@@ -132,6 +133,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `in_footroom` | V | `max` | How far above its negative supply the input common-mode range of an op-amp begins, over temperature: 0 if the range includes that supply, -0.1 if it begins 100 mV below it |
 | `in_headroom` | V | `max` | How far below its positive supply the input common-mode range of an op-amp ends, over temperature: 2.0 for VCC - 2 V, -0.1 for a range that ends 100 mV above the supply |
 | `inductance` | H | | The recommended inductor of a converter |
+| `injection_current` | A | `max` | The current that may flow through the clamp diode of one input into the supply |
+| `injection_current_total` | A | `max` | The highest sum of the currents through the clamp diodes of all inputs of a part |
 | `input_cap_effective` | F | | The capacitance that a converter needs at its supply input after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value |
 | `io_sink_total` | A | `max` | The absolute maximum of the current that all pins of a part sink together, or that may flow out of its ground pins |
 | `io_source_total` | A | `max` | The absolute maximum of the current that all pins of a part source together, or that may flow into its supply pins |
@@ -180,6 +183,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reference_noise` | | | The noise of a voltage reference from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output: 3e-6 for 3 µVpp/V |
 | `reference_voltage` | V | | The output of a voltage reference, usually a figure of a variant |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
+| `reset_threshold` | V | | The falling voltage at which a supply supervisor asserts its output, over temperature: usually a figure of a variant. For a part with a `sense` pin, the voltage at that pin |
 | `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
 | `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
 | `reverse_recovery` | s | | A diode's reverse recovery time |
@@ -200,6 +204,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `usb_rate` | bit/s | `max` | The highest bit rate that a USB 2.0 transceiver signals at: 480e6 for one with high speed, 12e6 for one with full speed only |
 | `usb_series_resistor` | Ω | | The resistor that a USB 2.0 transceiver needs in series with D+ and with D-, as `typ`: 0 if the datasheet says that none is needed |
 | `uvlo` | V | `max` | The falling input voltage at which the undervoltage lockout (UVLO) of a converter turns it off |
+| `uvlo_hysteresis` | V | | How far the input has to rise above `uvlo` before the lockout turns the converter on again |
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |
@@ -904,6 +909,65 @@ doc = "DS1234 section 5.5 p. 26"
 ```toml
 any_supply_order = { is = true, doc = "DS1234 section 8.3 p. 15" }
 ```
+
+## Limits between supplies
+
+Each `[[part.supply_relation]]` table states how two supplies of a part have to stand to each other while the part is powered. `level` is `equal` or `not_below`: the supplies in `pins` are equal to those in `to`, or at least as high. `within` is the difference in volts that the datasheet allows. Leave it out if the datasheet gives no figure. `ramp = true` says that the datasheet wants the relation while the supplies rise and fall too. [SEQ-13](checks/seq/seq-13.md) reads the table, and [SEQ-7](checks/seq/seq-7.md) the relations with `ramp`.
+
+```toml
+[[part.supply_relation]]
+pins = ["VDDIN"]
+level = "equal"
+to = ["VDDIO"]
+doc = "DS1234 section 7.2 p. 41"
+```
+
+Each `[[part.supply_ramp]]` table states how fast supplies may rise, for [SEQ-14](checks/seq/seq-14.md). `rate` is in volts per second: `min` is the slowest rise and `max` the fastest. Convert 18 mV/µs to 18e3, and 20 µs/V as the shortest time to a `max` of 50e3. `match` limits the table to some part numbers of the entry.
+
+```toml
+[[part.supply_ramp]]
+pins = ["VDDIO", "VDDIN"]
+rate = { min = 1.9e3, max = 30e3, doc = "DS1234 table 58-3 p. 1902" }
+```
+
+Each `[[part.function_supply]]` table names a function that needs a higher supply than the part itself, for [PIN-18](checks/pin/pin-18.md). `pins` are the signal pins that carry the function, `supplies` the supply pins it needs, and `volts` the lowest voltage as `min`.
+
+```toml
+[[part.function_supply]]
+function = "USB"
+pins = ["HSDP", "HSDM"]
+supplies = ["VDDUTMII", "VDDIO"]
+volts = { min = 3.0, doc = "DS1234 section 7.2 p. 41" }
+```
+
+`[part.output_ramp]` says how fast a load switch raises its output. `open` is the time in seconds per volt with nothing at `pin`, and `per_farad` what each farad there adds: 0.55 µs/V per picofarad is 5.5e5.
+
+```toml
+[part.output_ramp]
+pin = "CT"
+open = 30e-6
+per_farad = 5.5e5
+doc = "DS1234 equation 3 p. 14"
+```
+
+## Supervisors
+
+`[part.supervisor]` describes a supply supervisor, a reset generator or an external watchdog, for [SEQ-11](checks/seq/seq-11.md) and [SEQ-12](checks/seq/seq-12.md). Its threshold is the figure `reset_threshold`.
+
+```toml
+[part.supervisor]
+outputs = ["RESET"]
+watchdog_input = "WDI"
+watchdog_off_open = true
+doc = "DS1234 table 5-1 p. 4"
+```
+
+| Key | Meaning |
+|---|---|
+| `outputs` | The pins that tell of a low supply or a missed kick |
+| `sense` | The pin whose voltage is compared with the threshold. Leave it out for a part that watches its own supply |
+| `watchdog_input` | The pin that firmware has to toggle in time |
+| `watchdog_off_open` | `true` if the datasheet says that an open watchdog input turns the watchdog off |
 
 ## Precision grades
 

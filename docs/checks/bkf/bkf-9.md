@@ -24,13 +24,13 @@ A contact that a rail feeds through a resistor of up to `reference_ohms_max` (4.
 
 A debug connector is one that carries the data and clock lines of a debug port. Without a rail or a reference voltage on it, the probe cannot tell that the board is off, and the finding says so. A line with a reset input on it is left out there, because a probe only pulls a reset low.
 
-From each contact, follow the series resistors (`NET-10`) to the pins with a clamp diode, by the rule of `BKF-1`, and to diodes and body diodes into a rail. The high level is assumed to be that of the pin's own rail. The current is that level less 0.7 V over the resistance, reported above `off_current_max` (100 µA). The contacts of one connector are one finding. Op-amps, analog switches, and transceivers without part data are not judged.
+From each contact, follow the series resistors (`NET-10`) to the pins with a clamp diode, by the rule of `BKF-1`, and to diodes and body diodes into a rail. The high level is assumed to be that of the pin's own rail. The current is that level less 0.7 V over the resistance, reported above `off_current_max` (100 µA). The contacts of one connector are one finding. It also gives the sum of the currents into each part that takes more than one line, and says when the sum is above what all its clamp diodes stand together (`injection_current_total` in the [part data](../../part-database.md)). Op-amps, analog switches, and transceivers without part data are not judged.
 
 The schematic does not say that the device on the connector has its own supply, so each finding is a warning, not the catalogue's error. The [project file](../../project-file.md) can state it for each connector with `own_supply` in `[connectors.J1]`. With `false` the part on the connector is passive, such as a piezo element, and the check skips the connector. With `true` the finding is an error, also on a connector with one signal or with a contact on a rail.
 
 **Fix.** Op-amps and buffers with powered-off-safe inputs (Ioff, over-voltage tolerant), large series resistance, pull-up switches built from back-to-back FETs so no body diode reaches the rail. On a debug connector, a contact on the supply of the debug pins (VTref).
 
-**References.** SSZTAP0; SZZA036 §4.6.20, §4.7 "Live-Insertion Specifications"; SLVAE57 §6.6.1 "Back-to-Back FET Driving Ideal Diode Controllers".
+**References.** SSZTAP0; SZZA036 §4.6.20, §4.7 "Live-Insertion Specifications"; SLVAE57 §6.6.1 "Back-to-Back FET Driving Ideal Diode Controllers"; PIC32MZ EF datasheet DS60001320H table 37-10 (input injection current, each pin and all together).
 
 <!-- berc:generated (written by `just book`) -->
 

@@ -1,0 +1,56 @@
+[docs]
+SLVS165O = "Texas Instruments TPS3820, TPS3823, TPS3824, TPS3825, TPS3828, SLVS165O, March 2025"
+
+[[part]]
+name = "TPS3820, TPS3823, TPS3824, TPS3828"
+match = ["TPS3820*", "TPS3823*", "TPS3824*", "TPS3828*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+watchdog_input = "WDI"
+watchdog_off_open = true
+doc = "SLVS165O table 5-1 p. 4, an open WDI gets pulses from inside"
+
+[[part.variant]]
+match = ["TPS382[0348]-25*"]
+figures.reset_threshold = { min = 2.2, typ = 2.25, max = 2.3, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS382[0348]-30*"]
+figures.reset_threshold = { min = 2.57, typ = 2.63, max = 2.69, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS382[0348]-33*"]
+figures.reset_threshold = { min = 2.86, typ = 2.93, max = 3.0, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS382[0348]-50*"]
+figures.reset_threshold = { min = 4.46, typ = 4.55, max = 4.64, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS3823A-33*"]
+figures.reset_threshold = { min = 2.83, typ = 2.93, max = 3.0, doc = "SLVS165O table 6.6 p. 7, -40 to 125 °C" }
+
+[[part]]
+name = "TPS3825"
+match = ["TPS3825*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+doc = "SLVS165O table 5-1 p. 4"
+
+[[part.variant]]
+match = ["TPS3825-25*"]
+figures.reset_threshold = { min = 2.2, typ = 2.25, max = 2.3, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS3825-30*"]
+figures.reset_threshold = { min = 2.57, typ = 2.63, max = 2.69, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS3825-33*"]
+figures.reset_threshold = { min = 2.86, typ = 2.93, max = 3.0, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS3825-50*"]
+figures.reset_threshold = { min = 4.46, typ = 4.55, max = 4.64, doc = "SLVS165O table 6.5 p. 6, -40 to 85 °C" }
