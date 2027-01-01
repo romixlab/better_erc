@@ -458,4 +458,28 @@ mod tests {
             ["LIB-16:net /V33|net /V50|part U1|pin U1.2"]
         );
     }
+
+    /// A netlist without symbols leaves out the pins without a net, and pad 9 may be one of them
+    #[test]
+    fn a_pad_without_a_pin_needs_the_symbol() {
+        let found = |design: &erc_model::Design| -> Vec<String> {
+            let report = run_with(&[&super::Lib16], design, &RunOptions::default()).unwrap();
+            let names = report.findings.iter().map(|f| f.fingerprint_names());
+            names.map(str::to_owned).collect()
+        };
+        let pads = r#"(kicad_pcb (version 20240108) (generator "pcbnew")
+            (footprint "T:TWO" (layer "F.Cu") (at 0 0)
+                (property "Reference" "U1" (at 0 0 0) (layer "F.SilkS"))
+                (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu"))
+                (pad "9" smd rect (at 2 0) (size 1 1) (layers "F.Cu"))))"#;
+        let rows = [("U1", "T:TWO", "TWO", &[("1", "passive", "A")][..])];
+        let mut design = crate::testing::netlist(&rows);
+        let board = &mut design.boards[0];
+        for part in &mut board.parts {
+            part.symbol = None;
+        }
+        board.layout = Some(erc_kicad::pcb::read(pads, "b.kicad_pcb").unwrap().0);
+        board.finish();
+        assert_eq!(found(&design), Vec::<String>::new());
+    }
 }
