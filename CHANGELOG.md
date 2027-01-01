@@ -131,6 +131,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - High-voltage chip capacitors are compared with high-voltage series, and not judged above their highest rating (PAS-43).
 - Motor energy and relay contacts are judged on boards without known rail voltages too (DRV-24, DRV-25).
 - A changeover switch for a MOSFET gate or a filtered input is no arc risk (DRV-26).
+- The bootstrap capacitor is judged on boards without part data too (DRV-16).
 
 ### Fixed
 
