@@ -34,7 +34,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["HS-4", "LOGIC-8"],
     params: &[],
 };
 
@@ -410,6 +410,28 @@ mod tests {
         // both lines of port 1 pulled up, U4 with the active-high version U6
         let found = crate::testing::fingerprints(&super::Usb14, "usb-14_hub_port_power");
         assert_eq!(found, ["USB-14:part U1", "USB-14:part U2"], "{found:?}");
+    }
+
+    #[test]
+    fn a_port_fault_is_reported_once() {
+        // The lone pull-up is also an unequal pair, and the active-low switch also a clash of levels
+        let mut checks = crate::meta::registered();
+        checks.retain(|check| ["USB-14", "HS-4", "LOGIC-8"].contains(&check.meta().id));
+        let design = crate::testing::design("usb-14_hub_port_power");
+        let report = crate::run_with(&checks, &design, &crate::RunOptions::default()).unwrap();
+        let mut found: Vec<(&str, Vec<&str>)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.also.iter().map(String::as_str).collect()))
+            .collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [
+                ("USB-14:part U1", vec!["HS-4"]),
+                ("USB-14:part U2", vec!["LOGIC-8"]),
+            ]
+        );
     }
 
     #[test]

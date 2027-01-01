@@ -41,7 +41,8 @@ The host plans its power by what the hub reports. A self-powered hub may give 50
 - The power mode is compared with the supply only while the hub reads its straps. The supply is followed back through regulators and power switches. Another connector, a diode or a switch on the way leaves it unjudged.
 - A pull-up turns a port off if it is on both data lines and is 2 kΩ or more: a device's own pull-up is 1.5 kΩ, on one line.
 - A port with nothing but resistors on its data lines is unused. Only pull-ups on both lines turn it off, so one alone leaves it on.
-- The level that turns a power switch on comes from the circuit in its part data. Two versions of a switch often differ in that level alone, and the pin has the same name in both. If the pin name states the level, `LOGIC-8` compares it.
+- The level that turns a power switch on comes from the circuit in its part data. Two versions of a switch often differ in that level alone, and the pin has the same name in both. If the pin name states the level, [`LOGIC-8`](../logic/logic-8.md) compares it.
+- A lone pull-up also makes the pair unequal ([`HS-4`](../hs/hs-4.md)), and a wrong switch is also a clash of levels (`LOGIC-8`). Each such fault is one finding here.
 - The current of a power switch is the lower of its rating and the limit set by its resistor, both from the part data. A switch without either is not judged.
 
 A hub that waits for a controller is `BOOT-8`.

@@ -132,6 +132,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- A lone pull-up of a hub port, or a power switch of the wrong polarity, is one finding (USB-14).
 - An FPGA clock that also reaches a clock input is not reported at a plain pin (CLK-21).
 - DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
 
