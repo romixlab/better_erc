@@ -440,7 +440,7 @@ impl<'d> Shapes<'d> {
             "UserSpecial" => {
                 let mut pieces = Vec::new();
                 for child in node.children() {
-                    if let Some(drawing) = self.shape(child, unit, depth + 1)? {
+                    if let Some(drawing) = self.shape(child, unit, depth)? {
                         pieces.extend(drawing.pieces(Place::SAME));
                     }
                 }
