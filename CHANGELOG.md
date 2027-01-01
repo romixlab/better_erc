@@ -15,6 +15,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 
+### Fixed
+
+- An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.
+
 ## [0.38.0] - 2027-01-01
 
 ### Added
