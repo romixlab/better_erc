@@ -36,9 +36,7 @@ use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions
 use erc_model::geometry::{Colour, Theme};
 use erc_model::layout::BoardData;
 use erc_model::part_data::McuPins;
-use erc_model::{
-    Board, BoardId, Design, NetId, PartClass, PartId, Provenance, VariantId, View,
-};
+use erc_model::{Board, BoardId, Design, NetId, PartClass, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
 use erc_parts::db::BoardParts;
 use serde::{Deserialize, Serialize};
