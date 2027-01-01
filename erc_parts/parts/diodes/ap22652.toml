@@ -36,9 +36,15 @@ active = { level = "low", means = "go" }
 doc = "DS41186 p. 4, active level p. 2"
 
 [[part.pin]]
-names = ["OUT", "FAULT"]
+names = ["OUT"]
 abs_max = { volts = 6.0 }
 doc = "DS41186 p. 4"
+
+[[part.pin]]
+names = ["FAULT"]
+abs_max = { volts = 6.0 }
+active = { level = "low", means = "stop", drives = true }
+doc = "DS41186 p. 4, active level p. 2"
 
 [[part.required]]
 pins = ["IN"]
@@ -115,9 +121,15 @@ active = { level = "high", means = "go" }
 doc = "DS41186 p. 4, active level p. 2"
 
 [[part.pin]]
-names = ["OUT", "FAULT"]
+names = ["OUT"]
 abs_max = { volts = 6.0 }
 doc = "DS41186 p. 4"
+
+[[part.pin]]
+names = ["FAULT"]
+abs_max = { volts = 6.0 }
+active = { level = "low", means = "stop", drives = true }
+doc = "DS41186 p. 4, active level p. 2"
 
 [[part.required]]
 pins = ["IN"]

@@ -263,7 +263,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `adc_reference` | For an input of an ADC IC that measures from ground to its reference: the name of the pin whose voltage is the full scale. Leave it out for an input with a gain, a differential input, and a range other than the reference |
 | `random_at_power_up` | `true` for an output whose level after power-up is unknown until firmware loads the part, such as the outputs of a shift register without a reset of its output register |
 | `power_up_glitch` | A pulse that the pin drives while the part powers up, with its typical length in seconds: `{ high = true, seconds = 50e-6 }` |
-| `active` | The active level of a control or status signal whose name does not show it: `{ level = "low", means = "stop" }`. `means` is `"go"` (enable, power good) or `"stop"` (shutdown, reset, fault). `drives = true` for an output. `LOGIC-8` reads it |
+| `active` | The active level of a control or status signal whose name does not show it: `{ level = "low", means = "stop" }`. `means` is `"go"` (enable, power good) or `"stop"` (shutdown, reset, fault). `drives = true` for an output. Checks take the polarity of an enable, shutdown or reset input from it before its name |
 | `input_lost` | `"low"` or `"high"`: the level that an output of an isolator takes while the side of its input has no supply, or while the input is open |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |

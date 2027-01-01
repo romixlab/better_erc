@@ -4,7 +4,9 @@ use super::pin_text::{PinText, Same, alternates, same_pin};
 use super::*;
 use crate::value::Values;
 use erc_model::class::{LogicFamily, MemoryKind, RegulatorKind};
-use erc_model::part_data::{McuPin, PartData, PeripheralSignal, PinData, PullSide};
+use erc_model::part_data::{
+    ActiveLevel, ActiveMeaning, McuPin, PartData, PeripheralSignal, PinData, PullSide, StrapLevel,
+};
 use erc_model::{
     Board, EcadPinType, Fact, Facts, Field, FunctionKind, Net, NetKind, Part, PartClass, PartFlags,
     PinInst, Provenance, SheetId, StatedFunction, Value,
@@ -653,6 +655,55 @@ fn data_goes_before_the_generic_levels() {
     assert_eq!(clock.reset, None);
     let supply = pins.get(ids[2]).unwrap();
     assert_eq!((supply.drive.as_ref(), supply.vih.as_ref()), (None, None));
+}
+
+#[test]
+fn data_sets_the_polarity_a_name_leaves_open() {
+    let mut b = Board::default();
+    let u1 = add(
+        &mut b,
+        "U1",
+        "Regulator_Switching:EXAMPLE",
+        &[
+            ("SHDN", T::Input, 1, "+5V"),
+            ("EN", T::Input, 1, "GND"),
+            ("VIN", T::PowerIn, 1, "+5V"),
+            ("GND", T::PowerIn, 1, "GND"),
+        ],
+    );
+    let stated = |name: &str, level: StrapLevel| PinData {
+        names: vec![name.to_owned()],
+        active: Some(ActiveLevel {
+            level,
+            means: ActiveMeaning::Go,
+            drives: false,
+        }),
+        doc: "table 1".to_owned(),
+        ..PinData::default()
+    };
+    let entry = PartEntry {
+        file: "converter.toml".to_owned(),
+        entry: "EXAMPLE".to_owned(),
+        data: PartData {
+            pins: vec![
+                stated("SHDN", StrapLevel::High),
+                stated("EN", StrapLevel::Low),
+            ],
+            ..PartData::default()
+        },
+    };
+    let ids = b.part(u1).pins.clone();
+    let by_name = model(&b, &BTreeMap::new(), &McuPins::default());
+    let by_data = model(&b, &BTreeMap::from([(u1, entry)]), &McuPins::default());
+    let runs_high = |pins: &Pins, i: usize| pins.what(ids[i]).and_then(PinUse::runs_high);
+    assert_eq!(
+        [runs_high(&by_name, 0), runs_high(&by_name, 1)],
+        [Some(false), Some(true)]
+    );
+    assert_eq!(
+        [runs_high(&by_data, 0), runs_high(&by_data, 1)],
+        [Some(true), Some(false)]
+    );
 }
 
 #[test]
