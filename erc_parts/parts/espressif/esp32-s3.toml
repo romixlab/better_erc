@@ -1,0 +1,31 @@
+[docs]
+ESP32-S3 = "Espressif ESP32-S3 Series Datasheet, version 2.2"
+
+[[part]]
+name = "ESP32-S3"
+match = ["ESP32-S3", "ESP32-S3F*", "ESP32-S3R*"]
+
+# The boot mode, with IO46
+[[part.pin]]
+names = ["IO0", "GPIO0"]
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-S3 table 5-4 p. 65" }, doc = "ESP32-S3 table 3-1 p. 32" }
+strap = { wrong = { level = "low", effect = "the chip starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-S3 table 3-3 p. 33, table 3-1 p. 32"
+
+# The voltage of the flash supply, which depends on the flash
+[[part.pin]]
+names = ["IO45", "GPIO45"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3 table 5-4 p. 65" }, doc = "ESP32-S3 table 3-1 p. 32" }
+strap = {}
+doc = "ESP32-S3 table 3-4 p. 34, table 3-1 p. 32"
+
+[[part.pin]]
+names = ["IO46", "GPIO46"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3 table 5-4 p. 65" }, doc = "ESP32-S3 table 3-1 p. 32" }
+strap = {}
+doc = "ESP32-S3 table 3-1 p. 32"
+
+[[part.pin]]
+names = ["IO3", "GPIO3"]
+strap = {}
+doc = "ESP32-S3 table 3-1 p. 32"

@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** MCUs without flash of their own whose part data marks the chip select that the ROM boots from (RP2350), and the flash memories on their other pins. The command set of the memory is not looked at.
+**Looks at.** MCUs without flash of their own whose part data marks the chip select that the ROM boots from (RP2040 and RP2350), and the flash memories on their other pins. The command set of the memory is not looked at.
 
 **What it catches.** A boot flash or card on a chip select, bus instance or pins the ROM does not scan, or a flash whose command set or mode the ROM's loader does not handle.
 

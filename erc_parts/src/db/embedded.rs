@@ -208,10 +208,36 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "epc/epc2001c.toml",
         include_str!("../../parts/epc/epc2001c.toml"),
+        "espressif/esp32-c3-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-c3-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-c3-wroom-02.toml",
+        include_str!("../../parts/espressif/esp32-c3-wroom-02.toml"),
     ),
     (
         "espressif/esp32-c3.toml",
         include_str!("../../parts/espressif/esp32-c3.toml"),
+    ),
+    (
+        "espressif/esp32-c6-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-c6-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-c6-wroom-1.toml",
+        include_str!("../../parts/espressif/esp32-c6-wroom-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-s3-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3-wroom-1.toml",
+        include_str!("../../parts/espressif/esp32-s3-wroom-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3.toml",
+        include_str!("../../parts/espressif/esp32-s3.toml"),
     ),
     (
         "espressif/esp32-wroom-32e.toml",
@@ -256,6 +282,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "infineon/irlz44n.toml",
         include_str!("../../parts/infineon/irlz44n.toml"),
+    ),
+    (
+        "intel/max10.toml",
+        include_str!("../../parts/intel/max10.toml"),
+    ),
+    (
+        "issi/is25lx.toml",
+        include_str!("../../parts/issi/is25lx.toml"),
     ),
     (
         "kemet/ec2-ee2.toml",
@@ -436,6 +470,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "nordic/nrf51822.toml",
         include_str!("../../parts/nordic/nrf51822.toml"),
+    ),
+    (
+        "nxp/imx93.toml",
+        include_str!("../../parts/nxp/imx93.toml"),
+    ),
+    (
+        "nxp/pca9451a.toml",
+        include_str!("../../parts/nxp/pca9451a.toml"),
     ),
     (
         "nxp/pca9685.toml",
@@ -1255,6 +1297,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "winbond/w25q128jv.toml",
         include_str!("../../parts/winbond/w25q128jv.toml"),
+    ),
+    (
+        "winbond/w25q256jv.toml",
+        include_str!("../../parts/winbond/w25q256jv.toml"),
     ),
     (
         "wurth/750315125.toml",

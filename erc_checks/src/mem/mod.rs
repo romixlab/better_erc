@@ -1,11 +1,13 @@
 //! `MEM` - memories: SD and eMMC pull-ups, clock and card-detect pulls, DDR ZQ resistors, DDR reset and clock enable
 //! levels at power-up; card and DRAM pins by name ([`erc_analysis::interface`])
 
+pub(crate) mod flash_pins;
 mod mem_1;
 mod mem_10;
 mod mem_11;
 mod mem_12;
 pub(crate) mod mem_12_supply;
+mod mem_13;
 mod mem_2;
 mod mem_2_pins;
 mod mem_3;

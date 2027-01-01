@@ -61,3 +61,9 @@ pins = ["VDDUTMII", "VDDUTMIC"]
 signals = ["HSDM", "HSDP"]
 to = "supply"
 doc = "DS60001527 section 59.1.1 p. 1945 and p. 1946"
+
+[[part.pin]]
+names = ["JTAGSEL"]
+jtag_level = "low"
+pull = { side = "down", ohms = { typ = 15e3, doc = "DS60001527 section 59.2.2 p. 1951" }, doc = "DS60001527 section 16.7.3 p. 72" }
+doc = "DS60001527 section 16.7.3 p. 72: high selects boundary scan in place of the SWD port"

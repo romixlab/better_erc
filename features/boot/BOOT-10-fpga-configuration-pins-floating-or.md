@@ -8,4 +8,4 @@ code:
   - erc_checks/src/boot/boot_10_mode.rs
 ---
 
-Missing: AMD and Intel FPGAs; the mode of an FPGA without a flash on its configuration port, which a controller or a cable loads.
+Missing: AMD FPGAs, and Intel FPGAs other than the MAX 10; the mode of an FPGA without a flash on its configuration port, which a controller or a cable loads.

@@ -154,6 +154,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `memory_size` | B | | What a memory part holds, as `typ`: 33554432 for 256 Mbit |
 | `noise_low_frequency` | V | | The input noise of an amplifier from 0.1 Hz to 10 Hz, from peak to peak: 4.7e-6 for 4.7 µVpp. Most datasheets give only `typ` |
 | `offset_drift` | V/K | | How far the input offset voltage of an amplifier or an ADC moves per kelvin, as a magnitude: 1e-6 for 1 µV/°C |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, a current-sense amplifier or an ADC, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
@@ -258,6 +259,9 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `output` | How the pin drives its line: `"push_pull"` or `"open_drain"`. Give it where the symbol's pin type often says it wrong or not at all, such as an interrupt output that is push-pull |
 | `fault_output` | `true` for an output that tells of a fault of the part under a name that does not say so, such as `DIAG`. `false` for a pin whose name reads like a fault output and that is none |
 | `rf_dc` | What the datasheet says of DC at an RF pin: `"blocked"` if the part has the series capacitor inside, `"must_block"` if the pin needs one on the board, `"block_or_zero"` if it needs one or a line held at 0 V, `"supplied"` if the part takes its supply through the pin over a choke and needs a capacitor towards the next part |
+| `jtag_level` | `"high"` or `"low"`: the level at which the part's JTAG port works, for a pin that turns the port on or gives its pins another use, such as `JTAGEN`. Give the pin's internal pull in `pull` |
+| `restart` | What the pin does in a restart of the board: `"processor_reset"` for the power-on reset input of a processor, `"watchdog_output"` for an output of its watchdog, `"power_cycle_input"` for a reset input of a power manager that can switch its supplies off and on again |
+| `flash_port` | The line of a flash controller's port that the pin is: `{ port = "OSPI0", line = "strobe" }`. `line` is `"clock"`, `"strobe"` for the input of the data strobe, or `"loopback_clock"` for the output of a clock that goes back to the strobe pin over the board |
 
 A level has one of three forms: `{ volts = 6.0 }`, `{ of_supply = 0.7 }` for 0.7 × VCC, or `{ above_supply = 0.3 }` for VCC + 0.3 V.
 
@@ -272,7 +276,7 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 | `sets` | What the pin sets: `{ phy_address = 0 }` for this bit of an Ethernet PHY's MDIO address, `{ rmii = "high" }` for RMII in place of MII when the pin is read at this level, `{ ref_clk_out = "low" }` for a PHY that gives the RMII reference clock at this level, `{ host_config = "low" }` for a part that waits for a controller to configure it over a bus when the pin is read at this level |
 | `led_follows` | `true` if the pin drives an LED after reset, active low when strapped high and active high when strapped low |
 | `resistor_with_load` | `true` if the datasheet asks for an external resistor as soon as the pin is connected to a load |
-| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader |
+| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader. `overridden_by = "EFUSE_NAME"` names the fuse that, once burned, sets the same in place of the pin |
 | `windows` | The voltages that a strap of more than two levels is read at, lowest first, as shares of the supply in `supply`: `[{ min = 0.0, max = 0.098 }, { min = 0.14, max = 0.191 }]`. Give the pin's internal pull with its spread in `pull` |
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
@@ -995,6 +999,14 @@ doc = "DS1234 table 5-1 p. 4"
 | `sense` | The pin whose voltage is compared with the threshold. Leave it out for a part that watches its own supply |
 | `watchdog_input` | The pin that firmware has to toggle in time |
 | `watchdog_off_open` | `true` if the datasheet says that an open watchdog input turns the watchdog off |
+
+## Boot ROM and flash memory
+
+`boot_ends_continuous_read` belongs to a processor that starts from a flash memory outside. It says whether the boot ROM first brings the memory back from continuous read and quad command modes, so that a reset of the processor alone finds it readable. It says nothing of the 4-byte address mode. Leave the key out if the document does not say.
+
+```toml
+boot_ends_continuous_read = { is = true, doc = "DS1234 section 5.2 p. 340" }
+```
 
 ## Precision grades
 

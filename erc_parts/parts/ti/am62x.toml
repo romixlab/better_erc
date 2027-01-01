@@ -5,6 +5,7 @@ SPRSP58D = "Texas Instruments AM625, AM625-Q1, AM623, AM620-Q1 data sheet, SPRSP
 SPRSP77F = "Texas Instruments AM62A7, AM62A7-Q1, AM62A3, AM62A3-Q1, AM62A1-Q1 data sheet, SPRSP77F, November 2026"
 SPRSP89F = "Texas Instruments AM62P, AM62P-Q1 data sheet, SPRSP89F, November 2026"
 SPRSPB5A = "Texas Instruments AM62D-Q1 data sheet, SPRSPB5A, May 2025"
+AM625 = "Texas Instruments AM62x Sitara Processors datasheet, SPRSP58D, December 2026"
 
 [[part]]
 name = "AM62x, AM62Ax, AM62D-Q1, AM62Px"
@@ -55,3 +56,18 @@ abs_max = { volts = 1.98 }
 operating_max = { volts = 1.89 }
 operating_min = { volts = 1.71 }
 doc = "SPRSP58D, SPRSP77F, SPRSP89F and SPRSPB5A sections 6.1 and 6.9.1, while the eFuses are programmed"
+
+[[part.pin]]
+names = ["OSPI0_CLK"]
+flash_port = { port = "OSPI0", line = "clock" }
+doc = "AM625 table 5-48 p. 73; SPRAD21J section 7.3.3 p. 51"
+
+[[part.pin]]
+names = ["OSPI0_DQS"]
+flash_port = { port = "OSPI0", line = "strobe" }
+doc = "SPRAD21J section 7.3.3.4 p. 52: takes the data strobe of the memory, or the loopback clock"
+
+[[part.pin]]
+names = ["OSPI0_LBCLKO"]
+flash_port = { port = "OSPI0", line = "loopback_clock" }
+doc = "SPRAD21J section 7.3.3.4 p. 52: to OSPI0_DQS for a memory without a data strobe, else open"

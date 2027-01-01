@@ -578,6 +578,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
     key(
+        "memory_size",
+        "B",
+        Bound::Any,
+        "what a memory part holds",
+    ),
+    key(
         "noise_low_frequency",
         "V",
         Bound::Any,

@@ -66,6 +66,20 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
 - Optocouplers with both sides on one ground are candidates where the project states an isolation voltage (GND-5).
 - An 0603 resistor above 1 kΩ is taken as rated for 0.1 W, not 0.125 W (SHORT-4).
+- New check for a USB bridge and a connector that drive the same debug or serial line (DBG-25).
+- New check for capacitors on programming and debug lines and straight on MCLR (DBG-28).
+- New check for broken JTAG chains, missing bypass links and unlike IO voltages in them (DBG-26).
+- New check for a JTAG enable pin at the wrong level: MAX 10, SAM E70 (DBG-27).
+- BOOT-10 knows nCONFIG, nSTATUS and CONF_DONE of the Intel MAX 10 (BOOT-10).
+- DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
+- New check for a boot flash that a reset of the processor does not reset (BOOT-12).
+- New check for a reset button or watchdog that resets only the processor: i.MX 93 (BOOT-13).
+- BOOT-7 knows the boot chip select of the RP2040 (BOOT-7).
+- New check for the data strobe and the loopback clock of octal flash ports (MEM-13).
+- Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
+- Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
+- Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
+- SPI devices whose chip select is always low are candidates after an MCU reset (DBG-20).
 
 ## [0.37.0] - 2026-12-31
 

@@ -1,9 +1,12 @@
 //! `DBG-20` Bus peripherals not reset by an MCU-only reset
 
+use crate::boot::boot_pins::{Level, level};
 use crate::i2c::i2c_controllers::controllers;
 use crate::meta::*;
 use crate::mux::mux_pins::reached;
-use crate::text::{and_list, designators};
+use crate::ser::spi_lines::{SpiSlave, spi_slaves};
+use crate::text::{and_list, designators, pin_list};
+use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Mode;
 use erc_analysis::graph::net_pins;
@@ -54,12 +57,17 @@ impl Check for Dbg20 {
 
     /// The I2C buses with an MCU, SoC or FPGA: the devices whose part data gives an address and no clock timeout, with
     /// no reset, enable or shutdown pin that anything drives, on supplies that nothing on the board switches. One
-    /// finding per bus.
+    /// finding per bus. As candidates, the SPI devices of the same kind whose chip select is always low.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.i2c()
             .direct_segments
             .iter()
             .filter_map(|segment| judge(cx, segment))
+            .chain(
+                spi_slaves(cx)
+                    .iter()
+                    .filter_map(|slave| always_selected(cx, slave)),
+            )
             .collect()
     }
 }
@@ -120,13 +128,71 @@ fn judge(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> Option<Finding> {
     Some(f.build())
 }
 
+/// An SPI device whose chip select is on ground for good, with a clock from an MCU, SoC or FPGA. Only the chip select
+/// tells such a device where a word begins. Whether it has another way, a pause of the clock for one, is not known here.
+fn always_selected(cx: &Ctx, slave: &SpiSlave) -> Option<Finding> {
+    let b = cx.board();
+    let ([select], [clock]) = (&slave.selects[..], &slave.clocks[..]) else {
+        return None;
+    };
+    let held = level(cx, connected(cx, *select)?);
+    if held.share() != Some(0.0) || held.others(cx, *select).any(|p| may_drive(cx, p)) {
+        return None;
+    }
+    let hosts: BTreeSet<PinId> = reached(cx, connected(cx, *clock)?, Mode::Dc, SERIES_MAX)
+        .into_iter()
+        .flat_map(|net| net_pins(b, net))
+        .filter(|p| {
+            let part = b.pin(*p).part;
+            cx.fitted(part) && cx.classes().get(part).is_programmable()
+        })
+        .collect();
+    if hosts.is_empty() {
+        return None;
+    }
+    let supplies = freed_by_power_alone(cx, slave.part)?;
+    let rails: Vec<&str> = supplies.iter().map(|n| b.net(*n).name.as_str()).collect();
+    let ties = Level::strongest(&held.down).map(|tie| tie.parts.clone());
+    Some(
+        cx.finding(&META)
+            .pin(*select)
+            .related_parts(ties.into_iter().flatten())
+            .related_pins(hosts.iter().copied())
+            .related_nets(supplies.iter().copied())
+            .candidate()
+            .message(format!(
+                "{} is always low, so the chip select never marks the start of a word: when a reset of {} cuts a transfer off, {} counts on from the wrong bit, with no reset that the board drives and nothing that switches its supply ({})",
+                pin_list(cx, &[*select]),
+                designators(cx, hosts.iter().map(|p| b.pin(*p).part).collect::<BTreeSet<_>>()),
+                b.part(slave.part).designator,
+                and_list(&rails),
+            ))
+            .fix("the chip select on a GPIO, unless the datasheet of the device gives another way to start over, such as a pause of the clock")
+            .build(),
+    )
+}
+
 /// The device, when nothing but a power cycle of the board can free it
 fn stuck(cx: &Ctx, part: PartId) -> Option<Stuck> {
-    let b = cx.board();
     let entry = cx.part_data().get(part)?;
     if entry.data.i2c.is_none() || entry.data.figures.contains_key(TIMEOUT) {
         return None;
     }
+    let supplies = freed_by_power_alone(cx, part)?;
+    Some(Stuck {
+        part,
+        supplies,
+        source: Provenance::PartDb {
+            file: entry.file.clone(),
+            entry: entry.entry.clone(),
+        },
+    })
+}
+
+/// The supplies of a part that nothing on the board resets: nothing drives a reset, enable or shutdown pin of it, and
+/// nothing switches a supply. `None` for any other part.
+fn freed_by_power_alone(cx: &Ctx, part: PartId) -> Option<BTreeSet<NetId>> {
+    let b = cx.board();
     let escape = |u: PinUse| u.is_enable() || matches!(u, PinUse::Reset { .. });
     if cx
         .pins()
@@ -140,40 +206,36 @@ fn stuck(cx: &Ctx, part: PartId) -> Option<Stuck> {
         .of_part(cx.view(), part, |u| u == PinUse::Supply)
         .filter_map(|pin| b.pin(pin).net)
         .collect();
-    (!supplies.is_empty() && supplies.iter().all(|net| never_switched(cx, *net))).then(|| Stuck {
-        part,
-        supplies,
-        source: Provenance::PartDb {
-            file: entry.file.clone(),
-            entry: entry.entry.clone(),
-        },
-    })
+    (!supplies.is_empty() && supplies.iter().all(|net| never_switched(cx, *net)))
+        .then_some(supplies)
 }
 
 /// Whether a pin of another part may set the net of `pin`: anything but resistors, capacitors, diodes and test points
-fn driven(cx: &Ctx, pin: PinId) -> bool {
+pub(crate) fn driven(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let Some(net) = b.pin(pin).net else {
         return false;
     };
-    let part = b.pin(pin).part;
+    let own = b.pin(pin).part;
     reached(cx, net, Mode::Dc, SERIES_MAX)
         .into_iter()
         .flat_map(|n| net_pins(b, n))
-        .map(|p| b.pin(p).part)
-        .any(|other| {
-            let class = cx.classes().get(other);
-            other != part
-                && cx.fitted(other)
-                && !(class.is_resistor()
-                    || class.is_capacitor()
-                    || matches!(class, PartClass::Diode { .. } | PartClass::TestPoint))
-        })
+        .any(|p| b.pin(p).part != own && may_drive(cx, p))
+}
+
+/// Whether a pin is that of a fitted part other than a resistor, a capacitor, a diode or a test point
+fn may_drive(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    let class = cx.classes().get(part);
+    cx.fitted(part)
+        && !(class.is_resistor()
+            || class.is_capacitor()
+            || matches!(class, PartClass::Diode { .. } | PartClass::TestPoint))
 }
 
 /// Whether a supply comes from a known source and no pin on the board takes it off. A switch that a person operates
 /// takes the whole board off as a rule.
-fn never_switched(cx: &Ctx, net: NetId) -> bool {
+pub(crate) fn never_switched(cx: &Ctx, net: NetId) -> bool {
     let states = cx.power_states();
     let by_hand = |driver: PinId| cx.classes().get(cx.board().pin(driver).part).is_switch();
     states.has_origin(net)
@@ -198,5 +260,17 @@ mod tests {
             ["DBG-20:net /SCL_A|net /SDA_A|part U2|part U3"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn spi_devices_that_are_always_selected() {
+        // CS of U2 on ground, that of U3 pulled down by R1. Right: U4 selected by U1, U5 with a reset from U1, U6 with
+        // a jumper header on its chip select
+        let schematic = "dbg-20_spi_always_selected";
+        let found = crate::testing::fingerprints(&super::Dbg20, schematic);
+        assert_eq!(found, ["DBG-20:pin U2.5", "DBG-20:pin U3.5"], "{found:?}");
+        let opts = crate::testing::with_project(schematic);
+        let report = crate::testing::report_with(&super::Dbg20, schematic, &opts);
+        assert!(report.findings.is_empty(), "candidates only");
     }
 }

@@ -132,6 +132,8 @@ struct PartTable {
     output_ramp: Option<erc_model::part_data::OutputRamp>,
     #[serde(default, rename = "unused_supply")]
     unused_supplies: Vec<erc_model::part_data::UnusedSupply>,
+    #[serde(default)]
+    boot_ends_continuous_read: Option<Behaviour>,
 }
 
 /// One `[[part.variant]]` table
@@ -642,6 +644,7 @@ impl Problems<'_> {
                 function_supply: part.function_supply,
                 output_ramp: part.output_ramp,
                 unused_supplies: part.unused_supplies,
+                boot_ends_continuous_read: part.boot_ends_continuous_read,
             },
             variants,
         }
@@ -829,6 +832,10 @@ impl Problems<'_> {
             {
                 self.add(format!("{key}.strap.wrong.effect"), "empty");
             }
+            let fuse = strap.wrong.as_ref().and_then(|w| w.overridden_by.as_ref());
+            if fuse.is_some_and(|fuse| fuse.trim().is_empty()) {
+                self.add(format!("{key}.strap.wrong.overridden_by"), "empty");
+            }
         }
         if let Some(hold) = &pin.reset_hold {
             let key = format!("{key}.reset_hold");
@@ -848,6 +855,13 @@ impl Problems<'_> {
             if let Some(ohms) = &input.termination {
                 self.figure(&format!("{key}.lvds_input.termination"), ohms);
             }
+        }
+        if pin
+            .flash_port
+            .as_ref()
+            .is_some_and(|f| f.port.trim().is_empty())
+        {
+            self.add(format!("{key}.flash_port.port"), "empty");
         }
         self.doc(key, &pin.doc);
     }
@@ -1107,6 +1121,10 @@ impl Problems<'_> {
             ("light_load_skips", &part.light_load_skips),
             ("i2c_stretch_unsupported", &part.i2c_stretch_unsupported),
             ("any_supply_order", &part.any_supply_order),
+            (
+                "boot_ends_continuous_read",
+                &part.boot_ends_continuous_read,
+            ),
         ] {
             if let Some(behaviour) = behaviour {
                 self.doc(key, &behaviour.doc);
@@ -1580,7 +1598,9 @@ mod tests {
         super::read((file, Origin::Project), text, &|_| None, errors)
     }
 
-    use erc_model::part_data::{DetectSwitch, SenseLeg};
+    use erc_model::part_data::{
+        DetectSwitch, FlashPortLine, RestartPin, SenseLeg, StrapLevel,
+    };
 
     const FILE: &str = r#"
 [docs]
@@ -2040,6 +2060,10 @@ doc = "DS1 table 4 p. 3"
         let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
         assert_eq!(entries, 0);
         assert!(errors[0].contains("strap.wrong.effect"), "{errors:?}");
+        let fuse = text.replacen("starts_rom = true", r#"overridden_by = """#, 1);
+        let (entries, errors) = errors_of(&fuse);
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("strap.wrong.overridden_by"), "{errors:?}");
     }
 
     #[test]
@@ -2376,6 +2400,36 @@ doc = "DS1 p. 5"
                 "{errors:?}"
             );
         }
+    }
+
+    #[test]
+    fn pins_of_a_restart_and_of_a_flash_port() {
+        let data = r#"[part.boot_ends_continuous_read]
+is = true
+doc = "DS1 p. 6"
+
+[[part.pin]]
+names = ["JTAGEN"]
+jtag_level = "high"
+restart = "power_cycle_input"
+flash_port = { port = "OSPI0", line = "strobe" }
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let data = entries[0].data();
+        assert!(data.boot_ends_continuous_read.as_ref().unwrap().is);
+        let pin = data.pins.iter().find(|p| p.names == ["JTAGEN"]).unwrap();
+        assert_eq!(pin.jtag_level, Some(StrapLevel::High));
+        assert_eq!(pin.restart, Some(RestartPin::PowerCycleInput));
+        let port = pin.flash_port.as_ref().unwrap();
+        assert_eq!(port.line, FlashPortLine::Strobe);
+        let (entries, errors) = errors_of(&text.replacen("\"OSPI0\"", "\" \"", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("flash_port.port"), "{errors:?}");
     }
 
     #[test]
