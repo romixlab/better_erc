@@ -102,15 +102,16 @@ fn is_debug_reset(cx: &Ctx, pin: PinId) -> bool {
 fn held(cx: &Ctx, pin: PinId) -> Option<Held> {
     let net = cx.board().pin(pin).net?;
     let on = on_level(cx, pin)?;
-    if !stands_on_ground(cx, cx.board().pin(pin).part) {
+    // The level counts from the part's own ground: an inverting converter has that on its negative rail
+    let part = cx.board().pin(pin).part;
+    let ground = OwnGround::of(cx, part);
+    if ground.rail.is_none() && !stands_on_ground(cx, part) {
         return None;
     }
     let level = level(cx, net);
     if !level.nets.iter().all(|net| nothing_else(cx, *net, pin)) {
         return None;
     }
-    // The level counts from the part's own ground: an inverting converter has that on its negative rail
-    let ground = OwnGround::of(cx, cx.board().pin(pin).part);
     let is_off = |tie: &Tie| {
         if on {
             ground.is_low(cx, tie.to)
@@ -132,8 +133,8 @@ fn held(cx: &Ctx, pin: PinId) -> Option<Held> {
     })
 }
 
-/// Whether the ground pins of a part are on a ground. Those of an inverting regulator are on its negative output, so a
-/// pin there is low for the part, whatever the voltage of that rail.
+/// Whether the ground pins of a part are all on a ground. Of one on a net that is no supply, or of pins on several
+/// nets, it is not known what the levels count from.
 fn stands_on_ground(cx: &Ctx, part: PartId) -> bool {
     cx.pins()
         .of_part(cx.view(), part, |what| what == PinUse::Ground)
