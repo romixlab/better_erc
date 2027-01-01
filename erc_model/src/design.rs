@@ -341,6 +341,10 @@ pub struct Sheet {
     /// The revision in the sheet's title block (`A`, `1.2`); NAME-5 asks whether a board is a first revision
     #[serde(default)]
     pub rev: Option<String>,
+    /// The text KiCad (after version 10) puts behind each designator on this sheet, made of the `Reference Suffix`
+    /// fields of the sheets down to it; empty without one. A text variable in it is not filled in (`${CH}`).
+    #[serde(default)]
+    pub ref_suffix: String,
 }
 
 /// A symbol as stored in the schematic's library copy (`lib_symbols`)
@@ -855,6 +859,10 @@ pub struct ProjectSettings {
     pub drc_exclusions: Vec<Param>,
     /// Board design rules (`min_clearance`, `min_track_width`, ...)
     pub rules: Vec<Param>,
+    /// How the schematic is annotated: `reused_sheet_suffixes` is `true` where the copies of a reused sheet share
+    /// their numbers and differ by a suffix (KiCad after version 10)
+    #[serde(default)]
+    pub annotation: Vec<Param>,
 }
 
 impl Board {

@@ -26,6 +26,7 @@ fn sample() -> Design {
         uuid_path: "/aaaa".into(),
         page: Some("1".into()),
         rev: Some("A".into()),
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Power supply".into(),
@@ -34,6 +35,7 @@ fn sample() -> Design {
         uuid_path: "/aaaa/bbbb".into(),
         page: Some("2".into()),
         rev: None,
+        ref_suffix: "_A".into(),
     });
     b.symbols.push(SymbolDef {
         name: "Device:R".into(),
@@ -108,6 +110,15 @@ fn sample() -> Design {
         patterns: vec!["+*".into()],
         assigned: vec!["/VBUS_IN".into()],
     });
+    b.settings.annotation.push(Param::new(
+        "reused_sheet_suffixes",
+        Fact::new(
+            "true".into(),
+            Provenance::KicadProject {
+                file: "s.kicad_pro".into(),
+            },
+        ),
+    ));
     b.settings.text_vars.push(Param::new(
         "REV",
         Fact::new(
@@ -495,6 +506,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa".into(),
         page: Some("1".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Raspberry Pi".into(),
@@ -503,6 +515,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa/bbbb".into(),
         page: Some("2".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Pi I/O".into(),
@@ -511,6 +524,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa/bbbb/cccc".into(),
         page: Some("3".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.finish();
     assert_eq!(b.sheet_path(SheetId(2)), "/Raspberry Pi/Pi I{slash}O/");

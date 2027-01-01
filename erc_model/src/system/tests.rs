@@ -13,6 +13,7 @@ fn board(name: &str, parts: &[(&str, [&str; 2])]) -> Board {
             uuid_path: String::new(),
             page: None,
             rev: None,
+            ref_suffix: String::new(),
         }],
         ..Board::default()
     };

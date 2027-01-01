@@ -242,6 +242,11 @@ pub fn read(text: &str, file: &str) -> Result<(Project, Vec<ImportNote>), Import
         path(&root, &at("drc_exclusions")),
     );
     p.settings.rules = r.params("board.design_settings.rules", path(&root, &at("rules")));
+    let suffixes = path(&root, &["schematic", "annotation", "reused_sheet_suffixes"]);
+    if suffixes.and_then(Json::as_bool) == Some(true) {
+        let param = r.param("reused_sheet_suffixes", "true".to_owned());
+        p.settings.annotation.push(param);
+    }
     for (i, v) in path(&root, &["schematic", "variants"])
         .and_then(Json::as_array)
         .into_iter()
@@ -321,6 +326,7 @@ mod tests {
           "board": {"design_settings": {"rules": {"min_clearance": 0.0, "use_height_for_length_calcs": true},
                     "rule_severities": {"clearance": "error"}, "drc_exclusions": [["clearance|1|2|a|b", ""]]}},
           "schematic": {"variants": [{"name": "Main"}, {"name": "Plus", "description": "extras"}],
+                        "annotation": {"method": 0, "reused_sheet_suffixes": true},
                         "bus_aliases": {"USB": ["DP", "DM"]}}
         }"#;
         let (p, notes) = read(text, "x.kicad_pro").unwrap();
@@ -340,6 +346,11 @@ mod tests {
             Some("0.2")
         );
         assert_eq!(get(&p.settings.text_vars, "REV").as_deref(), Some("B"));
+        assert_eq!(
+            get(&p.settings.annotation, "reused_sheet_suffixes").as_deref(),
+            Some("true")
+        );
+        assert_eq!(p.settings.annotation.len(), 1);
         assert_eq!(p.settings.erc_exclusions.len(), 2);
         assert_eq!(
             get(&p.settings.erc_exclusions, "pin_to_pin|3|4|c|d").as_deref(),

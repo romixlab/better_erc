@@ -232,6 +232,7 @@ impl Reader {
             uuid_path: normalize_uuid_path(tstamps),
             page,
             rev: None,
+            ref_suffix: String::new(),
         });
         self.sheets.insert(path, id);
         id

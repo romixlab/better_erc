@@ -17,7 +17,7 @@ use connect::{Item, NameKind};
 use erc_model::drawing_sheet::SheetTemplate;
 use erc_model::geometry::stacked_numbers;
 use erc_model::*;
-use parse::{PinMapOverride, SchFile, SchLabelKind, VariantOverride};
+use parse::{PinMapOverride, SchFile, SchLabelKind, SchSheet, VariantOverride};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -38,6 +38,8 @@ pub(crate) struct Inst {
     pub name: String,
     /// The fields of its sheet symbol, which a field of a part in it may name (`${RS}`)
     pub fields: Vec<(String, String)>,
+    /// The `Reference Suffix` fields of the sheets down to this one, joined
+    pub ref_suffix: String,
     pub page: Option<String>,
     pub depth: usize,
     pub on_board: bool,
@@ -65,6 +67,14 @@ pub(crate) fn escape_netname(s: &str) -> String {
         }
     }
     out
+}
+
+/// What a sheet adds to the designators of the parts in it (KiCad after version 10)
+fn ref_suffix(sheet: &SchSheet) -> &str {
+    let mut fields = sheet.fields.iter();
+    fields
+        .find(|(name, _)| name == "Reference Suffix")
+        .map_or("", |(_, text)| text)
 }
 
 /// A part's field with each `${NAME}` that names a field of its sheet symbol replaced by that field's text. A name
@@ -323,6 +333,7 @@ pub fn read(
         path: "/".into(),
         name: String::new(),
         fields: Vec::new(),
+        ref_suffix: String::new(),
         page: None,
         depth: 0,
         on_board: true,
@@ -377,6 +388,7 @@ pub fn read(
                 path: format!("{}{}/", parent.path, escape_netname(&sh.name)),
                 name: sh.name.clone(),
                 fields: sh.fields.clone(),
+                ref_suffix: format!("{}{}", parent.ref_suffix, ref_suffix(sh)),
                 page,
                 depth: parent.depth + 1,
                 on_board: parent.on_board && sh.on_board.unwrap_or(true),
@@ -657,6 +669,7 @@ fn assemble(
             uuid_path: inst.uuid_path.clone(),
             page: inst.page.clone(),
             rev: sch[inst.file].rev.clone(),
+            ref_suffix: inst.ref_suffix.clone(),
         });
     }
     // Library symbols, the first copy of each name

@@ -393,6 +393,9 @@ fn board_lines(b: &Board) -> Vec<String> {
         if let Some(r) = &s.rev {
             line += &format!(" rev {}", tok(r));
         }
+        if !s.ref_suffix.is_empty() {
+            line += &format!(" ref-suffix {}", tok(&s.ref_suffix));
+        }
         out.push(line);
     }
 
@@ -502,6 +505,7 @@ fn board_lines(b: &Board) -> Vec<String> {
         ("drc-severity", &s.drc_severities),
         ("drc-exclusion", &s.drc_exclusions),
         ("rule", &s.rules),
+        ("annotation", &s.annotation),
     ] {
         for p in list {
             fact_lines(
@@ -1472,6 +1476,11 @@ impl BoardReader {
                 } else {
                     None
                 };
+                let ref_suffix = if c.opt("ref-suffix") {
+                    c.next()?.to_string()
+                } else {
+                    String::new()
+                };
                 let parent = if path == "/" {
                     None
                 } else {
@@ -1487,6 +1496,7 @@ impl BoardReader {
                     uuid_path,
                     page,
                     rev,
+                    ref_suffix,
                 });
                 self.sheets.insert(path, id);
             }
@@ -1542,6 +1552,7 @@ impl BoardReader {
                     "drc-severity" => &mut s.drc_severities,
                     "drc-exclusion" => &mut s.drc_exclusions,
                     "rule" => &mut s.rules,
+                    "annotation" => &mut s.annotation,
                     o => return Err(format!("bad setting group `{o}`")),
                 };
                 add_param(list, key, f);
