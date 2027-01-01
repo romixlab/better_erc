@@ -111,37 +111,45 @@ impl Run {
     }
 }
 
-/// The longest way of a signal: from the pin that drives it, over its 0 Ω resistors too, or between any two of its
+/// The ways from a pin of a net over each of its 0 Ω resistors to the chips behind it
+fn over(cx: &Ctx, board: &BoardCopper, net: NetId, from: PinId, links: &[&Edge]) -> Vec<Run> {
+    let part = cx.board().pin(from).part;
+    let mut out = Vec::new();
+    for link in links {
+        let far = link.far(net);
+        let ends = receivers(cx, far, Some(part));
+        out.extend(ends.into_iter().filter_map(|to| {
+            let first = Run::of(cx, board, [from, link.pin_at(net)])?;
+            Some(first.then(Run::of(cx, board, [link.pin_at(far), to])?))
+        }));
+    }
+    out
+}
+
+/// The longest way of a signal, over its 0 Ω resistors too: from the pin that drives it, or between any two of its
 /// chips where none is known to drive. `None` where no copper joins them.
 fn longest(
     cx: &Ctx,
     board: &BoardCopper,
+    net: NetId,
     from: Option<PinId>,
     chips: &[PinId],
     links: &[&Edge],
 ) -> Option<Run> {
     let runs: Vec<Run> = match from {
         Some(pin) => {
-            let net = cx.board().pin(pin).net?;
-            let part = cx.board().pin(pin).part;
             let here = chips.iter().filter_map(|to| Run::of(cx, board, [pin, *to]));
-            let beyond = links.iter().flat_map(|link| {
-                let far = link.far(net);
-                receivers(cx, far, Some(part))
-                    .into_iter()
-                    .filter_map(move |to| {
-                        let first = Run::of(cx, board, [pin, link.pin_at(net)])?;
-                        Some(first.then(Run::of(cx, board, [link.pin_at(far), to])?))
-                    })
-            });
+            here.chain(over(cx, board, net, pin, links)).collect()
+        }
+        None if chips.len() <= CHIPS_MAX => {
+            let pairs = chips
+                .iter()
+                .enumerate()
+                .flat_map(|(i, a)| chips[i + 1..].iter().map(move |b| [*a, *b]));
+            let here = pairs.filter_map(|ends| Run::of(cx, board, ends));
+            let beyond = chips.iter().flat_map(|a| over(cx, board, net, *a, links));
             here.chain(beyond).collect()
         }
-        None if chips.len() <= CHIPS_MAX => chips
-            .iter()
-            .enumerate()
-            .flat_map(|(i, a)| chips[i + 1..].iter().map(move |b| [*a, *b]))
-            .filter_map(|ends| Run::of(cx, board, ends))
-            .collect(),
         None => Vec::new(),
     };
     runs.into_iter()
@@ -173,10 +181,22 @@ fn judged(cx: &Ctx, board: &BoardCopper, fast: &FastNet) -> Option<Long> {
         return None;
     }
     let driver = driver(cx, net).map(|d| d.pin);
+    // Driven from behind a resistor, the line is judged from there
+    let driven = |e: &&Edge| {
+        let far = e.far(net);
+        cx.fast_nets().get(far).is_some() && self::driver(cx, far).is_some()
+    };
+    if driver.is_none() && links.iter().any(driven) {
+        return None;
+    }
     let part = driver.map(|pin| b.pin(pin).part);
     let chips = receivers(cx, net, part);
-    let run = longest(cx, board, driver, &chips, &links)?;
-    let rise = rise(cx, &META, &[net], part);
+    let run = longest(cx, board, net, driver, &chips, &links)?;
+    let nets: Vec<NetId> = [net]
+        .into_iter()
+        .chain(links.iter().map(|e| e.far(net)))
+        .collect();
+    let rise = rise(cx, &META, &nets, part);
     // There and back
     let echo = 2.0 * run.ps;
     let by_edge = (rise.stated || driver.is_some()) && echo > rise.ps;
@@ -284,7 +304,7 @@ impl Check for Lay44 {
     }
 
     /// The single-ended fast nets that stay on the board and have no resistor, ferrite or coil that can end them, where
-    /// the longest way is above a limit: the echo comes back after the edge, for a net with a known driver or a stated
+    /// the longest way, over a 0 Ω resistor too, is above a limit: the echo comes back after the edge, for a net with a known driver or a stated
     /// edge, or the track is longer than the layout guide of the interface allows. Lines between the same chips are one
     /// finding. Where the rise time is only the setting, it is a candidate.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -315,7 +335,8 @@ mod tests {
     const SCHEMATIC: &str = "lay-44_long_lines";
 
     // /CLK_LONG with the rise time of the part data, /CLK_GUESSED with that of the setting, /CLK_LINK over a 0 Ω
-    // resistor, and /CLK_STATED, which the project gives an edge of 0.5 ns. Right: a short line, one with a series
+    // resistor, /CLK_STATED, which the project gives an edge of 0.5 ns, and /SIG_A, whose two chips stand on both sides
+    // of a 0 Ω resistor with no known driver. Right: a short line, one with a series
     // resistor, one with a resistor to ground at its end, and one whose edge the project states as 5 ns.
     #[test]
     fn lines_longer_than_the_edge_allows() {
@@ -326,7 +347,8 @@ mod tests {
                 "LAY-44:net /CLK_GUESSED",
                 "LAY-44:net /CLK_LINK",
                 "LAY-44:net /CLK_LONG",
-                "LAY-44:net /CLK_STATED"
+                "LAY-44:net /CLK_STATED",
+                "LAY-44:net /SIG_A"
             ],
             "{found:?}"
         );
@@ -340,7 +362,11 @@ mod tests {
         // What the part data and the project state stays
         assert_eq!(
             found,
-            ["LAY-44:net /CLK_LONG", "LAY-44:net /CLK_STATED"],
+            [
+                "LAY-44:net /CLK_LONG",
+                "LAY-44:net /CLK_STATED",
+                "LAY-44:net /SIG_A"
+            ],
             "{found:?}"
         );
     }

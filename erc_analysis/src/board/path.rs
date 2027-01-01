@@ -156,12 +156,14 @@ pub struct Branch {
     pub vias: Vec<usize>,
     /// It reaches a pour, so its length says little
     pub poured: bool,
+    /// It comes back to the path: a second way beside it, or a loop, with what hangs on that
+    pub meets_again: bool,
 }
 
 impl Branch {
-    /// It ends in nothing: no pad and no pour
+    /// It ends in nothing: no pad, no pour and not the path again
     pub fn is_stub(&self) -> bool {
-        self.pads.is_empty() && !self.poured
+        self.pads.is_empty() && !self.poured && !self.meets_again
     }
 }
 
@@ -331,8 +333,8 @@ impl BoardCopper<'_> {
         }
     }
 
-    /// The copper that leaves a path, in the order it leaves. Copper that only runs beside the path and meets it
-    /// again is none.
+    /// The copper that leaves a path, in the order it leaves. A track that goes straight from one place of the path to
+    /// another is none; one with corners on the way is there as [`Branch::meets_again`].
     pub fn branches(&self, path: &Path) -> Vec<Branch> {
         let Some(copper) = self.net(path.net) else {
             return Vec::new();
@@ -356,6 +358,7 @@ impl BoardCopper<'_> {
                     pads: Vec::new(),
                     vias: Vec::new(),
                     poured: false,
+                    meets_again: false,
                 };
                 let mut open =
                     BinaryHeap::from([(Reverse(Far(copper.links[*first].length())), start)]);
@@ -378,8 +381,12 @@ impl BoardCopper<'_> {
                     }
                     for link in &at[at_node] {
                         let far = copper.links[*link].far(at_node);
+                        let along = off + copper.links[*link].length();
                         if !seen.contains(&far) {
-                            open.push((Reverse(Far(off + copper.links[*link].length())), far));
+                            open.push((Reverse(Far(along)), far));
+                        } else if link != first && on_path.contains_key(&far) {
+                            // Without any track between, two pieces only lie on the same place of the path
+                            branch.meets_again |= along > BRANCH_MIN_NM;
                         }
                     }
                 }

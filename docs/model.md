@@ -142,7 +142,7 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `net(net)` | the copper of a net as a graph: pads, vias, pours and the places where tracks meet, joined by links |
 | `path(net, from, to)` | the shortest way between two pads: its length, its stretches by layer and the holes between them |
 | `delay(&path)` | its delay in ps, `None` without the stackup |
-| `branches(&path)`, `Branch::is_stub` | what leaves the way, and whether it ends at no pad |
+| `branches(&path)`, `Branch::is_stub`, `Branch::meets_again` | what leaves the way, whether it ends at no pad, and whether it comes back to the way |
 | `order(&path)` | the pads along the way, each with how far along it is and how far off the way |
 | `planes(&path)` | the plane above and below each stretch, with the gaps in it, or `NotFilled` |
 | `crossing(&gap)` | whether a gap is a slot, a split between two nets or the end of the plane |

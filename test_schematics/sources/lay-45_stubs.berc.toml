@@ -1,8 +1,11 @@
 # The drivers of these clocks have edges of their own: a branch of 12 mm is long for the fast ones and short for the
-# slow one. /CLK_DEAD has the usual edge.
+# slow one. /CLK_DEAD has the usual edge. /CLK_PULL has a large resistor to another signal at its branch, and the
+# branch of /CLK_RING comes back to the line.
 [nets]
 "/CLK_DNP" = { rise_time = "0.3 ns" }
 "/CLK_TWO" = { rise_time = "0.3 ns" }
 "/CLK_SER_R" = { rise_time = "0.3 ns" }
 "/CLK_NEAR" = { rise_time = "0.3 ns" }
+"/CLK_PULL" = { rise_time = "0.3 ns" }
+"/CLK_RING" = { rise_time = "0.3 ns" }
 "/CLK_SLOW" = { rise_time = "5 ns" }

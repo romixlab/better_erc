@@ -358,10 +358,10 @@ fn misplaced(cx: &Ctx, board: &BoardCopper, edge: &Edge, near: NetId) -> Option<
     })
 }
 
-/// The resistors of the fast nets at the wrong end, by the part that drives them
-fn resistors(cx: &Ctx, board: &BoardCopper) -> BTreeMap<PartId, Vec<Misplaced>> {
+/// The resistors of the fast nets at the wrong end, by the part that drives them and by whether its rise time is stated
+fn resistors(cx: &Ctx, board: &BoardCopper) -> BTreeMap<(PartId, bool), Vec<Misplaced>> {
     let mut seen: BTreeSet<(PinId, PinId)> = BTreeSet::new();
-    let mut out: BTreeMap<PartId, Vec<Misplaced>> = BTreeMap::new();
+    let mut out: BTreeMap<(PartId, bool), Vec<Misplaced>> = BTreeMap::new();
     for fast in cx.fast_nets().iter() {
         for edge in cx.conduction().edges_at(fast.net) {
             if !seen.insert(edge.pins) {
@@ -372,7 +372,8 @@ fn resistors(cx: &Ctx, board: &BoardCopper) -> BTreeMap<PartId, Vec<Misplaced>> 
                 .find_map(|near| misplaced(cx, board, edge, near));
             if let Some(found) = found {
                 let part = cx.board().pin(found.driver.pin).part;
-                out.entry(part).or_default().push(found);
+                let key = (part, found.rise.stated);
+                out.entry(key).or_default().push(found);
             }
         }
     }
@@ -390,51 +391,51 @@ fn resistor_finding(cx: &Ctx, found: &[Misplaced]) -> Option<Finding> {
     } else {
         String::new()
     };
-    Some(
-        cx.finding(&META)
-            .parts(parts.iter().copied())
-            .related_nets(found.iter().flat_map(|f| f.nets))
-            .related_pins(found.iter().flat_map(|f| [f.driver.pin, f.receiver]))
-            .message(format!(
-                "{} {} at the receiving end of {}: {} of track from {}, which drives {}, and {} from {}{worst_of}",
-                designators(cx, parts.iter().copied()),
-                if many { "stand" } else { "stands" },
-                if many { "their lines" } else { "its line" },
-                shown(cx, worst.near),
-                b.pin_name(worst.driver.pin),
-                b.net(worst.nets[0]).name,
-                shown(cx, worst.far),
-                b.pin_name(worst.receiver),
-            ))
-            .fact("driver", &worst.driver.why, worst.driver.source.clone())
-            .fact(
-                "track",
-                shown(cx, worst.near),
-                Provenance::Board {
-                    file: layout.file.clone(),
-                },
-            )
-            .fact(
-                "rise time",
-                shown_time(worst.rise.ps),
-                worst.rise.source.clone(),
-            )
-            .fact(
-                "limit",
-                format!("{}, the way of 1/6 of the rise time", shown(cx, worst.limit)),
-                derived("Johnson, How Close is Close Enough?"),
-            )
-            .fix(format!(
-                "move {} beside {}",
-                if many { "the resistors" } else { "the resistor" },
-                if many {
-                    b.part(b.pin(worst.driver.pin).part).designator.clone()
-                } else {
-                    b.pin_name(worst.driver.pin)
-                }
-            ))
-            .build(),
-    )
+    let f = cx
+        .finding(&META)
+        .parts(parts.iter().copied())
+        .related_nets(found.iter().flat_map(|f| f.nets))
+        .related_pins(found.iter().flat_map(|f| [f.driver.pin, f.receiver]))
+        .message(format!(
+            "{} {} at the receiving end of {}: {} of track from {}, which drives {}, and {} from {}{worst_of}",
+            designators(cx, parts.iter().copied()),
+            if many { "stand" } else { "stands" },
+            if many { "their lines" } else { "its line" },
+            shown(cx, worst.near),
+            b.pin_name(worst.driver.pin),
+            b.net(worst.nets[0]).name,
+            shown(cx, worst.far),
+            b.pin_name(worst.receiver),
+        ))
+        .fact("driver", &worst.driver.why, worst.driver.source.clone())
+        .fact(
+            "track",
+            shown(cx, worst.near),
+            Provenance::Board {
+                file: layout.file.clone(),
+            },
+        )
+        .fact(
+            "rise time",
+            shown_time(worst.rise.ps),
+            worst.rise.source.clone(),
+        )
+        .fact(
+            "limit",
+            format!("{}, the way of 1/6 of the rise time", shown(cx, worst.limit)),
+            derived("Johnson, How Close is Close Enough?"),
+        )
+        .fix(format!(
+            "move {} beside {}",
+            if many { "the resistors" } else { "the resistor" },
+            if many {
+                b.part(b.pin(worst.driver.pin).part).designator.clone()
+            } else {
+                b.pin_name(worst.driver.pin)
+            }
+        ));
+    let f = if worst.rise.stated { f } else { f.candidate() };
+    Some(f.build())
 }
 
 /// A filter away from the end of the line it belongs to
@@ -574,7 +575,8 @@ impl Check for Lay43 {
 
     /// The small series resistors on fast nets with a pin that certainly drives them: one nearer to a receiver than to
     /// the driver, with more track to the driver than a sixth of the rise time covers, one finding for each driving
-    /// part. Then, as candidates, the filters on the lines of each connector that are far from it.
+    /// part, and a candidate where the rise time is only the setting. Then, as candidates, the filters on the lines of
+    /// each connector that are far from it.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -605,7 +607,8 @@ inventory::submit!(Registered(&Lay43));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use crate::project_file::ProjectFile;
+    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
 
     const SCHEMATIC: &str = "lay-43_series_parts";
 
@@ -628,6 +631,26 @@ mod tests {
     fn the_interface_tells_the_driver() {
         let found = fingerprints(&super::Lay43, "lay-43_rmii_resistors");
         assert_eq!(found, ["LAY-43:part R1|part R2"], "{found:?}");
+    }
+
+    // No part data states the edge of X1 or of the MAC: what rests on the setting is a candidate
+    #[test]
+    fn an_assumed_edge_gives_a_candidate() {
+        for schematic in [SCHEMATIC, "lay-43_rmii_resistors"] {
+            let report = report_with(&super::Lay43, schematic, &with_project(schematic));
+            assert!(report.findings.is_empty(), "{:?}", report.findings);
+        }
+        let mut opts = with_project(SCHEMATIC);
+        let stated = "[nets]\n\"/CLK_FAR\" = { rise_time = \"1 ns\" }\n";
+        let project = ProjectFile::parse("t.berc.toml", stated).unwrap();
+        opts.config.overlay(&project.config);
+        let report = report_with(&super::Lay43, SCHEMATIC, &opts);
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["LAY-43:part R1"]);
     }
 
     // With a slow edge the place of a resistor does not matter; with a fast one the short line of R3 counts too
