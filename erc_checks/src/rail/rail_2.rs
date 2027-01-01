@@ -65,7 +65,7 @@ impl Check for Rail2 {
 }
 
 /// The voltage a rail is meant to have
-struct Wanted {
+pub(crate) struct Wanted {
     net: NetId,
     span: Span,
     by_name: bool,
@@ -74,7 +74,7 @@ struct Wanted {
 
 impl Wanted {
     /// What the project file states, else what the name says
-    fn of(cx: &Ctx, net: NetId) -> Option<Wanted> {
+    pub(crate) fn of(cx: &Ctx, net: NetId) -> Option<Wanted> {
         let facts = cx.power_tree().voltages.get(&net)?;
         let by = |by: VoltageBy| facts.iter().find(|f| f.value.1 == by);
         let fact = by(VoltageBy::Project).or_else(|| by(VoltageBy::Name))?;
@@ -84,6 +84,11 @@ impl Wanted {
             by_name: fact.value.1 == VoltageBy::Name,
             source: fact.source.clone(),
         })
+    }
+
+    /// The voltage or range
+    pub(crate) fn span(&self) -> Span {
+        self.span
     }
 
     /// Whether an output is within the tolerance of the voltage or range, by magnitude: the sign is NAME-11's

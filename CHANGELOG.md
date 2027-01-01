@@ -15,6 +15,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 
+### Changed
+
+- A part on a rail of the wrong voltage is shown under the divider that sets it (RATE-11, RAIL-2).
+
 ### Fixed
 
 - An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.

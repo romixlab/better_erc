@@ -43,6 +43,8 @@ pub struct Consequence {
     pub every: &'static [&'static str],
     /// Kinds of which a subject of the cause is among the consequence's subjects or related ones
     pub some: &'static [&'static str],
+    /// Only where the finding itself says that the cause settles it ([`Finding::settled_by`])
+    pub when_said: bool,
 }
 
 const fn follows(
@@ -56,6 +58,17 @@ const fn follows(
         cause,
         every,
         some,
+        when_said: false,
+    }
+}
+
+impl Consequence {
+    /// The pair holds only for the findings that say so themselves
+    const fn when_said(self) -> Consequence {
+        Consequence {
+            when_said: true,
+            ..self
+        }
     }
 }
 
@@ -64,6 +77,8 @@ const fn follows(
 pub static CONSEQUENCES: &[Consequence] = &[
     // The wrong regulator, by the voltage in the name of its rail: another part has another output and dropout
     follows("RAIL-9", "RAIL-3", &["part"], &["net"]),
+    // The wrong feedback divider, where the voltage that the rail is meant to have suits the part
+    follows("RATE-11", "RAIL-2", &["net"], &[]).when_said(),
     // A label named like a rail puts the pin on the rail
     follows("SHORT-6", "WIRE-5", &["net", "pin"], &[]),
     // A reset or boot pin used as a GPIO: what it was to drive stays in reset
@@ -109,6 +124,7 @@ impl Consequence {
             && f.variant == cause.variant
             // What the host's report lists never hides under what it only counts (CFG-14)
             && f.linked_own == cause.linked_own
+            && (!self.when_said || f.settled_by.contains(&self.cause))
             && (cause.states.is_empty()
                 || (!f.states.is_empty() && f.states.iter().all(|s| cause.states.contains(s))))
             && self.every.iter().all(|kind| {
@@ -263,6 +279,7 @@ mod tests {
             locations: Vec::new(),
             also: Vec::new(),
             covers: Vec::new(),
+            settled_by: Vec::new(),
             baseline: None,
             input_hash: None,
             waiver: None,
@@ -471,6 +488,25 @@ mod tests {
             folded(&f)[1],
             ("WIRE-8", Warning, None),
             "U5.9 is another pin left open"
+        );
+    }
+
+    #[test]
+    fn a_part_that_the_right_voltage_breaks_too_stands_alone() {
+        let mut f = vec![
+            finding("RAIL-2", Error, &["net +5V", "part R1", "part U1"], &[]),
+            finding("RATE-11", Error, &["net +5V", "part U2"], &[]),
+            finding("RATE-11", Warning, &["net +5V", "part U3"], &[]),
+        ];
+        f[2].settled_by = vec!["RAIL-2"];
+        fold(&mut f);
+        assert_eq!(
+            folded(&f),
+            [
+                ("RAIL-2", Error, None),
+                ("RATE-11", Error, None),
+                ("RATE-11", Warning, Some("RAIL-2"))
+            ]
         );
     }
 

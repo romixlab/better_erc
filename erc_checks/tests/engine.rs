@@ -338,3 +338,39 @@ fn hints_have_no_markdown_links() {
         assert!(!hint.contains("]("), "{hint}");
     }
 }
+
+/// The demo board's feedback divider makes 3.93 V on +3V3, above what two parts take. Both suit 3.3 V, so the
+/// divider is the one mistake.
+#[test]
+fn parts_on_a_rail_of_the_wrong_voltage_follow_from_its_divider() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/sensor_node");
+    let design = erc_kicad::project::read(
+        &DirFiles(dir),
+        "sensor_node.kicad_sch",
+        &ImportOptions::default(),
+    )
+    .unwrap()
+    .design;
+    let opts = RunOptions {
+        only: vec!["RAIL-2".to_owned(), "RATE-11".to_owned()],
+        ..RunOptions::default()
+    };
+    let report = run(&design, &opts).unwrap();
+    let mut causes: Vec<(&str, Option<&str>)> = report
+        .findings
+        .iter()
+        .map(|f| {
+            let into = f.folded_into.as_ref().map(|r| r.check.as_str());
+            (f.fingerprint.as_str(), into)
+        })
+        .collect();
+    causes.sort_unstable();
+    assert_eq!(
+        causes,
+        [
+            ("RAIL-2:net +3V3|part R3|part R4|part U2", None),
+            ("RATE-11:net +3V3|part U3", Some("RAIL-2")),
+            ("RATE-11:net +3V3|part U4", Some("RAIL-2")),
+        ]
+    );
+}
