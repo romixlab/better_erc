@@ -662,7 +662,10 @@ fn stretches_apart(own: &Way, other: &Way, spread: f64, breakout: f64) -> Option
         .collect();
     near.sort_by(f64::total_cmp);
     let middle = near.get(near.len() / 2);
-    let (least, median) = near.first().zip(middle).map_or((0.0, 0.0), |(a, b)| (*a, *b));
+    let (least, median) = near
+        .first()
+        .zip(middle)
+        .map_or((0.0, 0.0), |(a, b)| (*a, *b));
     // Two lines that are apart most of the way have no usual distance but the one they start at
     let usual = if median > spread * least {
         least
@@ -829,8 +832,7 @@ mod tests {
     const HDMI: &str = "LAY-28:net /TMDS_D0_N|net /TMDS_D0_P|net /TMDS_D1_N|net /TMDS_D1_P|net /TMDS_D2_N|\
                         net /TMDS_D2_P";
     const HOST: &str = "LAY-28:net /USB_HOST_DM|net /USB_HOST_DP";
-    const RETIMER: &str =
-        "LAY-28:net /HDMI_D0_N|net /HDMI_D0_P|net /HDMI_D1_N|net /HDMI_D1_P";
+    const RETIMER: &str = "LAY-28:net /HDMI_D0_N|net /HDMI_D0_P|net /HDMI_D1_N|net /HDMI_D1_P";
     const LINK: &str = "LAY-28:net /USB_LINK_DM|net /USB_LINK_DP";
 
     /// The findings on the test board with this project file over its own, each with its severity, a candidate without

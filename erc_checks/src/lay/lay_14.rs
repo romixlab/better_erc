@@ -387,7 +387,8 @@ fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Gap {
         Round::Far => return Gap::Far,
         Round::Unknown => return Gap::Unknown,
     };
-    let [Some(from), Some(to)] = [way.corners.first(), way.corners.last()].map(Option::<&Pt>::copied)
+    let [Some(from), Some(to)] =
+        [way.corners.first(), way.corners.last()].map(Option::<&Pt>::copied)
     else {
         return Gap::Far;
     };

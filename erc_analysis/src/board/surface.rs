@@ -164,7 +164,10 @@ impl Surface {
     /// Whether an opening is narrower than `slot` nm where a line along the unit vector `way` enters it: measured
     /// straight across from the edge there, whatever the angle of the line
     fn is_narrow(&self, at: Pt, way: (f64, f64), slot: f64) -> bool {
-        let here = self.edges.iter().filter(|e| e.distance_to(at) <= ROUNDING_NM);
+        let here = self
+            .edges
+            .iter()
+            .filter(|e| e.distance_to(at) <= ROUNDING_NM);
         here.filter_map(|e| {
             let (x, y) = ((e.b.x - e.a.x) as f64, (e.b.y - e.a.y) as f64);
             let length = x.hypot(y);

@@ -484,7 +484,10 @@ mod tests {
     #[test]
     fn the_edge_of_a_round_board_is_no_hole() {
         let layout = Layout {
-            graphics: vec![circle(20.0, 20.0, 15_000_000), circle(12.0, 20.0, 1_500_000)],
+            graphics: vec![
+                circle(20.0, 20.0, 15_000_000),
+                circle(12.0, 20.0, 1_500_000),
+            ],
             ..Layout::default()
         };
         assert_eq!(super::drawn_holes(&layout, 1e6), [pt_mm(12.0, 20.0)]);

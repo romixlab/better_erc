@@ -897,7 +897,10 @@ mod tests {
         let report = report_with(&super::Lay22, EDGE, &with_project(EDGE));
         assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
         let message = &report.findings[0].message;
-        assert!(message.ends_with("tracks or vias of /CLK (0.3 mm)"), "{message}");
+        assert!(
+            message.ends_with("tracks or vias of /CLK (0.3 mm)"),
+            "{message}"
+        );
     }
 
     // Tabs in places the file does not show: what is near the edge at all is listed, not judged

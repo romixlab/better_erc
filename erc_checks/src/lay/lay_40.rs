@@ -662,9 +662,14 @@ mod tests {
             name: None,
             net_name: Some("/GND".into()),
             layers: kicad::layer_sets(&[layer]),
-            outline: [(100.0, 100.0), (160.0, 100.0), (160.0, 120.0), (100.0, 120.0)]
-                .map(|(x, y)| pt_mm(x, y))
-                .to_vec(),
+            outline: [
+                (100.0, 100.0),
+                (160.0, 100.0),
+                (160.0, 120.0),
+                (100.0, 120.0),
+            ]
+            .map(|(x, y)| pt_mm(x, y))
+            .to_vec(),
             priority: 0,
             connect_pads: "thermal".into(),
             clearance: None,

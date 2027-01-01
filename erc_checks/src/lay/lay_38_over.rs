@@ -130,7 +130,12 @@ pub(super) fn stands_over(cx: &Ctx, layout: &Layout, part: PartId, f: &Footprint
         name_of(&f.lib_id),
     ];
     let libraries = [p.lib_id.as_str(), f.lib_id.as_str()].map(library_of);
-    by_texts(&texts, &libraries, class.is_ic() || class.is_transistor(), pads)
+    by_texts(
+        &texts,
+        &libraries,
+        class.is_ic() || class.is_transistor(),
+        pads,
+    )
 }
 
 /// Whether a part is an LED: by its class, or as its description has the word

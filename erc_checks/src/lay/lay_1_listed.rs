@@ -24,10 +24,9 @@ const CODE_DIGITS: std::ops::RangeInclusive<usize> = 3..=4;
 /// capacitor is 100 nF, `0.1` is 0.1 µF, and `103` on a resistor may be 103 Ω or 10 kΩ
 fn is_ambiguous(text: &str, unit: Unit, value: f64) -> bool {
     let first = text.split_whitespace().next().unwrap_or("");
-    let is_bare = first.parse::<f64>() == Ok(value)
-        && Value::read(text, None).value.quantity().is_none();
-    let is_code =
-        CODE_DIGITS.contains(&first.len()) && first.bytes().all(|b| b.is_ascii_digit());
+    let is_bare =
+        first.parse::<f64>() == Ok(value) && Value::read(text, None).value.quantity().is_none();
+    let is_code = CODE_DIGITS.contains(&first.len()) && first.bytes().all(|b| b.is_ascii_digit());
     is_bare && (unit != Unit::Ohm || is_code)
 }
 
@@ -110,8 +109,7 @@ fn not_listed(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) 
     let views = cx.exported_views();
     let is_placed = |p: &PartId| {
         let class = cx.classes().get(*p);
-        let is_listed =
-            |v: &View<'_>| v.in_bom(*p) && v.flag(*p, "in_pos_files") != Some(false);
+        let is_listed = |v: &View<'_>| v.in_bom(*p) && v.flag(*p, "in_pos_files") != Some(false);
         let smd = Package::of(b, *p).and_then(|k| k.mount) == Some(Mount::Smd);
         smd && views.iter().all(is_listed)
             && !class.is_mechanical()

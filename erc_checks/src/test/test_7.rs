@@ -365,7 +365,8 @@ fn beside_tall(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
                 .filter(|gap| short(*gap, "tall_gap"))
         };
         let from_edge = |pad: &Pad| {
-            body_gap(footprint, drawn.as_ref(), &bodies, pad).filter(|gap| short(*gap, "raised_gap"))
+            body_gap(footprint, drawn.as_ref(), &bodies, pad)
+                .filter(|gap| short(*gap, "raised_gap"))
         };
         let near: Vec<(PartId, [Option<f64>; 2])> = points
             .iter()

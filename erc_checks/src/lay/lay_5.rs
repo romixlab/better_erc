@@ -369,8 +369,7 @@ fn of_piece(
     let Some(squares) = Squares::of(&areas) else {
         return Vec::new();
     };
-    let is_one_place =
-        tied.is_some_and(|t| (t.width().max(t.height()) as f64) <= allowed.strip);
+    let is_one_place = tied.is_some_and(|t| (t.width().max(t.height()) as f64) <= allowed.strip);
     if is_one_place && !is_largest {
         let far = squares.farthest(&ties);
         let far = far.filter(|r| r.length > allowed.hanging);
@@ -707,7 +706,12 @@ mod tests {
     #[test]
     fn a_wide_piece_with_all_vias_at_one_end() {
         let found = message("/GND", |layout| {
-            let top: &[(f64, f64)] = &[(101.0, 101.0), (131.0, 101.0), (131.0, 121.0), (101.0, 121.0)];
+            let top: &[(f64, f64)] = &[
+                (101.0, 101.0),
+                (131.0, 101.0),
+                (131.0, 121.0),
+                (101.0, 121.0),
+            ];
             let bottom: &[(f64, f64)] = &[
                 (101.0, 60.0),
                 (190.0, 60.0),

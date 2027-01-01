@@ -223,7 +223,11 @@ fn finding(cx: &Ctx, board: &BoardCopper, mut lines: Vec<Found>) -> Option<Findi
         .collect();
     let mut out = cx.finding(&META);
     if planes.len() > 1 {
-        out = out.fact("at each plane, all lines", by_plane.join(", "), source.clone());
+        out = out.fact(
+            "at each plane, all lines",
+            by_plane.join(", "),
+            source.clone(),
+        );
     }
     Some(
         out.nets(lines.iter().map(|l| l.net))
@@ -301,7 +305,12 @@ mod tests {
             .iter()
             .find(|z| z.fills.iter().any(|f| &*f.layer.name == "In1.Cu"));
         let mut strip = ground.unwrap().clone();
-        let corners = [(112.0, 100.5), (130.0, 100.5), (130.0, 102.3), (112.0, 102.3)];
+        let corners = [
+            (112.0, 100.5),
+            (130.0, 100.5),
+            (130.0, 102.3),
+            (112.0, 102.3),
+        ];
         strip.net_name = Some("/+3V3".to_owned());
         strip.outline = corners.map(|(x, y)| pt_mm(x, y)).to_vec();
         let on = strip.fills[0].layer.clone();
@@ -311,7 +320,10 @@ mod tests {
         let report = crate::run_with(&[&Lay41], &design, &with_project(SHEET)).unwrap();
         let clock = |f: &&Finding| f.fingerprint_names() == "LAY-41:net /CLK_EDGE";
         let message = &report.findings.iter().find(clock).unwrap().message;
-        assert!(message.contains("along the edges of the planes"), "{message}");
+        assert!(
+            message.contains("along the edges of the planes"),
+            "{message}"
+        );
         assert!(message.contains("from the edge of /+3V3"), "{message}");
     }
 
