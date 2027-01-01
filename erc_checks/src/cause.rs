@@ -94,6 +94,8 @@ pub static CONSEQUENCES: &[Consequence] = &[
     follows("CONN-16", "USB-4", &["pin"], &[]),
     // A bus without test points
     follows("TEST-5", "DBG-18", &["net"], &[]),
+    // The capacitors of the rail are there and lack their ground
+    follows("DEC-1", "DEC-14", &["net"], &[]),
 ];
 
 impl Consequence {
