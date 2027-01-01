@@ -19,7 +19,7 @@ pnp = ["dep:csv", "text"]
 pdf = ["dep:hayro-syntax"]
 # Board files of any tool, on their own or in an archive
 ipc2581 = ["archive"]
-odb = ["archive"]
+odb = ["archive", "text"]
 # zip, tar and gzip unpacked in memory, in pure Rust
 archive = ["dep:zip", "dep:tar", "dep:flate2"]
 # Files in an unknown 8-bit encoding (Altium and OrCAD write the Windows code page)

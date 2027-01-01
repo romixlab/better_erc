@@ -1,6 +1,6 @@
 //! Every importer of better_erc behind one [`Registry`]: KiCad (through [`erc_kicad`]), Altium (EDIF plus
 //! WireList), OrCAD Capture (pstxnet, pstxprt, pstchip), pick-and-place CSV files from KiCad, Altium and Allegro,
-//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: IPC-2581 and ODB++, recognised and
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: ODB++, and IPC-2581, recognised and
 //! not read yet.
 //!
 //! Each importer implements [`erc_model::Importer`] and fills the same [`erc_model::Design`]: every attribute a
@@ -17,13 +17,15 @@
 pub mod altium;
 #[cfg(feature = "archive")]
 pub mod archive;
-#[cfg(feature = "pnp")]
+#[cfg(any(feature = "pnp", feature = "ipc2581", feature = "odb"))]
 mod board_parts;
 #[cfg(any(
     feature = "altium",
     feature = "orcad",
     feature = "pdf",
-    feature = "pnp"
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
 ))]
 mod build;
 #[cfg(feature = "ipc2581")]
@@ -131,7 +133,14 @@ impl Registry {
     /// when it is given a directory
     pub fn scan(&self, files: &dyn Files) -> Vec<Candidate> {
         let mut out = Vec::new();
-        for f in files.list() {
+        #[allow(unused_mut)]
+        let mut names = files.list();
+        // A job in a directory has nothing but directories at its top
+        #[cfg(feature = "odb")]
+        if !names.iter().any(|n| n == odb::MATRIX) && files.head(odb::MATRIX, 1).is_some() {
+            names.push(odb::MATRIX.to_owned());
+        }
+        for f in names {
             let src = Source::new(f.clone(), files);
             if let Some((i, c)) = self.pick(&src) {
                 out.push(Candidate {
@@ -162,7 +171,9 @@ fn dir_of(path: &str) -> &str {
         feature = "altium",
         feature = "orcad",
         feature = "pnp",
-        feature = "pdf"
+        feature = "pdf",
+        feature = "ipc2581",
+        feature = "odb"
     )),
     allow(dead_code)
 )]
