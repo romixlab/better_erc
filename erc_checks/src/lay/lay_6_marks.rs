@@ -193,13 +193,18 @@ fn local(f: &Footprint, p: Pt) -> Pt {
 /// The box around the footprint's fab outline in its own frame. Small circles are left out: a pin-1 dot beside the
 /// body.
 pub(super) fn fab_box(f: &Footprint) -> Option<Rect> {
+    box_on(f, LayerKind::Fab)
+}
+
+/// As [`fab_box`], of what the footprint draws on another layer of its side
+pub(super) fn box_on(f: &Footprint, kind: LayerKind) -> Option<Rect> {
     const DOT_RADIUS_MAX_NM: i64 = 500_000;
     let is_dot =
         |s: &Shape| matches!(s.geom, Geom::Circle { radius, .. } if radius < DOT_RADIUS_MAX_NM);
     Rect::around(
         f.graphics
             .iter()
-            .filter(|s| s.layer.is(LayerKind::Fab, f.side) && !is_dot(s))
+            .filter(|s| s.layer.is(kind, f.side) && !is_dot(s))
             .flat_map(|s| polyline(&s.geom))
             .map(|p| local(f, p)),
     )
