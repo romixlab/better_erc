@@ -8,7 +8,13 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs, CoilData, ConfigPins, ContactData, ContactLoad, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, JoinedPads, LateClock, Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow, SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs,
+    CoilData, ConfigPins, ContactData, ContactLoad, ConverterTransformer, CurrentLimit, Erratum,
+    ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit,
+    I2cData, JoinedPads, LateClock, Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData,
+    PcieLanes, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
+    RadioData, RailClamps, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection,
+    SpreadSetting, SpreadSpectrum, StrapWindow, SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -780,7 +786,8 @@ impl Problems<'_> {
 
     /// Two pads at least in each group, and no pad in two
     fn joined_pads(&mut self, key: &str, joined: &JoinedPads) {
-        let few = |group: &Vec<String>| group.len() < 2 || group.iter().any(|p| p.trim().is_empty());
+        let few =
+            |group: &Vec<String>| group.len() < 2 || group.iter().any(|p| p.trim().is_empty());
         if joined.groups.is_empty() || joined.groups.iter().any(few) {
             self.add(format!("{key}.groups"), "a group of fewer than two pads");
         }
@@ -813,7 +820,10 @@ impl Problems<'_> {
             if pads.iter().any(|p| p.trim().is_empty()) {
                 self.add(key.as_str(), "a pad number is empty");
             } else if pads.len() < 2 {
-                self.add(key.as_str(), "neither `normally_open` nor `normally_closed`");
+                self.add(
+                    key.as_str(),
+                    "neither `normally_open` nor `normally_closed`",
+                );
             } else if (1..pads.len()).any(|n| pads[n..].contains(&pads[n - 1])) {
                 self.add(key.as_str(), "one pad for two contacts");
             }
@@ -821,7 +831,10 @@ impl Problems<'_> {
         }
         for (i, load) in loads.iter().enumerate() {
             let key = format!("contact_load[{i}]");
-            if ![load.volts, load.amperes].iter().all(|v| v.is_finite() && *v > 0.0) {
+            if ![load.volts, load.amperes]
+                .iter()
+                .all(|v| v.is_finite() && *v > 0.0)
+            {
                 self.add(key.as_str(), "`volts` and `amperes` are above 0");
             }
             self.doc(&key, &load.doc);
@@ -946,8 +959,15 @@ impl Problems<'_> {
             self.add(format!("{key}.adc_reference"), "a pin name is empty");
         }
         let is_length = |seconds: f64| seconds.is_finite() && seconds > 0.0;
-        if pin.power_up_glitch.as_ref().is_some_and(|g| !is_length(g.seconds)) {
-            self.add(format!("{key}.power_up_glitch"), "seconds is not above zero");
+        if pin
+            .power_up_glitch
+            .as_ref()
+            .is_some_and(|g| !is_length(g.seconds))
+        {
+            self.add(
+                format!("{key}.power_up_glitch"),
+                "seconds is not above zero",
+            );
         }
     }
 
@@ -1199,7 +1219,10 @@ impl Problems<'_> {
         if let Some(lanes) = &part.pcie_lanes {
             // 2.5 GT/s is the first rate of PCIe; less is a rate in other units
             if !(lanes.rate_max.is_finite() && lanes.rate_max >= 2.5e9) {
-                self.add("pcie_lanes.rate_max", "not a PCIe rate in transfers per second");
+                self.add(
+                    "pcie_lanes.rate_max",
+                    "not a PCIe rate in transfers per second",
+                );
             }
             self.doc("pcie_lanes", &lanes.doc);
         }
@@ -1283,10 +1306,7 @@ impl Problems<'_> {
             ("light_load_skips", &part.light_load_skips),
             ("i2c_stretch_unsupported", &part.i2c_stretch_unsupported),
             ("any_supply_order", &part.any_supply_order),
-            (
-                "boot_ends_continuous_read",
-                &part.boot_ends_continuous_read,
-            ),
+            ("boot_ends_continuous_read", &part.boot_ends_continuous_read),
         ] {
             if let Some(behaviour) = behaviour {
                 self.doc(key, &behaviour.doc);
@@ -1765,9 +1785,7 @@ mod tests {
         super::read((file, Origin::Project), text, &|_| None, errors)
     }
 
-    use erc_model::part_data::{
-        DetectSwitch, FlashPortLine, RestartPin, SenseLeg, StrapLevel,
-    };
+    use erc_model::part_data::{DetectSwitch, FlashPortLine, RestartPin, SenseLeg, StrapLevel};
 
     const FILE: &str = r#"
 [docs]
@@ -1937,7 +1955,9 @@ doc = "DS1 p. 10"
         // One level for two pins
         let (_, errors) = errors_of(&text.replace("[\"low\", \"high\"]", "[\"low\"]"));
         assert!(
-            errors.iter().any(|e| e.contains("spread_spectrum.setting.on")),
+            errors
+                .iter()
+                .any(|e| e.contains("spread_spectrum.setting.on")),
             "{errors:?}"
         );
     }
@@ -2299,7 +2319,10 @@ doc = "DS1 table 4 p. 3"
         let fuse = text.replacen("starts_rom = true", r#"overridden_by = """#, 1);
         let (entries, errors) = errors_of(&fuse);
         assert_eq!(entries, 0);
-        assert!(errors[0].contains("strap.wrong.overridden_by"), "{errors:?}");
+        assert!(
+            errors[0].contains("strap.wrong.overridden_by"),
+            "{errors:?}"
+        );
     }
 
     #[test]
@@ -2625,7 +2648,11 @@ doc = "DS1 p. 5"
         );
         assert_eq!(entries[0].data.contact_loads[0].amperes, 4.0);
         for (from, to, key) in [
-            (r#"normally_closed = "4""#, r#"normally_closed = "3""#, "contact[0]"),
+            (
+                r#"normally_closed = "4""#,
+                r#"normally_closed = "3""#,
+                "contact[0]",
+            ),
             (r#"common = "1""#, r#"common = "" "#, "contact[0]"),
             ("amperes = 4.0", "amperes = 0.0", "contact_load[0]"),
         ] {
@@ -2740,9 +2767,17 @@ doc = "DS1 p. 8"
         assert_eq!(data.function_supply[0].volts.min, Some(3.0));
         assert_eq!(data.output_ramp.as_ref().unwrap().pin, "CT");
         for (from, to, key) in [
-            ("outputs = [\"RESET\"]", "outputs = []", "supervisor.outputs"),
+            (
+                "outputs = [\"RESET\"]",
+                "outputs = []",
+                "supervisor.outputs",
+            ),
             ("within = 0.3", "within = -0.3", "supply_relation[0].within"),
-            ("min = 20.0, max = 18e3", "typ = 20.0", "supply_ramp[0].rate"),
+            (
+                "min = 20.0, max = 18e3",
+                "typ = 20.0",
+                "supply_ramp[0].rate",
+            ),
             ("min = 3.0", "typ = 3.0", "function_supply[0].volts"),
             ("open = 30e-6", "open = 0.0", "output_ramp.open"),
         ] {
@@ -2967,10 +3002,18 @@ doc = "DS1 p. 5"
         let pin = pins.iter().find(|p| !p.bus_hold.is_empty()).unwrap();
         assert_eq!(pin.bus_hold[1].amps, 500e-6);
         for (right, wrong, key) in [
-            ("edge_rate_max = 20e-9", "edge_rate_max = 0.0", ".edge_rate_max: "),
+            (
+                "edge_rate_max = 20e-9",
+                "edge_rate_max = 0.0",
+                ".edge_rate_max: ",
+            ),
             ("supply = 2.7", "supply = 5.5", ".bus_hold: "),
             ("amps = 300e-6", "amps = 0.0", ".bus_hold: "),
-            ("leakage_hot = 20e-6", "leakage_hot = -1.0", ".leakage_hot: "),
+            (
+                "leakage_hot = 20e-6",
+                "leakage_hot = -1.0",
+                ".leakage_hot: ",
+            ),
         ] {
             let (entries, errors) = errors_of(&text.replacen(right, wrong, 1));
             assert_eq!(entries, 0);
@@ -2989,7 +3032,10 @@ doc = "DS1 p. 5"
         let mut errors = Vec::new();
         let entries = read("ex.toml", &text, &mut errors);
         assert_eq!(errors, []);
-        assert_eq!(entries[0].data.joined_pads.as_ref().unwrap().groups.len(), 2);
+        assert_eq!(
+            entries[0].data.joined_pads.as_ref().unwrap().groups.len(),
+            2
+        );
         for wrong in [r#"[["1"]]"#, r#"[["1", "2"], ["2", "3"]]"#] {
             let (entries, errors) =
                 errors_of(&text.replacen(r#"[["1", "2"], ["3", "4"]]"#, wrong, 1));

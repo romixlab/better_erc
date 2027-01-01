@@ -577,12 +577,7 @@ pub const FIGURES: &[FigureKey] = &[
         Bound::Any,
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
-    key(
-        "memory_size",
-        "B",
-        Bound::Any,
-        "what a memory part holds",
-    ),
+    key("memory_size", "B", Bound::Any, "what a memory part holds"),
     key(
         "noise_low_frequency",
         "V",
@@ -900,6 +895,8 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Any,
         "how far the input has to rise above `uvlo` before a converter's undervoltage lockout turns it on again",
+    ),
+    key(
         "varistor_voltage",
         "V",
         Bound::Min,
