@@ -1,6 +1,6 @@
 //! `LAY-27` Fast signal changes its reference plane without a return via
 
-use super::lay_28::is_set;
+use super::lay_28::{is_set, slow_usb};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
@@ -234,7 +234,7 @@ impl Check for Lay27 {
     /// plated hole close by that joins both when they are of one net, else over a capacitor. One finding for
     /// the lines of a bus or a pair, or for a net of its own, and each two planes they change between, the change
     /// farthest from what joins the planes first. No document at hand says how close a capacitor has to be, so those
-    /// are candidates.
+    /// are candidates. A USB pair known to be slow is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -245,9 +245,10 @@ impl Check for Lay27 {
             stretch: nm("stretch"),
         };
         let fast = cx.fast_nets();
+        let slow = slow_usb(cx);
         let mut found: BTreeMap<(Bundle<'_>, [(LayerRole, String); 2]), Vec<Found>> =
             BTreeMap::new();
-        for net in fast.iter().map(|f| f.net) {
+        for net in fast.iter().map(|f| f.net).filter(|net| !slow.contains(net)) {
             let turns = match changes(board, net, board.pads_of(net), &limits) {
                 Ok(turns) => turns,
                 Err(unfilled) => {
