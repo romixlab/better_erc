@@ -255,7 +255,8 @@ impl Check for Lay27 {
             stretch: nm("stretch"),
         };
         let fast = cx.fast_nets();
-        let mut found: BTreeMap<(Bundle<'_>, [(LayerRole, String); 2]), Vec<Found>> = BTreeMap::new();
+        let mut found: BTreeMap<(Bundle<'_>, [(LayerRole, String); 2]), Vec<Found>> =
+            BTreeMap::new();
         for net in fast.iter().map(|f| f.net) {
             let turns = match changes(board, net, board.pads_of(net), &limits) {
                 Ok(turns) => turns,
@@ -339,7 +340,9 @@ fn finding(cx: &Ctx, mut changes: Vec<Found>) -> Option<Finding> {
         cx.param_source(&META, "distance")
     };
     let limit = mm(cx.param(&META, "distance") * NM_PER_MM);
-    let pair = worst.planes().map(|(layer, net)| format!("{layer:?} {net}"));
+    let pair = worst
+        .planes()
+        .map(|(layer, net)| format!("{layer:?} {net}"));
     let out = cx
         .finding(&META)
         .nets(nets.iter().copied())
@@ -358,7 +361,14 @@ fn finding(cx: &Ctx, mut changes: Vec<Found>) -> Option<Finding> {
         .fact(format!("changes, with the nearest {joint}"), places.join(", "), board)
         .fact("distance", limit, source)
         .fix(fix);
-    Some(if worst.is_one_net { out } else { out.candidate() }.build())
+    Some(
+        if worst.is_one_net {
+            out
+        } else {
+            out.candidate()
+        }
+        .build(),
+    )
 }
 
 inventory::submit!(Registered(&Lay27));

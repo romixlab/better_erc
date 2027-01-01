@@ -78,8 +78,15 @@ impl Found {
     }
 
     /// The piece closest to the edge of a plane, with the layer of the track
-    fn closest(&self, board: &BoardCopper, plane: (LayerRole, &str)) -> Option<&(LayerRole, AtEdge)> {
-        let at = self.pieces.iter().filter(|(_, p)| plane_of(board, p) == plane);
+    fn closest(
+        &self,
+        board: &BoardCopper,
+        plane: (LayerRole, &str),
+    ) -> Option<&(LayerRole, AtEdge)> {
+        let at = self
+            .pieces
+            .iter()
+            .filter(|(_, p)| plane_of(board, p) == plane);
         at.min_by(|a, b| a.1.off.total_cmp(&b.1.off))
     }
 }

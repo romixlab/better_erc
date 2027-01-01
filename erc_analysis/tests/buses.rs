@@ -986,10 +986,14 @@ fn groups_of_the_lines_to_an_ethernet_phy() {
 fn the_lines_of_a_bus_are_one_bundle() {
     const PHY: &str = "Interface_Ethernet:RTL8211F";
     let names = [
-        "TXD0", "TXD1", "TXD2", "TXD3", "TXC", "TXCTL", "RXD0", "RXD1", "RXD2", "RXD3", "RXC", "RXCTL",
+        "TXD0", "TXD1", "TXD2", "TXD3", "TXC", "TXCTL", "RXD0", "RXD1", "RXD2", "RXD3", "RXC",
+        "RXCTL",
     ];
     let nets = names.map(|name| format!("/ETH_{name}"));
-    let pins: Vec<(&str, &str)> = names.into_iter().zip(nets.iter().map(String::as_str)).collect();
+    let pins: Vec<(&str, &str)> = names
+        .into_iter()
+        .zip(nets.iter().map(String::as_str))
+        .collect();
     let board = built(&[("U1", MCU, "STM32", &pins), ("U2", PHY, "RTL8211F", &pins)]);
     let view = board.view(None);
     let classes = PartClasses::of(&board);
