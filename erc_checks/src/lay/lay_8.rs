@@ -7,7 +7,7 @@ use crate::package_pins::PackagePins;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::board::body::file_source;
-use erc_analysis::package::Package;
+use erc_analysis::package::{Mount, Package};
 use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, Pt, Side};
 use erc_model::{PartClass, PartId, Subject};
 
@@ -119,8 +119,13 @@ fn fiducials(cx: &Ctx, layout: &Layout) -> Vec<Fiducial> {
     out
 }
 
+/// How a part is soldered by its package, for a file that states no pads; `None` for a name that does not tell
+fn mount(cx: &Ctx, part: PartId) -> Option<Mount> {
+    Package::of(cx.board(), part)?.mount
+}
+
 /// The parts a machine places: fitted, with SMD pads, in the position files, and more than a copper feature. A file
-/// without pads is a placement file, which lists just these.
+/// without pads is a placement file, which may list through-hole parts too: those known to be so are left out.
 pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footprint)> {
     let b = cx.board();
     layout
@@ -139,9 +144,11 @@ pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footp
                         | PartClass::Jumper
                         | PartClass::MountingHole
                 )
-                && (!layout.states.has(BoardData::Pads)
-                    || pads(layout, f)
-                        .any(|p| p.kind == "smd" && p.on_side(LayerKind::Copper, f.side)))
+                && if layout.states.has(BoardData::Pads) {
+                    pads(layout, f).any(|p| p.kind == "smd" && p.on_side(LayerKind::Copper, f.side))
+                } else {
+                    mount(cx, *p) != Some(Mount::Tht)
+                }
         })
         .collect()
 }
@@ -209,12 +216,20 @@ fn served(
     near.all(|m| body.clear_of(m.at) > reach).then_some(false)
 }
 
-/// The finding for sides with SMD parts and fewer than the wanted global fiducials
-fn too_few(cx: &Ctx, placed: &[(PartId, &Footprint)], marks: &[Fiducial]) -> Option<Finding> {
+/// The finding for sides with SMD parts and fewer than the wanted global fiducials. Without pads a side counts only for
+/// a part whose package is known to be SMD.
+fn too_few(
+    cx: &Ctx,
+    layout: &Layout,
+    placed: &[(PartId, &Footprint)],
+    marks: &[Fiducial],
+) -> Option<Finding> {
     let want = cx.param(&META, "global").max(0.0) as usize;
+    let is_smd =
+        |part: PartId| layout.states.has(BoardData::Pads) || mount(cx, part) == Some(Mount::Smd);
     let short: Vec<String> = Side::BOTH
         .into_iter()
-        .filter(|side| placed.iter().any(|(_, f)| f.side == *side))
+        .filter(|side| placed.iter().any(|(p, f)| f.side == *side && is_smd(*p)))
         .filter_map(|side| {
             let have = marks.iter().filter(|m| m.side == side && !m.local).count();
             (have < want).then(|| format!("{have} on the {}", side_name(side)))
@@ -267,7 +282,7 @@ impl Check for Lay8 {
             return Vec::new();
         }
         let placed = placed(cx, layout);
-        let mut out: Vec<Finding> = too_few(cx, &placed, &marks).into_iter().collect();
+        let mut out: Vec<Finding> = too_few(cx, layout, &placed, &marks).into_iter().collect();
         let fine = cx.param(&META, "fine_pitch") * NM_PER_MM + PITCH_ROUNDING_NM;
         let count = cx.param(&META, "fine_pitch_pads").max(2.0) as usize;
         let reach = cx.param(&META, "local_reach") * NM_PER_MM;
