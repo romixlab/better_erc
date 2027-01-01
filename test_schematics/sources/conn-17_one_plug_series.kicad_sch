@@ -138,7 +138,7 @@
 		(pin "1" (uuid "da170020-0000-4000-8000-000000000000"))
 		(instances (project "test_schematics" (path "/da170001-0000-4000-8000-000000000000" (reference "#PWR004") (unit 1))))
 	)
-	(text "Right: J3 lying with the pinout of J1, J4 of another series" (exclude_from_sim no) (at 20.32 73.66 0) (effects (font (size 1.905 1.905)) (justify left)) (uuid "da170021-0000-4000-8000-000000000000"))
+	(text "J3 lying with the pinout of J1 joins the finding. Right: J4 of another series" (exclude_from_sim no) (at 20.32 73.66 0) (effects (font (size 1.905 1.905)) (justify left)) (uuid "da170021-0000-4000-8000-000000000000"))
 	(symbol (lib_id "Connector_Generic:Conn_01x04") (at 53.34 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "da170022-0000-4000-8000-000000000000")
 		(property "Reference" "J3" (at 38.1 76.2 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "Sensor" (at 38.1 78.105 0) (effects (font (size 1.27 1.27))))

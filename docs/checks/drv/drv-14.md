@@ -18,7 +18,7 @@
 
 **Example.** A 12 V solenoid valve on a connector, switched by a low-side NMOS with no diode: the FET avalanches at every turn-off; it survives only if its avalanche energy rating covers the solenoid's stored energy.
 
-**How to check.** Switches whose load is an inductive part (by class) or a connector declared as inductive in the project; look for a diode, TVS or RC across the load or the switch. Only a switch on a pin that carries the load current counts. A pin typed as a logic pin (input, output, bidirectional, tri-state, open collector or emitter) or named like a control pin (`PWM`, `Tacho`, `TACH`, `FG`, `RPM`, `SENSE`, `CTRL`) carries none. For example, a BSS138 that pulls a 4-pin fan's `PWM` input low switches a signal, while the P-MOSFET on the fan's `+` pin switches the motor and needs the diode.
+**How to check.** Switches whose load is an inductive part (by class) or a connector declared as inductive in the project; look for a diode, TVS or RC across the load or the switch. Between the two MOSFETs of a half-bridge no diode is needed, because their body diodes carry the current. Only a switch on a pin that carries the load current counts. A pin typed as a logic pin (input, output, bidirectional, tri-state, open collector or emitter) or named like a control pin (`PWM`, `Tacho`, `TACH`, `FG`, `RPM`, `SENSE`, `CTRL`) carries none. For example, a BSS138 that pulls a 4-pin fan's `PWM` input low switches a signal, while the P-MOSFET on the fan's `+` pin switches the motor and needs the diode.
 
 **Fix.** A freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed.
 

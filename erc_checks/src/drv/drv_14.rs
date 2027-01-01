@@ -1,9 +1,11 @@
 //! `DRV-14` Inductive load switched without a freewheel path
 
+use super::drv_15::half_bridges;
 use super::{designators, unclamped};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::PartClass;
+use erc_model::{NetId, PartClass};
+use std::collections::BTreeSet;
 
 pub struct Drv14;
 
@@ -25,9 +27,15 @@ impl Check for Drv14 {
 
     /// A fitted motor, solenoid or transformer, or a part whose internals have inductive load pins (CFG-11: a fan
     /// behind a connector), with a load pin switched by a transistor and no freewheel diode, TVS or RC across the
-    /// load or the switch. Relays are `DRV-9`.
+    /// load or the switch. Between the two MOSFETs of a half-bridge their body diodes take the current. Relays are
+    /// `DRV-9`.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
+        let bridged: BTreeSet<NetId> = half_bridges(cx)
+            .into_iter()
+            .filter(|(_, low)| cx.classes().get(low.part).is_mosfet())
+            .map(|(_, low)| low.drain)
+            .collect();
         let mut out = Vec::new();
         for load in cx.view().fitted_components() {
             let class = cx.classes().get(load);
@@ -47,6 +55,9 @@ impl Check for Drv14 {
                 continue;
             };
             for (net, switches) in unclamped(cx, load, false) {
+                if bridged.contains(&net) {
+                    continue;
+                }
                 out.push(
                     cx.finding(&META)
                         .part(load)
@@ -81,6 +92,13 @@ mod tests {
     fn fan_pwm_pin_is_no_load_path() {
         let found = crate::testing::fingerprints(&super::Drv14, "drv-14_fan_header");
         assert_eq!(found, ["DRV-14:net /PUMP_SW|part M1"], "{found:?}");
+    }
+
+    #[test]
+    fn half_bridges_freewheel_through_their_mosfets() {
+        // M4 and M5 are on half-bridges
+        let found = crate::testing::fingerprints(&super::Drv14, "drv-24_braking_energy");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

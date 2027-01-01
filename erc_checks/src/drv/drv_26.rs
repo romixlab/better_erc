@@ -79,6 +79,14 @@ impl Check for Drv26 {
     }
 }
 
+/// Whether the contacts of a relay that meet at a net are reported here: the arc between them is this check's
+pub(super) fn arcs_at(cx: &Ctx, relay: PartId, common: NetId) -> bool {
+    poles(cx, relay)
+        .into_iter()
+        .filter_map(|pole| arcing(cx, relay, pole))
+        .any(|arcing| arcing.common == common)
+}
+
 /// The supply and the ground that the fixed contacts reach
 fn between(cx: &Ctx, throws: &[PinId]) -> Option<Throws> {
     let nets: BTreeSet<NetId> = throws
