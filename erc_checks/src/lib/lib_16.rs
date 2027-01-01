@@ -311,7 +311,13 @@ impl Check for Lib16 {
             let Some(nets) = by_unit.into_values().find(|nets| nets.len() > 1) else {
                 continue;
             };
-            let Some(pin) = b.pins_by_number(twice.part, &twice.number).next() else {
+            // The pins of a part with a pin map have the numbers of their pads, not those of the symbol
+            let pad = mapped(b, twice.part)
+                .and_then(|(def, footprint, choice)| {
+                    def.pads_of(footprint, choice, &twice.number).into_iter().next()
+                })
+                .unwrap_or_else(|| twice.number.clone());
+            let Some(pin) = b.pins_by_number(twice.part, &pad).next() else {
                 continue;
             };
             let names: Vec<String> = nets.iter().map(|n| b.net(*n).name.clone()).collect();
@@ -384,8 +390,14 @@ mod tests {
         }
     }
 
-    /// U1 with pin 1 drawn twice, labelled `first` and `second`, and its footprint with one pad 1
-    fn drawn_twice(first: &str, second: &str) -> Vec<String> {
+    /// U1 with pin 1 drawn twice, labelled `first` and `second`, and its footprint with one pad. The placed symbol
+    /// sends pin 1 to that pad when it has another number.
+    fn drawn_twice(first: &str, second: &str, pad: &str) -> Vec<String> {
+        let edit = if pad == "1" {
+            String::new()
+        } else {
+            format!(r#"(pin_map_override (mode library_default) (edit "1" "{pad}"))"#)
+        };
         let sheet = format!(
             r#"(kicad_sch (version 20231120) (generator "eeschema")
                 (uuid "00000000-0000-4000-8000-000000000016") (paper "A4")
@@ -399,15 +411,18 @@ mod tests {
                     (uuid "00000001-0000-4000-8000-000000000016")
                     (property "Reference" "U1" (at 50.8 50.8 0))
                     (property "Value" "TWICE" (at 50.8 50.8 0))
+                    {edit}
                     (instances (project "sheet" (path "/00000000-0000-4000-8000-000000000016"
                         (reference "U1") (unit 1)))))
                 (label "{first}" (at 43.18 45.72 0))
                 (label "{second}" (at 43.18 50.8 0)))"#
         );
-        let board = r#"(kicad_pcb (version 20240108) (generator "pcbnew")
+        let board = format!(
+            r#"(kicad_pcb (version 20240108) (generator "pcbnew")
             (footprint "T:ONE" (layer "F.Cu") (at 0 0)
                 (property "Reference" "U1" (at 0 0 0) (layer "F.SilkS"))
-                (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu"))))"#;
+                (pad "{pad}" smd rect (at 0 0) (size 1 1) (layers "F.Cu"))))"#
+        );
         let files = MemFiles::default()
             .with("sheet.kicad_sch", sheet)
             .with("sheet.kicad_pcb", board);
@@ -425,9 +440,17 @@ mod tests {
     #[test]
     fn a_pin_on_two_nets() {
         assert_eq!(
-            drawn_twice("V33", "V50"),
+            drawn_twice("V33", "V50", "1"),
             ["LIB-16:net /V33|net /V50|part U1|pin U1.1"]
         );
-        assert!(drawn_twice("V33", "V33").is_empty());
+        assert!(drawn_twice("V33", "V33", "1").is_empty());
+    }
+
+    #[test]
+    fn a_mapped_pin_on_two_nets_is_named_by_its_pad() {
+        assert_eq!(
+            drawn_twice("V33", "V50", "2"),
+            ["LIB-16:net /V33|net /V50|part U1|pin U1.2"]
+        );
     }
 }

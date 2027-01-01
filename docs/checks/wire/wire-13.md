@@ -16,6 +16,8 @@
 
 Two passives are loads themselves. An inductor or ferrite bead into a rail takes a converter's switch node, and a resistor or capacitor takes an output named as a setting pin (`REF`, `ISET`, `COMP`), whose value the part sets. A named net with only an output and a test point, or an output with only a resistor to a rail under any other name, is still reported. A test point on an output whose net has no name is a spare output brought out on purpose, and is not.
 
+A tri-state pin of a part with a direction pin, such as a '245 bus transceiver, may be the listening side. It counts as an input here, never as the driver.
+
 **Why it matters.** An output that drives nothing is a function that was designed and then lost on the way: the consumer was deleted, renamed (`WIRE-1`), or sits on another sheet behind a broken sheet pin (`WIRE-4`). Sometimes it is on purpose (a spare kept for rework), and then the review should say so.
 
 **Example.** The serial output of the last shift register in a 32-bit chain goes to a test point only: the MCU cannot read the chain back to verify that it loaded. It may be a deliberate choice, and it is exactly the kind of net this check lists for a decision.

@@ -27,19 +27,27 @@ const PAIRS: [(&[&str], &[&str]); 3] = [
     (&["B", "BASE"], &["E", "EMITTER"]),
 ];
 
-/// Names of the pins of a button that are no contacts: its LED and its shell
-const NO_CONTACT: &[&str] = &["A", "K", "SH", "SHIELD", "MP"];
+/// Names of the pins of a button that are no contacts: its shell
+const SHELL: &[&str] = &["SH", "SHIELD", "MP"];
+
+/// Names of the pins of its LED. `A` alone is a contact: the two of KiCad's `SW_SPST` are `A` and `B`.
+const LED: [&str; 2] = ["A", "K"];
 
 /// The net that both contacts of a switch are on: one of two pins, or a button of four, whose pins are joined in pairs.
 /// A switch with more or other contacts says by its symbol alone which belong together, and is left out.
 fn shorted_switch(cx: &Ctx, part: PartId) -> Option<NetId> {
     let b = cx.board();
-    let contacts: BTreeMap<&str, Option<NetId>> = b
-        .part(part)
-        .pins
+    let pins = || b.part(part).pins.iter().map(|pin| b.pin(*pin));
+    let has_led = LED
         .iter()
-        .map(|pin| b.pin(*pin))
-        .filter(|pin| !NO_CONTACT.iter().any(|n| pin.name.eq_ignore_ascii_case(n) || pin.number == *n))
+        .all(|n| pins().any(|pin| pin.name.eq_ignore_ascii_case(n)));
+    let no_contact: Vec<&str> = SHELL
+        .iter()
+        .chain(LED.iter().filter(|_| has_led))
+        .copied()
+        .collect();
+    let contacts: BTreeMap<&str, Option<NetId>> = pins()
+        .filter(|pin| !no_contact.iter().any(|n| pin.name.eq_ignore_ascii_case(n) || pin.number == *n))
         .map(|pin| (pin.number.as_str(), pin.net))
         .collect();
     let mut nets = contacts.values();
@@ -137,6 +145,24 @@ mod tests {
         // SW1 has two pins, SW2 four. Right: SW3 and SW4, and SW5 with its LED beside the contacts
         assert_eq!(
             crate::testing::fingerprints(&super::Short1, "short-1_switch_contacts"),
+            ["SHORT-1:net /KEY_2|part SW2", "SHORT-1:net GND|part SW1"]
+        );
+    }
+
+    #[test]
+    fn contacts_named_a_and_b() {
+        // The two pins of the plain button get the names that KiCad's SW_SPST has
+        let sheet =
+            include_str!("../../../test_schematics/sources/short-1_switch_contacts.kicad_sch");
+        let pin = |name: &str, number: u8| {
+            format!("(name \"{name}\" (effects (font (size 1.27 1.27)))) (number \"{number}\"")
+        };
+        let sheet = sheet
+            .replace(&pin("~", 1), &pin("A", 1))
+            .replace(&pin("~", 2), &pin("B", 2));
+        assert!(sheet.contains(&pin("A", 1)) && sheet.contains(&pin("B", 2)));
+        assert_eq!(
+            crate::testing::fingerprints_of(&super::Short1, &sheet),
             ["SHORT-1:net /KEY_2|part SW2", "SHORT-1:net GND|part SW1"]
         );
     }
