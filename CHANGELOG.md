@@ -84,6 +84,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - LAY-25 adds up the heat of all outputs of a regulator in one finding (LAY-25).
+- LAY-17 leaves the capacitor of a converter's hot loop to LAY-31 when that check runs (LAY-17).
 - LAY-31 measures to the pins of the power stage, not to AVIN and AGND, and names the pins it measured to (LAY-31).
 - LAY-32 takes a pour on the layer of the inductor as a shield and names every layer of the track (LAY-32).
 - LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
