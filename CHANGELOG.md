@@ -19,7 +19,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
+- LAY-36 only lists missing paste as a candidate on holders, connectors and footprints for two packages (LAY-36).
 - LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
+- LAY-35 asks for fewer or narrower thermal spokes where they cover most of a small pad's edge (LAY-35).
 - LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
 - LAY-27 and LAY-41 report the lines of a bus once; LAY-27 lists missing capacitors as candidates (LAY-27, LAY-41).
