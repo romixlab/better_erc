@@ -15,6 +15,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Part entries state supervisors, limits between supplies, supply ramps, and supplies that a function needs (SEQ-11, SEQ-13, SEQ-14, PIN-18).
 - Nine entries for voltage supervisors, load switches, EFM32 Series 1 and SAM D5x/E5x (SEQ-11, SEQ-13, SEQ-14).
+- A supervisor whose threshold lies inside its rail's tolerance or below what a part needs is reported (SEQ-11).
+- Supervisors and watchdogs whose outputs reset nothing are reported, and watchdogs that nothing kicks listed (SEQ-12).
+- Supplies of one part whose levels break a relation of its datasheet are reported (SEQ-13).
+- Supplies that rise faster or slower than a part on them allows are reported (SEQ-14).
+- Supplies that have to rise together and come from separate sources are reported (SEQ-7).
 
 ## [0.37.0] - 2026-12-31
 

@@ -181,6 +181,10 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="seq-8" class="berc-done"></a>⚠️ `SEQ-8` Reset of a multi-rail part released by an RC alone · impl: mid (NET-7) · [📖](checks/seq/seq-8.md) <!-- 21 Oct 2026 -->
 - <a id="seq-9" class="berc-in-progress"></a>💡 `SEQ-9` Rail not discharged at power-off for a part that needs it · impl: judgement (NET-8) · [📖](checks/seq/seq-9.md) <!-- 21 Oct 2026 -->
 - <a id="seq-10" class="berc-done"></a>💡 `SEQ-10` Switch that no listed state changes · impl: hard (NET-29) · [📖](checks/seq/seq-10.md) <!-- 24 Dec 2026 -->
+- <a id="seq-11" class="berc-done"></a>⚠️ `SEQ-11` Supervisor threshold wrong for its rail or load · impl: mid (NET-7, CFG-2) · [📖](checks/seq/seq-11.md) <!-- 1 Jan 2027 -->
+- <a id="seq-12" class="berc-done"></a>⚠️ `SEQ-12` Supervisor or watchdog output that resets nothing · impl: mid (NET-7) · [📖](checks/seq/seq-12.md) <!-- 1 Jan 2027 -->
+- <a id="seq-13" class="berc-done"></a>🛑 `SEQ-13` Supplies of one part at levels that do not go together · impl: mid (NET-7, CFG-2) · [📖](checks/seq/seq-13.md) <!-- 1 Jan 2027 -->
+- <a id="seq-14" class="berc-done"></a>⚠️ `SEQ-14` Supply ramp outside what the part allows · impl: mid (NET-7, NET-8, CFG-2) · [📖](checks/seq/seq-14.md) <!-- 1 Jan 2027 -->
 
 ### 🌐 GND - Grounds and isolation
 - <a id="gnd-1" class="berc-done"></a>⚠️ `GND-1` Split grounds without an isolated circuit · impl: mid (NET-5, NET-7) · [📖](checks/gnd/gnd-1.md) <!-- CHK-60 -->
