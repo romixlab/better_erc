@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- LAY-25 also knows the heat of MOSFETs and switching regulators, and warns of aluminium electrolytic capacitors beside hot parts (LAY-25).
 - LAY-16 also reports too few or too small vias at a change of layers, and narrow places in a pour (LAY-16).
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
 - The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).

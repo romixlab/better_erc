@@ -1,13 +1,18 @@
 //! `LAY-25` Hot part next to a sensitive one
 
 use super::{NM_PER_MM, distance};
-use crate::losses::{Stated, about, assumed, datasheet, output_current, series_current};
+use crate::losses::{
+    Stated, about, assumed, datasheet, least_on_ohms, net_current, output_current, series_current,
+    switched_current,
+};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_analysis::power_tree::ConverterKind;
+use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::power_tree::{Converter, ConverterKind};
 use erc_analysis::value::format_si;
 use erc_model::layout::{BoardData, Layout, Pt};
+use erc_model::passive::Technology;
 use erc_model::{PartClass, PartId, Provenance, Unit};
 use std::collections::BTreeMap;
 use std::f64::consts::TAU;
@@ -44,6 +49,13 @@ static META: CheckMeta = CheckMeta {
             default: 1.0,
             unit: "°C",
             doc: "how much a hot part may warm the board at a temperature sensor",
+            choices: &[],
+        },
+        Param {
+            name: "capacitor_rise",
+            default: 10.0,
+            unit: "°C",
+            doc: "how much a hot part may warm the board at an aluminium electrolytic capacitor, whose life halves with each 10 °C",
             choices: &[],
         },
         Param {
@@ -97,9 +109,13 @@ fn rise_per_watt(mm: f64, copper_um: f64) -> f64 {
 struct Hot {
     part: PartId,
     watts: f64,
+    /// Whether it makes at least this much, and not at most
+    least: bool,
     load: Stated,
-    /// The voltages it rests on, with their names and sources
-    volts: Vec<(String, f64, Provenance)>,
+    /// What it rests on besides the current: names, values and sources
+    from: Vec<(String, String, Provenance)>,
+    /// What would make less heat
+    less: &'static str,
 }
 
 /// The heat of a diode in series with a supply: its forward voltage in the part data times the stated current
@@ -116,62 +132,151 @@ fn hot_diode(cx: &Ctx, part: PartId) -> Option<Hot> {
     Some(Hot {
         part,
         watts: volts * load.amperes,
+        least: false,
         load,
-        volts: vec![(format!("{who} forward voltage"), volts, datasheet(figure))],
+        from: vec![(
+            format!("{who} forward voltage"),
+            format_si(volts, Unit::Volt),
+            datasheet(figure),
+        )],
+        less: "a diode with a lower forward voltage",
     })
 }
 
-/// The linear regulators, and the resistors and diodes in series with a supply, with a current the project states
-fn hot_parts(cx: &Ctx) -> Vec<Hot> {
-    let tree = cx.power_tree();
-    let b = cx.board();
-    let mut out = Vec::new();
-    for c in &tree.converters {
-        if c.kind != ConverterKind::Linear {
-            continue;
-        }
-        let (Some(input), Some(output)) = (c.power_input, c.output) else {
-            continue;
-        };
-        let (Some(from), Some(made)) = (tree.voltage(input), tree.voltage(output)) else {
-            continue;
-        };
-        let drop = from.value.0.nominal - made.value.0.nominal;
-        if let Some(load) = output_current(cx, c.part, output).filter(|_| drop > 0.0) {
-            out.push(Hot {
+/// The heat of a resistor in series with a supply
+fn hot_resistor(cx: &Ctx, part: PartId) -> Option<Hot> {
+    let ohms = cx.values().get(part).value.filter(|v| *v > 0.0)?;
+    let load = series_current(cx, part)?.stated;
+    Some(Hot {
+        part,
+        watts: load.amperes * load.amperes * ohms,
+        least: false,
+        load,
+        from: Vec::new(),
+        less: "a smaller resistance",
+    })
+}
+
+/// The stated current of a load that a part with one transistor switches to ground, when no other does too
+fn sunk_current(cx: &Ctx, part: PartId) -> Option<Stated> {
+    let power = cx.power();
+    let is_transistor = |e: &&Edge| matches!(e.element, Element::Transistor { .. });
+    let mut own = cx
+        .conduction()
+        .edges
+        .iter()
+        .filter(|e| e.part == part)
+        .filter(is_transistor);
+    let (Some(channel), None) = (own.next(), own.next()) else {
+        return None;
+    };
+    let drain = channel.a;
+    // One from a rail to ground discharges it: the current of the rail is not its own
+    let is_load = power.is_ground(channel.b)
+        && !power.is_rail(drain)
+        && !power.switching_nodes.contains(&drain);
+    let at_drain = cx.conduction().edges_at(drain).filter(is_transistor);
+    (is_load && at_drain.count() == 1).then(|| net_current(cx, drain))?
+}
+
+/// The heat of a MOSFET that is on all the time, in the lowest on-resistance its datasheet guarantees
+fn hot_mosfet(cx: &Ctx, part: PartId) -> Option<Hot> {
+    let (ohms, figure) = least_on_ohms(cx, part)?;
+    let load = switched_current(cx, part)
+        .map(|c| c.stated)
+        .or_else(|| sunk_current(cx, part))?;
+    let who = &cx.board().part(part).designator;
+    Some(Hot {
+        part,
+        watts: load.amperes * load.amperes * ohms,
+        least: false,
+        load,
+        from: vec![(
+            format!("{who} on-resistance"),
+            format_si(ohms, Unit::Ohm),
+            datasheet(figure),
+        )],
+        less: "a MOSFET with a lower on-resistance",
+    })
+}
+
+/// The heat of a regulator. One that is linear burns the difference of its voltages. A buck or boost makes at least
+/// what the current burns in the switches it has inside: the one at the higher voltage is on for the ratio of the lower
+/// voltage to the higher one, the one to ground for the rest. Its losses at the switching edges come on top.
+fn hot_regulator(cx: &Ctx, c: &Converter) -> Option<Hot> {
+    let (tree, b) = (cx.power_tree(), cx.board());
+    let (input, output) = (c.power_input?, c.output?);
+    let (from, made) = (tree.voltage(input)?, tree.voltage(output)?);
+    let (volts_in, volts_out) = (from.value.0.nominal, made.value.0.nominal);
+    let load = output_current(cx, c.part, output)?;
+    let mut facts: Vec<(String, String, Provenance)> = [(input, from), (output, made)]
+        .map(|(net, fact)| {
+            (
+                format!("{} voltage", b.net(net).name),
+                format_si(fact.value.0.nominal, Unit::Volt),
+                fact.source.clone(),
+            )
+        })
+        .to_vec();
+    let falls = volts_in > volts_out && volts_out > 0.0;
+    let rises = volts_out > volts_in && volts_in > 0.0;
+    let (high_share, amperes) = match c.kind {
+        ConverterKind::Linear if volts_in > volts_out => {
+            return Some(Hot {
                 part: c.part,
-                watts: drop * load.amperes,
+                watts: (volts_in - volts_out) * load.amperes,
+                least: false,
                 load,
-                volts: [(input, from), (output, made)]
-                    .map(|(net, fact)| {
-                        (
-                            format!("{} voltage", b.net(net).name),
-                            fact.value.0.nominal,
-                            fact.source.clone(),
-                        )
-                    })
-                    .to_vec(),
+                from: facts,
+                less: "a switching regulator, a lower input voltage",
             });
         }
+        ConverterKind::Buck if falls => (volts_out / volts_in, load.amperes),
+        ConverterKind::Boost if rises => {
+            (volts_in / volts_out, load.amperes * volts_out / volts_in)
+        }
+        _ => return None,
+    };
+    let figures = &cx.part_data().get(c.part)?.data.figures;
+    let who = &b.part(c.part).designator;
+    let mut ohms = 0.0;
+    for (key, name, share) in [
+        ("switch_ohms_high", "high-side switch", high_share),
+        ("switch_ohms_low", "switch to ground", 1.0 - high_share),
+    ] {
+        let Some(figure) = figures.get(key) else {
+            continue;
+        };
+        let Some(each) = figure.typ.or(figure.min) else {
+            continue;
+        };
+        ohms += share * each;
+        let source = datasheet(figure);
+        facts.push((format!("{who} {name}"), format_si(each, Unit::Ohm), source));
     }
+    (ohms > 0.0).then(|| Hot {
+        part: c.part,
+        watts: amperes * amperes * ohms,
+        least: true,
+        load,
+        from: facts,
+        less: "a converter with less resistance in its switches",
+    })
+}
+
+/// The regulators, and the resistors, diodes and MOSFETs in the way of a current the project states
+fn hot_parts(cx: &Ctx) -> Vec<Hot> {
+    let regulators = cx.power_tree().converters.iter();
+    let mut out: Vec<Hot> = regulators.filter_map(|c| hot_regulator(cx, c)).collect();
     for part in cx.components().filter(|p| cx.fitted(*p)) {
-        if cx.classes().get(part).is_diode() {
-            out.extend(hot_diode(cx, part));
-            continue;
-        }
-        if !cx.classes().get(part).is_resistor() {
-            continue;
-        }
-        let ohms = cx.values().get(part).value.filter(|v| *v > 0.0);
-        if let Some((ohms, through)) = ohms.zip(series_current(cx, part)) {
-            let amperes = through.stated.amperes;
-            out.push(Hot {
-                part,
-                watts: amperes * amperes * ohms,
-                load: through.stated,
-                volts: Vec::new(),
-            });
-        }
+        let class = cx.classes().get(part);
+        out.extend(if class.is_diode() {
+            hot_diode(cx, part)
+        } else if class.is_resistor() {
+            hot_resistor(cx, part)
+        } else {
+            hot_mosfet(cx, part)
+        });
     }
     out
 }
@@ -184,6 +289,8 @@ enum Minds {
     Reference,
     Adc,
     TemperatureSensor,
+    /// An aluminium one with a liquid in it, which dries out
+    Electrolytic,
 }
 
 impl Minds {
@@ -194,6 +301,7 @@ impl Minds {
             Minds::Reference => "voltage reference",
             Minds::Adc => "ADC",
             Minds::TemperatureSensor => "temperature sensor",
+            Minds::Electrolytic => "electrolytic capacitor",
         }
     }
 
@@ -203,6 +311,11 @@ impl Minds {
             PartClass::Crystal => return Some(Minds::Crystal),
             PartClass::Oscillator => return Some(Minds::Oscillator),
             PartClass::Ic => {}
+            class if class.is_capacitor() => {
+                let technology = cx.passive_tech().get(part)?.technology()?;
+                let is_wet = matches!(technology, Technology::AlWet | Technology::AlHybrid);
+                return is_wet.then_some(Minds::Electrolytic);
+            }
             _ => return None,
         }
         let p = cx.board().part(part);
@@ -286,7 +399,8 @@ fn finding(cx: &Ctx, layout: &Layout, hot: &Hot, warmed: &[Warmed], copper_um: f
         .part(hot.part)
         .related_parts(warmed.iter().map(|w| w.part))
         .message(format!(
-            "{who} turns up to {} into heat at the {} and warms the board at {}",
+            "{who} turns {} {} into heat at the {} and warms the board at {}",
+            if hot.least { "at least" } else { "up to" },
             about(hot.watts, Unit::Watt),
             hot.load.describe(cx),
             and_list(&said)
@@ -304,8 +418,8 @@ fn finding(cx: &Ctx, layout: &Layout, hot: &Hot, warmed: &[Warmed], copper_um: f
             assumed(cx, &META, "copper"),
         )
         .input("heat", format!("{:.2e}", hot.watts));
-    for (name, volts, source) in &hot.volts {
-        f = f.fact(name.as_str(), format_si(*volts, Unit::Volt), source.clone());
+    for (name, value, source) in &hot.from {
+        f = f.fact(name.as_str(), value.as_str(), source.clone());
     }
     let limits: BTreeMap<&str, f64> = warmed
         .iter()
@@ -323,7 +437,10 @@ fn finding(cx: &Ctx, layout: &Layout, hot: &Hot, warmed: &[Warmed], copper_um: f
     }
     hot.load
         .state(cx, f)
-        .fix("more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage")
+        .fix(format!(
+            "more distance, a slot or a gap in the pours between them, or less heat: {}",
+            hot.less
+        ))
         .build()
 }
 
@@ -331,6 +448,7 @@ fn finding(cx: &Ctx, layout: &Layout, hot: &Hot, warmed: &[Warmed], copper_um: f
 fn limit(minds: Minds) -> &'static str {
     match minds {
         Minds::TemperatureSensor => "sensor_rise",
+        Minds::Electrolytic => "capacitor_rise",
         _ => "rise",
     }
 }
@@ -340,9 +458,9 @@ impl Check for Lay25 {
         &META
     }
 
-    /// The linear regulators, series resistors and series diodes whose heat follows from a stated current, each with
-    /// the crystals, oscillators, references, ADCs and temperature sensors where they warm the board more than `rise`
-    /// or `sensor_rise`: the heat spreads evenly in `copper` and leaves both faces of a large board to still air
+    /// The regulators, series resistors, series diodes and MOSFETs whose heat follows from a stated current, each with
+    /// the crystals, oscillators, references, ADCs, temperature sensors and aluminium electrolytics where they warm the
+    /// board more than `rise`, `sensor_rise` or `capacitor_rise`: the heat spreads evenly in `copper` and leaves both faces of a large board to still air
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -435,5 +553,25 @@ mod tests {
         assert!(found.message.starts_with("D1 "), "{}", found.message);
         assert!(found.message.contains("temperature sensor U2"));
         assert!(!found.message.contains("Y1"), "{}", found.message);
+    }
+
+    // U1 burns at least 1.06 W in its switches, 6 mm from the electrolytic C2. Q1 burns 0.8 W, 6 mm from the crystal Y1,
+    // and Q3, which switches a load to ground, 0.66 W beside Y3. Right: the ceramic C1, 5 mm from U1, the electrolytic
+    // C3, 26 mm away, and Y2 beside Q2 with 1 A
+    #[test]
+    fn hot_switches() {
+        const SCHEMATIC: &str = "lay-25_hot_switches";
+        let report = crate::testing::report_with(&Lay25, SCHEMATIC, &with_project(SCHEMATIC));
+        let said = |who: &str| {
+            let of = |m: &&String| m.starts_with(&format!("{who} "));
+            let messages: Vec<&String> = report.findings.iter().map(|f| &f.message).collect();
+            messages.into_iter().find(of).cloned().unwrap_or_default()
+        };
+        assert_eq!(report.findings.len(), 3, "{:?}", report.findings);
+        let u1 = said("U1");
+        assert!(u1.contains("at least") && u1.contains("electrolytic capacitor C2"), "{u1}");
+        assert!(!u1.contains("C1") && !u1.contains("C3"), "{u1}");
+        assert!(said("Q1").contains("crystal Y1"), "{}", said("Q1"));
+        assert!(said("Q3").contains("crystal Y3"), "{}", said("Q3"));
     }
 }
