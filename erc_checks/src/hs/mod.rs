@@ -1,6 +1,7 @@
 //! `HS` - high-speed signals: asymmetric differential pairs, USB D+ and D- crossed, common-mode chokes on
 //! multi-gigabit lanes, parts on MIPI lanes; lanes and USB data by name ([`erc_analysis::interface`])
 
+mod coupled_inputs;
 mod hs_1;
 mod hs_10;
 mod hs_11;

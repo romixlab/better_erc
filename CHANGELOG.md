@@ -23,6 +23,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A crystal that USB, a USB bootloader or the radio of a chip cannot work with is reported (CLK-10).
 - HS-4 reports a bus line labelled into two pairs, and one whose other half is open or named otherwise
 - HS-1 checks capacitor values of USB 3, DisplayPort, AUX, SATA and 8 GT/s PCIe, and missing capacitors on AUX
+- HS-16 reports AC-coupled clock inputs without a bias of their own and without one on the board
 
 ### Fixed
 

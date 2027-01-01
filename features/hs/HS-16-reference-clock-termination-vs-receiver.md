@@ -5,6 +5,7 @@ status: wip
 summary: Reference clock termination wrong for the receiver.
 code:
   - erc_checks/src/hs/hs_16.rs
+  - erc_checks/src/hs/coupled_inputs.rs
 ---
 
-Missing: AC coupling into a receiver without bias; LVDS is SER-4's.
+Missing: part data of more receivers without a bias of their own; LVDS is SER-4's.
