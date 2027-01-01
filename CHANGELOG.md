@@ -135,6 +135,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The gate rating of one direction is no longer shown as valid for both (DRV-10).
 - The fix for a keyed connector no longer asks for a keyed connector (CONN-18).
 - An audio power amplifier no longer counts as a sensitive input near an unshielded inductor (PAS-32).
+- A relay above its recommended coil voltage is no longer said to exceed what the coil may see (RATE-18).
 
 ### Fixed
 

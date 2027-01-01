@@ -56,7 +56,7 @@ pub(super) fn voltage(cx: &Ctx, meta: &'static CheckMeta, coil: &Coil, supply: N
         && span.max > volts * (1.0 + SAME_REL)
     {
         let message = format!(
-            "gets up to {} from {}, above the {} its coil may see",
+            "gets up to {} from {}, above the {} that its datasheet gives for the coil",
             about(span.max, Unit::Volt),
             cx.board().net(supply).name,
             about(volts, Unit::Volt)
