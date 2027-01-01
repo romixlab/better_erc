@@ -70,8 +70,8 @@ fn plain(text: &str) -> String {
         .to_lowercase()
 }
 
-/// What a part with these texts may stand over. An IC or a transistor may be described with its heat sink or shield and is
-/// still a body on the board; a module stands off the board only where all its pads are holes.
+/// What a part with these texts may stand over. An IC or a transistor may be described with its heat sink or shield
+/// and is still a body on the board; a module stands off the board only where all its pads are holes.
 fn by_texts(texts: &[&str], is_chip: bool, pads: Pads) -> Option<Over> {
     // One by one: two texts side by side must not make a word
     let texts: Vec<String> = texts.iter().map(|t| plain(t)).collect();

@@ -286,8 +286,8 @@ fn measured(cx: &Ctx, name: &str, depth: f64) -> String {
     format!("{name} ({})", cx.units().len(depth))
 }
 
-/// The parts in each other's way: one finding for each group of parts whose bodies meet on a side, and one for each side
-/// with all pairs of which only the courtyards overlap
+/// The parts in each other's way: one finding for each group of parts whose bodies meet on a side, and one for each
+/// side with all pairs of which only the courtyards overlap
 fn overlapping(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Finding> {
     let pairs = pairs(cx, layout, parts);
     let mut out = Vec::new();
@@ -591,8 +591,9 @@ impl Check for Lay38 {
     }
 
     /// The fitted parts of the board: pairs whose courtyards share area on a side, as an error where the drawn body of
-    /// one lies on the body or the pads of the other and is not made to stand there, else one finding for the side; pads over a cutout or past the edge; and, as a candidate, bodies
-    /// that hang over it farther than `overhang`. A connector may stand over the edge.
+    /// one lies on the body or the pads of the other and is not made to stand there, else one finding for the side;
+    /// pads over a cutout or past the edge; and, as a candidate, bodies that hang over it farther than `overhang`. A
+    /// connector may stand over the edge.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -624,10 +625,10 @@ mod tests {
 
     const SCHEMATIC: &str = "lay-38_bodies_in_one_place";
 
-    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies are 1.06 mm apart. C2 on the bottom
-    // lies on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5, whose
-    // courtyards touch; R6, which is not fitted, on R4; C3 on the bottom under C4; J3, a connector over the edge; R7,
-    // which spans the slot between its pads.
+    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies are 1.06 mm apart. C2 on
+    // the bottom lies on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5,
+    // whose courtyards touch; R6, which is not fitted, on R4; C3 on the bottom under C4; J3, a connector over the
+    // edge; R7, which spans the slot between its pads.
     #[test]
     fn bodies_and_edges() {
         let found = fingerprints(&super::Lay38, SCHEMATIC);
@@ -662,9 +663,9 @@ mod tests {
 
     const MEANT: &str = "lay-38_made_to_stand_over";
 
-    // D1 under the light pipe J1, C1 and C2 in the shield can SH1, C3 under the display J2 on its header: right. C4 lies
-    // under the light pipe and is no LED. On the top R1 and R2 have 0.16 mm between their bodies, R3 and R4 1.06 mm: one
-    // finding.
+    // D1 under the light pipe J1, C1 and C2 in the shield can SH1, C3 under the display J2 on its header: right. C4
+    // lies under the light pipe and is no LED. On the top R1 and R2 have 0.16 mm between their bodies, R3 and R4 1.06
+    // mm: one finding.
     #[test]
     fn what_is_made_to_stand_over_others() {
         let report = report_with(&super::Lay38, MEANT, &with_project(MEANT));
