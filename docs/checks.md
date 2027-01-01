@@ -574,6 +574,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="ana-24" class="berc-in-progress"></a>⚠️ `ANA-24` Weakest link wastes a precise part of its chain ≈ PAS-40, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-24.md) <!-- 23 Oct 2026 -->
 - <a id="ana-25" class="berc-in-progress"></a>💡 `ANA-25` Over-specified part a chain cannot use ≈ PAS-41, BOM-19 · impl: hard (NET-5, NET-10, NET-25, CFG-5, CFG-8) · [📖](checks/ana/ana-25.md) <!-- 23 Oct 2026 -->
 - <a id="ana-26" class="berc-in-progress"></a>🛑 `ANA-26` Signal beyond the supply of an analog switch or mux ≈ ANA-20, BKF-7 · impl: mid (NET-5, NET-10, CFG-2) · [📖](checks/ana/ana-26.md) <!-- 7 Dec 2026 -->
+- <a id="ana-27" class="berc-done"></a>⚠️ `ANA-27` Two-way current read in one direction only ≈ ANA-15 · impl: mid (NET-5, NET-10, CFG-2, CFG-5) · [📖](checks/ana/ana-27.md) <!-- 1 Jan 2027 -->
 
 ### 🌡️ RATE - Ratings and derating
 - <a id="rate-1" class="berc-done"></a>⚠️ `RATE-1` Capacitor voltage rating without margin · impl: mid (NET-5, CFG-2, CFG-9) · [📖](checks/rate/rate-1.md) <!-- CHK-29 -->

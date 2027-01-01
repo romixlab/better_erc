@@ -1,4 +1,4 @@
-//! Paths that `ANA-9`, `ANA-14`, `ANA-15` and `ANA-17` share: the nets that small series parts join, the channels of
+//! Paths that `ANA-9`, `ANA-14`, `ANA-15`, `ANA-17` and `ANA-27` share: the nets that small series parts join, the channels of
 //! current-sense amplifiers, and the ADC inputs a signal reaches with the reference each measures against
 
 use super::connected;
@@ -55,6 +55,54 @@ pub(crate) fn joined(
         }
     }
     found
+}
+
+/// The shunt between two sense inputs
+pub(super) struct Across {
+    /// Several in parallel as one
+    pub parts: Vec<PartId>,
+    /// The two nets of the shunt, the lower id first
+    pub nets: (NetId, NetId),
+    /// The one of `nets` at the positive input
+    pub positive: NetId,
+}
+
+/// The shunt between the inputs (`pos`, `neg`) of an amplifier, of the shunts `all`. Filter resistors before the inputs
+/// are passed; two shunts on different nets between them are no clear case.
+pub(super) fn shunt_of(
+    cx: &Ctx,
+    (pos, neg): (PinId, PinId),
+    all: &[(PartId, NetId, NetId)],
+    max_shunt: f64,
+    max_filter: f64,
+) -> Option<Across> {
+    let filter = |edge: &Edge| match edge.element {
+        Element::Resistor(Some(ohms)) if ohms > 0.0 && ohms < max_shunt => None,
+        _ => series_ohms(edge),
+    };
+    let side = |pin: PinId| {
+        let net = connected(cx, Some(pin))?;
+        Some(joined(cx, net, max_filter, false, &filter))
+    };
+    let (pos, neg) = (side(pos)?, side(neg)?);
+    let mut parts = Vec::new();
+    let mut found = BTreeSet::new();
+    for (part, a, b) in all {
+        let straight = pos.contains_key(a) && neg.contains_key(b);
+        if straight || (pos.contains_key(b) && neg.contains_key(a)) {
+            parts.push(*part);
+            found.insert(((*a.min(b), *a.max(b)), if straight { *a } else { *b }));
+        }
+    }
+    let mut found = found.into_iter();
+    match (found.next(), found.next()) {
+        (Some((nets, positive)), None) => Some(Across {
+            parts,
+            nets,
+            positive,
+        }),
+        _ => None,
+    }
 }
 
 /// The nominal voltage of a net, or of the nearest rail over at most `ohms_max`

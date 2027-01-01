@@ -1,0 +1,11 @@
+[nets."/SHUNT1"]
+bidirectional = true
+
+[nets."/SHUNT2"]
+bidirectional = true
+
+[nets."/SHUNT3"]
+bidirectional = false
+
+[nets."/SHUNT5"]
+bidirectional = true

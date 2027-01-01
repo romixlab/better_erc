@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
+- `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
 
 ## [0.37.0] - 2026-12-31
 

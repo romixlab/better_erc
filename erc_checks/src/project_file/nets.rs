@@ -34,6 +34,9 @@ pub struct NetFacts {
     /// Whether another supply charges the battery on this net on purpose, with no charger
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trickle_charge: Option<bool>,
+    /// Whether the current of the net flows both ways
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bidirectional: Option<bool>,
 }
 
 impl NetFacts {
@@ -46,6 +49,7 @@ impl NetFacts {
         "sleep",
         "impedance",
         "trickle_charge",
+        "bidirectional",
     ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
@@ -58,6 +62,7 @@ impl NetFacts {
             "sleep" => self.sleep.is_some(),
             "impedance" => self.impedance.is_some(),
             "trickle_charge" => self.trickle_charge.is_some(),
+            "bidirectional" => self.bidirectional.is_some(),
             _ => false,
         }
     }
@@ -71,6 +76,7 @@ impl NetFacts {
         self.sleep = other.sleep.or(self.sleep);
         self.impedance = other.impedance.or(self.impedance);
         self.trickle_charge = other.trickle_charge.or(self.trickle_charge);
+        self.bidirectional = other.bidirectional.or(self.bidirectional);
     }
 }
 

@@ -1,18 +1,18 @@
 //! `ANA-15` Current sense gain saturates or wastes the ADC range
 
-use super::analog_path::{SenseAmp, adc_inputs, joined, level, sense_amps, series_ohms};
+use super::analog_path::{Across, SenseAmp, adc_inputs, level, sense_amps, shunt_of};
 use super::{connected, shunts};
 use crate::meta::*;
 use crate::project_file::nets::toml_key;
 use crate::text::designators;
 use crate::{Ctx, Finding};
-use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::conduction::Element;
 use erc_analysis::divider::Divider;
 use erc_analysis::value::format_si;
 use erc_model::part_data::Figure;
 use erc_model::system::primary_name;
 use erc_model::{NetId, PartId, PinId, Provenance, Unit};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 pub struct Ana15;
 
@@ -101,10 +101,14 @@ impl Check for Ana15 {
     /// project file: the output at that current against the room it has. Two amplifiers of different gain on one shunt
     /// are two ranges made on purpose, so a shunt is reported only when all its amplifiers have the same fault.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let all = shunts(cx, cx.param(&META, "max_shunt"));
+        let max_shunt = cx.param(&META, "max_shunt");
+        let max_filter = cx.param(&META, "max_filter");
+        let all = shunts(cx, max_shunt);
         let mut by_shunt: BTreeMap<Vec<PartId>, Vec<Option<Reading>>> = BTreeMap::new();
         for amp in sense_amps(cx) {
-            if let Some((parts, nets)) = shunt_of(cx, &amp, &all) {
+            if let Some(Across { parts, nets, .. }) =
+                shunt_of(cx, (amp.pos, amp.neg), &all, max_shunt, max_filter)
+            {
                 let reading = read(cx, &amp, &parts, nets, &all);
                 by_shunt.entry(parts).or_default().push(reading);
             }
@@ -120,41 +124,6 @@ impl Check for Ana15 {
             }
         }
         out
-    }
-}
-
-/// The shunt between the amplifier's inputs, several in parallel as one, and its two nets. Filter resistors before the
-/// inputs are passed; two shunts on different nets between them are no clear case.
-fn shunt_of(
-    cx: &Ctx,
-    amp: &SenseAmp,
-    all: &[(PartId, NetId, NetId)],
-) -> Option<(Vec<PartId>, (NetId, NetId))> {
-    let max_shunt = cx.param(&META, "max_shunt");
-    let filter = |edge: &Edge| match edge.element {
-        Element::Resistor(Some(ohms)) if ohms > 0.0 && ohms < max_shunt => None,
-        _ => series_ohms(edge),
-    };
-    let side = |pin: PinId| {
-        let net = connected(cx, Some(pin))?;
-        let max_filter = cx.param(&META, "max_filter");
-        Some(joined(cx, net, max_filter, false, &filter))
-    };
-    let (pos, neg) = (side(amp.pos)?, side(amp.neg)?);
-    let mut parts = Vec::new();
-    let mut pairs = BTreeSet::new();
-    for (part, a, b) in all {
-        let across = (pos.contains_key(a) && neg.contains_key(b))
-            || (pos.contains_key(b) && neg.contains_key(a));
-        if across {
-            parts.push(*part);
-            pairs.insert((*a.min(b), *a.max(b)));
-        }
-    }
-    let mut pairs = pairs.into_iter();
-    match (pairs.next(), pairs.next()) {
-        (Some(pair), None) => Some((parts, pair)),
-        _ => None,
     }
 }
 

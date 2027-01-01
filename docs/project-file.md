@@ -81,8 +81,9 @@ impedance = "90 Ω"
 | `sleep` | `low` or `high`: the level the net is held at while the design sleeps |
 | `impedance` | the controlled impedance of the trace: a number in ohms, or a text such as `"50 Ω"`. For a line of a differential pair, the impedance of the pair |
 | `trickle_charge` | `true` on the net of a battery that another supply charges on purpose with no charger, such as through a diode and a resistor |
+| `bidirectional` | `true` when the current through the net flows both ways, as on a battery that the board charges; `false` when it flows one way only, whatever the circuit allows |
 
-A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, or the kind `analog` does not make a net a rail.
+A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, a direction of the current, or the kind `analog` does not make a net a rail.
 
 In a text, `M` is mega and `m` is milli. A speed below 1 Hz is refused, so `"5m"` written for `"5M"` does not pass unnoticed.
 
