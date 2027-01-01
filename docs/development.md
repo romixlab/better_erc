@@ -156,7 +156,7 @@ The first word is the step of the book that the boards are at: `drawn`, `fixed`,
 | `to TEXT` | ends before the next line that holds the text |
 | `width N` | cuts longer lines at N characters |
 
-`just book-outputs` runs the commands and writes the blocks.
+`just book-outputs` runs the commands and writes the blocks. The time of a run and the version of `berc` are replaced by fixed ones.
 
 **Pictures.** `better_erc_app/tests/it/book.rs` opens the app on the demo boards, goes to a page, selects something, and compares the part of the window that matters with a file in `docs/assets/app`. Each picture exists for the light and the dark theme. `just book-pictures` draws them all. To add one, write a test there, and put both files into the page:
 

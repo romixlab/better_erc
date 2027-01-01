@@ -91,6 +91,8 @@ const RUN: &str = "<!-- berc:run ";
 const RUN_END: &str = "<!-- berc:run-end -->";
 /// What the time of a run reads as in the book
 const TIME: &str = "300 ms";
+/// What the version of berc reads as in the book, as in the pictures of the app: a release changes no page
+const VERSION: &str = "1.2.3";
 
 /// What a block of the book shows of a command's output
 #[derive(Default)]
@@ -151,6 +153,12 @@ impl<'a> Pick<'a> {
     }
 }
 
+/// The output with the version of berc replaced
+fn without_version(output: &str) -> String {
+    let named = |version: &str| format!("better_erc {version}");
+    output.replace(&named(env!("CARGO_PKG_VERSION")), &named(VERSION))
+}
+
 /// The output with the time of the run replaced
 fn without_time(output: &str) -> String {
     let line = |l: &str| match l.rsplit_once(" · ") {
@@ -195,7 +203,8 @@ fn run(step: Step, command: &str) -> String {
     let text = [output.stdout, output.stderr].concat();
     let text = String::from_utf8(text).expect("text");
     // A terminal does not get this note, and the reader has one
-    without_time(text.strip_suffix(berc::cli::GUIDANCE).unwrap_or(&text))
+    let text = text.strip_suffix(berc::cli::GUIDANCE).unwrap_or(&text);
+    without_version(&without_time(text))
 }
 
 /// The page with the output of each of its blocks written again
