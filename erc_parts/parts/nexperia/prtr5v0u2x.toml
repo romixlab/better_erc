@@ -7,5 +7,6 @@ match = ["PRTR5V0U2X*"]
 
 [part.rail_clamps]
 supply = "VCC"
-lines = ["I/O 1", "I/O 2"]
+# As the datasheet writes them, then without the slash, which splits a pin name
+lines = ["I/O 1", "I/O 2", "IO1", "IO2"]
 doc = "PRTR5V0U2X table 2 p. 2"

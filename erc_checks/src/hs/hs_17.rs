@@ -52,6 +52,8 @@ struct High {
     volts: f64,
     /// What sets it, for the message
     by: String,
+    /// The rails that `by` names
+    rails: Vec<NetId>,
     /// The driving pin, when one does
     driver: Option<PinId>,
     source: Provenance,
@@ -151,6 +153,7 @@ fn highs(cx: &Ctx, line: PinId, net: NetId, network: &Network) -> Vec<High> {
             line,
             volts: level,
             by: format!("a pull-up to {}", crate::text::and_list(&rails)),
+            rails: pull_ups.into_iter().collect(),
             driver: None,
             source: Provenance::Derived {
                 rule: "resistors and rails of the line".to_owned(),
@@ -165,6 +168,7 @@ fn highs(cx: &Ctx, line: PinId, net: NetId, network: &Network) -> Vec<High> {
                 line,
                 volts: USB_HIGH,
                 by: format!("the USB port at {}", pin_list(cx, &[pin])),
+                rails: Vec::new(),
                 driver: Some(pin),
                 source: Provenance::Derived {
                     rule: "USB 2.0 table 7-7: a full-speed data line is 2.8 V to 3.6 V high"
@@ -192,6 +196,7 @@ fn highs(cx: &Ctx, line: PinId, net: NetId, network: &Network) -> Vec<High> {
                     pin_list(cx, &[pin]),
                     rail_text(cx, supply.net)
                 ),
+                rails: vec![supply.net],
                 driver: Some(pin),
                 source: supply.source,
                 is_sure,
@@ -220,6 +225,8 @@ fn too_high(cx: &Ctx, array: &Array) -> Option<Finding> {
         .pin(array.supply)
         .related_pins(lines.iter().copied())
         .related_pins(over.iter().filter_map(|high| high.driver))
+        .related_nets([array.rail])
+        .related_nets(worst.rails.iter().copied())
         .message(format!(
             "{} is on {}, but the level at {} {} up to {}, from {}: the ESD diodes lead the line into the rail",
             pin_list(cx, &[array.supply]),
@@ -275,6 +282,7 @@ fn weak_rail(cx: &Ctx, array: &Array) -> Option<Finding> {
             .pin(array.supply)
             .related_pins([contact])
             .related_parts([regulator])
+            .related_nets([array.rail, higher])
             .message(format!(
                 "{} is on {}, the output of the linear regulator {}: a surge on the lines raises that rail, while {} has {}",
                 pin_list(cx, &[array.supply]),

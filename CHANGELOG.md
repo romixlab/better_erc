@@ -133,6 +133,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
 
+### Fixed
+
+- Oscillator pins named `XIN/PB9` and `XTAL_P`, `XTAL_N` are read as crystal pins (CLK-10).
+- USB 3 Type-A and Type-B connectors of the KiCad library are read as USB connectors (HS-1, HS-12).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

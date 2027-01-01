@@ -296,9 +296,19 @@ impl<'a> Sources<'a> {
     }
 }
 
-/// `PF0-OSC_IN`, `RCC_OSC32_OUT`
+/// `PF0-OSC_IN`, `RCC_OSC32_OUT`, `XIN/PB9`, `PA7/XIN32`
 fn oscillator_use(function: &str) -> Option<PinUse> {
     let function = function.to_uppercase();
+    let by_word = function.split('/').find_map(|word| {
+        match word.trim_end_matches(|c: char| c.is_ascii_digit()) {
+            "XIN" => Some(PinUse::CrystalIn),
+            "XOUT" => Some(PinUse::CrystalOut),
+            _ => None,
+        }
+    });
+    if by_word.is_some() {
+        return by_word;
+    }
     let (_, end) = function.split_once("OSC")?;
     let end = end.trim_start_matches(|c: char| c.is_ascii_digit() || c == '_');
     if end.starts_with("IN") {

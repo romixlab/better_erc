@@ -748,6 +748,45 @@ fn a_port_with_a_crystal_is_an_oscillator_pin() {
 }
 
 #[test]
+fn a_port_shared_with_the_oscillator() {
+    let mut b = Board::default();
+    let u1 = add(
+        &mut b,
+        "U1",
+        "MCU_Microchip_SAME:ATSAME70N21A-A",
+        &[
+            ("XIN/PB9", T::Bidirectional, 1, "XI"),
+            ("XOUT/PB8", T::Bidirectional, 1, "XO"),
+            ("PA7/XIN32", T::Bidirectional, 1, "LED"),
+        ],
+    );
+    add(
+        &mut b,
+        "Y1",
+        "Device:Crystal",
+        &[("1", T::Passive, 1, "XI"), ("2", T::Passive, 1, "XO")],
+    );
+    let ids = b.part(u1).pins.clone();
+    let pins = model(&b, &BTreeMap::new(), &McuPins::default());
+    assert_eq!(pins.what(ids[0]), Some(U::CrystalIn));
+    assert_eq!(pins.what(ids[1]), Some(U::CrystalOut));
+    // Without a crystal on its net the pin stays a port
+    assert_eq!(pins.what(ids[2]), Some(U::Gpio));
+}
+
+#[test]
+fn the_ends_of_a_crystal_are_no_data_pair() {
+    check(
+        PartClass::Soc,
+        "ESP32-D0WD-V3",
+        &[
+            ("XTAL_P", T::Input, Some(U::CrystalIn)),
+            ("XTAL_N", T::Output, Some(U::CrystalOut)),
+        ],
+    );
+}
+
+#[test]
 fn the_gates_of_a_dual_mosfet() {
     let on = |gates: [&'static str; 2], units: [u32; 2], names: [&'static str; 6]| {
         let mut b = Board::default();
