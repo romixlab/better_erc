@@ -31,6 +31,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
 - LAY-28 warns past the limit of the standard, only suggests past a layout guide, and groups the pairs of a port (LAY-28).
 - LAY-29 judges by the timing or the clock of the bus; past a layout guide it only suggests (LAY-29).
+- LAY-28 only suggests past an HDMI limit at an assumed rate, and takes each pair by its direction (LAY-28).
+- LAY-28 no longer lists test points and series parts side by side, and finds pairs on different layers (LAY-28).
+- LAY-29 compares the data lines of an SDRAM without strobes with its clock (LAY-29).
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).

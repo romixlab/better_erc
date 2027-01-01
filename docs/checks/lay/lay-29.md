@@ -26,7 +26,7 @@
 | RMII, MII | all lines and the clock | 50.8 mm | part of a bit at 50 Mbit/s |
 | DDR byte lane | DQ, DM, and the strobe | 1.27 mm | part of a bit at the stated rate |
 | DDR address and command | each line with the clock | 10.16 mm | part of a bit at the stated rate |
-| SDRAM without strobes | as for DDR | as for DDR | part of a bit, 200 Mbit/s at most |
+| SDRAM without strobes | DQ, DQM, and the clock; each address and command line with the clock | as for DDR | part of a bit, 200 Mbit/s at most |
 | SD | the data lines and the clock; CMD and the clock | 10 mm | part of a bit, 208 Mbit/s at most |
 | eMMC with eight data lines | as for SD | 10 mm | part of a bit, 400 Mbit/s at most |
 | Quad and Octo-SPI | the data lines and the clock | 10 mm | part of a bit, 400 Mbit/s at most |
