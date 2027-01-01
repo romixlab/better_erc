@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
 - The project file states the `braking_energy` and the `load` of a net (CFG-2).
 - Part data describes the contacts of a relay, and states them for G5LE and EC2/EE2 (CFG-5).
 - DRV-23 finds parallel MOSFETs whose joined gates a fast driver switches without a resistor at each gate.

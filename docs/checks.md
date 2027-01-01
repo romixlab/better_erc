@@ -218,6 +218,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="drv-21" class="berc-in-progress"></a>⚠️ `DRV-21` MOSFET gate held near its threshold · impl: mid (NET-5, NET-7, CFG-5) · [📖](checks/drv/drv-21.md) <!-- 23 Dec 2026 -->
 - <a id="drv-22" class="berc-done"></a>💡 `DRV-22` Parallel LEDs share one resistor · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-22.md) <!-- 1 Jan 2027 -->
 - <a id="drv-23" class="berc-done"></a>💡 `DRV-23` Parallel MOSFETs without a gate resistor each · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-23.md) <!-- 1 Jan 2027 -->
+- <a id="drv-24" class="berc-done"></a>⚠️ `DRV-24` Motor energy with no way out of the supply · impl: hard (NET-5, NET-7, CFG-2) · [📖](checks/drv/drv-24.md) <!-- 1 Jan 2027 -->
 
 ### 🔋 BAT - Batteries and chargers
 - <a id="bat-1" class="berc-done"></a>🛑 `BAT-1` Rechargeable lithium cell without protection · impl: mid (NET-7, CFG-2) · [📖](checks/bat/bat-1.md) <!-- 21 Oct 2026 -->

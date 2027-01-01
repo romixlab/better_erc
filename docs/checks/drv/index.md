@@ -18,6 +18,9 @@ References used throughout:
 - **AN10909** · Nexperia, *Low VCEsat transistors in medium power load switch applications*, Rev. 2 (2013; fetched through a headless browser). [assets.nexperia.com/documents/application-note/AN10909.pdf](https://assets.nexperia.com/documents/application-note/AN10909.pdf)
 - **SN6501** · TI, *SN6501 Transformer Driver for Isolated Power Supplies*, SLLSEA0I (2012, rev. 2021). [ti.com/lit/ds/symlink/sn6501.pdf](https://www.ti.com/lit/ds/symlink/sn6501.pdf)
 - **TE coil suppression** · TE Connectivity, *Relay Coil Suppression with DC Relays* (application note, web page; fetched through a headless browser). [te.com](https://www.te.com/en/products/relays-and-contactors/electromechanical-relays/intersection/relay-coil-suppression-dc-relays.html)
+- **KiCad Schematic Review** · *KiCad schematic review skill*, checklists for motor control and half-bridge gate drive. [github.com/settchan2003-design](https://github.com/settchan2003-design/kicad-schematic-review-skill/tree/main/references/checklists)
+- **EasyEDA schematic checklist** · *EasyEDA schematic review skill*, review checklist. [github.com/easyeda](https://github.com/easyeda/easyeda-schematic-review-skill/blob/main/references/review-checklist.md)
+- **ECSS-Q-ST-30-11C** · ECSS, *Derating - EEE components*, ECSS-Q-ST-30-11C Rev.2 (2021), clause 6.25 (relays and switches) and table 6-24. [ecss.nl](https://ecss.nl/wp-content/uploads/2022/07/ECSS-Q-ST-30-11C-Rev.2(23June2021).pdf)
 - **Wikipedia** · *Flyback diode*, *Snubber*, *H-bridge*, *Flyback converter*, *LED circuit*: readable overviews. [en.wikipedia.org/wiki/Flyback_diode](https://en.wikipedia.org/wiki/Flyback_diode)
 - **AoE3** · Horowitz & Hill, *The Art of Electronics*, 3rd ed. (Cambridge, 2015), chapter 2 (bipolar transistors), chapter 3 (field-effect transistors).
 

@@ -144,7 +144,7 @@ fn switches(cx: &Ctx) -> Vec<Fet> {
 
 /// Pairs of a transistor from a rail and one to ground on the same node, both MOSFETs or both bipolar. Either may
 /// have a current-sense resistor at its source or emitter.
-fn half_bridges(cx: &Ctx) -> Vec<(Fet, Fet)> {
+pub(super) fn half_bridges(cx: &Ctx) -> Vec<(Fet, Fet)> {
     let power = cx.power();
     let all = switches(cx);
     let is_mosfet = |t: &Fet| cx.classes().get(t.part).is_mosfet();
