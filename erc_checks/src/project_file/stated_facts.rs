@@ -173,8 +173,7 @@ pub enum Opening {
 }
 
 impl Word for Opening {
-    const ALL: &'static [Opening] =
-        &[Opening::Up, Opening::Down, Opening::Left, Opening::Right];
+    const ALL: &'static [Opening] = &[Opening::Up, Opening::Down, Opening::Left, Opening::Right];
 
     fn name(self) -> &'static str {
         match self {

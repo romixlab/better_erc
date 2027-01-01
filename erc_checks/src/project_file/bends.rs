@@ -49,7 +49,8 @@ impl BendDef {
     /// thickness, or on the inside where the thickness is not stated
     pub fn across_mm(&self) -> f64 {
         let middle = self.radius_mm + self.thickness_mm.unwrap_or(0.0) / 2.0;
-        self.width_mm.unwrap_or(middle * self.angle_deg.to_radians())
+        self.width_mm
+            .unwrap_or(middle * self.angle_deg.to_radians())
     }
 }
 

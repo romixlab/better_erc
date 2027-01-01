@@ -209,7 +209,10 @@ fn by_layer(network: &Network, capacity: &[f64], barrel: &dyn Fn(&Via) -> f64) -
             None => all.clone().filter(shared).collect(),
         };
         edges.extend(ranks.into_iter().map(|rank| {
-            edge(link.ends.map(|n| apart.get(&n).map_or(n, |first| first + rank)))
+            edge(
+                link.ends
+                    .map(|n| apart.get(&n).map_or(n, |first| first + rank)),
+            )
         }));
     }
     edges

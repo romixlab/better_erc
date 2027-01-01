@@ -122,14 +122,17 @@ fn may_need_none(class: PartClass) -> bool {
 
 /// The pads of a part that have to be open, each with its side: that of the part, or the other one for a number that
 /// is only there, as on a connector over the edge of the board
-fn contacts<'l>(cx: &Ctx, layout: &'l Layout, f: &'l Footprint, part: PartId) -> Vec<(&'l Pad, Side)> {
+fn contacts<'l>(
+    cx: &Ctx,
+    layout: &'l Layout,
+    f: &'l Footprint,
+    part: PartId,
+) -> Vec<(&'l Pad, Side)> {
     let pads: Vec<&Pad> = layout.pads_of(f).filter(|p| is_contact(p)).collect();
     let on = |p: &Pad, side| p.on_side(LayerKind::Copper, side);
     pads.iter()
         .filter_map(|pad| {
-            let near = pads
-                .iter()
-                .any(|p| p.number == pad.number && on(p, f.side));
+            let near = pads.iter().any(|p| p.number == pad.number && on(p, f.side));
             let side = if near { f.side } else { f.side.other() };
             on(pad, side).then_some((*pad, side))
         })
@@ -173,7 +176,11 @@ fn lacks(
     let mut out: BTreeMap<Lack, Vec<String>> = BTreeMap::new();
     for (i, (pad, _)) in pads.iter().enumerate() {
         let lack = if !mask[i] {
-            if any_mask || sure { Lack::Mask } else { Lack::MaskUnsure }
+            if any_mask || sure {
+                Lack::Mask
+            } else {
+                Lack::MaskUnsure
+            }
         } else if paste[i] != Some(false) || !is_soldered(pad) {
             continue;
         } else if any_paste {
@@ -354,7 +361,11 @@ mod tests {
             ]
         );
         assert_eq!(names(&report.candidates).len(), 1);
-        assert!(report.candidates[0].fingerprint_names().ends_with("part J1"));
+        assert!(
+            report.candidates[0]
+                .fingerprint_names()
+                .ends_with("part J1")
+        );
     }
 
     #[test]
@@ -366,7 +377,8 @@ mod tests {
             ["error LAY-36:part R1|part R2", "error LAY-36:part U4"]
         );
         assert!(report.candidates.is_empty());
-        let said = |n: &crate::report::Note| n.message.contains("LAY-36 looks at the solder mask only");
+        let said =
+            |n: &crate::report::Note| n.message.contains("LAY-36 looks at the solder mask only");
         assert!(report.notes.iter().any(said));
     }
 
@@ -374,7 +386,15 @@ mod tests {
     #[test]
     fn a_file_without_attributes_gives_candidates() {
         let report = without(&[BoardData::Library]);
-        assert!(!names(&report.findings).iter().any(|n| n.contains("part R1")));
-        assert!(names(&report.candidates).iter().any(|n| n.contains("part R1|part R2")));
+        assert!(
+            !names(&report.findings)
+                .iter()
+                .any(|n| n.contains("part R1"))
+        );
+        assert!(
+            names(&report.candidates)
+                .iter()
+                .any(|n| n.contains("part R1|part R2"))
+        );
     }
 }

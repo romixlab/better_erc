@@ -15,7 +15,13 @@ const BIT_RATES: &[&str] = &["bit/s", "bps"];
 const LENGTHS: &[(&str, f64)] = &[("mm", 1000.0), ("cm", 100.0), ("m", 1.0)];
 
 /// The units the time of an edge is written in, with how many make a second; `s` last, as the others end in it
-const EDGE_TIMES: &[(&str, f64)] = &[("ps", 1e12), ("ns", 1e9), ("µs", 1e6), ("us", 1e6), ("s", 1.0)];
+const EDGE_TIMES: &[(&str, f64)] = &[
+    ("ps", 1e12),
+    ("ns", 1e9),
+    ("µs", 1e6),
+    ("us", 1e6),
+    ("s", 1.0),
+];
 
 /// The longest edge accepted, seconds: a bare `1` is a mistyped `"1 ns"`, not 1 s
 const EDGE_TIME_MAX: f64 = 1e-3;

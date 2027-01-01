@@ -255,7 +255,8 @@ impl Flow<'_> {
             }
         }
         let cells: Vec<usize> = edge.keys().copied().collect();
-        let index: BTreeMap<usize, usize> = cells.iter().enumerate().map(|(i, c)| (*c, i)).collect();
+        let index: BTreeMap<usize, usize> =
+            cells.iter().enumerate().map(|(i, c)| (*c, i)).collect();
         let mut groups = Groups::new(cells.len());
         for (i, cell) in cells.iter().enumerate() {
             for next in (0..STEPS.len()).filter_map(|s| self.grid.next(*cell, s)) {

@@ -96,9 +96,8 @@ fn drives(cx: &Ctx, pin: PinId) -> Option<Driver> {
     if let Some(entry) = cx.part_data().get(part)
         && let Some(phy) = &entry.data.ethernet_phy
     {
-        let is_named = |name: &String| {
-            named_pins(cx.view(), part, std::slice::from_ref(name)).contains(&pin)
-        };
+        let is_named =
+            |name: &String| named_pins(cx.view(), part, std::slice::from_ref(name)).contains(&pin);
         if phy.series_outputs.iter().any(is_named) {
             let source = Provenance::PartDb {
                 file: entry.file.clone(),
@@ -147,9 +146,9 @@ fn by_interface(cx: &Ctx, net: NetId) -> Option<Driver> {
             continue;
         };
         let members = &interface.members;
-        let leaves = members.iter().any(|m| {
-            m.role == MemberRole::Connector && !holds_card(cx.classes().get(m.part))
-        });
+        let leaves = members
+            .iter()
+            .any(|m| m.role == MemberRole::Connector && !holds_card(cx.classes().get(m.part)));
         let has = |role: MemberRole| members.iter().filter(|m| m.role == role).count() == 1;
         let is_whole = interface.kind != InterfaceKind::Rmii
             || (has(MemberRole::Controller) && has(MemberRole::Transceiver));
@@ -298,7 +297,8 @@ pub(super) fn rise(
 /// A length for a message, to 0.1 mm
 pub(super) fn shown(cx: &Ctx, nm: f64) -> String {
     const STEP_NM: i64 = 100_000;
-    cx.units().len((nm / STEP_NM as f64).round() as i64 * STEP_NM)
+    cx.units()
+        .len((nm / STEP_NM as f64).round() as i64 * STEP_NM)
 }
 
 /// `1.5 ns`

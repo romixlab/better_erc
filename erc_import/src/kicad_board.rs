@@ -175,7 +175,11 @@ mod tests {
         let layout = b.layout.as_ref().unwrap();
         assert!(layout.pads.iter().all(|p| p.net.is_some()));
         assert_eq!(
-            layout.footprints.iter().filter(|f| f.part.is_some()).count(),
+            layout
+                .footprints
+                .iter()
+                .filter(|f| f.part.is_some())
+                .count(),
             3
         );
     }

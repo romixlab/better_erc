@@ -144,7 +144,10 @@ fn hot_loops(cx: &Ctx, c: &Converter) -> Vec<HotLoop> {
     let ground = |net: NetId| cx.power().is_ground(net);
     let mut out = Vec::new();
     for (net, role) in nets.into_iter().flatten() {
-        if outside.iter().any(|e| e.far(node) != net && !ground(e.far(node))) {
+        if outside
+            .iter()
+            .any(|e| e.far(node) != net && !ground(e.far(node)))
+        {
             continue;
         }
         let pins_to = |to: &dyn Fn(NetId) -> bool| -> Vec<PinId> {
@@ -210,11 +213,7 @@ fn carries(cx: &Ctx, part: PartId, farads: Option<f64>) -> bool {
 
 /// The two pads closest to each other, along the copper, with that length and the straight gap. A file that states no
 /// tracks or no fills cannot tell the way: straight then.
-fn closest(
-    copper: &BoardCopper,
-    from: &[PadId],
-    to: &[PadId],
-) -> Option<(PadId, PadId, f64, f64)> {
+fn closest(copper: &BoardCopper, from: &[PadId], to: &[PadId]) -> Option<(PadId, PadId, f64, f64)> {
     let layout = copper.layout();
     let states = [BoardData::Copper, BoardData::Fills];
     let routed = states.iter().all(|d| layout.states.has(*d));
@@ -229,10 +228,7 @@ fn closest(
 /// The capacitors that can close the loop, each with its way to the switch
 fn capacitors(cx: &Ctx, copper: &BoardCopper, of: &HotLoop) -> Vec<Placed> {
     let layout = copper.layout();
-    let (high, low) = (
-        pads_of(cx, layout, &of.high),
-        pads_of(cx, layout, &of.low),
-    );
+    let (high, low) = (pads_of(cx, layout, &of.high), pads_of(cx, layout, &of.low));
     let sides = |pads: &[PadId], side: Side| {
         pads.iter()
             .any(|id| layout.pad(*id).on_side(LayerKind::Copper, side))
@@ -248,10 +244,9 @@ fn capacitors(cx: &Ctx, copper: &BoardCopper, of: &HotLoop) -> Vec<Placed> {
         }
         let hot = pads_of(cx, layout, &[edge.pin_at(of.net)]);
         let cold = pads_of(cx, layout, &[edge.pin_at(ground)]);
-        let (Some(there), Some(back)) = (
-            closest(copper, &hot, &high),
-            closest(copper, &cold, &low),
-        ) else {
+        let (Some(there), Some(back)) =
+            (closest(copper, &hot, &high), closest(copper, &cold, &low))
+        else {
             continue;
         };
         out.push(Placed {

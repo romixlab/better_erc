@@ -244,7 +244,11 @@ mod tests {
 
     #[test]
     fn packages_by_name_and_number() {
-        for name in ["Package_BGA:BGA-144_13.0x13.0mm", "Vendor:WLCSP-36", "x:S-PBGA-N64"] {
+        for name in [
+            "Package_BGA:BGA-144_13.0x13.0mm",
+            "Vendor:WLCSP-36",
+            "x:S-PBGA-N64",
+        ] {
             assert!(says_balls(name), "{name}");
         }
         for name in ["Package_CSP:LFCSP-16-1EP_3x3mm", "Package_BGA_like:QFN-16"] {

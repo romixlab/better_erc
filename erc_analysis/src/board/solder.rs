@@ -159,9 +159,7 @@ impl Aperture {
         let round = 4.0 - cut;
         Some(Aperture {
             width,
-            area: w * h
-                - cut * chamfer.powi(2) / 2.0
-                - round * (1.0 - FRAC_PI_4) * radius.powi(2),
+            area: w * h - cut * chamfer.powi(2) / 2.0 - round * (1.0 - FRAC_PI_4) * radius.powi(2),
             perimeter: 2.0 * (w + h)
                 - cut * (2.0 - SQRT_2) * chamfer
                 - round * (2.0 - FRAC_PI_2) * radius,
@@ -218,7 +216,10 @@ impl BoardCopper<'_> {
             .collect();
         let pads = items.pads.iter().filter(|other| **other != id);
         let pads = pads.map(|other| self.layout().pad(*other));
-        pieces.extend(pads.filter(|p| p.is_copper() && p.on(layer)).flat_map(pad_copper));
+        pieces.extend(
+            pads.filter(|p| p.is_copper() && p.on(layer))
+                .flat_map(pad_copper),
+        );
         pieces.retain(|c| c.bbox().is_some_and(|b| b.touches(around)));
         let pours = items.pours.iter().map(|i| &self.pours[*i]);
         let pours: Vec<_> = pours
@@ -297,8 +298,8 @@ pub fn merged_openings(layout: &Layout, f: &Footprint, side: Side) -> Vec<PadId>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use erc_model::layer::kicad;
     use erc_model::NetId;
+    use erc_model::layer::kicad;
     use erc_model::layout::{
         FootprintId, FootprintSettings, Geom, PadDetails, Track, Zone, ZoneFill,
     };

@@ -353,12 +353,17 @@ mod tests {
             max,
             doc: "DS section 7".into(),
         };
-        let (length, width) = (figure(Some(2.8e-3), Some(3.0e-3)), figure(None, Some(1.75e-3)));
+        let (length, width) = (
+            figure(Some(2.8e-3), Some(3.0e-3)),
+            figure(None, Some(1.75e-3)),
+        );
         let body = placed("SOT-23-5", 0.0, Some([&length, &width])).unwrap();
         // Only the highest width is known, so the body surely fills nothing but its middle
         assert_eq!(body.inner(), 0.0);
         assert_eq!(body.size.to_string(), "2.8 to 3 x up to 1.75 mm");
-        assert!(matches!(&body.size.source, Provenance::Datasheet { doc } if doc == "DS section 7"));
+        assert!(
+            matches!(&body.size.source, Provenance::Datasheet { doc } if doc == "DS section 7")
+        );
         // A connector with a known size still has no known middle
         assert!(placed("Conn_01x04", 0.0, Some([&length, &width])).is_none());
     }

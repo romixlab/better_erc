@@ -78,17 +78,18 @@ struct Beside {
 /// The nets that go to the contacts of a connector with no filter between: on behind a fuse or a link, not behind a
 /// bead, an inductor or a resistor. No ground and no rail that is made on this board.
 fn lines_out(cx: &Ctx, connector: PartId) -> BTreeSet<NetId> {
-    let is_line =
-        |net: NetId| !cx.power().is_ground(net) && cx.power_tree().made_by(net).is_none();
+    let is_line = |net: NetId| !cx.power().is_ground(net) && cx.power_tree().made_by(net).is_none();
     let passes = |element: Element| match element {
         Element::Resistor(Some(ohms)) => ohms <= 0.0,
         Element::Short | Element::Fuse => true,
         _ => false,
     };
     let contacts = contacts(cx, connector).into_iter().map(|(_, net)| net);
-    joined(cx, contacts.filter(|net| is_line(*net)).collect(), |element, far| {
-        passes(element) && is_line(far)
-    })
+    joined(
+        cx,
+        contacts.filter(|net| is_line(*net)).collect(),
+        |element, far| passes(element) && is_line(far),
+    )
 }
 
 /// The nets that a fast signal on a contact of the connector comes from: over a resistor, a capacitor or a link in
@@ -96,18 +97,22 @@ fn lines_out(cx: &Ctx, connector: PartId) -> BTreeSet<NetId> {
 fn lines_in(cx: &Ctx, connector: PartId) -> BTreeSet<NetId> {
     let is_signal = |net: NetId| !cx.power().is_power_net(net);
     let contacts = contacts(cx, connector).into_iter().map(|(_, net)| net);
-    joined(cx, contacts.filter(|net| is_signal(*net)).collect(), |element, far| {
-        let passes = match element {
-            Element::Resistor(Some(ohms)) => ohms < SERIES_OHMS_MAX,
-            Element::Capacitor(_)
-            | Element::Inductor
-            | Element::Ferrite
-            | Element::Short
-            | Element::Fuse => true,
-            _ => false,
-        };
-        passes && is_signal(far)
-    })
+    joined(
+        cx,
+        contacts.filter(|net| is_signal(*net)).collect(),
+        |element, far| {
+            let passes = match element {
+                Element::Resistor(Some(ohms)) => ohms < SERIES_OHMS_MAX,
+                Element::Capacitor(_)
+                | Element::Inductor
+                | Element::Ferrite
+                | Element::Short
+                | Element::Fuse => true,
+                _ => false,
+            };
+            passes && is_signal(far)
+        },
+    )
 }
 
 /// The nets that parts in series join to the first ones, where `goes` lets the way on over an element to its far net
@@ -183,11 +188,7 @@ fn beside(
 }
 
 /// The clocks closer to a line of a fast pair than its source allows, on the same layer
-fn too_close(
-    board: &BoardCopper,
-    by_name: &BTreeMap<&str, &FastNet>,
-    line: NetId,
-) -> Vec<Beside> {
+fn too_close(board: &BoardCopper, by_name: &BTreeMap<&str, &FastNet>, line: NetId) -> Vec<Beside> {
     board
         .along(line, PAIR_TO_CLOCK_NM)
         .into_iter()

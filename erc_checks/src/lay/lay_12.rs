@@ -1,10 +1,10 @@
 //! `LAY-12` Big through-hole pad in a plane without thermal relief
 
 use super::NM_PER_MM;
+use crate::finding::FindingBuilder;
 use crate::losses::{Stated, about, assumed, net_current, output_current, rail_of, series_current};
 use crate::meta::*;
 use crate::text::and_list;
-use crate::finding::FindingBuilder;
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::{Area, Pour, is_teardrop};
 use erc_analysis::board::graph::{BoardCopper, Node};

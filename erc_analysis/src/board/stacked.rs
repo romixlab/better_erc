@@ -32,8 +32,14 @@ impl<'l> BoardCopper<'l> {
             return Vec::new();
         };
         let mut found: BTreeMap<(&'l str, [LayerRole; 2]), Stacked<'l>> = BTreeMap::new();
-        for track in self.items(own).tracks.iter().map(|i| &self.layout.tracks[*i]) {
-            let (Some(rank), Some(bbox)) = (self.rank(track.layer.role), Copper::track(track).bbox())
+        for track in self
+            .items(own)
+            .tracks
+            .iter()
+            .map(|i| &self.layout.tracks[*i])
+        {
+            let (Some(rank), Some(bbox)) =
+                (self.rank(track.layer.role), Copper::track(track).bbox())
             else {
                 continue;
             };
@@ -97,7 +103,8 @@ impl<'l> BoardCopper<'l> {
                         (d.0 * spot.dir.1 - d.1 * spot.dir.0).abs() <= PARALLEL_SINE
                     });
                     if is_along {
-                        let beside = edge.distance_to(spot.at) - (track.width + t.width) as f64 / 2.0;
+                        let beside =
+                            edge.distance_to(spot.at) - (track.width + t.width) as f64 / 2.0;
                         let gap = beside.max(0.0).hypot(height);
                         let least = here.entry(name).or_insert(gap);
                         *least = least.min(gap);

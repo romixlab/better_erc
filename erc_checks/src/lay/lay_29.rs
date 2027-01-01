@@ -15,7 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 pub struct Lay29;
 
 const DDR: &str = "Microchip SDRAM hardware aspects, after Micron TN-46-14";
-const MIPI: &str = "TI SPRAAR7J, High-Speed Interface Layout Guidelines, tables A-7 and A-8, CSI lane skew";
+const MIPI: &str =
+    "TI SPRAAR7J, High-Speed Interface Layout Guidelines, tables A-7 and A-8, CSI lane skew";
 
 static META: CheckMeta = CheckMeta {
     id: "LAY-29",
@@ -45,11 +46,7 @@ static META: CheckMeta = CheckMeta {
             30.0,
             "how much the clock of RGMII may differ from its data before the bus is listed as a candidate",
         ),
-        in_mm(
-            "rmii",
-            50.8,
-            "how much the lines of RMII or MII may differ",
-        ),
+        in_mm("rmii", 50.8, "how much the lines of RMII or MII may differ"),
         in_mm(
             "ddr_byte",
             1.27,
@@ -189,9 +186,21 @@ fn rules(cx: &Ctx, group: &Group, wires: &[Wire]) -> Vec<Rule> {
             let gmii = has(&["TXD4", "RXD4"]);
             let control = |w: &Wire| !w.is_clock;
             vec![
-                rule("rgmii", source.filter(|_| !gmii), vec![pick(&data)], Severity::Error, !gmii),
+                rule(
+                    "rgmii",
+                    source.filter(|_| !gmii),
+                    vec![pick(&data)],
+                    Severity::Error,
+                    !gmii,
+                ),
                 rule("rgmii", None, vec![pick(&control)], Severity::Error, false),
-                rule("rgmii_clock", None, with_clock(&|_| true), Severity::Error, false),
+                rule(
+                    "rgmii_clock",
+                    None,
+                    with_clock(&|_| true),
+                    Severity::Error,
+                    false,
+                ),
             ]
         }
         Link::Ddr => {
@@ -454,7 +463,10 @@ mod tests {
         ] {
             let limit = link.limits().group_skew.expect("the link has a limit");
             let own = META.param(name).expect("the link has a setting");
-            assert!((own.default * NM_PER_MM - limit.value).abs() < 1.0, "{name}");
+            assert!(
+                (own.default * NM_PER_MM - limit.value).abs() < 1.0,
+                "{name}"
+            );
         }
     }
 }

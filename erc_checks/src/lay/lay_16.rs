@@ -427,7 +427,10 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
     match holes.len() {
         0 => {}
         1 => what.push(format!("a via with a hole of {}", holes[0])),
-        n => what.push(format!("{n} vias with holes of {}", first_of(&holes, NAMED_MAX))),
+        n => what.push(format!(
+            "{n} vias with holes of {}",
+            first_of(&holes, NAMED_MAX)
+        )),
     }
     let carry = if runs.len() + vias.len() == 1 {
         "carries"

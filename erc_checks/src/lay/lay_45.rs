@@ -56,7 +56,8 @@ const RISE_SHARE: f64 = 1.0 / 6.0;
 
 /// The longest branch on a gigabit pair, nm: 15 mil
 const GIGABIT_STUB_NM: f64 = 15.0 * 25_400.0;
-const GIGABIT: &str = "TI SPRAAR7J, tables A-1 to A-7: no stubs on a pair; 3.6: a via stub below 15 mils";
+const GIGABIT: &str =
+    "TI SPRAAR7J, tables A-1 to A-7: no stubs on a pair; 3.6: a via stub below 15 mils";
 const USB2: &str = "TI SWCA124, 2.13";
 
 /// The largest resistor to a supply that ends a line and does not only hold its level, Ω
@@ -104,7 +105,11 @@ fn stop(cx: &Ctx, board: &BoardCopper, net: NetId, pad: PadId) -> Stop {
             _ => {}
         }
     }
-    if class == PartClass::Oscillator { Stop::End } else { out }
+    if class == PartClass::Oscillator {
+        Stop::End
+    } else {
+        out
+    }
 }
 
 /// What makes a branch too long
@@ -282,9 +287,7 @@ fn judged(cx: &Ctx, board: &BoardCopper, line: &FastLine) -> Option<Stub> {
             Some((b, what))
         })
         .max_by(|(a, (_, a_load)), (b, (_, b_load))| {
-            b_load
-                .cmp(a_load)
-                .then(a.length.total_cmp(&b.length))
+            b_load.cmp(a_load).then(a.length.total_cmp(&b.length))
         })?;
     Some(Stub {
         net: fast.net,

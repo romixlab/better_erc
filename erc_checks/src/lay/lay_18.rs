@@ -363,7 +363,11 @@ fn lines(cx: &Ctx, layout: &Layout, crystal: PartId) -> Vec<Line> {
         let resistors = edges.filter(|e| {
             let far = e.far(net);
             // The feedback resistor goes to the other net of the crystal
-            let is_across = b.part(crystal).pins.iter().any(|p| b.pin(*p).net == Some(far));
+            let is_across = b
+                .part(crystal)
+                .pins
+                .iter()
+                .any(|p| b.pin(*p).net == Some(far));
             matches!(e.element, Element::Resistor(_)) && !is_across && !cx.power().is_power_net(far)
         });
         let over = resistors.flat_map(|edge| {
@@ -410,7 +414,8 @@ fn way_to_chip(cx: &Ctx, layout: &Layout, part: PartId) -> Way {
             .collect();
         out.said
             .push(format!("the crystal {name} is {}", and_list(&pins)));
-        out.fixes.push("move the crystal beside the pins of its oscillator");
+        out.fixes
+            .push("move the crystal beside the pins of its oscillator");
         out.far = far.iter().map(|l| l.gap).max_by(f64::total_cmp);
     }
     let changing: Vec<&Line> = lines
@@ -493,13 +498,11 @@ fn crystal(cx: &Ctx, layout: &Layout, pours: &[Pour], part: PartId) -> Option<Fi
         .related_pins(way.chips)
         .message(said.join("; "));
     if !nets.is_empty() {
-        f = f
-            .fact("signals", nets.len(), source.clone())
-            .fact(
-                "crystal_clearance",
-                cx.units().len((clearance * NM_PER_MM).round() as i64),
-                cx.param_source(&META, "crystal_clearance"),
-            );
+        f = f.fact("signals", nets.len(), source.clone()).fact(
+            "crystal_clearance",
+            cx.units().len((clearance * NM_PER_MM).round() as i64),
+            cx.param_source(&META, "crystal_clearance"),
+        );
     }
     if let Some(far) = way.far {
         f = f.fact("distance", shown(cx, far), source).fact(

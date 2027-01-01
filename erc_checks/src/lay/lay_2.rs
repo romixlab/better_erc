@@ -286,7 +286,10 @@ impl Placed<'_> {
         if !shapes.iter().any(|d| layout.states.has(*d)) {
             let at = self.footprint.at;
             let off = area.region.off_edge(at);
-            let reaches = self.known.as_ref().is_some_and(|b| off < b.inner() - TOUCH_NM);
+            let reaches = self
+                .known
+                .as_ref()
+                .is_some_and(|b| off < b.inner() - TOUCH_NM);
             return area.sides.contains(&self.footprint.side)
                 && (reaches || (area.region.holds(at) && off > EDGE_NM));
         }

@@ -248,7 +248,9 @@ fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Option<f64> {
         return Some(speed);
     }
     let rate = |part: PartId| cx.part_data().get(part)?.data.figures.get("usb_rate")?.max;
-    let ics = ends.iter().filter(|p| !cx.classes().get(**p).is_connector());
+    let ics = ends
+        .iter()
+        .filter(|p| !cx.classes().get(**p).is_connector());
     let rates: Option<Vec<f64>> = ics.map(|p| rate(*p)).collect();
     rates?.into_iter().reduce(f64::min)
 }
@@ -301,7 +303,11 @@ impl Pair<'_> {
         let known = name != OTHER || is_set(cx, &META, name);
         out.broken |= known && self.sure;
         let allowed = if known {
-            format!("more than the {} for {}", length(cx, limit), self.link.name())
+            format!(
+                "more than the {} for {}",
+                length(cx, limit),
+                self.link.name()
+            )
         } else {
             "without a known limit for this link".to_owned()
         };
@@ -318,8 +324,9 @@ impl Pair<'_> {
         }
         out.broken |= counts_vias(self.link) && self.sure;
         let [p, n] = [0, 1].map(|i| self.name(cx, i));
-        out.texts
-            .push(format!("change their layer {a} times on {p} and {b} on {n}"));
+        out.texts.push(format!(
+            "change their layer {a} times on {p} and {b} on {n}"
+        ));
         out.fixes.push("give both lines the same vias");
     }
 
@@ -466,7 +473,11 @@ fn stretches_apart(own: &Way, other: &Way, spread: f64, breakout: f64) -> Option
     near.sort_by(f64::total_cmp);
     let (least, median) = (*near.first()?, *near.get(near.len() / 2)?);
     // Two lines that are apart most of the way have no usual distance but the one they start at
-    let usual = if median > spread * least { least } else { median };
+    let usual = if median > spread * least {
+        least
+    } else {
+        median
+    };
     let end: f64 = own.paths.iter().map(|p| p.length).sum();
     let mut parts = own.starts();
     parts.push(end);
@@ -637,7 +648,10 @@ mod tests {
         ] {
             let limit = link.limits().pair_skew.expect("the link has a limit");
             let own = META.param(setting(link)).expect("the link has a setting");
-            assert!((own.default * NM_PER_MM - limit.value).abs() < 1.0, "{link:?}");
+            assert!(
+                (own.default * NM_PER_MM - limit.value).abs() < 1.0,
+                "{link:?}"
+            );
         }
         let displayport = META.param("displayport").expect("a setting");
         assert!((displayport.default * NM_PER_MM - 5.0 * MIL).abs() < 1.0);

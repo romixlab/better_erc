@@ -185,7 +185,12 @@ pub(super) fn exposed_pads_of(cx: &Ctx, layout: &Layout, part: PartId) -> Vec<Pa
 
 /// The nodes that copper on the layer of a pad joins to it with no more than one thing between them: a pour, a piece
 /// of a track, another pad
-fn beside(board: &BoardCopper, net: &NetCopper, own: LayerRole, start: &[usize]) -> BTreeSet<usize> {
+fn beside(
+    board: &BoardCopper,
+    net: &NetCopper,
+    own: LayerRole,
+    start: &[usize],
+) -> BTreeSet<usize> {
     let links = net.by_node();
     let passes = |node: usize| match net.nodes[node] {
         Node::Pour(i) => board.pours[i].layer.role == own,
@@ -315,7 +320,10 @@ fn cooling(cx: &Ctx, board: &BoardCopper, part: PartId, pads: Vec<PadId>) -> Opt
         let side = layout.footprint(layout.pad(*own.first()?).footprint).side;
         let layer = LayerRole::on(LayerKind::Copper, side);
         let start: Vec<usize> = own.iter().filter_map(|p| net.of_pad(*p)).collect();
-        let copper: Vec<Copper> = own.iter().flat_map(|p| pad_copper(layout.pad(*p))).collect();
+        let copper: Vec<Copper> = own
+            .iter()
+            .flat_map(|p| pad_copper(layout.pad(*p)))
+            .collect();
         let links = net.by_node();
         for node in beside(board, net, layer, &start) {
             let away = nearest(&[Copper::point(net.at[node])], &copper)?.gap;

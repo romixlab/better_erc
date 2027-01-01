@@ -230,10 +230,14 @@ mod tests {
     #[test]
     fn an_error_by_the_distance_of_the_project() {
         let mut opts = with_project(SCHEMATIC);
-        opts.config.set_text("LAY-14.inner_distance", "0.4").unwrap();
+        opts.config
+            .set_text("LAY-14.inner_distance", "0.4")
+            .unwrap();
         let report = report_with(&super::super::Lay14, SCHEMATIC, &opts);
         assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
-        opts.config.set_text("LAY-14.inner_distance", "0.2").unwrap();
+        opts.config
+            .set_text("LAY-14.inner_distance", "0.2")
+            .unwrap();
         let found = fingerprints_with(&super::super::Lay14, SCHEMATIC, &opts);
         assert!(found.is_empty(), "{found:?}");
     }

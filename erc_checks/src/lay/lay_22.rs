@@ -193,7 +193,10 @@ impl Cuts {
         Cuts {
             all,
             scores,
-            tabs: perforations(layout).iter().map(Perforation::strip).collect(),
+            tabs: perforations(layout)
+                .iter()
+                .map(Perforation::strip)
+                .collect(),
             off,
             edges,
         }
@@ -674,9 +677,7 @@ fn parts(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
         .map(|(p, gap)| named(cx, &b.part(*p).designator, *gap))
         .collect();
     let limit = cx.units().len(limit.round() as i64);
-    let ceramics = near
-        .iter()
-        .any(|(p, _)| is_ceramic(cx, *p));
+    let ceramics = near.iter().any(|(p, _)| is_ceramic(cx, *p));
     let risk = if ceramics {
         "breaking the board out bends it there and can crack ceramic capacitors"
     } else {
@@ -855,7 +856,10 @@ mod tests {
             .collect();
         assert_eq!(listed, ["LAY-22:part L1"], "{:?}", report.candidates);
         let report = report_with(&super::Lay22, TALL, &crate::RunOptions::default());
-        assert!(report.candidates.is_empty(), "no heights without the models");
+        assert!(
+            report.candidates.is_empty(),
+            "no heights without the models"
+        );
     }
 
     #[test]

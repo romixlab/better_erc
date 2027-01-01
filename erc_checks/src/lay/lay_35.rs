@@ -208,7 +208,9 @@ impl Check for Lay35 {
         let layout = board.layout();
         let mut groups: BTreeMap<(NetId, Side), Vec<Uneven>> = BTreeMap::new();
         for f in &layout.footprints {
-            let Some(part) = f.part.filter(|p| cx.fitted(*p) && is_chip(cx.classes().get(*p)))
+            let Some(part) = f
+                .part
+                .filter(|p| cx.fitted(*p) && is_chip(cx.classes().get(*p)))
             else {
                 continue;
             };

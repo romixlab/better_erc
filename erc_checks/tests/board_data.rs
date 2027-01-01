@@ -122,7 +122,10 @@ fn fiducials_of_a_placement_file_count_from_the_body() {
 #[test]
 fn small_parts_of_a_placement_file_count_from_the_body() {
     let mut text = HEAD.to_owned();
-    for (i, x) in [0.0, 0.8, 1.6, 2.4, 20.0, 21.0, 22.0, 23.0].iter().enumerate() {
+    for (i, x) in [0.0, 0.8, 1.6, 2.4, 20.0, 21.0, 22.0, 23.0]
+        .iter()
+        .enumerate()
+    {
         text += &format!("R{},10k,R_0402_1005Metric,{x},5,90,top\n", i + 1);
     }
     let found = messages("LAY-11", &text, &[("LAY-8.assembly", "hand")]);
@@ -236,7 +239,11 @@ fn importers_row(check: &erc_checks::CheckMeta) -> String {
     let setting = |n: &Need| matches!(n, Need::Project(_));
     let placement = if data.iter().any(|d| *d != BoardData::Positions) || has(Need::CurrentFills) {
         "no"
-    } else if check.needs.iter().all(|n| positions_do.contains(n) || setting(n)) {
+    } else if check
+        .needs
+        .iter()
+        .all(|n| positions_do.contains(n) || setting(n))
+    {
         "yes"
     } else {
         "with the schematic"

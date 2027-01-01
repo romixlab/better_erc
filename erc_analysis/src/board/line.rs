@@ -252,7 +252,10 @@ impl BoardCopper<'_> {
     pub fn way(&self, hops: &[Hop]) -> Option<Way> {
         let mut paths = Vec::new();
         for hop in hops {
-            let all = hop.from.iter().flat_map(|a| hop.to.iter().map(move |b| (*a, *b)));
+            let all = hop
+                .from
+                .iter()
+                .flat_map(|a| hop.to.iter().map(move |b| (*a, *b)));
             let all = all.filter_map(|(a, b)| self.path(hop.net, a, b));
             paths.push(all.min_by(|a, b| a.length.total_cmp(&b.length))?);
         }
@@ -323,7 +326,11 @@ impl BoardCopper<'_> {
                 *out.entry(at).or_default() += ps;
             }
         }
-        let tracks: f64 = out.iter().filter(|(l, _)| l.is_some()).map(|(_, d)| d).sum();
+        let tracks: f64 = out
+            .iter()
+            .filter(|(l, _)| l.is_some())
+            .map(|(_, d)| d)
+            .sum();
         if packages > 0.0 && along > 0.0 {
             *out.entry(None).or_default() += packages * tracks / along;
         }
@@ -365,7 +372,11 @@ impl Way {
             for (path, start) in way.paths.iter().zip(way.starts()) {
                 for leg in &path.legs {
                     if let Leg::Track { layer, places, .. } = leg {
-                        out.extend(places.iter().map(|(along, at)| (*layer, start + along, *at)));
+                        out.extend(
+                            places
+                                .iter()
+                                .map(|(along, at)| (*layer, start + along, *at)),
+                        );
                     }
                 }
             }

@@ -72,7 +72,9 @@ fn holes(layout: &Layout) -> Vec<Hole> {
             diameter: drill.x,
         })
     });
-    let mut out: Vec<Hole> = pads.chain(layout.outline().filter_map(small_circle)).collect();
+    let mut out: Vec<Hole> = pads
+        .chain(layout.outline().filter_map(small_circle))
+        .collect();
     out.sort_by_key(|h| h.at);
     out.dedup_by_key(|h| h.at);
     out
@@ -96,9 +98,8 @@ fn rows(holes: &[Hole]) -> Vec<Vec<usize>> {
             {
                 continue;
             }
-            let beyond = |from: Pt, towards: Pt| {
-                Pt::new(2 * towards.x - from.x, 2 * towards.y - from.y)
-            };
+            let beyond =
+                |from: Pt, towards: Pt| Pt::new(2 * towards.x - from.x, 2 * towards.y - from.y);
             if at(beyond(b.at, a.at), pitch, a).is_some() {
                 continue;
             }

@@ -1180,9 +1180,16 @@ fn bends_and_stiffeners() {
     assert_eq!(f.warnings, Vec::<String>::new());
     let hinge = &f.config.bends["hinge"];
     assert_eq!(hinge.line_mm, [(10.0, 0.0), (10.0, 8.5)]);
-    assert_eq!((hinge.layers, hinge.flexing), (Some(2), Some(Flexing::Dynamic)));
+    assert_eq!(
+        (hinge.layers, hinge.flexing),
+        (Some(2), Some(Flexing::Dynamic))
+    );
     // A quarter of a circle of 2.1 mm
-    assert!((hinge.across_mm() - 3.299).abs() < 1e-3, "{}", hinge.across_mm());
+    assert!(
+        (hinge.across_mm() - 3.299).abs() < 1e-3,
+        "{}",
+        hinge.across_mm()
+    );
     assert!((f.config.bends["fold"].across_mm() - 4.0).abs() < 1e-9);
     assert_eq!(f.config.stiffeners["tail"].outline_mm.len(), 3);
     assert!(f.config.sets("bends"));
@@ -1191,7 +1198,10 @@ fn bends_and_stiffeners() {
 #[test]
 fn bend_mistakes() {
     let bend = |more: &str| err(&format!("[bends.a]\nline = [[0, 0], [0, 5]]\n{more}"));
-    assert_eq!(bend("angle = 90"), "b.berc.toml: bends.a: radius is missing");
+    assert_eq!(
+        bend("angle = 90"),
+        "b.berc.toml: bends.a: radius is missing"
+    );
     assert_eq!(
         bend("radius = 0"),
         "b.berc.toml: bends.a.radius: a number above 0, not 0"

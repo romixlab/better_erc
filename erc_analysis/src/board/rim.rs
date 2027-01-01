@@ -84,9 +84,13 @@ mod tests {
         assert_eq!(ahead(42.0, 15.0, (1.0, 0.0)), None);
         assert_eq!(ahead(-5.0, 15.0, (1.0, 0.0)), None);
         // One side is missing: where the board ends that way is not known
-        board.graphics = [(0.0, 0.0, 60.0, 0.0), (60.0, 0.0, 60.0, 40.0), (60.0, 40.0, 0.0, 40.0)]
-            .map(|(x, y, u, v)| shape(Geom::Line(pt_mm(x, y), pt_mm(u, v))))
-            .to_vec();
+        board.graphics = [
+            (0.0, 0.0, 60.0, 0.0),
+            (60.0, 0.0, 60.0, 40.0),
+            (60.0, 40.0, 0.0, 40.0),
+        ]
+        .map(|(x, y, u, v)| shape(Geom::Line(pt_mm(x, y), pt_mm(u, v))))
+        .to_vec();
         let open = Rim::of(&board).unwrap();
         assert_eq!(open.ahead(pt_mm(10.0, 30.0), (1.0, 0.0)), None);
     }

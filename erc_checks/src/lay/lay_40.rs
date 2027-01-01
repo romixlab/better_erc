@@ -180,7 +180,10 @@ struct Crossing<'l> {
 fn is_in(cx: &Ctx, layout: &Layout, zone: &Zone, f: &Footprint) -> bool {
     let copper = |p: &Pad| measured_copper(p).unwrap_or_else(|| vec![Copper::point(p.at)]);
     let pads: Vec<&Pad> = layout.pads_of(f).filter(|p| p.is_copper()).collect();
-    if pads.iter().any(|p| copper(p).iter().any(|c| zone.touches(c))) {
+    if pads
+        .iter()
+        .any(|p| copper(p).iter().any(|c| zone.touches(c)))
+    {
         return true;
     }
     // A part that stands across the bend with its pads on both sides of it
@@ -406,7 +409,10 @@ fn stepped(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> Op
     let (at, [narrow, wide], i) = found
         .iter()
         .max_by_key(|(_, [narrow, wide], _)| wide - narrow)?;
-    let nets = nets_of(cx, found.iter().map(|(_, _, i)| &crossings[*i].track.net_name));
+    let nets = nets_of(
+        cx,
+        found.iter().map(|(_, _, i)| &crossings[*i].track.net_name),
+    );
     let verb = if nets.len() > 1 { "change" } else { "changes" };
     let u = cx.units();
     Some(

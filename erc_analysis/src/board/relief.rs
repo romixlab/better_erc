@@ -89,7 +89,11 @@ impl Lines {
         let share = width / whole;
         Some(Tie {
             width,
-            spokes: if share > SOLID_SHARE { 1 } else { pieces(&inside) },
+            spokes: if share > SOLID_SHARE {
+                1
+            } else {
+                pieces(&inside)
+            },
             share,
         })
     }

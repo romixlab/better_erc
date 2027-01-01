@@ -569,7 +569,10 @@ mod tests {
         };
         assert_eq!(report.findings.len(), 3, "{:?}", report.findings);
         let u1 = said("U1");
-        assert!(u1.contains("at least") && u1.contains("electrolytic capacitor C2"), "{u1}");
+        assert!(
+            u1.contains("at least") && u1.contains("electrolytic capacitor C2"),
+            "{u1}"
+        );
         assert!(!u1.contains("C1") && !u1.contains("C3"), "{u1}");
         assert!(said("Q1").contains("crystal Y1"), "{}", said("Q1"));
         assert!(said("Q3").contains("crystal Y3"), "{}", said("Q3"));

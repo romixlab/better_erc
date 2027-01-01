@@ -112,7 +112,10 @@ impl Squares {
 
     /// The squares around one, each with the step to it
     fn around(&self, square: usize) -> impl Iterator<Item = (usize, u32)> {
-        let (columns, rows) = (self.columns as i64, (self.copper.len() / self.columns) as i64);
+        let (columns, rows) = (
+            self.columns as i64,
+            (self.copper.len() / self.columns) as i64,
+        );
         let (x, y) = (square as i64 % columns, square as i64 / columns);
         (-1..=1_i64)
             .flat_map(|dy| (-1..=1_i64).map(move |dx| (dx, dy)))
@@ -129,7 +132,10 @@ impl Squares {
     fn at_tie(&self, tie: Pt) -> Vec<usize> {
         let column = |v: i64, first: i64| ((v - first) as f64 / self.side).round() as i64;
         let (x, y) = (column(tie.x, self.first.x), column(tie.y, self.first.y));
-        let (columns, rows) = (self.columns as i64, (self.copper.len() / self.columns) as i64);
+        let (columns, rows) = (
+            self.columns as i64,
+            (self.copper.len() / self.columns) as i64,
+        );
         let square = |x: i64, y: i64| {
             ((0..columns).contains(&x) && (0..rows).contains(&y))
                 .then_some((y * columns + x) as usize)
@@ -146,7 +152,9 @@ impl Squares {
             .collect();
         let nearest = near.iter().map(|n| n.0).fold(f64::INFINITY, f64::min);
         // The spokes of a thermal relief are about as far off on every side
-        let all = near.into_iter().filter(|n| n.0 <= nearest + 2.0 * self.side);
+        let all = near
+            .into_iter()
+            .filter(|n| n.0 <= nearest + 2.0 * self.side);
         all.map(|n| n.1).collect()
     }
 
@@ -220,7 +228,10 @@ impl Squares {
     /// The copper farthest from its ties. `None` where the copper at a tie is not found.
     pub fn farthest(&self, ties: &[Pt]) -> Option<Reach> {
         let steps = self.steps(&self.at_ties(ties)?, &self.copper);
-        let reached = steps.iter().enumerate().filter_map(|(i, s)| Some((i, (*s)?)));
+        let reached = steps
+            .iter()
+            .enumerate()
+            .filter_map(|(i, s)| Some((i, (*s)?)));
         let (square, steps) = reached.max_by_key(|(_, steps)| *steps)?;
         Some(self.reach(square, steps))
     }

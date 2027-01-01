@@ -341,8 +341,16 @@ fn a_netlist_takes_its_board_from_a_file() {
     let refused = |board: &Path| open(board).err().unwrap().to_string();
     let other = dir.join("other.csv");
     std::fs::write(&other, format!("{head}ZZ99,IO,TopLayer,HEADER,10,20,90\n")).unwrap();
-    assert!(refused(&other).contains("another design"), "{}", refused(&other));
-    assert!(refused(&netlist).contains("no board in it"), "{}", refused(&netlist));
+    assert!(
+        refused(&other).contains("another design"),
+        "{}",
+        refused(&other)
+    );
+    assert!(
+        refused(&netlist).contains("no board in it"),
+        "{}",
+        refused(&netlist)
+    );
     assert!(matches!(
         open(&dir.join("nothing.csv")),
         Err(CheckError::NotFound(_))
@@ -354,7 +362,8 @@ fn a_netlist_takes_its_board_from_a_file() {
 fn another_board_file_takes_the_place_of_the_own_one() {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("another_board_file");
     std::fs::create_dir_all(&dir).unwrap();
-    let text = std::fs::read_to_string(sources().join("lay-1_board_out_of_step.kicad_pcb")).unwrap();
+    let text =
+        std::fs::read_to_string(sources().join("lay-1_board_out_of_step.kicad_pcb")).unwrap();
     let revised = dir.join("revised.kicad_pcb");
     std::fs::write(&revised, text.replace("\"/GND\"", "\"/GROUND\"")).unwrap();
     let opts = erc_checks::OpenOptions {
@@ -366,10 +375,15 @@ fn another_board_file_takes_the_place_of_the_own_one() {
     let board = &project.imported.design.boards[0];
     assert_eq!(board.layout.as_ref().unwrap().file, "revised.kicad_pcb");
     let files = &board.source.files;
-    assert!(!files.contains(&"lay-1_board_out_of_step.kicad_pcb".to_owned()), "{files:?}");
+    assert!(
+        !files.contains(&"lay-1_board_out_of_step.kicad_pcb".to_owned()),
+        "{files:?}"
+    );
     let notes = &project.imported.notes;
     assert!(
-        notes.iter().any(|n| n.file == "revised.kicad_pcb" && n.message.contains("/GROUND")),
+        notes
+            .iter()
+            .any(|n| n.file == "revised.kicad_pcb" && n.message.contains("/GROUND")),
         "{notes:?}"
     );
 }

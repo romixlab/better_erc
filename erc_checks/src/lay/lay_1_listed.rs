@@ -84,11 +84,7 @@ pub(super) fn other_quantities(
 
 /// The fitted parts that a machine places and a placement file does not list. A file of one side says nothing on the
 /// other one: a note names the parts then.
-fn not_listed(
-    cx: &Ctx,
-    layout: &Layout,
-    placed: &BTreeMap<PartId, &Footprint>,
-) -> Option<Finding> {
+fn not_listed(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
     let b = cx.board();
     let base = View::base(b);
     let is_placed = |p: &PartId| {
@@ -132,11 +128,7 @@ fn not_listed(
 
 /// The rows of a placement file for a part that the schematic does not have. A kind of part that the schematic has none
 /// of, such as the fiducials and the tooling holes of a panel, is on the board on purpose.
-fn strangers(
-    cx: &Ctx,
-    layout: &Layout,
-    placed: &BTreeMap<PartId, &Footprint>,
-) -> Option<Finding> {
+fn strangers(cx: &Ctx, layout: &Layout, placed: &BTreeMap<PartId, &Footprint>) -> Option<Finding> {
     let b = cx.board();
     let kinds: BTreeSet<&str> = placed
         .keys()
@@ -168,7 +160,9 @@ fn strangers(
             ))
             .fact("rows", "without a symbol", file_source(layout))
             .input("rows", names.join(", "))
-            .fix("delete the parts when updating the board from the schematic, or add their symbols")
+            .fix(
+                "delete the parts when updating the board from the schematic, or add their symbols",
+            )
             .build(),
     )
 }
@@ -232,8 +226,10 @@ mod tests {
             let source = Provenance::Netlist {
                 file: "t.net".into(),
             };
-            part.fields
-                .push(Field::new("Footprint", Fact::new(footprint.to_owned(), source)));
+            part.fields.push(Field::new(
+                "Footprint",
+                Fact::new(footprint.to_owned(), source),
+            ));
         }
         let text = format!("Ref,Val,Package,PosX,PosY,Rot,Side\n{rows}");
         let files = MemFiles::default().with("pos.csv", text);
@@ -257,11 +253,7 @@ mod tests {
     }
 
     fn messages(report: &Report) -> Vec<&str> {
-        let mut out: Vec<&str> = report
-            .findings
-            .iter()
-            .map(|f| f.message.as_str())
-            .collect();
+        let mut out: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         out.sort_unstable();
         out
     }
@@ -290,9 +282,8 @@ mod tests {
         assert!(messages(&one_side).is_empty());
         let said = |r: &Report, part: &str| r.notes.iter().any(|n| n.message.contains(part));
         assert!(said(&one_side, "one side of the board only"));
-        let other = report(
-            "R1,1k,R_0603,1,1,0,top\nR20,1k,R_0603,2,1,0,top\nR21,1k,R_0603,3,1,0,bottom\n",
-        );
+        let other =
+            report("R1,1k,R_0603,1,1,0,top\nR20,1k,R_0603,2,1,0,top\nR21,1k,R_0603,3,1,0,bottom\n");
         assert!(messages(&other).is_empty());
         assert!(said(&other, "another design"));
     }

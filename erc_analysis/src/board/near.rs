@@ -89,12 +89,7 @@ impl BoardCopper<'_> {
     /// # Errors
     ///
     /// A zone that could be a plane between them, or one of `other`, is not filled.
-    pub fn close_to(
-        &self,
-        net: NetId,
-        other: NetId,
-        within: f64,
-    ) -> Result<Vec<Close>, NotFilled> {
+    pub fn close_to(&self, net: NetId, other: NetId, within: f64) -> Result<Vec<Close>, NotFilled> {
         let (Some(own), Some(name)) = (self.net_name(net), self.net_name(other)) else {
             return Ok(Vec::new());
         };
@@ -163,7 +158,12 @@ impl BoardCopper<'_> {
         gap: &dyn Fn(Pt, f64) -> Option<f64>,
     ) -> Result<Vec<Close>, NotFilled> {
         let mut found: BTreeMap<LayerRole, Close> = BTreeMap::new();
-        for track in self.items(own).tracks.iter().map(|i| &self.layout.tracks[*i]) {
+        for track in self
+            .items(own)
+            .tracks
+            .iter()
+            .map(|i| &self.layout.tracks[*i])
+        {
             let layer = track.layer.role;
             for (at, share) in middles(track) {
                 let Some(gap) = gap(at, track.width as f64 / 2.0).filter(|g| *g <= within) else {

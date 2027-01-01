@@ -63,7 +63,9 @@ pub(crate) fn join(
         .find_map(|b| b.layout)
         .ok_or_else(|| invalid("no board in it, only a schematic or a netlist"))?;
     let [board] = design.design.boards.as_mut_slice() else {
-        return Err(invalid("the design has several boards, and a file is one of them"));
+        return Err(invalid(
+            "the design has several boards, and a file is one of them",
+        ));
     };
     if let Some(old) = board.layout.take() {
         board.source.files.retain(|f| *f != old.file);

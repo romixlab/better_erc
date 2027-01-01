@@ -127,10 +127,12 @@ fn longest(
             let here = chips.iter().filter_map(|to| Run::of(cx, board, [pin, *to]));
             let beyond = links.iter().flat_map(|link| {
                 let far = link.far(net);
-                receivers(cx, far, Some(part)).into_iter().filter_map(move |to| {
-                    let first = Run::of(cx, board, [pin, link.pin_at(net)])?;
-                    Some(first.then(Run::of(cx, board, [link.pin_at(far), to])?))
-                })
+                receivers(cx, far, Some(part))
+                    .into_iter()
+                    .filter_map(move |to| {
+                        let first = Run::of(cx, board, [pin, link.pin_at(net)])?;
+                        Some(first.then(Run::of(cx, board, [link.pin_at(far), to])?))
+                    })
             });
             here.chain(beyond).collect()
         }
@@ -199,7 +201,9 @@ fn judged(cx: &Ctx, board: &BoardCopper, fast: &FastNet) -> Option<Long> {
     Some(Long {
         net,
         ends: run.ends,
-        chips: [b.pin(run.ends[0]).part, b.pin(run.ends[1]).part].into_iter().collect(),
+        chips: [b.pin(run.ends[0]).part, b.pin(run.ends[1]).part]
+            .into_iter()
+            .collect(),
         length: run.length,
         limit,
         why,
@@ -262,7 +266,8 @@ fn finding(cx: &Ctx, lines: &[Long]) -> Option<Finding> {
         ),
     };
     let fix = if links.is_empty() {
-        "put a series resistor at the driver, choose a slower drive setting, or shorten the track".to_owned()
+        "put a series resistor at the driver, choose a slower drive setting, or shorten the track"
+            .to_owned()
     } else {
         format!(
             "give {} the value of a series termination if it stands at the driver, choose a slower drive setting, or \

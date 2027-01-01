@@ -551,12 +551,7 @@ fn over_the_surface(
     };
     let mut found = Found::default();
     for side in Side::BOTH {
-        let items = items(
-            cx,
-            layout,
-            domains,
-            LayerRole::on(LayerKind::Copper, side),
-        );
+        let items = items(cx, layout, domains, LayerRole::on(LayerKind::Copper, side));
         search(
             layout,
             isolation,

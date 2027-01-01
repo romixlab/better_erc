@@ -135,11 +135,7 @@ impl Surface {
 
     /// Whether there is board at a place: on an edge, or inside the outline and in no cutout or hole
     fn has(&self, at: Pt) -> bool {
-        if self
-            .edges
-            .iter()
-            .any(|e| e.distance_to(at) <= ROUNDING_NM)
-        {
+        if self.edges.iter().any(|e| e.distance_to(at) <= ROUNDING_NM) {
             return true;
         }
         let right = self.edges[..self.drawn].iter().filter(|e| {
@@ -222,10 +218,7 @@ impl Surface {
             }
             for c in corners.iter_mut().filter(|c| !c.done) {
                 let reached = length + distance(at, c.at);
-                if reached < c.length
-                    && reached + c.ends[1].0 < best
-                    && self.open(at, c.at, slot)
-                {
+                if reached < c.length && reached + c.ends[1].0 < best && self.open(at, c.at, slot) {
                     c.length = reached;
                     c.before = Some(i);
                 }
@@ -314,11 +307,7 @@ mod tests {
                 nearest: &from_b,
             },
         ];
-        let found = s.way(
-            [&ends[0], &ends[1]],
-            slot * NM_PER_MM,
-            within * NM_PER_MM,
-        )?;
+        let found = s.way([&ends[0], &ends[1]], slot * NM_PER_MM, within * NM_PER_MM)?;
         Some(found.length / NM_PER_MM)
     }
 

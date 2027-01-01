@@ -80,7 +80,8 @@ static META: CheckMeta = CheckMeta {
 const SHUNT_MAX: f64 = 1.0;
 
 const UNDER_DOC: &str = "TI SNVA054C (AN-1229), section 8: a feedback trace must not pass under the inductor or the diode";
-const TAP_DOC: &str = "ROHM 60AN066E Rev.004, section 7: sense the output at the output capacitor or behind it";
+const TAP_DOC: &str =
+    "ROHM 60AN066E Rev.004, section 7: sense the output at the output capacitor or behind it";
 
 /// What a quiet track of a converter is for
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -325,10 +326,9 @@ impl Judge<'_, '_> {
             let (Some(a), Some(c)) = (ends[0].first(), ends[1].first()) else {
                 continue;
             };
-            let (Some(f), Some(cover)) = (
-                placed(layout, magnet.part),
-                between(self.copper, *a, *c),
-            ) else {
+            let (Some(f), Some(cover)) =
+                (placed(layout, magnet.part), between(self.copper, *a, *c))
+            else {
                 continue;
             };
             if !seen.insert(magnet.part) {
@@ -440,7 +440,12 @@ struct Sensed {
 fn sensed(cx: &Ctx) -> Vec<Sensed> {
     let b = cx.board();
     let mut out = Vec::new();
-    for c in cx.power_tree().converters.iter().filter(|c| cx.fitted(c.part)) {
+    for c in cx
+        .power_tree()
+        .converters
+        .iter()
+        .filter(|c| cx.fitted(c.part))
+    {
         let (Some(node), Some(output), Some(pin)) = (c.switch_node, c.output, c.feedback) else {
             continue;
         };
@@ -515,7 +520,9 @@ impl Judge<'_, '_> {
     fn early(&self, s: &Sensed) -> Option<Finding> {
         let (cx, b) = (self.cx, self.cx.board());
         let most = self.limit("tap");
-        let (cap, after) = self.before_capacitor(s).filter(|(_, after)| *after > most)?;
+        let (cap, after) = self
+            .before_capacitor(s)
+            .filter(|(_, after)| *after > most)?;
         let (who, net, name) = (
             &b.part(s.part).designator,
             &b.net(s.output).name,

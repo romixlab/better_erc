@@ -292,7 +292,11 @@ fn copper<'l>(
             for tight in tight_gaps(board, layer.role, limit.value) {
                 let at = tight.near.middle();
                 let least = at_place(limit, at);
-                let error = if tight.poured { FILL_ERROR_NM } else { ROUNDING_NM };
+                let error = if tight.poured {
+                    FILL_ERROR_NM
+                } else {
+                    ROUNDING_NM
+                };
                 let value = tight.near.gap;
                 let mut nets = tight.nets;
                 nets.sort_unstable();
@@ -345,7 +349,11 @@ fn fab_drill(fab: &Fab, layout: &Layout, hole: &Drilled) -> Option<f64> {
     if !hole.plated {
         return fab.bare_drill;
     }
-    let least = if hole.via { fab.via_drill } else { fab.pin_drill }?;
+    let least = if hole.via {
+        fab.via_drill
+    } else {
+        fab.pin_drill
+    }?;
     // A smaller drill for thin boards: a thickness that is not stated may be one
     let is_thin = |max: f64| {
         let thickness = layout.thickness.filter(|t| *t > 0);

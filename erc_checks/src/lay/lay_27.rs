@@ -84,11 +84,7 @@ impl Found {
 
 /// The parts that let the return current of a fast signal from one of their nets to another: capacitors, net ties and
 /// 0 Ω resistors, each with how far its nearest pad is from the holes and the names of its nets
-fn links<'l>(
-    cx: &Ctx,
-    board: &BoardCopper<'l>,
-    places: &[Pt],
-) -> Vec<(f64, BTreeSet<&'l str>)> {
+fn links<'l>(cx: &Ctx, board: &BoardCopper<'l>, places: &[Pt]) -> Vec<(f64, BTreeSet<&'l str>)> {
     let layout = board.layout();
     let mut parts: BTreeMap<PartId, (f64, BTreeSet<&'l str>)> = BTreeMap::new();
     for pad in &layout.pads {
@@ -275,7 +271,9 @@ impl Check for Lay27 {
 
 /// The finding on the changes of a net or of a pair
 fn finding(cx: &Ctx, changes: &[Found]) -> Option<Finding> {
-    let worst = changes.iter().reduce(|a, b| if b.far() > a.far() { b } else { a })?;
+    let worst = changes
+        .iter()
+        .reduce(|a, b| if b.far() > a.far() { b } else { a })?;
     let layout = cx.board().layout.as_ref()?;
     let u = cx.units();
     let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);

@@ -2531,11 +2531,7 @@ fn read_text(c: &mut Cur, roles: &Roles) -> R<BoardText> {
     let size = c.nm()?;
     let hidden = c.opt("hidden");
     let mirrored = c.opt("mirrored");
-    let stroke = if c.opt("stroke") {
-        Some(c.nm()?)
-    } else {
-        None
-    };
+    let stroke = if c.opt("stroke") { Some(c.nm()?) } else { None };
     Ok(BoardText {
         layer,
         text,

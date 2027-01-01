@@ -96,8 +96,7 @@ impl Sides<'_> {
     /// Whether a barrier is known to lie between two nets
     fn apart(&self, a: NetId, b: NetId) -> bool {
         let (a, b) = (self.domains.get(&a), self.domains.get(&b));
-        a.zip(b)
-            .is_some_and(|(a, b)| self.isolation.apart(*a, *b))
+        a.zip(b).is_some_and(|(a, b)| self.isolation.apart(*a, *b))
     }
 }
 
@@ -437,8 +436,7 @@ pub(super) fn findings(
     let mut levels = known(cx);
     add_rated(cx, &mut levels);
     let from = cx.param(&META, FROM_VOLTS);
-    let hot =
-        |a: NetId, b: NetId| between(sides, &levels, a, b).filter(|(volts, _)| *volts > from);
+    let hot = |a: NetId, b: NetId| between(sides, &levels, a, b).filter(|(volts, _)| *volts > from);
     let found = search(cx, layout, surface, &levels, &hot);
     worst(layout, found)
         .iter()
@@ -505,11 +503,7 @@ fn finding(
             },
         )
         .fact("required", required, Provenance::Derived { rule })
-        .related_parts(
-            pins.iter()
-                .map(|p| b.pin(*p).part)
-                .collect::<BTreeSet<_>>(),
-        )
+        .related_parts(pins.iter().map(|p| b.pin(*p).part).collect::<BTreeSet<_>>())
         .related_pins(pins);
     match about {
         About::Nets(a, b) => out
@@ -593,9 +587,6 @@ mod tests {
         let facts = opts.config.nets.entry("/LINE".to_owned()).or_default();
         facts.voltage = Some(crate::project_file::nets::NetVoltage::fixed(12.0));
         let found = fingerprints_with(&super::super::Lay14, SCHEMATIC, &opts);
-        assert!(
-            !found.contains(&"LAY-14:part K1".to_owned()),
-            "{found:?}"
-        );
+        assert!(!found.contains(&"LAY-14:part K1".to_owned()), "{found:?}");
     }
 }

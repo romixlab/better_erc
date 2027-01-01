@@ -19,20 +19,8 @@ use erc_model::*;
 pub struct PnpImporter;
 
 const DESIGNATOR: &[&str] = &["Ref", "RefDes", "Designator"];
-const X: &[&str] = &[
-    "PosX",
-    "Center-X",
-    "Center-X(mm)",
-    "Center-X(mil)",
-    "Mid X",
-];
-const Y: &[&str] = &[
-    "PosY",
-    "Center-Y",
-    "Center-Y(mm)",
-    "Center-Y(mil)",
-    "Mid Y",
-];
+const X: &[&str] = &["PosX", "Center-X", "Center-X(mm)", "Center-X(mil)", "Mid X"];
+const Y: &[&str] = &["PosY", "Center-Y", "Center-Y(mm)", "Center-Y(mil)", "Mid Y"];
 const ROTATION: &[&str] = &["Rot", "Rotation"];
 const SIDE: &[&str] = &["Side", "Layer", "TB"];
 const VALUE: &[&str] = &["Val", "Value", "Comment"];
@@ -72,9 +60,8 @@ fn kicad_rows(text: &str) -> Option<Vec<Vec<String>>> {
         if is_header(&line) {
             return KICAD_COLUMNS.map(String::from).to_vec();
         }
-        let cells = |part: &str| -> Vec<String> {
-            part.split_whitespace().map(String::from).collect()
-        };
+        let cells =
+            |part: &str| -> Vec<String> { part.split_whitespace().map(String::from).collect() };
         let all = cells(line);
         if line.starts_with('#') || all.len() == KICAD_COLUMNS.len() {
             return all;
@@ -341,13 +328,37 @@ U2        4.7_uF_16V                      20.0000   -10.0000    0.0000  top
         assert_eq!(
             placed(&found),
             [
-                ("R1", "10k", "R_0603", at(40_000_000, -10_000_000), 90.0, Side::Back),
-                ("U1", "", "SOT_23", at(10_000_000, -10_000_000), 0.0, Side::Front),
-                ("U2", "4.7_uF_16V", "", at(20_000_000, -10_000_000), 0.0, Side::Front),
+                (
+                    "R1",
+                    "10k",
+                    "R_0603",
+                    at(40_000_000, -10_000_000),
+                    90.0,
+                    Side::Back
+                ),
+                (
+                    "U1",
+                    "",
+                    "SOT_23",
+                    at(10_000_000, -10_000_000),
+                    0.0,
+                    Side::Front
+                ),
+                (
+                    "U2",
+                    "4.7_uF_16V",
+                    "",
+                    at(20_000_000, -10_000_000),
+                    0.0,
+                    Side::Front
+                ),
             ]
         );
         assert!(
-            found.notes.iter().any(|n| n.message.contains("no designator")),
+            found
+                .notes
+                .iter()
+                .any(|n| n.message.contains("no designator")),
             "{:?}",
             found.notes
         );

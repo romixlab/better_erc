@@ -503,7 +503,11 @@ mod tests {
         for part in ["down to 0.08 mm", "over 1 open via"] {
             assert!(messages.iter().any(|m| m.contains(part)), "{messages:?}");
         }
-        let listed: Vec<&str> = report.candidates.iter().map(|f| f.message.as_str()).collect();
+        let listed: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.message.as_str())
+            .collect();
         assert_eq!(listed.len(), 1, "{listed:?}");
         assert!(listed[0].contains("R2 (beside C1)"), "{listed:?}");
     }

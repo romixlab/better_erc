@@ -229,7 +229,9 @@ pub fn board(layout: &Layout, without: Option<&Footprint>) -> Option<Region> {
 
 /// Whether a footprint brings a piece of the board outline or a cutout
 pub fn has_outline(f: &Footprint) -> bool {
-    f.graphics.iter().any(|s| s.layer.role == LayerRole::Outline)
+    f.graphics
+        .iter()
+        .any(|s| s.layer.role == LayerRole::Outline)
 }
 
 /// Whether a footprint draws a courtyard on a side
@@ -314,11 +316,28 @@ mod tests {
 
     #[test]
     fn how_far_two_areas_share() {
-        assert!(square(0.0, 0.0, 2.0).shared(&square(3.0, 0.0, 2.0)).is_none());
-        assert!(square(0.0, 0.0, 2.0).shared(&square(2.0, 0.0, 2.0)).is_none());
-        assert_eq!(mm(square(0.0, 0.0, 2.0).shared(&square(1.7, 0.0, 2.0))), 0.3);
-        assert_eq!(mm(square(0.0, 0.0, 2.0).shared(&square(0.0, 0.0, 2.0))), 1.0);
-        assert_eq!(mm(square(0.0, 0.0, 9.0).shared(&square(4.0, 4.0, 1.0))), 4.0);
+        assert!(
+            square(0.0, 0.0, 2.0)
+                .shared(&square(3.0, 0.0, 2.0))
+                .is_none()
+        );
+        assert!(
+            square(0.0, 0.0, 2.0)
+                .shared(&square(2.0, 0.0, 2.0))
+                .is_none()
+        );
+        assert_eq!(
+            mm(square(0.0, 0.0, 2.0).shared(&square(1.7, 0.0, 2.0))),
+            0.3
+        );
+        assert_eq!(
+            mm(square(0.0, 0.0, 2.0).shared(&square(0.0, 0.0, 2.0))),
+            1.0
+        );
+        assert_eq!(
+            mm(square(0.0, 0.0, 9.0).shared(&square(4.0, 4.0, 1.0))),
+            4.0
+        );
     }
 
     #[test]
@@ -330,10 +349,16 @@ mod tests {
         };
         assert!(square(10.0, 4.0, 2.0).outside(&board).is_empty());
         assert_eq!(deepest(&square(19.0, 4.0, 2.0)), 1e6);
-        assert!(deepest(&square(30.0, 4.0, 2.0)) > 9e6, "wholly off the board");
+        assert!(
+            deepest(&square(30.0, 4.0, 2.0)) > 9e6,
+            "wholly off the board"
+        );
         let over = square(3.0, 3.0, 4.0).outside(&board);
         assert!(!over.is_empty(), "the cutout is under the middle of it");
-        assert!(over.iter().all(|d| distance(d.at, pt_mm(5.0, 5.0)) < 1_000.0));
+        assert!(
+            over.iter()
+                .all(|d| distance(d.at, pt_mm(5.0, 5.0)) < 1_000.0)
+        );
     }
 
     #[test]

@@ -99,7 +99,12 @@ fn along(from: Pt, way: (f64, f64), p: Pt) -> f64 {
 }
 
 /// The facing that the project states, up to the front of the body the fab layer draws, else to the outermost pad
-fn stated(layout: &Layout, footprint: &Footprint, opening: Opening, source: Provenance) -> Option<Facing> {
+fn stated(
+    layout: &Layout,
+    footprint: &Footprint,
+    opening: Opening,
+    source: Provenance,
+) -> Option<Facing> {
     let drawn = match opening {
         Opening::Up => Pt::new(0, -1),
         Opening::Down => Pt::new(0, 1),
@@ -111,8 +116,14 @@ fn stated(layout: &Layout, footprint: &Footprint, opening: Opening, source: Prov
         Side::Front => drawn,
         Side::Back => Pt::new(drawn.x, -drawn.y),
     };
-    let turned = rotate(Pt::new(own.x * UNIT_NM, own.y * UNIT_NM), footprint.rotation);
-    let way = (turned.x as f64 / UNIT_NM as f64, turned.y as f64 / UNIT_NM as f64);
+    let turned = rotate(
+        Pt::new(own.x * UNIT_NM, own.y * UNIT_NM),
+        footprint.rotation,
+    );
+    let way = (
+        turned.x as f64 / UNIT_NM as f64,
+        turned.y as f64 / UNIT_NM as f64,
+    );
     let from = middle(pads_box(layout, footprint)?);
     let corners = match fab_box(footprint) {
         Some(body) => [
@@ -169,7 +180,10 @@ fn drawn(layout: &Layout, footprint: &Footprint) -> Option<Facing> {
     let edge = near.iter().min_by(|x, y| x.0.total_cmp(&y.0)).copied();
     if let Some((_, way, front)) = edge {
         // Lines at two sides, such as those of a dimension: which one the text means is not clear
-        if near.iter().any(|(_, other, _)| other.0 * way.0 + other.1 * way.1 < SAME_WAY) {
+        if near
+            .iter()
+            .any(|(_, other, _)| other.0 * way.0 + other.1 * way.1 < SAME_WAY)
+        {
             return None;
         }
         return Some(Facing {
@@ -215,21 +229,14 @@ fn edge_line(
 }
 
 /// The side that a text without a line tells: it stands outside the pads, and mainly along one axis of the board
-fn beside_pads(
-    footprint: &Footprint,
-    pads: Rect,
-    from: Pt,
-    text: Pt,
-) -> Option<((f64, f64), f64)> {
+fn beside_pads(footprint: &Footprint, pads: Rect, from: Pt, text: Pt) -> Option<((f64, f64), f64)> {
     // The box of the pads is the one the text is beside only where the footprint is not turned in between
     if footprint.rotation.rem_euclid(90.0) != 0.0 {
         return None;
     }
     let (x, y) = ((text.x - from.x) as f64, (text.y - from.y) as f64);
-    let is_outside = text.x < pads.min.x
-        || text.x > pads.max.x
-        || text.y < pads.min.y
-        || text.y > pads.max.y;
+    let is_outside =
+        text.x < pads.min.x || text.x > pads.max.x || text.y < pads.min.y || text.y > pads.max.y;
     let way = if x.abs() > MAINLY * y.abs() {
         (x.signum(), 0.0)
     } else if y.abs() > MAINLY * x.abs() {
@@ -243,9 +250,15 @@ fn beside_pads(
 /// Whether the name of a footprint says that the plug goes in at a side
 fn is_side_entry(footprint: &Footprint) -> bool {
     let name = footprint.lib_id.to_lowercase();
-    ["horizontal", "rightangle", "right-angle", "right_angle", "angled"]
-        .iter()
-        .any(|word| name.contains(word))
+    [
+        "horizontal",
+        "rightangle",
+        "right-angle",
+        "right_angle",
+        "angled",
+    ]
+    .iter()
+    .any(|word| name.contains(word))
 }
 
 impl Check for Lay39 {

@@ -221,7 +221,9 @@ fn finding(
     let who = format!("{refs} ({lib_id})");
     let (message, fix) = match verdict.fault {
         Fault::Blocked => (
-            format!("{who}: the lead of {named} is {lead} across and does not go into the hole of {hole}"),
+            format!(
+                "{who}: the lead of {named} is {lead} across and does not go into the hole of {hole}"
+            ),
             "the hole that the datasheet recommends, or the right 3D model if its leads are wrong",
         ),
         Fault::Tight => (
@@ -269,12 +271,14 @@ fn finding(
     let mm = |name: &str| u.len((cx.param(&META, name) * NM_PER_MM).round() as i64);
     out = match verdict.fault {
         Fault::Blocked => out,
-        Fault::Tight => out
-            .severity(Severity::Warning)
-            .fact(min, mm(min), cx.param_source(&META, min)),
-        Fault::Loose => out
-            .severity(Severity::Warning)
-            .fact(max, mm(max), cx.param_source(&META, max)),
+        Fault::Tight => {
+            out.severity(Severity::Warning)
+                .fact(min, mm(min), cx.param_source(&META, min))
+        }
+        Fault::Loose => {
+            out.severity(Severity::Warning)
+                .fact(max, mm(max), cx.param_source(&META, max))
+        }
         // A lead for solder paste in the hole may end inside the board
         Fault::Short => out
             .severity(Severity::Warning)
@@ -314,7 +318,10 @@ mod tests {
 
     #[test]
     fn what_is_wrong_with_a_hole() {
-        assert_eq!(fault(1.5, &lead(1.84, false, 3.0), false), Some(Fault::Blocked));
+        assert_eq!(
+            fault(1.5, &lead(1.84, false, 3.0), false),
+            Some(Fault::Blocked)
+        );
         assert_eq!(fault(0.9, &lead(0.8, true, 3.0), false), Some(Fault::Tight));
         assert_eq!(fault(1.5, &lead(0.6, true, 3.0), false), Some(Fault::Loose));
         assert_eq!(fault(1.0, &lead(0.8, true, 1.2), false), Some(Fault::Short));
@@ -331,7 +338,10 @@ mod tests {
     #[test]
     fn pegs() {
         assert_eq!(fault(1.0, &lead(0.95, true, 1.0), true), None);
-        assert_eq!(fault(1.0, &lead(1.2, true, 1.0), true), Some(Fault::Blocked));
+        assert_eq!(
+            fault(1.0, &lead(1.2, true, 1.0), true),
+            Some(Fault::Blocked)
+        );
     }
 
     // J1: pins of 1.3 mm square in holes of 1.5 mm. J2: the same pins in holes of 2 mm (right). J3: pins of 0.5 mm

@@ -90,11 +90,7 @@ pub fn tight_gaps<'l>(board: &BoardCopper<'l>, layer: LayerRole, within: f64) ->
         if let Some(near) = near
             && !ties.iter().any(|t| t.contains(near.middle()))
         {
-            out.push(Tight {
-                near,
-                nets,
-                poured,
-            });
+            out.push(Tight { near, nets, poured });
         }
     };
     for (i, a) in items.iter().enumerate() {
@@ -157,10 +153,7 @@ impl Drilled<'_> {
 /// The narrowest copper around the hole of a pad, nm
 fn ring_of(pad: &Pad, hole: Pt) -> Option<f64> {
     let cut = pad.property.as_deref() == Some("pad_prop_castellated");
-    let plain = matches!(
-        pad.shape.as_str(),
-        "circle" | "oval" | "rect" | "roundrect"
-    );
+    let plain = matches!(pad.shape.as_str(), "circle" | "oval" | "rect" | "roundrect");
     if cut || !plain || pad.details.padstack.is_some() {
         return None;
     }
@@ -249,7 +242,10 @@ fn opening<'l>(
 
 fn openings(layout: &Layout, side: Side) -> Vec<Opening<'_>> {
     let board = (Margins::of_setup(&layout.setup).mask * NM_PER_MM).round() as i64;
-    let pads = layout.pads.iter().filter(|p| p.on_side(LayerKind::Mask, side));
+    let pads = layout
+        .pads
+        .iter()
+        .filter(|p| p.on_side(LayerKind::Mask, side));
     let pads = pads.filter_map(|p| {
         let own = layout.footprint(p.footprint).settings.solder_mask_margin;
         let margin = p.solder_mask_margin.or(own).unwrap_or(board);
@@ -267,9 +263,8 @@ fn openings(layout: &Layout, side: Side) -> Vec<Opening<'_>> {
                 .iter()
                 .any(|l| l.is_copper() && l.side() == Some(side))
     });
-    let vias = vias.filter_map(|v| {
-        opening(None, v.net_name.as_deref(), vec![Copper::via(v)], board)
-    });
+    let vias =
+        vias.filter_map(|v| opening(None, v.net_name.as_deref(), vec![Copper::via(v)], board));
     let mut out: Vec<Opening> = pads.chain(vias).collect();
     out.sort_by_key(|o| o.bbox.min.x);
     out
@@ -469,9 +464,10 @@ pub fn inner_corners(layout: &Layout) -> Option<Vec<Corner>> {
                     cutout,
                 });
             }
-            let (Some(&[from, at]), Some(&[_, to])) =
-                (edge.points.last_chunk::<2>(), after.points.first_chunk::<2>())
-            else {
+            let (Some(&[from, at]), Some(&[_, to])) = (
+                edge.points.last_chunk::<2>(),
+                after.points.first_chunk::<2>(),
+            ) else {
                 continue;
             };
             let (cross, dot) = turn(step(from, at), step(at, to));
@@ -503,7 +499,10 @@ mod tests {
     fn board() -> Layout {
         let mut out = Layout::default();
         let bottom = LayerRole::Copper(Depth::nth(1, 2).unwrap());
-        for (i, layer) in [top(), Layer::new("bottom", bottom)].into_iter().enumerate() {
+        for (i, layer) in [top(), Layer::new("bottom", bottom)]
+            .into_iter()
+            .enumerate()
+        {
             out.layers.push(LayerDef {
                 ordinal: i as i32,
                 layer,
@@ -587,10 +586,7 @@ mod tests {
         for (i, a) in rim.iter().enumerate() {
             line(&mut layout, *a, rim[(i + 1) % rim.len()]);
         }
-        edge(
-            &mut layout,
-            Geom::Rect(pt_mm(2.0, 2.0), pt_mm(4.0, 4.0)),
-        );
+        edge(&mut layout, Geom::Rect(pt_mm(2.0, 2.0), pt_mm(4.0, 4.0)));
         // A rounded opening: two straight sides with half circles of 0.5 mm at their ends
         line(&mut layout, (10.0, 5.0), (14.0, 5.0));
         line(&mut layout, (10.0, 6.0), (14.0, 6.0));

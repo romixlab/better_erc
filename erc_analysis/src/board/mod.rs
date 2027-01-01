@@ -1,21 +1,17 @@
-//! The geometry of a board, worked out once and shared by all checks: the shapes of its copper ([`copper`]), the
-//! copper of a net as a graph ([`graph`]), the way between two pads with its branches ([`path`]), the planes beside a
-//! track ([`planes`]), copper side by side ([`beside`]), and what the solder needs at a pad ([`solder`]).
-//! track ([`planes`]), copper side by side ([`beside`]), and a signal from part to part through those in series with
-//! it ([`line`]).
-//! track ([`planes`]), and copper side by side ([`beside`]). Beside the copper: areas with a drawn outline, such as the
-//! board and the courtyards ([`region`]), and the rows of holes at which a board is broken out of its panel
-//! ([`perforation`]).
-//! track ([`planes`]), copper side by side ([`beside`]), and the spokes between a pad and a fill ([`relief`]).
-//! track ([`planes`]), copper side by side ([`beside`]) and over each other ([`stacked`]), the way from a pad to the
-//! copper that spreads its current ([`spread`]), and the edge of the board ([`rim`]).
-//! track ([`planes`]), copper side by side ([`beside`]), and what the board asks of its fab ([`fab`]).
-//! track ([`planes`]), copper side by side ([`beside`]), and the way along the surface round cutouts ([`surface`]).
-//! track ([`planes`]), copper side by side ([`beside`]), and the track that a pad is away from a via or a pour
-//! ([`reach`]).
-//! track ([`planes`]), copper side by side ([`beside`]), what disturbs a track with no plane between ([`near`]), and
-//! narrow places in a pour ([`neck`]).
-//! track ([`planes`]), and copper side by side ([`beside`]). [`body`] has the size of a part where no pads are stated.
+//! The geometry of a board, worked out once and shared by all checks.
+//!
+//! - The copper: its shapes ([`copper`]), the copper of a net as a graph ([`graph`]), the way between two pads with its
+//!   branches ([`path`]), a signal through the parts in series with it ([`line`]), the track from a pad to a via or a
+//!   pour ([`reach`]), and the copper that spreads the current of a pad ([`spread`]).
+//! - The planes beside a track ([`planes`]), their edges ([`edge`]), where the return current changes planes
+//!   ([`returns`]), and copper that hangs at one end ([`strips`]).
+//! - What is close: copper side by side ([`beside`]), over each other ([`stacked`]), what disturbs a track with no
+//!   plane between ([`near`]), and the way along the surface round cutouts ([`surface`]).
+//! - Pads and pours: what the solder needs ([`solder`]), the spokes between a pad and a fill ([`relief`]), and narrow
+//!   places in a pour ([`neck`]).
+//! - The board: its edge ([`rim`]), areas with a drawn outline ([`region`]), the rows of holes at which it is broken out
+//!   of its panel ([`perforation`]), what it asks of its fab ([`fab`]), and the size of a part where no pads are
+//!   stated ([`body`]).
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
@@ -24,6 +20,7 @@
 pub mod beside;
 pub mod body;
 pub mod copper;
+pub mod edge;
 pub mod fab;
 pub mod graph;
 pub mod line;
@@ -32,19 +29,16 @@ pub mod neck;
 pub mod path;
 pub mod perforation;
 pub mod planes;
-pub mod solder;
-
-// The return current of a track, the edge of its plane, and copper that hangs at one end (LAY-27, LAY-41, LAY-5)
-pub mod edge;
-pub mod returns;
-pub mod strips;
+pub mod reach;
 pub mod region;
 pub mod relief;
+pub mod returns;
 pub mod rim;
+pub mod solder;
 pub mod spread;
 pub mod stacked;
+pub mod strips;
 pub mod surface;
-pub mod reach;
 
 use erc_model::layout::Pt;
 

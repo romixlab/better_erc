@@ -2,11 +2,10 @@
 //! 1.0 mm below that, bottom at 0.2 mm below that
 
 use super::NM_PER_MM;
-use super::edge::Look;
-use super::graph::BoardCopper;
-use super::line::{Hop, Way, widest};
 use super::copper::Copper;
+use super::edge::Look;
 use super::graph::{BoardCopper, Node};
+use super::line::{Hop, Way, widest};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
@@ -574,13 +573,19 @@ fn vias_count_with_their_height() {
     assert_eq!((a.holes(), b.holes()), (0, 2));
     // Twice through 1.4 mm of laminate and the two inner layers
     let more = b.difference(&a);
-    assert!(near(more.length.unwrap(), 2.0 * 1.47 * NM_PER_MM), "{more:?}");
+    assert!(
+        near(more.length.unwrap(), 2.0 * 1.47 * NM_PER_MM),
+        "{more:?}"
+    );
     // The model of another layer may be off, so less than the whole is sure
     assert!(more.least_nm().unwrap() < more.length.unwrap());
     // Without the stackup nobody knows how far it is through the board
     let (a, b) = beside(below, |b| b.stackup.clear());
     let more = b.difference(&a);
-    assert_eq!((more.length, more.delay, more.least_nm()), (None, None, None));
+    assert_eq!(
+        (more.length, more.delay, more.least_nm()),
+        (None, None, None)
+    );
     assert_eq!(widest(&[a, b]), None);
 }
 
@@ -598,9 +603,19 @@ fn where_two_lines_run_apart() {
     let (a, b) = beside(detour, |_| {});
     let off = b.apart(&a);
     // 5 mm beside the other line, 7 mm at the end of the detour
-    assert!(off.iter().all(|p| p.off > 4.99 * NM_PER_MM && p.off < 7.01 * NM_PER_MM));
-    let far: Vec<f64> = off.iter().filter(|p| p.off > 6.99 * NM_PER_MM).map(|p| p.along).collect();
-    assert!(far.iter().all(|s| (16.9..17.6).contains(&(s / NM_PER_MM))), "{far:?}");
+    assert!(
+        off.iter()
+            .all(|p| p.off > 4.99 * NM_PER_MM && p.off < 7.01 * NM_PER_MM)
+    );
+    let far: Vec<f64> = off
+        .iter()
+        .filter(|p| p.off > 6.99 * NM_PER_MM)
+        .map(|p| p.along)
+        .collect();
+    assert!(
+        far.iter().all(|s| (16.9..17.6).contains(&(s / NM_PER_MM))),
+        "{far:?}"
+    );
     // On the other side of the board the other line is not beside it
     let (a, b) = beside(below, |_| {});
     assert!(b.apart(&a).iter().any(|p| p.off.is_infinite()));
@@ -652,7 +667,10 @@ fn tracks_over_each_other() {
     let [one] = &found[..] else {
         panic!("{found:?}")
     };
-    assert_eq!((one.net, one.layers), ("OTHER", [layer(3).role, layer(2).role]));
+    assert_eq!(
+        (one.net, one.layers),
+        ("OTHER", [layer(3).role, layer(2).role])
+    );
     assert!(near(one.gap, 0.2 * NM_PER_MM), "{one:?}");
     assert!((one.length / NM_PER_MM - 10.0).abs() < 1.6, "{one:?}");
     // 1.235 mm through the board to the next one: near enough with a wider look, and behind a plane never
@@ -731,7 +749,9 @@ fn near_a_noisy_net_through_the_board() {
     pad(&mut b, OTHER, 3, (20.0, 20.0));
     plane(&mut b, OTHER, 2, (15.0, 18.0), (25.0, 22.0));
     let copper = BoardCopper::of(&b);
-    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM).unwrap();
+    let found = copper
+        .close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM)
+        .unwrap();
     let on: Vec<LayerRole> = found.iter().map(|c| c.other).collect();
     // The pour, and the pad of 1 mm on the bottom with nothing but that pour between
     assert_eq!(on, [layer(2).role, layer(3).role], "{found:?}");
@@ -758,7 +778,9 @@ fn near_a_track_beside_it() {
     // 0.3 mm from edge to edge for 10 mm
     track(&mut b, OTHER, 0, &[(10.0, 20.5), (20.0, 20.5)]);
     let copper = BoardCopper::of(&b);
-    let found = copper.close_to(net(SIG), net(OTHER), 0.4 * NM_PER_MM).unwrap();
+    let found = copper
+        .close_to(net(SIG), net(OTHER), 0.4 * NM_PER_MM)
+        .unwrap();
     let [close] = &found[..] else {
         panic!("{found:?}")
     };
@@ -803,7 +825,10 @@ fn from_pad_to_pad_along_the_copper() {
     let reach = |a, b| copper.reach(a, b) / NM_PER_MM;
     assert!((reach(from, beside) - 22.0).abs() < 0.5);
     assert!((reach(from, apart) - 9.0).abs() < 0.05);
-    assert!((reach(alone, other) - 2.0).abs() < 0.05, "no copper: straight");
+    assert!(
+        (reach(alone, other) - 2.0).abs() < 0.05,
+        "no copper: straight"
+    );
 }
 
 #[test]
@@ -857,16 +882,13 @@ fn neck_of(b: &Layout, ends: [PadId; 2], needed: f64) -> Option<(f64, usize)> {
         .unwrap();
     let [from, to] = ends.map(|id| BTreeSet::from([of_net.of_pad(id).unwrap()]));
     let through = copper.through_pour(of_net, pour, &from, &to)?;
-    let neck = copper.neck(
-        of_net,
-        pour,
-        &through,
-        needed * NM_PER_MM,
-        2.0 * NM_PER_MM,
-    )?;
+    let neck = copper.neck(of_net, pour, &through, needed * NM_PER_MM, 2.0 * NM_PER_MM)?;
     assert_eq!(neck.layer, layer(0).role);
     for (_, at) in &neck.ways {
-        assert!((20.0..40.0).contains(&(at.x as f64 / NM_PER_MM)), "{neck:?}");
+        assert!(
+            (20.0..40.0).contains(&(at.x as f64 / NM_PER_MM)),
+            "{neck:?}"
+        );
     }
     let width: f64 = neck.ways.iter().map(|(width, _)| width).sum();
     Some((width / NM_PER_MM, neck.ways.len()))

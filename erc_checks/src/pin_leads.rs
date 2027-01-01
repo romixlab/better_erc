@@ -155,9 +155,8 @@ fn hull(mut points: Vec<P>) -> Vec<P> {
     if points.len() < 3 {
         return points;
     }
-    let left = |a: P, b: P, c: P| {
-        (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0.0
-    };
+    let left =
+        |a: P, b: P, c: P| (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0.0;
     let half = |points: &mut dyn Iterator<Item = P>| {
         let mut out: Vec<P> = Vec::new();
         for p in points {

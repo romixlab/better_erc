@@ -421,7 +421,9 @@ fn body_gap(f: &Footprint, models: &[&Extents], pad: &Pad) -> Option<f64> {
     if !models.is_empty() {
         // The least a pad reaches towards the body from its centre
         let reach = pad.size.x.min(pad.size.y) as f64 / 2.0;
-        let gaps = models.iter().map(|e| (from_body(f, e, pad) - reach).max(0.0));
+        let gaps = models
+            .iter()
+            .map(|e| (from_body(f, e, pad) - reach).max(0.0));
         return gaps.min_by(f64::total_cmp);
     }
     let courtyard = region::courtyard(f, f.side)?;

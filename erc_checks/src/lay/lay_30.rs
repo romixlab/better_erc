@@ -406,7 +406,8 @@ impl Check for Lay30 {
 
 /// A length as the messages give it, to 0.1 mm
 fn mm(cx: &Ctx, nm: f64) -> String {
-    cx.units().len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000)
+    cx.units()
+        .len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000)
 }
 
 fn from_board(cx: &Ctx) -> Option<Provenance> {
@@ -425,11 +426,7 @@ fn misplaced(cx: &Ctx, own: &[&Guard], found: &[Found]) -> Option<Finding> {
         a.fault.cmp(&b.fault).then(off)
     })?;
     let name = |part: PartId| b.part(part).designator.as_str();
-    let (part, connector, behind) = (
-        name(guard.part),
-        name(guard.connector),
-        name(worst.behind),
-    );
+    let (part, connector, behind) = (name(guard.part), name(guard.connector), name(worst.behind));
     let lines: BTreeSet<NetId> = found.iter().map(|f| f.line).collect();
     let on = net_names(cx, &lines);
     let off = mm(cx, worst.off);
@@ -480,9 +477,7 @@ fn misplaced(cx: &Ctx, own: &[&Guard], found: &[Found]) -> Option<Finding> {
 fn far(cx: &Ctx, own: &[&Guard]) -> Option<Finding> {
     let limit = cx.param(&META, "distance") * NM_PER_MM;
     let long: Vec<&&Guard> = own.iter().filter(|guard| guard.length > limit).collect();
-    let worst = long
-        .iter()
-        .max_by(|a, b| a.length.total_cmp(&b.length))?;
+    let worst = long.iter().max_by(|a, b| a.length.total_cmp(&b.length))?;
     let b = cx.board();
     let lines: BTreeSet<NetId> = long.iter().map(|guard| guard.line).collect();
     Some(
@@ -496,8 +491,16 @@ fn far(cx: &Ctx, own: &[&Guard]) -> Option<Finding> {
                 mm(cx, worst.length),
                 b.part(worst.connector).designator,
             ))
-            .fact("track from the connector", mm(cx, worst.length), from_board(cx)?)
-            .fact("distance", mm(cx, limit), cx.param_source(&META, "distance"))
+            .fact(
+                "track from the connector",
+                mm(cx, worst.length),
+                from_board(cx)?,
+            )
+            .fact(
+                "distance",
+                mm(cx, limit),
+                cx.param_source(&META, "distance"),
+            )
             .fix("move the protection part to the connector, as close as the board's rules allow")
             .candidate()
             .build(),
@@ -521,7 +524,9 @@ fn long_ground(cx: &Ctx, part: PartId, ground: &Ground) -> Option<Finding> {
             .part(part)
             .key("ground")
             .related_nets([ground.net])
-            .message(format!("{message}: each millimetre adds to the clamped voltage"))
+            .message(format!(
+                "{message}: each millimetre adds to the clamped voltage"
+            ))
             .fact(
                 "track to ground",
                 length.unwrap_or_else(|| "no via or pour".to_owned()),

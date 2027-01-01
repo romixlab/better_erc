@@ -253,13 +253,7 @@ fn overlapping(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Finding> {
     out
 }
 
-fn overlap(
-    cx: &Ctx,
-    layout: &Layout,
-    parts: &[Placed],
-    clash: Clash,
-    pairs: &[&Pair],
-) -> Finding {
+fn overlap(cx: &Ctx, layout: &Layout, parts: &[Placed], clash: Clash, pairs: &[&Pair]) -> Finding {
     let b = cx.board();
     let name = |i: usize| b.part(parts[i].part).designator.as_str();
     let names: Vec<String> = pairs
@@ -337,10 +331,7 @@ fn carried(layout: &Layout, f: &Footprint) -> Option<Rect> {
             (from, to)
         }
     };
-    let (x, y) = (
-        along(pads.min.x, pads.max.x),
-        along(pads.min.y, pads.max.y),
-    );
+    let (x, y) = (along(pads.min.x, pads.max.x), along(pads.min.y, pads.max.y));
     Some(Rect::of(Pt::new(x.0, y.0), Pt::new(x.1, y.1)))
 }
 
@@ -448,9 +439,9 @@ fn say_unknown(cx: &Ctx, layout: &Layout, parts: &[Placed]) {
         return;
     }
     let is_open = |p: &&Placed| {
-        Side::BOTH.into_iter().any(|side| {
-            region::has_courtyard(p.f, side) && region::courtyard(p.f, side).is_none()
-        })
+        Side::BOTH
+            .into_iter()
+            .any(|side| region::has_courtyard(p.f, side) && region::courtyard(p.f, side).is_none())
     };
     let open: Vec<&str> = parts
         .iter()
