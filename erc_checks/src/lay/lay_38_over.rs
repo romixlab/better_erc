@@ -60,6 +60,9 @@ const FLAT_MODULES: &[&str] = &[
     "powermodule",
     "powersupply",
     "relaymodule",
+    "segment",
+    "dotmatrix",
+    "ledmatrix",
 ];
 
 /// A name in lower case, with letters and digits alone: `Light Pipe`, `light-pipe` and `LightPipe` are one
@@ -70,18 +73,33 @@ fn plain(text: &str) -> String {
         .to_lowercase()
 }
 
-/// What a part with these texts may stand over. An IC or a transistor may be described with its heat sink or shield
-/// and is still a body on the board; a module stands off the board only where all its pads are holes.
-fn by_texts(texts: &[&str], is_chip: bool, pads: Pads) -> Option<Over> {
+/// What a part with these texts may stand over. The name of a library counts for shields and heat sinks alone. An IC
+/// or a transistor may be described with its heat sink or shield and is still a body on the board; a module stands off
+/// the board only where all its pads are holes.
+fn by_texts(texts: &[&str], libraries: &[&str], is_chip: bool, pads: Pads) -> Option<Over> {
     // One by one: two texts side by side must not make a word
-    let texts: Vec<String> = texts.iter().map(|t| plain(t)).collect();
-    let has = |words: &[&str]| texts.iter().any(|t| words.iter().any(|w| t.contains(w)));
+    let plain_all = |texts: &[&str]| texts.iter().map(|t| plain(t)).collect::<Vec<String>>();
+    let (texts, libraries) = (plain_all(texts), plain_all(libraries));
+    let says = |texts: &[String], words: &[&str]| {
+        texts.iter().any(|t| words.iter().any(|w| t.contains(w)))
+    };
+    let has = |words: &[&str]| says(&texts, words);
+    let covers = |words: &[&str]| has(words) || says(&libraries, words);
     if has(LED_COVERS) {
         return Some(Over::Leds);
     }
-    let covers = !is_chip && (has(CANS) || has(HEAT_SINKS));
+    let is_cover = !is_chip && (covers(CANS) || covers(HEAT_SINKS));
     let on_headers = pads == Pads::Holes && has(MODULES) && !has(FLAT_MODULES);
-    (covers || on_headers).then_some(Over::Any)
+    (is_cover || on_headers).then_some(Over::Any)
+}
+
+/// The name of a symbol or footprint without its library
+fn name_of(lib_id: &str) -> &str {
+    lib_id.split_once(':').map_or(lib_id, |(_, name)| name)
+}
+
+fn library_of(lib_id: &str) -> &str {
+    lib_id.split_once(':').map_or("", |(library, _)| library)
 }
 
 /// How a part is soldered
@@ -108,10 +126,11 @@ pub(super) fn stands_over(cx: &Ctx, layout: &Layout, part: PartId, f: &Footprint
         symbol.map_or("", |s| s.description.as_str()),
         p.field("Description").unwrap_or(""),
         p.field("Value").unwrap_or(""),
-        &p.lib_id,
-        &f.lib_id,
+        name_of(&p.lib_id),
+        name_of(&f.lib_id),
     ];
-    by_texts(&texts, class.is_ic() || class.is_transistor(), pads)
+    let libraries = [p.lib_id.as_str(), f.lib_id.as_str()].map(library_of);
+    by_texts(&texts, &libraries, class.is_ic() || class.is_transistor(), pads)
 }
 
 /// Whether a part is an LED: by its class, or as its description has the word
@@ -167,7 +186,7 @@ mod tests {
 
     #[test]
     fn names_of_what_stands_over() {
-        let by_name = |text: &str| by_texts(&[text], false, Pads::Other);
+        let by_name = |text: &str| by_texts(&[text], &[], false, Pads::Other);
         for text in [
             "Light Pipe, 3 mm, right angle, Press Fit",
             "Vendor:LED_Holder_5mm",
@@ -180,17 +199,29 @@ mod tests {
         for text in ["Inductor, shielded", "USB-C socket, shield tabs", "Red LED"] {
             assert_eq!(by_name(text), None, "{text}");
         }
-        let mosfet = by_texts(&["MOSFET with heatsink tab"], true, Pads::Holes);
+        let mosfet = by_texts(&["MOSFET with heatsink tab"], &[], true, Pads::Holes);
         assert_eq!(mosfet, None);
     }
 
     #[test]
     fn modules_only_on_headers() {
-        let on_holes = |texts: &[&str]| by_texts(texts, false, Pads::Holes);
+        let on_holes = |texts: &[&str]| by_texts(texts, &[], false, Pads::Holes);
         assert_eq!(on_holes(&["OLED display 0.96 in"]), Some(Over::Any));
         assert_eq!(on_holes(&["DC/DC converter", "Module_12W"]), None);
-        let flat = by_texts(&["WiFi module"], false, Pads::Other);
+        let flat = by_texts(&["WiFi module"], &[], false, Pads::Other);
         assert_eq!(flat, None, "soldered flat");
+        assert_eq!(on_holes(&["4 digit 7-Segment LED display"]), None);
+    }
+
+    // A library may hold flat displays and such on headers; one of shields or heat sinks holds nothing else
+    #[test]
+    fn libraries() {
+        let of = |lib_id: &str| {
+            let libraries = [library_of(lib_id)];
+            by_texts(&[name_of(lib_id)], &libraries, false, Pads::Holes)
+        };
+        assert_eq!(of("Display_7Segment:CA56-12"), None);
+        assert_eq!(of("RF_Shielding:Vendor_16x16mm"), Some(Over::Any));
     }
 
     #[test]

@@ -33,9 +33,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
 - LAY-38: light pipes, shield cans, heat sinks and modules may stand over parts; courtyard overlaps are one finding per side.
+- LAY-38: round bodies count by their outline, and parts without courtyards by their drawn bodies.
 - LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
 - LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
+- LAY-22: quiet on tracks that end in castellated pads and on vent holes along an edge.
 - TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).
+- TEST-7: the pad of a fixture test point keeps its gap to tall parts too.
 - LAY-33: an exposed pad without thermal vias, by the heat of its part where that is known (LAY-33).
 - LAY-34: an open via in a small solder pad, or beside one with no solder mask in between (LAY-34).
 - LAY-12: warns of spokes that are too wide on all layers together, by the limit of IPC-2222 (LAY-12).
