@@ -7,11 +7,11 @@ mod volts;
 use super::{NM_PER_MM, side_name};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};
 use crate::meta::*;
-use crate::text::and_list;
+use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
-use erc_analysis::board::surface::{End, Surface};
+use erc_analysis::board::surface::{End, Round, Surface};
 use erc_analysis::conduction::Element;
 use erc_model::layout::{
     BoardData, Depth, FootprintId, LayerKind, LayerRole, Layout, PadId, Pt, Side,
@@ -55,7 +55,7 @@ static META: CheckMeta = CheckMeta {
             default: 1.0,
             unit: "mm",
             doc: "the width from which a slot makes the way along the surface longer, by the pollution degree: 0.25 at \
-                  1, 1 at 2, 1.5 at 3; a third of `distance` where that is less",
+                  1, 1 at 2, 1.5 at 3; at most a third of a `distance` below 3",
             choices: &[],
         },
         Param {
@@ -102,6 +102,12 @@ const DISTANCE_KEY: &str = "LAY-14.distance";
 
 /// A way round a cutout is measured along short straight pieces: this share shorter than the distance counts as equal
 const ROUND_SHARE: f64 = 0.01;
+
+/// A slot counts from a third of the required distance where that is less than this, mm (IEC 62368-1, Table O.1)
+const THIRD_BELOW_MM: f64 = 3.0;
+
+/// How many pairs of nets a note lists
+const PAIRS_MAX: usize = 6;
 
 /// The rounding of two rotated positions, nm
 const ROUNDING_NM: f64 = 1_000.0;
@@ -184,6 +190,8 @@ struct Found {
     copper: Vec<(Barrier, Place)>,
     /// By barrier: the nets of zones that count by their outline, where that comes too close
     zones: BTreeMap<Barrier, BTreeSet<NetId>>,
+    /// The nets between which too many holes and cutouts lie to find the way round them
+    unknown: BTreeSet<[NetId; 2]>,
 }
 
 fn put<K: Ord>(into: &mut BTreeMap<K, Place>, key: K, place: Place) {
@@ -331,19 +339,36 @@ struct Limits {
     slot: f64,
 }
 
-/// Where two items come closest over the surface, when that is less than required, and whether the way goes round a
-/// cutout
-fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Option<(Near, bool)> {
+/// The width from which a slot counts, mm: as set, and no more than a third of a short distance
+fn slot_from(slot: f64, distance: f64) -> f64 {
+    if distance < THIRD_BELOW_MM {
+        slot.min(distance / 3.0)
+    } else {
+        slot
+    }
+}
+
+/// How close two items come over the surface
+enum Gap {
+    /// As far as required, or farther
+    Far,
+    /// Closer than required, and whether the way goes round a cutout
+    Close(Near, bool),
+    Unknown,
+}
+
+/// Where two items come closest over the surface
+fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Gap {
     let Limits { required, slot } = *limits;
     let clear = |near: &Near| surface.open(near.from, near.to, slot);
     let straight = a.extent.nearest(&b.extent, required, &clear);
     match (straight, &a.extent, &b.extent) {
         // No way is shorter than the straight line
-        (Some(near), ..) if near.gap >= required - ROUNDING_NM => return None,
-        (Some(near), ..) if clear(&near) => return Some((near, false)),
+        (Some(near), ..) if near.gap >= required - ROUNDING_NM => return Gap::Far,
+        (Some(near), ..) if clear(&near) => return Gap::Close(near, false),
         // Of two areas only the clear places were looked at
         (Some(_), ..) | (None, Extent::Area(_), Extent::Area(_)) => {}
-        (None, ..) => return None,
+        (None, ..) => return Gap::Far,
     }
     let [from_a, from_b] = [a, b].map(|i| move |p: Pt| i.extent.reach(p, required));
     let ends = [
@@ -357,13 +382,21 @@ fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Option<(Near
         },
     ];
     let within = required * (1.0 - ROUND_SHARE);
-    let way = surface.way([&ends[0], &ends[1]], slot, within)?;
+    let way = match surface.way([&ends[0], &ends[1]], slot, within) {
+        Round::Way(way) => way,
+        Round::Far => return Gap::Far,
+        Round::Unknown => return Gap::Unknown,
+    };
+    let [Some(from), Some(to)] = [way.corners.first(), way.corners.last()].map(Option::<&Pt>::copied)
+    else {
+        return Gap::Far;
+    };
     let near = Near {
         gap: way.length,
-        from: *way.corners.first()?,
-        to: *way.corners.last()?,
+        from,
+        to,
     };
-    Some((near, true))
+    Gap::Close(near, true)
 }
 
 /// The items on opposite sides of a barrier that come closer than required on one side of the board, round the
@@ -386,8 +419,13 @@ fn search(
             {
                 continue;
             }
-            let Some((near, round)) = apart(surface, limits, a, b) else {
-                continue;
+            let (near, round) = match apart(surface, limits, a, b) {
+                Gap::Close(near, round) => (near, round),
+                Gap::Far => continue,
+                Gap::Unknown => {
+                    found.unknown.insert([a.net.min(b.net), a.net.max(b.net)]);
+                    continue;
+                }
             };
             let barrier = (a.domain.min(b.domain), a.domain.max(b.domain));
             let place = Place {
@@ -547,7 +585,7 @@ fn over_the_surface(
     let required = cx.param(&META, DISTANCE) * NM_PER_MM;
     let limits = Limits {
         required,
-        slot: (cx.param(&META, SLOT) * NM_PER_MM).min(required / 3.0),
+        slot: slot_from(cx.param(&META, SLOT), cx.param(&META, DISTANCE)) * NM_PER_MM,
     };
     let mut found = Found::default();
     for side in Side::BOTH {
@@ -573,6 +611,19 @@ fn over_the_surface(
              between {one} and {two}; fill the zones and save the board to have them measured",
             and_list(&names),
             cx.units().len(required.round() as i64)
+        ));
+    }
+    if !found.unknown.is_empty() {
+        let name = |net: NetId| cx.board().net(net).name.as_str();
+        let pairs: Vec<String> = found
+            .unknown
+            .iter()
+            .map(|[a, b]| format!("{} to {}", name(*a), name(*b)))
+            .collect();
+        cx.note(format!(
+            "LAY-14: the way along the surface is not judged everywhere for {}: too many holes and cutouts lie \
+             between their copper",
+            first_of(&pairs, PAIRS_MAX)
         ));
     }
     let copper = closest(layout, &mut found);
@@ -688,6 +739,14 @@ mod tests {
         opts.config.set_text("LAY-14.slot", "1.5").unwrap();
         let found = fingerprints_with(&super::Lay14, SCHEMATIC, &opts);
         assert!(found.contains(&"LAY-14:part C2".to_owned()), "{found:?}");
+    }
+
+    #[test]
+    fn a_third_of_the_distance_counts_below_3_mm_alone() {
+        assert_eq!(super::slot_from(1.5, 4.0), 1.5);
+        assert_eq!(super::slot_from(1.5, 3.0), 1.5);
+        assert_eq!(super::slot_from(1.0, 2.4), 2.4 / 3.0);
+        assert_eq!(super::slot_from(0.25, 2.4), 0.25);
     }
 
     #[test]

@@ -439,19 +439,37 @@ fn stepped(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> Op
     )
 }
 
-/// How many copper layers the bend has: what the project states, else the layers with copper in it
-fn layers(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> (usize, Provenance) {
+/// How many copper layers a bend has
+struct Layers {
+    count: usize,
+    /// With the zones that reach into the bend and have no current fill, whose copper may be there
+    at_most: usize,
+    source: Provenance,
+}
+
+/// The copper layers of a bend: what the project states, else the layers with copper in it
+fn layers(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> Layers {
     if let Some(n) = zone.def.layers {
-        return (n as usize, zone.source(cx, "layers"));
+        return Layers {
+            count: n as usize,
+            at_most: n as usize,
+            source: zone.source(cx, "layers"),
+        };
     }
     let tracks = crossings.iter().map(|c| c.track.layer.role);
     let pours = cx
         .pours()
         .iter()
-        .filter(|p| p.filled && p.area.nearest(&zone.area, 0.0).is_some())
-        .map(|p| p.layer.role);
-    let on: BTreeSet<LayerRole> = tracks.chain(pours).collect();
-    (on.len().max(1), from_board(layout))
+        .filter(|p| p.area.nearest(&zone.area, 0.0).is_some());
+    let (filled, open): (Vec<_>, Vec<_>) = pours.partition(|p| p.filled);
+    let mut on: BTreeSet<LayerRole> = tracks.chain(filled.iter().map(|p| p.layer.role)).collect();
+    let count = on.len().max(1);
+    on.extend(open.iter().map(|p| p.layer.role));
+    Layers {
+        count,
+        at_most: on.len().max(1),
+        source: from_board(layout),
+    }
 }
 
 /// A radius below the smallest one for the thickness and the layers
@@ -465,7 +483,11 @@ fn radius(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> Opt
         ));
         return None;
     };
-    let (layers, counted) = layers(cx, layout, zone, crossings);
+    let Layers {
+        count: layers,
+        at_most,
+        source: counted,
+    } = layers(cx, layout, zone, crossings);
     // A bend that does not say how often it moves is held to the smaller radius, which every bend needs
     let is_dynamic = def.flexing == Some(Flexing::Dynamic);
     let ratios = if is_dynamic {
@@ -473,17 +495,28 @@ fn radius(cx: &Ctx, layout: &Layout, zone: &Zone, crossings: &[Crossing]) -> Opt
     } else {
         STATIC_RATIOS
     };
+    let ratio_of = |layers: usize| ratios[layers.clamp(1, ratios.len()) - 1];
     let (ratio, source) = match def.ratio {
         Some(ratio) => (ratio, zone.source(cx, "ratio")),
         None => (
-            ratios[layers.clamp(1, ratios.len()) - 1],
+            ratio_of(layers),
             Provenance::Derived {
                 rule: "IPC-2223".into(),
             },
         ),
     };
     let smallest = ratio * thickness;
-    if def.radius_mm >= smallest * (1.0 - 1e-6) {
+    let is_enough = |smallest: f64| def.radius_mm >= smallest * (1.0 - 1e-6);
+    if is_enough(smallest) {
+        if def.ratio.is_none() && !is_enough(ratio_of(at_most) * thickness) {
+            cx.note(format!(
+                "LAY-40 does not judge the radius of the bend {}: zones without a current fill reach into it, and with \
+                 their copper it may have {at_most} layers, which need a larger radius. Fill the zones and save the \
+                 board, or state `layers` under `[bends.{}]`",
+                zone.name,
+                toml_key(zone.name)
+            ));
+        }
         return None;
     }
     let u = cx.units();
@@ -575,9 +608,10 @@ inventory::submit!(Registered(&Lay40));
 #[cfg(test)]
 mod tests {
     use super::Zone;
-    use crate::RunOptions;
     use crate::project_file::bends::BendDef;
-    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
+    use crate::testing::{design, fingerprints, fingerprints_with, report_with, with_project};
+    use crate::{RunOptions, run_with};
+    use erc_model::layer::kicad;
     use erc_model::pt_mm;
 
     // A two-layer flex with two bends. In `hinge` lie R1, a via of /GND, a change of width of /SIG_B, a slanted piece
@@ -620,6 +654,41 @@ mod tests {
         let noted = |n: &str| n.starts_with("LAY-40 does not judge the radius of the bend hinge");
         assert!(report.notes.iter().any(|n| noted(&n.message)));
         assert_eq!(of_board(&opts), 0);
+    }
+
+    #[test]
+    fn zones_without_a_fill_leave_the_radius_open() {
+        let plane = |layer: &str| erc_model::layout::Zone {
+            name: None,
+            net_name: Some("/GND".into()),
+            layers: kicad::layer_sets(&[layer]),
+            outline: [(100.0, 100.0), (160.0, 100.0), (160.0, 120.0), (100.0, 120.0)]
+                .map(|(x, y)| pt_mm(x, y))
+                .to_vec(),
+            priority: 0,
+            connect_pads: "thermal".into(),
+            clearance: None,
+            min_thickness: None,
+            thermal_gap: None,
+            thermal_bridge_width: None,
+            keepout: Vec::new(),
+            filled: false,
+            fills: Vec::new(),
+        };
+        let mut board = design(SCHEMATIC);
+        let layout = board.boards[0].layout.as_mut().unwrap();
+        layout.zones.extend(["In1.Cu", "In2.Cu"].map(plane));
+        // Enough for two layers, which need 1.2 mm, and not for four, which need 2.4 mm
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.bends.get_mut("hinge").unwrap().radius_mm = 1.5;
+        let noted = |opts: &RunOptions| {
+            let report = run_with(&[&super::Lay40], &board, opts).unwrap();
+            let start = "LAY-40 does not judge the radius of the bend hinge: zones";
+            report.notes.iter().any(|n| n.message.starts_with(start))
+        };
+        assert!(noted(&opts));
+        opts.config.bends.get_mut("hinge").unwrap().layers = Some(2);
+        assert!(!noted(&opts));
     }
 
     #[test]
