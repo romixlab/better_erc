@@ -14,13 +14,15 @@
 
 **What it catches.** An EN pin tied straight to a rail above its absolute maximum, or driven from a rail or GPIO whose high is below the EN high threshold.
 
-**What it leaves out.** A pin without limits in the part data, a rail without a known voltage, and a net that a connector, a zener, a diode or a pin of unknown use also reaches. A pin at 0 V is off on purpose. The high threshold is not judged on an active-low pin, nor on one with an internal pull-up. Above the maximum behind a resistor the finding is an estimate, because a part with an internal clamp may allow it with a limited current.
+Also an enable that is tied or pulled to the level that turns the part off for good, while ICs take their supply from its output and nothing else brings it.
+
+**What it leaves out.** A pin without limits in the part data, a rail without a known voltage, and a net that a connector, a zener, a diode or a pin of unknown use also reaches. A pin held at the level that turns the part off is taken as off on purpose when no IC hangs on the output, when another source may supply the output (a connector, a diode, another regulator), or when an unfitted part on the enable gives another build another level. The high threshold is not judged on an active-low pin, nor on one with an internal pull-up. Above the maximum behind a resistor the finding is an estimate, because a part with an internal clamp may allow it with a limited current.
 
 **Why it matters.** Many regulators have a low-voltage EN (6 V, or Vin + 0.3 V) even when Vin goes much higher; tying EN to Vin is a habit copied from parts whose EN is high-voltage. Above the rating the pin breaks down; below VIH the part never starts or starts at random.
 
 **Example.** An AP64060 with EN tied to VIN is fine, its EN "is a high-voltage pin and can be directly connected to VIN". The same tie on a TLV702 is out of rating above 6 V (EN max is VIN + 0.3 V or 6 V, whichever is smaller); an AOZ1375DI (EN max 6 V) tied to a 20 V VBUS breaks down.
 
-**How to check.** The voltage at the EN pin (the rail from `NET-5` through the resistors in front of the pin, or the driving pin's supply) against the part's EN absolute maximum and VIH (`NET-7`). A maximum relative to the supply (VIN + 0.3 V) is taken with that supply at its own maximum.
+**How to check.** The voltage at the EN pin (the rail from `NET-5` through the resistors in front of the pin, or the driving pin's supply) against the part's EN absolute maximum and VIH (`NET-7`). A maximum relative to the supply (VIN + 0.3 V) is taken with that supply at its own maximum. An enable held off is a warning, because the schematic does not say whether the supply is wanted.
 
 **Fix.** A divider from Vin (which also sets a UVLO, `RAIL-25`), or drive EN from logic of the right level.
 

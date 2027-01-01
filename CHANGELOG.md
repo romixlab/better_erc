@@ -30,6 +30,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A connector finding gives the total clamp current of a part, and says when it is above its limit (BKF-9).
 - A fuse that its current-limited source cannot open is reported (PIN-7).
 - Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
+- An enable held off for good is reported when parts depend on the supply (RAIL-15).
 
 ### Fixed
 
