@@ -197,9 +197,9 @@ fn finding(
     let part = b.pin(pin).part;
     let who = &b.part(part).designator;
     let effects: Vec<&str> = loads.iter().map(|l| l.effect.as_str()).collect();
-    let other = match level {
-        StrapLevel::High => StrapLevel::Low,
-        StrapLevel::Low => StrapLevel::High,
+    let (other, suffix) = match level {
+        StrapLevel::High => (StrapLevel::Low, "with"),
+        StrapLevel::Low => (StrapLevel::High, "without"),
     };
     cx.finding(&META)
         .part(part)
@@ -215,7 +215,7 @@ fn finding(
         ))
         .fact(format!("{} default", b.pin_name(pin)), level.name(), source)
         .fix(format!(
-            "the variant of {who} whose default output is {}, such as the suffix F of ISO77xx for low",
+            "the variant of {who} whose default output is {}, such as an ISO77xx {suffix} the suffix F",
             other.name()
         ))
         .build()
