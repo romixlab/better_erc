@@ -1,4 +1,4 @@
-# `RATE-18` Relay, solenoid or motor current above its driver's rating
+# `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating
 
 <!-- berc:facts (written by `just book`) -->
 
@@ -14,17 +14,21 @@
 
 **Looks at.** Each net between a load and the one thing that switches it. The load is a relay whose coil resistance is in the [part database](../../part-database.md), or a relay, solenoid or motor on a net with `nets.NET.current` in the project file. A stated current wins. Otherwise the current is the highest voltage of the supply over the lowest coil resistance, summed over the coils on the net. It is compared with the continuous current of the transistor (`switch_current_max`), or with the maximum output current of the IC pin (`current_max`). The transistors of a half bridge are judged one by one, and so are those in one package. The check is quiet on a coil with no data, on a driver with no rating, and where two drivers share the load, those of one package included.
 
-**What it catches.** An inductive or high-current load (relay coil, solenoid, motor) driven by something rated for less: a GPIO driving a relay coil directly, a small BJT below the coil current, a driver channel over its per-channel or package rating.
+For a driver array, the currents of all its open-drain outputs are added up and compared with the limit for their sum (`io_sink_total`). A load of unknown current is left out, so the sum is the least it can be.
 
-**Why it matters.** The driver overheats or fails, often slowly: a GPIO driving 70 mA works on the bench and fails in the field. Motors draw several times their running current at start and stall, and a driver sized for running current fails at the first blocked rotor.
+For a relay, the supply across the coil is compared with two figures of the part data. The lowest voltage has to be above the pick-up voltage (`pick_up`) by `pick_up_margin`, 10 % unless the project file says otherwise. The highest voltage must not be above `voltage`. The voltage lost in the driver and the higher resistance of a hot coil are not counted. A coil that is held with a reduced duty cycle can have a higher supply on purpose: waive the finding there.
+
+**What it catches.** An inductive or high-current load (relay coil, solenoid, motor) driven by something rated for less: a GPIO driving a relay coil directly, a small BJT below the coil current, a driver channel over its per-channel or package rating. It also catches a relay of the wrong coil voltage, for example a 5 V relay on 3.3 V or on 12 V.
+
+**Why it matters.** The driver overheats or fails, often slowly: a GPIO driving 70 mA works on the bench and fails in the field. A coil below its pick-up voltage switches on some boards and not on others, and a coil above its highest voltage overheats. Motors draw several times their running current at start and stall, and a driver sized for running current fails at the first blocked rotor.
 
 **Example.** A 5 V relay with a 70 Ω coil (about 71 mA) on an MCU pin rated around 20 mA: the pin's output sags, the relay may not pull in, and the MCU's IO structure is stressed. A ULN2003A channel (500 mA peak per output) handles it, but seven channels at 300 mA together exceed what the package can dissipate.
 
-**How to check.** Follow the load back to its driver. Compute the load current from the coil resistance and the supply, or state it in the project file: for a motor, use the current at start or stall. Compare it with the rating of the transistor, the driver channel or the GPIO. Compare the sum of all channels that are on together with the limit of the package by hand.
+**How to check.** Follow the load back to its driver. Compute the load current from the coil resistance and the supply, or state it in the project file: for a motor, use the current at start or stall. Compare it with the rating of the transistor, the driver channel or the GPIO. Compare the sum of all channels that are on together with the limit of the package. Compare the lowest and the highest voltage of the coil's supply with the relay's pick-up voltage and highest coil voltage.
 
-**Fix.** A transistor or driver rated for the current (with a freewheeling diode for inductive loads), parallel channels where the driver allows, or a load that draws less.
+**Fix.** A transistor or driver rated for the current (with a freewheeling diode for inductive loads), parallel channels where the driver allows, or a load that draws less. For the voltage: a relay with the coil voltage of the supply.
 
-**References.** TI ULN200x datasheet (SLRS027T): 500 mA per output, package dissipation ([ti.com/lit/ds/symlink/uln2003a](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)); AoE3 chapter 2 (BJT switches with inductive loads).
+**References.** ECSS-Q-ST-30-11C Rev.2, 6.25.1 h and i (coil voltage against the pick-up voltage with a margin of 10 %, and against the maximum); TI ULN200x datasheet (SLRS027T): 500 mA per output, package dissipation ([ti.com/lit/ds/symlink/uln2003a](https://www.ti.com/lit/ds/symlink/uln2003a.pdf)); AoE3 chapter 2 (BJT switches with inductive loads).
 
 <!-- berc:generated (written by `just book`) -->
 

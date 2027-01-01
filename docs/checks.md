@@ -594,7 +594,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-15" class="berc-done"></a>🛑 `RATE-15` Inductor saturates below the converter's peak current · impl: mid (CFG-2, CFG-9, RPT-3) · [📖](checks/rate/rate-15.md) <!-- 21 Oct 2026 -->
 - <a id="rate-16" class="berc-in-progress"></a>⚠️ `RATE-16` Ceramic capacitor DC-bias derating ignored · impl: mid (CFG-5, RPT-1) · [📖](checks/rate/rate-16.md) <!-- 21 Oct 2026 -->
 - <a id="rate-17" class="berc-in-progress"></a>⚠️ `RATE-17` Electrolytic or tantalum without derating · impl: mid (NET-5, CFG-5) · [📖](checks/rate/rate-17.md) <!-- 21 Oct 2026 -->
-- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor current above its driver's rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
+- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
 - <a id="rate-19" class="berc-done"></a>⚠️ `RATE-19` Parts on a PD-capable VBUS rated below 22 V · impl: mid (NET-5, CFG-2, CFG-5) · [📖](checks/rate/rate-19.md) <!-- 21 Oct 2026 -->
 - <a id="rate-20" class="berc-in-progress"></a>⚠️ `RATE-20` Bus termination resistors not rated for a bus fault · impl: mid (CFG-2, CFG-5) · [📖](checks/rate/rate-20.md) <!-- 21 Oct 2026 -->
 - <a id="rate-21" class="berc-done"></a>⚠️ `RATE-21` Linear regulator dissipation too high for its package ≈ RATE-6 · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-21.md) <!-- 21 Oct 2026 -->

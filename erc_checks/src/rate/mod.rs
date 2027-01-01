@@ -14,6 +14,7 @@ mod rate_16;
 mod rate_17;
 pub(crate) mod rate_17_capacitors;
 mod rate_18;
+mod rate_18_coil;
 mod rate_18_driver;
 mod rate_19;
 pub(crate) mod rate_2;
