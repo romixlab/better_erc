@@ -133,6 +133,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A changeover switch for a MOSFET gate or a filtered input is no arc risk (DRV-26).
 - The bootstrap capacitor is judged on boards without part data too (DRV-16).
 - The gate rating of one direction is no longer shown as valid for both (DRV-10).
+- The fix for a keyed connector no longer asks for a keyed connector (CONN-18).
 
 ### Fixed
 
