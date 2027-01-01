@@ -14,17 +14,19 @@ name = "better_erc"
 path = "src/main.rs"
 
 [dependencies]
-egui = "0.36"
-eframe = { version = "0.36", default-features = false, features = [
+# The emoji and symbol fonts behind the brand fonts
+egui = { version = "0.38.1", features = ["monochrome_emoji_fonts"] }
+eframe = { version = "0.38.1", default-features = false, features = [
+    "clipboard", # Copy and paste with other programs.
     "default_fonts", # Embed the default egui fonts.
     "wgpu", # Use the wgpu rendering backend (vhrd_egui stack), alternative: "glow".
     "persistence", # Enable restoring app state when restarting the app.
     "wayland", # To support Linux (and CI)
 ] }
 # The curves of the calculations
-egui_plot = { version = "0.37", default-features = false }
+egui_plot = { version = "0.39", default-features = false }
 # The table of rows in the views
-egui_extras = { version = "0.36", default-features = false }
+egui_extras = { version = "0.38.1", default-features = false }
 # The file dialogs, answered on a thread
 rfd = "0.15"
 pollster = "1"
@@ -89,6 +91,6 @@ erc_puck = { path = "../erc_puck", features = ["test-support"] }
 # A drawing sheet template embedded in a schematic, as KiCad writes it
 base64 = "0.22"
 ruzstd = { version = "0.9", default-features = false }
-egui_kittest = { version = "0.36", features = ["eframe", "snapshot", "wgpu"] }
+egui_kittest = { version = "0.38.1", features = ["eframe", "snapshot", "wgpu"] }
 ve_basics = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["test-support"] }
 ve_os = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["fakes"] }

@@ -19,7 +19,7 @@ pub struct Drawn {
 pub(crate) struct Meter(Arc<Mutex<BTreeMap<&'static str, Drawn>>>);
 
 fn place() -> Id {
-    Id::new("paint_canvas meter")
+    Id::unique("paint_canvas meter")
 }
 
 impl Meter {
@@ -36,7 +36,7 @@ impl Meter {
 }
 
 fn sight_place() -> Id {
-    Id::new("paint_canvas sight")
+    Id::unique("paint_canvas sight")
 }
 
 pub(crate) fn keep_sight(ctx: &Context, sight: Sight) {

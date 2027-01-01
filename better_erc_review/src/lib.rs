@@ -2369,15 +2369,17 @@ impl FootprintReview {
                 egui::Frame::popup(ui.style())
                     .inner_margin(16.0)
                     .show(ui, |ui| {
-                        ui.label(RichText::new("The ruler's length").size(16.0));
+                        let title = ui.label(RichText::new("The ruler's length").size(16.0));
                         ui.horizontal(|ui| {
-                            let r = ui.add(
-                                TextEdit::singleline(&mut self.rt.ruler_mm)
-                                    .font(FontId::monospace(40.0))
-                                    .desired_width(200.0)
-                                    .horizontal_align(egui::Align::RIGHT)
-                                    .id(id.with("ruler length")),
-                            );
+                            let r = ui
+                                .add(
+                                    TextEdit::singleline(&mut self.rt.ruler_mm)
+                                        .font(FontId::monospace(40.0))
+                                        .desired_width(200.0)
+                                        .align(egui::Align2::RIGHT_CENTER)
+                                        .id(id.with("ruler length")),
+                                )
+                                .labelled_by(title.id);
                             ui.label(RichText::new("mm").size(40.0));
                             let (enter, esc) = ui.input(|i| {
                                 (
@@ -3419,7 +3421,7 @@ impl FootprintReview {
         if let Some(p) = pointer_page.or(hover_page) {
             self.bring_to_pointer(&resp, p);
         }
-        self.model_menu(&ctx, &resp, pointer_page.or(hover_page), ui.id());
+        self.model_menu(&ctx, &resp, pointer_page.or(hover_page), ui.scope_id());
         // The Select mode: a box let go selects what is in it, a click the piece at the pointer
         if self.tool == Tool::Select {
             if resp.drag_stopped()
@@ -3553,11 +3555,11 @@ impl FootprintReview {
         });
         let page = rect.zip(self.page_image(&ctx, invert));
         if self.model_shown() && self.blinked(&ctx, self.model_views.blink) {
-            self.draw_solid(&painter, canvas, page.clone(), ui.id());
-            self.draw_model_views(&painter, canvas, page.clone(), ui.id());
+            self.draw_solid(&painter, canvas, page.clone(), ui.scope_id());
+            self.draw_model_views(&painter, canvas, page.clone(), ui.scope_id());
         }
         if self.footprint_shown() && self.blinked(&ctx, self.blink) && !self.rt.items.is_empty() {
-            self.draw_footprint(&painter, canvas, page, ui.id());
+            self.draw_footprint(&painter, canvas, page, ui.scope_id());
         }
         // What a press would pick; with the pointer off the canvas, what the keys and the puck act on
         match self.rt.hover_grab {
@@ -3608,7 +3610,7 @@ impl FootprintReview {
             self.draw_centre_snap(&painter, canvas, ctx.input(|i| i.time));
         }
         if self.rt.length_box {
-            self.length_box(&ctx, canvas, ui.id());
+            self.length_box(&ctx, canvas, ui.scope_id());
         }
         // The keys, under the canvas; the ruler step's hint above them
         let mut y = canvas.max.y - 4.0;
@@ -3760,7 +3762,11 @@ impl FootprintReview {
         let r = Align2::LEFT_CENTER
             .anchor_size(label.right_center() + vec2(6.0, 0.0), galley.size())
             .expand(2.0);
-        let resp = ui.interact(r, ui.id().with("measurement note chip"), Sense::click());
+        let resp = ui.interact(
+            r,
+            ui.scope_id().with("measurement note chip"),
+            Sense::click(),
+        );
         let resp = match &why {
             Some(w) => resp.on_hover_text(w),
             None => resp.on_hover_text(format!(
@@ -3768,9 +3774,7 @@ impl FootprintReview {
                 self.rt.measure_count + 1
             )),
         };
-        resp.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), &text)
-        });
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, why.is_none(), &text));
         let bg = match (&why, resp.hovered()) {
             (Some(_), _) => Color32::from_gray(150),
             (None, true) => Color32::from_rgb(140, 255, 160),
@@ -3896,9 +3900,9 @@ impl FootprintReview {
             .anchor_size(label.right_center() + vec2(6.0, 0.0), galley.size())
             .expand(2.0);
         let resp = ui
-            .interact(r, ui.id().with("dimension chip"), Sense::click())
+            .interact(r, ui.scope_id().with("dimension chip"), Sense::click())
             .on_hover_text("the number the drawing prints for this dimension: sets the scale");
-        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &text));
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &text));
         let bg = if resp.hovered() {
             Color32::from_rgb(255, 200, 80)
         } else {

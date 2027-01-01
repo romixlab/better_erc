@@ -20,7 +20,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `IO-3` no longer lists an inverting regulator, whose ground pin is on its negative output, as held off.
 - `BAT-8` no longer follows a supply backwards through a diode to a backup cell.
 - Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
-- Part data: EPC2001C, and the undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - DRV-26 finds changeover contacts that switch a load between a supply and ground.
 - DRV-25 holds the load of a relay contact against its ratings and its smallest current.
 - DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
@@ -63,7 +62,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A fuse that its current-limited source cannot open is reported (PIN-7).
 - Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
 - An enable held off for good is reported when parts depend on the supply (RAIL-15).
+
 ### Fixed
+
 - A line into a bus transceiver with a direction pin no longer counts as an output that reaches no input (WIRE-13).
 - A pin drawn twice on two nets is reported on its pad, also with a pin map (LIB-16).
 - RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
@@ -152,9 +153,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The fix for a keyed connector no longer asks for a keyed connector (CONN-18).
 - An audio power amplifier no longer counts as a sensitive input near an unshielded inductor (PAS-32).
 - A relay above its recommended coil voltage is no longer said to exceed what the coil may see (RATE-18).
-
-### Fixed
-
 - The bridge of a converter or a class-D amplifier is not taken for a motor bridge (DRV-24).
 - A changeover switch with only a debounce capacitor and resistors on it is not reported (DRV-26).
 - A relay contact below its smallest current is a candidate above the voltage the datasheet gives it at (DRV-25).
@@ -166,11 +164,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Capacitors on PIC programming pins count only where the connector carries MCLR too (DBG-28).
 - The TDO to TDI link inside a JTAG chain no longer counts as a debug port not brought out (DBG-1).
 - A pin of the module's own flash tied to a rail or ground is one finding (MUX-9, SHORT-6).
-
-### Fixed
-
 - Oscillator pins named `XIN/PB9` and `XTAL_P`, `XTAL_N` are read as crystal pins (CLK-10).
 - USB 3 Type-A and Type-B connectors of the KiCad library are read as USB connectors (HS-1, HS-12).
+- The app uses egui 0.38.1 and the vhrd_egui of 1 Jan 2027: a button that is on is light.
 
 ## [0.37.0] - 2026-12-31
 

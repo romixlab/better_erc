@@ -103,10 +103,10 @@ fn an_entry_shows_all_it_has() {
             .with_size(egui::vec2(700.0, 760.0))
             .with_theme(theme)
             .wgpu()
+            .with_context_setup(ve_theme::setup)
             .build_ui(move |ui| {
                 detail::entry(ui, &Focus::default(), &entry, &mut Vec::new());
             });
-        ve_theme::setup(&h.ctx);
         h.run();
         h.snapshot(format!("calc_entry_{theme:?}").to_lowercase());
         results.extend(h.take_snapshot_results());
@@ -271,6 +271,7 @@ fn the_selected_net_fills_the_field_of_a_net() {
     let mut h = Harness::builder()
         .with_size(egui::vec2(500.0, 260.0))
         .wgpu()
+        .with_context_setup(ve_theme::setup)
         .build_ui_state(
             move |ui, (given, typed): &mut (Given, inputs::Typed)| {
                 let of = (&drawn, &Scope::Workspace);
@@ -278,7 +279,6 @@ fn the_selected_net_fills_the_field_of_a_net() {
             },
             (Given::new(), inputs::Typed::new()),
         );
-    ve_theme::setup(&h.ctx);
     h.run();
     h.get_by_label("Use the selected net").click();
     h.run();

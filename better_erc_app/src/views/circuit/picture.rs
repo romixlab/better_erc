@@ -5,7 +5,7 @@ use better_erc::model::geometry::Dir;
 use better_erc::workspace::query::{CircuitPicture, WayState};
 use circuit_draw::{Colours, ElementState, Fold, Layout, Look, Placed, Side, Sides};
 use circuit_model::id::ObjectId;
-use egui::{Color32, Id, Response, Sense, Ui, Vec2, WidgetInfo, WidgetType};
+use egui::{Color32, Id, Response, Role, Sense, Ui, Vec2, WidgetInfo};
 use paint_canvas::{Canvas, PanWith, Sight};
 use paint_list::{Color, Layer, Typesetter};
 use std::collections::BTreeSet;
@@ -182,7 +182,7 @@ pub(crate) fn show(
     place: Place,
     more: impl FnOnce(&mut Ui),
 ) {
-    let id = ui.id().with("circuit picture");
+    let id = ui.scope_id().with("circuit picture");
     let kept = ui.data(|d| d.get_temp::<Kept>(id));
     let kept = kept.filter(|k| Arc::ptr_eq(&k.drawn.of.circuit, &of.circuit));
     // Above the picture: a high one leaves the panel at the bottom
@@ -259,7 +259,7 @@ fn canvas(
 ) -> Vec<ObjectId> {
     let (rect, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
     let name = format!("Circuit inside {part}");
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, true, &name));
+    response.widget_info(|| WidgetInfo::labeled(Role::Image, true, &name));
     if response.double_clicked() {
         kept.canvas.fit();
     }
@@ -329,7 +329,7 @@ fn header(ui: &Ui, id: Id, sight: &Sight, fold: &Fold) -> Option<Response> {
     };
     let response = ui.interact(rect, id.with(fold.repeat.0), sense);
     let name = format!("{} channels, {does}", fold.channels);
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, fold.can_fold, &name));
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, fold.can_fold, &name));
     if response.hovered() || response.has_focus() {
         let stroke = ui.visuals().widgets.hovered.bg_stroke;
         ui.painter()

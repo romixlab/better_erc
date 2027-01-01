@@ -1388,8 +1388,11 @@ pub(super) mod tests {
             .renderer(egui_kittest::wgpu::WgpuTestRenderer::from_render_state(
                 rs.clone(),
             ))
+            .with_context_setup(crate::tests::app_fonts)
             .build_ui_state(
-                move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp model views real")),
+                move |ui, state: &mut FootprintReview| {
+                    state.ui(ui, Id::unique("fp model views real"))
+                },
                 FootprintReview::with(settings, Arc::new(|_: &str| {})),
             );
         blend::register(&h.ctx, &rs, 1, None);

@@ -39,7 +39,7 @@ pub(super) fn id(ui: &Ui, row: &Row) -> Id {
 
 /// Where the generation of the project is kept that the last edit was asked for
 fn sent(row: &Row) -> Id {
-    Id::new(("waive_sent", &row.found.project))
+    Id::unique(("waive_sent", &row.found.project))
 }
 
 /// Asks for `edits` of the project file, and has the buttons of every finding of the project off until it is read again

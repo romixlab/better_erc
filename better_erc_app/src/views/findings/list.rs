@@ -55,6 +55,7 @@ pub(super) fn show(
         open.or_else(|| lines.iter().position(|l| selected(l).is_some()))
     };
     let mut table = TableBuilder::new(ui)
+        .edge_margin(crate::draw::TABLE_EDGE)
         .striped(false)
         .auto_shrink(false)
         .sense(Sense::click())

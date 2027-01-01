@@ -43,7 +43,7 @@ pub const PADS_MESH: usize = 1;
 
 /// The app's wgpu render state, for views made later than the app (the review tab makes its view on first use)
 fn render_state_id() -> Id {
-    Id::new("footprint review: wgpu render state")
+    Id::unique("footprint review: wgpu render state")
 }
 
 /// Keeps the app's wgpu render state in `ctx` for the 3D view
@@ -1440,8 +1440,9 @@ pub(super) mod tests {
             .renderer(egui_kittest::wgpu::WgpuTestRenderer::from_render_state(
                 rs.clone(),
             ))
+            .with_context_setup(crate::tests::app_fonts)
             .build_ui_state(
-                move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp model gpu")),
+                move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp model gpu")),
                 FootprintReview::with(settings, Arc::new(|_: &str| {})),
             );
         register(&h.ctx, &rs);
@@ -1702,6 +1703,9 @@ pub(super) mod tests {
         assert_eq!(cam(&h).projection, ve_view3d::Projection::Perspective);
         let height = h.state().rt.canvas.height();
         let scale = cam(&h).points_per_unit(height);
+        // Below the edge of the panel
+        h.get_by_label("Orthographic").scroll_to_me();
+        h.run();
         h.get_by_label("Orthographic").click();
         h.run();
         h.run();

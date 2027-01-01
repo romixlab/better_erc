@@ -114,6 +114,7 @@ fn a_click_far_down_the_list_leaves_it_in_place() {
         delta: egui::vec2(0.0, -600.0),
         phase: egui::TouchPhase::Move,
         modifiers: egui::Modifiers::NONE,
+        source: egui::MouseWheelSource::Unknown,
     });
     // A tooltip would be among the labels
     h.remove_cursor();

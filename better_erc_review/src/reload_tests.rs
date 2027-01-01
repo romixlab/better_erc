@@ -113,8 +113,9 @@ fn harness(name: &'static str, watch: bool) -> Harness<'static, FootprintReview>
     state.rt.watch_files = watch;
     Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new(name)),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique(name)),
             state,
         )
 }
