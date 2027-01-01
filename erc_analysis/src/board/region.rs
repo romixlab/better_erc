@@ -159,6 +159,15 @@ impl Region {
             .collect()
     }
 
+    /// How far two areas are apart, nm; 0 where they share area or touch
+    pub fn apart(&self, other: &Region) -> f64 {
+        other
+            .loops
+            .iter()
+            .map(|corners| self.gap(corners))
+            .fold(f64::INFINITY, f64::min)
+    }
+
     /// How far a piece of copper or another outline, given by its corners, is from this area at the least, nm; 0 where
     /// they meet
     pub fn gap(&self, corners: &[Pt]) -> f64 {
@@ -368,6 +377,8 @@ mod tests {
         let gap = |x: f64| body.gap(&pad(x).map(|(x, y)| pt_mm(x, y)));
         assert!((gap(2.7) - 7e5).abs() < 1.0);
         assert_eq!(gap(1.5), 0.0);
+        assert!((body.apart(&square(2.3, 0.0, 1.0)) - 3e5).abs() < 1.0);
+        assert_eq!(body.apart(&square(0.5, 0.5, 1.0)), 0.0);
         let around = [(-1.0, -1.0), (3.0, -1.0), (3.0, 3.0), (-1.0, 3.0)];
         assert_eq!(body.gap(&around.map(|(x, y)| pt_mm(x, y))), 0.0);
     }
