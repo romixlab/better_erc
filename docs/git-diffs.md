@@ -21,7 +21,7 @@ To see what changed in the circuit instead, such as nets, parts, and findings be
     *.circuit   diff=kicad
     ```
 
-The stored files do not change: only what git shows you does. [Getting started](start.md) covers installing `berc`.
+The stored files do not change: only what git shows you does. [Installation](install.md) covers installing `berc`.
 
 ## What a diff looks like
 

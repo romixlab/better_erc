@@ -72,7 +72,7 @@ A board that already has findings would fail the job from the first day. A basel
 The report then marks each finding new or unchanged, and lists the baseline's findings that are gone as fixed:
 
 ```text
-0 errors, 1 warning, 0 suggestions, 0 info, 0 candidates · baseline: 0 new, 1 unchanged, 0 fixed · checks: 8 ran, 0 not run, 458 planned · 0 ms
+0 errors, 1 warning, 0 suggestions, 0 info, 0 candidates · baseline: 0 new, 1 unchanged, 0 fixed · checks: 8 ran, 0 not run, 1 planned · 90 ms
 ```
 
 Findings are matched by board and fingerprint: the check ID and the names of the nets and parts involved. Moving parts or redrawing a sheet keeps a finding unchanged; renaming its subjects makes it new.
@@ -81,10 +81,15 @@ Findings are matched by board and fingerprint: the check ID and the names of the
 
 A check that lacks data does not run, and by default that does not fail the job. When a board must always be checked with its layout, say so:
 
+<!-- berc:run fixed | berc check sensor_node --require layout | from berc: error -->
+
 ```console
-$ berc check hw/board --require layout
-berc: error: required layout not available on board: no layout: import the project with its .kicad_pcb
+$ berc check sensor_node --require layout
+...
+berc: error: required layout not available on sensor_node: no layout: import the project with its .kicad_pcb
 ```
+
+<!-- berc:run-end -->
 
 The exit code is then 3. `--require` takes need names, repeated or comma-separated:
 
@@ -113,21 +118,34 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 
 In SARIF, each catalogue check is one rule, and each finding is a result located at the schematic file and the line of its symbol, or at the file alone where no line is known. Severities map as error to `error`, warning to `warning` and suggestion to `note`.
 
-Text and Markdown show findings of one check that say the same as one block or table row, with every finding named in it, and a finding that [follows from another](start.md#when-one-mistake-causes-several-findings) under its cause. JSON and SARIF list every finding by itself, since scripts, baselines and code scanning read them. There a consequence carries `folded_into`, the check, fingerprint and id of its cause, and a finding raised by a consequence carries `own_severity`, what its own check gave it. The counts in `summary` leave the consequences out; `folded` says how many there are.
+Text and Markdown show findings of one check that say the same as one block or table row, with every finding named in it, and a finding that [follows from another](first/report.md#when-one-mistake-causes-several-findings) under its cause. JSON and SARIF list every finding by itself, since scripts, baselines and code scanning read them. There a consequence carries `folded_into`, the check, fingerprint and id of its cause, and a finding raised by a consequence carries `own_severity`, what its own check gave it. The counts in `summary` leave the consequences out; `folded` says how many there are.
 
 The exit code judges every finding by its own severity, under a cause or not, and a baseline compares every finding.
 
 The Markdown summary starts with the counts and a table of the findings, and folds the notes into a `<details>` block:
 
-```text
+<!-- berc:run fixed | berc check sensor_node --only PIN-3 --format md -->
+
+```console
+$ berc check sensor_node --only PIN-3 --format md
 ### better_erc: 0 errors, 1 warning, 0 suggestions
 
-**board** (kicad: 1 sheets, 4 parts, 23 nets)
+**sensor_node** (kicad: 4 sheets, 29 parts, 45 nets)
 
 | | Check | Finding | Subjects |
 |---|---|---|---|
-| ⚠️ | `I2C-9` `#ttq` | I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ<br>Fix: pick a value inside the window for the bus voltage and mode (TI SLVA689) | net /SCL, net /SDA, part R301, part R302 |
+| ⚠️ | `PIN-3` `#zk0` | J2.1 (Pin_1) and J3.1 (Pin_1) hand +3V3 out to the connectors directly: a short there pulls down the rail U3 and U4 run from<br>Fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs | net +3V3, pin J2.1, pin J3.1<br><sub>related: part U3, part U4</sub> |
+
+<details><summary>Notes (1)</summary>
+
+- coverage sensor_node: part classes: 28 of 29 parts have a class from the library symbol or its description (1 by designator prefix, assumed; 0 unknown); checks ran on those
+
+</details>
+
+<sub>better_erc 0.38.0 · checks: 1 ran, 0 not run, 1 planned · `berc explain ID` for any check</sub>
 ```
+
+<!-- berc:run-end -->
 
 ## Settings for one run
 
@@ -161,6 +179,6 @@ berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
 | `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check that say the same are one block |
-| `--linked` | list what the linked boards have [by themselves](part-internals.md#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
+| `--linked` | list what the linked boards have [by themselves](linked-boards.md#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
 
 In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.

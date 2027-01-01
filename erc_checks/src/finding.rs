@@ -112,6 +112,10 @@ pub struct Finding {
     /// folds those in and empties the list, so a report never has it
     #[serde(skip)]
     pub covers: Vec<Vec<SubjectRef>>,
+    /// The checks whose finding on the same net settles this one when it is corrected, as
+    /// [`FindingBuilder::settled_by`] said; only what folds the findings under their causes reads it
+    #[serde(skip)]
+    pub settled_by: Vec<&'static str>,
     /// New or unchanged against the baseline, when the run was compared with one ([`crate::Report::compare`])
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub baseline: Option<BaselineState>,
@@ -285,6 +289,8 @@ pub struct FindingBuilder<'c, 'a> {
     keys: Vec<String>,
     /// What [`Finding::covers`] names
     covers: Vec<Vec<Subject>>,
+    /// What [`Finding::settled_by`] names
+    settled_by: Vec<&'static str>,
     states: Vec<String>,
     follows: Vec<Fact>,
 }
@@ -307,6 +313,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             inputs: Vec::new(),
             keys: Vec::new(),
             covers: Vec::new(),
+            settled_by: Vec::new(),
             states: Vec::new(),
             follows: Vec::new(),
         }
@@ -422,6 +429,13 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
     /// in, on exactly these subjects, and never a more severe finding. Out of the fingerprint.
     pub fn covers(mut self, subjects: impl IntoIterator<Item = Subject>) -> Self {
         self.covers.push(subjects.into_iter().collect());
+        self
+    }
+
+    /// Correcting a finding of `check` on the same net settles this one too. For the pairs of checks where this is so
+    /// of some findings only ([`crate::cause::Consequence::when_said`]).
+    pub fn settled_by(mut self, check: &'static str) -> Self {
+        self.settled_by.push(check);
         self
     }
 
@@ -624,6 +638,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
                 .iter()
                 .map(|set| set.iter().map(|s| subject_ref(board, *s)).collect())
                 .collect(),
+            settled_by: self.settled_by,
             baseline: None,
             input_hash: (!self.inputs.is_empty()).then(|| input_hash(&self.inputs)),
             waiver: None,

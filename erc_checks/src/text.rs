@@ -15,6 +15,22 @@ pub(crate) fn designators(cx: &Ctx, parts: impl IntoIterator<Item = PartId>) -> 
     and_list(&names)
 }
 
+/// A line of a page with the text of each Markdown link alone: `[the rails](rail-1.md)` is `the rails`
+pub(crate) fn without_links(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(middle) = rest.find("](") {
+        let (Some(start), Some(end)) = (rest[..middle].rfind('['), rest[middle..].find(')')) else {
+            break;
+        };
+        out.push_str(&rest[..start]);
+        out.push_str(&rest[start + 1..middle]);
+        rest = &rest[middle + end + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// `U1.3 (VDD), U1.7 (VDDA)`: pins with their names
 pub(crate) fn pin_list(cx: &Ctx, pins: &[PinId]) -> String {
     let b = cx.board();
@@ -74,5 +90,19 @@ pub(crate) fn time(seconds: f64) -> String {
         format!("{value:.1} {unit}")
     } else {
         format!("{value:.0} {unit}")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn links_leave_their_text() {
+        assert_eq!(
+            without_links("pins in [the circuit](../a.md) and the [part data](b.md#c), [x] (y)"),
+            "pins in the circuit and the part data, [x] (y)"
+        );
+        assert_eq!(without_links("no link ]( here"), "no link ]( here");
     }
 }

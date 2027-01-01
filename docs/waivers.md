@@ -6,21 +6,20 @@ The first answer to a finding is a better design. A waiver is for what holds on 
 
 ## Waive a finding
 
-Every finding in a text report has a finding id, such as `#ttq`. Pass that id to `berc waive` with a reason:
+Every finding in a text report has a finding id, such as `#zk0`. Pass that id to `berc waive` with a reason. This is the finding of the [demo board](start.md#get-the-demo-boards) about its connectors:
 
-```console
-$ berc waive hw/board '#ttq' --reason "Fast-mode Plus bus, 1 kΩ by design" --expires 2027-06-30
-waived I2C-9:net /SCL|net /SDA|part R301|part R302 in ./board.berc.toml
+```sh
+berc waive sensor_node '#zk0' --reason "Both connectors are inside the closed housing" --expires 2027-06-30
 ```
 
-`berc waive` checks the design first, picks the finding and appends a waiver to the [project file](project-file.md). It creates `<name>.berc.toml` when there is none, and leaves the rest of the file as it is:
+`berc waive` checks the design first, picks the finding, and appends a waiver to the [project file](project-file.md). It creates `<name>.berc.toml` when there is none, and leaves the rest of the file as it is:
 
 ```toml
 [[waiver]]
-fingerprint = "I2C-9:net /SCL|net /SDA|part R301|part R302"
+fingerprint = "PIN-3:net +3V3|pin J2.1|pin J3.1"
 who = "Jane Doe"
-date = 2026-11-29
-reason = "Fast-mode Plus bus, 1 kΩ by design"
+date = 2027-01-01
+reason = "Both connectors are inside the closed housing"
 expires = 2027-06-30
 ```
 
@@ -30,15 +29,21 @@ expires = 2027-06-30
 
 The next run still shows the finding, marked `[waived]`, with who accepted it and why:
 
-```text
-I2C - I2C
-  warning    I2C-9 #ttq     I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ [waived]
-                            net /SCL, net /SDA, part R301, part R302
-                            ...
-                            waived by Jane Doe on 2026-11-29: Fast-mode Plus bus, 1 kΩ by design
+<!-- berc:run waived | berc check sensor_node --only PIN-3 | from PIN - | to Notes -->
 
-0 errors, 0 warnings, 0 suggestions, 0 info, 0 candidates, 1 waived · checks: 8 ran, 0 not run, 458 planned · 0 ms
+```console
+$ berc check sensor_node --only PIN-3
+...
+PIN - Power input and output protection
+  warning    PIN-3 #zk0     J2.1 (Pin_1) and J3.1 (Pin_1) hand +3V3 out to the connectors directly: a short there pulls down the rail U3 and U4 run from [waived]
+                            net +3V3, pin J2.1, pin J3.1
+                            related: part U3, part U4
+                            fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
+                            waived by Jane Doe on 2027-01-01: Both connectors are inside the closed housing
+...
 ```
+
+<!-- berc:run-end -->
 
 A waived finding does not count in the error and warning totals and does not fail the run; the summary counts it as waived. SARIF marks it as an accepted external suppression.
 
@@ -62,7 +67,7 @@ In the host's file, a waiver of a finding on a linked board needs its `board`, b
 
 ## Causes and consequences
 
-A finding shown [under its cause](start.md#when-one-mistake-causes-several-findings) has a fingerprint and an id of its own, and is waived like any other. It then stays under its cause and no longer raises the severity.
+A finding shown [under its cause](first/report.md#when-one-mistake-causes-several-findings) has a fingerprint and an id of its own, and is waived like any other. It then stays under its cause and no longer raises the severity.
 
 Waiving the cause does not waive its consequences. They appear as findings of their own, since accepting a rail's name does not accept a regulator without headroom.
 
@@ -78,6 +83,19 @@ The finding id is the shortest way to name a finding, but there are two others:
 When several findings match, `berc waive` refuses and lists them. `--all` waives every finding that matches instead. `--variant V` picks the finding in a variant.
 
 ## When a waiver stops applying
+
+```mermaid
+stateDiagram-v2
+    [*] --> Applied: berc waive
+    Applied --> Stale: a value that it judged changes
+    Applied --> Expired: its last day is over
+    Applied --> Unmatched: the finding is gone
+    Stale --> Applied: waive again
+    Expired --> Applied: waive again
+    Unmatched --> [*]: remove the waiver
+```
+
+While a waiver is stale or expired, its finding counts again.
 
 A waiver is keyed on the finding's fingerprint: the check ID and the sorted names of its subjects. The fingerprint does not change when a sheet is redrawn or parts move, only when the subjects change.
 

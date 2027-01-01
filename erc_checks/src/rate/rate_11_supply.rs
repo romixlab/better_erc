@@ -5,6 +5,7 @@
 use super::rate_11_drop::SeriesDrop;
 use crate::component::SAME_REL;
 use crate::meta::{CheckMeta, Severity};
+use crate::rail::rail_2::Wanted;
 use crate::{Ctx, Finding};
 use erc_analysis::pins::PinUse;
 use erc_analysis::power_tree::{ConverterKind, Span};
@@ -223,38 +224,63 @@ pub(crate) fn supplies(cx: &Ctx, part: PartId) -> Vec<Supply> {
         .collect()
 }
 
+fn above(limits: &Limits, volts: Span) -> Option<Miss<'_>> {
+    let over = |limit: &&Limit| volts.max > limit.volts * (1.0 + SAME_REL);
+    if let Some(limit) = limits.abs_max.as_ref().filter(over) {
+        return Some(Miss {
+            broken: Broken::AbsMax,
+            limit,
+            severity: Severity::Error,
+        });
+    }
+    let limit = limits.operating_max.as_ref().filter(over)?;
+    Some(Miss {
+        broken: Broken::OperatingMax,
+        limit,
+        severity: Severity::Warning,
+    })
+}
+
+fn below(limits: &Limits, volts: Span) -> Option<Miss<'_>> {
+    let under = |volts: f64, limit: &Limit| volts < limit.volts * (1.0 - SAME_REL);
+    let limit = limits.min.as_ref()?;
+    under(volts.min, limit).then(|| Miss {
+        broken: Broken::Minimum,
+        limit,
+        severity: if under(volts.nominal, limit) {
+            Severity::Error
+        } else {
+            Severity::Warning
+        },
+    })
+}
+
 impl Supply {
+    /// Whether the part's range suits the voltage that the project file or the name gives its supply net, with the
+    /// tolerance the net has now: then what is wrong is the voltage and not the part
+    fn suits_as_meant(&self, cx: &Ctx) -> bool {
+        let Some(meant) = Wanted::of(cx, self.net).map(|w| w.span()) else {
+            return false;
+        };
+        if self.ground.is_some() || self.volts.nominal <= 0.0 {
+            return false;
+        }
+        let volts = Span {
+            min: meant.min * self.volts.min / self.volts.nominal,
+            nominal: meant.nominal,
+            max: meant.max * self.volts.max / self.volts.nominal,
+        };
+        above(&self.limits, volts).is_none() && below(&self.limits, volts).is_none()
+    }
+
     /// The highest voltage above the absolute maximum, an error, else above the operating range
     pub fn above(&self) -> Option<Miss<'_>> {
-        let over = |limit: &&Limit| self.volts.max > limit.volts * (1.0 + SAME_REL);
-        if let Some(limit) = self.limits.abs_max.as_ref().filter(over) {
-            return Some(Miss {
-                broken: Broken::AbsMax,
-                limit,
-                severity: Severity::Error,
-            });
-        }
-        let limit = self.limits.operating_max.as_ref().filter(over)?;
-        Some(Miss {
-            broken: Broken::OperatingMax,
-            limit,
-            severity: Severity::Warning,
-        })
+        above(&self.limits, self.volts)
     }
 
     /// The lowest voltage below the operating range: an error when the nominal voltage is below it too
     pub fn below(&self) -> Option<Miss<'_>> {
-        let under = |volts: f64, limit: &Limit| volts < limit.volts * (1.0 - SAME_REL);
-        let limit = self.limits.min.as_ref()?;
-        under(self.volts.min, limit).then(|| Miss {
-            broken: Broken::Minimum,
-            limit,
-            severity: if under(self.volts.nominal, limit) {
-                Severity::Error
-            } else {
-                Severity::Warning
-            },
-        })
+        below(&self.limits, self.volts)
     }
 
     pub fn finding(&self, cx: &Ctx, meta: &'static CheckMeta, miss: &Miss, fix: &str) -> Finding {
@@ -326,6 +352,9 @@ impl Supply {
             .filter(|w| w.source.is_estimate())
         {
             f = f.fact(format!("{pin} use"), "supply", what.source.clone());
+        }
+        if self.suits_as_meant(cx) {
+            f = f.settled_by("RAIL-2");
         }
         f.fact(
             limit,

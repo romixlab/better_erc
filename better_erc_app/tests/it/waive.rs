@@ -1,11 +1,12 @@
 //! Waiving a finding from the Findings page (CFG-3).
 
-use crate::support::{SENSORS_OFF, app, copy, options, sensors_off_and, settle, settle_until};
+use crate::support::{
+    SENSORS_OFF, app, copy, fill, options, sensors_off_and, settle, settle_until,
+};
 use better_erc::checks::project_file::waiver::Waiver;
 use better_erc::workspace::Snapshot;
 use better_erc_app::BetterErcApp;
 use better_erc_app::views::FindingsView;
-use egui::Key;
 use egui::accesskit::Role;
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -57,21 +58,6 @@ fn open_copy(scratch: &str, project_file: &str) -> (App, PathBuf) {
 
 fn click(h: &mut App, label: &str) {
     h.get_by_label(label).click();
-    settle(h);
-}
-
-/// Types `text` in place of what the field has: the name is at first that of this machine's git
-fn fill(h: &mut App, field: &str, text: &str) {
-    // The tooltip of a button says its name again
-    h.remove_cursor();
-    h.get_by_label(field).focus();
-    h.run();
-    h.key_press_modifiers(egui::Modifiers::COMMAND, Key::A);
-    h.key_press(Key::Backspace);
-    h.run();
-    if !text.is_empty() {
-        h.get_by_label(field).type_text(text);
-    }
     settle(h);
 }
 

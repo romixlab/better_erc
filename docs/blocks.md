@@ -2,7 +2,12 @@
 
 A schematic of 20 sheets shows every resistor, but it does not show at a glance what the board does. The block diagram draws the whole design on one page as blocks with the connections between them. It answers the first questions about an unknown board: which controller it has, where its power comes from, and what is connected to what.
 
-The diagram is made from the schematic, so there is nothing to draw and nothing to keep up to date. The app shows it on its Blocks page, and `berc blocks` prints it as text or JSON. When a design consists of several [linked boards](part-internals.md#link-a-board-of-your-own), all of them are in the same diagram, each in a frame of its own.
+The diagram is made from the schematic, so there is nothing to draw and nothing to keep up to date. The app shows it on its Blocks page, and `berc blocks` prints it as text or JSON. When a design consists of several [linked boards](linked-boards.md), all of them are in the same diagram, each in a frame of its own.
+
+![The Blocks page with the two demo boards](assets/app/blocks-light.png#only-light)
+![The Blocks page with the two demo boards](assets/app/blocks-dark.png#only-dark)
+
+On the [demo boards](start.md#get-the-demo-boards), the diagram says at once that a controller reads a sensor over I2C, that USB feeds the board, and that the same I2C bus goes on to the display board.
 
 ## What a block shows
 
@@ -84,16 +89,29 @@ A kind or a text that you write there replaces the one that is found. [Name the 
 
 Give `berc blocks` a directory with one design in it, or a design file. The default is the current directory:
 
+<!-- berc:run fixed | berc blocks sensor_node --level functions | to Sensors -->
+
 ```console
-$ berc blocks hw/board --level functions
+$ berc blocks sensor_node --level functions
 Controllers (1)
-  U1 STM32F072CBT6                  STM32 controller with CAN and I2C
-      14 parts; takes +3V3; to U3 (CAN), U4 (I2C)
+  U3 STM32G0B1KBT6                  STM32 controller with USB and I2C
+      5 parts; takes +3V3; to J1 (USB), J2 (SWD, NRST_N), J3 (I2C, BL_PWM), U1 (USB), U2 (PG_3V3), U4 (I2C, LIGHT_INT_N)
 
 Supplies (1)
-  U2 TLV70233DBVR                   LDO 5 V to 3.3 V, 300 mA
-      3 parts; makes +3V3; takes +5V
+  U2 TPS62130RGTR                   Buck 5 V to 3.307 V
+      11 parts; makes +3V3; takes +5V_FUSED; to U3 (PG_3V3)
+
+Connectors (3)
+  J1 USB4105-GR-A                   USB-C, 5 V in
+      5 parts; makes +5V_FUSED, +5V_USB; to U1 (2 signals), U3 (USB)
+  J2 SWD                            SWD/JTAG and 3.307 V out
+      takes +3V3; to U3 (SWD, NRST_N)
+  J3 Display                        I2C and 3.307 V out
+      3 parts; takes +3V3; to U3 (I2C, BL_PWM)
+...
 ```
+
+<!-- berc:run-end -->
 
 The blocks are grouped by kind. The first line of a block has its title and what it does. The second line has these items, separated by semicolons:
 

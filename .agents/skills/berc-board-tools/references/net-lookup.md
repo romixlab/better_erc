@@ -2,36 +2,36 @@
 
 <!-- berc:from page net-lookup.md -->
 
-A question about a schematic often starts with one signal: what is `USB_VBUS_S` for, which part drives it, and does it cross from one supply rail to another? `berc net` answers this in one screen. It finds the net by any name you know, lists every pin on it, and follows the resistors and capacitors on it to the nets behind them. `berc part` does the same for one part: each of its pins with the net it is on and where that net goes.
+A question about a schematic often starts with one signal: what is `FB_BUCK` for, which part drives it, and does it cross from one supply rail to another? `berc net` answers this in one screen. It finds the net by any name you know, lists every pin on it, and follows the resistors and capacitors on it to the nets behind them. `berc part` does the same for one part: each of its pins with the net it is on and where that net goes.
 
 Both commands read the design the way `berc check` reads it, and they run no check unless you ask for findings. A large board answers in a few seconds.
 
 ## Asking about a net
 
-Give the command a name and the design. The design is a directory with one design in it, or a design file, and defaults to the current directory:
+Give the command a name and the design. The design is a directory with one design in it, or a design file, and defaults to the current directory. This is the feedback net of the converter on the [demo board](https://berc.vhrd.tech/start/#get-the-demo-boards):
 
 ```console
-$ berc net VBUS_SENSE hw/board
-/VBUS_SENSE  signal
-  names   VBUS_SENSE  local  / x4
-  sheets  /
+$ berc net FB_BUCK sensor_node
+/USB and power/FB_BUCK  signal
+  names   FB_BUCK  local  /USB and power/
+  sheets  /USB and power/
 
-pins (4)
-  IC       U1.3  PA0 (PA0/ADC1_IN1)  bidirectional  STM32  MCU  /
-  passive  C1.1                      passive        100n        /
-           R1.2                      passive        10K         /
-           R2.1                      passive        20K         /
+pins (3)
+  IC       U2.5  FB  input    TPS62130RGTR  buck regulator  /USB and power/
+  passive  R3.2      passive  470k                          /USB and power/
+           R4.1      passive  150k                          /USB and power/
 
 through passives (depth 1)
-  ├─ C1 100n capacitor, filter -> GND (ground)
-  ├─ R1 10K resistor, divider top -> +5V (rail 5 V)
-  │  =  J1.1  Pin_1  passive  Header
-  └─ R2 20K resistor, divider bottom -> GND (ground)
+  ├─ R3 470k resistor, divider top -> +3V3 (rail 3.3 V)
+  │  =  U2.14  VOS    input    TPS62130RGTR  buck regulator
+  │  =  J2.1   Pin_1  passive  SWD
+  │  =  J3.1   Pin_1  passive  Display
+  └─ R4 150k resistor, divider bottom -> GND (ground)
 
-divider  R1 10K from +5V, R2 20K to GND: ratio 0.667, 3.333 V
+divider  R3 470k from +3V3, R4 150k to GND: ratio 0.242, 798.387 mV
 
 rails
-  U1  +3V3
+  U2  +5V_FUSED
 ```
 
 The report has these parts:
@@ -72,16 +72,23 @@ When you ask about a rail or a ground itself, the capacitors between it and othe
 
 ### The net as a drawing
 
-`--sch` draws the net from top to bottom in place of the pin list and the tree. The net is a vertical line, and each pin and passive is attached to it from the right on its own row. Pin names, values, and net names therefore never overlap. A passive sits inline as `[R303 10K]`, and the net behind it continues as a short line of its own with its pins. A rail ends its line with `△` and a ground with `▽`:
+`--sch` draws the net from top to bottom in place of the pin list and the tree. The net is a vertical line, and each pin and passive is attached to it from the right on its own row. Pin names, values, and net names therefore never overlap. A passive sits inline as `[R3 470k]`, and the net behind it continues as a short line of its own with its pins. A rail ends its line with `△` and a ground with `▽`:
 
 ```console
-$ berc net USB_VBUS_S hw/board --sch
-...
-  /MCU/USB_VBUS_S
-  ├── U301.55  PD2  bidirectional  STM32G474RET6  MCU
-  ├──[R303 10K]──┬─ /USB_VBUS  resistor, divider top
-  │              └── U2101.12  PRTPWR1/BC_EN1  bidirectional  USB2514B-I/M2
-  └──[R304 100K]──── ▽ GND  resistor, divider bottom
+$ berc net FB_BUCK sensor_node --sch
+/USB and power/FB_BUCK  signal
+  names   FB_BUCK  local  /USB and power/
+  sheets  /USB and power/
+
+  /USB and power/FB_BUCK
+  ├── U2.5  FB  input  TPS62130RGTR  buck regulator
+  ├──[R3 470k]──┬─ △ +3V3 (rail 3.3 V)  resistor, divider top
+  │             ├── U2.14  VOS    input    TPS62130RGTR  buck regulator
+  │             ├── J2.1   Pin_1  passive  SWD
+  │             └── J3.1   Pin_1  passive  Display
+  └──[R4 150k]──── ▽ GND  resistor, divider bottom
+
+divider  R3 470k from +3V3, R4 150k to GND: ratio 0.242, 798.387 mV
 ...
 ```
 
@@ -91,18 +98,17 @@ $ berc net USB_VBUS_S hw/board --sch
 
 The name can be any of these:
 
-1. The net's full name, such as `/MCU/USB_VBUS_S`.
-2. A label drawn on any sheet, or the last part of a hierarchical name, such as `USB_VBUS_S`.
-3. A pin as `REF.PIN`, with the pin's number or name, such as `U301.55` or `U301.PD2`. The report then names the pin it was asked for.
+1. The net's full name, such as `/USB and power/FB_BUCK`.
+2. A label drawn on any sheet, or the last part of a hierarchical name, such as `FB_BUCK`.
+3. A pin as `REF.PIN`, with the pin's number or name, such as `U2.5` or `U2.FB`. The report then names the pin it was asked for.
 
 When nothing matches exactly, the command ignores case, and then looks for the name as a part of a net name or a label. When several nets match at the same step, it lists them all with their pin counts and stops:
 
 ```console
-$ berc net HUB hw/board
-berc: error: HUB matches 3 of them; name one:
-  +3V3_HUB (2 pins)
-  /HUB_EN (3 pins)
-  /HUB_EN_S (3 pins)
+$ berc net USB_D sensor_node
+berc: error: USB_D matches 2 of them; name one:
+  /Microcontroller/USB_DM (4 pins)
+  /Microcontroller/USB_DP (4 pins)
 ```
 
 Shell completion offers the nets of the design, by full name and by the last part of the name.
@@ -112,22 +118,31 @@ Shell completion offers the nets of the design, by full name and by the last par
 `berc part` takes a reference and shows the part's value, class, symbol, MPNs, footprint, sheet, and rails, and then each pin:
 
 ```console
-$ berc part U1 hw/board --pins 'PA*'
-U1  STM32  MCU
-  symbol  Fixture:MCU
-  sheet   /
-  rails   +3V3
+$ berc part U4 sensor_node
+U4  OPT4060DTSR  IC
+  symbol       Demo:OPT4060DTSR
+  description  Ambient light and colour sensor, I2C
+  mpn          OPT4060DTSR (Mpn)
+  footprint    Package_TO_SOT_SMD:SOT-583-8
+  sheet        /Sensor and display/
+  rails        +3V3
 
-pins matching PA* (2)
-  3  PA0 (PA0/ADC1_IN1)  bidirectional  /VBUS_SENSE  -> C1, R1, R2
-  4  PA1                 bidirectional  /HUB_EN_S    -> R3, R4
+pins (8)
+  1  VDD     power_in        +3V3                          -> rail 3.3 V
+  2  ADDR    input           GND                           -> ground
+  3  NC      no_connect      unconnected-(U4-NC-Pad3)
+  4  GND     power_in        GND                           -> ground
+  5  SCL     input           /Microcontroller/I2C_SCL      -> U3.30, J3.2, R7
+  6  NC      no_connect      unconnected-(U4-NC-Pad6)
+  7  ~{INT}  open_collector  /Microcontroller/LIGHT_INT_N  -> U3.29, R9
+  8  SDA     bidirectional   /Microcontroller/I2C_SDA      -> U3.31, J3.3, R8
 ```
 
 After the arrow come the other ends of the pin's net: `REF.PIN` for ICs, connectors, and other parts, and only the reference for passives and test points. For a rail or a ground, the arrow shows only its kind, because the list would be long; `berc net` shows it.
 
 A pin whose function the [project file states](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) shows that function after its name, and a list below the pins gives the key that states it.
 
-`--pins` picks pins by number, name, alternate function, or net. A pattern with `*` or `?` is a glob, such as `PA*`. Any other pattern matches a pin number exactly or a part of the other texts, such as `usart`. Case does not matter.
+For a part with many pins, `--pins` picks some by number, name, alternate function, or net. A pattern with `*` or `?` is a glob, such as `PA*`. Any other pattern matches a pin number exactly or a part of the other texts, such as `usart`. Case does not matter.
 
 ## Findings and variants
 
@@ -146,11 +161,12 @@ In Rust, `better_erc::lookup::net` and `better_erc::lookup::part` return the sam
 `berc parts list` lists the parts of one or more designs, one line per part with its value, class, symbol, MPNs, footprint, and number of pins:
 
 ```console
-$ berc parts list hw/board
-hw/board (9 parts)
-  C1  100n   capacitor  Fixture:C    2 pins
-  R4  100K   resistor   Fixture:R    2 pins  DNP
-  U1  STM32  MCU        Fixture:MCU  4 pins
+$ berc parts list sensor_node
+sensor_node (29 parts)
+  C1  10uF             capacitor                 Demo:C                        GRM21BR61E106KA73L  Capacitor_S …
+  C2  100nF            capacitor                 Demo:C                        GRM155R71H104KE14D  Capacitor_S …
+  C3  3.3nF            capacitor                 Demo:C                        GRM155R71H332KA01D  Capacitor_S …
+  C4  22uF             capacitor                 Demo:C                        GRM21BR61A226ME44L  Capacitor_S …
 ...
 ```
 

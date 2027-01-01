@@ -17,6 +17,7 @@ use crate::project_file::{StateDef, states};
 use crate::report::{BoardSummary, CheckStatus, Note, OwnCounts, Report, Status, Summary, Timing};
 use crate::short_id;
 use crate::states::{ALL_ON, LinkedBoards, Named, OFF, SwitchKeyError, SwitchSet, describe};
+use crate::text::without_links;
 use erc_model::system::{self, System, SystemMap};
 use erc_model::{BoardId, Design, Imported, NoteKind};
 use erc_parts::PartsLock;
@@ -1015,7 +1016,7 @@ fn not_run(id: &str, need: Need, why: &str) -> NotRun {
     let hint = match needs_text(id) {
         Some(n) => {
             // `The bus, resistor chains.` as a clause: `the bus, resistor chains`
-            let n = n.trim_end_matches('.');
+            let n = without_links(n.trim_end_matches('.'));
             let mut chars = n.chars();
             let first = chars.next().map(|c| c.to_lowercase().collect::<String>());
             format!(

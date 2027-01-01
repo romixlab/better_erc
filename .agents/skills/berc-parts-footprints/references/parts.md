@@ -6,6 +6,13 @@ Some checks need to know what a part really is: the voltage rating of the capaci
 
 You need the snapshot as soon as a board's parts carry MPN fields and you want the rating checks, the BOM checks against MPNs, or [footprint review](https://berc.vhrd.tech/footprint-review/). Without it those checks report themselves as not run.
 
+```mermaid
+flowchart LR
+    source["Part source:<br>a file, or a part store"] -->|berc parts refresh| lock["parts.lock.toml,<br>committed with the board"]
+    mpn["MPN fields<br>of the schematic"] --> lock
+    lock --> check["berc check<br>berc fp check"]
+```
+
 ## Writing the snapshot
 
 `berc parts refresh` writes the snapshot from a part source. Here the source is a hand-filled file, `parts.toml`:
@@ -70,7 +77,7 @@ Without `--from`, a berc built with the `mx3` cargo feature asks the mx3 part st
 - the URL from `MX3_URL`, else `[share] mx3_url` in tpm's `config.toml` (`TPM_ROOT`, else `~/git/tpm`), else `http://localhost:3000`;
 - the token from `MX3_TOKEN`, else `~/.config/mx3/token` (written by `mx3 token set`).
 
-The token is sent only in the request header and is never printed. A default build has no network code; [Getting started](https://berc.vhrd.tech/start/) shows how to build with the feature.
+The token is sent only in the request header and is never printed. A default build has no network code; [Installation](https://berc.vhrd.tech/install/) shows how to build with the feature.
 
 ## Writing display fields from the snapshot
 

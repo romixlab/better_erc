@@ -8,22 +8,32 @@ A **calculation** covers one kind of circuit, such as voltage dividers. Each cir
 
 ## Calculations on the command line
 
-`berc calc` shows the figures of a design. The design is the current directory unless you name one:
+`berc calc` shows the figures of a design. The design is the current directory unless you name one. This is the divider on the [demo board](https://berc.vhrd.tech/start/#get-the-demo-boards) that sets the 3.3 V:
 
-```sh
-berc calc hw/board --only divider
-```
-
-```text
+```console
+$ berc calc sensor_node --only divider
 State: All on
 
 Voltage dividers
 
-  /VBUS_SENSE from +5V
-    Tap voltage                 3.333 V   3.22 V to 3.443 V
-    Top voltage                 5 V
-    Ratio                       0.6667    0.6441 to 0.6885
+  /USB and power/FB_BUCK from +3V3
+    Tap voltage                 800 mV    762.1 mV to 839.5 mV
+    Top voltage                 3.307 V   3.198 V to 3.418 V
+    Ratio                       0.2419    0.2383 to 0.2456
+    Coefficient                 4.133     4.071 to 4.197
+    Source impedance            113.7 kΩ  112.6 kΩ to 114.8 kΩ
+    Divider current             5.333 µA  5.108 µA to 5.568 µA
+    Shift by leakage            unknown   No source states the leakage current of U2.5: a part file for its MPN would.
+    Highest voltage, resistors  65.64 V
+    Highest voltage, pins       unknown   No source states the highest voltage of U2.5: a part file for its MPN would.
+    Resistors
+      Part  Value                          Voltage                        Power                            Highest top v …
+      R3    470 kΩ (465.3 kΩ to 474.7 kΩ)  2.507 V (2.413 V to 2.603 V)   13.37 µW (12.38 µW to 14.43 µW)  65.64 V
+      R4    150 kΩ (148.5 kΩ to 151.5 kΩ)  800 mV (762.1 mV to 839.5 mV)  4.267 µW (3.911 µW to 4.652 µW)  203.6 V
+...
 ```
+
+The top voltage is the output of the converter: 3.307 V, and between 3.198 V and 3.418 V with the tolerances of the resistors and of the reference.
 
 These options choose what you see:
 
@@ -32,7 +42,7 @@ These options choose what you see:
 | `--list` | lists the calculations with their inputs, without reading a design |
 | `--only NAME` | shows one calculation; repeat it for more |
 | `--part R12` | shows only the circuits with this part |
-| `--net VBUS_SENSE` | shows only the circuits with this net |
+| `--net FB_BUCK` | shows only the circuits with this net |
 | `--all` | shows the entries without a known figure too, instead of only their number and what they lack |
 | `--state NAME` | gives the figures in a [state of the product](https://berc.vhrd.tech/project-file/#states-of-the-product); takes switches such as `source:J1` too, repeat it for more |
 | `--variant NAME` | counts the parts that this variant fits |
@@ -71,6 +81,18 @@ Some circuits lack so much data that better_erc cannot work out any figure for t
 State the missing data where the line says, and the entries move up to the others. To see the entries themselves, use `--all` on the command line, or click the group on the Calculations page. The options `--part` and `--net` and the filter of the page also show them.
 
 The JSON output always has every entry. Its field `has_known` is `false` for an entry without a known figure, and the field `missing` of a calculation has the line about the missing data.
+
+## Which circuits it knows
+
+better_erc has calculations for voltage dividers, filters, op-amps, current shunts, Zener diodes across dividers, revision resistors, DC-DC converters, decoupling, rails that fall, consumption, the resistance between nets, passive parts, and logic truth tables. [Calculations by circuit](https://berc.vhrd.tech/calculations-reference/) explains the figures of each and the inputs it takes.
+
+<!-- berc:from-end -->
+
+## The figures of each circuit
+
+<!-- berc:from page calculations-reference.md -->
+
+This page lists the circuits that better_erc calculates, the figures it gives for each, and what they mean. [Calculations](https://berc.vhrd.tech/calculations/) explains how to get them on the command line and in the app, and how to read a figure with its tolerance.
 
 ## Voltage dividers
 

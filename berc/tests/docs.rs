@@ -1,6 +1,9 @@
-//! The berc commands that the book and the agent skills show: each is one the command line takes
+//! The berc commands that the book and the agent skills show: each is one the command line takes, and the output that
+//! the book shows for the demo boards is what berc prints.
 
+use erc_cases::demo::{self, Step};
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 fn markdown(folder: &Path, out: &mut Vec<PathBuf>) {
     for entry in std::fs::read_dir(folder).expect("a folder") {
@@ -81,4 +84,165 @@ fn every_command_shown_is_one_berc_takes() {
     }
     assert!(seen > 100, "only {seen} commands found");
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// Starts a block whose output berc wrote: `<!-- berc:run STEP | COMMAND | PICK... -->`, see `docs/development.md`
+const RUN: &str = "<!-- berc:run ";
+const RUN_END: &str = "<!-- berc:run-end -->";
+/// What the time of a run reads as in the book
+const TIME: &str = "300 ms";
+
+/// What a block of the book shows of a command's output
+#[derive(Default)]
+struct Pick<'a> {
+    /// Starts at the first line that contains this
+    from: Option<&'a str>,
+    /// Ends before the first line after it that contains this
+    to: Option<&'a str>,
+    /// Shows at most this many characters of a line
+    width: Option<usize>,
+}
+
+impl<'a> Pick<'a> {
+    fn parse(words: impl Iterator<Item = &'a str>) -> Pick<'a> {
+        let mut pick = Pick::default();
+        for word in words {
+            let (key, value) = word
+                .trim()
+                .split_once(' ')
+                .expect("`from`, `to` or `width`");
+            match key {
+                "from" => pick.from = Some(value),
+                "to" => pick.to = Some(value),
+                "width" => pick.width = Some(value.parse().expect("a number of characters")),
+                _ => panic!("{key}: not `from`, `to` or `width`"),
+            }
+        }
+        pick
+    }
+
+    /// The lines it shows, with `...` where it leaves some out
+    fn of(&self, output: &str) -> String {
+        let lines: Vec<&str> = output.trim_end().lines().collect();
+        let find = |text: &str, after: usize| {
+            let at = lines.iter().skip(after).position(|l| l.contains(text));
+            after + at.unwrap_or_else(|| panic!("no line has {text:?} in:\n{output}"))
+        };
+        let from = self.from.map_or(0, |t| find(t, 0));
+        let to = self.to.map_or(lines.len(), |t| find(t, from + 1));
+        let mut shown: Vec<String> = Vec::new();
+        shown.extend((from > 0).then(|| "...".to_owned()));
+        shown.extend(lines[from..to].iter().map(|l| self.cut(l)));
+        while shown.last().is_some_and(String::is_empty) {
+            shown.pop();
+        }
+        shown.extend((to < lines.len()).then(|| "...".to_owned()));
+        shown.join("\n")
+    }
+
+    fn cut(&self, line: &str) -> String {
+        match self.width {
+            Some(width) if line.chars().count() > width => {
+                let kept: String = line.chars().take(width).collect();
+                format!("{} …", kept.trim_end())
+            }
+            _ => line.trim_end().to_owned(),
+        }
+    }
+}
+
+/// The output with the time of the run replaced
+fn without_time(output: &str) -> String {
+    let line = |l: &str| match l.rsplit_once(" · ") {
+        Some((start, time)) if time.ends_with(" ms") && l.contains(" checks: ") => {
+            format!("{start} · {TIME}")
+        }
+        _ => l.to_owned(),
+    };
+    output.lines().map(line).collect::<Vec<_>>().join("\n")
+}
+
+/// What `command` prints in a copy of the demo boards at `step`, as on a PC without KiCad and without settings
+fn run(step: Step, command: &str) -> String {
+    let scratch = Path::new(env!("CARGO_TARGET_TMPDIR"))
+        .join("book")
+        .join(std::process::id().to_string());
+    std::fs::remove_dir_all(&scratch).ok();
+    let home = scratch.join("home");
+    std::fs::create_dir_all(&home).expect("a scratch home");
+    let boards = scratch.join("examples");
+    demo::copy(step, &boards).expect("the demo boards");
+    // What `berc diff` compares with
+    let drawn = scratch.join("drawn");
+    demo::copy(Step::Drawn, &drawn).expect("the demo boards as drawn");
+    std::fs::rename(drawn.join("sensor_node"), boards.join("before")).expect("moved");
+    let mut words = words(command);
+    assert_eq!(words.remove(0), "berc", "{command}");
+    let output = Command::new(env!("CARGO_BIN_EXE_berc"))
+        .args(&words)
+        .current_dir(&boards)
+        .env("BERC_USAGE", "off")
+        .env("KICAD_CONFIG_HOME", "/nonexistent")
+        .env_remove("NO_COLOR")
+        .env_remove("COMPLETE")
+        .env("HOME", &home)
+        .env("XDG_CONFIG_HOME", home.join(".config"))
+        .env("XDG_DATA_HOME", home.join(".local/share"))
+        .output()
+        .expect("berc runs");
+    std::fs::remove_dir_all(&scratch).ok();
+    // A terminal shows both
+    let text = [output.stdout, output.stderr].concat();
+    let text = String::from_utf8(text).expect("text");
+    // A terminal does not get this note, and the reader has one
+    without_time(text.strip_suffix(berc::cli::GUIDANCE).unwrap_or(&text))
+}
+
+/// The page with the output of each of its blocks written again
+fn with_outputs(page: &str) -> String {
+    let mut out = String::new();
+    let mut rest = page;
+    while let Some(at) = rest.find(RUN) {
+        let (before, block) = rest.split_at(at);
+        let (head, body) = block.split_once(" -->").expect("the end of the marker");
+        let (_, after) = body.split_once(RUN_END).expect("a berc:run-end");
+        let mut parts = head[RUN.len()..].split('|').map(str::trim);
+        let step = parts.next().expect("a step");
+        let step = Step::named(step).unwrap_or_else(|| panic!("{step}: no step of the demo"));
+        let command = parts.next().expect("a command");
+        let shown = Pick::parse(parts).of(&run(step, command));
+        out.push_str(before);
+        out.push_str(&format!(
+            "{head} -->\n\n```console\n$ {command}\n{shown}\n```\n\n{RUN_END}"
+        ));
+        rest = after;
+    }
+    out + rest
+}
+
+/// `BLESS=1` writes the outputs into the pages
+#[test]
+fn the_outputs_shown_are_what_berc_prints() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let mut pages = Vec::new();
+    markdown(&root.join("docs"), &mut pages);
+    let bless = std::env::var_os("BLESS").is_some();
+    let mut stale = Vec::new();
+    for page in pages {
+        let text = std::fs::read_to_string(&page).expect("a page");
+        let fresh = with_outputs(&text);
+        if fresh == text {
+            continue;
+        }
+        if bless {
+            std::fs::write(&page, fresh).expect("the page is written");
+        } else {
+            stale.push(page.display().to_string());
+        }
+    }
+    assert!(
+        stale.is_empty(),
+        "berc prints something else than these pages show; `just book-outputs` writes them again:\n{}",
+        stale.join("\n")
+    );
 }

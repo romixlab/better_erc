@@ -23,22 +23,35 @@ By default all four sections are compared. Name one or more to get only those: `
 
 ## Read the result
 
-Each change is one line, and the counts come last:
+Each change is one line, and the counts come last. Here `before` is the [demo board](start.md#get-the-demo-boards) as it was drawn, compared with the board after its resistor was corrected:
 
-```text
-v1 -> v2
+<!-- berc:run fixed | berc diff before sensor_node | width 150 -->
+
+```console
+$ berc diff before sensor_node
+before -> sensor_node
+
+Findings
+  gone    error RAIL-2: +3V3 is named for 3.3 V but the divider R3 and R4 sets U2 to 3.933 V (net +3V3, part R3, part R4, part U2)
+  gone    error RATE-11: U3 (STM32G0B1KBT6) VDD/VDDA gets up to 4.069 V from +3V3, above its absolute maximum of 4 V (net +3V3, part U3)
+  gone    warning RATE-11: U4 (OPT4060DTSR) VDD gets up to 4.069 V from +3V3, above its operating maximum of 3.6 V (net +3V3, part U4)
 
 Parts
-  changed R1: Value 10k -> 22k
+  changed R4: Mpn RC0402FR-07120KL -> RC0402FR-07150KL; Value 120k -> 150k
 
 BOM lines
-  new     22k, R_0402_1005Metric: 1 part
-  gone    10k, R_0402_1005Metric: 1 part
+  new     RC0402FR-07150KL: 1 part
+  gone    RC0402FR-07120KL: 1 part
 
+Findings: 3 gone, 46 the same
 Nets: no change
 Parts: 1 changed
 BOM lines: 1 new, 1 gone
 ```
+
+<!-- berc:run-end -->
+
+One resistor was changed on purpose, and the report shows that nothing else did. It also shows what the change brought: an error is gone, and so are the two findings that followed from it.
 
 A change is said once. When a part is new, its pins are listed with the part. The nets that gained only those pins are not repeated; a note says how many there are. When pins went from one net to another, that is one line and not a change of each net.
 

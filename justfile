@@ -174,6 +174,18 @@ book:
 skills-text:
     cargo run -q -p erc_book -- docs --skills
 
+# The pictures of the app in the book (docs/assets/app), drawn from the demo boards in examples/ in both themes, and
+# packed without loss by ImageMagick. A test compares them with what the app draws
+book-pictures:
+    UPDATE_SNAPSHOTS=force cargo test -p better_erc_app --test it -- book::
+    UPDATE_SNAPSHOTS=force cargo test -p better_erc_review --lib -- book_tests::
+    magick mogrify -strip -define png:compression-level=9 -define png:compression-filter=5 docs/assets/app/*.png
+    du -ch docs/assets/app/*.png | tail -n 1
+
+# What berc prints in the book (the blocks `berc:run`), run on the demo boards again. A test compares them
+book-outputs:
+    BLESS=1 cargo test -p berc --test docs the_outputs_shown_are_what_berc_prints
+
 # Serve the book at http://localhost:8000
 docs: book docs-assets
     uv run zensical serve
