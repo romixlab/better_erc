@@ -83,6 +83,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- LAY-14: a slanted way no longer makes a narrow slot count, and a note names nets it cannot judge (LAY-14).
 - LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
 - LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
 - LAY-1 does not run on a board file without its schematic (LAY-1).
