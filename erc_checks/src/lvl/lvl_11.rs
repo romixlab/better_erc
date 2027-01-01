@@ -326,7 +326,7 @@ mod tests {
     fn a_pull_inside_the_listener_counts() {
         // B1 of U2 has R1 (30 kΩ) and the 68 kΩ inside LI of U3 to ground: 0.68 of the supply is left. R1 alone would
         // leave 0.75. Right: B2 with the 68 kΩ inside HI alone
-        let report = crate::testing::report_of(&super::Lvl11, "lvl-11_receiver_pulls");
+        let report = crate::testing::report_with(&super::Lvl11, "lvl-11_receiver_pulls", &crate::RunOptions::default());
         let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         assert_eq!(found.len(), 1, "{found:?}");
         assert!(found[0].contains("the pull-down inside U3.6"), "{found:?}");

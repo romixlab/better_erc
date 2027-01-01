@@ -198,7 +198,7 @@ mod tests {
     fn a_pull_inside_the_listener_counts() {
         // B1 of U4 has R2 (100 kΩ) and the 68 kΩ inside LI of U5 to ground, 40 kΩ together. B2 has the 68 kΩ inside HI
         // alone. LVL-11 has the line of U2 with R1, so LVL-5 names B2 of U2 only
-        let report = crate::testing::report_of(&super::Lvl5, "lvl-11_receiver_pulls");
+        let report = crate::testing::report_with(&super::Lvl5, "lvl-11_receiver_pulls", &crate::RunOptions::default());
         let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         assert_eq!(found.len(), 2, "{found:?}");
         let inner = "the pull-down inside U5.6";
