@@ -7,8 +7,8 @@
 //! `PosX`/`Center-X`/`Center-X(mm)`/`Mid X`, the Y twins, `Rot`/`Rotation`, `Side`/`Layer`/`TB`); the separator is the
 //! one of `,`, tab and `;` the file uses most. KiCad's own format (`.pos`) has columns of text instead: its header is a
 //! comment (`# Ref Val Package PosX PosY Rot Side`), and blanks separate the cells. Lines before the header (Altium's and
-//! Allegro's file information) are not kept. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the
-//! file writes them (most PnP files count y upwards, a board file downwards).
+//! Allegro's file information) are not kept. Positions are millimetres unless the header or else a statement of the unit in
+//! the file information (`Units used: mil`) says mil or inch, and are kept as the file writes them (most PnP files count y upwards, a board file downwards).
 
 use crate::notes::Notes;
 use crate::{file_name, text};
@@ -105,6 +105,48 @@ fn header(rows: &[Vec<String>]) -> Option<usize> {
         .position(|r| r.iter().filter(|c| known(c)).count() >= MINIMUM_COLUMNS)
 }
 
+const NM_PER_MM: f64 = 1_000_000.0;
+const NM_PER_MIL: f64 = 25_400.0;
+const NM_PER_INCH: f64 = 25_400_000.0;
+
+/// Nanometres in the unit that a word names
+fn unit(word: &str) -> Option<f64> {
+    match word {
+        "mm" | "millimeter" | "millimeters" | "millimetre" | "millimetres" => Some(NM_PER_MM),
+        "mil" | "mils" | "thou" => Some(NM_PER_MIL),
+        "inch" | "inches" => Some(NM_PER_INCH),
+        _ => None,
+    }
+}
+
+/// How the file information begins a statement of the unit (Allegro writes `Unites:  mm`), and what may stand before the
+/// unit itself
+const UNIT_WORDS: [&str; 4] = ["unit", "units", "unites", "uunits"];
+const UNIT_FILLERS: [&str; 4] = ["used", "is", "are", "in"];
+
+/// The unit that a line of the file information states. An inch elsewhere in it, such as in the name of a project, is none.
+fn stated_unit(line: &str) -> Option<f64> {
+    let line = line.to_ascii_lowercase();
+    let mut words = line
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .skip_while(|w| !UNIT_WORDS.contains(w))
+        .skip(1)
+        .skip_while(|w| UNIT_FILLERS.contains(w));
+    unit(words.next()?)
+}
+
+/// Nanometres in the unit of the positions: what the header of their column says, else the file information, else
+/// millimetres
+fn nm_per_unit(column: &str, info: &[Vec<String>]) -> f64 {
+    let in_header = column
+        .split_once('(')
+        .and_then(|(_, u)| unit(u.trim_end_matches(')')));
+    in_header
+        .or_else(|| info.iter().find_map(|row| stated_unit(&row.join(" "))))
+        .unwrap_or(NM_PER_MM)
+}
+
 impl Importer for PnpImporter {
     fn name(&self) -> &'static str {
         "pnp"
@@ -160,15 +202,7 @@ impl Importer for PnpImporter {
                 format!("{h} lines of file information before the header are not kept"),
             );
         }
-        // The unit: a header that says it, else the file information, else millimetres
-        let info = rows[..h].concat().join(" ").to_ascii_lowercase();
-        let nm_per_unit: f64 = if head[cx].contains("(mil)") || info.contains(" mil") {
-            25_400.0
-        } else if info.contains(" inch") {
-            25_400_000.0
-        } else {
-            1_000_000.0
-        };
+        let per = nm_per_unit(&head[cx], &rows[..h]);
         let src_fact = Provenance::Placement { file: file.into() };
         let mut layout = Layout {
             file: file.to_string(),
@@ -187,7 +221,7 @@ impl Importer for PnpImporter {
                 continue;
             }
             let at = format!("{line} {reference}");
-            let coord = |c: usize| length(cell(c), nm_per_unit);
+            let coord = |c: usize| length(cell(c), per);
             let (Some(x), Some(y)) = (coord(cx), coord(cy)) else {
                 notes.invalid(
                     file,
@@ -260,14 +294,14 @@ impl Importer for PnpImporter {
 /// A coordinate in the file's unit (a `mm` or `mil` suffix allowed), in nanometres: exact for millimetres
 fn length(text: &str, nm_per_unit: f64) -> Option<i64> {
     let (t, per) = if let Some(t) = text.strip_suffix("mm") {
-        (t, 1_000_000.0)
+        (t, NM_PER_MM)
     } else if let Some(t) = text.strip_suffix("mil") {
-        (t, 25_400.0)
+        (t, NM_PER_MIL)
     } else {
         (text, nm_per_unit)
     };
     let t = t.trim();
-    if per == 1_000_000.0
+    if per == NM_PER_MM
         && let Some(nm) = Nm::parse(t.strip_prefix('+').unwrap_or(t))
     {
         return Some(nm);
@@ -374,6 +408,27 @@ U1        IC8       SOIC-8            5.0000    -1.0000    0.0000  top
 ";
         let found = read("b.pos", text);
         assert_eq!(placed(&found)[0].3, at(127_000_000, -25_400_000));
+    }
+
+    /// The header's unit counts before that of the file information, and there only a statement of the unit
+    #[test]
+    fn the_unit_is_what_the_file_states() {
+        let x = |info: &str, unit: &str| {
+            let text = format!(
+                "{info}\nDesignator,Center-X{unit},Center-Y{unit},Layer,Rotation\nR1,10,0,T,0\n"
+            );
+            placed(&read("a.csv", &text))[0].3.x
+        };
+        let (mm, mil, inch) = (10_000_000, 254_000, 254_000_000);
+        assert_eq!(x("Project: 7 inch display", "(mm)"), mm);
+        assert_eq!(x("Units used: mil", "(mm)"), mm);
+        assert_eq!(x("Units used: mm", "(mil)"), mil);
+        assert_eq!(x("Project: 7 inch display", ""), mm);
+        assert_eq!(x("A military unit", ""), mm);
+        assert_eq!(x("Units used: mil", ""), mil);
+        assert_eq!(x("UUNITS = MILS", ""), mil);
+        assert_eq!(x("Unites:  mm", ""), mm);
+        assert_eq!(x("Units: inch", ""), inch);
     }
 
     #[test]

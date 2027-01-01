@@ -59,7 +59,7 @@ A `.kicad_pcb` with no `.kicad_sch` of its name beside it is read as a board of 
 
 A pick-and-place file from KiCad (`.csv` or `.pos`), Altium or Allegro becomes a board of parts and their positions: one footprint and one part per row with reference, position, rotation, side, value and package, and the other columns as fields. It has no pads and no nets.
 
-The header row is the first row that names five of the known columns, and the separator is the one the file uses most. KiCad's own format has no separator: its columns start where those of the header do. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the file writes them.
+The header row is the first row that names five of the known columns, and the separator is the one the file uses most. KiCad's own format has no separator: its columns start where those of the header do. Positions are millimetres unless the header says mil, or else the file information states mil or inch as the unit (`Units used: mil`), and are kept as the file writes them.
 
 ### IPC-2581 and ODB++
 

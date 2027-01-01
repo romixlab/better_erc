@@ -84,6 +84,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
+- A placement file's unit comes from its header first, then from a stated unit, never from a stray word (IMP-5).
 - LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
 - LAY-1 does not run on a board file without its schematic (LAY-1).
 - LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
