@@ -1,12 +1,13 @@
 //! `HS-4` Differential pair asymmetry
 
+use super::pair_partners::{lone_lines, shared_lines};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::{net_pins, part_on_net};
 use erc_analysis::interface::usb_data;
 use erc_analysis::names::{PairStyle, pair_halves};
-use erc_model::{NetId, PartId};
+use erc_model::{NetId, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Hs4;
@@ -29,7 +30,8 @@ impl Check for Hs4 {
 
     /// The two lines of a pair by net name (`_P`/`_N`, `+`/`-`, `DP`/`DM`, `_H`/`_L`, glued `XP`/`XN`; rails and
     /// grounds left out): the fitted parts on one line and not on the other, compared by class, value and footprint.
-    /// A resistor from a USB pair's D+ to a rail is the full-speed pull-up (`HS-6`) and left out. A series chain of
+    /// A resistor from a USB pair's D+ to a rail without an equal one on D- is the full-speed pull-up (`HS-6`) and left
+    /// out. Lines without a partner by name and lines of two pairs are [`super::pair_partners`]. A series chain of
     /// two-pin parts from one line to the other (a jumper and a termination resistor) sits across the pair, on
     /// neither line: [`across`].
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -48,7 +50,17 @@ impl Check for Hs4 {
                 cx.view().field(part, "Footprint").unwrap_or("").to_string(),
             )
         };
-        let mut out = Vec::new();
+        let paired: BTreeSet<NetId> = pairs
+            .iter()
+            .flat_map(|pair| [nets[pair.pos], nets[pair.neg]])
+            .collect();
+        let mut out = lone_lines(cx, &META, &nets, &paired);
+        out.extend(shared_lines(cx, &META));
+        let pulls_up = |part: PartId| {
+            let pins = &b.part(part).pins;
+            let on_rail = |pin: &PinId| b.pin(*pin).net.is_some_and(|n| power.is_rail(n));
+            cx.classes().get(part).is_resistor() && pins.iter().any(on_rail)
+        };
         for pair in pairs {
             let (pos, neg) = (nets[pair.pos], nets[pair.neg]);
             let usb = pair.style == PairStyle::DpDm
@@ -72,14 +84,8 @@ impl Check for Hs4 {
             };
             let mut on_pos = only(pos, neg);
             if usb {
-                // The full-speed D+ pull-up
-                on_pos.retain(|p| {
-                    !(cx.classes().get(*p).is_resistor()
-                        && b.part(*p)
-                            .pins
-                            .iter()
-                            .any(|q| b.pin(*q).net.is_some_and(|n| power.is_rail(n))))
-                });
+                // Last of its kind, so that a pull-up is what has no equal on D-
+                on_pos.sort_by_key(|part| pulls_up(*part));
             }
             let mut on_neg = only(neg, pos);
             let chains: BTreeSet<PartId> = on_pos
@@ -102,6 +108,10 @@ impl Check for Hs4 {
                 } else if c.len() > a.len() {
                     extra_neg.extend(&c[a.len()..]);
                 }
+            }
+            if usb {
+                // The full-speed D+ pull-up. With an equal one on D- the two disable a hub's port
+                extra_pos.retain(|part| !pulls_up(*part));
             }
             extra_pos.sort();
             extra_pos.dedup();
@@ -201,5 +211,28 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn partners() {
+        // The MIPI lanes A and B share their N line; D- is open at U3 and J3; the partner of /U4_DP is called /U4_DATA.
+        // Right: U5, the two names of one pair at U6, and the ADC U7 with one reference for two inputs
+        let found = crate::testing::fingerprints(&super::Hs4, "hs-4_pair_partners");
+        assert_eq!(
+            found,
+            [
+                "HS-4:net /A_N",
+                "HS-4:net /U3_DP|pin J3.2|pin U3.5",
+                "HS-4:net /U4_DATA|net /U4_DP",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn port_disable_pull_ups() {
+        // The pull-up on D- alone of U1's unused port. Right: both lines of U3's unused port pulled up
+        let found = crate::testing::fingerprints(&super::Hs4, "usb-14_hub_port_power");
+        assert_eq!(found, ["HS-4:net /P1_DM|net /P1_DP|part R7"], "{found:?}");
     }
 }
