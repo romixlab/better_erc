@@ -451,7 +451,7 @@ fn courtyard_segments(f: &LocalFootprint) -> Vec<[[f64; 2]; 2]> {
 }
 
 /// The triangles of `m` placed by `entry`, in the footprint's 3D frame
-fn placed_triangles(m: &erc_step::Model, entry: &ModelEntry) -> Vec<[Vec3; 3]> {
+pub(crate) fn placed_triangles(m: &erc_step::Model, entry: &ModelEntry) -> Vec<[Vec3; 3]> {
     let t = placement(entry);
     let mut out = Vec::new();
     for mesh in m

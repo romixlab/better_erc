@@ -35,6 +35,8 @@ pub mod meta;
 pub mod model3d;
 pub mod needles;
 mod package_pins;
+#[cfg(feature = "import")]
+mod pin_leads;
 pub mod pin_functions;
 pub mod pin_names;
 #[cfg(feature = "import")]
