@@ -24,7 +24,7 @@ use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
-use erc_analysis::fast::{FastNets, Inputs as FastInputs};
+use erc_analysis::fast::{FastNet, FastNets, Inputs as FastInputs, Why};
 use erc_analysis::passive_role::{Circuit, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
 use erc_analysis::pins::Pins;
@@ -1153,6 +1153,20 @@ impl<'a> Ctx<'a> {
                 stated: &stated.collect(),
             })
         })
+    }
+
+    /// Where the reason of a fast net is from, for the facts of a finding
+    pub fn fast_source(&self, fast: &FastNet) -> Provenance {
+        let rule = match &fast.why {
+            Why::Line { .. } => "the interfaces of the board (NET-28)",
+            Why::ClockPart(_) => "the outputs of the clock parts (NET-37)",
+            Why::Ethernet(_) => "the part data of the Ethernet PHYs and transformers (NET-37)",
+            Why::Stated(_) => {
+                let name = &self.board().net(fast.net).name;
+                return self.config.source(&format!("nets.{name}.speed"));
+            }
+        };
+        Provenance::Derived { rule: rule.into() }
     }
 
     /// Labels with their scopes, sheet pins, no-connect flags (Need::Drawing)

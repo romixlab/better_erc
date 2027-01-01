@@ -164,6 +164,17 @@ impl<'l> BoardCopper<'l> {
     }
 
     /// What the board has of a net, by the board's name of it
+    /// The layout it is the copper of
+    pub fn layout(&self) -> &'l Layout {
+        self.layout
+    }
+
+    /// The pads of a net, in the order of the layout
+    pub fn pads_of(&self, net: NetId) -> &[PadId] {
+        self.net_name(net)
+            .map_or(&[], |name| &self.items(name).pads)
+    }
+
     pub(super) fn items(&self, name: &str) -> &Items {
         static NONE: Items = Items {
             pads: Vec::new(),

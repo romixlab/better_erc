@@ -87,13 +87,19 @@ impl Beside {
         out
     }
 
-    /// Whether the other plane goes on where this one breaks, so that the return current has a way
-    pub fn covered(&self, by_other_than: &Plane, gap: &Break) -> bool {
+    /// Whether the plane on the other side of the track goes on where `broken` has a gap, so that the return current
+    /// has a way. One more than `height_ratio_max` times as far from the track carries too little of it; a height that
+    /// the stackup does not state counts as near.
+    pub fn covered(&self, broken: &Plane, gap: &Break, height_ratio_max: f64) -> bool {
         let end = gap.along + gap.length;
+        let is_near = |p: &Plane| match (p.height, broken.height) {
+            (Some(other), Some(own)) => other <= own * height_ratio_max,
+            _ => true,
+        };
         let mut others = self
             .planes()
             .into_iter()
-            .filter(|p| p.layer != by_other_than.layer);
+            .filter(|p| p.layer != broken.layer && is_near(p));
         others.any(|p| {
             p.breaks
                 .iter()

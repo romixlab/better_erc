@@ -108,7 +108,7 @@ impl Link {
             Link::Qspi => "QSPI",
             Link::Slow => "serial",
             Link::Clock => "clock",
-            Link::Other => "fast",
+            Link::Other => "a fast link",
         }
     }
 
