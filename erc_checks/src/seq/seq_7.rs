@@ -1,6 +1,6 @@
 //! `SEQ-7` Supply order of a multi-rail part not enforced
 
-use crate::component::SAME_REL;
+use super::seq_13::breaks;
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
@@ -280,8 +280,8 @@ pub(super) fn per_pair(
     out.into_values().collect()
 }
 
-/// The finding on two supplies that have to be equal while they rise too, and that separate sources bring up. Rails at
-/// different levels are `SEQ-13`'s.
+/// The finding on two supplies that have to be equal while they rise too, and that separate sources bring up. Rails
+/// further apart than the relation allows are `SEQ-13`'s.
 fn apart(
     cx: &Ctx,
     part: PartId,
@@ -291,13 +291,12 @@ fn apart(
 ) -> Option<Finding> {
     let b = cx.board();
     let states = cx.power_states();
-    let volts = |s: &Supply| cx.power_tree().volts(s.net);
     if !relation.ramp
         || relation.level != SupplyLevel::Equal
         || one.rail.contains(&other.net)
         || !states.has_origin(one.net)
         || !states.has_origin(other.net)
-        || (volts(one)? - volts(other)?).abs() > SAME_REL
+        || breaks(cx, relation, one, other)?
     {
         return None;
     }
@@ -485,6 +484,23 @@ mod tests {
                 "SEQ-7:net +3V3_A|net +3V3_AA|part U1",
                 "SEQ-7:net +3V3_B|net +3V3_BA|part U2",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn supplies_that_differ_within_the_limit() {
+        // The analog supply of U1 is 50 mV below the digital one, and the datasheet allows 300 mV
+        let text = "[nets.\"+3V3_AA\"]\nvoltage = 3.25\n";
+        let file = crate::project_file::ProjectFile::parse("t.berc.toml", text).unwrap();
+        let opts = crate::RunOptions {
+            config: file.config,
+            ..crate::RunOptions::default()
+        };
+        let found =
+            crate::testing::fingerprints_with(&super::Seq7, "seq-7_rise_together", &opts);
+        assert!(
+            found.contains(&"SEQ-7:net +3V3_A|net +3V3_AA|part U1".to_owned()),
             "{found:?}"
         );
     }

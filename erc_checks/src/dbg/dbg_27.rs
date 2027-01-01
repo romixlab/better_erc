@@ -38,7 +38,8 @@ impl Check for Dbg27 {
 
     /// The pins that the part data gives a `jtag_level` for, at parts whose debug clock and data reach a connector or a
     /// test point: one straight on a supply or ground of the other level, and an open one that nothing inside holds at
-    /// its level. A resistor to the other level can be taken off or overridden, so it counts as chosen.
+    /// its level. A resistor to the other level can be taken off or overridden, so it counts as chosen. Where the level
+    /// counts only with a setting of the design inside the part (`jtag_level_if`), it is a candidate.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for (part, entry) in &cx.part_data().entries {
@@ -57,12 +58,18 @@ impl Check for Dbg27 {
                         file: entry.file.clone(),
                         entry: entry.entry.clone(),
                     };
+                    let mut finding = cx.finding(&META);
+                    let mut condition = String::new();
+                    if let Some(setting) = &data.jtag_level_if {
+                        finding = finding.severity(Severity::Suggestion).candidate();
+                        condition = format!(" if {setting}");
+                    }
                     out.push(
-                        cx.finding(&META)
+                        finding
                             .pin(pin)
                             .related_nets(cx.board().pin(pin).net)
                             .message(format!(
-                                "{} {how}, which can turn the debug port off that is wired to a connector or test points: the port needs the pin {}",
+                                "{} {how}, which can turn the debug port off that is wired to a connector or test points: the port needs the pin {}{condition}",
                                 pin_list(cx, &[pin]),
                                 wanted.name(),
                             ))
@@ -123,7 +130,7 @@ inventory::submit!(Registered(&Dbg27));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
 
     #[test]
     fn jtag_enable_pins() {
@@ -131,6 +138,18 @@ mod tests {
         // pulled down by 1 kΩ. U5 is not in the part data
         let found = fingerprints(&super::Dbg27, "dbg-27_jtag_enable_level");
         assert_eq!(found, ["DBG-27:pin U1.7", "DBG-27:pin U4.5"], "{found:?}");
+        // The level of JTAGEN counts only with JTAG pin sharing on in the design, which the drawing does not show
+        let schematic = "dbg-27_jtag_enable_level";
+        let report = report_with(&super::Dbg27, schematic, &with_project(schematic));
+        let [candidate] = &report.candidates[..] else {
+            panic!("{:?}", report.candidates);
+        };
+        assert_eq!(candidate.fingerprint_names(), "DBG-27:pin U1.7");
+        assert!(
+            candidate.message.ends_with("high if JTAG pin sharing is on in the design"),
+            "{}",
+            candidate.message
+        );
     }
 
     #[test]

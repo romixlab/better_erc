@@ -53,6 +53,28 @@ impl Check for Seq13 {
     }
 }
 
+/// Whether no voltage of the two rails within their limits keeps the relation. `None` when one of them is not known.
+pub(super) fn breaks(
+    cx: &Ctx,
+    relation: &SupplyRelation,
+    supply: &Supply,
+    other: &Supply,
+) -> Option<bool> {
+    let tree = cx.power_tree();
+    let a = tree.voltage(supply.net)?.value.0;
+    let c = tree.voltage(other.net)?.value.0;
+    let below = c.min - a.max;
+    let off = match relation.level {
+        SupplyLevel::Equal => below.max(a.min - c.max),
+        SupplyLevel::NotBelow => below,
+    };
+    let allowed = relation.within.unwrap_or(match relation.level {
+        SupplyLevel::Equal => cx.param(&META, "equal_within"),
+        SupplyLevel::NotBelow => c.max.abs() * SAME_REL,
+    });
+    Some(off > allowed + SAME_REL)
+}
+
 /// The finding when no voltage of the two rails within their limits keeps the relation
 fn judge(
     cx: &Ctx,
@@ -64,21 +86,16 @@ fn judge(
     if supply.rail.contains(&other.net) {
         return None;
     }
+    if !breaks(cx, relation, supply, other)? {
+        return None;
+    }
     let tree = cx.power_tree();
     let (own, against) = (tree.voltage(supply.net)?, tree.voltage(other.net)?);
     let (a, c) = (own.value.0, against.value.0);
-    let below = c.min - a.max;
-    let (off, asks) = match relation.level {
-        SupplyLevel::Equal => (below.max(a.min - c.max), "has to be equal to"),
-        SupplyLevel::NotBelow => (below, "must not be below"),
+    let asks = match relation.level {
+        SupplyLevel::Equal => "has to be equal to",
+        SupplyLevel::NotBelow => "must not be below",
     };
-    let allowed = relation.within.unwrap_or(match relation.level {
-        SupplyLevel::Equal => cx.param(&META, "equal_within"),
-        SupplyLevel::NotBelow => c.max.abs() * SAME_REL,
-    });
-    if off <= allowed + SAME_REL {
-        return None;
-    }
     let b = cx.board();
     let mut f = cx
         .finding(&META)

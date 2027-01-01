@@ -14,5 +14,5 @@ doc = "PCA9451A section 7.4 p. 15: by default a low turns all regulators but LDO
 
 [[part.pin]]
 names = ["WDOG_B"]
-restart = "power_cycle_input"
+restart = "watchdog_input"
 doc = "PCA9451A section 7.4 p. 15: the register RESET_CTRL selects what a low does"

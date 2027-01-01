@@ -24,7 +24,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[],
@@ -192,5 +191,34 @@ mod tests {
         for name in ["WDO", "MR", "RESET"] {
             assert!(!may_disable(name), "{name}");
         }
+    }
+
+    #[test]
+    fn supervisor_known_by_its_symbol_alone() {
+        // No part of the board has part data
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "PWR",
+                &[("Pin_1", "passive", "+3V3"), ("Pin_2", "passive", "GND")],
+            ),
+            (
+                "U1",
+                "Power_Supervisor:OpenDrain_Fixture",
+                "SUPERVISOR",
+                &[
+                    ("~{RESET}", "open_collector", "unconnected-(U1-~{RESET}-Pad1)"),
+                    ("GND", "power_in", "GND"),
+                    ("VDD", "power_in", "+3V3"),
+                ],
+            ),
+        ]);
+        let report =
+            crate::run_with(&[&super::Seq12], &design, &crate::RunOptions::default()).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        assert_eq!(found.fingerprint_names(), "SEQ-12:part U1");
     }
 }

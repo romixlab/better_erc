@@ -51,25 +51,29 @@ impl Check for Boot13 {
     /// again: a push button that pulls only the reset input low, and a watchdog output that leads to the reset input
     /// or nowhere.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let inputs = with_role(cx, RestartPin::PowerCycleInput);
+        let power_inputs = with_role(cx, RestartPin::PowerCycleInput);
+        let watchdog_inputs = with_role(cx, RestartPin::WatchdogInput);
         let mut out = Vec::new();
         for reset in with_role(cx, RestartPin::ProcessorReset) {
             let nets = nets_of(cx, reset.pin);
             let on_reset = parts_on(cx, &nets);
-            let inputs: Vec<&Role> = inputs
-                .iter()
-                .filter(|input| on_reset.contains(&cx.board().pin(input.pin).part))
-                .collect();
-            if inputs.is_empty() {
-                continue;
-            }
+            let of_manager = |role: &&Role| on_reset.contains(&cx.board().pin(role.pin).part);
+            let inputs: Vec<&Role> = power_inputs.iter().filter(of_manager).collect();
+            let mut for_watchdog: Vec<&Role> = watchdog_inputs.iter().filter(of_manager).collect();
             let cycle: BTreeSet<NetId> = inputs
                 .iter()
+                .chain(&for_watchdog)
                 .flat_map(|input| nets_of(cx, input.pin))
                 .collect();
+            if for_watchdog.is_empty() {
+                for_watchdog.clone_from(&inputs);
+            }
+            if for_watchdog.is_empty() {
+                continue;
+            }
             let processor = cx.board().pin(reset.pin).part;
             let buttons = buttons_on(cx, &nets);
-            if !buttons.is_empty() && buttons_on(cx, &cycle).is_empty() {
+            if !inputs.is_empty() && !buttons.is_empty() && buttons_on(cx, &cycle).is_empty() {
                 out.push(by_button(cx, &reset, &inputs, &buttons));
             }
             for watchdog in with_role(cx, RestartPin::WatchdogOutput) {
@@ -81,9 +85,9 @@ impl Check for Boot13 {
                     continue;
                 }
                 if !own.is_disjoint(&nets) {
-                    out.push(by_watchdog(cx, &watchdog, &inputs, "leads to the reset input of the processor itself"));
+                    out.push(by_watchdog(cx, &watchdog, &for_watchdog, "leads to the reset input of the processor itself"));
                 } else if is_open(cx, watchdog.pin, &own) {
-                    out.push(by_watchdog(cx, &watchdog, &inputs, "is open"));
+                    out.push(by_watchdog(cx, &watchdog, &for_watchdog, "is open"));
                 }
             }
         }
@@ -223,7 +227,8 @@ mod tests {
     fn resets_of_the_processor_alone() {
         // SW1 is on POR_B of U1, whose WDOG_ANY leads to POR_B too; WDOG_ANY of U3 is open. Right: U5 with SW3 on
         // PMIC_RST_B and WDOG_ANY on WDOG_B. U7 has no power manager
-        let found = crate::testing::fingerprints(&super::Boot13, "boot-13_processor_only_reset");
+        let schematic = "boot-13_processor_only_reset";
+        let found = crate::testing::fingerprints(&super::Boot13, schematic);
         assert_eq!(
             found,
             [
@@ -233,5 +238,12 @@ mod tests {
             ],
             "{found:?}"
         );
+        // The button belongs on PMIC_RST_B alone, the watchdog on WDOG_B alone
+        let opts = crate::testing::with_project(schematic);
+        for f in crate::testing::report_with(&super::Boot13, schematic, &opts).findings {
+            let of_button = f.fingerprint_names().contains("SW1");
+            assert_eq!(f.message.contains("PMIC_RST_B"), of_button, "{}", f.message);
+            assert_eq!(f.message.contains("WDOG_B"), !of_button, "{}", f.message);
+        }
     }
 }

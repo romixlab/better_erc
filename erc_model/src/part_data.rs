@@ -334,6 +334,10 @@ pub struct PinData {
     /// The level at which the JTAG port of the part works: a pin that turns the port on, or another use of its pins
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub jtag_level: Option<StrapLevel>,
+    /// What has to be so in the design inside the part for `jtag_level` to count, as it reads after "if"; without it
+    /// the level always counts
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jtag_level_if: Option<String>,
     /// What the pin has to do with a restart of the whole board
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub restart: Option<RestartPin>,
@@ -386,6 +390,8 @@ pub enum RestartPin {
     WatchdogOutput,
     /// A reset input of a power manager, which can switch the supplies it makes off and on again
     PowerCycleInput,
+    /// The input of a power manager for the processor's watchdog, which can do the same
+    WatchdogInput,
 }
 
 /// A line of a flash controller's port beside its data and select lines
