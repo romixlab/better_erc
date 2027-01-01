@@ -110,7 +110,7 @@ pub enum RevisionError {
         revision: String,
         error: ImportError,
     },
-    /// One side has placements only (a PnP file, a board without its schematic): no nets to compare
+    /// One side has placements only (a PnP file): no nets to compare
     NoParts(String),
     /// A sheet of one side was not read (its file is missing or broken): what is on it is unknown, not removed
     SheetNotRead { design: String, sheet: String },
