@@ -1,12 +1,14 @@
 //! The board of a job: the files of its step read in turn and put together to a layout of the model.
 //!
-//! What the job states is kept strictly apart from what it leaves open. A layer with a feature that cannot be read, or
-//! one drawn as what is taken away, is not stated whole, so no check takes its silence for "none there".
+//! What the job states is kept strictly apart from what it leaves open. A layer with a feature that cannot be read is
+//! not stated whole, so no check takes its silence for "none there".
+
+mod negative;
 
 use super::components::{self, Component, Toeprint};
 use super::eda::{self, Eda, Mounting, Part, Subnet};
 use super::features::{self, Drawn, Feature, Features, Hole, Limits, Marks, Usage};
-use super::geometry::Arc;
+use super::geometry::{Arc, Ring};
 use super::job::{Job, JobError};
 use super::matrix::{Kind, Matrix};
 use super::pads::{Bore, Look, Places, Toe};
@@ -103,6 +105,8 @@ struct Reader<'j, 'f> {
     pins: [Vec<(usize, usize)>; 2],
     spots: Vec<Spot>,
     bores: Vec<LooseBore>,
+    /// The edge of the board and its cutouts
+    profile: Vec<Ring>,
     layout: Layout,
     matches: usize,
 }
@@ -153,6 +157,7 @@ pub(super) fn read(files: &dyn Files, root: &str, file: &str) -> Result<Imported
         pins: [Vec::new(), Vec::new()],
         spots: Vec::new(),
         bores: Vec::new(),
+        profile: Vec::new(),
         layout,
         matches: MATCHES_MAX,
     };
@@ -160,11 +165,10 @@ pub(super) fn read(files: &dyn Files, root: &str, file: &str) -> Result<Imported
     reader.nets()?;
     reader.parts()?;
     reader.drills()?;
+    reader.outline()?;
     reader.copper()?;
-    reader.holes();
     reader.openings()?;
     reader.drawings()?;
-    reader.outline()?;
     reader.stackup()?;
     Ok(reader.finish())
 }
@@ -531,9 +535,11 @@ impl Reader<'_, '_> {
         left
     }
 
-    /// Every copper layer: pads to their pins, tracks, areas
+    /// Every copper layer: pads to their pins, tracks, areas, then the vias, and the negative layers, whose nets are
+    /// those of the vias and pins in them
     fn copper(&mut self) -> Result<(), ImportError> {
         let (mut is_whole, mut has_fills) = (true, true);
+        let mut negative = Vec::new();
         for row in self.matrix.copper.clone() {
             let Some(sheet) = self.sheet(row)? else {
                 (is_whole, has_fills) = (false, false);
@@ -541,27 +547,18 @@ impl Reader<'_, '_> {
                 continue;
             };
             if self.matrix.rows[row].is_negative {
-                has_fills = false;
-                let told = "a negative layer: its features are where there is no copper; not read";
-                self.note(row, NoteKind::Ignored, told);
+                negative.push((row, sheet));
                 continue;
             }
-            let zones = self.layout.zones.len();
             let left = self.copper_layer(row, &sheet);
-            if left.taken > 0 {
-                has_fills = false;
-                // The areas are larger than the copper that is left of them
-                for zone in &mut self.layout.zones[zones..] {
-                    zone.filled = false;
-                    zone.fills.clear();
-                }
+            if left.cut > 0 {
                 let told = format!(
-                    "{} features take copper away, which is not worked out; areas count by their outline",
-                    left.taken
+                    "{} pads or tracks are partly taken away again; read as they were drawn",
+                    left.cut
                 );
                 self.note(row, NoteKind::Ignored, told);
             }
-            if left.unclear > 0 || left.broken > 0 || sheet.features.unread > 0 {
+            if left.cut + left.unclear + left.broken + sheet.features.unread > 0 {
                 is_whole = false;
                 has_fills = false;
             }
@@ -572,6 +569,14 @@ impl Reader<'_, '_> {
             if left.broken > 0 {
                 let told = format!("{} areas whose outline is broken, not read", left.broken);
                 self.note(row, NoteKind::Invalid, told);
+            }
+        }
+        self.holes();
+        for (row, sheet) in negative {
+            if let Err(why) = self.negative_layer(row, &sheet) {
+                has_fills = false;
+                let told = format!("a negative layer whose copper is not known: {why}");
+                self.note(row, NoteKind::Unknown, told);
             }
         }
         if is_whole {
@@ -588,9 +593,10 @@ impl Reader<'_, '_> {
         let layer = self.matrix.rows[row].layer.clone();
         let says_nets = self.eda.has_links();
         let mut left = Left::default();
+        // The feature of each zone
+        let mut areas = Vec::new();
         for (i, feature) in sheet.features.features.iter().enumerate() {
             if feature.is_negative {
-                left.taken += 1;
                 continue;
             }
             let link = self.eda.links(&name).of(i);
@@ -622,7 +628,11 @@ impl Reader<'_, '_> {
                 Drawn::Surface(rings) => {
                     let rings = &sheet.features.rings[rings.clone()];
                     match features::islands(rings, &mut self.limits.joining) {
-                        Ok(islands) => self.copper_area(row, islands, feature.marks, wired),
+                        Ok(islands) => {
+                            let before = self.layout.zones.len();
+                            self.copper_area(row, islands, feature.marks, wired);
+                            areas.extend((before..self.layout.zones.len()).map(|_| i));
+                        }
                         Err(_) => left.broken += 1,
                     }
                 }
@@ -630,6 +640,7 @@ impl Reader<'_, '_> {
                 Drawn::Unread => {}
             }
         }
+        self.take_away(row, sheet, &areas, &mut left);
         left
     }
 
@@ -1210,6 +1221,7 @@ impl Reader<'_, '_> {
             let edges: Vec<Shape> = edges.collect();
             if !edges.is_empty() && read.unread == 0 {
                 self.layout.graphics.extend(edges);
+                self.profile = read.rings;
                 self.state(BoardData::Outline);
                 return Ok(());
             }
@@ -1298,8 +1310,8 @@ fn board_name(file: &str, job_name: Option<&str>) -> String {
 /// What of a copper layer is not in the board
 #[derive(Default)]
 struct Left {
-    /// Features that take copper away
-    taken: usize,
+    /// Pads and tracks that a later feature takes a part of away
+    cut: usize,
     /// Features whose symbol is not known
     unclear: usize,
     /// Areas whose holes do not fit them
@@ -1491,7 +1503,7 @@ fn lettering(layer: &Layer, text: &features::Lettering) -> BoardText {
 }
 
 /// The edges of a ring as lines and arcs without a width
-fn edges(ring: &super::geometry::Ring, layer: &Layer) -> Vec<Shape> {
+fn edges(ring: &Ring, layer: &Layer) -> Vec<Shape> {
     let corner = |i: usize| ring.corners[i % ring.corners.len()];
     let shape = |geom| Shape {
         layer: layer.clone(),

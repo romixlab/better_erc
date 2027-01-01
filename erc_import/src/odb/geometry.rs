@@ -72,7 +72,7 @@ pub(super) struct Ring {
 }
 
 /// Twice the area, positive where the corners go clockwise to the eye
-fn twice_area(corners: &[Pt]) -> i128 {
+pub(super) fn twice_area(corners: &[Pt]) -> i128 {
     let next = corners.iter().cycle().skip(1);
     let crossed = |(a, b): (&Pt, &Pt)| {
         i128::from(a.x) * i128::from(b.y) - i128::from(b.x) * i128::from(a.y)
@@ -86,6 +86,40 @@ pub(super) fn is_inside(p: Pt, corners: &[Pt]) -> bool {
         .into_iter()
         .filter(|x| (p.x as f64) < *x);
     to_the_right.count() % 2 == 1
+}
+
+/// Which of some points lie inside a ring, as [`is_inside`] says of each, going once from the top to the bottom
+pub(super) fn all_inside(
+    points: &[Pt],
+    corners: &[Pt],
+    work: &mut Work,
+) -> Result<Vec<bool>, JoinError> {
+    let next = corners.iter().cycle().skip(1);
+    let mut edges: Vec<(Pt, Pt)> = corners
+        .iter()
+        .zip(next)
+        .filter(|(a, b)| a.y != b.y)
+        .map(|(a, b)| if a.y < b.y { (*a, *b) } else { (*b, *a) })
+        .collect();
+    edges.sort_unstable_by_key(|(top, _)| top.y);
+    let mut order: Vec<usize> = (0..points.len()).collect();
+    order.sort_unstable_by_key(|i| points[*i].y);
+    let mut out = vec![false; points.len()];
+    let mut later = edges.iter().peekable();
+    let mut open: Vec<&(Pt, Pt)> = Vec::new();
+    for i in order {
+        let p = points[i];
+        while let Some(edge) = later.next_if(|(top, _)| top.y <= p.y) {
+            open.push(edge);
+        }
+        work.take(open.len() + 1)?;
+        open.retain(|(_, bottom)| bottom.y > p.y);
+        let to_the_right = open
+            .iter()
+            .filter(|(a, b)| (p.x as f64) < edge_x(*a, *b, p.y));
+        out[i] = to_the_right.count() % 2 == 1;
+    }
+    Ok(out)
 }
 
 /// Where the edges of a ring cross the height `y`, two for each stretch inside it
@@ -133,7 +167,7 @@ impl Work {
         Work(JOIN_STEPS_MAX)
     }
 
-    fn take(&mut self, steps: usize) -> Result<(), JoinError> {
+    pub fn take(&mut self, steps: usize) -> Result<(), JoinError> {
         self.0 = self
             .0
             .checked_sub(steps as u64)
@@ -296,6 +330,17 @@ mod tests {
         [(0, 0), (side, 0), (side, side), (0, side)]
             .map(|(dx, dy)| Pt::new(x + dx, y + dy))
             .to_vec()
+    }
+
+    #[test]
+    fn many_points_in_a_ring() {
+        let corners = [(0, 0), (40, 0), (40, 30), (20, 10), (0, 30)];
+        let ring = corners.map(|(x, y)| Pt::new(x, y));
+        let grid = (-1..=31).rev().flat_map(|y| (-1..=41).map(move |x| Pt::new(x, y)));
+        let points: Vec<Pt> = grid.collect();
+        let wanted: Vec<bool> = points.iter().map(|p| is_inside(*p, &ring)).collect();
+        assert!(wanted.contains(&true) && wanted.contains(&false));
+        assert_eq!(all_inside(&points, &ring, &mut Work::new()), Ok(wanted));
     }
 
     fn area(corners: &[Pt]) -> i128 {

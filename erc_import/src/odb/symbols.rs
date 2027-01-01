@@ -1,12 +1,14 @@
 //! The symbols that pads and lines are drawn with: the standard ones, whose name is their shape (`rect60x20xr5`), and
 //! those of the job's own `symbols` directory, drawn from features.
 //!
-//! A symbol lies around its origin, unrotated, in nm with y down. One whose shape the specification leaves to its
-//! picture (half ovals, butterflies, thermals) is unknown, and what is drawn with it is said to be.
+//! A symbol lies around its origin, unrotated, in nm with y down. One whose shape the specification leaves open is
+//! unknown, and what is drawn with it is said to be.
 
 use super::features::{self, Drawn, Limits};
+use super::gapped;
 use super::geometry::{self, Arc};
 use super::job::Job;
+use super::paint::{Stroke, painted};
 use super::text::Units;
 use erc_model::footprint::rotate;
 use erc_model::layout::{Geom, Pt};
@@ -417,7 +419,16 @@ fn standard(name: &str, units: Units) -> Option<Symbol> {
             | "oval_h" | "moire" | "hplate" | "rhplate" | "fhplate" | "radhplate" | "dshape"
             | "cross" | "dogbone" | "dpack",
             [_, ..],
-        ) => Symbol::Unknown,
+        ) => {
+            let numbers = of.parts.iter().take(sizes.len());
+            let written = numbers.map_while(|(_, number)| number.parse().ok());
+            let last = more.iter().map(|(letters, number)| match letters.is_empty() {
+                true => *number,
+                false => *letters,
+            });
+            let (written, last): (Vec<f64>, Vec<&str>) = (written.collect(), last.collect());
+            gapped::standard(of.prefix, &sizes, &written, &last)
+        }
         _ => return None,
     };
     Some(symbol)
@@ -538,11 +549,10 @@ impl<'j, 'f> Symbols<'j, 'f> {
         if read.unread > 0 {
             return Err(format!("{} of its features cannot be read", read.unread));
         }
-        let mut pieces = Vec::new();
+        let mut strokes: Vec<Stroke> = Vec::new();
+        let mut count = 0;
         for feature in &read.features {
-            if feature.is_negative {
-                return Err("it takes away what it drew before".into());
-            }
+            let mut pieces = Vec::new();
             match &feature.drawn {
                 Drawn::Line { ends, symbol } => {
                     let width = self.width(&read, *symbol, limits, depth)?;
@@ -561,8 +571,8 @@ impl<'j, 'f> Symbols<'j, 'f> {
                     let (name, units) = read.symbol(*symbol).ok_or("a symbol without a name")?;
                     let inner = self.at_depth(name, units, limits, depth + 1);
                     let inner = inner.resized(*resize);
-                    if read.features.len() == 1 && *at == Pt::new(0, 0) && *turn == Turn::default()
-                    {
+                    let is_alone = read.features.len() == 1 && !feature.is_negative;
+                    if is_alone && *at == Pt::new(0, 0) && *turn == Turn::default() {
                         return Ok(inner);
                     }
                     let inner = inner
@@ -585,11 +595,25 @@ impl<'j, 'f> Symbols<'j, 'f> {
                 }
                 Drawn::Text(_) | Drawn::Unread => return Err("it has a text".into()),
             }
-            if pieces.len() > PIECES_MAX {
+            count += pieces.len();
+            if count > PIECES_MAX {
                 return Err(format!("it has more than {PIECES_MAX} pieces"));
             }
+            strokes.push(Stroke {
+                pieces,
+                is_taken: feature.is_negative,
+            });
         }
-        Ok(Symbol::Drawn(pieces))
+        if strokes.iter().all(|s| !s.is_taken) {
+            let pieces = strokes.into_iter().flat_map(|s| s.pieces);
+            return Ok(Symbol::Drawn(pieces.collect()));
+        }
+        let islands = painted(&strokes, &mut limits.joining).map_err(|e| e.to_string())?;
+        let filled = |corners| Piece {
+            geom: Geom::Poly(corners),
+            width: 0,
+        };
+        Ok(Symbol::Drawn(islands.into_iter().map(filled).collect()))
     }
 
     fn width(
@@ -645,7 +669,11 @@ mod tests {
             })
         );
         assert_eq!(mm("null10"), Some(Symbol::Nothing));
-        assert_eq!(mm("thr100x80x45x4x10"), Some(Symbol::Unknown));
+        assert!(matches!(mm("thr100x80x45x4x10"), Some(Symbol::Drawn(_))));
+        assert!(matches!(mm("oblong_ths120x80x0x4x10x5xs"), Some(Symbol::Drawn(_))));
+        for name in ["oblong_ths120x80x0x4x10x5xr", "donut_s100x80xr5", "dshape100x50x20"] {
+            assert_eq!(mm(name), Some(Symbol::Unknown), "{name}");
+        }
     }
 
     // A job may call its own symbols anything that is not exactly a standard one
@@ -714,7 +742,7 @@ mod tests {
         let arrow = "UNITS=MM\n$0 r100\n$1 dot\nL 0 0 1 0 0 P 0\nP 1 2 1 P 0 8 90\n";
         let dot = "UNITS=MM\n$0 rect200x100\nP 0 0 0 P 0 0\n";
         let round = "UNITS=MM\nS P 0\nOB 0 0 I\nOS 1 0\nOS 0 1\nOS 0 0\nOE\nSE\n";
-        let taken = "UNITS=MM\n$0 r100\nP 0 0 0 P 0 0\nP 0 0 0 N 0 0\n";
+        let taken = "UNITS=MM\n$0 rect200x100\n$1 s50\nP 0 0 0 P 0 0\nP 0 0 1 N 0 0\n";
         let files = MemFiles::default()
             .with("symbols/arrow/features", arrow)
             .with("symbols/dot/features", dot)
@@ -738,7 +766,9 @@ mod tests {
         assert!(pieces[1].depth_of(Pt::new(1_000 * UM, -2_090 * UM)) > 0.0);
         assert!(pieces[1].depth_of(Pt::new(1_090 * UM, -2_000 * UM)) < 0.0);
         assert!(matches!(get("area"), Symbol::Drawn(p) if p.len() == 1));
-        for name in ["taken", "own", "nowhere", "../dot"] {
+        let taken = get("taken");
+        assert!((area(&taken) - 17_500.0).abs() < 1.0, "a hole in the middle");
+        for name in ["own", "nowhere", "../dot"] {
             assert_eq!(get(name), Symbol::Unknown, "{name}");
         }
         assert!(symbols.unknown.contains_key("nowhere"));

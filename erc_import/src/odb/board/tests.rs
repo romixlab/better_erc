@@ -309,6 +309,22 @@ fn a_drill_from_a_layer_that_is_not_there() {
 const SQUARE_WITH_HOLE: &str = "S P 0\nOB 0 0 I\nOS 0 1\nOS 1 1\nOS 1 0\nOS 0 0\nOE\n\
     OB .25 .25 H\nOS .75 .25\nOS .75 .75\nOS .25 .75\nOS .25 .25\nOE\nSE\n";
 
+/// The area a zone fills, in square inches
+fn filled(zone: &Zone) -> f64 {
+    let corners: Vec<Pt> = zone.fills[0].corners().collect();
+    let next = corners.iter().cycle().skip(1);
+    let twice = corners.iter().zip(next);
+    let twice: f64 = twice
+        .map(|(a, b)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64)
+        .sum();
+    twice.abs() / 2.0 / (INCH as f64).powi(2)
+}
+
+/// The area of a circle, both in inches
+fn circle(diameter: f64) -> f64 {
+    std::f64::consts::PI / 4.0 * diameter.powi(2)
+}
+
 #[test]
 fn an_area_with_a_hole_and_its_net() {
     let mut job = Sample::new();
@@ -322,33 +338,90 @@ fn an_area_with_a_hole_and_its_net() {
     let zone = &board.zones[0];
     assert_eq!(zone.net_name.as_deref(), Some("GND"));
     assert!(zone.filled && board.states.has(BoardData::Fills));
-    let corners: Vec<Pt> = zone.fills[0].corners().collect();
-    let next = corners.iter().cycle().skip(1);
-    let twice = corners.iter().zip(next);
-    let twice: f64 = twice
-        .map(|(a, b)| a.x as f64 * b.y as f64 - b.x as f64 * a.y as f64)
-        .sum();
-    let inches = twice.abs() / 2.0 / (INCH as f64).powi(2);
+    let inches = filled(zone);
     assert!((inches - 0.75).abs() < 1e-9, "{inches}");
     // What the tool drew is not in the job
     assert!(!board.states.has(BoardData::Zones));
 }
 
 #[test]
-fn what_takes_copper_away_leaves_the_fills_unstated() {
+fn copper_is_taken_away_from_what_was_drawn_before() {
+    let cleared = "P 0.1 0.1 0 N 0 0\n";
+    for (text, wanted) in [
+        ([SQUARE_WITH_HOLE, cleared], 0.75 - circle(0.024)),
+        ([cleared, SQUARE_WITH_HOLE], 0.75),
+    ] {
+        let mut job = Sample::new();
+        job.add("gnd/features", &text.concat());
+        let board = job.layout();
+        assert_eq!(board.zones.len(), 1);
+        let got = filled(&board.zones[0]);
+        assert!((got - wanted).abs() < 1e-5, "{got} {wanted}");
+        assert!(board.states.has(BoardData::Fills) && board.states.has(BoardData::Copper));
+    }
+}
+
+/// The model has a pad or a track only as a whole
+#[test]
+fn a_pad_that_is_cut_leaves_the_copper_unstated() {
     let mut job = Sample::new();
-    job.add("gnd/features", SQUARE_WITH_HOLE);
-    job.add("gnd/features", "P 0.1 0.1 0 N 0 0\n");
+    job.add("gnd/features", "P 1.51 1.5 0 N 0 0\n");
     let board = job.layout();
-    assert!(!board.states.has(BoardData::Fills) && board.states.has(BoardData::Copper));
-    assert!(!board.zones[0].filled && board.zones[0].fills.is_empty());
+    assert!(!board.states.has(BoardData::Fills) && !board.states.has(BoardData::Copper));
+    let notes = job.notes();
+    assert!(notes.iter().any(|n| n.starts_with("layer GND: 1 pads or tracks")), "{notes:?}");
+}
+
+const NEGATIVE: [&str; 3] = ["matrix/matrix", "NAME=GND\n}", "NAME=GND\n POLARITY=NEGATIVE\n}"];
+
+/// The plane is the board less the clearance of the via and the thermal of the pin, whose net it has
+#[test]
+fn a_negative_layer_is_a_plane() {
+    let mut job = Sample::new();
+    let [path, from, to] = NEGATIVE;
+    job.change(path, from, to);
+    job.change("steps/pcb/eda/data", "PIN A S", "PIN A T");
+    job.add("d_1_3/features", "P 2 1 0 P 0 0;0=0\n");
+    job.add("gnd/features", "$1 ths60x40x45x4x10\nP 2 1 1 P 0 0\n");
+    let board = job.layout();
+    let [plane] = &board.zones[..] else {
+        panic!("{:?}", board.zones);
+    };
+    assert_eq!(plane.net_name.as_deref(), Some("SIG"));
+    assert!(plane.on(LayerRole::parse("copper:1").unwrap()));
+    let thermal = circle(0.06) - circle(0.04) - 4.0 * 0.01 * 0.01;
+    let (got, wanted) = (filled(plane), 6.0 - circle(0.024) - thermal);
+    assert!((got - wanted).abs() < 2e-5, "{got} {wanted}");
+    assert!(board.states.has(BoardData::Fills) && board.states.has(BoardData::Copper));
+}
+
+#[test]
+fn a_negative_layer_that_is_not_known() {
+    let [path, from, to] = NEGATIVE;
+    let why = |job: &Sample| {
+        let board = job.layout();
+        assert!(board.zones.is_empty() && !board.states.has(BoardData::Fills));
+        let notes = job.notes();
+        let told = "layer GND: a negative layer whose copper is not known: ";
+        let mut told = notes.iter().filter_map(|n| n.strip_prefix(told));
+        told.next().unwrap_or_else(|| panic!("{notes:?}")).to_owned()
+    };
+    // Both pins of R1 go through the plane without a clearance
+    let mut job = Sample::new();
+    job.change(path, from, to);
+    job.change("steps/pcb/eda/data", "PIN 1 S 0 0 0 E S\nPIN 2 S", "PIN 1 T 0 0 0 E S\nPIN 2 T");
+    job.add("d_1_3/features", "P 1 1 0 P 0 0;0=0\nP 1.1 1 0 P 0 0;0=0\n");
+    assert_eq!(why(&job), "one piece of its copper joins several nets (GND, SIG)");
 
     let mut job = Sample::new();
-    job.change("matrix/matrix", "NAME=GND\n}", "NAME=GND\n POLARITY=NEGATIVE\n}");
-    let board = job.layout();
-    assert!(!board.states.has(BoardData::Fills));
-    let notes = job.notes();
-    assert!(notes.iter().any(|n| n.starts_with("layer GND: a negative layer")), "{notes:?}");
+    job.change(path, from, to);
+    job.add("gnd/features", "$1 odd_shape\nP 1 1 1 P 0 0\n");
+    assert_eq!(why(&job), "a feature has a symbol that is not known");
+
+    let mut job = Sample::new();
+    job.change(path, from, to);
+    job.set("steps/pcb/profile", "");
+    assert_eq!(why(&job), "the step has no outline to take its features from");
 }
 
 /// A symbol that is not known is never taken for a pad without copper

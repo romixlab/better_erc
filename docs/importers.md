@@ -81,13 +81,16 @@ Versions 7 and 8 are read, after the published descriptions of [version 8.1](htt
 - **Steps.** A job can hold the board and panels of it. The board is the step that repeats no other, and it is read once. A note tells how often a panel repeats it.
 - **Units.** A file states its own unit. One that does not has the unit of `misc/info`, else inches. Y goes up in the format and down in the model, and angles go clockwise in the format.
 - **Pads and pins.** `eda/data` says which feature belongs to which pin. Where a job has no such links, a pad belongs to the pin at the same place.
+- **Negative layers.** The copper is the board inside its outline less the features of the layer. A piece of it has the net of the pins and vias whose middle it has. When these are of several nets, the layer is not read and a note names them.
+- **Features that take copper away** are taken from the areas drawn before them, in the order of the file.
 - **Vias.** A hole is a via where the job says so. Without a word on it, it is the hole of the pin at its place, or a via where it has copper around it.
 
 What the job leaves open stays unstated, so a check that needs it says "not run":
 
 - **Zones** as they were drawn, **courtyards**, the **fabrication drawing**, the **silkscreen of each part** and **library data** are not in the format. Silkscreen and drawings are read as shapes of the board, because a job does not say which part a shape belongs to.
-- **Negative layers**, and features that take copper away, are not turned into copper. The board then does not state its fills.
-- **Symbols without a known shape** leave the pads or the copper unstated, and a note names them. These are thermals, butterflies, half ovals and some rings.
+- **Pads and tracks that a later feature cuts** are read as they were drawn. The board then does not state its copper.
+- **Negative masks and stencils** are not read, so the mask or paste is not stated.
+- **Symbols without a known shape** leave the pads or the copper unstated, and a note names them. These are the standard symbols whose shape the specification leaves open, such as thermals with open corners, and plates with rounded corners.
 - **Backdrills and panels** have no place in the board model. A note tells that they are there.
 
 `erc_import/tests/odb.rs` compares the pads, parts, vias and masks of a job with those of the KiCad board it was exported from.
