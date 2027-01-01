@@ -20,7 +20,7 @@
 
 **Example.** An MCU with four VDD pins and four 100 nF capacitors placed together 20 mm away near the regulator: at 100 MHz the tracks' inductance dominates and the pins see almost no decoupling; MT-101 asks for the small capacitor "as physically close to the power pins" as possible, with short connections to the ground plane.
 
-**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out.
+**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out. So is the supply pin of a converter whose capacitor [`LAY-31`](lay-31.md) judges in the same run, so that one capacitor far away is one finding. The other supply pins of the converter stay here.
 
 Where the board file has the tracks, three more things are compared:
 

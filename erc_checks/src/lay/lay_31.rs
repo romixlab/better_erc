@@ -13,6 +13,7 @@ use erc_analysis::power_tree::{Converter, ConverterKind};
 use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, PadId, Side};
 use erc_model::passive::Technology;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
+use std::collections::BTreeSet;
 
 pub struct Lay31;
 
@@ -212,6 +213,7 @@ fn hot_loops(cx: &Ctx, c: &Converter) -> Vec<HotLoop> {
 }
 
 /// A capacitor of the loop, as it is placed
+#[derive(Clone)]
 struct Placed {
     part: PartId,
     value: Option<f64>,
@@ -337,31 +339,60 @@ enum Fault {
     Long,
 }
 
-/// The finding on the loop of a converter, with the capacitor that closes it best
-fn judge(cx: &Ctx, copper: &BoardCopper, c: &Converter, of: &HotLoop) -> Option<Finding> {
+/// The capacitor that closes a loop best, and what is wrong with it; `None` where no capacitor can close it
+fn weigh(cx: &Ctx, copper: &BoardCopper, of: &HotLoop) -> Option<(Placed, Option<Fault>)> {
     let nm = |name| cx.param(&META, name) * NM_PER_MM;
     let (distance, far) = (nm("distance"), nm("far"));
     let caps = capacitors(cx, copper, of, far);
-    let best = |on: &dyn Fn(&&Placed) -> bool| {
+    let best = |same_side: bool| {
         caps.iter()
-            .filter(on)
+            .filter(|p| p.same_side == same_side && p.gap() <= far)
             .min_by(|a, b| a.leg().total_cmp(&b.leg()))
     };
-    let near = best(&|p| p.same_side && p.gap() <= far);
-    let across = best(&|p| !p.same_side && p.gap() <= far);
-    let (cap, fault) = match (near, across) {
-        (Some(cap), _) if cap.leg() <= distance => return None,
-        (Some(cap), _) => (cap, Fault::Long),
+    let (cap, fault) = match (best(true), best(false)) {
+        (Some(cap), _) if cap.leg() <= distance => (cap, None),
+        (Some(cap), _) => (cap, Some(Fault::Long)),
         (None, Some(cap)) => {
             let side = placed(copper.layout(), cap.part)?.side;
-            (cap, Fault::Side(side))
+            (cap, Some(Fault::Side(side)))
         }
         (None, None) => {
             let cap = caps.iter().min_by(|a, b| a.gap().total_cmp(&b.gap()))?;
-            (cap, Fault::Far)
+            (cap, Some(Fault::Far))
         }
     };
-    Some(report(cx, copper, c, of, cap, &fault))
+    Some((cap.clone(), fault))
+}
+
+/// The finding on the loop of a converter, with the capacitor that closes it best
+fn judge(cx: &Ctx, copper: &BoardCopper, c: &Converter, of: &HotLoop) -> Option<Finding> {
+    let (cap, fault) = weigh(cx, copper, of)?;
+    Some(report(cx, copper, c, of, &cap, &fault?))
+}
+
+/// The supply pins of a part whose capacitor this check judges: all of a loop it finds fault with, and of a right one
+/// the pin it measured to. Not that pin where the file has tracks and no fills: this check takes the straight line
+/// then, which says nothing of the track. Empty where the check does not run.
+pub(super) fn judged_pins(cx: &Ctx, part: PartId) -> BTreeSet<PinId> {
+    let mut out = BTreeSet::new();
+    let Some(copper) = cx.copper().filter(|_| cx.runs(META.id)) else {
+        return out;
+    };
+    let states = &copper.layout().states;
+    let by_track = states.has(BoardData::Fills) || !states.has(BoardData::Copper);
+    let converters = cx.power_tree().converters.iter();
+    for c in converters.filter(|c| c.part == part && cx.fitted(c.part)) {
+        for of in hot_loops(cx, c) {
+            match weigh(cx, copper, &of) {
+                Some((_, Some(_))) => out.extend(of.high),
+                Some((cap, None)) if by_track => {
+                    out.insert(pin_of(cx, copper.layout(), &of.high, cap.pads[1]));
+                }
+                _ => {}
+            }
+        }
+    }
+    out
 }
 
 fn report(

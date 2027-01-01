@@ -1,6 +1,7 @@
 //! `LAY-17` Decoupling capacitor far from its pin
 
 use super::NM_PER_MM;
+use super::lay_31::judged_pins;
 use super::lay_43::shown;
 use crate::dec::dec_7::{Decoupled, decoupled};
 use crate::meta::*;
@@ -49,6 +50,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// A supply pin and the capacitor nearest to it
+#[derive(Clone, Copy)]
 struct Far {
     pin: PinId,
     cap: PartId,
@@ -422,8 +424,9 @@ impl Check for Lay17 {
 
     /// On the rails with enough capacitors for every part ([`decoupled`]; the others are DEC-7's), each supply pin
     /// whose nearest capacitor is farther than `distance`, in a straight line or along the track. Connectors are left
-    /// out: the load is on the other board. Where the file has the tracks, also the pins that the supply reaches before
-    /// their capacitor, and as one candidate the near capacitors with a long track to ground.
+    /// out: the load is on the other board. So are the pins of a converter that LAY-31 judges ([`judged_pins`]). Where
+    /// the file has the tracks, also the pins that the supply reaches before their capacitor, and as one candidate the
+    /// near capacitors with a long track to ground.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -445,7 +448,12 @@ impl Check for Lay17 {
                 };
                 let far = far_pins(cx, board, &places, &served, max);
                 if !far.is_empty() {
-                    out.push(finding(cx, layout, *net, load.part, &far, max));
+                    let others = judged_pins(cx, load.part);
+                    let own = far.iter().filter(|f| !others.contains(&f.pin));
+                    let own: Vec<Far> = own.copied().collect();
+                    if !own.is_empty() {
+                        out.push(finding(cx, layout, *net, load.part, &own, max));
+                    }
                 }
                 let Some(board) = board else {
                     continue;
@@ -468,7 +476,8 @@ inventory::submit!(Registered(&Lay17));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints, fingerprints_with};
+    use crate::testing::{design, fingerprints, fingerprints_with};
+    use crate::{Check, Finding, RunOptions, run_with};
 
     const SCHEMATIC: &str = "lay-17_far_capacitor";
 
@@ -480,9 +489,9 @@ mod tests {
         assert_eq!(found, ["LAY-17:net /+3V3|part U1"], "{found:?}");
     }
 
-    // U1: C1 is 3 mm away and more than 30 mm along the track. U3: the supply comes to its pin first and C3 hangs behind it. C4:
-    // 6 mm of track to the via to ground. Right: U2 with C2 between the via and the pin, and U5 with C5 under it on the
-    // bottom.
+    // U1: C1 is 3 mm away and more than 30 mm along the track. U3: the supply comes to its pin first and C3 hangs
+    // behind it. C4: 6 mm of track to the via to ground. Right: U2 with C2 between the via and the pin, and U5 with C5
+    // under it on the bottom.
     #[test]
     fn the_way_of_the_tracks() {
         let found = fingerprints(&super::Lay17, "lay-17_tracks");
@@ -497,8 +506,8 @@ mod tests {
         );
     }
 
-    // U2, U4 and U8 have their input capacitor 10 mm away or more. Right: U3 with it on the bottom, 5.7 mm of track from
-    // the pin: the thickness of the board is no track.
+    // Without LAY-31: U2, U4 and U8 have their input capacitor 10 mm away or more, and U9 has none near PVIN. Right: U3
+    // with it on the bottom, 5.7 mm of track from the pin: the thickness of the board is no track.
     #[test]
     fn a_capacitor_on_the_other_side() {
         let found = fingerprints(&super::Lay17, "lay-31_hot_loops");
@@ -507,10 +516,48 @@ mod tests {
             [
                 "LAY-17:net /+12V_2|part U2",
                 "LAY-17:net /+12V_4|part U4",
-                "LAY-17:net /+12V_8|part U8"
+                "LAY-17:net /+12V_8|part U8",
+                "LAY-17:net /+12V_9|part U9"
             ],
             "{found:?}"
         );
+    }
+
+    /// What LAY-17 finds on the converters in a run with LAY-31
+    fn beside_lay_31(opts: &RunOptions) -> Vec<Finding> {
+        let checks: [&'static dyn Check; 2] = [&super::Lay17, &crate::lay::lay_31::Lay31];
+        let report = run_with(&checks, &design("lay-31_hot_loops"), opts).unwrap();
+        let mut found = report.findings;
+        found.retain(|f| f.check == "LAY-17");
+        found
+    }
+
+    #[test]
+    fn leaves_the_hot_loop_to_lay_31() {
+        let found = beside_lay_31(&RunOptions::default());
+        assert!(found.is_empty(), "{found:?}");
+        // Turned off or not selected, LAY-31 says nothing of them
+        let mut off = RunOptions::default();
+        off.config.disabled.insert("LAY-31".to_owned());
+        assert_eq!(beside_lay_31(&off).len(), 4);
+        let only = RunOptions {
+            only: vec!["LAY-17".to_owned()],
+            ..RunOptions::default()
+        };
+        assert_eq!(beside_lay_31(&only).len(), 4);
+    }
+
+    // C91 is 1 mm from AVIN of U9, which is no pin of the loop; PVIN is
+    #[test]
+    fn keeps_the_other_pins_of_a_converter() {
+        let mut opts = RunOptions::default();
+        opts.config.set("LAY-17.distance", 0.5).unwrap();
+        let found = beside_lay_31(&opts);
+        let of_u9 = found
+            .iter()
+            .find(|f| f.fingerprint_names().ends_with("part U9"))
+            .map_or("", |f| f.message.as_str());
+        assert!(of_u9.contains("U9.1") && !of_u9.contains("U9.5"), "{of_u9}");
     }
 
     #[test]

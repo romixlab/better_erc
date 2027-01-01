@@ -880,6 +880,7 @@ fn pass(
             None => runnable.push(*c),
         }
     }
+    cx.set_running(runnable.iter().map(|c| c.meta().id).collect());
     for (need, a) in &avail {
         if let Availability::Partial { have, of, what } = a {
             notes.push(Note {
