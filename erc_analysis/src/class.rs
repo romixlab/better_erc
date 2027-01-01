@@ -628,13 +628,20 @@ fn connector_kind(t: &Text) -> Option<ConnectorKind> {
         if t.word_starting("usb_c") || t.any(&["usb c", "usb-c", "type-c", "type c"]) {
             K::UsbC
         } else if t.word_starting("usb_b_micro")
+            || t.word_starting("usb3_b_micro")
             || t.word_starting("usb_micro")
             || t.any(&["micro usb", "micro-usb", "microusb", "usb micro"])
         {
             K::UsbMicro
-        } else if t.word_starting("usb_a") || t.any(&["usb a", "usb-a", "usb type a"]) {
+        } else if t.word_starting("usb_a")
+            || t.word_starting("usb3_a")
+            || t.any(&["usb a", "usb-a", "usb type a"])
+        {
             K::UsbA
-        } else if t.word_starting("usb_b") || t.any(&["usb b", "usb-b"]) {
+        } else if t.word_starting("usb_b")
+            || t.word_starting("usb3_b")
+            || t.any(&["usb b", "usb-b"])
+        {
             K::UsbB
         } else if t.word_starting("hdmi_d")
             || t.any(&["micro hdmi", "micro-hdmi", "microhdmi", "hdmi type d"])
@@ -1188,6 +1195,17 @@ mod tests {
                 kind: Some(ConnectorKind::UsbC)
             })
         );
+        for (symbol, kind) in [
+            ("Connector:USB3_A", ConnectorKind::UsbA),
+            ("Connector:USB3_B", ConnectorKind::UsbB),
+            ("Connector:USB3_B_Micro", ConnectorKind::UsbMicro),
+        ] {
+            assert_eq!(
+                lib(symbol, "USB 3.0 connector"),
+                Some(P::Connector { kind: Some(kind) }),
+                "{symbol}"
+            );
+        }
         assert_eq!(
             lib("Connector:HDMI_D_1.4", ""),
             Some(P::Connector {
