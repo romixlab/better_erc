@@ -608,6 +608,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-29" class="berc-in-progress"></a>⚠️ `RATE-29` Zero-ohm jumper above its current rating · impl: mid (NET-5, CFG-2, CFG-7, RPT-2) · [📖](checks/rate/rate-29.md) <!-- 23 Oct 2026 -->
 - <a id="rate-30" class="berc-in-progress"></a>⚠️ `RATE-30` Film capacitor dV/dt rating below the circuit's slew ≈ PAS-12 · impl: mid (NET-23, CFG-5, CFG-7, RPT-3) · [📖](checks/rate/rate-30.md) <!-- 23 Oct 2026 -->
 - <a id="rate-31" class="berc-done"></a>⚠️ `RATE-31` Capacitors in series without voltage balancing · impl: mid (NET-5, CFG-5, CFG-7) · [📖](checks/rate/rate-31.md) <!-- 23 Oct 2026 -->
+- <a id="rate-32" class="berc-done"></a>⚠️ `RATE-32` Surge stages without an impedance between them ≈ PIN-9, RATE-14 · impl: mid (NET-10, CFG-5) · [📖](checks/rate/rate-32.md) <!-- 1 Jan 2027 -->
 
 ### 🧲 PAS - Passive selection: technology vs where it sits
 - <a id="pas-1" class="berc-in-progress"></a>⚠️ `PAS-1` Passive does not meet the datasheet's selection for its pin ≈ DEC-5, ≈ RAIL-8 · impl: mid (CFG-5, CFG-6, NET-23) · [📖](checks/pas/pas-1.md) <!-- 23 Oct 2026 -->
