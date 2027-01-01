@@ -370,3 +370,39 @@ fn the_sheets_as_drawn_name_their_linked_board() {
     let flat = flatten(&left).design.boards.remove(0);
     assert_eq!(flat.geometry.expect("drawn").sheets.len(), 1);
 }
+
+#[test]
+fn a_variant_keeps_its_symbol() {
+    use crate::design::{PartVariant, SymbolDef, Variant};
+    // Each board has one symbol; the module's part uses the module's in a variant
+    let mut boards = vec![
+        board("host", &[("J1", ["A", "B"])]),
+        board("m", &[("P1", ["X", "Y"])]),
+    ];
+    for b in &mut boards {
+        b.symbols.push(SymbolDef {
+            name: format!("Lib:{}", b.name),
+            ..SymbolDef::default()
+        });
+    }
+    boards[1].variants.push(Variant {
+        name: "Plus".into(),
+        description: None,
+    });
+    boards[1].parts[0].variants.push(PartVariant {
+        variant: VariantId(0),
+        flags: PartFlags::default(),
+        fields: Vec::new(),
+        symbol: Some(SymbolId(0)),
+        pin_map: Default::default(),
+    });
+    let design = Design {
+        boards,
+        links: vec![link((0, 0), (1, 0), LinkMap::ByNumber)],
+    };
+    let sys = flatten(&design);
+    let flat = &sys.design.boards[0];
+    let part = flat.part(flat.part_by_designator("m/P1").unwrap());
+    let symbol = part.variants[0].symbol.unwrap();
+    assert_eq!(flat.symbols[symbol.index()].name, "Lib:m");
+}
