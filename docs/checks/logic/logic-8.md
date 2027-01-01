@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Pin and net names.
+**Looks at.** Pin and net names, and the active levels in the part data.
 
 **What it catches.** An active-low output (`_N`, `#`, `~`, `n` prefix) wired to an active-high input or the reverse, with no inverter between: `PGOOD` into `~EN`, `~INT` into a pin configured for rising-edge interrupts, `RESET` into `~RST`.
 
@@ -20,9 +20,11 @@
 
 **How to check.** Parse active-low markers in pin names (and net names) on both ends of each net (`IMP-1`); report pairs whose markers differ when no inverting part (logic inverter, transistor stage) sits between. better_erc (`erc_checks/src/logic/logic_8.rs`, `erc_analysis::names::polarity`) reads the marker (`~{X}`, `~X`, `X_N`, `nX`, `NRST`, `X#`, `Xn`) and the function word of the output pins (output, open collector or emitter, tri-state) and input pins of the fitted parts on each net; when no output names a polarity (a GPIO), the net's name stands for the driver. Words have a sense: `EN`, `CS`, `PG`, `READY` let something run, `SHDN`, `RESET`, `PD`, `FAULT` stop it, `INT`, `IRQ`, `ALERT` are events. Markers that differ between words of the same sense (or of an event) are a finding; between a run word and a stop word, markers that agree are (`PG` into `SHDN`). A driver and an input on one net have no inverter between them; a pin with an alternate-function list (`PA4/SPI1_NSS`) or a lone `_N` (a pair's negative half as likely) states no polarity.
 
+Where the part data states the active level of a pin (`active`), it stands above the name. A hub's `PRTPWR1` and the `EN` of a port switch carry no marker, yet the AP22652 switches on with `EN` low and the AP22653 with `EN` high. `PRTPWR` of a USB2514B is high for a port that is on, so the first one gives VBUS to every port that the hub has switched off.
+
 **Fix.** Fix the wiring, add an inverter, or rename so the polarity is visible.
 
-**References.** AoE3 chapter 10 (active-low signals); the catalogue's NAME category (naming and conventions).
+**References.** AoE3 chapter 10 (active-low signals); Microchip DS00004541A section 5.2; the catalogue's NAME category (naming and conventions).
 
 <!-- berc:generated (written by `just book`) -->
 

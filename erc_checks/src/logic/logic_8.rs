@@ -1,10 +1,13 @@
 //! `LOGIC-8` Active-low signal wired to an active-high pin or reverse
 
 use crate::meta::*;
+use crate::pin_data::pin_data;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_analysis::names::{Polarity, base, mismatch, polarity};
-use erc_model::{EcadPinType, NetId, NetKind, PinId};
+use erc_analysis::names::{Polarity, Sense, base, mismatch, polarity};
+use erc_model::part_data::{ActiveMeaning, StrapLevel};
+use erc_model::{EcadPinType, NetId, NetKind, PinId, Provenance};
+use std::collections::BTreeSet;
 
 pub struct Logic8;
 
@@ -33,94 +36,120 @@ impl Check for Logic8 {
     }
 
     /// On each net, the output pins (output, open collector or emitter, tri-state) and the input pins of fitted
-    /// parts whose names state a polarity (`~{RESET}`, `PGOOD`, `INT_N`); when no output states one, the net's own
-    /// name stands for the driver. A driver and an input whose polarities disagree, with the sense of their words
-    /// taken into account (`PG` into `~SHDN` agrees, `PGOOD` into `~EN` does not), is a finding: on one net there is
-    /// no inverter between them
+    /// parts that state a polarity, by the part data or by their names (`~{RESET}`, `PGOOD`, `INT_N`); when no output
+    /// states one, the net's own name stands for the driver. A driver and an input whose polarities disagree, with the
+    /// sense of their words taken into account (`PG` into `~SHDN` agrees, `PGOOD` into `~EN` does not), is a finding:
+    /// on one net there is no inverter between them
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let mut out = Vec::new();
-        for n in (0..b.nets.len()).map(NetId::from_index) {
-            let net = b.net(n);
-            if net.kind == NetKind::Power {
-                continue;
-            }
-            let pins: Vec<PinId> = net_pins(b, n)
-                .filter(|p| cx.fitted(b.pin(*p).part))
-                .collect();
-            let known = |want: &dyn Fn(EcadPinType) -> bool| -> Vec<(PinId, Polarity)> {
-                pins.iter()
-                    .filter(|p| b.pin(**p).etype.get().copied().is_some_and(want))
-                    .filter_map(|p| Some((*p, polarity(b.pin(*p).function_text())?)))
-                    .collect()
-            };
-            let drivers = known(&|t| {
-                matches!(
-                    t,
-                    EcadPinType::Output
-                        | EcadPinType::OpenCollector
-                        | EcadPinType::OpenEmitter
-                        | EcadPinType::TriState
-                )
-            });
-            let inputs = known(&|t| t == EcadPinType::Input);
-            if inputs.is_empty() {
-                continue;
-            }
-            // (who drives, its polarity, its pin if a pin)
-            let sources: Vec<(String, Polarity, Option<PinId>)> = if drivers.is_empty() {
-                match (net.kind, polarity(base(&net.name))) {
-                    (NetKind::Named, Some(p)) => vec![(format!("net name {}", net.name), p, None)],
-                    _ => Vec::new(),
-                }
-            } else {
-                drivers
-                    .iter()
-                    .map(|(pin, p)| {
-                        (
-                            format!("{} {}", b.pin_name(*pin), b.pin(*pin).name),
-                            *p,
-                            Some(*pin),
-                        )
-                    })
-                    .collect()
-            };
-            let mut pairs = Vec::new();
-            let mut parts = Vec::new();
-            let mut pins = Vec::new();
-            for (what, from, pin) in &sources {
-                for (input, to) in &inputs {
-                    if Some(*input) == *pin || !mismatch(*from, *to) {
-                        continue;
-                    }
-                    pairs.push(format!(
-                        "{what} ({}) into {} {} ({})",
-                        shown(*from),
-                        b.pin_name(*input),
-                        b.pin(*input).name,
-                        shown(*to)
-                    ));
-                    parts.extend(pin.map(|p| b.pin(p).part));
-                    parts.push(b.pin(*input).part);
-                    pins.extend(*pin);
-                    pins.push(*input);
-                }
-            }
-            if pairs.is_empty() {
-                continue;
-            }
-            out.push(
-                cx.finding(&META)
-                    .net(n)
-                    .parts(parts)
-                    .related_pins(pins)
-                    .message(format!("{}: {}", net.name, pairs.join("; ")))
-                    .fix("fix the wiring, add an inverter, or rename so the polarity is visible")
-                    .build(),
-            );
-        }
-        out
+        (0..b.nets.len())
+            .map(NetId::from_index)
+            .filter(|n| b.net(*n).kind != NetKind::Power)
+            .filter_map(|n| on_net(cx, n))
+            .collect()
     }
+}
+
+/// A pin with the polarity of its signal
+struct Signal {
+    pin: PinId,
+    polarity: Polarity,
+    drives: bool,
+    /// The part data that states the polarity; `None` when the name of the pin does
+    source: Option<Provenance>,
+}
+
+impl Signal {
+    fn of(cx: &Ctx, pin: PinId) -> Option<Self> {
+        if let Some((data, source)) = pin_data(cx, pin, |data| data.active.is_some())
+            && let Some(active) = &data.active
+        {
+            return Some(Self {
+                pin,
+                polarity: Polarity {
+                    active_low: active.level == StrapLevel::Low,
+                    word: None,
+                    sense: Some(match active.means {
+                        ActiveMeaning::Go => Sense::Go,
+                        ActiveMeaning::Stop => Sense::Stop,
+                    }),
+                },
+                drives: active.drives,
+                source: Some(source),
+            });
+        }
+        let inst = cx.board().pin(pin);
+        let drives = match inst.etype.get()? {
+            EcadPinType::Output
+            | EcadPinType::OpenCollector
+            | EcadPinType::OpenEmitter
+            | EcadPinType::TriState => true,
+            EcadPinType::Input => false,
+            _ => return None,
+        };
+        Some(Self {
+            pin,
+            polarity: polarity(inst.function_text())?,
+            drives,
+            source: None,
+        })
+    }
+
+    fn text(&self, cx: &Ctx) -> String {
+        let b = cx.board();
+        format!(
+            "{} {} ({})",
+            b.pin_name(self.pin),
+            b.pin(self.pin).name,
+            shown(self.polarity)
+        )
+    }
+}
+
+fn on_net(cx: &Ctx, n: NetId) -> Option<Finding> {
+    let b = cx.board();
+    let net = b.net(n);
+    let (drivers, inputs): (Vec<Signal>, Vec<Signal>) = net_pins(b, n)
+        .filter(|p| cx.fitted(b.pin(*p).part))
+        .filter_map(|p| Signal::of(cx, p))
+        .partition(|signal| signal.drives);
+    let mut pairs = Vec::new();
+    let mut involved: Vec<&Signal> = Vec::new();
+    if drivers.is_empty() {
+        let named = (net.kind == NetKind::Named).then(|| polarity(base(&net.name)))??;
+        for to in inputs.iter().filter(|to| mismatch(named, to.polarity)) {
+            let what = format!("net name {} ({})", net.name, shown(named));
+            pairs.push(format!("{what} into {}", to.text(cx)));
+            involved.push(to);
+        }
+    }
+    for from in &drivers {
+        for to in &inputs {
+            if mismatch(from.polarity, to.polarity) {
+                pairs.push(format!("{} into {}", from.text(cx), to.text(cx)));
+                involved.extend([from, to]);
+            }
+        }
+    }
+    if pairs.is_empty() {
+        return None;
+    }
+    let mut f = cx
+        .finding(&META)
+        .net(n)
+        .parts(involved.iter().map(|signal| b.pin(signal.pin).part))
+        .related_pins(involved.iter().map(|signal| signal.pin))
+        .message(format!("{}: {}", net.name, pairs.join("; ")))
+        .fix("fix the wiring, add an inverter, or rename so the polarity is visible");
+    let mut told = BTreeSet::new();
+    for signal in involved {
+        if let Some(source) = &signal.source
+            && told.insert(signal.pin)
+        {
+            f = f.fact(b.pin_name(signal.pin), shown(signal.polarity), source.clone());
+        }
+    }
+    Some(f.build())
 }
 
 inventory::submit!(Registered(&Logic8));
@@ -137,6 +166,19 @@ mod tests {
                 "LOGIC-8:net /HUB_RESET_N|part U6",
                 "LOGIC-8:net /PG_A|part U1|part U2",
                 "LOGIC-8:net /RST_B|part U4|part U5"
+            ]
+        );
+    }
+
+    #[test]
+    fn polarity_from_part_data() {
+        // PRTPWR1 of the hub U1 into EN of U2, which is active low, and the active-high FAULT of U4 into OCS_N2. Right:
+        // FAULT of U2 into OCS_N1, and PRTPWR2 into EN of U3, which is active high
+        assert_eq!(
+            crate::testing::fingerprints(&super::Logic8, "logic-8_port_power"),
+            [
+                "LOGIC-8:net /FAULT_B|part U1|part U4",
+                "LOGIC-8:net /PWR_A|part U1|part U2"
             ]
         );
     }
