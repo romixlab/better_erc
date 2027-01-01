@@ -84,7 +84,8 @@ function report(){
   const own=new Set(K.flatMap(k=>M[k].checks)),rest=F.filter(f=>!own.has(f.check)||f.severity==='suggestion'),n=s=>rest.filter(f=>f.severity===s).length;
   const order=['error','warning','suggestion','info'];rest.sort((a,b)=>order.indexOf(a.severity)-order.indexOf(b.severity));
   $('#restname').textContent=`${n('warning')} warnings and ${n('suggestion')} suggestions beside the eight`;
-  $('#rest').innerHTML=rest.map(f=>`<li class="${f.severity}"><b>${f.check}</b><span>${esc(f.message)}<small>Fix: ${esc(f.fix)}</small></span></li>`).join('');
+  const like={};for(const f of rest)(like[f.check+f.fix]??=[]).push(f);
+  $('#rest').innerHTML=Object.values(like).map(fs=>`<li class="${fs[0].severity}">${row(fs)}</li>`).join('');
 }
 function check(){F=demo.at(st)}
 function all(){check();tiles();pips();report()}

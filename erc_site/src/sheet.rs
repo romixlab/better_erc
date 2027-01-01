@@ -15,6 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 pub struct SheetEdit {
     /// The new Value field of parts, by reference. It counts for nothing where another option takes the part away.
     pub value: BTreeMap<String, String>,
+    /// The new MPN field of parts, as `value`
+    pub mpn: BTreeMap<String, String>,
     /// Parts that are not there, with the stubs of wire, labels and power symbols at their pins
     pub remove: Vec<String>,
     /// Parts with two pins that a wire takes the place of
@@ -97,15 +99,17 @@ impl<'t> Sheet<'t> {
             .flat_map(|e| e.remove.iter().chain(&e.bridge))
             .collect();
         for edit in all {
-            for (part, value) in edit.value.iter().filter(|(p, _)| !gone.contains(p)) {
-                let symbol = self.symbol(top, part)?;
-                let field = self
-                    .tree
-                    .children(symbol, "property")
-                    .filter(|p| self.tree.property_name(p).as_deref() == Some("Value"))
-                    .find_map(|p| items(p).get(2));
-                let field = field.ok_or_else(|| Error::demo(part, "no Value field"))?;
-                edits.replace(field.span.clone(), quote(value));
+            for (name, new) in [("Value", &edit.value), ("MPN", &edit.mpn)] {
+                for (part, text) in new.iter().filter(|(p, _)| !gone.contains(p)) {
+                    let symbol = self.symbol(top, part)?;
+                    let field = self
+                        .tree
+                        .children(symbol, "property")
+                        .filter(|p| self.tree.property_name(p).as_deref() == Some(name))
+                        .find_map(|p| items(p).get(2));
+                    let field = field.ok_or_else(|| Error::demo(part, format!("no {name}")))?;
+                    edits.replace(field.span.clone(), quote(text));
+                }
             }
             for part in edit.turn.iter().filter(|p| !gone.contains(p)) {
                 let symbol = self.symbol(top, part)?;
