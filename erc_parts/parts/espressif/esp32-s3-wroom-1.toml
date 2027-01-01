@@ -1,5 +1,6 @@
 [docs]
 ESP32-S3-WROOM-1 = "Espressif ESP32-S3-WROOM-1 and ESP32-S3-WROOM-1U, version 1.8"
+ESP32-S3-WROOM-1 = "Espressif ESP32-S3-WROOM-1 and ESP32-S3-WROOM-1U, version 1.8, 2026"
 
 [[part]]
 name = "ESP32-S3-WROOM-1/1U"
@@ -58,3 +59,22 @@ doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
 names = ["IO3", "GPIO3"]
 strap = {}
 doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
+
+# The octal PSRAM of the R8 and R16V variants
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"
+
+[[part.gpio_limit]]
+names = ["IO36", "GPIO36"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"
+
+[[part.gpio_limit]]
+names = ["IO37", "GPIO37"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"

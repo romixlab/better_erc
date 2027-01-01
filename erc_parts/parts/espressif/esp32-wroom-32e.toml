@@ -42,3 +42,31 @@ doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 12"
 name = "UART0"
 pins = ["TXD0", "RXD0"]
 doc = "ESP32-WROOM-32E table 3 p. 12, table 6 p. 14"
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["IO34", "GPIO34", "I34"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35", "I35"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+# The PSRAM of the R2 variants
+[[part.gpio_limit]]
+names = ["IO16", "GPIO16"]
+limit = "own_memory"
+match = ["ESP32-WROOM-32E-N*R2*", "ESP32-WROOM-32UE-N*R2*"]
+doc = "ESP32-WROOM-32E table 3 note 3 p. 12"

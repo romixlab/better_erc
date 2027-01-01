@@ -369,6 +369,9 @@ pub struct PinData {
     /// The active level of a control or status signal, where the name of the pin does not show it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub active: Option<ActiveLevel>,
+    /// `false` for a clock input whose maker does not allow a clock with spread spectrum
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spread_clock: Option<bool>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }
@@ -1280,6 +1283,9 @@ pub struct UsbHub {
     pub lines_high_disable: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub charging: Option<HubCharging>,
+    /// The output of each port that is high to turn its VBUS on, port 1 first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub power_when_high: Vec<String>,
     pub doc: String,
 }
 
@@ -1515,6 +1521,140 @@ pub struct OutputRamp {
     pub doc: String,
 }
 
+/// What keeps a pin of an MCU or a module from being a plain GPIO
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GpioLimitKind {
+    /// The flash or PSRAM inside the part is on it
+    OwnMemory,
+    /// It has no output driver
+    InputOnly,
+}
+
+/// A pin of an MCU or a module that is no plain GPIO
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GpioLimit {
+    /// The names of this one pin, any of them
+    pub names: Vec<String>,
+    pub limit: GpioLimitKind,
+    /// The part numbers of the entry it holds for, all when empty: a module with PSRAM has fewer free pins
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    pub doc: String,
+}
+
+/// Which pins of an FPGA take a clock from outside, by the words of their names. A word is what stands between
+/// `_`, `/` and other separators, and `#` in one of these stands for a number.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockInputs {
+    /// The words that mark a pin as clock capable: `MRCC`, `PCLKT#`
+    pub marks: Vec<String>,
+    /// How the names of the FPGA's user I/O begin: only these pins are judged
+    pub io: Vec<String>,
+    /// The words of pins that take a clock for another use than the fabric's: `EMCCLK`
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub other: Vec<String>,
+    /// The words of the complement line of a pair, which takes no clock of its own: `L#N`
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub complement: Vec<String>,
+    /// The maker requires these pins for a clock; `false` where the tools can also route one from a plain pin
+    pub required: bool,
+    pub doc: String,
+}
+
+/// What decides whether a clock source spreads its spectrum
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SpreadSetting {
+    /// It always does
+    Always,
+    /// Registers or a memory inside, which the schematic does not show
+    Programmed,
+    /// Pins that are read all the time
+    Pins {
+        /// Names, in the order of `on`
+        names: Vec<String>,
+        /// The levels of these pins that turn it on, one list for each setting
+        on: Vec<Vec<StrapLevel>>,
+        /// What an open pin reads as, by the pull inside
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        open: Option<StrapLevel>,
+    },
+}
+
+/// A clock source that can spread its spectrum
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SpreadSpectrum {
+    pub setting: SpreadSetting,
+    /// The clock outputs it acts on, by name
+    pub outputs: Vec<String>,
+    /// The part numbers of the entry it holds for, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    pub doc: String,
+}
+
+/// An ESD array with a diode from each line up to a supply pin: a line above that pin feeds its rail
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RailClamps {
+    /// The supply pin, by name
+    pub supply: String,
+    /// The protected lines, by name
+    pub lines: Vec<String>,
+    pub doc: String,
+}
+
+/// A function of a chip that works with some crystal frequencies only, fewer than its oscillator takes
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FunctionClock {
+    /// As the finding names it: `USB`
+    pub function: String,
+    /// The frequencies it works with, hertz
+    pub frequencies: Vec<f64>,
+    /// The pins of the function, by name: it is in use when one of them is connected. None: always in use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pins: Vec<String>,
+    pub doc: String,
+}
+
+/// The PCIe lanes of a part
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PcieLanes {
+    /// The highest rate its transmitters support, transfers per second
+    pub rate_max: f64,
+    pub doc: String,
+}
+
+/// Differential inputs without a bias of their own: behind coupling capacitors they need one from outside
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct UnbiasedInputs {
+    /// The pairs, positive then negative pin, by name
+    pub pairs: Vec<[String; 2]>,
+    /// The pin that gives the bias voltage for them, by name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference: Option<String>,
+    pub doc: String,
+}
+
+/// Clock outputs that give no clock after reset, until software sets them up
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LateClock {
+    /// The output pins, by name
+    pub outputs: Vec<String>,
+    /// The part numbers of the entry it holds for, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1624,6 +1764,26 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// The pins of an MCU or a module that are no plain GPIOs
+    #[serde(default, rename = "gpio_limit", skip_serializing_if = "Vec::is_empty")]
+    pub gpio_limits: Vec<GpioLimit>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub clock_inputs: Option<ClockInputs>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spread_spectrum: Option<SpreadSpectrum>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rail_clamps: Option<RailClamps>,
+    #[serde(default, rename = "function_clock", skip_serializing_if = "Vec::is_empty")]
+    pub function_clocks: Vec<FunctionClock>,
+    /// Its PCIe lanes
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pcie_lanes: Option<PcieLanes>,
+    /// Its differential inputs that have no bias of their own
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unbiased_inputs: Option<UnbiasedInputs>,
+    /// Its clock outputs that wait for software
+    #[serde(default, rename = "late_clock", skip_serializing_if = "Vec::is_empty")]
+    pub late_clocks: Vec<LateClock>,
     /// The pads of a switch or button that are joined inside it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub joined_pads: Option<JoinedPads>,

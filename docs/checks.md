@@ -370,6 +370,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="mux-6" class="berc-done"></a>🛑 `MUX-6` Analog signal on a pin without an analog function · impl: mid (NET-7, NET-12) · [📖](checks/mux/mux-6.md) <!-- 21 Oct 2026 -->
 - <a id="mux-7" class="berc-in-progress"></a>🛑 `MUX-7` Signal on two pins, or a shared peripheral used twice · impl: mid (NET-12, CFG-2) · [📖](checks/mux/mux-7.md) <!-- 21 Oct 2026 -->
 - <a id="mux-8" class="berc-done"></a>🛑 `MUX-8` 5 V net on a pin that is not 5 V tolerant ≈ LVL-10 · impl: mid (NET-5, NET-12) · [📖](checks/mux/mux-8.md) <!-- 21 Oct 2026 -->
+- <a id="mux-9" class="berc-in-progress"></a>🛑 `MUX-9` Pin of the module's flash, or an input-only pin, as an IO ≈ IO-1 · impl: mid (NET-7, NET-10, CFG-5) · [📖](checks/mux/mux-9.md) <!-- 1 Jan 2027 -->
 
 ### 🥾 BOOT - Boot modes and strapping pins
 - <a id="boot-1" class="berc-in-progress"></a>🛑 `BOOT-1` Boot or strapping pin without a defined level at reset · impl: mid (NET-7, NET-9, NET-12) · [📖](checks/boot/boot-1.md) <!-- 21 Oct 2026 -->
@@ -406,6 +407,9 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="clk-17" class="berc-done"></a>💡 `CLK-17` External watchdog that debugging cannot disable · impl: mid (NET-7) · [📖](checks/clk/clk-17.md) <!-- 21 Oct 2026 -->
 - <a id="clk-18" class="berc-done"></a>💡 `CLK-18` Clock fanned out without a buffer or series termination · impl: easy (IMP-1, NET-12) · [📖](checks/clk/clk-18.md) <!-- 21 Oct 2026 -->
 - <a id="clk-19" class="berc-in-progress"></a>⚠️ `CLK-19` Crystal tolerance too loose for its interface · impl: mid (NET-12, CFG-2) · [📖](checks/clk/clk-19.md) <!-- 21 Oct 2026 -->
+- <a id="clk-20" class="berc-done"></a>⚠️ `CLK-20` Crystal line led to a connector · impl: easy (IMP-1, NET-7) · [📖](checks/clk/clk-20.md) <!-- 1 Jan 2027 -->
+- <a id="clk-21" class="berc-in-progress"></a>🛑 `CLK-21` FPGA clock on a pin that is not clock capable · impl: mid (NET-7, NET-10, CFG-5) · [📖](checks/clk/clk-21.md) <!-- 1 Jan 2027 -->
+- <a id="clk-22" class="berc-in-progress"></a>⚠️ `CLK-22` Spread-spectrum clock into a part that forbids it · impl: mid (NET-7, CFG-5) · [📖](checks/clk/clk-22.md) <!-- 1 Jan 2027 -->
 
 ## Interfaces
 
@@ -507,7 +511,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="hs-13" class="berc-done"></a>🛑 `HS-13` HDMI +5V, DDC or HPD wired wrong · impl: mid (NET-7, NET-5, NET-10) · [📖](checks/hs/hs-13.md) <!-- 21 Oct 2026 -->
 - <a id="hs-14" class="berc-in-progress"></a>🛑 `HS-14` DisplayPort AUX, HPD or DP_PWR wired wrong · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-14.md) <!-- 21 Oct 2026 -->
 - <a id="hs-15" class="berc-in-progress"></a>🛑 `HS-15` Series part on a MIPI DSI or CSI lane · impl: easy (netlist) · [📖](checks/hs/hs-15.md) <!-- 21 Oct 2026 -->
-- <a id="hs-16" class="berc-in-progress"></a>🛑 `HS-16` Reference clock termination wrong for the receiver · impl: hard (NET-7, NET-10) · [📖](checks/hs/hs-16.md) <!-- 21 Oct 2026 -->
+- <a id="hs-16" class="berc-in-progress"></a>🛑 `HS-16` Reference clock termination wrong for the receiver ≈ IO-1 · impl: hard (NET-7, NET-10) · [📖](checks/hs/hs-16.md) <!-- 21 Oct 2026 -->
+- <a id="hs-17" class="berc-in-progress"></a>⚠️ `HS-17` ESD array supplied below its lines · impl: mid (NET-5, NET-7, NET-10) · [📖](checks/hs/hs-17.md) <!-- 1 Jan 2027 -->
 
 ### 📡 RF - RF
 - <a id="rf-1" class="berc-done"></a>⚠️ `RF-1` RF port without a tuning network · impl: mid (NET-7) · [📖](checks/rf/rf-1.md) <!-- CHK-72 -->

@@ -4,13 +4,15 @@ use super::hs_12::{Bus, Direction, far_lane, lane, names_own_lanes, symbol_text}
 use super::pair_links::{MAX_HOPS, end_net, is_usb_connector, line_paths};
 use crate::meta::*;
 use crate::mux::mux_pins::shown;
+use crate::rate::rate_11_supply::database;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Element, Mode, Path};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::is_high_speed_lane;
+use erc_analysis::names::diff_half;
 use erc_analysis::value::format_si;
-use erc_model::{EcadPinType, PartId, PinId, Unit};
+use erc_model::{EcadPinType, NetId, PartId, PinId, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Hs1;
@@ -27,6 +29,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::Conduction,
+        Need::PartDb,
     ],
     overlaps: &[],
     params: &[
@@ -35,7 +38,14 @@ static META: CheckMeta = CheckMeta {
             name: "pcie_min",
             default: 75e-9,
             unit: "F",
-            doc: "the smallest coupling capacitor of a PCIe lane (176 nF for 8 GT/s)",
+            doc: "the smallest coupling capacitor of a PCIe lane",
+            choices: &[],
+        },
+        Param {
+            name: "pcie_gen3_min",
+            default: 176e-9,
+            unit: "F",
+            doc: "the smallest coupling capacitor of a PCIe lane whose transmitter supports 8 GT/s by its part data",
             choices: &[],
         },
         Param {
@@ -45,8 +55,42 @@ static META: CheckMeta = CheckMeta {
             doc: "the largest coupling capacitor of a PCIe lane",
             choices: &[],
         },
+        Param {
+            name: "lane_min",
+            default: 75e-9,
+            unit: "F",
+            doc: "the smallest coupling capacitor of a USB 3 or DisplayPort lane and of DisplayPort AUX",
+            choices: &[],
+        },
+        Param {
+            name: "lane_max",
+            default: 265e-9,
+            unit: "F",
+            doc: "the largest coupling capacitor of a USB 3 or DisplayPort main lane",
+            choices: &[],
+        },
+        Param {
+            name: "aux_max",
+            default: 200e-9,
+            unit: "F",
+            doc: "the largest coupling capacitor of DisplayPort AUX",
+            choices: &[],
+        },
+        Param {
+            name: "sata_max",
+            default: 12e-9,
+            unit: "F",
+            doc: "the largest coupling capacitor of a SATA lane",
+            choices: &[],
+        },
     ],
 };
+
+/// The transmitters of 8 GT/s and more take larger capacitors, in transfers per second
+const GEN3_RATE: f64 = 8e9;
+
+const DISPLAY_PORT: &str = "DisplayPort";
+const AUX: &str = "DisplayPort AUX";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Fault {
@@ -56,7 +100,7 @@ enum Fault {
     Doubled,
     /// A capacitor between a receiver and a connector, whose other side has its own
     Receiver,
-    /// One capacitor in a transmitter's line, of a value outside the range of the bus
+    /// One capacitor in a line, of a value outside the range of the bus
     Value,
 }
 
@@ -90,8 +134,18 @@ impl Check for Hs1 {
                 else {
                     continue;
                 };
-                for path in line_paths(cx, net, &[Mode::Logic, Mode::Ac], max_hops) {
+                let paths = line_paths(cx, net, &[Mode::Logic, Mode::Ac], max_hops);
+                // A switch for DP++ leads around the capacitors of AUX
+                let coupled: BTreeSet<NetId> = paths
+                    .iter()
+                    .filter(|path| !capacitors(cx, path).is_empty())
+                    .map(|path| path.end)
+                    .collect();
+                for path in paths {
                     let caps = capacitors(cx, &path);
+                    if caps.is_empty() && coupled.contains(&path.end) {
+                        continue;
+                    }
                     for far in net_pins(b, path.end) {
                         let to = b.pin(far).part;
                         if to == part || !cx.fitted(to) {
@@ -124,12 +178,24 @@ fn own_lane(cx: &Ctx, pin: PinId) -> Option<(&'static str, Direction)> {
     match lane(&p.name) {
         Some((Bus::Pcie, direction)) => return Some(("PCIe", direction)),
         Some((Bus::Usb3, direction)) => return Some(("USB 3", direction)),
-        Some((Bus::Sata, _)) => return None,
+        Some((Bus::Sata, direction)) => return Some(("SATA", direction)),
         None => {}
+    }
+    if is_aux(&p.name) {
+        // Both ends have capacitors, as both send
+        return Some((AUX, Direction::Tx));
     }
     let output = matches!(p.etype.get(), Some(EcadPinType::Output));
     (output && is_main_link(&p.name) && is_high_speed_lane(&p.name))
-        .then_some(("DisplayPort", Direction::Tx))
+        .then_some((DISPLAY_PORT, Direction::Tx))
+}
+
+/// Whether a pin name is a line of DisplayPort's AUX channel: `AUX_CH+`, `DP_AUX_P`, `AUXN`
+fn is_aux(name: &str) -> bool {
+    let upper = name.to_uppercase();
+    let mut words = upper.split(|c: char| !c.is_ascii_alphanumeric());
+    words.any(|word| matches!(word, "AUXP" | "AUXN"))
+        || (diff_half(name).is_some() && upper.split('_').any(|word| word.starts_with("AUX")))
 }
 
 /// Whether a pin name has a word of DisplayPort's main link: `ML0`, `ML_LANE0`
@@ -175,12 +241,23 @@ fn fault(
         matches!(lane(name), Some((Bus::Pcie, _)))
     } else if bus == "USB 3" {
         is_usb_connector(cx.classes().get(to)) && far_lane(cx, far).is_some()
+    } else if bus == "SATA" {
+        matches!(lane(name), Some((Bus::Sata, _)))
     } else {
         let text = symbol_text(cx, to);
-        is_main_link(name) && (text.contains("displayport") || text.contains("display port"))
+        let on_contact = if bus == AUX {
+            is_aux(name)
+        } else {
+            is_main_link(name)
+        };
+        on_contact && (text.contains("displayport") || text.contains("display port"))
     };
     if !ends_there {
         return None;
+    }
+    if bus == "SATA" {
+        // Both sides of a connector may have capacitors, so only their value is judged
+        return matches!(caps, [cap] if is_off_range(cx, own, bus, *cap)).then_some(Fault::Value);
     }
     if direction == Direction::Rx {
         return (connector && bus == "PCIe" && !caps.is_empty()).then_some(Fault::Receiver);
@@ -188,16 +265,37 @@ fn fault(
     match caps {
         [] if is_chip(cx, own) && (connector || is_chip(cx, to)) => Some(Fault::Missing),
         [] => None,
-        [cap] => (bus == "PCIe" && is_off_range(cx, *cap)).then_some(Fault::Value),
+        [cap] => is_off_range(cx, own, bus, *cap).then_some(Fault::Value),
         _ => Some(Fault::Doubled),
     }
 }
 
-/// Whether the value of a PCIe line's capacitor is outside the range; unknown values are not
-fn is_off_range(cx: &Ctx, cap: PartId) -> bool {
+/// The settings with the smallest and the largest capacitor in a line that `own` is on
+fn limits(cx: &Ctx, own: PartId, bus: &str) -> (Option<&'static str>, &'static str) {
+    match bus {
+        "PCIe" if supports_gen3(cx, own) => (Some("pcie_gen3_min"), "pcie_max"),
+        "PCIe" => (Some("pcie_min"), "pcie_max"),
+        "SATA" => (None, "sata_max"),
+        AUX => (Some("lane_min"), "aux_max"),
+        _ => (Some("lane_min"), "lane_max"),
+    }
+}
+
+/// Whether the part data says that the PCIe transmitters of a part support 8 GT/s
+fn supports_gen3(cx: &Ctx, part: PartId) -> bool {
+    let lanes = cx
+        .part_data()
+        .get(part)
+        .and_then(|entry| entry.data.pcie_lanes.as_ref());
+    lanes.is_some_and(|lanes| lanes.rate_max >= GEN3_RATE)
+}
+
+/// Whether the value of a capacitor is outside the range of the bus; unknown values are not
+fn is_off_range(cx: &Ctx, own: PartId, bus: &str, cap: PartId) -> bool {
+    let (min, max) = limits(cx, own, bus);
+    let min = min.map_or(0.0, |name| cx.param(&META, name));
     // A value read from text may be off its limit by rounding
-    let range =
-        cx.param(&META, "pcie_min") * (1.0 - 1e-9)..=cx.param(&META, "pcie_max") * (1.0 + 1e-9);
+    let range = min * (1.0 - 1e-9)..=cx.param(&META, max) * (1.0 + 1e-9);
     let value = cx.values().get(cap).value;
     value.is_some_and(|farads| !range.contains(&farads))
 }
@@ -236,22 +334,42 @@ fn finding(cx: &Ctx, (part, to, bus, fault): Link, lanes: &BTreeMap<PinId, Lane>
                 .map(|farads| format_si(farads, Unit::Farad))
                 .collect();
             let values: Vec<String> = values.into_iter().collect();
-            let [min, max] =
-                ["pcie_min", "pcie_max"].map(|name| format_si(cx.param(&META, name), Unit::Farad));
+            let (min, max) = limits(cx, part, bus);
+            let shown = |name| format_si(cx.param(&META, name), Unit::Farad);
+            let range = match min {
+                Some(min) => format!("{} to {}", shown(min), shown(max)),
+                None => format!("at most {}", shown(max)),
+            };
+            let whose = if min == Some("pcie_gen3_min") {
+                "a transmitter for 8 GT/s"
+            } else {
+                "the bus"
+            };
+            let fix = match bus {
+                "PCIe" => "220 nF in each line, which every PCIe rate takes",
+                "SATA" => "10 nF in each line",
+                _ => "100 nF in each line",
+            };
             (
                 format!(
-                    "{bus} lines that {own} sends to {far} have AC coupling capacitors of {} ({cap_names}), the bus takes {min} to {max}: {ways}",
+                    "{bus} lines between {own} and {far} have AC coupling capacitors of {} ({cap_names}), {whose} takes {range}: {ways}",
                     and_list(&values)
                 ),
-                "220 nF in each line, which every PCIe rate takes".to_owned(),
+                fix.to_owned(),
             )
         }
     };
     let mut f = cx.finding(&META);
     if fault == Fault::Value {
-        for name in ["pcie_min", "pcie_max"] {
+        let (min, max) = limits(cx, part, bus);
+        for name in min.into_iter().chain([max]) {
             let shown = format_si(cx.param(&META, name), Unit::Farad);
             f = f.fact(name, shown, cx.param_source(&META, name));
+        }
+        if min == Some("pcie_gen3_min")
+            && let Some(entry) = cx.part_data().get(part)
+        {
+            f = f.fact("PCIe rate", "8 GT/s or more", database(entry));
         }
     }
     f.parts([part, to])
@@ -273,6 +391,8 @@ mod tests {
     fn main_link_names() {
         assert!(is_main_link("DP_ML0_P") && is_main_link("ML_Lane0+"));
         assert!(!is_main_link("HTML") && !is_main_link("DP_AUX_P"));
+        assert!(is_aux("DP_AUX_P") && is_aux("AUX_CH+") && is_aux("AUXN"));
+        assert!(!is_aux("AUX") && !is_aux("AUX_IN_L1") && !is_aux("ML_LANE0+"));
     }
 
     #[test]
@@ -303,6 +423,26 @@ mod tests {
         assert_eq!(
             found,
             ["HS-1:net /A_TX_N|net /A_TX_P|part U1|part U2"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn capacitor_values_by_bus() {
+        // U1, which supports 8 GT/s, sends to J1 over 100 nF; U3 to the USB connector J3 over 10 nF; U5 to the
+        // DisplayPort connector J5 over 1 µF, with AUX over nothing; U7 to the SATA connector J7 over 100 nF.
+        // Right: U2 like U1 over 220 nF, U4 over 100 nF, U6 over 100 nF with a switch around the capacitors of AUX,
+        // U8 over 10 nF
+        let found = crate::testing::fingerprints(&Hs1, "hs-1_values_by_bus");
+        assert_eq!(
+            found,
+            [
+                "HS-1:net /A_TX_N|net /A_TX_P|part J1|part U1",
+                "HS-1:net /C_TX_N|net /C_TX_P|part J3|part U3",
+                "HS-1:net /E_AUX_N|net /E_AUX_P|part J5|part U5",
+                "HS-1:net /E_ML_N|net /E_ML_P|part J5|part U5",
+                "HS-1:net /G_RX_N|net /G_RX_P|net /G_TX_N|net /G_TX_P|part J7|part U7",
+            ],
             "{found:?}"
         );
     }

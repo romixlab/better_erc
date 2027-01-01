@@ -1,5 +1,6 @@
 [docs]
 ESP32-S3 = "Espressif ESP32-S3 Series Datasheet, version 2.2"
+ESP32-S3 = "Espressif ESP32-S3 Series, version 2.2, 2026"
 
 [[part]]
 name = "ESP32-S3"
@@ -29,3 +30,78 @@ doc = "ESP32-S3 table 3-1 p. 32"
 names = ["IO3", "GPIO3"]
 strap = {}
 doc = "ESP32-S3 table 3-1 p. 32"
+
+# The flash in the package
+[[part.gpio_limit]]
+names = ["SPIHD", "GPIO27"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["SPIWP", "GPIO28"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["SPICS0", "GPIO29"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["SPICLK", "GPIO30"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["SPIQ", "GPIO31"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["SPID", "GPIO32"]
+limit = "own_memory"
+match = ["ESP32-S3F*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+# The select of the PSRAM in the package; its other lines also lead to the flash
+[[part.gpio_limit]]
+names = ["SPICS1", "GPIO26"]
+limit = "own_memory"
+match = ["ESP32-S3R*", "ESP32-S3FH4R2*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+# The upper half of an octal PSRAM
+[[part.gpio_limit]]
+names = ["GPIO33"]
+limit = "own_memory"
+match = ["ESP32-S3R8*", "ESP32-S3R16V*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["GPIO34"]
+limit = "own_memory"
+match = ["ESP32-S3R8*", "ESP32-S3R16V*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["GPIO35"]
+limit = "own_memory"
+match = ["ESP32-S3R8*", "ESP32-S3R16V*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["GPIO36"]
+limit = "own_memory"
+match = ["ESP32-S3R8*", "ESP32-S3R16V*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"
+
+[[part.gpio_limit]]
+names = ["GPIO37"]
+limit = "own_memory"
+match = ["ESP32-S3R8*", "ESP32-S3R16V*"]
+doc = "ESP32-S3 table 2-14 p. 31, table 1-1 p. 13"

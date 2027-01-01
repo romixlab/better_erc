@@ -141,3 +141,11 @@ names = ["CDONE", "CRESET_N", "TCK", "TMS", "TDI", "TDO"]
 abs_max = { volts = 4.6 }
 leakage = 10e-6
 doc = "DST8 table 41 p. 35, table 46 p. 36"
+
+# A plain pin reaches the global network through the core
+[part.clock_inputs]
+marks = ["CLK#"]
+io = ["GPIOL_", "GPIOR_"]
+other = ["PLLIN", "PLLIN#"]
+required = false
+doc = "DST8 global clock network p. 8, tables 4 and 6 p. 9 and 10"

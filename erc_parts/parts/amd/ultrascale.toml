@@ -1,0 +1,16 @@
+[docs]
+UG572 = "AMD UltraScale Architecture Clocking Resources, UG572 v1.0, 10 December 2013"
+
+# Kintex and Virtex UltraScale, not UltraScale+
+[[part]]
+name = "UltraScale"
+class = "FPGA"
+match = ["XCKU0*", "XCKU115*", "XCVU0*", "XCVU125*", "XCVU160*", "XCVU190*", "XCVU440*"]
+
+[part.clock_inputs]
+marks = ["GC"]
+io = ["IO_"]
+other = ["EMCCLK"]
+complement = ["L#N"]
+required = true
+doc = "UG572 global clock inputs p. 10"

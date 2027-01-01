@@ -1,0 +1,11 @@
+[docs]
+SCAS898C = "Texas Instruments CDCLVD1204, SCAS898C"
+
+[[part]]
+name = "CDCLVD1204"
+match = ["CDCLVD1204*"]
+
+[part.unbiased_inputs]
+pairs = [["INP0", "INN0"], ["INP1", "INN1"]]
+reference = "VAC_REF"
+doc = "SCAS898C table 4-1, figure 7-3 p. 11"

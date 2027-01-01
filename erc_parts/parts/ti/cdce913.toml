@@ -1,0 +1,11 @@
+[docs]
+SCAS849I = "Texas Instruments CDCE913 and CDCEL913, SCAS849I, August 2024"
+
+[[part]]
+name = "CDCE913, CDCEL913"
+match = ["CDCE913*", "CDCEL913*"]
+
+[part.spread_spectrum]
+setting = "programmed"
+outputs = ["Y1", "Y2", "Y3"]
+doc = "SCAS849I section 7 p. 10"

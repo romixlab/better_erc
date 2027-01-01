@@ -12,13 +12,19 @@
 
 **Looks at.** Pair membership (net or pin names), parts on each line.
 
-**What it catches.** A differential pair whose two lines do not carry the same parts: a TVS, test point, stub, pull resistor or filter cap on one line only, series parts of different value or package, or two different ESD parts on P and N.
+**What it catches.** A differential pair whose two lines do not carry the same parts: a TVS, test point, stub, pull resistor or filter cap on one line only, series parts of different value or package, or two different ESD parts on P and N. Also a bus line that the labels put into two pairs, and one named as half of a pair whose other half is open or has another name.
 
 **Why it matters.** A differential receiver only rejects what both lines see alike. A part on one line converts part of the differential signal into common mode and back: the eye closes, the pair radiates (EMI fails) and picks up noise it would otherwise reject. Even matched parts are chosen in pairs for this reason: ESD arrays specify the capacitance difference between channels (0.03 pF typical for the TPD2E2U06).
 
 **Example.** A USB 2.0 pair with a single-line TPD1E10B06 (12 pF) on D+ only, because the symbol for D- was forgotten: D+ is slowed and loaded, D- is not, and the high-speed eye fails while full speed still works.
 
-**How to check.** Pair the nets by name (`_P`/`_N`, `+`/`-`, `DP`/`DM`) or by pin role, then compare the multiset of parts (class, value, footprint) attached to each line. A series chain of two-pin parts that starts on one line and ends on the other (a solder jumper and a 120 Ω termination) sits across the pair and counts on neither line. Whitelist the deliberate asymmetries: the D+ pull-up of a full-speed USB device (`HS-6`), the DP AUX pull-up and pull-down pair (`HS-14`), RS-485 fail-safe bias.
+**How to check.** Pair the nets by name (`_P`/`_N`, `+`/`-`, `DP`/`DM`) or by pin role, then compare the multiset of parts (class, value, footprint) attached to each line. A series chain of two-pin parts that starts on one line and ends on the other (a solder jumper and a 120 Ω termination) sits across the pair and counts on neither line. Whitelist the deliberate asymmetries: the D+ pull-up of a full-speed USB device (`HS-6`; not one with an equal resistor on D-, which disables a hub's port), the DP AUX pull-up and pull-down pair (`HS-14`), RS-485 fail-safe bias.
+
+Three more faults are read from names, on nets with a pin of USB, CAN, MIPI or a multi-gigabit lane:
+
+- A net with labels of two pairs on one sheet (`A_N` and `B_N`), whose other lines `A_P` and `B_P` are two nets: one line of each pair is connected to the other pair. Two names of one pair share both nets and pass. Analog inputs are left out, as several may share one reference.
+- A net named as one half without a net of the other half, which joins that half's pins on two parts, where the other pin is open.
+- The same, where the other pins share a net whose name is no half (`USB_DP` with `USB_DATA`). This is a suggestion, as only the layout tool is misled. Two halves in two styles are [`NAME-2`](../name/name-2.md).
 
 **Fix.** Mirror the part on the other line, or use a two-channel part (array, dual resistor) that treats both lines alike; keep test points as a pair or off the pair entirely.
 

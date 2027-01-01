@@ -83,7 +83,8 @@ non_removable = ["NON_REM0", "NON_REM1"]
 bus_powered_when_high = "CFG_SEL1"
 lines_high_disable = true
 charging = { pins = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4"], amps = 1.5, doc = "DS00001692E table 3-2 p. 12, section 4.1 p. 17" }
-doc = "DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11"
+power_when_high = ["PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
+doc = "DS00001692E section 3.3 and table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11"
 
 [[part.erratum]]
 id = "module 3"

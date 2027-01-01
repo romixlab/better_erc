@@ -111,6 +111,18 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).
 - `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
 - Need `adc-inputs`: `ANA-15` and `ANA-17` run on a board whose only ADC is a separate IC.
+- Signals on a module's own flash or PSRAM pins, and input-only pins that must drive, are reported (MUX-9).
+- A crystal whose lines also lead to a connector is reported (CLK-20).
+- An FPGA clock on a pin that is no clock input, or on the N side alone, is reported (CLK-21).
+- A spread-spectrum clock into an input whose maker forbids one is reported (CLK-22).
+- An ESD array whose supply pin is on a rail below its lines is reported (HS-17).
+- USB-14 reports a hub port disabled by one data line only, and a port switch with the wrong enable level.
+- A crystal that USB, a USB bootloader or the radio of a chip cannot work with is reported (CLK-10).
+- HS-4 reports a bus line labelled into two pairs, and one whose other half is open or named otherwise
+- HS-1 checks capacitor values of USB 3, DisplayPort, AUX, SATA and 8 GT/s PCIe, and missing capacitors on AUX
+- HS-16 reports AC-coupled clock inputs without a bias of their own and without one on the board
+- ETH-12 knows clock outputs of processors and generators that wait for software, and lists other ICs as candidates
+- HS-4 no longer reports the equal pull-ups on D+ and D- that disable a hub port
 
 ## [0.37.0] - 2026-12-31
 

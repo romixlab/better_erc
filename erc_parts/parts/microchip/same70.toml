@@ -80,3 +80,9 @@ pins = ["VDDUTMIC"]
 kind = "tie"
 to = "supply"
 doc = "DS60001527 section 59.1.1 p. 1946, also with USB unused"
+
+[[part.function_clock]]
+function = "USB"
+frequencies = [12e6, 16e6]
+pins = ["HSDM", "HSDP"]
+doc = "DS60001527 section 59.2.1 p. 1950"

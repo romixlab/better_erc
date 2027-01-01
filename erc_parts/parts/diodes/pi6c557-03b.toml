@@ -9,3 +9,8 @@ match = ["PI6C557-03B*"]
 pins = ["CLK0", "CLK0#", "CLK1", "CLK1#"]
 standard = "hcsl"
 doc = "DS45359-1-2 output termination p. 3, layout guidelines p. 4, 49.9 Ω to ground"
+
+[part.spread_spectrum]
+setting = { pins = { names = ["SS1", "SS0"], on = [["low", "high"], ["high", "low"]], open = "high" } }
+outputs = ["CLK0", "CLK0#", "CLK1", "CLK1#"]
+doc = "DS45359-1-2 table 2 p. 2"

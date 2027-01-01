@@ -8,11 +8,7 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
-    ConfigPins, ContactData, ContactLoad, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver, I2cData, JoinedPads, Magnetics, Marking, OneWire, OptoChannel, PadNames,
-    PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
-    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
-    SupplyOrder, TapSupply, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs, CoilData, ConfigPins, ContactData, ContactLoad, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, JoinedPads, LateClock, Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow, SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -137,6 +133,22 @@ struct PartTable {
     joined_pads: Option<JoinedPads>,
     #[serde(default)]
     one_way_sense: Option<Behaviour>,
+    #[serde(default, rename = "gpio_limit")]
+    gpio_limits: Vec<GpioLimit>,
+    #[serde(default)]
+    clock_inputs: Option<ClockInputs>,
+    #[serde(default)]
+    spread_spectrum: Option<SpreadSpectrum>,
+    #[serde(default)]
+    rail_clamps: Option<RailClamps>,
+    #[serde(default, rename = "function_clock")]
+    function_clocks: Vec<FunctionClock>,
+    #[serde(default)]
+    pcie_lanes: Option<PcieLanes>,
+    #[serde(default)]
+    unbiased_inputs: Option<UnbiasedInputs>,
+    #[serde(default, rename = "late_clock")]
+    late_clocks: Vec<LateClock>,
 }
 
 /// One `[[part.variant]]` table
@@ -279,6 +291,9 @@ impl Entry {
         data.markings.retain(|m| applies(&m.patterns));
         data.supply_ramp.retain(|r| applies(&r.patterns));
         data.unused_supplies.retain(|s| applies(&s.patterns));
+        data.gpio_limits.retain(|g| applies(&g.patterns));
+        data.late_clocks.retain(|c| applies(&c.patterns));
+        data.spread_spectrum = data.spread_spectrum.filter(|s| applies(&s.patterns));
         data
     }
 }
@@ -530,6 +545,7 @@ impl Problems<'_> {
         }
         self.io_banks(&part.io_banks);
         self.markings(&part.markings);
+        self.clocks_and_lines(&part);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -656,6 +672,14 @@ impl Problems<'_> {
                 boot_ends_continuous_read: part.boot_ends_continuous_read,
                 joined_pads: part.joined_pads,
                 one_way_sense: part.one_way_sense,
+                gpio_limits: part.gpio_limits,
+                clock_inputs: part.clock_inputs,
+                spread_spectrum: part.spread_spectrum,
+                rail_clamps: part.rail_clamps,
+                function_clocks: part.function_clocks,
+                pcie_lanes: part.pcie_lanes,
+                unbiased_inputs: part.unbiased_inputs,
+                late_clocks: part.late_clocks,
             },
             variants,
         }
@@ -1071,6 +1095,12 @@ impl Problems<'_> {
             }
             self.doc("usb_hub.charging", &charging.doc);
         }
+        if !hub.power_when_high.is_empty() {
+            self.names("usb_hub.power_when_high", &hub.power_when_high);
+            if hub.power_when_high.len() != hub.ports.len() {
+                self.add("usb_hub.power_when_high", "not one for each port");
+            }
+        }
         self.names(
             "usb_hub.vbus_detect",
             std::slice::from_ref(&hub.vbus_detect),
@@ -1115,6 +1145,77 @@ impl Problems<'_> {
             }
             self.patterns(&format!("{key}.match"), &marking.patterns);
             self.doc(&key, &marking.doc);
+        }
+    }
+
+    /// The pins that are no plain GPIOs, the clock pins of an FPGA, the spread spectrum of a clock source, the
+    /// diodes of an ESD array and the crystals that a function needs: named pins, patterns that read, and as many levels
+    /// as pins
+    fn clocks_and_lines(&mut self, part: &PartTable) {
+        for (i, limit) in part.gpio_limits.iter().enumerate() {
+            let key = format!("gpio_limit[{i}]");
+            self.names(&format!("{key}.names"), &limit.names);
+            self.patterns(&format!("{key}.match"), &limit.patterns);
+            self.doc(&key, &limit.doc);
+        }
+        if let Some(inputs) = &part.clock_inputs {
+            self.names("clock_inputs.marks", &inputs.marks);
+            self.names("clock_inputs.io", &inputs.io);
+            self.doc("clock_inputs", &inputs.doc);
+        }
+        if let Some(spread) = &part.spread_spectrum {
+            self.names("spread_spectrum.outputs", &spread.outputs);
+            self.patterns("spread_spectrum.match", &spread.patterns);
+            if let SpreadSetting::Pins { names, on, .. } = &spread.setting {
+                self.names("spread_spectrum.setting.names", names);
+                if on.is_empty() || on.iter().any(|levels| levels.len() != names.len()) {
+                    self.add(
+                        "spread_spectrum.setting.on",
+                        "not one level for each pin of `names`",
+                    );
+                }
+            }
+            self.doc("spread_spectrum", &spread.doc);
+        }
+        if let Some(clamps) = &part.rail_clamps {
+            self.names("rail_clamps.supply", std::slice::from_ref(&clamps.supply));
+            self.names("rail_clamps.lines", &clamps.lines);
+            self.doc("rail_clamps", &clamps.doc);
+        }
+        for (i, clock) in part.function_clocks.iter().enumerate() {
+            let key = format!("function_clock[{i}]");
+            if clock.function.trim().is_empty() {
+                self.add(format!("{key}.function"), "empty");
+            }
+            let is_frequency = |hertz: &f64| hertz.is_finite() && *hertz > 0.0;
+            if clock.frequencies.is_empty() || !clock.frequencies.iter().all(is_frequency) {
+                self.add(format!("{key}.frequencies"), "not frequencies above zero");
+            }
+            if !clock.pins.is_empty() {
+                self.names(&format!("{key}.pins"), &clock.pins);
+            }
+            self.doc(&key, &clock.doc);
+        }
+        if let Some(lanes) = &part.pcie_lanes {
+            // 2.5 GT/s is the first rate of PCIe; less is a rate in other units
+            if !(lanes.rate_max.is_finite() && lanes.rate_max >= 2.5e9) {
+                self.add("pcie_lanes.rate_max", "not a PCIe rate in transfers per second");
+            }
+            self.doc("pcie_lanes", &lanes.doc);
+        }
+        if let Some(inputs) = &part.unbiased_inputs {
+            let names: Vec<String> = inputs.pairs.iter().flatten().cloned().collect();
+            self.names("unbiased_inputs.pairs", &names);
+            if let Some(reference) = &inputs.reference {
+                self.names("unbiased_inputs.reference", std::slice::from_ref(reference));
+            }
+            self.doc("unbiased_inputs", &inputs.doc);
+        }
+        for (i, clock) in part.late_clocks.iter().enumerate() {
+            let key = format!("late_clock[{i}]");
+            self.names(&format!("{key}.outputs"), &clock.outputs);
+            self.patterns(&format!("{key}.match"), &clock.patterns);
+            self.doc(&key, &clock.doc);
         }
     }
 
@@ -1783,6 +1884,65 @@ doc = "DS1 p. 10"
     }
 
     #[test]
+    fn limited_gpios_and_clock_tables() {
+        let text = format!(
+            "{FILE}\n[part.spread_spectrum]\nsetting = {{ pins = {{ names = [\"S1\", \"S0\"], on = [[\"low\", \"high\"]], \
+             open = \"high\" }} }}\noutputs = [\"CLK\"]\nmatch = [\"EX100S*\"]\ndoc = \"DS1 p. 2\"\n\n\
+             [part.rail_clamps]\nsupply = \"VBUS\"\nlines = [\"IO1\"]\ndoc = \"DS1 p. 1\"\n\n\
+             [part.clock_inputs]\nmarks = [\"MRCC\"]\nio = [\"IO_\"]\nrequired = true\ndoc = \"DS1 p. 1\"\n\n\
+             [[part.gpio_limit]]\nnames = [\"IO16\"]\nlimit = \"own_memory\"\nmatch = [\"EX100-N?R2*\"]\n\
+             doc = \"DS1 p. 3\"\n\n\
+             [[part.gpio_limit]]\nnames = [\"IO34\"]\nlimit = \"input_only\"\ndoc = \"DS1 p. 3\"\n\n\
+             [[part.function_clock]]\nfunction = \"USB\"\nfrequencies = [12e6]\npins = [\"DP\"]\n\
+             doc = \"DS1 p. 4\"\n\n\
+             [part.pcie_lanes]\nrate_max = 8e9\ndoc = \"DS1 p. 1\"\n\n\
+             [part.unbiased_inputs]\npairs = [[\"INP\", \"INN\"]]\nreference = \"VREF\"\ndoc = \"DS1 p. 5\"\n\n\
+             [[part.late_clock]]\noutputs = [\"CLKOUT\"]\nmatch = [\"EX100-N8*\"]\ndoc = \"DS1 p. 6\"\n"
+        );
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let plain = entries[0].data_of("EX100-N4");
+        assert_eq!(plain.gpio_limits.len(), 1);
+        assert_eq!(plain.gpio_limits[0].names, ["IO34"]);
+        assert!(plain.spread_spectrum.is_none());
+        assert!(plain.rail_clamps.is_some() && plain.clock_inputs.is_some());
+        assert_eq!(entries[0].data_of("EX100-N8R2").gpio_limits.len(), 2);
+        assert!(plain.late_clocks.is_empty());
+        assert_eq!(entries[0].data_of("EX100-N8R2").late_clocks.len(), 1);
+        assert!(entries[0].data_of("EX100S-1").spread_spectrum.is_some());
+        assert_eq!(plain.function_clocks[0].frequencies, [12e6]);
+        assert_eq!(plain.pcie_lanes.as_ref().unwrap().rate_max, 8e9);
+        assert_eq!(
+            plain.unbiased_inputs.as_ref().unwrap().pairs,
+            [["INP".to_owned(), "INN".to_owned()]]
+        );
+        let (_, errors) = errors_of(&text.replace("[[\"INP\", \"INN\"]]", "[]"));
+        assert!(
+            errors.iter().any(|e| e.contains("unbiased_inputs.pairs")),
+            "{errors:?}"
+        );
+        let (_, errors) = errors_of(&text.replace("rate_max = 8e9", "rate_max = 8.0"));
+        assert!(
+            errors.iter().any(|e| e.contains("pcie_lanes.rate_max")),
+            "{errors:?}"
+        );
+        let (_, errors) = errors_of(&text.replace("[12e6]", "[]"));
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains("function_clock[0].frequencies")),
+            "{errors:?}"
+        );
+        // One level for two pins
+        let (_, errors) = errors_of(&text.replace("[\"low\", \"high\"]", "[\"low\"]"));
+        assert!(
+            errors.iter().any(|e| e.contains("spread_spectrum.setting.on")),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
     fn mistakes_name_file_and_key() {
         for (from, to, key) in [
             ("vin = ", "vim = ", "part.EX100.figures.vim"),
@@ -2077,6 +2237,7 @@ straps_when_low = "SEL0"
 non_removable = ["NR0"]
 bus_powered_when_high = "SEL1"
 charging = { pins = ["BC1", "BC2"], amps = 1.5, doc = "DS1 table 9 p. 13" }
+power_when_high = ["PWR1", "PWR2"]
 doc = "DS1 table 9 p. 13"
 
 [[part.required]]"#;
@@ -2099,6 +2260,11 @@ doc = "DS1 table 9 p. 13"
                 "usb_hub.bus_powered_when_high",
             ),
             ("[\"BC1\", \"BC2\"]", "[\"BC1\"]", "usb_hub.charging.pins"),
+            (
+                "[\"PWR1\", \"PWR2\"]",
+                "[\"PWR1\"]",
+                "usb_hub.power_when_high",
+            ),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
             assert_eq!(entries, 0, "{key}");

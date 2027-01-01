@@ -12,9 +12,9 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The direction in the names of the PCIe, USB 3 and DisplayPort lane pins, and the capacitors in series between them and the other end of the line: another IC, a USB connector, or a connector with PCIe or DisplayPort contact names.
+**Looks at.** The direction in the names of the PCIe, USB 3, SATA and DisplayPort lane pins, the DisplayPort AUX pins, and the capacitors in series between them and the other end of the line: another IC, a USB connector, or a connector with PCIe, SATA or DisplayPort contact names. The part data gives the highest PCIe rate of a part ([`pcie_lanes`](../../part-database.md#pcie-lanes)).
 
-**What it catches.** A PCIe, USB 3 or DisplayPort main-link pair with the series AC coupling capacitors missing, on the wrong side, or present twice: no capacitor in the lines that an IC sends, capacitors in the PCIe lines that it receives from a connector, several capacitors in series, or one of a wrong value on PCIe.
+**What it catches.** A PCIe, USB 3 or DisplayPort main-link pair with the series AC coupling capacitors missing, on the wrong side, or present twice: no capacitor in the lines that an IC sends, capacitors in the PCIe lines that it receives from a connector, several capacitors in series, or one of a wrong value. DisplayPort AUX without capacitors, and SATA with capacitors that are too large.
 
 **Why it matters.** These links are AC coupled by specification: transmitter and receiver each set their own common-mode voltage, and only the series cap lets them disagree. Without it the two common modes fight through the termination, the receiver sits outside its input range and the link does not train, or trains at a lower rate. Two caps in series halve the capacitance and add a second discontinuity. The rule of thumb is one cap per lane, at the transmitter side: a host board caps its own TX lanes, an add-in card caps its own TX lanes, and the board that has both ends caps both directions. DisplayPort wants caps on all main-link lanes and on AUX; HDMI and USB 2.0 want none (SLLA414 §2.1, §2.3).
 
@@ -29,14 +29,27 @@
 | PCIe, an IC's RX to a connector | none, the other board has them | The same, and PICMG COM Express Carrier Board Design Guide §2.3.4 |
 | USB 3, an IC's TX to a USB connector | one | SLLA414 §2.1 |
 | DisplayPort main link, an IC's output to a DisplayPort connector | one | PICMG COM Express Carrier Board Design Guide, DisplayPort section p. 56 |
+| DisplayPort AUX, an IC to a DisplayPort connector | one | SN75DP130 datasheet, electrical characteristics p. 7 |
 
-At least two lines of a link must have the same fault. Missing capacitors are reported for ICs only: a module, or a part of unknown kind, may have them inside. The one capacitor in a PCIe line must be 75 to 265 nF (`pcie_min`, `pcie_max`, PCIe Base Specification 3.0, Table 4-18, for 2.5 and 5 GT/s). At 8 GT/s the least is 176 nF: set `pcie_min` to it. The nominal value is compared, and one that does not read is left out.
+At least two lines of a link must have the same fault. Missing capacitors are reported for ICs only: a module, or a part of unknown kind, may have them inside. A way around the capacitors, as the switch for a passive HDMI adaptor on AUX, does not count.
 
-Not judged: the capacitance on USB 3 and DisplayPort, the DisplayPort AUX pair, capacitors in the USB 3 RX lines of a connector, SATA, and links through multiplexers, redrivers and retimers.
+The nominal value of a single capacitor must be in the range of the bus. One that does not read is left out.
 
-**Fix.** Put one capacitor in each line on the transmitter side, both of a pair the same package and side by side (SPRAAR7 §3.10), and remove those that the other board already has. PCIe takes 75-265 nF at 2.5 and 5 GT/s and 176-265 nF at 8 GT/s (PCIe Base Specification 3.0, Table 4-18). SPRACP4 Table 3-5 gives 175-265 nF for DisplayPort main lanes.
+| Line | Range | Settings | Source |
+|---|---|---|---|
+| PCIe | 75 to 265 nF | `pcie_min`, `pcie_max` | PCIe Base Specification 3.0, Table 4-18, for 2.5 and 5 GT/s |
+| PCIe, a transmitter that supports 8 GT/s by its part data | 176 to 265 nF | `pcie_gen3_min`, `pcie_max` | The same for 8 GT/s. PI7C9X3G606GP datasheet p. 288, note 14: every platform with such a transmitter needs it, also at a lower rate |
+| USB 3, DisplayPort main link | 75 to 265 nF | `lane_min`, `lane_max` | TUSB1046A-DCI datasheet §6.7 |
+| DisplayPort AUX | 75 to 200 nF | `lane_min`, `aux_max` | SN75DP130 datasheet p. 7 |
+| SATA, both directions | at most 12 nF | `sata_max` | SN75LVCP601 datasheet §6.3 |
 
-**References.** PCI-SIG *PCI Express Base Specification*, revision 3.0 (2010), §4.3.5.1 and Table 4-18; PICMG *COM Express Carrier Board Design Guide*, revision 2.0 (2013), §2.3.4, §2.3.5 and p. 56; SLLA414 §2.1-2.4; SPRACP4 §3.1.1.1, §3.2.1.1 (Table 3-5), §3.3.1.4; CM4 §2.3; SPRAAR7 §3.10.
+The ranges of USB 3 and DisplayPort are the widest that the sources give: SPRACP4 Table 3-5 asks for 175 to 265 nF on DisplayPort, older receivers take 75 to 200 nF.
+
+Not judged: missing capacitors on SATA, capacitors in the USB 3 RX lines of a connector, and links through multiplexers, redrivers and retimers.
+
+**Fix.** Put one capacitor in each line on the transmitter side, both of a pair the same package and side by side (SPRAAR7 §3.10), and remove those that the other board already has. PCIe takes 75-265 nF at 2.5 and 5 GT/s and 176-265 nF at 8 GT/s (PCIe Base Specification 3.0, Table 4-18): 220 nF fits every rate. USB 3, DisplayPort and AUX work with 100 nF, SATA with 10 nF.
+
+**References.** PCI-SIG *PCI Express Base Specification*, revision 3.0 (2010), §4.3.5.1 and Table 4-18; PICMG *COM Express Carrier Board Design Guide*, revision 2.0 (2013), §2.3.4, §2.3.5 and p. 56; SLLA414 §2.1-2.4; Diodes *PI7C9X3G606GP datasheet*, DS43484 Rev 5-2 (2026), p. 287-288; TI *TUSB1046A-DCI datasheet*, SLLSF13B, §6.7; TI *SN75DP130 datasheet*, SLLSE57E, p. 7; TI *SN75LVCP601 datasheet*, SLLSE41H, §6.3; SPRACP4 §3.1.1.1, §3.2.1.1 (Table 3-5), §3.3.1.4; CM4 §2.3; SPRAAR7 §3.10.
 
 <!-- berc:generated (written by `just book`) -->
 

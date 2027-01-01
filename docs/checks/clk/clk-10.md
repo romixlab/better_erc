@@ -12,17 +12,19 @@
 
 **Looks at.** The frequency of a crystal (its value, or the one frequency its description names) and the crystal frequencies that the part on its nets takes, `frequency_in` in the part database.
 
-**What it catches.** A crystal frequency outside the range that the oscillator it is connected to is specified for.
+**What it catches.** A crystal frequency outside the range that the oscillator it is connected to is specified for, and one inside it that a function in use does not work with (a warning).
 
 **Why it matters.** Oscillator amplifiers are designed for a range: the STM32G0B1 HSE takes 4-48 MHz (STM32G0B1 Table 42); the RP2350 XOSC 1-50 MHz but its PLL needs at least 5 MHz (RP2350 §8.2.1); some boot ROMs assume one frequency (the ESP32 firmware supports only a 40 MHz crystal, ESP32 checklist). Outside, the oscillator does not start, or the ROM's UART and USB run at the wrong rate.
 
 **Example.** A 3.6864 MHz UART-friendly crystal on an STM32G0's HSE: below the 4 MHz minimum, it may or may not start.
 
-**How to check.** The crystal frequency against `frequency_in` of each part with an oscillator pin on the crystal's nets. The range is the main oscillator's, so the pins of a separate 32 kHz oscillator (`OSC32_IN`) are left out, and so is a part without the figure. A narrower range that a PLL or a boot ROM needs is not checked.
+**How to check.** The crystal frequency against `frequency_in` of each part with an oscillator pin on the crystal's nets. The range is the main oscillator's, so the pins of a separate 32 kHz oscillator (`OSC32_IN`) are left out, and so is a part without the figure.
+
+Some functions take fewer frequencies than the oscillator: USB of a SAM E70 needs 12 or 16 MHz, and the USB bootloader of an RP2040 needs 12 MHz. The part data lists them as [function_clock](../../part-database.md#crystals-that-a-function-needs). Such a function counts only if one of its pins is connected.
 
 **Fix.** A crystal inside the range; for odd frequencies, derive them with the PLL.
 
-**References.** STM32G0B1 Table 42; RP2350 §8.2.1; ESP32 checklist (Clock Source); AN2867 §3.4 (note on the range).
+**References.** STM32G0B1 Table 42; RP2350 §8.2.1; ESP32 checklist (Clock Source); AN2867 §3.4 (note on the range); SAM E70 DS60001527J §59.2.1; RP2040 table 1 (XIN); ESP32-C3 hardware design guidelines §1.3.5; AM62x SPRAD21J §6.1.3.1.1.
 
 <!-- berc:generated (written by `just book`) -->
 

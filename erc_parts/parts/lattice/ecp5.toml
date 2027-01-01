@@ -1,4 +1,5 @@
 [docs]
+FPGA-TN-02200 = "Lattice ECP5 and ECP5-5G sysCLOCK PLL/DLL Design and User Guide, FPGA-TN-02200-1.4, 2025"
 FPGA-TN-02039 = "Lattice ECP5 and ECP5-5G sysCONFIG User Guide, FPGA-TN-02039-2.6, 2026"
 
 [[part]]
@@ -35,3 +36,11 @@ low = ["CFGMDN1/CFG_1"]
 [[part.config_modes.mode]]
 name = "slave parallel"
 high = ["CFGMDN2/CFG_2", "CFGMDN1/CFG_1", "CFGMDN0/CFG_0"]
+
+# The pins of the PLLs and of general routing take a clock too
+[part.clock_inputs]
+marks = ["PCLKT#", "PCLKC#"]
+io = ["PL", "PR", "PT", "PB"]
+other = ["GPLL#T", "GPLL#C", "PCLK#"]
+required = true
+doc = "FPGA-TN-02200 section 8.3 p. 16, section 17 p. 36"

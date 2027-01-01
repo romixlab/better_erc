@@ -1,0 +1,28 @@
+[docs]
+UG472 = "AMD 7 Series FPGAs Clocking Resources, UG472 v1.14, 30 July 2018"
+
+[[part]]
+name = "7 series"
+class = "FPGA"
+match = ["XC7A*", "XC7K*", "XC7S*", "XC7V*"]
+
+# The pins without an MRCC or SRCC in the name are no clock inputs; EMCCLK clocks the configuration
+[part.clock_inputs]
+marks = ["MRCC", "SRCC"]
+io = ["IO_"]
+other = ["EMCCLK"]
+complement = ["L#N"]
+required = true
+doc = "UG472 clock-capable inputs p. 30, single-ended clocks p. 31, EMCCLK p. 26"
+
+# The programmable logic of a Zynq-7000
+[[part]]
+name = "Zynq-7000"
+match = ["XC7Z*"]
+
+[part.clock_inputs]
+marks = ["MRCC", "SRCC"]
+io = ["IO_"]
+complement = ["L#N"]
+required = true
+doc = "UG472 clock-capable inputs p. 30, single-ended clocks p. 31"

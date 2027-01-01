@@ -248,6 +248,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
 | `reset_hold` | How long a reset input has to stay low after the supplies are valid: `{ seconds = 25e-3, released_at = 1.9, doc = "..." }`. `released_at` is the highest voltage at which the rising input ends the reset |
 | `reset_capacitor` | For a reset input that takes no capacitor straight on the pin: `"behind_resistor"` if the maker wants it on the far side of a series resistor, `"none"` if the input needs an edge that a capacitor makes too slow. Leave it out for every other reset. |
+| `spread_clock` | `false` for a clock input whose maker does not allow a clock with spread spectrum |
 | `boot_select` | `true` for the chip select that a boot ROM reads its external memory through, on an MCU without flash of its own |
 | `external_rectifier` | `true` for the switching pin of a converter that is not synchronous: it needs a rectifier diode outside the part |
 | `rmii_ref_clk` | `"in"` or `"out"`: the pin of an Ethernet PHY that takes or gives the 50 MHz reference clock in RMII mode |
@@ -490,6 +491,136 @@ doc = "DS6780 output termination p. 3"
 | `pins` | The names of the output pins, both lines of each pair |
 | `standard` | `"hcsl"` for current sources that need a resistor to ground on each line, `"low_power_hcsl"` for push-pull drivers with the same levels that need none, `"lvpecl"` for emitter followers that need a resistor to a lower voltage on each line |
 
+## Spread spectrum
+
+`[part.spread_spectrum]` describes a clock source that can spread its spectrum.
+
+```toml
+[part.spread_spectrum]
+setting = { pins = { names = ["SS1", "SS0"], on = [["low", "high"], ["high", "low"]], open = "high" } }
+outputs = ["CLK0", "CLK0#"]
+doc = "DS6780 table 2 p. 2"
+```
+
+| Key | Meaning |
+|---|---|
+| `setting` | `"always"` for a part that always spreads its clock, `"programmed"` if registers or a memory inside decide, or `pins` with the input pins that decide |
+| `pins.names` | The names of these input pins |
+| `pins.on` | The levels that turn the spread on, as one list for each such setting, in the order of `names` |
+| `pins.open` | What an open pin reads as, if the part has a pull inside |
+| `outputs` | The names of the clock outputs that it acts on |
+| `match` | The part numbers that it applies to. Leave it out if it applies to the whole entry |
+
+A clock input that takes no such clock has `spread_clock = false` in its [pin table](#pins).
+
+## FPGA clock inputs
+
+`[part.clock_inputs]` tells which pins of an FPGA take a clock from outside. The pin names say it, so the table lists words and not pins. A word is what stands between two separators of a name, and `#` stands for a number.
+
+```toml
+[part.clock_inputs]
+marks = ["MRCC", "SRCC"]
+io = ["IO_"]
+other = ["EMCCLK"]
+complement = ["L#N"]
+required = true
+doc = "UG1234 clock inputs p. 30"
+```
+
+| Key | Meaning |
+|---|---|
+| `marks` | The words that mark a clock input |
+| `io` | How the names of the user I/O pins begin. Other pins, such as the reference clock inputs of transceivers, are not judged |
+| `other` | The words of user I/O pins that take a clock for another use, such as the configuration clock |
+| `complement` | The words of the complement line of a pair, which takes no single-ended clock |
+| `required` | `true` if the maker requires these pins for a clock, `false` if the tools can also route a clock from other pins |
+
+## GPIO limits
+
+Each `[[part.gpio_limit]]` table names one pin of an MCU or a module that is no plain GPIO.
+
+```toml
+[[part.gpio_limit]]
+names = ["IO16", "GPIO16"]
+limit = "own_memory"
+match = ["EX200-N?R2*"]
+doc = "DS3456 pin definitions p. 12"
+```
+
+| Key | Meaning |
+|---|---|
+| `names` | The names of this one pin, as the datasheet and common symbols write them |
+| `limit` | `"own_memory"` if the flash or PSRAM inside the part is on the pin, `"input_only"` if the pin has no output driver |
+| `match` | The part numbers that it applies to. Leave it out if it applies to the whole entry |
+
+## ESD arrays with a supply pin
+
+`[part.rail_clamps]` describes an ESD array that has a diode from each line up to a supply pin.
+
+```toml
+[part.rail_clamps]
+supply = "VBUS"
+lines = ["I/O1", "I/O2"]
+doc = "DS4568 functional diagram p. 1"
+```
+
+A line above the supply pin feeds the rail there through the diode. Leave the table out for an array whose supply pin has no diode from the lines.
+
+## Crystals that a function needs
+
+Each `[[part.function_clock]]` table describes a function that works with some crystal frequencies only, fewer than the oscillator takes (`frequency_in`).
+
+```toml
+[[part.function_clock]]
+function = "USB"
+frequencies = [12e6, 16e6]
+pins = ["HSDM", "HSDP"]
+doc = "DS60001527 section 59 p. 1950"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name that a finding gives it |
+| `frequencies` | The crystal frequencies it works with, in Hz |
+| `pins` | Its pins. It counts as used if one of them is connected. Leave the key out for a function that is always in use |
+
+## PCIe lanes
+
+`[part.pcie_lanes]` gives the highest rate that the PCIe transmitters of a part support, in transfers per second. A transmitter for 8 GT/s needs larger coupling capacitors than one for 5 GT/s.
+
+```toml
+[part.pcie_lanes]
+rate_max = 8e9
+doc = "SPRSP92F section 1 p. 2"
+```
+
+Leave the table out for a part whose rate depends on its configuration, such as an FPGA.
+
+## Inputs without a bias of their own
+
+`[part.unbiased_inputs]` lists differential inputs that need a bias from outside when coupling capacitors are in their lines.
+
+```toml
+[part.unbiased_inputs]
+pairs = [["INP0", "INN0"], ["INP1", "INN1"]]
+reference = "VAC_REF"
+doc = "SCAS898C section 7.4.2 p. 11"
+```
+
+`reference` is the pin that gives the bias voltage. Leave it out if the part has none. Leave the table out for a part that biases its inputs inside, or whose datasheet does not say.
+
+## Clock outputs that wait for software
+
+Each `[[part.late_clock]]` table lists clock outputs that give no clock after reset until software sets them up: the clock output of a processor, or a clock generator sold without a configuration.
+
+```toml
+[[part.late_clock]]
+outputs = ["CLKOUT0"]
+doc = "SPRAD21J p. 56"
+```
+
+`match` limits the table to some part numbers of the entry. The clock outputs of an STM32 and of an RP2350 are known from the MCU pin data and need no table.
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.
@@ -587,6 +718,7 @@ Each `[[part.io_bank]]` table names the general I/O pins that one supply feeds. 
 | `bus_powered_when_high` | The pin of `mode` that selects bus-powered operation when it is high and self-powered operation when it is low, while the hub reads its straps |
 | `lines_high_disable` | `true` if pull-ups on both data lines of a port turn the port off at reset, while the hub reads its straps |
 | `charging` | The straps that let a port charge a device: `pins`, one for each port and on when high, `amps`, the current that VBUS of such a port has to give, and `doc` |
+| `power_when_high` | The output of each port that is high to turn its VBUS on, port 1 first. Leave it out for a hub whose output has a selectable level |
 
 ## ROM bootloader interfaces
 

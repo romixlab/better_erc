@@ -60,6 +60,14 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/amass/xt30pw-m.toml"),
     ),
     (
+        "amd/7-series.toml",
+        include_str!("../../parts/amd/7-series.toml"),
+    ),
+    (
+        "amd/ultrascale.toml",
+        include_str!("../../parts/amd/ultrascale.toml"),
+    ),
+    (
         "amphenol/sfv-r.toml",
         include_str!("../../parts/amphenol/sfv-r.toml"),
     ),
@@ -222,6 +230,8 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "espressif/esp32-c6-mini-1.toml",
         include_str!("../../parts/espressif/esp32-c6-mini-1.toml"),
+        "espressif/esp32-pico.toml",
+        include_str!("../../parts/espressif/esp32-pico.toml"),
     ),
     (
         "espressif/esp32-c6-wroom-1.toml",
@@ -232,6 +242,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/espressif/esp32-s3-mini-1.toml"),
     ),
     (
+        "espressif/esp32-s2.toml",
+        include_str!("../../parts/espressif/esp32-s2.toml"),
+    ),
+    (
         "espressif/esp32-s3-wroom-1.toml",
         include_str!("../../parts/espressif/esp32-s3-wroom-1.toml"),
     ),
@@ -240,8 +254,24 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/espressif/esp32-s3.toml"),
     ),
     (
+        "espressif/esp32-wroom-32.toml",
+        include_str!("../../parts/espressif/esp32-wroom-32.toml"),
+    ),
+    (
+        "espressif/esp32-wroom-32d.toml",
+        include_str!("../../parts/espressif/esp32-wroom-32d.toml"),
+    ),
+    (
         "espressif/esp32-wroom-32e.toml",
         include_str!("../../parts/espressif/esp32-wroom-32e.toml"),
+    ),
+    (
+        "espressif/esp32-wrover.toml",
+        include_str!("../../parts/espressif/esp32-wrover.toml"),
+    ),
+    (
+        "espressif/esp32.toml",
+        include_str!("../../parts/espressif/esp32.toml"),
     ),
     (
         "ftdi/ft2232h.toml",
@@ -472,6 +502,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/nexperia/pmeg60t30elr.toml"),
     ),
     (
+        "nexperia/prtr5v0u2x.toml",
+        include_str!("../../parts/nexperia/prtr5v0u2x.toml"),
+    ),
+    (
         "nexperia/psmn4r8-100bse.toml",
         include_str!("../../parts/nexperia/psmn4r8-100bse.toml"),
     ),
@@ -629,8 +663,16 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/sitime/sit8008b.toml"),
     ),
     (
+        "sitime/sit9005.toml",
+        include_str!("../../parts/sitime/sit9005.toml"),
+    ),
+    (
         "sitime/sit9121.toml",
         include_str!("../../parts/sitime/sit9121.toml"),
+    ),
+    (
+        "skyworks/si5351.toml",
+        include_str!("../../parts/skyworks/si5351.toml"),
     ),
     (
         "skyworks/sky13351.toml",
@@ -647,6 +689,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "slkor/slmt330v3cp.toml",
         include_str!("../../parts/slkor/slmt330v3cp.toml"),
+    ),
+    (
+        "st/dviulc6-4.toml",
+        include_str!("../../parts/st/dviulc6-4.toml"),
     ),
     ("st/lm358.toml", include_str!("../../parts/st/lm358.toml")),
     (
@@ -878,6 +924,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/st/stm32wb5mmg.toml"),
     ),
     (
+        "st/usblc6-2.toml",
+        include_str!("../../parts/st/usblc6-2.toml"),
+    ),
+    (
         "taiwan-semi/ss3xlw.toml",
         include_str!("../../parts/taiwan-semi/ss3xlw.toml"),
     ),
@@ -898,6 +948,7 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/ti/ads131m04.toml"),
     ),
     ("ti/am62x.toml", include_str!("../../parts/ti/am62x.toml")),
+    ("ti/am69.toml", include_str!("../../parts/ti/am69.toml")),
     (
         "ti/bq2407x.toml",
         include_str!("../../parts/ti/bq2407x.toml"),
@@ -917,6 +968,18 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "ti/cd74hc4067.toml",
         include_str!("../../parts/ti/cd74hc4067.toml"),
+    ),
+    (
+        "ti/cdce913.toml",
+        include_str!("../../parts/ti/cdce913.toml"),
+    ),
+    (
+        "ti/cdclvd1204.toml",
+        include_str!("../../parts/ti/cdclvd1204.toml"),
+    ),
+    (
+        "ti/cdclvp1204.toml",
+        include_str!("../../parts/ti/cdclvp1204.toml"),
     ),
     (
         "ti/csd23382f4.toml",
@@ -1122,6 +1185,7 @@ pub const FILES: &[(&str, &str)] = &[
         "ti/tcan33x.toml",
         include_str!("../../parts/ti/tcan33x.toml"),
     ),
+    ("ti/tda4vm.toml", include_str!("../../parts/ti/tda4vm.toml")),
     (
         "ti/thvd1450.toml",
         include_str!("../../parts/ti/thvd1450.toml"),

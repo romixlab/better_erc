@@ -20,3 +20,9 @@ usb_series_resistor = { typ = 27.0, doc = "RP-008371-DS-3 table 1 p. 13" }
 names = ["QSPI_SS"]
 boot_select = true
 doc = "RP-008371-DS-3 section 2.8.1.2 p. 132"
+
+[[part.function_clock]]
+function = "the USB bootloader"
+frequencies = [12e6]
+pins = ["USB_DM", "USB_DP"]
+doc = "RP-008371-DS-3 table 1 p. 13"
