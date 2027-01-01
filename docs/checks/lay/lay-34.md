@@ -24,7 +24,7 @@ What the board file states of the hole decides:
 - A via that is stated as not filled is a warning.
 - Where the file does not say, the pad is a candidate, and the fab notes decide. KiCad states the filling from version 10 on. No file states it for the holes that a footprint brings.
 
-Left out are exposed pads, whose thermal vias are [LAY-33](lay-33.md)'s, pads of `area` or more, which have solder to spare, and blind vias, which end on copper. The default of 4 mm² is the large pad of [LAY-10](lay-10.md). The parts on one kind of footprint make one finding.
+Left out are exposed pads, whose thermal vias are [LAY-33](lay-33.md)'s, pads of `area` or more, which have solder to spare (a custom shape counts with all of its copper, and is left out when it has arcs), and blind vias, which end on copper. The default of 4 mm² is the large pad of [LAY-10](lay-10.md). The parts on one kind of footprint make one finding.
 
 **Fix.** Move the via out of the pad with a mask dam between them, or order filled and capped vias (IPC-4761 type VII) and set it in the board file.
 

@@ -5,13 +5,13 @@ use crate::meta::*;
 use crate::package_pins::{PackagePins, Wanted, exposed_pads};
 use crate::{Ctx, Finding};
 use erc_analysis::board::NM_PER_MM;
-use erc_analysis::board::copper::{Copper, bbox, is_teardrop, nearest, pad_copper};
+use erc_analysis::board::copper::{Area, Copper, bbox, is_teardrop, nearest, pad_copper};
 use erc_analysis::board::graph::{BoardCopper, NetCopper, Node};
 use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::layout::{BoardData, LayerKind, LayerRole, Layout, Pad, PadId, Pt};
 use erc_model::{NetId, PartId, Provenance, Unit};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::PI;
 
 pub struct Lay33;
@@ -38,7 +38,7 @@ static META: CheckMeta = CheckMeta {
             name: "rise",
             default: 40.0,
             unit: "°C",
-            doc: "how much warmer than the copper that cools it an exposed pad may be by estimate",
+            doc: "how much warmer than its surroundings an exposed pad may be by estimate",
             choices: &[],
         },
         Param {
@@ -53,6 +53,13 @@ static META: CheckMeta = CheckMeta {
             default: 2.0,
             unit: "mm",
             doc: "how far outside the pad a via may be and still count, where copper joins the two",
+            choices: &[],
+        },
+        Param {
+            name: "far",
+            default: 100.0,
+            unit: "mm²",
+            doc: "how much copper the vias have to meet on other layers, where the heat of the part is not known",
             choices: &[],
         },
         Param {
@@ -88,17 +95,20 @@ fn hole_resistance(length: f64, drill: f64, plating: f64) -> f64 {
     COPPER_C_CM_PER_W * length / (PI * (radius * radius - open * open))
 }
 
-/// The thermal resistance from a pad to what cools it where no via helps, °C/W: the heat leaves both faces of the
-/// board over the pad's copper of `area` cm² to still air, and where a plane lies `below` cm under that copper it
-/// also crosses the dielectric, spreading by its thickness on all sides. All of the copper counts as warm as the pad,
-/// so that this is the least it can be.
-fn bare_resistance(area: f64, below: Option<f64>) -> f64 {
-    let mut conductance = 2.0 * AIR_W_PER_CM2_C * area;
-    if let Some(height) = below.filter(|h| *h > 0.0) {
-        let around = 4.0 * area.sqrt() * height + PI * height * height;
-        conductance += (area + around) / (FR4_C_CM_PER_W * height);
-    }
-    1.0 / conductance
+/// How many places across a pour are looked at, each way, to see where a plane lies under it
+const GRID: i64 = 40;
+
+/// How well a piece of copper of `area` cm² is cooled where no via helps, W/°C: the heat leaves both faces of the board
+/// over it to still air, and where planes lie under or over `.0` cm² of it, `.1` cm away, it also crosses the
+/// dielectric, spreading by its thickness on all sides. All of the copper counts as equally warm, so that this is the
+/// most it can be.
+fn bare_conductance(area: f64, planes: &[(f64, f64)]) -> f64 {
+    let crossed = planes.iter().filter(|(_, height)| *height > 0.0);
+    let crossed = crossed.map(|(covered, height)| {
+        let around = 4.0 * covered.sqrt() * height + PI * height * height;
+        (covered + around) / (FR4_C_CM_PER_W * height)
+    });
+    2.0 * AIR_W_PER_CM2_C * area + crossed.sum::<f64>()
 }
 
 /// How many vias of an array fit in a pad of this size
@@ -110,12 +120,20 @@ fn places(size: Pt) -> usize {
     along(size.x) * along(size.y)
 }
 
+/// A pour or a pad on one layer, near the exposed pad or at the far end of its vias
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Far {
+    Pour(usize),
+    /// A pad without a hole, on the layer
+    Pad(PadId, LayerRole),
+}
+
 /// A plated hole joined to an exposed pad
 struct Hole {
     /// nm
     drill: i64,
-    /// It meets copper of its net on another layer
-    leads_on: bool,
+    /// The copper of its net that it meets on other layers
+    meets: BTreeSet<Far>,
     /// To the nearest layer with copper that it reaches, nm; `None` where the stackup does not state it
     depth: Option<f64>,
 }
@@ -128,6 +146,8 @@ struct Cooling {
     holes: Vec<Hole>,
     /// How many others there are
     idle: usize,
+    /// The copper that those holes meet, mm²
+    far: f64,
     /// °C/W; `None` where the stackup does not state what it rests on
     resistance: Option<f64>,
     /// How many vias of an array fit in the pads
@@ -217,6 +237,11 @@ fn height(board: &BoardCopper, a: LayerRole, b: LayerRole) -> Option<f64> {
     })
 }
 
+/// Two conductances one behind the other
+fn in_series(a: f64, b: f64) -> f64 {
+    if a + b > 0.0 { a * b / (a + b) } else { 0.0 }
+}
+
 /// The smallest of some heights, `None` when one is not known
 fn lowest(heights: &[Option<f64>]) -> Option<f64> {
     let known: Option<Vec<f64>> = heights.iter().copied().collect();
@@ -241,44 +266,142 @@ fn hole_at(
         }
         _ => return None,
     };
-    let mut reached: BTreeSet<LayerRole> = BTreeSet::new();
+    let mut meets: BTreeSet<Far> = BTreeSet::new();
     for link in &links[node] {
         match net.nodes[net.links[*link].far(node)] {
             Node::Pour(i) if !is_teardrop(board.pours[i].zone) => {
-                reached.insert(board.pours[i].layer.role);
+                meets.insert(Far::Pour(i));
             }
             Node::Pad(id) if layout.pad(id).drill.is_none() => {
                 let pad: &Pad = layout.pad(id);
                 let on = board.layers.iter().filter(|l| pad.on(l.role));
-                reached.extend(on.map(|l| l.role));
+                meets.extend(on.map(|l| Far::Pad(id, l.role)));
             }
             _ => {}
         }
     }
-    reached.remove(&own);
-    let depths: Vec<Option<f64>> = reached.iter().map(|l| height(board, own, *l)).collect();
+    meets.retain(|far| far.layer(board) != own);
+    let layers: BTreeSet<LayerRole> = meets.iter().map(|far| far.layer(board)).collect();
+    let depths: Vec<Option<f64>> = layers.iter().map(|l| height(board, own, *l)).collect();
     Some(Hole {
         drill,
-        leads_on: !depths.is_empty(),
         depth: lowest(&depths),
+        meets,
     })
 }
 
-/// How well copper of `area` cm² around the place `at` on a layer is cooled where no via helps, W/°C: a plane of any
-/// net below or above it takes heat too. `None` where the stackup does not state how far away that plane is.
-fn bare_conductance(board: &BoardCopper, own: LayerRole, at: Pt, area: f64) -> Option<f64> {
-    let planes: Vec<Option<f64>> = board
-        .layers
-        .iter()
-        .filter(|l| l.role != own && board.pour_at(l.role, at).is_some())
-        .map(|l| height(board, own, l.role))
-        .collect();
-    let below = if planes.is_empty() {
-        None
-    } else {
-        Some(lowest(&planes)? / NM_PER_CM)
-    };
-    Some(1.0 / bare_resistance(area, below))
+impl Far {
+    fn layer(self, board: &BoardCopper) -> LayerRole {
+        match self {
+            Far::Pour(i) => board.pours[i].layer.role,
+            Far::Pad(_, layer) => layer,
+        }
+    }
+
+    /// mm²
+    fn area(self, board: &BoardCopper) -> f64 {
+        match self {
+            Far::Pour(i) => board.pours[i].area.covers_mm2(),
+            Far::Pad(id, _) => {
+                let size = size_of(board.layout().pad(id));
+                size.x as f64 * size.y as f64 / NM_PER_MM.powi(2)
+            }
+        }
+    }
+
+    /// How well it is cooled where no via helps. Copper in `warm` is joined to it and about as warm, so that heat that
+    /// crosses to it has not left yet. `None` where the stackup does not state how far away a plane under or over it is.
+    fn cooled(self, board: &BoardCopper, warm: &BTreeSet<Far>) -> Option<Cooled> {
+        let layer = self.layer(board);
+        let places: Vec<Pt> = match self {
+            Far::Pad(id, _) => vec![board.layout().pad(id).at],
+            Far::Pour(i) => grid(&board.pours[i].area),
+        };
+        let area = self.area(board) / MM2_PER_CM2;
+        let each = area / places.len().max(1) as f64;
+        // By layer, and whether the plane there is warm: how much of the copper it covers, and how far away it is
+        let mut planes: BTreeMap<(bool, LayerRole), (f64, f64)> = BTreeMap::new();
+        for at in places {
+            let mut closest: Option<(f64, LayerRole, usize)> = None;
+            for other in board.layers.iter().filter(|l| l.role != layer) {
+                let Some(pour) = board.pour_at(other.role, at) else {
+                    continue;
+                };
+                let away = height(board, layer, other.role)? / NM_PER_CM;
+                if closest.is_none_or(|(least, ..)| away < least) {
+                    closest = Some((away, other.role, pour));
+                }
+            }
+            if let Some((away, role, pour)) = closest {
+                let key = (warm.contains(&Far::Pour(pour)), role);
+                planes.entry(key).or_insert((0.0, away)).0 += each;
+            }
+        }
+        let side = |is_warm: bool| -> Vec<(f64, f64)> {
+            let on = planes.iter().filter(|((w, _), _)| *w == is_warm);
+            on.map(|(_, plane)| *plane).collect()
+        };
+        Some(Cooled {
+            away: bare_conductance(area, &side(false)),
+            to_warm: bare_conductance(0.0, &side(true)),
+        })
+    }
+}
+
+/// How well a piece of copper is cooled, W/°C
+struct Cooled {
+    /// To the air and to planes that are not joined to it
+    away: f64,
+    /// Across the dielectric to copper that the vias join to it
+    to_warm: f64,
+}
+
+/// Places spread evenly over an area
+fn grid(area: &Area) -> Vec<Pt> {
+    let bbox = area.bbox();
+    let along = |from: i64, length: i64, i: i64| from + length * (2 * i + 1) / (2 * GRID);
+    (0..GRID)
+        .flat_map(|x| (0..GRID).map(move |y| (x, y)))
+        .map(|(x, y)| {
+            Pt::new(
+                along(bbox.min.x, bbox.width(), x),
+                along(bbox.min.y, bbox.height(), y),
+            )
+        })
+        .filter(|at| area.holds(*at))
+        .collect()
+}
+
+/// The sides of a pad, whichever way it is turned; of a custom shape those of the box around it
+fn size_of(pad: &Pad) -> Pt {
+    let around = bbox(&pad_copper(pad)).filter(|_| pad.shape == "custom");
+    around.map_or(pad.size, |b| Pt::new(b.width(), b.height()))
+}
+
+/// How well exposed pads are cooled, W/°C: by the copper `near` them on their own layer, and side by side with it
+/// through the holes and then out of the copper `far` that these meet. `None` where the stackup does not state it.
+fn conductance(
+    board: &BoardCopper,
+    holes: &[Hole],
+    near: &BTreeSet<Far>,
+    far: &BTreeSet<Far>,
+    plating: f64,
+) -> Option<f64> {
+    let warm: BTreeSet<Far> = near.union(far).copied().collect();
+    let (mut away, mut through, mut beyond) = (0.0, 0.0, 0.0);
+    for copper in near {
+        let cooled = copper.cooled(board, &warm)?;
+        away += cooled.away;
+        through += cooled.to_warm;
+    }
+    for hole in holes {
+        let drill = hole.drill.max(1) as f64 / NM_PER_CM;
+        through += 1.0 / hole_resistance(hole.depth?.max(1.0) / NM_PER_CM, drill, plating);
+    }
+    for copper in far {
+        beyond += copper.cooled(board, &warm)?.away;
+    }
+    Some(away + in_series(through, beyond))
 }
 
 /// The copper that cools the exposed pads of a part. `None` for a pad without a net, and where the zones of its net
@@ -296,10 +419,11 @@ fn cooling(cx: &Ctx, board: &BoardCopper, part: PartId, pads: Vec<PadId>) -> Opt
         nets,
         holes: Vec::new(),
         idle: 0,
+        far: 0.0,
         resistance: None,
         room: 0,
     };
-    let mut conductance = Some(0.0);
+    let mut near_copper: BTreeSet<Far> = BTreeSet::new();
     for id in &out.nets {
         let net = board.net(*id)?;
         if !net.filled {
@@ -330,7 +454,7 @@ fn cooling(cx: &Ctx, board: &BoardCopper, part: PartId, pads: Vec<PadId>) -> Opt
                 continue;
             }
             match hole_at(board, net, layer, node, &links) {
-                Some(hole) if hole.leads_on => out.holes.push(hole),
+                Some(hole) if !hole.meets.is_empty() => out.holes.push(hole),
                 Some(_) => out.idle += 1,
                 None => {}
             }
@@ -345,27 +469,18 @@ fn cooling(cx: &Ctx, board: &BoardCopper, part: PartId, pads: Vec<PadId>) -> Opt
                 _ => None,
             })
             .collect();
-        let mut area = poured
-            .iter()
-            .map(|i| board.pours[*i].area.covers_mm2())
-            .sum::<f64>();
         for pad in &own {
-            let size = bbox(&pad_copper(layout.pad(*pad)))?;
-            let size = Pt::new(size.width(), size.height());
-            out.room += places(size);
-            area += size.x as f64 * size.y as f64 / NM_PER_MM.powi(2);
+            out.room += places(size_of(layout.pad(*pad)));
         }
-        let at = layout.pad(*own.first()?).at;
-        let bare = bare_conductance(board, layer, at, area / MM2_PER_CM2);
-        conductance = conductance.zip(bare).map(|(sum, bare)| sum + bare);
+        near_copper.extend(own.iter().map(|id| Far::Pad(*id, layer)));
+        near_copper.extend(poured.into_iter().map(Far::Pour));
     }
-    for hole in &out.holes {
-        conductance = conductance.zip(hole.depth).map(|(sum, depth)| {
-            let drill = hole.drill.max(1) as f64 / NM_PER_CM;
-            sum + 1.0 / hole_resistance(depth.max(1.0) / NM_PER_CM, drill, plating)
-        });
-    }
-    out.resistance = conductance.filter(|c| *c > 0.0).map(|c| 1.0 / c);
+    let met = out.holes.iter().flat_map(|h| h.meets.iter().copied());
+    let far: BTreeSet<Far> = met.collect();
+    out.far = far.iter().map(|f| f.area(board)).sum();
+    out.resistance = conductance(board, &out.holes, &near_copper, &far, plating)
+        .filter(|c| *c > 0.0)
+        .map(|c| 1.0 / c);
     Some(out)
 }
 
@@ -375,6 +490,8 @@ enum Fault<'h> {
     TooWarm(&'h LinearHeat, f64),
     /// Fewer vias than usual, and the heat or the stackup is not known
     Few(usize),
+    /// As many as usual, but the copper that they meet is small
+    Small,
 }
 
 impl Fault<'_> {
@@ -384,7 +501,11 @@ impl Fault<'_> {
             return (rise > cx.param(&META, "rise")).then_some(Fault::TooWarm(heat, rise));
         }
         let usual = (cx.param(&META, "vias").max(0.0) as usize).min(cooling.room);
-        (cooling.holes.len() < usual).then_some(Fault::Few(usual))
+        if cooling.holes.len() < usual {
+            return Some(Fault::Few(usual));
+        }
+        let small = !cooling.holes.is_empty() && cooling.far < cx.param(&META, "far");
+        small.then_some(Fault::Small)
     }
 }
 
@@ -427,7 +548,7 @@ fn finding(cx: &Ctx, layout: &Layout, part: PartId, cooling: &Cooling, fault: &F
             let limit = cx.param(&META, "rise");
             f = f
                 .message(format!(
-                    "{has}: at the {} the part turns {} into heat, and the pad gets about {rise:.0} °C warmer than the copper and the air that cool it",
+                    "{has}: at the {} the part turns {} into heat, and the pad gets about {rise:.0} °C warmer than its surroundings",
                     heat.load.describe(cx),
                     about(heat.watts, Unit::Watt),
                 ))
@@ -461,6 +582,20 @@ fn finding(cx: &Ctx, layout: &Layout, part: PartId, cooling: &Cooling, fault: &F
                     "{has}, where {usual} fit; how much heat the part gives off is not stated"
                 ))
                 .fact("usual", usual, cx.param_source(&META, "vias"))
+                .candidate();
+        }
+        Fault::Small => {
+            f = f
+                .message(format!(
+                    "{has}, but the copper that they meet on other layers covers {:.0} mm² only; how much heat the part \
+                     gives off is not stated",
+                    cooling.far
+                ))
+                .fact(
+                    "far",
+                    format!("at least {} mm²", cx.param(&META, "far")),
+                    cx.param_source(&META, "far"),
+                )
                 .candidate();
         }
     }
@@ -509,7 +644,9 @@ inventory::submit!(Registered(&Lay33));
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::testing::{fingerprints_with, report_with, with_project};
+    use crate::testing::{design, fingerprints_with, report_with, with_project};
+    use crate::{Report, run_with};
+    use erc_model::layout::ZoneFill;
     use erc_model::pt_mm;
 
     #[test]
@@ -521,10 +658,56 @@ mod tests {
         let shut = hole_resistance(0.1, 0.01, 0.01);
         assert!((shut - 0.25 * 0.1 / (PI * 0.005 * 0.005)).abs() < 1e-6);
         // 1 cm² gives off 1 mW/°C on each face
-        assert!((bare_resistance(1.0, None) - 500.0).abs() < 1e-9);
+        assert!((bare_conductance(1.0, &[]) - 0.002).abs() < 1e-12);
         // A pad of 1.68 mm over a plane at 0.2 mm
-        let pad = bare_resistance(0.0282, Some(0.02));
+        let pad = 1.0 / bare_conductance(0.0282, &[(0.0282, 0.02)]);
         assert!((195.0..205.0).contains(&pad), "{pad}");
+        // A plane under a small part of a large pour takes no more than that part gives
+        let most = bare_conductance(30.0, &[(1.0, 0.02)]);
+        assert!((0.17..0.20).contains(&most), "{most}");
+        assert!((in_series(0.1, 0.1) - 0.05).abs() < 1e-12);
+        assert_eq!(in_series(0.0, 0.0), 0.0);
+    }
+
+    /// The test board, changed by `change`
+    fn changed(change: impl Fn(&mut Layout)) -> Report {
+        let sheet = "lay-33_exposed_pads";
+        let mut design = design(sheet);
+        change(design.boards[0].layout.as_mut().unwrap());
+        run_with(&[&Lay33], &design, &with_project(sheet)).unwrap()
+    }
+
+    // The ground planes cut down to 3 by 3 mm around one part: the vias of U2 and U5 lead to next to nothing.
+    #[test]
+    fn vias_into_small_copper() {
+        for (part, x) in [("U2", 119.0), ("U5", 146.0)] {
+            let report = changed(|layout| {
+                for zone in &mut layout.zones {
+                    let corners = [(-1.5, -1.5), (1.5, -1.5), (1.5, 1.5), (-1.5, 1.5)]
+                        .map(|(dx, dy)| pt_mm(x + dx, 112.0 + dy));
+                    zone.outline = corners.to_vec();
+                    let layers: Vec<_> = zone.fills.iter().map(|f| f.layer.clone()).collect();
+                    zone.fills = layers
+                        .into_iter()
+                        .filter_map(|layer| ZoneFill::new(layer, &corners))
+                        .collect();
+                }
+            });
+            let listed = format!("LAY-33:part {part}");
+            let names = report.candidates.iter().map(|f| f.fingerprint_names());
+            assert!(names.into_iter().any(|n| n == listed), "{part}");
+        }
+    }
+
+    // U5 has room for an array of 4 in its pad of 1.7 mm, and the box around the pad turned by 45° would hold 9
+    #[test]
+    fn a_turned_pad_has_the_same_room() {
+        let layout = design("lay-33_exposed_pads").boards.remove(0).layout.unwrap();
+        let pad = layout.pads.iter().find(|p| p.number == "9" && p.kind == "smd");
+        let mut pad = pad.unwrap().clone();
+        assert_eq!(places(size_of(&pad)), 4);
+        pad.rotation = 45.0;
+        assert_eq!(places(size_of(&pad)), 4);
     }
 
     #[test]
