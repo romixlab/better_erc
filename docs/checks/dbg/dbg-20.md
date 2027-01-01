@@ -12,9 +12,9 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The I2C buses with an MCU, SoC or FPGA, the reset, enable and shutdown pins of the devices on them, the power states of the board, and the I2C address and clock timeout (`i2c_timeout`) in the [part data](../../part-database.md).
+**Looks at.** The I2C buses with an MCU, SoC or FPGA, the chip selects of SPI devices on one, the reset, enable and shutdown pins of the devices on them, the power states of the board, and the I2C address and clock timeout (`i2c_timeout`) in the [part data](../../part-database.md).
 
-**What it catches.** Peripherals on a bus (I2C above all) that have no reset pin driven by the MCU and sit on a rail the MCU cannot switch, so only a full power cycle resets them.
+**What it catches.** SPI devices whose chip select is always low, as candidates. Peripherals on a bus (I2C above all) that have no reset pin driven by the MCU and sit on a rail the MCU cannot switch, so only a full power cycle resets them.
 
 **Why it matters.** An I2C slave interrupted mid-byte by an MCU reset keeps holding SDA low, waiting for clocks that never come; the MCU comes back and finds the bus stuck. UM10204 describes the bus clear: the master sends up to nine clocks, and if the slave still holds SDA, the device needs a hardware reset or a power cycle. Without either, the board needs the user to pull the plug.
 
@@ -22,7 +22,11 @@
 
 **How to check.** A device can stay stuck when its part data gives an I2C address but no clock timeout, nothing but resistors, capacitors and diodes is on its reset, enable and shutdown pins, and no pin on the board switches its supply. A device with a timeout frees the bus by itself.
 
-A switch that a person operates does not count: it takes the whole board off. Devices without part data are not judged, and neither are those on a supply that is not followed back to a source. Other buses than I2C are not covered.
+A switch that a person operates does not count: it takes the whole board off. I2C devices without part data are not judged, and neither are those on a supply that is not followed back to a source.
+
+An SPI device starts a new word at each falling edge of its chip select, so an interrupted transfer does no harm. With the chip select on ground, or only pulled down, it counts clock edges alone and stays shifted by some bits. Such a device is listed as a candidate when its clock comes from an MCU, SoC or FPGA and nothing resets it or switches its supply. Some devices also start over after a pause of the clock, which the datasheet tells.
+
+Flash memories that keep their mode are `BOOT-12`'s, and the supply of an SD card is `MEM-12`'s.
 
 **Fix.** Wire peripheral resets to a GPIO, or put the peripherals on a load switch the MCU controls; make SCL a pin the firmware can bit-bang for the nine-clock recovery.
 

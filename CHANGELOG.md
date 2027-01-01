@@ -26,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
 - Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
 - Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
+- SPI devices whose chip select is always low are candidates after an MCU reset (DBG-20).
 
 ## [0.37.0] - 2026-12-31
 
