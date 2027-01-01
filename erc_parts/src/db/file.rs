@@ -949,6 +949,25 @@ impl Problems<'_> {
             }
         }
         let above_zero = |v: f64| v.is_finite() && v > 0.0;
+        let rates = &pin.edge_rates;
+        if !rates
+            .iter()
+            .all(|row| above_zero(row.from) && above_zero(row.rate))
+        {
+            self.add(
+                format!("{key}.edge_rates"),
+                "not a voltage and a rate above zero",
+            );
+        }
+        if rates.windows(2).any(|w| w[0].from >= w[1].from) {
+            self.add(format!("{key}.edge_rates"), "not lowest supply first");
+        }
+        if !rates.is_empty() && pin.edge_rate_max.is_some() {
+            self.add(
+                format!("{key}.edge_rates"),
+                "edge_rate_max gives one limit for every supply",
+            );
+        }
         if !pin
             .bus_hold
             .iter()
@@ -3019,6 +3038,21 @@ doc = "DS1 p. 5"
                 "edge_rate_max = 20e-9",
                 "edge_rate_max = 0.0",
                 ".edge_rate_max: ",
+            ),
+            (
+                "edge_rate_max = 20e-9",
+                "edge_rates = [{ from = 3.0, rate = 10e-9 }, { from = 1.65, rate = 20e-9 }]",
+                ".edge_rates: ",
+            ),
+            (
+                "edge_rate_max = 20e-9",
+                "edge_rates = [{ from = 1.65, rate = 0.0 }]",
+                ".edge_rates: ",
+            ),
+            (
+                "edge_rate_max = 20e-9",
+                "edge_rate_max = 20e-9\nedge_rates = [{ from = 1.65, rate = 20e-9 }]",
+                ".edge_rates: ",
             ),
             ("supply = 2.7", "supply = 5.5", ".bus_hold: "),
             ("amps = 300e-6", "amps = 0.0", ".bus_hold: "),

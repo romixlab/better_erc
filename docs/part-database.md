@@ -258,7 +258,8 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign. Where the datasheet gives one per temperature range, it is the figure up to 85 °C, and `doc` names the range |
 | `leakage_hot` | The same above 85 °C. `doc` names the temperature that it holds up to, such as 125 °C |
 | `edge_time_max` | The longest rise or fall time that the datasheet allows at the input, in seconds. Leave it out for an input with hysteresis that takes any edge |
-| `edge_rate_max` | The same for a datasheet that gives the input transition rate in ns/V: 20e-9 for 20 ns/V. Where the figure depends on the supply voltage, use the highest one |
+| `edge_rate_max` | The same for a datasheet that gives the input transition rate in ns/V: 20e-9 for 20 ns/V. Only for a figure that holds at every supply voltage |
+| `edge_rates` | The same where the figure depends on the supply voltage of the input, one row per voltage range with the lowest first: `[{ from = 1.65, rate = 20e-9 }, { from = 3.0, rate = 10e-9 }]`. `from` is the lowest voltage of the range, and the row holds up to the next one |
 | `bus_hold` | The overdrive current of a bus-hold circuit at the input, one row per supply voltage with the lowest first: `[{ supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }]`. Use the current that certainly changes the level (IBHLO and IBHHO), the higher of the two, without a sign |
 | `adc_reference` | For an input of an ADC IC that measures from ground to its reference: the name of the pin whose voltage is the full scale. Leave it out for an input with a gain, a differential input, and a range other than the reference |
 | `random_at_power_up` | `true` for an output whose level after power-up is unknown until firmware loads the part, such as the outputs of a shift register without a reset of its output register |
