@@ -917,7 +917,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-32" class="berc-planned"></a>⚠️ `LAY-32` Feedback or sense track far from its pin or beside the switch node · impl: hard (TOOL-3) · [📖](checks/lay/lay-32.md)
 - <a id="lay-33" class="berc-planned"></a>⚠️ `LAY-33` Exposed pad without enough thermal vias · impl: mid (TOOL-3) · [📖](checks/lay/lay-33.md)
 - <a id="lay-34" class="berc-planned"></a>⚠️ `LAY-34` Open via in a solder pad · impl: mid (TOOL-3) · [📖](checks/lay/lay-34.md)
-- <a id="lay-35" class="berc-planned"></a>💡 `LAY-35` Small part with uneven copper on its two pads · impl: hard (TOOL-3) · [📖](checks/lay/lay-35.md)
+- <a id="lay-35" class="berc-done"></a>💡 `LAY-35` Small part with uneven copper on its two pads · impl: hard (TOOL-3) · [📖](checks/lay/lay-35.md) <!-- 1 Jan 2027 -->
 - <a id="lay-36" class="berc-done"></a>🛑 `LAY-36` Pad without a mask opening or paste · impl: mid (TOOL-3) · [📖](checks/lay/lay-36.md) <!-- 1 Jan 2027 -->
 - <a id="lay-37" class="berc-planned"></a>🛑 `LAY-37` Board feature below the fab's limits · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-37.md)
 - <a id="lay-38" class="berc-planned"></a>🛑 `LAY-38` Part bodies overlap or hang over a cutout · impl: hard (TOOL-3) · [📖](checks/lay/lay-38.md)
