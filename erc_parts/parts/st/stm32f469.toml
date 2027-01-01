@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 AN4488 = "STMicroelectronics STM32F4xxxx hardware development, AN4488 Rev. 7"
 DS11189 = "STMicroelectronics STM32F469, DS11189 Rev 8, November 2023"
@@ -77,3 +78,58 @@ names = [
 ]
 reset = "high_z"
 doc = "RM0386 section 7.3.1 p. 200, reset value of GPIOx_MODER p. 206"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+doc = "AN2606 table 96 p. 227"
+
+[[part.rom_interface]]
+name = "USART3"
+pins = ["PB10", "PB11"]
+doc = "AN2606 table 96 p. 227"
+
+[[part.rom_interface]]
+name = "USART3"
+pins = ["PC10", "PC11"]
+doc = "AN2606 table 96 p. 227"
+
+[[part.rom_interface]]
+name = "CAN2"
+pins = ["PB5", "PB13"]
+doc = "AN2606 table 96 p. 227"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB9"]
+doc = "AN2606 table 96 p. 227"
+
+[[part.rom_interface]]
+name = "I2C2"
+pins = ["PF0", "PF1"]
+doc = "AN2606 table 96 p. 228"
+
+[[part.rom_interface]]
+name = "I2C3"
+pins = ["PA8", "PC9"]
+doc = "AN2606 table 96 p. 228"
+
+[[part.rom_interface]]
+name = "SPI1"
+pins = ["PA5", "PA6", "PA7"]
+doc = "AN2606 table 96 p. 228"
+
+[[part.rom_interface]]
+name = "SPI2"
+pins = ["PI1", "PI2", "PI3"]
+doc = "AN2606 table 96 p. 228"
+
+[[part.rom_interface]]
+name = "SPI4"
+pins = ["PE12", "PE13", "PE14"]
+doc = "AN2606 table 96 p. 229"
+
+[[part.rom_interface]]
+name = "USB"
+pins = ["PA11", "PA12"]
+doc = "AN2606 table 96 p. 229"
