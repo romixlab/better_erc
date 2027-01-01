@@ -1,11 +1,13 @@
 //! `LAY-2` Part or test point outside its area
 
+use super::bodies::body;
 use super::lay_6_marks::{places, polyline};
 use super::side_name;
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
+use erc_analysis::board::body::{Body, file_source};
 use erc_analysis::board::copper::pad_outlines;
 use erc_model::layout::{BoardData, Footprint, LayerKind, LayerRole, Layout, Nm, Pt, Side, Zone};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
@@ -220,11 +222,15 @@ struct Placed<'l> {
     name: &'l str,
     footprint: &'l Footprint,
     is_test_point: bool,
+    /// Where the file states no shapes of the part: its body by the part data or the package name
+    known: Option<Body>,
 }
 
 /// The parts of the schematic that stand on the board: the fitted ones, and the test points, which are often pads only
 fn placed<'l>(cx: &Ctx<'l>, layout: &'l Layout) -> Vec<Placed<'l>> {
     let b = cx.board();
+    let shapes = [BoardData::Pads, BoardData::Courtyard];
+    let has_shapes = shapes.iter().any(|d| layout.states.has(*d));
     let mut out: Vec<Placed> = layout
         .footprints
         .iter()
@@ -240,6 +246,11 @@ fn placed<'l>(cx: &Ctx<'l>, layout: &'l Layout) -> Vec<Placed<'l>> {
                 name: &b.part(part).designator,
                 footprint,
                 is_test_point,
+                known: if has_shapes {
+                    None
+                } else {
+                    body(cx, layout, part, footprint)
+                },
             })
         })
         .collect();
@@ -269,14 +280,15 @@ impl Placed<'_> {
     }
 
     /// Whether the part covers a piece of the area; where the file states no shapes (a placement file), whether its
-    /// anchor lies in it
+    /// anchor lies in it, or the circle that its body fills whatever its rotation reaches into it
     fn overlaps(&self, layout: &Layout, area: &Area) -> bool {
         let shapes = [BoardData::Pads, BoardData::Courtyard];
         if !shapes.iter().any(|d| layout.states.has(*d)) {
             let at = self.footprint.at;
+            let off = area.region.off_edge(at);
+            let reaches = self.known.as_ref().is_some_and(|b| off < b.inner() - TOUCH_NM);
             return area.sides.contains(&self.footprint.side)
-                && area.region.holds(at)
-                && area.region.off_edge(at) > EDGE_NM;
+                && (reaches || (area.region.holds(at) && off > EDGE_NM));
         }
         area.sides
             .iter()
@@ -343,7 +355,11 @@ fn finding(cx: &Ctx, layout: &Layout, fault: Fault) -> Finding {
                 cx.units().xy(at.x, at.y),
                 side_name(p.footprint.side)
             );
-            f.fact(format!("{} position", p.name), place, board_file(layout))
+            let f = f.fact(format!("{} position", p.name), place, file_source(layout));
+            match &p.known {
+                Some(b) => f.fact(format!("{} body", p.name), &b.size, b.size.source.clone()),
+                None => f,
+            }
         })
         .input("area", &fault.area)
         .fix(fault.fix)

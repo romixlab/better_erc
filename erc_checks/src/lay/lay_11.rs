@@ -1,14 +1,16 @@
 //! `LAY-11` Small parts too close for hand assembly
 
 use super::NM_PER_MM;
+use super::bodies::body;
 use super::lay_8;
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
+use erc_analysis::board::body::{Body, file_source, gap_most};
 use erc_analysis::board::copper::{Copper, Groups, bbox, measured_copper, nearest};
 use erc_analysis::package::{CaseSize, Package};
-use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pt, Side};
 use erc_model::{PartId, Provenance, Subject};
 use std::cmp::Reverse;
 use std::collections::BTreeMap;
@@ -22,10 +24,9 @@ static META: CheckMeta = CheckMeta {
     tier: Tier::Hard,
     scope: Scope::Board,
     needs: &[
-        Need::Graph,
         Need::PartClasses,
         Need::Layout,
-        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Positions),
         Need::Project("LAY-8.assembly"),
     ],
     overlaps: &[],
@@ -55,11 +56,40 @@ const GAP_ROUNDING_NM: f64 = 1_000.0;
 /// How many clusters the message names, the largest first
 const CLUSTERS_SHOWN: usize = 3;
 
+/// What the gaps of a part are measured from
+enum Shape {
+    Copper(Vec<Copper>),
+    /// On a board whose file states no pads
+    Body(Body),
+}
+
+impl Shape {
+    /// The distance to another part, nm: between the pads, or the most that the bodies can be apart
+    fn gap(&self, other: &Shape) -> Option<f64> {
+        match (self, other) {
+            (Shape::Copper(a), Shape::Copper(b)) => nearest(a, b).map(|near| near.gap),
+            (Shape::Body(a), Shape::Body(b)) => Some(gap_most(a, b)),
+            _ => None,
+        }
+    }
+
+    fn bbox(&self) -> Option<Rect> {
+        match self {
+            Shape::Copper(copper) => bbox(copper),
+            Shape::Body(body) => {
+                let (at, reach) = (body.at, body.inner().round() as i64);
+                let corner = |by: i64| Pt::new(at.x + by, at.y + by);
+                Some(Rect::of(corner(-reach), corner(reach)))
+            }
+        }
+    }
+}
+
 /// A small part on the board
 struct Small {
     part: PartId,
     side: Side,
-    copper: Vec<Copper>,
+    shape: Shape,
     bbox: Rect,
 }
 
@@ -76,19 +106,20 @@ fn small_parts(cx: &Ctx, layout: &Layout) -> Vec<Small> {
         .into_iter()
         .filter(|(_, f)| is_small(f))
         .filter_map(|(part, f)| {
-            let copper: Vec<Copper> = f
-                .pads
-                .iter()
-                .map(|id| layout.pad(*id))
-                .filter(|p| p.on_side(LayerKind::Copper, f.side))
-                .filter_map(measured_copper)
-                .flatten()
-                .collect();
+            let shape = if layout.states.has(BoardData::Pads) {
+                let pads = f.pads.iter().map(|id| layout.pad(*id));
+                let copper = pads
+                    .filter(|p| p.on_side(LayerKind::Copper, f.side))
+                    .filter_map(measured_copper);
+                Shape::Copper(copper.flatten().collect())
+            } else {
+                Shape::Body(body(cx, layout, part, f)?)
+            };
             Some(Small {
                 part,
                 side: f.side,
-                bbox: bbox(&copper)?,
-                copper,
+                bbox: shape.bbox()?,
+                shape,
             })
         })
         .collect();
@@ -109,11 +140,11 @@ fn clusters(small: &[Small], gap: f64, least: usize) -> (Vec<Vec<PartId>>, f64) 
             if a.side != b.side || a.bbox.separation(b.bbox) as f64 >= gap {
                 continue;
             }
-            if let Some(near) = nearest(&a.copper, &b.copper)
-                && near.gap < gap - GAP_ROUNDING_NM
+            if let Some(near) = a.shape.gap(&b.shape)
+                && near < gap - GAP_ROUNDING_NM
             {
                 groups.join(i, j);
-                close.push((i, near.gap));
+                close.push((i, near));
             }
         }
     }
@@ -132,6 +163,21 @@ fn clusters(small: &[Small], gap: f64, least: usize) -> (Vec<Vec<PartId>>, f64) 
     (out, smallest)
 }
 
+/// The body sizes that the gaps of these parts count from, each once with its source
+fn sizes(small: &[Small], parts: &[PartId]) -> Vec<(String, Provenance)> {
+    let mut out: Vec<(String, Provenance)> = Vec::new();
+    for s in small.iter().filter(|s| parts.contains(&s.part)) {
+        let Shape::Body(body) = &s.shape else {
+            continue;
+        };
+        let size = (body.size.to_string(), body.size.source.clone());
+        if !out.contains(&size) {
+            out.push(size);
+        }
+    }
+    out
+}
+
 impl Check for Lay11 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -139,7 +185,8 @@ impl Check for Lay11 {
 
     /// On a board the project marks as hand assembled (`assembly` of `LAY-8`): the clusters of at least `cluster`
     /// fitted chip parts of 0402 and under on one side, each with its pads closer than `gap` to those of the next.
-    /// One finding for the board, as one placement habit makes them all.
+    /// Where the file states no pads, the bodies count: two of them are in a cluster when they are closer than `gap`
+    /// whatever their rotation. One finding for the board, as one placement habit makes them all.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -150,7 +197,8 @@ impl Check for Lay11 {
         let u = cx.units();
         let gap = cx.param(&META, "gap") * NM_PER_MM;
         let least = cx.param(&META, "cluster").max(2.0) as usize;
-        let (found, smallest) = clusters(&small_parts(cx, layout), gap, least);
+        let small = small_parts(cx, layout);
+        let (found, smallest) = clusters(&small, gap, least);
         if found.is_empty() {
             return Vec::new();
         }
@@ -165,37 +213,46 @@ impl Check for Lay11 {
             1 => "; and one more cluster".to_owned(),
             n => format!("; and {n} more clusters"),
         };
+        let members: Vec<PartId> = found.iter().flatten().copied().collect();
+        let sizes = sizes(&small, &members);
+        let measured = if sizes.is_empty() {
+            "smallest gap"
+        } else {
+            "smallest gap between bodies, at most"
+        };
+        let finding = cx
+            .finding(&META)
+            .subject(Subject::Board(cx.board_id))
+            .related_parts(shown.iter().flatten().copied())
+            .message(format!(
+                "{count} parts of 0402 and under stand less than {} from the next one, too close to solder by \
+                 hand: {}{more}",
+                u.len(gap.round() as i64),
+                said.join("; ")
+            ))
+            .fact(
+                measured,
+                u.len(smallest.max(0.0).round() as i64),
+                file_source(layout),
+            )
+            .fact(
+                "gap",
+                u.len(gap.round() as i64),
+                cx.param_source(&META, "gap"),
+            )
+            .fact(
+                "assembly",
+                "hand",
+                cx.param_source(&lay_8::META, "assembly"),
+            )
+            .fix(
+                "spread the parts where there is room, or use 0603 parts; on a board a machine places, set \
+                 assembly = \"machine\"",
+            );
         vec![
-            cx.finding(&META)
-                .subject(Subject::Board(cx.board_id))
-                .related_parts(shown.iter().flatten().copied())
-                .message(format!(
-                    "{count} parts of 0402 and under stand less than {} from the next one, too close to solder by \
-                     hand: {}{more}",
-                    u.len(gap.round() as i64),
-                    said.join("; ")
-                ))
-                .fact(
-                    "smallest gap",
-                    u.len(smallest.max(0.0).round() as i64),
-                    Provenance::Board {
-                        file: layout.file.clone(),
-                    },
-                )
-                .fact(
-                    "gap",
-                    u.len(gap.round() as i64),
-                    cx.param_source(&META, "gap"),
-                )
-                .fact(
-                    "assembly",
-                    "hand",
-                    cx.param_source(&lay_8::META, "assembly"),
-                )
-                .fix(
-                    "spread the parts where there is room, or use 0603 parts; on a board a machine places, set \
-                     assembly = \"machine\"",
-                )
+            sizes
+                .into_iter()
+                .fold(finding, |f, (size, source)| f.fact("body", size, source))
                 .build(),
         ]
     }

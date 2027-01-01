@@ -1,5 +1,6 @@
 //! `LAY` - layout, placement and fabrication, on the board file as [`erc_model::layout::Layout`] keeps it
 
+mod bodies;
 mod lay_1;
 mod lay_10;
 mod lay_11;

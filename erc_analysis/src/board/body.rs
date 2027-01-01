@@ -218,7 +218,7 @@ impl Body {
             },
             None => BodySize {
                 sides: named.sides?.map(Extent::nominal),
-                source: source(layout),
+                source: file_source(layout),
             },
         };
         Some(Body {
@@ -255,8 +255,8 @@ pub fn gap_most(a: &Body, b: &Body) -> f64 {
     (distance(a.at, b.at) - a.inner() - b.inner()).max(0.0)
 }
 
-/// Where a file states its package names
-fn source(layout: &Layout) -> Provenance {
+/// The file of a layout as the source of a fact: a board, or a placement file where it states no pads
+pub fn file_source(layout: &Layout) -> Provenance {
     let file = layout.file.clone();
     if layout.states.has(BoardData::Pads) {
         Provenance::Board { file }
