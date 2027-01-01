@@ -1,6 +1,7 @@
 //! `LAY-28` Differential pair skewed, uncoupled or uneven
 
 use crate::conn::protect::says;
+use crate::hs::usb_names::named_rate;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::board::NM_PER_MM;
@@ -287,7 +288,7 @@ pub(super) fn ends(cx: &Ctx, lines: &[&Line]) -> Vec<PartId> {
 }
 
 /// The bit rate of a USB 2.0 pair: the speed that the project states for one of its nets, else what the ICs at its
-/// ends can do. `None` when one of them does not state it.
+/// ends can do, else what its names tell. `None` when none of them tells it.
 pub(super) fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Option<f64> {
     let stated = nets.iter().filter_map(|n| cx.project_net(*n)?.speed);
     if let Some(speed) = stated.reduce(f64::max) {
@@ -298,7 +299,8 @@ pub(super) fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Opt
         .iter()
         .filter(|p| !cx.classes().get(**p).is_connector());
     let rates: Option<Vec<f64>> = ics.map(|p| rate(*p)).collect();
-    rates?.into_iter().reduce(f64::min)
+    let slowest = rates.and_then(|r| r.into_iter().reduce(f64::min));
+    slowest.or_else(|| named_rate(cx, nets))
 }
 
 /// The nets of the USB 2.0 pairs that are known to run slower than high speed, on both sides of the parts in series:
@@ -1047,6 +1049,68 @@ mod tests {
             let pairs = ["USB_HOST", "USB_SLOW", "USB_AUX"];
             pairs.into_iter().filter(|p| names.contains(p)).collect()
         })
+    }
+
+    /// The sheet with other names for the two nets of the pair SLOW and for the pins of its chip on them
+    fn renamed(nets: [&str; 2], pins: [&str; 2]) -> erc_model::Design {
+        let design = crate::testing::design(SHEET);
+        let mut text = serde_json::to_string(&design).expect("a design is JSON");
+        for (old, new) in ["/USB_SLOW_DP", "/USB_SLOW_DM"].iter().zip(nets) {
+            text = text.replace(old, new);
+        }
+        let mut design: erc_model::Design = serde_json::from_str(&text).expect("the same design");
+        let board = &mut design.boards[0];
+        let chip = board.part_by_designator("U3").expect("the sheet has U3");
+        for pin in &mut board.pins {
+            match pin.name.as_str() {
+                "DP" if pin.part == chip => pin.name = pins[0].to_owned(),
+                "DM" if pin.part == chip => pin.name = pins[1].to_owned(),
+                _ => {}
+            }
+        }
+        design
+    }
+
+    /// How many nets of the board are known to be slow with this project file, and whether LAY-28 names the pair
+    fn slow_and_judged(design: &erc_model::Design, project: &str, net: &str) -> (usize, bool) {
+        let mut opts = crate::RunOptions::default();
+        let file = ProjectFile::parse("t.berc.toml", project).expect("a project file");
+        opts.config.overlay(&file.config);
+        let cx = Ctx::new(design, erc_model::BoardId(0), None, &opts.config);
+        let report = crate::run_with(&[&Lay28], design, &opts).expect("the check runs");
+        let mut all = report.findings.iter().chain(&report.candidates);
+        let judged = all.any(|f| f.fingerprint_names().contains(net));
+        (slow_usb(&cx).len(), judged)
+    }
+
+    #[test]
+    fn names_tell_full_speed() {
+        const PLAIN: [&str; 2] = ["DP", "DM"];
+        const OWN: [&str; 2] = ["/USB_SLOW_DP", "/USB_SLOW_DM"];
+        const FULL: [&str; 2] = ["/USBFS_D_P", "/USBFS_D_N"];
+        const OTG_FS: [&str; 2] = ["PA12/USB_OTG_FS_DP", "PA11/USB_OTG_FS_DM"];
+        const OTG_HS: [&str; 2] = ["PB15/USB_OTG_HS_DP", "PB14/USB_OTG_HS_DM"];
+        for (nets, pins, slow) in [
+            (OWN, PLAIN, false),
+            (FULL, PLAIN, true),
+            (["/USB_FS_DP", "/USB_FS_DM"], PLAIN, true),
+            (OWN, OTG_FS, true),
+            // The name for high speed alone tells nothing, and against one for full speed neither counts
+            (OWN, OTG_HS, false),
+            (FULL, OTG_HS, false),
+        ] {
+            let design = renamed(nets, pins);
+            let found = slow_and_judged(&design, "", nets[0]);
+            assert_eq!(
+                found,
+                (if slow { 2 } else { 0 }, !slow),
+                "{nets:?} {pins:?}"
+            );
+        }
+        // The stated speed goes before the names
+        let design = renamed(FULL, OTG_FS);
+        let fast = "[nets.\"/USBFS_D_P\"]\nspeed = \"480M\"\n";
+        assert_eq!(slow_and_judged(&design, fast, FULL[0]), (0, true));
     }
 
     // Each pair along the edge of a ground plane that is slotted below it, then one line of each to the other side over

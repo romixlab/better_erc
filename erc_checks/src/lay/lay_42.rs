@@ -403,7 +403,7 @@ fn finding(cx: &Ctx, connectors: &BTreeSet<PartId>, rule: Rule, all: &[Beside]) 
             "rate",
             "not known, and the distance is the one for high speed",
             Provenance::Derived {
-                rule: "no speed in the project file, no usb_rate in the part data".into(),
+                rule: "no speed in the project file, no usb_rate in the part data, no name for full speed".into(),
             },
         );
     }

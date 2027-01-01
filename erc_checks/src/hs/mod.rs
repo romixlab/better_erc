@@ -23,6 +23,7 @@ mod hs_hdmi;
 mod hs_lines;
 pub(crate) mod pair_links;
 mod pair_partners;
+pub(crate) mod usb_names;
 
 pub(crate) use hs_10::can_swap;
 
