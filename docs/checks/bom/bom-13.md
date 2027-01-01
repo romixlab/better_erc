@@ -20,7 +20,7 @@
 
 **Example.** A board has two variants, and two 0 Ω links are DNP in both, but a BOM export that ignores the variant shows them placed. Its USB hub carries alternate MPNs that mix the 2-port USB2512B and the 4-port USB2514B in one line, so a variant BOM could get the wrong hub: it needs per-variant MPNs and per-variant BOM exports.
 
-**How to check.** Read the variant overrides from the schematic, whichever variant is checked. The comparison with the base design needs at least two variants: with one, the difference is what the variant is for. A field that a variant states again with the text of the base design is not reported, and neither is a value that itself says `DNP`. BOM and placement files are not read.
+**How to check.** Read the variant overrides from the schematic, whichever variant is checked. The comparison with the base design needs at least two variants: with one, the difference is what the variant is for. A field that a variant states again with the text of the base design is not reported, and neither is a value that itself says `DNP`. [`BOM-24`](bom-24.md) compares the exported BOM and placement files with what is fitted.
 
 **Fix.** Keep variant data in the variant mechanism, not in base flags and comments; export BOM and placement per variant.
 

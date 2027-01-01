@@ -156,6 +156,12 @@ impl Case {
                 .read_paths(&self.dir)
                 .map_err(CaseError::Setting)?;
         }
+        // The files that settings of the project file name
+        if !opts.config.paths.is_empty() {
+            opts.config
+                .read_paths(&self.dir)
+                .map_err(CaseError::Setting)?;
+        }
         if erc_checks::libraries::asked(&opts.config) {
             // The case's own library tables and models, never those of the PC
             opts.libraries = Some(std::sync::Arc::new(

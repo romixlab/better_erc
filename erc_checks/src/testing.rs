@@ -28,6 +28,9 @@ pub fn with_project(schematic: &str) -> RunOptions {
             crate::kicad_libraries::KicadLibraries::with_config(&case_dir(schematic), None),
         ));
     }
+    if !opts.config.paths.is_empty() {
+        opts.config.read_paths(&case_dir(schematic)).unwrap();
+    }
     let place = crate::kicad_report::find::Place {
         dir: &case_dir(schematic),
         main: &format!("{schematic}.kicad_sch"),

@@ -1,0 +1,2 @@
+[checks."BOM-24"]
+files = "bom-24_old_exports-bom.csv, bom-24_old_exports-pos.csv"

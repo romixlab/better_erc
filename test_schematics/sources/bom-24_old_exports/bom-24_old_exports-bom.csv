@@ -1,0 +1,6 @@
+"Refs","Value","Footprint","Qty","DNP"
+"R1-R2,R5,R7-R9,R11","10k","R_0603_1608Metric","7",""
+"R3","10k","R_0603_1608Metric","1","DNP"
+"R6","4k7","R_0603_1608Metric","1",""
+"R10","0.01M","R_0603_1608Metric","1",""
+"PCB1","Bare board","","1",""
