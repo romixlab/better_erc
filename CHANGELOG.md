@@ -18,6 +18,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
+- The board model keeps the length from a pad to its die that a footprint states (LAY-29).
+- A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed

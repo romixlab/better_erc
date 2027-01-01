@@ -3,6 +3,7 @@
 
 use super::NM_PER_MM;
 use super::graph::BoardCopper;
+use super::line::{Hop, Way, widest};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
@@ -383,4 +384,105 @@ fn what_joins_a_pad_and_a_loop() {
     assert!(near(around.length, 28.0 * NM_PER_MM), "{around:?}");
     let held = copper.copper_around(net(GND), layer(1).role, pt_mm(30.0, 20.0), 5.0 * NM_PER_MM);
     assert!((held - 78.5).abs() < 2.0, "{held} mm²");
+}
+
+/// The way of the net `SIG` or `OTHER` between two pads, without a part in series
+fn way(copper: &BoardCopper, on: usize, from: PadId, to: PadId) -> Way {
+    let hop = Hop {
+        net: net(on),
+        from: vec![from],
+        to: vec![to],
+        joint: None,
+    };
+    copper.way(&[hop]).expect("copper joins the two pads")
+}
+
+/// `SIG` straight on the top for 30 mm, and `OTHER` as `route` draws it from (5, 10) to (35, 10)
+fn beside(route: impl Fn(&mut Layout), change: impl Fn(&mut Layout)) -> (Way, Way) {
+    let mut b = board();
+    let a = [(5.0, 5.0), (35.0, 5.0)].map(|at| pad(&mut b, SIG, 0, at));
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (35.0, 5.0)]);
+    let c = [(5.0, 10.0), (35.0, 10.0)].map(|at| pad(&mut b, OTHER, 0, at));
+    route(&mut b);
+    change(&mut b);
+    let copper = BoardCopper::of(&b);
+    (
+        way(&copper, SIG, a[0], a[1]),
+        way(&copper, OTHER, c[0], c[1]),
+    )
+}
+
+/// 2 mm to the side and back
+fn detour(b: &mut Layout) {
+    let corners = [
+        (5.0, 10.0),
+        (20.0, 10.0),
+        (20.0, 12.0),
+        (20.5, 12.0),
+        (20.5, 10.0),
+        (35.0, 10.0),
+    ];
+    track(b, OTHER, 0, &corners);
+}
+
+/// On the bottom for 20 of the 30 mm
+fn below(b: &mut Layout) {
+    track(b, OTHER, 0, &[(5.0, 10.0), (10.0, 10.0)]);
+    via(b, OTHER, (10.0, 10.0));
+    track(b, OTHER, 3, &[(10.0, 10.0), (30.0, 10.0)]);
+    via(b, OTHER, (30.0, 10.0));
+    track(b, OTHER, 0, &[(30.0, 10.0), (35.0, 10.0)]);
+}
+
+#[test]
+fn two_ways_of_different_length() {
+    let (a, b) = beside(detour, |_| {});
+    let more = b.difference(&a);
+    assert!(near(more.length.unwrap(), 4.0 * NM_PER_MM), "{more:?}");
+    // On one layer the delay says the same as the length
+    assert!(near(more.least_nm().unwrap(), 4.0 * NM_PER_MM), "{more:?}");
+    let ps = more.delay.unwrap();
+    assert!((22.0..27.0).contains(&ps), "{more:?}");
+    assert!(near(a.difference(&b).length.unwrap(), -4.0 * NM_PER_MM));
+    let (longer, shorter, _) = widest(&[a, b]).unwrap();
+    assert_eq!((longer, shorter), (1, 0));
+}
+
+#[test]
+fn vias_count_with_their_height() {
+    let (a, b) = beside(below, |_| {});
+    assert_eq!((a.holes(), b.holes()), (0, 2));
+    // Twice through 1.4 mm of laminate and the two inner layers
+    let more = b.difference(&a);
+    assert!(near(more.length.unwrap(), 2.0 * 1.47 * NM_PER_MM), "{more:?}");
+    // The model of another layer may be off, so less than the whole is sure
+    assert!(more.least_nm().unwrap() < more.length.unwrap());
+    // Without the stackup nobody knows how far it is through the board
+    let (a, b) = beside(below, |b| b.stackup.clear());
+    let more = b.difference(&a);
+    assert_eq!((more.length, more.delay, more.least_nm()), (None, None, None));
+    assert_eq!(widest(&[a, b]), None);
+}
+
+#[test]
+fn the_length_inside_a_package_counts() {
+    let inside = |b: &mut Layout| b.pads[0].details.die_length = Some(mm(4.0));
+    let (a, b) = beside(detour, inside);
+    let more = b.difference(&a);
+    assert!(near(more.length.unwrap(), 0.0), "{more:?}");
+    assert!(more.delay.unwrap().abs() < 0.2, "{more:?}");
+}
+
+#[test]
+fn where_two_lines_run_apart() {
+    let (a, b) = beside(detour, |_| {});
+    let off = b.apart(&a);
+    // 5 mm beside the other line, 7 mm at the end of the detour
+    assert!(off.iter().all(|p| p.off > 4.99 * NM_PER_MM && p.off < 7.01 * NM_PER_MM));
+    let far: Vec<f64> = off.iter().filter(|p| p.off > 6.99 * NM_PER_MM).map(|p| p.along).collect();
+    assert!(far.iter().all(|s| (16.9..17.6).contains(&(s / NM_PER_MM))), "{far:?}");
+    // On the other side of the board the other line is not beside it
+    let (a, b) = beside(below, |_| {});
+    assert!(b.apart(&a).iter().any(|p| p.off.is_infinite()));
+    assert_eq!(a.starts(), [0.0]);
 }
