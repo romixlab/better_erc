@@ -25,9 +25,10 @@
 use crate::canon::natural_cmp;
 use crate::design::*;
 use crate::fact::{Fact, Facts, Provenance, Rank, Time};
+use crate::layer::{self, kicad};
 use crate::layout::*;
 use crate::value::{Quantity, Unit, Value};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -165,8 +166,13 @@ fn value_tokens(v: &Value) -> String {
     }
 }
 
-fn layers(l: &[String]) -> String {
-    tok(&l.join(","))
+fn layers(l: &[LayerSet]) -> String {
+    tok(&layer::names(l).join(","))
+}
+
+fn via_layers(l: &[Layer]) -> String {
+    let names: Vec<&str> = l.iter().map(|l| &*l.name).collect();
+    tok(&names.join(","))
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -617,7 +623,7 @@ fn nc_line_keys(b: &Board, n: &NoConnect, pin_keys: &[String]) -> String {
 
 /// Tokens of a shape: `F.SilkS width 0.12 line 1,2 3,4`
 pub fn shape_tokens(s: &Shape) -> Vec<String> {
-    let mut t = vec![tok(&s.layer), "width".into(), Nm(s.width).to_string()];
+    let mut t = vec![tok(&s.layer.name), "width".into(), Nm(s.width).to_string()];
     if s.filled {
         t.push("filled".into());
     }
@@ -650,7 +656,7 @@ pub fn shape_tokens(s: &Shape) -> Vec<String> {
 /// Tokens of a text: `F.SilkS "R1" at 1,2 size 1`
 pub fn text_tokens(t: &BoardText) -> Vec<String> {
     let mut v = vec![
-        tok(&t.layer),
+        tok(&t.layer.name),
         tok(&t.text),
         "at".into(),
         MmPt(t.at).to_string(),
@@ -668,7 +674,7 @@ pub fn text_tokens(t: &BoardText) -> Vec<String> {
 
 /// Tokens of a track
 pub fn track_tokens(t: &Track) -> Vec<String> {
-    let mut v = vec![tok(&t.layer), MmPt(t.start).to_string()];
+    let mut v = vec![tok(&t.layer.name), MmPt(t.start).to_string()];
     if let Some(m) = t.mid {
         v.extend(["mid".into(), MmPt(m).to_string()]);
     }
@@ -683,6 +689,24 @@ pub fn track_tokens(t: &Track) -> Vec<String> {
     v
 }
 
+fn cover_tokens(cover: ViaCover) -> impl Iterator<Item = String> {
+    let stated = cover.stated().into_iter();
+    stated
+        .filter_map(|(name, on)| Some([name.to_owned(), yes(on?).to_owned()]))
+        .flatten()
+}
+
+/// Reads [`cover_tokens`] to the end of the line
+fn read_cover(c: &mut Cur) -> R<ViaCover> {
+    let mut cover = ViaCover::default();
+    while !c.done() {
+        let name = c.next()?;
+        let on = cover.by_name(name);
+        *on.ok_or_else(|| format!("bad via attribute `{name}`"))? = Some(read_bool(c)?);
+    }
+    Ok(cover)
+}
+
 /// Tokens of a via
 pub fn via_tokens(t: &Via) -> Vec<String> {
     let mut v = vec![
@@ -693,13 +717,14 @@ pub fn via_tokens(t: &Via) -> Vec<String> {
         "drill".into(),
         Nm(t.drill).to_string(),
         "layers".into(),
-        layers(&t.layers),
+        via_layers(&t.layers),
         "kind".into(),
         tok(&t.kind),
     ];
     if let Some(n) = &t.net_name {
         v.extend(["net".into(), tok(n)]);
     }
+    v.extend(cover_tokens(t.cover));
     v
 }
 
@@ -738,7 +763,7 @@ pub fn zone_tokens(z: &Zone) -> Vec<String> {
     }
     for f in &z.fills {
         let corners = f.corners();
-        v.extend(["fill".into(), tok(&f.layer), corners.len().to_string()]);
+        v.extend(["fill".into(), tok(&f.layer.name), corners.len().to_string()]);
         v.extend(corners.map(|p| MmPt(p).to_string()));
     }
     v.push("outline".into());
@@ -787,7 +812,7 @@ fn pad_details_tokens(d: &PadDetails) -> String {
         }
     }
     if !d.chamfer.is_empty() {
-        line += &format!(" chamfer {}", layers(&d.chamfer));
+        line += &format!(" chamfer {}", tok(&d.chamfer.join(",")));
     }
     for (key, v) in [("delta", d.rect_delta), ("drill-offset", d.drill_offset)] {
         if let Some(v) = v {
@@ -820,21 +845,71 @@ fn pad_details_tokens(d: &PadDetails) -> String {
     line
 }
 
+/// The layers whose role their name does not say by KiCad's convention, by name
+fn roles(lay: &Layout) -> BTreeMap<&str, Covers> {
+    let one = |l: &'_ Layer| Covers::One(l.role);
+    let mut out = BTreeMap::new();
+    let mut add = |name, covers| {
+        if kicad::covers(name) != covers {
+            out.entry(name).or_insert(covers);
+        }
+    };
+    lay.layers
+        .iter()
+        .for_each(|l| add(&*l.layer.name, one(&l.layer)));
+    let shapes = lay
+        .graphics
+        .iter()
+        .chain(lay.footprints.iter().flat_map(|f| &f.graphics))
+        .chain(lay.pads.iter().flat_map(|p| &p.primitives));
+    let texts = lay
+        .texts
+        .iter()
+        .chain(lay.footprints.iter().flat_map(|f| &f.texts));
+    let items = shapes
+        .map(|s| &s.layer)
+        .chain(texts.map(|t| &t.layer))
+        .chain(lay.tracks.iter().map(|t| &t.layer))
+        .chain(lay.vias.iter().flat_map(|v| &v.layers))
+        .chain(lay.all_zones().flat_map(|z| &z.fills).map(|f| &f.layer));
+    items.for_each(|l| add(&*l.name, one(l)));
+    let sets = lay.pads.iter().flat_map(|p| &p.layers);
+    sets.chain(lay.all_zones().flat_map(|z| &z.layers))
+        .for_each(|s| add(&*s.name, s.covers));
+    out
+}
+
 fn layout_lines(lay: &Layout, keys: &Keys, out: &mut Vec<String>) {
     let mut line = format!("layout file {}", tok(&lay.file));
     if let Some(t) = lay.thickness {
         line += &format!(" thickness {}", Nm(t));
     }
+    if lay.states != Stated::default() {
+        line += &format!(" states {}", lay.states);
+    }
+    for token in cover_tokens(lay.via_cover) {
+        line += &format!(" {token}");
+    }
     out.push(line);
     for l in &lay.layers {
-        let mut line = format!("layer {} {} {}", l.ordinal, tok(&l.name), tok(&l.kind));
+        let name = tok(&l.layer.name);
+        let mut line = format!("layer {} {name} {}", l.ordinal, tok(&l.kind));
         if let Some(u) = &l.user_name {
             line += &format!(" user {}", tok(u));
         }
         out.push(line);
     }
+    for (name, covers) in roles(lay) {
+        out.push(format!("layer-role {} {}", tok(name), covers.dumped()));
+    }
     for (i, s) in lay.stackup.iter().enumerate() {
         let mut line = format!("stackup {i} {} {}", tok(&s.name), tok(&s.kind));
+        if s.role != kicad::stackup_role(&s.name, &s.kind) {
+            line += &match s.role {
+                StackupRole::Layer(role) => format!(" role {}", role.dumped()),
+                StackupRole::Dielectric => " role dielectric".to_owned(),
+            };
+        }
         if let Some(t) = s.thickness {
             line += &format!(" thickness {}", Nm(t));
         }
@@ -1224,6 +1299,37 @@ fn read_etype(c: &mut Cur) -> R<EcadPinType> {
     EcadPinType::from_name(s).ok_or_else(|| format!("bad pin type `{s}`"))
 }
 
+/// What the layer names of a dump stand for, where KiCad's convention does not say it
+#[derive(Default)]
+struct Roles(HashMap<String, Covers>);
+
+impl Roles {
+    fn covers(&self, name: &str) -> Covers {
+        let stated = self.0.get(name).copied();
+        stated.unwrap_or_else(|| kicad::covers(name))
+    }
+
+    fn named(&self, name: &str) -> Layer {
+        let role = match self.covers(name) {
+            Covers::One(role) => role,
+            _ => LayerRole::Other,
+        };
+        Layer::new(name, role)
+    }
+
+    fn layer(&self, c: &mut Cur) -> R<Layer> {
+        Ok(self.named(c.next()?))
+    }
+
+    fn sets(&self, c: &mut Cur) -> R<Vec<LayerSet>> {
+        let names = c.list()?;
+        Ok(names
+            .iter()
+            .map(|n| LayerSet::new(n, self.covers(n)))
+            .collect())
+    }
+}
+
 /// Builds the board from its lines, entity kinds in dependency order
 fn read_board(name: String, lines: Vec<(usize, Vec<Tok>)>) -> Result<Board, DumpError> {
     let mut by_kind: HashMap<String, Vec<(usize, Vec<Tok>)>> = HashMap::new();
@@ -1244,11 +1350,33 @@ fn read_board(name: String, lines: Vec<(usize, Vec<Tok>)>) -> Result<Board, Dump
         pins: HashMap::new(),
         fps: HashMap::new(),
         pads: HashMap::new(),
+        roles: Roles::default(),
     };
     let order = [
-        "source", "sheet", "symbol", "variant", "netclass", "setting", "net", "part", "pin",
-        "label", "nc", "layout", "layer", "stackup", "pcbnet", "setup", "fp", "pad", "track",
-        "via", "zone", "gfx", "text",
+        "source",
+        "sheet",
+        "symbol",
+        "variant",
+        "netclass",
+        "setting",
+        "net",
+        "part",
+        "pin",
+        "label",
+        "nc",
+        "layout",
+        "layer-role",
+        "layer",
+        "stackup",
+        "pcbnet",
+        "setup",
+        "fp",
+        "pad",
+        "track",
+        "via",
+        "zone",
+        "gfx",
+        "text",
     ];
     for k in by_kind.keys() {
         if !order.contains(&k.as_str()) {
@@ -1318,6 +1446,7 @@ struct BoardReader {
     pins: HashMap<(PartId, String, usize), PinId>,
     fps: HashMap<(String, usize), FootprintId>,
     pads: HashMap<(FootprintId, String, usize), PadId>,
+    roles: Roles,
 }
 
 impl BoardReader {
@@ -1558,15 +1687,32 @@ impl BoardReader {
                 } else {
                     None
                 };
+                let mut states = Stated::default();
+                if c.opt("states") {
+                    for slug in c.list()? {
+                        let data = BoardData::from_slug(&slug);
+                        states.insert(data.ok_or_else(|| format!("bad board data `{slug}`"))?);
+                    }
+                }
+                let via_cover = read_cover(&mut c)?;
                 self.b.layout = Some(Layout {
                     file,
+                    states,
+                    via_cover,
                     thickness,
                     ..Layout::default()
                 });
             }
+            "layer-role" => {
+                let name = c.next()?.to_string();
+                let text = c.next()?;
+                let covers =
+                    Covers::parse(text).ok_or_else(|| format!("bad layer role `{text}`"))?;
+                self.roles.0.insert(name, covers);
+            }
             "layer" => {
                 let ordinal = c.num()?;
-                let name = c.next()?.to_string();
+                let layer = self.roles.layer(&mut c)?;
                 let kind = c.next()?.to_string();
                 let user_name = if c.opt("user") {
                     Some(c.next()?.to_string())
@@ -1575,7 +1721,7 @@ impl BoardReader {
                 };
                 self.layout()?.layers.push(LayerDef {
                     ordinal,
-                    name,
+                    layer,
                     kind,
                     user_name,
                 });
@@ -1585,6 +1731,7 @@ impl BoardReader {
                 let name = c.next()?.to_string();
                 let kind = c.next()?.to_string();
                 let mut s = StackupLayer {
+                    role: kicad::stackup_role(&name, &kind),
                     name,
                     kind,
                     thickness: None,
@@ -1593,6 +1740,15 @@ impl BoardReader {
                 };
                 while !c.done() {
                     match c.next()? {
+                        "role" => {
+                            s.role = match c.next()? {
+                                "dielectric" => StackupRole::Dielectric,
+                                t => StackupRole::Layer(
+                                    LayerRole::parse(t)
+                                        .ok_or_else(|| format!("bad layer role `{t}`"))?,
+                                ),
+                            }
+                        }
                         "thickness" => s.thickness = Some(c.nm()?),
                         "material" => s.material = Some(c.next()?.into()),
                         "er" => s.epsilon_r = Some(c.num()?),
@@ -1613,7 +1769,7 @@ impl BoardReader {
             "fp" => self.fp_line(&mut c)?,
             "pad" => self.pad_line(&mut c)?,
             "track" => {
-                let layer = c.next()?.to_string();
+                let layer = self.roles.layer(&mut c)?;
                 let start = c.pt()?;
                 let mid = if c.opt("mid") { Some(c.pt()?) } else { None };
                 let end = c.pt()?;
@@ -1641,7 +1797,8 @@ impl BoardReader {
                 c.word("drill")?;
                 let drill = c.nm()?;
                 c.word("layers")?;
-                let layers = c.list()?;
+                let names = c.list()?;
+                let layers = names.iter().map(|n| self.roles.named(n)).collect();
                 c.word("kind")?;
                 let kind = c.next()?.to_string();
                 let net_name = if c.opt("net") {
@@ -1649,6 +1806,7 @@ impl BoardReader {
                 } else {
                     None
                 };
+                let cover = read_cover(&mut c)?;
                 self.layout()?.vias.push(Via {
                     at,
                     size,
@@ -1656,18 +1814,19 @@ impl BoardReader {
                     layers,
                     kind,
                     net_name,
+                    cover,
                 });
             }
             "zone" => {
-                let z = read_zone(&mut c)?;
+                let z = read_zone(&mut c, &self.roles)?;
                 self.layout()?.zones.push(z);
             }
             "gfx" => {
-                let s = read_shape(&mut c)?;
+                let s = read_shape(&mut c, &self.roles)?;
                 self.layout()?.graphics.push(s);
             }
             "text" => {
-                let t = read_text(&mut c)?;
+                let t = read_text(&mut c, &self.roles)?;
                 self.layout()?.texts.push(t);
             }
             o => return Err(format!("unknown line kind `{o}`")),
@@ -2029,17 +2188,17 @@ impl BoardReader {
             None
         };
         let shape = if what == "gfx" {
-            Some(read_shape(c)?)
+            Some(read_shape(c, &self.roles)?)
         } else {
             None
         };
         let text = if what == "text" {
-            Some(read_text(c)?)
+            Some(read_text(c, &self.roles)?)
         } else {
             None
         };
         let zone = if what == "zone" {
-            Some(read_zone(c)?)
+            Some(read_zone(c, &self.roles)?)
         } else {
             None
         };
@@ -2070,7 +2229,7 @@ impl BoardReader {
         let fp = self.fp(c)?;
         let (number, n) = c.key()?;
         if c.opt("prim") {
-            let s = read_shape(c)?;
+            let s = read_shape(c, &self.roles)?;
             let id = *self
                 .pads
                 .get(&(fp, number.clone(), n))
@@ -2114,7 +2273,7 @@ impl BoardReader {
         while !c.done() {
             match c.next()? {
                 "drill" => p.drill = Some(c.pt()?),
-                "layers" => p.layers = c.list()?,
+                "layers" => p.layers = self.roles.sets(c)?,
                 "net" => p.net_name = Some(c.next()?.into()),
                 "prop" => p.property = Some(c.next()?.into()),
                 "func" => p.pin_function = Some(c.next()?.into()),
@@ -2165,7 +2324,7 @@ fn add_param(params: &mut Vec<Param>, key: String, f: Fact<String>) {
     }
 }
 
-fn read_zone(c: &mut Cur) -> R<Zone> {
+fn read_zone(c: &mut Cur, roles: &Roles) -> R<Zone> {
     let mut z = Zone {
         name: None,
         net_name: None,
@@ -2185,7 +2344,7 @@ fn read_zone(c: &mut Cur) -> R<Zone> {
         match c.next()? {
             "name" => z.name = Some(c.next()?.into()),
             "net" => z.net_name = Some(c.next()?.into()),
-            "layers" => z.layers = c.list()?,
+            "layers" => z.layers = roles.sets(c)?,
             "priority" => z.priority = c.num()?,
             "connect" => z.connect_pads = c.next()?.into(),
             "clearance" => z.clearance = Some(c.nm()?),
@@ -2199,7 +2358,7 @@ fn read_zone(c: &mut Cur) -> R<Zone> {
                 z.keepout.push((k, v));
             }
             "fill" => {
-                let layer = c.next()?;
+                let layer = roles.layer(c)?;
                 let count: usize = c.num()?;
                 let corners = (0..count).map(|_| c.pt()).collect::<R<Vec<Pt>>>()?;
                 let fill = ZoneFill::new(layer, &corners).ok_or("a zone fill is out of range")?;
@@ -2216,8 +2375,8 @@ fn read_zone(c: &mut Cur) -> R<Zone> {
     Ok(z)
 }
 
-fn read_shape(c: &mut Cur) -> R<Shape> {
-    let layer = c.next()?.to_string();
+fn read_shape(c: &mut Cur, roles: &Roles) -> R<Shape> {
+    let layer = roles.layer(c)?;
     c.word("width")?;
     let width = c.nm()?;
     let filled = c.opt("filled");
@@ -2251,8 +2410,8 @@ fn read_shape(c: &mut Cur) -> R<Shape> {
     })
 }
 
-fn read_text(c: &mut Cur) -> R<BoardText> {
-    let layer = c.next()?.to_string();
+fn read_text(c: &mut Cur, roles: &Roles) -> R<BoardText> {
+    let layer = roles.layer(c)?;
     let text = c.next()?.to_string();
     c.word("at")?;
     let at = c.pt()?;

@@ -30,34 +30,14 @@ mod lay_7;
 mod lay_8;
 mod lay_9;
 
-use erc_model::layout::{Pad, Pt, Side};
+use erc_model::layout::{Pt, Side};
 
 /// Nanometres per millimetre, for thresholds given in millimetres
 const NM_PER_MM: f64 = 1e6;
 
-/// The two sides of a board
-const SIDES: [Side; 2] = [Side::Front, Side::Back];
-
 /// The distance between two points, nm
 fn distance(a: Pt, b: Pt) -> f64 {
     ((a.x - b.x) as f64).hypot((a.y - b.y) as f64)
-}
-
-/// Whether a pad is on a side's layer of this kind (`Cu`, `Paste`), named itself (`F.Cu`) or by KiCad's wildcards
-/// for both sides (`*.Cu`, `F&B.Cu`)
-fn on_layer(pad: &Pad, side: Side, kind: &str) -> bool {
-    pad.layers.iter().any(|l| {
-        l.split_once('.')
-            .is_some_and(|(s, k)| k == kind && (matches!(s, "*" | "F&B") || s == prefix(side)))
-    })
-}
-
-/// The first letter of a side's layer names
-fn prefix(side: Side) -> &'static str {
-    match side {
-        Side::Front => "F",
-        Side::Back => "B",
-    }
 }
 
 /// How messages name a side

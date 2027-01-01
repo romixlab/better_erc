@@ -6,7 +6,7 @@ use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Geom, Layout, Shape};
+use erc_model::layout::{Footprint, Geom, LayerKind, Layout, Shape};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -91,7 +91,7 @@ fn is_score(layout: &Layout, shape: &Shape) -> bool {
     let named = layout
         .layers
         .iter()
-        .any(|l| l.name == shape.layer && l.user_name.as_deref().is_some_and(says_score));
+        .any(|l| l.layer == shape.layer && l.user_name.as_deref().is_some_and(says_score));
     let labelled = || {
         layout.texts.iter().any(|t| {
             !t.hidden
@@ -100,7 +100,7 @@ fn is_score(layout: &Layout, shape: &Shape) -> bool {
                 && distance(t.at, a).min(distance(t.at, b)) <= LABEL_REACH_NM
         })
     };
-    shape.layer != "Edge.Cuts" && !shape.layer.ends_with(".Cu") && (named || labelled())
+    !matches!(shape.layer.kind(), LayerKind::Outline | LayerKind::Copper) && (named || labelled())
 }
 
 /// Where the board is cut
@@ -167,7 +167,7 @@ fn from_others(cuts: &[Copper], f: &Footprint) -> Vec<Copper> {
     let own: Vec<Copper> = f
         .graphics
         .iter()
-        .filter(|s| s.layer == "Edge.Cuts")
+        .filter(|s| s.layer.kind() == LayerKind::Outline)
         .map(line)
         .collect();
     cuts.iter().filter(|c| !own.contains(c)).cloned().collect()
@@ -241,7 +241,7 @@ fn soldered<'l>(layout: &'l Layout, f: &'l Footprint) -> impl Iterator<Item = Ve
         .filter(|p| {
             p.kind != "np_thru_hole"
                 && p.property.as_deref() != Some("pad_prop_castellated")
-                && p.layers.iter().any(|l| l.ends_with(".Cu"))
+                && p.has(LayerKind::Copper)
         })
         .filter_map(measured_copper)
 }

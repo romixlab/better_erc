@@ -1,5 +1,6 @@
 //! The canonical dump of a board that uses every kind of entity: golden text, and `dump → read → dump` stable.
 
+use erc_model::layer::kicad;
 use erc_model::layout::*;
 use erc_model::*;
 
@@ -239,16 +240,31 @@ fn sample() -> Design {
     });
     let mut lay = Layout {
         file: "sample.kicad_pcb".into(),
+        states: Stated::of(&[BoardData::Positions, BoardData::ViaFill]),
+        via_cover: ViaCover {
+            capped: Some(false),
+            ..ViaCover::default()
+        },
         thickness: Some(1_600_000),
-        layers: vec![LayerDef {
-            ordinal: 0,
-            name: "F.Cu".into(),
-            kind: "signal".into(),
-            user_name: Some("Top".into()),
-        }],
+        // The second under a name that says nothing in KiCad's convention
+        layers: vec![
+            LayerDef {
+                ordinal: 0,
+                layer: kicad::layer("F.Cu"),
+                kind: "signal".into(),
+                user_name: Some("Top".into()),
+            },
+            LayerDef {
+                ordinal: 5,
+                layer: Layer::new("sm top", LayerRole::Mask(Side::Front)),
+                kind: "SOLDER_MASK".into(),
+                user_name: None,
+            },
+        ],
         stackup: vec![StackupLayer {
             name: "dielectric 1".into(),
             kind: "core".into(),
+            role: StackupRole::Dielectric,
             thickness: Some(1_510_000),
             material: Some("FR4".into()),
             epsilon_r: Some(4.5),
@@ -284,13 +300,13 @@ fn sample() -> Design {
         pads: vec![],
         graphics: vec![
             Shape {
-                layer: "B.CrtYd".into(),
+                layer: kicad::layer("B.CrtYd"),
                 geom: Geom::Rect(pt_mm(99.0, 49.0), pt_mm(101.0, 51.0)),
                 width: 50_000,
                 filled: false,
             },
             Shape {
-                layer: "B.SilkS".into(),
+                layer: kicad::layer("B.SilkS"),
                 geom: Geom::Arc {
                     start: Pt::new(0, 0),
                     mid: Pt::new(1, 1),
@@ -301,7 +317,7 @@ fn sample() -> Design {
             },
         ],
         texts: vec![BoardText {
-            layer: "B.SilkS".into(),
+            layer: kicad::layer("B.SilkS"),
             text: "R1".into(),
             at: pt_mm(100.0, 48.0),
             size: 1_000_000,
@@ -330,7 +346,7 @@ fn sample() -> Design {
             rotation: 180.0,
             size: pt_mm(0.8, 0.95),
             drill: None,
-            layers: vec!["B.Cu".into(), "B.Paste".into(), "B.Mask".into()],
+            layers: kicad::layer_sets(&["B.Cu", "B.Paste", "B.Mask"]),
             net_name: Some(net.into()),
             net: None,
             property: Some("pad_prop_testpoint".into()),
@@ -341,7 +357,7 @@ fn sample() -> Design {
             solder_paste_ratio: None,
             zone_connect: None,
             primitives: vec![Shape {
-                layer: "B.Cu".into(),
+                layer: kicad::layer("B.Cu"),
                 geom: Geom::Poly(vec![Pt::new(0, 0), Pt::new(1, 0), Pt::new(0, 1)]),
                 width: 0,
                 filled: true,
@@ -350,7 +366,7 @@ fn sample() -> Design {
         });
     }
     lay.tracks.push(Track {
-        layer: "F.Cu".into(),
+        layer: kicad::layer("F.Cu"),
         start: pt_mm(1.0, 1.0),
         mid: None,
         end: pt_mm(2.0, 1.0),
@@ -361,14 +377,19 @@ fn sample() -> Design {
         at: pt_mm(2.0, 1.0),
         size: 600_000,
         drill: 300_000,
-        layers: vec!["F.Cu".into(), "B.Cu".into()],
+        layers: vec![kicad::layer("F.Cu"), kicad::layer("B.Cu")],
         kind: "through".into(),
         net_name: Some("GND".into()),
+        cover: ViaCover {
+            tented_front: Some(true),
+            filled: Some(false),
+            ..ViaCover::default()
+        },
     });
     lay.zones.push(Zone {
         name: None,
         net_name: Some("GND".into()),
-        layers: vec!["B.Cu".into()],
+        layers: kicad::layer_sets(&["B.Cu"]),
         outline: vec![Pt::new(0, 0), Pt::new(10, 0), Pt::new(10, 10)],
         priority: 1,
         connect_pads: "thermal".into(),
@@ -378,10 +399,16 @@ fn sample() -> Design {
         thermal_bridge_width: Some(500_000),
         keepout: vec![],
         filled: true,
-        fills: vec![ZoneFill::new("B.Cu", &[Pt::new(1, 1), Pt::new(9, 1), Pt::new(9, 9)]).unwrap()],
+        fills: vec![
+            ZoneFill::new(
+                kicad::layer("B.Cu"),
+                &[Pt::new(1, 1), Pt::new(9, 1), Pt::new(9, 9)],
+            )
+            .unwrap(),
+        ],
     });
     lay.graphics.push(Shape {
-        layer: "Edge.Cuts".into(),
+        layer: kicad::layer("Edge.Cuts"),
         geom: Geom::Circle {
             center: pt_mm(50.0, 50.0),
             radius: 40_000_000,

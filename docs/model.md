@@ -54,7 +54,11 @@ The board also holds the project settings (text variables, ERC and DRC severitie
 
 ### The layout
 
-The `Layout` keeps geometry in integer nanometres, so it compares exactly. It holds the layer table, stackup and setup, the footprints with their pads, tracks and arcs, vias, zones and rule areas, the board graphics (the outline is the `Edge.Cuts` layer) and texts.
+The `Layout` keeps geometry in integer nanometres, so it compares exactly. It holds the layer table, stackup and setup, the footprints with their pads, tracks and arcs, vias, zones and rule areas, the board graphics (the outline is what is drawn on the outline layer) and texts.
+
+A layer has a `LayerRole` and the name its file gives it. The role says what it is for, whatever tool drew the board: copper with its `Depth` in the stack (`Depth::TOP`, the inner ones by number, `Depth::BOTTOM`), solder mask, paste, silk, courtyard and fabrication drawing of one `Side`, the outline, or other. Code compares roles and never names: `track.layer.role`, `pad.on(role)`, `pad.on_side(LayerKind::Mask, Side::Front)`, `via.on(role)`, `zone.on(role)`. Messages print the `Layer`, which gives the file's own name. `Layout::copper()` lists the copper layers from top to bottom. The entries of a pad's or zone's layer list are `LayerSet`s, because KiCad names several layers by one word (`*.Cu`). The names of KiCad's layers are known in one place, `erc_model::layer::kicad`.
+
+`Layout::states` says which kinds of data the file states, as a set of `BoardData`: a placement file states `Positions` alone, a KiCad board nearly all. What a file does not state is unknown, never "none there".
 
 Footprints link to parts by their schematic UUID path, KiCad's own link, so a re-annotation does not break it. A footprint without a path, or whose path names no symbol, links by designator. The KiCad reader adds a `Conflict` note where the path and the designator disagree.
 

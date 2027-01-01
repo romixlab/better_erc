@@ -283,7 +283,7 @@ pub fn peg_name(text: &str) -> bool {
 }
 
 fn on_copper(pad: &Pad) -> bool {
-    pad.layers.iter().any(|l| l.ends_with(".Cu"))
+    pad.has(erc_model::LayerKind::Copper)
 }
 
 /// `pt` lies inside the pad's rectangle (its rotation counted the way KiCad turns pads, y down)

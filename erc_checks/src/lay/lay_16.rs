@@ -12,7 +12,7 @@ use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::class::DiodeKind;
-use erc_model::layout::{Layout, Track};
+use erc_model::layout::{LayerRole, Layout, Track};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -81,8 +81,8 @@ struct Limits<'c, 'l> {
 }
 
 impl Limits<'_, '_> {
-    fn factor(&self, layer: &str) -> f64 {
-        let k = if matches!(layer, "F.Cu" | "B.Cu") {
+    fn factor(&self, layer: LayerRole) -> f64 {
+        let k = if layer.side().is_some() {
             OUTER_K
         } else {
             INNER_K
@@ -91,19 +91,20 @@ impl Limits<'_, '_> {
     }
 
     /// The thickness of a layer's copper, nm
-    fn thickness(&self, layer: &str) -> f64 {
+    fn thickness(&self, layer: LayerRole) -> f64 {
         let stated = self.copper.thickness(layer);
         stated.map_or(self.thickness, |nm| nm as f64)
     }
 
     /// The current at which a track is `rise` warmer than the board, A
     fn amperes(&self, track: &Track) -> f64 {
-        let area = track.width as f64 * self.thickness(&track.layer) / (NM_PER_MIL * NM_PER_MIL);
-        self.factor(&track.layer) * area.powf(AREA_EXPONENT)
+        let area =
+            track.width as f64 * self.thickness(track.layer.role) / (NM_PER_MIL * NM_PER_MIL);
+        self.factor(track.layer.role) * area.powf(AREA_EXPONENT)
     }
 
     /// The width that carries a current on a layer, nm
-    fn width(&self, layer: &str, amperes: f64) -> f64 {
+    fn width(&self, layer: LayerRole, amperes: f64) -> f64 {
         let area = (amperes / self.factor(layer)).powf(1.0 / AREA_EXPONENT);
         area * NM_PER_MIL * NM_PER_MIL / self.thickness(layer)
     }
@@ -299,8 +300,10 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         })
         .collect();
     let names: Vec<&str> = runs.iter().map(|(_, text)| text.as_str()).collect();
-    let layer = runs.first().map_or("F.Cu", |(t, _)| t.layer.as_str());
-    let needed = limits.width(layer, narrow.stated.amperes);
+    let layer = runs
+        .first()
+        .map_or_else(|| layout.copper().swap_remove(0), |(t, _)| t.layer.clone());
+    let needed = limits.width(layer.role, narrow.stated.amperes);
     let source = Provenance::Board {
         file: layout.file.clone(),
     };
@@ -315,7 +318,7 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         .iter()
         .map(|p| designators(cx, [*p]))
         .collect();
-    let thickness = if limits.copper.thickness(layer).is_some() {
+    let thickness = if limits.copper.thickness(layer.role).is_some() {
         source.clone()
     } else {
         assumed(cx, &META, "copper")
@@ -337,7 +340,7 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         .fact("track widths", first_of(&names, NAMED_MAX), source)
         .fact(
             format!("{layer} copper thickness"),
-            format!("{} µm", limits.thickness(layer) / NM_PER_UM),
+            format!("{} µm", limits.thickness(layer.role) / NM_PER_UM),
             thickness,
         )
         .fact(

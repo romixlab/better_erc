@@ -4,6 +4,7 @@
 
 use crate::design::{Board, LabelId, NetId, PartId, PinId, SheetId, SymbolId, VariantId};
 use crate::dump;
+use crate::layer;
 use crate::layout::{FootprintId, PadId};
 use std::cmp::Ordering;
 use std::collections::HashMap;
@@ -309,7 +310,12 @@ impl Board {
         let map = sort_remap(&mut lay.pads, |p| {
             (
                 (p.footprint, Nat(p.number.clone()), p.at),
-                (p.layers.join(","), p.kind.clone(), p.shape.clone(), p.size),
+                (
+                    layer::names(&p.layers).join(","),
+                    p.kind.clone(),
+                    p.shape.clone(),
+                    p.size,
+                ),
                 (p.rotation.to_string(), p.drill, p.net_name.clone()),
             )
         });

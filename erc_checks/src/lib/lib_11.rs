@@ -9,7 +9,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::pins::PinUse;
 use erc_analysis::power::read_name;
 use erc_model::class::DiodeKind;
-use erc_model::layout::{FootprintId, Geom, Layout, Pt};
+use erc_model::layout::{FootprintId, Geom, LayerKind, Layout, Pt, Side};
 use erc_model::{LocalFootprint, NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -198,7 +198,7 @@ fn barred_pad(f: &LocalFootprint, offset: f64) -> Option<String> {
         .footprint
         .graphics
         .iter()
-        .filter(|s| s.layer == "F.SilkS")
+        .filter(|s| s.layer.is(LayerKind::Silk, Side::Front))
         .map(|s| &s.geom)
         .filter(|g| !upright_body(g, [a, b]))
         .collect();

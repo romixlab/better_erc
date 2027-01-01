@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding, Units};
 use erc_analysis::outline::{pad_copper, shape_points};
 use erc_model::footprint::LocalFootprint;
-use erc_model::layout::{FootprintId, mm_to_nm};
+use erc_model::layout::{FootprintId, LayerKind, Side, mm_to_nm};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeMap;
 
@@ -185,7 +185,7 @@ fn drawn(f: &LocalFootprint) -> Option<(Extent, Extent)> {
         .footprint
         .graphics
         .iter()
-        .filter(|s| s.layer == "F.CrtYd")
+        .filter(|s| s.layer.is(LayerKind::Courtyard, Side::Front))
         .flat_map(|s| shape_points(&s.geom).0);
     let pads = f.pads.iter().flat_map(pad_copper).flatten();
     Some((Extent::around(courtyard)?, Extent::around(pads)?))

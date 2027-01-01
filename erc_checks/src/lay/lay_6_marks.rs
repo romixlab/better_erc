@@ -2,12 +2,11 @@
 //! turned the other ways it fits its pads: a dot, a longer line, a bar at one end, a `1` or `+`. A part that fits its
 //! pads one way only, or whose nets stay the same when it is turned, needs no mark.
 
-use super::{on_layer, prefix};
 use erc_analysis::outline::shape_points;
 use erc_analysis::package::inside;
 use erc_model::footprint::rotate;
 use erc_model::geometry::{Rect, Segment};
-use erc_model::layout::{BoardText, Footprint, Geom, Layout, Pad, Pt, Shape};
+use erc_model::layout::{BoardText, Footprint, Geom, LayerKind, Layout, Pad, Pt, Shape};
 use erc_model::{PartClass, class::DiodeKind, pt_mm};
 
 /// How far two pads or their sizes may differ and still be alike, nm
@@ -152,7 +151,7 @@ fn fitting_pads<'l>(layout: &'l Layout, f: &'l Footprint) -> Vec<&'l Pad> {
         .pads
         .iter()
         .map(|id| layout.pad(*id))
-        .filter(|p| on_layer(p, f.side, "Cu"))
+        .filter(|p| p.on_side(LayerKind::Copper, f.side))
         .collect();
     all.iter()
         .copied()
@@ -195,13 +194,12 @@ fn local(f: &Footprint, p: Pt) -> Pt {
 /// body.
 pub(super) fn fab_box(f: &Footprint) -> Option<Rect> {
     const DOT_RADIUS_MAX_NM: i64 = 500_000;
-    let fab = format!("{}.Fab", prefix(f.side));
     let is_dot =
         |s: &Shape| matches!(s.geom, Geom::Circle { radius, .. } if radius < DOT_RADIUS_MAX_NM);
     Rect::around(
         f.graphics
             .iter()
-            .filter(|s| s.layer == fab && !is_dot(s))
+            .filter(|s| s.layer.is(LayerKind::Fab, f.side) && !is_dot(s))
             .flat_map(|s| polyline(&s.geom))
             .map(|p| local(f, p)),
     )
@@ -273,38 +271,38 @@ impl<'l> Turnable<'l> {
         self.centre
     }
 
-    /// What the footprint draws on its side's layer of this kind (`SilkS`, `Fab`), without its designator and value
-    fn own(&self, kind: &str) -> Drawn {
-        let layer = format!("{}.{kind}", prefix(self.f.side));
+    /// What the footprint draws on its side's layer of this kind, without its designator and value
+    fn own(&self, kind: LayerKind) -> Drawn {
+        let side = self.f.side;
         Drawn {
             lines: self
                 .f
                 .graphics
                 .iter()
-                .filter(|s| s.layer == layer)
+                .filter(|s| s.layer.is(kind, side))
                 .map(|s| polyline(&s.geom))
                 .collect(),
             texts: self
                 .f
                 .texts
                 .iter()
-                .filter(|t| t.layer == layer && is_mark(self.f, t))
+                .filter(|t| t.layer.is(kind, side) && is_mark(self.f, t))
                 .map(|t| (t.at, t.text.clone()))
                 .collect(),
         }
     }
 
     pub(crate) fn silk(&self) -> Drawn {
-        self.own("SilkS")
+        self.own(LayerKind::Silk)
     }
 
     pub(crate) fn fab(&self) -> Drawn {
-        self.own("Fab")
+        self.own(LayerKind::Fab)
     }
 
     /// The footprint's silk and what the board itself draws beside the pads
     pub(crate) fn silk_with_board(&self) -> Drawn {
-        let layer = format!("{}.SilkS", prefix(self.f.side));
+        let (kind, side) = (LayerKind::Silk, self.f.side);
         let (lines_at, texts_at) = (
             self.pads.grown(BOARD_LINE_REACH_NM),
             self.pads.grown(BOARD_TEXT_REACH_NM),
@@ -314,7 +312,7 @@ impl<'l> Turnable<'l> {
                 .layout
                 .graphics
                 .iter()
-                .filter(|s| s.layer == layer)
+                .filter(|s| s.layer.is(kind, side))
                 .map(|s| polyline(&s.geom))
                 .filter(|line| line.iter().any(|p| lines_at.contains(*p)))
                 .collect(),
@@ -322,7 +320,9 @@ impl<'l> Turnable<'l> {
                 .layout
                 .texts
                 .iter()
-                .filter(|t| t.layer == layer && !t.hidden && short(t) && texts_at.contains(t.at))
+                .filter(|t| {
+                    t.layer.is(kind, side) && !t.hidden && short(t) && texts_at.contains(t.at)
+                })
                 .map(|t| (t.at, t.text.clone()))
                 .collect(),
         };

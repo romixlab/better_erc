@@ -63,10 +63,10 @@ fn library_footprint_reads_every_pad_detail() {
     assert_eq!(pad("").kind, "np_thru_hole");
     assert_eq!(fp.zones.len(), 1);
     let z = &fp.zones[0];
-    assert_eq!(z.layers, ["F.Cu"]);
+    assert_eq!(erc_model::layer::names(&z.layers), ["F.Cu"]);
     assert_eq!(z.outline[3], pt_mm(1.4, 1.2));
     assert!(z.keepout.contains(&("tracks".into(), "not_allowed".into())));
-    let layers: Vec<&str> = fp.graphics.iter().map(|g| g.layer.as_str()).collect();
+    let layers: Vec<&str> = fp.graphics.iter().map(|g| &*g.layer.name).collect();
     assert_eq!(
         layers,
         [
@@ -143,6 +143,8 @@ fn comparable(f: &LocalFootprint) -> Value {
                 a.iter_mut().for_each(snap);
                 if a.iter().all(Value::is_string) {
                     a.sort_by(|x, y| x.as_str().cmp(&y.as_str()));
+                } else if a.iter().all(|x| x.get("covers").is_some()) {
+                    a.sort_by(|x, y| x["name"].as_str().cmp(&y["name"].as_str()));
                 }
             }
             Value::Object(o) => o.values_mut().for_each(snap),

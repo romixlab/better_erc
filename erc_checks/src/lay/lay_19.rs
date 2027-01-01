@@ -107,7 +107,7 @@ fn begins_with(text: &str, wanted: &str) -> bool {
 
 /// A text that a drawing shows
 fn visible(t: &&BoardText) -> bool {
-    !t.hidden && !t.layer.ends_with(".Cu")
+    !t.hidden && !t.layer.is_copper()
 }
 
 /// Whether the drawing gives the code of a part: in a text of its footprint, or in a text of the board that also

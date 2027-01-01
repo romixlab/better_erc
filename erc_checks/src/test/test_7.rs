@@ -7,7 +7,7 @@ use crate::meta::*;
 use crate::model3d::{Extents, board_placement};
 use crate::text::designators;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, Side};
+use erc_model::layout::{Footprint, LayerKind, Layout, Pad, Side};
 use erc_model::{PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -100,20 +100,15 @@ fn points<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<Point<'l>> {
                 pad: layout.pad(*id),
             })
         })
-        .filter(|p| p.pad.kind != "np_thru_hole" && p.pad.layers.iter().any(|l| l.ends_with(".Cu")))
+        .filter(|p| p.pad.kind != "np_thru_hole" && p.pad.has(LayerKind::Copper))
         .collect()
 }
 
 /// Whether the copper of two pads is on a side both can be probed from
 fn share_side(a: &Pad, b: &Pad) -> bool {
-    let on = |pad: &Pad, side: &str| {
-        pad.layers
-            .iter()
-            .any(|l| l == side || l == "*.Cu" || l == "F&B.Cu")
-    };
-    ["F.Cu", "B.Cu"]
+    Side::BOTH
         .iter()
-        .any(|side| on(a, side) && on(b, side))
+        .any(|side| a.on_side(LayerKind::Copper, *side) && b.on_side(LayerKind::Copper, *side))
 }
 
 /// The limits for the probe the project names
@@ -290,14 +285,9 @@ fn close(cx: &Ctx, limits: &Limits, points: &[Point]) -> Vec<Fault> {
 
 /// The only side a pad has copper on; `None` for a pad that can be probed from both
 fn only_side(pad: &Pad) -> Option<Side> {
-    let on = |side: &str| {
-        pad.layers
-            .iter()
-            .any(|l| l == side || l == "*.Cu" || l == "F&B.Cu")
-    };
-    match (on("F.Cu"), on("B.Cu")) {
-        (true, false) => Some(Side::Front),
-        (false, true) => Some(Side::Back),
+    match Side::BOTH.map(|side| pad.on_side(LayerKind::Copper, side)) {
+        [true, false] => Some(Side::Front),
+        [false, true] => Some(Side::Back),
         _ => None,
     }
 }
@@ -372,7 +362,7 @@ fn beside_tall(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
 
 /// The test points with no pad free of solder mask
 fn masked(cx: &Ctx, points: &[Point]) -> Option<Fault> {
-    let open = |p: &&Point| p.pad.layers.iter().any(|l| l.ends_with(".Mask"));
+    let open = |p: &&Point| p.pad.has(LayerKind::Mask);
     let bare: BTreeSet<PartId> = points.iter().filter(open).map(|p| p.part).collect();
     let parts: BTreeSet<PartId> = points
         .iter()

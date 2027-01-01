@@ -26,6 +26,7 @@ pub mod fphash;
 pub mod geometry;
 pub mod import;
 pub mod internals;
+pub mod layer;
 pub mod layout;
 pub mod markup;
 pub mod netcmp;
@@ -35,6 +36,7 @@ pub mod passive;
 pub mod paste;
 pub mod pin_function;
 pub mod placecmp;
+pub mod stated;
 pub mod system;
 pub mod theme;
 pub mod value;
@@ -53,7 +55,9 @@ pub use import::{
     NoteKind, ReadError, Source,
 };
 pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
+pub use layer::{Layer, LayerKind, LayerRole, LayerSet, Side};
 pub use layout::{Layout, MmPt, Nm, Pt, pt_mm};
 pub use pin_function::{FunctionKind, StatedFunction};
+pub use stated::{BoardData, Stated};
 pub use value::{ESeries, Quantity, Reading, Unit, Value, ValueWarning, Written};
 pub use view::View;

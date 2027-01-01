@@ -36,7 +36,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-25_hot_diode.kicad_pcb
+layout file lay-25_hot_diode.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net /+3V3 class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /+5V class = Default @ sch lay-25_hot_diode.kicad_sch note "effective net class"

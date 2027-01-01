@@ -14,7 +14,7 @@ fn pad(shape: &str, at: Pt, rotation: f64, size: Pt) -> Pad {
         rotation,
         size,
         drill: None,
-        layers: vec!["B.Cu".into()],
+        layers: erc_model::layer::kicad::layer_sets(&["B.Cu"]),
         net_name: None,
         net: None,
         property: None,

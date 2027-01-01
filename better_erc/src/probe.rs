@@ -22,7 +22,7 @@ pub use erc_analysis::access::CONNECTOR_PITCH_MM_MIN;
 use erc_analysis::access::{OutOfReach, is_access, out_of_reach, pad_pitch_mm, series_neighbours};
 pub use erc_analysis::package::CaseSize;
 use erc_checks::{CheckError, Config, Ctx, Project};
-use erc_model::layout::{FootprintId, Layout, Pad, PadId};
+use erc_model::layout::{self, FootprintId, LayerKind, Layout, Pad, PadId};
 use erc_model::{BoardId, Design, NetId, PartClass};
 use part_pad::PartFootprint;
 use serde::{Deserialize, Serialize};
@@ -108,10 +108,10 @@ impl Side {
         }
     }
 
-    fn layers(self) -> (&'static str, &'static str) {
+    fn of_board(self) -> layout::Side {
         match self {
-            Side::Top => ("F.Cu", "F.Mask"),
-            Side::Bottom => ("B.Cu", "B.Mask"),
+            Side::Top => layout::Side::Front,
+            Side::Bottom => layout::Side::Back,
         }
     }
 }
@@ -289,7 +289,11 @@ pub fn of(
         };
         let sides = [Side::Top, Side::Bottom]
             .into_iter()
-            .filter(|s| via.layers.iter().any(|l| l == s.layers().0))
+            .filter(|s| {
+                via.layers
+                    .iter()
+                    .any(|l| l.is(LayerKind::Copper, s.of_board()))
+            })
             .collect();
         entry(&mut nets, name).vias.push(ViaAccess {
             at_mm: [mm(via.at.x), mm(via.at.y)],
@@ -484,16 +488,11 @@ fn connector_not_counted(
 
 /// The sides a pad has copper and a mask opening on
 fn pad_sides(pad: &Pad) -> Vec<Side> {
-    let has = |l: &str| {
-        pad.layers
-            .iter()
-            .any(|x| x == l || (x.starts_with("*.") && l.ends_with(&x[1..])))
-    };
     [Side::Top, Side::Bottom]
         .into_iter()
         .filter(|s| {
-            let (cu, mask) = s.layers();
-            has(cu) && has(mask)
+            let on = |kind| pad.on_side(kind, s.of_board());
+            on(LayerKind::Copper) && on(LayerKind::Mask)
         })
         .collect()
 }
@@ -592,7 +591,7 @@ mod tests {
             rotation: 0.0,
             size: Pt::default(),
             drill: None,
-            layers: layers.iter().map(|s| (*s).to_owned()).collect(),
+            layers: erc_model::layer::kicad::layer_sets(layers),
             net_name: None,
             net: None,
             property: None,

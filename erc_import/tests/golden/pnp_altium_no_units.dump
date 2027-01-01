@@ -10,6 +10,6 @@ fp R1 field Pad-Y(mm) = 15.1000 @ pos pnp_altium_no_units.csv
 fp R1 field Ref-X(mm) = 20.2000 @ pos pnp_altium_no_units.csv
 fp R1 field Ref-Y(mm) = 15.1000 @ pos pnp_altium_no_units.csv
 fp R1 lib RESC0402(1005)_N value "22K 1%" side back at 20.2,15.1 rot 0
-layout file pnp_altium_no_units.csv
+layout file pnp_altium_no_units.csv states positions
 source file pnp_altium_no_units.csv
 source tool pnp

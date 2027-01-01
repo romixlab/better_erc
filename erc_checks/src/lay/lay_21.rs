@@ -4,7 +4,7 @@ use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardText, Footprint, Geom, Layout, Shape};
+use erc_model::layout::{BoardText, Footprint, Geom, LayerKind, Layout, Shape};
 use erc_model::{Board, Provenance, Subject};
 use std::collections::BTreeMap;
 
@@ -37,7 +37,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// The layers a person can read on the made board: silk, bare copper, openings in the mask
-const READABLE: [&str; 3] = ["SilkS", "Cu", "Mask"];
+const READABLE: [LayerKind; 3] = [LayerKind::Silk, LayerKind::Copper, LayerKind::Mask];
 
 /// KiCad's text variables that print no revision and no date
 const SAYS_NOTHING: [&str; 9] = [
@@ -83,12 +83,6 @@ impl Marks {
             serial: self.serial || other.serial,
         }
     }
-}
-
-fn readable(layer: &str) -> bool {
-    layer
-        .split_once('.')
-        .is_some_and(|(_, kind)| READABLE.contains(&kind))
 }
 
 /// `text` with the variables `values` knows replaced, and the names of the others
@@ -253,7 +247,10 @@ fn board_marks(b: &Board, layout: &Layout, blank: f64) -> Marks {
         .map(str::trim)
         .filter(|r| !r.is_empty());
     let read = |text: &BoardText, f: Option<&Footprint>| {
-        if text.hidden || !readable(&text.layer) || f.is_some_and(|f| text.text == f.reference) {
+        if text.hidden
+            || !READABLE.contains(&text.layer.kind())
+            || f.is_some_and(|f| text.text == f.reference)
+        {
             return Marks::default();
         }
         let (shown, unknown) = expand(&text.text, &values);
@@ -267,7 +264,7 @@ fn board_marks(b: &Board, layout: &Layout, blank: f64) -> Marks {
             return false;
         };
         let (w, h) = ((a.x - b.x).abs() as f64, (a.y - b.y).abs() as f64);
-        s.layer.ends_with(".SilkS") && w * h / NM_PER_MM.powi(2) >= blank
+        s.layer.kind() == LayerKind::Silk && w * h / NM_PER_MM.powi(2) >= blank
     };
     // A footprint without pads is a label; the texts of a part name the part (`BC847B`), not the board
     let labels: Vec<&Footprint> = layout

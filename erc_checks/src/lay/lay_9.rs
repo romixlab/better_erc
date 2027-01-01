@@ -1,11 +1,11 @@
 //! `LAY-9` No tooling holes or panel rails
 
+use super::NM_PER_MM;
 use super::lay_8;
-use super::{NM_PER_MM, on_layer};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Geom, Layout, Pad, Pt};
+use erc_model::layout::{Footprint, Geom, LayerKind, Layout, Pad, Pt};
 use erc_model::{PartId, Provenance, Subject};
 use std::collections::BTreeSet;
 
@@ -133,7 +133,7 @@ fn nearest(
     let mut out = [(first, f64::INFINITY); 4];
     for (part, f) in placed {
         for pad in f.pads.iter().map(|id| layout.pad(*id)) {
-            if !on_layer(pad, f.side, "Cu") {
+            if !pad.on_side(LayerKind::Copper, f.side) {
                 continue;
             }
             for (best, distance) in out.iter_mut().zip(clearances(pad, board)) {
@@ -279,7 +279,7 @@ mod tests {
     fn a_round_outline() {
         let (r, at) = (10.0, 10.0 * std::f64::consts::FRAC_1_SQRT_2);
         let half = |mid: f64| Shape {
-            layer: "Edge.Cuts".into(),
+            layer: erc_model::layer::kicad::layer("Edge.Cuts"),
             geom: Geom::Arc {
                 start: pt_mm(-at, -at),
                 mid: pt_mm(mid, -mid),

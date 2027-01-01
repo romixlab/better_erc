@@ -1,14 +1,14 @@
 //! `LAY-11` Small parts too close for hand assembly
 
+use super::NM_PER_MM;
 use super::copper::{Copper, Groups, bbox, measured_copper, nearest};
 use super::lay_8;
-use super::{NM_PER_MM, on_layer};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::package::{CaseSize, Package};
-use erc_model::layout::{Footprint, Layout, Side};
+use erc_model::layout::{Footprint, LayerKind, Layout, Side};
 use erc_model::{PartId, Provenance, Subject};
 use std::cmp::Reverse;
 use std::collections::BTreeMap;
@@ -79,7 +79,7 @@ fn small_parts(cx: &Ctx, layout: &Layout) -> Vec<Small> {
                 .pads
                 .iter()
                 .map(|id| layout.pad(*id))
-                .filter(|p| on_layer(p, f.side, "Cu"))
+                .filter(|p| p.on_side(LayerKind::Copper, f.side))
                 .filter_map(measured_copper)
                 .flatten()
                 .collect();

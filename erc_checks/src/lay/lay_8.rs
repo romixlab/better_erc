@@ -1,10 +1,10 @@
 //! `LAY-8` No fiducials on a machine-assembled board
 
-use super::{NM_PER_MM, SIDES, distance, on_layer, side_name};
+use super::{NM_PER_MM, distance, side_name};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, Pt, Side};
+use erc_model::layout::{Footprint, LayerKind, Layout, Pad, Pt, Side};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 
 pub struct Lay8;
@@ -97,8 +97,8 @@ fn fiducials(cx: &Ctx, layout: &Layout) -> Vec<Fiducial> {
     {
         let local = pads(layout, f).any(|p| p.property.as_deref() == Some("pad_prop_fiducial_loc"))
             || f.lib_id.to_lowercase().contains("local");
-        for side in SIDES {
-            if pads(layout, f).any(|p| on_layer(p, side, "Cu")) {
+        for side in Side::BOTH {
+            if pads(layout, f).any(|p| p.on_side(LayerKind::Copper, side)) {
                 out.push(Fiducial {
                     at: f.at,
                     side,
@@ -129,7 +129,7 @@ pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footp
                         | PartClass::Jumper
                         | PartClass::MountingHole
                 )
-                && pads(layout, f).any(|p| p.kind == "smd" && on_layer(p, f.side, "Cu"))
+                && pads(layout, f).any(|p| p.kind == "smd" && p.on_side(LayerKind::Copper, f.side))
         })
         .collect()
 }
@@ -138,7 +138,7 @@ pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footp
 /// `None` for a part with fewer than `count` SMD pads
 fn pitch(layout: &Layout, f: &Footprint, count: usize) -> Option<(f64, bool)> {
     let pins: Vec<&Pad> = pads(layout, f)
-        .filter(|p| p.kind == "smd" && !p.number.is_empty() && on_layer(p, f.side, "Cu"))
+        .filter(|p| p.kind == "smd" && !p.number.is_empty() && p.on_side(LayerKind::Copper, f.side))
         .collect();
     if pins.len() < count {
         return None;
@@ -156,7 +156,7 @@ fn pitch(layout: &Layout, f: &Footprint, count: usize) -> Option<(f64, bool)> {
 /// The finding for sides with SMD parts and fewer than the wanted global fiducials
 fn too_few(cx: &Ctx, placed: &[(PartId, &Footprint)], marks: &[Fiducial]) -> Option<Finding> {
     let want = cx.param(&META, "global").max(0.0) as usize;
-    let short: Vec<String> = SIDES
+    let short: Vec<String> = Side::BOTH
         .into_iter()
         .filter(|side| placed.iter().any(|(_, f)| f.side == *side))
         .filter_map(|side| {

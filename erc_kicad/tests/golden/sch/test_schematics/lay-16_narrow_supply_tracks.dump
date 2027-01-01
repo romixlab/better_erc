@@ -83,7 +83,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-16_narrow_supply_tracks.kicad_pcb
+layout file lay-16_narrow_supply_tracks.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net /+5V_A class = Default @ sch lay-16_narrow_supply_tracks.kicad_sch note "effective net class"
 net /+5V_A kind named
 net /+5V_B class = Default @ sch lay-16_narrow_supply_tracks.kicad_sch note "effective net class"

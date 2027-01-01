@@ -5,7 +5,7 @@ fp U1 text F.SilkS U1 at 100,100 size 1
 fp U2 lib Fixture:SO-8 value OPTO_PLAIN side front at 120,100 rot 0 mount smd
 fp U2 text F.Fab OPTO_PLAIN at 120,100 size 1
 fp U2 text F.SilkS U2 at 120,100 size 1
-layout file lib-15_coupler_pads.kicad_pcb
+layout file lib-15_coupler_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(U1-A-Pad2) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
 net unconnected-(U1-A-Pad2) kind unconnected
 net unconnected-(U1-EN-Pad7) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"

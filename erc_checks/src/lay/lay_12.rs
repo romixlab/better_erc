@@ -5,7 +5,7 @@ use super::copper::{Pour, is_teardrop};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, Pt, Zone};
+use erc_model::layout::{Footprint, Layer, LayerRole, Layout, Pad, Pt, Zone};
 use erc_model::{PartClass, PartId, PinId, Provenance, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -56,21 +56,14 @@ pub(super) fn holds(outline: &[Pt], at: Pt) -> bool {
     crossed.count() % 2 == 1
 }
 
-/// Whether a layer list names the copper layer, itself or by a wildcard
-pub(super) fn lists(layers: &[String], layer: &str) -> bool {
-    layers
-        .iter()
-        .any(|l| l == layer || l == "*.Cu" || (l == "F&B.Cu" && matches!(layer, "F.Cu" | "B.Cu")))
-}
-
 /// The zone that fills around the pad on a layer: the one of the highest priority over the pad's centre. `None`
 /// where a rule area keeps copper out. Teardrops lie over the zone they belong to and do not count.
-fn zone_at<'l>(layout: &'l Layout, pad: &Pad, layer: &str) -> Option<&'l Zone> {
+fn zone_at<'l>(layout: &'l Layout, pad: &Pad, layer: LayerRole) -> Option<&'l Zone> {
     let over: Vec<&Zone> = layout
         .zones
         .iter()
         .filter(|z| {
-            lists(&z.layers, layer)
+            z.on(layer)
                 && !z.name.as_deref().is_some_and(|n| n.starts_with(TEARDROP))
                 && holds(&z.outline, pad.at)
         })
@@ -94,13 +87,13 @@ fn planes_at<'p, 'l>(
     layout: &'p Layout,
     pours: &'p [Pour<'l>],
     pad: &'p Pad,
-    layer: &'p str,
+    layer: LayerRole,
     plane: f64,
 ) -> impl Iterator<Item = &'l Zone> {
     pours
         .iter()
         .filter(move |p| {
-            p.layer == layer
+            p.layer.role == layer
                 && !is_teardrop(p.zone)
                 && p.zone.net_name == pad.net_name
                 && p.area.holds(pad.at)
@@ -155,7 +148,7 @@ fn solid_pads(
     layout: &Layout,
     pours: &[Pour],
     f: &Footprint,
-    copper: &BTreeSet<&str>,
+    copper: &[Layer],
     drill: f64,
     plane: f64,
 ) -> BTreeMap<String, Solid> {
@@ -164,30 +157,17 @@ fn solid_pads(
         let Some(net) = pad.net_name.as_ref().filter(|_| takes_lead(pad, drill)) else {
             continue;
         };
-        for layer in copper.iter().filter(|l| lists(&pad.layers, l)) {
-            let joined = planes_at(layout, pours, pad, layer, plane).any(|z| solid(f, pad, z));
+        for layer in copper.iter().filter(|l| pad.on(l.role)) {
+            let joined = planes_at(layout, pours, pad, layer.role, plane).any(|z| solid(f, pad, z));
             if joined {
                 let s = out.entry(net.clone()).or_default();
                 s.numbers.insert(pad.number.clone());
-                s.layers.insert((*layer).to_owned());
+                s.layers.insert(layer.name.to_string());
                 s.set_by.insert(set_by(f, pad));
             }
         }
     }
     out
-}
-
-/// The board's copper layers: those of its layer table and its zones, the outer ones always
-pub(super) fn copper_layers(layout: &Layout) -> BTreeSet<&str> {
-    layout
-        .zones
-        .iter()
-        .flat_map(|z| &z.layers)
-        .chain(layout.layers.iter().map(|l| &l.name))
-        .map(String::as_str)
-        .filter(|l| l.ends_with(".Cu") && !l.contains(['*', '&']))
-        .chain(["F.Cu", "B.Cu"])
-        .collect()
 }
 
 fn finding(cx: &Ctx, layout: &Layout, part: PartId, nets: &BTreeMap<String, Solid>) -> Finding {
@@ -255,7 +235,7 @@ impl Check for Lay12 {
             return Vec::new();
         };
         let (drill, plane) = (cx.param(&META, "drill"), cx.param(&META, "plane"));
-        let copper = copper_layers(layout);
+        let copper = layout.copper();
         layout
             .footprints
             .iter()

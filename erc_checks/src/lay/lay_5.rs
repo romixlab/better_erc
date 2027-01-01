@@ -1,12 +1,12 @@
 //! `LAY-5` Ground pours joined by too few stitching vias
 
-use super::copper::{Copper, Groups, Pour, is_teardrop, pad_copper, stack, via_on};
-use super::lay_12::{holds, lists};
+use super::copper::{Copper, Groups, Pour, is_teardrop, pad_copper};
+use super::lay_12::holds;
 use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_model::layout::{Layout, Pt};
+use erc_model::layout::{Layer, LayerRole, Layout, Pt, StackupRole};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::SQRT_2;
@@ -61,13 +61,13 @@ const STEPS_MAX: f64 = 200.0;
 /// Two ground layers of one net, one after the other in the stack
 struct Pair<'p, 'l> {
     net: &'l str,
-    layers: [&'l str; 2],
+    layers: [Layer; 2],
     pours: [Vec<&'p Pour<'l>>; 2],
 }
 
 /// The place in the overlap of two pours that is farthest from any ground via
-struct Gap<'l> {
-    layers: [&'l str; 2],
+struct Gap {
+    layers: [Layer; 2],
     at: Pt,
     /// To the nearest via that joins the copper there, nm; `None` without one
     reach: Option<f64>,
@@ -100,7 +100,7 @@ fn pairs<'p, 'l>(
     layout: &'l Layout,
     pours: &'p [Pour<'l>],
 ) -> Vec<(NetId, Pair<'p, 'l>)> {
-    let layers = stack(layout);
+    let layers = layout.copper();
     let mut nets: BTreeMap<&'l str, Vec<&'p Pour<'l>>> = BTreeMap::new();
     for pour in pours {
         let zone = pour.zone;
@@ -118,18 +118,18 @@ fn pairs<'p, 'l>(
         if !cx.power().is_ground(id) {
             continue;
         }
-        let poured: Vec<(&'l str, Vec<&'p Pour<'l>>)> = layers
+        let poured: Vec<(Layer, Vec<&'p Pour<'l>>)> = layers
             .iter()
             .map(|layer| {
-                let on = own.iter().copied().filter(|p| p.layer == *layer);
-                (*layer, on.collect())
+                let on = own.iter().copied().filter(|p| p.layer.role == layer.role);
+                (layer.clone(), on.collect())
             })
             .filter(|(_, on): &(_, Vec<_>)| !on.is_empty())
             .collect();
         out.extend(poured.windows(2).map(|two| {
             let pair = Pair {
                 net,
-                layers: [two[0].0, two[1].0],
+                layers: [two[0].0.clone(), two[1].0.clone()],
                 pours: [two[0].1.clone(), two[1].1.clone()],
             };
             (id, pair)
@@ -158,7 +158,7 @@ fn stitches(layout: &Layout, pair: &Pair) -> Vec<Stitch> {
     let vias = layout
         .vias
         .iter()
-        .filter(|v| of_net(&v.net_name) && pair.layers.iter().all(|l| via_on(v, l)))
+        .filter(|v| of_net(&v.net_name) && pair.layers.iter().all(|l| v.on(l.role)))
         .map(|v| (v.at, vec![Copper::via(v)]));
     let holes = layout
         .pads
@@ -185,24 +185,22 @@ fn stitches(layout: &Layout, pair: &Pair) -> Vec<Stitch> {
 /// Which pour of each layer has copper of the net at a place, when both have: a fill, or the outline of a zone
 /// without a current fill, with no zone of another net and no rule area there
 fn both_poured(layout: &Layout, pair: &Pair, at: Pt) -> Option<[usize; 2]> {
-    let taken = |layer: &str| {
+    let taken = |layer: LayerRole| {
         layout.zones.iter().any(|z| {
-            z.net_name.as_deref() != Some(pair.net)
-                && lists(&z.layers, layer)
-                && holds(&z.outline, at)
+            z.net_name.as_deref() != Some(pair.net) && z.on(layer) && holds(&z.outline, at)
         })
     };
     let piece = |pours: &[&Pour]| {
         pours
             .iter()
-            .position(|p| p.area.holds(at) && (p.filled || !taken(p.layer)))
+            .position(|p| p.area.holds(at) && (p.filled || !taken(p.layer.role)))
     };
     Some([piece(&pair.pours[0])?, piece(&pair.pours[1])?])
 }
 
 /// The place in the overlap of a pair's pours farthest from its vias, on a grid of `spacing` / [`STEPS_PER_SPACING`].
 /// In a piece of a fill as long as `spacing`, only the vias that touch it count; for a shorter one, every via.
-fn widest_gap<'l>(layout: &Layout, pair: &Pair<'_, 'l>, spacing: f64) -> Option<Gap<'l>> {
+fn widest_gap(layout: &Layout, pair: &Pair, spacing: f64) -> Option<Gap> {
     let around = |pours: &[&Pour]| {
         let boxes = pours.iter().map(|p| p.area.bbox());
         boxes.reduce(Rect::union)
@@ -239,7 +237,7 @@ fn widest_gap<'l>(layout: &Layout, pair: &Pair<'_, 'l>, spacing: f64) -> Option<
             let far = |reach: Option<f64>| reach.unwrap_or(f64::INFINITY);
             if worst.as_ref().is_none_or(|w| far(reach) > far(w.reach)) {
                 worst = Some(Gap {
-                    layers: pair.layers,
+                    layers: pair.layers.clone(),
                     at,
                     reach,
                     island: reach.is_none() && !stitches.is_empty(),
@@ -256,7 +254,7 @@ fn epsilon(cx: &Ctx, layout: &Layout) -> (f64, Provenance) {
     let stated = layout
         .stackup
         .iter()
-        .filter(|l| matches!(l.kind.as_str(), "core" | "prepreg"))
+        .filter(|l| l.role == StackupRole::Dielectric)
         .filter_map(|l| l.epsilon_r)
         .filter(|e| *e >= 1.0)
         .max_by(f64::total_cmp);
@@ -314,7 +312,7 @@ impl Check for Lay5 {
             .into_iter()
             .map(|(net, gap)| {
                 let name = &cx.board().net(net).name;
-                let [upper, lower] = gap.layers;
+                let [upper, lower] = &gap.layers;
                 let place = u.xy(gap.at.x, gap.at.y);
                 let what = match gap.reach {
                     Some(reach) => format!(

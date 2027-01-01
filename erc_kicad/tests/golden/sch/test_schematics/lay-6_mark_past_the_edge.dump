@@ -22,7 +22,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-6_mark_past_the_edge.kicad_pcb
+layout file lay-6_mark_past_the_edge.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net /IN class = Default @ sch lay-6_mark_past_the_edge.kicad_sch note "effective net class"
 net /IN kind named
 net /OUT class = Default @ sch lay-6_mark_past_the_edge.kicad_sch note "effective net class"

@@ -47,7 +47,7 @@ fp R7 gfx F.CrtYd width 0.05 rect 111,113 119,117
 fp R7 lib Fixture:R_ShortToe value 10k side front at 115,115 rot 0 mount smd
 fp R7 text F.Fab 10k at 115,115 size 1
 fp R7 text F.SilkS R7 at 115,115 size 1
-layout file lib-8_chip_pads.kicad_pcb
+layout file lib-8_chip_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(C1-Pad1) class = Default @ sch lib-8_chip_pads.kicad_sch note "effective net class"
 net unconnected-(C1-Pad1) kind unconnected
 net unconnected-(C1-Pad2) class = Default @ sch lib-8_chip_pads.kicad_sch note "effective net class"

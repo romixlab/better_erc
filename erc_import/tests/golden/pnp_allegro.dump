@@ -11,6 +11,6 @@ fp R1 field Org-Y = 51.0600 @ pos pnp_allegro.csv
 fp R1 field Pin1-X = 30.0200 @ pos pnp_allegro.csv
 fp R1 field Pin1-Y = 50.5799 @ pos pnp_allegro.csv
 fp R1 lib RESC1005X40N value "" side back at 30.02,51.06 rot 270
-layout file pnp_allegro.csv
+layout file pnp_allegro.csv states positions
 source file pnp_allegro.csv
 source tool pnp

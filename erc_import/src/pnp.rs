@@ -123,6 +123,7 @@ impl Importer for PnpImporter {
         let src_fact = Provenance::Placement { file: file.into() };
         let mut layout = Layout {
             file: file.to_string(),
+            states: Stated::of(&[BoardData::Positions]),
             ..Layout::default()
         };
         for (i, row) in rows.iter().enumerate().skip(h + 1) {

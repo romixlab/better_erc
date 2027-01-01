@@ -4,7 +4,7 @@ use super::model_entries::{board_file, groups_by_index};
 use crate::meta::*;
 use crate::package_pins::PackagePins;
 use crate::{Ctx, Finding};
-use erc_model::layout::{FootprintId, Pad, Pt};
+use erc_model::layout::{FootprintId, LayerKind, Pad, Pt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::{PI, TAU};
 
@@ -209,7 +209,7 @@ fn largest(pads: &[Pad]) -> BTreeMap<&str, &Pad> {
     for pad in pads.iter().filter(|p| {
         matches!(p.kind.as_str(), "smd" | "thru_hole")
             && !p.number.is_empty()
-            && p.layers.iter().any(|l| l.ends_with(".Cu"))
+            && p.has(LayerKind::Copper)
     }) {
         let kept = out.entry(&pad.number).or_insert(pad);
         if area(pad) > area(kept) {

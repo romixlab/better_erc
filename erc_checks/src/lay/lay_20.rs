@@ -1,11 +1,11 @@
 //! `LAY-20` Pin 1 turned differently on connectors of one type
 
-use super::{NM_PER_MM, on_layer};
+use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_model::PartId;
-use erc_model::layout::{Footprint, Layout, Pt, Side};
+use erc_model::layout::{Footprint, LayerKind, Layout, Pt, Side};
 use std::collections::BTreeMap;
 
 pub struct Lay20;
@@ -46,7 +46,7 @@ fn lie(layout: &Layout, f: &Footprint, part: PartId) -> Option<(bool, Placed)> {
         .pads
         .iter()
         .map(|id| layout.pad(*id))
-        .filter(|p| on_layer(p, f.side, "Cu"))
+        .filter(|p| p.on_side(LayerKind::Copper, f.side))
         .filter_map(|p| Some((p.number.parse().ok()?, p.at)))
         .collect();
     let one = pins.iter().find(|(n, _)| *n == 1)?.1;

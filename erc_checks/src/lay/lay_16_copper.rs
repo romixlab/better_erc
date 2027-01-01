@@ -1,11 +1,10 @@
 //! The copper of one net as a graph, for the checks that follow a current through it (`LAY-16`, `ANA-23`): pads, vias
 //! and the filled polygons of zones conduct as one node each, tracks are cut where something touches them.
 
-use super::copper::{Copper, Pour, nearest, pad_copper, pours, stack, via_on};
-use super::lay_12::lists;
+use super::copper::{Copper, Pour, nearest, pad_copper, pours};
 use crate::Ctx;
 use draw_check::Rect;
-use erc_model::layout::{Layout, Pad, PadId, Pt, Track, Via};
+use erc_model::layout::{Layer, LayerRole, Layout, Pad, PadId, Pt, StackupRole, Track, Via};
 use erc_model::{NetId, PinId};
 use std::collections::BTreeSet;
 
@@ -64,7 +63,7 @@ impl Link<'_> {
 pub(crate) struct BoardCopper<'l> {
     layout: &'l Layout,
     pours: Vec<Pour<'l>>,
-    layers: Vec<&'l str>,
+    layers: Vec<Layer>,
 }
 
 impl<'l> BoardCopper<'l> {
@@ -72,7 +71,7 @@ impl<'l> BoardCopper<'l> {
         BoardCopper {
             layout,
             pours: pours(layout),
-            layers: stack(layout),
+            layers: layout.copper(),
         }
     }
 
@@ -110,10 +109,10 @@ impl<'l> BoardCopper<'l> {
     }
 
     /// The thickness of the copper of a layer, where the board's stackup states it, nm
-    pub fn thickness(&self, layer: &str) -> Option<i64> {
+    pub fn thickness(&self, layer: LayerRole) -> Option<i64> {
         let mut layers = self.layout.stackup.iter();
         layers
-            .find(|l| l.name == layer && l.kind == "copper")?
+            .find(|l| l.role == StackupRole::Layer(layer))?
             .thickness
             .filter(|t| *t > 0)
     }
@@ -144,7 +143,10 @@ impl<'l> NetCopper<'l> {
         for (i, a) in places.iter().enumerate() {
             for (j, b) in places.iter().enumerate().skip(i + 1) {
                 if a.bbox.touches(b.bbox)
-                    && board.layers.iter().any(|l| a.is_on(l) && b.is_on(l))
+                    && board
+                        .layers
+                        .iter()
+                        .any(|l| a.is_on(l.role) && b.is_on(l.role))
                     && let Some(at) = a.joint(b)
                 {
                     out.links.push(Link {
@@ -162,14 +164,14 @@ impl<'l> NetCopper<'l> {
                 let near = places
                     .iter()
                     .enumerate()
-                    .filter(|(_, p)| p.is_on(&line.track.layer) && p.bbox.touches(line.bbox));
+                    .filter(|(_, p)| p.is_on(line.track.layer.role) && p.bbox.touches(line.bbox));
                 near.flat_map(|(i, p)| line.contacts(p).into_iter().map(move |s| (s, i)))
                     .collect()
             })
             .collect();
         for (i, a) in lines.iter().enumerate() {
             for (j, b) in lines.iter().enumerate().skip(i + 1) {
-                if a.track.layer != b.track.layer || !a.bbox.touches(b.bbox) {
+                if a.track.layer.role != b.track.layer.role || !a.bbox.touches(b.bbox) {
                     continue;
                 }
                 for (on_a, on_b) in a.meets(b) {
@@ -276,11 +278,11 @@ impl<'p, 'l> Place<'p, 'l> {
         }
     }
 
-    fn is_on(&self, layer: &str) -> bool {
+    fn is_on(&self, layer: LayerRole) -> bool {
         match self.body {
-            Body::Pad(_, pad) => lists(&pad.layers, layer),
-            Body::Via(via) => via_on(via, layer),
-            Body::Pour(pour) => pour.layer == layer,
+            Body::Pad(_, pad) => pad.on(layer),
+            Body::Via(via) => via.on(layer),
+            Body::Pour(pour) => pour.layer.role == layer,
         }
     }
 
@@ -449,7 +451,7 @@ mod tests {
 
     fn track(ends: [(f64, f64); 2]) -> Track {
         Track {
-            layer: "F.Cu".into(),
+            layer: erc_model::layer::kicad::layer("F.Cu"),
             start: pt_mm(ends[0].0, ends[0].1),
             mid: None,
             end: pt_mm(ends[1].0, ends[1].1),
@@ -482,8 +484,11 @@ mod tests {
             at: pt_mm(4.0, 0.0),
             size: 1_000_000,
             drill: 400_000,
-            layers: vec!["F.Cu".into(), "B.Cu".into()],
+            layers: ["F.Cu", "B.Cu"]
+                .map(erc_model::layer::kicad::layer)
+                .to_vec(),
             kind: "through".into(),
+            cover: Default::default(),
             net_name: None,
         };
         let place = Place::of(Body::Via(&via)).unwrap();

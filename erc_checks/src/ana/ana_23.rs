@@ -8,7 +8,7 @@ use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::outline::pad_copper;
 use erc_analysis::value::format_si;
-use erc_model::layout::{Layout, Pad, PadId};
+use erc_model::layout::{LayerRole, Layout, Pad, PadId};
 use erc_model::{Provenance, Pt, Subject, Unit, pt_mm};
 use std::cmp::Reverse;
 use std::collections::{BTreeSet, BinaryHeap};
@@ -60,6 +60,8 @@ static META: CheckMeta = CheckMeta {
 
 /// The resistivity of annealed copper at 20 °C, Ω·m
 const RESISTIVITY: f64 = 1.72e-8;
+
+const TOP_COPPER: LayerRole = LayerRole::Copper(erc_model::layer::Depth::TOP);
 
 /// From this share of the way from the middle of a pad to its outer edge on, a line leaves at the outer edge
 const OUTER_SHARE: f64 = 0.7;
@@ -155,7 +157,7 @@ struct Board<'c, 'l> {
 
 impl Board<'_, '_> {
     /// The resistance of a square of a layer's copper, Ω
-    fn square(&self, layer: &str) -> f64 {
+    fn square(&self, layer: LayerRole) -> f64 {
         let stated = self.copper.thickness(layer);
         RESISTIVITY * NM_PER_M / stated.map_or(self.thickness, |t| t as f64)
     }
@@ -232,7 +234,7 @@ impl Board<'_, '_> {
                 start = start.or(Some(at));
                 if let Some(run) = link.run {
                     let squares = run.length / run.track.width.max(1) as f64;
-                    ohms += self.square(&run.track.layer) * squares;
+                    ohms += self.square(run.track.layer.role) * squares;
                 }
                 if copper.nodes[node] == Node::Pour {
                     let (reach, across) = if next == ways.pad {
@@ -260,7 +262,7 @@ impl Board<'_, '_> {
     /// The least that a wide pour has between a contact of `radius` and a place `across` from its edge, Ω: the current
     /// spreads out evenly to all sides
     fn spread(&self, radius: f64, across: f64) -> f64 {
-        self.square("F.Cu") / TAU * (1.0 + across / radius.max(1.0)).ln()
+        self.square(TOP_COPPER) / TAU * (1.0 + across / radius.max(1.0)).ln()
     }
 }
 
@@ -428,7 +430,7 @@ fn judge(cx: &Ctx, board: &Board, shunt: &SensedShunt) -> Option<Finding> {
             cx.param_source(&META, "share"),
         );
     }
-    if board.copper.thickness("F.Cu").is_none() {
+    if board.copper.thickness(TOP_COPPER).is_none() {
         f = f.fact(
             "copper thickness",
             format!("{} µm", board.thickness / NM_PER_UM),

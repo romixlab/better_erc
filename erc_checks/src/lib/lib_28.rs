@@ -4,7 +4,7 @@ use super::model_entries::{board_file, groups};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::connector::is_tag_connect;
-use erc_model::layout::{Footprint, Layout};
+use erc_model::layout::{Footprint, LayerKind, Layout};
 use erc_model::{PartClass, PartId};
 
 pub struct Lib28;
@@ -25,7 +25,7 @@ fn has_copper(layout: &Layout, f: &Footprint) -> bool {
     f.pads
         .iter()
         .map(|id| layout.pad(*id))
-        .any(|p| p.kind != "np_thru_hole" && p.layers.iter().any(|l| l.ends_with(".Cu")))
+        .any(|p| p.kind != "np_thru_hole" && p.has(LayerKind::Copper))
 }
 
 /// Whether every pad with copper is a bare surface pad: no hole for a pin, no paste to solder a part with
@@ -34,7 +34,7 @@ fn bare_pads(layout: &Layout, f: &Footprint) -> bool {
         .iter()
         .map(|id| layout.pad(*id))
         .filter(|p| p.kind != "np_thru_hole")
-        .all(|p| p.kind != "thru_hole" && !p.layers.iter().any(|l| l.ends_with(".Paste")))
+        .all(|p| p.kind != "thru_hole" && !p.has(LayerKind::Paste))
 }
 
 /// Whether a body is mounted on the footprint. A footprint or part left out of the BOM (a solder jumper, a logo) is

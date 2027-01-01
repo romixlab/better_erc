@@ -26,7 +26,7 @@ fp J8 text F.SilkS J8 at 97.5,120 size 1
 fp J9 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 122.54,120 rot 270 mount through_hole
 fp J9 text F.Fab Conn_01x02 at 120.04,120 size 1
 fp J9 text F.SilkS J9 at 125.04,120 size 1
-layout file lay-20_connector_orientation.kicad_pcb
+layout file lay-20_connector_orientation.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lay-20_connector_orientation.kicad_sch note "effective net class"
 net unconnected-(J1-Pin_1-Pad1) kind unconnected
 net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lay-20_connector_orientation.kicad_sch note "effective net class"

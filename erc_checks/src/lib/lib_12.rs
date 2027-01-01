@@ -3,9 +3,10 @@
 use super::lib_28::has_body;
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Geom, Pt, mm_to_nm};
+use erc_model::layout::{Footprint, Geom, LayerKind, Pt, Shape, Side, mm_to_nm};
 use erc_model::{PartId, Provenance, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
 pub struct Lib12;
 
@@ -28,15 +29,13 @@ static META: CheckMeta = CheckMeta {
     params: &[GAP_MAX],
 };
 
-const COURTYARD_LAYERS: [&str; 2] = ["F.CrtYd", "B.CrtYd"];
-
 /// What is wrong with a footprint's courtyard
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 enum Verdict {
     /// Nothing on either courtyard layer
     Missing,
     /// This layer's outline has a loose end
-    Open(&'static str),
+    Open(Arc<str>),
 }
 
 /// Whether `a` and `b` are at most `gap_max` nanometres apart
@@ -70,19 +69,16 @@ fn closed(shapes: &[&Geom], gap_max: i64) -> bool {
 /// What is wrong with the courtyard of `f`, `None` when it has one and it is closed
 fn judge(f: &Footprint, gap_max: i64) -> Option<Verdict> {
     let mut drawn = false;
-    for layer in COURTYARD_LAYERS {
-        let shapes: Vec<&Geom> = f
-            .graphics
-            .iter()
-            .filter(|s| s.layer == layer)
-            .map(|s| &s.geom)
-            .collect();
-        if shapes.is_empty() {
+    for side in Side::BOTH {
+        let on = |s: &&Shape| s.layer.is(LayerKind::Courtyard, side);
+        let drawings: Vec<&Shape> = f.graphics.iter().filter(on).collect();
+        let Some(first) = drawings.first() else {
             continue;
-        }
+        };
+        let shapes: Vec<&Geom> = drawings.iter().map(|s| &s.geom).collect();
         drawn = true;
         if !closed(&shapes, gap_max) {
-            return Some(Verdict::Open(layer));
+            return Some(Verdict::Open(first.layer.name.clone()));
         }
     }
     (!drawn).then_some(Verdict::Missing)

@@ -3,7 +3,7 @@
 use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, PadId};
+use erc_model::layout::{Footprint, LayerKind, Layout, Pad, PadId};
 use erc_model::placecmp::is_board_file;
 use erc_model::{Board, NetId, NetKind, PartId, PinId, Provenance, Subject, View, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
@@ -53,9 +53,7 @@ type Moved<'b> = BTreeMap<(Option<NetId>, Option<&'b str>), Vec<PinId>>;
 
 /// A numbered pad of copper
 fn electrical(pad: &Pad) -> bool {
-    !pad.number.is_empty()
-        && pad.kind != "np_thru_hole"
-        && pad.layers.iter().any(|l| l.ends_with(".Cu"))
+    !pad.number.is_empty() && pad.kind != "np_thru_hole" && pad.has(LayerKind::Copper)
 }
 
 /// Each pin of the placed parts with the net of its pad. Pins that repeat a number on several nets and pins

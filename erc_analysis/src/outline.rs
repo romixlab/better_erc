@@ -5,7 +5,7 @@
 //! plated pads, thermal vias in an exposed pad) are copper with a hole, no number.
 
 use erc_model::LocalFootprint;
-use erc_model::layout::{Geom, Pad, Pt, Shape};
+use erc_model::layout::{Geom, Layer, LayerKind, Pad, Pt, Shape, Side};
 use erc_model::paste::{PasteDefaults, paste_margin};
 use serde::{Deserialize, Serialize};
 use std::f64::consts::PI;
@@ -71,17 +71,16 @@ impl Kind {
         matches!(self, Kind::Courtyard | Kind::Fab)
     }
 
-    fn of_layer(layer: &str) -> Option<Kind> {
-        let side = layer.split_once('.').map_or(layer, |(_, l)| l);
-        Some(match side {
-            "CrtYd" | "Courtyard" => Kind::Courtyard,
-            "Fab" => Kind::Fab,
-            "SilkS" | "Silkscreen" => Kind::Silk,
-            "Cu" => Kind::Copper,
-            "Mask" => Kind::Mask,
-            "Paste" => Kind::Paste,
-            "Cuts" => Kind::Edge,
-            _ => return None,
+    fn of_layer(layer: &Layer) -> Option<Kind> {
+        Some(match layer.kind() {
+            LayerKind::Courtyard => Kind::Courtyard,
+            LayerKind::Fab => Kind::Fab,
+            LayerKind::Silk => Kind::Silk,
+            LayerKind::Copper => Kind::Copper,
+            LayerKind::Mask => Kind::Mask,
+            LayerKind::Paste => Kind::Paste,
+            LayerKind::Outline => Kind::Edge,
+            LayerKind::Other => return None,
         })
     }
 }
@@ -410,7 +409,7 @@ pub fn items(f: &LocalFootprint, board: Margins) -> Vec<Item> {
     let mut over = Vec::new();
     for g in &f.footprint.graphics {
         // Only the front and the board edge: a library footprint draws on the front
-        if g.layer.starts_with("B.") {
+        if g.layer.side() == Some(Side::Back) {
             continue;
         }
         if let Some(kind) = Kind::of_layer(&g.layer) {
@@ -435,12 +434,6 @@ pub fn items(f: &LocalFootprint, board: Margins) -> Vec<Item> {
             let r = rotate(p, pad.rotation);
             [r[0] + at[0], r[1] + at[1]]
         };
-        let on = |layer: &str| {
-            let any = format!("*.{}", layer.split_once('.').map_or(layer, |(_, l)| l));
-            pad.layers
-                .iter()
-                .any(|l| l == layer || *l == any || (layer.ends_with(".Cu") && l == "F&B.Cu"))
-        };
         // The mask opening and the paste aperture, by the pad's margins, else the footprint's
         let small = len(pad.size.x.min(pad.size.y));
         let mask = pad
@@ -457,16 +450,16 @@ pub fn items(f: &LocalFootprint, board: Margins) -> Vec<Item> {
             },
         );
         let via = is_via(pad, &f.pads);
-        for (layer, kind, grow) in [
-            ("F.Cu", Kind::Copper, [0.0; 2]),
-            ("B.Cu", Kind::BackCopper, [0.0; 2]),
-            ("F.Mask", Kind::Mask, [mask; 2]),
-            ("B.Mask", Kind::BackMask, [mask; 2]),
-            ("F.Paste", Kind::Paste, paste),
-            ("B.Paste", Kind::BackPaste, paste),
+        for (layer, side, kind, grow) in [
+            (LayerKind::Copper, Side::Front, Kind::Copper, [0.0; 2]),
+            (LayerKind::Copper, Side::Back, Kind::BackCopper, [0.0; 2]),
+            (LayerKind::Mask, Side::Front, Kind::Mask, [mask; 2]),
+            (LayerKind::Mask, Side::Back, Kind::BackMask, [mask; 2]),
+            (LayerKind::Paste, Side::Front, Kind::Paste, paste),
+            (LayerKind::Paste, Side::Back, Kind::BackPaste, paste),
         ] {
             // A via is copper through the board: drawn once, with the front
-            if !on(layer) || (via && kind == Kind::BackCopper) {
+            if !pad.on_side(layer, side) || (via && kind == Kind::BackCopper) {
                 continue;
             }
             let (shape, convex) = pad_shape(pad, grow);
@@ -488,7 +481,7 @@ pub fn items(f: &LocalFootprint, board: Margins) -> Vec<Item> {
                 rotation: if via { 0.0 } else { pad.rotation },
             });
         }
-        let (front, back) = (on("F.Cu"), on("B.Cu"));
+        let [front, back] = Side::BOTH.map(|s| pad.on_side(LayerKind::Copper, s));
         if !via && !pad.number.is_empty() && (front || back) {
             over.push(Item::Number {
                 at: place(pad.details.drill_offset.map_or([0.0, 0.0], mm)),
@@ -546,7 +539,9 @@ pub fn is_via(pad: &Pad, pads: &[Pad]) -> bool {
     pad.kind == "thru_hole"
         && pad.shape == "circle"
         && pad.drill.is_some()
-        && pad.layers.iter().any(|l| l == "*.Cu" || l == "F&B.Cu")
+        && Side::BOTH
+            .iter()
+            .all(|s| pad.on_side(LayerKind::Copper, *s))
         && (pad.number.is_empty()
             || pad.property.as_deref() == Some("pad_prop_heatsink")
             || pads
@@ -569,6 +564,7 @@ pub fn extent(items: &[Item]) -> Option<(P, P)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use erc_model::layer::kicad::layer_sets;
 
     fn fixture(name: &str) -> LocalFootprint {
         let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -592,7 +588,7 @@ mod tests {
             let copper_pads = f
                 .pads
                 .iter()
-                .filter(|p| !p.number.is_empty() && p.layers.iter().any(|l| l.ends_with(".Cu")))
+                .filter(|p| !p.number.is_empty() && p.has(LayerKind::Copper))
                 .count();
             assert_eq!(pads, copper_pads, "{name}");
             assert!(extent(&items).is_some());
@@ -619,7 +615,7 @@ mod tests {
         via.shape = "circle".into();
         via.size = Pt::new(600_000, 600_000);
         via.drill = Some(Pt::new(300_000, 300_000));
-        via.layers = vec!["*.Cu".into()];
+        via.layers = layer_sets(&["*.Cu"]);
         via.at = Pt::new(5_000_000, 0);
         let mut pin = via.clone();
         pin.number = "99".into();
@@ -673,7 +669,7 @@ mod tests {
         p.rotation = 0.0;
         p.at = Pt::default();
         p.size = Pt::new(1_000_000, 1_000_000);
-        p.layers = vec!["F.Cu".into(), "F.Mask".into(), "F.Paste".into()];
+        p.layers = layer_sets(&["F.Cu", "F.Mask", "F.Paste"]);
         p.solder_mask_margin = Some(100_000);
         p.solder_paste_margin = Some(-100_000);
         let items = items(&f, Margins::default());
@@ -710,7 +706,7 @@ mod tests {
         p.rotation = 0.0;
         p.at = Pt::default();
         p.size = Pt::new(1_000_000, 1_000_000);
-        p.layers = vec!["F.Cu".into(), "F.Mask".into(), "F.Paste".into()];
+        p.layers = layer_sets(&["F.Cu", "F.Mask", "F.Paste"]);
         p.solder_mask_margin = None;
         p.solder_paste_margin = None;
         p.solder_paste_ratio = None;
@@ -752,7 +748,7 @@ mod tests {
         p.rotation = 0.0;
         p.at = Pt::default();
         p.size = Pt::new(2_000_000, 1_000_000);
-        p.layers = vec!["F.Cu".into(), "F.Mask".into(), "F.Paste".into()];
+        p.layers = layer_sets(&["F.Cu", "F.Mask", "F.Paste"]);
         p.solder_paste_margin = None;
         p.solder_paste_ratio = None;
         let board = Margins {
@@ -779,7 +775,7 @@ mod tests {
             // 2 - 2 * (0.05 + 0.2) by 1 - 2 * (0.05 + 0.1)
             near(size(&f), [1.5, 0.7]);
         }
-        f.pads[0].layers = vec!["F.Paste".into()];
+        f.pads[0].layers = layer_sets(&["F.Paste"]);
         near(size(&f), [2.0, 1.0]);
     }
 }
