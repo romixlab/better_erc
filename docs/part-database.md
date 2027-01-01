@@ -566,6 +566,18 @@ doc = "SCAS898C section 7.4.2 p. 11"
 
 `reference` is the pin that gives the bias voltage. Leave it out if the part has none. Leave the table out for a part that biases its inputs inside, or whose datasheet does not say.
 
+## Clock outputs that wait for software
+
+Each `[[part.late_clock]]` table lists clock outputs that give no clock after reset until software sets them up: the clock output of a processor, or a clock generator sold without a configuration.
+
+```toml
+[[part.late_clock]]
+outputs = ["CLKOUT0"]
+doc = "SPRAD21J p. 56"
+```
+
+`match` limits the table to some part numbers of the entry. The clock outputs of an STM32 and of an RP2350 are known from the MCU pin data and need no table.
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.

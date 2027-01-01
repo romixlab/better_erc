@@ -17,3 +17,12 @@ doc = "SPRAD21J section 6.1.4.1 p. 33, slow edges not allowed"
 names = ["MCU_OSC0_XI"]
 spread_clock = false
 doc = "SPRAD21J section 6.1.3.1.1 p. 30"
+
+[[part.late_clock]]
+outputs = ["CLKOUT0"]
+doc = "SPRAD21J p. 56, available after the software configures it"
+
+[[part.late_clock]]
+outputs = ["WKUP_CLKOUT0"]
+match = ["AM62P*"]
+doc = "SPRAD21J section 6.1.3.2 p. 32, driven low after reset; section 7 p. 57"

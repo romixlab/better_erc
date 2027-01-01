@@ -601,6 +601,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/sitime/sit9121.toml"),
     ),
     (
+        "skyworks/si5351.toml",
+        include_str!("../../parts/skyworks/si5351.toml"),
+    ),
+    (
         "skyworks/sky13351.toml",
         include_str!("../../parts/skyworks/sky13351.toml"),
     ),

@@ -10,8 +10,8 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs,
     CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy,
-    Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, Magnetics, Marking,
-    OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice,
+    Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, LateClock, Magnetics,
+    Marking, OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice,
     PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind,
     RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow,
     SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
@@ -131,6 +131,8 @@ struct PartTable {
     pcie_lanes: Option<PcieLanes>,
     #[serde(default)]
     unbiased_inputs: Option<UnbiasedInputs>,
+    #[serde(default, rename = "late_clock")]
+    late_clocks: Vec<LateClock>,
 }
 
 /// One `[[part.variant]]` table
@@ -272,6 +274,7 @@ impl Entry {
         data.precision = data.precision.filter(|p| applies(&p.patterns));
         data.markings.retain(|m| applies(&m.patterns));
         data.gpio_limits.retain(|g| applies(&g.patterns));
+        data.late_clocks.retain(|c| applies(&c.patterns));
         data.spread_spectrum = data.spread_spectrum.filter(|s| applies(&s.patterns));
         data
     }
@@ -636,6 +639,7 @@ impl Problems<'_> {
                 function_clocks: part.function_clocks,
                 pcie_lanes: part.pcie_lanes,
                 unbiased_inputs: part.unbiased_inputs,
+                late_clocks: part.late_clocks,
             },
             variants,
         }
@@ -1078,6 +1082,12 @@ impl Problems<'_> {
                 self.names("unbiased_inputs.reference", std::slice::from_ref(reference));
             }
             self.doc("unbiased_inputs", &inputs.doc);
+        }
+        for (i, clock) in part.late_clocks.iter().enumerate() {
+            let key = format!("late_clock[{i}]");
+            self.names(&format!("{key}.outputs"), &clock.outputs);
+            self.patterns(&format!("{key}.match"), &clock.patterns);
+            self.doc(&key, &clock.doc);
         }
     }
 
@@ -1676,7 +1686,8 @@ doc = "DS1 p. 10"
              [[part.function_clock]]\nfunction = \"USB\"\nfrequencies = [12e6]\npins = [\"DP\"]\n\
              doc = \"DS1 p. 4\"\n\n\
              [part.pcie_lanes]\nrate_max = 8e9\ndoc = \"DS1 p. 1\"\n\n\
-             [part.unbiased_inputs]\npairs = [[\"INP\", \"INN\"]]\nreference = \"VREF\"\ndoc = \"DS1 p. 5\"\n"
+             [part.unbiased_inputs]\npairs = [[\"INP\", \"INN\"]]\nreference = \"VREF\"\ndoc = \"DS1 p. 5\"\n\n\
+             [[part.late_clock]]\noutputs = [\"CLKOUT\"]\nmatch = [\"EX100-N8*\"]\ndoc = \"DS1 p. 6\"\n"
         );
         let mut errors = Vec::new();
         let entries = read("ex.toml", &text, &mut errors);
@@ -1687,6 +1698,8 @@ doc = "DS1 p. 10"
         assert!(plain.spread_spectrum.is_none());
         assert!(plain.rail_clamps.is_some() && plain.clock_inputs.is_some());
         assert_eq!(entries[0].data_of("EX100-N8R2").gpio_limits.len(), 2);
+        assert!(plain.late_clocks.is_empty());
+        assert_eq!(entries[0].data_of("EX100-N8R2").late_clocks.len(), 1);
         assert!(entries[0].data_of("EX100S-1").spread_spectrum.is_some());
         assert_eq!(plain.function_clocks[0].frequencies, [12e6]);
         assert_eq!(plain.pcie_lanes.as_ref().unwrap().rate_max, 8e9);

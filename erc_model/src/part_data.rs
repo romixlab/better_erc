@@ -1420,6 +1420,18 @@ pub struct UnbiasedInputs {
     pub doc: String,
 }
 
+/// Clock outputs that give no clock after reset, until software sets them up
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LateClock {
+    /// The output pins, by name
+    pub outputs: Vec<String>,
+    /// The part numbers of the entry it holds for, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1546,6 +1558,9 @@ pub struct PartData {
     /// Its differential inputs that have no bias of their own
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unbiased_inputs: Option<UnbiasedInputs>,
+    /// Its clock outputs that wait for software
+    #[serde(default, rename = "late_clock", skip_serializing_if = "Vec::is_empty")]
+    pub late_clocks: Vec<LateClock>,
 }
 
 /// The transformer or coupled inductor of a switching converter
