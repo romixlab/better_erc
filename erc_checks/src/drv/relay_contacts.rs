@@ -4,6 +4,7 @@
 use crate::Ctx;
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
+use erc_analysis::pins::PinUse;
 use erc_model::class::DiodeKind;
 use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -111,8 +112,8 @@ fn by_edges(cx: &Ctx, part: PartId) -> Vec<Pole> {
 }
 
 /// The most current that the parts on a net can draw at `volts`, amperes, when resistors alone set it: every other pin
-/// there is one of a resistor with a known value, a logic pin of an IC, a TVS or a test point. `None` when anything
-/// else is on the net, such as a capacitor, whose charge passes the contact in a pulse.
+/// there is one of a resistor with a known value, a logic pin of an IC, the gate of a MOSFET, a TVS or a test point.
+/// `None` when anything else is on the net, such as a capacitor, whose charge passes the contact in a pulse.
 pub(super) fn resistor_current(
     cx: &Ctx,
     net: NetId,
@@ -145,8 +146,9 @@ pub(super) fn resistor_current(
 }
 
 /// Whether a pin takes no current worth counting: of a part that is not mounted, a test point, a TVS below its
-/// breakdown, or a logic pin of an IC
+/// breakdown, the gate of a MOSFET, or a logic pin of an IC
 fn draws_nothing(cx: &Ctx, pin: PinId) -> bool {
+    let is_gate = cx.pins().what(pin) == Some(PinUse::Gate);
     let pin = cx.board().pin(pin);
     let class = cx.classes().get(pin.part);
     let is_logic = matches!(
@@ -159,5 +161,9 @@ fn draws_nothing(cx: &Ctx, pin: PinId) -> bool {
             kind: Some(DiodeKind::Tvs { .. })
         }
     );
-    !cx.fitted(pin.part) || class == PartClass::TestPoint || is_tvs || (class.is_ic() && is_logic)
+    !cx.fitted(pin.part)
+        || class == PartClass::TestPoint
+        || is_tvs
+        || (class.is_mosfet() && is_gate)
+        || (class.is_ic() && is_logic)
 }

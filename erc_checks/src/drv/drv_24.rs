@@ -35,7 +35,6 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
-        Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
     ],
@@ -615,7 +614,8 @@ inventory::submit!(Registered(&Drv24));
 #[cfg(test)]
 mod tests {
     use super::Drv24;
-    use crate::testing::{report_with, with_project};
+    use crate::testing::{netlist, report_with, with_project};
+    use crate::{RunOptions, run_with};
 
     #[test]
     fn supplies_that_take_no_energy_back() {
@@ -638,5 +638,51 @@ mod tests {
                 "DRV-24:net +24V_B",
             ]
         );
+    }
+
+    #[test]
+    fn a_candidate_needs_no_voltage() {
+        // No rail of the board has a known voltage: D1 feeds the half-bridge of M1
+        const P: &str = "passive";
+        let design = netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Supply",
+                &[("Pin_1", P, "VIN"), ("Pin_2", P, "GND")],
+            ),
+            (
+                "D1",
+                "Device:D_Schottky",
+                "D",
+                &[("K", P, "VCC"), ("A", P, "VIN")],
+            ),
+            (
+                "Q1",
+                "Transistor_FET:Q_NMOS_GDS",
+                "NMOS",
+                &[("G", "input", "/HIGH"), ("D", P, "VCC"), ("S", P, "/OUT")],
+            ),
+            (
+                "Q2",
+                "Transistor_FET:Q_NMOS_GDS",
+                "NMOS",
+                &[("G", "input", "/LOW"), ("D", P, "/OUT"), ("S", P, "GND")],
+            ),
+            (
+                "M1",
+                "Motor:Motor_DC",
+                "Motor",
+                &[("+", P, "/OUT"), ("-", P, "GND")],
+            ),
+        ]);
+        let report = run_with(&[&Drv24], &design, &RunOptions::default()).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint.as_str())
+            .collect();
+        assert_eq!(found, ["DRV-24:net VCC"]);
     }
 }

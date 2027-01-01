@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
-        Need::RailVoltages,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -506,7 +505,8 @@ inventory::submit!(Registered(&Drv25));
 mod tests {
     use super::Drv25;
     use crate::meta::Severity;
-    use crate::testing::{report_with, with_project};
+    use crate::testing::{netlist, report_with, with_project};
+    use crate::{RunOptions, run_with};
 
     #[test]
     fn contacts_and_their_loads() {
@@ -541,6 +541,40 @@ mod tests {
             candidates,
             ["DRV-25:net /HEAT6|part K6", "DRV-25:net /M5|part K5"]
         );
+    }
+
+    #[test]
+    fn a_missing_suppressor_needs_no_voltage() {
+        // No rail of the board has a known voltage: contact 4 and 5 of K1 switches M1 with no diode
+        const P: &str = "passive";
+        let nets = [
+            "VCC", "/NC2", "/NC3", "VBAT", "/LOAD", "/NC6", "/NC7", "/NC8", "/NC9", "/NC10",
+            "/NC11", "/COIL",
+        ];
+        let pins: Vec<_> = nets.iter().map(|net| ("~", P, *net)).collect();
+        let design = netlist(&[
+            ("K1", "Relay:OWN", "EC2-5NU", &pins),
+            (
+                "M1",
+                "Motor:Motor_DC",
+                "Motor",
+                &[("+", P, "/LOAD"), ("-", P, "GND")],
+            ),
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "Supply",
+                &[("Pin_1", P, "VBAT"), ("Pin_2", P, "GND")],
+            ),
+        ]);
+        let report = run_with(&[&Drv25], &design, &RunOptions::default()).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint.as_str())
+            .collect();
+        assert_eq!(found, ["DRV-25:net /LOAD|part K1"]);
     }
 
     #[test]

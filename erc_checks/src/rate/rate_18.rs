@@ -375,6 +375,19 @@ mod tests {
     }
 
     #[test]
+    fn a_recommended_coil_voltage_is_no_limit_in_words() {
+        // The highest voltage of an EC2 relay is the recommended one, not a maximum rating
+        let report = crate::testing::report_with(
+            &Rate18,
+            "rate-18_coil_voltage",
+            &crate::testing::with_project("rate-18_coil_voltage"),
+        );
+        let told = "that its datasheet gives for the coil";
+        let found = report.findings.iter().filter(|f| f.message.contains(told));
+        assert_eq!(found.count(), 2);
+    }
+
+    #[test]
     fn all_outputs_of_an_array() {
         // U1 sinks 7 times 400 mA, its limit is 2.5 A; U2 sinks 6 times 400 mA
         let found = crate::testing::fingerprints(&Rate18, "rate-18_array_total");

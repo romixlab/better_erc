@@ -31,7 +31,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[Param {
@@ -317,5 +316,26 @@ mod tests {
         // At 48 V: U1 a diode for 30 V, U2 one that takes 1.8 µs to recover. Right: U3 a fast one for 200 V
         let found = crate::testing::fingerprints(&super::Drv16, "drv-16_bootstrap_diodes");
         assert_eq!(found, ["DRV-16:pin U1.8", "DRV-16:pin U2.8"], "{found:?}");
+    }
+
+    #[test]
+    fn capacitors_without_part_data() {
+        // The sheet with drivers that no part data covers: the capacitor is judged by their pin names, the diode not
+        let sheet = include_str!("../../../test_schematics/sources/drv-16_bootstrap.kicad_sch")
+            .replace("LM5109B", "HALF_BRIDGE_A")
+            .replace("UCC27211A", "HALF_BRIDGE_B");
+        let found = crate::testing::fingerprints_of(&super::Drv16, &sheet);
+        assert_eq!(
+            found,
+            [
+                "DRV-16:pin U1.8",
+                "DRV-16:pin U10.8",
+                "DRV-16:pin U12.8",
+                "DRV-16:pin U4.8",
+                "DRV-16:pin U7.8",
+                "DRV-16:pin U9.8"
+            ],
+            "{found:?}"
+        );
     }
 }

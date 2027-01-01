@@ -16,7 +16,7 @@
 
 For a driver array, the currents of all its open-drain outputs are added up and compared with the limit for their sum (`io_sink_total`). A load of unknown current is left out, so the sum is the least it can be.
 
-For a relay, the supply across the coil is compared with two figures of the part data. The lowest voltage has to be above the pick-up voltage (`pick_up`) by `pick_up_margin`, 10 % unless the project file says otherwise. The highest voltage must not be above `voltage`. The voltage lost in the driver and the higher resistance of a hot coil are not counted. A coil that is held with a reduced duty cycle can have a higher supply on purpose: waive the finding there.
+For a relay, the supply across the coil is compared with two figures of the part data. The lowest voltage has to be above the pick-up voltage (`pick_up`) by `pick_up_margin`, 10 % unless the project file says otherwise. The highest voltage must not be above `voltage`: the maximum of the coil or, where the datasheet gives only that, the highest recommended one. The voltage lost in the driver and the higher resistance of a hot coil are not counted. A coil that is held with a reduced duty cycle can have a higher supply on purpose: waive the finding there.
 
 **What it catches.** An inductive or high-current load (relay coil, solenoid, motor) driven by something rated for less: a GPIO driving a relay coil directly, a small BJT below the coil current, a driver channel over its per-channel or package rating. It also catches a relay of the wrong coil voltage, for example a 5 V relay on 3.3 V or on 12 V.
 
