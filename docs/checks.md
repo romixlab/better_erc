@@ -914,7 +914,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-29" class="berc-planned"></a>🛑 `LAY-29` Bus lines of unequal length · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-29.md)
 - <a id="lay-30" class="berc-planned"></a>⚠️ `LAY-30` Protection part far from its connector or after the branch · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-30.md)
 - <a id="lay-31" class="berc-in-progress"></a>⚠️ `LAY-31` Hot loop of a converter too large · impl: hard (TOOL-3) · [📖](checks/lay/lay-31.md) <!-- 1 Jan 2027 -->
-- <a id="lay-32" class="berc-planned"></a>⚠️ `LAY-32` Feedback or sense track far from its pin or beside the switch node · impl: hard (TOOL-3) · [📖](checks/lay/lay-32.md)
+- <a id="lay-32" class="berc-in-progress"></a>⚠️ `LAY-32` Feedback or sense track far from its pin or beside the switch node · impl: hard (TOOL-3) · [📖](checks/lay/lay-32.md) <!-- 1 Jan 2027 -->
 - <a id="lay-33" class="berc-planned"></a>⚠️ `LAY-33` Exposed pad without enough thermal vias · impl: mid (TOOL-3) · [📖](checks/lay/lay-33.md)
 - <a id="lay-34" class="berc-planned"></a>⚠️ `LAY-34` Open via in a solder pad · impl: mid (TOOL-3) · [📖](checks/lay/lay-34.md)
 - <a id="lay-35" class="berc-planned"></a>💡 `LAY-35` Small part with uneven copper on its two pads · impl: hard (TOOL-3) · [📖](checks/lay/lay-35.md)
