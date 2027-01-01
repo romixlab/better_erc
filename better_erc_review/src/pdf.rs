@@ -96,7 +96,7 @@ pub fn font_settings(dirs: &[PathBuf]) -> InterpreterSettings {
     let dirs = dirs.to_vec();
     let egui_fonts = egui::FontDefinitions::default().font_data;
     let builtin = |name: &str| -> Option<FontData> {
-        let bytes: Vec<u8> = egui_fonts.get(name)?.font.to_vec();
+        let bytes: Vec<u8> = (*egui_fonts.get(name)?.font).as_ref().to_vec();
         Some(Arc::new(bytes))
     };
     let (sans, mono) = (builtin("Ubuntu-Light"), builtin("Hack"));
@@ -296,7 +296,7 @@ impl PdfDoc {
         if self.inverted.as_ref().map(|i| i.source) != Some(pic.generation) {
             let pixels = pic
                 .image
-                .pixels
+                .pixels()
                 .iter()
                 .map(|c| {
                     egui::Color32::from_rgba_premultiplied(
@@ -307,11 +307,10 @@ impl PdfDoc {
                     )
                 })
                 .collect();
-            let image = Arc::new(egui::ColorImage {
-                size: pic.image.size,
-                source_size: pic.image.source_size,
-                pixels,
-            });
+            let image = Arc::new(
+                egui::ColorImage::new(pic.image.resolution(), pixels)
+                    .with_source_size(pic.image.source_size()),
+            );
             let texture = ctx.load_texture(
                 format!("pdf page {} inverted", pic.page),
                 image.clone(),
@@ -778,7 +777,7 @@ mod tests {
         assert_eq!(doc.pages.as_deref(), Some(&[[300.0, 400.0]; 3][..]));
         let pic = doc.picture.as_ref().unwrap();
         assert_eq!(pic.page, 1);
-        assert_eq!(pic.texture.size(), [600, 800]);
+        assert_eq!(pic.texture.resolution(), [600, 800]);
         assert!(doc.texts_done());
         assert!(
             doc.texts[1].as_deref().unwrap().contains("Land Pattern"),

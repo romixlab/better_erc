@@ -51,6 +51,7 @@ fn zoom_at(h: &mut App, part: &str) {
         delta: vec2(0.0, 50.0),
         phase: TouchPhase::Move,
         modifiers: Modifiers::NONE,
+        source: egui::MouseWheelSource::Unknown,
     });
     settle(h);
 }

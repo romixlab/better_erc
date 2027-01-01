@@ -69,6 +69,7 @@ fn a_mark_has_the_colour_of_the_severity() {
             delta: vec2(0.0, 100.0),
             phase: egui::TouchPhase::Move,
             modifiers: egui::Modifiers::NONE,
+            source: egui::MouseWheelSource::Unknown,
         });
         settle(&mut h);
     }

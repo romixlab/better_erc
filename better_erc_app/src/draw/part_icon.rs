@@ -5,7 +5,7 @@ use better_erc::model::PartClass;
 use better_erc::model::class::{
     BjtPolarity, Channel, ConnectorKind, DiodeKind, FuseKind, RegulatorKind, SwitchKind,
 };
-use egui::{Response, Sense, Ui, WidgetInfo, WidgetType, vec2};
+use egui::{Response, Role, Sense, Ui, WidgetInfo, vec2};
 use ve_theme::UiExt;
 use ve_theme::icons::{IconImage, SvgIcon};
 
@@ -212,7 +212,7 @@ pub fn part_type(ui: &mut Ui, class: PartClass) -> Response {
     let tokens = ui.tokens();
     icon.paint(ui.painter(), &tokens, rect);
     let name = class.describe();
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, true, name.clone()));
+    response.widget_info(|| WidgetInfo::labeled(Role::Image, true, name.clone()));
     response.on_hover_text(name)
 }
 

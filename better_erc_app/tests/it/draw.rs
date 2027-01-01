@@ -122,8 +122,8 @@ fn the_parts_look_right() {
             .with_size(egui::vec2(330.0, 170.0))
             .with_theme(theme)
             .wgpu()
+            .with_context_setup(ve_theme::setup)
             .build_ui(parts);
-        ve_theme::setup(&h.ctx);
         h.run();
         h.snapshot(format!("draw_parts_{theme:?}").to_lowercase());
         results.extend(h.take_snapshot_results());

@@ -9,7 +9,7 @@ use crate::summary::counts_in_words;
 use better_erc::checks::project_file::waiver::day;
 use better_erc::review::{Standing, Verdict};
 use better_erc::workspace::query::FindingCounts;
-use egui::{Align, Label, Layout, Sense, Ui, WidgetInfo, WidgetType};
+use egui::{Align, Label, Layout, Role, Sense, Ui, WidgetInfo};
 use egui_extras::{Column, TableBuilder, TableRow};
 use ve_theme::UiExt;
 use ve_theme::icons::ph;
@@ -140,7 +140,7 @@ pub(super) fn standing(ui: &mut Ui, standing: &Standing) {
     };
     let text = draw::with_icon(ui, (Side::Before, sign), word, ink);
     let response = ui.add(Label::new(text));
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, word));
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, word));
     response.on_hover_text(about(standing));
 }
 
@@ -208,7 +208,7 @@ fn findings(ui: &mut Ui, counts: Option<&FindingCounts>) {
             &n.to_string(),
             ink,
         ));
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, &said));
+        response.widget_info(|| WidgetInfo::labeled(Role::Label, true, &said));
         response.on_hover_text(&said);
     }
 }

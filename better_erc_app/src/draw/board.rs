@@ -7,8 +7,8 @@ use crate::session::{BoardColours, Session};
 use better_erc::workspace::{ItemRef, ProjectName};
 use egui::text::LayoutJob;
 use egui::{
-    Color32, Context, FontSelection, Id, Painter, Pos2, Rect, Response, RichText, Sense, Ui, Vec2,
-    WidgetInfo, WidgetType, vec2,
+    Color32, Context, FontSelection, Id, Painter, Pos2, Rect, Response, RichText, Role, Sense, Ui,
+    Vec2, WidgetInfo, vec2,
 };
 use std::sync::Arc;
 use ve_theme::contrast::{AA_TEXT, ensure_contrast};
@@ -111,7 +111,7 @@ impl BoardInks {
 
 /// Where the context keeps the colours of a frame
 fn storage() -> Id {
-    Id::new("board colours")
+    Id::unique("board colours")
 }
 
 /// Hands the colours of the boards to everything that draws in this frame
@@ -141,7 +141,7 @@ fn mark(ui: &mut Ui, color: Color32, board: &str) -> Response {
     let height = ui.text_style_height(&egui::TextStyle::Body);
     let (rect, response) = ui.allocate_exact_size(vec2(MARK, height), Sense::hover());
     let name = format!("Colour of board {board}");
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, true, &name));
+    response.widget_info(|| WidgetInfo::labeled(Role::Image, true, &name));
     if ui.is_rect_visible(rect) {
         paint_mark(ui.painter(), rect.center(), color);
     }

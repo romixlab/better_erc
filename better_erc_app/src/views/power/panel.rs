@@ -9,8 +9,8 @@ use crate::views::states::words;
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{Named, Supply};
 use egui::{
-    CornerRadius, Galley, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
-    WidgetText, WidgetType, pos2, vec2,
+    CornerRadius, Galley, Rect, Response, RichText, Role, Sense, TextStyle, TextWrapMode, Ui,
+    WidgetInfo, WidgetText, pos2, vec2,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -178,7 +178,7 @@ impl<'a> Row<'a> {
         let response = ui.allocate_response(size, Sense::click());
         response.widget_info(|| {
             let label = format!("{}: {}", self.name, self.said);
-            WidgetInfo::selected(WidgetType::SelectableLabel, true, is_current, label)
+            WidgetInfo::selected(Role::Button, true, is_current, label)
         });
         if ui.is_rect_visible(response.rect) {
             self.paint(ui, &response, is_current);

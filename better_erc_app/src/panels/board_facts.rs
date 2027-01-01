@@ -68,7 +68,7 @@ impl FactsDialog {
         let Some(mut draft) = self.draft.take() else {
             return;
         };
-        let id = Id::new(("board facts", self.openings));
+        let id = Id::unique(("board facts", self.openings));
         let why_not = draft.problem(session);
         let title = format!("Board facts of {}", draft.project);
         let asked = Dialog::new(id, title)

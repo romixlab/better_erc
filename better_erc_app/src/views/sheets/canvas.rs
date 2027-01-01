@@ -17,7 +17,7 @@ use crate::session::{Focus, Request, Session};
 use better_erc::edit::tools::{MoveTool, SelectTool};
 use better_erc::edit::{Effect, Event, Grid, HitTest, Modifiers, Pointer, Surroundings};
 use better_erc::workspace::{ItemRef, Scope};
-use egui::{PointerButton, Sense, Ui, WidgetInfo, WidgetType};
+use egui::{PointerButton, Role, Sense, Ui, WidgetInfo};
 use paint_canvas::PanWith;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -57,7 +57,7 @@ impl Canvas {
         let (rect, response) = ui.allocate_exact_size(ui.available_size(), sense);
         let sheet = &scene.drawing.sheet;
         let name = format!("Sheet {}", sheet.name);
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Image, true, &name));
+        response.widget_info(|| WidgetInfo::labeled(Role::Image, true, &name));
         if !ui.is_rect_visible(rect) {
             return;
         }

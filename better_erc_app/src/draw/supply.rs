@@ -2,7 +2,7 @@
 
 use better_erc::lookup::NetPower;
 use better_erc::workspace::query::{NetRow, Supply};
-use egui::{Align2, FontId, Response, Sense, Stroke, Ui, WidgetInfo, WidgetType, pos2, vec2};
+use egui::{Align2, FontId, Response, Role, Sense, Stroke, Ui, WidgetInfo, pos2, vec2};
 use ve_dash::{Status, StatusLight, Theme};
 use ve_device::{Number, State, Value};
 use ve_theme::UiExt;
@@ -64,7 +64,7 @@ pub fn supply(ui: &mut Ui, supply: Option<&Supply>) -> Response {
         Supply::Off { reason, .. } => format!("Off in the state now: {reason}"),
         Supply::Unknown { reason, .. } => format!("berc cannot tell whether it is on: {reason}"),
     };
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, format!("supply {word}")));
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, format!("supply {word}")));
     response.on_hover_text(said)
 }
 

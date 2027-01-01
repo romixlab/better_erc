@@ -8,7 +8,7 @@ use crate::session::{Focus, Request, StateChange};
 use better_erc::workspace::ProjectName;
 use better_erc::workspace::query::Named;
 use better_erc::workspace::states::{ALL_ON, NamedState, OFF, ProjectState, SwitchKind};
-use egui::{Align, Button, CollapsingHeader, Layout, Response, Ui, WidgetInfo, WidgetType};
+use egui::{Align, Button, CollapsingHeader, Layout, Response, Role, Ui, WidgetInfo};
 use egui_extras::{Column, TableBuilder};
 use ve_theme::props::Switch;
 use ve_theme::{Tone, UiExt};
@@ -164,7 +164,7 @@ fn turn(
     }
     let response = ui.add(Switch::new(&mut is_usual, text).tooltip(does));
     response.widget_info(|| {
-        WidgetInfo::selected(WidgetType::Checkbox, ui.is_enabled(), is_usual, &row.label)
+        WidgetInfo::selected(Role::CheckBox, ui.is_enabled(), is_usual, &row.label)
     });
     if response.changed() {
         let change = StateChange::Toggle(row.key.clone());
