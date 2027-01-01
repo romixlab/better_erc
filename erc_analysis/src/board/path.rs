@@ -447,7 +447,7 @@ impl BoardCopper<'_> {
     }
 
     /// ps for each nm of a track of this width: a microstrip on an outer layer (Hammerstad), a stripline inside
-    fn ps_per_nm(&self, layer: LayerRole, width: i64) -> Option<f64> {
+    pub(super) fn ps_per_nm(&self, layer: LayerRole, width: i64) -> Option<f64> {
         let rank = self.rank(layer)?;
         let epsilon = |other: usize| self.epsilon_between(layer, self.layers.get(other)?.role);
         let outer = rank == 0 || rank + 1 == self.layers.len();
@@ -470,7 +470,7 @@ impl BoardCopper<'_> {
 }
 
 /// The time light takes for a nm, ps
-const PS_PER_NM: f64 = 1e12 / 299_792_458.0 * 1e-9;
+pub(super) const PS_PER_NM: f64 = 1e12 / 299_792_458.0 * 1e-9;
 
 /// A path as it is walked, link by link
 struct Walk<'c, 'l> {

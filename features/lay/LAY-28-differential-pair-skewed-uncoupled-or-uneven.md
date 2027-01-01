@@ -1,11 +1,12 @@
 ---
 id: LAY-28
 title: Differential pair skewed, uncoupled or uneven
-status: planned
+status: done
 summary: Differential pair skewed, uncoupled or uneven.
+code:
+  - erc_checks/src/lay/lay_28.rs
+  - erc_analysis/src/board/line.rs
 related:
   - NET-38
   - NET-37
 ---
-
-Missing: the whole check. What it can build on: `FastNets::pairs`, `Link::limits`, `BoardCopper::path` and `along`.
