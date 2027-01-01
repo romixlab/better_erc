@@ -14,6 +14,12 @@ const BIT_RATES: &[&str] = &["bit/s", "bps"];
 /// The units a length is written in, with how many make a metre; `mm` and `cm` before the `m` they end in
 const LENGTHS: &[(&str, f64)] = &[("mm", 1000.0), ("cm", 100.0), ("m", 1.0)];
 
+/// The units the time of an edge is written in, with how many make a second; `s` last, as the others end in it
+const EDGE_TIMES: &[(&str, f64)] = &[("ps", 1e12), ("ns", 1e9), ("µs", 1e6), ("us", 1e6), ("s", 1.0)];
+
+/// The longest edge accepted, seconds: a bare `1` is a mistyped `"1 ns"`, not 1 s
+const EDGE_TIME_MAX: f64 = 1e-3;
+
 /// A quantity above 0 in volts, amperes or ohms
 pub(super) fn positive(
     r: &Reader,
@@ -53,6 +59,20 @@ pub(super) fn metres(r: &Reader, path: &str, v: &Value) -> Result<f64, ProjectFi
     };
     let takes = "metres from 0, a number or a text like \"2 m\" or \"30 cm\"";
     read(r, path, v, takes, text, |n| n >= 0.0)
+}
+
+/// How long an edge of a signal takes, seconds
+pub(super) fn edge_time(r: &Reader, path: &str, v: &Value) -> Result<f64, ProjectFileError> {
+    let text = |t: &str| {
+        let t = t.trim();
+        let (number, per_second) = EDGE_TIMES
+            .iter()
+            .find_map(|(unit, n)| Some((t.strip_suffix(*unit)?, *n)))
+            .unwrap_or((t, 1.0));
+        number.trim().parse::<f64>().ok().map(|n| n / per_second)
+    };
+    let takes = "seconds above 0 and up to 1 ms, a number or a text like \"1.5 ns\" or \"800 ps\"";
+    read(r, path, v, takes, text, |n| n > 0.0 && n <= EDGE_TIME_MAX)
 }
 
 /// An energy above 0, joules

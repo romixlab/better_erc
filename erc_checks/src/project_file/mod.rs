@@ -409,6 +409,7 @@ fn read_nets(
                     facts.source_resistance = Some(measure::positive(r, &path, v, Unit::Ohm)?);
                 }
                 "bidirectional" => facts.bidirectional = Some(r.boolean(&path, v)?),
+                "rise_time" => facts.rise_time = Some(measure::edge_time(r, &path, v)?),
                 _ => r.unknown(&path),
             }
         }
