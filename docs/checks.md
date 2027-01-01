@@ -891,12 +891,12 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-6" class="berc-in-progress"></a>⚠️ `LAY-6` Polarized part without a pin-1 mark on the silk · impl: hard (TOOL-3) · [📖](checks/lay/lay-6.md) <!-- 21 Oct 2026 -->
 - <a id="lay-7" class="berc-done"></a>💡 `LAY-7` Test point without its net name on the silk · impl: mid (TOOL-3) · [📖](checks/lay/lay-7.md) <!-- 21 Oct 2026 -->
 - <a id="lay-8" class="berc-done"></a>⚠️ `LAY-8` No fiducials on a machine-assembled board · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-8.md) <!-- 21 Oct 2026 -->
-- <a id="lay-9" class="berc-in-progress"></a>💡 `LAY-9` No tooling holes or panel rails · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-9.md) <!-- 21 Oct 2026 -->
+- <a id="lay-9" class="berc-done"></a>💡 `LAY-9` No tooling holes or panel rails · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-9.md) <!-- 1 Jan 2027 -->
 - <a id="lay-10" class="berc-done"></a>💡 `LAY-10` Large pad with a full paste aperture · impl: mid (TOOL-3) · [📖](checks/lay/lay-10.md) <!-- 21 Oct 2026 -->
 - <a id="lay-11" class="berc-in-progress"></a>💡 `LAY-11` Small parts too close for hand assembly · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-11.md) <!-- 21 Oct 2026 -->
 - <a id="lay-12" class="berc-done"></a>⚠️ `LAY-12` Big through-hole pad in a plane without thermal relief · impl: mid (TOOL-3) · [📖](checks/lay/lay-12.md) <!-- 21 Oct 2026 -->
 - <a id="lay-13" class="berc-in-progress"></a>🛑 `LAY-13` Track barely touching a via or pad · impl: hard (TOOL-3) · [📖](checks/lay/lay-13.md) <!-- 21 Oct 2026 -->
-- <a id="lay-14" class="berc-in-progress"></a>🛑 `LAY-14` Creepage or clearance too small across high voltage · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-14.md) <!-- 21 Oct 2026 -->
+- <a id="lay-14" class="berc-done"></a>🛑 `LAY-14` Creepage or clearance too small across high voltage · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-14.md) <!-- 1 Jan 2027 -->
 - <a id="lay-15" class="berc-done"></a>⚠️ `LAY-15` Mounting hole without a ground or isolation decision · impl: hard (TOOL-3) · [📖](checks/lay/lay-15.md) <!-- 21 Oct 2026 -->
 - <a id="lay-16" class="berc-in-progress"></a>⚠️ `LAY-16` Trace width below the current it carries · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-16.md) <!-- 21 Oct 2026 -->
 - <a id="lay-17" class="berc-in-progress"></a>⚠️ `LAY-17` Decoupling capacitor far from its pin · impl: hard (TOOL-3, NET-7) · [📖](checks/lay/lay-17.md) <!-- 21 Oct 2026 -->
@@ -934,6 +934,8 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-39" class="berc-planned"></a>🛑 `LAY-39` Connector faces into the board · impl: hard (TOOL-3) · [📖](checks/lay/lay-39.md)
 - <a id="lay-40" class="berc-planned"></a>🛑 `LAY-40` Part, via or copper step in a flex bend · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-40.md)
 - <a id="lay-41" class="berc-done"></a>💡 `LAY-41` Fast track along the edge of its plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-41.md) <!-- 1 Jan 2027 -->
+- <a id="lay-40" class="berc-done"></a>🛑 `LAY-40` Part, via or copper step in a flex bend · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-40.md) <!-- 1 Jan 2027 -->
+- <a id="lay-41" class="berc-planned"></a>💡 `LAY-41` Fast track along the edge of its plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-41.md)
 - <a id="lay-42" class="berc-planned"></a>💡 `LAY-42` Clock beside a line that leaves the board · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-42.md)
 - <a id="lay-38" class="berc-planned"></a>🛑 `LAY-38` Part bodies overlap or hang over a cutout · impl: hard (TOOL-3) · [📖](checks/lay/lay-38.md)
 - <a id="lay-39" class="berc-in-progress"></a>🛑 `LAY-39` Connector faces into the board · impl: hard (TOOL-3) · [📖](checks/lay/lay-39.md) <!-- 1 Jan 2027 -->

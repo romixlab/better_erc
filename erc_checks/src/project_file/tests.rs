@@ -1168,3 +1168,44 @@ fn the_docs_list_the_pin_functions() {
         assert!(row.ends_with(&format!("| {level} |")), "{row}");
     }
 }
+
+#[test]
+fn bends_and_stiffeners() {
+    use super::bends::Flexing;
+    let text = "[bends.hinge]\nline = [[10, 0], [10, 8.5]]\nradius = 2\nangle = 90\nthickness = 0.2\n\
+                layers = 2\nflexing = \"dynamic\"\nratio = 120\n\
+                [bends.fold]\nline = [[20, 0], [20, 8]]\nradius = 1\nangle = 180\nwidth = 4\n\
+                [stiffeners.tail]\noutline = [[12, 0], [20, 0], [20, 8]]";
+    let f = ProjectFile::parse("b.berc.toml", text).unwrap();
+    assert_eq!(f.warnings, Vec::<String>::new());
+    let hinge = &f.config.bends["hinge"];
+    assert_eq!(hinge.line_mm, [(10.0, 0.0), (10.0, 8.5)]);
+    assert_eq!((hinge.layers, hinge.flexing), (Some(2), Some(Flexing::Dynamic)));
+    // A quarter of a circle of 2.1 mm
+    assert!((hinge.across_mm() - 3.299).abs() < 1e-3, "{}", hinge.across_mm());
+    assert!((f.config.bends["fold"].across_mm() - 4.0).abs() < 1e-9);
+    assert_eq!(f.config.stiffeners["tail"].outline_mm.len(), 3);
+    assert!(f.config.sets("bends"));
+}
+
+#[test]
+fn bend_mistakes() {
+    let bend = |more: &str| err(&format!("[bends.a]\nline = [[0, 0], [0, 5]]\n{more}"));
+    assert_eq!(bend("angle = 90"), "b.berc.toml: bends.a: radius is missing");
+    assert_eq!(
+        bend("radius = 0"),
+        "b.berc.toml: bends.a.radius: a number above 0, not 0"
+    );
+    assert_eq!(
+        bend("flexing = \"often\""),
+        "b.berc.toml: bends.a.flexing: static or dynamic, not \"often\""
+    );
+    assert_eq!(
+        err("[bends.a]\nline = [[0, 0]]"),
+        "b.berc.toml: bends.a.line: two different points, [[x, y], [x, y]] in mm"
+    );
+    assert_eq!(
+        err("[stiffeners.a]\noutline = [[0, 0], [1, 1]]"),
+        "b.berc.toml: stiffeners.a.outline: at least three corners"
+    );
+}

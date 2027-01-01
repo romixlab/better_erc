@@ -10,6 +10,7 @@
 //! track ([`planes`]), copper side by side ([`beside`]) and over each other ([`stacked`]), the way from a pad to the
 //! copper that spreads its current ([`spread`]), and the edge of the board ([`rim`]).
 //! track ([`planes`]), copper side by side ([`beside`]), and what the board asks of its fab ([`fab`]).
+//! track ([`planes`]), copper side by side ([`beside`]), and the way along the surface round cutouts ([`surface`]).
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
@@ -34,6 +35,7 @@ pub mod relief;
 pub mod rim;
 pub mod spread;
 pub mod stacked;
+pub mod surface;
 
 use erc_model::layout::Pt;
 

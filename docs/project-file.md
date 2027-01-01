@@ -31,6 +31,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](part-internals.md); the [RGMII delay](#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](#say-what-a-pin-does), and [what holds their lines](#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, see [Part internals](part-internals.md), and boards linked to this one, see [Linked boards](linked-boards.md) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](#say-where-a-flex-board-bends), and where something stiffens it |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](waivers.md) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](#part-files-of-the-project).
@@ -294,6 +295,37 @@ A part number is matched against the MPN of the part, or against its value when 
 A pin that the part does not have, a function that is not in the table, and two different functions for one pin are errors, and the message lists the pins or the functions there are. A part number that no part has is a note in the report.
 
 A finding about such a pin shows the function with the file and the key that states it. `berc part U4` and the part panel of the app show the same.
+
+## Say where a flex board bends
+
+A board file draws a flexible board flat and does not say where it will be bent. Each bend gets a table under `[bends]` with a name of your choice, and each stiffener one under `[stiffeners]`. [LAY-40](checks/lay/lay-40.md) then looks at what lies in the bends:
+
+```toml
+[bends.hinge]
+line = [[120.0, 80.0], [120.0, 95.0]]
+radius = 2.0
+angle = 90
+thickness = 0.14
+flexing = "static"
+
+[stiffeners.tail]
+outline = [[122.0, 80.0], [130.0, 80.0], [130.0, 95.0], [122.0, 95.0]]
+```
+
+Points are `[x, y]` in millimetres, in the coordinates of the board file, as the messages of better_erc write them.
+
+| Key of a bend | Value |
+|---|---|
+| `line` | the two ends of the line that the board is bent along, in the middle of the bend |
+| `radius` | the inside radius of the bend, in millimetres |
+| `angle` | how far the board is bent, in degrees |
+| `width` | how much of the board the bend takes across its line, in millimetres; without it, the length of the arc that `radius`, `angle`, and `thickness` give |
+| `thickness` | the thickness of the board in the bend, with its coverlay, in millimetres; without it the radius is not judged |
+| `layers` | the number of copper layers in the bend; without it, the layers that have copper there are counted |
+| `flexing` | `static` for a board that is bent once, when the product is assembled; `dynamic` for one that moves in use |
+| `ratio` | the smallest radius that the maker of the board allows, as a multiple of the thickness, in place of the usual one |
+
+The `outline` of a stiffener lists its corners in turn. `line`, `radius`, `angle`, and `outline` are required.
 
 ## Set the rating margins
 

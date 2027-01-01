@@ -1,0 +1,5 @@
+[nets."/HV"]
+voltage = 48
+
+[nets."/LOGIC"]
+voltage = 3.3

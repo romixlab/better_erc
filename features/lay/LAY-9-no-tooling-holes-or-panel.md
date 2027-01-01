@@ -1,10 +1,8 @@
 ---
 id: LAY-9
 title: No tooling holes or panel rails
-status: wip
+status: done
 summary: No tooling holes or panel rails.
 code:
   - erc_checks/src/lay/lay_9.rs
 ---
-
-Missing: tooling holes alone, when two opposite edges are free.

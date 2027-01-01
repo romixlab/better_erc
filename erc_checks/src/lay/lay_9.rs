@@ -6,7 +6,7 @@ use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Layout, Pad, Pt};
-use erc_model::{PartId, Provenance, Subject};
+use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::BTreeSet;
 
 pub struct Lay9;
@@ -43,7 +43,7 @@ static META: CheckMeta = CheckMeta {
         },
         Param {
             name: "tooling_hole",
-            default: 1.5,
+            default: 1.0,
             unit: "mm",
             doc: "diameter from which an unplated hole can locate the board in a fixture",
             choices: &[],
@@ -158,15 +158,89 @@ fn is_panel(layout: &Layout) -> bool {
         .any(|p| !seen.insert(p))
 }
 
-/// Unplated holes of at least `smallest` nm
-fn tooling_holes(layout: &Layout, smallest: f64) -> usize {
-    layout
-        .pads
-        .iter()
-        .filter(|p| p.kind == "np_thru_hole")
-        .filter_map(|p| p.drill)
-        .filter(|d| d.x == d.y && d.x as f64 >= smallest)
-        .count()
+/// The holes that could locate the board in a fixture
+#[derive(Clone, Copy)]
+struct Holes {
+    /// Without plating
+    bare: usize,
+    /// Mounting holes with plating, whose size varies with it
+    plated: usize,
+}
+
+/// Counts the round holes of at least `smallest` nm, by their places. A hole in a footprint with copper pads is for the
+/// pegs of that part. `None` when the board file does not state its holes.
+fn tooling_holes(cx: &Ctx, layout: &Layout, smallest: f64) -> Option<Holes> {
+    if !layout.states.has(BoardData::Drills) {
+        return None;
+    }
+    let round = |p: &&Pad| {
+        p.drill
+            .is_some_and(|d| d.x == d.y && d.x as f64 >= smallest)
+    };
+    let (mut bare, mut plated) = (BTreeSet::new(), BTreeSet::new());
+    for f in &layout.footprints {
+        // A mounting hole of the schematic, or one that was only put on the board
+        let mounting = match f.part {
+            Some(part) => cx.classes().get(part) == PartClass::MountingHole,
+            None => layout.pads_of(f).all(|p| p.net_name.is_none()),
+        };
+        if mounting || !layout.pads_of(f).any(Pad::is_copper) {
+            for p in layout.pads_of(f).filter(round) {
+                let into = if p.kind == "np_thru_hole" {
+                    &mut bare
+                } else {
+                    &mut plated
+                };
+                into.insert((p.at.x, p.at.y));
+            }
+        }
+    }
+    Some(Holes {
+        bare: bare.len(),
+        plated: plated.len(),
+    })
+}
+
+/// A board that the line can hold by two edges, with fewer than two holes to locate it by
+fn holes_only(cx: &Ctx, layout: &Layout, holes: Holes) -> Finding {
+    let found = match holes.bare {
+        0 => "no unplated hole",
+        _ => "only one unplated hole",
+    };
+    let plated = if holes.plated > 0 {
+        "; the plated mounting holes do not serve, as their size varies with the plating"
+    } else {
+        ""
+    };
+    let smallest = (cx.param(&META, "tooling_hole") * NM_PER_MM).round() as i64;
+    cx.finding(&META)
+        .subject(Subject::Board(cx.board_id))
+        .key("holes")
+        .message(format!(
+            "{found} to locate the board by in a fixture, and no panel rails planned: two are needed{plated}"
+        ))
+        .fact(
+            "tooling holes",
+            holes.bare,
+            Provenance::Board {
+                file: layout.file.clone(),
+            },
+        )
+        .fact(
+            "smallest tooling hole",
+            cx.units().len(smallest),
+            cx.param_source(&META, "tooling_hole"),
+        )
+        .fact(
+            "assembly",
+            "machine",
+            cx.param_source(&lay_8::META, "assembly"),
+        )
+        .fix(
+            "add two unplated round holes in opposite corners, or plan a panel with rails and tooling holes and set \
+             panel = \"planned\"",
+        )
+        .build()
 }
 
 impl Check for Lay9 {
@@ -175,8 +249,9 @@ impl Check for Lay9 {
     }
 
     /// On a board the project marks as machine assembled (`assembly` of `LAY-8`) with no rails planned: no pair of
-    /// opposite edges with a strip free of machine-placed parts, to hold the board by. A board file without an
-    /// outline is a draft, and one with several copies of a part is a panel: neither is looked at.
+    /// opposite edges with a strip free of machine-placed parts, to hold the board by; else fewer than two unplated
+    /// holes to locate it by. A board file without an outline is a draft, and one with several copies of a part is a
+    /// panel: neither is looked at.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -197,8 +272,13 @@ impl Check for Lay9 {
         let strip = cx.param(&META, "strip") * NM_PER_MM;
         let blocked: Vec<usize> = (0..EDGES.len()).filter(|i| near[*i].1 < strip).collect();
         let held = |pair: [usize; 2]| !pair.iter().any(|i| blocked.contains(i));
+        let holes = tooling_holes(cx, layout, cx.param(&META, "tooling_hole") * NM_PER_MM);
         if held([0, 1]) || held([2, 3]) {
-            return Vec::new();
+            return holes
+                .filter(|h| h.bare < 2)
+                .map(|h| holes_only(cx, layout, h))
+                .into_iter()
+                .collect();
         }
         let u = cx.units();
         let said: Vec<String> = blocked
@@ -217,42 +297,44 @@ impl Check for Lay9 {
                 }
             })
             .collect();
-        let holes = tooling_holes(layout, cx.param(&META, "tooling_hole") * NM_PER_MM);
-        let located = match holes {
-            0 => ", and no tooling holes",
-            1 => ", and one tooling hole only",
+        let located = match holes.map(|h| h.bare) {
+            Some(0) => ", and no tooling holes",
+            Some(1) => ", and one tooling hole only",
             _ => "",
         };
+        let mut out = cx
+            .finding(&META)
+            .subject(Subject::Board(cx.board_id))
+            .related_parts(blocked.iter().map(|i| near[*i].0))
+            .message(format!(
+                "no two opposite edges free for the assembly line, and no panel rails planned: {}{located}",
+                and_list(&said)
+            ))
+            .fact(
+                "strip",
+                u.len(strip.round() as i64),
+                cx.param_source(&META, "strip"),
+            )
+            .fact(
+                "assembly",
+                "machine",
+                cx.param_source(&lay_8::META, "assembly"),
+            );
+        if let Some(holes) = holes {
+            out = out.fact(
+                "tooling holes",
+                holes.bare,
+                Provenance::Board {
+                    file: layout.file.clone(),
+                },
+            );
+        }
         vec![
-            cx.finding(&META)
-                .subject(Subject::Board(cx.board_id))
-                .related_parts(blocked.iter().map(|i| near[*i].0))
-                .message(format!(
-                    "no two opposite edges free for the assembly line, and no panel rails planned: {}{located}",
-                    and_list(&said)
-                ))
-                .fact(
-                    "strip",
-                    u.len(strip.round() as i64),
-                    cx.param_source(&META, "strip"),
-                )
-                .fact(
-                    "assembly",
-                    "machine",
-                    cx.param_source(&lay_8::META, "assembly"),
-                )
-                .fact(
-                    "tooling holes",
-                    holes,
-                    Provenance::Board {
-                        file: layout.file.clone(),
-                    },
-                )
-                .fix(
-                    "plan a panel with rails, tooling holes and fiducials and set panel = \"planned\", or keep the \
-                     strip along two opposite edges free",
-                )
-                .build(),
+            out.fix(
+                "plan a panel with rails, tooling holes and fiducials and set panel = \"planned\", or keep the \
+                 strip along two opposite edges free",
+            )
+            .build(),
         ]
     }
 }
@@ -307,13 +389,41 @@ mod tests {
     }
 
     #[test]
-    fn quiet_with_a_plan_or_free_edges() {
-        for (key, value) in [("LAY-9.panel", "planned"), ("LAY-9.strip", "1")] {
-            let mut opts = with_project(SCHEMATIC);
-            opts.config.set_text(key, value).unwrap();
-            let found = fingerprints_with(&super::Lay9, SCHEMATIC, &opts);
-            assert!(found.is_empty(), "{key} = {value}: {found:?}");
-        }
+    fn quiet_with_a_plan() {
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.set_text("LAY-9.panel", "planned").unwrap();
+        let found = fingerprints_with(&super::Lay9, SCHEMATIC, &opts);
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    // The same board with a strip that two edges keep free, which leaves the missing holes
+    #[test]
+    fn free_edges_and_no_holes() {
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.set_text("LAY-9.strip", "1").unwrap();
+        let report = report_with(&super::Lay9, SCHEMATIC, &opts);
+        assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
+        let message = &report.findings[0].message;
+        assert!(message.starts_with("no unplated hole"), "{message}");
+    }
+
+    // A 50 by 40 mm board with R1 in the middle: H1 is an unplated hole of 1.5 mm, H2 a plated one of 3.2 mm, and the
+    // pegs of J1 are two unplated holes in a footprint with pads. H3 is an unplated hole of 1.1 mm.
+    const HOLES: &str = "lay-9_one_tooling_hole";
+
+    #[test]
+    fn one_hole_that_serves() {
+        let mut opts = with_project(HOLES);
+        opts.config.set_text("LAY-9.tooling_hole", "1.2").unwrap();
+        let report = report_with(&super::Lay9, HOLES, &opts);
+        assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
+        let message = &report.findings[0].message;
+        assert!(message.starts_with("only one unplated hole"), "{message}");
+        assert!(message.contains("plated mounting holes"), "{message}");
+        // With the default H3 is the second
+        opts.config.set_text("LAY-9.tooling_hole", "1").unwrap();
+        let found = fingerprints_with(&super::Lay9, HOLES, &opts);
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

@@ -296,6 +296,19 @@ pub fn pad_copper(pad: &Pad) -> Vec<Vec<P>> {
     out
 }
 
+/// The rim of a pad's hole on the board, mm, round or oblong; `None` for a pad without a hole
+pub fn pad_hole(pad: &Pad) -> Option<Vec<P>> {
+    let drill = pad.drill.filter(|d| d.x > 0 && d.y > 0)?;
+    let (w, h) = (len(drill.x), len(drill.y));
+    let rim = rect_points(w, h, w.min(h) / 2.0, [0.0; 4]);
+    let at = mm(pad.at);
+    let place = |p: P| {
+        let r = rotate(p, pad.rotation);
+        [r[0] + at[0], r[1] + at[1]]
+    };
+    Some(rim.into_iter().map(place).collect())
+}
+
 /// The points of a drawn shape, mm, and whether they close to an outline
 pub fn shape_points(geom: &Geom) -> (Vec<P>, bool) {
     match geom {

@@ -48,6 +48,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-23: silk lines over open vias, silk thinner than `line_width`, and designators nearer to another part (LAY-23).
 - LIB-9: a through-hole part that also goes in shifted, with a lead in a free hole beside it (LIB-9).
 - LAY-46: a lead of the 3D model that does not fit its hole, or ends inside the board (LAY-46).
+- The project file states where a flex board bends and its stiffeners, in `[bends]` and `[stiffeners]` (CFG-2).
+- LAY-40: parts, vias, stiffeners, slanted or stepped tracks in a flex bend, and a radius too small (LAY-40).
+- LAY-14: nets by the voltage between them (IPC-2221), barriers inside the board, and the way round cutouts (LAY-14).
+- LAY-9: fewer than two unplated tooling holes on a board with free edges; holes count from 1 mm (LAY-9).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
