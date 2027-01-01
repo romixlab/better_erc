@@ -223,4 +223,13 @@ mod tests {
             "{found:?}"
         );
     }
+
+    /// U1's two supplies of the unused USB transceiver are flagged, U2's are connected
+    #[test]
+    fn supplies_of_an_unused_function() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Wire9, "wire-9_unused_usb_supplies"),
+            ["WIRE-9:part U1|pin U1.3|pin U1.4"]
+        );
+    }
 }

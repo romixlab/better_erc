@@ -22,6 +22,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LIB-11 reports an N-channel or NPN symbol for a P-channel or PNP part, and the reverse (LIB-11).
 - A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
 - NAME-12 reports the copies of a reused sheet as one finding, and designators without the sheet's suffix (NAME-12).
+- WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
 
 ### Fixed
 

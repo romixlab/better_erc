@@ -14,3 +14,16 @@ doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
 names = ["PB7", "SWCLK", "TCK"]
 reset = "high_z"
 doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
+
+# The supplies of the USB transceiver, which the chip needs with USB unused too
+[[part.required]]
+pins = ["VDDUTMII"]
+kind = "tie"
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1945, also with USB unused"
+
+[[part.required]]
+pins = ["VDDUTMIC"]
+kind = "tie"
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1946, also with USB unused"

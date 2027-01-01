@@ -12,11 +12,11 @@
 
 **Looks at.** No-connect flags on pins with nothing else on their net, and what the part data says of those pins.
 
-**What it catches.** A no-connect flag on a pin that the datasheet requires to be connected: an unused CMOS input, a mode or test pin that must be tied to GND, a second supply pin, an exposed pad that is the ground connection.
+**What it catches.** A no-connect flag on a pin that the datasheet requires to be connected: an unused CMOS input, a mode or test pin that must be tied to GND, a second supply pin, the supply of a function that the board does not use but the chip needs all the same, an exposed pad that is the ground connection.
 
 **Why it matters.** The flag makes ERC quiet, so the open pin passes every automated check. An unused logic input floats and draws shoot-through current or oscillates; a TEST pin left open may enter a factory mode; an exposed pad that carries ground (many QFN regulators and RF parts) leaves the part with no ground or no heat path.
 
-**Example.** A 74LVC2G08 using one gate, the other gate's inputs flagged no-connect: they float, the unused gate toggles with noise and adds milliamps of supply current. A DRV8833 with its exposed pad flagged: it is the ground and thermal pad, the part overheats at a fraction of its rating.
+**Example.** A 74LVC2G08 using one gate, the other gate's inputs flagged no-connect: they float, the unused gate toggles with noise and adds milliamps of supply current. A DRV8833 with its exposed pad flagged: it is the ground and thermal pad, the part overheats at a fraction of its rating. A SAM E70 on a board without USB, its VDDUTMII and VDDUTMIC flagged: the datasheet wants both connected even then.
 
 **How to check.** A flagged pin is a finding when the part data ties it to a net (ground pins, exposed pads), names it as the supply of other pins, or forbids to leave it open and the part has no pull inside. One finding per part and reason. A flagged pin that is connected all the same is `WIRE-7`; an open control input that another check reports (a mode pin, a chip select, a strap) is left to that check.
 
