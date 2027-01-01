@@ -1,0 +1,85 @@
+# What better_erc finds on drv-22_parallel_leds.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-22_parallel_leds"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D11", "part D12", "part D13", "part D14", "part D15", "part D16", "part D18", "part D19", "part D2", "part D20", "part D21", "part D22", "part D3", "part D4", "part D5", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D17", "part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-8"
+subjects = ["net +5V", "net GND", "part D17"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DRV-17"
+subjects = ["part D18"]
+
+[[finding]]
+check = "DRV-17"
+subjects = ["part D19"]
+
+[[finding]]
+check = "DRV-22"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "DRV-22"
+subjects = ["part D10", "part D11", "part D12", "part D13"]
+
+[[finding]]
+check = "DRV-22"
+subjects = ["part D3", "part D4", "part D5", "part D6"]
+
+[[finding]]
+check = "DRV-22"
+subjects = ["part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board drv-22_parallel_leds"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

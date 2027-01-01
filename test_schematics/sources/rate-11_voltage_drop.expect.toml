@@ -1,0 +1,150 @@
+# What better_erc finds on rate-11_voltage_drop.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3", "part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8", "net /VPP_1", "net /VPP_2", "net /VPP_3", "net /VPP_5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VDD_LOGIC"]
+
+[[finding]]
+check = "DBG-5"
+subjects = ["part U6", "pin U6.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U6.4"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VPP_1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VPP_2"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VPP_3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VPP_5"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +1V8", "net /VPP_1", "part FB1"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +1V8", "net /VPP_2", "part FB2"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +1V8", "net /VPP_3", "part FB3"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +1V8", "net /VPP_5", "part FB5"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["part U6"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /EN", "part U6"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net /VPP_5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part FB3", "part FB5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J1.1"]
+
+[[finding]]
+check = "RATE-11"
+subjects = ["net /VDD_LOGIC", "part U4"]
+
+[[finding]]
+check = "RATE-11"
+subjects = ["net /VPP_1", "part U1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board rate-11_voltage_drop"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VDD_LOGIC"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VPP_1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VPP_2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VPP_3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VPP_5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

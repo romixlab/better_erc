@@ -29,6 +29,15 @@ check = "DBG-4"
 subjects = ["net +3V3"]
 
 [[finding]]
+check = "PAS-43"
+subjects = ["part C23"]
+confidence = "candidate"
+
+[[finding]]
+check = "PAS-43"
+subjects = ["part C8"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +24V"]
 

@@ -1,0 +1,37 @@
+# What better_erc finds on conn-18_keyed_power.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-18_keyed_power"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J2", "part J3"]
+
+[[finding]]
+check = "CONN-18"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-18"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board conn-18_keyed_power"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

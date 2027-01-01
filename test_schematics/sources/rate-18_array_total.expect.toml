@@ -1,0 +1,159 @@
+# What better_erc finds on rate-18_array_total.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1", "part M11", "part M12", "part M13", "part M14", "part M15", "part M16", "part M2", "part M3", "part M4", "part M5", "part M6", "part M7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M11_LOW", "pin U2.16"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M12_LOW", "pin U2.15"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M13_LOW", "pin U2.14"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M14_LOW", "pin U2.13"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M15_LOW", "pin U2.12"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M16_LOW", "pin U2.11"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M1_LOW", "pin U1.16"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M2_LOW", "pin U1.15"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M3_LOW", "pin U1.14"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M4_LOW", "pin U1.13"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M5_LOW", "pin U1.12"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M6_LOW", "pin U1.11"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /M7_LOW", "pin U1.10"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_1", "pin U1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_2", "pin U1.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_3", "pin U1.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_4", "pin U1.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_5", "pin U1.5"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_6", "pin U1.6"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1_7", "pin U1.7"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_1", "pin U2.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_2", "pin U2.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_3", "pin U2.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_4", "pin U2.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_5", "pin U2.5"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_6", "pin U2.6"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2_7", "pin U2.7"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part M11", "part M7"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rate-18_array_total"]
+
+[[finding]]
+check = "RATE-18"
+subjects = ["part U1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

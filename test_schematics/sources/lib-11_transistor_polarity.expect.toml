@@ -1,0 +1,49 @@
+# What better_erc finds on lib-11_transistor_polarity.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /CTRL", "pin Q1.1", "pin Q2.1", "pin Q3.1", "pin Q4.2", "pin Q4.5", "pin Q5.1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /CTRL", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /CTRL", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /CTRL", "part Q5"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lib-11_transistor_polarity"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]

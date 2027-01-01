@@ -1,0 +1,137 @@
+# What better_erc finds on clk-10_function_clocks.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net VBUS", "part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board clk-10_function_clocks"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y6"]
+
+[[finding]]
+check = "CLK-10"
+subjects = ["part U3", "part Y3"]
+
+[[finding]]
+check = "CLK-10"
+subjects = ["part U4", "part Y4"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-5"
+subjects = ["net /USB4_DM", "net /USB4_DP", "part U4"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net VBUS", "part J1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J4.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J4.1"]
+
+[[finding]]
+check = "RAIL-19"
+subjects = ["net +3V3", "pin U2.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board clk-10_function_clocks"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS"]

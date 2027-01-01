@@ -76,7 +76,6 @@ confidence = "estimate"
 [[finding]]
 check = "SER-19"
 subjects = ["net /LOG_~{CS}", "pin U7.1"]
-confidence = "estimate"
 
 [[finding]]
 check = "TEST-4"

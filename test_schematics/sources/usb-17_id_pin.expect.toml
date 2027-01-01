@@ -123,6 +123,16 @@ subjects = ["net /ID_7", "pin U7.5"]
 also = ["IO-6"]
 
 [[finding]]
+check = "IO-3"
+subjects = ["part U21"]
+confidence = "candidate"
+
+[[finding]]
+check = "IO-3"
+subjects = ["part U81"]
+confidence = "candidate"
+
+[[finding]]
 check = "NAME-3"
 subjects = ["net /VBUS_1", "part J1"]
 

@@ -1,0 +1,133 @@
+# What better_erc finds on clk-22_spread_spectrum.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board clk-22_spread_spectrum"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U5", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X2", "part X3", "part X6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X5"]
+
+[[finding]]
+check = "CLK-22"
+subjects = ["pin U1.1"]
+
+[[finding]]
+check = "CLK-22"
+subjects = ["pin U2.1"]
+
+[[finding]]
+check = "CLK-22"
+subjects = ["pin U5.1"]
+confidence = "candidate"
+
+[[finding]]
+check = "CLK-22"
+subjects = ["pin U8.1"]
+confidence = "candidate"
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SSC_EN", "pin J1.6", "pin U7.2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3", "part U5", "part U6", "part U8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-11"
+subjects = ["net +1V8", "part C1", "part C3"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +1V8", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part X1", "part X2", "part X3", "part X5", "part X6"]
+
+[[finding]]
+check = "I2C-1"
+subjects = ["net /SCL", "net /SDA"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SCL", "pin U4.12"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SSC_EN", "pin U7.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part X3", "part X5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_X1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /OSC2"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /OSC3"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /OSC4"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /OSC6"]

@@ -1,0 +1,243 @@
+# What better_erc finds on pas-42_input_filters.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C1", "part C11", "part C13", "part C15", "part C17", "part C3", "part C5", "part C7", "part C9"]
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C10", "part C12", "part C14", "part C16", "part C18", "part C2", "part C21", "part C4", "part C6", "part C8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pas-42_input_filters"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part C22"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V", "net /IN_7"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /IN_9"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +12V", "net /IN_7", "part FB1"]
+confidence = "estimate"
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_1", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_2", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_3", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_4", "part U4"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_5", "part U5"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_6", "part U6"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_7", "part U7"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_8", "part U8"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_9", "part U9"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_1", "part U1"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_2", "part U2"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_3", "part U3"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_4", "part U4"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_6", "part U6"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_7", "part U7"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_8", "part U8"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_9", "part U9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C18", "part C21"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L12", "part L14"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board pas-42_input_filters"]
+
+[[finding]]
+check = "PAS-42"
+subjects = ["net /IN_1", "part L1"]
+
+[[finding]]
+check = "PAS-42"
+subjects = ["net /IN_2", "part L3"]
+confidence = "candidate"
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +24V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +24V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +24V", "part J2", "part U9"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pas-42_input_filters"]
+
+[[finding]]
+check = "SHORT-9"
+subjects = ["net +24V", "net /IN_9", "part D10"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_6"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /IN_9"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

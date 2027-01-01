@@ -1,0 +1,37 @@
+# What better_erc finds on name-12_reused_sheets.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board name-12_reused_sheets"]
+
+[[finding]]
+check = "NAME-12"
+subjects = ["part C1", "part R5_B"]
+
+[[finding]]
+check = "NAME-12"
+subjects = ["part C1_C", "part R1_C", "part R2_C"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net /CH1/MID", "part C1_A", "part R2_A"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net /CH2/MID", "part C1", "part R5_B"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net /CH3/MID", "part C1_C", "part R2_C"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CH1/IN", "pin R1_A.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CH2/IN", "pin R1_B.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CH3/IN", "pin R1_C.1"]

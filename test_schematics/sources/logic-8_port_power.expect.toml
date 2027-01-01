@@ -1,0 +1,125 @@
+# What better_erc finds on logic-8_port_power.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board logic-8_port_power"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_B"]
+
+[[finding]]
+check = "DBG-5"
+subjects = ["part U3", "pin U3.4"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_A", "pin U1.12"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_A", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_B", "pin U1.16"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /PWR_B", "pin U3.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /FAULT_B", "pin U4.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /FAULT_A", "part U1", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /FAULT_B", "part U1", "part U4"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /PWR_A", "part U1", "part U2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J4.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board logic-8_port_power"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /PWR_A"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /PWR_B"]
+
+[[finding]]
+check = "USB-14"
+subjects = ["part U1"]

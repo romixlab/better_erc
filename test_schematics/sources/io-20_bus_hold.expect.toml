@@ -1,0 +1,86 @@
+# What better_erc finds on io-20_bus_hold.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-20_bus_hold"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /RAW", "pin J4.2", "pin U2.2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /RAW", "pin U2.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-20"
+subjects = ["net /CABLE1", "part R1", "pin U1.47"]
+
+[[finding]]
+check = "IO-20"
+subjects = ["net /CABLE2", "part R2", "pin U1.46"]
+
+[[finding]]
+check = "LVL-14"
+subjects = ["net /LOCAL", "part U1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /LOCAL", "pin U1.41", "pin U2.4"]

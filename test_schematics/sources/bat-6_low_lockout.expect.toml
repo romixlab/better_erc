@@ -21,6 +21,11 @@ check = "BAT-6"
 subjects = ["net /CELL1", "part U3"]
 
 [[finding]]
+check = "BAT-8"
+subjects = ["part BT1"]
+confidence = "candidate"
+
+[[finding]]
 check = "BOM-1"
 subjects = ["part R19", "part R24"]
 

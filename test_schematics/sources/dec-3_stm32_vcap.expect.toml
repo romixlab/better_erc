@@ -114,6 +114,23 @@ check = "NAME-13"
 subjects = ["net +3V3"]
 
 [[finding]]
+check = "PIN-19"
+subjects = ["net /VCAP10A", "net /VCAP10B", "part U10"]
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net Net-(C1-Pad2)", "net Net-(C2-Pad2)", "part U1"]
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net Net-(C3-Pad2)", "net Net-(C4-Pad2)", "part U2"]
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net Net-(C5-Pad2)", "part U3"]
+confidence = "candidate"
+
+[[finding]]
 check = "RAIL-5"
 subjects = ["net +3V3_ISO"]
 also = ["RAIL-1"]

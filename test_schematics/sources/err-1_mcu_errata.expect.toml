@@ -1,6 +1,16 @@
 # What better_erc finds on err-1_mcu_errata.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BAT-8"
+subjects = ["part BT8"]
+confidence = "candidate"
+
+[[finding]]
+check = "BAT-8"
+subjects = ["part BT9"]
+confidence = "candidate"
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board err-1_mcu_errata"]
 

@@ -1,0 +1,122 @@
+# What better_erc finds on ana-27_stated_direction.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "ANA-11"
+subjects = ["part U2", "pin U2.5"]
+confidence = "estimate"
+
+[[finding]]
+check = "ANA-27"
+subjects = ["part R1", "part U1"]
+
+[[finding]]
+check = "ANA-27"
+subjects = ["part R2", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-27_stated_direction"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R18", "part R19"]
+
+[[finding]]
+check = "CONN-19"
+subjects = ["net +12V", "net /SHUNT1", "part J3"]
+
+[[finding]]
+check = "CONN-19"
+subjects = ["net +12V", "net /SHUNT2", "part J4"]
+
+[[finding]]
+check = "CONN-19"
+subjects = ["net +12V", "net /SHUNT3", "part J5"]
+
+[[finding]]
+check = "CONN-19"
+subjects = ["net +12V", "net /SHUNT4", "part J6"]
+
+[[finding]]
+check = "CONN-19"
+subjects = ["net +12V", "net /SHUNT5", "part J7"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J6"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J7"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +3V3", "part R15", "part R16", "part R5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R11", "part R13", "part R5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-19"
+subjects = ["net +3V3", "pin U1.5"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board ana-27_stated_direction"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

@@ -1,0 +1,140 @@
+# What better_erc finds on ana-13_separate_adc.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "ANA-13"
+subjects = ["net /OVER", "part U1"]
+
+[[finding]]
+check = "ANA-15"
+subjects = ["part R9", "part U2"]
+
+[[finding]]
+check = "ANA-17"
+subjects = ["part TH1", "pin U1.3"]
+
+[[finding]]
+check = "ANA-3"
+subjects = ["part R9", "part U2"]
+
+[[finding]]
+check = "ANA-4"
+subjects = ["net GND", "part R9"]
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J3"]
+confidence = "estimate"
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J4"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-13_separate_adc"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R9"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /CS", "pin U1.10"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CS", "pin U1.10"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /MOSI", "pin U1.11"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SCK", "pin U1.13"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /FITS", "part R3", "part R4"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /OVER", "part R1", "part R2"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +5V", "part R1", "part R2"]
+cause = "IO-16"
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +5V", "part R3", "part R4"]
+cause = "IO-16"
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R6", "part R9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board ana-13_separate_adc"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

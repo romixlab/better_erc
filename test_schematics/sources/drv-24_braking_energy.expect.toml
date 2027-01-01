@@ -1,0 +1,285 @@
+# What better_erc finds on drv-24_braking_energy.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J3"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C1", "part C3", "part C4", "part C5", "part C6", "part C7", "part C8", "part C9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-24_braking_energy"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D14", "part D15"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1", "part M2", "part M4", "part M5", "part M6", "part M7", "part M8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U3", "part U5", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-9"
+subjects = ["part D6", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V_G"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +24V", "pin U2.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +12V_C", "part U5"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V", "part U10", "part U2", "part U4"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V_A", "part U1"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V_B", "part U3"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V_E", "part U8"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +24V_G", "part U9"]
+
+[[finding]]
+check = "DRV-14"
+subjects = ["net /PH4", "part M4"]
+
+[[finding]]
+check = "DRV-14"
+subjects = ["net /PH5", "part M5"]
+
+[[finding]]
+check = "DRV-24"
+subjects = ["net +12V_C"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRV-24"
+subjects = ["net +24V_A"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRV-24"
+subjects = ["net +24V_B"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRV-24"
+subjects = ["net +24V_D"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /PH4", "part Q2", "part Q3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /PH5", "part Q4", "part Q5"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW4", "part U4"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /HI4", "pin U6.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /HI5", "pin U7.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /LI4", "pin U6.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /LI5", "pin U7.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C14", "part C9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D14", "part D6"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part M2", "part M4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R14", "part R15", "part R24", "part R4"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board drv-24_braking_energy"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +24V", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V_G"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

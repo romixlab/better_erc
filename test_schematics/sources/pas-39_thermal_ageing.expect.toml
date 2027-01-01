@@ -161,6 +161,22 @@ check = "RATE-28"
 subjects = ["part L4"]
 
 [[finding]]
+check = "RATE-6"
+subjects = ["net +5V_A", "part U1"]
+
+[[finding]]
+check = "RATE-6"
+subjects = ["net +5V_B", "part U2"]
+
+[[finding]]
+check = "RATE-6"
+subjects = ["net +5V_C", "part U3"]
+
+[[finding]]
+check = "RATE-6"
+subjects = ["net +5V_D", "part U4"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

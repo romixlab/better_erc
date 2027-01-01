@@ -81,6 +81,11 @@ check = "IO-1"
 subjects = ["net /PORT_H", "pin U4.2"]
 
 [[finding]]
+check = "IO-3"
+subjects = ["part U5"]
+confidence = "candidate"
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.1"]
 

@@ -105,7 +105,6 @@ also = ["RAIL-1"]
 [[finding]]
 check = "SER-19"
 subjects = ["net /FLASH_CS", "pin U2.1"]
-confidence = "estimate"
 
 [[finding]]
 check = "SHORT-6"

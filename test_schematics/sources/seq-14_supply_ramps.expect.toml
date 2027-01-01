@@ -1,0 +1,243 @@
+# What better_erc finds on seq-14_supply_ramps.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board seq-14_supply_ramps"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U2", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U8"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R50", "part R51", "part R70", "part R71"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U10", "part U3", "part U4", "part U6", "part U8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +12V", "pin U5.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +12V", "pin U7.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +1V8", "pin U9.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_A", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_B", "pin U11.3"]
+
+[[finding]]
+check = "DBG-9"
+subjects = ["part U11"]
+
+[[finding]]
+check = "DBG-9"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8_A"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8_E"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3_C", "part U6"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3_D", "part U8"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_C", "part U5"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_D", "part U7"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C3", "part C51", "part C71"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L5", "part L7"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R2", "part R50", "part R51", "part R70"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V2", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V", "part J2", "part U5", "part U7"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board seq-14_supply_ramps"]
+
+[[finding]]
+check = "SEQ-14"
+subjects = ["net +1V8_A", "part U1"]
+
+[[finding]]
+check = "SEQ-14"
+subjects = ["net +3V3_C", "part U6"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /EN_A"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /EN_B"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U6", "pin U6.6"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U8", "pin U8.6"]
+also = ["TEST-1"]
