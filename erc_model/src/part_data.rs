@@ -345,6 +345,9 @@ pub struct PinData {
     /// The pin whose voltage is the full scale of this ADC input, by name
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub adc_reference: Option<String>,
+    /// From power-up until firmware loads the part the output is high or low by chance
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub random_at_power_up: Option<bool>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }

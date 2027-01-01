@@ -241,6 +241,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `edge_rate_max` | The same for a datasheet that gives the input transition rate in ns/V: 20e-9 for 20 ns/V. Where the figure depends on the supply voltage, use the highest one |
 | `bus_hold` | The overdrive current of a bus-hold circuit at the input, one row per supply voltage with the lowest first: `[{ supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }]`. Use the current that certainly changes the level (IBHLO and IBHHO), the higher of the two, without a sign |
 | `adc_reference` | For an input of an ADC IC that measures from ground to its reference: the name of the pin whose voltage is the full scale. Leave it out for an input with a gain, a differential input, and a range other than the reference |
+| `random_at_power_up` | `true` for an output whose level after power-up is unknown until firmware loads the part, such as the outputs of a shift register without a reset of its output register |
 | `input_lost` | `"low"` or `"high"`: the level that an output of an isolator takes while the side of its input has no supply, or while the input is open |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
