@@ -4,6 +4,7 @@
 
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
+use crate::kicad_report::KicadReports;
 use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
@@ -583,6 +584,17 @@ impl Availability {
                     )
                 }
             }
+            Need::KicadReport => match cx.kicad_reports() {
+                Some(found) if !found.reports.is_empty() => Availability::Available,
+                Some(found) if !found.gaps.is_empty() => missing(&found.gaps.join("; ")),
+                _ if board.source.tool != "kicad" => {
+                    missing("no KiCad design: KiCad's own checks have nothing to run on")
+                }
+                Some(_) => lacks("no report of KiCad's ERC or DRC", ""),
+                None => missing(
+                    "the reports of KiCad's ERC and DRC were not read: those of a linked board are not, check that board by itself",
+                ),
+            },
             // Derating factors have defaults in code: never missing
             Need::Project(key) if key == "derating" || key.starts_with("derating.") => {
                 Availability::Available
@@ -690,6 +702,7 @@ pub struct Ctx<'a> {
     config: &'a Config,
     parts: Option<&'a PartsLock>,
     libraries: Option<&'a dyn Libraries>,
+    kicad_reports: Option<&'a KicadReports>,
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
@@ -731,6 +744,7 @@ impl<'a> Ctx<'a> {
             config,
             parts: None,
             libraries: None,
+            kicad_reports: None,
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
@@ -778,6 +792,17 @@ impl<'a> Ctx<'a> {
     pub fn with_libraries(mut self, libraries: Option<&'a dyn Libraries>) -> Ctx<'a> {
         self.libraries = libraries;
         self
+    }
+
+    /// The context with the reports of KiCad's own checks (Need::KicadReport)
+    pub fn with_kicad_reports(mut self, reports: Option<&'a KicadReports>) -> Ctx<'a> {
+        self.kicad_reports = reports;
+        self
+    }
+
+    /// The reports of KiCad's own checks (Need::KicadReport)
+    pub fn kicad_reports(&self) -> Option<&'a KicadReports> {
+        self.kicad_reports
     }
 
     /// The context of the boards `linked` tells of, joined into the one of this context

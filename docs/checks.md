@@ -261,6 +261,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="wire-16" class="berc-done"></a>🛑 `WIRE-16` Bus member, width or index mismatch · impl: mid (TOOL-3) · [📖](checks/wire/wire-16.md) <!-- 21 Oct 2026 -->
 - <a id="wire-17" class="berc-done"></a>💡 `WIRE-17` ERC or DRC rule silenced in the project file · impl: mid (TOOL-3) · [📖](checks/wire/wire-17.md) <!-- 21 Oct 2026 -->
 - <a id="wire-18" class="berc-done"></a>⚠️ `WIRE-18` Wire joining two different net names · impl: mid (NET-26) · [📖](checks/wire/wire-18.md) <!-- 30 Nov 2026 -->
+- <a id="wire-19" class="berc-done"></a>🛑 `WIRE-19` KiCad's own ERC or DRC has open errors · impl: mid (TOOL-3) · [📖](checks/wire/wire-19.md) <!-- 1 Jan 2027 -->
 
 ### ↩️ BKF - Backfeed between power domains
 - <a id="bkf-1" class="berc-in-progress"></a>🛑 `BKF-1` Rail back-powered through an IO pin · impl: hard (NET-8, NET-7) · [📖](checks/bkf/bkf-1.md) <!-- CHK-2 -->

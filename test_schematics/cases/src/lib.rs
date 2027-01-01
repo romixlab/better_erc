@@ -162,6 +162,14 @@ impl Case {
                 erc_checks::kicad_libraries::KicadLibraries::with_config(&self.dir, None),
             ));
         }
+        // Without the design's files: when a checkout wrote them says nothing of a report's age
+        let place = erc_checks::kicad_report::find::Place {
+            dir: &self.dir,
+            main: &format!("{}.kicad_sch", self.name),
+            files: &[],
+        };
+        let reports = erc_checks::kicad_report::find::of_design(place, &opts.config);
+        opts.kicad_reports = Some(std::sync::Arc::new(reports));
         Ok(opts)
     }
 

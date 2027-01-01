@@ -28,6 +28,13 @@ pub fn with_project(schematic: &str) -> RunOptions {
             crate::kicad_libraries::KicadLibraries::with_config(&case_dir(schematic), None),
         ));
     }
+    let place = crate::kicad_report::find::Place {
+        dir: &case_dir(schematic),
+        main: &format!("{schematic}.kicad_sch"),
+        files: &[],
+    };
+    let reports = crate::kicad_report::find::of_design(place, &opts.config);
+    opts.kicad_reports = Some(std::sync::Arc::new(reports));
     opts
 }
 

@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
+- `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

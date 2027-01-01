@@ -145,6 +145,8 @@ pub enum Need {
     MultiBoard,
     /// Pins that choose the boot memory at reset, from the vendor pin data (NET-12) or the straps of the part data (CFG-5)
     BootPins,
+    /// A JSON report of KiCad's own ERC or DRC on the design ([`crate::kicad_report`])
+    KicadReport,
 }
 
 impl Need {
@@ -175,6 +177,7 @@ impl Need {
             Need::Libraries => "libraries".into(),
             Need::Project(key) => format!("project file: {key}"),
             Need::MultiBoard => "multi-board".into(),
+            Need::KicadReport => "KiCad report".into(),
         }
     }
 }
@@ -205,6 +208,7 @@ impl Need {
         Need::Libraries,
         Need::MultiBoard,
         Need::BootPins,
+        Need::KicadReport,
     ];
 
     /// The name on a command line (`pin-roles`, `project:nets.voltage`)
@@ -234,6 +238,7 @@ impl Need {
             Need::Libraries => "libraries".into(),
             Need::Project(key) => format!("project:{key}"),
             Need::MultiBoard => "multi-board".into(),
+            Need::KicadReport => "kicad-report".into(),
         }
     }
 
@@ -275,6 +280,9 @@ impl Need {
                 "--set libraries.read=yes, or `read = \"yes\"` under `[libraries]` in the project file"
             }
             Need::MultiBoard => "join boards through connectors in the project file",
+            Need::KicadReport => {
+                "write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes"
+            }
             Need::Graph
             | Need::PartClasses
             | Need::Values
@@ -319,6 +327,7 @@ impl Need {
                 "a key of the better_erc project file (CFG-2), or a setting given with --set"
             }
             Need::MultiBoard => "several boards joined through connectors (NET-13)",
+            Need::KicadReport => "a JSON report of KiCad's own ERC or DRC on the design",
         }
     }
 }
