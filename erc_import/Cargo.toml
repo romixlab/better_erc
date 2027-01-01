@@ -18,7 +18,7 @@ pnp = ["dep:csv", "text"]
 # Schematic PDFs (Altium Smart PDF); hayro-syntax without its `unsafe` feature: no unsafe code of its own
 pdf = ["dep:hayro-syntax"]
 # Board files of any tool, on their own or in an archive
-ipc2581 = ["archive"]
+ipc2581 = ["archive", "text", "dep:quick-xml"]
 odb = ["archive"]
 # zip, tar and gzip unpacked in memory, in pure Rust
 archive = ["dep:zip", "dep:tar", "dep:flate2"]
@@ -34,6 +34,8 @@ csv = { version = "1.3", optional = true }
 chardetng = { version = "0.1", optional = true }
 encoding_rs = { version = "0.8", optional = true }
 hayro-syntax = { version = "0.8", default-features = false, features = ["std"], optional = true }
+# The XML of IPC-2581
+quick-xml = { version = "0.41", optional = true }
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2"], optional = true }
 tar = { version = "0.4.47", default-features = false, optional = true }
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"], optional = true }

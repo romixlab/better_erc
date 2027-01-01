@@ -64,6 +64,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-1 compares a placement file with the schematic: missing parts, strange parts, other values (LAY-1).
 - LAY-11 runs on a placement file (LAY-11).
 - The importers page lists which layout, library and test checks run on which board file (IMP-5).
+- IPC-2581 files of revision A, B and C are read as boards: layers, parts, pads, copper, holes and nets (IMP-23).
+- ODB++ files are recognised and refused with the feature that will read them (IMP-24).
 
 ### Changed
 
