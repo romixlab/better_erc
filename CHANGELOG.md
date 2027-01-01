@@ -54,6 +54,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
 - An enable held off for good is reported when parts depend on the supply (RAIL-15).
 ### Fixed
+- A line into a bus transceiver with a direction pin no longer counts as an output that reaches no input (WIRE-13).
+- A pin drawn twice on two nets is reported on its pad, also with a pin map (LIB-16).
 - RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
 - Capacitors whose common net has no ground are reported (DEC-14).
 - A gas tube or varistor straight beside a TVS that clamps first is reported (RATE-32).
