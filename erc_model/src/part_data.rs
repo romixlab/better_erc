@@ -348,6 +348,9 @@ pub struct PinData {
     /// From power-up until firmware loads the part the output is high or low by chance
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub random_at_power_up: Option<bool>,
+    /// A pulse that the pin drives while the part powers up
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub power_up_glitch: Option<Glitch>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }
@@ -1242,6 +1245,16 @@ pub struct PadNames {
     /// The pin name by pad number, an active low one with its overbar (`~{OE}`)
     pub names: BTreeMap<String, String>,
     pub doc: String,
+}
+
+/// A pulse that a pin drives while its part powers up
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Glitch {
+    /// Whether the pulse is high
+    pub high: bool,
+    /// Its typical length, s
+    pub seconds: f64,
 }
 
 /// An interface that the ROM bootloader of an MCU sets up and listens on, with no firmware running

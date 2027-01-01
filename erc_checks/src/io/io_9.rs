@@ -4,13 +4,14 @@ use crate::boot::boot_6_rom::{RomPort, rom_ports};
 use crate::boot::boot_pins::{Level, Tie, level};
 use crate::conn::protect::joined;
 use crate::meta::*;
-use crate::text::{designators, pin_list};
+use crate::text::{designators, pin_list, time};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::analog::sense_pin;
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::{Drive, PinUse};
+use erc_analysis::pins::{Drive, PinUse, named_pins};
 use erc_analysis::value::format_si;
+use erc_model::part_data::{Glitch, PinData};
 use erc_model::{NetId, PartClass, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -47,6 +48,13 @@ static META: CheckMeta = CheckMeta {
             doc: "the series resistance that keeps the current small enough when the bootloader and another output drive one line",
             choices: &[],
         },
+        Param {
+            name: "glitch_min",
+            default: 1e-6,
+            unit: "s",
+            doc: "the shortest pulse at power-up that is taken to switch a transistor or a part on",
+            choices: &[],
+        },
     ],
 };
 
@@ -56,7 +64,8 @@ impl Check for Io9 {
     }
 
     /// The control inputs that a resistor holds low until firmware runs, on the line of a pin that the ROM bootloader
-    /// of an MCU drives high while it looks for a host, and the outputs of other parts that drive such a line all the time
+    /// of an MCU drives high while it looks for a host, and the outputs of other parts that drive such a line all the time. Also
+    /// those inputs on a pin that its part drives high for a moment at power-up.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut seen = BTreeSet::new();
         let mut out = Vec::new();
@@ -68,11 +77,75 @@ impl Check for Io9 {
                 }
             }
         }
+        for (pin, data, glitch) in glitches(cx) {
+            if seen.insert(pin) {
+                out.extend(pulsed(cx, pin, data, glitch));
+            }
+        }
         out
     }
 }
 
+/// The pins that drive a high pulse long enough to matter while their part powers up
+fn glitches<'c>(cx: &'c Ctx) -> Vec<(PinId, &'c PinData, &'c Glitch)> {
+    let shortest = cx.param(&META, "glitch_min");
+    let mut out = Vec::new();
+    for (part, entry) in &cx.part_data().entries {
+        if !cx.fitted(*part) {
+            continue;
+        }
+        for data in &entry.data.pins {
+            let glitch = data.power_up_glitch.as_ref();
+            let Some(glitch) = glitch.filter(|g| g.high && g.seconds >= shortest) else {
+                continue;
+            };
+            let pins = named_pins(cx.view(), *part, &data.names);
+            out.extend(pins.into_iter().map(|pin| (pin, data, glitch)));
+        }
+    }
+    out.sort_by_key(|(pin, ..)| *pin);
+    out
+}
+
+/// The control inputs that a resistor holds low, on a pin that pulses high at power-up
+fn pulsed(cx: &Ctx, pin: PinId, data: &PinData, glitch: &Glitch) -> Option<Finding> {
+    let b = cx.board();
+    let (net, pull, inputs) = held_low(cx, pin)?;
+    let who = pin_list(cx, &[pin]);
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Warning)
+            .net(net)
+            .pin(pin)
+            .related_pins(inputs.iter().copied())
+            .related_parts(pull.parts.iter().copied())
+            .message(format!(
+                "{who} drives {} high for about {} while it powers up, against {}: {} switches for that time",
+                b.net(net).name,
+                time(glitch.seconds),
+                designators(cx, pull.parts.iter().copied()),
+                pin_list(cx, &inputs),
+            ))
+            .fact(
+                format!("{} at power-up", b.pin_name(pin)),
+                format!("high for {}", time(glitch.seconds)),
+                Provenance::Datasheet {
+                    doc: data.doc.clone(),
+                },
+            )
+            .fix("move the control to a pin without a pulse at power-up, or make its high level the harmless one")
+            .build(),
+    )
+}
+
 fn against_the_pull(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
+    let (net, pull, inputs) = held_low(cx, pin)?;
+    Some(finding(cx, port, pin, net, &pull, &inputs))
+}
+
+/// The net of `pin` when a resistor holds it low, with that resistor and the control inputs of other parts that a high
+/// level of the pin reaches all the same
+fn held_low(cx: &Ctx, pin: PinId) -> Option<(NetId, Tie, Vec<PinId>)> {
     let net = connected(cx, pin)?;
     if cx.power().is_power_net(net) {
         return None;
@@ -84,7 +157,12 @@ fn against_the_pull(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
     }
     let pull = Level::strongest(&held.down)?;
     let inputs = control_inputs(cx, &held, pin, pull.ohms?);
-    (!inputs.is_empty()).then(|| finding(cx, port, pin, net, pull, &inputs))
+    let pull = Tie {
+        to: pull.to,
+        parts: pull.parts.clone(),
+        ohms: pull.ohms,
+    };
+    (!inputs.is_empty()).then_some((net, pull, inputs))
 }
 
 /// The outputs of other parts that `pin` fights while the bootloader drives it high
@@ -285,6 +363,14 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn controls_on_pins_that_pulse_at_power_up() {
+        // GPIO18 of U1 on the gate of Q1, which R1 holds low. Right: GPIO10 on the gate of Q2, whose pulse is low and
+        // lasts 5 ns, and GPIO18 of U2 on the gate of the P-channel Q3, which R3 holds high
+        let found = crate::testing::fingerprints(&super::Io9, "io-9_power_up_pulse");
+        assert_eq!(found, ["IO-9:net /HEATER|pin U1.18"], "{found:?}");
     }
 
     #[test]

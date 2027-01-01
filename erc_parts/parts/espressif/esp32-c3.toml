@@ -9,3 +9,13 @@ match = ["ESP32-C3", "ESP32-C3F*"]
 [part.figures]
 clock_tolerance_max = { max = 10e-6, doc = "ESP32-C3-HDG section 1.3.5 p. 11" }
 low_speed_esr = { max = 70e3, doc = "ESP32-C3-HDG section 1.3.5 p. 12" }
+
+[[part.pin]]
+names = ["GPIO18", "IO18"]
+power_up_glitch = { high = true, seconds = 50e-6 }
+doc = "ESP32-C3-HDG table 6 p. 14"
+
+[[part.pin]]
+names = ["MTCK", "GPIO6", "IO6", "MTDO", "GPIO7", "IO7", "GPIO10", "IO10", "U0RXD"]
+power_up_glitch = { high = false, seconds = 5e-9 }
+doc = "ESP32-C3-HDG table 6 p. 14"

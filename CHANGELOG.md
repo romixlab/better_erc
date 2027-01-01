@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Part data gives the ROM bootloader pins of 37 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
+- `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
 - Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.
 - `IO-4` and `IO-5` find half bridges and bus switches that pulls turn on, and random shift register outputs.
 - `LOGIC-2` suggests a series resistor where a button or interrupt reaches ports of two controllers.

@@ -24,6 +24,8 @@
 
 An output of another part fights the bootloader if it is push-pull, less than `series_min` away, and nothing can turn it off: the part has no enable, output enable, reset or chip select, and its supply is known and not switched. The output of an amplifier is left out. An input without a pull is left to `IO-3` and `IO-11`. Not covered: the pins of a factory test or of a fault state, and controllers without this part data.
 
+Some controllers drive a pin for a moment while they power up. Where the part data gives the pulse (`power_up_glitch`), a high one of at least `glitch_min` (1 µs, a chosen value) on a control input that a resistor holds low is a warning. GPIO18 of an ESP32-C3 is high for about 50 µs (hardware design guidelines, table 6). Its other pulses are low and last 5 ns, too short for most loads.
+
 **Fix.** Move the control to a pin the ROM leaves alone, or make the bootloader's level the harmless one.
 
 **References.** AN2606 §4.3, Table 112; STM32G0B1 datasheet §3.5 (bootloader configures GPIOs out of high-Z) [st.com/stm32g0b1re.pdf](https://www.st.com/resource/en/datasheet/stm32g0b1re.pdf).

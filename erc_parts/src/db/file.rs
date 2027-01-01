@@ -850,6 +850,10 @@ impl Problems<'_> {
         if pin.adc_reference.as_ref().is_some_and(empty) {
             self.add(format!("{key}.adc_reference"), "a pin name is empty");
         }
+        let is_length = |seconds: f64| seconds.is_finite() && seconds > 0.0;
+        if pin.power_up_glitch.as_ref().is_some_and(|g| !is_length(g.seconds)) {
+            self.add(format!("{key}.power_up_glitch"), "seconds is not above zero");
+        }
     }
 
     /// Named pins, and a current and a voltage above zero
