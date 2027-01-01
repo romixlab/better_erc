@@ -4,6 +4,7 @@ use crate::meta::*;
 use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
 use erc_analysis::fab_list::{self, FabList, ListKind, ListRow};
+use erc_analysis::value;
 use erc_model::class::PartClass;
 use erc_model::layout::{Footprint, Side};
 use erc_model::{PartId, Provenance, Subject, Value, View, natural_cmp};
@@ -341,19 +342,20 @@ fn wrong_sides(m: &Mounted, lists: &Lists) -> Option<Finding> {
 fn other_values(m: &Mounted, lists: &Lists) -> Option<Finding> {
     let (cx, b) = (m.cx, m.cx.board());
     let differs = |p: PartId, listed: &str| -> Option<String> {
-        let unit = b.part(p).value.resolve()?.value.quantity()?.unit;
+        // A bare `10k` has the unit of the part's class
+        let unit = cx.values().get(p).unit?;
         let there = Value::read(listed, Some(unit)).value.quantity()?;
         let mut drawn = None;
         for view in &m.views {
-            let text = view.value_text(p)?;
-            let here = Value::read(text, Some(unit)).value.quantity()?;
-            let larger = here.value.abs().max(there.value.abs());
-            if here.unit != there.unit || (here.value - there.value).abs() <= larger * SAME_VALUE {
+            let read = value::read(*view, p, Some(unit));
+            let here = read.value?;
+            let larger = here.abs().max(there.value.abs());
+            if read.unit != Some(there.unit) || (here - there.value).abs() <= larger * SAME_VALUE {
                 return None;
             }
-            drawn.get_or_insert(text);
+            drawn.get_or_insert(read.text);
         }
-        drawn.map(str::to_owned)
+        drawn
     };
     let mut wrong: Vec<(PartId, String, String, &str)> = Vec::new();
     for p in cx.components() {
