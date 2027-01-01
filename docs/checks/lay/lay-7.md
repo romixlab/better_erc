@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** graph, part classes, layout, board pads, board nets, board silk.
+**Data it needs:** graph, part classes, layout, board pads, board nets, board silk, board texts.
 
 <!-- berc:facts-end -->
 
@@ -52,6 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
 ```
 
-LAY-7 also fires on the test schematics of other checks: `lay-2_areas`, `test-7_small_and_close_points`, `test-7_tall_parts`, `test-8_pogo_needles`.
+LAY-7 also fires on the test schematics of other checks: `lay-28_pair_lengths`, `lay-2_areas`, `lay-36_closed_pads`, `lay-45_stubs`, `test-7_bodies_and_vias`, `test-7_small_and_close_points`, `test-7_tall_parts`, `test-8_pogo_needles`.
 
 <!-- berc:generated-end -->

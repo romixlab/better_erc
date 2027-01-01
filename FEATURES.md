@@ -35,6 +35,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IMP-20 STEP models](features/imp/IMP-20-step-models.md): STEP models (AP203, AP214, AP242) into parts, faces and edges in mm, with measurements.
 - ✅ [IMP-21 Footprint 3D model entries](features/imp/IMP-21-footprint-3d-model-entries.md): Footprint 3D model entries (`(model ...)`) and their path resolution.
 - ✅ [IMP-22 SPICE netlists](features/imp/IMP-22-spice-netlists.md): SPICE `.subckt` with `.model`, `.param`, includes and behavioural sources as circuits, ngspice syntax first.
+- 🚧 [IMP-23 IPC-2581](features/imp/IMP-23-ipc-2581.md): Boards of any tool from IPC-2581 files: layers, stackup, copper, drills, nets and parts.
 - 🚧 [IMP-24 ODB++](features/imp/IMP-24-odb.md): Boards of any tool from ODB++ jobs: layers, stackup, copper, drills, nets and parts.
 - ✅ [IMP-25 KiCad board without its schematic](features/imp/IMP-25-kicad-board-alone.md): A lone .kicad_pcb gives parts, pins and nets, so the checks that need them run.
 - ✅ [IMP-26 Schematic with a board file of another tool](features/imp/IMP-26-schematic-with-a-board-file.md): `berc check DESIGN --board FILE` joins a schematic or netlist with a board from an exchange or placement file.

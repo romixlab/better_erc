@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3, CFG-2 |
-
-**Missing:** tooling holes alone, when two opposite edges are free.
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3, CFG-2 |
 
 **Data it needs:** graph, part classes, layout, board pads, board outline, project file: LAY-8.assembly.
 
@@ -36,7 +34,7 @@ Set them in the project file under `[checks."LAY-9"]`, or for one run with `--se
 |---|---|---|
 | `LAY-9.panel` | `open` | whether panel rails are planned for the board, by its own panel file, the fab or the assembler |
 | `LAY-9.strip` | 5 mm | how wide a strip along two opposite edges the assembly line needs free of parts |
-| `LAY-9.tooling_hole` | 1.5 mm | diameter from which an unplated hole can locate the board in a fixture |
+| `LAY-9.tooling_hole` | 1 mm | diameter from which an unplated hole can locate the board in a fixture |
 
 ## Test schematics
 
@@ -57,6 +55,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             assembly = machine (project lay-9_no_free_edges.berc.toml checks.LAY-8.assembly)
                             tooling holes = 0 (pcb lay-9_no_free_edges.kicad_pcb)
                             fix: plan a panel with rails, tooling holes and fiducials and set panel = "planned", or keep the strip along two opposite edges free
+```
+
+### `lay-9_one_tooling_hole`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-9_one_tooling_hole](../../assets/schematics/lay-9_one_tooling_hole.svg#only-light){ width="460" }
+![The test schematic lay-9_one_tooling_hole](../../assets/schematics/lay-9_one_tooling_hole-dark.svg#only-dark){ width="460" }
+</div>
+
+```text
+  suggestion LAY-9 #haj     only one unplated hole to locate the board by in a fixture, and no panel rails planned: two are needed; the plated mounting holes do not serve, as their size varies with the plating
+                            board lay-9_one_tooling_hole
+                            tooling holes = 1 (pcb lay-9_one_tooling_hole.kicad_pcb)
+                            smallest tooling hole = 1.2 mm (project lay-9_one_tooling_hole.berc.toml checks.LAY-9.tooling_hole)
+                            assembly = machine (project lay-9_one_tooling_hole.berc.toml checks.LAY-8.assembly)
+                            fix: add two unplated round holes in opposite corners, or plan a panel with rails and tooling holes and set panel = "planned"
 ```
 
 <!-- berc:generated-end -->

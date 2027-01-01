@@ -93,4 +93,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:003899917e11d563
 ```
 
+LIB-18 also fires on the test schematics of other checks: `lay-12_spokes`.
+
 <!-- berc:generated-end -->

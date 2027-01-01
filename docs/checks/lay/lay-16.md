@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
 
-**Missing:** vias, narrow places in pours, nets with several supplies, IPC-2152.
+**Missing:** pours on several layers that share the current, nets with several supplies, IPC-2152.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, layout, board pads, board nets, board copper, board fills, project file: nets.current.
 
@@ -43,6 +43,7 @@ Set them in the project file under `[checks."LAY-16"]`, or for one run with `--s
 | `LAY-16.rise` | 20 °C | how much warmer than the board a track may get |
 | `LAY-16.copper` | 35 µm | the thickness of the copper on layers whose thickness the board file does not state |
 | `LAY-16.neck` | 2 mm | a narrow stretch shorter than this is not judged: the wider copper at its ends cools it |
+| `LAY-16.plating` | 20 µm | the thickness of the copper in the hole of a via |
 
 ## Test schematics
 
@@ -62,7 +63,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             track widths = 0.25 mm wide on F.Cu at x 110 y 100 (pcb lay-16_narrow_supply_tracks.kicad_pcb)
                             F.Cu copper thickness = 35 µm (assumed LAY-16.copper)
                             temperature rise = 20 °C (derived LAY-16 default)
-                            current of a track = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
+                            current of the copper = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
                             /+5V_A current = 2 A (project lay-16_narrow_supply_tracks.berc.toml nets."/+5V_A".current)
                             fix: a pour, or a track 0.51 mm wide on F.Cu, along the whole way
                             input in1:a43f6eaf27075bed
@@ -72,10 +73,42 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             track widths = 0.15 mm wide on F.Cu at x 110 y 149.6 and 0.15 mm wide on F.Cu at x 110 y 150.4 (pcb lay-16_narrow_supply_tracks.kicad_pcb)
                             F.Cu copper thickness = 35 µm (assumed LAY-16.copper)
                             temperature rise = 20 °C (derived LAY-16 default)
-                            current of a track = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
+                            current of the copper = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
                             /+5V_F current = 2 A (project lay-16_narrow_supply_tracks.berc.toml nets."/+5V_F".current)
                             fix: a pour, or a track 0.51 mm wide on F.Cu, along the whole way
                             input in1:c7328de7eafd4f81
 ```
+
+### `lay-16_vias_and_pours`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-16_vias_and_pours](../../assets/schematics/lay-16_vias_and_pours.svg#only-light){ width="3059" }
+![The test schematic lay-16_vias_and_pours](../../assets/schematics/lay-16_vias_and_pours-dark.svg#only-dark){ width="3059" }
+</div>
+
+```text
+  warning    LAY-16 #sz3    /+5V_A carries up to 3 A, but between J1 and U1 it runs through a via with a hole of 0.3 mm at x 108 y 100, which carries only 1.09 A when 20 °C warmer than the board (estimate)
+                            net /+5V_A
+                            related: part J1, part U1
+                            via holes = 0.3 mm at x 108 y 100 (pcb lay-16_vias_and_pours.kicad_pcb)
+                            copper in the holes = 20 µm (assumed LAY-16.plating)
+                            temperature rise = 20 °C (derived LAY-16 default)
+                            current of the copper = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
+                            /+5V_A current = 3 A (project lay-16_vias_and_pours.berc.toml nets."/+5V_A".current)
+                            fix: 3 vias with a hole of 0.3 mm side by side where the current changes layers
+                            input in1:5a1084693c0164ed
+  warning    LAY-16 #39j    /+5V_C carries up to 3 A, but between J3 and U3 its pour on F.Cu narrows to about 0.4 mm at x 107.96 y 119.31, which carries only 1.62 A when 20 °C warmer than the board
+                            net /+5V_C
+                            related: part J3, part U3
+                            pour width = about 0.4 mm at x 107.96 y 119.31 (pcb lay-16_vias_and_pours.kicad_pcb)
+                            F.Cu copper thickness = 35 µm (pcb lay-16_vias_and_pours.kicad_pcb)
+                            temperature rise = 20 °C (derived LAY-16 default)
+                            current of the copper = I = k · ΔT^0.44 · A^0.725 (derived the formula of the IPC-2221 charts)
+                            /+5V_C current = 3 A (project lay-16_vias_and_pours.berc.toml nets."/+5V_C".current)
+                            fix: make the pour 0.9 mm wide there, or add copper on another layer with vias on both sides of the place
+                            input in1:359b3acb30307c2a
+```
+
+LAY-16 also fires on the test schematics of other checks: `lay-25_hot_switches`.
 
 <!-- berc:generated-end -->

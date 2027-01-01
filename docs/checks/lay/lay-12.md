@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** graph, part classes, layout, board pads, board nets, board zones, board drills.
+**Data it needs:** graph, part classes, layout, board pads, board nets, board fills, board drills.
 
 <!-- berc:facts-end -->
 
@@ -42,6 +42,9 @@ Set them in the project file under `[checks."LAY-12"]`, or for one run with `--s
 |---|---|---|
 | `LAY-12.drill` | 0.8 mm | hole width from which a through-hole pad counts as big; below it are thin leads, shell tabs and thermal vias |
 | `LAY-12.plane` | 200 mm² | area of one piece of a zone's copper from which it counts as a plane that draws the heat away |
+| `LAY-12.webs` | 4 mm | the most width that the spokes of one hole may have on all layers together, in copper of 35 µm; half of it in copper of 70 µm |
+| `LAY-12.copper` | 35 µm | the thickness of the copper where the board's stackup does not state it |
+| `LAY-12.rise` | 20 °C | how much the spokes of a pin may warm up by the charts of IPC-2221 at its current |
 
 ## Test schematics
 
@@ -83,6 +86,36 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             solid connection = set by the footprint (pcb lay-12_solid_pads.kicad_pcb)
                             plane = from 200 mm² (derived LAY-12 default)
                             fix: thermal relief on through-hole pads: the zone's pad connection `Reliefs for PTH`, or the pad's own setting; keep a solid joint only where the current needs it
+```
+
+### `lay-12_spokes`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-12_spokes](../../assets/schematics/lay-12_spokes.svg#only-light){ width="1307" }
+![The test schematic lay-12_spokes](../../assets/schematics/lay-12_spokes-dark.svg#only-dark){ width="1307" }
+</div>
+
+```text
+  warning    LAY-12 #8qe    J1 has too little thermal relief in total at pad 2: the spokes of pad 2 on 5 layers are as wide as 8 mm of 35 µm copper, more than 4 mm, and draw the heat of the joint away
+                            part J1
+                            related: net /GND, pin J1.2
+                            spokes = 8 mm (pcb lay-12_spokes.kicad_pcb)
+                            webs = at most 4 mm in copper of 35 µm (derived LAY-12 default)
+                            fix: fewer or narrower spokes on the inner layers, or the pad left out of planes that it does not need; the spokes that stay must carry the current of the pin
+  warning    LAY-12 #pem    J5 has too little thermal relief in total at pad 2: the spokes of pad 2 on 5 layers are as wide as 23.2 mm of 35 µm copper, more than 4 mm, and draw the heat of the joint away
+                            part J5
+                            related: net /GND, pin J5.2
+                            spokes = 23.2 mm (pcb lay-12_spokes.kicad_pcb)
+                            webs = at most 4 mm in copper of 35 µm (derived LAY-12 default)
+                            fix: fewer or narrower spokes on the inner layers, or the pad left out of planes that it does not need; the spokes that stay must carry the current of the pin
+  warning    LAY-12 #zay    J4 joins /VMAIN at pad 1 with 4 spokes, the narrowest 0.25 mm wide: by the charts of IPC-2221 all copper there carries 4.74 A at a rise of 20 °C, less than the 8 A of /VMAIN
+                            part J4
+                            related: net /VMAIN, pin J4.1
+                            spokes = 4 at 1 pads (pcb lay-12_spokes.kicad_pcb)
+                            rise = 20 °C (derived LAY-12 default)
+                            /VMAIN current = 8 A (project lay-12_spokes.berc.toml nets."/VMAIN".current)
+                            fix: wider or more spokes, or a solid joint where the soldering allows for it
+                            input in1:fa8262cd7a9c666d
 ```
 
 <!-- berc:generated-end -->

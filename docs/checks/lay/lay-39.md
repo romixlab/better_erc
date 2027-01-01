@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
+
+**Missing:** the opening from the part data or the 3D model, for a footprint that does not mark the edge of the board; the distance that a plug needs, from the part data.
+
+**Data it needs:** graph, part classes, layout, board positions, board pads, board outline.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,80 @@
 **References.** The mating drawing in the datasheet of the connector.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-39"]`, or for one run with `--set LAY-39.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-39.slack` | 1 mm | how far the board may go on in front of a connector before it is listed |
+| `LAY-39.reach` | 5 mm | how far the board goes on in front of a connector that is turned the wrong way, at least |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-39` reports on it.
+
+### `lay-39_connector_facing`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-39_connector_facing](../../assets/schematics/lay-39_connector_facing.svg#only-light){ width="2126" }
+![The test schematic lay-39_connector_facing](../../assets/schematics/lay-39_connector_facing-dark.svg#only-dark){ width="2126" }
+</div>
+
+```text
+  error      LAY-39 #eex    J2 opens into the board: 54.5 mm of board in front of it, and the edge behind it is nearer
+                            part J2
+                            board in front = 54.5 mm (pcb lay-39_connector_facing.kicad_pcb)
+                            opening = to the right of the board (pcb lay-39_connector_facing.kicad_pcb)
+                            reach = 5 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+  error      LAY-39 #md8    J5 opens into the board: 48.9 mm of board in front of it, and the edge behind it is nearer
+                            part J5
+                            board in front = 48.9 mm (pcb lay-39_connector_facing.kicad_pcb)
+                            opening = to the left of the board (project lay-39_connector_facing.berc.toml connectors.J5.opening)
+                            reach = 5 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+  error      LAY-39 #6fs    J6 opens into the board: 54 mm of board in front of it, and the edge behind it is nearer
+                            part J6
+                            board in front = 54 mm (pcb lay-39_connector_facing.kicad_pcb)
+                            opening = to the bottom of the board (pcb lay-39_connector_facing.kicad_pcb)
+                            reach = 5 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+  error      LAY-39 #w6h    J3 stands 3 mm back from the edge of the board it opens to: the plug may hit the board
+                            part J3
+                            board in front = 3 mm (pcb lay-39_connector_facing.kicad_pcb)
+                            opening = to the left of the board (pcb lay-39_connector_facing.kicad_pcb)
+                            slack = 1 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+  error      LAY-39 #6kb    J7 opens into the board: 49.5 mm of board in front of it, and the edge behind it is nearer
+                            part J7
+                            board in front = 49.5 mm (pcb lay-39_connector_facing.kicad_pcb)
+                            opening = to the top of the board (pcb lay-39_connector_facing.kicad_pcb)
+                            reach = 5 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+```
+
+### `lay-39_narrow_slots`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-39_narrow_slots](../../assets/schematics/lay-39_narrow_slots.svg#only-light){ width="2126" }
+![The test schematic lay-39_narrow_slots](../../assets/schematics/lay-39_narrow_slots-dark.svg#only-dark){ width="2126" }
+</div>
+
+```text
+  error      LAY-39 #1gn    J1 opens into the board: 39 mm of board in front of it past a narrow opening, and the edge behind it is nearer
+                            part J1
+                            board in front = 39 mm (pcb lay-39_narrow_slots.kicad_pcb)
+                            opening = to the right of the board (pcb lay-39_narrow_slots.kicad_pcb)
+                            reach = 5 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+  error      LAY-39 #17p    J2 stands 6 mm back from the edge of the board it opens to: the plug may hit the board
+                            part J2
+                            board in front = 6 mm (pcb lay-39_narrow_slots.kicad_pcb)
+                            opening = to the left of the board (pcb lay-39_narrow_slots.kicad_pcb)
+                            slack = 1 mm (derived LAY-39 default)
+                            fix: turn the connector so that its opening is at the edge of the board, or move it to the edge
+```
+
 <!-- berc:generated-end -->

@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
+
+**Data it needs:** graph, part classes, layout, board pads, board mask.
 
 <!-- berc:facts-end -->
 
@@ -27,4 +29,35 @@ Left out are parts that are drawn in copper on purpose (printed antennas, net ti
 **References.** IPC-7525, *Stencil Design Guidelines*; IPC-SM-840, *Qualification and Performance Specification of Permanent Solder Mask*.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-36` reports on it.
+
+### `lay-36_closed_pads`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-36_closed_pads](../../assets/schematics/lay-36_closed_pads.svg#only-light){ width="2332" }
+![The test schematic lay-36_closed_pads](../../assets/schematics/lay-36_closed_pads-dark.svg#only-dark){ width="2332" }
+</div>
+
+```text
+  error      LAY-36 #fsa    Fixture:R_0603_CopperOnly (R1 and R2): no opening in the solder mask over pads 1 and 2
+                            part R1, part R2
+                            mask = no opening over pads 1 and 2 (pcb lay-36_closed_pads.kicad_pcb)
+                            fix: add the mask layer of their side to these pads, and the paste layer where the oven solders them; check the margins where they have it
+  error      LAY-36 #n28    Fixture:IC_3_ClosedByMargin (U4): no opening in the solder mask over pad 2
+                            part U4
+                            mask = no opening over pad 2 (pcb lay-36_closed_pads.kicad_pcb)
+                            fix: add the mask layer of their side to these pads, and the paste layer where the oven solders them; check the margins where they have it
+  warning    LAY-36 #km5    Fixture:IC_3_OneDry (U1): no solder paste on pad 3
+                            part U1
+                            paste = no opening over pad 3 (pcb lay-36_closed_pads.kicad_pcb)
+                            fix: add the paste layer of their side to these pads, or a pad on that layer alone over each of them
+  error      LAY-36 #p803   Fixture:Conn_1x02_NoPaste (J1): no solder paste on pads 1 and 2
+                            part J1
+                            paste = no opening over pads 1 and 2 (pcb lay-36_closed_pads.kicad_pcb)
+                            fix: add the paste layer of their side to these pads, or a pad on that layer alone over each of them
+```
+
 <!-- berc:generated-end -->

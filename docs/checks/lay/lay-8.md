@@ -64,4 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: two local fiducials at opposite corners of the part
 ```
 
+LAY-8 also fires on the test schematics of other checks: `lay-9_one_tooling_hole`.
+
 <!-- berc:generated-end -->

@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
 
-**Missing:** silk on vias, text line width, text whose anchor is off the pad.
+**Missing:** silk text on vias, text whose anchor is off the pad: both need the extents of a text.
 
 **Data it needs:** graph, layout, board pads, board silk, board mask.
 
@@ -41,11 +41,40 @@ Set them in the project file under `[checks."LAY-23"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LAY-23.text_height` | 1 mm | least height of a silk text the fab prints readably |
-| `LAY-23.overlap` | 0.2 mm | length of a silk line on a pad from which it counts |
+| `LAY-23.overlap` | 0.2 mm | length of a silk line on a pad or an open via from which it counts |
+| `LAY-23.line_width` | 0.1 mm | least width of a silk line, and of the lines of a silk text, that the fab prints |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-23` reports on it.
+
+### `lay-23_silk_lines`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-23_silk_lines](../../assets/schematics/lay-23_silk_lines.svg#only-light){ width="1514" }
+![The test schematic lay-23_silk_lines](../../assets/schematics/lay-23_silk_lines-dark.svg#only-dark){ width="1514" }
+</div>
+
+```text
+  suggestion LAY-23 #wfn    2 lines and 1 text on the silk drawn thinner than 0.1 mm, down to 0.08 mm
+                            board lay-23_silk_lines
+                            related: part R3
+                            thinnest line = 0.08 mm (pcb lay-23_silk_lines.kicad_pcb)
+                            least width = 0.1 mm (derived LAY-23 default)
+                            fix: draw the silk as wide as the fab's minimum, or set line_width to what the fab prints
+                            input in1:ab89ab3b61de1eaa
+  suggestion LAY-23 #cf4    silk lines over 1 open via: the line breaks at the hole, at x 107.5 y 102.5
+                            board lay-23_silk_lines
+                            vias = x 107.5 y 102.5 (pcb lay-23_silk_lines.kicad_pcb)
+                            fix: move the silk or the via, or cover the via with solder mask
+                            input in1:ec7b7b6d1a522058
+  suggestion LAY-23 #art    designators nearer to another part than to their own: R2 (beside C1)
+                            board lay-23_silk_lines
+                            related: part C1, part R2
+                            designators = R2 (beside C1) (pcb lay-23_silk_lines.kicad_pcb)
+                            fix: move each designator beside its own part
+                            input in1:d7b2706605d1fcf7
+```
 
 ### `lay-23_silk_print`
 
@@ -79,6 +108,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:288678791addfaab
 ```
 
-LAY-23 also fires on the test schematics of other checks: `lay-10_large_pad_paste`, `lay-26_split_planes`, `lay-6_hidden_marks`, `lib-11_diode_polarity`, `lib-12_missing_courtyard`, `lib-16_pins_and_pads`, `lib-18_mirrored_footprint`, `lib-18_tabbed_footprint`, `lib-20_board_footprint`, `lib-28_no_model_shown`, `lib-31_mount_attribute`, `lib-8_chip_pads`, `test-7_tall_parts`, `test-8_pogo_needles`.
+LAY-23 also fires on the test schematics of other checks: `lay-10_large_pad_paste`, `lay-11_tight_small_parts`, `lay-15_bodies_under_screws`, `lay-22_break_off_tabs`, `lay-22_castellated_and_vents`, `lay-22_tall_parts`, `lay-26_split_planes`, `lay-27_quad_spi`, `lay-27_return_vias`, `lay-28_pair_lengths`, `lay-30_line_resistors`, `lay-30_protection_order`, `lay-35_uneven_copper`, `lay-38_bodies_by_shape`, `lay-38_bodies_in_one_place`, `lay-38_made_to_stand_over`, `lay-41_plane_edge`, `lay-43_rmii_resistors`, `lay-43_series_parts`, `lay-47_under_a_bga`, `lay-6_hidden_marks`, `lib-11_diode_polarity`, `lib-12_missing_courtyard`, `lib-16_pins_and_pads`, `lib-18_mirrored_footprint`, `lib-18_tabbed_footprint`, `lib-20_board_footprint`, `lib-28_no_model_shown`, `lib-31_mount_attribute`, `lib-8_chip_pads`, `test-7_bodies_and_vias`, `test-7_tall_parts`, `test-8_pogo_needles`.
 
 <!-- berc:generated-end -->

@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
+
+**Data it needs:** graph, part classes, layout, board pads.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +25,29 @@
 **References.** IPC-7095, *Design and Assembly Process Implementation for Ball Grid Arrays*; Altair PollEx DFM, *Placement at Reverse Side* ([help.altair.com](https://help.altair.com/Pollex/topics/pollex/verification/dfm_placement_at_reverse_side_r.htm)); CircuitNet, *BGA components on both sides* ([circuitnet.com](https://www.circuitnet.com/experts/86544.html)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-47` reports on it.
+
+### `lay-47_under_a_bga`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-47_under_a_bga](../../assets/schematics/lay-47_under_a_bga.svg#only-light){ width="2718" }
+![The test schematic lay-47_under_a_bga](../../assets/schematics/lay-47_under_a_bga-dark.svg#only-dark){ width="2718" }
+</div>
+
+```text
+  suggestion LAY-47 #8j9    straight under the balls of U1 on the top: Y1; reworking one of them heats the other
+                            part U1, part Y1
+                            package = Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm (pcb lay-47_under_a_bga.kicad_pcb)
+                            fix: move one of them, or waive the finding where the routing or the size of the board asks for the place
+                            input in1:4e55a72abaaec900
+  suggestion LAY-47 #axa    straight under the balls of U2 on the top: U3; an X-ray picture shows the balls of U3 on top of them, and reworking one package heats the other
+                            part U2, part U3
+                            package = Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm (pcb lay-47_under_a_bga.kicad_pcb)
+                            fix: move one of them, or waive the finding where the routing or the size of the board asks for the place
+                            input in1:4e55a72abaaec900
+```
+
 <!-- berc:generated-end -->

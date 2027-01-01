@@ -35,6 +35,7 @@ Set them in the project file under `[checks."LAY-18"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LAY-18.crystal_clearance` | 0.25 mm | how close to a crystal, from the edge of its pads, another signal may run with no ground between them |
+| `LAY-18.pin_distance` | 12 mm | the farthest a crystal may be from the pins of its oscillator, from pad edge to pad edge |
 
 ## Test schematics
 
@@ -79,6 +80,32 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part Y1
                             related: net /SIG, part C1
                             signals = 1 (pcb lay-18_load_capacitors.kicad_pcb)
+                            crystal_clearance = 0.25 mm (derived LAY-18 default)
+                            fix: route the signals around the crystal and its load capacitors, with a ground pour under them on the next layer
+```
+
+### `lay-18_way_to_chip`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-18_way_to_chip](../../assets/schematics/lay-18_way_to_chip.svg#only-light){ width="2389" }
+![The test schematic lay-18_way_to_chip](../../assets/schematics/lay-18_way_to_chip-dark.svg#only-dark){ width="2389" }
+</div>
+
+```text
+  suggestion LAY-18 #52b    the crystal Y1 is 20 mm from U1.4 and 20 mm from U1.3
+                            part Y1
+                            related: net /XTAL1_IN, net /XTAL1_OUT, pin U1.3, pin U1.4
+                            distance = 20 mm (pcb lay-18_way_to_chip.kicad_pcb)
+                            pin_distance = 12 mm (derived LAY-18 default)
+                            fix: move the crystal beside the pins of its oscillator
+  suggestion LAY-18 #8n9    the lines between the crystal Y2 and its chip go through vias: /XTAL2_OUT and /XTAL2_IN
+                            part Y2
+                            related: net /XTAL2_IN, net /XTAL2_OUT, pin U2.3, pin U2.4
+                            fix: keep the crystal, its lines and the chip on one side of the board, with no via between them
+  suggestion LAY-18 #je9    signals run under or beside the crystal Y3 with no ground between: a via of /SIG on F.Cu and In1.Cu
+                            part Y3
+                            related: net /SIG
+                            signals = 1 (pcb lay-18_way_to_chip.kicad_pcb)
                             crystal_clearance = 0.25 mm (derived LAY-18 default)
                             fix: route the signals around the crystal and its load capacitors, with a ground pour under them on the next layer
 ```

@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3, NET-37 |
+
+**Data it needs:** graph, layout, board pads, board nets, board copper, board fills, current fills.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +25,79 @@
 **References.** TI SPRAAR7J, *High-Speed Interface Layout Guidelines*, section 3.2 ([ti.com](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf)); NEC EMIStream, design rule check, Traces Near Plane Edge ([necam.com](https://www.necam.com/en_US/docs/34901B6B-0047-4562-B236-8CDB173167E4.pdf)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-41"]`, or for one run with `--set LAY-41.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-41.distance` | 2.286 mm | how far the middle of a fast track has to stay from the edge of its plane |
+| `LAY-41.length` | 10 mm | how much of a net may run closer to the edge than that |
+| `LAY-41.opening` | 5 mm | how far the plane has to stay away beside the track: a smaller opening is no edge |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-41` reports on it.
+
+### `lay-41_plane_edge`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-41_plane_edge](../../assets/schematics/lay-41_plane_edge.svg#only-light){ width="2949" }
+![The test schematic lay-41_plane_edge](../../assets/schematics/lay-41_plane_edge-dark.svg#only-dark){ width="2949" }
+</div>
+
+```text
+  suggestion LAY-41 #t8a    /CLK_EDGE runs along the edge of the plane beside the track for 47.5 mm, closer than 2.3 mm: the closest place is on F.Cu at x 159.7 y 101.5, 1 mm from the edge of /GND on In1.Cu
+                            net /CLK_EDGE
+                            related: net /GND
+                            fast = the clock from X1.3 (derived the outputs of the clock parts (NET-37))
+                            length at the edge = 47.5 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            from the edge = 1 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            distance = 2.3 mm (derived LAY-41 default)
+                            length = 10 mm (derived LAY-41 default)
+                            opening = 5 mm (derived LAY-41 default)
+                            fix: move the track away from the edge, or let the plane reach farther past it, with a row of ground vias along its edge
+  suggestion LAY-41 #eye    /CLK_OPENING runs along the edge of the plane beside the track for 25 mm, closer than 2.3 mm: the closest place is on F.Cu at x 144.7 y 123, 1 mm from the edge of /GND on In1.Cu
+                            net /CLK_OPENING
+                            related: net /GND
+                            fast = the clock from X3.3 (derived the outputs of the clock parts (NET-37))
+                            length at the edge = 25 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            from the edge = 1 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            distance = 2.3 mm (derived LAY-41 default)
+                            length = 10 mm (derived LAY-41 default)
+                            opening = 5 mm (derived LAY-41 default)
+                            fix: move the track away from the edge, or let the plane reach farther past it, with a row of ground vias along its edge
+  suggestion LAY-41 #0gn    /REF_N and /REF_P run along the edge of the plane beside the track for up to 17 mm, closer than 2.3 mm: the closest place is on F.Cu at x 168.4 y 133.6, 1.1 mm from the edge of /GND on In1.Cu
+                            net /REF_N, net /REF_P
+                            related: net /GND
+                            fast = the clock from X6.5 (derived the outputs of the clock parts (NET-37))
+                            length at the edge = /REF_N 17 mm, /REF_P 14.4 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            from the edge = /REF_N 1.1 mm, /REF_P 1.5 mm (pcb lay-41_plane_edge.kicad_pcb)
+                            distance = 2.3 mm (derived LAY-41 default)
+                            length = 10 mm (derived LAY-41 default)
+                            opening = 5 mm (derived LAY-41 default)
+                            fix: move the track away from the edge, or let the plane reach farther past it, with a row of ground vias along its edge
+```
+
+### `lay-41_quad_spi`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-41_quad_spi](../../assets/schematics/lay-41_quad_spi.svg#only-light){ width="1565" }
+![The test schematic lay-41_quad_spi](../../assets/schematics/lay-41_quad_spi-dark.svg#only-dark){ width="1565" }
+</div>
+
+```text
+  suggestion LAY-41 #nng    /QSPI_IO0, /QSPI_IO1 and /QSPI_SCK run along the edge of the plane beside the track for up to 32.5 mm, closer than 2.3 mm: the closest place is on F.Cu at x 117.6 y 101.2, 0.7 mm from the edge of /GND on In1.Cu
+                            net /QSPI_IO0, net /QSPI_IO1, net /QSPI_SCK
+                            related: net /GND
+                            fast = the line SCK of QSPI (QSPI) (derived the interfaces of the board (NET-28))
+                            length at the edge = /QSPI_SCK 32.5 mm, /QSPI_IO0 27.7 mm, /QSPI_IO1 26.2 mm (pcb lay-41_quad_spi.kicad_pcb)
+                            from the edge = /QSPI_SCK 0.7 mm, /QSPI_IO0 1.5 mm, /QSPI_IO1 1.9 mm (pcb lay-41_quad_spi.kicad_pcb)
+                            distance = 2.3 mm (derived LAY-41 default)
+                            length = 10 mm (derived LAY-41 default)
+                            opening = 5 mm (derived LAY-41 default)
+                            fix: move the track away from the edge, or let the plane reach farther past it, with a row of ground vias along its edge
+```
+
 <!-- berc:generated-end -->

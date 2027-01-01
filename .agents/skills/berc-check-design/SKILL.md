@@ -104,13 +104,14 @@ berc states remove [OPTIONS] <NAME>
 
 Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity.
 
-PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
+PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a board alone (.kicad_pcb, IPC-2581, ODB++), a PnP file.
 
 ```sh
 berc check [OPTIONS] [PROJECT]
 ```
 
 - `[PROJECT]`: The design: a directory or a file; default `.`
+- `--board <FILE>`: The board of the design, from a file of any tool (IPC-2581, ODB++, a placement file, a .kicad_pcb), for a schematic or netlist that comes without it; in place of the design's own board
 - `--variant <V>`: Check this variant (DNP and field overrides applied) instead of the base design
 - `--state <S>`: Only what holds in this state, by its name, or with these switches changed, each with its own --state (`berc states` lists both); switches given are checked as a state of their own
 - `--only <CAT,ID>`: Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report prints it after a finding) keeps only that finding
@@ -219,7 +220,7 @@ The last line of the numbers sums the run up:
 ```console
 $ berc check sensor_node
 ...
-1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 97 not run, 1 planned · 300 ms
+1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 119 not run, 1 planned · 300 ms
 ```
 
 Findings shown under their cause are not in the counts: `under their cause` says how many there are. A drawing fault that a sheet has at several places is one finding with the places below it, and `repeated on a sheet` counts the others. `planned` counts the checks of the catalogue that are not written yet.
@@ -332,6 +333,8 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `board-drills` | the drilled holes | import the board itself, or its IPC-2581 or ODB++ export with the drill layers |
 | `board-via-fill` | how the vias are covered and filled | set tenting, plugging, filling and capping in the board setup (KiCad 10), or state it in the fab notes |
 | `board-library` | the footprints' library names, attributes and 3D models | import the board from its own tool: exchange files do not carry library data |
+| `board-texts` | the texts of the board as characters | import the board from its own tool: many exchange files draw their texts as lines without the words |
+| `board-part-silk` | which part each shape of the silkscreen belongs to | import the board itself or its IPC-2581 export: an ODB++ job does not say it |
 | `current-fills` | every zone filled, and no fill older than the copper around it | fill all zones (B in KiCad's board editor), save the board and import it again |
 | `drawing` | labels, no-connect flags, sheet pins | import the .kicad_sch, not a netlist |
 | `geometry` | the sheets as drawn: symbol boxes, wires, text extents (NET-26) | import the .kicad_sch, not a netlist or a PDF |
@@ -344,6 +347,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `boot-pins` | pins that choose the boot memory at reset (NET-12, CFG-5) | give the MCU's full part number in its value or MPN field |
 | `kicad-report` | a JSON report of KiCad's own ERC or DRC on the design | write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes |
 | `adc-inputs` | inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5) | give the MCU's full part number in its value or MPN field, or name the inputs of an ADC as its datasheet does |
+| `schematic` | the schematic or a netlist, not the board file alone | `berc check SCHEMATIC --board FILE` joins the two |
 | `project:KEY` | a key of the better_erc project file (CFG-2), or a setting given with --set | `--set KEY=VALUE`, or the key in the project file |
 
 <!-- berc:from-end -->
@@ -366,6 +370,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).

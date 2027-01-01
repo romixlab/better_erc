@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, NET-37 |
+
+**Missing:** a protection part that the line runs through, such as a port protector in series; the way over a pour, such as a supply input on a plane.
+
+**Data it needs:** graph, part classes, values, rails, signal following, layout, board pads, board nets, board copper.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +27,81 @@
 **References.** TI SLVA680A, *ESD Protection Layout Guide*, sections 2.1 to 2.4 ([ti.com](https://www.ti.com/lit/an/slva680a/slva680a.pdf)); ST AN5686, sections 2.2 and 4 ([st.com](https://www.st.com/resource/en/application_note/an5686-pcb-layout-tips-to-maximize-esd-protection-efficiency-stmicroelectronics.pdf)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-30"]`, or for one run with `--set LAY-30.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-30.branch` | 0.5 mm | the longest track from the line to the pad of a protection part beside it |
+| `LAY-30.distance` | 15 mm | the track from the connector to the protection part from which it is listed |
+| `LAY-30.ground` | 3 mm | the track from the ground pad of a protection part to a via or a pour from which it is listed |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-30` reports on it.
+
+### `lay-30_line_resistors`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-30_line_resistors](../../assets/schematics/lay-30_line_resistors.svg#only-light){ width="2745" }
+![The test schematic lay-30_line_resistors](../../assets/schematics/lay-30_line_resistors-dark.svg#only-dark){ width="2745" }
+</div>
+
+```text
+  warning    LAY-30 #gjn    D6 comes 4.3 mm of track after R5 on /SER_IN from J4: a strike gets to R5 first
+                            part D6, part J4
+                            related: net /SER_IN, part R5
+                            track from the connector = 21.4 mm (pcb lay-30_line_resistors.kicad_pcb)
+                            branch = 0.5 mm (derived LAY-30 default)
+                            fix: place the protection part right at the connector and run each line from the contact through its pad and on to the protected part
+```
+
+### `lay-30_protection_order`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-30_protection_order](../../assets/schematics/lay-30_protection_order.svg#only-light){ width="2767" }
+![The test schematic lay-30_protection_order](../../assets/schematics/lay-30_protection_order-dark.svg#only-dark){ width="2767" }
+</div>
+
+```text
+  warning    LAY-30 #bv9    D2 comes 9.1 mm of track after U2 on /AFTER from J2: a strike gets to U2 first
+                            part D2, part J2
+                            related: net /AFTER, part U2
+                            track from the connector = 27.4 mm (pcb lay-30_protection_order.kicad_pcb)
+                            branch = 0.5 mm (derived LAY-30 default)
+                            fix: place the protection part right at the connector and run each line from the contact through its pad and on to the protected part
+  warning    LAY-30 #3w4    D3 hangs on a branch of 2.7 mm off /BRANCH between J3 and U3: the line should run through its pad
+                            part D3, part J3
+                            related: net /BRANCH, part U3
+                            track from the connector = 11.4 mm (pcb lay-30_protection_order.kicad_pcb)
+                            branch = 0.5 mm (derived LAY-30 default)
+                            fix: place the protection part right at the connector and run each line from the contact through its pad and on to the protected part
+  warning    LAY-30 #1y3    D4 on /FAR is 37.4 mm of track from J4 and only 4 mm from U4, which it protects
+                            part D4, part J4
+                            related: net /FAR, part U4
+                            track from the connector = 37.4 mm (pcb lay-30_protection_order.kicad_pcb)
+                            distance = 15 mm (derived LAY-30 default)
+                            fix: place the protection part right at the connector and run each line from the contact through its pad and on to the protected part
+  warning    LAY-30 #4n7    D8 hangs on a branch of 9.8 mm off /LINE_A and /LINE_B between J8 and U8: the line should run through its pad
+                            part D8, part J8
+                            related: net /LINE_A, net /LINE_B, part U8
+                            track from the connector = 37.7 mm (pcb lay-30_protection_order.kicad_pcb)
+                            branch = 0.5 mm (derived LAY-30 default)
+                            fix: place the protection part right at the connector and run each line from the contact through its pad and on to the protected part
+  warning    LAY-30 #v92    D5 on /LISTED is 21.4 mm of track from J5: a strike passes all of it before it is clamped
+                            part D5, part J5
+                            related: net /LISTED
+                            track from the connector = 21.4 mm (pcb lay-30_protection_order.kicad_pcb)
+                            distance = 15 mm (derived LAY-30 default)
+                            fix: move the protection part to the connector, as close as the board's rules allow
+  warning    LAY-30 #mrq    D6 reaches /GND over 6.4 mm of track before the first via or pour: each millimetre adds to the clamped voltage
+                            part D6
+                            related: net /GND
+                            track to ground = 6.4 mm (pcb lay-30_protection_order.kicad_pcb)
+                            ground = 3 mm (derived LAY-30 default)
+                            fix: put vias to the ground plane right at the ground pad of the protection part
+```
+
 <!-- berc:generated-end -->

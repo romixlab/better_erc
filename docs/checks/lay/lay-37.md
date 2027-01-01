@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3, CFG-2 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3, CFG-2 |
+
+**Missing:** the depth of blind and buried vias against their width, for which none of the fabs states a limit; pads with a shape per layer.
+
+**Data it needs:** layout, board pads, board copper, project file: LAY-37.fab.
 
 <!-- berc:facts-end -->
 
@@ -51,4 +55,90 @@ A corner drawn sharper than the tool is a warning: the board is made, and the co
 **References.** IPC-2221, *Generic Standard on Printed Board Design*; IPC-6012, *Qualification and Performance Specification for Rigid Printed Boards*; the pages of the fabs in the table; Eurocircuits, *PCB classification*, table of 7 May 2024.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-37"]`, or for one run with `--set LAY-37.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-37.fab` | `own` | the fab whose limits hold; own: only the limits set below |
+| `LAY-37.track` | 0 mm | narrowest track; 0 takes the fab's limit, as in each line below |
+| `LAY-37.gap` | 0 mm | narrowest gap between copper of two nets |
+| `LAY-37.drill` | 0 mm | smallest finished round hole |
+| `LAY-37.ring` | 0 mm | narrowest copper around a plated hole, by the drawn pad and its finished hole |
+| `LAY-37.aspect` | 0 | deepest plated through hole, as the thickness of the board over the finished width of the hole |
+| `LAY-37.web` | 0 mm | narrowest solder mask between two openings |
+| `LAY-37.corner` | 0 mm | smallest radius of an inner corner of the board's edge or of an opening in it |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-37` reports on it.
+
+### `lay-37_below_the_limits`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-37_below_the_limits](../../assets/schematics/lay-37_below_the_limits.svg#only-light){ width="1528" }
+![The test schematic lay-37_below_the_limits](../../assets/schematics/lay-37_below_the_limits-dark.svg#only-dark){ width="1528" }
+</div>
+
+```text
+  error      LAY-37 #7g2    1 copper ring below the width of 0.127 mm that PCBWay makes; the least is 0.1 mm, a via of /GND at x 125 y 118
+                            board lay-37_below_the_limits
+                            related: net /GND
+                            limit = 0.127 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.1 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: a larger pad or a smaller hole
+                            input in1:5d6beeed4bce1d2f
+  error      LAY-37 #pfb    1 track piece below the width of 0.1016 mm that PCBWay makes; the least is 0.09 mm, on F.Cu of /SIG_A at x 110 y 110
+                            board lay-37_below_the_limits
+                            related: net /SIG_A
+                            limit = 0.1016 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.09 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: widen the track, or take a fab or a service that makes it
+                            input in1:7446206e87d8605e
+  error      LAY-37 #ms1    1 web of solder mask below the width of 0.1016 mm that PCBWay makes; the least is 0.04 mm, on the top (J4) at x 130 y 121.5
+                            board lay-37_below_the_limits
+                            related: part J4
+                            limit = 0.1016 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.04 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: smaller openings in the mask or pads farther apart; where no web is wanted, one opening over both
+                            input in1:317c59b4da967449
+  error      LAY-37 #hms    1 gap between two nets below the width of 0.127 mm that PCBWay makes; the least is 0.1 mm, on F.Cu of /SIG_A and /SIG_B at x 112.32 y 110.11
+                            board lay-37_below_the_limits
+                            related: net /SIG_A, net /SIG_B
+                            limit = 0.127 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.1 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: move the copper apart, or take a fab or a service that makes the gap
+                            input in1:19bdeb8edd9c96fe
+  error      LAY-37 #bex    2 slots below the width of 0.5 mm that PCBWay makes; the least is 0.4 mm, a plated hole of /GND (J3) at x 115 y 123
+                            board lay-37_below_the_limits
+                            related: net /GND, part J3
+                            limit = 0.5 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.4 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: widen the slot, or ask the fab how it makes this one
+                            input in1:b952a20305e4ede6
+  error      LAY-37 #5bq    1 hole below the diameter of 0.2 mm that PCBWay makes; the least is 0.15 mm, a via of /GND at x 120 y 118
+                            board lay-37_below_the_limits
+                            related: net /GND
+                            limit = 0.2 mm (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 0.15 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: a wider hole, with a pad that keeps its ring around it
+                            input in1:099f0b0532085802
+  error      LAY-37 #xtx    2 holes deeper than the depth of 8 times the width that PCBWay makes; the deepest is 16 times the width, a via of /GND at x 120 y 118
+                            board lay-37_below_the_limits
+                            related: net /GND
+                            limit = 8 times the width (vendor PCBWay, https://www.pcbway.com/capabilities.html)
+                            worst = 16 times the width (pcb lay-37_below_the_limits.kicad_pcb)
+                            board thickness = 2.4 mm (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: a wider hole or a thinner board
+                            input in1:3699f871dbc775d5
+  warning    LAY-37 #za7    2 inner corners of the edge below the radius of 0.5 mm that the project file asks for; the least is no radius, at the rim of the board at x 118 y 103
+                            board lay-37_below_the_limits
+                            limit = 0.5 mm (project lay-37_below_the_limits.berc.toml checks.LAY-37.corner)
+                            worst = no radius (pcb lay-37_below_the_limits.kicad_pcb)
+                            fix: draw the radius of the tool into the corner, and see that what goes in there clears it; or widen the corner with a round relief
+                            input in1:bdeddd4269e244d4
+```
+
 <!-- berc:generated-end -->

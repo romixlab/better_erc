@@ -40,6 +40,9 @@ Set them in the project file under `[checks."LAY-10"]`, or for one run with `--s
 |---|---|---|
 | `LAY-10.area` | 4 mm² | pad area from which a pad counts as large |
 | `LAY-10.coverage` | 0.8 | share of the pad one paste opening may cover |
+| `LAY-10.stencil` | 0.1 mm | thickness of the stencil that small openings are judged for |
+| `LAY-10.area_ratio` | 0.5 | least area of an opening over the area of its walls: 0.5 for a stencil with smooth walls, 0.66 by the classic rule |
+| `LAY-10.aspect_ratio` | 1.5 | least width of an opening over the thickness of the stencil |
 
 ## Test schematics
 
@@ -78,6 +81,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             paste = 93 % of pad 3 (7.3 mm²) (pcb lay-10_large_pad_paste.kicad_pcb)
                             coverage = at most 80 % (derived LAY-10 default)
                             fix: split the opening into window panes over 50 to 70 % of the pad, or as the part's datasheet says
+```
+
+### `lay-10_small_openings`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-10_small_openings](../../assets/schematics/lay-10_small_openings.svg#only-light){ width="2328" }
+![The test schematic lay-10_small_openings](../../assets/schematics/lay-10_small_openings-dark.svg#only-dark){ width="2328" }
+</div>
+
+```text
+  suggestion LAY-10 #p5p    paste openings too small for a stencil of 0.1 mm: Fixture:Balls_0.15mm (U1) pads 1, 2 and 3, at most 0.07 mm; Fixture:Leads_0.12mm (U2) pads 1, 2 and 3, at most 0.08 mm
+                            part U1, part U2
+                            width = 0.15 mm (pcb lay-10_small_openings.kicad_pcb)
+                            area ratio = 0.37, at least 0.50 (derived LAY-10 default)
+                            aspect ratio = 1.50, at least 1.50 (derived LAY-10 default)
+                            stencil = 0.1 mm (derived LAY-10 default)
+                            fix: make the openings larger where the neighbouring pads leave room, or agree on a thinner or a stepped stencil with the assembler
 ```
 
 LAY-10 also fires on the test schematics of other checks: `lib-11_diode_polarity`, `lib-18_tabbed_footprint`, `lib-28_no_model_shown`, `lib-8_chip_pads`.

@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3 |
+
+**Missing:** the heat of parts other than linear regulators, such as switching converters and motor drivers, and the number of vias that a part's datasheet asks for.
+
+**Data it needs:** graph, part classes, layout, board pads, board nets, board copper, board fills, board drills.
 
 <!-- berc:facts-end -->
 
@@ -35,4 +39,60 @@ The check says nothing on a pad without a net, or on one that the part data want
 **References.** TI SLMA002H, *PowerPAD Thermally Enhanced Package* ([ti.com](https://www.ti.com/lit/an/slma002h/slma002h.pdf)), section 2.4. TI SNVA419C, *AN-2020 Thermal Design By Insight, Not Hindsight* ([ti.com](https://www.ti.com/lit/an/snva419c/snva419c.pdf)), table 1 and sections 3.1 and 3.2. TI SLUA271C, *QFN and SON PCB Attachment* ([ti.com](https://www.ti.com/lit/an/slua271c/slua271c.pdf)), section 3.4.1.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-33"]`, or for one run with `--set LAY-33.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-33.rise` | 40 °C | how much warmer than its surroundings an exposed pad may be by estimate |
+| `LAY-33.vias` | 5 | how many thermal vias are enough where the heat of the part is not known |
+| `LAY-33.near` | 2 mm | how far outside the pad a via may be and still count, where copper joins the two |
+| `LAY-33.far` | 100 mm² | how much copper the vias have to meet on other layers, where the heat of the part is not known |
+| `LAY-33.plating` | 17.5 µm | the thickness of the copper in the holes |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-33` reports on it.
+
+### `lay-33_exposed_pads`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-33_exposed_pads](../../assets/schematics/lay-33_exposed_pads.svg#only-light){ width="2376" }
+![The test schematic lay-33_exposed_pads](../../assets/schematics/lay-33_exposed_pads-dark.svg#only-dark){ width="2376" }
+</div>
+
+```text
+  warning    LAY-33 #zfh    the exposed pad 9 of U1 has no thermal via: at the 500 mA of /+3V3_A the part turns 850 mW into heat, and the pad gets about 167 °C warmer than its surroundings (estimate)
+                            part U1
+                            related: net /+3V3_A, net /GND
+                            thermal vias = 0 (pcb lay-33_exposed_pads.kicad_pcb)
+                            rise = at most 40 °C (derived LAY-33 default)
+                            copper in the holes = 17.5 µm (assumed LAY-33.plating)
+                            /+5V voltage = 5 V (derived voltage from the net name)
+                            /+3V3_A voltage = 3.3 V (sch lay-33_exposed_pads.kicad_sch)
+                            /+3V3_A current = 500 mA (project lay-33_exposed_pads.berc.toml nets."/+3V3_A".current)
+                            fix: an array of 0.3 mm vias at a pitch of 1 to 1.2 mm in the pad, joined without thermal relief to planes on the other layers
+                            input in1:629928d394dc7f06
+  warning    LAY-33 #zck    the exposed pad 9 of U3 has one thermal via: at the 1.2 A of /+3V3_C the part turns 2.04 W into heat, and the pad gets about 89 °C warmer than its surroundings
+                            part U3
+                            related: net /+3V3_C, net /GND
+                            thermal vias = 1 (pcb lay-33_exposed_pads.kicad_pcb)
+                            rise = at most 40 °C (derived LAY-33 default)
+                            copper in the holes = 17.5 µm (assumed LAY-33.plating)
+                            /+5V voltage = 5 V (derived voltage from the net name)
+                            /+3V3_C voltage = 3.3 V (sch lay-33_exposed_pads.kicad_sch)
+                            /+3V3_C current = 1.2 A (project lay-33_exposed_pads.berc.toml nets."/+3V3_C".current)
+                            fix: an array of 0.3 mm vias at a pitch of 1 to 1.2 mm in the pad, joined without thermal relief to planes on the other layers
+                            input in1:0cbc01f72e90d561
+  warning    LAY-33 #8az    the exposed pad 9 of U4 has no thermal via, where 4 fit; how much heat the part gives off is not stated
+                            part U4
+                            related: net /GND
+                            thermal vias = 0 (pcb lay-33_exposed_pads.kicad_pcb)
+                            usual = 4 (derived LAY-33 default)
+                            fix: an array of 0.3 mm vias at a pitch of 1 to 1.2 mm in the pad, joined without thermal relief to planes on the other layers
+                            input in1:713843907ed7d4d3
+```
+
 <!-- berc:generated-end -->

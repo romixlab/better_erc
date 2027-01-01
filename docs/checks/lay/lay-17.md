@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, NET-7 |
 
-**Missing:** routed length, the ground via, rails that `DEC-7` already reports.
+**Missing:** rails that `DEC-7` already reports.
 
 **Data it needs:** graph, part classes, rails, values, layout, board pads.
 
@@ -42,7 +42,8 @@ Set them in the project file under `[checks."LAY-17"]`, or for one run with `--s
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `LAY-17.distance` | 6 mm | the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge |
+| `LAY-17.distance` | 6 mm | the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge, and the longest track between them |
+| `LAY-17.ground_via` | 2 mm | the longest track between the ground pad of a capacitor and the ground pour or the via to it |
 
 ## Test schematics
 
@@ -64,6 +65,32 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: move a small capacitor of the rail next to the pin, on the same side of the board, with a short via to ground
 ```
 
-LAY-17 also fires on the test schematics of other checks: `lay-16_narrow_supply_tracks`.
+### `lay-17_tracks`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-17_tracks](../../assets/schematics/lay-17_tracks.svg#only-light){ width="2847" }
+![The test schematic lay-17_tracks](../../assets/schematics/lay-17_tracks-dark.svg#only-dark){ width="2847" }
+</div>
+
+```text
+  warning    LAY-17 #v1v    no decoupling capacitor on /+3V3 close to U1: U1.1 is 32.4 mm of track from C5, the nearest capacitor
+                            net /+3V3, part U1
+                            related: part C5, pin U1.1
+                            distance = at most 6 mm (derived LAY-17 default)
+                            positions = pad edge to pad edge, along the track where it says so (pcb lay-17_tracks.kicad_pcb)
+                            fix: move a small capacitor of the rail next to the pin, on the same side of the board, with a short via to ground
+  suggestion LAY-17 #44q    the track of /+3V3 reaches U3 before its decoupling capacitor: C3 behind U3.1
+                            net /+3V3, pin U3.1
+                            related: part C3, part U3
+                            order = along the tracks (pcb lay-17_tracks.kicad_pcb)
+                            fix: run the supply to the pad of the capacitor first and from there to the pin
+  warning    LAY-17 #kw3    decoupling capacitors with a long track from the ground pad to the ground pour or the via to it: C4 5.3 mm
+                            part C4
+                            ground_via = at most 2 mm (derived LAY-17 default)
+                            track = from the edge of the pad (pcb lay-17_tracks.kicad_pcb)
+                            fix: put a via to ground beside the ground pad of each of them
+```
+
+LAY-17 also fires on the test schematics of other checks: `lay-16_narrow_supply_tracks`, `lay-25_two_outputs`, `lay-27_quad_spi`.
 
 <!-- berc:generated-end -->

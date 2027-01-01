@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, NET-37 |
+
+**Missing:** the lanes of HDMI and DisplayPort against each other, whose limits depend on the bit rate.
+
+**Data it needs:** graph, part classes, values, signal following, layout, board pads, board nets, board copper.
 
 <!-- berc:facts-end -->
 
@@ -48,4 +52,81 @@ Two things are candidates, as no document sets a limit for them: the control lin
 **References.** TI SNLS484J, *DP83867IR*, 9.2.2.1.1 and RGMII timing ([ti.com](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf)); TI SNLS266E, *DP83848C*, 7.2.2.1.2; ST AN5419, SDMMC and Octo-SPI; Microchip, *SDRAM hardware aspects*, after Micron TN-46-14; TI SPRAAR7J, *High-Speed Interface Layout Guidelines*, tables A-7 and A-8 ([ti.com](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf)). Top rates: *SD Physical Layer Specification* 9.10, SDR104; JEDEC JESD84-B51, HS400; JEDEC JESD251; MIPI D-PHY 1.2; IEEE 802.3, clause 35.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-29"]`, or for one run with `--set LAY-29.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-29.rgmii` | 1.524 mm | how much the four data lines of one direction of RGMII may differ |
+| `LAY-29.rgmii_clock` | 30 mm | how much the clock of RGMII may differ from its data before the bus is listed as a candidate |
+| `LAY-29.rmii` | 50.8 mm | how much the lines of RMII or MII may differ |
+| `LAY-29.ddr_byte` | 1.27 mm | how much the data, mask and strobe of a DDR byte lane may differ |
+| `LAY-29.ddr_address` | 10.16 mm | how much an address or command line of DDR may differ from the clock |
+| `LAY-29.sd` | 10 mm | how much the data lines and the clock of SD or eMMC may differ, and the clock and CMD |
+| `LAY-29.qspi` | 10 mm | how much the data lines and the clock of Quad or Octo-SPI may differ |
+| `LAY-29.mipi` | 40 ps | how much the lanes of MIPI CSI or DSI and their clock may differ |
+| `LAY-29.bit_part` | 0.1 | which part of a bit the lines of a bus may differ by where its clock decides |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-29` reports on it.
+
+### `lay-29_bus_lengths`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-29_bus_lengths](../../assets/schematics/lay-29_bus_lengths.svg#only-light){ width="2723" }
+![The test schematic lay-29_bus_lengths](../../assets/schematics/lay-29_bus_lengths-dark.svg#only-dark){ width="2723" }
+</div>
+
+```text
+  error      LAY-29 #phw    the lines of RGMII transmit differ by 40 mm (235 ps) from U1 to U2: /RGMII_TXD3 is the longest and /RGMII_TXD0 the shortest, more than the 200 ps that its timing leaves the board
+                            net /RGMII_TXD0, net /RGMII_TXD1, net /RGMII_TXD2, net /RGMII_TXD3, net /RGMII_TX_CLK, net /RGMII_TX_CTL
+                            related: part U1, part U2
+                            longest = /RGMII_TXD3, 88 mm, 517 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /RGMII_TXD0, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            clock = /RGMII_TX_CLK, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            limit = 200 ps (datasheet RGMII timing, 1.2 ns of setup and hold at the sender and 1 ns at the receiver, as in TI SNLS484J, DP83867IR, RGMII timing)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+  suggestion LAY-29 #6eh6   the lines of CSI differ by 10 mm (59 ps) from U9 to J1: /CSI_D0_P is the longest and /CSI_CLK_P the shortest, more than 40 ps, 10 % of a bit at the top rate of the bus
+                            net /CSI_CLK_P, net /CSI_D0_P
+                            related: part J1, part U9
+                            longest = /CSI_D0_P, 58 mm, 341 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /CSI_CLK_P, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            top rate = 2500 Mbit/s for each line (datasheet MIPI D-PHY 1.2, 2.5 Gbit/s for each lane)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+  suggestion LAY-29 #98h    the lines of M address and command differ by 20 mm (118 ps) from U7 to U8: /M_A0 is the longest and /M_CK_P the shortest, more than the 10.16 mm of the layout guide
+                            net /M_A0, net /M_A1, net /M_A2, net /M_CK_P
+                            related: part U7, part U8
+                            longest = /M_A0, 68 mm, 400 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /M_CK_P, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            layout guide = 10.16 mm (datasheet Microchip SDRAM hardware aspects, after Micron TN-46-14)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+  suggestion LAY-29 #38e    the lines of M byte 0 differ by 3 mm (18 ps) from U7 to U8: /M_DQ7 is the longest and /M_DM the shortest, more than the 1.27 mm of the layout guide
+                            net /M_DM, net /M_DQ0, net /M_DQ1, net /M_DQ2, net /M_DQ3, net /M_DQ4, net /M_DQ5, net /M_DQ6, net /M_DQ7, net /M_DQS_P
+                            related: part U7, part U8
+                            longest = /M_DQ7, 51 mm, 300 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /M_DM, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            clock = /M_DQS_P, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            layout guide = 1.27 mm (datasheet Microchip SDRAM hardware aspects, after Micron TN-46-14)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+  suggestion LAY-29 #x92    the lines of QSPI differ by 56 mm (329 ps) from U5 to U6: /QSPI_IO3 is the longest and /QSPI_IO0 the shortest, more than 250 ps, 10 % of a bit at the top rate of the bus
+                            net /QSPI_IO0, net /QSPI_IO1, net /QSPI_IO2, net /QSPI_IO3, net /QSPI_SCK
+                            related: part U5, part U6
+                            longest = /QSPI_IO3, 104 mm, 612 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /QSPI_IO0, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            clock = /QSPI_SCK, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            top rate = 400 Mbit/s for each line (datasheet JEDEC JESD251, 200 MHz with two bits for each clock)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+  suggestion LAY-29 #9hb    the lines of SDRAM byte 0 differ by 100 mm (588 ps) from U10 to U11: /SDRAM_CLK is the longest and /SDRAM_DQ0 the shortest, more than 500 ps, 10 % of a bit at the top rate of the bus, the worst of 2 such groups of lines
+                            net /SDRAM_A0, net /SDRAM_A1, net /SDRAM_A2, net /SDRAM_CLK, net /SDRAM_DQ0, net /SDRAM_DQ1, net /SDRAM_DQ2, net /SDRAM_DQ3, net /SDRAM_DQ4, net /SDRAM_DQ5, net /SDRAM_DQ6, net /SDRAM_DQ7, net /SDRAM_DQM
+                            related: part U10, part U11
+                            longest = /SDRAM_CLK, 148 mm, 870 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            shortest = /SDRAM_DQ0, 48 mm, 282 ps (pcb lay-29_bus_lengths.kicad_pcb)
+                            SDRAM address and command = differ by 100 mm (588 ps) from U10 to U11: /SDRAM_CLK is the longest and /SDRAM_A0 the shortest (pcb lay-29_bus_lengths.kicad_pcb)
+                            top rate = 200 Mbit/s for each line (datasheet the fastest SDRAM with a single data rate, 200 MHz, such as ISSI IS42S16400J-5)
+                            fix: add length to the short lines; where the footprint leaves it out, state the length inside the package for each pad; where the bus runs slower, state its speed in the project file; where the controller or the other part shifts the lines by its delay settings, waive the finding with that reason
+```
+
 <!-- berc:generated-end -->

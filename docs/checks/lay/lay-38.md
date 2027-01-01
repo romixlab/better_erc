@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+| error | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3 |
+
+**Data it needs:** graph, part classes, layout, board pads, board outline.
 
 <!-- berc:facts-end -->
 
@@ -29,4 +31,105 @@ Parts that are not fitted, mounting holes, test points, net ties and footprints 
 **References.** IPC-7351B, *Generic Requirements for Surface Mount Design and Land Pattern Standard*, courtyard: the smallest area that keeps a minimum electrical and mechanical clearance around the body and the land pattern; KiCad Library Convention F5.3, courtyard layer requirements; NextPCB, *PCB Assembly DFM Guidelines*, clearances and spacing rules ([nextpcb.com](https://www.nextpcb.com/blog/pcb-assembly-dfm-guidelines)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-38"]`, or for one run with `--set LAY-38.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-38.overhang` | 0.5 mm | how far a body may reach past its pads over the edge of the board or a cutout before it is listed |
+| `LAY-38.spacing` | 0.25 mm | the least distance between two bodies that the assembler places without trouble |
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-38` reports on it.
+
+### `lay-38_bodies_by_shape`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-38_bodies_by_shape](../../assets/schematics/lay-38_bodies_by_shape.svg#only-light){ width="2715" }
+![The test schematic lay-38_bodies_by_shape](../../assets/schematics/lay-38_bodies_by_shape-dark.svg#only-dark){ width="2715" }
+</div>
+
+```text
+  error      LAY-38 #kn8    the body of one part lies on another part on the top: C3 and J1 (6.43 mm)
+                            part C3, part J1
+                            overlap = C3 and J1 (6.43 mm) (pcb lay-38_bodies_by_shape.kicad_pcb)
+                            fix: move one of the parts; for parts stacked on purpose, waive the finding
+                            input in1:83ad0279f68d4180
+  error      LAY-38 #x13    the body of one part lies on another part on the top: R1 and R2 (0.26 mm)
+                            part R1, part R2
+                            overlap = R1 and R2 (0.26 mm) (pcb lay-38_bodies_by_shape.kicad_pcb)
+                            fix: move one of the parts; for parts stacked on purpose, waive the finding
+                            input in1:373263933bffa81c
+  suggestion LAY-38 #5g2    courtyards overlap on the top, with this distance between the bodies: C1 to C2 (0.53 mm); the drawn bodies have 0.25 mm or more between them
+                            part C1, part C2
+                            between the bodies = C1 to C2 (0.53 mm) (pcb lay-38_bodies_by_shape.kicad_pcb)
+                            spacing = 0.25 mm (derived LAY-38 default)
+                            fix: move the parts apart, or draw the courtyard smaller where the assembler can place them so close
+                            input in1:eeb1e059e6e87605
+```
+
+### `lay-38_bodies_in_one_place`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-38_bodies_in_one_place](../../assets/schematics/lay-38_bodies_in_one_place.svg#only-light){ width="2715" }
+![The test schematic lay-38_bodies_in_one_place](../../assets/schematics/lay-38_bodies_in_one_place-dark.svg#only-dark){ width="2715" }
+</div>
+
+```text
+  error      LAY-38 #v3x    the body of one part lies on another part on the top: C1 and J1 (2.51 mm)
+                            part C1, part J1
+                            overlap = C1 and J1 (2.51 mm) (pcb lay-38_bodies_in_one_place.kicad_pcb)
+                            fix: move one of the parts; for parts stacked on purpose, waive the finding
+                            input in1:32fbae0ea0ba5822
+  error      LAY-38 #xzw    the body of one part lies on another part on the bottom: C2 and J2 (0.38 mm)
+                            part C2, part J2
+                            overlap = C2 and J2 (0.38 mm) (pcb lay-38_bodies_in_one_place.kicad_pcb)
+                            fix: move one of the parts; for parts stacked on purpose, waive the finding
+                            input in1:8fa0a91991e52a90
+  error      LAY-38 #5n7    pads lie over a cutout or past the edge of the board: R3 (0.63 mm)
+                            part R3
+                            past the edge = R3 (0.63 mm) (pcb lay-38_bodies_in_one_place.kicad_pcb)
+                            fix: move the part onto the board, or change the outline
+                            input in1:b9addcc4551266a1
+  suggestion LAY-38 #8h3    courtyards overlap on the top, with this distance between the bodies: R1 to R2 (1.06 mm); the drawn bodies have 0.25 mm or more between them
+                            part R1, part R2
+                            between the bodies = R1 to R2 (1.06 mm) (pcb lay-38_bodies_in_one_place.kicad_pcb)
+                            spacing = 0.25 mm (derived LAY-38 default)
+                            fix: move the parts apart, or draw the courtyard smaller where the assembler can place them so close
+                            input in1:3cebbea0671f2064
+  suggestion LAY-38 #qmj    bodies hang over a cutout or the edge of the board with no pads around the place: R8 (2 mm)
+                            part R8
+                            overhang = R8 (2 mm) (pcb lay-38_bodies_in_one_place.kicad_pcb)
+                            limit = 0.5 mm (derived LAY-38 default)
+                            fix: move the part, or waive the finding where the part is made to stand over the opening
+                            input in1:33c263a2dee24c83
+```
+
+### `lay-38_made_to_stand_over`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-38_made_to_stand_over](../../assets/schematics/lay-38_made_to_stand_over.svg#only-light){ width="2717" }
+![The test schematic lay-38_made_to_stand_over](../../assets/schematics/lay-38_made_to_stand_over-dark.svg#only-dark){ width="2717" }
+</div>
+
+```text
+  error      LAY-38 #ppy    the body of one part lies on another part on the top: C4 and J1 (2.2 mm)
+                            part C4, part J1
+                            overlap = C4 and J1 (2.2 mm) (pcb lay-38_made_to_stand_over.kicad_pcb)
+                            fix: move one of the parts; for parts stacked on purpose, waive the finding
+                            input in1:b6729150b4da1aaa
+  warning    LAY-38 #feq    courtyards overlap on the top, with this distance between the bodies: R1 to R2 (0.16 mm) and R3 to R4 (1.06 mm); the closest bodies have less than 0.25 mm between them
+                            part R1, part R2, part R3, part R4
+                            between the bodies = R1 to R2 (0.16 mm), R3 to R4 (1.06 mm) (pcb lay-38_made_to_stand_over.kicad_pcb)
+                            spacing = 0.25 mm (derived LAY-38 default)
+                            fix: move the parts apart, or draw the courtyard smaller where the assembler can place them so close
+                            input in1:3c5c3211ef3e5172
+```
+
+LAY-38 also fires on the test schematics of other checks: `lay-6_hidden_marks`.
+
 <!-- berc:generated-end -->

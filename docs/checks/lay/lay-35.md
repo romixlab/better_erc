@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3 |
+
+**Data it needs:** graph, part classes, layout, board pads, board nets, board copper, board fills, current fills.
 
 <!-- berc:facts-end -->
 
@@ -27,4 +29,35 @@ The parts with their solid pads on one net and side are one candidate, with the 
 **References.** Eurocircuits, *Tombstoning* ([eurocircuits.com](https://www.eurocircuits.com/technical-guidelines/pcb-assembly-guidelines/tombstoning/)), which names track width, the number of tracks and large copper areas at one pad as causes; IPC-7351, *Generic Requirements for Surface Mount Design and Land Pattern Standard*.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-35"]`, or for one run with `--set LAY-35.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-35.size` | `0603` | the largest case size that is looked at, by its imperial code |
+| `LAY-35.share` | 0.5 | share of a pad's edge from which copper over it counts as solid |
+| `LAY-35.ratio` | 3 | how many times as much copper as the other pad the solid one has at least |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-35` reports on it.
+
+### `lay-35_uneven_copper`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-35_uneven_copper](../../assets/schematics/lay-35_uneven_copper.svg#only-light){ width="2374" }
+![The test schematic lay-35_uneven_copper](../../assets/schematics/lay-35_uneven_copper-dark.svg#only-dark){ width="2374" }
+</div>
+
+```text
+  suggestion LAY-35 #gnx    C1, C2 and C8 on the top: copper goes on over 100 % of the edge of the pad on /GND, and over 6 % at the other pad, at C2 for example
+                            part C1, part C2, part C8
+                            related: net /GND
+                            copper = 3.7 mm against 0.21 mm (pcb lay-35_uneven_copper.kicad_pcb)
+                            ratio = 17.6, looked at from 3 (derived LAY-35 default)
+                            fix: join the pad to the pour with thermal spokes, fewer or narrower ones where it has them, or lead tracks of like width to both pads
+```
+
 <!-- berc:generated-end -->

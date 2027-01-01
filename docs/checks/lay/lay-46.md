@@ -4,7 +4,11 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, IMP-20 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, IMP-20 |
+
+**Missing:** lead sizes from part data, for a part without a 3D model; holes without plating for plastic pegs.
+
+**Data it needs:** graph, layout, board library, board pads, board drills, libraries.
 
 <!-- berc:facts-end -->
 
@@ -27,4 +31,50 @@ Nothing is said of a footprint with a shown model that is missing or only partly
 **References.** IPC-2222, *Sectional Design Standard for Rigid Organic Printed Boards*, table of the hole diameter for a lead, as quoted by [Circuitnet](https://www.circuitnet.com/board-talk/54506.html) and [PCB Libraries](https://www.pcblibraries.com/forum/topic2586.html); Altair PollEx DFA, *Lead to Hole* and *Lead Length*.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-46"]`, or for one run with `--set LAY-46.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
+| `LAY-46.room_min` | 0.15 mm | how much wider than a round lead its finished hole is at least (IPC-2222, level C) |
+| `LAY-46.room_max` | 0.7 mm | how much wider than the lead, by its corners, the finished hole is at most (IPC-2222, level A and B) |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-46` reports on it.
+
+### `lay-46_holes_and_leads`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-46_holes_and_leads](../../assets/schematics/lay-46_holes_and_leads.svg#only-light){ width="1495" }
+![The test schematic lay-46_holes_and_leads](../../assets/schematics/lay-46_holes_and_leads-dark.svg#only-dark){ width="1495" }
+</div>
+
+```text
+  error      LAY-46 #ppd    J1 (Fixture:Terminal_Hole1.5mm): the lead of pads 1 and 2 is 1.83 mm across and does not go into the hole of 1.5 mm
+                            part J1
+                            hole = 1.5 mm (pcb lay-46_holes_and_leads.kicad_pcb)
+                            lead = 1.83 mm (derived the 3D model of the footprint, cut between the two faces of the board)
+                            fix: the hole that the datasheet recommends, or the right 3D model if its leads are wrong
+                            input in1:808c57ed7a5457fb
+  warning    LAY-46 #1ne    J3 (Fixture:Terminal_ThinPins): the hole of pads 1 and 2 is 1.5 mm wide, 0.8 mm more than its lead of 0.7 mm across
+                            part J3
+                            hole = 1.5 mm (pcb lay-46_holes_and_leads.kicad_pcb)
+                            lead = 0.7 mm (derived the 3D model of the footprint, cut between the two faces of the board)
+                            room_max = 0.7 mm (derived LAY-46 default)
+                            fix: the hole that the datasheet recommends, so that the part stands straight and the solder fills the hole
+                            input in1:0e7c46b78aa370ef
+  warning    LAY-46 #nwp    J4 (Fixture:Terminal_ShortPins): the lead of pads 1 and 2 ends 1.2 mm below the face of a board of 1.6 mm
+                            part J4
+                            hole = 1 mm (pcb lay-46_holes_and_leads.kicad_pcb)
+                            lead = 0.9 mm (derived the 3D model of the footprint, cut between the two faces of the board)
+                            reach = 1.2 mm (derived the 3D model of the footprint, cut between the two faces of the board)
+                            board = 1.6 mm (pcb lay-46_holes_and_leads.kicad_pcb)
+                            fix: a part with longer leads or a thinner board, unless the lead is meant to end in the hole
+                            input in1:74f3cdadb6f2aa79
+```
+
 <!-- berc:generated-end -->

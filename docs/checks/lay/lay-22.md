@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3 |
 
-**Missing:** parts near a routed edge.
+**Missing:** heat-sensitive parts near a routed edge: no source with a limit is known.
 
 **Data it needs:** graph, part classes, layout, board pads, board copper, board fills, board outline.
 
@@ -34,13 +34,17 @@ Most board files show a single board and not the tabs of its panel. A routed edg
 
 ## Settings
 
-Set them in the project file under `[checks."LAY-22"]`, or for one run with `--set LAY-22.NAME=VALUE`.
+Set them in the project file under `[checks."LAY-22"]`, or for one run with `--set LAY-22.NAME=VALUE`. A name that starts with `libraries.` is shared by several checks and is set under that name alone.
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `LAY-22.copper` | 0.5 mm | least distance from tracks, vias, pads and zone fills to the board edge or a V-score line |
 | `LAY-22.parts` | 3 mm | least distance from the pads of a part to a V-score line, where the board bends when it is broken out |
-| `LAY-22.edge` | `routed` | how the board outline is cut: routed, or scored, which makes every edge a V-score line |
+| `LAY-22.edge` | `routed` | how the board outline is cut: routed, or scored, which makes every edge a V-score line, or held by break-off tabs (`tabs`) whose places the board file does not show |
+| `LAY-22.tab` | 3 mm | least distance from tracks, vias and the pads of a part to the holes of a break-off tab |
+| `LAY-22.ceramic` | 6.35 mm | least distance from a ceramic capacitor to the holes of a break-off tab, and to a V-score line that it does not lie along |
+| `LAY-22.tall_part` | 5 mm | a part that stands higher than this off the board is listed when it is closer than `ceramic` to a place where the board is broken out |
+| `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
 
 ## Test schematics
 
@@ -67,6 +71,63 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             limit = 3 mm (derived LAY-22 default)
                             fix: move the parts back, turn ceramic capacitors parallel to the line, or separate the boards with routed tabs there
                             input in1:6f69def8bb9060fb
+```
+
+### `lay-22_break_off_tabs`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-22_break_off_tabs](../../assets/schematics/lay-22_break_off_tabs.svg#only-light){ width="1984" }
+![The test schematic lay-22_break_off_tabs](../../assets/schematics/lay-22_break_off_tabs-dark.svg#only-dark){ width="1984" }
+</div>
+
+```text
+  warning    LAY-22 #64d    closer than 3 mm, or 6.35 mm for ceramic capacitors, to the holes of a break-off tab: R1 (2 mm) and C1 (5 mm); tracks or vias of /SIG (2 mm); breaking the tab bends the board there
+                            board lay-22_break_off_tabs
+                            related: net /SIG, part C1, part R1
+                            distance = R1 (2 mm) and C1 (5 mm); tracks or vias of /SIG (2 mm) (pcb lay-22_break_off_tabs.kicad_pcb)
+                            limit = 3 mm (derived LAY-22 default)
+                            ceramic = 6.35 mm (derived LAY-22 default)
+                            fix: move the tab to a free stretch of the edge, or move the parts and the copper back from it
+                            input in1:ee05201c1f25b760
+  warning    LAY-22 #c0j    ceramic capacitors closer than 6.35 mm to a V-score line and not along it: C2 (4 mm); the board bends along their long side when it is broken out, which can crack them
+                            part C2
+                            distance = C2 (4 mm) (pcb lay-22_break_off_tabs.kicad_pcb)
+                            limit = 6.35 mm (derived LAY-22 default)
+                            fix: turn the capacitors so that their long side lies along the line, or move them back
+                            input in1:b3c0278dc5a2b593
+```
+
+### `lay-22_castellated_and_vents`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-22_castellated_and_vents](../../assets/schematics/lay-22_castellated_and_vents.svg#only-light){ width="1252" }
+![The test schematic lay-22_castellated_and_vents](../../assets/schematics/lay-22_castellated_and_vents-dark.svg#only-dark){ width="1252" }
+</div>
+
+```text
+  warning    LAY-22 #2kf    copper closer than 0.5 mm to where the board is cut: tracks or vias of /CLK (0.3 mm)
+                            board lay-22_castellated_and_vents
+                            related: net /CLK
+                            copper = tracks or vias of /CLK (0.3 mm) (pcb lay-22_castellated_and_vents.kicad_pcb)
+                            limit = 0.5 mm (derived LAY-22 default)
+                            fix: move the copper back, and set the board edge clearance in the design rules so that zones keep it too
+                            input in1:9274701c59799294
+```
+
+### `lay-22_tall_parts`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-22_tall_parts](../../assets/schematics/lay-22_tall_parts.svg#only-light){ width="886" }
+![The test schematic lay-22_tall_parts](../../assets/schematics/lay-22_tall_parts-dark.svg#only-dark){ width="886" }
+</div>
+
+```text
+  warning    LAY-22 #wmc    tall parts closer than 6.35 mm to where the board is broken out: L1 (8 mm high, 4 mm away)
+                            part L1
+                            parts = L1 (8 mm high, 4 mm away) (pcb lay-22_tall_parts.kicad_pcb)
+                            limit = 6.35 mm (derived LAY-22 default)
+                            fix: check that the tool which separates the boards clears them, or move them back
+                            input in1:d46b7bc1b2d4019a
 ```
 
 ### `lay-22_zone_fill`

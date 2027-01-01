@@ -70,6 +70,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name /U4_DATA as the other half of /U4_DP
 ```
 
-HS-4 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-9_relay_contacts`, `hs-15_mipi_lane_parts`, `hs-6_usb_pull_up`, `io-8_fet_switched_pull`, `lvl-3_dead_weight_translators`, `lvl-3_inner_pull_ups`, `pas-15_capacitors_that_reverse`, `pin-18_usb_on_low_supply`, `rf-3_dc_blocks`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-12_pair_halves_tied`, `test-3_harness_pins`, `usb-12_vbus_open`.
+HS-4 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-9_relay_contacts`, `hs-15_mipi_lane_parts`, `hs-6_usb_pull_up`, `io-8_fet_switched_pull`, `lay-28_pair_lengths`, `lvl-3_dead_weight_translators`, `lvl-3_inner_pull_ups`, `pas-15_capacitors_that_reverse`, `pin-18_usb_on_low_supply`, `rf-3_dc_blocks`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-12_pair_halves_tied`, `test-3_harness_pins`, `usb-12_vbus_open`.
 
 <!-- berc:generated-end -->

@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
-
-**Missing:** a ground via beside each signal via that changes layers.
+| warning | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3, CFG-2 |
 
 **Data it needs:** graph, rails, layout, board copper, board fills, project file: LAY-5.frequency.
 
@@ -37,10 +35,40 @@ Set them in the project file under `[checks."LAY-5"]`, or for one run with `--se
 | `LAY-5.frequency` | 1000 MHz | the highest frequency with real content on the board: 0.35 / rise time of its fastest edges |
 | `LAY-5.per_wavelength` | 6 | ground vias wanted in each wavelength |
 | `LAY-5.epsilon` | 4.3 | relative permittivity of the board, where the stackup of the board file gives none |
+| `LAY-5.strip` | 3 mm | the widest copper that counts as a strip, which needs vias of its own |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-5` reports on it.
+
+### `lay-5_ground_fingers`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-5_ground_fingers](../../assets/schematics/lay-5_ground_fingers.svg#only-light){ width="1524" }
+![The test schematic lay-5_ground_fingers](../../assets/schematics/lay-5_ground_fingers-dark.svg#only-dark){ width="1524" }
+</div>
+
+```text
+  warning    LAY-5 #9p3     a piece of the /AGND pour on F.Cu is joined to the other layers at one place and reaches 14.4 mm from there, to x 116.9 y 131.1; at 1000 MHz copper held at one end may be 12 mm long
+                            net /AGND
+                            frequency = 1000 MHz (project lay-5_ground_fingers.berc.toml checks.LAY-5.frequency)
+                            permittivity = 4.3 (pcb lay-5_ground_fingers.kicad_pcb)
+                            vias per wavelength = 6 (derived LAY-5 default)
+                            fix: a ground via at the far end of the copper, or a rule area that keeps the pour out of there
+  warning    LAY-5 #awp     a piece of the /DGND pour on F.Cu at x 162.5 y 134, 13 mm long, is joined to no other layer; at 1000 MHz copper held at one end may be 12 mm long
+                            net /DGND
+                            frequency = 1000 MHz (project lay-5_ground_fingers.berc.toml checks.LAY-5.frequency)
+                            permittivity = 4.3 (pcb lay-5_ground_fingers.kicad_pcb)
+                            vias per wavelength = 6 (derived LAY-5 default)
+                            fix: a ground via at the far end of the copper, or a rule area that keeps the pour out of there
+  warning    LAY-5 #qwx     a strip of the /GND pour on F.Cu has copper 12.9 mm from its nearest via and from wider copper, at x 135.3 y 111.9; at 1000 MHz that may be 12 mm at most
+                            net /GND
+                            frequency = 1000 MHz (project lay-5_ground_fingers.berc.toml checks.LAY-5.frequency)
+                            permittivity = 4.3 (pcb lay-5_ground_fingers.kicad_pcb)
+                            vias per wavelength = 6 (derived LAY-5 default)
+                            strip = 3 mm (derived LAY-5 default)
+                            fix: a ground via at the far end of the copper, or a rule area that keeps the pour out of there
+```
 
 ### `lay-5_ground_islands`
 

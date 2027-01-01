@@ -4,11 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, CFG-2 |
+| error | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3, CFG-2 |
 
-**Missing:** high-voltage nets, inner layers, pairs with a cutout between them.
-
-**Data it needs:** graph, part classes, rails, signal following, layout, board pads, board nets, board copper, board fills, board outline, project file: LAY-14.distance.
+**Data it needs:** graph, part classes, rails, signal following, layout, board pads, board nets, board copper, board fills, board outline.
 
 <!-- berc:facts-end -->
 
@@ -55,7 +53,12 @@ Set them in the project file under `[checks."LAY-14"]`, or for one run with `--s
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `LAY-14.distance` | 8 mm | the distance the standard of the application asks for along the surface between the two sides of an isolation barrier, for its voltage, insulation, pollution degree and material group |
+| `LAY-14.distance` | 8 mm | the distance the standard of the application asks for along the surface between the two sides of an isolation barrier, for its voltage, insulation, pollution degree and material group; the surface is judged only when it is set |
+| `LAY-14.slot` | 1 mm | the width from which a slot makes the way along the surface longer, by the pollution degree: 0.25 at 1, 1 at 2, 1.5 at 3; at most a third of a `distance` below 3 |
+| `LAY-14.inner_distance` | 0.4 mm | the distance between the two sides of an isolation barrier inside the board, on one inner layer and from layer to layer; candidates with the default, errors when it is set |
+| `LAY-14.from_volts` | 30 V | two nets are held to the distances of IPC-2221 when more than this lies between them |
+| `LAY-14.factor` | 1 | the distances of IPC-2221 are multiplied by this |
+| `LAY-14.coating` | `none` | whether the assembled board gets a conformal coating, which allows shorter distances between pads |
 
 ## Test schematics
 
@@ -81,6 +84,53 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             measured = 3.4 mm (pcb lay-14_barrier_distance.kicad_pcb)
                             required = 6 mm (project lay-14_barrier_distance.berc.toml checks.LAY-14.distance)
                             fix: a package with a wider body, or a slot in the board between its two rows of pads
+```
+
+### `lay-14_barrier_inside`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-14_barrier_inside](../../assets/schematics/lay-14_barrier_inside.svg#only-light){ width="834" }
+![The test schematic lay-14_barrier_inside](../../assets/schematics/lay-14_barrier_inside-dark.svg#only-dark){ width="834" }
+</div>
+
+```text
+  error      LAY-14 #khh    inside the board copper on the /GND side and on the /GND_ISO side of the barrier is 0.2 mm apart from the top to inner layer 1, and 0.4 mm is the least that IEC 62368-1 asks of reinforced insulation between two layers: a track of /GND_ISO and the zone of /GND, at x 129 y 120
+                            net /GND, net /GND_ISO
+                            measured = 0.2 mm (pcb lay-14_barrier_inside.kicad_pcb)
+                            required = 0.4 mm (derived LAY-14 default)
+                            fix: keep a strip along the whole barrier free of copper on all layers
+```
+
+### `lay-14_voltage_distance`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-14_voltage_distance](../../assets/schematics/lay-14_voltage_distance.svg#only-light){ width="831" }
+![The test schematic lay-14_voltage_distance](../../assets/schematics/lay-14_voltage_distance-dark.svg#only-dark){ width="831" }
+</div>
+
+```text
+  warning    LAY-14 #cb6    copper of /GND and of /HV is 0.08 mm apart from the top to inner layer 1, and IPC-2221 asks for 0.1 mm at 48 V: a track of /GND and the zone of /HV, at x 135 y 120
+                            net /GND, net /HV
+                            /GND = 0 V (derived ground)
+                            /HV = 48 V (project lay-14_voltage_distance.berc.toml nets."/HV".voltage)
+                            measured = 0.08 mm (pcb lay-14_voltage_distance.kicad_pcb)
+                            required = 0.1 mm (derived IPC-2221B Table 6-1 B1)
+                            fix: more distance between the two nets, as a clearance rule of the board for the high-voltage net
+  warning    LAY-14 #hrr    copper of /LOGIC and of /HV is 0.1 mm apart on the top, and IPC-2221 asks for 0.13 mm at 44.7 V: a track of /LOGIC and a track of /HV, at x 114 y 112.5
+                            net /HV, net /LOGIC
+                            /LOGIC = 3.3 V (project lay-14_voltage_distance.berc.toml nets."/LOGIC".voltage)
+                            /HV = 48 V (project lay-14_voltage_distance.berc.toml nets."/HV".voltage)
+                            measured = 0.1 mm (pcb lay-14_voltage_distance.kicad_pcb)
+                            required = 0.13 mm (derived IPC-2221B Table 6-1 B4)
+                            fix: more distance between the two nets, as a clearance rule of the board for the high-voltage net
+  error      LAY-14 #95c    K1 is rated for up to 125 V and nothing states the voltage of its nets; copper of /LINE and of /GND is 0.15 mm apart on inner layer 2, and IPC-2221 asks for 0.2 mm at 125 V: a track of /LINE and a track of /GND, at x 109 y 129.83
+                            part K1
+                            related: net /GND, net /LINE
+                            contact_switch_voltage = 125 V (partdb builtin:omron/g5le.toml G5LE 5 V)
+                            /GND = 0 V (derived ground)
+                            measured = 0.15 mm (pcb lay-14_voltage_distance.kicad_pcb)
+                            required = 0.2 mm (derived IPC-2221B Table 6-1 B1)
+                            fix: state the voltage of the net under `[nets]` in the project file, and keep the distance it needs
 ```
 
 <!-- berc:generated-end -->

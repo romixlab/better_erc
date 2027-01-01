@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3, IMP-1 |
 
-**Data it needs:** graph, layout, board pads, drawing geometry.
+**Data it needs:** graph, layout, board pads.
 
 <!-- berc:facts-end -->
 

@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, CFG-2 |
+| error | <span class="berc-dot berc-done">●</span> done | hard, depends on TOOL-3, CFG-2 |
+
+**Data it needs:** graph, layout, board pads, board copper, project file: bends.
 
 <!-- berc:facts-end -->
 
@@ -31,4 +33,60 @@ Zones poured across a bend are not reported. A hole without plating is no findin
 **References.** IPC-2223, *Sectional Design Standard for Flexible and Rigid-Flexible Printed Boards*, as quoted by two guides: Cadence, *Rigid-Flex PCB Design Review Checklist*, sections 1.1, 1.2 and 2.5 ([cadence.com](https://www5.cadence.com/rs/070-BII-206/images/Rigid_Flex_Checklist-web.pdf)), and JLCPCB, *Flex PCB Bend Radius* ([jlcpcb.com](https://jlcpcb.com/blog/flex-pcb-bend-radius)), which gives 10 times for a fixed bend with one or two layers and 20 times with more.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."LAY-40"]`, or for one run with `--set LAY-40.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAY-40.angle` | 5 degrees | how far from a right angle a track may cross a bend |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LAY-40` reports on it.
+
+### `lay-40_flex_tail`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-40_flex_tail](../../assets/schematics/lay-40_flex_tail.svg#only-light){ width="830" }
+![The test schematic lay-40_flex_tail](../../assets/schematics/lay-40_flex_tail-dark.svg#only-dark){ width="830" }
+</div>
+
+```text
+  error      LAY-40 #9fz    the stiffener tail reaches into the bend hinge
+                            board lay-40_flex_tail
+                            stiffener = tail (project lay-40_flex_tail.berc.toml stiffeners.tail.outline)
+                            bend line = x 120 y 100 to x 120 y 120 (project lay-40_flex_tail.berc.toml bends.hinge.line)
+                            fix: end the stiffener before the bend begins
+  error      LAY-40 #a38    the bend hinge has a radius of 1 mm, and a fixed bend with 2 copper layers and a thickness of 0.2 mm needs 1.2 mm
+                            board lay-40_flex_tail
+                            radius = 1 mm (project lay-40_flex_tail.berc.toml bends.hinge.radius)
+                            thickness = 0.2 mm (project lay-40_flex_tail.berc.toml bends.hinge.thickness)
+                            copper layers = 2 (pcb lay-40_flex_tail.kicad_pcb)
+                            radius over thickness = 6 (derived IPC-2223)
+                            fix: bend the board around a larger radius, or make it thinner or with fewer copper layers there
+  error      LAY-40 #gjq    a via of /GND lies in the bend hinge, at x 120 y 106
+                            net /GND
+                            vias in the bend = 1 (pcb lay-40_flex_tail.kicad_pcb)
+                            bend line = x 120 y 100 to x 120 y 120 (project lay-40_flex_tail.berc.toml bends.hinge.line)
+                            fix: move the via to a place that stays flat: its barrel cracks when the board around it bends
+  error      LAY-40 #pkn    R1 lies in the bend hinge, at x 120 y 103
+                            part R1
+                            parts in the bend = 1 (pcb lay-40_flex_tail.kicad_pcb)
+                            bend line = x 120 y 100 to x 120 y 120 (project lay-40_flex_tail.berc.toml bends.hinge.line)
+                            fix: move the part to a place that stays flat, or move the bend
+  warning    LAY-40 #hr2    /SIG_B changes the track width in the bend hinge: 0.2 mm to 0.4 mm on F.Cu at x 120 y 109
+                            net /SIG_B
+                            widths = 0.2 mm and 0.4 mm (pcb lay-40_flex_tail.kicad_pcb)
+                            bend line = x 120 y 100 to x 120 y 120 (project lay-40_flex_tail.berc.toml bends.hinge.line)
+                            fix: keep one width through the bend and change it where the board stays flat
+  warning    LAY-40 #r11    /SIG_C runs through the bend hinge up to 45° off a right angle, on F.Cu at x 120 y 113
+                            net /SIG_C
+                            off a right angle = 45.0° (pcb lay-40_flex_tail.kicad_pcb)
+                            allowed = 5° (derived LAY-40 default)
+                            bend line = x 120 y 100 to x 120 y 120 (project lay-40_flex_tail.berc.toml bends.hinge.line)
+                            fix: cross the bend straight, at a right angle to its line, and turn outside it
+```
+
 <!-- berc:generated-end -->

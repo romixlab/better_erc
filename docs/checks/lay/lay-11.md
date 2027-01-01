@@ -8,7 +8,7 @@
 
 **Missing:** larger parts beside a small one.
 
-**Data it needs:** graph, part classes, layout, board pads, project file: LAY-8.assembly.
+**Data it needs:** part classes, layout, board positions, project file: LAY-8.assembly.
 
 <!-- berc:facts-end -->
 

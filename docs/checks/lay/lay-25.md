@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, RPT-2, NET-7 |
 
-**Missing:** the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.
+**Missing:** the switching losses of converters, and the transistors of a converter with its switches outside; converters whose part data give no switch resistance; thermistors; slots, airflow, board edges.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, layout, board positions, project file: nets.current.
 
@@ -40,6 +40,7 @@ Set them in the project file under `[checks."LAY-25"]`, or for one run with `--s
 |---|---|---|
 | `LAY-25.rise` | 5 °C | how much a hot part may warm the board at an oscillator, a crystal, a reference or an ADC |
 | `LAY-25.sensor_rise` | 1 °C | how much a hot part may warm the board at a temperature sensor |
+| `LAY-25.capacitor_rise` | 10 °C | how much a hot part may warm the board at an aluminium electrolytic capacitor, whose life halves with each 10 °C |
 | `LAY-25.copper` | 70 µm | the thickness of all copper that spreads the heat, together: two full layers of 35 µm |
 
 ## Test schematics
@@ -62,7 +63,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             D1 forward voltage = 470 mV (datasheet CUS15S40 section 5 p. 2, 1.5 A, 25 °C)
                             sensor_rise = at most 1 °C (derived LAY-25 default)
                             /+5V current = 1.4 A (project lay-25_hot_diode.berc.toml nets."/+5V".current)
-                            fix: more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a diode with a lower forward voltage
                             input in1:c0c8b3a3c5f3054b
 ```
 
@@ -86,6 +87,72 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             /+3V3_A current = 500 mA (project lay-25_hot_neighbours.berc.toml nets."/+3V3_A".current)
                             fix: more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage
                             input in1:b9d448e359ad7973
+```
+
+### `lay-25_hot_switches`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-25_hot_switches](../../assets/schematics/lay-25_hot_switches.svg#only-light){ width="4295" }
+![The test schematic lay-25_hot_switches](../../assets/schematics/lay-25_hot_switches-dark.svg#only-dark){ width="4295" }
+</div>
+
+```text
+  suggestion LAY-25 #d5z    Q1 turns up to 800 mW into heat at the 4 A of /+3V3_SWA and warms the board at the crystal Y1, 6 mm away, by about 8.9 °C (estimate)
+                            part Q1
+                            related: net /+3V3_SWA, part Y1
+                            positions = middle to middle (pcb lay-25_hot_switches.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            Q1 on-resistance = 50 mΩ (datasheet AO3401A p. 2)
+                            rise = at most 5 °C (derived LAY-25 default)
+                            /+3V3_SWA current = 4 A (project lay-25_hot_switches.berc.toml nets."/+3V3_SWA".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a MOSFET with a lower on-resistance
+                            input in1:fb1cf00768d53a2b
+  suggestion LAY-25 #qex    Q3 turns up to 662 mW into heat at the 5 A of /LOAD and warms the board at the crystal Y3, 6 mm away, by about 7.4 °C (estimate)
+                            part Q3
+                            related: net /LOAD, part Y3
+                            positions = middle to middle (pcb lay-25_hot_switches.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            Q3 on-resistance = 26.5 mΩ (datasheet AO3400A p. 2)
+                            rise = at most 5 °C (derived LAY-25 default)
+                            /LOAD current = 5 A (project lay-25_hot_switches.berc.toml nets."/LOAD".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a MOSFET with a lower on-resistance
+                            input in1:ed527ab6827b61c5
+  suggestion LAY-25 #brv    U1 turns at least 1.06 W into heat at the 6 A of /+5V and warms the board at the electrolytic capacitor C2, 6 mm away, by about 11.8 °C (estimate)
+                            part U1
+                            related: net /+5V, part C2
+                            positions = middle to middle (pcb lay-25_hot_switches.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            /+12V voltage = 12 V (derived voltage from the net name)
+                            /+5V voltage = 5 V (derived voltage from the net name)
+                            U1 high-side switch = 41 mΩ (datasheet SNVSB70F table 8.5 p. 7)
+                            U1 switch to ground = 21 mΩ (datasheet SNVSB70F table 8.5 p. 7)
+                            capacitor_rise = at most 10 °C (derived LAY-25 default)
+                            /+5V current = 6 A (project lay-25_hot_switches.berc.toml nets."/+5V".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a converter with less resistance in its switches
+                            input in1:ab59d3037523107a
+```
+
+### `lay-25_two_outputs`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-25_two_outputs](../../assets/schematics/lay-25_two_outputs.svg#only-light){ width="1831" }
+![The test schematic lay-25_two_outputs](../../assets/schematics/lay-25_two_outputs-dark.svg#only-dark){ width="1831" }
+</div>
+
+```text
+  suggestion LAY-25 #j6n    U1 turns up to 102 mW into heat at the 30 mA of /+3V3 and 16 mA of /+1V8 and warms the board at the temperature sensor U2, 6 mm away, by about 1.1 °C (estimate)
+                            part U1
+                            related: net /+1V8, net /+3V3, part U2
+                            positions = middle to middle (pcb lay-25_two_outputs.kicad_pcb)
+                            copper that spreads the heat = 70 µm (assumed LAY-25.copper)
+                            /+5V voltage = 5 V (derived voltage from the net name)
+                            /+3V3 voltage = 3.3 V (derived voltage from the net name)
+                            /+1V8 voltage = 1.8 V (derived voltage from the net name)
+                            sensor_rise = at most 1 °C (derived LAY-25 default)
+                            /+3V3 current = 30 mA (project lay-25_two_outputs.berc.toml nets."/+3V3".current)
+                            /+1V8 current = 16 mA (project lay-25_two_outputs.berc.toml nets."/+1V8".current)
+                            fix: more distance, a slot or a gap in the pours between them, or less heat: a switching regulator, a lower input voltage
+                            input in1:ea83abb06b48709f
 ```
 
 <!-- berc:generated-end -->

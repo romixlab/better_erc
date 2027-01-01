@@ -60,4 +60,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:f028d9f3e24e8735
 ```
 
+LIB-31 also fires on the test schematics of other checks: `lay-27_quad_spi`, `lay-28_pair_lengths`, `lay-29_bus_lengths`, `lay-33_exposed_pads`, `lay-36_closed_pads`, `lay-41_quad_spi`.
+
 <!-- berc:generated-end -->

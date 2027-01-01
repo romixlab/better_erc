@@ -35,6 +35,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
@@ -89,8 +90,9 @@ impedance = "90 Ω"
 | `load` | what takes its current from this net: `resistive`, `inductive`, `motor`, or `lamp` (a filament). [DRV-25](https://berc.vhrd.tech/checks/drv/drv-25/) chooses the rating of a relay contact by it |
 | `source_resistance` | the resistance of what feeds the net, such as a battery with its contacts or a supply with its cable, there and back: a number in ohms, or a text such as `"150 mΩ"` |
 | `bidirectional` | `true` when the current through the net flows both ways, as on a battery that the board charges; `false` when it flows one way only, whatever the circuit allows |
+| `rise_time` | how long the edges of the signal take at its driver: a number in seconds, or a text such as `"1.5 ns"`. [LAY-43](https://berc.vhrd.tech/checks/lay/lay-43/), [LAY-44](https://berc.vhrd.tech/checks/lay/lay-44/), and [LAY-45](https://berc.vhrd.tech/checks/lay/lay-45/) compare the length of the track with it |
 
-A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, a direction of the current, a source resistance, a braking energy, a load, or the kind `analog` does not make a net a rail.
+A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a rise time, a sleep level, an impedance, a trickle charge, a direction of the current, a source resistance, a braking energy, a load, or the kind `analog` does not make a net a rail.
 
 In a text, `M` is mega and `m` is milli. A speed below 1 Hz is refused, so `"5m"` written for `"5M"` does not pass unnoticed.
 
@@ -184,6 +186,7 @@ bus_nodes = 32
 | `self_test` | `true` when a production test or the firmware tests every pin with a loopback plug, as on a harness connector |
 | `positive_pin` | the pin of a battery connector that the positive terminal of your packs meets, as text: `"1"` |
 | `own_supply` | `true` when the device on the connector has a supply of its own and may be on while this board is off; `false` when it is a passive part, such as a sensor element, or gets its supply from this board another way |
+| `opening` | `up`, `down`, `left`, or `right`: the side of the connector that the plug goes in at, as the footprint is drawn in its library, before it is turned or put on the back |
 
 ## Say who delays the RGMII clocks
 
@@ -297,6 +300,37 @@ A part number is matched against the MPN of the part, or against its value when 
 A pin that the part does not have, a function that is not in the table, and two different functions for one pin are errors, and the message lists the pins or the functions there are. A part number that no part has is a note in the report.
 
 A finding about such a pin shows the function with the file and the key that states it. `berc part U4` and the part panel of the app show the same.
+
+## Say where a flex board bends
+
+A board file draws a flexible board flat and does not say where it will be bent. Each bend gets a table under `[bends]` with a name of your choice, and each stiffener one under `[stiffeners]`. [LAY-40](https://berc.vhrd.tech/checks/lay/lay-40/) then looks at what lies in the bends:
+
+```toml
+[bends.hinge]
+line = [[120.0, 80.0], [120.0, 95.0]]
+radius = 2.0
+angle = 90
+thickness = 0.14
+flexing = "static"
+
+[stiffeners.tail]
+outline = [[122.0, 80.0], [130.0, 80.0], [130.0, 95.0], [122.0, 95.0]]
+```
+
+Points are `[x, y]` in millimetres, in the coordinates of the board file, as the messages of better_erc write them.
+
+| Key of a bend | Value |
+|---|---|
+| `line` | the two ends of the line that the board is bent along, in the middle of the bend |
+| `radius` | the inside radius of the bend, in millimetres |
+| `angle` | how far the board is bent, in degrees |
+| `width` | how much of the board the bend takes across its line, in millimetres; without it, the length of the arc that `radius`, `angle`, and `thickness` give |
+| `thickness` | the thickness of the board in the bend, with its coverlay, in millimetres; without it the radius is not judged |
+| `layers` | the number of copper layers in the bend; without it, the layers that have copper there are counted |
+| `flexing` | `static` for a board that is bent once, when the product is assembled; `dynamic` for one that moves in use |
+| `ratio` | the smallest radius that the maker of the board allows, as a multiple of the thickness, in place of the usual one |
+
+The `outline` of a stiffener lists its corners in turn. `line`, `radius`, `angle`, and `outline` are required.
 
 ## Set the rating margins
 

@@ -8,7 +8,7 @@
 
 **Missing:** the cells of KiCad tables, IPC-D-356 netlists.
 
-**Data it needs:** graph, layout, board copper, project file: nets.impedance.
+**Data it needs:** graph, layout, board texts, project file: nets.impedance.
 
 <!-- berc:facts-end -->
 

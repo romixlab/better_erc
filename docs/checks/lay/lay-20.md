@@ -55,4 +55,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: turn them the same way, or use a keyed connector where the routing needs the other orientation
 ```
 
+LAY-20 also fires on the test schematics of other checks: `lay-28_pair_lengths`, `lay-39_connector_facing`.
+
 <!-- berc:generated-end -->

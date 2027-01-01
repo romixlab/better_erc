@@ -41,11 +41,43 @@ Set them in the project file under `[checks."TEST-7"]`, or for one run with `--s
 | `TEST-7.fixture_spacing` | 2.54 mm | the smallest distance between the centres of two test points with a needle each |
 | `TEST-7.tall_part` | 5 mm | a part that stands higher than this off the board is in the way of a fixture's needles |
 | `TEST-7.tall_gap` | 2.54 mm | the smallest distance from the centre of a test point to a tall part beside it |
+| `TEST-7.body_gap` | 1 mm | the smallest gap between the pad of a test point for a fixture and the body of any part |
+| `TEST-7.raised_part` | 2.6 mm | a part that stands higher than this off the board needs `raised_gap` to the test points |
+| `TEST-7.raised_gap` | 2 mm | the smallest gap between the pad of a test point for a fixture and the body of a raised part |
+| `TEST-7.via_hole` | 0.36 mm | the widest open via hole that the tip of a needle does not enter |
 | `libraries.read` | `no` | whether the KiCad libraries and the 3D model files of this PC are read: the result depends on what is installed, and reading the models of a large board takes up to a minute |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only TEST-7` reports on it.
+
+### `test-7_bodies_and_vias`
+
+<div class="berc-sheet" markdown>
+![The test schematic test-7_bodies_and_vias](../../assets/schematics/test-7_bodies_and_vias.svg#only-light){ width="2732" }
+![The test schematic test-7_bodies_and_vias](../../assets/schematics/test-7_bodies_and_vias-dark.svg#only-dark){ width="2732" }
+</div>
+
+```text
+  suggestion TEST-7 #55j    the pad of TP1 is as near as 0.4 mm to the body of R1, less than the 1 a needle needs
+                            part R1, part TP1
+                            gap to the body = 0.4 mm (pcb test-7_bodies_and_vias.kicad_pcb)
+                            probe = fixture (project test-7_bodies_and_vias.berc.toml checks.TEST-7.probe)
+                            body_gap = 1 mm (derived TEST-7 default)
+                            fix: move the test point away from the part, or to the other side of the board
+  suggestion TEST-7 #fxd    TP2 lies under the body or in the courtyard of U1: no needle gets there
+                            part TP2, part U1
+                            gap to the body = 0 mm (pcb test-7_bodies_and_vias.kicad_pcb)
+                            probe = fixture (project test-7_bodies_and_vias.berc.toml checks.TEST-7.probe)
+                            body_gap = 1 mm (derived TEST-7 default)
+                            fix: move the test point away from the part, or to the other side of the board
+  suggestion TEST-7 #ydz    the pad of TP3 has an open via hole of 0.5 mm in it, wider than 0.36: the needle goes into the hole, and a vacuum fixture leaks there
+                            part TP3
+                            via hole = 0.5 mm (pcb test-7_bodies_and_vias.kicad_pcb)
+                            probe = fixture (project test-7_bodies_and_vias.berc.toml checks.TEST-7.probe)
+                            via_hole = 0.36 mm (derived TEST-7 default)
+                            fix: move the via beside the pad, or have it filled and capped
+```
 
 ### `test-7_small_and_close_points`
 
@@ -77,25 +109,33 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `test-7_tall_parts`
 
 <div class="berc-sheet" markdown>
-![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts.svg#only-light){ width="945" }
-![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts-dark.svg#only-dark){ width="945" }
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts.svg#only-light){ width="1148" }
+![The test schematic test-7_tall_parts](../../assets/schematics/test-7_tall_parts-dark.svg#only-dark){ width="1148" }
 </div>
 
 ```text
-  suggestion TEST-7 #ab7    too little room for a needle beside J1, 8 mm high: TP1 as near as 1.5 mm to it, less than 2.54
+  suggestion TEST-7 #ab7    too little room for a needle beside J1, 8 mm high: TP1 as near as 1.5 mm from the centre of a pad, less than 2.54 mm, and 1 mm from the edge of a pad, less than 2 mm
                             part J1, part TP1
-                            distance to the tall part = 1.5 mm (pcb test-7_tall_parts.kicad_pcb)
+                            distance to the tall part = 1.5 mm, 1 mm (pcb test-7_tall_parts.kicad_pcb)
                             probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
                             tall_gap = 2.54 mm (derived TEST-7 default)
+                            raised_gap = 2 mm (derived TEST-7 default)
                             fix: move the test point away from the tall part, or to the other side of the board
-  suggestion TEST-7 #r77    too little room for a needle beside J3, 8 mm high: TP3 as near as 2 mm to it, less than 2.54
+  suggestion TEST-7 #r77    too little room for a needle beside J3, 8 mm high: TP3 as near as 2 mm from the centre of a pad, less than 2.54 mm, and 1.5 mm from the edge of a pad, less than 2 mm
                             part J3, part TP3
-                            distance to the tall part = 2 mm (pcb test-7_tall_parts.kicad_pcb)
+                            distance to the tall part = 2 mm, 1.5 mm (pcb test-7_tall_parts.kicad_pcb)
                             probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
                             tall_gap = 2.54 mm (derived TEST-7 default)
+                            raised_gap = 2 mm (derived TEST-7 default)
+                            fix: move the test point away from the tall part, or to the other side of the board
+  suggestion TEST-7 #v4q    too little room for a needle beside J5, 8 mm high: TP6 as near as 1.85 mm from the edge of a pad, less than 2 mm
+                            part J5, part TP6
+                            distance to the tall part = 1.85 mm (pcb test-7_tall_parts.kicad_pcb)
+                            probe = fixture (project test-7_tall_parts.berc.toml checks.TEST-7.probe)
+                            raised_gap = 2 mm (derived TEST-7 default)
                             fix: move the test point away from the tall part, or to the other side of the board
 ```
 
-TEST-7 also fires on the test schematics of other checks: `test-8_pogo_needles`.
+TEST-7 also fires on the test schematics of other checks: `lay-36_closed_pads`, `test-8_pogo_needles`.
 
 <!-- berc:generated-end -->
