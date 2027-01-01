@@ -138,7 +138,7 @@ fn low_lockout(cx: &Ctx, driver: &GateDriver, tolerance: f64) -> Option<Finding>
         .part(driver.part)
         .related_parts(starved.iter().map(|(part, _)| *part))
         .message(format!(
-            "{name} may still switch {} when its supply has dropped to {}, but RDS(on) is specified from {} up: at such a supply they overheat",
+            "{name} may still switch {} when its supply has dropped to {}, but RDS(on) is specified from {} up: at such a supply it may be much higher",
             designators(cx, starved.iter().map(|(part, _)| *part)),
             format_si(stops, Unit::Volt),
             format_si(least, Unit::Volt),

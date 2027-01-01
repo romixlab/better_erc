@@ -1,6 +1,7 @@
 //! `DRV-25` Relay contact loaded beyond what it is rated for
 
 use super::drv_24::{Load, joins, loads};
+use super::drv_26::arcs_at;
 use super::drv_gate::volts;
 use super::relay_coil::coil_pins;
 use super::relay_contacts::{poles, resistor_current};
@@ -434,11 +435,14 @@ fn below_minimum(
 }
 
 /// A coil or a motor that nothing takes the kick of when the contact opens: no diode, TVS or RC from its net to the
-/// other side of the contact, a supply or ground
+/// other side of the contact, a supply or ground. The arc of a contact between a supply and ground is `DRV-26`'s.
 fn unsuppressed(cx: &Ctx, switched: &Switched) -> Option<Fault> {
     let power = cx.power();
     let (kind, _) = switched.kind.as_ref()?;
-    if !matches!(kind, LoadKind::Inductive | LoadKind::Motor) || power.is_power_net(switched.load) {
+    if !matches!(kind, LoadKind::Inductive | LoadKind::Motor)
+        || power.is_power_net(switched.load)
+        || arcs_at(cx, switched.relay, switched.load)
+    {
         return None;
     }
     let mut targets = BTreeSet::from([switched.other]);
@@ -537,5 +541,12 @@ mod tests {
             candidates,
             ["DRV-25:net /HEAT6|part K6", "DRV-25:net /M5|part K5"]
         );
+    }
+
+    #[test]
+    fn arcs_of_changeover_contacts_are_told_once() {
+        // The motors of K1 to K4 and K9 have no suppressor, and DRV-26 reports their contacts
+        let found = crate::testing::fingerprints(&super::Drv25, "drv-26_changeover_contacts");
+        assert!(found.is_empty(), "{found:?}");
     }
 }
