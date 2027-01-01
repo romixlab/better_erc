@@ -101,6 +101,9 @@ fn is_debug_reset(cx: &Ctx, pin: PinId) -> bool {
 fn held(cx: &Ctx, pin: PinId) -> Option<Held> {
     let net = cx.board().pin(pin).net?;
     let on = on_level(cx, pin)?;
+    if !stands_on_ground(cx, cx.board().pin(pin).part) {
+        return None;
+    }
     let level = level(cx, net);
     if !level.nets.iter().all(|net| nothing_else(cx, *net, pin)) {
         return None;
@@ -116,6 +119,15 @@ fn held(cx: &Ctx, pin: PinId) -> Option<Held> {
         high: !on,
         parts: tie.parts.clone(),
     })
+}
+
+/// Whether the ground pins of a part are on a ground. Those of an inverting regulator are on its negative output, so a
+/// pin there is low for the part, whatever the voltage of that rail.
+fn stands_on_ground(cx: &Ctx, part: PartId) -> bool {
+    cx.pins()
+        .of_part(cx.view(), part, |what| what == PinUse::Ground)
+        .filter_map(|pin| cx.board().pin(pin).net)
+        .all(|net| cx.power().is_ground(net))
 }
 
 /// Whether a net has only resistors, capacitors and inputs of parts on it besides `own`. Anything else, a resistor that

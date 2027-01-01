@@ -12,7 +12,7 @@ use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
 use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::pins::PinUse;
 use erc_model::{NetId, NetKind, PartClass, PartId, PinId};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 pub struct Bat8;
 
@@ -186,7 +186,7 @@ impl Chain {
             if cx.power().is_ground(net) || chain.nets.contains(&net) {
                 continue;
             }
-            for (net, path) in cx.feeds().region([net], &pass) {
+            for (net, path) in upstream(cx, net, &pass) {
                 chain.nets.insert(net);
                 chain.parts.extend(path);
                 for converter in tree.converters.iter().filter(|c| c.output == Some(net)) {
@@ -250,6 +250,33 @@ impl Chain {
         let all: BTreeSet<NetId> = around(cx, near).into_iter().chain(enables).chain(resets).collect();
         others(cx, &all).any(|pin| is_button(cx, b.pin(pin).part))
     }
+}
+
+/// The nets that can feed `from` over the links that `pass` takes, each with the parts on the way. A diode is crossed
+/// from its cathode to its anode only: a supply gets nothing from what it feeds through a diode.
+fn upstream(
+    cx: &Ctx,
+    from: NetId,
+    pass: &dyn Fn(&Link) -> bool,
+) -> BTreeMap<NetId, Vec<PartId>> {
+    let mut seen = BTreeMap::from([(from, Vec::new())]);
+    let mut queue = VecDeque::from([(from, Vec::new())]);
+    while let Some((net, path)) = queue.pop_front() {
+        for link in cx.feeds().links_at(net) {
+            if !pass(link) || link.forward.is_some_and(|cathode| cathode != net) {
+                continue;
+            }
+            let far = if link.a == net { link.b } else { link.a };
+            if seen.contains_key(&far) {
+                continue;
+            }
+            let mut path: Vec<PartId> = path.clone();
+            path.push(link.part);
+            seen.insert(far, path.clone());
+            queue.push_back((far, path));
+        }
+    }
+    seen
 }
 
 /// The pins of fitted parts on some nets
@@ -345,7 +372,8 @@ mod tests {
 
     #[test]
     fn a_backup_cell_restarts_nothing() {
-        // BT1 feeds the VBAT pin of U2 alone, whose VDD comes from a connector
+        // The cells feed VBAT pins alone, one of them over D5. VDD comes from a connector, and the diode D2 from there
+        // to VBAT brings nothing back
         let sheet = "pas-4_backup_leakage";
         let mut opts = crate::testing::with_project(sheet);
         opts.config.set_text("BAT-8.battery", "fixed").unwrap();

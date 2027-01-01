@@ -13,6 +13,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `SEQ-14` judges the soft start of a converter on a board without a connector or battery, too.
+- `PIN-7` compares a fuse with the limit of its source without a stated current, too.
+- `ANA-27` runs on boards without part data.
+- `LVL-5` adds up pulls to one side only: a pull-up and a pull-down do not load the output together.
+- `IO-3` no longer lists an inverting regulator, whose ground pin is on its negative output, as held off.
+- `BAT-8` no longer follows a supply backwards through a diode to a backup cell.
 - Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - DRV-26 finds changeover contacts that switch a load between a supply and ground.
 - DRV-25 holds the load of a relay contact against its ratings and its smallest current.

@@ -31,7 +31,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[
@@ -634,6 +633,12 @@ mod tests {
             ["ANA-27:part R1|part U3", "ANA-27:part R2|part U4"],
             "{found:?}"
         );
+    }
+
+    /// The names of the pins tell of a reference on ground, an op-amp and an ADC: only `one_way_sense` is part data
+    #[test]
+    fn runs_without_part_data() {
+        assert!(!super::META.needs.contains(&crate::meta::Need::PartDb));
     }
 
     #[test]

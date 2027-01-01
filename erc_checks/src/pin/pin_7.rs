@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::Conduction,
-        Need::Project("nets.current"),
     ],
     overlaps: &[],
     params: &[
@@ -420,6 +419,9 @@ mod tests {
             "{:?}",
             report.findings
         );
+        // What the sources give is known without a project file
+        let opts = crate::RunOptions::default();
+        assert_eq!(fingerprints_with(&Pin7, name, &opts), found);
     }
 
     #[test]

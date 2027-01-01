@@ -6,6 +6,7 @@ use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::value::format_si;
+use erc_model::part_data::PullSide;
 use erc_model::{PartId, Unit};
 use std::collections::BTreeMap;
 
@@ -92,23 +93,28 @@ fn strong_pulls<'c>(cx: &'c Ctx, channel: &Channel) -> (Vec<(PartId, f64)>, Vec<
     }
     let least = cx.param(&META, "pull_min");
     for side in &channel.sides {
-        let outer = pulls(cx, &side.signal.nets);
-        let inner = listener_pulls(cx, &side.signal);
-        let siemens: f64 = outer
-            .iter()
-            .map(|(_, ohms, _)| ohms)
-            .chain(inner.iter().map(|pull| &pull.ohms))
-            .map(|ohms| 1.0 / ohms)
-            .sum();
-        let together = !inner.is_empty() && siemens > 1.0 / least;
-        strong.extend(
-            outer
-                .into_iter()
-                .filter(|(_, ohms, _)| together || *ohms < least)
-                .map(|(part, ohms, _)| (part, ohms)),
-        );
-        if together {
-            strong_inner.extend(inner);
+        // The output works against the pull-ups while it is low and against the pull-downs while it is high
+        for way in [PullSide::Up, PullSide::Down] {
+            let mut outer = pulls(cx, &side.signal.nets);
+            outer.retain(|(_, _, to)| cx.power().is_ground(*to) == (way == PullSide::Down));
+            let mut inner = listener_pulls(cx, &side.signal);
+            inner.retain(|pull| pull.pull.side == way);
+            let siemens: f64 = outer
+                .iter()
+                .map(|(_, ohms, _)| ohms)
+                .chain(inner.iter().map(|pull| &pull.ohms))
+                .map(|ohms| 1.0 / ohms)
+                .sum();
+            let together = !inner.is_empty() && siemens > 1.0 / least;
+            strong.extend(
+                outer
+                    .into_iter()
+                    .filter(|(_, ohms, _)| together || *ohms < least)
+                    .map(|(part, ohms, _)| (part, ohms)),
+            );
+            if together {
+                strong_inner.extend(inner);
+            }
         }
     }
     (strong, strong_inner)
@@ -204,5 +210,26 @@ mod tests {
         let inner = "the pull-down inside U5.6";
         assert!(found.iter().any(|m| m.contains(inner)), "{found:?}");
         assert!(!found.iter().any(|m| m.contains("inside U5.5")), "{found:?}");
+    }
+
+    #[test]
+    fn pulls_to_both_sides_do_not_add_up() {
+        // R2 (100 kΩ) goes to +5V here and the 68 kΩ inside LI of U5 to ground: the output works against one at a time
+        let sheet =
+            include_str!("../../../test_schematics/sources/lvl-11_receiver_pulls.kicad_sch");
+        let changed = sheet
+            .replace(
+                r#"(lib_id "power:GND") (at 142.24 130.81 0)"#,
+                r#"(lib_id "power:+5V") (at 142.24 130.81 0)"#,
+            )
+            .replace(
+                r#"(property "Value" "GND" (at 142.24 130.81 0)"#,
+                r#"(property "Value" "+5V" (at 142.24 130.81 0)"#,
+            );
+        assert_ne!(changed, sheet);
+        let report = crate::testing::report_of(&super::Lvl5, &changed);
+        let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert!(!found.is_empty());
+        assert!(!found.iter().any(|m| m.contains("work against")), "{found:?}");
     }
 }

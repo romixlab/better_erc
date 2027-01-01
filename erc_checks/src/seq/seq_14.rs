@@ -28,7 +28,6 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::RailVoltages,
         Need::PinRoles,
-        Need::PowerStates,
         Need::PartDb,
     ],
     overlaps: &[],
@@ -284,6 +283,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// Only a load switch is judged by the power states; the soft start of a converter needs none
+    #[test]
+    fn runs_without_a_source_of_power() {
+        assert!(!super::META.needs.contains(&crate::meta::Need::PowerStates));
     }
 
     #[test]

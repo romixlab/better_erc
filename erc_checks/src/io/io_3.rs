@@ -170,14 +170,16 @@ mod tests {
         assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 
-    /// Quiet: an enable that `RAIL-15` reports, the reset of an eMMC, and parts that run with their `EN` low or their
-    /// unmarked `SHDN` high by the part data
+    /// Quiet: an enable that `RAIL-15` reports, the reset of an eMMC, parts that run with their `EN` low or their
+    /// unmarked `SHDN` high by the part data, and an inverting regulator whose `EN` and ground pin are on its negative
+    /// output
     #[test]
     fn held_off_says_nothing_twice_and_nothing_wrong() {
         for sheet in [
             "mem-6_emmc_supply_and_reset",
             "rail-23_sibling_frequencies",
             "rate-25_ripple_current",
+            "rate-27_resistor_pulses",
             "rf-3_dc_blocks",
         ] {
             let report =

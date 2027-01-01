@@ -111,7 +111,7 @@ fn unused(cx: &Ctx, guard: &Guard, idle: &BTreeSet<PartId>) -> Finding {
         .related_pins(guard.outputs.iter().copied())
         .related_parts(idle.iter().copied())
         .message(format!(
-            "{who} watches the board and resets nothing: {what}"
+            "the supervisor {who} resets nothing: {what}"
         ))
         .fix("its output to the reset input of the controller, or to the enable of the supply it guards")
         .build()
