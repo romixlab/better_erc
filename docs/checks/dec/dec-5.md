@@ -10,17 +10,19 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The capacitors the part data requires at pins such as internal regulator outputs, charge pumps and filters, and the capacitors on the board between the pin's net and ground or the pin the entry names. A part without an entry in the part data is not checked.
+**Looks at.** The capacitors the part data requires at pins such as internal regulator outputs, charge pumps and filters, and the capacitors on the board between the pin's net and ground or the pin the entry names. A part without an entry in the part data is not checked for its capacitors. The pins whose name says that the chip makes this supply for itself (`VCAP`, `INTVCC`, `VDDCR`, `REGOUT`) are looked at on every chip.
 
 **Split.** Five checks read the parts a datasheet requires at a pin, and each requirement belongs to one of them: bootstrap capacitors to `RAIL-10`; capacitors and resistors at soft-start, compensation and timing pins to `RAIL-16`; VCAP capacitors of an MCU to `DEC-3`; other capacitors to `DEC-5`; other resistors to `DEC-13`.
 
-**What it catches.** A pin the datasheet says must carry a filter or bypass capacitor (an internal regulator output, a PLL filter, a charge pump, a filter) with no capacitor, with less than the datasheet's minimum or `value_share_min` (0.5) of its typical value, or with more than its maximum.
+**What it catches.** A pin the datasheet says must carry a filter or bypass capacitor (an internal regulator output, a PLL filter, a charge pump, a filter) with no capacitor, with less than the datasheet's minimum or `value_share_min` (0.5) of its typical value, or with more than its maximum. As candidates to look up: a pin of an internal supply that is connected to nothing, that goes to a connector, or that supplies another chip.
 
 **Why it matters.** These pins are outputs of on-chip regulators or nodes of on-chip filters; the part was characterised with a specific capacitor and may not regulate, lock its PLL or meet its jitter without it. The failure ranges from "does not start" to "USB fails eye tests". The netlist shows a pin with nothing on it, which an ERC treats as a valid unconnected pin.
 
 **Example.** The USB3315 asks for 2.2 µF at VDD3.3, the output of its own regulator. With 1 µF there, a value that looks like any other supply bypass, the regulator works below half the capacitance it was specified with.
 
 **How to check.** For each capacitor the part data requires, the sum of the fitted capacitors on the pin's net, compared with the entry. A capacitor to the ground on the other side of an isolation barrier does not count; where the pin has no other, the finding names it and takes in that of `GND-5` on the same capacitor. Half of a typical value is a chosen limit: a datasheet that gives no minimum rarely says how much less still works. Supply inputs are left to `DEC-1`, `DEC-2` and `DEC-8`, reference pins to `RAIL-20`, regulator outputs to `RAIL-8` and `RAIL-21`. A pin that a rail supplies from outside needs only the datasheet's minimum, and a rail with no capacitor at all is `DEC-1`'s.
+
+An open pin of an internal supply is a candidate only where the part data asks for nothing at it, because some modules have the capacitor inside. A supply from outside, where the chip's own regulator is not used, is left out: the pin is tied to a supply pin of the chip, or a regulator, an inductor or a ferrite feeds its net. Some datasheets allow a small load at the pin, so a load is never more than a candidate.
 
 **Fix.** Fit what the datasheet specifies for the exact MPN; where vendor documents disagree, pick one, note it on the schematic and keep it the same in every variant.
 

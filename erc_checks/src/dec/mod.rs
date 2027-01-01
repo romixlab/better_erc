@@ -11,6 +11,7 @@ mod dec_2;
 mod dec_3;
 mod dec_4;
 mod dec_5;
+mod dec_5_internal;
 mod dec_6;
 pub(crate) mod dec_7;
 mod dec_8;

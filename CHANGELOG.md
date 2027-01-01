@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Supply voltage checks subtract the drop of a bead, MOSFET or load switch at the stated current (RATE-11).
 - Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
 - Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
+- Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
 
 ### Fixed
 
