@@ -295,7 +295,7 @@ fn finding(cx: &Ctx, connector: PartId, all: &[Beside]) -> Option<Finding> {
         let mut layers = layout.copper().into_iter();
         layers
             .find(|l| l.role == role)
-            .map_or_else(String::new, |l| l.name.clone())
+            .map_or_else(String::new, |l| l.name.to_string())
     };
     let [line_on, fast_on] = worst.layers.map(layer);
     let on = if line_on == fast_on {
