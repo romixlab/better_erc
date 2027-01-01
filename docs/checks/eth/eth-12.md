@@ -24,7 +24,7 @@
 
 Where the part data gives the least time of the reset after power-up, a reset with nothing but resistors, capacitors, diodes, push buttons and test points on it is compared with that time. The reset ends when its capacitors, charged through the pull-up, reach the input level at which the datasheet has it released: 10 kΩ and 100 nF from 3.3 V to 1.90 V take 0.86 ms, and 25 ms are asked for. The supply is taken to rise at once and the pull-up inside the PHY is left out, so the real time after a valid supply is shorter. No capacitor means no delay. A value that does not read, a pull-up to a rail that does not supply the PHY, or a capacitor without a pull-up outside is not judged. A reset pin without a pull-up is `CLK-5`.
 
-Another IC with such a clock at its crystal or reference input and a reset that nothing holds is a candidate for review: a USB hub on a processor's clock output may or may not start from a clock that comes late. Inputs named `MCLK`, as on audio codecs, are left out, and so are MCUs and FPGAs.
+Another IC with such a clock at its crystal or reference input and a reset that nothing holds is a candidate for review: a USB hub on a processor's clock output may or may not start from a clock that comes late. Inputs named `MCLK`, as on audio codecs, are left out, and so are MCUs, FPGAs and logic whose reset only clears it, such as `SRCLR` of a shift register.
 
 **Fix.** Pull the PHY reset low and release it from firmware after the clock runs, or use a free-running crystal on the PHY; add a supervisor, or an RC long enough for the datasheet, if no GPIO is free.
 

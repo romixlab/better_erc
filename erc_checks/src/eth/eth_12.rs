@@ -130,9 +130,14 @@ fn other_part(cx: &Ctx, part: PartId) -> Option<Finding> {
         .into_iter()
         .filter(is_reference)
         .find_map(|pin| Some((pin, late_clock(cx, pin)?)))?;
-    let mut resets = cx.pins().of_part(cx.view(), part, |what| {
-        what == PinUse::Reset { active_low: true }
-    });
+    // `SRCLR` of a shift register clears it: its clock only moves data
+    let clears = |pin: &PinId| cx.board().pin(*pin).name.to_uppercase().contains("CLR");
+    let mut resets = cx
+        .pins()
+        .of_part(cx.view(), part, |what| {
+            what == PinUse::Reset { active_low: true }
+        })
+        .filter(|pin| !clears(pin));
     let (reset, by) = resets.find_map(|pin| match reset(cx, pin) {
         Reset::Released { by } => Some((pin, by)),
         Reset::Kept => None,
@@ -571,6 +576,20 @@ mod tests {
             ["ETH-12:pin U1.15", "ETH-12:pin U2.15", "ETH-12:pin U5.26"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_clear_of_a_shift_register_is_no_reset() {
+        // The reset of the candidate U5 gets the name that a shift register gives its clear
+        let sheet =
+            include_str!("../../../test_schematics/sources/eth-12_software_clocks.kicad_sch");
+        let pin = |name: &str| {
+            format!("(name \"{name}\" (effects (font (size 1.27 1.27)))) (number \"26\"")
+        };
+        let renamed = sheet.replace(&pin("~{RESET}"), &pin("~{SRCLR}"));
+        assert_ne!(renamed, sheet);
+        let found = crate::testing::fingerprints_of(&super::Eth12, &renamed);
+        assert!(!found.iter().any(|f| f.contains("U5")), "{found:?}");
     }
 
     #[test]
