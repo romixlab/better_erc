@@ -380,6 +380,7 @@ fn edge_stackup_and_what_is_stated() {
         BoardData::Paste,
         BoardData::Silk,
         BoardData::Texts,
+        BoardData::PartSilk,
         BoardData::Outline,
         BoardData::Stackup,
         BoardData::Drills,
@@ -419,6 +420,21 @@ fn pins_and_nets() {
     }
     found.sort();
     assert_eq!(found, ["GND R1.2", "GND R2.1", "VCC R1.1", "VCC R2.2"]);
+}
+
+/// A tool may draw the silkscreen without its parts: then a part without a mark is not known to have none
+#[test]
+fn silk_without_its_parts_is_said() {
+    let small = small("MILLIMETER", 1.0);
+    let line = |part: &str| {
+        let line = r#"<Line startX="1" startY="1" endX="2" endY="1"><LineDesc lineWidth="0.1" lineEnd="ROUND"/></Line>"#;
+        let open = r#"<LayerFeature layerRef="ST">"#;
+        let set = format!("{open}<Set {part}><Features>{line}</Features></Set>");
+        layout(&small.replace(open, &set)).states
+    };
+    let (own, loose) = (line(r#"componentRef="R1""#), line(""));
+    assert!(own.has(BoardData::Silk) && own.has(BoardData::PartSilk));
+    assert!(loose.has(BoardData::Silk) && !loose.has(BoardData::PartSilk));
 }
 
 /// What a file leaves out is not stated, whatever else is there

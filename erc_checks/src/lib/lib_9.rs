@@ -23,6 +23,7 @@ static META: CheckMeta = CheckMeta {
         Need::Layout,
         Need::Board(BoardData::Pads),
         Need::Board(BoardData::Silk),
+        Need::Board(BoardData::PartSilk),
         Need::Board(BoardData::Fab),
     ],
     overlaps: &[],

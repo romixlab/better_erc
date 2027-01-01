@@ -122,7 +122,7 @@ A kind the source does not tell is `None`, never a guess. `PartClass::value_unit
 
 **Layers have a role, not a name.** A `Layer` is a `LayerRole` and the name that the source gives it. The role says what the layer is for and on which side: `Copper(Depth)`, `Mask(Side)`, `Paste(Side)`, `Silk(Side)`, `Courtyard(Side)`, `Fab(Side)`, `Outline` or `Other`. A `Depth` is the place of a copper layer in the board, from the top to the bottom. Checks compare roles and use the name in messages only, so a board from any tool is checked alike. The names `F.Cu` and `Edge.Cuts` are read in one place, `erc_model::layer::kicad`.
 
-**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards, texts and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. A check names the data it needs in its `needs`:
+**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards, texts and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. `Silk` is the silkscreen as a drawing, and `PartSilk` says that each shape of a part is with its footprint. A check names the data it needs in its `needs`:
 
 | Need | The check runs when |
 |---|---|

@@ -43,7 +43,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-18_keepouts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-18_keepouts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 nc / at 27.94,106.68 pin AE1 2
 nc / at 66.04,106.68 pin AE2 2
 net /GND class = Default @ sch lay-18_keepouts.kicad_sch note "effective net class"
