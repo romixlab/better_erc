@@ -1,0 +1,187 @@
+board lay-22_break_off_tabs
+fp C1 gfx F.CrtYd width 0.05 rect 110.12,105.595 113.08,107.055
+fp C1 gfx F.Fab width 0.1 rect 110.8,105.9125 112.4,106.7375
+fp C1 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 111.6,106.325 rot 0 path /1a220100-0000-4000-8000-000000000003 mount smd
+fp C1 text F.Fab 100nF at 111.6,109.325 size 0.8 stroke 0.12
+fp C1 text F.SilkS C1 at 111.6,103.325 size 0.8 stroke 0.12
+fp C2 gfx F.CrtYd width 0.05 rect 133.745,114.27 136.705,115.73
+fp C2 gfx F.Fab width 0.1 rect 134.425,114.5875 136.025,115.4125
+fp C2 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 135.225,115 rot 0 path /1a220100-0000-4000-8000-000000000005 mount smd
+fp C2 text F.Fab 100nF at 135.225,118 size 0.8 stroke 0.12
+fp C2 text F.SilkS C2 at 135.225,112 size 0.8 stroke 0.12
+fp C3 gfx F.CrtYd width 0.05 rect 133.745,120.52 135.205,123.48
+fp C3 gfx F.Fab width 0.1 rect 134.0625,121.2 134.8875,122.8
+fp C3 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 134.475,122 rot 90 path /1a220100-0000-4000-8000-000000000006 mount smd
+fp C3 text F.Fab 100nF at 137.475,122 size 0.8 stroke 0.12
+fp C3 text F.SilkS C3 at 131.475,122 size 0.8 stroke 0.12
+fp R1 gfx F.CrtYd width 0.05 rect 110.12,102.595 113.08,104.055
+fp R1 gfx F.Fab width 0.1 rect 110.8,102.9125 112.4,103.7375
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 111.6,103.325 rot 0 path /1a220100-0000-4000-8000-000000000002 mount smd
+fp R1 text F.Fab 10k at 111.6,106.325 size 0.8 stroke 0.12
+fp R1 text F.SilkS R1 at 111.6,100.325 size 0.8 stroke 0.12
+fp R2 gfx F.CrtYd width 0.05 rect 102.411,102.27 105.371,103.73
+fp R2 gfx F.Fab width 0.1 rect 103.091,102.5875 104.691,103.4125
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 103.891,103 rot 0 path /1a220100-0000-4000-8000-000000000004 mount smd
+fp R2 text F.Fab 10k at 103.891,106 size 0.8 stroke 0.12
+fp R2 text F.SilkS R2 at 103.891,100 size 0.8 stroke 0.12
+fp R3 gfx F.CrtYd width 0.05 rect 140.52,101.77 143.48,103.23
+fp R3 gfx F.Fab width 0.1 rect 141.2,102.0875 142.8,102.9125
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 142,102.5 rot 0 path /1a220100-0000-4000-8000-000000000007 mount smd
+fp R3 text F.Fab 10k at 142,105.5 size 0.8 stroke 0.12
+fp R3 text F.SilkS R3 at 142,99.5 size 0.8 stroke 0.12
+gfx Cmts.User width 0.1 line 130,98 130,142
+gfx Edge.Cuts width 0.1 circle 110,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 110.8,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 111.6,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 112.4,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 113.2,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 140,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 142,100.6 0.25
+gfx Edge.Cuts width 0.1 circle 144,100.6 0.25
+gfx Edge.Cuts width 0.1 rect 100,100 160,140
+label / local GND at 45.72,50.8 net /GND
+label / local GND at 91.44,50.8 net /GND
+label / local GND at 137.16,50.8 net /GND
+label / local GND at 182.88,50.8 net /GND
+label / local GND at 228.6,50.8 net /GND
+label / local GND at 274.32,50.8 net /GND
+label / local SIG at 45.72,48.26 net /SIG
+label / local SIG at 91.44,48.26 net /SIG
+label / local SIG at 137.16,48.26 net /SIG
+label / local SIG at 182.88,48.26 net /SIG
+label / local SIG at 228.6,48.26 net /SIG
+label / local SIG at 274.32,48.26 net /SIG
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 41 Cmts.User user user User.Comments
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-22_break_off_tabs.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /GND class = Default @ sch lay-22_break_off_tabs.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-22_break_off_tabs.kicad_sch note "effective net class"
+net /SIG kind named
+pad C1 1 kind smd shape rect at 110.775,106.325 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad C1 2 kind smd shape rect at 112.425,106.325 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C2 1 kind smd shape rect at 134.4,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad C2 2 kind smd shape rect at 136.05,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C3 1 kind smd shape rect at 134.475,122.825 rot 90 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad C3 2 kind smd shape rect at 134.475,121.175 rot 90 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R1 1 kind smd shape rect at 110.775,103.325 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 112.425,103.325 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 103.066,103 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R2 2 kind smd shape rect at 104.716,103 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R3 1 kind smd shape rect at 141.175,102.5 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R3 2 kind smd shape rect at 142.825,102.5 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+part C1 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part C1 field Value = 100nF @ sch lay-22_break_off_tabs.kicad_sch
+part C1 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part C1 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C1 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000003 line 39 at 96.52,50.8 rot 0
+part C1 value = qty 0.0000001 F @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+part C2 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part C2 field Value = 100nF @ sch lay-22_break_off_tabs.kicad_sch
+part C2 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part C2 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C2 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000005 line 57 at 187.96,50.8 rot 0
+part C2 value = qty 0.0000001 F @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+part C3 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part C3 field Value = 100nF @ sch lay-22_break_off_tabs.kicad_sch
+part C3 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part C3 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part C3 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C3 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000006 line 66 at 233.68,50.8 rot 0
+part C3 value = qty 0.0000001 F @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part R1 field Value = 10k @ sch lay-22_break_off_tabs.kicad_sch
+part R1 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part R1 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R1 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000002 line 30 at 50.8,50.8 rot 0
+part R1 value = text 10k @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part R2 field Value = 10k @ sch lay-22_break_off_tabs.kicad_sch
+part R2 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part R2 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R2 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000004 line 48 at 142.24,50.8 rot 0
+part R2 value = text 10k @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-22_break_off_tabs.kicad_sch
+part R3 field Value = 10k @ sch lay-22_break_off_tabs.kicad_sch
+part R3 flag dnp = no @ sch lay-22_break_off_tabs.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-22_break_off_tabs.kicad_sch
+part R3 flag in_bom = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R3 flag on_board = yes @ sch lay-22_break_off_tabs.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a220100-0000-4000-8000-000000000007 line 75 at 279.4,50.8 rot 0
+part R3 value = text 10k @ sch lay-22_break_off_tabs.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pin C1 1 name "" unit 1 net /SIG
+pin C1 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin C2 1 name "" unit 1 net /SIG
+pin C2 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin C3 1 name "" unit 1 net /SIG
+pin C3 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin C3 2 name "" unit 1 net /GND
+pin C3 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R2 1 name "" unit 1 net /SIG
+pin R2 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R3 1 name "" unit 1 net /SIG
+pin R3 1 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch lay-22_break_off_tabs.kicad_sch
+sheet / name "" file lay-22_break_off_tabs.kicad_sch uuid /
+source file lay-22_break_off_tabs.kicad_pcb
+source file lay-22_break_off_tabs.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 2acfd4bfd18f2fb6
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 215fd64f59d4faf8
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+text Cmts.User V-CUT at 130,96 size 1 stroke 0.15
+track F.Cu 115.541,101 115.541,110 width 0.25 net /SIG

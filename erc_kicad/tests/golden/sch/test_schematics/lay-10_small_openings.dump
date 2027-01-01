@@ -1,0 +1,196 @@
+board lay-10_small_openings
+fp U1 gfx F.CrtYd width 0.05 rect 104.15,104.65 105.85,105.35
+fp U1 lib Fixture:Balls_0.2mm value IC3 side front at 105,105 rot 0 path /1b100000-0000-4000-8000-000000000004 mount smd
+fp U1 text F.Fab IC3 at 105,107.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 105,102.5 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 114.29,103.75 115.71,106.25
+fp U2 lib Fixture:Leads_0.12mm value IC3 side front at 115,105 rot 0 path /1b100000-0000-4000-8000-000000000014 mount smd
+fp U2 text F.Fab IC3 at 115,107.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,102.5 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 123.95,104.6 126.05,105.4
+fp U3 lib Fixture:Balls_0.3mm value IC3 side front at 125,105 rot 0 path /1b100000-0000-4000-8000-000000000024 mount smd
+fp U3 text F.Fab IC3 at 125,107.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 125,102.5 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 103.75,114.625 106.25,115.375
+fp U4 lib Fixture:Halves_Merged value IC3 side front at 105,115 rot 0 path /1b100000-0000-4000-8000-000000000034 mount smd
+fp U4 text F.Fab IC3 at 105,117.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 105,112.5 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 113.85,114.65 116.15,115.35
+fp U5 lib Fixture:Custom_Shape value IC3 side front at 115,115 rot 0 path /1b100000-0000-4000-8000-000000000044 mount smd
+fp U5 text F.Fab IC3 at 115,117.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 115,112.5 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 124.15,114.65 125.85,115.35
+fp U6 lib Fixture:Balls_0.2mm value IC3 side front at 125,115 rot 0 path /1b100000-0000-4000-8000-000000000054 mount smd dnp
+fp U6 text F.Fab IC3 at 125,117.5 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 125,112.5 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 130,120
+label / local GND at 40.64,50.8 net /GND
+label / local GND at 91.44,50.8 net /GND
+label / local GND at 142.24,50.8 net /GND
+label / local GND at 193.04,50.8 net /GND
+label / local GND at 243.84,50.8 net /GND
+label / local GND at 294.64,50.8 net /GND
+label / local SIG at 40.64,48.26 net /SIG
+label / local SIG at 91.44,48.26 net /SIG
+label / local SIG at 142.24,48.26 net /SIG
+label / local SIG at 193.04,48.26 net /SIG
+label / local SIG at 243.84,48.26 net /SIG
+label / local SIG at 294.64,48.26 net /SIG
+label / local VDD at 40.64,45.72 net /VDD
+label / local VDD at 91.44,45.72 net /VDD
+label / local VDD at 142.24,45.72 net /VDD
+label / local VDD at 193.04,45.72 net /VDD
+label / local VDD at 243.84,45.72 net /VDD
+label / local VDD at 294.64,45.72 net /VDD
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-10_small_openings.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /GND class = Default @ sch lay-10_small_openings.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-10_small_openings.kicad_sch note "effective net class"
+net /SIG kind named
+net /VDD class = Default @ sch lay-10_small_openings.kicad_sch note "effective net class"
+net /VDD kind named
+pad U1 1 kind smd shape circle at 104.5,105 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /VDD
+pad U1 2 kind smd shape circle at 105,105 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U1 3 kind smd shape circle at 105.5,105 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 1 kind smd shape rect at 114.6,105 rot 0 size 0.12,2 layers F.Cu,F.Paste,F.Mask net /VDD
+pad U2 2 kind smd shape rect at 115,105 rot 0 size 0.12,2 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U2 3 kind smd shape rect at 115.4,105 rot 0 size 0.12,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 1 kind smd shape circle at 124.35,105 rot 0 size 0.3,0.3 layers F.Cu,F.Paste,F.Mask net /VDD
+pad U3 2 kind smd shape circle at 125,105 rot 0 size 0.3,0.3 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U3 3 kind smd shape circle at 125.65,105 rot 0 size 0.3,0.3 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 "" #2 kind smd shape rect at 104.3,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 "" #3 kind smd shape rect at 104.9,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 "" #4 kind smd shape rect at 105.1,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 "" #5 kind smd shape rect at 105.7,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 "" #6 kind smd shape rect at 105.9,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 "" kind smd shape rect at 104.1,115 rot 0 size 0.2,0.25 layers F.Paste
+pad U4 1 kind smd shape rect at 104.2,115 rot 0 size 0.4,0.25 layers F.Cu,F.Mask net /VDD
+pad U4 2 kind smd shape rect at 105,115 rot 0 size 0.4,0.25 layers F.Cu,F.Mask net /SIG
+pad U4 3 kind smd shape rect at 105.8,115 rot 0 size 0.4,0.25 layers F.Cu,F.Mask net /GND
+pad U5 1 kind smd shape custom at 114.2,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /VDD anchor rect custom-clearance outline
+pad U5 1 prim "" width 0 filled poly -0.1,-0.1 0.1,-0.1 0.1,0.6 -0.1,0.6
+pad U5 2 kind smd shape custom at 115,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /SIG anchor rect custom-clearance outline
+pad U5 2 prim "" width 0 filled poly -0.1,-0.1 0.1,-0.1 0.1,0.6 -0.1,0.6
+pad U5 3 kind smd shape custom at 115.8,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /GND anchor rect custom-clearance outline
+pad U5 3 prim "" width 0 filled poly -0.1,-0.1 0.1,-0.1 0.1,0.6 -0.1,0.6
+pad U6 1 kind smd shape circle at 124.5,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /VDD
+pad U6 2 kind smd shape circle at 125,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U6 3 kind smd shape circle at 125.5,115 rot 0 size 0.2,0.2 layers F.Cu,F.Paste,F.Mask net /GND
+part U1 field Footprint = Fixture:Balls_0.2mm @ sch lay-10_small_openings.kicad_sch
+part U1 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U1 flag dnp = no @ sch lay-10_small_openings.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U1 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U1 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U1 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U1 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000004 line 20 at 50.8,50.8 rot 0
+part U1 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:Leads_0.12mm @ sch lay-10_small_openings.kicad_sch
+part U2 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U2 flag dnp = no @ sch lay-10_small_openings.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U2 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U2 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U2 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U2 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000014 line 34 at 101.6,50.8 rot 0
+part U2 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:Balls_0.3mm @ sch lay-10_small_openings.kicad_sch
+part U3 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U3 flag dnp = no @ sch lay-10_small_openings.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U3 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U3 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U3 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U3 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000024 line 48 at 152.4,50.8 rot 0
+part U3 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:Halves_Merged @ sch lay-10_small_openings.kicad_sch
+part U4 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U4 flag dnp = no @ sch lay-10_small_openings.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U4 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U4 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U4 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U4 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000034 line 62 at 203.2,50.8 rot 0
+part U4 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+part U5 field Footprint = Fixture:Custom_Shape @ sch lay-10_small_openings.kicad_sch
+part U5 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U5 flag dnp = no @ sch lay-10_small_openings.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U5 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U5 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U5 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U5 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000044 line 76 at 254,50.8 rot 0
+part U5 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+part U6 field Footprint = Fixture:Balls_0.2mm @ sch lay-10_small_openings.kicad_sch
+part U6 field Value = IC3 @ sch lay-10_small_openings.kicad_sch
+part U6 flag dnp = yes @ sch lay-10_small_openings.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-10_small_openings.kicad_sch
+part U6 flag in_bom = yes @ sch lay-10_small_openings.kicad_sch
+part U6 flag on_board = yes @ sch lay-10_small_openings.kicad_sch
+part U6 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U6 unit 1 sheet / uuid 1b100000-0000-4000-8000-000000000054 line 90 at 304.8,50.8 rot 0
+part U6 value = text IC3 @ sch lay-10_small_openings.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pcbnet /VDD
+pin U1 1 name IO1 unit 1 net /VDD
+pin U1 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U1 2 name IO2 unit 1 net /SIG
+pin U1 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U1 3 name IO3 unit 1 net /GND
+pin U1 3 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U2 1 name IO1 unit 1 net /VDD
+pin U2 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U2 2 name IO2 unit 1 net /SIG
+pin U2 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U2 3 name IO3 unit 1 net /GND
+pin U2 3 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U3 1 name IO1 unit 1 net /VDD
+pin U3 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U3 2 name IO2 unit 1 net /SIG
+pin U3 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U3 3 name IO3 unit 1 net /GND
+pin U3 3 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U4 1 name IO1 unit 1 net /VDD
+pin U4 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U4 2 name IO2 unit 1 net /SIG
+pin U4 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U4 3 name IO3 unit 1 net /GND
+pin U4 3 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U5 1 name IO1 unit 1 net /VDD
+pin U5 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U5 2 name IO2 unit 1 net /SIG
+pin U5 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U5 3 name IO3 unit 1 net /GND
+pin U5 3 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U6 1 name IO1 unit 1 net /VDD
+pin U6 1 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U6 2 name IO2 unit 1 net /SIG
+pin U6 2 type = passive @ sch lay-10_small_openings.kicad_sch
+pin U6 3 name IO3 unit 1 net /GND
+pin U6 3 type = passive @ sch lay-10_small_openings.kicad_sch
+setup pad_to_mask_clearance 0
+sheet / name "" file lay-10_small_openings.kicad_sch uuid /
+source file lay-10_small_openings.kicad_pcb
+source file lay-10_small_openings.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:IC3 description "Integrated circuit"
+symbol Fixture:IC3 field Description "Integrated circuit"
+symbol Fixture:IC3 field Reference U
+symbol Fixture:IC3 field Value IC3
+symbol Fixture:IC3 hash b33545c235a2f606
+symbol Fixture:IC3 pin 1 unit 1 body 1 name IO1 type passive style line
+symbol Fixture:IC3 pin 2 unit 1 body 1 name IO2 type passive style line
+symbol Fixture:IC3 pin 3 unit 1 body 1 name IO3 type passive style line
+symbol Fixture:IC3 units 1

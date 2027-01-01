@@ -2,62 +2,62 @@ board lib-11_diode_polarity
 fp D1 gfx F.CrtYd width 0.05 rect 97.5,98 102.5,102
 fp D1 gfx F.SilkS width 0.1 filled rect 98.5,99.6 98.8,100.4
 fp D1 lib Fixture:D_SOD-523 value SCHOTTKY side front at 100,100 rot 0 mount smd
-fp D1 text F.Fab SCHOTTKY at 100,100 size 1
-fp D1 text F.SilkS D1 at 100,100 size 1
+fp D1 text F.Fab SCHOTTKY at 100,100 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,100 size 1 stroke 0.15
 fp D2 gfx F.CrtYd width 0.05 rect 112.5,98 117.5,102
 fp D2 gfx F.SilkS width 0.1 filled rect 113.5,99.6 113.8,100.4
 fp D2 lib Fixture:D_SOD-523 value TVS_AK side front at 115,100 rot 0 mount smd
-fp D2 text F.Fab TVS_AK at 115,100 size 1
-fp D2 text F.SilkS D2 at 115,100 size 1
+fp D2 text F.Fab TVS_AK at 115,100 size 1 stroke 0.15
+fp D2 text F.SilkS D2 at 115,100 size 1 stroke 0.15
 fp D3 gfx F.CrtYd width 0.05 rect 128,97.5 132,102.5
 fp D3 gfx F.SilkS width 0.1 filled rect 129.6,101.2 130.4,101.5
 fp D3 lib Fixture:D_SOD-523 value TVS_AK side front at 130,100 rot 90 mount smd
-fp D3 text F.Fab TVS_AK at 130,100 size 1
-fp D3 text F.SilkS D3 at 130,100 size 1
+fp D3 text F.Fab TVS_AK at 130,100 size 1 stroke 0.15
+fp D3 text F.SilkS D3 at 130,100 size 1 stroke 0.15
 fp D4 gfx F.CrtYd width 0.05 rect 142.5,98 147.5,102
 fp D4 gfx F.SilkS width 0.1 filled rect 146.2,99.6 146.5,100.4
 fp D4 lib Fixture:D_SOD-523_Bar2 value TVS_AK side front at 145,100 rot 0 mount smd
-fp D4 text F.Fab TVS_AK at 145,100 size 1
-fp D4 text F.SilkS D4 at 145,100 size 1
+fp D4 text F.Fab TVS_AK at 145,100 size 1 stroke 0.15
+fp D4 text F.SilkS D4 at 145,100 size 1 stroke 0.15
 fp D5 gfx F.CrtYd width 0.05 rect 97.5,113 102.5,117
 fp D5 gfx F.SilkS width 0.1 filled rect 98.5,114.6 98.8,115.4
 fp D5 lib Fixture:D_SOD-523 value LED_AK side front at 100,115 rot 0 mount smd
-fp D5 text F.Fab LED_AK at 100,115 size 1
-fp D5 text F.SilkS D5 at 100,115 size 1
+fp D5 text F.Fab LED_AK at 100,115 size 1 stroke 0.15
+fp D5 text F.SilkS D5 at 100,115 size 1 stroke 0.15
 fp D6 gfx F.CrtYd width 0.05 rect 112.5,113 117.5,117
 fp D6 gfx F.SilkS width 0.1 filled rect 113.7,115.6 116.3,115.7
 fp D6 lib Fixture:D_NoBar value TVS_AK side front at 115,115 rot 0 mount smd
-fp D6 text F.Fab TVS_AK at 115,115 size 1
-fp D6 text F.SilkS D6 at 115,115 size 1
+fp D6 text F.Fab TVS_AK at 115,115 size 1 stroke 0.15
+fp D6 text F.SilkS D6 at 115,115 size 1 stroke 0.15
 fp D7 gfx F.CrtYd width 0.05 rect 127.5,113 132.5,117
 fp D7 lib Package_TO_SOT_SMD:SOT-23 value SCHOTTKY side front at 130,115 rot 0 mount smd
-fp D7 text F.Fab SCHOTTKY at 130,115 size 1
-fp D7 text F.SilkS D7 at 130,115 size 1
+fp D7 text F.Fab SCHOTTKY at 130,115 size 1 stroke 0.15
+fp D7 text F.SilkS D7 at 130,115 size 1 stroke 0.15
 fp D8 gfx F.CrtYd width 0.05 rect 142.5,113 147.5,117
 fp D8 lib Package_TO_SOT_SMD:SOT-23 value SCHOTTKY_3PIN side front at 145,115 rot 0 mount smd
-fp D8 text F.Fab SCHOTTKY_3PIN at 145,115 size 1
-fp D8 text F.SilkS D8 at 145,115 size 1
+fp D8 text F.Fab SCHOTTKY_3PIN at 145,115 size 1 stroke 0.15
+fp D8 text F.SilkS D8 at 145,115 size 1 stroke 0.15
 fp D10 gfx F.SilkS width 0.12 circle 105.08,130 1.92
 fp D10 gfx F.SilkS width 0.12 line 103.16,130 101.5,130
 fp D10 lib Fixture:D_Vertical_CathodeUp value SCHOTTKY side front at 100,130 rot 0 mount through_hole
-fp D10 text F.Fab SCHOTTKY at 100,130 size 1
-fp D10 text F.SilkS D10 at 100,130 size 1
+fp D10 text F.Fab SCHOTTKY at 100,130 size 1 stroke 0.15
+fp D10 text F.SilkS D10 at 100,130 size 1 stroke 0.15
 fp D11 gfx F.SilkS width 0.12 line 116.1,129.615 115.8,129.615
 fp D11 gfx F.SilkS width 0.12 line 116.1,130.385 115.8,130.385
 fp D11 lib Fixture:D_LargeCathode value SCHOTTKY side front at 115,130 rot 0 mount smd
-fp D11 text F.Fab SCHOTTKY at 115,130 size 1
-fp D11 text F.SilkS D11 at 115,130 size 1
+fp D11 text F.Fab SCHOTTKY at 115,130 size 1 stroke 0.15
+fp D11 text F.SilkS D11 at 115,130 size 1 stroke 0.15
 fp D12 gfx F.SilkS width 0.12 line 135.09,128.88 135.09,131.12
 fp D12 gfx F.SilkS width 0.12 line 135.21,128.88 135.21,131.12
 fp D12 gfx F.SilkS width 0.12 line 135.33,128.88 135.33,131.12
 fp D12 gfx F.SilkS width 0.12 rect 131.69,128.88 135.93,131.12
 fp D12 lib Fixture:D_Axial_Bar2 value SCHOTTKY side front at 130,130 rot 0 mount through_hole
-fp D12 text F.Fab SCHOTTKY at 130,130 size 1
-fp D12 text F.SilkS D12 at 130,130 size 1
+fp D12 text F.Fab SCHOTTKY at 130,130 size 1 stroke 0.15
+fp D12 text F.SilkS D12 at 130,130 size 1 stroke 0.15
 fp D13 gfx F.SilkS width 0.12 arc 146.074121,128.76 149.46,130 146.074121,131.24
 fp D13 lib Fixture:D_Vertical_Arc value SCHOTTKY side front at 145,130 rot 0 mount through_hole
-fp D13 text F.Fab SCHOTTKY at 145,130 size 1
-fp D13 text F.SilkS D13 at 145,130 size 1
+fp D13 text F.Fab SCHOTTKY at 145,130 size 1 stroke 0.15
+fp D13 text F.SilkS D13 at 145,130 size 1 stroke 0.15
 layout file lib-11_diode_polarity.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(D1-A-Pad2) class = Default @ sch lib-11_diode_polarity.kicad_sch note "effective net class"
 net unconnected-(D1-A-Pad2) kind unconnected

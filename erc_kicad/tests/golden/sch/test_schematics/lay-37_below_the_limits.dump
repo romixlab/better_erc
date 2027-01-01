@@ -1,0 +1,146 @@
+board lay-37_below_the_limits
+fp J1 gfx F.CrtYd width 0.05 rect 108.65,108.65 111.35,113.89
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value IN side front at 110,110 rot 0 path /1a370000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab IN at 110,114 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 110,107 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 128.65,108.65 131.35,113.89
+fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value OUT side front at 130,110 rot 0 path /1a370000-0000-4000-8000-000000000009 mount through_hole
+fp J2 text F.Fab OUT at 130,114 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 130,107 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 114.1,121.7 118.44,124.3
+fp J3 lib Fixture:Slots_1x02_P2.54mm value GROUND side front at 115,123 rot 0 path /1a370000-0000-4000-8000-000000000016 mount through_hole
+fp J3 text F.Fab GROUND at 115,127 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 115,120 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 129.2,121.2 130.8,122.8
+fp J4 lib Fixture:Pads_1x02_P0.6mm value TEST side front at 130,122 rot 0 path /1a370000-0000-4000-8000-000000000023 mount smd
+fp J4 text F.Fab TEST at 130,126 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 130,119 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 line 100,100 118,100
+gfx Edge.Cuts width 0.1 line 100,130 100,100
+gfx Edge.Cuts width 0.1 line 118,100 118,103
+gfx Edge.Cuts width 0.1 line 118,103 122,103
+gfx Edge.Cuts width 0.1 line 122,100 140,100
+gfx Edge.Cuts width 0.1 line 122,103 122,100
+gfx Edge.Cuts width 0.1 line 140,100 140,130
+gfx Edge.Cuts width 0.1 line 140,130 100,130
+label / local GND at 149.86,50.8 net /GND
+label / local GND at 149.86,53.34 net /GND
+label / local GND at 200.66,53.34 net /GND
+label / local SIG_A at 48.26,50.8 net /SIG_A
+label / local SIG_A at 99.06,50.8 net /SIG_A
+label / local SIG_A at 200.66,50.8 net /SIG_A
+label / local SIG_B at 48.26,53.34 net /SIG_B
+label / local SIG_B at 99.06,53.34 net /SIG_B
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-37_below_the_limits.kicad_pcb thickness 2.4 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /GND class = Default @ sch lay-37_below_the_limits.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG_A class = Default @ sch lay-37_below_the_limits.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /SIG_B class = Default @ sch lay-37_below_the_limits.kicad_sch note "effective net class"
+net /SIG_B kind named
+pad J1 1 kind thru_hole shape circle at 110,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG_A
+pad J1 2 kind thru_hole shape circle at 110,112.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG_B
+pad J2 1 kind thru_hole shape circle at 130,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG_A
+pad J2 2 kind thru_hole shape circle at 130,112.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG_B
+pad J3 1 kind thru_hole shape oval at 115,123 rot 0 size 1.2,2 drill 0.4,1.2 layers *.Cu,*.Mask net /GND
+pad J3 2 kind thru_hole shape oval at 117.54,123 rot 0 size 1.2,2 drill 0.4,1.2 layers *.Cu,*.Mask net /GND
+pad J4 1 kind smd shape rect at 129.7,122 rot 0 size 0.4,1 layers F.Cu,F.Paste,F.Mask net /SIG_A
+pad J4 2 kind smd shape rect at 130.3,122 rot 0 size 0.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+part J1 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lay-37_below_the_limits.kicad_sch
+part J1 field Value = IN @ sch lay-37_below_the_limits.kicad_sch
+part J1 flag dnp = no @ sch lay-37_below_the_limits.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-37_below_the_limits.kicad_sch
+part J1 flag in_bom = yes @ sch lay-37_below_the_limits.kicad_sch
+part J1 flag on_board = yes @ sch lay-37_below_the_limits.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a370000-0000-4000-8000-000000000002 line 36 at 63.5,50.8 rot 0
+part J1 value = text IN @ sch lay-37_below_the_limits.kicad_sch note "from the Value field"
+part J2 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lay-37_below_the_limits.kicad_sch
+part J2 field Value = OUT @ sch lay-37_below_the_limits.kicad_sch
+part J2 flag dnp = no @ sch lay-37_below_the_limits.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-37_below_the_limits.kicad_sch
+part J2 flag in_bom = yes @ sch lay-37_below_the_limits.kicad_sch
+part J2 flag on_board = yes @ sch lay-37_below_the_limits.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a370000-0000-4000-8000-000000000009 line 43 at 114.3,50.8 rot 0
+part J2 value = text OUT @ sch lay-37_below_the_limits.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:Slots_1x02_P2.54mm @ sch lay-37_below_the_limits.kicad_sch
+part J3 field Value = GROUND @ sch lay-37_below_the_limits.kicad_sch
+part J3 flag dnp = no @ sch lay-37_below_the_limits.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-37_below_the_limits.kicad_sch
+part J3 flag in_bom = yes @ sch lay-37_below_the_limits.kicad_sch
+part J3 flag on_board = yes @ sch lay-37_below_the_limits.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1a370000-0000-4000-8000-000000000016 line 50 at 165.1,50.8 rot 0
+part J3 value = text GROUND @ sch lay-37_below_the_limits.kicad_sch note "from the Value field"
+part J4 field Footprint = Fixture:Pads_1x02_P0.6mm @ sch lay-37_below_the_limits.kicad_sch
+part J4 field Value = TEST @ sch lay-37_below_the_limits.kicad_sch
+part J4 flag dnp = no @ sch lay-37_below_the_limits.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-37_below_the_limits.kicad_sch
+part J4 flag in_bom = yes @ sch lay-37_below_the_limits.kicad_sch
+part J4 flag on_board = yes @ sch lay-37_below_the_limits.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 1a370000-0000-4000-8000-000000000023 line 57 at 215.9,50.8 rot 0
+part J4 value = text TEST @ sch lay-37_below_the_limits.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG_A
+pcbnet /SIG_B
+pin J1 1 name Pin_1 unit 1 net /SIG_A
+pin J1 1 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /SIG_B
+pin J1 2 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /SIG_A
+pin J2 1 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /SIG_B
+pin J2 2 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /GND
+pin J3 1 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /GND
+pin J3 2 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /SIG_A
+pin J4 1 type = passive @ sch lay-37_below_the_limits.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /GND
+pin J4 2 type = passive @ sch lay-37_below_the_limits.kicad_sch
+setup pad_to_mask_clearance 0.08
+sheet / name "" file lay-37_below_the_limits.kicad_sch uuid /
+source file lay-37_below_the_limits.kicad_pcb
+source file lay-37_below_the_limits.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ca407a089d8d2bf6
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+track B.Cu 115,118 115,123 width 0.3 net /GND
+track B.Cu 115,118 125,118 width 0.3 net /GND
+track B.Cu 115,123 117.54,123 width 0.3 net /GND
+track F.Cu 110,110 130,110 width 0.09 net /SIG_A
+track F.Cu 110,112.54 112.32,110.22 width 0.15 net /SIG_B
+track F.Cu 112.32,110.22 127.68,110.22 width 0.15 net /SIG_B
+track F.Cu 119.54,125 117.54,123 width 0.3 net /GND
+track F.Cu 127.68,110.22 130,112.54 width 0.15 net /SIG_B
+track F.Cu 130,110 133,113 width 0.2 net /SIG_A
+track F.Cu 130.3,122 130.3,125 width 0.3 net /GND
+track F.Cu 130.3,125 119.54,125 width 0.3 net /GND
+track F.Cu 133,113 133,118.2 width 0.2 net /SIG_A
+track F.Cu 133,118.2 129.7,121.5 width 0.2 net /SIG_A
+via at 115,118 size 0.6 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 120,118 size 0.5 drill 0.15 layers F.Cu,B.Cu kind through net /GND
+via at 125,118 size 0.5 drill 0.3 layers F.Cu,B.Cu kind through net /GND

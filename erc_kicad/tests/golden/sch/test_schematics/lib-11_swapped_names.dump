@@ -2,23 +2,23 @@ board lib-11_swapped_names
 fp D1 gfx F.CrtYd width 0.05 rect 97.5,98 102.5,102
 fp D1 gfx F.SilkS width 0.1 filled rect 98.5,99.6 98.8,100.4
 fp D1 lib Fixture:D_SOD-523 value TVS_AK side front at 100,100 rot 0 mount smd
-fp D1 text F.Fab TVS_AK at 100,100 size 1
-fp D1 text F.SilkS D1 at 100,100 size 1
+fp D1 text F.Fab TVS_AK at 100,100 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,100 size 1 stroke 0.15
 fp D2 gfx F.CrtYd width 0.05 rect 112.5,98 117.5,102
 fp D2 gfx F.SilkS width 0.1 filled rect 113.5,99.6 113.8,100.4
 fp D2 lib Fixture:D_SOD-523 value TVS_AK side front at 115,100 rot 0 mount smd
-fp D2 text F.Fab TVS_AK at 115,100 size 1
-fp D2 text F.SilkS D2 at 115,100 size 1
+fp D2 text F.Fab TVS_AK at 115,100 size 1 stroke 0.15
+fp D2 text F.SilkS D2 at 115,100 size 1 stroke 0.15
 fp D3 gfx F.CrtYd width 0.05 rect 127.5,98 132.5,102
 fp D3 gfx F.SilkS width 0.1 filled rect 128.5,99.6 128.8,100.4
 fp D3 lib Fixture:D_SOD-523 value TVS_AK side front at 130,100 rot 0 mount smd
-fp D3 text F.Fab TVS_AK at 130,100 size 1
-fp D3 text F.SilkS D3 at 130,100 size 1
+fp D3 text F.Fab TVS_AK at 130,100 size 1 stroke 0.15
+fp D3 text F.SilkS D3 at 130,100 size 1 stroke 0.15
 fp D4 gfx F.CrtYd width 0.05 rect 142.5,98 147.5,102
 fp D4 gfx F.SilkS width 0.1 filled rect 143.5,99.6 143.8,100.4
 fp D4 lib Fixture:D_SOD-523 value TVS_AK side front at 145,100 rot 0 mount smd
-fp D4 text F.Fab TVS_AK at 145,100 size 1
-fp D4 text F.SilkS D4 at 145,100 size 1
+fp D4 text F.Fab TVS_AK at 145,100 size 1 stroke 0.15
+fp D4 text F.SilkS D4 at 145,100 size 1 stroke 0.15
 label / local -12V at 195.58,45.72 net /-12V
 label / local GND at 43.18,48.26 net /GND
 label / local GND at 93.98,48.26 net /GND

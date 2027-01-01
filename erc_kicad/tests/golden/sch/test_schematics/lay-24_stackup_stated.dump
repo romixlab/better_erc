@@ -1,8 +1,8 @@
 board lay-24_stackup_stated
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 49.9 side front at 120,110 rot 0 mount smd
-fp R1 text F.Fab 49.9 at 120,112.5 size 1
-fp R1 text F.SilkS R1 at 120,107.5 size 1
-fp R1 text F.SilkS XY12C at 120,111.8 size 1
+fp R1 text F.Fab 49.9 at 120,112.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 120,107.5 size 1 stroke 0.15
+fp R1 text F.SilkS XY12C at 120,111.8 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 line 100,100 140,100
 gfx Edge.Cuts width 0.1 line 100,130 100,100
 gfx Edge.Cuts width 0.1 line 140,100 140,130
@@ -81,7 +81,7 @@ symbol power:GND field Value GND
 symbol power:GND hash 0727dc0bf1d78692
 symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
 symbol power:GND units 1 power global
-text F.Fab "Controlled impedance: 50 Ω, 0.35 mm on F.Cu over B.Cu" at 110,135 size 1
-text F.Fab "Widget Rev B, May 2026" at 110,125 size 1
-text F.SilkS "Rev B, May 2026" at 110,128 size 1 hidden
-text F.SilkS Widget at 110,105 size 1
+text F.Fab "Controlled impedance: 50 Ω, 0.35 mm on F.Cu over B.Cu" at 110,135 size 1 stroke 0.15
+text F.Fab "Widget Rev B, May 2026" at 110,125 size 1 stroke 0.15
+text F.SilkS "Rev B, May 2026" at 110,128 size 1 hidden stroke 0.15
+text F.SilkS Widget at 110,105 size 1 stroke 0.15

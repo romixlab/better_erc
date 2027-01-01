@@ -1,0 +1,383 @@
+board lay-38_bodies_in_one_place
+fp C1 gfx F.CrtYd width 0.05 rect 106.02,114.27 108.98,115.73
+fp C1 gfx F.Fab width 0.1 rect 106.7,114.5875 108.3,115.4125
+fp C1 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 107.5,115 rot 0 path /1a380000-0000-4000-8000-000000000003 mount smd
+fp C1 text F.Fab 100nF at 107.5,118 size 0.8 stroke 0.12
+fp C1 text F.SilkS C1 at 107.5,112 size 0.8 stroke 0.12
+fp C2 gfx B.CrtYd width 0.05 rect 105.79,127.27 108.75,128.73
+fp C2 gfx B.Fab width 0.1 rect 106.47,127.5875 108.07,128.4125
+fp C2 lib Capacitor_SMD:C_0603_1608Metric value 100nF side back at 107.27,128 rot 0 path /1a380000-0000-4000-8000-000000000007 mount smd
+fp C2 text B.Fab 100nF at 107.27,125 size 0.8 mirrored stroke 0.12
+fp C2 text B.SilkS C2 at 107.27,131 size 0.8 mirrored stroke 0.12
+fp C3 gfx B.CrtYd width 0.05 rect 118.52,123.27 121.48,124.73
+fp C3 gfx B.Fab width 0.1 rect 119.2,123.5875 120.8,124.4125
+fp C3 lib Capacitor_SMD:C_0603_1608Metric value 100nF side back at 120,124 rot 0 path /1a380000-0000-4000-8000-000000000012 mount smd
+fp C3 text B.Fab 100nF at 120,121 size 0.8 mirrored stroke 0.12
+fp C3 text B.SilkS C3 at 120,127 size 0.8 mirrored stroke 0.12
+fp C4 gfx F.CrtYd width 0.05 rect 118.52,123.27 121.48,124.73
+fp C4 gfx F.Fab width 0.1 rect 119.2,123.5875 120.8,124.4125
+fp C4 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 120,124 rot 0 path /1a380000-0000-4000-8000-000000000013 mount smd
+fp C4 text F.Fab 100nF at 120,127 size 0.8 stroke 0.12
+fp C4 text F.SilkS C4 at 120,121 size 0.8 stroke 0.12
+fp J1 gfx F.CrtYd width 0.05 rect 104.2,108.2 110.3,118.5
+fp J1 gfx F.Fab width 0.1 rect 104.73,108.73 109.81,118
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal value Conn_01x02 side front at 106,110 rot 0 path /1a380000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab Conn_01x02 at 106,113 size 0.8 stroke 0.12
+fp J1 text F.SilkS J1 at 106,107 size 0.8 stroke 0.12
+fp J2 gfx F.CrtYd width 0.05 rect 104.2,126.2 110.3,129.8
+fp J2 gfx F.Fab width 0.1 rect 104.73,126.73 109.81,129.27
+fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 106,128 rot 0 path /1a380000-0000-4000-8000-000000000006 mount through_hole
+fp J2 text F.Fab Conn_01x02 at 106,131 size 0.8 stroke 0.12
+fp J2 text F.SilkS J2 at 106,125 size 0.8 stroke 0.12
+fp J3 gfx F.CrtYd width 0.05 rect 143.2,144.2 149.3,154.5
+fp J3 gfx F.Fab width 0.1 rect 143.73,144.73 148.81,154
+fp J3 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal value Conn_01x02 side front at 145,146 rot 0 path /1a380000-0000-4000-8000-000000000014 mount through_hole
+fp J3 text F.Fab Conn_01x02 at 145,149 size 0.8 stroke 0.12
+fp J3 text F.SilkS J3 at 145,143 size 0.8 stroke 0.12
+fp R1 gfx F.CrtYd width 0.05 rect 116.52,107.27 119.48,108.73
+fp R1 gfx F.Fab width 0.1 rect 117.2,107.5875 118.8,108.4125
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 118,108 rot 0 path /1a380000-0000-4000-8000-000000000004 mount smd
+fp R1 text F.Fab 10k at 118,111 size 0.8 stroke 0.12
+fp R1 text F.SilkS R1 at 118,105 size 0.8 stroke 0.12
+fp R2 gfx F.CrtYd width 0.05 rect 119.18,107.27 122.14,108.73
+fp R2 gfx F.Fab width 0.1 rect 119.86,107.5875 121.46,108.4125
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120.66,108 rot 0 path /1a380000-0000-4000-8000-000000000005 mount smd
+fp R2 text F.Fab 10k at 120.66,111 size 0.8 stroke 0.12
+fp R2 text F.SilkS R2 at 120.66,105 size 0.8 stroke 0.12
+fp R3 gfx F.CrtYd width 0.05 rect 127.92,124.27 130.88,125.73
+fp R3 gfx F.Fab width 0.1 rect 128.6,124.5875 130.2,125.4125
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 129.4,125 rot 0 path /1a380000-0000-4000-8000-000000000008 mount smd
+fp R3 text F.Fab 10k at 129.4,128 size 0.8 stroke 0.12
+fp R3 text F.SilkS R3 at 129.4,122 size 0.8 stroke 0.12
+fp R4 gfx F.CrtYd width 0.05 rect 116.52,113.27 119.48,114.73
+fp R4 gfx F.Fab width 0.1 rect 117.2,113.5875 118.8,114.4125
+fp R4 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 118,114 rot 0 path /1a380000-0000-4000-8000-000000000009 mount smd
+fp R4 text F.Fab 10k at 118,117 size 0.8 stroke 0.12
+fp R4 text F.SilkS R4 at 118,111 size 0.8 stroke 0.12
+fp R5 gfx F.CrtYd width 0.05 rect 116.52,114.73 119.48,116.19
+fp R5 gfx F.Fab width 0.1 rect 117.2,115.0475 118.8,115.8725
+fp R5 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 118,115.46 rot 0 path /1a380000-0000-4000-8000-000000000010 mount smd
+fp R5 text F.Fab 10k at 118,118.46 size 0.8 stroke 0.12
+fp R5 text F.SilkS R5 at 118,112.46 size 0.8 stroke 0.12
+fp R6 gfx F.CrtYd width 0.05 rect 116.92,113.27 119.88,114.73
+fp R6 gfx F.Fab width 0.1 rect 117.6,113.5875 119.2,114.4125
+fp R6 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 118.4,114 rot 0 path /1a380000-0000-4000-8000-000000000011 mount smd dnp
+fp R6 text F.Fab 10k at 118.4,117 size 0.8 stroke 0.12
+fp R6 text F.SilkS R6 at 118.4,111 size 0.8 stroke 0.12
+fp R7 gfx F.CrtYd width 0.05 rect 126,126.5 136,129.5
+fp R7 gfx F.Fab width 0.1 rect 127,126.75 135,129.25
+fp R7 lib Fixture:R_Wide_P8mm value 10k side front at 131,128 rot 0 path /1a380000-0000-4000-8000-000000000015 mount smd
+fp R7 text F.Fab 10k at 131,131 size 0.8 stroke 0.12
+fp R7 text F.SilkS R7 at 131,125 size 0.8 stroke 0.12
+fp R8 gfx F.CrtYd width 0.05 rect 153.75,110.25 162.25,113.75
+fp R8 gfx F.Fab width 0.1 rect 154,110.5 162,113.5
+fp R8 lib Fixture:R_Long_Body value 10k side front at 156,112 rot 0 path /1a380000-0000-4000-8000-000000000016 mount smd
+fp R8 text F.Fab 10k at 156,115 size 0.8 stroke 0.12
+fp R8 text F.SilkS R8 at 156,109 size 0.8 stroke 0.12
+gfx Edge.Cuts width 0.1 rect 100,100 160,150
+gfx Edge.Cuts width 0.1 rect 130,120 132,130
+label / local GND at 45.72,50.8 net /GND
+label / local GND at 45.72,88.9 net /GND
+label / local GND at 91.44,50.8 net /GND
+label / local GND at 91.44,88.9 net /GND
+label / local GND at 137.16,50.8 net /GND
+label / local GND at 137.16,88.9 net /GND
+label / local GND at 182.88,48.26 net /GND
+label / local GND at 182.88,88.9 net /GND
+label / local GND at 228.6,50.8 net /GND
+label / local GND at 228.6,88.9 net /GND
+label / local GND at 274.32,50.8 net /GND
+label / local GND at 274.32,88.9 net /GND
+label / local GND at 320.04,50.8 net /GND
+label / local GND at 320.04,88.9 net /GND
+label / local GND at 365.76,50.8 net /GND
+label / local SIG at 45.72,48.26 net /SIG
+label / local SIG at 45.72,86.36 net /SIG
+label / local SIG at 91.44,48.26 net /SIG
+label / local SIG at 91.44,86.36 net /SIG
+label / local SIG at 137.16,48.26 net /SIG
+label / local SIG at 137.16,86.36 net /SIG
+label / local SIG at 182.88,50.8 net /SIG
+label / local SIG at 182.88,86.36 net /SIG
+label / local SIG at 228.6,48.26 net /SIG
+label / local SIG at 228.6,86.36 net /SIG
+label / local SIG at 274.32,48.26 net /SIG
+label / local SIG at 274.32,86.36 net /SIG
+label / local SIG at 320.04,48.26 net /SIG
+label / local SIG at 320.04,86.36 net /SIG
+label / local SIG at 365.76,48.26 net /SIG
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 41 Cmts.User user user User.Comments
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-38_bodies_in_one_place.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /GND class = Default @ sch lay-38_bodies_in_one_place.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-38_bodies_in_one_place.kicad_sch note "effective net class"
+net /SIG kind named
+pad C1 1 kind smd shape rect at 106.675,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad C1 2 kind smd shape rect at 108.325,115 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad C2 1 kind smd shape rect at 106.445,128 rot 0 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /SIG
+pad C2 2 kind smd shape rect at 108.095,128 rot 0 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /GND
+pad C3 1 kind smd shape rect at 119.175,124 rot 0 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /SIG
+pad C3 2 kind smd shape rect at 120.825,124 rot 0 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /GND
+pad C4 1 kind smd shape rect at 119.175,124 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad C4 2 kind smd shape rect at 120.825,124 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad J1 1 kind thru_hole shape rect at 106,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG
+pad J1 2 kind thru_hole shape circle at 108.54,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J2 1 kind thru_hole shape rect at 106,128 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG
+pad J2 2 kind thru_hole shape circle at 108.54,128 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J3 1 kind thru_hole shape rect at 145,146 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG
+pad J3 2 kind thru_hole shape circle at 147.54,146 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad R1 1 kind smd shape rect at 117.175,108 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 118.825,108 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 119.835,108 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 2 kind smd shape rect at 121.485,108 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R3 1 kind smd shape rect at 128.575,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R3 2 kind smd shape rect at 130.225,125 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R4 1 kind smd shape rect at 117.175,114 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R4 2 kind smd shape rect at 118.825,114 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R5 1 kind smd shape rect at 117.175,115.46 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R5 2 kind smd shape rect at 118.825,115.46 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R6 1 kind smd shape rect at 117.575,114 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R6 2 kind smd shape rect at 119.225,114 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R7 1 kind smd shape rect at 127,128 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R7 2 kind smd shape rect at 135,128 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad R8 1 kind smd shape rect at 155.175,112 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R8 2 kind smd shape rect at 156.825,112 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+part C1 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 field Value = 100nF @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000003 line 51 at 96.52,50.8 rot 0
+part C1 value = qty 0.0000001 F @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part C2 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 field Value = 100nF @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000007 line 87 at 279.4,50.8 rot 0
+part C2 value = qty 0.0000001 F @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part C3 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 field Value = 100nF @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000012 line 132 at 142.24,88.9 rot 0
+part C3 value = qty 0.0000001 F @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part C4 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 field Value = 100nF @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000013 line 141 at 187.96,88.9 rot 0
+part C4 value = qty 0.0000001 F @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part J1 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 field Value = Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000002 line 42 at 50.8,50.8 rot 0
+part J1 value = text Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part J2 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 field Value = Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000006 line 78 at 233.68,50.8 rot 0
+part J2 value = text Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part J3 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 field Value = Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000014 line 150 at 233.68,88.9 rot 0
+part J3 value = text Conn_01x02 @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000004 line 60 at 142.24,50.8 rot 0
+part R1 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000005 line 69 at 187.96,50.8 rot 0
+part R2 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000008 line 96 at 325.12,50.8 rot 0
+part R3 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R4 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000009 line 105 at 370.84,50.8 rot 0
+part R4 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R5 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000010 line 114 at 50.8,88.9 rot 0
+part R5 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R6 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 flag dnp = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000011 line 123 at 96.52,88.9 rot 0
+part R6 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R7 field Footprint = Fixture:R_Wide_P8mm @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000015 line 159 at 279.4,88.9 rot 0
+part R7 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+part R8 field Footprint = Fixture:R_Long_Body @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 field Value = 10k @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 flag dnp = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 flag exclude_from_sim = no @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 flag in_bom = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 flag on_board = yes @ sch lay-38_bodies_in_one_place.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 1a380000-0000-4000-8000-000000000016 line 168 at 325.12,88.9 rot 0
+part R8 value = text 10k @ sch lay-38_bodies_in_one_place.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /SIG
+pin C1 1 name "" unit 1 net /SIG
+pin C1 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C2 1 name "" unit 1 net /SIG
+pin C2 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C3 1 name "" unit 1 net /SIG
+pin C3 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C3 2 name "" unit 1 net /GND
+pin C3 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C4 1 name "" unit 1 net /SIG
+pin C4 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin C4 2 name "" unit 1 net /GND
+pin C4 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J1 1 name "" unit 1 net /SIG
+pin J1 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J1 2 name "" unit 1 net /GND
+pin J1 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J2 1 name "" unit 1 net /SIG
+pin J2 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J2 2 name "" unit 1 net /GND
+pin J2 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J3 1 name "" unit 1 net /SIG
+pin J3 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin J3 2 name "" unit 1 net /GND
+pin J3 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R2 1 name "" unit 1 net /GND
+pin R2 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R2 2 name "" unit 1 net /SIG
+pin R2 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R3 1 name "" unit 1 net /SIG
+pin R3 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R4 1 name "" unit 1 net /SIG
+pin R4 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R4 2 name "" unit 1 net /GND
+pin R4 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R5 1 name "" unit 1 net /SIG
+pin R5 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R5 2 name "" unit 1 net /GND
+pin R5 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R6 1 name "" unit 1 net /SIG
+pin R6 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R6 2 name "" unit 1 net /GND
+pin R6 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R7 1 name "" unit 1 net /SIG
+pin R7 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R7 2 name "" unit 1 net /GND
+pin R7 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R8 1 name "" unit 1 net /SIG
+pin R8 1 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+pin R8 2 name "" unit 1 net /GND
+pin R8 2 type = passive @ sch lay-38_bodies_in_one_place.kicad_sch
+sheet / name "" file lay-38_bodies_in_one_place.kicad_sch uuid /
+source file lay-38_bodies_in_one_place.kicad_pcb
+source file lay-38_bodies_in_one_place.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ea893f236ffb5c96
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name "" type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name "" type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 2acfd4bfd18f2fb6
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 215fd64f59d4faf8
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1

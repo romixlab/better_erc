@@ -1,56 +1,56 @@
 board lib-28_no_model_shown
 fp H1 gfx F.CrtYd width 0.05 rect 141.5,111.5 148.5,118.5
 fp H1 lib Fixture:MountingHole_3.2mm_Pad value MountingHole_Pad side front at 145,115 rot 0
-fp H1 text F.Fab MountingHole_Pad at 145,115 size 1
-fp H1 text F.SilkS H1 at 145,115 size 1
+fp H1 text F.Fab MountingHole_Pad at 145,115 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 145,115 size 1 stroke 0.15
 fp J1 gfx F.CrtYd width 0.05 rect 96.5,96.5 103.5,103.5
 fp J1 lib Fixture:Hdr_NoModel value HDR2 side front at 100,100 rot 0 mount smd
-fp J1 text F.Fab HDR2 at 100,100 size 1
-fp J1 text F.SilkS J1 at 100,100 size 1
+fp J1 text F.Fab HDR2 at 100,100 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,100 size 1 stroke 0.15
 fp J2 gfx F.CrtYd width 0.05 rect 111.5,96.5 118.5,103.5
 fp J2 lib Fixture:Hdr_NoModel value HDR2 side front at 115,100 rot 0 mount smd
-fp J2 text F.Fab HDR2 at 115,100 size 1
-fp J2 text F.SilkS J2 at 115,100 size 1
+fp J2 text F.Fab HDR2 at 115,100 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 115,100 size 1 stroke 0.15
 fp J3 gfx F.CrtYd width 0.05 rect 126.5,96.5 133.5,103.5
 fp J3 lib Fixture:Hdr_Model value HDR2 side front at 130,100 rot 0 mount smd
 fp J3 model ${KIPRJMOD}/Fixture.3dshapes/hdr_5mm.step
-fp J3 text F.Fab HDR2 at 130,100 size 1
-fp J3 text F.SilkS J3 at 130,100 size 1
+fp J3 text F.Fab HDR2 at 130,100 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 130,100 size 1 stroke 0.15
 fp J4 gfx F.CrtYd width 0.05 rect 141.5,96.5 148.5,103.5
 fp J4 lib Fixture:Hdr_ModelHidden value HDR2 side front at 145,100 rot 0 mount smd
 fp J4 model ${KIPRJMOD}/Fixture.3dshapes/hdr_5mm.step hide
-fp J4 text F.Fab HDR2 at 145,100 size 1
-fp J4 text F.SilkS J4 at 145,100 size 1
+fp J4 text F.Fab HDR2 at 145,100 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 145,100 size 1 stroke 0.15
 fp J5 gfx F.CrtYd width 0.05 rect 96.5,111.5 103.5,118.5
 fp J5 lib Fixture:Hdr_OneOfTwoHidden value HDR2 side front at 100,115 rot 0 mount smd
 fp J5 model ${KIPRJMOD}/Fixture.3dshapes/hdr_4mm.step hide
 fp J5 model ${KIPRJMOD}/Fixture.3dshapes/hdr_5mm.step
-fp J5 text F.Fab HDR2 at 100,115 size 1
-fp J5 text F.SilkS J5 at 100,115 size 1
+fp J5 text F.Fab HDR2 at 100,115 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 100,115 size 1 stroke 0.15
 fp J6 gfx F.CrtYd width 0.05 rect 111.5,111.5 118.5,118.5
 fp J6 lib Fixture:Pads_BareCopper value HDR2 side front at 115,115 rot 0 mount smd exclude_from_pos_files exclude_from_bom
-fp J6 text F.Fab HDR2 at 115,115 size 1
-fp J6 text F.SilkS J6 at 115,115 size 1
+fp J6 text F.Fab HDR2 at 115,115 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 115,115 size 1 stroke 0.15
 fp J7 gfx F.CrtYd width 0.05 rect 126.5,111.5 133.5,118.5
 fp J7 lib Fixture:Holes_NoCopper value HDR2 side front at 130,115 rot 0
-fp J7 text F.Fab HDR2 at 130,115 size 1
-fp J7 text F.SilkS J7 at 130,115 size 1
+fp J7 text F.Fab HDR2 at 130,115 size 1 stroke 0.15
+fp J7 text F.SilkS J7 at 130,115 size 1 stroke 0.15
 fp J8 gfx F.CrtYd width 0.05 rect 96.5,126.5 103.5,133.5
 fp J8 lib Fixture:TC2050-IDC-FP value HDR2 side front at 100,130 rot 0 mount smd
-fp J8 text F.Fab HDR2 at 100,130 size 1
-fp J8 text F.SilkS J8 at 100,130 size 1
+fp J8 text F.Fab HDR2 at 100,130 size 1 stroke 0.15
+fp J8 text F.SilkS J8 at 100,130 size 1 stroke 0.15
 fp TP1 gfx F.CrtYd width 0.05 rect 111.5,126.5 118.5,133.5
 fp TP1 lib Fixture:TestPoint_Pad_D1.5mm value TestPoint side front at 115,130 rot 0 exclude_from_pos_files
-fp TP1 text F.Fab TestPoint at 115,130 size 1
-fp TP1 text F.SilkS TP1 at 115,130 size 1
+fp TP1 text F.Fab TestPoint at 115,130 size 1 stroke 0.15
+fp TP1 text F.SilkS TP1 at 115,130 size 1 stroke 0.15
 fp TP2 gfx F.CrtYd width 0.05 rect 126.5,126.5 133.5,133.5
 fp TP2 lib Fixture:TestPoint_LoopSmd value TestPoint side front at 130,130 rot 0 mount smd
-fp TP2 text F.Fab TestPoint at 130,130 size 1
-fp TP2 text F.SilkS TP2 at 130,130 size 1
+fp TP2 text F.Fab TestPoint at 130,130 size 1 stroke 0.15
+fp TP2 text F.SilkS TP2 at 130,130 size 1 stroke 0.15
 fp TP3 gfx F.CrtYd width 0.05 rect 141.5,126.5 148.5,133.5
 fp TP3 lib Fixture:TestPoint_LoopTht value TestPoint side front at 145,130 rot 0 mount through_hole
-fp TP3 text F.Fab TestPoint at 145,130 size 1
-fp TP3 text F.SilkS TP3 at 145,130 size 1
+fp TP3 text F.Fab TestPoint at 145,130 size 1 stroke 0.15
+fp TP3 text F.SilkS TP3 at 145,130 size 1 stroke 0.15
 layout file lib-28_no_model_shown.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(H1-Pad1) class = Default @ sch lib-28_no_model_shown.kicad_sch note "effective net class"
 net unconnected-(H1-Pad1) kind unconnected

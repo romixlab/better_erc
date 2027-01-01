@@ -1,31 +1,31 @@
 board lay-1_board_out_of_step
 fp C2 lib Capacitor_SMD:C_0603_1608Metric value 10nF side front at 115,110 rot 0 mount smd
-fp C2 text F.Fab 10nF at 115,112.5 size 1
-fp C2 text F.SilkS C2 at 115,107.5 size 1
+fp C2 text F.Fab 10nF at 115,112.5 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 115,107.5 size 1 stroke 0.15
 fp H9 lib MountingHole:MountingHole_3.2mm_M3_Pad value MountingHole side front at 130,115 rot 0 board_only exclude_from_pos_files exclude_from_bom
-fp H9 text F.Fab MountingHole at 130,117.5 size 1
-fp H9 text F.SilkS H9 at 130,112.5 size 1
+fp H9 text F.Fab MountingHole at 130,117.5 size 1 stroke 0.15
+fp H9 text F.SilkS H9 at 130,112.5 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 115,100 rot 0 mount smd
-fp R1 text F.Fab 10k at 115,102.5 size 1
-fp R1 text F.SilkS R1 at 115,97.5 size 1
+fp R1 text F.Fab 10k at 115,102.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 115,97.5 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,100 rot 0 mount smd
-fp R2 text F.Fab 10k at 120,102.5 size 1
-fp R2 text F.SilkS R2 at 120,97.5 size 1
+fp R2 text F.Fab 10k at 120,102.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 120,97.5 size 1 stroke 0.15
 fp R3 lib Resistor_SMD:R_0603_1608Metric value 1k side front at 125,100 rot 0 mount smd
-fp R3 text F.Fab 1k at 125,102.5 size 1
-fp R3 text F.SilkS R3 at 125,97.5 size 1
+fp R3 text F.Fab 1k at 125,102.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 125,97.5 size 1 stroke 0.15
 fp R4 lib Resistor_SMD:R_0603_1608Metric value 22k side front at 130,100 rot 0 mount smd
-fp R4 text F.Fab 22k at 130,102.5 size 1
-fp R4 text F.SilkS R4 at 130,97.5 size 1
+fp R4 text F.Fab 22k at 130,102.5 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 130,97.5 size 1 stroke 0.15
 fp R5 lib Resistor_SMD:R_0603_1608Metric value 22k side front at 135,100 rot 0 mount smd
-fp R5 text F.Fab 22k at 135,102.5 size 1
-fp R5 text F.SilkS R5 at 135,97.5 size 1
+fp R5 text F.Fab 22k at 135,102.5 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 135,97.5 size 1 stroke 0.15
 fp R9 lib Resistor_SMD:R_0603_1608Metric value 330 side front at 140,100 rot 0 mount smd
-fp R9 text F.Fab 330 at 140,102.5 size 1
-fp R9 text F.SilkS R9 at 140,97.5 size 1
+fp R9 text F.Fab 330 at 140,102.5 size 1 stroke 0.15
+fp R9 text F.SilkS R9 at 140,97.5 size 1 stroke 0.15
 fp U1 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab IC8 at 100,102.5 size 1
-fp U1 text F.SilkS U1 at 100,97.5 size 1
+fp U1 text F.Fab IC8 at 100,102.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,97.5 size 1 stroke 0.15
 label / local EN at 43.18,43.18 net /EN
 label / local EN at 152.4,46.99 net /EN
 label / local EN at 203.2,48.26 net /EN

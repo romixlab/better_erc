@@ -1,31 +1,31 @@
 board lay-15_bodies_under_screws
 fp H1 gfx F.CrtYd width 0.05 circle 110,110 3.45
 fp H1 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 110,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H1 text F.Fab M3 at 110,114.45 size 1
-fp H1 text F.SilkS H1 at 110,105.55 size 1
+fp H1 text F.Fab M3 at 110,114.45 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 110,105.55 size 1 stroke 0.15
 fp H2 gfx F.CrtYd width 0.05 circle 130,110 3.45
 fp H2 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 130,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H2 text F.Fab M3 at 130,114.45 size 1
-fp H2 text F.SilkS H2 at 130,105.55 size 1
+fp H2 text F.Fab M3 at 130,114.45 size 1 stroke 0.15
+fp H2 text F.SilkS H2 at 130,105.55 size 1 stroke 0.15
 fp H3 gfx F.CrtYd width 0.05 circle 150,110 3.45
 fp H3 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 150,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H3 text F.Fab M3 at 150,114.45 size 1
-fp H3 text F.SilkS H3 at 150,105.55 size 1
+fp H3 text F.Fab M3 at 150,114.45 size 1 stroke 0.15
+fp H3 text F.SilkS H3 at 150,105.55 size 1 stroke 0.15
 fp R1 gfx F.CrtYd width 0.05 rect 107.05,112.95 112.95,117.45
 fp R1 gfx F.Fab width 0.1 rect 107.5,113.2 112.5,117.2
 fp R1 lib Fixture:R_Wide_5x4mm value 10k side front at 110,115.2 rot 0 mount smd
-fp R1 text F.Fab 10k at 110,118.45 size 1
-fp R1 text F.SilkS R1 at 110,111.95 size 1
+fp R1 text F.Fab 10k at 110,118.45 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 110,111.95 size 1 stroke 0.15
 fp R2 gfx F.CrtYd width 0.05 rect 127.05,113.45 132.95,117.95
 fp R2 gfx F.Fab width 0.1 rect 127.5,113.7 132.5,117.7
 fp R2 lib Fixture:R_Wide_5x4mm value 10k side front at 130,115.7 rot 0 mount smd
-fp R2 text F.Fab 10k at 130,118.95 size 1
-fp R2 text F.SilkS R2 at 130,112.45 size 1
+fp R2 text F.Fab 10k at 130,118.95 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 130,112.45 size 1 stroke 0.15
 fp R3 gfx F.CrtYd width 0.05 rect 143.75,104.75 156.25,115.25
 fp R3 gfx F.Fab width 0.1 rect 145,105 155,115
 fp R3 lib Fixture:R_Frame_10x10mm value 10k side front at 150,110 rot 0 mount smd
-fp R3 text F.Fab 10k at 150,116.25 size 1
-fp R3 text F.SilkS R3 at 150,103.75 size 1
+fp R3 text F.Fab 10k at 150,116.25 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 150,103.75 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 100,100 160,122
 label / local GND at 38.1,80.01 net /GND
 label / local GND at 88.9,80.01 net /GND

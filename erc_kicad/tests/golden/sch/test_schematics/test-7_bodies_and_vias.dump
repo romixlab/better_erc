@@ -1,0 +1,281 @@
+board test-7_bodies_and_vias
+fp R1 gfx F.CrtYd width 0.05 rect 108.52,110.582 111.48,112.042
+fp R1 gfx F.Fab width 0.1 rect 109.2,110.8995 110.8,111.7245
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 110,111.312 rot 0 path /1a570100-0000-4000-8000-000000000003 mount smd
+fp R1 text F.Fab 10k at 110,114.312 size 0.8 stroke 0.12
+fp R1 text F.SilkS R1 at 110,108.312 size 0.8 stroke 0.12
+fp R2 gfx F.CrtYd width 0.05 rect 123.52,119.382 126.48,120.842
+fp R2 gfx F.Fab width 0.1 rect 124.2,119.6995 125.8,120.5245
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 125,120.112 rot 0 path /1a570100-0000-4000-8000-000000000011 mount smd
+fp R2 text F.Fab 10k at 125,123.112 size 0.8 stroke 0.12
+fp R2 text F.SilkS R2 at 125,117.112 size 0.8 stroke 0.12
+fp R3 gfx F.CrtYd width 0.05 rect 133.52,119.27 136.48,120.73
+fp R3 gfx F.Fab width 0.1 rect 134.2,119.5875 135.8,120.4125
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 135,120 rot 0 path /1a570100-0000-4000-8000-000000000012 mount smd
+fp R3 text F.Fab 10k at 135,123 size 0.8 stroke 0.12
+fp R3 text F.SilkS R3 at 135,117 size 0.8 stroke 0.12
+fp TP1 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 110,110 rot 0 path /1a570100-0000-4000-8000-000000000002 mount smd
+fp TP1 text F.Fab TestPoint at 110,113 size 0.8 stroke 0.12
+fp TP1 text F.SilkS TP1 at 110,107 size 0.8 stroke 0.12
+fp TP2 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 120,110 rot 0 path /1a570100-0000-4000-8000-000000000005 mount smd
+fp TP2 text F.Fab TestPoint at 120,113 size 0.8 stroke 0.12
+fp TP2 text F.SilkS TP2 at 120,107 size 0.8 stroke 0.12
+fp TP3 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 130,110 rot 0 path /1a570100-0000-4000-8000-000000000007 mount smd
+fp TP3 text F.Fab TestPoint at 130,113 size 0.8 stroke 0.12
+fp TP3 text F.SilkS TP3 at 130,107 size 0.8 stroke 0.12
+fp TP4 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 125,118 rot 0 path /1a570100-0000-4000-8000-000000000010 mount smd
+fp TP4 text F.Fab TestPoint at 125,121 size 0.8 stroke 0.12
+fp TP4 text F.SilkS TP4 at 125,115 size 0.8 stroke 0.12
+fp TP5 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 135,110 rot 0 path /1a570100-0000-4000-8000-000000000008 mount smd
+fp TP5 text F.Fab TestPoint at 135,113 size 0.8 stroke 0.12
+fp TP5 text F.SilkS TP5 at 135,107 size 0.8 stroke 0.12
+fp TP6 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 140,110 rot 0 path /1a570100-0000-4000-8000-000000000009 mount smd
+fp TP6 text F.Fab TestPoint at 140,113 size 0.8 stroke 0.12
+fp TP6 text F.SilkS TP6 at 140,107 size 0.8 stroke 0.12
+fp TP7 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side back at 110,112 rot 0 path /1a570100-0000-4000-8000-000000000004 mount smd
+fp TP7 text B.Fab TestPoint at 110,109 size 0.8 mirrored stroke 0.12
+fp TP7 text B.SilkS TP7 at 110,115 size 0.8 mirrored stroke 0.12
+fp U1 gfx F.CrtYd width 0.05 rect 116,108 124,112
+fp U1 lib Fixture:Four_Leads value Fixture side front at 120,110 rot 0 path /1a570100-0000-4000-8000-000000000006 mount smd
+fp U1 text F.Fab Fixture at 120,113 size 0.8 stroke 0.12
+fp U1 text F.SilkS U1 at 120,107 size 0.8 stroke 0.12
+gfx Edge.Cuts width 0.1 rect 100,100 150,130
+label / local CLK at 182.88,50.8 net /CLK
+label / local CLK at 228.6,50.8 net /CLK
+label / local DAT at 228.6,53.34 net /DAT
+label / local DAT at 274.32,50.8 net /DAT
+label / local DAT2 at 137.16,86.36 net /DAT2
+label / local DAT2 at 320.04,50.8 net /DAT2
+label / local DAT3 at 137.16,88.9 net /DAT3
+label / local DAT3 at 365.76,50.8 net /DAT3
+label / local GND at 91.44,50.8 net /GND
+label / local GND at 91.44,88.9 net /GND
+label / local GND at 137.16,50.8 net /GND
+label / local GND at 228.6,48.26 net /GND
+label / local SIG at 45.72,50.8 net /SIG
+label / local SIG at 91.44,48.26 net /SIG
+label / local SIG at 228.6,45.72 net /SIG
+label / local SIG2 at 45.72,88.9 net /SIG2
+label / local SIG2 at 91.44,86.36 net /SIG2
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 41 Cmts.User user user User.Comments
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file test-7_bodies_and_vias.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,via-fill,library,texts filled no capped no
+net /CLK class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /CLK kind named
+net /DAT class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /DAT kind named
+net /DAT2 class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /DAT2 kind named
+net /DAT3 class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /DAT3 kind named
+net /GND class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /SIG kind named
+net /SIG2 class = Default @ sch test-7_bodies_and_vias.kicad_sch note "effective net class"
+net /SIG2 kind named
+pad R1 1 kind smd shape rect at 109.175,111.312 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG
+pad R1 2 kind smd shape rect at 110.825,111.312 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 1 kind smd shape rect at 124.175,120.112 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG2
+pad R2 2 kind smd shape rect at 125.825,120.112 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R3 1 kind smd shape rect at 134.175,120 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /DAT2
+pad R3 2 kind smd shape rect at 135.825,120 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /DAT3
+pad TP1 1 kind smd shape circle at 110,110 rot 0 size 1,1 layers F.Cu,F.Mask net /SIG
+pad TP2 1 kind smd shape circle at 120,110 rot 0 size 1,1 layers F.Cu,F.Mask net /CLK
+pad TP3 1 kind smd shape circle at 130,110 rot 0 size 1,1 layers F.Cu,F.Mask net /DAT
+pad TP4 1 kind smd shape circle at 125,118 rot 0 size 1,1 layers F.Cu,F.Mask net /SIG2
+pad TP5 1 kind smd shape circle at 135,110 rot 0 size 1,1 layers F.Cu,F.Mask net /DAT2
+pad TP6 1 kind smd shape circle at 140,110 rot 0 size 1,1 layers F.Cu,F.Mask net /DAT3
+pad TP7 1 kind smd shape circle at 110,112 rot 0 size 1,1 layers B.Cu,B.Mask net /GND
+pad U1 1 kind smd shape rect at 117,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U1 2 kind smd shape rect at 117,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 3 kind smd shape rect at 123,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /CLK
+pad U1 4 kind smd shape rect at 123,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /DAT
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch test-7_bodies_and_vias.kicad_sch
+part R1 field Value = 10k @ sch test-7_bodies_and_vias.kicad_sch
+part R1 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part R1 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part R1 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R1 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000003 line 50 at 96.52,50.8 rot 0
+part R1 value = text 10k @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch test-7_bodies_and_vias.kicad_sch
+part R2 field Value = 10k @ sch test-7_bodies_and_vias.kicad_sch
+part R2 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part R2 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part R2 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R2 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000011 line 114 at 96.52,88.9 rot 0
+part R2 value = text 10k @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch test-7_bodies_and_vias.kicad_sch
+part R3 field Value = 10k @ sch test-7_bodies_and_vias.kicad_sch
+part R3 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part R3 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part R3 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R3 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000012 line 123 at 142.24,88.9 rot 0
+part R3 value = text 10k @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP1 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000002 line 43 at 50.8,50.8 rot 0
+part TP1 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP2 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP2 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP2 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000005 line 66 at 187.96,50.8 rot 0
+part TP2 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP3 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP3 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP3 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000007 line 86 at 279.4,50.8 rot 0
+part TP3 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP4 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP4 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP4 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000010 line 107 at 50.8,88.9 rot 0
+part TP4 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP5 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP5 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP5 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000008 line 93 at 325.12,50.8 rot 0
+part TP5 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP6 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP6 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP6 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000009 line 100 at 370.84,50.8 rot 0
+part TP6 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part TP7 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 field Value = TestPoint @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part TP7 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP7 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000004 line 59 at 142.24,50.8 rot 0
+part TP7 value = text TestPoint @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:Four_Leads @ sch test-7_bodies_and_vias.kicad_sch
+part U1 field Value = Fixture @ sch test-7_bodies_and_vias.kicad_sch
+part U1 flag dnp = no @ sch test-7_bodies_and_vias.kicad_sch
+part U1 flag exclude_from_sim = no @ sch test-7_bodies_and_vias.kicad_sch
+part U1 flag in_bom = yes @ sch test-7_bodies_and_vias.kicad_sch
+part U1 flag on_board = yes @ sch test-7_bodies_and_vias.kicad_sch
+part U1 lib Fixture:Four sheet / symbol Fixture:Four
+part U1 unit 1 sheet / uuid 1a570100-0000-4000-8000-000000000006 line 73 at 233.68,50.8 rot 0
+part U1 value = text Fixture @ sch test-7_bodies_and_vias.kicad_sch note "from the Value field"
+pcbnet /CLK
+pcbnet /DAT
+pcbnet /DAT2
+pcbnet /DAT3
+pcbnet /GND
+pcbnet /SIG
+pcbnet /SIG2
+pin R1 1 name "" unit 1 net /SIG
+pin R1 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin R2 1 name "" unit 1 net /SIG2
+pin R2 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin R2 2 name "" unit 1 net /GND
+pin R2 2 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin R3 1 name "" unit 1 net /DAT2
+pin R3 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin R3 2 name "" unit 1 net /DAT3
+pin R3 2 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP1 1 name "" unit 1 net /SIG
+pin TP1 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP2 1 name "" unit 1 net /CLK
+pin TP2 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP3 1 name "" unit 1 net /DAT
+pin TP3 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP4 1 name "" unit 1 net /SIG2
+pin TP4 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP5 1 name "" unit 1 net /DAT2
+pin TP5 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP6 1 name "" unit 1 net /DAT3
+pin TP6 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin TP7 1 name "" unit 1 net /GND
+pin TP7 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin U1 1 name "" unit 1 net /SIG
+pin U1 1 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin U1 2 name "" unit 1 net /GND
+pin U1 2 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin U1 3 name "" unit 1 net /CLK
+pin U1 3 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+pin U1 4 name "" unit 1 net /DAT
+pin U1 4 type = passive @ sch test-7_bodies_and_vias.kicad_sch
+setup capping no
+setup filling no
+setup pad_to_mask_clearance 0
+sheet / name "" file test-7_bodies_and_vias.kicad_sch uuid /
+source file test-7_bodies_and_vias.kicad_pcb
+source file test-7_bodies_and_vias.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash 10497d41db54a661
+symbol Connector:TestPoint pin 1 unit 1 body 1 name "" type passive style line
+symbol Connector:TestPoint units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 215fd64f59d4faf8
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Fixture:Four description "Package with four leads"
+symbol Fixture:Four field Description "Package with four leads"
+symbol Fixture:Four field Reference U
+symbol Fixture:Four field Value Four
+symbol Fixture:Four hash 0dd717cee067c49c
+symbol Fixture:Four pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 3 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 4 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four units 1
+via at 130,110 size 0.8 drill 0.5 layers F.Cu,B.Cu kind through net /DAT
+via at 135,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DAT2
+via at 140,110 size 0.8 drill 0.5 layers F.Cu,B.Cu kind through net /DAT3 filled yes capped yes

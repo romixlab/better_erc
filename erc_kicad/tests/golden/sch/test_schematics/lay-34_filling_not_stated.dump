@@ -1,0 +1,118 @@
+board lay-34_filling_not_stated
+fp C1 gfx F.CrtYd width 0.05 rect 108.99,105.44 111.01,106.56
+fp C1 lib Capacitor_SMD:C_0402_1005Metric value 100nF side front at 110,106 rot 0 path /1a350000-0000-4000-8000-000000000015 mount smd
+fp C1 text F.Fab 100nF at 110,107.56 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 110,104.44 size 1 stroke 0.15
+fp C2 gfx F.CrtYd width 0.05 rect 114.99,105.44 117.01,106.56
+fp C2 lib Capacitor_SMD:C_0402_1005Metric value 100nF side front at 116,106 rot 0 path /1a350000-0000-4000-8000-000000000028 mount smd
+fp C2 text F.Fab 100nF at 116,107.56 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 116,104.44 size 1 stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 101.9,102.9 104.1,107.64
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Supply side front at 103,104 rot 0 path /1a350000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab Supply at 103,108.64 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 103,101.9 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 122,112
+label / local +3V3 at 30.48,43.18 net /+3V3
+label / local +3V3 at 96.52,43.18 net /+3V3
+label / local +3V3 at 162.56,43.18 net /+3V3
+label / local GND at 30.48,45.72 net /GND
+label / local GND at 96.52,45.72 net /GND
+label / local GND at 162.56,45.72 net /GND
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-34_filling_not_stated.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+net /+3V3 class = Default @ sch lay-34_filling_not_stated.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch lay-34_filling_not_stated.kicad_sch note "effective net class"
+net /GND kind named
+pad C1 1 kind smd shape rect at 109.52,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad C1 2 kind smd shape rect at 110.48,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND
+pad C2 1 kind smd shape rect at 115.52,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad C2 2 kind smd shape rect at 116.48,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND
+pad J1 1 kind thru_hole shape circle at 103,104 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+3V3
+pad J1 2 kind thru_hole shape circle at 103,106.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+part C1 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch lay-34_filling_not_stated.kicad_sch
+part C1 field Value = 100nF @ sch lay-34_filling_not_stated.kicad_sch
+part C1 flag dnp = no @ sch lay-34_filling_not_stated.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-34_filling_not_stated.kicad_sch
+part C1 flag in_bom = yes @ sch lay-34_filling_not_stated.kicad_sch
+part C1 flag on_board = yes @ sch lay-34_filling_not_stated.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000015 line 45 at 106.68,45.72 rot 0
+part C1 value = qty 0.0000001 F @ sch lay-34_filling_not_stated.kicad_sch note "from the Value field"
+part C2 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch lay-34_filling_not_stated.kicad_sch
+part C2 field Value = 100nF @ sch lay-34_filling_not_stated.kicad_sch
+part C2 flag dnp = no @ sch lay-34_filling_not_stated.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-34_filling_not_stated.kicad_sch
+part C2 flag in_bom = yes @ sch lay-34_filling_not_stated.kicad_sch
+part C2 flag on_board = yes @ sch lay-34_filling_not_stated.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000028 line 56 at 172.72,45.72 rot 0
+part C2 value = qty 0.0000001 F @ sch lay-34_filling_not_stated.kicad_sch note "from the Value field"
+part J1 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lay-34_filling_not_stated.kicad_sch
+part J1 field Value = Supply @ sch lay-34_filling_not_stated.kicad_sch
+part J1 flag dnp = no @ sch lay-34_filling_not_stated.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-34_filling_not_stated.kicad_sch
+part J1 flag in_bom = yes @ sch lay-34_filling_not_stated.kicad_sch
+part J1 flag on_board = yes @ sch lay-34_filling_not_stated.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000002 line 34 at 40.64,45.72 rot 0
+part J1 value = text Supply @ sch lay-34_filling_not_stated.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /GND
+pin C1 1 name "" unit 1 net /+3V3
+pin C1 1 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+pin C2 1 name "" unit 1 net /+3V3
+pin C2 1 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+3V3
+pin J1 1 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-34_filling_not_stated.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-34_filling_not_stated.kicad_sch uuid /
+source file lay-34_filling_not_stated.kicad_pcb
+source file lay-34_filling_not_stated.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" core thickness 1.51 material FR4 er 4.4
+stackup 3 B.Cu copper thickness 0.035
+stackup 4 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 1daf313bd773dd50
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 5f80f415700fe310
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+track F.Cu 116.48,106 117.4,106 width 0.3 net /GND
+via at 110.48,106 size 0.5 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.4,106 size 0.5 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+zone net /GND layers B.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill B.Cu 127 121.458691,100.519407 121.494655,100.568907 121.4995,100.5995 121.4995,111.4005 121.480593,111.458691 121.431093,111.494655 121.4005,111.4995 100.5995,111.4995 100.541309,111.480593 100.505345,111.431093 100.5005,111.4005 100.5005,106.449489 101.85,106.449489 101.85,106.63051 101.878316,106.809289 101.93425,106.98144 102.01643,107.142728 102.087424,107.240442 102.556328,106.771536 102.599901,106.847007 102.692993,106.940099 102.76846,106.98367 102.299556,107.452574 102.299556,107.452575 102.397263,107.523564 102.397269,107.523568 102.558559,107.605749 102.73071,107.661683 102.90949,107.69 103.09051,107.69 103.269289,107.661683 103.44144,107.605749 103.60273,107.523568 103.602735,107.523564 103.700442,107.452575 103.700442,107.452574 103.231538,106.98367 103.307007,106.940099 103.400099,106.847007 103.44367,106.771538 103.912574,107.240442 103.912575,107.240442 103.983564,107.142735 103.983568,107.14273 104.065749,106.98144 104.121683,106.809289 104.15,106.63051 104.15,106.449489 104.121683,106.27071 104.065749,106.098559 103.983568,105.937269 103.983564,105.937263 103.912575,105.839556 103.912574,105.839556 103.44367,106.30846 103.400099,106.232993 103.307007,106.139901 103.231536,106.096328 103.700442,105.627424 103.602728,105.55643 103.44144,105.47425 103.269289,105.418316 103.09051,105.39 102.90949,105.39 102.73071,105.418316 102.558559,105.47425 102.397269,105.556431 102.397265,105.556433 102.299556,105.627423 102.768461,106.096328 102.692993,106.139901 102.599901,106.232993 102.556328,106.308461 102.087423,105.839556 102.016433,105.937265 102.016431,105.937269 101.93425,106.098559 101.878316,106.27071 101.85,106.449489 100.5005,106.449489 100.5005,103.896532 101.9495,103.896532 101.9495,104.103467 101.989869,104.306418 102.069058,104.497597 102.069059,104.497598 102.184023,104.669655 102.330345,104.815977 102.502402,104.930941 102.69358,105.01013 102.896535,105.0505 102.896536,105.0505 103.103464,105.0505 103.103465,105.0505 103.30642,105.01013 103.497598,104.930941 103.669655,104.815977 103.815977,104.669655 103.930941,104.497598 104.01013,104.30642 104.0505,104.103465 104.0505,103.896535 104.01013,103.69358 103.930941,103.502402 103.815977,103.330345 103.669655,103.184023 103.497598,103.069059 103.497599,103.069059 103.497597,103.069058 103.306418,102.989869 103.103467,102.9495 103.103465,102.9495 102.896535,102.9495 102.896532,102.9495 102.693581,102.989869 102.502402,103.069058 102.330348,103.18402 102.18402,103.330348 102.069058,103.502402 101.989869,103.693581 101.9495,103.896532 100.5005,103.896532 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 121.4005,100.5005 outline 100.5,100.5 121.5,100.5 121.5,111.5 100.5,111.5

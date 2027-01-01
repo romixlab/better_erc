@@ -1,0 +1,1460 @@
+board lay-32_feedback_tracks
+fp C11 gfx F.CrtYd width 0.05 rect 113.85,58 115.75,62
+fp C11 lib Fixture:Pads value 10uF side front at 114.8,60 rot 0 path /1a320000-0000-4000-8000-000000000004 mount smd
+fp C11 text F.Fab 10uF at 114.8,60 size 1 stroke 0.15
+fp C11 text F.SilkS C11 at 114.8,57.23 size 1 stroke 0.15
+fp C12 gfx F.CrtYd width 0.05 rect 134.05,58 135.95,62
+fp C12 lib Fixture:Pads value 22uF side front at 135,60 rot 0 path /1a320000-0000-4000-8000-000000000006 mount smd
+fp C12 text F.Fab 22uF at 135,60 size 1 stroke 0.15
+fp C12 text F.SilkS C12 at 135,57.23 size 1 stroke 0.15
+fp C21 gfx F.CrtYd width 0.05 rect 163.85,58 165.75,62
+fp C21 lib Fixture:Pads value 10uF side front at 164.8,60 rot 0 path /1a320000-0000-4000-8000-000000000030 mount smd
+fp C21 text F.Fab 10uF at 164.8,60 size 1 stroke 0.15
+fp C21 text F.SilkS C21 at 164.8,57.23 size 1 stroke 0.15
+fp C22 gfx F.CrtYd width 0.05 rect 184.05,58 185.95,62
+fp C22 lib Fixture:Pads value 22uF side front at 185,60 rot 0 path /1a320000-0000-4000-8000-000000000032 mount smd
+fp C22 text F.Fab 22uF at 185,60 size 1 stroke 0.15
+fp C22 text F.SilkS C22 at 185,57.23 size 1 stroke 0.15
+fp C31 gfx F.CrtYd width 0.05 rect 113.85,78 115.75,82
+fp C31 lib Fixture:Pads value 10uF side front at 114.8,80 rot 0 path /1a320000-0000-4000-8000-000000000055 mount smd
+fp C31 text F.Fab 10uF at 114.8,80 size 1 stroke 0.15
+fp C31 text F.SilkS C31 at 114.8,77.23 size 1 stroke 0.15
+fp C32 gfx F.CrtYd width 0.05 rect 134.05,78 135.95,82
+fp C32 lib Fixture:Pads value 22uF side front at 135,80 rot 0 path /1a320000-0000-4000-8000-000000000057 mount smd
+fp C32 text F.Fab 22uF at 135,80 size 1 stroke 0.15
+fp C32 text F.SilkS C32 at 135,77.23 size 1 stroke 0.15
+fp C41 gfx F.CrtYd width 0.05 rect 163.85,78 165.75,82
+fp C41 lib Fixture:Pads value 10uF side front at 164.8,80 rot 0 path /1a320000-0000-4000-8000-000000000082 mount smd
+fp C41 text F.Fab 10uF at 164.8,80 size 1 stroke 0.15
+fp C41 text F.SilkS C41 at 164.8,77.23 size 1 stroke 0.15
+fp C42 gfx F.CrtYd width 0.05 rect 194.05,78 195.95,82
+fp C42 lib Fixture:Pads value 22uF side front at 195,80 rot 0 path /1a320000-0000-4000-8000-000000000084 mount smd
+fp C42 text F.Fab 22uF at 195,80 size 1 stroke 0.15
+fp C42 text F.SilkS C42 at 195,77.23 size 1 stroke 0.15
+fp C51 gfx F.CrtYd width 0.05 rect 113.85,98 115.75,102
+fp C51 lib Fixture:Pads value 10uF side front at 114.8,100 rot 0 path /1a320000-0000-4000-8000-000000000111 mount smd
+fp C51 text F.Fab 10uF at 114.8,100 size 1 stroke 0.15
+fp C51 text F.SilkS C51 at 114.8,97.23 size 1 stroke 0.15
+fp C52 gfx F.CrtYd width 0.05 rect 144.05,98 145.95,102
+fp C52 lib Fixture:Pads value 22uF side front at 145,100 rot 0 path /1a320000-0000-4000-8000-000000000113 mount smd
+fp C52 text F.Fab 22uF at 145,100 size 1 stroke 0.15
+fp C52 text F.SilkS C52 at 145,97.23 size 1 stroke 0.15
+fp C61 gfx F.CrtYd width 0.05 rect 163.85,98 165.75,102
+fp C61 lib Fixture:Pads value 10uF side front at 164.8,100 rot 0 path /1a320000-0000-4000-8000-000000000136 mount smd
+fp C61 text F.Fab 10uF at 164.8,100 size 1 stroke 0.15
+fp C61 text F.SilkS C61 at 164.8,97.23 size 1 stroke 0.15
+fp C62 gfx F.CrtYd width 0.05 rect 184.05,98 185.95,102
+fp C62 lib Fixture:Pads value 22uF side front at 185,100 rot 0 path /1a320000-0000-4000-8000-000000000138 mount smd
+fp C62 text F.Fab 22uF at 185,100 size 1 stroke 0.15
+fp C62 text F.SilkS C62 at 185,97.23 size 1 stroke 0.15
+fp C63 gfx F.CrtYd width 0.05 rect 184.4,110.3 187.2,111.7
+fp C63 lib Fixture:Pads value 2.2nF side front at 185.8,111 rot 0 path /1a320000-0000-4000-8000-000000000161 mount smd
+fp C63 text F.Fab 2.2nF at 185.8,111 size 1 stroke 0.15
+fp C63 text F.SilkS C63 at 185.8,109.55 size 1 stroke 0.15
+fp C71 gfx F.CrtYd width 0.05 rect 113.85,120 115.75,124
+fp C71 lib Fixture:Pads value 10uF side front at 114.8,122 rot 0 path /1a320000-0000-4000-8000-000000000173 mount smd
+fp C71 text F.Fab 10uF at 114.8,122 size 1 stroke 0.15
+fp C71 text F.SilkS C71 at 114.8,119.23 size 1 stroke 0.15
+fp C72 gfx F.CrtYd width 0.05 rect 134.05,120 135.95,124
+fp C72 lib Fixture:Pads value 22uF side front at 135,122 rot 0 path /1a320000-0000-4000-8000-000000000175 mount smd
+fp C72 text F.Fab 22uF at 135,122 size 1 stroke 0.15
+fp C72 text F.SilkS C72 at 135,119.23 size 1 stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 110.05,58 111.95,62
+fp J1 lib Fixture:Pads value Supply side front at 111,60 rot 0 path /1a320000-0000-4000-8000-000000000002 mount smd
+fp J1 text F.Fab Supply at 111,60 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 111,57.23 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 160.05,58 161.95,62
+fp J2 lib Fixture:Pads value Supply side front at 161,60 rot 0 path /1a320000-0000-4000-8000-000000000028 mount smd
+fp J2 text F.Fab Supply at 161,60 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 161,57.23 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 110.05,78 111.95,82
+fp J3 lib Fixture:Pads value Supply side front at 111,80 rot 0 path /1a320000-0000-4000-8000-000000000053 mount smd
+fp J3 text F.Fab Supply at 111,80 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 111,77.23 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 160.05,78 161.95,82
+fp J4 lib Fixture:Pads value Supply side front at 161,80 rot 0 path /1a320000-0000-4000-8000-000000000080 mount smd
+fp J4 text F.Fab Supply at 161,80 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 161,77.23 size 1 stroke 0.15
+fp J5 gfx F.CrtYd width 0.05 rect 110.05,98 111.95,102
+fp J5 lib Fixture:Pads value Supply side front at 111,100 rot 0 path /1a320000-0000-4000-8000-000000000109 mount smd
+fp J5 text F.Fab Supply at 111,100 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 111,97.23 size 1 stroke 0.15
+fp J6 gfx F.CrtYd width 0.05 rect 160.05,98 161.95,102
+fp J6 lib Fixture:Pads value Supply side front at 161,100 rot 0 path /1a320000-0000-4000-8000-000000000134 mount smd
+fp J6 text F.Fab Supply at 161,100 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 161,97.23 size 1 stroke 0.15
+fp J7 gfx F.CrtYd width 0.05 rect 110.05,120 111.95,124
+fp J7 lib Fixture:Pads value Supply side front at 111,122 rot 0 path /1a320000-0000-4000-8000-000000000171 mount smd
+fp J7 text F.Fab Supply at 111,122 size 1 stroke 0.15
+fp J7 text F.SilkS J7 at 111,119.23 size 1 stroke 0.15
+fp L1 gfx F.CrtYd width 0.05 rect 125.25,55.98 132.75,61.48
+fp L1 lib Fixture:Pads value 4.7uH side front at 129,58.73 rot 0 path /1a320000-0000-4000-8000-000000000005 mount smd
+fp L1 text F.Fab 4.7uH at 129,58.73 size 1 stroke 0.15
+fp L1 text F.SilkS L1 at 129,56.23 size 1 stroke 0.15
+fp L2 gfx F.CrtYd width 0.05 rect 175.25,55.98 182.75,61.48
+fp L2 lib Fixture:Pads value 4.7uH side front at 179,58.73 rot 0 path /1a320000-0000-4000-8000-000000000031 mount smd
+fp L2 text F.Fab 4.7uH at 179,58.73 size 1 stroke 0.15
+fp L2 text F.SilkS L2 at 179,56.23 size 1 stroke 0.15
+fp L3 gfx F.CrtYd width 0.05 rect 125.25,75.98 132.75,81.48
+fp L3 lib Fixture:Pads value 4.7uH side front at 129,78.73 rot 0 path /1a320000-0000-4000-8000-000000000056 mount smd
+fp L3 text F.Fab 4.7uH at 129,78.73 size 1 stroke 0.15
+fp L3 text F.SilkS L3 at 129,76.23 size 1 stroke 0.15
+fp L4 gfx F.CrtYd width 0.05 rect 185.25,75.98 192.75,81.48
+fp L4 lib Fixture:Pads value 4.7uH side front at 189,78.73 rot 0 path /1a320000-0000-4000-8000-000000000083 mount smd
+fp L4 text F.Fab 4.7uH at 189,78.73 size 1 stroke 0.15
+fp L4 text F.SilkS L4 at 189,76.23 size 1 stroke 0.15
+fp L5 gfx F.CrtYd width 0.05 rect 125.25,95.98 132.75,101.48
+fp L5 lib Fixture:Pads value 4.7uH side front at 129,98.73 rot 0 path /1a320000-0000-4000-8000-000000000112 mount smd
+fp L5 text F.Fab 4.7uH at 129,98.73 size 1 stroke 0.15
+fp L5 text F.SilkS L5 at 129,96.23 size 1 stroke 0.15
+fp L6 gfx F.CrtYd width 0.05 rect 175.25,95.98 182.75,101.48
+fp L6 lib Fixture:Pads value 4.7uH side front at 179,98.73 rot 0 path /1a320000-0000-4000-8000-000000000137 mount smd
+fp L6 text F.Fab 4.7uH at 179,98.73 size 1 stroke 0.15
+fp L6 text F.SilkS L6 at 179,96.23 size 1 stroke 0.15
+fp L7 gfx F.CrtYd width 0.05 rect 125.25,117.98 132.75,123.48
+fp L7 lib Fixture:Pads value 4.7uH side front at 129,120.73 rot 0 path /1a320000-0000-4000-8000-000000000174 mount smd
+fp L7 text F.Fab 4.7uH at 129,120.73 size 1 stroke 0.15
+fp L7 text F.SilkS L7 at 129,118.23 size 1 stroke 0.15
+fp R11 gfx F.CrtYd width 0.05 rect 123.9,63.3 126.7,64.7
+fp R11 lib Fixture:Pads value 52.3k side front at 125.3,64 rot 0 path /1a320000-0000-4000-8000-000000000018 mount smd
+fp R11 text F.Fab 52.3k at 125.3,64 size 1 stroke 0.15
+fp R11 text F.SilkS R11 at 125.3,62.55 size 1 stroke 0.15
+fp R12 gfx F.CrtYd width 0.05 rect 122,64 123.4,66.8
+fp R12 lib Fixture:Pads value 10k side front at 122.7,65.4 rot 0 path /1a320000-0000-4000-8000-000000000019 mount smd
+fp R12 text F.Fab 10k at 122.7,65.4 size 1 stroke 0.15
+fp R12 text F.SilkS R12 at 122.7,63.2 size 1 stroke 0.15
+fp R21 gfx F.CrtYd width 0.05 rect 186.4,64.3 189.2,65.7
+fp R21 lib Fixture:Pads value 52.3k side front at 187.8,65 rot 0 path /1a320000-0000-4000-8000-000000000044 mount smd
+fp R21 text F.Fab 52.3k at 187.8,65 size 1 stroke 0.15
+fp R21 text F.SilkS R21 at 187.8,63.55 size 1 stroke 0.15
+fp R22 gfx F.CrtYd width 0.05 rect 184.9,65 186.3,67.8
+fp R22 lib Fixture:Pads value 10k side front at 185.6,66.4 rot 0 path /1a320000-0000-4000-8000-000000000045 mount smd
+fp R22 text F.Fab 10k at 185.6,66.4 size 1 stroke 0.15
+fp R22 text F.SilkS R22 at 185.6,64.2 size 1 stroke 0.15
+fp R31 gfx F.CrtYd width 0.05 rect 128.4,73.3 131.2,74.7
+fp R31 lib Fixture:Pads value 52.3k side front at 129.8,74 rot 0 path /1a320000-0000-4000-8000-000000000069 mount smd
+fp R31 text F.Fab 52.3k at 129.8,74 size 1 stroke 0.15
+fp R31 text F.SilkS R31 at 129.8,72.55 size 1 stroke 0.15
+fp R32 gfx F.CrtYd width 0.05 rect 126.9,71.8 128.3,74.6
+fp R32 lib Fixture:Pads value 10k side front at 127.6,73.2 rot 0 path /1a320000-0000-4000-8000-000000000070 mount smd
+fp R32 text F.Fab 10k at 127.6,73.2 size 1 stroke 0.15
+fp R32 text F.SilkS R32 at 127.6,71 size 1 stroke 0.15
+fp R41 gfx F.CrtYd width 0.05 rect 178.6,80.7 181.4,82.1
+fp R41 lib Fixture:Pads value 52.3k side front at 180,81.4 rot 0 path /1a320000-0000-4000-8000-000000000096 mount smd
+fp R41 text F.Fab 52.3k at 180,81.4 size 1 stroke 0.15
+fp R41 text F.SilkS R41 at 180,79.95 size 1 stroke 0.15
+fp R42 gfx F.CrtYd width 0.05 rect 177.1,80.8 178.5,83.6
+fp R42 lib Fixture:Pads value 10k side front at 177.8,82.2 rot 0 path /1a320000-0000-4000-8000-000000000097 mount smd
+fp R42 text F.Fab 10k at 177.8,82.2 size 1 stroke 0.15
+fp R42 text F.SilkS R42 at 177.8,80 size 1 stroke 0.15
+fp R51 gfx F.CrtYd width 0.05 rect 123.9,103.3 126.7,104.7
+fp R51 lib Fixture:Pads value 52.3k side front at 125.3,104 rot 0 path /1a320000-0000-4000-8000-000000000125 mount smd
+fp R51 text F.Fab 52.3k at 125.3,104 size 1 stroke 0.15
+fp R51 text F.SilkS R51 at 125.3,102.55 size 1 stroke 0.15
+fp R52 gfx F.CrtYd width 0.05 rect 122,104 123.4,106.8
+fp R52 lib Fixture:Pads value 10k side front at 122.7,105.4 rot 0 path /1a320000-0000-4000-8000-000000000126 mount smd
+fp R52 text F.Fab 10k at 122.7,105.4 size 1 stroke 0.15
+fp R52 text F.SilkS R52 at 122.7,103.2 size 1 stroke 0.15
+fp R61 gfx F.CrtYd width 0.05 rect 173.9,103.3 176.7,104.7
+fp R61 lib Fixture:Pads value 52.3k side front at 175.3,104 rot 0 path /1a320000-0000-4000-8000-000000000150 mount smd
+fp R61 text F.Fab 52.3k at 175.3,104 size 1 stroke 0.15
+fp R61 text F.SilkS R61 at 175.3,102.55 size 1 stroke 0.15
+fp R62 gfx F.CrtYd width 0.05 rect 172,104 173.4,106.8
+fp R62 lib Fixture:Pads value 10k side front at 172.7,105.4 rot 0 path /1a320000-0000-4000-8000-000000000151 mount smd
+fp R62 text F.Fab 10k at 172.7,105.4 size 1 stroke 0.15
+fp R62 text F.SilkS R62 at 172.7,103.2 size 1 stroke 0.15
+fp R63 gfx F.CrtYd width 0.05 rect 181.4,110.3 184.2,111.7
+fp R63 lib Fixture:Pads value 22k side front at 182.8,111 rot 0 path /1a320000-0000-4000-8000-000000000160 mount smd
+fp R63 text F.Fab 22k at 182.8,111 size 1 stroke 0.15
+fp R63 text F.SilkS R63 at 182.8,109.55 size 1 stroke 0.15
+fp R71 gfx F.CrtYd width 0.05 rect 127.4,116.3 130.2,117.7
+fp R71 lib Fixture:Pads value 52.3k side front at 128.8,117 rot 0 path /1a320000-0000-4000-8000-000000000187 mount smd
+fp R71 text F.Fab 52.3k at 128.8,117 size 1 stroke 0.15
+fp R71 text F.SilkS R71 at 128.8,115.55 size 1 stroke 0.15
+fp R72 gfx F.CrtYd width 0.05 rect 125.9,114.8 127.3,117.6
+fp R72 lib Fixture:Pads value 10k side front at 126.6,116.2 rot 0 path /1a320000-0000-4000-8000-000000000188 mount smd
+fp R72 text F.Fab 10k at 126.6,116.2 size 1 stroke 0.15
+fp R72 text F.SilkS R72 at 126.6,114 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 116.3,57.4 123.7,62.6
+fp U1 lib Fixture:Pads value "Buck 2A" side front at 120,60 rot 0 path /1a320000-0000-4000-8000-000000000003 mount smd
+fp U1 text F.Fab "Buck 2A" at 120,60 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 120,57.43 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 166.3,57.4 173.7,62.6
+fp U2 lib Fixture:Pads value "Buck 2A" side front at 170,60 rot 0 path /1a320000-0000-4000-8000-000000000029 mount smd
+fp U2 text F.Fab "Buck 2A" at 170,60 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 170,57.43 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 116.3,77.4 123.7,82.6
+fp U3 lib Fixture:Pads value "Buck 2A" side front at 120,80 rot 0 path /1a320000-0000-4000-8000-000000000054 mount smd
+fp U3 text F.Fab "Buck 2A" at 120,80 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 120,77.43 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 166.3,77.4 173.7,82.6
+fp U4 lib Fixture:Pads value "Buck 2A" side front at 170,80 rot 0 path /1a320000-0000-4000-8000-000000000081 mount smd
+fp U4 text F.Fab "Buck 2A" at 170,80 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 170,77.43 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 116.3,97.4 123.7,102.6
+fp U5 lib Fixture:Pads value "Buck 2A" side front at 120,100 rot 0 path /1a320000-0000-4000-8000-000000000110 mount smd
+fp U5 text F.Fab "Buck 2A" at 120,100 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 120,97.43 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 166.3,97.4 173.7,102.6
+fp U6 lib Fixture:Pads value "Buck 2A" side front at 170,100 rot 0 path /1a320000-0000-4000-8000-000000000135 mount smd
+fp U6 text F.Fab "Buck 2A" at 170,100 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 170,97.43 size 1 stroke 0.15
+fp U7 gfx F.CrtYd width 0.05 rect 116.3,119.4 123.7,124.6
+fp U7 lib Fixture:Pads value "Buck 2A" side front at 120,122 rot 0 path /1a320000-0000-4000-8000-000000000172 mount smd
+fp U7 text F.Fab "Buck 2A" at 120,122 size 1 stroke 0.15
+fp U7 text F.SilkS U7 at 120,119.43 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 108,48 202,130
+label / local +5V_1 at 116.84,29.21 net /+5V_1
+label / local +5V_1 at 147.32,21.59 net /+5V_1
+label / local +5V_1 at 177.8,29.21 net /+5V_1
+label / local +5V_2 at 330.2,29.21 net /+5V_2
+label / local +5V_2 at 360.68,21.59 net /+5V_2
+label / local +5V_2 at 391.16,29.21 net /+5V_2
+label / local +5V_3 at 25.4,57.15 net /+5V_3
+label / local +5V_3 at 55.88,64.77 net /+5V_3
+label / local +5V_3 at 543.56,29.21 net /+5V_3
+label / local +5V_4 at 208.28,64.77 net /+5V_4
+label / local +5V_4 at 238.76,57.15 net /+5V_4
+label / local +5V_4 at 269.24,64.77 net /+5V_4
+label / local +5V_5 at 421.64,64.77 net /+5V_5
+label / local +5V_5 at 452.12,57.15 net /+5V_5
+label / local +5V_5 at 482.6,64.77 net /+5V_5
+label / local +5V_6 at 86.36,100.33 net /+5V_6
+label / local +5V_6 at 116.84,92.71 net /+5V_6
+label / local +5V_6 at 147.32,100.33 net /+5V_6
+label / local +5V_7 at 360.68,100.33 net /+5V_7
+label / local +5V_7 at 391.16,92.71 net /+5V_7
+label / local +5V_7 at 421.64,100.33 net /+5V_7
+label / local +12V_1 at 25.4,21.59 net /+12V_1
+label / local +12V_1 at 48.26,22.86 net /+12V_1
+label / local +12V_1 at 86.36,21.59 net /+12V_1
+label / local +12V_2 at 238.76,21.59 net /+12V_2
+label / local +12V_2 at 261.62,22.86 net /+12V_2
+label / local +12V_2 at 299.72,21.59 net /+12V_2
+label / local +12V_3 at 452.12,21.59 net /+12V_3
+label / local +12V_3 at 474.98,22.86 net /+12V_3
+label / local +12V_3 at 513.08,21.59 net /+12V_3
+label / local +12V_4 at 116.84,57.15 net /+12V_4
+label / local +12V_4 at 139.7,58.42 net /+12V_4
+label / local +12V_4 at 177.8,57.15 net /+12V_4
+label / local +12V_5 at 330.2,57.15 net /+12V_5
+label / local +12V_5 at 353.06,58.42 net /+12V_5
+label / local +12V_5 at 391.16,57.15 net /+12V_5
+label / local +12V_6 at 17.78,93.98 net /+12V_6
+label / local +12V_6 at 55.88,92.71 net /+12V_6
+label / local +12V_6 at 543.56,57.15 net /+12V_6
+label / local +12V_7 at 269.24,92.71 net /+12V_7
+label / local +12V_7 at 292.1,93.98 net /+12V_7
+label / local +12V_7 at 330.2,92.71 net /+12V_7
+label / local COMP6 at 17.78,104.14 net /COMP6
+label / local COMP6 at 208.28,92.71 net /COMP6
+label / local COMP_RC at 208.28,100.33 net /COMP_RC
+label / local COMP_RC at 238.76,92.71 net /COMP_RC
+label / local FB1 at 48.26,30.48 net /FB1
+label / local FB1 at 177.8,21.59 net /FB1
+label / local FB1 at 208.28,21.59 net /FB1
+label / local FB2 at 261.62,30.48 net /FB2
+label / local FB2 at 391.16,21.59 net /FB2
+label / local FB2 at 421.64,21.59 net /FB2
+label / local FB3 at 55.88,57.15 net /FB3
+label / local FB3 at 86.36,57.15 net /FB3
+label / local FB3 at 474.98,30.48 net /FB3
+label / local FB4 at 139.7,66.04 net /FB4
+label / local FB4 at 269.24,57.15 net /FB4
+label / local FB4 at 299.72,57.15 net /FB4
+label / local FB5 at 353.06,66.04 net /FB5
+label / local FB5 at 482.6,57.15 net /FB5
+label / local FB5 at 513.08,57.15 net /FB5
+label / local FB6 at 17.78,101.6 net /FB6
+label / local FB6 at 147.32,92.71 net /FB6
+label / local FB6 at 177.8,92.71 net /FB6
+label / local FB7 at 292.1,101.6 net /FB7
+label / local FB7 at 421.64,92.71 net /FB7
+label / local FB7 at 452.12,92.71 net /FB7
+label / local GND at 17.78,96.52 net /GND
+label / local GND at 25.4,29.21 net /GND
+label / local GND at 25.4,64.77 net /GND
+label / local GND at 48.26,25.4 net /GND
+label / local GND at 55.88,100.33 net /GND
+label / local GND at 86.36,29.21 net /GND
+label / local GND at 86.36,64.77 net /GND
+label / local GND at 116.84,64.77 net /GND
+label / local GND at 116.84,100.33 net /GND
+label / local GND at 139.7,60.96 net /GND
+label / local GND at 147.32,29.21 net /GND
+label / local GND at 177.8,64.77 net /GND
+label / local GND at 177.8,100.33 net /GND
+label / local GND at 208.28,29.21 net /GND
+label / local GND at 238.76,29.21 net /GND
+label / local GND at 238.76,64.77 net /GND
+label / local GND at 238.76,100.33 net /GND
+label / local GND at 261.62,25.4 net /GND
+label / local GND at 269.24,100.33 net /GND
+label / local GND at 292.1,96.52 net /GND
+label / local GND at 299.72,29.21 net /GND
+label / local GND at 299.72,64.77 net /GND
+label / local GND at 330.2,64.77 net /GND
+label / local GND at 330.2,100.33 net /GND
+label / local GND at 353.06,60.96 net /GND
+label / local GND at 360.68,29.21 net /GND
+label / local GND at 391.16,64.77 net /GND
+label / local GND at 391.16,100.33 net /GND
+label / local GND at 421.64,29.21 net /GND
+label / local GND at 452.12,29.21 net /GND
+label / local GND at 452.12,64.77 net /GND
+label / local GND at 452.12,100.33 net /GND
+label / local GND at 474.98,25.4 net /GND
+label / local GND at 513.08,29.21 net /GND
+label / local GND at 513.08,64.77 net /GND
+label / local GND at 543.56,64.77 net /GND
+label / local SW1 at 48.26,27.94 net /SW1
+label / local SW1 at 116.84,21.59 net /SW1
+label / local SW2 at 261.62,27.94 net /SW2
+label / local SW2 at 330.2,21.59 net /SW2
+label / local SW3 at 474.98,27.94 net /SW3
+label / local SW3 at 543.56,21.59 net /SW3
+label / local SW4 at 139.7,63.5 net /SW4
+label / local SW4 at 208.28,57.15 net /SW4
+label / local SW5 at 353.06,63.5 net /SW5
+label / local SW5 at 421.64,57.15 net /SW5
+label / local SW6 at 17.78,99.06 net /SW6
+label / local SW6 at 86.36,92.71 net /SW6
+label / local SW7 at 292.1,99.06 net /SW7
+label / local SW7 at 360.68,92.71 net /SW7
+layer 0 F.Cu signal
+layer 1 In1.Cu power
+layer 2 In2.Cu power
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-32_feedback_tracks.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+net /+5V_1 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_1 kind named
+net /+5V_2 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_2 kind named
+net /+5V_3 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_3 kind named
+net /+5V_4 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_4 kind named
+net /+5V_5 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_5 kind named
+net /+5V_6 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_6 kind named
+net /+5V_7 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+5V_7 kind named
+net /+12V_1 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_1 kind named
+net /+12V_2 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_2 kind named
+net /+12V_3 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_3 kind named
+net /+12V_4 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_4 kind named
+net /+12V_5 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_5 kind named
+net /+12V_6 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_6 kind named
+net /+12V_7 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /+12V_7 kind named
+net /COMP6 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /COMP6 kind named
+net /COMP_RC class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /COMP_RC kind named
+net /FB1 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB1 kind named
+net /FB2 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB2 kind named
+net /FB3 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB3 kind named
+net /FB4 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB4 kind named
+net /FB5 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB5 kind named
+net /FB6 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB6 kind named
+net /FB7 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /FB7 kind named
+net /GND class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /GND kind named
+net /SW1 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW1 kind named
+net /SW2 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW2 kind named
+net /SW3 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW3 kind named
+net /SW4 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW4 kind named
+net /SW5 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW5 kind named
+net /SW6 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW6 kind named
+net /SW7 class = Default @ sch lay-32_feedback_tracks.kicad_sch note "effective net class"
+net /SW7 kind named
+pad C11 1 kind smd shape rect at 114.8,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_1
+pad C11 2 kind smd shape rect at 114.8,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C12 1 kind smd shape rect at 135,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_1
+pad C12 2 kind smd shape rect at 135,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C21 1 kind smd shape rect at 164.8,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_2
+pad C21 2 kind smd shape rect at 164.8,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C22 1 kind smd shape rect at 185,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_2
+pad C22 2 kind smd shape rect at 185,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C31 1 kind smd shape rect at 114.8,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_3
+pad C31 2 kind smd shape rect at 114.8,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C32 1 kind smd shape rect at 135,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_3
+pad C32 2 kind smd shape rect at 135,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C41 1 kind smd shape rect at 164.8,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_4
+pad C41 2 kind smd shape rect at 164.8,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C42 1 kind smd shape rect at 195,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_4
+pad C42 2 kind smd shape rect at 195,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C51 1 kind smd shape rect at 114.8,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_5
+pad C51 2 kind smd shape rect at 114.8,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C52 1 kind smd shape rect at 145,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_5
+pad C52 2 kind smd shape rect at 145,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C61 1 kind smd shape rect at 164.8,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_6
+pad C61 2 kind smd shape rect at 164.8,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C62 1 kind smd shape rect at 185,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_6
+pad C62 2 kind smd shape rect at 185,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C63 1 kind smd shape rect at 185,111 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /COMP_RC
+pad C63 2 kind smd shape rect at 186.6,111 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /GND
+pad C71 1 kind smd shape rect at 114.8,120.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_7
+pad C71 2 kind smd shape rect at 114.8,123.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C72 1 kind smd shape rect at 135,120.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_7
+pad C72 2 kind smd shape rect at 135,123.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J1 1 kind smd shape rect at 111,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_1
+pad J1 2 kind smd shape rect at 111,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J2 1 kind smd shape rect at 161,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_2
+pad J2 2 kind smd shape rect at 161,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J3 1 kind smd shape rect at 111,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_3
+pad J3 2 kind smd shape rect at 111,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J4 1 kind smd shape rect at 161,78.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_4
+pad J4 2 kind smd shape rect at 161,81.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J5 1 kind smd shape rect at 111,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_5
+pad J5 2 kind smd shape rect at 111,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J6 1 kind smd shape rect at 161,98.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_6
+pad J6 2 kind smd shape rect at 161,101.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J7 1 kind smd shape rect at 111,120.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_7
+pad J7 2 kind smd shape rect at 111,123.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad L1 1 kind smd shape rect at 126.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW1
+pad L1 2 kind smd shape rect at 131.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_1
+pad L2 1 kind smd shape rect at 176.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW2
+pad L2 2 kind smd shape rect at 181.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_2
+pad L3 1 kind smd shape rect at 126.5,78.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW3
+pad L3 2 kind smd shape rect at 131.5,78.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_3
+pad L4 1 kind smd shape rect at 186.5,78.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW4
+pad L4 2 kind smd shape rect at 191.5,78.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_4
+pad L5 1 kind smd shape rect at 126.5,98.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW5
+pad L5 2 kind smd shape rect at 131.5,98.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_5
+pad L6 1 kind smd shape rect at 176.5,98.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW6
+pad L6 2 kind smd shape rect at 181.5,98.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_6
+pad L7 1 kind smd shape rect at 126.5,120.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW7
+pad L7 2 kind smd shape rect at 131.5,120.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_7
+pad R11 1 kind smd shape rect at 124.5,64 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB1
+pad R11 2 kind smd shape rect at 126.1,64 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_1
+pad R12 1 kind smd shape rect at 122.7,64.6 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB1
+pad R12 2 kind smd shape rect at 122.7,66.2 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R21 1 kind smd shape rect at 187,65 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB2
+pad R21 2 kind smd shape rect at 188.6,65 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_2
+pad R22 1 kind smd shape rect at 185.6,65.6 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB2
+pad R22 2 kind smd shape rect at 185.6,67.2 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R31 1 kind smd shape rect at 129,74 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB3
+pad R31 2 kind smd shape rect at 130.6,74 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_3
+pad R32 1 kind smd shape rect at 127.6,74 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB3
+pad R32 2 kind smd shape rect at 127.6,72.4 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R41 1 kind smd shape rect at 179.2,81.4 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB4
+pad R41 2 kind smd shape rect at 180.8,81.4 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_4
+pad R42 1 kind smd shape rect at 177.8,81.4 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB4
+pad R42 2 kind smd shape rect at 177.8,83 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R51 1 kind smd shape rect at 124.5,104 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB5
+pad R51 2 kind smd shape rect at 126.1,104 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_5
+pad R52 1 kind smd shape rect at 122.7,104.6 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB5
+pad R52 2 kind smd shape rect at 122.7,106.2 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R61 1 kind smd shape rect at 174.5,104 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB6
+pad R61 2 kind smd shape rect at 176.1,104 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_6
+pad R62 1 kind smd shape rect at 172.7,104.6 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB6
+pad R62 2 kind smd shape rect at 172.7,106.2 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad R63 1 kind smd shape rect at 182,111 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /COMP6
+pad R63 2 kind smd shape rect at 183.6,111 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /COMP_RC
+pad R71 1 kind smd shape rect at 128,117 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /FB7
+pad R71 2 kind smd shape rect at 129.6,117 rot 0 size 0.8,0.9 layers F.Cu,F.Paste,F.Mask net /+5V_7
+pad R72 1 kind smd shape rect at 126.6,117 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /FB7
+pad R72 2 kind smd shape rect at 126.6,115.4 rot 0 size 0.9,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 1 kind smd shape rect at 117.3,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_1
+pad U1 2 kind smd shape rect at 117.3,61.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 3 kind smd shape rect at 122.7,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW1
+pad U1 4 kind smd shape rect at 122.7,61.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB1
+pad U2 1 kind smd shape rect at 167.3,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_2
+pad U2 2 kind smd shape rect at 167.3,61.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 3 kind smd shape rect at 172.7,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW2
+pad U2 4 kind smd shape rect at 172.7,61.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB2
+pad U3 1 kind smd shape rect at 117.3,78.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_3
+pad U3 2 kind smd shape rect at 117.3,81.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 3 kind smd shape rect at 122.7,78.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW3
+pad U3 4 kind smd shape rect at 122.7,81.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB3
+pad U4 1 kind smd shape rect at 167.3,78.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_4
+pad U4 2 kind smd shape rect at 167.3,81.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 3 kind smd shape rect at 172.7,78.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW4
+pad U4 4 kind smd shape rect at 172.7,81.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB4
+pad U5 1 kind smd shape rect at 117.3,98.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_5
+pad U5 2 kind smd shape rect at 117.3,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 3 kind smd shape rect at 122.7,98.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW5
+pad U5 4 kind smd shape rect at 122.7,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB5
+pad U6 1 kind smd shape rect at 167.3,98.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_6
+pad U6 2 kind smd shape rect at 167.3,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U6 3 kind smd shape rect at 172.7,98.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW6
+pad U6 4 kind smd shape rect at 172.7,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB6
+pad U6 5 kind smd shape rect at 167.3,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /COMP6
+pad U7 1 kind smd shape rect at 117.3,120.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_7
+pad U7 2 kind smd shape rect at 117.3,123.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U7 3 kind smd shape rect at 122.7,120.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW7
+pad U7 4 kind smd shape rect at 122.7,123.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /FB7
+part C11 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C11 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C11 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C11 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C11 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C11 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000004 line 99 at 86.36,25.4 rot 0
+part C11 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C12 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C12 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C12 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C12 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C12 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C12 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000006 line 117 at 147.32,25.4 rot 0
+part C12 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C21 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C21 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C21 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C21 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C21 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C21 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C21 lib Device:C sheet / symbol Device:C
+part C21 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000030 line 166 at 299.72,25.4 rot 0
+part C21 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C22 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C22 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C22 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C22 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C22 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C22 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C22 lib Device:C sheet / symbol Device:C
+part C22 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000032 line 184 at 360.68,25.4 rot 0
+part C22 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C31 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C31 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C31 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C31 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C31 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C31 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C31 lib Device:C sheet / symbol Device:C
+part C31 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000055 line 233 at 513.08,25.4 rot 0
+part C31 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C32 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C32 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C32 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C32 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C32 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C32 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C32 lib Device:C sheet / symbol Device:C
+part C32 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000057 line 251 at 25.4,60.96 rot 0
+part C32 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C41 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C41 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C41 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C41 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C41 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C41 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C41 lib Device:C sheet / symbol Device:C
+part C41 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000082 line 300 at 177.8,60.96 rot 0
+part C41 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C42 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C42 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C42 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C42 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C42 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C42 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C42 lib Device:C sheet / symbol Device:C
+part C42 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000084 line 318 at 238.76,60.96 rot 0
+part C42 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C51 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C51 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C51 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C51 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C51 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C51 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C51 lib Device:C sheet / symbol Device:C
+part C51 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000111 line 367 at 391.16,60.96 rot 0
+part C51 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C52 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C52 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C52 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C52 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C52 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C52 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C52 lib Device:C sheet / symbol Device:C
+part C52 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000113 line 385 at 452.12,60.96 rot 0
+part C52 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C61 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C61 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C61 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C61 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C61 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C61 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C61 lib Device:C sheet / symbol Device:C
+part C61 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000136 line 436 at 55.88,96.52 rot 0
+part C61 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C62 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C62 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C62 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C62 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C62 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C62 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C62 lib Device:C sheet / symbol Device:C
+part C62 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000138 line 454 at 116.84,96.52 rot 0
+part C62 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C63 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C63 field Value = 2.2nF @ sch lay-32_feedback_tracks.kicad_sch
+part C63 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C63 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C63 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C63 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C63 lib Device:C sheet / symbol Device:C
+part C63 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000161 line 490 at 238.76,96.52 rot 0
+part C63 value = qty 0.0000000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C71 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C71 field Value = 10uF @ sch lay-32_feedback_tracks.kicad_sch
+part C71 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C71 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C71 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C71 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C71 lib Device:C sheet / symbol Device:C
+part C71 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000173 line 521 at 330.2,96.52 rot 0
+part C71 value = qty 0.00001 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part C72 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part C72 field Value = 22uF @ sch lay-32_feedback_tracks.kicad_sch
+part C72 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part C72 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part C72 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C72 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part C72 lib Device:C sheet / symbol Device:C
+part C72 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000175 line 539 at 391.16,96.52 rot 0
+part C72 value = qty 0.000022 F @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J1 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J1 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J1 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J1 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J1 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000002 line 77 at 25.4,25.4 rot 0
+part J1 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J2 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J2 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J2 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J2 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000028 line 144 at 238.76,25.4 rot 0
+part J2 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J3 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J3 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J3 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J3 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000053 line 211 at 452.12,25.4 rot 0
+part J3 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J4 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J4 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J4 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J4 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J4 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000080 line 278 at 116.84,60.96 rot 0
+part J4 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J5 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J5 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J5 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J5 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J5 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000109 line 345 at 330.2,60.96 rot 0
+part J5 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J6 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J6 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J6 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J6 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J6 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000134 line 412 at 543.56,60.96 rot 0
+part J6 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part J7 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part J7 field Value = Supply @ sch lay-32_feedback_tracks.kicad_sch
+part J7 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part J7 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part J7 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J7 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000171 line 499 at 269.24,96.52 rot 0
+part J7 value = text Supply @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L1 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L1 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L1 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L1 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L1 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L1 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000005 line 108 at 116.84,25.4 rot 0
+part L1 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L2 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L2 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L2 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L2 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L2 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L2 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000031 line 175 at 330.2,25.4 rot 0
+part L2 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L3 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L3 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L3 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L3 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L3 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L3 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000056 line 242 at 543.56,25.4 rot 0
+part L3 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L4 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L4 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L4 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L4 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L4 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L4 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000083 line 309 at 208.28,60.96 rot 0
+part L4 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L5 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L5 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L5 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L5 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L5 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L5 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000112 line 376 at 421.64,60.96 rot 0
+part L5 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L6 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L6 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L6 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L6 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L6 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L6 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000137 line 445 at 86.36,96.52 rot 0
+part L6 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part L7 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part L7 field Value = 4.7uH @ sch lay-32_feedback_tracks.kicad_sch
+part L7 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part L7 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part L7 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L7 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part L7 lib Device:L sheet / symbol Device:L
+part L7 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000174 line 530 at 360.68,96.52 rot 0
+part L7 value = qty 0.0000047 H @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R11 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R11 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R11 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R11 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R11 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R11 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000018 line 126 at 177.8,25.4 rot 0
+part R11 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R12 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R12 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R12 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R12 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R12 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R12 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000019 line 135 at 208.28,25.4 rot 0
+part R12 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R21 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R21 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R21 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R21 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R21 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R21 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000044 line 193 at 391.16,25.4 rot 0
+part R21 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R22 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R22 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R22 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R22 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R22 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R22 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R22 lib Device:R sheet / symbol Device:R
+part R22 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000045 line 202 at 421.64,25.4 rot 0
+part R22 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R31 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R31 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R31 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R31 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R31 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R31 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R31 lib Device:R sheet / symbol Device:R
+part R31 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000069 line 260 at 55.88,60.96 rot 0
+part R31 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R32 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R32 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R32 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R32 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R32 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R32 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R32 lib Device:R sheet / symbol Device:R
+part R32 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000070 line 269 at 86.36,60.96 rot 0
+part R32 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R41 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R41 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R41 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R41 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R41 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R41 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000096 line 327 at 269.24,60.96 rot 0
+part R41 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R42 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R42 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R42 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R42 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R42 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R42 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R42 lib Device:R sheet / symbol Device:R
+part R42 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000097 line 336 at 299.72,60.96 rot 0
+part R42 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R51 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R51 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R51 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R51 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R51 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R51 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R51 lib Device:R sheet / symbol Device:R
+part R51 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000125 line 394 at 482.6,60.96 rot 0
+part R51 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R52 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R52 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R52 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R52 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R52 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R52 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R52 lib Device:R sheet / symbol Device:R
+part R52 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000126 line 403 at 513.08,60.96 rot 0
+part R52 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R61 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R61 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R61 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R61 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R61 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R61 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R61 lib Device:R sheet / symbol Device:R
+part R61 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000150 line 463 at 147.32,96.52 rot 0
+part R61 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R62 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R62 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R62 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R62 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R62 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R62 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R62 lib Device:R sheet / symbol Device:R
+part R62 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000151 line 472 at 177.8,96.52 rot 0
+part R62 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R63 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R63 field Value = 22k @ sch lay-32_feedback_tracks.kicad_sch
+part R63 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R63 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R63 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R63 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R63 lib Device:R sheet / symbol Device:R
+part R63 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000160 line 481 at 208.28,96.52 rot 0
+part R63 value = text 22k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R71 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R71 field Value = 52.3k @ sch lay-32_feedback_tracks.kicad_sch
+part R71 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R71 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R71 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R71 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R71 lib Device:R sheet / symbol Device:R
+part R71 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000187 line 548 at 421.64,96.52 rot 0
+part R71 value = text 52.3k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part R72 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part R72 field Value = 10k @ sch lay-32_feedback_tracks.kicad_sch
+part R72 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part R72 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part R72 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R72 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part R72 lib Device:R sheet / symbol Device:R
+part R72 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000188 line 557 at 452.12,96.52 rot 0
+part R72 value = text 10k @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U1 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U1 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U1 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U1 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U1 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000003 line 86 at 55.88,25.4 rot 0
+part U1 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U2 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U2 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U2 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U2 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U2 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U2 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000029 line 153 at 269.24,25.4 rot 0
+part U2 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U3 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U3 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U3 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U3 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U3 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000054 line 220 at 482.6,25.4 rot 0
+part U3 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U4 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U4 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U4 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U4 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U4 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000081 line 287 at 147.32,60.96 rot 0
+part U4 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U5 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U5 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U5 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U5 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U5 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U5 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U5 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000110 line 354 at 360.68,60.96 rot 0
+part U5 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U6 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U6 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U6 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U6 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U6 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U6 lib Regulator_Switching:Buck_Comp_Test sheet / symbol Regulator_Switching:Buck_Comp_Test
+part U6 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000135 line 421 at 25.4,96.52 rot 0
+part U6 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+part U7 field Footprint = Fixture:Pads @ sch lay-32_feedback_tracks.kicad_sch
+part U7 field Value = "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch
+part U7 flag dnp = no @ sch lay-32_feedback_tracks.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lay-32_feedback_tracks.kicad_sch
+part U7 flag in_bom = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U7 flag on_board = yes @ sch lay-32_feedback_tracks.kicad_sch
+part U7 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U7 unit 1 sheet / uuid 1a320000-0000-4000-8000-000000000172 line 508 at 299.72,96.52 rot 0
+part U7 value = text "Buck 2A" @ sch lay-32_feedback_tracks.kicad_sch note "from the Value field"
+pcbnet /+5V_1
+pcbnet /+5V_2
+pcbnet /+5V_3
+pcbnet /+5V_4
+pcbnet /+5V_5
+pcbnet /+5V_6
+pcbnet /+5V_7
+pcbnet /+12V_1
+pcbnet /+12V_2
+pcbnet /+12V_3
+pcbnet /+12V_4
+pcbnet /+12V_5
+pcbnet /+12V_6
+pcbnet /+12V_7
+pcbnet /COMP6
+pcbnet /COMP_RC
+pcbnet /FB1
+pcbnet /FB2
+pcbnet /FB3
+pcbnet /FB4
+pcbnet /FB5
+pcbnet /FB6
+pcbnet /FB7
+pcbnet /GND
+pcbnet /SW1
+pcbnet /SW2
+pcbnet /SW3
+pcbnet /SW4
+pcbnet /SW5
+pcbnet /SW6
+pcbnet /SW7
+pin C11 1 name "" unit 1 net /+12V_1
+pin C11 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C11 2 name "" unit 1 net /GND
+pin C11 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C12 1 name "" unit 1 net /+5V_1
+pin C12 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C12 2 name "" unit 1 net /GND
+pin C12 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C21 1 name "" unit 1 net /+12V_2
+pin C21 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C21 2 name "" unit 1 net /GND
+pin C21 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C22 1 name "" unit 1 net /+5V_2
+pin C22 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C22 2 name "" unit 1 net /GND
+pin C22 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C31 1 name "" unit 1 net /+12V_3
+pin C31 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C31 2 name "" unit 1 net /GND
+pin C31 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C32 1 name "" unit 1 net /+5V_3
+pin C32 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C32 2 name "" unit 1 net /GND
+pin C32 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C41 1 name "" unit 1 net /+12V_4
+pin C41 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C41 2 name "" unit 1 net /GND
+pin C41 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C42 1 name "" unit 1 net /+5V_4
+pin C42 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C42 2 name "" unit 1 net /GND
+pin C42 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C51 1 name "" unit 1 net /+12V_5
+pin C51 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C51 2 name "" unit 1 net /GND
+pin C51 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C52 1 name "" unit 1 net /+5V_5
+pin C52 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C52 2 name "" unit 1 net /GND
+pin C52 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C61 1 name "" unit 1 net /+12V_6
+pin C61 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C61 2 name "" unit 1 net /GND
+pin C61 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C62 1 name "" unit 1 net /+5V_6
+pin C62 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C62 2 name "" unit 1 net /GND
+pin C62 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C63 1 name "" unit 1 net /COMP_RC
+pin C63 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C63 2 name "" unit 1 net /GND
+pin C63 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C71 1 name "" unit 1 net /+12V_7
+pin C71 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C71 2 name "" unit 1 net /GND
+pin C71 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C72 1 name "" unit 1 net /+5V_7
+pin C72 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin C72 2 name "" unit 1 net /GND
+pin C72 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+12V_1
+pin J1 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+12V_2
+pin J2 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /+12V_3
+pin J3 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /GND
+pin J3 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /+12V_4
+pin J4 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /GND
+pin J4 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /+12V_5
+pin J5 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /GND
+pin J5 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /+12V_6
+pin J6 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /GND
+pin J6 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /+12V_7
+pin J7 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin J7 2 name Pin_2 unit 1 net /GND
+pin J7 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L1 1 name "" unit 1 net /SW1
+pin L1 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L1 2 name "" unit 1 net /+5V_1
+pin L1 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L2 1 name "" unit 1 net /SW2
+pin L2 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L2 2 name "" unit 1 net /+5V_2
+pin L2 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L3 1 name "" unit 1 net /SW3
+pin L3 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L3 2 name "" unit 1 net /+5V_3
+pin L3 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L4 1 name "" unit 1 net /SW4
+pin L4 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L4 2 name "" unit 1 net /+5V_4
+pin L4 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L5 1 name "" unit 1 net /SW5
+pin L5 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L5 2 name "" unit 1 net /+5V_5
+pin L5 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L6 1 name "" unit 1 net /SW6
+pin L6 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L6 2 name "" unit 1 net /+5V_6
+pin L6 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L7 1 name "" unit 1 net /SW7
+pin L7 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin L7 2 name "" unit 1 net /+5V_7
+pin L7 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R11 1 name "" unit 1 net /FB1
+pin R11 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R11 2 name "" unit 1 net /+5V_1
+pin R11 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R12 1 name "" unit 1 net /FB1
+pin R12 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R12 2 name "" unit 1 net /GND
+pin R12 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R21 1 name "" unit 1 net /FB2
+pin R21 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R21 2 name "" unit 1 net /+5V_2
+pin R21 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R22 1 name "" unit 1 net /FB2
+pin R22 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R22 2 name "" unit 1 net /GND
+pin R22 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R31 1 name "" unit 1 net /FB3
+pin R31 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R31 2 name "" unit 1 net /+5V_3
+pin R31 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R32 1 name "" unit 1 net /FB3
+pin R32 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R32 2 name "" unit 1 net /GND
+pin R32 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R41 1 name "" unit 1 net /FB4
+pin R41 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R41 2 name "" unit 1 net /+5V_4
+pin R41 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R42 1 name "" unit 1 net /FB4
+pin R42 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R42 2 name "" unit 1 net /GND
+pin R42 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R51 1 name "" unit 1 net /FB5
+pin R51 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R51 2 name "" unit 1 net /+5V_5
+pin R51 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R52 1 name "" unit 1 net /FB5
+pin R52 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R52 2 name "" unit 1 net /GND
+pin R52 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R61 1 name "" unit 1 net /FB6
+pin R61 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R61 2 name "" unit 1 net /+5V_6
+pin R61 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R62 1 name "" unit 1 net /FB6
+pin R62 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R62 2 name "" unit 1 net /GND
+pin R62 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R63 1 name "" unit 1 net /COMP6
+pin R63 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R63 2 name "" unit 1 net /COMP_RC
+pin R63 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R71 1 name "" unit 1 net /FB7
+pin R71 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R71 2 name "" unit 1 net /+5V_7
+pin R71 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R72 1 name "" unit 1 net /FB7
+pin R72 1 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin R72 2 name "" unit 1 net /GND
+pin R72 2 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin U1 1 name VIN unit 1 net /+12V_1
+pin U1 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U1 3 name SW unit 1 net /SW1
+pin U1 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U1 4 name FB unit 1 net /FB1
+pin U1 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U2 1 name VIN unit 1 net /+12V_2
+pin U2 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U2 3 name SW unit 1 net /SW2
+pin U2 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U2 4 name FB unit 1 net /FB2
+pin U2 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U3 1 name VIN unit 1 net /+12V_3
+pin U3 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U3 3 name SW unit 1 net /SW3
+pin U3 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U3 4 name FB unit 1 net /FB3
+pin U3 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U4 1 name VIN unit 1 net /+12V_4
+pin U4 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U4 3 name SW unit 1 net /SW4
+pin U4 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U4 4 name FB unit 1 net /FB4
+pin U4 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U5 1 name VIN unit 1 net /+12V_5
+pin U5 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U5 2 name GND unit 1 net /GND
+pin U5 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U5 3 name SW unit 1 net /SW5
+pin U5 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U5 4 name FB unit 1 net /FB5
+pin U5 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U6 1 name VIN unit 1 net /+12V_6
+pin U6 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U6 2 name GND unit 1 net /GND
+pin U6 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U6 3 name SW unit 1 net /SW6
+pin U6 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U6 4 name FB unit 1 net /FB6
+pin U6 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+pin U6 5 name COMP unit 1 net /COMP6
+pin U6 5 type = passive @ sch lay-32_feedback_tracks.kicad_sch
+pin U7 1 name VIN unit 1 net /+12V_7
+pin U7 1 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U7 2 name GND unit 1 net /GND
+pin U7 2 type = power_in @ sch lay-32_feedback_tracks.kicad_sch
+pin U7 3 name SW unit 1 net /SW7
+pin U7 3 type = output @ sch lay-32_feedback_tracks.kicad_sch
+pin U7 4 name FB unit 1 net /FB7
+pin U7 4 type = input @ sch lay-32_feedback_tracks.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-32_feedback_tracks.kicad_sch uuid /
+source file lay-32_feedback_tracks.kicad_pcb
+source file lay-32_feedback_tracks.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.3
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Switching:Buck_Comp_Test description "Step-down DC-DC converter with external compensation"
+symbol Regulator_Switching:Buck_Comp_Test field Description "Step-down DC-DC converter with external compensation"
+symbol Regulator_Switching:Buck_Comp_Test field Reference U
+symbol Regulator_Switching:Buck_Comp_Test field Value Buck_Comp_Test
+symbol Regulator_Switching:Buck_Comp_Test hash d79f592e7907f48c
+symbol Regulator_Switching:Buck_Comp_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Comp_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Comp_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Comp_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Comp_Test pin 5 unit 1 body 1 name COMP type passive style line
+symbol Regulator_Switching:Buck_Comp_Test units 1
+symbol Regulator_Switching:Buck_Test description "Step-down DC-DC converter"
+symbol Regulator_Switching:Buck_Test field Description "Step-down DC-DC converter"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash 1233bf71f7fb9a62
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
+track B.Cu 124.4,123.27 128,118.4 width 0.25 net /FB7
+track B.Cu 169,100 169,111 width 0.25 net /COMP6
+track B.Cu 169,111 180.8,111 width 0.25 net /COMP6
+track F.Cu 111,58.73 117.3,58.73 width 1 net /+12V_1
+track F.Cu 111,61.27 111,62.6 width 0.5 net /GND
+track F.Cu 111,78.73 117.3,78.73 width 1 net /+12V_3
+track F.Cu 111,81.27 111,82.6 width 0.5 net /GND
+track F.Cu 111,98.73 117.3,98.73 width 1 net /+12V_5
+track F.Cu 111,101.27 111,102.6 width 0.5 net /GND
+track F.Cu 111,120.73 117.3,120.73 width 1 net /+12V_7
+track F.Cu 111,123.27 111,124.6 width 0.5 net /GND
+track F.Cu 114.8,61.27 114.8,62.6 width 0.5 net /GND
+track F.Cu 114.8,81.27 114.8,82.6 width 0.5 net /GND
+track F.Cu 114.8,101.27 114.8,102.6 width 0.5 net /GND
+track F.Cu 114.8,123.27 114.8,124.6 width 0.5 net /GND
+track F.Cu 117.3,61.27 117.3,62.4 width 0.5 net /GND
+track F.Cu 117.3,81.27 117.3,82.4 width 0.5 net /GND
+track F.Cu 117.3,101.27 117.3,102.4 width 0.5 net /GND
+track F.Cu 117.3,123.27 117.3,124.4 width 0.5 net /GND
+track F.Cu 122.7,58.73 126.5,58.73 width 0.6 net /SW1
+track F.Cu 122.7,61.27 122.7,64 width 0.25 net /FB1
+track F.Cu 122.7,64 122.7,64.6 width 0.25 net /FB1
+track F.Cu 122.7,64 124.5,64 width 0.25 net /FB1
+track F.Cu 122.7,66.2 122.7,67.2 width 0.4 net /GND
+track F.Cu 122.7,78.73 126.5,78.73 width 0.6 net /SW3
+track F.Cu 122.7,81.27 122.7,82.2 width 0.25 net /FB3
+track F.Cu 122.7,82.2 129,82.2 width 0.25 net /FB3
+track F.Cu 122.7,98.73 126.5,98.73 width 0.6 net /SW5
+track F.Cu 122.7,101.27 122.7,104 width 0.25 net /FB5
+track F.Cu 122.7,104 122.7,104.6 width 0.25 net /FB5
+track F.Cu 122.7,104 124.5,104 width 0.25 net /FB5
+track F.Cu 122.7,106.2 122.7,107.2 width 0.4 net /GND
+track F.Cu 122.7,120.73 126.5,120.73 width 0.6 net /SW7
+track F.Cu 122.7,123.27 124.4,123.27 width 0.25 net /FB7
+track F.Cu 126.1,64 137,64 width 0.25 net /+5V_1
+track F.Cu 126.1,104 131.5,104 width 0.25 net /+5V_5
+track F.Cu 126.6,115.4 126.6,114.4 width 0.4 net /GND
+track F.Cu 126.6,117 128,117 width 0.25 net /FB7
+track F.Cu 127.6,72.4 127.6,71.4 width 0.4 net /GND
+track F.Cu 127.6,74 129,74 width 0.25 net /FB3
+track F.Cu 128,118.4 128,117 width 0.25 net /FB7
+track F.Cu 129,82.2 129,74 width 0.25 net /FB3
+track F.Cu 129.6,117 137,117 width 0.25 net /+5V_7
+track F.Cu 130.6,74 137,74 width 0.25 net /+5V_3
+track F.Cu 131.5,58.73 135,58.73 width 1 net /+5V_1
+track F.Cu 131.5,78.73 135,78.73 width 1 net /+5V_3
+track F.Cu 131.5,98.73 145,98.73 width 1 net /+5V_5
+track F.Cu 131.5,104 131.5,98.73 width 0.25 net /+5V_5
+track F.Cu 131.5,120.73 135,120.73 width 1 net /+5V_7
+track F.Cu 135,61.27 135,62.6 width 0.5 net /GND
+track F.Cu 135,81.27 135,82.6 width 0.5 net /GND
+track F.Cu 135,123.27 135,124.6 width 0.5 net /GND
+track F.Cu 137,58.73 135,58.73 width 0.25 net /+5V_1
+track F.Cu 137,64 137,58.73 width 0.25 net /+5V_1
+track F.Cu 137,74 137,78.73 width 0.25 net /+5V_3
+track F.Cu 137,78.73 135,78.73 width 0.25 net /+5V_3
+track F.Cu 137,117 137,120.73 width 0.25 net /+5V_7
+track F.Cu 137,120.73 135,120.73 width 0.25 net /+5V_7
+track F.Cu 145,101.27 145,102.6 width 0.5 net /GND
+track F.Cu 161,58.73 167.3,58.73 width 1 net /+12V_2
+track F.Cu 161,61.27 161,62.6 width 0.5 net /GND
+track F.Cu 161,78.73 167.3,78.73 width 1 net /+12V_4
+track F.Cu 161,81.27 161,82.6 width 0.5 net /GND
+track F.Cu 161,98.73 167.3,98.73 width 1 net /+12V_6
+track F.Cu 161,101.27 161,102.6 width 0.5 net /GND
+track F.Cu 164.8,61.27 164.8,62.6 width 0.5 net /GND
+track F.Cu 164.8,81.27 164.8,82.6 width 0.5 net /GND
+track F.Cu 164.8,101.27 164.8,102.6 width 0.5 net /GND
+track F.Cu 167.3,61.27 167.3,62.4 width 0.5 net /GND
+track F.Cu 167.3,81.27 167.3,82.4 width 0.5 net /GND
+track F.Cu 167.3,100 169,100 width 0.25 net /COMP6
+track F.Cu 167.3,101.27 167.3,102.4 width 0.5 net /GND
+track F.Cu 172.7,58.73 176.5,58.73 width 0.6 net /SW2
+track F.Cu 172.7,61.27 172.7,65 width 0.25 net /FB2
+track F.Cu 172.7,65 187,65 width 0.25 net /FB2
+track F.Cu 172.7,78.73 186.5,78.73 width 0.6 net /SW4
+track F.Cu 172.7,81.27 174,81.27 width 0.25 net /FB4
+track F.Cu 172.7,98.73 176.5,98.73 width 0.6 net /SW6
+track F.Cu 172.7,101.27 172.7,104 width 0.25 net /FB6
+track F.Cu 172.7,104 172.7,104.6 width 0.25 net /FB6
+track F.Cu 172.7,104 174.5,104 width 0.25 net /FB6
+track F.Cu 172.7,106.2 172.7,107.2 width 0.4 net /GND
+track F.Cu 174,80 179.2,80 width 0.25 net /FB4
+track F.Cu 174,81.27 174,80 width 0.25 net /FB4
+track F.Cu 176.1,104 187,104 width 0.25 net /+5V_6
+track F.Cu 177.8,81.4 179.2,81.4 width 0.25 net /FB4
+track F.Cu 177.8,83 177.8,84 width 0.4 net /GND
+track F.Cu 179.2,80 179.2,81.4 width 0.25 net /FB4
+track F.Cu 180.8,81.4 180.8,85 width 0.25 net /+5V_4
+track F.Cu 180.8,85 197,85 width 0.25 net /+5V_4
+track F.Cu 180.8,111 182,111 width 0.25 net /COMP6
+track F.Cu 181.5,58.73 185,58.73 width 1 net /+5V_2
+track F.Cu 181.5,98.73 185,98.73 width 1 net /+5V_6
+track F.Cu 183.6,111 185,111 width 0.25 net /COMP_RC
+track F.Cu 185,61.27 185,62.6 width 0.5 net /GND
+track F.Cu 185,101.27 185,102.6 width 0.5 net /GND
+track F.Cu 185.6,65 185.6,65.6 width 0.25 net /FB2
+track F.Cu 185.6,67.2 185.6,68.2 width 0.4 net /GND
+track F.Cu 186.6,111 188,111 width 0.4 net /GND
+track F.Cu 187,98.73 185,98.73 width 0.25 net /+5V_6
+track F.Cu 187,104 187,98.73 width 0.25 net /+5V_6
+track F.Cu 188.6,58.73 185,58.73 width 0.25 net /+5V_2
+track F.Cu 188.6,65 188.6,58.73 width 0.25 net /+5V_2
+track F.Cu 191.5,78.73 195,78.73 width 1 net /+5V_4
+track F.Cu 195,81.27 195,82.6 width 0.5 net /GND
+track F.Cu 197,78.73 195,78.73 width 0.25 net /+5V_4
+track F.Cu 197,85 197,78.73 width 0.25 net /+5V_4
+via at 111,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 111,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 111,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 111,124.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 114.8,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 114.8,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 114.8,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 114.8,124.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.3,62.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.3,82.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.3,102.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.3,124.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 122.7,67.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 122.7,107.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 124.4,123.27 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /FB7
+via at 126.6,114.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 127.6,71.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 128,118.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /FB7
+via at 135,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 135,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 135,124.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 145,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 161,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 161,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 161,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 164.8,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 164.8,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 164.8,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 167.3,62.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 167.3,82.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 167.3,102.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 169,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /COMP6
+via at 172.7,107.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 177.8,84 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 180.8,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /COMP6
+via at 185,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 185,102.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 185.6,68.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 188,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 195,82.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+zone net /GND layers In1.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill In1.Cu 36 109,49 124.4,49 124.4,122.67 123.8,122.67 123.8,123.87 125,123.87 125,122.67 124.4,122.67 124.4,49 128,49 128,117.8 127.4,117.8 127.4,119 128.6,119 128.6,117.8 128,117.8 128,49 169,49 169,99.4 168.4,99.4 168.4,100.6 169.6,100.6 169.6,99.4 169,99.4 169,49 180.8,49 180.8,110.4 180.2,110.4 180.2,111.6 181.4,111.6 181.4,110.4 180.8,110.4 180.8,49 201,49 201,129 109,129 outline 109,49 201,49 201,129 109,129

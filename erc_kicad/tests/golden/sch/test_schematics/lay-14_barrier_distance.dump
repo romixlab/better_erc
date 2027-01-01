@@ -1,19 +1,19 @@
 board lay-14_barrier_distance
 fp C1 lib Capacitor_SMD:C_1812_4532Metric value 1n/2kV side front at 150,120 rot 0 mount smd
-fp C1 text F.Fab 1n/2kV at 150,122.5 size 1
-fp C1 text F.SilkS C1 at 150,117.5 size 1
+fp C1 text F.Fab 1n/2kV at 150,122.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 150,117.5 size 1 stroke 0.15
 fp C2 lib Capacitor_SMD:C_1812_4532Metric value 1n/2kV side front at 150,125 rot 0 mount smd
-fp C2 text F.Fab 1n/2kV at 150,127.5 size 1
-fp C2 text F.SilkS C2 at 150,122.5 size 1
+fp C2 text F.Fab 1n/2kV at 150,127.5 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 150,122.5 size 1 stroke 0.15
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical value Conn_01x03 side front at 135,110 rot 0 mount through_hole
-fp J1 text F.Fab Conn_01x03 at 135,112.5 size 1
-fp J1 text F.SilkS J1 at 135,107.5 size 1
+fp J1 text F.Fab Conn_01x03 at 135,112.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 135,107.5 size 1 stroke 0.15
 fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical value Conn_01x03 side front at 170,110 rot 0 mount through_hole
-fp J2 text F.Fab Conn_01x03 at 170,112.5 size 1
-fp J2 text F.SilkS J2 at 170,107.5 size 1
+fp J2 text F.Fab Conn_01x03 at 170,112.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 170,107.5 size 1 stroke 0.15
 fp U1 lib Fixture:SOIC-6_WideBody value ISO_1CH_Test side front at 150,110 rot 0 mount smd
-fp U1 text F.Fab ISO_1CH_Test at 150,112.5 size 1
-fp U1 text F.SilkS U1 at 150,107.5 size 1
+fp U1 text F.Fab ISO_1CH_Test at 150,112.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 150,107.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 128,100 175,152
 gfx Edge.Cuts width 0.1 rect 149.5,121.5 150.5,128.5
 label / local GND at 43.18,50.8 net /GND

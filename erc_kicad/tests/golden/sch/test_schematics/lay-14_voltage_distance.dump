@@ -1,0 +1,210 @@
+board lay-14_voltage_distance
+fp J1 lib Fixture:Conn_1x05 value Conn_01x05 side front at 105,110 rot 0 path /1b140000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab Conn_01x05 at 105,114 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 105,107 size 1 stroke 0.15
+fp J2 lib Fixture:Conn_1x05 value Conn_01x05 side front at 155,110 rot 0 path /1b140000-0000-4000-8000-000000000024 mount through_hole
+fp J2 text F.Fab Conn_01x05 at 155,114 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 155,107 size 1 stroke 0.15
+fp K1 lib Fixture:Relay_G5LE value "G5LE-14 DC5" side front at 130,135 rot 0 path /1b140000-0000-4000-8000-000000000013 mount through_hole
+fp K1 text F.Fab "G5LE-14 DC5" at 130,139 size 1 stroke 0.15
+fp K1 text F.SilkS K1 at 130,132 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 160,150
+label / local COIL at 58.42,68.58 net /COIL
+label / local COIL at 93.98,66.04 net /COIL
+label / local COIL at 134.62,68.58 net /COIL
+label / local GND at 58.42,63.5 net /GND
+label / local GND at 93.98,60.96 net /GND
+label / local GND at 134.62,63.5 net /GND
+label / local HV at 58.42,60.96 net /HV
+label / local HV at 134.62,60.96 net /HV
+label / local LINE at 58.42,66.04 net /LINE
+label / local LINE at 109.22,60.96 net /LINE
+label / local LOAD at 109.22,63.5 net /LOAD
+label / local LOAD at 134.62,66.04 net /LOAD
+label / local LOGIC at 58.42,58.42 net /LOGIC
+label / local LOGIC at 134.62,58.42 net /LOGIC
+layer 0 F.Cu signal
+layer 1 In1.Cu signal
+layer 2 In2.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-14_voltage_distance.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+nc / at 109.22,66.04 pin K1 4
+net /COIL class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /COIL kind named
+net /GND class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /GND kind named
+net /HV class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /HV kind named
+net /LINE class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /LINE kind named
+net /LOAD class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /LOAD kind named
+net /LOGIC class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net /LOGIC kind named
+net unconnected-(K1-Pad4) class = Default @ sch lay-14_voltage_distance.kicad_sch note "effective net class"
+net unconnected-(K1-Pad4) kind unconnected
+pad J1 1 kind thru_hole shape circle at 105,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /LOGIC
+pad J1 2 kind thru_hole shape circle at 105,115 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /HV
+pad J1 3 kind thru_hole shape circle at 105,120 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J1 4 kind thru_hole shape circle at 105,130 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /LINE
+pad J1 5 kind thru_hole shape circle at 105,145 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /COIL
+pad J2 1 kind thru_hole shape circle at 155,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /LOGIC
+pad J2 2 kind thru_hole shape circle at 155,115 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /HV
+pad J2 3 kind thru_hole shape circle at 155,120 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J2 4 kind thru_hole shape circle at 155,130 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /LOAD
+pad J2 5 kind thru_hole shape circle at 155,145 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /COIL
+pad K1 1 kind thru_hole shape circle at 130,135 rot 0 size 2,2 drill 1.3,1.3 layers *.Cu,*.Mask net /LINE
+pad K1 2 kind thru_hole shape circle at 135,127 rot 0 size 2,2 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad K1 3 kind thru_hole shape circle at 138,140 rot 0 size 2,2 drill 1.3,1.3 layers *.Cu,*.Mask net /LOAD
+pad K1 4 kind thru_hole shape circle at 122,140 rot 0 size 2,2 drill 1.3,1.3 layers *.Cu,*.Mask
+pad K1 5 kind thru_hole shape circle at 143,127 rot 0 size 2,2 drill 1.3,1.3 layers *.Cu,*.Mask net /COIL
+part J1 field Footprint = Fixture:Conn_1x05 @ sch lay-14_voltage_distance.kicad_sch
+part J1 field Value = Conn_01x05 @ sch lay-14_voltage_distance.kicad_sch
+part J1 flag dnp = no @ sch lay-14_voltage_distance.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-14_voltage_distance.kicad_sch
+part J1 flag in_bom = yes @ sch lay-14_voltage_distance.kicad_sch
+part J1 flag on_board = yes @ sch lay-14_voltage_distance.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid 1b140000-0000-4000-8000-000000000002 line 36 at 63.5,63.5 rot 0
+part J1 value = text Conn_01x05 @ sch lay-14_voltage_distance.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:Conn_1x05 @ sch lay-14_voltage_distance.kicad_sch
+part J2 field Value = Conn_01x05 @ sch lay-14_voltage_distance.kicad_sch
+part J2 flag dnp = no @ sch lay-14_voltage_distance.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-14_voltage_distance.kicad_sch
+part J2 flag in_bom = yes @ sch lay-14_voltage_distance.kicad_sch
+part J2 flag on_board = yes @ sch lay-14_voltage_distance.kicad_sch
+part J2 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J2 unit 1 sheet / uuid 1b140000-0000-4000-8000-000000000024 line 66 at 139.7,63.5 rot 0
+part J2 value = text Conn_01x05 @ sch lay-14_voltage_distance.kicad_sch note "from the Value field"
+part K1 field Footprint = Fixture:Relay_G5LE @ sch lay-14_voltage_distance.kicad_sch
+part K1 field Value = "G5LE-14 DC5" @ sch lay-14_voltage_distance.kicad_sch
+part K1 flag dnp = no @ sch lay-14_voltage_distance.kicad_sch
+part K1 flag exclude_from_sim = no @ sch lay-14_voltage_distance.kicad_sch
+part K1 flag in_bom = yes @ sch lay-14_voltage_distance.kicad_sch
+part K1 flag on_board = yes @ sch lay-14_voltage_distance.kicad_sch
+part K1 lib Relay:G5LE-1 sheet / symbol Relay:G5LE-1
+part K1 unit 1 sheet / uuid 1b140000-0000-4000-8000-000000000013 line 51 at 101.6,63.5 rot 0
+part K1 value = text "G5LE-14 DC5" @ sch lay-14_voltage_distance.kicad_sch note "from the Value field"
+pcbnet /COIL
+pcbnet /GND
+pcbnet /HV
+pcbnet /LINE
+pcbnet /LOAD
+pcbnet /LOGIC
+pin J1 1 name Pin_1 unit 1 net /LOGIC
+pin J1 1 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /HV
+pin J1 2 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /GND
+pin J1 3 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /LINE
+pin J1 4 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /COIL
+pin J1 5 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /LOGIC
+pin J2 1 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /HV
+pin J2 2 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /GND
+pin J2 3 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /LOAD
+pin J2 4 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /COIL
+pin J2 5 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin K1 1 name "" unit 1 net /LINE
+pin K1 1 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin K1 2 name "" unit 1 net /GND
+pin K1 2 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin K1 3 name "" unit 1 net /LOAD
+pin K1 3 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin K1 4 name "" unit 1 nc net unconnected-(K1-Pad4)
+pin K1 4 type = passive @ sch lay-14_voltage_distance.kicad_sch
+pin K1 5 name "" unit 1 net /COIL
+pin K1 5 type = passive @ sch lay-14_voltage_distance.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-14_voltage_distance.kicad_sch uuid /
+source file lay-14_voltage_distance.kicad_pcb
+source file lay-14_voltage_distance.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.08 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.2 material FR4 er 4.3
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x05 description "Generic connector"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 067b67a62f29719f
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Relay:G5LE-1 description "Relay, changeover contact"
+symbol Relay:G5LE-1 field Description "Relay, changeover contact"
+symbol Relay:G5LE-1 field Reference K
+symbol Relay:G5LE-1 field Value G5LE-1
+symbol Relay:G5LE-1 hash 2da91b84c15a7c60
+symbol Relay:G5LE-1 pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:G5LE-1 pin 2 unit 1 body 1 name "" type passive style line
+symbol Relay:G5LE-1 pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:G5LE-1 pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:G5LE-1 pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:G5LE-1 units 1
+text F.SilkS "Voltage rev A" at 130,104 size 1 stroke 0.15
+track B.Cu 105,115 112,115 width 0.2 net /HV
+track B.Cu 105,120 108,120 width 0.2 net /GND
+track B.Cu 108,120 108,125.4 width 0.2 net /GND
+track B.Cu 108,125.4 150,125.4 width 0.2 net /GND
+track B.Cu 112,115 112,125 width 0.2 net /HV
+track B.Cu 112,125 145,125 width 0.2 net /HV
+track B.Cu 138,140 145,140 width 0.5 net /LOAD
+track B.Cu 145,115 155,115 width 0.2 net /HV
+track B.Cu 145,125 145,115 width 0.2 net /HV
+track B.Cu 145,140 155,130 width 0.5 net /LOAD
+track B.Cu 150,120 155,120 width 0.2 net /GND
+track B.Cu 150,125.4 150,120 width 0.2 net /GND
+track F.Cu 105,110 112,110 width 0.2 net /LOGIC
+track F.Cu 105,115 112,115 width 0.2 net /HV
+track F.Cu 105,120 155,120 width 0.2 net /GND
+track F.Cu 105,145 155,145 width 0.2 net /COIL
+track F.Cu 112,110 114,112.35 width 0.2 net /LOGIC
+track F.Cu 112,115 114,112.65 width 0.2 net /HV
+track F.Cu 114,112.35 140,112.35 width 0.2 net /LOGIC
+track F.Cu 114,112.65 140,112.65 width 0.2 net /HV
+track F.Cu 140,112.35 142,110 width 0.2 net /LOGIC
+track F.Cu 140,112.65 142,115 width 0.2 net /HV
+track F.Cu 142,110 155,110 width 0.2 net /LOGIC
+track F.Cu 142,115 155,115 width 0.2 net /HV
+track F.Cu 143,127 148,127 width 0.2 net /COIL
+track F.Cu 148,127 148,135 width 0.2 net /COIL
+track F.Cu 148,135 158,135 width 0.2 net /COIL
+track F.Cu 158,135 158,142 width 0.2 net /COIL
+track F.Cu 158,142 155,145 width 0.2 net /COIL
+track In1.Cu 105,115 109,118.5 width 0.2 net /HV
+track In1.Cu 109,118.5 126,118.5 width 0.2 net /HV
+track In2.Cu 105,120 109,124 width 0.2 net /GND
+track In2.Cu 105,130 125,130 width 0.2 net /LINE
+track In2.Cu 109,124 109,129.65 width 0.2 net /GND
+track In2.Cu 109,129.65 120,129.65 width 0.2 net /GND
+track In2.Cu 120,129.65 123,127 width 0.2 net /GND
+track In2.Cu 123,127 135,127 width 0.2 net /GND
+track In2.Cu 125,130 130,135 width 0.2 net /LINE
+zone net /HV layers In1.Cu priority 0 connect solid clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 4 125,118 135,118 135,122 125,122 outline 125,118 135,118 135,122 125,122

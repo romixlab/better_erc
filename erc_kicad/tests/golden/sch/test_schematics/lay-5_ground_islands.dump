@@ -1,13 +1,13 @@
 board lay-5_ground_islands
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 150,115 rot 0 mount smd
-fp R1 text F.Fab 10k at 150,117.5 size 1
-fp R1 text F.SilkS R1 at 150,112.5 size 1
+fp R1 text F.Fab 10k at 150,117.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 150,112.5 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 140,155 rot 0 mount smd
-fp R2 text F.Fab 10k at 140,157.5 size 1
-fp R2 text F.SilkS R2 at 140,152.5 size 1
+fp R2 text F.Fab 10k at 140,157.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 140,152.5 size 1 stroke 0.15
 fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 170,115 rot 0 mount smd
-fp R3 text F.Fab 10k at 170,117.5 size 1
-fp R3 text F.SilkS R3 at 170,112.5 size 1
+fp R3 text F.Fab 10k at 170,117.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 170,112.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 98,98 282,172
 label / local AGND at 76.2,54.61 net /AGND
 label / local AGND at 101.6,54.61 net /AGND

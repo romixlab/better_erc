@@ -1,30 +1,30 @@
 board lay-19_codes_listed
 fp D1 gfx F.CrtYd width 0.05 rect 98.75,109.2 101.25,110.8
 fp D1 lib Diode_SMD:D_SOD-523 value BAS516,115 side front at 100,110 rot 0 mount smd
-fp D1 text F.Fab 6 at 100,111.5 size 1
-fp D1 text F.Fab BAS516,115 at 100,112.5 size 1
-fp D1 text F.SilkS D1 at 100,107.5 size 1
+fp D1 text F.Fab 6 at 100,111.5 size 1 stroke 0.15
+fp D1 text F.Fab BAS516,115 at 100,112.5 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,107.5 size 1 stroke 0.15
 fp D2 gfx F.CrtYd width 0.05 rect 108.75,109.2 111.25,110.8
 fp D2 lib Diode_SMD:D_SOD-523 value RB751S40,115 side front at 110,110 rot 0 mount smd
-fp D2 text F.Fab G4 at 110,111.5 size 1
-fp D2 text F.Fab RB751S40,115 at 110,112.5 size 1
-fp D2 text F.SilkS D2 at 110,107.5 size 1
+fp D2 text F.Fab G4 at 110,111.5 size 1 stroke 0.15
+fp D2 text F.Fab RB751S40,115 at 110,112.5 size 1 stroke 0.15
+fp D2 text F.SilkS D2 at 110,107.5 size 1 stroke 0.15
 fp Q1 gfx F.CrtYd width 0.05 rect 98.075,98.3 101.925,101.7
 fp Q1 lib Package_TO_SOT_SMD:SOT-23 value BSS138-7-F side front at 100,100 rot 0 mount smd
-fp Q1 text F.Fab BSS138-7-F at 100,102.5 size 1
-fp Q1 text F.SilkS Q1 at 100,97.5 size 1
+fp Q1 text F.Fab BSS138-7-F at 100,102.5 size 1 stroke 0.15
+fp Q1 text F.SilkS Q1 at 100,97.5 size 1 stroke 0.15
 fp Q2 gfx F.CrtYd width 0.05 rect 108.075,98.3 111.925,101.7
 fp Q2 lib Package_TO_SOT_SMD:SOT-23 value EX3401 side front at 110,100 rot 0 mount smd
-fp Q2 text F.Fab EX3401 at 110,102.5 size 1
-fp Q2 text F.SilkS Q2 at 110,97.5 size 1
+fp Q2 text F.Fab EX3401 at 110,102.5 size 1 stroke 0.15
+fp Q2 text F.SilkS Q2 at 110,97.5 size 1 stroke 0.15
 fp Q3 gfx F.CrtYd width 0.05 rect 118.075,98.3 121.925,101.7
 fp Q3 lib Package_TO_SOT_SMD:SOT-23 value BSS138-7-F side front at 120,100 rot 0 mount smd
-fp Q3 text F.Fab BSS138-7-F at 120,102.5 size 1
-fp Q3 text F.SilkS Q3 at 120,97.5 size 1
+fp Q3 text F.Fab BSS138-7-F at 120,102.5 size 1 stroke 0.15
+fp Q3 text F.SilkS Q3 at 120,97.5 size 1 stroke 0.15
 fp Q4 gfx F.CrtYd width 0.05 rect 128.3,98.7 131.7,101.3
 fp Q4 lib Package_TO_SOT_SMD:SOT-323_SC-70 value BSS138W-7-F side front at 130,100 rot 0 mount smd
-fp Q4 text F.Fab BSS138W-7-F at 130,102.5 size 1
-fp Q4 text F.SilkS Q4 at 130,97.5 size 1
+fp Q4 text F.Fab BSS138W-7-F at 130,102.5 size 1 stroke 0.15
+fp Q4 text F.SilkS Q4 at 130,97.5 size 1 stroke 0.15
 layout file lay-19_codes_listed.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(D1-A-Pad2) class = Default @ sch lay-19_codes_listed.kicad_sch note "effective net class"
 net unconnected-(D1-A-Pad2) kind unconnected
@@ -189,5 +189,5 @@ symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
 symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
 symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
 symbol Device:Q_NMOS_GSD units 1
-text F.Fab "Q1, Q3: K38" at 110,120 size 1
-text F.Fab "Q2: A1" at 110,122 size 1
+text F.Fab "Q1, Q3: K38" at 110,120 size 1 stroke 0.15
+text F.Fab "Q2: A1" at 110,122 size 1 stroke 0.15

@@ -1,0 +1,161 @@
+board lay-23_silk_lines
+fp C1 gfx F.CrtYd width 0.05 rect 110.52,109.27 113.48,110.73
+fp C1 gfx F.Fab width 0.1 rect 111.2,109.6 112.8,110.4
+fp C1 gfx F.SilkS width 0.12 line 111.75,109.4 112.25,109.4
+fp C1 gfx F.SilkS width 0.12 line 111.75,110.6 112.25,110.6
+fp C1 lib Fixture:C_0603 value 100nF side front at 112,110 rot 0 path /1a230001-0000-4000-8000-000000000023 mount smd
+fp C1 text F.Fab 100nF at 112,112.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 112,111.6 size 1 stroke 0.15
+fp R1 gfx F.CrtYd width 0.05 rect 103.52,104.27 106.48,105.73
+fp R1 gfx F.Fab width 0.1 rect 104.2,104.6 105.8,105.4
+fp R1 gfx F.SilkS width 0.12 line 104.75,104.4 105.25,104.4
+fp R1 gfx F.SilkS width 0.12 line 104.75,105.6 105.25,105.6
+fp R1 lib Fixture:R_0603 value 10k side front at 105,105 rot 0 path /1a230001-0000-4000-8000-000000000002 mount smd
+fp R1 text F.Fab 10k at 105,107.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 105,103.5 size 1 stroke 0.15
+fp R2 gfx F.CrtYd width 0.05 rect 110.52,104.27 113.48,105.73
+fp R2 gfx F.Fab width 0.1 rect 111.2,104.6 112.8,105.4
+fp R2 gfx F.SilkS width 0.12 line 111.75,104.4 112.25,104.4
+fp R2 gfx F.SilkS width 0.12 line 111.75,105.6 112.25,105.6
+fp R2 lib Fixture:R_0603 value 10k side front at 112,105 rot 0 path /1a230001-0000-4000-8000-000000000009 mount smd
+fp R2 text F.Fab 10k at 112,107.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 112,108.5 size 1 stroke 0.15
+fp R3 gfx F.CrtYd width 0.05 rect 103.52,109.27 106.48,110.73
+fp R3 gfx F.Fab width 0.1 rect 104.2,109.6 105.8,110.4
+fp R3 gfx F.SilkS width 0.08 line 104.75,109.4 105.25,109.4
+fp R3 gfx F.SilkS width 0.08 line 104.75,110.6 105.25,110.6
+fp R3 lib Fixture:R_0603_ThinSilk value 10k side front at 105,110 rot 0 path /1a230001-0000-4000-8000-000000000016 mount smd
+fp R3 text F.Fab 10k at 105,112.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 105,108.5 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 line 100,100 120,100
+gfx Edge.Cuts width 0.1 line 100,118 100,100
+gfx Edge.Cuts width 0.1 line 120,100 120,118
+gfx Edge.Cuts width 0.1 line 120,118 100,118
+gfx F.SilkS width 0.15 line 106,102.5 116,102.5
+label / local IN at 48.26,50.8 net /IN
+label / local IN at 99.06,50.8 net /IN
+label / local IN at 149.86,50.8 net /IN
+label / local IN at 200.66,50.8 net /IN
+label / local OUT at 48.26,53.34 net /OUT
+label / local OUT at 99.06,53.34 net /OUT
+label / local OUT at 149.86,53.34 net /OUT
+label / local OUT at 200.66,53.34 net /OUT
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-23_silk_lines.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /IN class = Default @ sch lay-23_silk_lines.kicad_sch note "effective net class"
+net /IN kind named
+net /OUT class = Default @ sch lay-23_silk_lines.kicad_sch note "effective net class"
+net /OUT kind named
+pad C1 1 kind smd shape rect at 111.175,110 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /IN
+pad C1 2 kind smd shape rect at 112.825,110 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /OUT
+pad R1 1 kind smd shape rect at 104.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /IN
+pad R1 2 kind smd shape rect at 105.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /OUT
+pad R2 1 kind smd shape rect at 111.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /IN
+pad R2 2 kind smd shape rect at 112.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /OUT
+pad R3 1 kind smd shape rect at 104.175,110 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /IN
+pad R3 2 kind smd shape rect at 105.825,110 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /OUT
+part C1 field Footprint = Fixture:C_0603 @ sch lay-23_silk_lines.kicad_sch
+part C1 field Value = 100nF @ sch lay-23_silk_lines.kicad_sch
+part C1 flag dnp = no @ sch lay-23_silk_lines.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-23_silk_lines.kicad_sch
+part C1 flag in_bom = yes @ sch lay-23_silk_lines.kicad_sch
+part C1 flag on_board = yes @ sch lay-23_silk_lines.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a230001-0000-4000-8000-000000000023 line 71 at 215.9,50.8 rot 0
+part C1 value = qty 0.0000001 F @ sch lay-23_silk_lines.kicad_sch note "from the Value field"
+part R1 field Footprint = Fixture:R_0603 @ sch lay-23_silk_lines.kicad_sch
+part R1 field Value = 10k @ sch lay-23_silk_lines.kicad_sch
+part R1 flag dnp = no @ sch lay-23_silk_lines.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-23_silk_lines.kicad_sch
+part R1 flag in_bom = yes @ sch lay-23_silk_lines.kicad_sch
+part R1 flag on_board = yes @ sch lay-23_silk_lines.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a230001-0000-4000-8000-000000000002 line 50 at 63.5,50.8 rot 0
+part R1 value = text 10k @ sch lay-23_silk_lines.kicad_sch note "from the Value field"
+part R2 field Footprint = Fixture:R_0603 @ sch lay-23_silk_lines.kicad_sch
+part R2 field Value = 10k @ sch lay-23_silk_lines.kicad_sch
+part R2 flag dnp = no @ sch lay-23_silk_lines.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-23_silk_lines.kicad_sch
+part R2 flag in_bom = yes @ sch lay-23_silk_lines.kicad_sch
+part R2 flag on_board = yes @ sch lay-23_silk_lines.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a230001-0000-4000-8000-000000000009 line 57 at 114.3,50.8 rot 0
+part R2 value = text 10k @ sch lay-23_silk_lines.kicad_sch note "from the Value field"
+part R3 field Footprint = Fixture:R_0603_ThinSilk @ sch lay-23_silk_lines.kicad_sch
+part R3 field Value = 10k @ sch lay-23_silk_lines.kicad_sch
+part R3 flag dnp = no @ sch lay-23_silk_lines.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-23_silk_lines.kicad_sch
+part R3 flag in_bom = yes @ sch lay-23_silk_lines.kicad_sch
+part R3 flag on_board = yes @ sch lay-23_silk_lines.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a230001-0000-4000-8000-000000000016 line 64 at 165.1,50.8 rot 0
+part R3 value = text 10k @ sch lay-23_silk_lines.kicad_sch note "from the Value field"
+pcbnet /IN
+pcbnet /OUT
+pin C1 1 name Pin_1 unit 1 net /IN
+pin C1 1 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin C1 2 name Pin_2 unit 1 net /OUT
+pin C1 2 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R1 1 name Pin_1 unit 1 net /IN
+pin R1 1 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R1 2 name Pin_2 unit 1 net /OUT
+pin R1 2 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R2 1 name Pin_1 unit 1 net /IN
+pin R2 1 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R2 2 name Pin_2 unit 1 net /OUT
+pin R2 2 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R3 1 name Pin_1 unit 1 net /IN
+pin R3 1 type = passive @ sch lay-23_silk_lines.kicad_sch
+pin R3 2 name Pin_2 unit 1 net /OUT
+pin R3 2 type = passive @ sch lay-23_silk_lines.kicad_sch
+setup pad_to_mask_clearance 0
+sheet / name "" file lay-23_silk_lines.kicad_sch uuid /
+source file lay-23_silk_lines.kicad_pcb
+source file lay-23_silk_lines.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 9667f48eccb47d65
+symbol Device:C pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Device:C pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash b3b91dcda3cecc52
+symbol Device:R pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Device:R pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Device:R units 1
+text F.SilkS "REV A" at 109,116 size 1 stroke 0.08
+track B.Cu 107.5,102.5 114.5,102.5 width 0.25 net /OUT
+track F.Cu 104.175,105 104.175,110 width 0.25 net /IN
+track F.Cu 104.175,110 104.175,113 width 0.25 net /IN
+track F.Cu 104.175,113 111.175,113 width 0.25 net /IN
+track F.Cu 105.825,105 107.5,105 width 0.25 net /OUT
+track F.Cu 107.5,105 107.5,102.5 width 0.25 net /OUT
+track F.Cu 107.5,105 107.5,110 width 0.25 net /OUT
+track F.Cu 107.5,110 105.825,110 width 0.25 net /OUT
+track F.Cu 111.175,110 111.175,105 width 0.25 net /IN
+track F.Cu 111.175,113 111.175,110 width 0.25 net /IN
+track F.Cu 112.825,105 114.5,105 width 0.25 net /OUT
+track F.Cu 114.5,105 114.5,102.5 width 0.25 net /OUT
+track F.Cu 114.5,105 114.5,110 width 0.25 net /OUT
+track F.Cu 114.5,110 112.825,110 width 0.25 net /OUT
+via at 107.5,102.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /OUT tented-front no tented-back no
+via at 114.5,102.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /OUT tented-front yes tented-back yes

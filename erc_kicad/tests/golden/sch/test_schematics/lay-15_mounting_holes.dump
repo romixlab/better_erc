@@ -1,34 +1,34 @@
 board lay-15_mounting_holes
 fp H1 lib MountingHole:MountingHole_3.2mm_M3_Pad value M3 side front at 110,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H1 text F.Fab M3 at 110,112.5 size 1
-fp H1 text F.SilkS H1 at 110,107.5 size 1
+fp H1 text F.Fab M3 at 110,112.5 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 110,107.5 size 1 stroke 0.15
 fp H2 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 130,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H2 text F.Fab M3 at 130,112.5 size 1
-fp H2 text F.SilkS H2 at 130,107.5 size 1
+fp H2 text F.Fab M3 at 130,112.5 size 1 stroke 0.15
+fp H2 text F.SilkS H2 at 130,107.5 size 1 stroke 0.15
 fp H3 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 150,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H3 text F.Fab M3 at 150,112.5 size 1
-fp H3 text F.SilkS H3 at 150,107.5 size 1
+fp H3 text F.Fab M3 at 150,112.5 size 1 stroke 0.15
+fp H3 text F.SilkS H3 at 150,107.5 size 1 stroke 0.15
 fp H4 lib MountingHole:MountingHole_3.2mm_M3_Pad value M3 side front at 170,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp H4 text F.Fab M3 at 170,112.5 size 1
-fp H4 text F.SilkS H4 at 170,107.5 size 1
+fp H4 text F.Fab M3 at 170,112.5 size 1 stroke 0.15
+fp H4 text F.SilkS H4 at 170,107.5 size 1 stroke 0.15
 fp H5 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 110,130 rot 0 exclude_from_pos_files exclude_from_bom
-fp H5 text F.Fab M3 at 110,132.5 size 1
-fp H5 text F.SilkS H5 at 110,127.5 size 1
+fp H5 text F.Fab M3 at 110,132.5 size 1 stroke 0.15
+fp H5 text F.SilkS H5 at 110,127.5 size 1 stroke 0.15
 fp H6 lib MountingHole:MountingHole_3.2mm_M3_Pad value M3 side front at 130,130 rot 0 exclude_from_pos_files exclude_from_bom
-fp H6 text F.Fab M3 at 130,132.5 size 1
-fp H6 text F.SilkS H6 at 130,127.5 size 1
+fp H6 text F.Fab M3 at 130,132.5 size 1 stroke 0.15
+fp H6 text F.SilkS H6 at 130,127.5 size 1 stroke 0.15
 fp H7 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 150,130 rot 0 exclude_from_pos_files exclude_from_bom
-fp H7 text F.Fab M3 at 150,132.5 size 1
-fp H7 text F.SilkS H7 at 150,127.5 size 1
+fp H7 text F.Fab M3 at 150,132.5 size 1 stroke 0.15
+fp H7 text F.SilkS H7 at 150,127.5 size 1 stroke 0.15
 fp H8 lib MountingHole:MountingHole_3.2mm_M3 value M3 side front at 170,130 rot 0 exclude_from_pos_files exclude_from_bom
-fp H8 text F.Fab M3 at 170,132.5 size 1
-fp H8 text F.SilkS H8 at 170,127.5 size 1
+fp H8 text F.Fab M3 at 170,132.5 size 1 stroke 0.15
+fp H8 text F.SilkS H8 at 170,127.5 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 154.425,110 rot 0 mount smd
-fp R1 text F.Fab 10k at 154.425,112.5 size 1
-fp R1 text F.SilkS R1 at 154.425,107.5 size 1
+fp R1 text F.Fab 10k at 154.425,112.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 154.425,107.5 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 180,120 rot 0 mount smd
-fp R2 text F.Fab 10k at 180,122.5 size 1
-fp R2 text F.SilkS R2 at 180,117.5 size 1
+fp R2 text F.Fab 10k at 180,122.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 180,117.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 100,100 190,140
 label / local GND at 101.6,53.34 net /GND
 label / local GND at 177.8,54.61 net /GND

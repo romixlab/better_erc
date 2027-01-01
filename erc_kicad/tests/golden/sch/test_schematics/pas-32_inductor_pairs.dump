@@ -1,70 +1,70 @@
 board pas-32_inductor_pairs
 fp C1 lib Fixture:Pads value "22uF 25V X7R" side front at 100,112 rot 0 mount smd
-fp C1 text F.Fab "22uF 25V X7R" at 100,114.5 size 1
-fp C1 text F.SilkS C1 at 100,109.5 size 1
+fp C1 text F.Fab "22uF 25V X7R" at 100,114.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 100,109.5 size 1 stroke 0.15
 fp C2 lib Fixture:Pads value "22uF 25V X7R" side front at 108.5,112 rot 0 mount smd
-fp C2 text F.Fab "22uF 25V X7R" at 108.5,114.5 size 1
-fp C2 text F.SilkS C2 at 108.5,109.5 size 1
+fp C2 text F.Fab "22uF 25V X7R" at 108.5,114.5 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 108.5,109.5 size 1 stroke 0.15
 fp C3 lib Fixture:Pads value "22uF 25V X7R" side front at 150,112 rot 0 mount smd
-fp C3 text F.Fab "22uF 25V X7R" at 150,114.5 size 1
-fp C3 text F.SilkS C3 at 150,109.5 size 1
+fp C3 text F.Fab "22uF 25V X7R" at 150,114.5 size 1 stroke 0.15
+fp C3 text F.SilkS C3 at 150,109.5 size 1 stroke 0.15
 fp C4 lib Fixture:Pads value "22uF 25V X7R" side front at 158,112 rot 0 mount smd
-fp C4 text F.Fab "22uF 25V X7R" at 158,114.5 size 1
-fp C4 text F.SilkS C4 at 158,109.5 size 1
+fp C4 text F.Fab "22uF 25V X7R" at 158,114.5 size 1 stroke 0.15
+fp C4 text F.SilkS C4 at 158,109.5 size 1 stroke 0.15
 fp C5 lib Fixture:Pads value "22uF 25V X7R" side front at 200,112 rot 0 mount smd
-fp C5 text F.Fab "22uF 25V X7R" at 200,114.5 size 1
-fp C5 text F.SilkS C5 at 200,109.5 size 1
+fp C5 text F.Fab "22uF 25V X7R" at 200,114.5 size 1 stroke 0.15
+fp C5 text F.SilkS C5 at 200,109.5 size 1 stroke 0.15
 fp C6 lib Fixture:Pads value "22uF 25V X7R" side front at 208.5,112 rot 0 mount smd
-fp C6 text F.Fab "22uF 25V X7R" at 208.5,114.5 size 1
-fp C6 text F.SilkS C6 at 208.5,109.5 size 1
+fp C6 text F.Fab "22uF 25V X7R" at 208.5,114.5 size 1 stroke 0.15
+fp C6 text F.SilkS C6 at 208.5,109.5 size 1 stroke 0.15
 fp J1 lib Fixture:Pads value "12V in" side front at 80,120 rot 0 mount smd
-fp J1 text F.Fab "12V in" at 80,122.5 size 1
-fp J1 text F.SilkS J1 at 80,117.5 size 1
+fp J1 text F.Fab "12V in" at 80,122.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 80,117.5 size 1 stroke 0.15
 fp J2 lib Fixture:Pads value "3V3 in" side front at 80,135 rot 0 mount smd
-fp J2 text F.Fab "3V3 in" at 80,137.5 size 1
-fp J2 text F.SilkS J2 at 80,132.5 size 1
+fp J2 text F.Fab "3V3 in" at 80,137.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 80,132.5 size 1 stroke 0.15
 fp J3 lib Fixture:Pads value "Line in" side front at 90,135 rot 0 mount smd
-fp J3 text F.Fab "Line in" at 90,137.5 size 1
-fp J3 text F.SilkS J3 at 90,132.5 size 1
+fp J3 text F.Fab "Line in" at 90,137.5 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 90,132.5 size 1 stroke 0.15
 fp L1 lib Fixture:Pads value 4.7uH side front at 100,100 rot 0 mount smd
-fp L1 text F.Fab 4.7uH at 100,102.5 size 1
-fp L1 text F.SilkS L1 at 100,97.5 size 1
+fp L1 text F.Fab 4.7uH at 100,102.5 size 1 stroke 0.15
+fp L1 text F.SilkS L1 at 100,97.5 size 1 stroke 0.15
 fp L2 lib Fixture:Pads value 4.7uH side front at 108.5,100 rot 0 mount smd
-fp L2 text F.Fab 4.7uH at 108.5,102.5 size 1
-fp L2 text F.SilkS L2 at 108.5,97.5 size 1
+fp L2 text F.Fab 4.7uH at 108.5,102.5 size 1 stroke 0.15
+fp L2 text F.SilkS L2 at 108.5,97.5 size 1 stroke 0.15
 fp L3 lib Fixture:Pads value 4.7uH side front at 150,100 rot 0 mount smd
-fp L3 text F.Fab 4.7uH at 150,102.5 size 1
-fp L3 text F.SilkS L3 at 150,97.5 size 1
+fp L3 text F.Fab 4.7uH at 150,102.5 size 1 stroke 0.15
+fp L3 text F.SilkS L3 at 150,97.5 size 1 stroke 0.15
 fp L4 lib Fixture:Pads value 4.7uH side front at 158,100 rot 90 mount smd
-fp L4 text F.Fab 4.7uH at 160.5,100 size 1
-fp L4 text F.SilkS L4 at 155.5,100 size 1
+fp L4 text F.Fab 4.7uH at 160.5,100 size 1 stroke 0.15
+fp L4 text F.SilkS L4 at 155.5,100 size 1 stroke 0.15
 fp L5 lib Fixture:Pads value 4.7uH side front at 200,100 rot 0 mount smd
-fp L5 text F.Fab 4.7uH at 200,102.5 size 1
-fp L5 text F.SilkS L5 at 200,97.5 size 1
+fp L5 text F.Fab 4.7uH at 200,102.5 size 1 stroke 0.15
+fp L5 text F.SilkS L5 at 200,97.5 size 1 stroke 0.15
 fp L6 lib Fixture:Pads value 4.7uH side front at 208.5,100 rot 0 mount smd
-fp L6 text F.Fab 4.7uH at 208.5,102.5 size 1
-fp L6 text F.SilkS L6 at 208.5,97.5 size 1
+fp L6 text F.Fab 4.7uH at 208.5,102.5 size 1 stroke 0.15
+fp L6 text F.SilkS L6 at 208.5,97.5 size 1 stroke 0.15
 fp U1 lib Fixture:Pads value Buck side front at 100,88 rot 0 mount smd
-fp U1 text F.Fab Buck at 100,90.5 size 1
-fp U1 text F.SilkS U1 at 100,85.5 size 1
+fp U1 text F.Fab Buck at 100,90.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,85.5 size 1 stroke 0.15
 fp U2 lib Fixture:Pads value Buck side front at 108.5,88 rot 0 mount smd
-fp U2 text F.Fab Buck at 108.5,90.5 size 1
-fp U2 text F.SilkS U2 at 108.5,85.5 size 1
+fp U2 text F.Fab Buck at 108.5,90.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 108.5,85.5 size 1 stroke 0.15
 fp U3 lib Fixture:Pads value Buck side front at 150,88 rot 0 mount smd
-fp U3 text F.Fab Buck at 150,90.5 size 1
-fp U3 text F.SilkS U3 at 150,85.5 size 1
+fp U3 text F.Fab Buck at 150,90.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 150,85.5 size 1 stroke 0.15
 fp U4 lib Fixture:Pads value Buck side front at 158,88 rot 0 mount smd
-fp U4 text F.Fab Buck at 158,90.5 size 1
-fp U4 text F.SilkS U4 at 158,85.5 size 1
+fp U4 text F.Fab Buck at 158,90.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 158,85.5 size 1 stroke 0.15
 fp U5 lib Fixture:Pads value Buck side front at 200,88 rot 0 mount smd
-fp U5 text F.Fab Buck at 200,90.5 size 1
-fp U5 text F.SilkS U5 at 200,85.5 size 1
+fp U5 text F.Fab Buck at 200,90.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 200,85.5 size 1 stroke 0.15
 fp U6 lib Fixture:Pads value Buck side front at 208.5,88 rot 0 mount smd
-fp U6 text F.Fab Buck at 208.5,90.5 size 1
-fp U6 text F.SilkS U6 at 208.5,85.5 size 1
+fp U6 text F.Fab Buck at 208.5,90.5 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 208.5,85.5 size 1 stroke 0.15
 fp U9 lib Fixture:Pads value CODEC side front at 91.35,100 rot 0 mount smd
-fp U9 text F.Fab CODEC at 91.35,102.5 size 1
-fp U9 text F.SilkS U9 at 91.35,97.5 size 1
+fp U9 text F.Fab CODEC at 91.35,102.5 size 1 stroke 0.15
+fp U9 text F.SilkS U9 at 91.35,97.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 70,75 230,150
 label / local LINE at 92.7,227.46 net /LINE
 label / local LINE at 124.92,230 net /LINE
@@ -137,7 +137,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file pas-32_inductor_pairs.kicad_pcb
+layout file pas-32_inductor_pairs.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 nc / at 92.7,230 pin U9 4
 net +3V3 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
 net +3V3 kind power

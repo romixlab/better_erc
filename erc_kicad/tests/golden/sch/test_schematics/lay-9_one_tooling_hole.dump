@@ -1,0 +1,101 @@
+board lay-9_one_tooling_hole
+fp H1 lib Fixture:Hole_1.5mm value Hole side front at 104,104 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H1 text F.Fab Hole at 104,108 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 104,101 size 1 stroke 0.15
+fp H2 lib Fixture:MountingHole_3.2mm_Plated value Hole side front at 146,104 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H2 text F.Fab Hole at 146,108 size 1 stroke 0.15
+fp H2 text F.SilkS H2 at 146,101 size 1 stroke 0.15
+fp H3 lib Fixture:Hole_1.1mm value Hole side front at 146,136 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H3 text F.Fab Hole at 146,140 size 1 stroke 0.15
+fp H3 text F.SilkS H3 at 146,133 size 1 stroke 0.15
+fp J1 lib Fixture:Conn_1x02_Pegs value Conn_01x02 side front at 118,118.73 rot 0 path /1a930000-0000-4000-8000-000000000007 mount through_hole
+fp J1 text F.Fab Conn_01x02 at 118,122.73 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 118,115.73 size 1 stroke 0.15
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 125,120 rot 0 path /1a930000-0000-4000-8000-000000000002 mount smd
+fp R1 text F.Fab 10k at 125,124 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 125,117 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 150,140
+label / local A at 58.42,62.23 net /A
+label / local A at 101.6,59.69 net /A
+label / local B at 58.42,64.77 net /B
+label / local B at 101.6,67.31 net /B
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-9_one_tooling_hole.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /A class = Default @ sch lay-9_one_tooling_hole.kicad_sch note "effective net class"
+net /A kind named
+net /B class = Default @ sch lay-9_one_tooling_hole.kicad_sch note "effective net class"
+net /B kind named
+pad H1 "" kind np_thru_hole shape circle at 104,104 rot 0 size 1.5,1.5 drill 1.5,1.5 layers *.Cu,*.Mask
+pad H2 "" kind thru_hole shape circle at 146,104 rot 0 size 6,6 drill 3.2,3.2 layers *.Cu,*.Mask
+pad H3 "" kind np_thru_hole shape circle at 146,136 rot 0 size 1.1,1.1 drill 1.1,1.1 layers *.Cu,*.Mask
+pad J1 "" #2 kind np_thru_hole shape circle at 118,125.27 rot 0 size 1.6,1.6 drill 1.6,1.6 layers *.Cu,*.Mask
+pad J1 "" kind np_thru_hole shape circle at 118,114.73 rot 0 size 1.6,1.6 drill 1.6,1.6 layers *.Cu,*.Mask
+pad J1 1 kind thru_hole shape circle at 118,118.73 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J1 2 kind thru_hole shape circle at 118,121.27 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+pad R1 1 kind smd shape rect at 124.175,120 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /A
+pad R1 2 kind smd shape rect at 125.825,120 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /B
+part J1 field Footprint = Fixture:Conn_1x02_Pegs @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 field Value = Conn_01x02 @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 flag dnp = no @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 flag in_bom = yes @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 flag on_board = yes @ sch lay-9_one_tooling_hole.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a930000-0000-4000-8000-000000000007 line 39 at 63.5,63.5 rot 0
+part J1 value = text Conn_01x02 @ sch lay-9_one_tooling_hole.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 field Value = 10k @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 flag dnp = no @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 flag in_bom = yes @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 flag on_board = yes @ sch lay-9_one_tooling_hole.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a930000-0000-4000-8000-000000000002 line 30 at 101.6,63.5 rot 0
+part R1 value = text 10k @ sch lay-9_one_tooling_hole.kicad_sch note "from the Value field"
+pcbnet /A
+pcbnet /B
+pin J1 1 name Pin_1 unit 1 net /A
+pin J1 1 type = passive @ sch lay-9_one_tooling_hole.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /B
+pin J1 2 type = passive @ sch lay-9_one_tooling_hole.kicad_sch
+pin R1 1 name "" unit 1 net /A
+pin R1 1 type = passive @ sch lay-9_one_tooling_hole.kicad_sch
+pin R1 2 name "" unit 1 net /B
+pin R1 2 type = passive @ sch lay-9_one_tooling_hole.kicad_sch
+sheet / name "" file lay-9_one_tooling_hole.kicad_sch uuid /
+source file lay-9_one_tooling_hole.kicad_pcb
+source file lay-9_one_tooling_hole.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ec81ad90867c0ba9
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 9aa6f26bf3560823
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+text F.SilkS "Holes rev A" at 125,110 size 1 stroke 0.15
+track B.Cu 118,121.27 128,121.27 width 0.3 net /B
+track F.Cu 118,118.73 122.9,118.73 width 0.3 net /A
+track F.Cu 122.9,118.73 124.175,120 width 0.3 net /A
+track F.Cu 126.73,120 125.825,120 width 0.3 net /B
+track F.Cu 128,121.27 126.73,120 width 0.3 net /B
+via at 128,121.27 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /B

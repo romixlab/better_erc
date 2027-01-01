@@ -1,0 +1,278 @@
+board lay-47_under_a_bga
+fp C1 gfx B.CrtYd width 0.05 rect 108.27,108.52 109.73,111.48
+fp C1 gfx B.Fab width 0.1 rect 108.5875,109.2 109.4125,110.8
+fp C1 lib Capacitor_SMD:C_0603_1608Metric value 100nF side back at 109,110 rot 90 path /1a470000-0000-4000-8000-000000000004 mount smd
+fp C1 text B.Fab 100nF at 106,110 size 0.8 mirrored stroke 0.12
+fp C1 text B.SilkS C1 at 112,110 size 0.8 mirrored stroke 0.12
+fp U1 gfx F.CrtYd width 0.05 rect 107.5,107.5 112.5,112.5
+fp U1 gfx F.Fab width 0.1 rect 108,108 112,112
+fp U1 lib Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm value Fixture side front at 110,110 rot 0 path /1a470000-0000-4000-8000-000000000002 mount smd
+fp U1 text F.Fab Fixture at 110,113 size 0.8 stroke 0.12
+fp U1 text F.SilkS U1 at 110,107 size 0.8 stroke 0.12
+fp U2 gfx F.CrtYd width 0.05 rect 122.5,107.5 127.5,112.5
+fp U2 gfx F.Fab width 0.1 rect 123,108 127,112
+fp U2 lib Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm value Fixture side front at 125,110 rot 0 path /1a470000-0000-4000-8000-000000000005 mount smd
+fp U2 text F.Fab Fixture at 125,113 size 0.8 stroke 0.12
+fp U2 text F.SilkS U2 at 125,107 size 0.8 stroke 0.12
+fp U3 gfx B.CrtYd width 0.05 rect 123.5,107.5 128.5,112.5
+fp U3 gfx B.Fab width 0.1 rect 124,108 128,112
+fp U3 lib Fixture:Memory_4 value Fixture side back at 126,110 rot 0 path /1a470000-0000-4000-8000-000000000006 mount smd
+fp U3 text B.Fab Fixture at 126,107 size 0.8 mirrored stroke 0.12
+fp U3 text B.SilkS U3 at 126,113 size 0.8 mirrored stroke 0.12
+fp U4 gfx F.CrtYd width 0.05 rect 141,108 149,112
+fp U4 gfx F.Fab width 0.1 rect 142.8,108.2 147.2,111.8
+fp U4 lib Package_SO:SO-4_4.4x3.6mm_P2.54mm value Fixture side front at 145,110 rot 0 path /1a470000-0000-4000-8000-000000000008 mount smd
+fp U4 text F.Fab Fixture at 145,113 size 0.8 stroke 0.12
+fp U4 text F.SilkS U4 at 145,107 size 0.8 stroke 0.12
+fp Y1 gfx B.CrtYd width 0.05 rect 110,108.5 114,111.5
+fp Y1 gfx B.Fab width 0.1 rect 110.4,108.75 113.6,111.25
+fp Y1 lib Crystal:Crystal_SMD_3225 value 25MHz side back at 112,110 rot 0 path /1a470000-0000-4000-8000-000000000003 mount smd
+fp Y1 text B.Fab 25MHz at 112,107 size 0.8 mirrored stroke 0.12
+fp Y1 text B.SilkS Y1 at 112,113 size 0.8 mirrored stroke 0.12
+fp Y2 gfx B.CrtYd width 0.05 rect 123,114.5 127,117.5
+fp Y2 gfx B.Fab width 0.1 rect 123.4,114.75 126.6,117.25
+fp Y2 lib Crystal:Crystal_SMD_3225 value 25MHz side back at 125,116 rot 0 path /1a470000-0000-4000-8000-000000000007 mount smd
+fp Y2 text B.Fab 25MHz at 125,113 size 0.8 mirrored stroke 0.12
+fp Y2 text B.SilkS Y2 at 125,119 size 0.8 mirrored stroke 0.12
+fp Y3 gfx B.CrtYd width 0.05 rect 143,108.5 147,111.5
+fp Y3 gfx B.Fab width 0.1 rect 143.4,108.75 146.6,111.25
+fp Y3 lib Crystal:Crystal_SMD_3225 value 25MHz side back at 145,110 rot 0 path /1a470000-0000-4000-8000-000000000009 mount smd
+fp Y3 text B.Fab 25MHz at 145,107 size 0.8 mirrored stroke 0.12
+fp Y3 text B.SilkS Y3 at 145,113 size 0.8 mirrored stroke 0.12
+gfx Edge.Cuts width 0.1 rect 100,100 160,130
+label / local CLK at 45.72,50.8 net /CLK
+label / local CLK at 91.44,48.26 net /CLK
+label / local CLK at 182.88,50.8 net /CLK
+label / local CLK at 228.6,50.8 net /CLK
+label / local CLK at 274.32,48.26 net /CLK
+label / local CLK at 320.04,50.8 net /CLK
+label / local CLK at 365.76,48.26 net /CLK
+label / local GND at 45.72,48.26 net /GND
+label / local GND at 137.16,50.8 net /GND
+label / local GND at 182.88,48.26 net /GND
+label / local GND at 228.6,48.26 net /GND
+label / local GND at 320.04,48.26 net /GND
+label / local SIG at 45.72,45.72 net /SIG
+label / local SIG at 137.16,48.26 net /SIG
+label / local SIG at 182.88,45.72 net /SIG
+label / local SIG at 228.6,45.72 net /SIG
+label / local SIG at 320.04,45.72 net /SIG
+label / local XIN at 45.72,53.34 net /XIN
+label / local XIN at 91.44,50.8 net /XIN
+label / local XIN at 182.88,53.34 net /XIN
+label / local XIN at 228.6,53.34 net /XIN
+label / local XIN at 274.32,50.8 net /XIN
+label / local XIN at 320.04,53.34 net /XIN
+label / local XIN at 365.76,50.8 net /XIN
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 41 Cmts.User user user User.Comments
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-47_under_a_bga.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+net /CLK class = Default @ sch lay-47_under_a_bga.kicad_sch note "effective net class"
+net /CLK kind named
+net /GND class = Default @ sch lay-47_under_a_bga.kicad_sch note "effective net class"
+net /GND kind named
+net /SIG class = Default @ sch lay-47_under_a_bga.kicad_sch note "effective net class"
+net /SIG kind named
+net /XIN class = Default @ sch lay-47_under_a_bga.kicad_sch note "effective net class"
+net /XIN kind named
+pad C1 1 kind smd shape rect at 109,110.825 rot 90 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /SIG
+pad C1 2 kind smd shape rect at 109,109.175 rot 90 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net /GND
+pad U1 A1 kind smd shape circle at 109,109 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U1 A2 kind smd shape circle at 111,109 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 B1 kind smd shape circle at 109,111 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /CLK
+pad U1 B2 kind smd shape circle at 111,111 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /XIN
+pad U2 A1 kind smd shape circle at 124,109 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U2 A2 kind smd shape circle at 126,109 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 B1 kind smd shape circle at 124,111 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /CLK
+pad U2 B2 kind smd shape circle at 126,111 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /XIN
+pad U3 A1 kind smd shape circle at 125,111 rot 0 size 1,1 layers B.Cu,B.Paste,B.Mask net /SIG
+pad U3 A2 kind smd shape circle at 127,111 rot 0 size 1,1 layers B.Cu,B.Paste,B.Mask net /GND
+pad U3 B1 kind smd shape circle at 125,109 rot 0 size 1,1 layers B.Cu,B.Paste,B.Mask net /CLK
+pad U3 B2 kind smd shape circle at 127,109 rot 0 size 1,1 layers B.Cu,B.Paste,B.Mask net /XIN
+pad U4 1 kind smd shape rect at 142,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SIG
+pad U4 2 kind smd shape rect at 142,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 3 kind smd shape rect at 148,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /CLK
+pad U4 4 kind smd shape rect at 148,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /XIN
+pad Y1 1 kind smd shape rect at 110.9,110 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /CLK
+pad Y1 2 kind smd shape rect at 113.1,110 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /XIN
+pad Y2 1 kind smd shape rect at 123.9,116 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /CLK
+pad Y2 2 kind smd shape rect at 126.1,116 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /XIN
+pad Y3 1 kind smd shape rect at 143.9,110 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /CLK
+pad Y3 2 kind smd shape rect at 146.1,110 rot 0 size 1,1.2 layers B.Cu,B.Paste,B.Mask net /XIN
+part C1 field Footprint = Capacitor_SMD:C_0603_1608Metric @ sch lay-47_under_a_bga.kicad_sch
+part C1 field Value = 100nF @ sch lay-47_under_a_bga.kicad_sch
+part C1 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part C1 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part C1 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000004 line 80 at 142.24,50.8 rot 0
+part C1 value = qty 0.0000001 F @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part U1 field Footprint = Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm @ sch lay-47_under_a_bga.kicad_sch
+part U1 field Value = Fixture @ sch lay-47_under_a_bga.kicad_sch
+part U1 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part U1 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part U1 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part U1 lib Fixture:Grid_2x2 sheet / symbol Fixture:Grid_2x2
+part U1 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000002 line 58 at 50.8,50.8 rot 0
+part U1 value = text Fixture @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part U2 field Footprint = Package_BGA:BGA-4_4x4mm_Layout2x2_P2.0mm @ sch lay-47_under_a_bga.kicad_sch
+part U2 field Value = Fixture @ sch lay-47_under_a_bga.kicad_sch
+part U2 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part U2 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part U2 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part U2 lib Fixture:Grid_2x2 sheet / symbol Fixture:Grid_2x2
+part U2 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000005 line 89 at 187.96,50.8 rot 0
+part U2 value = text Fixture @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:Memory_4 @ sch lay-47_under_a_bga.kicad_sch
+part U3 field Value = Fixture @ sch lay-47_under_a_bga.kicad_sch
+part U3 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part U3 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part U3 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part U3 lib Fixture:Grid_2x2 sheet / symbol Fixture:Grid_2x2
+part U3 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000006 line 102 at 233.68,50.8 rot 0
+part U3 value = text Fixture @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part U4 field Footprint = Package_SO:SO-4_4.4x3.6mm_P2.54mm @ sch lay-47_under_a_bga.kicad_sch
+part U4 field Value = Fixture @ sch lay-47_under_a_bga.kicad_sch
+part U4 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part U4 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part U4 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part U4 lib Fixture:Four sheet / symbol Fixture:Four
+part U4 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000008 line 124 at 325.12,50.8 rot 0
+part U4 value = text Fixture @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part Y1 field Footprint = Crystal:Crystal_SMD_3225 @ sch lay-47_under_a_bga.kicad_sch
+part Y1 field Value = 25MHz @ sch lay-47_under_a_bga.kicad_sch
+part Y1 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part Y1 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y1 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y1 lib Device:Crystal sheet / symbol Device:Crystal
+part Y1 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000003 line 71 at 96.52,50.8 rot 0
+part Y1 value = qty 25000000 Hz @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part Y2 field Footprint = Crystal:Crystal_SMD_3225 @ sch lay-47_under_a_bga.kicad_sch
+part Y2 field Value = 25MHz @ sch lay-47_under_a_bga.kicad_sch
+part Y2 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part Y2 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part Y2 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y2 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y2 lib Device:Crystal sheet / symbol Device:Crystal
+part Y2 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000007 line 115 at 279.4,50.8 rot 0
+part Y2 value = qty 25000000 Hz @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+part Y3 field Footprint = Crystal:Crystal_SMD_3225 @ sch lay-47_under_a_bga.kicad_sch
+part Y3 field Value = 25MHz @ sch lay-47_under_a_bga.kicad_sch
+part Y3 flag dnp = no @ sch lay-47_under_a_bga.kicad_sch
+part Y3 flag exclude_from_sim = no @ sch lay-47_under_a_bga.kicad_sch
+part Y3 flag in_bom = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y3 flag on_board = yes @ sch lay-47_under_a_bga.kicad_sch
+part Y3 lib Device:Crystal sheet / symbol Device:Crystal
+part Y3 unit 1 sheet / uuid 1a470000-0000-4000-8000-000000000009 line 137 at 370.84,50.8 rot 0
+part Y3 value = qty 25000000 Hz @ sch lay-47_under_a_bga.kicad_sch note "from the Value field"
+pcbnet /CLK
+pcbnet /GND
+pcbnet /SIG
+pcbnet /XIN
+pin C1 1 name "" unit 1 net /SIG
+pin C1 1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U1 A1 name "" unit 1 net /SIG
+pin U1 A1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U1 A2 name "" unit 1 net /GND
+pin U1 A2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U1 B1 name "" unit 1 net /CLK
+pin U1 B1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U1 B2 name "" unit 1 net /XIN
+pin U1 B2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U2 A1 name "" unit 1 net /SIG
+pin U2 A1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U2 A2 name "" unit 1 net /GND
+pin U2 A2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U2 B1 name "" unit 1 net /CLK
+pin U2 B1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U2 B2 name "" unit 1 net /XIN
+pin U2 B2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U3 A1 name "" unit 1 net /SIG
+pin U3 A1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U3 A2 name "" unit 1 net /GND
+pin U3 A2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U3 B1 name "" unit 1 net /CLK
+pin U3 B1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U3 B2 name "" unit 1 net /XIN
+pin U3 B2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U4 1 name "" unit 1 net /SIG
+pin U4 1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U4 2 name "" unit 1 net /GND
+pin U4 2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U4 3 name "" unit 1 net /CLK
+pin U4 3 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin U4 4 name "" unit 1 net /XIN
+pin U4 4 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y1 1 name "" unit 1 net /CLK
+pin Y1 1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y1 2 name "" unit 1 net /XIN
+pin Y1 2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y2 1 name "" unit 1 net /CLK
+pin Y2 1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y2 2 name "" unit 1 net /XIN
+pin Y2 2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y3 1 name "" unit 1 net /CLK
+pin Y3 1 type = passive @ sch lay-47_under_a_bga.kicad_sch
+pin Y3 2 name "" unit 1 net /XIN
+pin Y3 2 type = passive @ sch lay-47_under_a_bga.kicad_sch
+sheet / name "" file lay-47_under_a_bga.kicad_sch uuid /
+source file lay-47_under_a_bga.kicad_pcb
+source file lay-47_under_a_bga.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 2acfd4bfd18f2fb6
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Crystal description "Two pin crystal"
+symbol Device:Crystal field Description "Two pin crystal"
+symbol Device:Crystal field Reference Y
+symbol Device:Crystal field Value Crystal
+symbol Device:Crystal hash 59fc80ffdecc53d7
+symbol Device:Crystal pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Crystal pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Crystal units 1
+symbol Fixture:Four description "Package with four leads"
+symbol Fixture:Four field Description "Package with four leads"
+symbol Fixture:Four field Reference U
+symbol Fixture:Four field Value Four
+symbol Fixture:Four hash 0dd717cee067c49c
+symbol Fixture:Four pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 3 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four pin 4 unit 1 body 1 name "" type passive style line
+symbol Fixture:Four units 1
+symbol Fixture:Grid_2x2 description "Package with four balls"
+symbol Fixture:Grid_2x2 field Description "Package with four balls"
+symbol Fixture:Grid_2x2 field Reference U
+symbol Fixture:Grid_2x2 field Value Grid_2x2
+symbol Fixture:Grid_2x2 hash a53a4d9d3e0fdd68
+symbol Fixture:Grid_2x2 pin A1 unit 1 body 1 name "" type passive style line
+symbol Fixture:Grid_2x2 pin A2 unit 1 body 1 name "" type passive style line
+symbol Fixture:Grid_2x2 pin B1 unit 1 body 1 name "" type passive style line
+symbol Fixture:Grid_2x2 pin B2 unit 1 body 1 name "" type passive style line
+symbol Fixture:Grid_2x2 units 1

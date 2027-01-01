@@ -1,34 +1,34 @@
 board lay-8_fiducials
 fp FID1 lib Fiducial:Fiducial_1mm_Mask2mm value Fiducial side front at 100,100 rot 0 mount smd
-fp FID1 text F.Fab Fiducial at 100,102.5 size 1
-fp FID1 text F.SilkS FID1 at 100,97.5 size 1
+fp FID1 text F.Fab Fiducial at 100,102.5 size 1 stroke 0.15
+fp FID1 text F.SilkS FID1 at 100,97.5 size 1 stroke 0.15
 fp FID2 lib Fiducial:Fiducial_1mm_Mask2mm value Fiducial side front at 180,160 rot 0 mount smd
-fp FID2 text F.Fab Fiducial at 180,162.5 size 1
-fp FID2 text F.SilkS FID2 at 180,157.5 size 1
+fp FID2 text F.Fab Fiducial at 180,162.5 size 1 stroke 0.15
+fp FID2 text F.SilkS FID2 at 180,157.5 size 1 stroke 0.15
 fp FID3 lib Fiducial:Fiducial_1mm_Mask2mm value Fiducial side back at 100,100 rot 0 mount smd
-fp FID3 text B.Fab Fiducial at 100,102.5 size 1 mirrored
-fp FID3 text B.SilkS FID3 at 100,97.5 size 1 mirrored
+fp FID3 text B.Fab Fiducial at 100,102.5 size 1 mirrored stroke 0.15
+fp FID3 text B.SilkS FID3 at 100,97.5 size 1 mirrored stroke 0.15
 fp FID4 lib Fiducial:Fiducial_1mm_Mask2mm value Fiducial side back at 180,160 rot 0 mount smd
-fp FID4 text B.Fab Fiducial at 180,162.5 size 1 mirrored
-fp FID4 text B.SilkS FID4 at 180,157.5 size 1 mirrored
+fp FID4 text B.Fab Fiducial at 180,162.5 size 1 mirrored stroke 0.15
+fp FID4 text B.SilkS FID4 at 180,157.5 size 1 mirrored stroke 0.15
 fp FID5 lib Fiducial:Fiducial_1mm_Mask2mm value Fiducial side back at 100,160 rot 0 mount smd
-fp FID5 text B.Fab Fiducial at 100,162.5 size 1 mirrored
-fp FID5 text B.SilkS FID5 at 100,157.5 size 1 mirrored
+fp FID5 text B.Fab Fiducial at 100,162.5 size 1 mirrored stroke 0.15
+fp FID5 text B.SilkS FID5 at 100,157.5 size 1 mirrored stroke 0.15
 fp FID6 lib Fiducial:Fiducial_0.5mm_Mask1mm_Local value Fiducial side front at 164,126 rot 0 mount smd
-fp FID6 text F.Fab Fiducial at 164,128.5 size 1
-fp FID6 text F.SilkS FID6 at 164,123.5 size 1
+fp FID6 text F.Fab Fiducial at 164,128.5 size 1 stroke 0.15
+fp FID6 text F.SilkS FID6 at 164,123.5 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side back at 140,110 rot 0 mount smd
-fp R1 text B.Fab 10k at 140,112.5 size 1 mirrored
-fp R1 text B.SilkS R1 at 140,107.5 size 1 mirrored
+fp R1 text B.Fab 10k at 140,112.5 size 1 mirrored stroke 0.15
+fp R1 text B.SilkS R1 at 140,107.5 size 1 mirrored stroke 0.15
 fp U1 lib Package_DFN_QFN:DFN-8_2x2mm_P0.4mm value IC8 side front at 130,130 rot 0 mount smd
-fp U1 text F.Fab IC8 at 130,132.5 size 1
-fp U1 text F.SilkS U1 at 130,127.5 size 1
+fp U1 text F.Fab IC8 at 130,132.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 130,127.5 size 1 stroke 0.15
 fp U2 lib Package_DFN_QFN:DFN-8_2x2mm_P0.4mm value IC8 side front at 160,130 rot 0 mount smd
-fp U2 text F.Fab IC8 at 160,132.5 size 1
-fp U2 text F.SilkS U2 at 160,127.5 size 1
+fp U2 text F.Fab IC8 at 160,132.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 160,127.5 size 1 stroke 0.15
 fp U3 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 130,150 rot 0 mount smd
-fp U3 text F.Fab IC8 at 130,152.5 size 1
-fp U3 text F.SilkS U3 at 130,147.5 size 1
+fp U3 text F.Fab IC8 at 130,152.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 130,147.5 size 1 stroke 0.15
 layout file lay-8_fiducials.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(R1-Pad1) class = Default @ sch lay-8_fiducials.kicad_sch note "effective net class"
 net unconnected-(R1-Pad1) kind unconnected

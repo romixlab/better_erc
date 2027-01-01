@@ -1,0 +1,154 @@
+board lay-5_ground_fingers
+fp R1 gfx F.CrtYd width 0.05 rect 143.52,104.27 146.48,105.73
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 0R side front at 145,105 rot 0 path /1a050001-0000-4000-8000-000000000003 mount smd
+fp R1 text F.Fab 0R at 145,109 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 145,102 size 1 stroke 0.15
+fp R2 gfx F.CrtYd width 0.05 rect 128.52,125.27 131.48,126.73
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 0R side front at 130,126 rot 0 path /1a050001-0000-4000-8000-000000000010 mount smd
+fp R2 text F.Fab 0R at 130,130 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 130,123 size 1 stroke 0.15
+fp R3 gfx F.CrtYd width 0.05 rect 178.52,125.27 181.48,126.73
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 0R side front at 180,126 rot 0 path /1a050001-0000-4000-8000-000000000017 mount smd
+fp R3 text F.Fab 0R at 180,130 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 180,123 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 190,153
+label / local AGND at 127,57.15 net /AGND
+label / local DGND at 203.2,57.15 net /DGND
+label / local GND at 50.8,44.45 net /GND
+label / local GND at 127,44.45 net /GND
+label / local PGND at 50.8,57.15 net /PGND
+label / local PGND at 203.2,44.45 net /PGND
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-5_ground_fingers.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts
+net /AGND class = Default @ sch lay-5_ground_fingers.kicad_sch note "effective net class"
+net /AGND kind named
+net /DGND class = Default @ sch lay-5_ground_fingers.kicad_sch note "effective net class"
+net /DGND kind named
+net /GND class = Default @ sch lay-5_ground_fingers.kicad_sch note "effective net class"
+net /GND kind named
+net /PGND class = Default @ sch lay-5_ground_fingers.kicad_sch note "effective net class"
+net /PGND kind named
+pad R1 1 kind smd shape rect at 144.175,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R1 2 kind smd shape rect at 145.825,105 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /PGND
+pad R2 1 kind smd shape rect at 129.175,126 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /GND
+pad R2 2 kind smd shape rect at 130.825,126 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /AGND
+pad R3 1 kind smd shape rect at 179.175,126 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /PGND
+pad R3 2 kind smd shape rect at 180.825,126 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /DGND
+part R1 field Description = Resistor @ sch lay-5_ground_fingers.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-5_ground_fingers.kicad_sch
+part R1 field Value = 0R @ sch lay-5_ground_fingers.kicad_sch
+part R1 flag dnp = no @ sch lay-5_ground_fingers.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-5_ground_fingers.kicad_sch
+part R1 flag in_bom = yes @ sch lay-5_ground_fingers.kicad_sch
+part R1 flag on_board = yes @ sch lay-5_ground_fingers.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a050001-0000-4000-8000-000000000003 line 30 at 50.8,50.8 rot 0
+part R1 value = qty 0 ohm @ sch lay-5_ground_fingers.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch lay-5_ground_fingers.kicad_sch
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-5_ground_fingers.kicad_sch
+part R2 field Value = 0R @ sch lay-5_ground_fingers.kicad_sch
+part R2 flag dnp = no @ sch lay-5_ground_fingers.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-5_ground_fingers.kicad_sch
+part R2 flag in_bom = yes @ sch lay-5_ground_fingers.kicad_sch
+part R2 flag on_board = yes @ sch lay-5_ground_fingers.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1a050001-0000-4000-8000-000000000010 line 38 at 127,50.8 rot 0
+part R2 value = qty 0 ohm @ sch lay-5_ground_fingers.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch lay-5_ground_fingers.kicad_sch
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-5_ground_fingers.kicad_sch
+part R3 field Value = 0R @ sch lay-5_ground_fingers.kicad_sch
+part R3 flag dnp = no @ sch lay-5_ground_fingers.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-5_ground_fingers.kicad_sch
+part R3 flag in_bom = yes @ sch lay-5_ground_fingers.kicad_sch
+part R3 flag on_board = yes @ sch lay-5_ground_fingers.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1a050001-0000-4000-8000-000000000017 line 46 at 203.2,50.8 rot 0
+part R3 value = qty 0 ohm @ sch lay-5_ground_fingers.kicad_sch note "from the Value field"
+pcbnet /AGND
+pcbnet /DGND
+pcbnet /GND
+pcbnet /PGND
+pin R1 1 name "" unit 1 net /GND
+pin R1 1 type = passive @ sch lay-5_ground_fingers.kicad_sch
+pin R1 2 name "" unit 1 net /PGND
+pin R1 2 type = passive @ sch lay-5_ground_fingers.kicad_sch
+pin R2 1 name "" unit 1 net /GND
+pin R2 1 type = passive @ sch lay-5_ground_fingers.kicad_sch
+pin R2 2 name "" unit 1 net /AGND
+pin R2 2 type = passive @ sch lay-5_ground_fingers.kicad_sch
+pin R3 1 name "" unit 1 net /PGND
+pin R3 1 type = passive @ sch lay-5_ground_fingers.kicad_sch
+pin R3 2 name "" unit 1 net /DGND
+pin R3 2 type = passive @ sch lay-5_ground_fingers.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-5_ground_fingers.kicad_sch uuid /
+source file lay-5_ground_fingers.kicad_pcb
+source file lay-5_ground_fingers.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" core thickness 1.51 material FR4 er 4.3
+stackup 3 B.Cu copper thickness 0.035
+stackup 4 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+track F.Cu 118,126 118,119.5 width 0.5 net /GND
+track F.Cu 129.175,126 118,126 width 0.5 net /GND
+track F.Cu 130.825,126 130.825,133 width 0.5 net /AGND
+track F.Cu 144.175,105 119.5,105 width 0.5 net /GND
+track F.Cu 145.825,105 153,105 width 0.5 net /PGND
+track F.Cu 168,126 168,119.5 width 0.5 net /PGND
+track F.Cu 179.175,126 168,126 width 0.5 net /PGND
+track F.Cu 180.825,126 180.825,133 width 0.5 net /DGND
+via at 102.5,134 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 103,103 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 103,119 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 111,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 119,103 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 119,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 119,119 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 123,133 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 123,149 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 130,141 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 137,133 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 137,149 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AGND
+via at 153,103 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 153,119 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 161,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 169,103 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 169,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 169,119 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 173,133 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DGND
+via at 173,149 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DGND
+via at 180,141 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DGND
+via at 184.5,111 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /PGND
+via at 187,133 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DGND
+via at 187,149 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /DGND
+zone net /AGND layers B.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill B.Cu 16 138.959191,131.018907 138.995155,131.068407 139,131.099 139,150.901 138.981093,150.959191 138.931593,150.995155 138.901,151 101.099,151 101.040809,150.981093 101.004845,150.931593 101,150.901 101,131.099 101.018907,131.040809 101.068407,131.004845 101.099,131 138.901,131 outline 101,131 139,131 139,151 101,151
+zone net /AGND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 16 116.959191,131.018907 116.995155,131.068407 117,131.099 117,136.901 116.981093,136.959191 116.931593,136.995155 116.901,137 101.099,137 101.040809,136.981093 101.004845,136.931593 101,136.901 101,131.099 101.018907,131.040809 101.068407,131.004845 101.099,131 116.901,131 outline 101,131 117,131 117,137 101,137
+zone net /AGND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 16 138.959191,131.018907 138.995155,131.068407 139,131.099 139,150.901 138.981093,150.959191 138.931593,150.995155 138.901,151 121.099,151 121.040809,150.981093 121.004845,150.931593 121,150.901 121,131.099 121.018907,131.040809 121.068407,131.004845 121.099,131 138.901,131 outline 121,131 139,131 139,151 121,151
+zone net /DGND layers B.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill B.Cu 16 188.959191,131.018907 188.995155,131.068407 189,131.099 189,150.901 188.981093,150.959191 188.931593,150.995155 188.901,151 151.099,151 151.040809,150.981093 151.004845,150.931593 151,150.901 151,131.099 151.018907,131.040809 151.068407,131.004845 151.099,131 188.901,131 outline 151,131 189,131 189,151 151,151
+zone net /DGND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 16 168.959191,131.018907 168.995155,131.068407 169,131.099 169,136.901 168.981093,136.959191 168.931593,136.995155 168.901,137 156.099,137 156.040809,136.981093 156.004845,136.931593 156,136.901 156,131.099 156.018907,131.040809 156.068407,131.004845 156.099,131 168.901,131 outline 156,131 169,131 169,137 156,137
+zone net /DGND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 16 188.959191,131.018907 188.995155,131.068407 189,131.099 189,150.901 188.981093,150.959191 188.931593,150.995155 188.901,151 171.099,151 171.040809,150.981093 171.004845,150.931593 171,150.901 171,131.099 171.018907,131.040809 171.068407,131.004845 171.099,131 188.901,131 outline 171,131 189,131 189,151 171,151
+zone net /GND layers B.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill B.Cu 16 138.959191,101.018907 138.995155,101.068407 139,101.099 139,120.901 138.981093,120.959191 138.931593,120.995155 138.901,121 101.099,121 101.040809,120.981093 101.004845,120.931593 101,120.901 101,101.099 101.018907,101.040809 101.068407,101.004845 101.099,101 138.901,101 outline 101,101 139,101 139,121 101,121
+zone net /GND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 27 120.959191,101.018907 120.995155,101.068407 121,101.099 121,110 135.401,110 135.459191,110.018907 135.495155,110.068407 135.5,110.099 135.5,111.901 135.481093,111.959191 135.431593,111.995155 135.401,112 121,112 121,112.000001 121,120.901 120.981093,120.959191 120.931593,120.995155 120.901,121 101.099,121 101.040809,120.981093 101.004845,120.931593 101,120.901 101,101.099 101.018907,101.040809 101.068407,101.004845 101.099,101 120.901,101 outline 101,101 121,101 121,110 135.5,110 135.5,112 121,112 121,121 101,121
+zone net /PGND layers B.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill B.Cu 16 188.959191,101.018907 188.995155,101.068407 189,101.099 189,120.901 188.981093,120.959191 188.931593,120.995155 188.901,121 151.099,121 151.040809,120.981093 151.004845,120.931593 151,120.901 151,101.099 151.018907,101.040809 151.068407,101.004845 151.099,101 188.901,101 outline 151,101 189,101 189,121 151,121
+zone net /PGND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill F.Cu 27 170.959191,101.018907 170.995155,101.068407 171,101.099 171,110 185.401,110 185.459191,110.018907 185.495155,110.068407 185.5,110.099 185.5,111.901 185.481093,111.959191 185.431593,111.995155 185.401,112 171,112 171,112.000001 171,120.901 170.981093,120.959191 170.931593,120.995155 170.901,121 151.099,121 151.040809,120.981093 151.004845,120.931593 151,120.901 151,101.099 151.018907,101.040809 151.068407,101.004845 151.099,101 170.901,101 outline 151,101 171,101 171,110 185.5,110 185.5,112 171,112 171,121 151,121
