@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `IO-3` lists parts whose enables are held at the off level for good, or whose reset is held.
 - `LVL-5` and `LVL-11` count a pull inside the listening part with its value from the part data.
 - `LOGIC-8` reads active levels from part data, such as a hub port enable on an active-low switch.
 - Part data states the active level of a control or status signal whose name does not show it (`active`).
