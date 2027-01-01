@@ -18,7 +18,7 @@
 
 **Example.** A divider for an ADC drawn as 100k / 10k, entered as `100k` and `10` (the `k` lost): 33 mA through the lower resistor, still a working rail, and the ADC reads 0.
 
-**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above a resistor's rating. The rating is the lowest one of its order codes, its `Power` field or its value (`1/4W`). Without any, the check assumes what a usual thick-film resistor of the case size takes (0.125 W in an 0603, 0.25 W in a 1206) and marks the finding as an estimate. In a chain, the power is judged only where nothing else carries current between its resistors. The power of a resistor that [RATE-2](../rate/rate-2.md) reports by the parts snapshot is left to that check.
+**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above a resistor's rating. The rating is the lowest one of its order codes, its `Power` field or its value (`1/4W`). Without any, the check assumes what a usual thick-film resistor of the case size takes (0.125 W in an 0603 up to 1 kΩ and 0.1 W above, 0.25 W in a 1206) and marks the finding as an estimate. In a chain, the power is judged only where nothing else carries current between its resistors. The power of a resistor that [RATE-2](../rate/rate-2.md) reports by the parts snapshot is left to that check.
 
 **Fix.** Correct the value or the wiring; if a real load is meant, size it.
 

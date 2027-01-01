@@ -234,7 +234,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="short-2" class="berc-done"></a>🛑 `SHORT-2` Accidental net name collision · impl: easy (netlist (NET-2 chains)) · [📖](checks/short/short-2.md) <!-- CHK-158 -->
 - <a id="short-3" class="berc-done"></a>🛑 `SHORT-3` Mounted part shorts out another mounted part · impl: easy (netlist (DNP flags per variant)) · [📖](checks/short/short-3.md) <!-- CHK-152 -->
 - <a id="short-4" class="berc-done"></a>🛑 `SHORT-4` Power to ground through low-value resistors · impl: easy (NET-5, IMP-6) · [📖](checks/short/short-4.md) <!-- CHK-5; split 21 Oct 2026: SHORT-9, SHORT-10 -->
-- <a id="short-5" class="berc-done"></a>🛑 `SHORT-5` Supply pin shorted to ground, or ground pin to a rail · impl: easy (NET-5) · [📖](checks/short/short-5.md) <!-- CHK-179 -->
+- <a id="short-5" class="berc-in-progress"></a>🛑 `SHORT-5` Supply pin shorted to ground, or ground pin to a rail · impl: easy (NET-5) · [📖](checks/short/short-5.md) <!-- CHK-179 -->
 - <a id="short-6" class="berc-in-progress"></a>🛑 `SHORT-6` Input shorted to ground or power without a resistor · impl: easy (netlist (NET-7 to tell configurable pins)) · [📖](checks/short/short-6.md) <!-- CHK-189 -->
 - <a id="short-7" class="berc-done"></a>⚠️ `SHORT-7` IO pins shorted together · impl: easy (netlist) · [📖](checks/short/short-7.md) <!-- CHK-160 -->
 - <a id="short-8" class="berc-in-progress"></a>⚠️ `SHORT-8` Direct connection to a battery or other high-energy net · impl: mid (NET-5, CFG-2) · [📖](checks/short/short-8.md) <!-- CHK-12 -->

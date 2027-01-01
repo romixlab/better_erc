@@ -20,6 +20,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
 - Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
 
+### Changed
+
+- Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

@@ -20,9 +20,11 @@
 
 **How to check.** Pin names and types against the power structure (`NET-5`); combine with `WIRE-14` for the ground side. The supply pin of a 1-Wire device whose part data (`[part.one_wire]`) names it is left out on a ground: the data line powers the device then (`SER-22`).
 
+A supply of a function that the board does not use is judged by the datasheet, where the part data has the rule (`[[part.unused_supply]]`). The USB supplies of an AM62x belong on ground when neither USB port is used, so they are not reported then. The USB supplies of a SAM E70 must be powered even when the USB is not used.
+
 **Fix.** Rewire the pin; check the symbol pin numbers against the datasheet pinout.
 
-**References.** KiCad "Ground pin not connected to ground net" (`ground_pin_not_ground`, 10.0), section "Pin electrical types"; catalogue `WIRE-14`.
+**References.** KiCad "Ground pin not connected to ground net" (`ground_pin_not_ground`, 10.0), section "Pin electrical types"; catalogue `WIRE-14`. Texas Instruments AM62x data sheet, SPRSP58D, table 5-74. Microchip SAM E70/S70/V70/V71 data sheet, DS60001527J, section 59.1.
 
 <!-- berc:generated (written by `just book`) -->
 
