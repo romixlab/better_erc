@@ -37,6 +37,7 @@ mod pas_39;
 mod pas_4;
 mod pas_40;
 mod pas_41;
+mod pas_42;
 mod pas_43;
 mod pas_43_highest;
 mod pas_5;

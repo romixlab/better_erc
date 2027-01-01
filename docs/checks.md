@@ -652,6 +652,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="pas-39" class="berc-in-progress"></a>⚠️ `PAS-39` Iron-powder inductor run hot · impl: hard (NET-24, CFG-2, RPT-3) · [📖](checks/pas/pas-39.md) <!-- 23 Oct 2026 -->
 - <a id="pas-40" class="berc-in-progress"></a>⚠️ `PAS-40` Precision circuit with general-grade passives ≈ PAS-22, BOM-16, ≈ BOM-19, ANA-24 · impl: mid (NET-7, NET-23, NET-24, CFG-5, RPT-26) · [📖](checks/pas/pas-40.md) <!-- 23 Oct 2026; precision from the parts -->
 - <a id="pas-41" class="berc-in-progress"></a>💡 `PAS-41` Precision passives where the circuit does not need them ≈ BOM-19, ANA-25 · impl: mid (NET-7, NET-23, NET-24, CFG-5, RPT-26) · [📖](checks/pas/pas-41.md) <!-- 23 Oct 2026; precision from the parts -->
+- <a id="pas-42" class="berc-in-progress"></a>⚠️ `PAS-42` Converter behind an undamped input filter ≈ PAS-35, PAS-16, PIN-6 · impl: mid (NET-5, NET-23, NET-24) · [📖](checks/pas/pas-42.md) <!-- 1 Jan 2027 -->
 - <a id="pas-43" class="berc-in-progress"></a>⚠️ `PAS-43` Passive that no maker offers in its case size ≈ BOM-2, BOM-12 · impl: mid (NET-24, CFG-5) · [📖](checks/pas/pas-43.md) <!-- 1 Jan 2027 -->
 
 ### 📋 ERR - Known errata
