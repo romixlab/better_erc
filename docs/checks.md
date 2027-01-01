@@ -896,7 +896,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-11" class="berc-in-progress"></a>💡 `LAY-11` Small parts too close for hand assembly · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-11.md) <!-- 21 Oct 2026 -->
 - <a id="lay-12" class="berc-done"></a>⚠️ `LAY-12` Big through-hole pad in a plane without thermal relief · impl: mid (TOOL-3) · [📖](checks/lay/lay-12.md) <!-- 21 Oct 2026 -->
 - <a id="lay-13" class="berc-in-progress"></a>🛑 `LAY-13` Track barely touching a via or pad · impl: hard (TOOL-3) · [📖](checks/lay/lay-13.md) <!-- 21 Oct 2026 -->
-- <a id="lay-14" class="berc-in-progress"></a>🛑 `LAY-14` Creepage or clearance too small across high voltage · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-14.md) <!-- 21 Oct 2026 -->
+- <a id="lay-14" class="berc-done"></a>🛑 `LAY-14` Creepage or clearance too small across high voltage · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-14.md) <!-- 1 Jan 2027 -->
 - <a id="lay-15" class="berc-done"></a>⚠️ `LAY-15` Mounting hole without a ground or isolation decision · impl: hard (TOOL-3) · [📖](checks/lay/lay-15.md) <!-- 21 Oct 2026 -->
 - <a id="lay-16" class="berc-in-progress"></a>⚠️ `LAY-16` Trace width below the current it carries · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-16.md) <!-- 21 Oct 2026 -->
 - <a id="lay-17" class="berc-in-progress"></a>⚠️ `LAY-17` Decoupling capacitor far from its pin · impl: hard (TOOL-3, NET-7) · [📖](checks/lay/lay-17.md) <!-- 21 Oct 2026 -->

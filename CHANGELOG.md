@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - The project file states where a flex board bends and its stiffeners, in `[bends]` and `[stiffeners]` (CFG-2).
 - LAY-40: parts, vias, stiffeners, slanted or stepped tracks in a flex bend, and a radius too small (LAY-40).
+- LAY-14: nets by the voltage between them (IPC-2221), barriers inside the board, and the way round cutouts (LAY-14).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed
