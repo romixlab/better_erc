@@ -252,6 +252,24 @@ fn branches_and_the_order_of_pads() {
     assert_eq!(branches[1].tip, pt_mm(28.0, 2.0));
 }
 
+#[test]
+fn a_track_beside_the_path_is_no_stub() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let to = pad(&mut b, SIG, 0, (35.0, 5.0));
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (35.0, 5.0)]);
+    let around = [(12.0, 5.0), (12.0, 9.0), (20.0, 9.0), (20.0, 5.0)];
+    track(&mut b, SIG, 0, &around);
+    track(&mut b, SIG, 0, &[(28.0, 5.0), (28.0, 8.0), (30.0, 8.0)]);
+    let copper = BoardCopper::of(&b);
+    let branches = copper.branches(&path(&copper, from, to));
+    let found: Vec<(bool, bool)> = branches
+        .iter()
+        .map(|b| (b.meets_again, b.is_stub()))
+        .collect();
+    assert_eq!(found, [(true, false), (false, true)], "{branches:?}");
+}
+
 /// Two pads on the top, 50 mm apart, over what `planes` puts on the layer below
 fn over(planes: impl Fn(&mut Layout)) -> (Layout, PadId, PadId) {
     let mut b = board();
