@@ -24,6 +24,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
 
+### Fixed
+
+- An 0603 resistor above 1 kΩ is taken as rated for 0.1 W, not 0.125 W (SHORT-4).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
