@@ -10,6 +10,8 @@ use erc_model::layout::{Geom, Layer, PadDetails, Pt, Shape};
 
 /// Two sides of a pad or two places that differ by less are the same, nm
 const SAME_NM: f64 = 2_000.0;
+/// The least radius of the round anchor of a drawn pad, nm
+const ANCHOR_NM_MIN: f64 = 1.0;
 /// Two directions that differ by less are the same, degrees
 const SAME_DEGREES: f64 = 0.01;
 
@@ -247,8 +249,10 @@ fn inside(ring: &[P], wanted: P) -> Option<(P, f64)> {
         };
         edges().map(line).fold(f64::INFINITY, f64::min)
     };
-    if ring::holds(ring, wanted) {
-        return Some((wanted, to_edge(wanted)));
+    let room = to_edge(wanted);
+    // On the edge itself there is no room for an anchor
+    if ring::holds(ring, wanted) && room >= ANCHOR_NM_MIN {
+        return Some((wanted, room));
     }
     // Halfway between the first two edges that a line across the middle meets
     let (low, high) = (
@@ -286,7 +290,7 @@ fn drawn(flash: &Flash<'_>, bore: Option<Bore>, layer: &Layer) -> Option<Shaped>
             Piece::Arc { through, width } => Some((through[0], width / 2.0)),
             Piece::Ring { .. } => None,
         })
-        .find(|(_, radius)| *radius >= 1.0)?;
+        .find(|(_, radius)| *radius >= ANCHOR_NM_MIN)?;
     let rotation = bore.filter(|b| !b.is_round()).map_or(0.0, |b| b.angle);
     let details = PadDetails {
         anchor: Some("circle".to_owned()),
