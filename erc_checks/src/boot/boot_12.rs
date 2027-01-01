@@ -52,6 +52,8 @@ struct BootFlash {
     pins: FlashPins,
     processor: PartId,
     host: PinId,
+    /// Whether it is on the boot chip select. A processor with a flash port may start from another memory instead.
+    on_boot_select: bool,
 }
 
 impl Check for Boot12 {
@@ -119,6 +121,7 @@ fn boot_flashes(cx: &Ctx, processor: PartId, entry: &PartEntry) -> Vec<BootFlash
                         pins,
                         processor,
                         host,
+                        on_boot_select: selected,
                     });
                 }
             }
@@ -180,6 +183,11 @@ fn judge(cx: &Ctx, flash: &BootFlash, entry: &PartEntry) -> Option<Finding> {
     } else {
         "continuous read or quad commands"
     };
+    let starts = if flash.on_boot_select {
+        "starts"
+    } else {
+        "can start"
+    };
     let source = |entry: &PartEntry| Provenance::PartDb {
         file: entry.file.clone(),
         entry: entry.entry.clone(),
@@ -189,13 +197,13 @@ fn judge(cx: &Ctx, flash: &BootFlash, entry: &PartEntry) -> Option<Finding> {
         .part(part)
         .related_pins(resets.iter().copied().chain([flash.host]))
         .related_nets(supplies.iter().copied())
-        .severity(if large {
+        .severity(if large && flash.on_boot_select {
             Severity::Warning
         } else {
             Severity::Suggestion
         })
         .message(format!(
-            "{flash_name}, from which {processor} starts, {reset}, and nothing switches its supply: a reset of {processor} alone leaves it in the mode that the firmware set, and with {mode} the ROM may not read it"
+            "{flash_name}, from which {processor} {starts}, {reset}, and nothing switches its supply: a reset of {processor} alone leaves it in the mode that the firmware set, and with {mode} the ROM may not read it"
         ));
     if let Some((e, figure)) = size {
         let bytes = figure.typ.unwrap_or_default();
@@ -249,6 +257,12 @@ mod tests {
             ],
             "{found:?}"
         );
+        // Only the boot chip select tells that the processor starts from the flash
+        let starts = report
+            .findings
+            .iter()
+            .map(|f| f.message.contains("from which U7 can start,"));
+        assert_eq!(starts.collect::<Vec<_>>(), [false, false, true]);
     }
 
     #[test]
