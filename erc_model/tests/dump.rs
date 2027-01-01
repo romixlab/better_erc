@@ -396,7 +396,10 @@ fn sample() -> Design {
                 width: 0,
                 filled: true,
             }],
-            details: Default::default(),
+            details: PadDetails {
+                die_length: Some(1_250_000),
+                ..PadDetails::default()
+            },
         });
     }
     lay.tracks.push(Track {
