@@ -328,6 +328,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="io-18" class="berc-done"></a>💡 `IO-18` Button without a debounce capacitor · impl: mid (CFG-2, RPT-13) · [📖](checks/io/io-18.md) <!-- 21 Oct 2026 -->
 - <a id="io-19" class="berc-done"></a>⚠️ `IO-19` Slow edge into an input with a rise-time limit ≈ IO-18 · impl: mid (NET-7, CFG-5) · [📖](checks/io/io-19.md) <!-- 1 Jan 2027 -->
 - <a id="io-20" class="berc-done"></a>⚠️ `IO-20` Bus-hold input against a weak pull ≈ IO-17 · impl: mid (NET-7, CFG-5) · [📖](checks/io/io-20.md) <!-- 1 Jan 2027 -->
+- <a id="io-21" class="berc-done"></a>🛑 `IO-21` Four-pin push button wired across its joined legs ≈ SHORT-1 · impl: mid (NET-5, CFG-5) · [📖](checks/io/io-21.md) <!-- 1 Jan 2027 -->
 
 ### 🧩 LOGIC - Pin logic and fan-out
 - <a id="logic-1" class="berc-in-progress"></a>🛑 `LOGIC-1` GPIO connections that contradict each other · impl: judgement (NET-10, RPT-14) · [📖](checks/logic/logic-1.md) <!-- CHK-222 -->
