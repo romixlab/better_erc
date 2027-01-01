@@ -26,7 +26,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::RailVoltages,
     ],
     overlaps: &[],
     params: &[MAX_FEED],
@@ -269,5 +268,35 @@ mod tests {
         for text in ["VIN_SEL", "Conn_01x03", "SolderJumper_3_Open"] {
             assert!(!names_position(text), "{text}");
         }
+    }
+
+    #[test]
+    fn rails_without_a_voltage_in_their_names() {
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector_Generic:Conn_01x02",
+                "PWR",
+                &[("Pin_1", "passive", "VIN"), ("Pin_2", "passive", "GND")],
+            ),
+            (
+                "JP1",
+                "Jumper:SolderJumper_2_Open",
+                "SolderJumper_2_Open",
+                &[("A", "passive", "VIN"), ("B", "passive", "VSYS")],
+            ),
+            (
+                "U1",
+                "Test:Load",
+                "LOAD",
+                &[("VDD", "power_in", "VSYS"), ("GND", "power_in", "GND")],
+            ),
+        ]);
+        let report =
+            crate::run_with(&[&super::Rail27], &design, &crate::RunOptions::default()).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:?}", report.findings);
+        };
+        assert_eq!(found.fingerprint_names(), "RAIL-27:net VSYS");
     }
 }
