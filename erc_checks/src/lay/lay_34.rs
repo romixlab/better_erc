@@ -268,7 +268,8 @@ fn finding(cx: &Ctx, layout: &Layout, stated_open: bool, g: &Group) -> Finding {
     if stated_open {
         return f
             .message(format!(
-                "{start}; the board file states that nothing fills or plugs the hole, and the solder of the pad runs down it"
+                "{start}; the board file states that nothing fills or plugs the hole, and the \
+                 solder of the pad runs down it"
             ))
             .fact("via filling", "none", source)
             .fix(
@@ -370,10 +371,7 @@ mod tests {
     #[test]
     fn open_vias_in_pads() {
         let sheet = "lay-34_vias_in_pads";
-        assert_eq!(
-            fingerprints(&Lay34, sheet),
-            ["LAY-34:part C1|part C4"]
-        );
+        assert_eq!(fingerprints(&Lay34, sheet), ["LAY-34:part C1|part C4"]);
         let report = report_with(&Lay34, sheet, &RunOptions::default());
         assert!(report.candidates.is_empty());
     }
