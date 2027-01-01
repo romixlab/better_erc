@@ -1,0 +1,90 @@
+# What better_erc finds on lib-16_pin_maps.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VOUT"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U1.4"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U2.9"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U3.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U4.4"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /EN", "pin U1.4", "pin U2.9", "pin U3.1", "pin U4.4"]
+
+[[finding]]
+check = "LIB-16"
+subjects = ["net /EN", "net /VIN", "part U3", "pin U3.1"]
+
+[[finding]]
+check = "LIB-16"
+subjects = ["pad U2.4", "part U2", "pin U2.9"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U1"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lib-16_pin_maps"]
+
+[[finding]]
+check = "RAIL-18"
+subjects = ["net /VOUT", "part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /VIN"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT"]

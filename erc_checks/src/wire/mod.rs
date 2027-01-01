@@ -13,6 +13,7 @@ mod wire_15;
 mod wire_16;
 mod wire_17;
 mod wire_18;
+mod wire_19;
 mod wire_2;
 mod wire_3;
 mod wire_4;
@@ -24,6 +25,8 @@ mod wire_9;
 
 pub(crate) use wire_8::undecided_pins;
 pub(crate) use wire_14::inverted_output;
+#[cfg(feature = "import")]
+pub(crate) use wire_19::{REPORTS as KICAD_REPORTS, RUN as KICAD_RUN};
 
 /// Whether a pin's name says that nothing connects inside: `NC`, `N.C.`, `DNC`, `NC3`. On a switch or relay, which has
 /// a `COM` or `NO` pin too, `NC` is the closed contact.

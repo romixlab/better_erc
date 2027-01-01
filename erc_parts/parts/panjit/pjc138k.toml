@@ -4,6 +4,7 @@ PJC138K = "Panjit PJC138K, Rev. 01, 13 November 2014"
 [[part]]
 name = "PJC138K"
 match = ["PJC138K*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 50.0, doc = "PJC138K p. 1" }

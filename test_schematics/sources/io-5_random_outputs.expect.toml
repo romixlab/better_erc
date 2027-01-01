@@ -1,0 +1,131 @@
+# What better_erc finds on io-5_random_outputs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-5_random_outputs"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q5", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4", "part Q6", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIO"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_A", "part Q3", "part Q4"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_B", "part Q5", "part Q6"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_C", "part Q7", "part Q8"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /BOTH", "part Q5"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /BOTH", "part Q6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /HS_A", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /LS_A", "part Q4"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /SEL_A", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /SEL_B", "part Q2"]
+
+[[finding]]
+check = "IO-5"
+subjects = ["net +VIO", "part Q1", "part Q2"]
+
+[[finding]]
+check = "IO-5"
+subjects = ["net /OUT_A", "part Q3", "part Q4"]
+
+[[finding]]
+check = "LOGIC-1"
+subjects = ["net +VIO", "pin U2.1", "pin U2.15"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /OE_B", "part U3"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /OE_B", "pin U3.13"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board io-5_random_outputs"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

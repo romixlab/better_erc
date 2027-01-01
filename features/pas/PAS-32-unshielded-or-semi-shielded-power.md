@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pas/pas_32.rs
 ---
 
-Missing: audio inputs, other inductors, the winding direction, designs without a board file; a board where shielding is the only passive fact known.
+Missing: the winding direction, designs without a board file; a board where shielding is the only passive fact known.

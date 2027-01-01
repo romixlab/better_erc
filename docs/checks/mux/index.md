@@ -28,5 +28,6 @@ References used throughout:
 | [`MUX-6` Analog signal on a pin without an analog function](mux-6.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`MUX-7` Signal on two pins, or a shared peripheral used twice](mux-7.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`MUX-8` 5 V net on a pin that is not 5 V tolerant](mux-8.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`MUX-9` Pin of the module's flash, or an input-only pin, as an IO](mux-9.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

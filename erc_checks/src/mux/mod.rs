@@ -9,6 +9,7 @@ mod mux_6;
 mod mux_7;
 mod mux_7_roles;
 mod mux_8;
+mod mux_9;
 pub(crate) mod mux_pins;
 
 pub(crate) use mux_1::pin_names;

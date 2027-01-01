@@ -4,6 +4,7 @@ PSMN4R8 = "Nexperia PSMN4R8-100BSE, 12 April 2013"
 [[part]]
 name = "PSMN4R8-100BSE"
 match = ["PSMN4R8-100BSE*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 100.0, doc = "PSMN4R8 p. 2" }

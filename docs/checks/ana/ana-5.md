@@ -67,6 +67,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:d5e31f8e44fb72fb
 ```
 
-ANA-5 also fires on the test schematics of other checks: `leak-1_rail_dividers`.
+ANA-5 also fires on the test schematics of other checks: `ana-27_battery_shunt`, `leak-1_rail_dividers`.
 
 <!-- berc:generated-end -->

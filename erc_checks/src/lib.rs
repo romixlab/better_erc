@@ -27,6 +27,7 @@ pub mod finding;
 pub mod internals;
 #[cfg(feature = "import")]
 pub mod kicad_libraries;
+pub mod kicad_report;
 pub mod libraries;
 pub mod link;
 pub mod meta;
@@ -73,6 +74,7 @@ mod mux;
 mod name;
 mod pas;
 mod pin;
+mod pin_data;
 mod placeholder;
 mod rail;
 mod rate;

@@ -1,0 +1,647 @@
+board drv-22_parallel_leds
+label / local BOTH_A at 43.18,278.13 net /BOTH_A
+label / local BOTH_A at 71.12,266.7 net /BOTH_A
+label / local BOTH_A at 104.14,264.16 net /BOTH_A
+label / local BOTH_B at 71.12,264.16 net /BOTH_B
+label / local BOTH_B at 104.14,266.7 net /BOTH_B
+label / local BOTH_B at 137.16,260.35 net /BOTH_B
+label / local CC_OUT at 43.18,134.62 net /CC_OUT
+label / local CC_OUT at 76.2,132.08 net /CC_OUT
+label / local CC_OUT at 109.22,132.08 net /CC_OUT
+label / local CC_OUT at 142.24,132.08 net /CC_OUT
+label / local COM_A at 101.6,364.49 net /COM_A
+label / local COM_A at 127,353.06 net /COM_A
+label / local COM_A at 157.48,353.06 net /COM_A
+label / local GA at 187.96,350.52 net /GA
+label / local GA at 251.46,346.71 net /GA
+label / local GA at 304.8,355.6 net /GA
+label / local GB at 218.44,350.52 net /GB
+label / local GB at 279.4,346.71 net /GB
+label / local GB at 304.8,358.14 net /GB
+label / local LAD_A at 43.18,186.69 net /LAD_A
+label / local LAD_A at 68.58,175.26 net /LAD_A
+label / local LAD_A at 99.06,175.26 net /LAD_A
+label / local LAD_B at 68.58,172.72 net /LAD_B
+label / local LAD_B at 99.06,172.72 net /LAD_B
+label / local LAD_B at 129.54,175.26 net /LAD_B
+label / local LAD_B at 160.02,175.26 net /LAD_B
+label / local MID_A at 68.58,83.82 net /MID_A
+label / local MID_A at 99.06,86.36 net /MID_A
+label / local MID_B at 129.54,83.82 net /MID_B
+label / local MID_B at 160.02,86.36 net /MID_B
+label / local ONE_A at 43.18,364.49 net /ONE_A
+label / local ONE_A at 68.58,353.06 net /ONE_A
+label / local OWN_A at 43.18,232.41 net /OWN_A
+label / local OWN_A at 68.58,220.98 net /OWN_A
+label / local OWN_B at 101.6,232.41 net /OWN_B
+label / local OWN_B at 127,220.98 net /OWN_B
+label / local PAIR_A at 43.18,49.53 net /PAIR_A
+label / local PAIR_A at 71.12,40.64 net /PAIR_A
+label / local PAIR_A at 104.14,40.64 net /PAIR_A
+label / local STR_A at 43.18,95.25 net /STR_A
+label / local STR_A at 68.58,86.36 net /STR_A
+label / local STR_A at 129.54,86.36 net /STR_A
+label / local SW_A at 127,350.52 net /SW_A
+label / local SW_A at 187.96,355.6 net /SW_A
+label / local SW_B at 157.48,350.52 net /SW_B
+label / local SW_B at 218.44,355.6 net /SW_B
+label / power +5V at 38.1,312.42 net +5V
+label / power +5V at 43.18,31.75 net +5V
+label / power +5V at 43.18,214.63 net +5V
+label / power +5V at 43.18,260.35 net +5V
+label / power +5V at 43.18,346.71 net +5V
+label / power +5V at 66.04,312.42 net +5V
+label / power +5V at 101.6,214.63 net +5V
+label / power +5V at 101.6,346.71 net +5V
+label / power +5V at 304.8,350.52 net +5V
+label / power +12V at 43.18,77.47 net +12V
+label / power +12V at 43.18,129.54 net +12V
+label / power +12V at 43.18,168.91 net +12V
+label / power +12V at 304.8,353.06 net +12V
+label / power GND at 38.1,309.88 net GND
+label / power GND at 43.18,132.08 net GND
+label / power GND at 66.04,309.88 net GND
+label / power GND at 68.58,218.44 net GND
+label / power GND at 68.58,350.52 net GND
+label / power GND at 71.12,38.1 net GND
+label / power GND at 76.2,129.54 net GND
+label / power GND at 99.06,83.82 net GND
+label / power GND at 104.14,38.1 net GND
+label / power GND at 109.22,129.54 net GND
+label / power GND at 127,218.44 net GND
+label / power GND at 129.54,172.72 net GND
+label / power GND at 137.16,278.13 net GND
+label / power GND at 142.24,129.54 net GND
+label / power GND at 160.02,83.82 net GND
+label / power GND at 160.02,172.72 net GND
+label / power GND at 187.96,353.06 net GND
+label / power GND at 218.44,353.06 net GND
+label / power GND at 251.46,364.49 net GND
+label / power GND at 279.4,364.49 net GND
+label / power GND at 304.8,360.68 net GND
+net +5V class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net +12V kind power
+net /BOTH_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /BOTH_A kind named
+net /BOTH_B class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /BOTH_B kind named
+net /CC_OUT class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /CC_OUT kind named
+net /COM_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /COM_A kind named
+net /GA class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /GA kind named
+net /GB class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /GB kind named
+net /LAD_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /LAD_A kind named
+net /LAD_B class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /LAD_B kind named
+net /MID_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /MID_A kind named
+net /MID_B class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /MID_B kind named
+net /ONE_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /ONE_A kind named
+net /OWN_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /OWN_A kind named
+net /OWN_B class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /OWN_B kind named
+net /PAIR_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /PAIR_A kind named
+net /STR_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /STR_A kind named
+net /SW_A class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /SW_A kind named
+net /SW_B class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net /SW_B kind named
+net GND class = Default @ sch drv-22_parallel_leds.kicad_sch note "effective net class"
+net GND kind power
+part D1 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D1 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D1 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D1 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D1 lib Device:LED sheet / symbol Device:LED
+part D1 unit 1 sheet / uuid d220000b-0000-4000-8000-000000000000 line 118 at 83.82,43.18 rot 0
+part D1 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D2 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D2 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D2 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D2 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D2 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D2 lib Device:LED sheet / symbol Device:LED
+part D2 unit 1 sheet / uuid d2200013-0000-4000-8000-000000000000 line 138 at 116.84,43.18 rot 0
+part D2 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D3 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D3 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D3 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D3 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D3 lib Device:LED sheet / symbol Device:LED
+part D3 unit 1 sheet / uuid d2200024-0000-4000-8000-000000000000 line 179 at 81.28,88.9 rot 0
+part D3 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D4 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D4 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D4 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D4 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D4 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D4 lib Device:LED sheet / symbol Device:LED
+part D4 unit 1 sheet / uuid d220002b-0000-4000-8000-000000000000 line 192 at 111.76,88.9 rot 0
+part D4 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D5 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D5 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D5 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D5 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D5 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D5 lib Device:LED sheet / symbol Device:LED
+part D5 unit 1 sheet / uuid d2200033-0000-4000-8000-000000000000 line 212 at 142.24,88.9 rot 0
+part D5 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D6 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D6 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D6 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D6 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D6 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D6 lib Device:LED sheet / symbol Device:LED
+part D6 unit 1 sheet / uuid d220003a-0000-4000-8000-000000000000 line 225 at 172.72,88.9 rot 0
+part D6 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D7 field Value = green @ sch drv-22_parallel_leds.kicad_sch
+part D7 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D7 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D7 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D7 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D7 lib Device:LED sheet / symbol Device:LED
+part D7 unit 1 sheet / uuid d220004f-0000-4000-8000-000000000000 line 276 at 88.9,134.62 rot 0
+part D7 value = text green @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D8 field Value = green @ sch drv-22_parallel_leds.kicad_sch
+part D8 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D8 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D8 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D8 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D8 lib Device:LED sheet / symbol Device:LED
+part D8 unit 1 sheet / uuid d2200057-0000-4000-8000-000000000000 line 296 at 121.92,134.62 rot 0
+part D8 value = text green @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D9 field Value = green @ sch drv-22_parallel_leds.kicad_sch
+part D9 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D9 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D9 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D9 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D9 lib Device:LED sheet / symbol Device:LED
+part D9 unit 1 sheet / uuid d220005f-0000-4000-8000-000000000000 line 316 at 154.94,134.62 rot 0
+part D9 value = text green @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D10 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D10 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D10 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D10 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D10 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D10 lib Device:LED sheet / symbol Device:LED
+part D10 unit 1 sheet / uuid d2200070-0000-4000-8000-000000000000 line 357 at 81.28,177.8 rot 0
+part D10 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D11 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D11 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D11 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D11 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D11 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D11 lib Device:LED sheet / symbol Device:LED
+part D11 unit 1 sheet / uuid d2200077-0000-4000-8000-000000000000 line 370 at 111.76,177.8 rot 0
+part D11 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D12 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D12 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D12 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D12 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D12 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D12 lib Device:LED sheet / symbol Device:LED
+part D12 unit 1 sheet / uuid d220007e-0000-4000-8000-000000000000 line 383 at 142.24,177.8 rot 0
+part D12 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D13 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D13 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D13 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D13 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D13 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D13 lib Device:LED sheet / symbol Device:LED
+part D13 unit 1 sheet / uuid d2200086-0000-4000-8000-000000000000 line 403 at 172.72,177.8 rot 0
+part D13 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D14 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D14 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D14 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D14 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D14 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D14 lib Device:LED sheet / symbol Device:LED
+part D14 unit 1 sheet / uuid d2200097-0000-4000-8000-000000000000 line 444 at 81.28,223.52 rot 0
+part D14 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D15 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D15 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D15 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D15 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D15 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D15 lib Device:LED sheet / symbol Device:LED
+part D15 unit 1 sheet / uuid d22000a7-0000-4000-8000-000000000000 line 484 at 139.7,223.52 rot 0
+part D15 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D16 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D16 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D16 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D16 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D16 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D16 lib Device:LED sheet / symbol Device:LED
+part D16 unit 1 sheet / uuid d22000b8-0000-4000-8000-000000000000 line 525 at 83.82,269.24 rot 0
+part D16 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D17 field Value = green @ sch drv-22_parallel_leds.kicad_sch
+part D17 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D17 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D17 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D17 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D17 lib Device:LED sheet / symbol Device:LED
+part D17 unit 1 sheet / uuid d22000bf-0000-4000-8000-000000000000 line 538 at 116.84,269.24 rot 0
+part D17 value = text green @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D18 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D18 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D18 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D18 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D18 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D18 lib Device:LED sheet / symbol Device:LED
+part D18 unit 1 sheet / uuid d22000cf-0000-4000-8000-000000000000 line 572 at 50.8,314.96 rot 0
+part D18 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D19 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D19 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D19 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D19 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D19 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D19 lib Device:LED sheet / symbol Device:LED
+part D19 unit 1 sheet / uuid d22000d8-0000-4000-8000-000000000000 line 599 at 78.74,314.96 rot 0
+part D19 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D20 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D20 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D20 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D20 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D20 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D20 lib Device:LED sheet / symbol Device:LED
+part D20 unit 1 sheet / uuid d22000ea-0000-4000-8000-000000000000 line 647 at 81.28,355.6 rot 0
+part D20 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D21 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D21 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D21 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D21 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D21 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D21 lib Device:LED sheet / symbol Device:LED
+part D21 unit 1 sheet / uuid d22000fa-0000-4000-8000-000000000000 line 687 at 139.7,355.6 rot 0
+part D21 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part D22 field Value = red @ sch drv-22_parallel_leds.kicad_sch
+part D22 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part D22 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part D22 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part D22 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part D22 lib Device:LED sheet / symbol Device:LED
+part D22 unit 1 sheet / uuid d2200101-0000-4000-8000-000000000000 line 700 at 170.18,355.6 rot 0
+part D22 value = text red @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part J1 field Value = Control @ sch drv-22_parallel_leds.kicad_sch
+part J1 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part J1 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part J1 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid d220012e-0000-4000-8000-000000000000 line 799 at 317.5,353.06 rot 0
+part J1 value = text Control @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part Q1 field Value = 2N7002 @ sch drv-22_parallel_leds.kicad_sch
+part Q1 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part Q1 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid d2200108-0000-4000-8000-000000000000 line 713 at 200.66,353.06 rot 0
+part Q1 value = text 2N7002 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part Q2 field Value = 2N7002 @ sch drv-22_parallel_leds.kicad_sch
+part Q2 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part Q2 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid d2200113-0000-4000-8000-000000000000 line 736 at 231.14,353.06 rot 0
+part Q2 value = text 2N7002 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R1 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R1 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R1 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R1 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d2200003-0000-4000-8000-000000000000 line 98 at 43.18,40.64 rot 0
+part R1 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R2 field Value = 470 @ sch drv-22_parallel_leds.kicad_sch
+part R2 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R2 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R2 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d220001c-0000-4000-8000-000000000000 line 159 at 43.18,86.36 rot 0
+part R2 value = text 470 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R3 field Value = 470 @ sch drv-22_parallel_leds.kicad_sch
+part R3 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R3 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R3 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d2200068-0000-4000-8000-000000000000 line 337 at 43.18,177.8 rot 0
+part R3 value = text 470 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R4 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R4 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R4 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R4 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d220008f-0000-4000-8000-000000000000 line 424 at 43.18,223.52 rot 0
+part R4 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R5 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R5 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R5 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R5 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R5 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid d220009f-0000-4000-8000-000000000000 line 464 at 101.6,223.52 rot 0
+part R5 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R6 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R6 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R6 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R6 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R6 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid d22000b0-0000-4000-8000-000000000000 line 505 at 43.18,269.24 rot 0
+part R6 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R7 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R7 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R7 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R7 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R7 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d22000f2-0000-4000-8000-000000000000 line 667 at 101.6,355.6 rot 0
+part R7 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R8 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R8 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R8 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R8 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R8 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d22000c6-0000-4000-8000-000000000000 line 551 at 137.16,269.24 rot 0
+part R8 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R9 field Value = 330 @ sch drv-22_parallel_leds.kicad_sch
+part R9 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R9 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R9 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R9 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid d22000e2-0000-4000-8000-000000000000 line 627 at 43.18,355.6 rot 0
+part R9 value = text 330 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R10 field Value = 10k @ sch drv-22_parallel_leds.kicad_sch
+part R10 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R10 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R10 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R10 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid d220011e-0000-4000-8000-000000000000 line 759 at 251.46,355.6 rot 0
+part R10 value = text 10k @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch drv-22_parallel_leds.kicad_sch
+part R11 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part R11 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part R11 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part R11 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid d2200126-0000-4000-8000-000000000000 line 779 at 279.4,355.6 rot 0
+part R11 value = text 10k @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+part U1 field Value = CC20 @ sch drv-22_parallel_leds.kicad_sch
+part U1 flag dnp = no @ sch drv-22_parallel_leds.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-22_parallel_leds.kicad_sch
+part U1 flag in_bom = yes @ sch drv-22_parallel_leds.kicad_sch
+part U1 flag on_board = yes @ sch drv-22_parallel_leds.kicad_sch
+part U1 lib LED:LED_Driver_Test sheet / symbol LED:LED_Driver_Test
+part U1 unit 1 sheet / uuid d2200043-0000-4000-8000-000000000000 line 246 at 55.88,132.08 rot 0
+part U1 value = text CC20 @ sch drv-22_parallel_leds.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net GND
+pin D1 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D1 2 name A unit 1 net /PAIR_A
+pin D1 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D2 1 name K unit 1 net GND
+pin D2 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D2 2 name A unit 1 net /PAIR_A
+pin D2 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D3 1 name K unit 1 net /MID_A
+pin D3 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D3 2 name A unit 1 net /STR_A
+pin D3 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D4 1 name K unit 1 net GND
+pin D4 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D4 2 name A unit 1 net /MID_A
+pin D4 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D5 1 name K unit 1 net /MID_B
+pin D5 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D5 2 name A unit 1 net /STR_A
+pin D5 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D6 1 name K unit 1 net GND
+pin D6 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D6 2 name A unit 1 net /MID_B
+pin D6 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D7 1 name K unit 1 net GND
+pin D7 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D7 2 name A unit 1 net /CC_OUT
+pin D7 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D8 1 name K unit 1 net GND
+pin D8 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D8 2 name A unit 1 net /CC_OUT
+pin D8 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D9 1 name K unit 1 net GND
+pin D9 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D9 2 name A unit 1 net /CC_OUT
+pin D9 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D10 1 name K unit 1 net /LAD_B
+pin D10 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D10 2 name A unit 1 net /LAD_A
+pin D10 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D11 1 name K unit 1 net /LAD_B
+pin D11 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D11 2 name A unit 1 net /LAD_A
+pin D11 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D12 1 name K unit 1 net GND
+pin D12 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D12 2 name A unit 1 net /LAD_B
+pin D12 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D13 1 name K unit 1 net GND
+pin D13 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D13 2 name A unit 1 net /LAD_B
+pin D13 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D14 1 name K unit 1 net GND
+pin D14 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D14 2 name A unit 1 net /OWN_A
+pin D14 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D15 1 name K unit 1 net GND
+pin D15 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D15 2 name A unit 1 net /OWN_B
+pin D15 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D16 1 name K unit 1 net /BOTH_B
+pin D16 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D16 2 name A unit 1 net /BOTH_A
+pin D16 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D17 1 name K unit 1 net /BOTH_A
+pin D17 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D17 2 name A unit 1 net /BOTH_B
+pin D17 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D18 1 name K unit 1 net GND
+pin D18 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D18 2 name A unit 1 net +5V
+pin D18 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D19 1 name K unit 1 net GND
+pin D19 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D19 2 name A unit 1 net +5V
+pin D19 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D20 1 name K unit 1 net GND
+pin D20 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D20 2 name A unit 1 net /ONE_A
+pin D20 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D21 1 name K unit 1 net /SW_A
+pin D21 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D21 2 name A unit 1 net /COM_A
+pin D21 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D22 1 name K unit 1 net /SW_B
+pin D22 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin D22 2 name A unit 1 net /COM_A
+pin D22 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +12V
+pin J1 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /GA
+pin J1 3 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /GB
+pin J1 4 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin Q1 1 name G unit 1 net /GA
+pin Q1 1 type = input @ sch drv-22_parallel_leds.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin Q1 3 name D unit 1 net /SW_A
+pin Q1 3 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin Q2 1 name G unit 1 net /GB
+pin Q2 1 type = input @ sch drv-22_parallel_leds.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin Q2 3 name D unit 1 net /SW_B
+pin Q2 3 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R1 1 name "" unit 1 net +5V
+pin R1 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R1 2 name "" unit 1 net /PAIR_A
+pin R1 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R2 1 name "" unit 1 net +12V
+pin R2 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R2 2 name "" unit 1 net /STR_A
+pin R2 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R3 1 name "" unit 1 net +12V
+pin R3 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R3 2 name "" unit 1 net /LAD_A
+pin R3 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R4 1 name "" unit 1 net +5V
+pin R4 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R4 2 name "" unit 1 net /OWN_A
+pin R4 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R5 1 name "" unit 1 net +5V
+pin R5 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R5 2 name "" unit 1 net /OWN_B
+pin R5 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R6 1 name "" unit 1 net +5V
+pin R6 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R6 2 name "" unit 1 net /BOTH_A
+pin R6 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R7 1 name "" unit 1 net +5V
+pin R7 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R7 2 name "" unit 1 net /COM_A
+pin R7 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R8 1 name "" unit 1 net /BOTH_B
+pin R8 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R9 1 name "" unit 1 net +5V
+pin R9 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R9 2 name "" unit 1 net /ONE_A
+pin R9 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R10 1 name "" unit 1 net /GA
+pin R10 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R11 1 name "" unit 1 net /GB
+pin R11 1 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin R11 2 name "" unit 1 net GND
+pin R11 2 type = passive @ sch drv-22_parallel_leds.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch drv-22_parallel_leds.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch drv-22_parallel_leds.kicad_sch
+pin U1 3 name LED unit 1 net /CC_OUT
+pin U1 3 type = output @ sch drv-22_parallel_leds.kicad_sch
+sheet / name "" file drv-22_parallel_leds.kicad_sch uuid /
+source file drv-22_parallel_leds.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference U
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 4d4fbaabbea8394e
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:LED description LED
+symbol Device:LED field Description LED
+symbol Device:LED field Reference D
+symbol Device:LED field Value LED
+symbol Device:LED hash 2a6af71832f6003b
+symbol Device:LED pin 1 unit 1 body 1 name K type passive style line
+symbol Device:LED pin 2 unit 1 body 1 name A type passive style line
+symbol Device:LED units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol LED:LED_Driver_Test description "Constant current LED driver, test symbol"
+symbol LED:LED_Driver_Test field Description "Constant current LED driver, test symbol"
+symbol LED:LED_Driver_Test field Reference U
+symbol LED:LED_Driver_Test field Value LED_Driver_Test
+symbol LED:LED_Driver_Test hash d702a5093d918fdf
+symbol LED:LED_Driver_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol LED:LED_Driver_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol LED:LED_Driver_Test pin 3 unit 1 body 1 name LED type output style line
+symbol LED:LED_Driver_Test units 1
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

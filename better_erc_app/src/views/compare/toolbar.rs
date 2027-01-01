@@ -6,7 +6,7 @@ use crate::session::{Request, Session};
 use crate::task;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::ProjectName;
-use egui::{Button, Ui, WidgetInfo, WidgetType};
+use egui::{Button, Role, Ui, WidgetInfo};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, SyncSender, sync_channel};
 use ve_theme::icons::ph;
@@ -215,7 +215,7 @@ fn path_chip(ui: &mut Ui, old: &Revision, path: &Path) -> bool {
         ui.muted_label("Click: compare with nothing");
     });
     let said = format!("Stop comparing with {name}");
-    chip.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, &said));
+    chip.widget_info(|| WidgetInfo::labeled(Role::Button, true, &said));
     chip.clicked()
 }
 

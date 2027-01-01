@@ -3,6 +3,7 @@
 use super::eth_ports::{carries_supply, joined};
 use super::eth_straps::{datasheet, pin_of};
 use crate::boot::boot_pins::{Level, Tie, level};
+use crate::finding::FindingBuilder;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
@@ -10,10 +11,10 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Element, Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::is_mdio;
-use erc_analysis::pins::{Drive, PinUse};
+use erc_analysis::pins::{Drive, PinUse, named_pins};
 use erc_analysis::value::format_si;
 use erc_model::class::SwitchKind;
-use erc_model::part_data::{RefClkPin, ResetHold};
+use erc_model::part_data::{LateClock, RefClkPin, ResetHold};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -42,6 +43,8 @@ static META: CheckMeta = CheckMeta {
 enum Clock {
     /// An MCU's clock output
     Mcu(PinId),
+    /// A clock output that the part data says software has to set up
+    SetUp(PinId),
     /// An oscillator that a pull holds off until a pin of an MCU enables it
     Gated { enable: PinId, by: PinId },
 }
@@ -61,10 +64,15 @@ impl Check for Eth12 {
 
     /// The Ethernet PHYs clocked by an MCU, or by an oscillator that an MCU has to enable, whose reset pin nothing holds
     /// low until then; and those whose reset a resistor and a capacitor alone release before the time that the
-    /// datasheet asks for
+    /// datasheet asks for. Other ICs with such a clock and a reset that nothing holds are candidates: whether they
+    /// take a clock that starts after their reset, only their datasheets tell.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
-        for part in cx.view().fitted_components().filter(|p| is_phy(cx, *p)) {
+        for part in cx.view().fitted_components() {
+            if !is_phy(cx, part) {
+                out.extend(other_part(cx, part));
+                continue;
+            }
             let early = released_early(cx, part);
             let Some((input, clock)) = clock_inputs(cx, part)
                 .into_iter()
@@ -79,7 +87,7 @@ impl Check for Eth12 {
             });
             for pin in resets {
                 if let Reset::Released { by } = reset(cx, pin) {
-                    out.push(finding(cx, pin, &by, input, &clock));
+                    out.push(late_finding(cx, pin, &by, input, &clock).build());
                 }
             }
             // A reset that rises ahead of the clock is one fault, however long the datasheet wants it held
@@ -104,6 +112,41 @@ fn is_phy(cx: &Ctx, part: PartId) -> bool {
                 .pins
                 .iter()
                 .any(|pin| is_mdio(&b.pin(*pin).name)))
+}
+
+/// The candidate on an IC that is no PHY and no MCU, with its reference from a clock that starts late and a reset input
+/// that is released before
+fn other_part(cx: &Ctx, part: PartId) -> Option<Finding> {
+    let class = cx.classes().get(part);
+    if !class.is_ic() || class.is_programmable() || class == PartClass::Oscillator {
+        return None;
+    }
+    // The master clock of an audio codec may come and go
+    let is_reference = |pin: &PinId| {
+        let name = cx.board().pin(*pin).name.to_uppercase();
+        !name.contains("MCLK")
+    };
+    let (input, clock) = clock_inputs(cx, part)
+        .into_iter()
+        .filter(is_reference)
+        .find_map(|pin| Some((pin, late_clock(cx, pin)?)))?;
+    // `SRCLR` of a shift register clears it: its clock only moves data
+    let clears = |pin: &PinId| cx.board().pin(*pin).name.to_uppercase().contains("CLR");
+    let mut resets = cx
+        .pins()
+        .of_part(cx.view(), part, |what| {
+            what == PinUse::Reset { active_low: true }
+        })
+        .filter(|pin| !clears(pin));
+    let (reset, by) = resets.find_map(|pin| match reset(cx, pin) {
+        Reset::Released { by } => Some((pin, by)),
+        Reset::Kept => None,
+    })?;
+    Some(
+        late_finding(cx, reset, &by, input, &clock)
+            .candidate()
+            .build(),
+    )
 }
 
 /// The pins a PHY takes its clock at
@@ -149,7 +192,9 @@ fn late_clock(cx: &Ctx, input: PinId) -> Option<Clock> {
         if class == PartClass::Crystal {
             return None;
         }
-        if class == PartClass::Oscillator {
+        if waits_for_software(cx, pin) {
+            found = found.or(Some(Clock::SetUp(pin)));
+        } else if class == PartClass::Oscillator {
             found = Some(gated(cx, part)?);
         } else if class.is_programmable() {
             if gives_clock(cx, pin) {
@@ -160,6 +205,22 @@ fn late_clock(cx: &Ctx, input: PinId) -> Option<Clock> {
         }
     }
     found
+}
+
+/// Whether the part data lists the pin as a clock output that software has to set up
+fn waits_for_software(cx: &Ctx, pin: PinId) -> bool {
+    late_output(cx, pin).is_some()
+}
+
+/// The entry of the part data on a clock output that software has to set up
+fn late_output<'c>(cx: &'c Ctx<'_>, pin: PinId) -> Option<&'c LateClock> {
+    let part = cx.board().pin(pin).part;
+    let clocks = &cx.part_data().get(part)?.data.late_clocks;
+    clocks.iter().find(|clock| {
+        // One name at a time: a list gives only the pins that agree best
+        let mut names = clock.outputs.iter().map(std::slice::from_ref);
+        names.any(|name| named_pins(cx.view(), part, name).contains(&pin))
+    })
 }
 
 /// Whether an MCU's pin has a clock output among its functions: `MCO` of an STM32, `GPOUT` of an RP2350
@@ -390,9 +451,18 @@ fn too_early(cx: &Ctx, pin: PinId, hold: &ResetHold, release: &Release) -> Findi
     .build()
 }
 
-fn finding(cx: &Ctx, reset: PinId, by: &[PartId], input: PinId, clock: &Clock) -> Finding {
+/// The finding on a reset that is released before the clock runs
+fn late_finding<'c, 'a>(
+    cx: &'c Ctx<'a>,
+    reset: PinId,
+    by: &[PartId],
+    input: PinId,
+    clock: &Clock,
+) -> FindingBuilder<'c, 'a> {
     let b = cx.board();
     let one = |pin: PinId| pin_list(cx, &[pin]);
+    let part = b.pin(reset).part;
+    let phy = is_phy(cx, part);
     let mut f = cx.finding(&META).pin(reset).related_pins([input]);
     let (source, fact) = match clock {
         Clock::Mcu(pin) => {
@@ -405,6 +475,19 @@ fn finding(cx: &Ctx, reset: PinId, by: &[PartId], input: PinId, clock: &Clock) -
                         name: "MCU pin data".into(),
                     },
                 ),
+            )
+        }
+        Clock::SetUp(pin) => {
+            f = f.related_pins([*pin]);
+            let source = late_output(cx, *pin).map_or_else(
+                || Provenance::Derived {
+                    rule: "the part data of its source".into(),
+                },
+                |clock| datasheet(&clock.doc),
+            );
+            (
+                format!("{}, which gives none before software sets it up", one(*pin)),
+                (format!("clock output {}", one(*pin)), source),
             )
         }
         Clock::Gated { enable, by } => {
@@ -437,17 +520,21 @@ fn finding(cx: &Ctx, reset: PinId, by: &[PartId], input: PinId, clock: &Clock) -
     f.related_parts(by.iter().copied())
         .related_nets(rail)
         .message(format!(
-            "{how} {}, so the PHY leaves its reset with the supply, while its clock at {} comes from {source}: it \
+            "{how} {}, so {} leaves its reset with the supply, while its clock at {} comes from {source}: it \
              reads its straps and starts its PLL without a clock",
             one(reset),
+            if phy {
+                "the PHY"
+            } else {
+                b.part(part).designator.as_str()
+            },
             one(input),
         ))
         .fact(fact.0, "off in reset", fact.1)
         .fix(
-            "a pull-down on the PHY's reset and a GPIO that releases it once the clock runs, or a crystal or a \
-             free-running oscillator for the PHY",
+            "a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a \
+             free-running oscillator",
         )
-        .build()
 }
 
 inventory::submit!(Registered(&Eth12));
@@ -477,6 +564,32 @@ mod tests {
         // U1: 10 kΩ and 100 nF, 0.86 ms; U3: a pull-up alone. Right: U2 with 10 µF, 86 ms; U4, which an MCU resets
         let found = crate::testing::fingerprints(&super::Eth12, "eth-12_reset_time");
         assert_eq!(found, ["ETH-12:pin U1.19", "ETH-12:pin U3.19"], "{found:?}");
+    }
+
+    #[test]
+    fn clocks_that_wait_for_software() {
+        // U1 takes CLKOUT0 of the AM62x U10, U2 a blank Si5351, both with the reset pulled up. U5, a USB hub on the
+        // same generator, is a candidate. Right: U3 like U1 with a pull-down, U4 on WKUP_CLKOUT0, which runs after reset
+        let found = crate::testing::fingerprints(&super::Eth12, "eth-12_software_clocks");
+        assert_eq!(
+            found,
+            ["ETH-12:pin U1.15", "ETH-12:pin U2.15", "ETH-12:pin U5.26"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_clear_of_a_shift_register_is_no_reset() {
+        // The reset of the candidate U5 gets the name that a shift register gives its clear
+        let sheet =
+            include_str!("../../../test_schematics/sources/eth-12_software_clocks.kicad_sch");
+        let pin = |name: &str| {
+            format!("(name \"{name}\" (effects (font (size 1.27 1.27)))) (number \"26\"")
+        };
+        let renamed = sheet.replace(&pin("~{RESET}"), &pin("~{SRCLR}"));
+        assert_ne!(renamed, sheet);
+        let found = crate::testing::fingerprints_of(&super::Eth12, &renamed);
+        assert!(!found.iter().any(|f| f.contains("U5")), "{found:?}");
     }
 
     #[test]

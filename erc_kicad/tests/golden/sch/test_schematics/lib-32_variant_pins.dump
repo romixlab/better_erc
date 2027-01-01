@@ -1,0 +1,162 @@
+board lib-32_variant_pins
+label / local EN at 43.18,50.8 net /EN
+label / local EN at 93.98,50.8 net /EN
+label / local EN at 144.78,50.8 net /EN
+label / local EN at 195.58,50.8 net /EN
+label / local GND at 43.18,48.26 net /GND
+label / local GND at 93.98,48.26 net /GND
+label / local GND at 144.78,48.26 net /GND
+label / local GND at 195.58,48.26 net /GND
+label / local VIN at 43.18,45.72 net /VIN
+label / local VIN at 93.98,45.72 net /VIN
+label / local VIN at 144.78,45.72 net /VIN
+label / local VIN at 195.58,45.72 net /VIN
+label / local VOUT at 43.18,55.88 net /VOUT
+label / local VOUT at 93.98,55.88 net /VOUT
+label / local VOUT at 144.78,55.88 net /VOUT
+label / local VOUT at 195.58,55.88 net /VOUT
+net /EN class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net /EN kind named
+net /GND class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net /GND kind named
+net /VIN class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net /VIN kind named
+net /VOUT class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net /VOUT kind named
+net unconnected-(U1-NC-Pad4) class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad4) kind unconnected
+net unconnected-(U2-NC-Pad4) class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad4) kind unconnected
+net unconnected-(U3-NC-Pad4) class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad4) kind unconnected
+net unconnected-(U4-NC-Pad4) class = Default @ sch lib-32_variant_pins.kicad_sch note "effective net class"
+net unconnected-(U4-NC-Pad4) kind unconnected
+part U1 field Value = LDO @ sch lib-32_variant_pins.kicad_sch
+part U1 flag dnp = no @ sch lib-32_variant_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-32_variant_pins.kicad_sch
+part U1 flag in_bom = yes @ sch lib-32_variant_pins.kicad_sch
+part U1 flag on_board = yes @ sch lib-32_variant_pins.kicad_sch
+part U1 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U1 unit 1 sheet / uuid 1b320000-0000-4000-8000-000000000006 line 69 at 50.8,50.8 rot 0
+part U1 value = text LDO @ sch lib-32_variant_pins.kicad_sch note "from the Value field"
+part U1 variant "Low cost"
+part U1 variant "Low cost" symbol Fixture:LDO_EN1
+part U2 field Value = LDO @ sch lib-32_variant_pins.kicad_sch
+part U2 flag dnp = no @ sch lib-32_variant_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-32_variant_pins.kicad_sch
+part U2 flag in_bom = yes @ sch lib-32_variant_pins.kicad_sch
+part U2 flag on_board = yes @ sch lib-32_variant_pins.kicad_sch
+part U2 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U2 unit 1 sheet / uuid 1b320000-0000-4000-8000-000000000016 line 82 at 101.6,50.8 rot 0
+part U2 value = text LDO @ sch lib-32_variant_pins.kicad_sch note "from the Value field"
+part U2 variant "Low cost"
+part U2 variant "Low cost" symbol Fixture:LDO_SAME
+part U3 field Value = LDO @ sch lib-32_variant_pins.kicad_sch
+part U3 flag dnp = no @ sch lib-32_variant_pins.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lib-32_variant_pins.kicad_sch
+part U3 flag in_bom = yes @ sch lib-32_variant_pins.kicad_sch
+part U3 flag on_board = yes @ sch lib-32_variant_pins.kicad_sch
+part U3 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U3 unit 1 sheet / uuid 1b320000-0000-4000-8000-000000000026 line 95 at 152.4,50.8 rot 0
+part U3 value = text LDO @ sch lib-32_variant_pins.kicad_sch note "from the Value field"
+part U3 variant "Low cost"
+part U3 variant "Low cost" flag dnp = yes @ sch lib-32_variant_pins.kicad_sch
+part U3 variant "Low cost" symbol Fixture:LDO_EN1
+part U4 field Value = LDO @ sch lib-32_variant_pins.kicad_sch
+part U4 flag dnp = no @ sch lib-32_variant_pins.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lib-32_variant_pins.kicad_sch
+part U4 flag in_bom = yes @ sch lib-32_variant_pins.kicad_sch
+part U4 flag on_board = yes @ sch lib-32_variant_pins.kicad_sch
+part U4 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U4 unit 1 sheet / uuid 1b320000-0000-4000-8000-000000000036 line 108 at 203.2,50.8 rot 0
+part U4 value = text LDO @ sch lib-32_variant_pins.kicad_sch note "from the Value field"
+part U4 variant "Low cost"
+part U4 variant "Low cost" symbol Fixture:LDO_NO_EN
+pin U1 1 name IN unit 1 net /VIN
+pin U1 1 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U1 3 name EN unit 1 net /EN
+pin U1 3 type = input @ sch lib-32_variant_pins.kicad_sch
+pin U1 4 name NC unit 1 nc net unconnected-(U1-NC-Pad4)
+pin U1 4 type = no_connect @ sch lib-32_variant_pins.kicad_sch
+pin U1 5 name OUT unit 1 net /VOUT
+pin U1 5 type = power_out @ sch lib-32_variant_pins.kicad_sch
+pin U2 1 name IN unit 1 net /VIN
+pin U2 1 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U2 3 name EN unit 1 net /EN
+pin U2 3 type = input @ sch lib-32_variant_pins.kicad_sch
+pin U2 4 name NC unit 1 nc net unconnected-(U2-NC-Pad4)
+pin U2 4 type = no_connect @ sch lib-32_variant_pins.kicad_sch
+pin U2 5 name OUT unit 1 net /VOUT
+pin U2 5 type = power_out @ sch lib-32_variant_pins.kicad_sch
+pin U3 1 name IN unit 1 net /VIN
+pin U3 1 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U3 3 name EN unit 1 net /EN
+pin U3 3 type = input @ sch lib-32_variant_pins.kicad_sch
+pin U3 4 name NC unit 1 nc net unconnected-(U3-NC-Pad4)
+pin U3 4 type = no_connect @ sch lib-32_variant_pins.kicad_sch
+pin U3 5 name OUT unit 1 net /VOUT
+pin U3 5 type = power_out @ sch lib-32_variant_pins.kicad_sch
+pin U4 1 name IN unit 1 net /VIN
+pin U4 1 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch lib-32_variant_pins.kicad_sch
+pin U4 3 name EN unit 1 net /EN
+pin U4 3 type = input @ sch lib-32_variant_pins.kicad_sch
+pin U4 4 name NC unit 1 nc net unconnected-(U4-NC-Pad4)
+pin U4 4 type = no_connect @ sch lib-32_variant_pins.kicad_sch
+pin U4 5 name OUT unit 1 net /VOUT
+pin U4 5 type = power_out @ sch lib-32_variant_pins.kicad_sch
+sheet / name "" file lib-32_variant_pins.kicad_sch uuid /
+source file lib-32_variant_pins.kicad_sch
+source tool kicad
+source version 10.99
+symbol Fixture:LDO description "Linear regulator"
+symbol Fixture:LDO field Description "Linear regulator"
+symbol Fixture:LDO field Reference U
+symbol Fixture:LDO field Value LDO
+symbol Fixture:LDO hash fffef52fb9a88ec3
+symbol Fixture:LDO pin 1 unit 1 body 1 name IN type power_in style line
+symbol Fixture:LDO pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO pin 3 unit 1 body 1 name EN type input style line
+symbol Fixture:LDO pin 4 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:LDO pin 5 unit 1 body 1 name OUT type power_out style line
+symbol Fixture:LDO units 1
+symbol Fixture:LDO_EN1 description "Linear regulator, enable on pin 1"
+symbol Fixture:LDO_EN1 field Description "Linear regulator, enable on pin 1"
+symbol Fixture:LDO_EN1 field Reference U
+symbol Fixture:LDO_EN1 field Value LDO_EN1
+symbol Fixture:LDO_EN1 hash 2805d156a6cec618
+symbol Fixture:LDO_EN1 pin 1 unit 1 body 1 name EN type input style line
+symbol Fixture:LDO_EN1 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO_EN1 pin 3 unit 1 body 1 name IN type power_in style line
+symbol Fixture:LDO_EN1 pin 4 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:LDO_EN1 pin 5 unit 1 body 1 name OUT type power_out style line
+symbol Fixture:LDO_EN1 units 1
+symbol Fixture:LDO_NO_EN description "Linear regulator without enable"
+symbol Fixture:LDO_NO_EN field Description "Linear regulator without enable"
+symbol Fixture:LDO_NO_EN field Reference U
+symbol Fixture:LDO_NO_EN field Value LDO_NO_EN
+symbol Fixture:LDO_NO_EN hash 7c45b61325684658
+symbol Fixture:LDO_NO_EN pin 1 unit 1 body 1 name IN type power_in style line
+symbol Fixture:LDO_NO_EN pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO_NO_EN pin 4 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:LDO_NO_EN pin 5 unit 1 body 1 name OUT type power_out style line
+symbol Fixture:LDO_NO_EN units 1
+symbol Fixture:LDO_SAME description "Linear regulator, other pin names"
+symbol Fixture:LDO_SAME field Description "Linear regulator, other pin names"
+symbol Fixture:LDO_SAME field Reference U
+symbol Fixture:LDO_SAME field Value LDO_SAME
+symbol Fixture:LDO_SAME hash 2a9160046ce54df3
+symbol Fixture:LDO_SAME pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Fixture:LDO_SAME pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO_SAME pin 3 unit 1 body 1 name EN type input style line
+symbol Fixture:LDO_SAME pin 4 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:LDO_SAME pin 5 unit 1 body 1 name VOUT type power_out style line
+symbol Fixture:LDO_SAME units 1
+variant "Low cost"

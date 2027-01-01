@@ -51,7 +51,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      DRV-1 #q1c     Q1 gets 3.3 V between gate and source from U1.3 (PA0), and its threshold is up to 4 V: it may not turn on
                             net /GATE1, part Q1
                             related: net /LOAD1, net GND, pin U1.3
-                            Q1 type = N-channel MOSFET (derived class from the library symbol)
+                            Q1 type = N-channel MOSFET (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q1 VGS(th) max = 4 V (PSMN4R8 p. 5) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
@@ -59,7 +59,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      DRV-1 #31f     Q5 gets 877.193 mV between gate and source from Q6.3 (D), and its threshold is up to 1.3 V: it may not turn on
                             net /GATE5, part Q5
                             related: net +5V, net /LOAD5, pin Q6.3
-                            Q5 type = P-channel MOSFET (derived class from the library symbol)
+                            Q5 type = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
                             +5V voltage = 5 V (derived voltage from the net name)
                             Q5 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
                             fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
@@ -67,7 +67,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      DRV-1 #h1e     Q8 gets 3.3 V between gate and source from resistors, and its threshold is up to 4 V: it may not turn on
                             net /GATE8, part Q8
                             related: net /LOAD8, net /SHUNT8
-                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            Q8 type = N-channel MOSFET (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q8 VGS(th) max = 4 V (PSMN4R8 p. 5) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             fix: a logic-level MOSFET specified at this drive, or a higher gate voltage

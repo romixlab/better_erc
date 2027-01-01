@@ -7,7 +7,10 @@ match = ["UCC27517A*"]
 
 [part.figures]
 vin_abs_max = { max = 20.0, doc = "SLUSBQ0C table 8.1 p. 4" }
+gate_uvlo = { min = 3.45, doc = "SLUSBQ0C electrical characteristics p. 6, VOFF" }
 
 [part.gate_driver]
 outputs = ["OUT"]
+on_high = ["IN+"]
+on_low = ["IN-"]
 doc = "SLUSBQ0C p. 4"

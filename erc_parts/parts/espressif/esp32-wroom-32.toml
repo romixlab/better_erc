@@ -1,0 +1,58 @@
+[docs]
+ESP32-WROOM-32 = "Espressif ESP32-WROOM-32, version 3.8, 2026"
+
+[[part]]
+name = "ESP32-WROOM-32"
+match = ["ESP32-WROOM-32", "ESP32-WROOM-32-*"]
+
+# The flash of the module
+[[part.gpio_limit]]
+names = ["SHD/SD2", "IO9", "GPIO9"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+[[part.gpio_limit]]
+names = ["SWP/SD3", "IO10", "GPIO10"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+[[part.gpio_limit]]
+names = ["SCS/CMD", "IO11", "GPIO11"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+[[part.gpio_limit]]
+names = ["SCK/CLK", "IO6", "GPIO6"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+[[part.gpio_limit]]
+names = ["SDO/SD0", "IO7", "GPIO7"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+[[part.gpio_limit]]
+names = ["SDI/SD1", "IO8", "GPIO8"]
+limit = "own_memory"
+doc = "ESP32-WROOM-32 table 2 p. 9, note 2 p. 10"
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32-WROOM-32 table 2 p. 9, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32-WROOM-32 table 2 p. 9, type I"
+
+[[part.gpio_limit]]
+names = ["IO34", "GPIO34", "I34"]
+limit = "input_only"
+doc = "ESP32-WROOM-32 table 2 p. 9, type I"
+
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35", "I35"]
+limit = "input_only"
+doc = "ESP32-WROOM-32 table 2 p. 9, type I"

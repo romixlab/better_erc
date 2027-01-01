@@ -4,6 +4,7 @@ IRLZ44N = "Infineon IRLZ44NPbF, Rev. 2.1, 2026-08-12"
 [[part]]
 name = "IRLZ44N"
 match = ["IRLZ44N*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 gate_charge = { max = 48e-9, doc = "IRLZ44N p. 2, at 5 V" }
@@ -12,3 +13,7 @@ vgs_max = { max = 16.0, doc = "IRLZ44N p. 1" }
 vgs_th = { min = 1.0, max = 2.0, doc = "IRLZ44N p. 2" }
 rds_on_vgs = { min = 4.0, doc = "IRLZ44N p. 2" }
 switch_current_max = { max = 47.0, doc = "IRLZ44N p. 1, case at 25 °C" }
+
+[part.pads]
+names = { 1 = "G", 2 = "D", 3 = "S" }
+doc = "IRLZ44N p. 1"

@@ -87,7 +87,62 @@ fn words(d: &str) -> Vec<&str> {
     out
 }
 
-/// The runs of an absolute `d` of `M`, `L` and `Z`, and whether it closes
+/// An arc of a path as SVG writes it: from the last point to `to` on a circle of radius `r`
+struct Arc {
+    from: Point,
+    to: Point,
+    r: i64,
+    /// The longer of the two ways round
+    large: bool,
+    /// Clockwise, as the y axis points down
+    sweep: bool,
+}
+
+impl Arc {
+    /// How far a stroke may be from the arc, in hundredths of a millimetre
+    const OFF_MAX: f64 = 1.0;
+
+    /// The ends of the short strokes that stand for the arc, its start left out
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_precision_loss,
+        reason = "lengths within LENGTH_MM_MAX, and at most 360 strokes"
+    )]
+    fn strokes(&self) -> Vec<Point> {
+        use std::f64::consts::TAU;
+        let (ax, ay) = (self.from.0 as f64, self.from.1 as f64);
+        let (bx, by) = (self.to.0 as f64, self.to.1 as f64);
+        let (dx, dy) = (bx - ax, by - ay);
+        let chord = dx.hypot(dy);
+        if chord == 0.0 || self.r == 0 {
+            return vec![self.to];
+        }
+        // A radius that rounding left too short for the ends is half the chord
+        let r = (self.r.unsigned_abs() as f64).max(chord / 2.0);
+        let off = (r * r - chord * chord / 4.0).max(0.0).sqrt();
+        let side = if self.large == self.sweep { -1.0 } else { 1.0 };
+        let cx = (ax + bx) / 2.0 - side * off * dy / chord;
+        let cy = (ay + by) / 2.0 + side * off * dx / chord;
+        let start = (ay - cy).atan2(ax - cx);
+        let turn = ((by - cy).atan2(bx - cx) - start).rem_euclid(TAU);
+        let turn = if self.sweep { turn } else { turn - TAU };
+        let step = 2.0 * (1.0 - (Self::OFF_MAX / r).min(1.0)).acos();
+        let count = (turn.abs() / step).ceil().clamp(1.0, 360.0);
+        let mut out: Vec<Point> = (1..count as u32)
+            .map(|i| {
+                let at = start + turn * f64::from(i) / count;
+                (
+                    (cx + r * at.cos()).round() as i64,
+                    (cy + r * at.sin()).round() as i64,
+                )
+            })
+            .collect();
+        out.push(self.to);
+        out
+    }
+}
+
+/// The runs of an absolute `d` of `M`, `L`, `A` and `Z`, and whether it closes. An arc becomes short strokes.
 fn runs(d: &str) -> Result<(Vec<Vec<Point>>, bool), ShrinkError> {
     let mut runs: Vec<Vec<Point>> = Vec::new();
     let mut closed = false;
@@ -97,6 +152,24 @@ fn runs(d: &str) -> Result<(Vec<Vec<Point>>, bool), ShrinkError> {
         match w {
             "M" => moving = true,
             "L" => {}
+            "A" => {
+                let unknown = || ShrinkError::Path(d.to_owned());
+                let mut next = || words.next().ok_or_else(unknown);
+                let (r, r_y, _turn) = (hundredths(next()?)?, hundredths(next()?)?, next()?);
+                let (large, sweep) = (next()? == "1", next()? == "1");
+                let to = (hundredths(next()?)?, hundredths(next()?)?);
+                let run = runs.last_mut().filter(|_| !moving && r == r_y);
+                let run = run.ok_or_else(unknown)?;
+                let from = *run.last().ok_or_else(unknown)?;
+                let arc = Arc {
+                    from,
+                    to,
+                    r,
+                    large,
+                    sweep,
+                };
+                run.extend(arc.strokes());
+            }
             "Z" | "z" => closed = true,
             w if w.starts_with(|c: char| c.is_ascii_alphabetic()) => {
                 return Err(ShrinkError::Path(d.to_owned()));
@@ -347,6 +420,32 @@ mod tests {
             (vec![vec![(100, 200), (300, -400)]], true)
         );
         assert!(runs("M1 1 C2 2").is_err());
+    }
+
+    #[test]
+    fn arcs_are_short_strokes() {
+        // The half turns of an inductor, both ways round, and three quarters of a circle
+        for (d, middle) in [
+            ("M120 48.74 A0.64 0.64 0.0 0 0 120 47.46", (12064, 4810)),
+            ("M120 48.74 A0.64 0.64 0.0 0 1 120 47.46", (11936, 4810)),
+            ("M10 0 A10 10 0 1 1 0 -10", (-707, 707)),
+        ] {
+            let (runs, closed) = runs(d).unwrap();
+            let [run] = runs.as_slice() else {
+                panic!("one run: {runs:?}");
+            };
+            assert!(!closed && run.len() > 4, "{run:?}");
+            let near = |p: &Point| (p.0 - middle.0).abs() <= 130 && (p.1 - middle.1).abs() <= 130;
+            assert!(run.iter().any(near), "{d}: {run:?}");
+        }
+        let (half, _) = runs("M120 48.74 A0.64 0.64 0.0 0 0 120 47.46").unwrap();
+        for (x, y) in &half[0] {
+            let r = f64::hypot((x - 12000) as f64, (y - 4810) as f64);
+            assert!((r - 64.0).abs() < 1.5, "{half:?}");
+            assert!(*x >= 12000, "the right half: {half:?}");
+        }
+        assert_eq!(half[0].last(), Some(&(12000, 4746)));
+        assert!(runs("M1 1 A2 3 0 0 0 4 4").is_err());
     }
 
     #[test]

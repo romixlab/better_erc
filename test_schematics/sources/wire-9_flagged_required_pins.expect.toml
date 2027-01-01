@@ -89,10 +89,6 @@ check = "PIN-4"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U3-VCC-Pad8)", "part U3"]
-
-[[finding]]
 check = "SEQ-10"
 subjects = ["board wire-9_flagged_required_pins"]
 
@@ -219,6 +215,7 @@ subjects = ["part U2", "pin U2.17"]
 [[finding]]
 check = "WIRE-9"
 subjects = ["part U3", "pin U3.8"]
+also = ["RAIL-1"]
 
 [[finding]]
 check = "WIRE-9"

@@ -1,0 +1,57 @@
+[docs]
+SBOS741H = "Texas Instruments INA180, INA2180, INA4180, SBOS741H, July 2022"
+
+# No reference pin: the output is at ground at no current and cannot fall below it.
+[[part]]
+name = "INA180"
+match = ["INA180*", "INA2180*", "INA4180*"]
+one_way_sense = { is = true, doc = "SBOS741H section 9.2.3 p. 26, the output cannot fall below ground for negative inputs, block diagram p. 18" }
+
+[part.figures]
+cap_load_max = { max = 1e-9, doc = "SBOS741H table 7.5 p. 8, no sustained oscillation" }
+gain_drift = { typ = 1.5e-6, max = 20e-6, doc = "SBOS741H table 7.5 p. 8" }
+gain_error = { typ = 1e-3, max = 0.01, doc = "SBOS741H table 7.5 p. 8, -40 °C to 125 °C" }
+offset_drift = { typ = 0.2e-6, max = 1e-6, doc = "SBOS741H table 7.5 p. 8" }
+offset_voltage = { typ = 1e-4, max = 5e-4, doc = "SBOS741H table 7.5 p. 8, 12 V common mode, 25 °C" }
+out_headroom = { typ = 0.02, max = 0.03, doc = "SBOS741H table 7.5 p. 8, 10 kΩ to ground" }
+vin = { min = 2.7, max = 5.5, doc = "SBOS741H table 7.3 p. 7" }
+vin_abs_max = { max = 6.0, doc = "SBOS741H table 7.1 p. 7" }
+
+[[part.pin]]
+names = ["IN+", "IN-", "+", "-", "IN+1", "IN-1", "IN+2", "IN-2", "IN+3", "IN-3", "IN+4", "IN-4"]
+abs_max = { volts = 26.0 }
+operating_max = { volts = 26.0 }
+doc = "SBOS741H tables 7.1 and 7.3 p. 7"
+
+[[part.pin]]
+names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4"]
+supply = "VS"
+abs_max = { above_supply = 0.3 }
+doc = "SBOS741H p. 4 to p. 6, maximum table 7.1 p. 7"
+
+[[part.pin]]
+names = ["VS"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SBOS741H p. 4 to p. 6, tables 7.1 and 7.3 p. 7"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SBOS741H p. 4 to p. 6"
+
+[[part.variant]]
+match = ["INA180A1*", "INA2180A1*", "INA4180A1*"]
+figures.gain = { typ = 20.0, doc = "SBOS741H table 7.5 p. 8" }
+
+[[part.variant]]
+match = ["INA180A2*", "INA2180A2*", "INA4180A2*"]
+figures.gain = { typ = 50.0, doc = "SBOS741H table 7.5 p. 8" }
+
+[[part.variant]]
+match = ["INA180A3*", "INA2180A3*", "INA4180A3*"]
+figures.gain = { typ = 100.0, doc = "SBOS741H table 7.5 p. 8" }
+
+[[part.variant]]
+match = ["INA180A4*", "INA2180A4*", "INA4180A4*"]
+figures.gain = { typ = 200.0, doc = "SBOS741H table 7.5 p. 8" }
+

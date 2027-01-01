@@ -1,0 +1,18 @@
+[docs]
+PCA9451A = "NXP PCA9451A, Power management IC for i.MX 91x/93x application processor, Rev. 2.1, 20 August 2025"
+
+[[part]]
+name = "PCA9451A"
+match = ["PCA9451A*"]
+class = "IC"
+
+[[part.pin]]
+names = ["PMIC_RST_B"]
+pull = { side = "up", ohms = { typ = 100e3, doc = "PCA9451A p. 52, to LDO1" }, doc = "PCA9451A p. 52, to LDO1" }
+restart = "power_cycle_input"
+doc = "PCA9451A section 7.4 p. 15: by default a low turns all regulators but LDO1 off and on again"
+
+[[part.pin]]
+names = ["WDOG_B"]
+restart = "watchdog_input"
+doc = "PCA9451A section 7.4 p. 15: the register RESET_CTRL selects what a low does"

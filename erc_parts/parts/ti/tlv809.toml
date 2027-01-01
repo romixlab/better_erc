@@ -1,0 +1,26 @@
+[docs]
+SLVSA03F = "Texas Instruments TLV809, SLVSA03F, December 2020"
+
+[[part]]
+name = "TLV809"
+match = ["TLV809J*", "TLV809L*", "TLV809K*", "TLV809I*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+doc = "SLVSA03F pin functions p. 4"
+
+[[part.variant]]
+match = ["TLV809J25*"]
+figures.reset_threshold = { min = 2.2, typ = 2.25, max = 2.3, doc = "SLVSA03F table 7.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TLV809L30*"]
+figures.reset_threshold = { min = 2.58, typ = 2.64, max = 2.7, doc = "SLVSA03F table 7.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TLV809K33*"]
+figures.reset_threshold = { min = 2.87, typ = 2.93, max = 2.99, doc = "SLVSA03F table 7.5 p. 6, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TLV809I50*"]
+figures.reset_threshold = { min = 4.45, typ = 4.55, max = 4.65, doc = "SLVSA03F table 7.5 p. 6, -40 to 85 °C" }

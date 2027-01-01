@@ -36,6 +36,7 @@ pub(super) fn compare(
     }
     ScrollArea::horizontal().id_salt("states").show(ui, |ui| {
         TableBuilder::new(ui)
+            .edge_margin(crate::draw::TABLE_EDGE)
             .id_salt("states")
             .striped(true)
             .vscroll(false)

@@ -1,0 +1,253 @@
+board drv-10_reverse_rating
+label / local GATE1 at 40.64,38.1 net /GATE1
+label / local GATE1 at 73.66,31.75 net /GATE1
+label / local GATE1 at 99.06,43.18 net /GATE1
+label / local GATE3 at 40.64,83.82 net /GATE3
+label / local GATE3 at 73.66,77.47 net /GATE3
+label / local GATE3 at 99.06,88.9 net /GATE3
+label / local OUT1 at 40.64,43.18 net /OUT1
+label / local OUT1 at 187.96,88.9 net /OUT1
+label / local OUT3 at 40.64,88.9 net /OUT3
+label / local OUT3 at 187.96,91.44 net /OUT3
+label / local PWM1 at 99.06,38.1 net /PWM1
+label / local PWM1 at 132.08,31.75 net /PWM1
+label / local PWM1 at 187.96,83.82 net /PWM1
+label / local PWM3 at 99.06,83.82 net /PWM3
+label / local PWM3 at 132.08,77.47 net /PWM3
+label / local PWM3 at 187.96,86.36 net /PWM3
+label / power +5V at 99.06,40.64 net +5V
+label / power +5V at 99.06,86.36 net +5V
+label / power +5V at 132.08,49.53 net +5V
+label / power +5V at 132.08,95.25 net +5V
+label / power +5V at 157.48,83.82 net +5V
+label / power -3V3 at 73.66,95.25 net -3V3
+label / power -3V3 at 157.48,88.9 net -3V3
+label / power -5V at 73.66,49.53 net -5V
+label / power -5V at 157.48,86.36 net -5V
+label / power GND at 40.64,40.64 net GND
+label / power GND at 40.64,86.36 net GND
+label / power GND at 157.48,91.44 net GND
+net +5V class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net +5V kind power
+net -3V3 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net -3V3 kind power
+net -5V class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net -5V kind power
+net /GATE1 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE3 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /GATE3 kind named
+net /OUT1 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /OUT1 kind named
+net /OUT3 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /OUT3 kind named
+net /PWM1 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /PWM1 kind named
+net /PWM3 class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net /PWM3 kind named
+net GND class = Default @ sch drv-10_reverse_rating.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Supply @ sch drv-10_reverse_rating.kicad_sch
+part J1 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part J1 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part J1 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid da100050-0000-4000-8000-000000000000 line 270 at 172.72,88.9 rot 0
+part J1 value = text Supply @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part J2 field Value = Control @ sch drv-10_reverse_rating.kicad_sch
+part J2 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part J2 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part J2 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid da100061-0000-4000-8000-000000000000 line 317 at 203.2,88.9 rot 0
+part J2 value = text Control @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part Q1 field Value = EPC2001C @ sch drv-10_reverse_rating.kicad_sch
+part Q1 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q1 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid da100003-0000-4000-8000-000000000000 line 97 at 53.34,40.64 rot 0
+part Q1 value = text EPC2001C @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part Q2 field Value = AO3401A @ sch drv-10_reverse_rating.kicad_sch
+part Q2 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q2 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q2 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q2 unit 1 sheet / uuid da100016-0000-4000-8000-000000000000 line 140 at 111.76,40.64 rot 0
+part Q2 value = text AO3401A @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part Q3 field Value = EPC2001C @ sch drv-10_reverse_rating.kicad_sch
+part Q3 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q3 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid da10002a-0000-4000-8000-000000000000 line 184 at 53.34,86.36 rot 0
+part Q3 value = text EPC2001C @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part Q4 field Value = AO3401A @ sch drv-10_reverse_rating.kicad_sch
+part Q4 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part Q4 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q4 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part Q4 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q4 unit 1 sheet / uuid da10003d-0000-4000-8000-000000000000 line 227 at 111.76,86.36 rot 0
+part Q4 value = text AO3401A @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch drv-10_reverse_rating.kicad_sch
+part R1 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part R1 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part R1 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid da10000e-0000-4000-8000-000000000000 line 120 at 73.66,40.64 rot 0
+part R1 value = text 10k @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch drv-10_reverse_rating.kicad_sch
+part R2 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part R2 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part R2 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid da100021-0000-4000-8000-000000000000 line 163 at 132.08,40.64 rot 0
+part R2 value = text 10k @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch drv-10_reverse_rating.kicad_sch
+part R3 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part R3 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part R3 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid da100035-0000-4000-8000-000000000000 line 207 at 73.66,86.36 rot 0
+part R3 value = text 10k @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch drv-10_reverse_rating.kicad_sch
+part R4 flag dnp = no @ sch drv-10_reverse_rating.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-10_reverse_rating.kicad_sch
+part R4 flag in_bom = yes @ sch drv-10_reverse_rating.kicad_sch
+part R4 flag on_board = yes @ sch drv-10_reverse_rating.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid da100048-0000-4000-8000-000000000000 line 250 at 132.08,86.36 rot 0
+part R4 value = text 10k @ sch drv-10_reverse_rating.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J1 2 name Pin_2 unit 1 net -5V
+pin J1 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J1 3 name Pin_3 unit 1 net -3V3
+pin J1 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J1 4 name Pin_4 unit 1 net GND
+pin J1 4 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /PWM1
+pin J2 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /PWM3
+pin J2 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /OUT1
+pin J2 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /OUT3
+pin J2 4 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q1 1 name G unit 1 net /GATE1
+pin Q1 1 type = input @ sch drv-10_reverse_rating.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q1 3 name D unit 1 net /OUT1
+pin Q1 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q2 1 name G unit 1 net /PWM1
+pin Q2 1 type = input @ sch drv-10_reverse_rating.kicad_sch
+pin Q2 2 name S unit 1 net +5V
+pin Q2 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q2 3 name D unit 1 net /GATE1
+pin Q2 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q3 1 name G unit 1 net /GATE3
+pin Q3 1 type = input @ sch drv-10_reverse_rating.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q3 3 name D unit 1 net /OUT3
+pin Q3 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q4 1 name G unit 1 net /PWM3
+pin Q4 1 type = input @ sch drv-10_reverse_rating.kicad_sch
+pin Q4 2 name S unit 1 net +5V
+pin Q4 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin Q4 3 name D unit 1 net /GATE3
+pin Q4 3 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R1 1 name "" unit 1 net /GATE1
+pin R1 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R1 2 name "" unit 1 net -5V
+pin R1 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R2 1 name "" unit 1 net /PWM1
+pin R2 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R2 2 name "" unit 1 net +5V
+pin R2 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R3 1 name "" unit 1 net /GATE3
+pin R3 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R3 2 name "" unit 1 net -3V3
+pin R3 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R4 1 name "" unit 1 net /PWM3
+pin R4 1 type = passive @ sch drv-10_reverse_rating.kicad_sch
+pin R4 2 name "" unit 1 net +5V
+pin R4 2 type = passive @ sch drv-10_reverse_rating.kicad_sch
+sheet / name "" file drv-10_reverse_rating.kicad_sch uuid /
+source file drv-10_reverse_rating.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 3d4317adeefc598f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:-3V3 description "Power symbol -3V3"
+symbol power:-3V3 field Description "Power symbol -3V3"
+symbol power:-3V3 field Reference "#PWR"
+symbol power:-3V3 field Value -3V3
+symbol power:-3V3 hash a47ecfcb4623a665
+symbol power:-3V3 pin 1 unit 1 body 1 name -3V3 type power_in style line
+symbol power:-3V3 units 1 power global
+symbol power:-5V description "Power symbol -5V"
+symbol power:-5V field Description "Power symbol -5V"
+symbol power:-5V field Reference "#PWR"
+symbol power:-5V field Value -5V
+symbol power:-5V hash 712a4c7e80841b04
+symbol power:-5V pin 1 unit 1 body 1 name -5V type power_in style line
+symbol power:-5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

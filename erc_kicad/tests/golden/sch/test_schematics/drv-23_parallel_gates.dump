@@ -1,0 +1,1029 @@
+board drv-23_parallel_gates
+label / local DRV1 at 40.64,48.26 net /DRV1
+label / local DRV1 at 73.66,31.75 net /DRV1
+label / local DRV4 at 40.64,193.04 net /DRV4
+label / local DRV4 at 73.66,179.07 net /DRV4
+label / local DRV4 at 101.6,179.07 net /DRV4
+label / local DRV6 at 40.64,287.02 net /DRV6
+label / local DRV6 at 73.66,270.51 net /DRV6
+label / local DRV7 at 40.64,335.28 net /DRV7
+label / local DRV7 at 73.66,321.31 net /DRV7
+label / local EN5 at 157.48,231.14 net /EN5
+label / local EN5 at 160.02,381 net /EN5
+label / local EN5 at 190.5,224.79 net /EN5
+label / local GATE1 at 73.66,49.53 net /GATE1
+label / local GATE1 at 99.06,38.1 net /GATE1
+label / local GATE1 at 129.54,38.1 net /GATE1
+label / local GATE2 at 40.64,91.44 net /GATE2
+label / local GATE2 at 71.12,86.36 net /GATE2
+label / local GATE2 at 101.6,86.36 net /GATE2
+label / local GATE2 at 134.62,82.55 net /GATE2
+label / local GATE3 at 109.22,151.13 net /GATE3
+label / local GATE3 at 134.62,137.16 net /GATE3
+label / local GATE3 at 165.1,137.16 net /GATE3
+label / local GATE4A at 73.66,196.85 net /GATE4A
+label / local GATE4A at 129.54,182.88 net /GATE4A
+label / local GATE4B at 101.6,196.85 net /GATE4B
+label / local GATE4B at 162.56,182.88 net /GATE4B
+label / local GATE5 at 40.64,231.14 net /GATE5
+label / local GATE5 at 71.12,231.14 net /GATE5
+label / local GATE5 at 104.14,224.79 net /GATE5
+label / local GATE5 at 132.08,224.79 net /GATE5
+label / local GATE6 at 73.66,288.29 net /GATE6
+label / local GATE6 at 101.6,270.51 net /GATE6
+label / local GATE6 at 127,276.86 net /GATE6
+label / local GATE6 at 157.48,276.86 net /GATE6
+label / local GATE7 at 73.66,339.09 net /GATE7
+label / local GATE7 at 99.06,325.12 net /GATE7
+label / local GATE7 at 129.54,325.12 net /GATE7
+label / local GATE8 at 40.64,383.54 net /GATE8
+label / local GATE8 at 71.12,373.38 net /GATE8
+label / local GATE8 at 101.6,373.38 net /GATE8
+label / local OUT5 at 40.64,236.22 net /OUT5
+label / local OUT5 at 71.12,236.22 net /OUT5
+label / local OUT5 at 218.44,224.79 net /OUT5
+label / local PULL5 at 132.08,242.57 net /PULL5
+label / local PULL5 at 157.48,236.22 net /PULL5
+label / local PWM1 at 40.64,43.18 net /PWM1
+label / local PWM1 at 40.64,93.98 net /PWM1
+label / local PWM1 at 40.64,187.96 net /PWM1
+label / local PWM1 at 40.64,281.94 net /PWM1
+label / local PWM1 at 40.64,330.2 net /PWM1
+label / local PWM1 at 40.64,378.46 net /PWM1
+label / local PWM3 at 40.64,96.52 net /PWM3
+label / local PWM3 at 43.18,137.16 net /PWM3
+label / local PWM3 at 76.2,137.16 net /PWM3
+label / local STAGE3 at 43.18,139.7 net /STAGE3
+label / local STAGE3 at 76.2,139.7 net /STAGE3
+label / local STAGE3 at 109.22,133.35 net /STAGE3
+label / local SW1 at 99.06,43.18 net /SW1
+label / local SW1 at 129.54,43.18 net /SW1
+label / local SW1 at 162.56,49.53 net /SW1
+label / local SW2 at 71.12,91.44 net /SW2
+label / local SW2 at 101.6,91.44 net /SW2
+label / local SW2 at 162.56,100.33 net /SW2
+label / local SW3 at 134.62,142.24 net /SW3
+label / local SW3 at 165.1,142.24 net /SW3
+label / local SW3 at 198.12,151.13 net /SW3
+label / local SW4 at 129.54,187.96 net /SW4
+label / local SW4 at 162.56,187.96 net /SW4
+label / local SW4 at 195.58,196.85 net /SW4
+label / local SW6 at 127,281.94 net /SW6
+label / local SW6 at 157.48,281.94 net /SW6
+label / local SW6 at 190.5,288.29 net /SW6
+label / local SW7A at 99.06,330.2 net /SW7A
+label / local SW7A at 162.56,339.09 net /SW7A
+label / local SW7B at 129.54,330.2 net /SW7B
+label / local SW7B at 190.5,339.09 net /SW7B
+label / local SW8 at 71.12,378.46 net /SW8
+label / local SW8 at 101.6,378.46 net /SW8
+label / local SW8 at 134.62,387.35 net /SW8
+label / power +3V3 at 40.64,86.36 net +3V3
+label / power +3V3 at 160.02,375.92 net +3V3
+label / power +3V3 at 220.98,369.57 net +3V3
+label / power +12V at 40.64,38.1 net +12V
+label / power +12V at 40.64,182.88 net +12V
+label / power +12V at 40.64,233.68 net +12V
+label / power +12V at 40.64,276.86 net +12V
+label / power +12V at 40.64,325.12 net +12V
+label / power +12V at 40.64,373.38 net +12V
+label / power +12V at 43.18,142.24 net +12V
+label / power +12V at 71.12,233.68 net +12V
+label / power +12V at 104.14,242.57 net +12V
+label / power +12V at 134.62,369.57 net +12V
+label / power +12V at 160.02,373.38 net +12V
+label / power +12V at 162.56,31.75 net +12V
+label / power +12V at 162.56,82.55 net +12V
+label / power +12V at 162.56,321.31 net +12V
+label / power +12V at 190.5,270.51 net +12V
+label / power +12V at 190.5,321.31 net +12V
+label / power +12V at 193.04,369.57 net +12V
+label / power +12V at 195.58,179.07 net +12V
+label / power +12V at 198.12,133.35 net +12V
+label / power +12V at 248.92,369.57 net +12V
+label / power +12V at 276.86,369.57 net +12V
+label / power +12V at 304.8,369.57 net +12V
+label / power +12V at 332.74,369.57 net +12V
+label / power GND at 40.64,40.64 net GND
+label / power GND at 40.64,45.72 net GND
+label / power GND at 40.64,88.9 net GND
+label / power GND at 40.64,185.42 net GND
+label / power GND at 40.64,190.5 net GND
+label / power GND at 40.64,279.4 net GND
+label / power GND at 40.64,284.48 net GND
+label / power GND at 40.64,327.66 net GND
+label / power GND at 40.64,332.74 net GND
+label / power GND at 40.64,375.92 net GND
+label / power GND at 40.64,381 net GND
+label / power GND at 71.12,88.9 net GND
+label / power GND at 71.12,375.92 net GND
+label / power GND at 76.2,142.24 net GND
+label / power GND at 99.06,40.64 net GND
+label / power GND at 99.06,327.66 net GND
+label / power GND at 101.6,88.9 net GND
+label / power GND at 101.6,288.29 net GND
+label / power GND at 101.6,375.92 net GND
+label / power GND at 127,279.4 net GND
+label / power GND at 129.54,40.64 net GND
+label / power GND at 129.54,185.42 net GND
+label / power GND at 129.54,327.66 net GND
+label / power GND at 134.62,100.33 net GND
+label / power GND at 134.62,139.7 net GND
+label / power GND at 157.48,233.68 net GND
+label / power GND at 157.48,279.4 net GND
+label / power GND at 160.02,378.46 net GND
+label / power GND at 162.56,185.42 net GND
+label / power GND at 165.1,139.7 net GND
+label / power GND at 190.5,242.57 net GND
+label / power GND at 193.04,387.35 net GND
+label / power GND at 218.44,242.57 net GND
+label / power GND at 220.98,387.35 net GND
+label / power GND at 248.92,387.35 net GND
+label / power GND at 276.86,387.35 net GND
+label / power GND at 304.8,387.35 net GND
+label / power GND at 332.74,387.35 net GND
+nc / at 45.72,99.06 pin U2 6
+net +3V3 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net +12V kind power
+net /DRV1 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /DRV1 kind named
+net /DRV4 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /DRV4 kind named
+net /DRV6 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /DRV6 kind named
+net /DRV7 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /DRV7 kind named
+net /EN5 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /EN5 kind named
+net /GATE1 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE2 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /GATE3 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE3 kind named
+net /GATE4A class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE4A kind named
+net /GATE4B class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE4B kind named
+net /GATE5 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE5 kind named
+net /GATE6 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE6 kind named
+net /GATE7 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE7 kind named
+net /GATE8 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /GATE8 kind named
+net /OUT5 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /OUT5 kind named
+net /PULL5 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /PULL5 kind named
+net /PWM1 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /PWM1 kind named
+net /PWM3 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /PWM3 kind named
+net /STAGE3 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /STAGE3 kind named
+net /SW1 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW1 kind named
+net /SW2 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW2 kind named
+net /SW3 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW3 kind named
+net /SW4 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW4 kind named
+net /SW6 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW6 kind named
+net /SW7A class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW7A kind named
+net /SW7B class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW7B kind named
+net /SW8 class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net /SW8 kind named
+net GND class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U2-PA3-Pad6) class = Default @ sch drv-23_parallel_gates.kicad_sch note "effective net class"
+net unconnected-(U2-PA3-Pad6) kind unconnected
+part C1 field Value = 10n @ sch drv-23_parallel_gates.kicad_sch
+part C1 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C1 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C1 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C1 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid d230014e-0000-4000-8000-000000000000 line 874 at 101.6,279.4 rot 0
+part C1 value = text 10n @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C2 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C2 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C2 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C2 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid d23001f7-0000-4000-8000-000000000000 line 1253 at 193.04,378.46 rot 0
+part C2 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C3 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C3 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C3 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C3 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid d2300200-0000-4000-8000-000000000000 line 1280 at 220.98,378.46 rot 0
+part C3 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C4 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C4 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C4 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C4 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid d2300209-0000-4000-8000-000000000000 line 1307 at 248.92,378.46 rot 0
+part C4 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C5 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C5 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C5 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C5 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C5 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid d2300212-0000-4000-8000-000000000000 line 1334 at 276.86,378.46 rot 0
+part C5 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C6 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C6 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C6 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C6 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C6 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid d230021b-0000-4000-8000-000000000000 line 1361 at 304.8,378.46 rot 0
+part C6 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part C7 field Value = 1u @ sch drv-23_parallel_gates.kicad_sch
+part C7 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part C7 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part C7 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part C7 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid d2300224-0000-4000-8000-000000000000 line 1388 at 332.74,378.46 rot 0
+part C7 value = text 1u @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J1 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J1 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J1 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J1 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J1 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J1 unit 1 sheet / uuid d2300033-0000-4000-8000-000000000000 line 267 at 162.56,40.64 rot 0
+part J1 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J2 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J2 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J2 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J2 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J2 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J2 unit 1 sheet / uuid d230006e-0000-4000-8000-000000000000 line 392 at 162.56,91.44 rot 0
+part J2 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J3 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J3 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J3 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J3 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J3 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J3 unit 1 sheet / uuid d23000aa-0000-4000-8000-000000000000 line 518 at 198.12,142.24 rot 0
+part J3 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J4 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J4 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J4 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J4 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J4 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J4 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J4 unit 1 sheet / uuid d23000ea-0000-4000-8000-000000000000 line 654 at 195.58,187.96 rot 0
+part J4 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J5 field Value = Output @ sch drv-23_parallel_gates.kicad_sch
+part J5 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J5 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J5 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J5 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J5 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J5 unit 1 sheet / uuid d230012b-0000-4000-8000-000000000000 line 797 at 218.44,233.68 rot 0
+part J5 value = text Output @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J6 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J6 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J6 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J6 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J6 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J6 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J6 unit 1 sheet / uuid d230016c-0000-4000-8000-000000000000 line 940 at 190.5,279.4 rot 0
+part J6 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J7 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J7 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J7 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J7 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J7 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J7 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J7 unit 1 sheet / uuid d23001a5-0000-4000-8000-000000000000 line 1063 at 162.56,330.2 rot 0
+part J7 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J8 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J8 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J8 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J8 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J8 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J8 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J8 unit 1 sheet / uuid d23001ad-0000-4000-8000-000000000000 line 1083 at 190.5,330.2 rot 0
+part J8 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J9 field Value = Load @ sch drv-23_parallel_gates.kicad_sch
+part J9 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J9 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J9 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J9 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J9 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J9 unit 1 sheet / uuid d23001df-0000-4000-8000-000000000000 line 1193 at 134.62,378.46 rot 0
+part J9 value = text Load @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part J10 field Value = Supply @ sch drv-23_parallel_gates.kicad_sch
+part J10 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part J10 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part J10 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part J10 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part J10 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J10 unit 1 sheet / uuid d23001e7-0000-4000-8000-000000000000 line 1213 at 175.26,378.46 rot 0
+part J10 value = text Supply @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q1 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q1 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q1 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid d230001d-0000-4000-8000-000000000000 line 221 at 111.76,40.64 rot 0
+part Q1 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q2 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q2 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q2 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid d2300028-0000-4000-8000-000000000000 line 244 at 142.24,40.64 rot 0
+part Q2 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q3 field Value = AO3400A @ sch drv-23_parallel_gates.kicad_sch
+part Q3 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q3 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid d2300050-0000-4000-8000-000000000000 line 326 at 83.82,88.9 rot 0
+part Q3 value = text AO3400A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q4 field Value = AO3400A @ sch drv-23_parallel_gates.kicad_sch
+part Q4 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q4 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q4 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q4 unit 1 sheet / uuid d230005b-0000-4000-8000-000000000000 line 349 at 114.3,88.9 rot 0
+part Q4 value = text AO3400A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q5 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q5 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q5 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q5 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q5 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q5 unit 1 sheet / uuid d2300094-0000-4000-8000-000000000000 line 472 at 147.32,139.7 rot 0
+part Q5 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q6 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q6 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q6 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q6 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q6 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q6 unit 1 sheet / uuid d230009f-0000-4000-8000-000000000000 line 495 at 177.8,139.7 rot 0
+part Q6 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q7 field Value = BC817 @ sch drv-23_parallel_gates.kicad_sch
+part Q7 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q7 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q7 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q7 lib Transistor_BJT:Q_NPN_BEC sheet / symbol Transistor_BJT:Q_NPN_BEC
+part Q7 unit 1 sheet / uuid d2300077-0000-4000-8000-000000000000 line 413 at 55.88,144.78 rot 0
+part Q7 value = text BC817 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q8 field Value = BC807 @ sch drv-23_parallel_gates.kicad_sch
+part Q8 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q8 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q8 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q8 lib Transistor_BJT:Q_PNP_BEC sheet / symbol Transistor_BJT:Q_PNP_BEC
+part Q8 unit 1 sheet / uuid d2300082-0000-4000-8000-000000000000 line 436 at 88.9,144.78 rot 0
+part Q8 value = text BC807 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q9 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q9 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q9 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q9 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q9 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q9 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q9 unit 1 sheet / uuid d23000d4-0000-4000-8000-000000000000 line 608 at 142.24,185.42 rot 0
+part Q9 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q10 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q10 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q10 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q10 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q10 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q10 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q10 unit 1 sheet / uuid d23000df-0000-4000-8000-000000000000 line 631 at 175.26,185.42 rot 0
+part Q10 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q11 field Value = SI7461DP @ sch drv-23_parallel_gates.kicad_sch
+part Q11 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q11 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q11 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q11 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q11 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q11 unit 1 sheet / uuid d23000f3-0000-4000-8000-000000000000 line 675 at 53.34,233.68 rot 0
+part Q11 value = text SI7461DP @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q12 field Value = SI7461DP @ sch drv-23_parallel_gates.kicad_sch
+part Q12 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q12 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q12 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q12 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q12 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q12 unit 1 sheet / uuid d23000fe-0000-4000-8000-000000000000 line 698 at 83.82,233.68 rot 0
+part Q12 value = text SI7461DP @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q13 field Value = 2N7002 @ sch drv-23_parallel_gates.kicad_sch
+part Q13 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q13 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q13 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q13 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q13 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q13 unit 1 sheet / uuid d2300118-0000-4000-8000-000000000000 line 754 at 170.18,233.68 rot 0
+part Q13 value = text 2N7002 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q14 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q14 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q14 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q14 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q14 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q14 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q14 unit 1 sheet / uuid d2300156-0000-4000-8000-000000000000 line 894 at 139.7,279.4 rot 0
+part Q14 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q15 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q15 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q15 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q15 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q15 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q15 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q15 unit 1 sheet / uuid d2300161-0000-4000-8000-000000000000 line 917 at 170.18,279.4 rot 0
+part Q15 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q16 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q16 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q16 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q16 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q16 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q16 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q16 unit 1 sheet / uuid d230018f-0000-4000-8000-000000000000 line 1017 at 111.76,327.66 rot 0
+part Q16 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q17 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q17 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q17 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q17 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q17 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q17 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q17 unit 1 sheet / uuid d230019a-0000-4000-8000-000000000000 line 1040 at 142.24,327.66 rot 0
+part Q17 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q18 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q18 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q18 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q18 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q18 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q18 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q18 unit 1 sheet / uuid d23001c9-0000-4000-8000-000000000000 line 1147 at 83.82,375.92 rot 0
+part Q18 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part Q19 field Value = IRLZ44N @ sch drv-23_parallel_gates.kicad_sch
+part Q19 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part Q19 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part Q19 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q19 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part Q19 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q19 unit 1 sheet / uuid d23001d4-0000-4000-8000-000000000000 line 1170 at 114.3,375.92 rot 0
+part Q19 value = text IRLZ44N @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R1 field Value = 10 @ sch drv-23_parallel_gates.kicad_sch
+part R1 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R1 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R1 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d2300016-0000-4000-8000-000000000000 line 208 at 73.66,40.64 rot 0
+part R1 value = text 10 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R2 field Value = 100k @ sch drv-23_parallel_gates.kicad_sch
+part R2 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R2 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R2 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d2300066-0000-4000-8000-000000000000 line 372 at 134.62,91.44 rot 0
+part R2 value = text 100k @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R3 field Value = 4.7 @ sch drv-23_parallel_gates.kicad_sch
+part R3 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R3 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R3 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d230008d-0000-4000-8000-000000000000 line 459 at 109.22,142.24 rot 0
+part R3 value = text 4.7 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R4 field Value = 10 @ sch drv-23_parallel_gates.kicad_sch
+part R4 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R4 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R4 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d23000c6-0000-4000-8000-000000000000 line 582 at 73.66,187.96 rot 0
+part R4 value = text 10 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R5 field Value = 10 @ sch drv-23_parallel_gates.kicad_sch
+part R5 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R5 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R5 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R5 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid d23000cd-0000-4000-8000-000000000000 line 595 at 101.6,187.96 rot 0
+part R5 value = text 10 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch drv-23_parallel_gates.kicad_sch
+part R6 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R6 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R6 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R6 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid d2300109-0000-4000-8000-000000000000 line 721 at 104.14,233.68 rot 0
+part R6 value = text 100k @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch drv-23_parallel_gates.kicad_sch
+part R7 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R7 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R7 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R7 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d2300111-0000-4000-8000-000000000000 line 741 at 132.08,233.68 rot 0
+part R7 value = text 10k @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R8 field Value = 100k @ sch drv-23_parallel_gates.kicad_sch
+part R8 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R8 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R8 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R8 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d2300123-0000-4000-8000-000000000000 line 777 at 190.5,233.68 rot 0
+part R8 value = text 100k @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R9 field Value = 470 @ sch drv-23_parallel_gates.kicad_sch
+part R9 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R9 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R9 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R9 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid d2300147-0000-4000-8000-000000000000 line 861 at 73.66,279.4 rot 0
+part R9 value = text 470 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part R10 field Value = 10 @ sch drv-23_parallel_gates.kicad_sch
+part R10 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part R10 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part R10 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part R10 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid d2300188-0000-4000-8000-000000000000 line 1004 at 73.66,330.2 rot 0
+part R10 value = text 10 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U1 field Value = UCC27517A @ sch drv-23_parallel_gates.kicad_sch
+part U1 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U1 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U1 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U1 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U1 unit 1 sheet / uuid d2300003-0000-4000-8000-000000000000 line 165 at 66.04,43.18 rot 0
+part U1 value = text UCC27517A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U2 field Value = STM32G031 @ sch drv-23_parallel_gates.kicad_sch
+part U2 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U2 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U2 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U2 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U2 lib MCU_ST_STM32G0:MCU_IO4_Test sheet / symbol MCU_ST_STM32G0:MCU_IO4_Test
+part U2 unit 1 sheet / uuid d230003c-0000-4000-8000-000000000000 line 288 at 53.34,88.9 rot 0
+part U2 value = text STM32G031 @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U3 field Value = UCC27517A @ sch drv-23_parallel_gates.kicad_sch
+part U3 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U3 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U3 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U3 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U3 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U3 unit 1 sheet / uuid d23000b3-0000-4000-8000-000000000000 line 539 at 66.04,187.96 rot 0
+part U3 value = text UCC27517A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U4 field Value = UCC27517A @ sch drv-23_parallel_gates.kicad_sch
+part U4 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U4 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U4 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U4 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U4 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U4 unit 1 sheet / uuid d2300134-0000-4000-8000-000000000000 line 818 at 66.04,281.94 rot 0
+part U4 value = text UCC27517A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U5 field Value = UCC27517A @ sch drv-23_parallel_gates.kicad_sch
+part U5 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U5 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U5 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U5 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U5 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U5 unit 1 sheet / uuid d2300175-0000-4000-8000-000000000000 line 961 at 66.04,330.2 rot 0
+part U5 value = text UCC27517A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+part U6 field Value = UCC27517A @ sch drv-23_parallel_gates.kicad_sch
+part U6 flag dnp = no @ sch drv-23_parallel_gates.kicad_sch
+part U6 flag exclude_from_sim = no @ sch drv-23_parallel_gates.kicad_sch
+part U6 flag in_bom = yes @ sch drv-23_parallel_gates.kicad_sch
+part U6 flag on_board = yes @ sch drv-23_parallel_gates.kicad_sch
+part U6 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U6 unit 1 sheet / uuid d23001b6-0000-4000-8000-000000000000 line 1104 at 66.04,378.46 rot 0
+part U6 value = text UCC27517A @ sch drv-23_parallel_gates.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /GATE6
+pin C1 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C2 1 name "" unit 1 net +12V
+pin C2 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C3 1 name "" unit 1 net +3V3
+pin C3 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C4 1 name "" unit 1 net +12V
+pin C4 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C5 1 name "" unit 1 net +12V
+pin C5 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C6 1 name "" unit 1 net +12V
+pin C6 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C7 1 name "" unit 1 net +12V
+pin C7 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /SW1
+pin J1 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +12V
+pin J2 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /SW2
+pin J2 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +12V
+pin J3 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /SW3
+pin J3 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J4 1 name Pin_1 unit 1 net +12V
+pin J4 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /SW4
+pin J4 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /OUT5
+pin J5 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J6 1 name Pin_1 unit 1 net +12V
+pin J6 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /SW6
+pin J6 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J7 1 name Pin_1 unit 1 net +12V
+pin J7 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J7 2 name Pin_2 unit 1 net /SW7A
+pin J7 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J8 1 name Pin_1 unit 1 net +12V
+pin J8 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J8 2 name Pin_2 unit 1 net /SW7B
+pin J8 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J9 1 name Pin_1 unit 1 net +12V
+pin J9 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J9 2 name Pin_2 unit 1 net /SW8
+pin J9 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J10 1 name Pin_1 unit 1 net +12V
+pin J10 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J10 2 name Pin_2 unit 1 net +3V3
+pin J10 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J10 3 name Pin_3 unit 1 net GND
+pin J10 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin J10 4 name Pin_4 unit 1 net /EN5
+pin J10 4 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q1 1 name G unit 1 net /GATE1
+pin Q1 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q1 3 name D unit 1 net /SW1
+pin Q1 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q2 1 name G unit 1 net /GATE1
+pin Q2 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q2 3 name D unit 1 net /SW1
+pin Q2 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q3 1 name G unit 1 net /GATE2
+pin Q3 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q3 3 name D unit 1 net /SW2
+pin Q3 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q4 1 name G unit 1 net /GATE2
+pin Q4 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q4 2 name S unit 1 net GND
+pin Q4 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q4 3 name D unit 1 net /SW2
+pin Q4 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q5 1 name G unit 1 net /GATE3
+pin Q5 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q5 2 name S unit 1 net GND
+pin Q5 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q5 3 name D unit 1 net /SW3
+pin Q5 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q6 1 name G unit 1 net /GATE3
+pin Q6 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q6 2 name S unit 1 net GND
+pin Q6 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q6 3 name D unit 1 net /SW3
+pin Q6 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q7 1 name B unit 1 net /PWM3
+pin Q7 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q7 2 name E unit 1 net /STAGE3
+pin Q7 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q7 3 name C unit 1 net +12V
+pin Q7 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q8 1 name B unit 1 net /PWM3
+pin Q8 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q8 2 name E unit 1 net /STAGE3
+pin Q8 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q8 3 name C unit 1 net GND
+pin Q8 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q9 1 name G unit 1 net /GATE4A
+pin Q9 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q9 2 name S unit 1 net GND
+pin Q9 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q9 3 name D unit 1 net /SW4
+pin Q9 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q10 1 name G unit 1 net /GATE4B
+pin Q10 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q10 2 name S unit 1 net GND
+pin Q10 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q10 3 name D unit 1 net /SW4
+pin Q10 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q11 1 name G unit 1 net /GATE5
+pin Q11 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q11 2 name S unit 1 net +12V
+pin Q11 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q11 3 name D unit 1 net /OUT5
+pin Q11 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q12 1 name G unit 1 net /GATE5
+pin Q12 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q12 2 name S unit 1 net +12V
+pin Q12 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q12 3 name D unit 1 net /OUT5
+pin Q12 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q13 1 name G unit 1 net /EN5
+pin Q13 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q13 2 name S unit 1 net GND
+pin Q13 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q13 3 name D unit 1 net /PULL5
+pin Q13 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q14 1 name G unit 1 net /GATE6
+pin Q14 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q14 2 name S unit 1 net GND
+pin Q14 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q14 3 name D unit 1 net /SW6
+pin Q14 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q15 1 name G unit 1 net /GATE6
+pin Q15 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q15 2 name S unit 1 net GND
+pin Q15 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q15 3 name D unit 1 net /SW6
+pin Q15 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q16 1 name G unit 1 net /GATE7
+pin Q16 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q16 2 name S unit 1 net GND
+pin Q16 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q16 3 name D unit 1 net /SW7A
+pin Q16 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q17 1 name G unit 1 net /GATE7
+pin Q17 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q17 2 name S unit 1 net GND
+pin Q17 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q17 3 name D unit 1 net /SW7B
+pin Q17 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q18 1 name G unit 1 net /GATE8
+pin Q18 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q18 2 name S unit 1 net GND
+pin Q18 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q18 3 name D unit 1 net /SW8
+pin Q18 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q19 1 name G unit 1 net /GATE8
+pin Q19 1 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin Q19 2 name S unit 1 net GND
+pin Q19 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin Q19 3 name D unit 1 net /SW8
+pin Q19 3 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R1 1 name "" unit 1 net /DRV1
+pin R1 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R1 2 name "" unit 1 net /GATE1
+pin R1 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R2 1 name "" unit 1 net /GATE2
+pin R2 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R3 1 name "" unit 1 net /STAGE3
+pin R3 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R3 2 name "" unit 1 net /GATE3
+pin R3 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R4 1 name "" unit 1 net /DRV4
+pin R4 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R4 2 name "" unit 1 net /GATE4A
+pin R4 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R5 1 name "" unit 1 net /DRV4
+pin R5 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R5 2 name "" unit 1 net /GATE4B
+pin R5 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R6 1 name "" unit 1 net /GATE5
+pin R6 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R6 2 name "" unit 1 net +12V
+pin R6 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R7 1 name "" unit 1 net /GATE5
+pin R7 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R7 2 name "" unit 1 net /PULL5
+pin R7 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R8 1 name "" unit 1 net /EN5
+pin R8 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R8 2 name "" unit 1 net GND
+pin R8 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R9 1 name "" unit 1 net /DRV6
+pin R9 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R9 2 name "" unit 1 net /GATE6
+pin R9 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R10 1 name "" unit 1 net /DRV7
+pin R10 1 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin R10 2 name "" unit 1 net /GATE7
+pin R10 2 type = passive @ sch drv-23_parallel_gates.kicad_sch
+pin U1 1 name VDD unit 1 net +12V
+pin U1 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U1 3 name IN+ unit 1 net /PWM1
+pin U1 3 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U1 4 name IN- unit 1 net GND
+pin U1 4 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U1 5 name OUT unit 1 net /DRV1
+pin U1 5 type = output @ sch drv-23_parallel_gates.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U2 2 name VSS unit 1 net GND
+pin U2 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U2 3 name PA0 unit 1 net /GATE2
+pin U2 3 type = bidirectional @ sch drv-23_parallel_gates.kicad_sch
+pin U2 4 name PA1 unit 1 net /PWM1
+pin U2 4 type = bidirectional @ sch drv-23_parallel_gates.kicad_sch
+pin U2 5 name PA2 unit 1 net /PWM3
+pin U2 5 type = bidirectional @ sch drv-23_parallel_gates.kicad_sch
+pin U2 6 name PA3 unit 1 nc net unconnected-(U2-PA3-Pad6)
+pin U2 6 type = bidirectional @ sch drv-23_parallel_gates.kicad_sch
+pin U3 1 name VDD unit 1 net +12V
+pin U3 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U3 3 name IN+ unit 1 net /PWM1
+pin U3 3 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U3 4 name IN- unit 1 net GND
+pin U3 4 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U3 5 name OUT unit 1 net /DRV4
+pin U3 5 type = output @ sch drv-23_parallel_gates.kicad_sch
+pin U4 1 name VDD unit 1 net +12V
+pin U4 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U4 3 name IN+ unit 1 net /PWM1
+pin U4 3 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U4 4 name IN- unit 1 net GND
+pin U4 4 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U4 5 name OUT unit 1 net /DRV6
+pin U4 5 type = output @ sch drv-23_parallel_gates.kicad_sch
+pin U5 1 name VDD unit 1 net +12V
+pin U5 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U5 3 name IN+ unit 1 net /PWM1
+pin U5 3 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U5 4 name IN- unit 1 net GND
+pin U5 4 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U5 5 name OUT unit 1 net /DRV7
+pin U5 5 type = output @ sch drv-23_parallel_gates.kicad_sch
+pin U6 1 name VDD unit 1 net +12V
+pin U6 1 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch drv-23_parallel_gates.kicad_sch
+pin U6 3 name IN+ unit 1 net /PWM1
+pin U6 3 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U6 4 name IN- unit 1 net GND
+pin U6 4 type = input @ sch drv-23_parallel_gates.kicad_sch
+pin U6 5 name OUT unit 1 net /GATE8
+pin U6 5 type = output @ sch drv-23_parallel_gates.kicad_sch
+sheet / name "" file drv-23_parallel_gates.kicad_sch uuid /
+source file drv-23_parallel_gates.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:Screw_Terminal_01x02 description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Reference J
+symbol Connector:Screw_Terminal_01x02 field Value Screw_Terminal_01x02
+symbol Connector:Screw_Terminal_01x02 hash 8d7f0f4e77ca8972
+symbol Connector:Screw_Terminal_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Screw_Terminal_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Screw_Terminal_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 3d4317adeefc598f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Driver_FET:UCC27517A description "Single-channel low-side gate driver"
+symbol Driver_FET:UCC27517A field Description "Single-channel low-side gate driver"
+symbol Driver_FET:UCC27517A field Reference U
+symbol Driver_FET:UCC27517A field Value UCC27517A
+symbol Driver_FET:UCC27517A hash a4493601dd630c9b
+symbol Driver_FET:UCC27517A pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Driver_FET:UCC27517A pin 2 unit 1 body 1 name GND type power_in style line
+symbol Driver_FET:UCC27517A pin 3 unit 1 body 1 name IN+ type input style line
+symbol Driver_FET:UCC27517A pin 4 unit 1 body 1 name IN- type input style line
+symbol Driver_FET:UCC27517A pin 5 unit 1 body 1 name OUT type output style line
+symbol Driver_FET:UCC27517A units 1
+symbol MCU_ST_STM32G0:MCU_IO4_Test description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Reference U
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Value MCU_IO4_Test
+symbol MCU_ST_STM32G0:MCU_IO4_Test hash 383289d54696f349
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test units 1
+symbol Transistor_BJT:Q_NPN_BEC description "NPN transistor"
+symbol Transistor_BJT:Q_NPN_BEC field Description "NPN transistor"
+symbol Transistor_BJT:Q_NPN_BEC field Reference Q
+symbol Transistor_BJT:Q_NPN_BEC field Value Q_NPN_BEC
+symbol Transistor_BJT:Q_NPN_BEC hash 87cb8149e9d3b080
+symbol Transistor_BJT:Q_NPN_BEC pin 1 unit 1 body 1 name B type input style line
+symbol Transistor_BJT:Q_NPN_BEC pin 2 unit 1 body 1 name E type passive style line
+symbol Transistor_BJT:Q_NPN_BEC pin 3 unit 1 body 1 name C type passive style line
+symbol Transistor_BJT:Q_NPN_BEC units 1
+symbol Transistor_BJT:Q_PNP_BEC description "PNP transistor"
+symbol Transistor_BJT:Q_PNP_BEC field Description "PNP transistor"
+symbol Transistor_BJT:Q_PNP_BEC field Reference Q
+symbol Transistor_BJT:Q_PNP_BEC field Value Q_PNP_BEC
+symbol Transistor_BJT:Q_PNP_BEC hash 9074e25b10659d7c
+symbol Transistor_BJT:Q_PNP_BEC pin 1 unit 1 body 1 name B type input style line
+symbol Transistor_BJT:Q_PNP_BEC pin 2 unit 1 body 1 name E type passive style line
+symbol Transistor_BJT:Q_PNP_BEC pin 3 unit 1 body 1 name C type passive style line
+symbol Transistor_BJT:Q_PNP_BEC units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

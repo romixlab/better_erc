@@ -1,0 +1,10 @@
+[docs]
+PTS815 = "Littelfuse C&K PTS815 series, revised 3 February 2026"
+
+[[part]]
+name = "PTS815"
+match = ["PTS815*"]
+
+[part.joined_pads]
+groups = [["1", "2"], ["3", "4"]]
+doc = "PTS815 circuit diagram p. 1"

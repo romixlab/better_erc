@@ -1,0 +1,122 @@
+# What better_erc finds on seq-12_reset_of_nothing.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board seq-12_reset_of_nothing"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /NRST_D", "pin U1.3"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /NRST_F", "pin U8.3"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /NRST_G", "pin U9.3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U8", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U8"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U9"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /GATE_E", "pin U5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J2.1"]
+
+[[finding]]
+check = "SEQ-12"
+subjects = ["part U2"]
+
+[[finding]]
+check = "SEQ-12"
+subjects = ["part U3"]
+
+[[finding]]
+check = "SEQ-12"
+subjects = ["part U6", "pin U6.4"]
+confidence = "candidate"
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /NRST_D"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /NRST_F"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /NRST_G"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /NRST_C", "pin U3.1"]

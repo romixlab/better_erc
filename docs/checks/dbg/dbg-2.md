@@ -43,6 +43,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 22-100 Ω in SWCLK and SWDIO (TCK, TMS, TDI, TDO) near the MCU; NRST and VTref without one
 ```
 
-DBG-2 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `bom-7_bring_up_parts`, `boot-4_ignored_boot_pin`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `dbg-17_swd_without_reset`, `dbg-1_swd_not_connected`, `dbg-21_jtag_pulls`, `dbg-22_swd_pulls`, `err-1_mcu_errata`, `eth-10_power_class`, `io-10_internal_pulls`, `lib-7_hidden_reset_function`.
+DBG-2 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `bom-7_bring_up_parts`, `boot-4_ignored_boot_pin`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `dbg-17_swd_without_reset`, `dbg-1_swd_not_connected`, `dbg-21_jtag_pulls`, `dbg-22_swd_pulls`, `dbg-25_two_hosts`, `dbg-26_jtag_chains`, `dbg-26_jtag_voltages`, `dbg-27_jtag_enable_level`, `dbg-28_debug_line_capacitors`, `dbg-28_shared_debug_lines`, `err-1_mcu_errata`, `eth-10_power_class`, `io-10_internal_pulls`, `lib-7_hidden_reset_function`.
 
 <!-- berc:generated-end -->

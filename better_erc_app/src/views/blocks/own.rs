@@ -17,7 +17,7 @@ use better_erc::model::{BoardId, PartId, SheetId, Subject, natural_cmp};
 use better_erc::workspace::query::{Block, BlockDiagram, BlockKind, LeftoverReason, Named};
 use better_erc::workspace::{Item, ItemRef, ProjectName, Snapshot};
 use egui::{Align, Button, Context, Id, Key, Layout, Modifiers, ScrollArea, Ui};
-use egui::{WidgetInfo, WidgetType};
+use egui::{Role, WidgetInfo};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -67,7 +67,7 @@ pub(super) fn section(
 
 /// Shows the dialog of the draft that was `asked` for, or of the one that is open
 fn dialog(ui: &Ui, known: &[Known<'_>], asked: Option<Draft>, out: &mut Vec<Request>) {
-    let id = Id::new("block of the project file");
+    let id = Id::unique("block of the project file");
     let openings = id.with("openings");
     let draft = match asked {
         Some(draft) => {
@@ -190,7 +190,7 @@ impl<'a> Known<'a> {
 
     /// Where the generation of the project is kept that the last edit was asked for
     fn sent(&self) -> Id {
-        Id::new(("block sent", self.project()))
+        Id::unique(("block sent", self.project()))
     }
 
     /// Asks for `edits` of the project file, and has every control off until it is read again
@@ -208,7 +208,7 @@ impl<'a> Known<'a> {
     /// What is selected, looked up again only for another selection or load
     fn picked(&self, ctx: &Context, focus: &Focus) -> Arc<Picked> {
         type Kept = (Arc<BTreeSet<ItemRef>>, u64, Arc<Picked>);
-        let id = Id::new(("block picked", self.project()));
+        let id = Id::unique(("block picked", self.project()));
         let generation = self.snapshot.generation;
         if let Some((selection, of, picked)) = ctx.data(|d| d.get_temp::<Kept>(id))
             && Arc::ptr_eq(&selection, &focus.selection)
@@ -820,7 +820,7 @@ impl Draft {
                 // The panel under the dialog has rows of these names
                 choice.widget_info(|| {
                     let name = format!("Kind: {name}");
-                    WidgetInfo::selected(WidgetType::SelectableLabel, true, is_chosen, name)
+                    WidgetInfo::selected(Role::Button, true, is_chosen, name)
                 });
                 if choice.on_hover_text(help).clicked() {
                     self.def.kind = kind;

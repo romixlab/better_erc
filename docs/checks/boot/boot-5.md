@@ -6,13 +6,13 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12 |
 
-**Missing:** boot pins of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E.
+**Missing:** boot pins of MCUs other than STM32, RP2350, ESP32-WROOM-32E, ESP32-S3, ESP32-C3 and ESP32-C6.
 
 **Data it needs:** graph, part classes, rails, pin roles, boot pins, signal following, project file: intent.field_updatable.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The BOOT0 pin of STM32 MCUs that read it with the option bytes as delivered and QSPI_SS of the RP2350 (vendor pin data), IO0 of the ESP32-WROOM-32E (part data), with everything on their nets. Only for a project file that sets `field_updatable = true` under `[intent]`.
+**Looks at.** The BOOT0 pin of STM32 MCUs that read it with the option bytes as delivered and QSPI_SS of the RP2350 (vendor pin data), IO0 of the ESP32-WROOM-32E and the ESP32-S3, IO9 of the ESP32-C3 and ESP32-C6 (part data), with everything on their nets. Only for a project file that sets `field_updatable = true` under `[intent]`.
 
 **What it catches.** A controller with a ROM bootloader whose entry condition (a boot pin, QSPI_SS low, GPIO0 low) cannot be reached from outside: no button, no jumper, no header pin, no test pad.
 

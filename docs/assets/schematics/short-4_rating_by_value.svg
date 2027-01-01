@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="179.93mm" height="50.87mm" viewBox="1868 2006 17993 5087" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#C8141C;stroke-width:15.24}.f{fill:#FCF3F4;stroke:none}.g{fill:#6E6E6E;text-anchor:middle}.h{fill:#1A1A1A}</style>
+<defs>
+<g id="a">
+<path class="e" d="M0 0v127h127l-127 127-127-127h127"/>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="445" class="d">GND</text>
+</g>
+</g>
+<g id="c">
+<path class="e" d="M0 0v-127h-76l76-127 76 127h-76"/>
+</g>
+<g id="d">
+<g transform="scale(1.15 1)">
+<text x="0" y="-317" class="d">+12V</text>
+</g>
+</g>
+<g id="e">
+<path class="b" d="M0 0h-381"/>
+<g transform="scale(1.15 1)">
+<text x="-165" y="-36" class="g">1</text>
+</g>
+</g>
+<g id="f">
+<path class="b" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="-952" class="d">+12V</text>
+</g>
+</g>
+</defs>
+<g class="f">
+<path d="M2873 3873h254v508h-254z"/>
+<path d="M2873 5873h254v508h-254z"/>
+</g>
+<path class="a" d="M18398 4246h203v508h-203zm-10500 0h203v508h-203zM2873 3873h254v508h-254zm13025 373h203v508h-203zM2873 5873h254v508h-254z"/>
+<path class="b" d="M18500 4246v-127m0 635v127M8000 4246v-127m0 635v127M2873 4254h-381m13508-8v-127m0 635v127M2873 6254h-381m381 0h-381M18500 4246v-127m-2500 127v-127m0 635v127M2873 4254h-381m5508-8v-127"/>
+<use href="#a" x="8000" y="4881"/>
+<use href="#b" x="8000" y="4881"/>
+<use href="#c" x="8000" y="4119"/>
+<use href="#d" x="8000" y="4119"/>
+<use href="#e" x="2873" y="4000"/>
+<use href="#a" x="18500" y="4881"/>
+<use href="#b" x="18500" y="4881"/>
+<use href="#c" x="18500" y="4119"/>
+<use href="#d" x="18500" y="4119"/>
+<use href="#c" x="2492" y="4000"/>
+<use href="#d" x="2492" y="4000"/>
+<use href="#a" x="16000" y="4881"/>
+<use href="#b" x="16000" y="4881"/>
+<use href="#c" x="16000" y="4119"/>
+<use href="#a" x="2492" y="6254"/>
+<use href="#b" x="2492" y="6254"/>
+<use href="#c" x="2492" y="6000"/>
+<use href="#e" x="2873" y="6000"/>
+<use href="#a" x="2492" y="4254"/>
+<use href="#e" x="2873" y="6000"/>
+<use href="#f" x="18500" y="4754"/>
+<use href="#e" x="2873" y="4000"/>
+<use href="#f" x="8000" y="4754"/>
+<g transform="scale(1.15 1)">
+<text x="16465" y="4464" class="c">R3</text>
+<text x="16507" y="4664" class="d">1k5</text>
+<text x="7335" y="4464" class="c">R1</text>
+<text x="7377" y="4664" class="d">1k2</text>
+<text x="2333" y="4218" class="g">2</text>
+<text x="2974" y="3964" class="c">J1</text>
+<text x="3053" y="4164" class="d">PWR</text>
+<text x="14291" y="4464" class="c">R2</text>
+<text x="14281" y="4664" class="d">1k</text>
+<text x="13913" y="3802" class="d">+11V</text>
+<text x="2167" y="5683" class="d">+11V</text>
+<text x="2333" y="6218" class="g">2</text>
+<text x="2974" y="5964" class="c">J2</text>
+<text x="3053" y="6164" class="d">PWR</text>
+<text x="2167" y="4699" class="d">GND</text>
+<text x="13043" y="2539" textLength="3903" lengthAdjust="spacingAndGlyphs" class="h">Right: 0.121 W of 0.125 W, 0.096 W of 0.1 W</text>
+<text x="6087" y="2539" textLength="4861" lengthAdjust="spacingAndGlyphs" class="h">Fails: 0.12 W in an 0603 above 1 kohm, rated for 0.1 W</text>
+<text x="2167" y="3683" class="d">+12V</text>
+<text x="2167" y="4699" class="d">GND</text>
+<text x="2974" y="5964" class="c">J2</text>
+<text x="3053" y="6164" class="d">PWR</text>
+<text x="2333" y="6218" class="g">2</text>
+<text x="2167" y="5683" class="d">+11V</text>
+<text x="2167" y="6699" class="d">GND</text>
+<text x="13913" y="3802" class="d">+11V</text>
+<text x="13913" y="5326" class="d">GND</text>
+<text x="16465" y="4464" class="c">R3</text>
+<text x="16507" y="4664" class="d">1k5</text>
+<text x="14291" y="4464" class="c">R2</text>
+<text x="14281" y="4664" class="d">1k</text>
+<text x="16087" y="5326" class="d">GND</text>
+<text x="2974" y="3964" class="c">J1</text>
+<text x="3053" y="4164" class="d">PWR</text>
+<text x="2333" y="4218" class="g">2</text>
+<text x="7335" y="4464" class="c">R1</text>
+<text x="7377" y="4664" class="d">1k2</text>
+<text x="6957" y="5326" class="d">GND</text>
+</g>
+</svg>

@@ -44,6 +44,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 100 nF to ground on the reset net (with the pull-up, a time constant in the ms range)
 ```
 
-CLK-6 also fires on the test schematics of other checks: `clk-7_reset_capacitor_rules`.
+CLK-6 also fires on the test schematics of other checks: `boot-13_processor_only_reset`, `clk-7_reset_capacitor_rules`.
 
 <!-- berc:generated-end -->

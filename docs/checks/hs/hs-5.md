@@ -73,4 +73,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:c4e32a82f74c5a40
 ```
 
+HS-5 also fires on the test schematics of other checks: `clk-10_function_clocks`.
+
 <!-- berc:generated-end -->

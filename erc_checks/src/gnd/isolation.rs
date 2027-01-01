@@ -50,6 +50,8 @@ struct Side {
 struct Barrier {
     /// Its grounds are named for its two sides
     strict: bool,
+    /// An optocoupler or photorelay
+    coupler: bool,
     /// Empty when nothing tells the sides apart
     sides: Vec<Side>,
     /// The one ground that both of its ground names are on
@@ -164,6 +166,27 @@ impl Isolation {
             }
         }
         out
+    }
+
+    /// The optocouplers and photorelays whose input and output are both in one domain, with that domain. One with a
+    /// side that nothing places is left out.
+    pub fn one_sided(&self) -> Vec<(PartId, NetId)> {
+        let domain_of = |side: &Side| -> Option<NetId> {
+            let nets = side.grounds.iter().chain(&side.signals);
+            let domains: BTreeSet<NetId> = nets.filter_map(|n| self.domain(*n)).collect();
+            domains.first().copied().filter(|_| domains.len() == 1)
+        };
+        self.barriers
+            .iter()
+            .filter(|(_, barrier)| barrier.coupler)
+            .filter_map(|(part, barrier)| {
+                let [input, output] = &barrier.sides[..] else {
+                    return None;
+                };
+                let domain = domain_of(input)?;
+                (domain_of(output)? == domain).then_some((*part, domain))
+            })
+            .collect()
     }
 
     /// The domain a net is in: its own as a ground, else the one all parts that vote on it agree on
@@ -385,6 +408,7 @@ fn barrier(cx: &Ctx, part: PartId) -> Option<Barrier> {
     }
     let mut out = Barrier {
         strict: false,
+        coupler,
         sides: Vec::new(),
         bridged: None,
     };

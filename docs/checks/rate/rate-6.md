@@ -1,4 +1,4 @@
-# `RATE-6` LDO current above its rating
+# `RATE-6` Regulator current above its rating
 
 <!-- berc:facts (written by `just book`) -->
 
@@ -6,15 +6,15 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on RPT-2, CFG-2, CFG-5 |
 
-**Missing:** in the sum of the loads from part data, switching converters on the rail and parts with several supplies. Few parts have a supply current in the part data yet.
+**Missing:** the sum of the loads at the board's input. Few parts have a supply current in the part data yet.
 
 **Data it needs:** graph, part classes, pin roles, part data.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The current the project states for a linear regulator's output rail, else the supply currents of the parts on it, and the regulator's rated output current. The last two come from the [part database](../../part-database.md).
+**Looks at.** The current the project states for the output rail of a linear or switching regulator, else the supply currents of the parts on it, and the regulator's rated output current. The last two come from the [part database](../../part-database.md).
 
-**What it catches.** A linear regulator whose output rail draws more than its rated output current, when the loads' consumption is known.
+**What it catches.** A regulator whose output rail draws more than its rated output current, when the loads' consumption is known.
 
 **Why it matters.** Beyond its rating the regulator current-limits: the rail sags, parts brown out at the worst moment (radio transmit bursts, LED flashes, motor start). Even below the limit, current sets dissipation (`RATE-21`). Consumption grows during a design as features are added to an "auxiliary" rail.
 
@@ -22,9 +22,9 @@
 
 **How to check.** The load is the largest `current` stated under `[nets.NET]` for the regulator's output or a net behind beads and small resistors on the same rail; state the peak, not the average. It must not exceed the rated output current. A rail with a second supply is left out, because the two may share the load.
 
-Without a stated current the check adds up the `supply_current` of the parts on the rail: the typical value, or the highest one where the datasheet gives no typical one. A linear regulator or load switch on the rail adds the current stated for its own output, or the sum of the parts there. All parts count as running at the same time, so the finding is an estimate; a stated current replaces it.
+Without a stated current the check adds up the `supply_current` of the parts on the rail: the typical value, or the highest one where the datasheet gives no typical one. A linear regulator or load switch on the rail adds the current stated for its own output, or the sum of the parts there. A switching converter on the rail adds the power of its own output divided by the highest voltage of the rail, without its losses. All parts count as running at the same time, so the finding is an estimate; a stated current replaces it.
 
-The sum leaves out what it cannot know: a part without this figure, a part that also runs from another supply, what the outputs of a part drive, and the input current of a switching converter. The real load is higher by these, so a rail that passes is not proven right.
+The sum leaves out what it cannot know: a part without this figure, a part that also runs from a supply the regulator does not feed, what the outputs of a part drive, and a switching converter whose own load is not known. The real load is higher by these, so a rail that passes is not proven right.
 
 **Fix.** A regulator with a higher rating (or a buck converter), splitting the loads over two rails, or bulk capacitance sized for short peaks.
 
@@ -90,5 +90,50 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
                             input in1:5dc59db54e99f8fb
 ```
+
+### `rate-6_switching_converters`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-6_switching_converters](../../assets/schematics/rate-6_switching_converters.svg#only-light){ width="2279" }
+![The test schematic rate-6_switching_converters](../../assets/schematics/rate-6_switching_converters-dark.svg#only-dark){ width="2279" }
+</div>
+
+```text
+  warning    RATE-6 #kcx    U2 (TLV70218DBVR) is rated for 300 mA at its output +1V8_A and feeds the 700 mA of +1V8_A: beyond its rating it limits the current and the rail sags
+                            net +1V8_A, part U2
+                            U2 rated output current = 300 mA (datasheet SLVSAG6D table 6.3 p. 4)
+                            +1V8_A current = 700 mA (project rate-6_switching_converters.berc.toml nets."+1V8_A".current)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:15a6635d3d809123
+  warning    RATE-6 #qs8    U1 (RT5760A) is rated for 1 A at its output +3V3_A and feeds U2, U11, U12 and U13, whose supply currents and the 700 mA of +1V8_A behind U2 add up to 1.14 A: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_A, part U1
+                            related: net +1V8_A, part U2, part U11, part U12, part U13
+                            U1 rated output current = 1 A (datasheet DS5760-04 p. 1)
+                            loads at the same time = 1.14 A (assumed all parts on the rail run at the same time)
+                            U2 supply current = 35 µA (datasheet SLVSAG6D table 6.5 p. 5, no load)
+                            U11 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U12 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U13 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            +1V8_A current = 700 mA (project rate-6_switching_converters.berc.toml nets."+1V8_A".current)
+                            fix: a converter with a higher rated current, or the loads split over two rails
+                            input in1:00f13835e4a83f60
+  warning    RATE-6 #7y5    U3 (TLV70233DBVR) is rated for 300 mA at its output +3V3_B and feeds the 364 mA that U4 takes for +1V2_B: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_B, part U3
+                            related: net +1V2_B, part U4
+                            U3 rated output current = 300 mA (datasheet SLVSAG6D table 6.3 p. 4)
+                            loads at the same time = 364 mA (assumed all parts on the rail run at the same time)
+                            U4 input current = 364 mA (derived 1 A at 1.2 V out of 3.3 V, without losses)
+                            +1V2_B current = 1 A (project rate-6_switching_converters.berc.toml nets."+1V2_B".current)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:07d8e30d79094f93
+  warning    RATE-6 #pjt    U6 (RT5760A) is rated for 1 A at its output +3V3_D and feeds the 1.5 A of +3V3_D: beyond its rating it limits the current and the rail sags
+                            net +3V3_D, part U6
+                            U6 rated output current = 1 A (datasheet DS5760-04 p. 1)
+                            +3V3_D current = 1.5 A (project rate-6_switching_converters.berc.toml nets."+3V3_D".current)
+                            fix: a converter with a higher rated current, or the loads split over two rails
+                            input in1:5d2a8b1c3ec8942d
+```
+
+RATE-6 also fires on the test schematics of other checks: `pas-39_thermal_ageing`.
 
 <!-- berc:generated-end -->

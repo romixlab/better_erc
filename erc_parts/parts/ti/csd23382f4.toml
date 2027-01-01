@@ -4,6 +4,7 @@ SLPS453E = "Texas Instruments CSD23382F4, SLPS453E"
 [[part]]
 name = "CSD23382F4"
 match = ["CSD23382F4*"]
+class = "P-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 12.0, doc = "SLPS453E p. 1" }

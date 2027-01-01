@@ -1,0 +1,170 @@
+# What better_erc finds on clk-21_fpga_clock_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board clk-21_fpga_clock_pins"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X8"]
+
+[[finding]]
+check = "CLK-21"
+subjects = ["pin U1.E1"]
+
+[[finding]]
+check = "CLK-21"
+subjects = ["pin U1.E2"]
+
+[[finding]]
+check = "CLK-21"
+subjects = ["pin U2.K2"]
+
+[[finding]]
+check = "CLK-21"
+subjects = ["pin U4.36"]
+confidence = "candidate"
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /PHY_RXC", "pin U2.K2", "pin U5.35"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X2.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X3.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X4.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X5.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X6.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X7.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin X8.1"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U2", "part U3", "part U4", "part U5", "part X1", "part X2", "part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_BARE"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_EMC"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_ICE"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_ICE_G"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_NSIDE"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_PLAIN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_X3"]

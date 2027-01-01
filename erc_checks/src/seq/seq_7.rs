@@ -1,5 +1,6 @@
 //! `SEQ-7` Supply order of a multi-rail part not enforced
 
+use super::seq_13::breaks;
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
@@ -7,8 +8,10 @@ use erc_analysis::feed::{Link, LinkKind};
 use erc_analysis::pins::named_pins;
 use erc_analysis::power_states::{Control, Feed, OffWhile};
 use erc_analysis::power_tree::Converter;
-use erc_model::part_data::SupplyOrder;
-use erc_model::{Fact, NetId, PartId, PinId, Provenance};
+use erc_analysis::value::format_si;
+use erc_model::part_data::{SupplyLevel, SupplyOrder, SupplyRelation};
+use erc_model::{Fact, NetId, PartId, PinId, Provenance, Unit};
+use std::collections::btree_map::Entry;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Seq7;
@@ -37,10 +40,10 @@ static META: CheckMeta = CheckMeta {
 const NAMED_MAX: usize = 3;
 
 /// A supply of the part: the nets of one rail, and the part's pins on them
-struct Supply {
-    net: NetId,
-    rail: BTreeSet<NetId>,
-    pins: Vec<PinId>,
+pub(super) struct Supply {
+    pub net: NetId,
+    pub rail: BTreeSet<NetId>,
+    pub pins: Vec<PinId>,
 }
 
 /// What breaks the order of two supplies
@@ -60,7 +63,8 @@ impl Check for Seq7 {
 
     /// Each pair of supplies that the part data of a part puts in order, one finding per pair of rails: the first comes
     /// up after the other, can be off while the other is on, or both start by themselves. Quiet when a pin of another
-    /// part decides about one of them, which firmware or a sequencer may do in the right order.
+    /// part decides about one of them, which firmware or a sequencer may do in the right order. After them each pair of
+    /// supplies that have to rise together and do not.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for part in cx.view().fitted_components() {
@@ -76,13 +80,14 @@ impl Check for Seq7 {
                     );
                 }
             }
+            out.extend(per_pair(cx, part, &entry.data.supply_relation, &apart));
         }
         out
     }
 }
 
 /// The rails that the named pins are on
-fn supplies(cx: &Ctx, part: PartId, names: &[String]) -> Vec<Supply> {
+pub(super) fn supplies(cx: &Ctx, part: PartId, names: &[String]) -> Vec<Supply> {
     let b = cx.board();
     let mut by_net: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
     // By one name at a time: the pins of all of them would be those of the best match alone
@@ -247,8 +252,126 @@ pub(super) fn delayed(cx: &Ctx, c: &Converter) -> bool {
     })
 }
 
+/// What `judge` finds on a relation between two supplies of a part
+type Judge = dyn Fn(&Ctx, PartId, &SupplyRelation, &Supply, &Supply) -> Option<Finding>;
+
+/// The findings of `judge` on the supplies that `relations` name, one per pair of rails
+pub(super) fn per_pair(
+    cx: &Ctx,
+    part: PartId,
+    relations: &[SupplyRelation],
+    judge: &Judge,
+) -> Vec<Finding> {
+    let mut out: BTreeMap<[NetId; 2], Finding> = BTreeMap::new();
+    for relation in relations {
+        let others = supplies(cx, part, &relation.to);
+        for supply in supplies(cx, part, &relation.pins) {
+            for other in &others {
+                let mut pair = [supply.net, other.net];
+                pair.sort_unstable();
+                if let Entry::Vacant(free) = out.entry(pair)
+                    && let Some(finding) = judge(cx, part, relation, &supply, other)
+                {
+                    free.insert(finding);
+                }
+            }
+        }
+    }
+    out.into_values().collect()
+}
+
+/// The finding on two supplies that have to be equal while they rise too, and that separate sources bring up. Rails
+/// further apart than the relation allows are `SEQ-13`'s.
+fn apart(
+    cx: &Ctx,
+    part: PartId,
+    relation: &SupplyRelation,
+    one: &Supply,
+    other: &Supply,
+) -> Option<Finding> {
+    let b = cx.board();
+    let states = cx.power_states();
+    if !relation.ramp
+        || relation.level != SupplyLevel::Equal
+        || one.rail.contains(&other.net)
+        || !states.has_origin(one.net)
+        || !states.has_origin(other.net)
+        || breaks(cx, relation, one, other)?
+    {
+        return None;
+    }
+    let name = |s: &Supply| b.net(s.net).name.as_str();
+    let after =
+        |a: &Supply, c: &Supply| waits(cx, a.net, &c.rail, &mut BTreeSet::new()) == Some(true);
+    let off = |a: &Supply, c: &Supply| {
+        let why = states.off_while(a.net, c.net)?;
+        let text = format!(
+            "{} is off when {}, while {} is on",
+            name(a),
+            why.value.reason(b),
+            name(c)
+        );
+        (!why.source.is_estimate()).then_some((text, why))
+    };
+    let mut switched: Option<Fact<OffWhile>> = None;
+    let mut makers: Vec<PartId> = Vec::new();
+    let what = if after(one, other) {
+        format!("{} comes up only after {}", name(one), name(other))
+    } else if after(other, one) {
+        format!("{} comes up only after {}", name(other), name(one))
+    } else if let Some((text, why)) = off(one, other).or_else(|| off(other, one)) {
+        switched = Some(why);
+        text
+    } else {
+        makers.extend(free(cx, one, other)?);
+        format!(
+            "{} and {} start by themselves, each at its own time",
+            b.part(makers[0]).designator,
+            b.part(makers[1]).designator
+        )
+    };
+    let limit = relation
+        .within
+        .map(|v| format!(" within {}", format_si(v, Unit::Volt)))
+        .unwrap_or_default();
+    let mut f = cx
+        .finding(&META)
+        .part(part)
+        .nets([one.net, other.net])
+        .related_pins(one.pins.iter().chain(&other.pins).copied())
+        .related_parts(makers);
+    if let Some(why) = &switched {
+        f = f
+            .related_parts(why.value.parts(b))
+            .related_pins(why.value.pins())
+            .while_off(&why.value);
+    }
+    Some(
+        f.message(format!(
+            "{} needs {} and {} equal{limit} also while they rise and fall, but {what}",
+            b.part(part).designator,
+            describe(cx, one),
+            describe(cx, other),
+        ))
+        .fact(
+            "supplies that rise together",
+            format!(
+                "{} with {}",
+                first_of(&relation.pins, NAMED_MAX),
+                first_of(&relation.to, NAMED_MAX)
+            ),
+            Provenance::Datasheet {
+                doc: relation.doc.clone(),
+            },
+        )
+        .input("together", what)
+        .fix("both supplies from one rail, the analog one behind a ferrite bead if it needs a filter")
+        .build(),
+    )
+}
+
 /// `VDDA (+1V8)`: the names of the part's pins on a supply, and its rail
-fn describe(cx: &Ctx, supply: &Supply) -> String {
+pub(super) fn describe(cx: &Ctx, supply: &Supply) -> String {
     let b = cx.board();
     let mut names: Vec<&str> = Vec::new();
     for pin in &supply.pins {
@@ -344,6 +467,38 @@ mod tests {
                 "SEQ-7:net +1V8_A|net +3V3|part U1",
                 "SEQ-7:net +1V8_C|net +3V3|part U3",
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn supplies_that_rise_together() {
+        // U1 has two regulators for its digital and analog supply, U2 a load switch for the analog one that a
+        // controller drives. Right: U3 (a bead between the two), U4 (an analog supply at another level, which SEQ-13
+        // reports)
+        let found = crate::testing::fingerprints(&super::Seq7, "seq-7_rise_together");
+        assert_eq!(
+            found,
+            [
+                "SEQ-7:net +3V3_A|net +3V3_AA|part U1",
+                "SEQ-7:net +3V3_B|net +3V3_BA|part U2",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn supplies_that_differ_within_the_limit() {
+        // The analog supply of U1 is 50 mV below the digital one, and the datasheet allows 300 mV
+        let text = "[nets.\"+3V3_AA\"]\nvoltage = 3.25\n";
+        let file = crate::project_file::ProjectFile::parse("t.berc.toml", text).unwrap();
+        let opts = crate::RunOptions {
+            config: file.config,
+            ..crate::RunOptions::default()
+        };
+        let found = crate::testing::fingerprints_with(&super::Seq7, "seq-7_rise_together", &opts);
+        assert!(
+            found.contains(&"SEQ-7:net +3V3_A|net +3V3_AA|part U1".to_owned()),
             "{found:?}"
         );
     }

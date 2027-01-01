@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, NET-7 |
 
-**Missing:** hysteresis against the cable's drop; batteries other than lithium; a supervisor on the output.
+**Missing:** an input below the output on batteries other than lithium; enable hysteresis set by a current (LV14360); a supervisor on the output.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data, project file: connectors.cable_length.
 
@@ -16,13 +16,17 @@
 
 **What it catches.** A regulator that is still on when its input has fallen below its own output voltage: its undervoltage lockout is lower, and no divider on its enable stops it earlier.
 
-**What it leaves out.** Lithium batteries, which are `BAT-6`'s, and other batteries. A regulator without `uvlo` in its part data. An enable that an MCU, a supervisor or any other part holds. An input behind a load switch or an eFuse. Boost converters, which hold their output from a low input. The hysteresis is not compared with the drop along the cable.
+Also a regulator that restarts in a loop: the cable drops more voltage under load than the hysteresis of the lockout or of the divider on the enable.
+
+**What it leaves out.** Lithium batteries, which are `BAT-6`'s, and other batteries. A regulator without `uvlo` in its part data. An enable that an MCU, a supervisor or any other part holds. An input behind a load switch or an eFuse. Boost converters, which hold their output from a low input. The restart loop is judged only with the resistance of the source and the current stated.
 
 **Why it matters.** As the source sags, the regulator runs out of headroom and its output follows the input down; the MCU sees a slow brown-out and may write corrupt flash. With a high-impedance source the regulator turning on pulls the input below its threshold, turns off, lets it recover and turns on again: a restart loop that looks like a firmware crash. Hysteresis bigger than the drop at turn-on is what stops it.
 
 **Example.** A board on 3 m of thin cable from a 12 V supply: at turn-on the load current drops 1.5 V across the cable, the buck's UVLO hysteresis is only 0.3 V, and the board chatters on and off until the bulk capacitors happen to carry it through. An AP64060 with its EN tied to VIN has only its internal UVLO (about 3.8 V) to define when it starts: enough for a USB supply, a decision to revisit if the board ever runs from a cable or a battery.
 
 **How to check.** Set `cable_length` under `[connectors.REF]` in the project file; without it the check does not run. The stop voltage is the highest falling lockout threshold, or the input voltage at which a divider on the enable reaches the enable's `vih`, whichever is higher. Compare it with the regulator's output voltage. The 1 m of `cable_min` is a chosen value.
+
+For the restart loop, state `current` and `source_resistance` of the input's net under `[nets]`: the supply and both wires of the cable. Their product is the sag. It must be smaller than the hysteresis at the input: `uvlo_hysteresis` in the part data, or `enable_hysteresis` times the ratio of the divider. A finding also needs the input to fall to the turn-off voltage under load and to rise above the turn-on voltage without it.
 
 **Fix.** An EN-pin divider (with hysteresis resistor) to set the start and stop voltages, a supervisor driving EN, or an eFuse with adjustable UVLO.
 
@@ -41,6 +45,25 @@ Set them in the project file under `[checks."PIN-16"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PIN-16` reports on it.
+
+### `pin-16_restart_loop`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-16_restart_loop](../../assets/schematics/pin-16_restart_loop.svg#only-light){ width="2645" }
+![The test schematic pin-16_restart_loop](../../assets/schematics/pin-16_restart_loop-dark.svg#only-dark){ width="2645" }
+</div>
+
+```text
+  warning    PIN-16 #qns    U1 turns off by the divider R6 and R7 on its enable when +12V_A falls to about 10.5 V, and on again 1.02 V above: without its load +12V_A rises by 1.5 V, so U1 starts, sags and stops in a loop (estimate)
+                            net +12V_A, part U1
+                            related: part R6, part R7
+                            +12V_A source resistance = 3 Ω (project pin-16_restart_loop.berc.toml nets."+12V_A".source_resistance)
+                            U1 hysteresis = 110 mV (datasheet DS44123 p. 5, 1.21 V rising less 1.10 V falling)
+                            current of U1 = all of the stated current (assumed the one converter on an input takes the current stated for it)
+                            +12V_A current = 500 mA (project pin-16_restart_loop.berc.toml nets."+12V_A".current)
+                            fix: more hysteresis than the sag, by a divider with a resistor from the output or by a supervisor, or a lockout that stays off until the source is charged or replaced; less resistance in the source
+                            input in1:807e631c150e5d43
+```
 
 ### `pin-16_sagging_inputs`
 

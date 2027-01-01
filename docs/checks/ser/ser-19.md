@@ -38,24 +38,24 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    SER-19 #vae    U2.1 (~{CS}) on /CS_FLASH has no pull-up: only U1.7 (PA0) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands (estimate)
+  warning    SER-19 #vae    U2.1 (~{CS}) on /CS_FLASH has no pull-up: only U1.7 (PA0) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands
                             net /CS_FLASH, pin U2.1
                             related: pin U1.7
-                            U1.7 = not driven in reset (assumed a GPIO is an input from reset until firmware sets it)
+                            U1.7 = not driven in reset (partdb builtin:st/stm32g071.toml STM32G071)
                             U2.1 = may not be left open (GD25Q128E sections 8.3 p. 40 and 8.5 p. 42, open pin p. 5 note 1) (partdb builtin:gigadevice/gd25q128e.toml GD25Q128E)
                             fix: a pull-up of 10-100 kΩ from the chip select to the slave's supply
-  warning    SER-19 #1fx    U6.1 (CS) on /CS_NOT_FITTED has no pull-up: only U1.11 (PA4) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands (estimate)
+  warning    SER-19 #1fx    U6.1 (CS) on /CS_NOT_FITTED has no pull-up: only U1.11 (PA4) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands
                             net /CS_NOT_FITTED, pin U6.1
                             related: pin U1.11
-                            U1.11 = not driven in reset (assumed a GPIO is an input from reset until firmware sets it)
+                            U1.11 = not driven in reset (partdb builtin:st/stm32g071.toml STM32G071)
                             fix: a pull-up of 10-100 kΩ from the chip select to the slave's supply
-  warning    SER-19 #g9r    U3.1 (CS) on /CS_SENSOR has no pull-up: only U1.8 (PA1) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands (estimate)
+  warning    SER-19 #g9r    U3.1 (CS) on /CS_SENSOR has no pull-up: only U1.8 (PA1) drives it, so it floats until firmware runs and the slave may take noise on the bus as commands
                             net /CS_SENSOR, pin U3.1
                             related: pin U1.8
-                            U1.8 = not driven in reset (assumed a GPIO is an input from reset until firmware sets it)
+                            U1.8 = not driven in reset (partdb builtin:st/stm32g071.toml STM32G071)
                             fix: a pull-up of 10-100 kΩ from the chip select to the slave's supply
 ```
 
-SER-19 also fires on the test schematics of other checks: `ana-2_clock_beside_analog`, `bkf-1_switched_domain`, `clk-5_other_functions`, `dbg-5_silent_flags`, `hs-3_quad_spi`, `leak-2_pins_into_other_domains`, `mux-7_two_roles`.
+SER-19 also fires on the test schematics of other checks: `ana-2_clock_beside_analog`, `bkf-1_switched_domain`, `clk-5_other_functions`, `dbg-5_silent_flags`, `hs-3_quad_spi`, `leak-2_pins_into_other_domains`, `mux-7_two_roles`, `seq-11_supervisor_threshold`.
 
 <!-- berc:generated-end -->

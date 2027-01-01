@@ -162,7 +162,7 @@ impl Filter {
 }
 
 /// The capacitors from any of the nets to ground
-fn grounded(cx: &Ctx, nets: &BTreeSet<NetId>) -> BTreeSet<PartId> {
+pub(super) fn grounded(cx: &Ctx, nets: &BTreeSet<NetId>) -> BTreeSet<PartId> {
     let mut out = BTreeSet::new();
     for net in nets {
         for edge in cx.conduction().edges_at(*net) {
@@ -177,7 +177,7 @@ fn grounded(cx: &Ctx, nets: &BTreeSet<NetId>) -> BTreeSet<PartId> {
 
 /// Whether a resistor across the bead, or a small one in series with a capacitor on the load side, damps the filter. The
 /// capacitor needs at least the `farads` of the others: through a smaller one the resistor sees little of the ringing.
-fn damped(cx: &Ctx, bead: &Edge, load: &BTreeSet<NetId>, farads: f64) -> bool {
+pub(super) fn damped(cx: &Ctx, bead: &Edge, load: &BTreeSet<NetId>, farads: f64) -> bool {
     let damping_max = cx.param(&META, "damping_max");
     load.iter().any(|net| {
         cx.conduction().edges_at(*net).any(|e| {

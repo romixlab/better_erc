@@ -188,6 +188,36 @@ pub const FIGURES: &[FigureKey] = &[
         "the current one contact of a connector is rated for",
     ),
     key(
+        "contact_current_min",
+        "A",
+        Bound::Min,
+        "the smallest current a relay contact switches reliably",
+    ),
+    key(
+        "contact_switch_current",
+        "A",
+        Bound::Max,
+        "the largest current a relay contact may switch",
+    ),
+    key(
+        "contact_switch_power",
+        "W",
+        Bound::Max,
+        "the largest power a relay contact may switch at DC with a resistive load",
+    ),
+    key(
+        "contact_switch_voltage",
+        "V",
+        Bound::Max,
+        "the largest DC voltage a relay contact may switch",
+    ),
+    key(
+        "contact_voltage_min",
+        "V",
+        Bound::Min,
+        "the smallest voltage a relay contact switches reliably",
+    ),
+    key(
         "core_flux_per_amp",
         "T/A",
         Bound::Any,
@@ -252,6 +282,12 @@ pub const FIGURES: &[FigureKey] = &[
         "",
         Bound::Max,
         "the highest duty cycle a converter reaches, as a fraction",
+    ),
+    key(
+        "enable_hysteresis",
+        "V",
+        Bound::Any,
+        "how far a converter's enable has to fall below the level that turned it on before it turns off",
     ),
     key(
         "esr",
@@ -380,6 +416,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the gate-source voltage that a driver with a charge pump holds a MOSFET on with",
     ),
     key(
+        "gate_uvlo",
+        "V",
+        Bound::Any,
+        "the supply voltage of a gate driver below which it may hold its outputs off",
+    ),
+    key(
         "hold_current",
         "A",
         Bound::Max,
@@ -414,6 +456,18 @@ pub const FIGURES: &[FigureKey] = &[
         "H",
         Bound::Any,
         "the recommended inductor of a converter",
+    ),
+    key(
+        "injection_current",
+        "A",
+        Bound::Max,
+        "the current that may flow through the clamp diode of one input into the supply",
+    ),
+    key(
+        "injection_current_total",
+        "A",
+        Bound::Max,
+        "the highest sum of the currents through the clamp diodes of all inputs of a part",
     ),
     key(
         "input_cap_effective",
@@ -523,6 +577,7 @@ pub const FIGURES: &[FigureKey] = &[
         Bound::Any,
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
+    key("memory_size", "B", Bound::Any, "what a memory part holds"),
     key(
         "noise_low_frequency",
         "V",
@@ -540,6 +595,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Max,
         "the largest input offset voltage of an op-amp, as a magnitude",
+    ),
+    key(
+        "on_resistance",
+        "Ω",
+        Bound::Max,
+        "the highest resistance of a load switch between its input and its output, over temperature",
     ),
     key(
         "on_time_min",
@@ -698,6 +759,12 @@ pub const FIGURES: &[FigureKey] = &[
         "how long an MCU holds itself in reset after its supply has risen",
     ),
     key(
+        "reset_threshold",
+        "V",
+        Bound::Any,
+        "the falling voltage at which a supply supervisor resets, over temperature",
+    ),
+    key(
         "reverse_leakage",
         "A",
         Bound::Max,
@@ -732,6 +799,12 @@ pub const FIGURES: &[FigureKey] = &[
         "s",
         Bound::Any,
         "the time a regulator takes to raise its output at start-up, where nothing on the board sets it",
+    ),
+    key(
+        "sparkover",
+        "V",
+        Bound::Min,
+        "the voltage at which a gas discharge tube fires when it rises slowly (100 V/s)",
     ),
     key(
         "standoff",
@@ -818,6 +891,18 @@ pub const FIGURES: &[FigureKey] = &[
         "the falling input voltage at which a converter's undervoltage lockout turns it off",
     ),
     key(
+        "uvlo_hysteresis",
+        "V",
+        Bound::Any,
+        "how far the input has to rise above `uvlo` before a converter's undervoltage lockout turns it on again",
+    ),
+    key(
+        "varistor_voltage",
+        "V",
+        Bound::Min,
+        "a varistor's voltage at 1 mA",
+    ),
+    key(
         "vds_max",
         "V",
         Bound::Max,
@@ -829,6 +914,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Max,
         "a MOSFET's gate-source rating, as a magnitude",
+    ),
+    key(
+        "vgs_reverse_max",
+        "V",
+        Bound::Max,
+        "a MOSFET's gate-source rating against the direction that turns it on, as a magnitude, where it is the smaller one",
     ),
     key(
         "vgs_th",

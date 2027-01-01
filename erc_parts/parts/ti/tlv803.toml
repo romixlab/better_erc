@@ -1,0 +1,48 @@
+[docs]
+SBVS157E = "Texas Instruments TLV803, TLV853, TLV863, SBVS157E, December 2020"
+SLVSES2J = "Texas Instruments TLV803E, TLV809E, TLV810E, SLVSES2J, May 2021"
+
+[[part]]
+name = "TLV803, TLV853, TLV863"
+match = ["TLV803Z*", "TLV803R*", "TLV803S*", "TLV803M*", "TLV853M*", "TLV863M*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+doc = "SBVS157E pin functions p. 4"
+
+[[part.variant]]
+match = ["TLV803Z*"]
+figures.reset_threshold = { min = 2.2, typ = 2.25, max = 2.3, doc = "SBVS157E table 7.5 p. 6, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TLV803R*"]
+figures.reset_threshold = { min = 2.58, typ = 2.64, max = 2.7, doc = "SBVS157E table 7.5 p. 6, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TLV803S*"]
+figures.reset_threshold = { min = 2.87, typ = 2.93, max = 2.99, doc = "SBVS157E table 7.5 p. 6, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TLV803M*", "TLV853M*", "TLV863M*"]
+figures.reset_threshold = { min = 4.28, typ = 4.38, max = 4.48, doc = "SBVS157E table 7.5 p. 6, -40 to 125 °C" }
+
+# The thresholds that the naming on p. 3 and the text on p. 21 give; the code between them is the delay
+[[part]]
+name = "TLV803E, TLV809E, TLV810E"
+match = ["TLV803E*", "TLV809E*", "TLV810E*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+doc = "SLVSES2J table 6-1 p. 5"
+
+[[part.variant]]
+match = ["TLV803E?17*", "TLV809E?17*", "TLV810E?17*"]
+figures.reset_threshold = { min = 1.666, typ = 1.7, max = 1.734, doc = "SLVSES2J figure 5-1 p. 3, table 7.5 p. 8, ±2 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TLV803E?29*", "TLV809E?29*", "TLV810E?29*"]
+figures.reset_threshold = { min = 2.871, typ = 2.93, max = 2.989, doc = "SLVSES2J figure 5-1 p. 3, table 7.5 p. 8, ±2 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TLV803E?46*", "TLV809E?46*", "TLV810E?46*"]
+figures.reset_threshold = { min = 4.537, typ = 4.63, max = 4.723, doc = "SLVSES2J figure 5-1 p. 3, table 7.5 p. 8, ±2 %, -40 to 125 °C" }

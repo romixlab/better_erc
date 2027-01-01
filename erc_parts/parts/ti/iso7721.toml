@@ -1,0 +1,58 @@
+[docs]
+SLLSEP3G = "Texas Instruments ISO7720, ISO7721, SLLSEP3G, May 2024"
+
+# The suffix F gives the default level of the outputs: the longer pattern of the second entry wins.
+
+[[part]]
+name = "ISO7720, ISO7721"
+match = ["ISO7720*", "ISO7721*"]
+
+[part.figures]
+vin = { min = 2.25, max = 5.5, doc = "SLLSEP3G recommended operating conditions p. 8" }
+vin_abs_max = { max = 6.0, doc = "SLLSEP3G table 6.1 p. 7" }
+
+[[part.pin]]
+names = ["INA", "INB"]
+doc = "SLLSEP3G table 5-1 p. 6"
+
+[[part.pin]]
+names = ["OUTA", "OUTB"]
+input_lost = "high"
+doc = "SLLSEP3G table 8-2 p. 25, input side without supply or input open"
+
+[[part.pin]]
+names = ["VCC1", "VCC2"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSEP3G table 6.1 p. 7, recommended operating conditions p. 8"
+
+[[part.pin]]
+names = ["GND1", "GND2"]
+doc = "SLLSEP3G table 5-1 p. 6"
+
+[[part]]
+name = "ISO7720F, ISO7721F"
+match = ["ISO7720F*", "ISO7721F*"]
+
+[part.figures]
+vin = { min = 2.25, max = 5.5, doc = "SLLSEP3G recommended operating conditions p. 8" }
+vin_abs_max = { max = 6.0, doc = "SLLSEP3G table 6.1 p. 7" }
+
+[[part.pin]]
+names = ["INA", "INB"]
+doc = "SLLSEP3G table 5-1 p. 6"
+
+[[part.pin]]
+names = ["OUTA", "OUTB"]
+input_lost = "low"
+doc = "SLLSEP3G table 8-2 p. 25, input side without supply or input open"
+
+[[part.pin]]
+names = ["VCC1", "VCC2"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSEP3G table 6.1 p. 7, recommended operating conditions p. 8"
+
+[[part.pin]]
+names = ["GND1", "GND2"]
+doc = "SLLSEP3G table 5-1 p. 6"

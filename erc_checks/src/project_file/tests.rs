@@ -794,6 +794,53 @@ fn trickle_charges() {
 }
 
 #[test]
+fn loads_and_braking_energies() {
+    let c = config(
+        "[nets.\"+24V_M\"]\nbraking_energy = \"2.5 J\"\n[nets.VALVE]\nload = \"inductive\"\n[nets.BUS]\nbraking_energy = 4\n",
+    );
+    assert_eq!(c.nets["+24V_M"].braking_energy, Some(2.5));
+    assert_eq!(c.nets["BUS"].braking_energy, Some(4.0));
+    assert_eq!(
+        c.nets["VALVE"].load,
+        Some(erc_model::part_data::LoadKind::Inductive)
+    );
+    assert!(c.sets("nets.load") && !c.sets("nets.BUS.load"));
+    assert_eq!(
+        err("[nets.X]\nload = \"heater\"\n"),
+        "b.berc.toml: nets.X.load: resistive, inductive, motor or lamp, not \"heater\""
+    );
+    assert!(
+        err("[nets.X]\nbraking_energy = \"-1 J\"\n")
+            .starts_with("b.berc.toml: nets.X.braking_energy: joules above 0")
+    );
+}
+
+#[test]
+fn source_resistances() {
+    let c = config("[nets.\"+VBAT\"]\nsource_resistance = \"150 mΩ\"\n[nets.VIN]\ncurrent = 1\n");
+    let ohms = c.nets["+VBAT"].source_resistance.expect("it is stated");
+    assert!((ohms - 0.15).abs() < 1e-9, "{ohms}");
+    assert_eq!(c.nets["VIN"].source_resistance, None);
+    assert!(c.sets("nets.source_resistance") && !c.sets("nets.VIN.source_resistance"));
+    assert!(
+        err("[nets.X]\nsource_resistance = 0\n")
+            .starts_with("b.berc.toml: nets.X.source_resistance: ohms above 0")
+    );
+}
+
+#[test]
+fn currents_both_ways() {
+    let c = config("[nets.PACK]\nbidirectional = true\n[nets.VIN]\nbidirectional = false\n");
+    assert_eq!(c.nets["PACK"].bidirectional, Some(true));
+    assert_eq!(c.nets["VIN"].bidirectional, Some(false));
+    assert!(c.sets("nets.PACK.bidirectional"));
+    assert_eq!(
+        err("[nets.X]\nbidirectional = \"yes\"\n"),
+        "b.berc.toml: nets.X.bidirectional: true or false, not a string"
+    );
+}
+
+#[test]
 fn rgmii_delays() {
     let c = config(
         "[parts.U1]\nrgmii_delay = \"phy\"\n[parts.U2]\nrgmii_delay = { tx = \"mac\", rx = \"trace\" }\n[parts.U3]\nvalue = \"X\"\n",

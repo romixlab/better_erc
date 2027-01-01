@@ -253,7 +253,7 @@ pub(super) fn wired(cx: &Ctx, from: impl IntoIterator<Item = NetId>) -> BTreeSet
 }
 
 /// The battery chargers with the net each charges: that of its battery pin, else of its one output
-pub(super) fn chargers(cx: &Ctx) -> Vec<(PartId, NetId)> {
+pub(crate) fn chargers(cx: &Ctx) -> Vec<(PartId, NetId)> {
     let b = cx.board();
     let tree = cx.power_tree();
     let parts: BTreeSet<PartId> = tree

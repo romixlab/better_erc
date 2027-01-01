@@ -1,8 +1,9 @@
 //! `IO-3` Enable driven by a GPIO without a pull
 
 use super::io_levels::{
-    control, control_pins, level_name, on_level, phase, reset_level, when_open,
+    control, control_pins, level_name, on_fact, on_level, phase, reset_level, when_open,
 };
+use super::io_off::held_off;
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
@@ -44,7 +45,7 @@ fn is_wanted(cx: &Ctx, pin: PinId, what: PinUse) -> bool {
 }
 
 /// What the parts switch on: the rails they make, else the parts themselves
-fn turned_on(cx: &Ctx, parts: &BTreeSet<PartId>) -> (String, BTreeSet<NetId>) {
+pub(super) fn turned_on(cx: &Ctx, parts: &BTreeSet<PartId>) -> (String, BTreeSet<NetId>) {
     let b = cx.board();
     let pins = parts.iter().flat_map(|part| {
         cx.pins()
@@ -73,7 +74,8 @@ impl Check for Io3 {
     }
 
     /// The nets of enable and shutdown pins that only ports or switched outputs drive, with no pull: a finding
-    /// unless the ports hold the off level from reset, by the part data or the `default_gpio_state` property
+    /// unless the ports hold the off level from reset, by the part data or the `default_gpio_state` property.
+    /// Also, as candidates, the parts that the board holds off for good
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -115,11 +117,9 @@ impl Check for Io3 {
                 .message(format!("{names} on {}: {what}", b.net(net).name))
                 .fix("a pull resistor to the off level; if the driver holds that level in reset, state it in its `default_gpio_state` property");
             for pin in &pins {
-                if let Some(what) = cx.pins().get(*pin).and_then(|p| p.what.as_ref())
-                    && let Some(on) = what.value.runs_high()
-                {
-                    let text = format!("enable, on when {}", level_name(on));
-                    f = f.fact(b.pin_name(*pin), text, what.source.clone());
+                if let Some(on) = on_fact(cx, *pin) {
+                    let text = format!("enable, on when {}", level_name(on.value));
+                    f = f.fact(b.pin_name(*pin), text, on.source);
                 }
             }
             if let Some(l) = level {
@@ -127,6 +127,7 @@ impl Check for Io3 {
             }
             out.push(f.build());
         }
+        out.extend(held_off(cx, &META));
         out
     }
 }
@@ -147,5 +148,79 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn parts_held_off_for_good() {
+        // EN of U1 is on ground, R1 alone holds EN of U2 low, and RESET of U10 is on ground. Left out: U3, whose reset
+        // has only the pull-down R2, which CLK-5 reports. Right: U4 with a test point and U5
+        // with a header on EN, U6 with a second resistor that is not fitted, the spare U7, U8 that is on with EN low by
+        // the part data, and U9 on its supply
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "io-3_held_off",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(
+            found,
+            ["IO-3:part U1", "IO-3:part U10", "IO-3:part U2"],
+            "{found:?}"
+        );
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    /// Quiet: an enable that `RAIL-15` reports, the reset of an eMMC, parts that run with their `EN` low or their
+    /// unmarked `SHDN` high by the part data, and an inverting regulator whose `EN` and ground pin are on its negative
+    /// output
+    #[test]
+    fn held_off_says_nothing_twice_and_nothing_wrong() {
+        for sheet in [
+            "mem-6_emmc_supply_and_reset",
+            "rail-23_sibling_frequencies",
+            "rate-25_ripple_current",
+            "rate-27_resistor_pulses",
+            "rf-3_dc_blocks",
+        ] {
+            let report =
+                crate::testing::report_with(&super::Io3, sheet, &crate::RunOptions::default());
+            assert!(
+                report.candidates.is_empty(),
+                "{sheet}: {:?}",
+                report.candidates
+            );
+        }
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "rail-15_enables_held_off",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["IO-3:part U5"], "{found:?}");
+    }
+
+    /// Converters to a negative rail, on with their `EN` low: U1 has it on its own ground, so it runs. U2 has it on GND,
+    /// 12 V above that, and is off. `RAIL-15` reports U3, whose pin is above its maximum.
+    #[test]
+    fn a_level_counts_from_the_parts_own_ground() {
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "rail-15_negative_ground",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["IO-3:part U2"], "{found:?}");
     }
 }

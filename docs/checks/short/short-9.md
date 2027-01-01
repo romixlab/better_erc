@@ -70,4 +70,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:ac2cd11dc3bb2a0e
 ```
 
+SHORT-9 also fires on the test schematics of other checks: `pas-42_input_filters`.
+
 <!-- berc:generated-end -->

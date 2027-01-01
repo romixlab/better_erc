@@ -8,8 +8,8 @@ use crate::views::NetsFilter;
 use crate::views::nets::panel::{GroupsQuery, groups};
 use better_erc::workspace::{ItemRef, ProjectName, Scope};
 use egui::{
-    ComboBox, CornerRadius, Id, Key, Modifiers, Rect, Response, RichText, Sense, Stroke,
-    StrokeKind, TextStyle, TextWrapMode, Ui, WidgetInfo, WidgetText, WidgetType, pos2, vec2,
+    ComboBox, CornerRadius, Id, Key, Modifiers, Rect, Response, RichText, Role, Sense, Stroke,
+    StrokeKind, TextStyle, TextWrapMode, Ui, WidgetInfo, WidgetText, pos2, vec2,
 };
 use serde::{Deserialize, Serialize};
 use std::borrow::Borrow;
@@ -68,7 +68,7 @@ struct Kept {
 
 /// Draws the page's panel
 pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
-    let id = ui.id().with("kept");
+    let id = ui.scope_id().with("kept");
     let mut kept: Kept = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();
     kept.show(ui, session, out);
     ui.data_mut(|d| d.insert_temp(id, kept));
@@ -330,6 +330,6 @@ fn header(ui: &mut Ui, (project, board, name): (&ProjectName, &str, &str), heigh
     let text = text.into_galley(ui, Some(TextWrapMode::Truncate), wide, TextStyle::Body);
     let at = pos2(left, rect.center().y - text.size().y / 2.0);
     ui.painter().galley(at, text, t.colors.title);
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, name));
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, name));
     response.on_hover_text(format!("The nets of board {name}"));
 }

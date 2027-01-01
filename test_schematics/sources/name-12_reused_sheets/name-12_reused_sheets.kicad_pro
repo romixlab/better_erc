@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "filename": "name-12_reused_sheets.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "annotation": {
+      "reused_sheet_suffixes": true
+    }
+  },
+  "sheets": [],
+  "text_variables": {}
+}

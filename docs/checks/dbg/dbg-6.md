@@ -87,6 +87,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a supply monitor on I2C, since no ADC pin of U1 is free; or a divider from the rail to an ADC pin that something else can leave
 ```
 
-DBG-6 also fires on the test schematics of other checks: `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `io-2_switch_selects`, `io-9_bootloader_outputs`, `io-9_fought_outputs`, `logic-4_total_current`, `pas-22_resistor_drift`, `pas-25_shunt_technology`, `pas-27_array_neighbours`, `short-5_fixture_short`, `usb-12_battery_devices`, `usb-12_vbus_open`.
+DBG-6 also fires on the test schematics of other checks: `hs-17_esd_array_supply`, `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `io-2_switch_selects`, `io-9_bootloader_outputs`, `io-9_fought_outputs`, `logic-4_total_current`, `pas-22_resistor_drift`, `pas-25_shunt_technology`, `pas-27_array_neighbours`, `short-5_fixture_short`, `usb-12_battery_devices`, `usb-12_vbus_open`.
 
 <!-- berc:generated-end -->

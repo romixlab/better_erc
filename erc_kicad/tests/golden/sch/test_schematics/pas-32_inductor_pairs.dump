@@ -1,0 +1,682 @@
+board pas-32_inductor_pairs
+fp C1 lib Fixture:Pads value "22uF 25V X7R" side front at 100,112 rot 0 mount smd
+fp C1 text F.Fab "22uF 25V X7R" at 100,114.5 size 1
+fp C1 text F.SilkS C1 at 100,109.5 size 1
+fp C2 lib Fixture:Pads value "22uF 25V X7R" side front at 108.5,112 rot 0 mount smd
+fp C2 text F.Fab "22uF 25V X7R" at 108.5,114.5 size 1
+fp C2 text F.SilkS C2 at 108.5,109.5 size 1
+fp C3 lib Fixture:Pads value "22uF 25V X7R" side front at 150,112 rot 0 mount smd
+fp C3 text F.Fab "22uF 25V X7R" at 150,114.5 size 1
+fp C3 text F.SilkS C3 at 150,109.5 size 1
+fp C4 lib Fixture:Pads value "22uF 25V X7R" side front at 158,112 rot 0 mount smd
+fp C4 text F.Fab "22uF 25V X7R" at 158,114.5 size 1
+fp C4 text F.SilkS C4 at 158,109.5 size 1
+fp C5 lib Fixture:Pads value "22uF 25V X7R" side front at 200,112 rot 0 mount smd
+fp C5 text F.Fab "22uF 25V X7R" at 200,114.5 size 1
+fp C5 text F.SilkS C5 at 200,109.5 size 1
+fp C6 lib Fixture:Pads value "22uF 25V X7R" side front at 208.5,112 rot 0 mount smd
+fp C6 text F.Fab "22uF 25V X7R" at 208.5,114.5 size 1
+fp C6 text F.SilkS C6 at 208.5,109.5 size 1
+fp J1 lib Fixture:Pads value "12V in" side front at 80,120 rot 0 mount smd
+fp J1 text F.Fab "12V in" at 80,122.5 size 1
+fp J1 text F.SilkS J1 at 80,117.5 size 1
+fp J2 lib Fixture:Pads value "3V3 in" side front at 80,135 rot 0 mount smd
+fp J2 text F.Fab "3V3 in" at 80,137.5 size 1
+fp J2 text F.SilkS J2 at 80,132.5 size 1
+fp J3 lib Fixture:Pads value "Line in" side front at 90,135 rot 0 mount smd
+fp J3 text F.Fab "Line in" at 90,137.5 size 1
+fp J3 text F.SilkS J3 at 90,132.5 size 1
+fp L1 lib Fixture:Pads value 4.7uH side front at 100,100 rot 0 mount smd
+fp L1 text F.Fab 4.7uH at 100,102.5 size 1
+fp L1 text F.SilkS L1 at 100,97.5 size 1
+fp L2 lib Fixture:Pads value 4.7uH side front at 108.5,100 rot 0 mount smd
+fp L2 text F.Fab 4.7uH at 108.5,102.5 size 1
+fp L2 text F.SilkS L2 at 108.5,97.5 size 1
+fp L3 lib Fixture:Pads value 4.7uH side front at 150,100 rot 0 mount smd
+fp L3 text F.Fab 4.7uH at 150,102.5 size 1
+fp L3 text F.SilkS L3 at 150,97.5 size 1
+fp L4 lib Fixture:Pads value 4.7uH side front at 158,100 rot 90 mount smd
+fp L4 text F.Fab 4.7uH at 160.5,100 size 1
+fp L4 text F.SilkS L4 at 155.5,100 size 1
+fp L5 lib Fixture:Pads value 4.7uH side front at 200,100 rot 0 mount smd
+fp L5 text F.Fab 4.7uH at 200,102.5 size 1
+fp L5 text F.SilkS L5 at 200,97.5 size 1
+fp L6 lib Fixture:Pads value 4.7uH side front at 208.5,100 rot 0 mount smd
+fp L6 text F.Fab 4.7uH at 208.5,102.5 size 1
+fp L6 text F.SilkS L6 at 208.5,97.5 size 1
+fp U1 lib Fixture:Pads value Buck side front at 100,88 rot 0 mount smd
+fp U1 text F.Fab Buck at 100,90.5 size 1
+fp U1 text F.SilkS U1 at 100,85.5 size 1
+fp U2 lib Fixture:Pads value Buck side front at 108.5,88 rot 0 mount smd
+fp U2 text F.Fab Buck at 108.5,90.5 size 1
+fp U2 text F.SilkS U2 at 108.5,85.5 size 1
+fp U3 lib Fixture:Pads value Buck side front at 150,88 rot 0 mount smd
+fp U3 text F.Fab Buck at 150,90.5 size 1
+fp U3 text F.SilkS U3 at 150,85.5 size 1
+fp U4 lib Fixture:Pads value Buck side front at 158,88 rot 0 mount smd
+fp U4 text F.Fab Buck at 158,90.5 size 1
+fp U4 text F.SilkS U4 at 158,85.5 size 1
+fp U5 lib Fixture:Pads value Buck side front at 200,88 rot 0 mount smd
+fp U5 text F.Fab Buck at 200,90.5 size 1
+fp U5 text F.SilkS U5 at 200,85.5 size 1
+fp U6 lib Fixture:Pads value Buck side front at 208.5,88 rot 0 mount smd
+fp U6 text F.Fab Buck at 208.5,90.5 size 1
+fp U6 text F.SilkS U6 at 208.5,85.5 size 1
+fp U9 lib Fixture:Pads value CODEC side front at 91.35,100 rot 0 mount smd
+fp U9 text F.Fab CODEC at 91.35,102.5 size 1
+fp U9 text F.SilkS U9 at 91.35,97.5 size 1
+gfx Edge.Cuts width 0.1 rect 70,75 230,150
+label / local LINE at 92.7,227.46 net /LINE
+label / local LINE at 124.92,230 net /LINE
+label / local OUT_1 at 72.38,57.62 net /OUT_1
+label / local OUT_1 at 120,53.81 net /OUT_1
+label / local OUT_1 at 140,46.19 net /OUT_1
+label / local OUT_2 at 222.38,57.62 net /OUT_2
+label / local OUT_2 at 270,53.81 net /OUT_2
+label / local OUT_2 at 290,46.19 net /OUT_2
+label / local OUT_3 at 72.38,117.62 net /OUT_3
+label / local OUT_3 at 120,113.81 net /OUT_3
+label / local OUT_3 at 140,106.19 net /OUT_3
+label / local OUT_4 at 222.38,117.62 net /OUT_4
+label / local OUT_4 at 270,113.81 net /OUT_4
+label / local OUT_4 at 290,106.19 net /OUT_4
+label / local OUT_5 at 72.38,177.62 net /OUT_5
+label / local OUT_5 at 120,173.81 net /OUT_5
+label / local OUT_5 at 140,166.19 net /OUT_5
+label / local OUT_6 at 222.38,177.62 net /OUT_6
+label / local OUT_6 at 270,173.81 net /OUT_6
+label / local OUT_6 at 290,166.19 net /OUT_6
+label / local SW_1 at 72.38,55.08 net /SW_1
+label / local SW_1 at 120,46.19 net /SW_1
+label / local SW_2 at 222.38,55.08 net /SW_2
+label / local SW_2 at 270,46.19 net /SW_2
+label / local SW_3 at 72.38,115.08 net /SW_3
+label / local SW_3 at 120,106.19 net /SW_3
+label / local SW_4 at 222.38,115.08 net /SW_4
+label / local SW_4 at 270,106.19 net /SW_4
+label / local SW_5 at 72.38,175.08 net /SW_5
+label / local SW_5 at 120,166.19 net /SW_5
+label / local SW_6 at 222.38,175.08 net /SW_6
+label / local SW_6 at 270,166.19 net /SW_6
+label / power +3V3 at 24.92,230 net +3V3
+label / power +3V3 at 67.3,227.46 net +3V3
+label / power +12V at 24.92,45 net +12V
+label / power +12V at 72.38,47.46 net +12V
+label / power +12V at 72.38,52.54 net +12V
+label / power +12V at 72.38,107.46 net +12V
+label / power +12V at 72.38,112.54 net +12V
+label / power +12V at 72.38,167.46 net +12V
+label / power +12V at 72.38,172.54 net +12V
+label / power +12V at 222.38,47.46 net +12V
+label / power +12V at 222.38,52.54 net +12V
+label / power +12V at 222.38,107.46 net +12V
+label / power +12V at 222.38,112.54 net +12V
+label / power +12V at 222.38,167.46 net +12V
+label / power +12V at 222.38,172.54 net +12V
+label / power GND at 24.92,47.54 net GND
+label / power GND at 24.92,232.54 net GND
+label / power GND at 67.3,230 net GND
+label / power GND at 72.38,50 net GND
+label / power GND at 72.38,110 net GND
+label / power GND at 72.38,170 net GND
+label / power GND at 124.92,232.54 net GND
+label / power GND at 140,53.81 net GND
+label / power GND at 140,113.81 net GND
+label / power GND at 140,173.81 net GND
+label / power GND at 222.38,50 net GND
+label / power GND at 222.38,110 net GND
+label / power GND at 222.38,170 net GND
+label / power GND at 290,53.81 net GND
+label / power GND at 290,113.81 net GND
+label / power GND at 290,173.81 net GND
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 49 F.Fab user
+layout file pas-32_inductor_pairs.kicad_pcb
+nc / at 92.7,230 pin U9 4
+net +3V3 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net +12V kind power
+net /LINE class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /LINE kind named
+net /OUT_1 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_1 kind named
+net /OUT_2 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_2 kind named
+net /OUT_3 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_3 kind named
+net /OUT_4 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_4 kind named
+net /OUT_5 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_5 kind named
+net /OUT_6 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /OUT_6 kind named
+net /SW_1 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_1 kind named
+net /SW_2 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_2 kind named
+net /SW_3 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_3 kind named
+net /SW_4 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_4 kind named
+net /SW_5 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_5 kind named
+net /SW_6 class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net /SW_6 kind named
+net GND class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U9-MIC_IN-Pad4) class = Default @ sch pas-32_inductor_pairs.kicad_sch note "effective net class"
+net unconnected-(U9-MIC_IN-Pad4) kind unconnected
+pad C1 1 kind smd shape rect at 98.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_1
+pad C1 2 kind smd shape rect at 101.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad C2 1 kind smd shape rect at 107,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_2
+pad C2 2 kind smd shape rect at 110,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad C3 1 kind smd shape rect at 148.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_3
+pad C3 2 kind smd shape rect at 151.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad C4 1 kind smd shape rect at 156.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_4
+pad C4 2 kind smd shape rect at 159.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad C5 1 kind smd shape rect at 198.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_5
+pad C5 2 kind smd shape rect at 201.5,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad C6 1 kind smd shape rect at 207,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_6
+pad C6 2 kind smd shape rect at 210,112 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net GND
+pad J1 1 kind smd shape rect at 80,120 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net +12V
+pad J1 2 kind smd shape rect at 80,123 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net GND
+pad J2 1 kind smd shape rect at 80,135 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net +3V3
+pad J2 2 kind smd shape rect at 80,138 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net GND
+pad J3 1 kind smd shape rect at 90,135 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /LINE
+pad J3 2 kind smd shape rect at 90,138 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net GND
+pad L1 1 kind smd shape rect at 98.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_1
+pad L1 2 kind smd shape rect at 101.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_1
+pad L2 1 kind smd shape rect at 107,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_2
+pad L2 2 kind smd shape rect at 110,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_2
+pad L3 1 kind smd shape rect at 148.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_3
+pad L3 2 kind smd shape rect at 151.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_3
+pad L4 1 kind smd shape rect at 158,101.5 rot 90 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_4
+pad L4 2 kind smd shape rect at 158,98.5 rot 90 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_4
+pad L5 1 kind smd shape rect at 198.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_5
+pad L5 2 kind smd shape rect at 201.5,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_5
+pad L6 1 kind smd shape rect at 207,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /SW_6
+pad L6 2 kind smd shape rect at 210,100 rot 0 size 1.5,2 layers F.Cu,F.Paste,F.Mask net /OUT_6
+pad U1 1 kind smd shape rect at 97,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U1 2 kind smd shape rect at 98.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U1 3 kind smd shape rect at 100,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U1 4 kind smd shape rect at 101.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_1
+pad U1 5 kind smd shape rect at 103,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_1
+pad U2 1 kind smd shape rect at 105.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U2 2 kind smd shape rect at 107,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U2 3 kind smd shape rect at 108.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U2 4 kind smd shape rect at 110,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_2
+pad U2 5 kind smd shape rect at 111.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_2
+pad U3 1 kind smd shape rect at 147,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U3 2 kind smd shape rect at 148.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U3 3 kind smd shape rect at 150,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U3 4 kind smd shape rect at 151.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_3
+pad U3 5 kind smd shape rect at 153,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_3
+pad U4 1 kind smd shape rect at 155,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U4 2 kind smd shape rect at 156.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U4 3 kind smd shape rect at 158,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U4 4 kind smd shape rect at 159.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_4
+pad U4 5 kind smd shape rect at 161,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_4
+pad U5 1 kind smd shape rect at 197,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U5 2 kind smd shape rect at 198.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U5 3 kind smd shape rect at 200,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U5 4 kind smd shape rect at 201.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_5
+pad U5 5 kind smd shape rect at 203,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_5
+pad U6 1 kind smd shape rect at 205.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U6 2 kind smd shape rect at 207,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U6 3 kind smd shape rect at 208.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +12V
+pad U6 4 kind smd shape rect at 210,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /SW_6
+pad U6 5 kind smd shape rect at 211.5,88 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_6
+pad U9 1 kind smd shape rect at 86.85,100 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net +3V3
+pad U9 2 kind smd shape rect at 88.35,100 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net GND
+pad U9 3 kind smd shape rect at 89.85,100 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net /LINE
+pad U9 4 kind smd shape rect at 91.35,100 rot 0 size 0.8,0.8 layers F.Cu,F.Paste,F.Mask net unconnected-(U9-MIC_IN-Pad4)
+part C1 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C1 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C1 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C1 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C1 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C1 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000028 line 496 at 140,50 rot 0
+part C1 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part C2 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C2 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C2 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C2 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C2 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C2 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000053 line 564 at 290,50 rot 0
+part C2 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part C3 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C3 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C3 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C3 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C3 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C3 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C3 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000079 line 633 at 140,110 rot 0
+part C3 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part C4 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C4 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C4 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C4 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C4 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C4 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C4 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000104 line 701 at 290,110 rot 0
+part C4 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part C5 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C5 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C5 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C5 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C5 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C5 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C5 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000130 line 770 at 140,170 rot 0
+part C5 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part C6 field Description = "Unpolarized capacitor" @ sch pas-32_inductor_pairs.kicad_sch
+part C6 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part C6 field Value = "22uF 25V X7R" @ sch pas-32_inductor_pairs.kicad_sch
+part C6 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part C6 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part C6 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C6 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000155 line 838 at 290,170 rot 0
+part C6 value = qty 0.000022 F @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch pas-32_inductor_pairs.kicad_sch
+part J1 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part J1 field Value = "12V in" @ sch pas-32_inductor_pairs.kicad_sch
+part J1 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part J1 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J1 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000001 line 420 at 30,45 rot 0
+part J1 value = qty 12 V @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch pas-32_inductor_pairs.kicad_sch
+part J2 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part J2 field Value = "3V3 in" @ sch pas-32_inductor_pairs.kicad_sch
+part J2 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part J2 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J2 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000172 line 885 at 30,230 rot 0
+part J2 value = qty 3.3 V @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part J3 field Description = "Generic connector, single row" @ sch pas-32_inductor_pairs.kicad_sch
+part J3 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part J3 field Value = "Line in" @ sch pas-32_inductor_pairs.kicad_sch
+part J3 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part J3 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part J3 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J3 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000179 line 910 at 130,230 rot 0
+part J3 value = text "Line in" @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L1 field Description = "Unshielded drum core inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L1 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L1 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L1 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L1 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L1 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000023 line 484 at 120,50 rot 0
+part L1 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L2 field Description = "Unshielded drum core inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L2 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L2 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L2 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L2 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L2 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L2 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000048 line 552 at 270,50 rot 0
+part L2 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L3 field Description = "Unshielded drum core inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L3 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L3 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L3 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L3 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L3 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L3 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000074 line 621 at 120,110 rot 0
+part L3 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L4 field Description = "Unshielded drum core inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L4 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L4 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L4 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L4 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L4 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L4 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000099 line 689 at 270,110 rot 0
+part L4 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L5 field Description = "Unshielded drum core inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L5 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L5 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L5 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L5 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L5 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L5 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000125 line 758 at 120,170 rot 0
+part L5 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part L6 field Description = "Shielded power inductor" @ sch pas-32_inductor_pairs.kicad_sch
+part L6 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part L6 field Value = 4.7uH @ sch pas-32_inductor_pairs.kicad_sch
+part L6 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part L6 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part L6 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L6 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000150 line 826 at 270,170 rot 0
+part L6 value = qty 0.0000047 H @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U1 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U1 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U1 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U1 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U1 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U1 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U1 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U1 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000009 line 446 at 80,50 rot 0
+part U1 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U2 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U2 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U2 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U2 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U2 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U2 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U2 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U2 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000034 line 514 at 230,50 rot 0
+part U2 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U3 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U3 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U3 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U3 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U3 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U3 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U3 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U3 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000060 line 583 at 80,110 rot 0
+part U3 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U4 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U4 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U4 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U4 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U4 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U4 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U4 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U4 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000085 line 651 at 230,110 rot 0
+part U4 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U5 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U5 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U5 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U5 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U5 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U5 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U5 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U5 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U5 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000111 line 720 at 80,170 rot 0
+part U5 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U6 field Description = "Step-down converter with enable, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U6 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U6 field Value = Buck @ sch pas-32_inductor_pairs.kicad_sch
+part U6 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U6 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U6 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U6 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U6 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U6 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000136 line 788 at 230,170 rot 0
+part U6 value = text Buck @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+part U9 field Description = "Audio codec, test symbol" @ sch pas-32_inductor_pairs.kicad_sch
+part U9 field Footprint = Fixture:Pads @ sch pas-32_inductor_pairs.kicad_sch
+part U9 field Value = CODEC @ sch pas-32_inductor_pairs.kicad_sch
+part U9 flag dnp = no @ sch pas-32_inductor_pairs.kicad_sch
+part U9 flag exclude_from_sim = no @ sch pas-32_inductor_pairs.kicad_sch
+part U9 flag in_bom = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U9 flag on_board = yes @ sch pas-32_inductor_pairs.kicad_sch
+part U9 lib Audio_Fixture:Codec sheet / symbol Audio_Fixture:Codec
+part U9 unit 1 sheet / uuid 5c2f489a-0000-4000-8000-000000000161 line 856 at 80,230 rot 0
+part U9 value = text CODEC @ sch pas-32_inductor_pairs.kicad_sch note "from the Value field"
+pcbnet +3V3
+pcbnet +12V
+pcbnet /LINE
+pcbnet /OUT_1
+pcbnet /OUT_2
+pcbnet /OUT_3
+pcbnet /OUT_4
+pcbnet /OUT_5
+pcbnet /OUT_6
+pcbnet /SW_1
+pcbnet /SW_2
+pcbnet /SW_3
+pcbnet /SW_4
+pcbnet /SW_5
+pcbnet /SW_6
+pcbnet GND
+pcbnet unconnected-(U9-MIC_IN-Pad4)
+pin C1 1 name "" unit 1 net /OUT_1
+pin C1 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C2 1 name "" unit 1 net /OUT_2
+pin C2 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C3 1 name "" unit 1 net /OUT_3
+pin C3 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C4 1 name "" unit 1 net /OUT_4
+pin C4 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C5 1 name "" unit 1 net /OUT_5
+pin C5 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C6 1 name "" unit 1 net /OUT_6
+pin C6 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +3V3
+pin J2 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /LINE
+pin J3 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L1 1 name 1 unit 1 net /SW_1
+pin L1 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L1 2 name 2 unit 1 net /OUT_1
+pin L1 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L2 1 name 1 unit 1 net /SW_2
+pin L2 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L2 2 name 2 unit 1 net /OUT_2
+pin L2 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L3 1 name 1 unit 1 net /SW_3
+pin L3 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L3 2 name 2 unit 1 net /OUT_3
+pin L3 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L4 1 name 1 unit 1 net /SW_4
+pin L4 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L4 2 name 2 unit 1 net /OUT_4
+pin L4 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L5 1 name 1 unit 1 net /SW_5
+pin L5 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L5 2 name 2 unit 1 net /OUT_5
+pin L5 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L6 1 name 1 unit 1 net /SW_6
+pin L6 1 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin L6 2 name 2 unit 1 net /OUT_6
+pin L6 2 type = passive @ sch pas-32_inductor_pairs.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U1 3 name EN unit 1 net +12V
+pin U1 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U1 4 name SW unit 1 net /SW_1
+pin U1 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U1 5 name FB unit 1 net /OUT_1
+pin U1 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U2 1 name VIN unit 1 net +12V
+pin U2 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U2 3 name EN unit 1 net +12V
+pin U2 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U2 4 name SW unit 1 net /SW_2
+pin U2 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U2 5 name FB unit 1 net /OUT_2
+pin U2 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U3 1 name VIN unit 1 net +12V
+pin U3 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U3 3 name EN unit 1 net +12V
+pin U3 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U3 4 name SW unit 1 net /SW_3
+pin U3 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U3 5 name FB unit 1 net /OUT_3
+pin U3 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U4 1 name VIN unit 1 net +12V
+pin U4 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U4 3 name EN unit 1 net +12V
+pin U4 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U4 4 name SW unit 1 net /SW_4
+pin U4 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U4 5 name FB unit 1 net /OUT_4
+pin U4 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U5 1 name VIN unit 1 net +12V
+pin U5 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U5 3 name EN unit 1 net +12V
+pin U5 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U5 4 name SW unit 1 net /SW_5
+pin U5 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U5 5 name FB unit 1 net /OUT_5
+pin U5 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U6 1 name VIN unit 1 net +12V
+pin U6 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U6 3 name EN unit 1 net +12V
+pin U6 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U6 4 name SW unit 1 net /SW_6
+pin U6 4 type = output @ sch pas-32_inductor_pairs.kicad_sch
+pin U6 5 name FB unit 1 net /OUT_6
+pin U6 5 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U9 1 name VDD unit 1 net +3V3
+pin U9 1 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch pas-32_inductor_pairs.kicad_sch
+pin U9 3 name LINE_IN unit 1 net /LINE
+pin U9 3 type = input @ sch pas-32_inductor_pairs.kicad_sch
+pin U9 4 name MIC_IN unit 1 nc net unconnected-(U9-MIC_IN-Pad4)
+pin U9 4 type = input @ sch pas-32_inductor_pairs.kicad_sch
+sheet / name "" file pas-32_inductor_pairs.kicad_sch uuid /
+source file pas-32_inductor_pairs.kicad_pcb
+source file pas-32_inductor_pairs.kicad_sch
+source tool kicad
+source version 8.0
+symbol Audio_Fixture:Codec description "Audio codec, test symbol"
+symbol Audio_Fixture:Codec field Description "Audio codec, test symbol"
+symbol Audio_Fixture:Codec field Reference U
+symbol Audio_Fixture:Codec field Value Codec
+symbol Audio_Fixture:Codec hash 6b877400585cac6a
+symbol Audio_Fixture:Codec pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Audio_Fixture:Codec pin 2 unit 1 body 1 name GND type power_in style line
+symbol Audio_Fixture:Codec pin 3 unit 1 body 1 name LINE_IN type input style line
+symbol Audio_Fixture:Codec pin 4 unit 1 body 1 name MIC_IN type input style line
+symbol Audio_Fixture:Codec units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C fp-filter C_*
+symbol Device:C hash 4b1dacf09c7db8f7
+symbol Device:C keywords "cap capacitor"
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L fp-filter *Coil*
+symbol Device:L fp-filter Choke_*
+symbol Device:L fp-filter Inductor_*
+symbol Device:L fp-filter L_*
+symbol Device:L hash 98e8e1fd5f1e4d8a
+symbol Device:L keywords "inductor choke coil reactor magnetic"
+symbol Device:L pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:L pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:L units 1
+symbol Regulator_Switching:Buck_EN_Test description "Step-down converter with enable, test symbol"
+symbol Regulator_Switching:Buck_EN_Test field Description "Step-down converter with enable, test symbol"
+symbol Regulator_Switching:Buck_EN_Test field Reference U
+symbol Regulator_Switching:Buck_EN_Test field Value Buck_EN_Test
+symbol Regulator_Switching:Buck_EN_Test hash e03b22496c0f582a
+symbol Regulator_Switching:Buck_EN_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_EN_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_EN_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Switching:Buck_EN_Test pin 4 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_EN_Test pin 5 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_EN_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 88f453791c40a748
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash 5b39a6165db8c114
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

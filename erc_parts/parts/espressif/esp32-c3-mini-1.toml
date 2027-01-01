@@ -1,0 +1,23 @@
+[docs]
+ESP32-C3-MINI-1 = "Espressif ESP32-C3-MINI-1 and ESP32-C3-MINI-1U, version 2.3"
+
+[[part]]
+name = "ESP32-C3-MINI-1/1U"
+match = ["ESP32-C3-MINI-1*"]
+
+# The boot mode, with IO8
+[[part.pin]]
+names = ["IO9", "GPIO9"]
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-C3-MINI-1 table 6-3 p. 21" }, doc = "ESP32-C3-MINI-1 table 4-1 p. 12" }
+strap = { wrong = { level = "low", effect = "the module starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-C3-MINI-1 table 4-3 p. 13, table 4-1 p. 12"
+
+[[part.pin]]
+names = ["IO2", "GPIO2"]
+strap = {}
+doc = "ESP32-C3-MINI-1 table 4-1 p. 12"
+
+[[part.pin]]
+names = ["IO8", "GPIO8"]
+strap = {}
+doc = "ESP32-C3-MINI-1 table 4-1 p. 12"

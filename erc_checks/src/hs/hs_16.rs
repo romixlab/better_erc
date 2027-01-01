@@ -1,5 +1,6 @@
 //! `HS-16` Reference clock termination wrong for the receiver
 
+use super::coupled_inputs;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
@@ -28,7 +29,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["IO-1"],
     params: &[
         Param {
             name: "max_termination",
@@ -67,9 +68,10 @@ impl Check for Hs16 {
 
     /// The differential clock outputs of the part data, in use: an HCSL line needs a small resistor to ground, an LVPECL
     /// line one to ground or to a rail, and a low-power HCSL line must have none to ground. A line that reaches a
-    /// connector or an FPGA may be terminated there: only the resistor too many is reported.
+    /// connector or an FPGA may be terminated there: only the resistor too many is reported. Then the inputs behind
+    /// capacitors that have no bias ([`super::coupled_inputs`]).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let mut out = Vec::new();
+        let mut out = coupled_inputs::findings(cx, &META);
         for (part, entry) in &cx.part_data().entries {
             let Some(clock) = &entry.data.clock_outputs else {
                 continue;
@@ -273,6 +275,21 @@ mod tests {
                 "HS-16:part U3|pin U3.1|pin U3.2",
                 "HS-16:part U5|pin U5.1|pin U5.2",
                 "HS-16:part U8|pin U8.4|pin U8.5",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn inputs_behind_capacitors() {
+        // U2 takes LVDS over capacitors with 100 Ω between its inputs and no bias, U4 LVPECL the same way. Right: U6
+        // with 50 Ω to VAC_REF on each line, U8 with dividers, U9 without capacitors
+        let found = crate::testing::fingerprints(&super::Hs16, "hs-16_coupled_inputs");
+        assert_eq!(
+            found,
+            [
+                "HS-16:part U2|pin U2.6|pin U2.7",
+                "HS-16:part U4|pin U4.6|pin U4.7",
             ],
             "{found:?}"
         );

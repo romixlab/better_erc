@@ -1,0 +1,103 @@
+# What better_erc finds on io-4_bridges_and_switches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-4_bridges_and_switches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2", "part Q4", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U6", "part U7"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_A", "part Q1", "part Q2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_B", "part Q3", "part Q4"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /OUT_C", "part Q5", "part Q6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /HS_A", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /HS_C", "part Q5"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /LS_A", "part Q2"]
+
+[[finding]]
+check = "IO-4"
+subjects = ["net /FAR_A", "net /NEAR_A", "part U2"]
+confidence = "estimate"
+
+[[finding]]
+check = "IO-4"
+subjects = ["net /OUT_A", "part Q1", "part Q2"]
+confidence = "estimate"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /SW_A", "pin U2.1"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /SW_B", "pin U5.1"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R10", "part R11", "part R20", "part R6"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

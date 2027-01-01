@@ -669,6 +669,7 @@ impl Fill<'_> {
                     uuid: s.instance.clone(),
                     line: None,
                     at: None,
+                    pin_map: Default::default(),
                 });
             }
             let p = self.b.part_mut(part);

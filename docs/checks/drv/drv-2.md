@@ -41,7 +41,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      DRV-2 #ygz     Q1 never turns off: with its gate at its highest from U1.3 (PA0), 8.7 V remain between +12V and the gate, and it conducts from 500 mV
                             net /GATE1, part Q1
                             related: net +12V, net /LOAD1, pin U1.3
-                            Q1 type = P-channel MOSFET (derived class from the library symbol)
+                            Q1 type = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             +12V voltage = 12 V (derived voltage from the net name)
                             Q1 VGS(th) min = 500 mV (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
@@ -50,7 +50,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      DRV-2 #zc9     Q4 switches +12V (12 V) on the high side, but U1.4 (PA1) drives its gate to 3.3 V at most: its source stays a threshold below the gate
                             net /GATE4, part Q4
                             related: net +12V, net /LOAD4, pin U1.4
-                            Q4 type = N-channel MOSFET (derived class from the library symbol)
+                            Q4 type = N-channel MOSFET (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q4 VGS(th) max = 1.1 V (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
                             fix: a P-channel MOSFET, or a gate driver with a bootstrap or charge pump

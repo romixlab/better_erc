@@ -1,0 +1,198 @@
+# What better_erc finds on dbg-27_jtag_enable_level.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dbg-27_jtag_enable_level"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-7"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+confidence = "candidate"
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SWCLK_4", "pin J4.3", "pin U4.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SWDIO_4", "pin J4.2", "pin U4.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_1", "pin J1.3", "pin U1.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_2", "pin J2.3", "pin U2.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_3", "pin J3.3", "pin U3.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_5", "pin J5.3", "pin U5.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_1", "pin J1.5", "pin U1.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_2", "pin J2.5", "pin U2.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_3", "pin J3.5", "pin U3.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_5", "pin J5.5", "pin U5.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_1", "pin J1.6", "pin U1.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_2", "pin J2.6", "pin U2.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_3", "pin J3.6", "pin U3.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_5", "pin J5.6", "pin U5.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_1", "pin J1.4", "pin U1.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_2", "pin J2.4", "pin U2.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_3", "pin J3.4", "pin U3.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_5", "pin J5.4", "pin U5.4"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J1", "part U1", "pin U1.3", "pin U1.4", "pin U1.5", "pin U1.6"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J2", "part U2", "pin U2.3", "pin U2.4", "pin U2.5", "pin U2.6"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J3", "part U3", "pin U3.3", "pin U3.4", "pin U3.5", "pin U3.6"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J4", "part U4", "pin U4.3", "pin U4.4"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J5", "part U5", "pin U5.3", "pin U5.4", "pin U5.5", "pin U5.6"]
+
+[[finding]]
+check = "DBG-22"
+subjects = ["part U4", "pin U4.3", "pin U4.4"]
+
+[[finding]]
+check = "DBG-27"
+subjects = ["pin U1.7"]
+confidence = "candidate"
+
+[[finding]]
+check = "DBG-27"
+subjects = ["pin U4.5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net unconnected-(U5-SCAN_EN-Pad7)", "pin U5.7"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /TCK_5", "pin U5.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /TDI_5", "pin U5.5"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /TMS_5", "pin U5.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J6.1"]
+
+[[finding]]
+check = "SHORT-6"
+subjects = ["net /GND", "part U1", "pin U1.7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

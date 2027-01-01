@@ -1,0 +1,10 @@
+[docs]
+SPRSP36L = "Texas Instruments TDA4VM processors, SPRSP36L, June 2026"
+
+[[part]]
+name = "TDA4VM"
+match = ["TDA4VM*"]
+
+[part.pcie_lanes]
+rate_max = 8e9
+doc = "SPRSP36L features p. 1"

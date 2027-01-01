@@ -326,7 +326,7 @@ pub(super) fn show(
     };
     let reply = session.ask(&Scope::Workspace, &EndsQuery);
     let ends = reply.value.as_deref();
-    let id = Id::new(("link to another project", host));
+    let id = Id::unique(("link to another project", host));
     let mut chosen: Chosen = ui.ctx().data_mut(|d| d.get_temp(id)).unwrap_or_default();
 
     let others: Vec<Choice> = projects

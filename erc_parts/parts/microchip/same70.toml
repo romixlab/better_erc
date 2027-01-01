@@ -14,3 +14,75 @@ doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
 names = ["PB7", "SWCLK", "TCK"]
 reset = "high_z"
 doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
+
+[[part.supply_relation]]
+pins = ["VDDIN"]
+level = "equal"
+to = ["VDDIO"]
+ramp = true
+doc = "DS60001527 section 7.2 p. 41, section 7.2.1 p. 41, they rise together"
+
+[[part.supply_relation]]
+pins = ["VDDIN", "VDDIO"]
+level = "not_below"
+to = ["VDDCORE"]
+doc = "DS60001527 section 7.2 p. 41"
+
+[[part.supply_relation]]
+pins = ["VDDUTMII"]
+level = "equal"
+to = ["VDDIO"]
+doc = "DS60001527 table 7-1 p. 41, connected to VDDIO"
+
+[[part.supply_ramp]]
+match = ["ATSAME70*", "ATSAMS70*"]
+pins = ["VDDIO", "VDDCORE"]
+rate = { min = 1.9e3, max = 30e3, doc = "DS60001527 table 58-3 p. 1902" }
+
+[[part.supply_ramp]]
+match = ["ATSAMV7*"]
+pins = ["VDDIO"]
+rate = { min = 6.5e3, max = 30e3, doc = "DS60001527 table 57-3 p. 1867" }
+
+[[part.supply_ramp]]
+match = ["ATSAMV7*"]
+pins = ["VDDCORE"]
+rate = { min = 1.2e3, max = 30e3, doc = "DS60001527 table 57-3 p. 1867" }
+
+[[part.function_supply]]
+function = "USB"
+pins = ["HSDP", "HSDM"]
+supplies = ["VDDUTMII", "VDDPLLUSB", "VDDIN", "VDDIO"]
+volts = { min = 3.0, doc = "DS60001527 section 7.2 p. 41" }
+
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDUTMII", "VDDUTMIC"]
+signals = ["HSDM", "HSDP"]
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1945 and p. 1946"
+
+[[part.pin]]
+names = ["JTAGSEL"]
+jtag_level = "low"
+pull = { side = "down", ohms = { typ = 15e3, doc = "DS60001527 section 59.2.2 p. 1951" }, doc = "DS60001527 section 16.7.3 p. 72" }
+doc = "DS60001527 section 16.7.3 p. 72: high selects boundary scan in place of the SWD port"
+
+# The supplies of the USB transceiver, which the chip needs with USB unused too
+[[part.required]]
+pins = ["VDDUTMII"]
+kind = "tie"
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1945, also with USB unused"
+
+[[part.required]]
+pins = ["VDDUTMIC"]
+kind = "tie"
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1946, also with USB unused"
+
+[[part.function_clock]]
+function = "USB"
+frequencies = [12e6, 16e6]
+pins = ["HSDM", "HSDP"]
+doc = "DS60001527 section 59.2.1 p. 1950"

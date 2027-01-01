@@ -32,17 +32,19 @@ doc = "DS00001692E section 5.1.29 p. 29"
 
 [[part.pin]]
 names = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4", "PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
+active = { level = "high", means = "go", drives = true }
 pull = { side = "down", doc = "DS00001692E table 3-2 p. 12" }
 strap = {}
-doc = "DS00001692E table 3-2 p. 12, buffer type IPD p. 16"
+doc = "DS00001692E table 3-2 p. 12, buffer type IPD p. 16, active level DS00004541A section 5.2 p. 4"
 
 [[part.pin]]
 names = ["OCS_N1", "OCS_N2", "OCS_N3", "OCS_N4"]
+active = { level = "low", means = "stop" }
 supply = "VDD33"
 vih = { volts = 2.0 }
 vil = { volts = 0.8 }
 pull = { side = "up", doc = "DS00001692E table 3-2 p. 12" }
-doc = "DS00001692E table 3-2 p. 12, buffer type IPU p. 16, table 6-1 p. 40"
+doc = "DS00001692E table 3-2 p. 12, buffer type IPU p. 16, table 6-1 p. 40, active level DS00004541A section 5.2 p. 4"
 
 [[part.pin]]
 names = ["NON_REM0", "NON_REM1"]
@@ -81,7 +83,8 @@ non_removable = ["NON_REM0", "NON_REM1"]
 bus_powered_when_high = "CFG_SEL1"
 lines_high_disable = true
 charging = { pins = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4"], amps = 1.5, doc = "DS00001692E table 3-2 p. 12, section 4.1 p. 17" }
-doc = "DS00001692E table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11"
+power_when_high = ["PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
+doc = "DS00001692E section 3.3 and table 3-2 p. 12-14, table 5-1 p. 19; DS00004541A section 8.0 p. 11"
 
 [[part.erratum]]
 id = "module 3"
@@ -108,13 +111,15 @@ match = ["USB2514*"]
 
 [[part.pin]]
 names = ["PRTPWR1", "PRTPWR2", "PRTPWR3", "PRTPWR4"]
+active = { level = "high", means = "go", drives = true }
 pull = { side = "down", doc = "DS00001692E table 3-2 p. 12, the USB2514B replaces it pin for pin, table 1-1 p. 5" }
-doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5, active level DS00004541A section 5.2 p. 4"
 
 [[part.pin]]
 names = ["OCS_N1", "OCS_N2", "OCS_N3", "OCS_N4"]
+active = { level = "low", means = "stop" }
 pull = { side = "up", doc = "DS00001692E table 3-2 p. 12, the USB2514B replaces it pin for pin, table 1-1 p. 5" }
-doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5, active level DS00004541A section 5.2 p. 4"
 
 [[part]]
 name = "USB2512/2513"
@@ -122,5 +127,6 @@ match = ["USB2512*", "USB2513*"]
 
 [[part.pin]]
 names = ["OCS_N1", "OCS_N2", "OCS_N3"]
+active = { level = "low", means = "stop" }
 pull = { side = "up", doc = "DS00001692E table 3-2 p. 12, the B version replaces it pin for pin, table 1-1 p. 5" }
-doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5"
+doc = "DS00001692E table 3-2 p. 12, table 1-1 p. 5, active level DS00004541A section 5.2 p. 4"

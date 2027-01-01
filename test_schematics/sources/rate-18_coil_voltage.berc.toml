@@ -1,0 +1,2 @@
+[nets."+BATT"]
+voltage = { nominal = 12.0, min = 10.5, max = 14.0 }

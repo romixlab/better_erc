@@ -28,34 +28,40 @@ part R1 field Mpn1 = RC0603FR-0710KL @ sch power.kicad_sch
 part R1 field Value = 10k @ sch power.kicad_sch
 part R1 flag dnp = no @ sch power.kicad_sch
 part R1 lib Device:R sheet "/Power supply/" symbol Device:R
-part R1 unit 1 sheet "/Power supply/" uuid u0 line 10 at 10.16,20.32 rot 90 mirror x
+part R1 unit 1 sheet "/Power supply/" uuid u0 line 10 at 10.16,20.32 rot 90 mirror x pin-map named "two pads" edits 1 4
 part R1 value = qty 10000 ohm @ derived value-as-class note "resistor by symbol"
 part R1 value = text 10k @ sch power.kicad_sch
 part R1 variant Plus
 part R1 variant Plus field Mpn1 = other @ sch power.kicad_sch
 part R1 variant Plus flag dnp = yes @ sch power.kicad_sch
+part R1 variant Plus pin-map identity
+part R1 variant Plus symbol Device:R
 part R? #2 field Mpn1 = RC0603FR-0710KL @ manual Roman rank 950 at 2026-10-22T00:00:00Z note "checked on the reel"
 part R? #2 field Mpn1 = RC0603FR-0710KL @ sch power.kicad_sch
 part R? #2 field Value = 10k @ sch power.kicad_sch
 part R? #2 flag dnp = no @ sch power.kicad_sch
 part R? #2 lib Device:R sheet "/Power supply/" symbol Device:R
-part R? #2 unit 1 sheet "/Power supply/" uuid u2 line 12 at 10.16,20.32 rot 90 mirror x
+part R? #2 unit 1 sheet "/Power supply/" uuid u2 line 12 at 10.16,20.32 rot 90 mirror x pin-map named "two pads" edits 1 4
 part R? #2 value = qty 10000 ohm @ derived value-as-class note "resistor by symbol"
 part R? #2 value = text 10k @ sch power.kicad_sch
 part R? #2 variant Plus
 part R? #2 variant Plus field Mpn1 = other @ sch power.kicad_sch
 part R? #2 variant Plus flag dnp = yes @ sch power.kicad_sch
+part R? #2 variant Plus pin-map identity
+part R? #2 variant Plus symbol Device:R
 part R? field Mpn1 = RC0603FR-0710KL @ manual Roman rank 950 at 2026-10-22T00:00:00Z note "checked on the reel"
 part R? field Mpn1 = RC0603FR-0710KL @ sch power.kicad_sch
 part R? field Value = 10k @ sch power.kicad_sch
 part R? flag dnp = no @ sch power.kicad_sch
 part R? lib Device:R sheet "/Power supply/" symbol Device:R
-part R? unit 1 sheet "/Power supply/" uuid u1 line 11 at 10.16,20.32 rot 90 mirror x
+part R? unit 1 sheet "/Power supply/" uuid u1 line 11 at 10.16,20.32 rot 90 mirror x pin-map named "two pads" edits 1 4
 part R? value = qty 10000 ohm @ derived value-as-class note "resistor by symbol"
 part R? value = text 10k @ sch power.kicad_sch
 part R? variant Plus
 part R? variant Plus field Mpn1 = other @ sch power.kicad_sch
 part R? variant Plus flag dnp = yes @ sch power.kicad_sch
+part R? variant Plus pin-map identity
+part R? variant Plus symbol Device:R
 pcbnet "/Power supply/VIN"
 pcbnet GND
 pin R1 1 name ~ unit 1 net "/Power supply/VIN"
@@ -70,9 +76,10 @@ pin R? 1 name ~ unit 1 net "/Power supply/VIN"
 pin R? 1 type = passive @ sch power.kicad_sch
 pin R? 2 name ~ unit 1 net GND
 pin R? 2 type = passive @ sch power.kicad_sch
+setting annotation reused_sheet_suffixes = true @ pro s.kicad_pro
 setting textvar REV = A @ pro s.kicad_pro
 setup pad_to_mask_clearance 0
-sheet "/Power supply/" name "Power supply" file power.kicad_sch uuid /aaaa/bbbb page 2
+sheet "/Power supply/" name "Power supply" file power.kicad_sch uuid /aaaa/bbbb page 2 ref-suffix _A
 sheet / name "" file root.kicad_sch uuid /aaaa page 1 rev A
 source file power.kicad_sch
 source file root.kicad_sch
@@ -81,6 +88,8 @@ source version 10.0
 stackup 0 "dielectric 1" core thickness 1.51 material FR4 er 4.5
 symbol Device:R description Resistor
 symbol Device:R field Value R
+symbol Device:R footprint Resistor_SMD:R_0402
+symbol Device:R footprint Resistor_SMD:R_0603 map "two pads"
 symbol Device:R fp-filter R_*
 symbol Device:R hash 1a2b
 symbol Device:R jumper-group 1 2
@@ -88,6 +97,7 @@ symbol Device:R keywords "R res"
 symbol Device:R pin 1 unit 0 body 0 name ~ type passive style line
 symbol Device:R pin 2 unit 0 body 0 alt "ALT \"two\"" type output style inverted
 symbol Device:R pin 2 unit 0 body 0 name ~ type passive style line
+symbol Device:R pin-map "two pads" 1 2 2 [1,3]
 symbol Device:R unit-name 1 A
 symbol Device:R units 1
 track F.Cu 1,1 2,1 width 0.25 net GND

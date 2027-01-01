@@ -1,0 +1,759 @@
+board mem-13_octal_flash_strobe
+label / local +3V3 at 44.45,33.02 net /+3V3
+label / local +3V3 at 44.45,88.9 net /+3V3
+label / local +3V3 at 44.45,144.78 net /+3V3
+label / local +3V3 at 86.36,33.02 net /+3V3
+label / local +3V3 at 86.36,88.9 net /+3V3
+label / local +3V3 at 86.36,144.78 net /+3V3
+label / local +3V3 at 128.27,33.02 net /+3V3
+label / local +3V3 at 128.27,88.9 net /+3V3
+label / local +3V3 at 167.64,144.78 net /+3V3
+label / local +3V3 at 170.18,33.02 net /+3V3
+label / local +3V3 at 170.18,88.9 net /+3V3
+label / local CLK_1 at 44.45,38.1 net /CLK_1
+label / local CLK_1 at 86.36,38.1 net /CLK_1
+label / local CLK_3 at 128.27,38.1 net /CLK_3
+label / local CLK_3 at 170.18,38.1 net /CLK_3
+label / local CLK_5 at 44.45,93.98 net /CLK_5
+label / local CLK_5 at 86.36,93.98 net /CLK_5
+label / local CLK_7 at 128.27,93.98 net /CLK_7
+label / local CLK_7 at 170.18,93.98 net /CLK_7
+label / local CLK_9 at 44.45,149.86 net /CLK_9
+label / local CLK_9 at 86.36,149.86 net /CLK_9
+label / local CS_1 at 44.45,40.64 net /CS_1
+label / local CS_1 at 86.36,40.64 net /CS_1
+label / local CS_3 at 128.27,40.64 net /CS_3
+label / local CS_3 at 170.18,40.64 net /CS_3
+label / local CS_5 at 44.45,96.52 net /CS_5
+label / local CS_5 at 86.36,96.52 net /CS_5
+label / local CS_7 at 128.27,96.52 net /CS_7
+label / local CS_7 at 170.18,96.52 net /CS_7
+label / local CS_9 at 44.45,152.4 net /CS_9
+label / local CS_9 at 86.36,152.4 net /CS_9
+label / local D0_1 at 44.45,43.18 net /D0_1
+label / local D0_1 at 86.36,43.18 net /D0_1
+label / local D0_3 at 128.27,43.18 net /D0_3
+label / local D0_3 at 170.18,43.18 net /D0_3
+label / local D0_5 at 44.45,99.06 net /D0_5
+label / local D0_5 at 86.36,99.06 net /D0_5
+label / local D0_7 at 128.27,99.06 net /D0_7
+label / local D0_7 at 170.18,99.06 net /D0_7
+label / local D0_9 at 44.45,154.94 net /D0_9
+label / local D0_9 at 86.36,154.94 net /D0_9
+label / local D1_1 at 44.45,45.72 net /D1_1
+label / local D1_1 at 86.36,45.72 net /D1_1
+label / local D1_3 at 128.27,45.72 net /D1_3
+label / local D1_3 at 170.18,45.72 net /D1_3
+label / local D1_5 at 44.45,101.6 net /D1_5
+label / local D1_5 at 86.36,101.6 net /D1_5
+label / local D1_7 at 128.27,101.6 net /D1_7
+label / local D1_7 at 170.18,101.6 net /D1_7
+label / local D1_9 at 44.45,157.48 net /D1_9
+label / local D1_9 at 86.36,157.48 net /D1_9
+label / local D2_1 at 44.45,48.26 net /D2_1
+label / local D2_1 at 86.36,48.26 net /D2_1
+label / local D2_3 at 128.27,48.26 net /D2_3
+label / local D2_3 at 170.18,48.26 net /D2_3
+label / local D2_5 at 44.45,104.14 net /D2_5
+label / local D2_5 at 86.36,104.14 net /D2_5
+label / local D2_7 at 128.27,104.14 net /D2_7
+label / local D2_7 at 170.18,104.14 net /D2_7
+label / local D2_9 at 44.45,160.02 net /D2_9
+label / local D2_9 at 86.36,160.02 net /D2_9
+label / local D3_1 at 44.45,50.8 net /D3_1
+label / local D3_1 at 86.36,50.8 net /D3_1
+label / local D3_3 at 128.27,50.8 net /D3_3
+label / local D3_3 at 170.18,50.8 net /D3_3
+label / local D3_5 at 44.45,106.68 net /D3_5
+label / local D3_5 at 86.36,106.68 net /D3_5
+label / local D3_7 at 128.27,106.68 net /D3_7
+label / local D3_7 at 170.18,106.68 net /D3_7
+label / local D3_9 at 44.45,162.56 net /D3_9
+label / local D3_9 at 86.36,162.56 net /D3_9
+label / local D4_1 at 44.45,53.34 net /D4_1
+label / local D4_1 at 86.36,53.34 net /D4_1
+label / local D4_3 at 128.27,53.34 net /D4_3
+label / local D4_3 at 170.18,53.34 net /D4_3
+label / local D4_5 at 44.45,109.22 net /D4_5
+label / local D4_5 at 86.36,109.22 net /D4_5
+label / local D5_1 at 44.45,55.88 net /D5_1
+label / local D5_1 at 86.36,55.88 net /D5_1
+label / local D5_3 at 128.27,55.88 net /D5_3
+label / local D5_3 at 170.18,55.88 net /D5_3
+label / local D5_5 at 44.45,111.76 net /D5_5
+label / local D5_5 at 86.36,111.76 net /D5_5
+label / local D6_1 at 44.45,58.42 net /D6_1
+label / local D6_1 at 86.36,58.42 net /D6_1
+label / local D6_3 at 128.27,58.42 net /D6_3
+label / local D6_3 at 170.18,58.42 net /D6_3
+label / local D6_5 at 44.45,114.3 net /D6_5
+label / local D6_5 at 86.36,114.3 net /D6_5
+label / local D7_1 at 44.45,60.96 net /D7_1
+label / local D7_1 at 86.36,60.96 net /D7_1
+label / local D7_3 at 128.27,60.96 net /D7_3
+label / local D7_3 at 170.18,60.96 net /D7_3
+label / local D7_5 at 44.45,116.84 net /D7_5
+label / local D7_5 at 86.36,116.84 net /D7_5
+label / local DS_3 at 128.27,68.58 net /DS_3
+label / local DS_3 at 170.18,63.5 net /DS_3
+label / local DS_5 at 44.45,119.38 net /DS_5
+label / local DS_5 at 86.36,119.38 net /DS_5
+label / local GND at 44.45,35.56 net /GND
+label / local GND at 44.45,91.44 net /GND
+label / local GND at 44.45,147.32 net /GND
+label / local GND at 86.36,35.56 net /GND
+label / local GND at 86.36,91.44 net /GND
+label / local GND at 86.36,147.32 net /GND
+label / local GND at 128.27,35.56 net /GND
+label / local GND at 128.27,91.44 net /GND
+label / local GND at 149.86,156.21 net /GND
+label / local GND at 167.64,147.32 net /GND
+label / local GND at 170.18,35.56 net /GND
+label / local GND at 170.18,91.44 net /GND
+label / local LBO_9 at 44.45,177.8 net /LBO_9
+label / local LBO_9 at 129.54,148.59 net /LBO_9
+label / local LB_9 at 44.45,175.26 net /LB_9
+label / local LB_9 at 129.54,156.21 net /LB_9
+label / local RST at 44.45,71.12 net /RST
+label / local RST at 86.36,66.04 net /RST
+label / local RST at 86.36,121.92 net /RST
+label / local RST at 149.86,148.59 net /RST
+label / local RST at 170.18,66.04 net /RST
+nc / at 44.45,63.5 pin U1 13
+nc / at 44.45,66.04 pin U1 14
+nc / at 44.45,68.58 pin U1 15
+nc / at 44.45,121.92 pin U5 14
+nc / at 44.45,124.46 pin U5 15
+nc / at 44.45,127 pin U5 16
+nc / at 44.45,165.1 pin U9 9
+nc / at 44.45,167.64 pin U9 10
+nc / at 44.45,170.18 pin U9 11
+nc / at 44.45,172.72 pin U9 12
+nc / at 44.45,180.34 pin U9 15
+nc / at 44.45,182.88 pin U9 16
+nc / at 86.36,63.5 pin U2 C3
+nc / at 128.27,63.5 pin U3 13
+nc / at 128.27,66.04 pin U3 14
+nc / at 128.27,71.12 pin U3 16
+nc / at 128.27,109.22 pin U7 9
+nc / at 128.27,111.76 pin U7 10
+nc / at 128.27,114.3 pin U7 11
+nc / at 128.27,116.84 pin U7 12
+nc / at 128.27,119.38 pin U7 13
+nc / at 128.27,121.92 pin U7 14
+nc / at 128.27,124.46 pin U7 15
+nc / at 128.27,127 pin U7 16
+net /+3V3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /CLK_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CLK_1 kind named
+net /CLK_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CLK_3 kind named
+net /CLK_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CLK_5 kind named
+net /CLK_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CLK_7 kind named
+net /CLK_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CLK_9 kind named
+net /CS_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CS_1 kind named
+net /CS_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CS_3 kind named
+net /CS_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CS_5 kind named
+net /CS_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CS_7 kind named
+net /CS_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /CS_9 kind named
+net /D0_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D0_1 kind named
+net /D0_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D0_3 kind named
+net /D0_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D0_5 kind named
+net /D0_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D0_7 kind named
+net /D0_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D0_9 kind named
+net /D1_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D1_1 kind named
+net /D1_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D1_3 kind named
+net /D1_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D1_5 kind named
+net /D1_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D1_7 kind named
+net /D1_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D1_9 kind named
+net /D2_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D2_1 kind named
+net /D2_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D2_3 kind named
+net /D2_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D2_5 kind named
+net /D2_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D2_7 kind named
+net /D2_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D2_9 kind named
+net /D3_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D3_1 kind named
+net /D3_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D3_3 kind named
+net /D3_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D3_5 kind named
+net /D3_7 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D3_7 kind named
+net /D3_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D3_9 kind named
+net /D4_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D4_1 kind named
+net /D4_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D4_3 kind named
+net /D4_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D4_5 kind named
+net /D5_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D5_1 kind named
+net /D5_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D5_3 kind named
+net /D5_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D5_5 kind named
+net /D6_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D6_1 kind named
+net /D6_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D6_3 kind named
+net /D6_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D6_5 kind named
+net /D7_1 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D7_1 kind named
+net /D7_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D7_3 kind named
+net /D7_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /D7_5 kind named
+net /DS_3 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /DS_3 kind named
+net /DS_5 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /DS_5 kind named
+net /GND class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /GND kind named
+net /LBO_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /LBO_9 kind named
+net /LB_9 class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /LB_9 kind named
+net /RST class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net /RST kind named
+net unconnected-(U1-GPIO0_12-Pad15) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U1-GPIO0_12-Pad15) kind unconnected
+net unconnected-(U1-OSPI0_DQS-Pad13) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U1-OSPI0_DQS-Pad13) kind unconnected
+net unconnected-(U1-OSPI0_LBCLKO-Pad14) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U1-OSPI0_LBCLKO-Pad14) kind unconnected
+net unconnected-(U2-DQS-PadC3) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U2-DQS-PadC3) kind unconnected
+net unconnected-(U3-OSPI0_DQS-Pad13) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U3-OSPI0_DQS-Pad13) kind unconnected
+net unconnected-(U3-OSPI0_LBCLKO-Pad14) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U3-OSPI0_LBCLKO-Pad14) kind unconnected
+net unconnected-(U3-RESETSTATz-Pad16) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U3-RESETSTATz-Pad16) kind unconnected
+net unconnected-(U5-GPIO0_12-Pad15) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U5-GPIO0_12-Pad15) kind unconnected
+net unconnected-(U5-OSPI0_LBCLKO-Pad14) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U5-OSPI0_LBCLKO-Pad14) kind unconnected
+net unconnected-(U5-RESETSTATz-Pad16) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U5-RESETSTATz-Pad16) kind unconnected
+net unconnected-(U7-GPIO0_12-Pad15) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-GPIO0_12-Pad15) kind unconnected
+net unconnected-(U7-OSPI0_D4-Pad9) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_D4-Pad9) kind unconnected
+net unconnected-(U7-OSPI0_D5-Pad10) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_D5-Pad10) kind unconnected
+net unconnected-(U7-OSPI0_D6-Pad11) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_D6-Pad11) kind unconnected
+net unconnected-(U7-OSPI0_D7-Pad12) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_D7-Pad12) kind unconnected
+net unconnected-(U7-OSPI0_DQS-Pad13) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_DQS-Pad13) kind unconnected
+net unconnected-(U7-OSPI0_LBCLKO-Pad14) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-OSPI0_LBCLKO-Pad14) kind unconnected
+net unconnected-(U7-RESETSTATz-Pad16) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U7-RESETSTATz-Pad16) kind unconnected
+net unconnected-(U9-GPIO0_12-Pad15) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-GPIO0_12-Pad15) kind unconnected
+net unconnected-(U9-OSPI0_D4-Pad9) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-OSPI0_D4-Pad9) kind unconnected
+net unconnected-(U9-OSPI0_D5-Pad10) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-OSPI0_D5-Pad10) kind unconnected
+net unconnected-(U9-OSPI0_D6-Pad11) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-OSPI0_D6-Pad11) kind unconnected
+net unconnected-(U9-OSPI0_D7-Pad12) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-OSPI0_D7-Pad12) kind unconnected
+net unconnected-(U9-RESETSTATz-Pad16) class = Default @ sch mem-13_octal_flash_strobe.kicad_sch note "effective net class"
+net unconnected-(U9-RESETSTATz-Pad16) kind unconnected
+part J1 field Value = PWR @ sch mem-13_octal_flash_strobe.kicad_sch
+part J1 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part J1 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part J1 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part J1 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid e0130000-0000-4000-8000-000000000129 line 464 at 180.34,144.78 rot 0
+part J1 value = text PWR @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch mem-13_octal_flash_strobe.kicad_sch
+part R1 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part R1 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part R1 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part R1 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid e0130000-0000-4000-8000-000000000124 line 454 at 149.86,152.4 rot 0
+part R1 value = text 10k @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part R2 field Value = 0R @ sch mem-13_octal_flash_strobe.kicad_sch
+part R2 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part R2 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part R2 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part R2 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid e0130000-0000-4000-8000-00000000011f line 444 at 129.54,152.4 rot 0
+part R2 value = qty 0 ohm @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U1 field Value = AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch
+part U1 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U1 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U1 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U1 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U1 lib MCU_Fixture:AM625_OSPI sheet / symbol MCU_Fixture:AM625_OSPI
+part U1 unit 1 sheet / uuid e0130000-0000-4000-8000-000000000001 line 108 at 67.31,50.8 rot 0
+part U1 value = text AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U2 field Value = IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch
+part U2 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U2 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U2 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U2 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U2 lib Memory_Flash:IS25LX sheet / symbol Memory_Flash:IS25LX
+part U2 unit 1 sheet / uuid e0130000-0000-4000-8000-000000000022 line 146 at 109.22,48.26 rot 0
+part U2 value = text IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U3 field Value = AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch
+part U3 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U3 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U3 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U3 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U3 lib MCU_Fixture:AM625_OSPI sheet / symbol MCU_Fixture:AM625_OSPI
+part U3 unit 1 sheet / uuid e0130000-0000-4000-8000-00000000003f line 180 at 151.13,50.8 rot 0
+part U3 value = text AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U4 field Value = IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch
+part U4 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U4 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U4 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U4 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U4 lib Memory_Flash:IS25LX sheet / symbol Memory_Flash:IS25LX
+part U4 unit 1 sheet / uuid e0130000-0000-4000-8000-000000000060 line 218 at 193.04,48.26 rot 0
+part U4 value = text IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U5 field Value = AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch
+part U5 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U5 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U5 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U5 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U5 lib MCU_Fixture:AM625_OSPI sheet / symbol MCU_Fixture:AM625_OSPI
+part U5 unit 1 sheet / uuid e0130000-0000-4000-8000-00000000007d line 252 at 67.31,106.68 rot 0
+part U5 value = text AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U6 field Value = IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch
+part U6 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U6 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U6 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U6 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U6 lib Memory_Flash:IS25LX sheet / symbol Memory_Flash:IS25LX
+part U6 unit 1 sheet / uuid e0130000-0000-4000-8000-00000000009e line 290 at 109.22,104.14 rot 0
+part U6 value = text IS25LX256-JHLE @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U7 field Value = AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch
+part U7 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U7 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U7 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U7 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U7 lib MCU_Fixture:AM625_OSPI sheet / symbol MCU_Fixture:AM625_OSPI
+part U7 unit 1 sheet / uuid e0130000-0000-4000-8000-0000000000bb line 324 at 151.13,106.68 rot 0
+part U7 value = text AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U8 field Value = W25Q128JVSIQ @ sch mem-13_octal_flash_strobe.kicad_sch
+part U8 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U8 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U8 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U8 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U8 lib Memory_Flash:SPI_QUAD sheet / symbol Memory_Flash:SPI_QUAD
+part U8 unit 1 sheet / uuid e0130000-0000-4000-8000-0000000000dc line 362 at 193.04,96.52 rot 0
+part U8 value = text W25Q128JVSIQ @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U9 field Value = AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch
+part U9 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U9 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U9 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U9 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U9 lib MCU_Fixture:AM625_OSPI sheet / symbol MCU_Fixture:AM625_OSPI
+part U9 unit 1 sheet / uuid e0130000-0000-4000-8000-0000000000ed line 384 at 67.31,162.56 rot 0
+part U9 value = text AM6254 @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+part U10 field Value = W25Q128JVSIQ @ sch mem-13_octal_flash_strobe.kicad_sch
+part U10 flag dnp = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U10 flag exclude_from_sim = no @ sch mem-13_octal_flash_strobe.kicad_sch
+part U10 flag in_bom = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U10 flag on_board = yes @ sch mem-13_octal_flash_strobe.kicad_sch
+part U10 lib Memory_Flash:SPI_QUAD sheet / symbol Memory_Flash:SPI_QUAD
+part U10 unit 1 sheet / uuid e0130000-0000-4000-8000-00000000010e line 422 at 109.22,152.4 rot 0
+part U10 value = text W25Q128JVSIQ @ sch mem-13_octal_flash_strobe.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /+3V3
+pin J1 1 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin R1 1 name "" unit 1 net /RST
+pin R1 1 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin R1 2 name "" unit 1 net /GND
+pin R1 2 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin R2 1 name "" unit 1 net /LBO_9
+pin R2 1 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin R2 2 name "" unit 1 net /LB_9
+pin R2 2 type = passive @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 1 name VDDSHV1 unit 1 net /+3V3
+pin U1 1 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 2 name VSS unit 1 net /GND
+pin U1 2 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 3 name OSPI0_CLK unit 1 net /CLK_1
+pin U1 3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 4 name OSPI0_CSn0 unit 1 net /CS_1
+pin U1 4 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 5 name OSPI0_D0 unit 1 net /D0_1
+pin U1 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 6 name OSPI0_D1 unit 1 net /D1_1
+pin U1 6 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 7 name OSPI0_D2 unit 1 net /D2_1
+pin U1 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 8 name OSPI0_D3 unit 1 net /D3_1
+pin U1 8 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 9 name OSPI0_D4 unit 1 net /D4_1
+pin U1 9 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 10 name OSPI0_D5 unit 1 net /D5_1
+pin U1 10 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 11 name OSPI0_D6 unit 1 net /D6_1
+pin U1 11 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 12 name OSPI0_D7 unit 1 net /D7_1
+pin U1 12 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 13 name OSPI0_DQS unit 1 nc net unconnected-(U1-OSPI0_DQS-Pad13)
+pin U1 13 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 14 name OSPI0_LBCLKO unit 1 nc net unconnected-(U1-OSPI0_LBCLKO-Pad14)
+pin U1 14 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 15 name GPIO0_12 unit 1 nc net unconnected-(U1-GPIO0_12-Pad15)
+pin U1 15 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U1 16 name RESETSTATz unit 1 net /RST
+pin U1 16 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 A4 name ~{RESET} unit 1 net /RST
+pin U2 A4 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 B2 name C unit 1 net /CLK_1
+pin U2 B2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 B3 name VSS unit 1 net /GND
+pin U2 B3 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 B4 name VCC unit 1 net /+3V3
+pin U2 B4 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 C2 name ~{S} unit 1 net /CS_1
+pin U2 C2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 C3 name DQS unit 1 nc net unconnected-(U2-DQS-PadC3)
+pin U2 C3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 C4 name DQ2/~{W} unit 1 net /D2_1
+pin U2 C4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 D2 name DQ1 unit 1 net /D1_1
+pin U2 D2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 D3 name DQ0 unit 1 net /D0_1
+pin U2 D3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 D4 name DQ3 unit 1 net /D3_1
+pin U2 D4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 D5 name DQ4 unit 1 net /D4_1
+pin U2 D5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 E1 name DQ7 unit 1 net /D7_1
+pin U2 E1 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 E2 name DQ6 unit 1 net /D6_1
+pin U2 E2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U2 E3 name DQ5 unit 1 net /D5_1
+pin U2 E3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 1 name VDDSHV1 unit 1 net /+3V3
+pin U3 1 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 2 name VSS unit 1 net /GND
+pin U3 2 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 3 name OSPI0_CLK unit 1 net /CLK_3
+pin U3 3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 4 name OSPI0_CSn0 unit 1 net /CS_3
+pin U3 4 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 5 name OSPI0_D0 unit 1 net /D0_3
+pin U3 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 6 name OSPI0_D1 unit 1 net /D1_3
+pin U3 6 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 7 name OSPI0_D2 unit 1 net /D2_3
+pin U3 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 8 name OSPI0_D3 unit 1 net /D3_3
+pin U3 8 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 9 name OSPI0_D4 unit 1 net /D4_3
+pin U3 9 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 10 name OSPI0_D5 unit 1 net /D5_3
+pin U3 10 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 11 name OSPI0_D6 unit 1 net /D6_3
+pin U3 11 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 12 name OSPI0_D7 unit 1 net /D7_3
+pin U3 12 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 13 name OSPI0_DQS unit 1 nc net unconnected-(U3-OSPI0_DQS-Pad13)
+pin U3 13 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 14 name OSPI0_LBCLKO unit 1 nc net unconnected-(U3-OSPI0_LBCLKO-Pad14)
+pin U3 14 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 15 name GPIO0_12 unit 1 net /DS_3
+pin U3 15 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U3 16 name RESETSTATz unit 1 nc net unconnected-(U3-RESETSTATz-Pad16)
+pin U3 16 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 A4 name ~{RESET} unit 1 net /RST
+pin U4 A4 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 B2 name C unit 1 net /CLK_3
+pin U4 B2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 B3 name VSS unit 1 net /GND
+pin U4 B3 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 B4 name VCC unit 1 net /+3V3
+pin U4 B4 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 C2 name ~{S} unit 1 net /CS_3
+pin U4 C2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 C3 name DQS unit 1 net /DS_3
+pin U4 C3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 C4 name DQ2/~{W} unit 1 net /D2_3
+pin U4 C4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 D2 name DQ1 unit 1 net /D1_3
+pin U4 D2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 D3 name DQ0 unit 1 net /D0_3
+pin U4 D3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 D4 name DQ3 unit 1 net /D3_3
+pin U4 D4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 D5 name DQ4 unit 1 net /D4_3
+pin U4 D5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 E1 name DQ7 unit 1 net /D7_3
+pin U4 E1 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 E2 name DQ6 unit 1 net /D6_3
+pin U4 E2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U4 E3 name DQ5 unit 1 net /D5_3
+pin U4 E3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 1 name VDDSHV1 unit 1 net /+3V3
+pin U5 1 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 2 name VSS unit 1 net /GND
+pin U5 2 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 3 name OSPI0_CLK unit 1 net /CLK_5
+pin U5 3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 4 name OSPI0_CSn0 unit 1 net /CS_5
+pin U5 4 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 5 name OSPI0_D0 unit 1 net /D0_5
+pin U5 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 6 name OSPI0_D1 unit 1 net /D1_5
+pin U5 6 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 7 name OSPI0_D2 unit 1 net /D2_5
+pin U5 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 8 name OSPI0_D3 unit 1 net /D3_5
+pin U5 8 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 9 name OSPI0_D4 unit 1 net /D4_5
+pin U5 9 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 10 name OSPI0_D5 unit 1 net /D5_5
+pin U5 10 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 11 name OSPI0_D6 unit 1 net /D6_5
+pin U5 11 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 12 name OSPI0_D7 unit 1 net /D7_5
+pin U5 12 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 13 name OSPI0_DQS unit 1 net /DS_5
+pin U5 13 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 14 name OSPI0_LBCLKO unit 1 nc net unconnected-(U5-OSPI0_LBCLKO-Pad14)
+pin U5 14 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 15 name GPIO0_12 unit 1 nc net unconnected-(U5-GPIO0_12-Pad15)
+pin U5 15 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U5 16 name RESETSTATz unit 1 nc net unconnected-(U5-RESETSTATz-Pad16)
+pin U5 16 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 A4 name ~{RESET} unit 1 net /RST
+pin U6 A4 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 B2 name C unit 1 net /CLK_5
+pin U6 B2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 B3 name VSS unit 1 net /GND
+pin U6 B3 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 B4 name VCC unit 1 net /+3V3
+pin U6 B4 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 C2 name ~{S} unit 1 net /CS_5
+pin U6 C2 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 C3 name DQS unit 1 net /DS_5
+pin U6 C3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 C4 name DQ2/~{W} unit 1 net /D2_5
+pin U6 C4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 D2 name DQ1 unit 1 net /D1_5
+pin U6 D2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 D3 name DQ0 unit 1 net /D0_5
+pin U6 D3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 D4 name DQ3 unit 1 net /D3_5
+pin U6 D4 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 D5 name DQ4 unit 1 net /D4_5
+pin U6 D5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 E1 name DQ7 unit 1 net /D7_5
+pin U6 E1 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 E2 name DQ6 unit 1 net /D6_5
+pin U6 E2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U6 E3 name DQ5 unit 1 net /D5_5
+pin U6 E3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 1 name VDDSHV1 unit 1 net /+3V3
+pin U7 1 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 2 name VSS unit 1 net /GND
+pin U7 2 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 3 name OSPI0_CLK unit 1 net /CLK_7
+pin U7 3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 4 name OSPI0_CSn0 unit 1 net /CS_7
+pin U7 4 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 5 name OSPI0_D0 unit 1 net /D0_7
+pin U7 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 6 name OSPI0_D1 unit 1 net /D1_7
+pin U7 6 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 7 name OSPI0_D2 unit 1 net /D2_7
+pin U7 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 8 name OSPI0_D3 unit 1 net /D3_7
+pin U7 8 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 9 name OSPI0_D4 unit 1 nc net unconnected-(U7-OSPI0_D4-Pad9)
+pin U7 9 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 10 name OSPI0_D5 unit 1 nc net unconnected-(U7-OSPI0_D5-Pad10)
+pin U7 10 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 11 name OSPI0_D6 unit 1 nc net unconnected-(U7-OSPI0_D6-Pad11)
+pin U7 11 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 12 name OSPI0_D7 unit 1 nc net unconnected-(U7-OSPI0_D7-Pad12)
+pin U7 12 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 13 name OSPI0_DQS unit 1 nc net unconnected-(U7-OSPI0_DQS-Pad13)
+pin U7 13 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 14 name OSPI0_LBCLKO unit 1 nc net unconnected-(U7-OSPI0_LBCLKO-Pad14)
+pin U7 14 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 15 name GPIO0_12 unit 1 nc net unconnected-(U7-GPIO0_12-Pad15)
+pin U7 15 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U7 16 name RESETSTATz unit 1 nc net unconnected-(U7-RESETSTATz-Pad16)
+pin U7 16 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 1 name ~{CS} unit 1 net /CS_7
+pin U8 1 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 2 name DO/IO_{1} unit 1 net /D1_7
+pin U8 2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 3 name ~{WP}/IO_{2} unit 1 net /D2_7
+pin U8 3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 4 name GND unit 1 net /GND
+pin U8 4 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 5 name DI/IO_{0} unit 1 net /D0_7
+pin U8 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 6 name CLK unit 1 net /CLK_7
+pin U8 6 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 7 name ~{HOLD}/IO_{3} unit 1 net /D3_7
+pin U8 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U8 8 name VCC unit 1 net /+3V3
+pin U8 8 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 1 name VDDSHV1 unit 1 net /+3V3
+pin U9 1 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 2 name VSS unit 1 net /GND
+pin U9 2 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 3 name OSPI0_CLK unit 1 net /CLK_9
+pin U9 3 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 4 name OSPI0_CSn0 unit 1 net /CS_9
+pin U9 4 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 5 name OSPI0_D0 unit 1 net /D0_9
+pin U9 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 6 name OSPI0_D1 unit 1 net /D1_9
+pin U9 6 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 7 name OSPI0_D2 unit 1 net /D2_9
+pin U9 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 8 name OSPI0_D3 unit 1 net /D3_9
+pin U9 8 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 9 name OSPI0_D4 unit 1 nc net unconnected-(U9-OSPI0_D4-Pad9)
+pin U9 9 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 10 name OSPI0_D5 unit 1 nc net unconnected-(U9-OSPI0_D5-Pad10)
+pin U9 10 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 11 name OSPI0_D6 unit 1 nc net unconnected-(U9-OSPI0_D6-Pad11)
+pin U9 11 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 12 name OSPI0_D7 unit 1 nc net unconnected-(U9-OSPI0_D7-Pad12)
+pin U9 12 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 13 name OSPI0_DQS unit 1 net /LB_9
+pin U9 13 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 14 name OSPI0_LBCLKO unit 1 net /LBO_9
+pin U9 14 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 15 name GPIO0_12 unit 1 nc net unconnected-(U9-GPIO0_12-Pad15)
+pin U9 15 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U9 16 name RESETSTATz unit 1 nc net unconnected-(U9-RESETSTATz-Pad16)
+pin U9 16 type = output @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 1 name ~{CS} unit 1 net /CS_9
+pin U10 1 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 2 name DO/IO_{1} unit 1 net /D1_9
+pin U10 2 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 3 name ~{WP}/IO_{2} unit 1 net /D2_9
+pin U10 3 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 4 name GND unit 1 net /GND
+pin U10 4 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 5 name DI/IO_{0} unit 1 net /D0_9
+pin U10 5 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 6 name CLK unit 1 net /CLK_9
+pin U10 6 type = input @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 7 name ~{HOLD}/IO_{3} unit 1 net /D3_9
+pin U10 7 type = bidirectional @ sch mem-13_octal_flash_strobe.kicad_sch
+pin U10 8 name VCC unit 1 net /+3V3
+pin U10 8 type = power_in @ sch mem-13_octal_flash_strobe.kicad_sch
+sheet / name "" file mem-13_octal_flash_strobe.kicad_sch uuid /
+source file mem-13_octal_flash_strobe.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 800a442d63f8fb44
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 1e11949c34c60a56
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:AM625_OSPI description "Application processor"
+symbol MCU_Fixture:AM625_OSPI field Description "Application processor"
+symbol MCU_Fixture:AM625_OSPI field Reference U
+symbol MCU_Fixture:AM625_OSPI field Value AM625_OSPI
+symbol MCU_Fixture:AM625_OSPI hash 167e2a59234c6c8a
+symbol MCU_Fixture:AM625_OSPI pin 1 unit 1 body 1 name VDDSHV1 type power_in style line
+symbol MCU_Fixture:AM625_OSPI pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:AM625_OSPI pin 3 unit 1 body 1 name OSPI0_CLK type output style line
+symbol MCU_Fixture:AM625_OSPI pin 4 unit 1 body 1 name OSPI0_CSn0 type output style line
+symbol MCU_Fixture:AM625_OSPI pin 5 unit 1 body 1 name OSPI0_D0 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 6 unit 1 body 1 name OSPI0_D1 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 7 unit 1 body 1 name OSPI0_D2 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 8 unit 1 body 1 name OSPI0_D3 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 9 unit 1 body 1 name OSPI0_D4 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 10 unit 1 body 1 name OSPI0_D5 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 11 unit 1 body 1 name OSPI0_D6 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 12 unit 1 body 1 name OSPI0_D7 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 13 unit 1 body 1 name OSPI0_DQS type input style line
+symbol MCU_Fixture:AM625_OSPI pin 14 unit 1 body 1 name OSPI0_LBCLKO type output style line
+symbol MCU_Fixture:AM625_OSPI pin 15 unit 1 body 1 name GPIO0_12 type bidirectional style line
+symbol MCU_Fixture:AM625_OSPI pin 16 unit 1 body 1 name RESETSTATz type output style line
+symbol MCU_Fixture:AM625_OSPI units 1
+symbol Memory_Flash:IS25LX description "Octal flash memory"
+symbol Memory_Flash:IS25LX field Description "Octal flash memory"
+symbol Memory_Flash:IS25LX field Reference U
+symbol Memory_Flash:IS25LX field Value IS25LX
+symbol Memory_Flash:IS25LX hash 0d9e5c1c239b62d3
+symbol Memory_Flash:IS25LX pin A4 unit 1 body 1 name ~{RESET} type input style line
+symbol Memory_Flash:IS25LX pin B2 unit 1 body 1 name C type input style line
+symbol Memory_Flash:IS25LX pin B3 unit 1 body 1 name VSS type power_in style line
+symbol Memory_Flash:IS25LX pin B4 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:IS25LX pin C2 unit 1 body 1 name ~{S} type input style line
+symbol Memory_Flash:IS25LX pin C3 unit 1 body 1 name DQS type output style line
+symbol Memory_Flash:IS25LX pin C4 unit 1 body 1 name DQ2/~{W} type bidirectional style line
+symbol Memory_Flash:IS25LX pin D2 unit 1 body 1 name DQ1 type bidirectional style line
+symbol Memory_Flash:IS25LX pin D3 unit 1 body 1 name DQ0 type bidirectional style line
+symbol Memory_Flash:IS25LX pin D4 unit 1 body 1 name DQ3 type bidirectional style line
+symbol Memory_Flash:IS25LX pin D5 unit 1 body 1 name DQ4 type bidirectional style line
+symbol Memory_Flash:IS25LX pin E1 unit 1 body 1 name DQ7 type bidirectional style line
+symbol Memory_Flash:IS25LX pin E2 unit 1 body 1 name DQ6 type bidirectional style line
+symbol Memory_Flash:IS25LX pin E3 unit 1 body 1 name DQ5 type bidirectional style line
+symbol Memory_Flash:IS25LX units 1
+symbol Memory_Flash:SPI_QUAD description "SPI flash memory"
+symbol Memory_Flash:SPI_QUAD field Description "SPI flash memory"
+symbol Memory_Flash:SPI_QUAD field Reference U
+symbol Memory_Flash:SPI_QUAD field Value SPI_QUAD
+symbol Memory_Flash:SPI_QUAD hash a1adc9a00f4fbdd2
+symbol Memory_Flash:SPI_QUAD pin 1 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:SPI_QUAD pin 2 unit 1 body 1 name DO/IO_{1} type bidirectional style line
+symbol Memory_Flash:SPI_QUAD pin 3 unit 1 body 1 name ~{WP}/IO_{2} type bidirectional style line
+symbol Memory_Flash:SPI_QUAD pin 4 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:SPI_QUAD pin 5 unit 1 body 1 name DI/IO_{0} type bidirectional style line
+symbol Memory_Flash:SPI_QUAD pin 6 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:SPI_QUAD pin 7 unit 1 body 1 name ~{HOLD}/IO_{3} type bidirectional style line
+symbol Memory_Flash:SPI_QUAD pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Memory_Flash:SPI_QUAD units 1

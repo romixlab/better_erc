@@ -1,0 +1,468 @@
+board seq-7_rise_together
+label / local EN_BA at 43.18,99.06 net /EN_BA
+label / local EN_BA at 101.6,97.79 net /EN_BA
+label / local EN_BA at 297.18,53.34 net /EN_BA
+label / power +2V5 at 43.18,149.86 net +2V5
+label / power +2V5 at 347.98,106.68 net +2V5
+label / power +3V3_A at 93.98,55.88 net +3V3_A
+label / power +3V3_A at 195.58,45.72 net +3V3_A
+label / power +3V3_AA at 144.78,55.88 net +3V3_AA
+label / power +3V3_AA at 195.58,48.26 net +3V3_AA
+label / power +3V3_B at 43.18,93.98 net +3V3_B
+label / power +3V3_B at 246.38,55.88 net +3V3_B
+label / power +3V3_B at 297.18,48.26 net +3V3_B
+label / power +3V3_B at 347.98,45.72 net +3V3_B
+label / power +3V3_BA at 297.18,55.88 net +3V3_BA
+label / power +3V3_BA at 347.98,48.26 net +3V3_BA
+label / power +3V3_C at 144.78,106.68 net +3V3_C
+label / power +3V3_C at 203.2,97.79 net +3V3_C
+label / power +3V3_C at 246.38,96.52 net +3V3_C
+label / power +3V3_CA at 203.2,105.41 net +3V3_CA
+label / power +3V3_CA at 246.38,99.06 net +3V3_CA
+label / power +3V3_D at 43.18,147.32 net +3V3_D
+label / power +3V3_D at 297.18,106.68 net +3V3_D
+label / power +5V at 50.8,46.99 net +5V
+label / power +5V at 93.98,48.26 net +5V
+label / power +5V at 93.98,53.34 net +5V
+label / power +5V at 144.78,48.26 net +5V
+label / power +5V at 144.78,53.34 net +5V
+label / power +5V at 144.78,99.06 net +5V
+label / power +5V at 144.78,104.14 net +5V
+label / power +5V at 246.38,48.26 net +5V
+label / power +5V at 246.38,53.34 net +5V
+label / power +5V at 297.18,99.06 net +5V
+label / power +5V at 297.18,104.14 net +5V
+label / power +5V at 347.98,99.06 net +5V
+label / power +5V at 347.98,104.14 net +5V
+label / power GND at 43.18,96.52 net GND
+label / power GND at 43.18,152.4 net GND
+label / power GND at 43.18,154.94 net GND
+label / power GND at 50.8,54.61 net GND
+label / power GND at 93.98,50.8 net GND
+label / power GND at 101.6,105.41 net GND
+label / power GND at 144.78,50.8 net GND
+label / power GND at 144.78,101.6 net GND
+label / power GND at 195.58,50.8 net GND
+label / power GND at 195.58,53.34 net GND
+label / power GND at 246.38,50.8 net GND
+label / power GND at 246.38,101.6 net GND
+label / power GND at 246.38,104.14 net GND
+label / power GND at 297.18,50.8 net GND
+label / power GND at 297.18,101.6 net GND
+label / power GND at 347.98,50.8 net GND
+label / power GND at 347.98,53.34 net GND
+label / power GND at 347.98,101.6 net GND
+nc / at 43.18,101.6 pin U20 4
+nc / at 43.18,104.14 pin U20 5
+net +2V5 class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +2V5 kind power
+net +3V3_A class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_A kind power
+net +3V3_AA class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_AA kind power
+net +3V3_B class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_B kind power
+net +3V3_BA class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_BA kind power
+net +3V3_C class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_C kind power
+net +3V3_CA class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_CA kind power
+net +3V3_D class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +3V3_D kind power
+net +5V class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net +5V kind power
+net /EN_BA class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net /EN_BA kind named
+net GND class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA0-Pad5) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U1-PA0-Pad5) kind unconnected
+net unconnected-(U2-PA0-Pad5) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U2-PA0-Pad5) kind unconnected
+net unconnected-(U3-PA0-Pad5) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U3-PA0-Pad5) kind unconnected
+net unconnected-(U4-PA0-Pad5) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U4-PA0-Pad5) kind unconnected
+net unconnected-(U20-PA1-Pad4) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U20-PA1-Pad4) kind unconnected
+net unconnected-(U20-PA2-Pad5) class = Default @ sch seq-7_rise_together.kicad_sch note "effective net class"
+net unconnected-(U20-PA2-Pad5) kind unconnected
+part FB1 field Value = 600R @ sch seq-7_rise_together.kicad_sch
+part FB1 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part FB1 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part FB1 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part FB1 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part FB1 lib Device:FerriteBead sheet / symbol Device:FerriteBead
+part FB1 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000119 line 522 at 203.2,101.6 rot 0
+part FB1 value = qty 600 ohm @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part J1 field Value = PWR @ sch seq-7_rise_together.kicad_sch
+part J1 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part J1 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part J1 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part J1 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000001 line 194 at 50.8,50.8 rot 0
+part J1 value = text PWR @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part R1 field Value = 100k @ sch seq-7_rise_together.kicad_sch
+part R1 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part R1 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part R1 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part R1 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000100 line 468 at 101.6,101.6 rot 0
+part R1 value = text 100k @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U1 field Value = STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch
+part U1 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U1 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U1 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U1 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U1 lib MCU_Fixture:STM32F4_VDDA sheet / symbol MCU_Fixture:STM32F4_VDDA
+part U1 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000034 line 292 at 203.2,50.8 rot 0
+part U1 value = text STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U2 field Value = STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch
+part U2 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U2 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U2 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U2 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U2 lib MCU_Fixture:STM32F4_VDDA sheet / symbol MCU_Fixture:STM32F4_VDDA
+part U2 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000073 line 401 at 355.6,50.8 rot 0
+part U2 value = text STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U3 field Value = STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch
+part U3 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U3 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U3 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U3 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U3 lib MCU_Fixture:STM32F4_VDDA sheet / symbol MCU_Fixture:STM32F4_VDDA
+part U3 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000126 line 544 at 254,101.6 rot 0
+part U3 value = text STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U4 field Value = STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch
+part U4 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U4 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U4 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U4 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U4 lib MCU_Fixture:STM32F4_VDDA sheet / symbol MCU_Fixture:STM32F4_VDDA
+part U4 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000166 line 659 at 50.8,152.4 rot 0
+part U4 value = text STM32F405RGT6 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U10 field Value = TLV70233 @ sch seq-7_rise_together.kicad_sch
+part U10 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U10 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U10 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U10 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U10 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U10 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000008 line 216 at 101.6,50.8 rot 0
+part U10 value = text TLV70233 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U11 field Value = TLV70233 @ sch seq-7_rise_together.kicad_sch
+part U11 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U11 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U11 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U11 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U11 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U11 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000021 line 254 at 152.4,50.8 rot 0
+part U11 value = text TLV70233 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U12 field Value = TLV70233 @ sch seq-7_rise_together.kicad_sch
+part U12 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U12 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U12 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U12 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U12 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U12 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000048 line 331 at 254,50.8 rot 0
+part U12 value = text TLV70233 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U13 field Value = LOAD_SWITCH @ sch seq-7_rise_together.kicad_sch
+part U13 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U13 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U13 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U13 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U13 lib Power_Management:LoadSwitch_Test sheet / symbol Power_Management:LoadSwitch_Test
+part U13 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000061 line 369 at 304.8,50.8 rot 0
+part U13 value = text LOAD_SWITCH @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U14 field Value = TLV70233 @ sch seq-7_rise_together.kicad_sch
+part U14 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U14 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U14 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U14 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U14 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U14 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000106 line 484 at 152.4,101.6 rot 0
+part U14 value = text TLV70233 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U15 field Value = TLV70233 @ sch seq-7_rise_together.kicad_sch
+part U15 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U15 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U15 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U15 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U15 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U15 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000140 line 583 at 304.8,101.6 rot 0
+part U15 value = text TLV70233 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U16 field Value = TLV70225 @ sch seq-7_rise_together.kicad_sch
+part U16 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U16 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U16 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U16 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U16 lib Regulator_Linear:LDO_EN_Test sheet / symbol Regulator_Linear:LDO_EN_Test
+part U16 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000153 line 621 at 355.6,101.6 rot 0
+part U16 value = text TLV70225 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+part U20 field Value = MCU123 @ sch seq-7_rise_together.kicad_sch
+part U20 flag dnp = no @ sch seq-7_rise_together.kicad_sch
+part U20 flag exclude_from_sim = no @ sch seq-7_rise_together.kicad_sch
+part U20 flag in_bom = yes @ sch seq-7_rise_together.kicad_sch
+part U20 flag on_board = yes @ sch seq-7_rise_together.kicad_sch
+part U20 lib MCU_Fixture:MCU_IO3 sheet / symbol MCU_Fixture:MCU_IO3
+part U20 unit 1 sheet / uuid 7eda73eb-0000-4000-8000-000000000087 line 440 at 50.8,101.6 rot 0
+part U20 value = text MCU123 @ sch seq-7_rise_together.kicad_sch note "from the Value field"
+pin FB1 1 name "" unit 1 net +3V3_C
+pin FB1 1 type = passive @ sch seq-7_rise_together.kicad_sch
+pin FB1 2 name "" unit 1 net +3V3_CA
+pin FB1 2 type = passive @ sch seq-7_rise_together.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +5V
+pin J1 1 type = passive @ sch seq-7_rise_together.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch seq-7_rise_together.kicad_sch
+pin R1 1 name "" unit 1 net /EN_BA
+pin R1 1 type = passive @ sch seq-7_rise_together.kicad_sch
+pin R1 2 name "" unit 1 net GND
+pin R1 2 type = passive @ sch seq-7_rise_together.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3_A
+pin U1 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U1 2 name VDDA unit 1 net +3V3_AA
+pin U1 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U1 3 name VSS unit 1 net GND
+pin U1 3 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U1 4 name VSSA unit 1 net GND
+pin U1 4 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U1 5 name PA0 unit 1 net unconnected-(U1-PA0-Pad5)
+pin U1 5 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3_B
+pin U2 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U2 2 name VDDA unit 1 net +3V3_BA
+pin U2 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U2 3 name VSS unit 1 net GND
+pin U2 3 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U2 4 name VSSA unit 1 net GND
+pin U2 4 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U2 5 name PA0 unit 1 net unconnected-(U2-PA0-Pad5)
+pin U2 5 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3_C
+pin U3 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U3 2 name VDDA unit 1 net +3V3_CA
+pin U3 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U3 3 name VSS unit 1 net GND
+pin U3 3 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U3 4 name VSSA unit 1 net GND
+pin U3 4 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U3 5 name PA0 unit 1 net unconnected-(U3-PA0-Pad5)
+pin U3 5 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3_D
+pin U4 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U4 2 name VDDA unit 1 net +2V5
+pin U4 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U4 3 name VSS unit 1 net GND
+pin U4 3 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U4 4 name VSSA unit 1 net GND
+pin U4 4 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U4 5 name PA0 unit 1 net unconnected-(U4-PA0-Pad5)
+pin U4 5 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U10 1 name IN unit 1 net +5V
+pin U10 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U10 3 name EN unit 1 net +5V
+pin U10 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U10 4 name OUT unit 1 net +3V3_A
+pin U10 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U11 1 name IN unit 1 net +5V
+pin U11 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U11 3 name EN unit 1 net +5V
+pin U11 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U11 4 name OUT unit 1 net +3V3_AA
+pin U11 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U12 1 name IN unit 1 net +5V
+pin U12 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U12 2 name GND unit 1 net GND
+pin U12 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U12 3 name EN unit 1 net +5V
+pin U12 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U12 4 name OUT unit 1 net +3V3_B
+pin U12 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U13 1 name IN unit 1 net +3V3_B
+pin U13 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U13 2 name GND unit 1 net GND
+pin U13 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U13 3 name EN unit 1 net /EN_BA
+pin U13 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U13 4 name OUT unit 1 net +3V3_BA
+pin U13 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U14 1 name IN unit 1 net +5V
+pin U14 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U14 2 name GND unit 1 net GND
+pin U14 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U14 3 name EN unit 1 net +5V
+pin U14 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U14 4 name OUT unit 1 net +3V3_C
+pin U14 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U15 1 name IN unit 1 net +5V
+pin U15 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U15 2 name GND unit 1 net GND
+pin U15 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U15 3 name EN unit 1 net +5V
+pin U15 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U15 4 name OUT unit 1 net +3V3_D
+pin U15 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U16 1 name IN unit 1 net +5V
+pin U16 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U16 2 name GND unit 1 net GND
+pin U16 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U16 3 name EN unit 1 net +5V
+pin U16 3 type = input @ sch seq-7_rise_together.kicad_sch
+pin U16 4 name OUT unit 1 net +2V5
+pin U16 4 type = power_out @ sch seq-7_rise_together.kicad_sch
+pin U20 1 name VDD unit 1 net +3V3_B
+pin U20 1 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U20 2 name VSS unit 1 net GND
+pin U20 2 type = power_in @ sch seq-7_rise_together.kicad_sch
+pin U20 3 name PA0 unit 1 net /EN_BA
+pin U20 3 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U20 4 name PA1 unit 1 nc net unconnected-(U20-PA1-Pad4)
+pin U20 4 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+pin U20 5 name PA2 unit 1 nc net unconnected-(U20-PA2-Pad5)
+pin U20 5 type = bidirectional @ sch seq-7_rise_together.kicad_sch
+sheet / name "" file seq-7_rise_together.kicad_sch uuid /
+source file seq-7_rise_together.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:FerriteBead description "Ferrite bead"
+symbol Device:FerriteBead field Description "Ferrite bead"
+symbol Device:FerriteBead field Reference FB
+symbol Device:FerriteBead field Value FerriteBead
+symbol Device:FerriteBead hash 80acd11562c9b610
+symbol Device:FerriteBead pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_IO3 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO3 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO3 field Reference U
+symbol MCU_Fixture:MCU_IO3 field Value MCU_IO3
+symbol MCU_Fixture:MCU_IO3 hash baae4eea9f830e69
+symbol MCU_Fixture:MCU_IO3 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO3 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO3 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO3 units 1
+symbol MCU_Fixture:STM32F4_VDDA description "Microcontroller, STM32F405"
+symbol MCU_Fixture:STM32F4_VDDA field Description "Microcontroller, STM32F405"
+symbol MCU_Fixture:STM32F4_VDDA field Reference U
+symbol MCU_Fixture:STM32F4_VDDA field Value STM32F4_VDDA
+symbol MCU_Fixture:STM32F4_VDDA hash c4d6505a47cbb0b0
+symbol MCU_Fixture:STM32F4_VDDA pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:STM32F4_VDDA pin 2 unit 1 body 1 name VDDA type power_in style line
+symbol MCU_Fixture:STM32F4_VDDA pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:STM32F4_VDDA pin 4 unit 1 body 1 name VSSA type power_in style line
+symbol MCU_Fixture:STM32F4_VDDA pin 5 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:STM32F4_VDDA units 1
+symbol Power_Management:LoadSwitch_Test description "Load switch, test symbol"
+symbol Power_Management:LoadSwitch_Test field Description "Load switch, test symbol"
+symbol Power_Management:LoadSwitch_Test field Reference U
+symbol Power_Management:LoadSwitch_Test field Value LoadSwitch_Test
+symbol Power_Management:LoadSwitch_Test hash 54578f96268dbbed
+symbol Power_Management:LoadSwitch_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Power_Management:LoadSwitch_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Management:LoadSwitch_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Power_Management:LoadSwitch_Test pin 4 unit 1 body 1 name OUT type power_out style line
+symbol Power_Management:LoadSwitch_Test units 1
+symbol Regulator_Linear:LDO_EN_Test description "Low dropout regulator with enable, test symbol"
+symbol Regulator_Linear:LDO_EN_Test field Description "Low dropout regulator with enable, test symbol"
+symbol Regulator_Linear:LDO_EN_Test field Reference U
+symbol Regulator_Linear:LDO_EN_Test field Value LDO_EN_Test
+symbol Regulator_Linear:LDO_EN_Test hash 1397a0b6fd00f81b
+symbol Regulator_Linear:LDO_EN_Test pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_EN_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Linear:LDO_EN_Test pin 4 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_EN_Test units 1
+symbol power:+2V5 description "Power symbol +2V5"
+symbol power:+2V5 field Description "Power symbol +2V5"
+symbol power:+2V5 field Reference "#PWR"
+symbol power:+2V5 field Value +2V5
+symbol power:+2V5 hash 403ea52283798fd8
+symbol power:+2V5 pin 1 unit 1 body 1 name +2V5 type power_in style line
+symbol power:+2V5 units 1 power global
+symbol power:+3V3_A description "Power symbol +3V3_A"
+symbol power:+3V3_A field Description "Power symbol +3V3_A"
+symbol power:+3V3_A field Reference "#PWR"
+symbol power:+3V3_A field Value +3V3_A
+symbol power:+3V3_A hash cac8e9b52d0bdb07
+symbol power:+3V3_A pin 1 unit 1 body 1 name +3V3_A type power_in style line
+symbol power:+3V3_A units 1 power global
+symbol power:+3V3_AA description "Power symbol +3V3_AA"
+symbol power:+3V3_AA field Description "Power symbol +3V3_AA"
+symbol power:+3V3_AA field Reference "#PWR"
+symbol power:+3V3_AA field Value +3V3_AA
+symbol power:+3V3_AA hash e5708ad20be99ad4
+symbol power:+3V3_AA pin 1 unit 1 body 1 name +3V3_AA type power_in style line
+symbol power:+3V3_AA units 1 power global
+symbol power:+3V3_B description "Power symbol +3V3_B"
+symbol power:+3V3_B field Description "Power symbol +3V3_B"
+symbol power:+3V3_B field Reference "#PWR"
+symbol power:+3V3_B field Value +3V3_B
+symbol power:+3V3_B hash 9c6019b51f184efc
+symbol power:+3V3_B pin 1 unit 1 body 1 name +3V3_B type power_in style line
+symbol power:+3V3_B units 1 power global
+symbol power:+3V3_BA description "Power symbol +3V3_BA"
+symbol power:+3V3_BA field Description "Power symbol +3V3_BA"
+symbol power:+3V3_BA field Reference "#PWR"
+symbol power:+3V3_BA field Value +3V3_BA
+symbol power:+3V3_BA hash 3279319d6ff34f51
+symbol power:+3V3_BA pin 1 unit 1 body 1 name +3V3_BA type power_in style line
+symbol power:+3V3_BA units 1 power global
+symbol power:+3V3_C description "Power symbol +3V3_C"
+symbol power:+3V3_C field Description "Power symbol +3V3_C"
+symbol power:+3V3_C field Reference "#PWR"
+symbol power:+3V3_C field Value +3V3_C
+symbol power:+3V3_C hash 4b154a8e4eba071d
+symbol power:+3V3_C pin 1 unit 1 body 1 name +3V3_C type power_in style line
+symbol power:+3V3_C units 1 power global
+symbol power:+3V3_CA description "Power symbol +3V3_CA"
+symbol power:+3V3_CA field Description "Power symbol +3V3_CA"
+symbol power:+3V3_CA field Reference "#PWR"
+symbol power:+3V3_CA field Value +3V3_CA
+symbol power:+3V3_CA hash 18632c6d88087c2a
+symbol power:+3V3_CA pin 1 unit 1 body 1 name +3V3_CA type power_in style line
+symbol power:+3V3_CA units 1 power global
+symbol power:+3V3_D description "Power symbol +3V3_D"
+symbol power:+3V3_D field Description "Power symbol +3V3_D"
+symbol power:+3V3_D field Reference "#PWR"
+symbol power:+3V3_D field Value +3V3_D
+symbol power:+3V3_D hash 62ff7dfd206abec2
+symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
+symbol power:+3V3_D units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

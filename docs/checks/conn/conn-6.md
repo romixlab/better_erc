@@ -84,4 +84,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:6955c870e439a9a9
 ```
 
+CONN-6 also fires on the test schematics of other checks: `conn-11_contact_margin`.
+
 <!-- berc:generated-end -->

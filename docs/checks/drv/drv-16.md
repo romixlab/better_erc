@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, CFG-5 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
 <!-- berc:facts-end -->
 
@@ -18,13 +18,21 @@
 
 **Example.** An IR2104 half-bridge driver with C between VB and VS but no external diode from VCC to VB: the high side switches for a few cycles from the initial charge and then stays off.
 
-**How to check.** Gate drivers come from the part data, or else from the symbol's description and pin names. The check reports a high side that has no capacitor between its bootstrap pin and its switch pin. Where the part data says that the diode belongs on the board, it also reports a missing or reversed diode into the bootstrap pin. Without part data it judges only the capacitor. It reports nothing for a high side that drives no transistor, or when a connector, a converter, or a transistor on the bootstrap net could supply it another way.
+**How to check.** Gate drivers come from the part data, or else from the symbol's description and pin names. The check reports a high side that has no capacitor between its bootstrap pin and its switch pin. Where the part data says that the diode belongs on the board, it also reports a missing or reversed diode into the bootstrap pin. Without part data it judges only the capacitor. It reports nothing for a high side that drives no transistor, or when a connector, a converter, or a transistor on the bootstrap net could supply it another way. The check also judges a diode that is present, where the part data has its figures. While the high side is on, the diode blocks the supply voltage of the bridge, so a smaller reverse voltage rating is an error. A reverse recovery time above `max_recovery` (100 ns, a chosen value) is a warning, because a slow diode discharges the capacitor into the driver's supply at each edge.
 
 **Fix.** Add both; size the capacitor for the high-side gate charge and the longest on time (SLUA887).
 
 **References.** SLUA887 §2 "Basic Operation of Bootstrap Circuit", §3.1 "Bootstrap Capacitor", §3.3 "External Bootstrap Diode"; SLUA618 §5.2.2 "Bootstrap Gate-Drive Technique"; Toshiba gate drive §3.2 "Bootstrap circuit"; pin names from the LTC7065, L6498 (DocID030318), L6387E (DocID13990) and NCP5106 datasheets.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."DRV-16"]`, or for one run with `--set DRV-16.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `DRV-16.max_recovery` | 100 ns | the longest reverse recovery time of a bootstrap diode on the board |
 
 ## Test schematics
 
@@ -82,6 +90,26 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: pin U9.6
                             U9 type = gate driver (derived gate driver from the symbol's description)
                             fix: a capacitor from the bootstrap pin to the switch pin, close to the driver
+```
+
+### `drv-16_bootstrap_diodes`
+
+```text
+  error      DRV-16 #des    the bootstrap diode D1 at U1.8 (HB) blocks the 48 V of +48V while the high side is on, above its rating of 30 V
+                            pin U1.8
+                            related: net +48V, part D1, pin U1.6
+                            U1 type = gate driver (partdb builtin:ti/lm5109b.toml LM5109B)
+                            D1 reverse voltage = 30 V (BAT54HT1D maximum ratings p. 1) (datasheet BAT54HT1D maximum ratings p. 1)
+                            fix: a fast diode rated well above the supply of the bridge
+                            input in1:8146fbcc42ebb775
+  warning    DRV-16 #37m    the bootstrap diode D2 at U2.8 (HB) takes 1800 ns to recover: at each edge it discharges the bootstrap capacitor into the driver's supply (estimate)
+                            pin U2.8
+                            related: part D2, pin U2.6
+                            U2 type = gate driver (partdb builtin:ti/lm5109b.toml LM5109B)
+                            D2 reverse recovery time = 1800 ns (88711 electrical characteristics p. 2, 0.5 A to 1 A reverse) (datasheet 88711 electrical characteristics p. 2, 0.5 A to 1 A reverse)
+                            longest recovery time = 100 ns (assumed DRV-16.max_recovery)
+                            fix: a fast or Schottky diode
+                            input in1:c517d74d6e2e85e0
 ```
 
 <!-- berc:generated-end -->

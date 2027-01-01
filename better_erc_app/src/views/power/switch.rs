@@ -61,7 +61,7 @@ impl Menu {
         let map = maps.get(asked.map);
         let is_changed = |key: &SwitchKey| map.is_some_and(|m| m.state.changed.contains(key));
         let mut is_open = true;
-        let id = Id::new(("power switch menu", &asked.rail));
+        let id = Id::unique(("power switch menu", &asked.rail));
         egui::Popup::new(id, ui.ctx().clone(), *at, ui.layer_id())
             .open_bool(&mut is_open)
             .show(|ui| {

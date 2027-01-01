@@ -1,0 +1,524 @@
+board clk-21_fpga_clock_pins
+label / local CLK_BARE at 139.7,83.82 net /CLK_BARE
+label / local CLK_BARE at 172.72,119.38 net /CLK_BARE
+label / local CLK_ECP5 at 30.48,35.56 net /CLK_ECP5
+label / local CLK_ECP5 at 109.22,119.38 net /CLK_ECP5
+label / local CLK_EMC at 43.18,83.82 net /CLK_EMC
+label / local CLK_EMC at 45.72,132.08 net /CLK_EMC
+label / local CLK_ICE at 185.42,53.34 net /CLK_ICE
+label / local CLK_ICE at 220.98,124.46 net /CLK_ICE
+label / local CLK_ICE_G at 91.44,83.82 net /CLK_ICE_G
+label / local CLK_ICE_G at 220.98,121.92 net /CLK_ICE_G
+label / local CLK_NSIDE at 45.72,121.92 net /CLK_NSIDE
+label / local CLK_NSIDE at 93.98,53.34 net /CLK_NSIDE
+label / local CLK_PLAIN at 45.72,53.34 net /CLK_PLAIN
+label / local CLK_PLAIN at 45.72,119.38 net /CLK_PLAIN
+label / local CLK_X3 at 30.48,27.94 net /CLK_X3
+label / local CLK_X3 at 139.7,53.34 net /CLK_X3
+label / local MGT_N at 45.72,129.54 net /MGT_N
+label / local MGT_N at 58.42,35.56 net /MGT_N
+label / local MGT_N at 71.12,35.56 net /MGT_N
+label / local MGT_P at 45.72,35.56 net /MGT_P
+label / local MGT_P at 45.72,127 net /MGT_P
+label / local MGT_P at 71.12,27.94 net /MGT_P
+label / local PHY_RXC at 109.22,121.92 net /PHY_RXC
+label / local PHY_RXC at 266.7,119.38 net /PHY_RXC
+label / local X5_N at 58.42,27.94 net /X5_N
+label / local X5_N at 182.88,88.9 net /X5_N
+label / local X5_P at 45.72,27.94 net /X5_P
+label / local X5_P at 182.88,86.36 net /X5_P
+label / power +3V3 at 40.64,154.94 net +3V3
+label / power +3V3 at 43.18,78.74 net +3V3
+label / power +3V3 at 43.18,86.36 net +3V3
+label / power +3V3 at 45.72,48.26 net +3V3
+label / power +3V3 at 45.72,55.88 net +3V3
+label / power +3V3 at 45.72,114.3 net +3V3
+label / power +3V3 at 83.82,27.94 net +3V3
+label / power +3V3 at 91.44,78.74 net +3V3
+label / power +3V3 at 91.44,86.36 net +3V3
+label / power +3V3 at 93.98,48.26 net +3V3
+label / power +3V3 at 93.98,55.88 net +3V3
+label / power +3V3 at 109.22,114.3 net +3V3
+label / power +3V3 at 139.7,48.26 net +3V3
+label / power +3V3 at 139.7,55.88 net +3V3
+label / power +3V3 at 139.7,78.74 net +3V3
+label / power +3V3 at 139.7,86.36 net +3V3
+label / power +3V3 at 172.72,114.3 net +3V3
+label / power +3V3 at 182.88,78.74 net +3V3
+label / power +3V3 at 182.88,91.44 net +3V3
+label / power +3V3 at 185.42,48.26 net +3V3
+label / power +3V3 at 185.42,55.88 net +3V3
+label / power +3V3 at 220.98,114.3 net +3V3
+label / power +3V3 at 266.7,114.3 net +3V3
+label / power GND at 40.64,157.48 net GND
+label / power GND at 43.18,81.28 net GND
+label / power GND at 45.72,50.8 net GND
+label / power GND at 45.72,116.84 net GND
+label / power GND at 83.82,35.56 net GND
+label / power GND at 91.44,81.28 net GND
+label / power GND at 93.98,50.8 net GND
+label / power GND at 109.22,116.84 net GND
+label / power GND at 139.7,50.8 net GND
+label / power GND at 139.7,81.28 net GND
+label / power GND at 172.72,116.84 net GND
+label / power GND at 182.88,83.82 net GND
+label / power GND at 185.42,50.8 net GND
+label / power GND at 220.98,116.84 net GND
+label / power GND at 266.7,116.84 net GND
+nc / at 45.72,124.46 pin U1 E3
+nc / at 109.22,124.46 pin U2 K3
+nc / at 172.72,121.92 pin U3 D2
+nc / at 220.98,119.38 pin U4 20
+net +3V3 class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CLK_BARE class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_BARE kind named
+net /CLK_ECP5 class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_ECP5 kind named
+net /CLK_EMC class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_EMC kind named
+net /CLK_ICE class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_ICE kind named
+net /CLK_ICE_G class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_ICE_G kind named
+net /CLK_NSIDE class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_NSIDE kind named
+net /CLK_PLAIN class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_PLAIN kind named
+net /CLK_X3 class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /CLK_X3 kind named
+net /MGT_N class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /MGT_N kind named
+net /MGT_P class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /MGT_P kind named
+net /PHY_RXC class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /PHY_RXC kind named
+net /X5_N class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /X5_N kind named
+net /X5_P class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net /X5_P kind named
+net GND class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-IO_L12P_T1_MRCC_35-PadE3) class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net unconnected-(U1-IO_L12P_T1_MRCC_35-PadE3) kind unconnected
+net unconnected-(U2-PL23A{slash}PCLKT6_0-PadK3) class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net unconnected-(U2-PL23A{slash}PCLKT6_0-PadK3) kind unconnected
+net unconnected-(U3-IO_D2-PadD2) class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net unconnected-(U3-IO_D2-PadD2) kind unconnected
+net unconnected-(U4-IOB_25b_G3-Pad20) class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net unconnected-(U4-IOB_25b_G3-Pad20) kind unconnected
+net unconnected-(X5-NC-Pad2) class = Default @ sch clk-21_fpga_clock_pins.kicad_sch note "effective net class"
+net unconnected-(X5-NC-Pad2) kind unconnected
+part C1 field Value = 100n @ sch clk-21_fpga_clock_pins.kicad_sch
+part C1 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C1 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C1 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C1 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000006 line 197 at 45.72,31.75 rot 0
+part C1 value = text 100n @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch clk-21_fpga_clock_pins.kicad_sch
+part C2 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C2 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C2 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C2 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000011 line 207 at 58.42,31.75 rot 0
+part C2 value = text 100n @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part C3 field Value = 100n @ sch clk-21_fpga_clock_pins.kicad_sch
+part C3 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C3 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part C3 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C3 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000021 line 227 at 83.82,31.75 rot 0
+part C3 value = text 100n @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x02 @ sch clk-21_fpga_clock_pins.kicad_sch
+part J1 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part J1 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part J1 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part J1 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000192 line 648 at 50.8,154.94 rot 0
+part J1 value = text Conn_01x02 @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part R1 field Value = 33 @ sch clk-21_fpga_clock_pins.kicad_sch
+part R1 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part R1 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part R1 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part R1 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000001 line 187 at 30.48,31.75 rot 0
+part R1 value = text 33 @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part R2 field Value = 100 @ sch clk-21_fpga_clock_pins.kicad_sch
+part R2 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part R2 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part R2 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part R2 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000016 line 217 at 71.12,31.75 rot 0
+part R2 value = text 100 @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part U1 field Value = XC7A35T-1CSG324C @ sch clk-21_fpga_clock_pins.kicad_sch
+part U1 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U1 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U1 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U1 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U1 lib FPGA_Xilinx_Artix7:XC7A35T-CSG324 sheet / symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324
+part U1 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000127 line 508 at 63.5,121.92 rot 0
+part U1 value = text XC7A35T-1CSG324C @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part U2 field Value = LFE5U-25F-6BG256C @ sch clk-21_fpga_clock_pins.kicad_sch
+part U2 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U2 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U2 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U2 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U2 lib FPGA_Lattice:LFE5U-25F-6BG256 sheet / symbol FPGA_Lattice:LFE5U-25F-6BG256
+part U2 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000146 line 542 at 127,119.38 rot 0
+part U2 value = text LFE5U-25F-6BG256C @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part U3 field Value = XC7A35T-1FTG256C @ sch clk-21_fpga_clock_pins.kicad_sch
+part U3 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U3 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U3 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U3 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U3 lib FPGA_Xilinx_Artix7:XC7A35T-Ports sheet / symbol FPGA_Xilinx_Artix7:XC7A35T-Ports
+part U3 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000159 line 570 at 182.88,116.84 rot 0
+part U3 value = text XC7A35T-1FTG256C @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part U4 field Value = ICE40UP5K-SG48ITR @ sch clk-21_fpga_clock_pins.kicad_sch
+part U4 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U4 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U4 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U4 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U4 lib FPGA_Lattice:ICE40UP5K-SG48ITR sheet / symbol FPGA_Lattice:ICE40UP5K-SG48ITR
+part U4 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000170 line 596 at 231.14,119.38 rot 0
+part U4 value = text ICE40UP5K-SG48ITR @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part U5 field Value = KSZ9031RNXCA @ sch clk-21_fpga_clock_pins.kicad_sch
+part U5 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U5 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part U5 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U5 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part U5 lib Interface_Ethernet:KSZ9031RNXCA sheet / symbol Interface_Ethernet:KSZ9031RNXCA
+part U5 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000183 line 624 at 284.48,116.84 rot 0
+part U5 value = text KSZ9031RNXCA @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X1 field Value = 100MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X1 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X1 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X1 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X1 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X1 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X1 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000028 line 249 at 55.88,50.8 rot 0
+part X1 value = qty 100000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X2 field Value = 50MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X2 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X2 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X2 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X2 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X2 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X2 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000040 line 281 at 104.14,50.8 rot 0
+part X2 value = qty 50000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X3 field Value = 25MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X3 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X3 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X3 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X3 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X3 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X3 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000052 line 313 at 149.86,50.8 rot 0
+part X3 value = qty 25000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X4 field Value = 12MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X4 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X4 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X4 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X4 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X4 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X4 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000064 line 345 at 195.58,50.8 rot 0
+part X4 value = qty 12000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X5 field Value = SiT9120AI-2C2-33E125 @ sch clk-21_fpga_clock_pins.kicad_sch
+part X5 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X5 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X5 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X5 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X5 lib Oscillator:SiT9120AI sheet / symbol Oscillator:SiT9120AI
+part X5 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000112 line 473 at 193.04,83.82 rot 0
+part X5 value = text SiT9120AI-2C2-33E125 @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X6 field Value = 80MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X6 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X6 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X6 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X6 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X6 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X6 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000076 line 377 at 53.34,81.28 rot 0
+part X6 value = qty 80000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X7 field Value = 16MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X7 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X7 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X7 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X7 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X7 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X7 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000088 line 409 at 101.6,81.28 rot 0
+part X7 value = qty 16000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+part X8 field Value = 27MHz @ sch clk-21_fpga_clock_pins.kicad_sch
+part X8 flag dnp = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X8 flag exclude_from_sim = no @ sch clk-21_fpga_clock_pins.kicad_sch
+part X8 flag in_bom = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X8 flag on_board = yes @ sch clk-21_fpga_clock_pins.kicad_sch
+part X8 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X8 unit 1 sheet / uuid fd27580b-0000-4000-8000-000000000100 line 441 at 149.86,81.28 rot 0
+part X8 value = qty 27000000 Hz @ sch clk-21_fpga_clock_pins.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /X5_P
+pin C1 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin C1 2 name "" unit 1 net /MGT_P
+pin C1 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin C2 1 name "" unit 1 net /X5_N
+pin C2 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin C2 2 name "" unit 1 net /MGT_N
+pin C2 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin C3 1 name "" unit 1 net +3V3
+pin C3 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin R1 1 name "" unit 1 net /CLK_X3
+pin R1 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin R1 2 name "" unit 1 net /CLK_ECP5
+pin R1 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin R2 1 name "" unit 1 net /MGT_P
+pin R2 1 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin R2 2 name "" unit 1 net /MGT_N
+pin R2 2 type = passive @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E1 name IO_L1P_T0_AD4P_35 unit 1 net /CLK_PLAIN
+pin U1 E1 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E2 name IO_L12N_T1_MRCC_35 unit 1 net /CLK_NSIDE
+pin U1 E2 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E3 name IO_L12P_T1_MRCC_35 unit 1 nc net unconnected-(U1-IO_L12P_T1_MRCC_35-PadE3)
+pin U1 E3 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E4 name IO_L11P_T1_SRCC_35 unit 1 net /MGT_P
+pin U1 E4 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E5 name IO_L11N_T1_SRCC_35 unit 1 net /MGT_N
+pin U1 E5 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 E6 name IO_L3N_T0_DQS_EMCCLK_14 unit 1 net /CLK_EMC
+pin U1 E6 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 G1 name GND unit 1 net GND
+pin U1 G1 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U1 V1 name VCCO_35 unit 1 net +3V3
+pin U1 V1 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U2 G1 name GND unit 1 net GND
+pin U2 G1 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U2 K1 name PL35A/PCLKT6_1 unit 1 net /CLK_ECP5
+pin U2 K1 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U2 K2 name PL20B unit 1 net /PHY_RXC
+pin U2 K2 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U2 K3 name PL23A/PCLKT6_0 unit 1 nc net unconnected-(U2-PL23A{slash}PCLKT6_0-PadK3)
+pin U2 K3 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U2 V1 name VCCIO6 unit 1 net +3V3
+pin U2 V1 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U3 D1 name IO_D1 unit 1 net /CLK_BARE
+pin U3 D1 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U3 D2 name IO_D2 unit 1 nc net unconnected-(U3-IO_D2-PadD2)
+pin U3 D2 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U3 G2 name GND unit 1 net GND
+pin U3 G2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U3 V2 name VCCO_15 unit 1 net +3V3
+pin U3 V2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U4 1 name VCCIO_2 unit 1 net +3V3
+pin U4 1 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U4 20 name IOB_25b_G3 unit 1 nc net unconnected-(U4-IOB_25b_G3-Pad20)
+pin U4 20 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U4 35 name IOT_46b_G0 unit 1 net /CLK_ICE_G
+pin U4 35 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U4 36 name IOT_48b unit 1 net /CLK_ICE
+pin U4 36 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U4 49 name GND unit 1 net GND
+pin U4 49 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U5 16 name DVDDH unit 1 net +3V3
+pin U5 16 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U5 35 name RX_CLK/PHYAD2 unit 1 net /PHY_RXC
+pin U5 35 type = bidirectional @ sch clk-21_fpga_clock_pins.kicad_sch
+pin U5 49 name P_GND unit 1 net GND
+pin U5 49 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X1 1 name EN unit 1 net +3V3
+pin X1 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X1 2 name GND unit 1 net GND
+pin X1 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X1 3 name OUT unit 1 net /CLK_PLAIN
+pin X1 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X1 4 name Vdd unit 1 net +3V3
+pin X1 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X2 1 name EN unit 1 net +3V3
+pin X2 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X2 2 name GND unit 1 net GND
+pin X2 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X2 3 name OUT unit 1 net /CLK_NSIDE
+pin X2 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X2 4 name Vdd unit 1 net +3V3
+pin X2 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X3 1 name EN unit 1 net +3V3
+pin X3 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X3 2 name GND unit 1 net GND
+pin X3 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X3 3 name OUT unit 1 net /CLK_X3
+pin X3 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X3 4 name Vdd unit 1 net +3V3
+pin X3 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X4 1 name EN unit 1 net +3V3
+pin X4 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X4 2 name GND unit 1 net GND
+pin X4 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X4 3 name OUT unit 1 net /CLK_ICE
+pin X4 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X4 4 name Vdd unit 1 net +3V3
+pin X4 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 1 name EN unit 1 net +3V3
+pin X5 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 2 name NC unit 1 nc net unconnected-(X5-NC-Pad2)
+pin X5 2 type = no_connect @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 3 name GND unit 1 net GND
+pin X5 3 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 4 name OUT+ unit 1 net /X5_P
+pin X5 4 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 5 name OUT- unit 1 net /X5_N
+pin X5 5 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X5 6 name VDD unit 1 net +3V3
+pin X5 6 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X6 1 name EN unit 1 net +3V3
+pin X6 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X6 2 name GND unit 1 net GND
+pin X6 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X6 3 name OUT unit 1 net /CLK_EMC
+pin X6 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X6 4 name Vdd unit 1 net +3V3
+pin X6 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X7 1 name EN unit 1 net +3V3
+pin X7 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X7 2 name GND unit 1 net GND
+pin X7 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X7 3 name OUT unit 1 net /CLK_ICE_G
+pin X7 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X7 4 name Vdd unit 1 net +3V3
+pin X7 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X8 1 name EN unit 1 net +3V3
+pin X8 1 type = input @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X8 2 name GND unit 1 net GND
+pin X8 2 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X8 3 name OUT unit 1 net /CLK_BARE
+pin X8 3 type = output @ sch clk-21_fpga_clock_pins.kicad_sch
+pin X8 4 name Vdd unit 1 net +3V3
+pin X8 4 type = power_in @ sch clk-21_fpga_clock_pins.kicad_sch
+sheet / name "" file clk-21_fpga_clock_pins.kicad_sch uuid /
+source file clk-21_fpga_clock_pins.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash e13ce388b36030c2
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 89e1c0d8337611e2
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR description "iCE40 UltraPlus FPGA, some of its pins"
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR field Description "iCE40 UltraPlus FPGA, some of its pins"
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR field Reference U
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR field Value ICE40UP5K-SG48ITR
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR hash aba1775004b96f15
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR pin 1 unit 1 body 1 name VCCIO_2 type power_in style line
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR pin 20 unit 1 body 1 name IOB_25b_G3 type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR pin 35 unit 1 body 1 name IOT_46b_G0 type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR pin 36 unit 1 body 1 name IOT_48b type bidirectional style line
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR pin 49 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Lattice:ICE40UP5K-SG48ITR units 1
+symbol FPGA_Lattice:LFE5U-25F-6BG256 description "ECP5 FPGA, some of its pins"
+symbol FPGA_Lattice:LFE5U-25F-6BG256 field Description "ECP5 FPGA, some of its pins"
+symbol FPGA_Lattice:LFE5U-25F-6BG256 field Reference U
+symbol FPGA_Lattice:LFE5U-25F-6BG256 field Value LFE5U-25F-6BG256
+symbol FPGA_Lattice:LFE5U-25F-6BG256 hash db337d1ccc6c48f3
+symbol FPGA_Lattice:LFE5U-25F-6BG256 pin G1 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Lattice:LFE5U-25F-6BG256 pin K1 unit 1 body 1 name PL35A/PCLKT6_1 type bidirectional style line
+symbol FPGA_Lattice:LFE5U-25F-6BG256 pin K2 unit 1 body 1 name PL20B type bidirectional style line
+symbol FPGA_Lattice:LFE5U-25F-6BG256 pin K3 unit 1 body 1 name PL23A/PCLKT6_0 type bidirectional style line
+symbol FPGA_Lattice:LFE5U-25F-6BG256 pin V1 unit 1 body 1 name VCCIO6 type power_in style line
+symbol FPGA_Lattice:LFE5U-25F-6BG256 units 1
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 description "Artix 7 FPGA, some of its pins"
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 field Description "Artix 7 FPGA, some of its pins"
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 field Reference U
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 field Value XC7A35T-CSG324
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 hash b1fc8cc230493d61
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E1 unit 1 body 1 name IO_L1P_T0_AD4P_35 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E2 unit 1 body 1 name IO_L12N_T1_MRCC_35 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E3 unit 1 body 1 name IO_L12P_T1_MRCC_35 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E4 unit 1 body 1 name IO_L11P_T1_SRCC_35 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E5 unit 1 body 1 name IO_L11N_T1_SRCC_35 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin E6 unit 1 body 1 name IO_L3N_T0_DQS_EMCCLK_14 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin G1 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 pin V1 unit 1 body 1 name VCCO_35 type power_in style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-CSG324 units 1
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports description "Artix 7 FPGA, some of its pins by ball only"
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports field Description "Artix 7 FPGA, some of its pins by ball only"
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports field Reference U
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports field Value XC7A35T-Ports
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports hash 58aae28fa095b1c1
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports pin D1 unit 1 body 1 name IO_D1 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports pin D2 unit 1 body 1 name IO_D2 type bidirectional style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports pin G2 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports pin V2 unit 1 body 1 name VCCO_15 type power_in style line
+symbol FPGA_Xilinx_Artix7:XC7A35T-Ports units 1
+symbol Interface_Ethernet:KSZ9031RNXCA description "Gigabit Ethernet transceiver, RGMII, some of its pins"
+symbol Interface_Ethernet:KSZ9031RNXCA field Description "Gigabit Ethernet transceiver, RGMII, some of its pins"
+symbol Interface_Ethernet:KSZ9031RNXCA field Reference U
+symbol Interface_Ethernet:KSZ9031RNXCA field Value KSZ9031RNXCA
+symbol Interface_Ethernet:KSZ9031RNXCA hash d01ca36530d2cf56
+symbol Interface_Ethernet:KSZ9031RNXCA pin 16 unit 1 body 1 name DVDDH type power_in style line
+symbol Interface_Ethernet:KSZ9031RNXCA pin 35 unit 1 body 1 name RX_CLK/PHYAD2 type bidirectional style line
+symbol Interface_Ethernet:KSZ9031RNXCA pin 49 unit 1 body 1 name P_GND type power_in style line
+symbol Interface_Ethernet:KSZ9031RNXCA units 1
+symbol Oscillator:ASE-xxxMHz description "3.3V CMOS SMD crystal clock oscillator"
+symbol Oscillator:ASE-xxxMHz field Description "3.3V CMOS SMD crystal clock oscillator"
+symbol Oscillator:ASE-xxxMHz field Reference X
+symbol Oscillator:ASE-xxxMHz field Value ASE-xxxMHz
+symbol Oscillator:ASE-xxxMHz hash 41672c41971f7424
+symbol Oscillator:ASE-xxxMHz pin 1 unit 1 body 1 name EN type input style line
+symbol Oscillator:ASE-xxxMHz pin 2 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:ASE-xxxMHz pin 3 unit 1 body 1 name OUT type output style line
+symbol Oscillator:ASE-xxxMHz pin 4 unit 1 body 1 name Vdd type power_in style line
+symbol Oscillator:ASE-xxxMHz units 1
+symbol Oscillator:SiT9120AI description "LVDS crystal oscillator"
+symbol Oscillator:SiT9120AI field Description "LVDS crystal oscillator"
+symbol Oscillator:SiT9120AI field Reference X
+symbol Oscillator:SiT9120AI field Value SiT9120AI
+symbol Oscillator:SiT9120AI hash 0da570e97bb3d4da
+symbol Oscillator:SiT9120AI pin 1 unit 1 body 1 name EN type input style line
+symbol Oscillator:SiT9120AI pin 2 unit 1 body 1 name NC type no_connect style line
+symbol Oscillator:SiT9120AI pin 3 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:SiT9120AI pin 4 unit 1 body 1 name OUT+ type output style line
+symbol Oscillator:SiT9120AI pin 5 unit 1 body 1 name OUT- type output style line
+symbol Oscillator:SiT9120AI pin 6 unit 1 body 1 name VDD type power_in style line
+symbol Oscillator:SiT9120AI units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

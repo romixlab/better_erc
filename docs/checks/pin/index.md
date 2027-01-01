@@ -39,5 +39,7 @@ References used throughout:
 | [`PIN-15` Fuse voltage rating below the supply voltage](pin-15.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`PIN-16` No undervoltage lockout on an input whose source can sag](pin-16.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PIN-17` PMOS reverse-polarity switch with a wrong gate voltage](pin-17.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`PIN-18` Supply too low for a function that is used](pin-18.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`PIN-19` Joined pins of one part on different nets](pin-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

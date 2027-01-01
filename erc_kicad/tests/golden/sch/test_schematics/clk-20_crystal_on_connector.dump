@@ -1,0 +1,719 @@
+board clk-20_crystal_on_connector
+label / local HDR2_1 at 91.44,104.14 net /HDR2_1
+label / local HDR2_1 at 116.84,35.56 net /HDR2_1
+label / local HDR2_2 at 91.44,106.68 net /HDR2_2
+label / local HDR2_2 at 129.54,35.56 net /HDR2_2
+label / local HDR3_2 at 73.66,55.88 net /HDR3_2
+label / local HDR3_2 at 139.7,106.68 net /HDR3_2
+label / local HDR3_3 at 86.36,55.88 net /HDR3_3
+label / local HDR3_3 at 139.7,109.22 net /HDR3_3
+label / local HSE3_IN at 142.24,78.74 net /HSE3_IN
+label / local HSE3_IN at 144.78,27.94 net /HSE3_IN
+label / local HSE3_IN at 157.48,27.94 net /HSE3_IN
+label / local HSE3_OUT at 139.7,104.14 net /HSE3_OUT
+label / local HSE3_OUT at 142.24,81.28 net /HSE3_OUT
+label / local HSE3_OUT at 182.88,35.56 net /HSE3_OUT
+label / local HSE3_XO at 144.78,35.56 net /HSE3_XO
+label / local HSE3_XO at 170.18,27.94 net /HSE3_XO
+label / local HSE3_XO at 182.88,27.94 net /HSE3_XO
+label / local HSE5_IN at 101.6,48.26 net /HSE5_IN
+label / local HSE5_IN at 116.84,48.26 net /HSE5_IN
+label / local HSE5_IN at 238.76,78.74 net /HSE5_IN
+label / local HSE5_OUT at 101.6,55.88 net /HSE5_OUT
+label / local HSE5_OUT at 129.54,48.26 net /HSE5_OUT
+label / local HSE5_OUT at 187.96,104.14 net /HSE5_OUT
+label / local HSE5_OUT at 238.76,81.28 net /HSE5_OUT
+label / local LSE1_IN at 30.48,27.94 net /LSE1_IN
+label / local LSE1_IN at 45.72,27.94 net /LSE1_IN
+label / local LSE1_IN at 45.72,73.66 net /LSE1_IN
+label / local LSE1_IN at 45.72,104.14 net /LSE1_IN
+label / local LSE1_OUT at 30.48,35.56 net /LSE1_OUT
+label / local LSE1_OUT at 45.72,76.2 net /LSE1_OUT
+label / local LSE1_OUT at 45.72,106.68 net /LSE1_OUT
+label / local LSE1_OUT at 58.42,27.94 net /LSE1_OUT
+label / local LSE2_IN at 73.66,27.94 net /LSE2_IN
+label / local LSE2_IN at 88.9,27.94 net /LSE2_IN
+label / local LSE2_IN at 93.98,73.66 net /LSE2_IN
+label / local LSE2_IN at 116.84,27.94 net /LSE2_IN
+label / local LSE2_OUT at 73.66,35.56 net /LSE2_OUT
+label / local LSE2_OUT at 93.98,76.2 net /LSE2_OUT
+label / local LSE2_OUT at 101.6,27.94 net /LSE2_OUT
+label / local LSE2_OUT at 129.54,27.94 net /LSE2_OUT
+label / local LSE4_IN at 30.48,48.26 net /LSE4_IN
+label / local LSE4_IN at 45.72,48.26 net /LSE4_IN
+label / local LSE4_IN at 73.66,48.26 net /LSE4_IN
+label / local LSE4_IN at 190.5,73.66 net /LSE4_IN
+label / local LSE4_OUT at 30.48,55.88 net /LSE4_OUT
+label / local LSE4_OUT at 58.42,48.26 net /LSE4_OUT
+label / local LSE4_OUT at 86.36,48.26 net /LSE4_OUT
+label / local LSE4_OUT at 190.5,76.2 net /LSE4_OUT
+label / local LSE6_IN at 144.78,48.26 net /LSE6_IN
+label / local LSE6_IN at 160.02,48.26 net /LSE6_IN
+label / local LSE6_IN at 287.02,73.66 net /LSE6_IN
+label / local LSE6_OUT at 144.78,55.88 net /LSE6_OUT
+label / local LSE6_OUT at 172.72,48.26 net /LSE6_OUT
+label / local LSE6_OUT at 187.96,48.26 net /LSE6_OUT
+label / local LSE6_OUT at 287.02,76.2 net /LSE6_OUT
+label / local SENSE6 at 45.72,109.22 net /SENSE6
+label / local SENSE6 at 187.96,55.88 net /SENSE6
+label / power +3V3 at 45.72,68.58 net +3V3
+label / power +3V3 at 45.72,111.76 net +3V3
+label / power +3V3 at 93.98,68.58 net +3V3
+label / power +3V3 at 142.24,68.58 net +3V3
+label / power +3V3 at 190.5,68.58 net +3V3
+label / power +3V3 at 238.76,68.58 net +3V3
+label / power +3V3 at 287.02,68.58 net +3V3
+label / power GND at 45.72,35.56 net GND
+label / power GND at 45.72,55.88 net GND
+label / power GND at 45.72,71.12 net GND
+label / power GND at 45.72,114.3 net GND
+label / power GND at 58.42,35.56 net GND
+label / power GND at 58.42,55.88 net GND
+label / power GND at 88.9,35.56 net GND
+label / power GND at 91.44,109.22 net GND
+label / power GND at 93.98,71.12 net GND
+label / power GND at 101.6,35.56 net GND
+label / power GND at 116.84,55.88 net GND
+label / power GND at 129.54,55.88 net GND
+label / power GND at 139.7,111.76 net GND
+label / power GND at 142.24,71.12 net GND
+label / power GND at 157.48,35.56 net GND
+label / power GND at 160.02,55.88 net GND
+label / power GND at 170.18,35.56 net GND
+label / power GND at 172.72,55.88 net GND
+label / power GND at 190.5,71.12 net GND
+label / power GND at 238.76,71.12 net GND
+label / power GND at 287.02,71.12 net GND
+nc / at 45.72,78.74 pin U1 8
+nc / at 45.72,81.28 pin U1 9
+nc / at 93.98,78.74 pin U2 8
+nc / at 93.98,81.28 pin U2 9
+nc / at 142.24,73.66 pin U3 2
+nc / at 142.24,76.2 pin U3 3
+nc / at 190.5,78.74 pin U4 8
+nc / at 190.5,81.28 pin U4 9
+nc / at 238.76,73.66 pin U5 2
+nc / at 238.76,76.2 pin U5 3
+nc / at 287.02,78.74 pin U6 8
+nc / at 287.02,81.28 pin U6 9
+net +3V3 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net +3V3 kind power
+net /HDR2_1 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HDR2_1 kind named
+net /HDR2_2 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HDR2_2 kind named
+net /HDR3_2 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HDR3_2 kind named
+net /HDR3_3 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HDR3_3 kind named
+net /HSE3_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HSE3_IN kind named
+net /HSE3_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HSE3_OUT kind named
+net /HSE3_XO class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HSE3_XO kind named
+net /HSE5_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HSE5_IN kind named
+net /HSE5_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /HSE5_OUT kind named
+net /LSE1_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE1_IN kind named
+net /LSE1_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE1_OUT kind named
+net /LSE2_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE2_IN kind named
+net /LSE2_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE2_OUT kind named
+net /LSE4_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE4_IN kind named
+net /LSE4_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE4_OUT kind named
+net /LSE6_IN class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE6_IN kind named
+net /LSE6_OUT class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /LSE6_OUT kind named
+net /SENSE6 class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net /SENSE6 kind named
+net GND class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PF0-Pad8) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U1-PF0-Pad8) kind unconnected
+net unconnected-(U1-PF1-Pad9) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U1-PF1-Pad9) kind unconnected
+net unconnected-(U2-PF0-Pad8) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U2-PF0-Pad8) kind unconnected
+net unconnected-(U2-PF1-Pad9) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U2-PF1-Pad9) kind unconnected
+net unconnected-(U3-PC14-Pad2) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U3-PC14-Pad2) kind unconnected
+net unconnected-(U3-PC15-Pad3) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U3-PC15-Pad3) kind unconnected
+net unconnected-(U4-PF0-Pad8) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U4-PF0-Pad8) kind unconnected
+net unconnected-(U4-PF1-Pad9) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U4-PF1-Pad9) kind unconnected
+net unconnected-(U5-PC14-Pad2) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U5-PC14-Pad2) kind unconnected
+net unconnected-(U5-PC15-Pad3) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U5-PC15-Pad3) kind unconnected
+net unconnected-(U6-PF0-Pad8) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U6-PF0-Pad8) kind unconnected
+net unconnected-(U6-PF1-Pad9) class = Default @ sch clk-20_crystal_on_connector.kicad_sch note "effective net class"
+net unconnected-(U6-PF1-Pad9) kind unconnected
+part C1 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000006 line 157 at 45.72,31.75 rot 0
+part C1 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C2 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C2 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C2 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C2 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C2 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000012 line 173 at 58.42,31.75 rot 0
+part C2 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C3 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C3 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C3 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C3 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C3 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000023 line 199 at 88.9,31.75 rot 0
+part C3 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C4 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C4 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C4 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C4 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C4 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000029 line 215 at 101.6,31.75 rot 0
+part C4 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C5 field Value = 18p @ sch clk-20_crystal_on_connector.kicad_sch
+part C5 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C5 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C5 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C5 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000050 line 261 at 157.48,31.75 rot 0
+part C5 value = text 18p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C6 field Value = 18p @ sch clk-20_crystal_on_connector.kicad_sch
+part C6 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C6 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C6 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C6 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000056 line 277 at 170.18,31.75 rot 0
+part C6 value = text 18p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C7 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C7 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C7 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C7 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C7 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000072 line 313 at 45.72,52.07 rot 0
+part C7 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C8 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C8 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C8 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C8 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C8 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000078 line 329 at 58.42,52.07 rot 0
+part C8 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C9 field Value = 18p @ sch clk-20_crystal_on_connector.kicad_sch
+part C9 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C9 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C9 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C9 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000099 line 375 at 116.84,52.07 rot 0
+part C9 value = text 18p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C10 field Value = 18p @ sch clk-20_crystal_on_connector.kicad_sch
+part C10 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C10 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C10 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C10 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C10 lib Device:C sheet / symbol Device:C
+part C10 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000105 line 391 at 129.54,52.07 rot 0
+part C10 value = text 18p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C11 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C11 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C11 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C11 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C11 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000116 line 417 at 160.02,52.07 rot 0
+part C11 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part C12 field Value = 10p @ sch clk-20_crystal_on_connector.kicad_sch
+part C12 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C12 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part C12 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C12 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000122 line 433 at 172.72,52.07 rot 0
+part C12 value = text 10p @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x05 @ sch clk-20_crystal_on_connector.kicad_sch
+part J1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000223 line 639 at 55.88,109.22 rot 0
+part J1 value = text Conn_01x05 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x03 @ sch clk-20_crystal_on_connector.kicad_sch
+part J2 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J2 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J2 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J2 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J2 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J2 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000236 line 667 at 101.6,106.68 rot 0
+part J2 value = text Conn_01x03 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part J3 field Value = Conn_01x04 @ sch clk-20_crystal_on_connector.kicad_sch
+part J3 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J3 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part J3 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J3 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part J3 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J3 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000244 line 685 at 149.86,106.68 rot 0
+part J3 value = text Conn_01x04 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R1 field Value = 0 @ sch clk-20_crystal_on_connector.kicad_sch
+part R1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000035 line 231 at 116.84,31.75 rot 0
+part R1 value = text 0 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R2 field Value = 0 @ sch clk-20_crystal_on_connector.kicad_sch
+part R2 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R2 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R2 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R2 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000040 line 241 at 129.54,31.75 rot 0
+part R2 value = text 0 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R3 field Value = 330 @ sch clk-20_crystal_on_connector.kicad_sch
+part R3 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R3 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R3 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R3 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000062 line 293 at 182.88,31.75 rot 0
+part R3 value = text 330 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R4 field Value = 0 @ sch clk-20_crystal_on_connector.kicad_sch
+part R4 flag dnp = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R4 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R4 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R4 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000084 line 345 at 73.66,52.07 rot 0
+part R4 value = text 0 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R5 field Value = 0 @ sch clk-20_crystal_on_connector.kicad_sch
+part R5 flag dnp = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R5 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R5 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R5 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000089 line 355 at 86.36,52.07 rot 0
+part R5 value = text 0 @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch clk-20_crystal_on_connector.kicad_sch
+part R6 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R6 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part R6 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R6 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000128 line 449 at 187.96,52.07 rot 0
+part R6 value = text 100k @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part TP1 field Value = TestPoint @ sch clk-20_crystal_on_connector.kicad_sch
+part TP1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part TP1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part TP1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000254 line 705 at 198.12,104.14 rot 0
+part TP1 value = text TestPoint @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U1 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U1 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000133 line 459 at 55.88,73.66 rot 0
+part U1 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U2 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U2 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U2 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U2 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U2 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U2 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U2 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000148 line 489 at 104.14,73.66 rot 0
+part U2 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U3 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U3 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U3 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U3 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U3 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U3 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U3 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000163 line 519 at 152.4,73.66 rot 0
+part U3 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U4 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U4 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U4 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U4 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U4 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U4 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U4 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000178 line 549 at 200.66,73.66 rot 0
+part U4 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U5 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U5 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U5 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U5 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U5 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U5 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U5 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000193 line 579 at 248.92,73.66 rot 0
+part U5 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part U6 field Value = STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch
+part U6 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U6 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part U6 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U6 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part U6 lib MCU_ST_STM32G0:STM32G071CBTx sheet / symbol MCU_ST_STM32G0:STM32G071CBTx
+part U6 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000208 line 609 at 297.18,73.66 rot 0
+part U6 value = text STM32G071CBTx @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y1 field Value = 32.768kHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y1 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y1 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y1 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y1 lib Device:Crystal sheet / symbol Device:Crystal
+part Y1 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000001 line 147 at 30.48,31.75 rot 0
+part Y1 value = qty 32768 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y2 field Value = 32.768kHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y2 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y2 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y2 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y2 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y2 lib Device:Crystal sheet / symbol Device:Crystal
+part Y2 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000018 line 189 at 73.66,31.75 rot 0
+part Y2 value = qty 32768 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y3 field Value = 8MHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y3 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y3 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y3 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y3 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y3 lib Device:Crystal sheet / symbol Device:Crystal
+part Y3 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000045 line 251 at 144.78,31.75 rot 0
+part Y3 value = qty 8000000 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y4 field Value = 32.768kHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y4 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y4 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y4 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y4 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y4 lib Device:Crystal sheet / symbol Device:Crystal
+part Y4 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000067 line 303 at 30.48,52.07 rot 0
+part Y4 value = qty 32768 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y5 field Value = 8MHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y5 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y5 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y5 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y5 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y5 lib Device:Crystal sheet / symbol Device:Crystal
+part Y5 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000094 line 365 at 101.6,52.07 rot 0
+part Y5 value = qty 8000000 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+part Y6 field Value = 32.768kHz @ sch clk-20_crystal_on_connector.kicad_sch
+part Y6 flag dnp = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y6 flag exclude_from_sim = no @ sch clk-20_crystal_on_connector.kicad_sch
+part Y6 flag in_bom = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y6 flag on_board = yes @ sch clk-20_crystal_on_connector.kicad_sch
+part Y6 lib Device:Crystal sheet / symbol Device:Crystal
+part Y6 unit 1 sheet / uuid ab56add1-0000-4000-8000-000000000111 line 407 at 144.78,52.07 rot 0
+part Y6 value = qty 32768 Hz @ sch clk-20_crystal_on_connector.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /LSE1_IN
+pin C1 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C2 1 name "" unit 1 net /LSE1_OUT
+pin C2 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C3 1 name "" unit 1 net /LSE2_IN
+pin C3 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C4 1 name "" unit 1 net /LSE2_OUT
+pin C4 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C5 1 name "" unit 1 net /HSE3_IN
+pin C5 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C6 1 name "" unit 1 net /HSE3_XO
+pin C6 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C7 1 name "" unit 1 net /LSE4_IN
+pin C7 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C8 1 name "" unit 1 net /LSE4_OUT
+pin C8 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C9 1 name "" unit 1 net /HSE5_IN
+pin C9 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C10 1 name "" unit 1 net /HSE5_OUT
+pin C10 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C10 2 name "" unit 1 net GND
+pin C10 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C11 1 name "" unit 1 net /LSE6_IN
+pin C11 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C11 2 name "" unit 1 net GND
+pin C11 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C12 1 name "" unit 1 net /LSE6_OUT
+pin C12 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin C12 2 name "" unit 1 net GND
+pin C12 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /LSE1_IN
+pin J1 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /LSE1_OUT
+pin J1 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /SENSE6
+pin J1 3 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J1 4 name Pin_4 unit 1 net +3V3
+pin J1 4 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /HDR2_1
+pin J2 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /HDR2_2
+pin J2 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J2 3 name Pin_3 unit 1 net GND
+pin J2 3 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /HSE3_OUT
+pin J3 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /HDR3_2
+pin J3 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /HDR3_3
+pin J3 3 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin J3 4 name Pin_4 unit 1 net GND
+pin J3 4 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R1 1 name "" unit 1 net /LSE2_IN
+pin R1 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R1 2 name "" unit 1 net /HDR2_1
+pin R1 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R2 1 name "" unit 1 net /LSE2_OUT
+pin R2 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R2 2 name "" unit 1 net /HDR2_2
+pin R2 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R3 1 name "" unit 1 net /HSE3_XO
+pin R3 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R3 2 name "" unit 1 net /HSE3_OUT
+pin R3 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R4 1 name "" unit 1 net /LSE4_IN
+pin R4 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R4 2 name "" unit 1 net /HDR3_2
+pin R4 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R5 1 name "" unit 1 net /LSE4_OUT
+pin R5 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R5 2 name "" unit 1 net /HDR3_3
+pin R5 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R6 1 name "" unit 1 net /LSE6_OUT
+pin R6 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin R6 2 name "" unit 1 net /SENSE6
+pin R6 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin TP1 1 name 1 unit 1 net /HSE5_OUT
+pin TP1 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 2 name PC14 unit 1 net /LSE1_IN
+pin U1 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 3 name PC15 unit 1 net /LSE1_OUT
+pin U1 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 6 name VDD unit 1 net +3V3
+pin U1 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 7 name VSS unit 1 net GND
+pin U1 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 8 name PF0 unit 1 nc net unconnected-(U1-PF0-Pad8)
+pin U1 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U1 9 name PF1 unit 1 nc net unconnected-(U1-PF1-Pad9)
+pin U1 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 2 name PC14 unit 1 net /LSE2_IN
+pin U2 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 3 name PC15 unit 1 net /LSE2_OUT
+pin U2 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 6 name VDD unit 1 net +3V3
+pin U2 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 7 name VSS unit 1 net GND
+pin U2 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 8 name PF0 unit 1 nc net unconnected-(U2-PF0-Pad8)
+pin U2 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U2 9 name PF1 unit 1 nc net unconnected-(U2-PF1-Pad9)
+pin U2 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 2 name PC14 unit 1 nc net unconnected-(U3-PC14-Pad2)
+pin U3 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 3 name PC15 unit 1 nc net unconnected-(U3-PC15-Pad3)
+pin U3 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 6 name VDD unit 1 net +3V3
+pin U3 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 7 name VSS unit 1 net GND
+pin U3 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 8 name PF0 unit 1 net /HSE3_IN
+pin U3 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U3 9 name PF1 unit 1 net /HSE3_OUT
+pin U3 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 2 name PC14 unit 1 net /LSE4_IN
+pin U4 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 3 name PC15 unit 1 net /LSE4_OUT
+pin U4 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 6 name VDD unit 1 net +3V3
+pin U4 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 7 name VSS unit 1 net GND
+pin U4 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 8 name PF0 unit 1 nc net unconnected-(U4-PF0-Pad8)
+pin U4 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U4 9 name PF1 unit 1 nc net unconnected-(U4-PF1-Pad9)
+pin U4 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 2 name PC14 unit 1 nc net unconnected-(U5-PC14-Pad2)
+pin U5 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 3 name PC15 unit 1 nc net unconnected-(U5-PC15-Pad3)
+pin U5 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 6 name VDD unit 1 net +3V3
+pin U5 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 7 name VSS unit 1 net GND
+pin U5 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 8 name PF0 unit 1 net /HSE5_IN
+pin U5 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U5 9 name PF1 unit 1 net /HSE5_OUT
+pin U5 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 2 name PC14 unit 1 net /LSE6_IN
+pin U6 2 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 3 name PC15 unit 1 net /LSE6_OUT
+pin U6 3 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 6 name VDD unit 1 net +3V3
+pin U6 6 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 7 name VSS unit 1 net GND
+pin U6 7 type = power_in @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 8 name PF0 unit 1 nc net unconnected-(U6-PF0-Pad8)
+pin U6 8 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin U6 9 name PF1 unit 1 nc net unconnected-(U6-PF1-Pad9)
+pin U6 9 type = bidirectional @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y1 1 name 1 unit 1 net /LSE1_IN
+pin Y1 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y1 2 name 2 unit 1 net /LSE1_OUT
+pin Y1 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y2 1 name 1 unit 1 net /LSE2_IN
+pin Y2 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y2 2 name 2 unit 1 net /LSE2_OUT
+pin Y2 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y3 1 name 1 unit 1 net /HSE3_IN
+pin Y3 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y3 2 name 2 unit 1 net /HSE3_XO
+pin Y3 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y4 1 name 1 unit 1 net /LSE4_IN
+pin Y4 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y4 2 name 2 unit 1 net /LSE4_OUT
+pin Y4 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y5 1 name 1 unit 1 net /HSE5_IN
+pin Y5 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y5 2 name 2 unit 1 net /HSE5_OUT
+pin Y5 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y6 1 name 1 unit 1 net /LSE6_IN
+pin Y6 1 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+pin Y6 2 name 2 unit 1 net /LSE6_OUT
+pin Y6 2 type = passive @ sch clk-20_crystal_on_connector.kicad_sch
+sheet / name "" file clk-20_crystal_on_connector.kicad_sch uuid /
+source file clk-20_crystal_on_connector.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "Test point"
+symbol Connector:TestPoint field Description "Test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash 4af0e687f35ea8c4
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row, 01x03"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row, 01x03"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 78165a06bb784a7b
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 6e0d39c805e554df
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash a3cb7af12fde44d2
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 89e1c0d8337611e2
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:Crystal description "Two pin crystal"
+symbol Device:Crystal field Description "Two pin crystal"
+symbol Device:Crystal field Reference Y
+symbol Device:Crystal field Value Crystal
+symbol Device:Crystal hash 3d5b872a9218a21f
+symbol Device:Crystal pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:Crystal pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:Crystal units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32G0:STM32G071CBTx description "Arm Cortex-M0+ MCU, some of its pins"
+symbol MCU_ST_STM32G0:STM32G071CBTx field Description "Arm Cortex-M0+ MCU, some of its pins"
+symbol MCU_ST_STM32G0:STM32G071CBTx field Reference U
+symbol MCU_ST_STM32G0:STM32G071CBTx field Value STM32G071CBTx
+symbol MCU_ST_STM32G0:STM32G071CBTx hash 830782ee5558d46d
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 2 unit 1 body 1 name PC14 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 3 unit 1 body 1 name PC15 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 6 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 7 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 8 unit 1 body 1 name PF0 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G071CBTx pin 9 unit 1 body 1 name PF1 type bidirectional style line
+symbol MCU_ST_STM32G0:STM32G071CBTx units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -102,6 +102,11 @@ check = "IO-1"
 subjects = ["net unconnected-(U9-CONTROL1-Pad6)", "pin U9.6"]
 
 [[finding]]
+check = "IO-3"
+subjects = ["part U4"]
+confidence = "candidate"
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.1"]
 

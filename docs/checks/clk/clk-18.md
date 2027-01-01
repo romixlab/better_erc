@@ -48,6 +48,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a clock buffer (CDCLVC11xx class), or one series resistor per branch at the driver; daisy-chain only for low frequencies
 ```
 
-CLK-18 also fires on the test schematics of other checks: `logic-3_fan_out`.
+CLK-18 also fires on the test schematics of other checks: `eth-12_software_clocks`, `logic-3_fan_out`.
 
 <!-- berc:generated-end -->

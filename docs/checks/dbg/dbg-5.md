@@ -71,6 +71,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
 ```
 
-DBG-5 also fires on the test schematics of other checks: `boot-6_switch_defaults`, `draw-12_right_to_left`, `draw-24_small_text`, `lib-10_exposed_pads`, `lib-4_pin_types`, `mem-12_card_power`, `rail-6_current_limit`, `seq-9_switched_supplies`, `usb-1_no_rd`, `usb-3_sbu_pull_downs`, `usb-7_two_terminations`, `wire-9_flagged_required_pins`.
+DBG-5 also fires on the test schematics of other checks: `boot-6_switch_defaults`, `draw-12_right_to_left`, `draw-24_small_text`, `io-3_held_off`, `lib-10_exposed_pads`, `lib-4_pin_types`, `logic-8_port_power`, `mem-12_card_power`, `pin-7_limited_source`, `rail-6_current_limit`, `rate-11_voltage_drop`, `seq-9_switched_supplies`, `usb-1_no_rd`, `usb-3_sbu_pull_downs`, `usb-7_two_terminations`, `wire-9_flagged_required_pins`.
 
 <!-- berc:generated-end -->

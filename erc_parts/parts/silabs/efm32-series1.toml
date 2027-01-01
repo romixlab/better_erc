@@ -1,0 +1,26 @@
+[docs]
+AN00021 = "Silicon Labs EFM32 and EFR32 Wireless Gecko Series 1 Hardware Design Considerations, AN0002.1 Rev. 1.55"
+EFM32GG11 = "Silicon Labs EFM32GG11 family data sheet, Rev. 1.2, 2023"
+
+[[part]]
+name = "EFM32 and EFR32 Series 1"
+match = [
+    "EFM32JG1*", "EFM32PG1*", "EFM32GG11*", "EFM32GG12*", "EFM32TG11*", "EFR32BG1*", "EFR32FG1*", "EFR32MG1*",
+]
+
+[[part.supply_relation]]
+pins = ["VREGVDD"]
+level = "equal"
+to = ["AVDD"]
+doc = "AN00021 section 2.3 p. 3"
+
+[[part.supply_relation]]
+pins = ["VREGVDD", "AVDD"]
+level = "not_below"
+to = ["DVDD", "IOVDD", "IOVDD0", "IOVDD1", "IOVDD2", "RFVDD", "PAVDD"]
+doc = "AN00021 section 2.3 p. 3, the highest voltage in the system"
+
+[[part.supply_ramp]]
+match = ["EFM32GG11*"]
+pins = ["VREGVDD", "AVDD", "DVDD", "IOVDD", "IOVDD0", "IOVDD1", "IOVDD2"]
+rate = { max = 1e6, doc = "EFM32GG11 table 4.1 p. 24" }

@@ -20,6 +20,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::PinRoles,
+        Need::Conduction,
         Need::PartDb,
     ],
     overlaps: &[],

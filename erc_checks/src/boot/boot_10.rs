@@ -249,6 +249,13 @@ mod tests {
     }
 
     #[test]
+    fn configuration_pins_of_a_max_10() {
+        // U1 has nothing on CONF_DONE and nSTATUS. Right: U2 with its pull-ups and nCONFIG straight on 3.3 V
+        let found = crate::testing::fingerprints(&super::Boot10, "boot-10_max_10_pins");
+        assert_eq!(found, ["BOOT-10:part U1"], "{found:?}");
+    }
+
+    #[test]
     fn mode_pins_against_the_flash() {
         // U1 with SS_N pulled low beside its flash, U3 set to four data lines of which two reach the flash, U12 with
         // SPI_SS pulled low. Right: U5 and U14 by the pull-ups inside, U7 with all four lines. U9 is not judged: the

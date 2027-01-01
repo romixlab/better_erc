@@ -1,0 +1,5 @@
+[nets."+24V_D"]
+braking_energy = "2 J"
+
+[nets."+24V_F"]
+braking_energy = 0.5

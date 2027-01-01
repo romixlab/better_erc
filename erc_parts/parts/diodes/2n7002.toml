@@ -5,6 +5,7 @@ DS11303-40 = "Diodes Incorporated 2N7002, DS11303 Rev. 40, 2024"
 [[part]]
 name = "2N7002 (Diodes)"
 match = ["2N7002-7*", "2N7002-13*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 60.0, doc = "DS11303 p. 2" }

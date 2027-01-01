@@ -56,6 +56,11 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "LOGIC-2"
+subjects = ["net /LAMP_KEY", "pin U1.8", "pin U2.6"]
+also = ["SHORT-7"]
+
+[[finding]]
+check = "LOGIC-2"
 subjects = ["net /MOTION", "pin U1.5", "pin U5.3"]
 
 [[finding]]
@@ -93,10 +98,6 @@ cause = "LOGIC-8"
 check = "RAIL-5"
 subjects = ["net +3V3"]
 also = ["RAIL-1"]
-
-[[finding]]
-check = "SHORT-7"
-subjects = ["net /LAMP_KEY", "pin U1.8", "pin U2.6"]
 
 [[finding]]
 check = "SHORT-7"

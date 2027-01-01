@@ -21,7 +21,7 @@ fn started() -> (Harness<'static, BetterErcApp>, Weak<()>) {
     let kept = Arc::new(());
     let context = Arc::downgrade(&kept);
     h.ctx
-        .data_mut(|d| d.insert_temp(egui::Id::new("kept"), kept));
+        .data_mut(|d| d.insert_temp(egui::Id::unique("kept"), kept));
     (h, context)
 }
 

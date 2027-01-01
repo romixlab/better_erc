@@ -50,10 +50,11 @@ impl Check for Logic2 {
         &META
     }
 
-    /// Two cases on the lines between the pins of two controllers. A button or interrupt output that a controller
-    /// reads and that also resets another one, unless the net is named as a reset: one finding per line. And lines
-    /// that a further part listens to and two controllers can drive: one finding per set of controllers. A line
-    /// between the controllers alone is a link between them, and I2C lines are only ever pulled low.
+    /// Three cases on the lines between the pins of two controllers. A button or interrupt output that a controller
+    /// reads and that also resets another one, unless the net is named as a reset: one finding per line. Lines that a
+    /// further part listens to and two controllers can drive: one finding per set of controllers. And a button or
+    /// interrupt output that ports of two controllers read: a suggestion per line. A line between the controllers
+    /// alone is a link between them, and I2C lines are only ever pulled low.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         let mut shared: BTreeMap<BTreeSet<PartId>, Vec<Line>> = BTreeMap::new();
@@ -62,6 +63,8 @@ impl Check for Logic2 {
                 out.push(finding);
             } else if let Some(controllers) = drivers_of_shared(cx, &line) {
                 shared.entry(controllers).or_default().push(line);
+            } else {
+                out.extend(shared_event(cx, &line));
             }
         }
         out.extend(
@@ -135,6 +138,94 @@ fn parts_of(cx: &Ctx, pins: &[PinId]) -> BTreeSet<PartId> {
     pins.iter().map(|p| cx.board().pin(*p).part).collect()
 }
 
+/// What signals an event on a line: the buttons on it, and the interrupt outputs of parts that are no controllers
+struct Events {
+    buttons: BTreeSet<PartId>,
+    flags: Vec<PinId>,
+}
+
+impl Events {
+    /// `None` where nothing of the kind is on the line
+    fn on(cx: &Ctx, line: &Line) -> Option<Events> {
+        let flags: Vec<PinId> = line
+            .pins
+            .iter()
+            .copied()
+            .filter(|p| {
+                !of_controller(cx, *p)
+                    && cx.pins().what(*p) == Some(PinUse::Interrupt)
+                    && cx.pins().drive(*p) != Some(Drive::Input)
+            })
+            .collect();
+        let buttons: BTreeSet<PartId> = line
+            .nets
+            .iter()
+            .flat_map(|net| cx.conduction().edges_at(*net))
+            .filter(|e| e.element == Element::Switch && cx.classes().get(e.part).is_switch())
+            .map(|e| e.part)
+            .collect();
+        (!buttons.is_empty() || !flags.is_empty()).then_some(Events { buttons, flags })
+    }
+
+    /// The buttons, else the interrupt outputs
+    fn text(&self, cx: &Ctx) -> String {
+        if self.buttons.is_empty() {
+            pin_list(cx, &self.flags)
+        } else {
+            designators(cx, self.buttons.iter().copied())
+        }
+    }
+}
+
+/// Whether a net of the line is an I2C line, which is only ever pulled low
+fn on_i2c(cx: &Ctx, line: &Line) -> bool {
+    cx.i2c()
+        .buses
+        .iter()
+        .any(|bus| line.nets.contains(&bus.scl) || line.nets.contains(&bus.sda))
+}
+
+/// A button or an interrupt output that ports of two or more controllers read. A port that is an output by mistake
+/// fights the button, the interrupt output or the other controller.
+fn shared_event(cx: &Ctx, line: &Line) -> Option<Finding> {
+    let b = cx.board();
+    let ports: Vec<PinId> = line
+        .pins
+        .iter()
+        .copied()
+        .filter(|p| is_port(cx, *p))
+        .collect();
+    let controllers = parts_of(cx, &ports);
+    if controllers.len() < 2 || on_i2c(cx, line) {
+        return None;
+    }
+    let events = Events::on(cx, line)?;
+    let net = b.pin(*ports.first()?).net?;
+    let covered: Vec<Subject> = line
+        .nets
+        .iter()
+        .flat_map(|net| shorted_ios(cx, *net))
+        .collect();
+    Some(
+        cx.finding(&META)
+            .severity(Severity::Suggestion)
+            .net(net)
+            .pins(ports.iter().copied())
+            .related_parts(events.buttons.iter().copied())
+            .related_pins(events.flags.iter().copied())
+            .message(format!(
+                "{} signals {} with less than {} Ω between them: a port of {} that is an output by mistake fights the signal and the other port",
+                events.text(cx),
+                pin_list(cx, &ports),
+                cx.param(&META, "series_min"),
+                designators(cx, controllers.iter().copied()),
+            ))
+            .fix("a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other")
+            .covers(covered)
+            .build(),
+    )
+}
+
 /// A button or an interrupt output that resets one controller while another one reads it
 fn event_resets(cx: &Ctx, line: &Line) -> Option<Finding> {
     let b = cx.board();
@@ -164,38 +255,16 @@ fn event_resets(cx: &Ctx, line: &Line) -> Option<Finding> {
     if readers.is_empty() {
         return None;
     }
-    let flags: Vec<PinId> = line
-        .pins
-        .iter()
-        .copied()
-        .filter(|p| {
-            !of_controller(cx, *p)
-                && cx.pins().what(*p) == Some(PinUse::Interrupt)
-                && cx.pins().drive(*p) != Some(Drive::Input)
-        })
-        .collect();
-    let buttons: BTreeSet<PartId> = line
-        .nets
-        .iter()
-        .flat_map(|net| cx.conduction().edges_at(*net))
-        .filter(|e| e.element == Element::Switch && cx.classes().get(e.part).is_switch())
-        .map(|e| e.part)
-        .collect();
-    let source = if !buttons.is_empty() {
-        designators(cx, buttons.iter().copied())
-    } else if !flags.is_empty() {
-        pin_list(cx, &flags)
-    } else {
-        return None;
-    };
+    let events = Events::on(cx, line)?;
+    let source = events.text(cx);
     let net = b.pin(first).net?;
     Some(
         cx.finding(&META)
             .net(net)
             .pins(resets.iter().copied())
             .pins(readers.iter().copied())
-            .related_parts(buttons)
-            .related_pins(flags)
+            .related_parts(events.buttons)
+            .related_pins(events.flags)
             .message(format!(
                 "{source} signals {} and also resets {} by {}: each signal on {} restarts {}",
                 pin_list(cx, &readers),
@@ -218,12 +287,7 @@ fn drivers_of_shared(cx: &Ctx, line: &Line) -> Option<BTreeSet<PartId>> {
         .filter(|p| is_port(cx, *p))
         .collect();
     let controllers = parts_of(cx, &ports);
-    let i2c = cx
-        .i2c()
-        .buses
-        .iter()
-        .any(|bus| line.nets.contains(&bus.scl) || line.nets.contains(&bus.sda));
-    if controllers.len() < 2 || i2c {
+    if controllers.len() < 2 || on_i2c(cx, line) {
         return None;
     }
     let others: Vec<Drive> = line
@@ -288,13 +352,14 @@ inventory::submit!(Registered(&Logic2));
 mod tests {
     #[test]
     fn lines_of_two_controllers() {
-        // The button SW1 also resets U2, the interrupt of U3 also resets U5, and U1 and U2 both drive the clock and
-        // data of U4. Right: the button SW2 on ports of both, SW3 on a net named as a reset, a link between U1 and U2
-        // alone, and a latch line with 330 Ω in front of U2
+        // The button SW1 also resets U2, the interrupt of U3 also resets U5, U1 and U2 both drive the clock and data
+        // of U4, and both read the button SW2. Right: SW3 on a net named as a reset, a link between U1 and U2 alone,
+        // and a latch line with 330 Ω in front of U2
         let found = crate::testing::fingerprints(&super::Logic2, "logic-2_two_controllers");
         assert_eq!(
             found,
             [
+                "LOGIC-2:net /LAMP_KEY|pin U1.8|pin U2.6",
                 "LOGIC-2:net /MOTION|pin U1.5|pin U5.3",
                 "LOGIC-2:net /WAKE|pin U1.4|pin U2.3",
                 "LOGIC-2:part U1|part U2"
@@ -304,8 +369,32 @@ mod tests {
     }
 
     #[test]
+    fn events_on_ports_of_two_controllers() {
+        // The interrupt of U3 and the button SW1 are on ports of U1 and U2. Right: the interrupt of U4 and the button
+        // SW2 reach U2 behind 1 kΩ
+        let schematic = "logic-2_shared_events";
+        let opts = crate::testing::with_project(schematic);
+        let report = crate::testing::report_with(&super::Logic2, schematic, &opts);
+        let found: Vec<(&str, crate::Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.severity()))
+            .collect();
+        for line in [
+            "LOGIC-2:net /IRQ1|pin U1.3|pin U2.3",
+            "LOGIC-2:net /KEY1|pin U1.4|pin U2.4",
+        ] {
+            assert!(
+                found.contains(&(line, crate::Severity::Suggestion)),
+                "{found:?}"
+            );
+        }
+        assert_eq!(found.len(), 2, "{found:?}");
+    }
+
+    #[test]
     fn covers_the_shorted_ios_of_its_lines() {
-        // The clock and data of U4 are in the finding on U1 and U2; `SHORT-7` keeps the button's line and the link
+        // The clock and data of U4 and the line of the button SW2 are in the findings here; `SHORT-7` keeps the link
         let schematic = "logic-2_two_controllers";
         let opts = crate::RunOptions {
             only: vec!["LOGIC-2".to_owned(), "SHORT-7".to_owned()],
@@ -326,10 +415,7 @@ mod tests {
         );
         assert_eq!(
             on("SHORT-7"),
-            [
-                ("SHORT-7:net /LAMP_KEY|pin U1.8|pin U2.6", &[][..]),
-                ("SHORT-7:net /LINK|pin U1.10|pin U2.8", &[][..]),
-            ]
+            [("SHORT-7:net /LINK|pin U1.10|pin U2.8", &[][..])]
         );
     }
 }

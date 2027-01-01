@@ -390,6 +390,47 @@ pub(crate) fn output_current(cx: &Ctx, regulator: PartId, output: NetId) -> Opti
     Stated::largest(cx, &own_rail(cx, regulator, output)?)
 }
 
+/// The two ends of a part in series with a supply, whether or not the project states a current
+pub(crate) struct SupplySide {
+    /// The net on the supply's side
+    pub from: NetId,
+    /// The net on the load's side
+    pub to: NetId,
+    /// The nets joined to `from` by anything but a diode
+    pub rail: BTreeSet<NetId>,
+    /// Another rail feeds this one through a diode
+    pub behind_diode: bool,
+}
+
+/// Which side of a two-terminal part its supply is on. `None` when that is not clear, and with a way around the part.
+pub(crate) fn supply_side(cx: &Ctx, part: PartId) -> Option<SupplySide> {
+    let mut links = cx.feeds().links.iter().filter(|l| l.part == part);
+    let (Some(link), None) = (links.next(), links.next()) else {
+        return None;
+    };
+    let parts = BTreeSet::from([part]);
+    let around = cx
+        .feeds()
+        .region([link.a], &|l: &Link| l.part != part && carries(cx, l));
+    if !carries(cx, link) || around.contains_key(&link.b) {
+        return None;
+    }
+    [(link.a, link.b), (link.b, link.a)]
+        .into_iter()
+        .filter(|(from, _)| link.other(*from).is_some())
+        .find_map(|(from, to)| {
+            let rail = rail_beside(cx, from, &parts);
+            let supply = Fed::of(cx, &rail, &parts);
+            let load = Fed::of(cx, &rail_beside(cx, to, &parts), &parts);
+            supply.feeds(&load, link.kind).then_some(SupplySide {
+                from,
+                to,
+                rail,
+                behind_diode: supply.diode,
+            })
+        })
+}
+
 /// The hottest ambient the project states, °C
 pub(crate) fn hottest_ambient(cx: &Ctx) -> Option<(f64, Provenance)> {
     let (_, max) = cx.config().intent.ambient?;

@@ -1,0 +1,23 @@
+[nets."/OUT_1"]
+current = "3 A"
+
+[nets."/OUT_2"]
+current = "3 A"
+
+[nets."/OUT_3"]
+current = "3 A"
+
+[nets."/OUT_4"]
+current = "3 A"
+
+[nets."/OUT_5"]
+current = "3 A"
+
+[nets."/OUT_6"]
+current = "100 mA"
+
+[nets."/OUT_7"]
+current = "3 A"
+
+[nets."/OUT_9"]
+current = "3 A"

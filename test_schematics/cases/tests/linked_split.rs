@@ -101,6 +101,7 @@ fn on_each_board(meta: &CheckMeta) -> bool {
                     | Need::Layout
                     | Need::ColourTheme
                     | Need::EcadProject
+                    | Need::KicadReport
             )
         })
 }

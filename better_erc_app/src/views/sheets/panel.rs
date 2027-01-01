@@ -102,7 +102,7 @@ fn heading(
     (current, marked): (Option<&ItemRef>, &BTreeSet<ItemRef>),
 ) -> bool {
     let name = &tree.board.name;
-    let id = Id::new(("sheets of board", tree.board.item.to_string()));
+    let id = Id::unique(("sheets of board", tree.board.item.to_string()));
     let mut fold = CollapsingState::load_with_default_open(ui.ctx(), id, true);
     let is_open = fold.is_open();
     let count = match tree.sheets.len() {

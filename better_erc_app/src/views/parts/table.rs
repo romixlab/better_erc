@@ -5,7 +5,7 @@ use super::query::{By, PartChoice};
 use crate::draw::{self, Filtered, Shown, Side};
 use crate::session::{Focus, Request};
 use better_erc::workspace::query::{FindingCounts, PartRow};
-use egui::{Align, Button, Layout, RichText, Ui, WidgetInfo, WidgetText, WidgetType};
+use egui::{Align, Button, Layout, RichText, Role, Ui, WidgetInfo, WidgetText};
 use egui_extras::{Column, TableBuilder, TableRow};
 use std::sync::Arc;
 use ve_theme::icons::ph;
@@ -124,6 +124,7 @@ impl Table {
         let scroll_to = self.follow.row(focus, place);
         egui::ScrollArea::horizontal().show(ui, |ui| {
             let mut table = TableBuilder::new(ui)
+                .edge_margin(crate::draw::TABLE_EDGE)
                 .striped(true)
                 .auto_shrink(false)
                 .cell_layout(Layout::left_to_right(Align::Center));
@@ -167,8 +168,7 @@ fn column_title(ui: &mut Ui, choice: &mut PartChoice, (by, title, help): (By, &s
         ui.label(help);
         ui.muted_label("Click: order by it. Click again: turn the order round.");
     });
-    response
-        .widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, format!("Order by {title}")));
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, true, format!("Order by {title}")));
     if response.clicked() {
         choice.order_by(by);
     }
@@ -233,7 +233,7 @@ fn findings(ui: &mut Ui, counts: Option<&FindingCounts>) {
         let said = format!("{n} {kind}{}", if n == 1 { "" } else { "s" });
         let text = draw::with_icon(ui, (Side::Before, sign), &n.to_string(), ink);
         let response = ui.label(text);
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, &said));
+        response.widget_info(|| WidgetInfo::labeled(Role::Label, true, &said));
         response.on_hover_text(&said);
     }
 }

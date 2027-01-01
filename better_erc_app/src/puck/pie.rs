@@ -163,7 +163,7 @@ mod tests {
         let none = none.ring_right[0].as_ref().expect("Fit");
         assert!(none.disabled.is_some(), "there is nothing to fit");
 
-        let on = Id::new("a sheet");
+        let on = Id::unique("a sheet");
         let offer = Offer {
             name: "Undo".to_owned(),
             icon: "",

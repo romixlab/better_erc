@@ -46,5 +46,8 @@ References used throughout:
 | [`CLK-17` External watchdog that debugging cannot disable](clk-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`CLK-18` Clock fanned out without a buffer or series termination](clk-18.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`CLK-19` Crystal tolerance too loose for its interface](clk-19.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`CLK-20` Crystal line led to a connector](clk-20.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`CLK-21` FPGA clock on a pin that is not clock capable](clk-21.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`CLK-22` Spread-spectrum clock into a part that forbids it](clk-22.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

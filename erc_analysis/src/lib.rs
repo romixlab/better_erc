@@ -34,7 +34,9 @@
 //! - [`fixed_output`]: the output voltage a regulator's part number states.
 //! - [`i2c_address`]: the addresses a part answers at, from its straps and the part data.
 //! - [`i2c_capacitance`]: the estimated capacitance of an I2C bus segment.
+//! - [`fab_list`]: an exported BOM or placement file: its designators, sides, values and marks.
 //! - [`drawing`]: labels with their scopes, sheet pins, no-connect flags.
+//! - [`surge`]: gas discharge tubes, spark gaps and varistors.
 //!
 //! Each analysis is computed once per board and run (the check engine keeps them in its context) and is plain
 //! data, serialisable for the views and the MCP server.
@@ -53,6 +55,7 @@ pub mod controller;
 pub mod default_state;
 pub mod divider;
 pub mod drawing;
+pub mod fab_list;
 pub mod feed;
 pub mod fixed_output;
 pub mod graph;
@@ -73,6 +76,7 @@ pub mod power_tree;
 pub mod pull;
 pub mod scene;
 pub mod supply;
+pub mod surge;
 pub mod value;
 
 pub use buses::Interfaces;

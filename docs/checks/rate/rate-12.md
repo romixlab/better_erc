@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, CFG-2, CFG-5 |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, part data.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
 **Try it:** [What a regulator can take](https://berc.vhrd.tech/try/regulator-input/), a page where you change a part and watch the finding.
 
@@ -64,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:25d7a0c4778f32ad
 ```
 
-RATE-12 also fires on the test schematics of other checks: `rate-11_supply_range`.
+RATE-12 also fires on the test schematics of other checks: `rail-27_power_selectors`, `rate-11_supply_range`.
 
 <!-- berc:generated-end -->

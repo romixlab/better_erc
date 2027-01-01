@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lib11;
 
-static META: CheckMeta = CheckMeta {
+pub(super) static META: CheckMeta = CheckMeta {
     id: "LIB-11",
     category: "LIB",
     severity: Severity::Error,
@@ -453,12 +453,14 @@ impl Check for Lib11 {
     /// silkscreen: the bar against the pad of the symbol's anode, one finding per footprint. And a Schottky or
     /// rectifier diode with cathode 1 and anode 2 in a three-lead package. Transistors, diodes and shunt references
     /// with pad names in the part data: each pin against the pad of its number. Diodes, LEDs and polarized capacitors
-    /// on KiCad's own footprints: pin 1 against the library's rule.
+    /// on KiCad's own footprints: pin 1 against the library's rule. Transistors: the polarity of the symbol against that
+    /// of the part.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let diodes = diodes(cx);
         let mut out = datasheet_findings(cx);
         out.extend(library_findings(cx, &diodes));
+        out.extend(super::lib_11_polarity::findings(cx));
         if let Some(layout) = b.layout.as_ref() {
             for ((lib_id, pad, blocks), group) in against_the_bar(cx, layout, &diodes) {
                 let parts: BTreeSet<PartId> = group.iter().map(|d| d.part).collect();

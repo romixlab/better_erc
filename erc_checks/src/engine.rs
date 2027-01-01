@@ -7,6 +7,7 @@ use crate::catalogue::{catalogue, needs_text, order_key};
 use crate::cause;
 use crate::ctx::{Availability, Config, Ctx};
 use crate::finding::{Confidence, Finding, NotRun, sorted_names};
+use crate::kicad_report::KicadReports;
 use crate::libraries::Libraries;
 use crate::link::names;
 use crate::link::own::{self, Alone};
@@ -42,6 +43,8 @@ pub struct RunOptions {
     pub parts: Option<Arc<PartsLock>>,
     /// The libraries behind the design's own boards, when they are to be read ([`crate::libraries`])
     pub libraries: Option<Arc<dyn Libraries>>,
+    /// What KiCad's own ERC and DRC said of the design ([`crate::kicad_report`]), when a report is there
+    pub kicad_reports: Option<Arc<KicadReports>>,
 }
 
 /// The kind of the notes on named states
@@ -185,6 +188,8 @@ impl<'d> Analysed<'d> {
                 .with_boards(&settings.boards)
                 // A linked board has a project directory, and libraries, of its own
                 .with_libraries(opts.libraries.as_deref().filter(|_| bi < own_boards))
+                // So are the reports of KiCad's checks
+                .with_kicad_reports(opts.kicad_reports.as_deref().filter(|_| bi < own_boards))
         });
         Self {
             design,
@@ -950,6 +955,7 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
                     | Need::Layout
                     | Need::ColourTheme
                     | Need::EcadProject
+                    | Need::KicadReport
             )
         })
 }

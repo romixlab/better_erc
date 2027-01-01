@@ -1,0 +1,481 @@
+# What better_erc finds on rail-27_power_selectors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1", "part JP2", "part JP6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U2", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V", "net +VIN_D", "net +VIN_E", "net +VIN_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +6V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_G"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_H"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +6V", "pin U10.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_A", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_B", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_C", "pin U5.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_D", "pin U6.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_E", "pin U7.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_F", "pin U8.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_G", "pin U9.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_H", "pin U11.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +6V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_C"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_D"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_E"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_F"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_G"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_H"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_A", "part U2"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_B", "part U4"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_C", "part U5"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_D", "part U6"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_E", "part U7"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_F", "part U8"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_G", "part U9"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_H", "part U10"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_I", "part U11"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J4", "part J8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-27_power_selectors"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V_USB", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_USB", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_USB", "pin J3.3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_USB", "pin J4.3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +6V", "pin J8.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VIN_A", "pin J3.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VIN_G", "pin J4.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VIN_H", "pin J8.3"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J3.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_USB", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_USB", "pin J3.3"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_USB", "pin J4.3"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +6V", "pin J8.2"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +VIN_A", "pin J3.2"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +VIN_G", "pin J4.2"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +VIN_H", "pin J8.3"]
+
+[[finding]]
+check = "RAIL-27"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "RAIL-27"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "RAIL-27"
+subjects = ["net +VIN_C"]
+
+[[finding]]
+check = "RATE-12"
+subjects = ["net +6V", "part U10"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board rail-27_power_selectors"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +5V_USB", "net +VIN_B", "part JP1", "part JP2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +5V_USB", "net +VIN_F", "part JP6", "part R1"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V", "net +VIN_B", "net +VIN_F", "part JP1", "part R1"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net +5V_USB", "net +VIN_B", "net +VIN_F", "part JP2", "part JP6"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U10", "pin U10.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U11", "pin U11.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U5", "pin U5.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U6", "pin U6.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U7", "pin U7.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U8", "pin U8.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U9", "pin U9.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +6V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_G"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_H"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_G"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_H"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_I"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_A", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_B", "pin U4.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_C", "pin U5.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_D", "pin U6.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_E", "pin U7.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_F", "pin U8.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_G", "pin U9.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_H", "pin U10.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_I", "pin U11.4"]

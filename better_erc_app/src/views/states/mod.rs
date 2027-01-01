@@ -120,7 +120,7 @@ impl StateDialog {
     ) {
         if let Some(draft) = asked {
             self.openings += 1;
-            self.draft = Some(draft.opened(ui.id(), self.openings));
+            self.draft = Some(draft.opened(ui.scope_id(), self.openings));
         }
         let Some(draft) = self.draft.take() else {
             return;
