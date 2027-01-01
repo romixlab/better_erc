@@ -61,6 +61,11 @@ check = "DRV-7"
 subjects = ["net /SW3", "part U3"]
 
 [[finding]]
+check = "IO-3"
+subjects = ["part U2"]
+confidence = "candidate"
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part C1", "part C11", "part C21", "part C31"]
 
