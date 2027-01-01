@@ -73,6 +73,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-34 Power states and voltages through circuits](features/net/NET-34-supplies-through-circuits.md): Whether a way inside a chip conducts in a state of the board, and the voltage that comes through it.
 - 🚧 [NET-35 Scripts of circuits](features/net/NET-35-scripts-of-circuits.md): A script says which pins of a chip are joined in each state, worked out once as a table under limits.
 - 🚧 [NET-36 Pulls from circuits](features/net/NET-36-pulls-from-circuits.md): The internal pulls of a pin from the circuit of its chip, with the condition they are there on.
+- ✅ [NET-37 Fast nets](features/net/NET-37-fast-nets.md): Clocks, differential pairs and bus groups of a board in one place, each with the reason it counts as fast and the limits of its interface.
 - ✅ [NET-38 Board geometry](features/net/NET-38-board-geometry.md): The copper of a net as a graph on the board: paths with their length and delay, branches, planes beside a track, neighbours, loops.
 
 ## Checks and diagnostics (`DIAG`)

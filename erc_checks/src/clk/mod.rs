@@ -21,7 +21,7 @@ mod clk_7;
 mod clk_8;
 mod clk_9;
 pub(crate) mod clk_accuracy;
-mod clk_parts;
+pub(crate) mod clk_parts;
 
 use crate::Ctx;
 use erc_analysis::pin_name::{PinFunction, active_low, states};

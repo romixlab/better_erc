@@ -16,6 +16,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A check names the board data it needs; where the file lacks it, the check is not run and says why (NET-17).
 - A placement file alone runs the checks that need only positions, such as LAY-2 and LAY-8 (IMP-5).
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
+- Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 
 ### Changed
 

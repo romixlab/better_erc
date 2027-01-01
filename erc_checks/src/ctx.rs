@@ -2,6 +2,8 @@
 //! each built on first use and shared read-only by all checks running in parallel. And [`Availability`]: which
 //! data a board has, worked out before a run.
 
+use crate::clk::clk_parts;
+use crate::eth::eth_8;
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
 use crate::libraries::{FootprintModels, Libraries};
@@ -22,6 +24,7 @@ use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
+use erc_analysis::fast::{FastNets, Inputs as FastInputs};
 use erc_analysis::passive_role::{Circuit, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
 use erc_analysis::pins::Pins;
@@ -32,7 +35,7 @@ use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions
 use erc_model::geometry::{Colour, Theme};
 use erc_model::layout::BoardData;
 use erc_model::part_data::McuPins;
-use erc_model::{Board, BoardId, Design, PartId, Provenance, VariantId, View};
+use erc_model::{Board, BoardId, Design, NetId, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
 use erc_parts::db::BoardParts;
 use serde::{Deserialize, Serialize};
@@ -757,6 +760,7 @@ pub struct Ctx<'a> {
     passive_tech: OnceLock<PassiveTech>,
     i2c: OnceLock<I2cBuses>,
     interfaces: OnceLock<Interfaces>,
+    fast_nets: OnceLock<FastNets>,
     level_links: OnceLock<Vec<Link>>,
     drawing: OnceLock<Drawing>,
     scenes: OnceLock<Vec<Scene<'a>>>,
@@ -799,6 +803,7 @@ impl<'a> Ctx<'a> {
             passive_tech: OnceLock::new(),
             i2c: OnceLock::new(),
             interfaces: OnceLock::new(),
+            fast_nets: OnceLock::new(),
             level_links: OnceLock::new(),
             drawing: OnceLock::new(),
             scenes: OnceLock::new(),
@@ -1127,6 +1132,25 @@ impl<'a> Ctx<'a> {
                 pins: self.pins(),
                 mcu: self.mcu_pins(),
                 conduction: self.conduction(),
+            })
+        })
+    }
+
+    /// The clocks, pairs and bus groups of the board, each with what told that it is fast (NET-37)
+    pub fn fast_nets(&self) -> &FastNets {
+        self.fast_nets.get_or_init(|| {
+            let board = self.board();
+            let is_clock = |p: &PartId| self.fitted(*p) && clk_parts::is_clock_part(self, *p);
+            let clock_parts: Vec<PartId> = self.components().filter(is_clock).collect();
+            let speed = |net| Some((net, self.project_net(net)?.speed?));
+            let stated = (0..board.nets.len()).filter_map(|i| speed(NetId::from_index(i)));
+            FastNets::of(FastInputs {
+                view: self.view(),
+                interfaces: self.interfaces(),
+                power: self.power(),
+                clock_parts: &clock_parts,
+                ethernet: &eth_8::mdi_lines(self),
+                stated: &stated.collect(),
             })
         })
     }

@@ -54,6 +54,7 @@ pub mod controller;
 pub mod default_state;
 pub mod divider;
 pub mod drawing;
+pub mod fast;
 pub mod feed;
 pub mod fixed_output;
 pub mod graph;
