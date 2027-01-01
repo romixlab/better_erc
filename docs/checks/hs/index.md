@@ -38,5 +38,6 @@ References used throughout:
 | [`HS-14` DisplayPort AUX, HPD or DP_PWR wired wrong](hs-14.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`HS-15` Series part on a MIPI DSI or CSI lane](hs-15.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`HS-16` Reference clock termination wrong for the receiver](hs-16.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`HS-17` ESD array supplied below its lines](hs-17.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

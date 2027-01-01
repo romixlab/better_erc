@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-7, CFG-5 |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, part data.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data.
 
 <!-- berc:facts-end -->
 
@@ -73,6 +73,34 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             operating minimum = 2.7 V (BY25Q40BS section 8.2 p. 69) (partdb builtin:byte-semi/by25q40bs.toml BY25Q40BS)
                             fix: a part made for this rail, or the rail the part is made for; where the rail stays within the part's range, state its voltage under `[nets]` in the project file
                             input in1:210d41b62bae4d1c
+```
+
+### `rate-11_voltage_drop`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-11_voltage_drop](../../assets/schematics/rate-11_voltage_drop.svg#only-light){ width="2730" }
+![The test schematic rate-11_voltage_drop](../../assets/schematics/rate-11_voltage_drop-dark.svg#only-dark){ width="2730" }
+</div>
+
+```text
+  warning    RATE-11 #82b   U4 (SN74AHCT1G126) VCC gets as little as 4.48 V from /VDD_LOGIC, with 270 mV lost in U6, below its operating minimum of 4.5 V
+                            net /VDD_LOGIC, part U4
+                            related: part U6
+                            /VDD_LOGIC voltage = 4.75 V to 5.25 V (derived +5V through U6)
+                            U6 resistance = 135 mΩ (datasheet DS41186 p. 5, -40 °C to 85 °C)
+                            /VDD_LOGIC current = 2 A (project rate-11_voltage_drop.berc.toml nets."/VDD_LOGIC".current)
+                            operating minimum = 4.5 V (SCLS380L table 5.3 p. 4) (partdb builtin:ti/sn74ahct1g126.toml SN74AHCT1G126)
+                            fix: a part made for this rail, or the rail the part is made for; where the rail stays within the part's range, state its voltage under `[nets]` in the project file
+                            input in1:3f42927060bcfa76
+  warning    RATE-11 #qy8   U1 (AM6254) VPP gets as little as 1.67 V from /VPP_1, with 80 mV lost in FB1, below its operating minimum of 1.71 V
+                            net /VPP_1, part U1
+                            related: part FB1
+                            /VPP_1 voltage = 1.75 V to 1.85 V (derived +1V8 through FB1)
+                            FB1 resistance = 200 mΩ (partdb builtin:bourns/mh1608.toml MH1608-601Y dcr)
+                            /VPP_1 current = 400 mA (project rate-11_voltage_drop.berc.toml nets."/VPP_1".current)
+                            operating minimum = 1.71 V (SPRSP58D sections 6.1 and 6.9.1, the same in SPRSP77F, SPRSP89F and SPRSPB5A, while the eFuses are programmed) (partdb builtin:ti/am62x.toml AM62x, AM62Ax, AM62D-Q1, AM62Px)
+                            fix: a part made for this rail, or the rail the part is made for; where the rail stays within the part's range, state its voltage under `[nets]` in the project file
+                            input in1:90b2ff5a26700c7d
 ```
 
 RATE-11 also fires on the test schematics of other checks: `bkf-4_live_output`, `dbg-20_stuck_bus`, `lvl-15_mosfet_on_fast_lines`, `rail-15_enable_levels`, `rate-12_regulator_input`, `seq-8_reset_by_rc`.

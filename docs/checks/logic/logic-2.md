@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-9 |
-
-**Missing:** a button or interrupt on ports of two controllers; backfeed between rails.
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, NET-9 |
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`SHORT-7`](../short/short-7.md).
 
@@ -40,6 +38,19 @@ Set them in the project file under `[checks."LOGIC-2"]`, or for one run with `--
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-2` reports on it.
 
+### `logic-2_shared_events`
+
+```text
+  suggestion LOGIC-2 #4xs   U3.3 (~{INT}) signals U1.3 (PA0) and U2.3 (PA0) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port
+                            net /IRQ1, pin U1.3, pin U2.3
+                            related: pin U3.3
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
+  suggestion LOGIC-2 #hgf   SW1 signals U1.4 (PA1) and U2.4 (PA1) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port (also SHORT-7)
+                            net /KEY1, pin U1.4, pin U2.4
+                            related: part SW1
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
+```
+
 ### `logic-2_two_controllers`
 
 <div class="berc-sheet" markdown>
@@ -61,6 +72,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net /SR_CLK, net /SR_DATA
                             fix: one controller that owns the lines, a series resistor in front of each other one, or a buffer whose output enable decides who drives
                             input in1:bd3e791de079ebc4
+  suggestion LOGIC-2 #yvq   SW2 signals U1.8 (PA4) and U2.6 (PA2) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port (also SHORT-7)
+                            net /LAMP_KEY, pin U1.8, pin U2.6
+                            related: part SW2
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
 ```
 
 LOGIC-2 also fires on the test schematics of other checks: `boot-10_mode_pins`.

@@ -60,4 +60,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: more grounds, spread between the signal groups; for fast interfaces one per pair or per two to three single-ended lines (CONN-5)
 ```
 
+### `conn-10_few_returns`
+
+```text
+  suggestion CONN-10 #bqr   connector J1 carries +24V on 3 contacts and its return on 1: each ground contact takes more current than one of the supply
+                            net +24V, part J1
+                            related: net GND
+                            fix: as many contacts for the ground as for the supply
+                            input in1:e373e63f8b40b46d
+```
+
+CONN-10 also fires on the test schematics of other checks: `bkf-9_clamp_total`.
+
 <!-- berc:generated-end -->

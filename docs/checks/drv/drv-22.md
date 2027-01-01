@@ -2,6 +2,12 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-7 |
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`DRV-17`](drv-17.md).
+
 <!-- berc:facts-end -->
 
 **Looks at.** LEDs, and strings of LEDs in series, between the same two nets and the same way round, and the one resistor or constant-current output that sets the current of all of them together.
@@ -21,5 +27,44 @@ The finding is a suggestion. From a shared current of `warn_current` (0.1 A, a c
 **References.** EasyEDA schematic checklist, C-IND-04; Wikipedia, *LED circuit* (LEDs in parallel).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."DRV-22"]`, or for one run with `--set DRV-22.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `DRV-22.warn_current` | 0.1 A | the shared current from which the finding is a warning: an LED that takes most of it may overheat |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-22` reports on it.
+
+### `drv-22_parallel_leds`
+
+```text
+  suggestion DRV-22 #q6p    D10, D11, D12 and D13 share R3 side by side: the LED with the lowest forward voltage takes most of the current and is the brightest and the hottest
+                            part D10, part D11, part D12, part D13
+                            related: net /LAD_A, net /LAD_B, net GND, part R3
+                            fix: a resistor of its own for each LED or string, or the LEDs in series from a higher voltage
+  suggestion DRV-22 #gmf    D1 and D2 share R1 side by side: the LED with the lowest forward voltage takes most of the current and is the brightest and the hottest
+                            part D1, part D2
+                            related: net /PAIR_A, net GND, part R1
+                            shared current = 9.7 mA (5 V across the LEDs and R1) (derived what the resistor lets through at the lowest forward voltage)
+                            fix: a resistor of its own for each LED or string, or the LEDs in series from a higher voltage
+                            input in1:6a2967c74fca0c73
+  suggestion DRV-22 #jdb    D3, D4, D5 and D6 share R2 side by side: the string with the lowest forward voltage takes most of the current and is the brightest and the hottest
+                            part D3, part D4, part D5, part D6
+                            related: net /STR_A, net GND, part R2
+                            shared current = 17.9 mA (12 V across the LEDs and R2) (derived what the resistor lets through at the lowest forward voltage)
+                            fix: a resistor of its own for each LED or string, or the LEDs in series from a higher voltage
+                            input in1:1ee7a82fb234a60c
+  suggestion DRV-22 #rja    D7, D8 and D9 share the one current of U1 side by side: the LED with the lowest forward voltage takes most of the current and is the brightest and the hottest
+                            part D7, part D8, part D9
+                            related: net /CC_OUT, net GND, part U1
+                            fix: a resistor of its own for each LED or string, or the LEDs in series from a higher voltage
+```
+
+DRV-22 also fires on the test schematics of other checks: `rate-10_led_current`.
 
 <!-- berc:generated-end -->

@@ -52,6 +52,24 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
 ```
 
+### `short-1_switch_contacts`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-1_switch_contacts](../../assets/schematics/short-1_switch_contacts.svg#only-light){ width="2085" }
+![The test schematic short-1_switch_contacts](../../assets/schematics/short-1_switch_contacts-dark.svg#only-dark){ width="2085" }
+</div>
+
+```text
+  error      SHORT-1 #h8x   SW2 (switch): all contacts on /KEY_2, the part is shorted out
+                            net /KEY_2, part SW2
+                            class = switch (derived class from the library symbol)
+                            fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
+  error      SHORT-1 #965   SW1 (switch): all contacts on GND, the part is shorted out
+                            net GND, part SW1
+                            class = switch (derived class from the library symbol)
+                            fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
+```
+
 SHORT-1 also fires on the test schematics of other checks: `conn-13_mirrored_mezzanine`, `conn-13_usb_c_flipped`, `draw-41_pin_lead`, `rail-26_slow_rectifiers`, `short-5_fixture_short`, `wire-5_signal_named_like_rail`.
 
 <!-- berc:generated-end -->

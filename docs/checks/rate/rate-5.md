@@ -63,7 +63,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-5 #6n0    Q1 (AO3401A) carries the 3 A of +5V_A with 5 V at its gate (up to 60 mΩ): 1.5 times that resistance when hot turns this into 810 mW, and at 60 °C ambient that puts its junction at about 161 °C, above the 150 °C it may reach (estimate)
                             net /GATE1, part Q1
                             related: net +5V, net +5V_A, pin U1.3
-                            Q1 type = P-channel MOSFET (derived class from the library symbol)
+                            Q1 type = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             +5V voltage = 5 V (derived voltage from the net name)
                             Q1 on-resistance from 4.5 V at /GATE1 = 60 mΩ (datasheet AO3401A p. 2)
@@ -92,7 +92,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-5 #5rr    Q3 (AO3400A) carries the 4 A of /DRAIN3 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.15 W, and at 60 °C ambient that puts its junction at about 204 °C, above the 150 °C it may reach (estimate)
                             net /GATE3, part Q3
                             related: net /DRAIN3, net GND, pin U1.5
-                            Q3 type = N-channel MOSFET (derived class from the library symbol)
+                            Q3 type = N-channel MOSFET (partdb builtin:aos/ao3400a.toml AO3400A)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q3 on-resistance from 2.5 V at /GATE3 = 48 mΩ (datasheet AO3400A p. 2, at 2.5 V)
                             /DRAIN3 current = 4 A (project rate-5_mosfet_heat.berc.toml nets."/DRAIN3".current)
@@ -128,7 +128,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-5 #sd1    Q1 (AO3400A) carries 4 A in each transistor, side by side in Q1 and Q2, of the 8 A of /DRAIN1 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.15 W, and at 60 °C ambient that puts its junction at about 204 °C, above the 150 °C it may reach (estimate)
                             net /GATE1, part Q1, part Q2
                             related: net /DRAIN1, net GND, pin U1.3
-                            Q1 type = N-channel MOSFET (derived class from the library symbol)
+                            Q1 type = N-channel MOSFET (partdb builtin:aos/ao3400a.toml AO3400A)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q1 on-resistance from 2.5 V at /GATE1 = 48 mΩ (datasheet AO3400A p. 2, at 2.5 V)
                             /DRAIN1 current = 8 A (project rate-5_shared_and_switched.berc.toml nets."/DRAIN1".current)
@@ -154,7 +154,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-5 #6d2    Q9 (AO3400A) carries the 2 A of /DRAIN5 with 3.3 V at its gate (up to 48 mΩ): 1.5 times that resistance when hot turns this into 1.25 W, 960 mW of it at the switching edges, and at 60 °C ambient that puts its junction at about 216 °C, above the 150 °C it may reach (estimate)
                             net /GATE4, part Q9
                             related: net +24V, net /DRAIN5, net GND, pin U1.6
-                            Q9 type = N-channel MOSFET (derived class from the library symbol)
+                            Q9 type = N-channel MOSFET (partdb builtin:aos/ao3400a.toml AO3400A)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q9 on-resistance from 2.5 V at /GATE4 = 48 mΩ (datasheet AO3400A p. 2, at 2.5 V)
                             /GATE4 speed = 200 kHz (project rate-5_shared_and_switched.berc.toml nets."/GATE4".speed)

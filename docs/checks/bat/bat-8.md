@@ -2,6 +2,12 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-done">●</span> done | judgement, depends on NET-5, NET-7 |
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Batteries that stay in the device, the controllers they supply, and everything on the way that could take the supply away or reset the controller. The setting `battery` says whether the battery can be taken out. Without it, only a battery whose texts name a Li-ion, LiPo or LiFePO4 type counts as fixed.
@@ -21,5 +27,34 @@
 **References.** Memfault Interrupt, Schematic review checklist for firmware engineers (https://interrupt.memfault.com/blog/schematic-review-checklist).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."BAT-8"]`, or for one run with `--set BAT-8.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `BAT-8.battery` | `unstated` | removable: the user can take the battery out; fixed: nobody can, also where it plugs in or sits in a holder; unstated: only a lithium pack (Li-ion, LiPo, LiFePO4) on the board counts as fixed, not a holder, a coin cell or a cell of a standard round size |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BAT-8` reports on it.
+
+### `bat-8_fixed_battery`
+
+```text
+  suggestion BAT-8 #5f5     nothing can restart U1 while BT1 supplies it: no button or other part acts on its reset or on the supply, so a device that hangs stays so until the battery is empty
+                            part BT1
+                            related: part U1
+                            fix: a button held for some seconds that resets the controller or opens the load switch, a charger with such a function, or the setting `battery` where the battery can be taken out
+                            input in1:d611edca5fd3e3c9
+  suggestion BAT-8 #vgz     nothing can restart U3 while BT2 supplies it: no button or other part acts on its reset or on the supply, so a device that hangs stays so until the battery is empty
+                            part BT2
+                            related: part U3
+                            fix: a button held for some seconds that resets the controller or opens the load switch, a charger with such a function, or the setting `battery` where the battery can be taken out
+                            input in1:bd51dd1e58c6f2ea
+```
+
+BAT-8 also fires on the test schematics of other checks: `leak-7_battery_dividers`, `seq-10_product_states`.
 
 <!-- berc:generated-end -->

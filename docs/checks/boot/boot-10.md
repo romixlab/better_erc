@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, IMP-10 |
 
-**Missing:** AMD and Intel FPGAs; the mode of an FPGA without a flash on its configuration port, which a controller or a cable loads.
+**Missing:** AMD FPGAs, and Intel FPGAs other than the MAX 10; the mode of an FPGA without a flash on its configuration port, which a controller or a cable loads.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
 
@@ -78,6 +78,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part U9
                             related: pin U9.8
                             U9.8 rule = FPGA-TN-02001 section 5 p. 14, 10 kΩ where nothing or an open drain drives it (partdb builtin:lattice/ice40.toml iCE40 UltraPlus)
+                            fix: a pull-up at each of these pins, with the value of the configuration guide
+                            input in1:b0a2e9e1c7285659
+```
+
+### `boot-10_max_10_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic boot-10_max_10_pins](../../assets/schematics/boot-10_max_10_pins.svg#only-light){ width="921" }
+![The test schematic boot-10_max_10_pins](../../assets/schematics/boot-10_max_10_pins-dark.svg#only-dark){ width="921" }
+</div>
+
+```text
+  error      BOOT-10 #xdf   U1 has no external pull-up at U1.4 (IO/nSTATUS) and U1.5 (IO/CONF_DONE), which its configuration guide asks for: the FPGA may not configure
+                            part U1
+                            related: pin U1.4, pin U1.5
+                            U1.4 rule = PCG01018 table 2 p. 7: 10 kΩ (partdb builtin:intel/max10.toml MAX 10)
+                            U1.5 rule = PCG01018 table 2 p. 5: 10 kΩ to VCCIO of bank 8 (partdb builtin:intel/max10.toml MAX 10)
                             fix: a pull-up at each of these pins, with the value of the configuration guide
                             input in1:b0a2e9e1c7285659
 ```

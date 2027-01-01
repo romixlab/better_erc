@@ -26,9 +26,35 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."CONN-18"]`, or for one run with `--set CONN-18.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `CONN-18.keyed` | `no` | whether shrouded and keyed connectors, and those with only supply and ground, need an open contact between the two as well (yes), as ECSS asks for spacecraft |
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-18` reports on it.
+
+### `conn-18_keyed_power`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-18_keyed_power](../../assets/schematics/conn-18_keyed_power.svg#only-light){ width="723" }
+![The test schematic conn-18_keyed_power](../../assets/schematics/conn-18_keyed_power-dark.svg#only-dark){ width="723" }
+</div>
+
+```text
+  suggestion CONN-18 #beq   connector J1 has +24V on pin 1 next to GND on pin 2: a loose strand or a bent contact shorts the supply
+                            part J1
+                            related: net +24V, net GND, pin J1.1, pin J1.2
+                            fix: a signal or a spare pin between supply and ground
+  suggestion CONN-18 #xx7   connector J3 has +24V on pin 2 next to GND on pin 3: a loose strand or a bent contact shorts the supply
+                            part J3
+                            related: net +24V, net GND, pin J3.2, pin J3.3
+                            fix: a signal or a spare pin between supply and ground
+```
 
 ### `conn-18_supply_next_to_ground`
 

@@ -2,6 +2,12 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-done">●</span> done | mid, depends on IMP-13 |
+
+**Data it needs:** graph.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The schematic's variants that draw a part with another library symbol, or with another pin map (KiCad after version 10).
@@ -26,5 +32,22 @@ KiCad's ERC rule `variant_symbol_incompatible` is stricter: it also wants the sa
 **References.** KiCad schematic editor, electrical rules `variant_symbol_incompatible` and `variant_symbol_invalid` ([source of the rules](https://gitlab.com/kicad/code/kicad/-/blob/master/eeschema/erc/erc.cpp)).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-32` reports on it.
+
+### `lib-32_variant_pins`
+
+```text
+  error      LIB-32 #1nd    In variant `Low cost` U1 has the symbol Fixture:LDO_EN1, whose pins are not those of Fixture:LDO: U1.1 (IN) is EN and U1.3 (EN) is IN
+                            part U1, pin U1.1, pin U1.3
+                            variant symbol = Fixture:LDO_EN1 (sch lib-32_variant_pins.kicad_sch)
+                            fix: fit a part with the pinout of the base part, or give each part a place of its own on the board and fit one of them per variant
+  warning    LIB-32 #387    In variant `Low cost` U4 has the symbol Fixture:LDO_NO_EN, whose pins are not those of Fixture:LDO: it has no pin for U4.3 (EN)
+                            part U4, pin U4.3
+                            variant symbol = Fixture:LDO_NO_EN (sch lib-32_variant_pins.kicad_sch)
+                            fix: fit a part with the pinout of the base part, or give each part a place of its own on the board and fit one of them per variant
+```
 
 <!-- berc:generated-end -->

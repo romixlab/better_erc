@@ -2,6 +2,12 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-7 |
+
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Jumpers whose symbol does not say that a position is closed, and headers of three pins, where they bring power to a net with loads that no other source reaches.
@@ -24,5 +30,42 @@
 **References.** KiCad library `Jumper`: symbols `SolderJumper_3_Open`, `SolderJumper_3_Bridged12`.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."RAIL-27"]`, or for one run with `--set RAIL-27.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `RAIL-27.max_feed` | 100 Ω | the largest series resistor that still feeds a rail (an RC filter, a shunt) |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-27` reports on it.
+
+### `rail-27_power_selectors`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-27_power_selectors](../../assets/schematics/rail-27_power_selectors.svg#only-light){ width="2766" }
+![The test schematic rail-27_power_selectors](../../assets/schematics/rail-27_power_selectors-dark.svg#only-dark){ width="2766" }
+</div>
+
+```text
+  warning    RAIL-27 #sr8   +VIN_A, which supplies U2, gets its power only through J3 from +5V and +5V_USB, and nothing says which position is fitted: a board as built may have no supply there
+                            net +VIN_A
+                            related: net +5V, net +5V_USB, part J3, part U2
+                            fix: a jumper symbol bridged at the default position, a shunt for the header in the BOM, or a 0 Ω resistor fitted at one position and left out at the other
+                            input in1:9f77bd19e45e8522
+  warning    RAIL-27 #ggv   +VIN_B, which supplies U4, gets its power only through JP1 and JP2 from +5V and +5V_USB, and none of its positions is drawn closed: a board as built may have no supply there
+                            net +VIN_B
+                            related: net +5V, net +5V_USB, part JP1, part JP2, part U4
+                            fix: a jumper symbol bridged at the default position, a shunt for the header in the BOM, or a 0 Ω resistor fitted at one position and left out at the other
+                            input in1:9f77bd19e45e8522
+  warning    RAIL-27 #jxk   +VIN_C, which supplies U5, gets its power only through JP3 from +5V and +5V_USB, and none of its positions is drawn closed: a board as built may have no supply there
+                            net +VIN_C
+                            related: net +5V, net +5V_USB, part JP3, part U5
+                            fix: a jumper symbol bridged at the default position, a shunt for the header in the BOM, or a 0 Ω resistor fitted at one position and left out at the other
+                            input in1:9f77bd19e45e8522
+```
 
 <!-- berc:generated-end -->

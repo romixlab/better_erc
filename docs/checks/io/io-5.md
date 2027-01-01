@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-9, NET-10, CFG-2 |
-
-**Missing:** a multiplexer or analog switch that joins two voltage levels, a half bridge with both transistors on, shift registers with random outputs, the reset states of STM32 ports as part data.
+| warning | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-9, NET-10, CFG-2 |
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
@@ -27,6 +25,27 @@
 **References.** RP2350 §9.3; AN4899 §6.6.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only IO-5` reports on it.
+
+### `io-5_random_outputs`
+
+```text
+  warning    IO-5 #h47      +VIO: before firmware runs, U2.1 (QB) and U2.15 (QA) are high or low by chance, which can switch +3V3 (3.3 V) through Q1 and +1V8 (1.8 V) through Q2 onto it: one supply drives current into the other
+                            net +VIO, part Q1, part Q2
+                            related: net +1V8, net +3V3, pin U2.1, pin U2.15
+                            U2.1 until firmware runs = high or low by chance (datasheet SCASE93A section 8.1 p. 19)
+                            U2.15 until firmware runs = high or low by chance (datasheet SCASE93A section 8.1 p. 19)
+                            fix: pulls that leave at most one of the switches on while nothing drives the lines, or switches that block reverse current
+  warning    IO-5 #xsf      /OUT_A: before firmware runs, U2.2 (QC) and U2.3 (QD) are high or low by chance, which can leave Q3 and Q4 on together: a short from +3V3 to GND
+                            net /OUT_A, part Q3, part Q4
+                            related: net +3V3, net /HS_A, net /LS_A, net GND, pin U2.2, pin U2.3
+                            U2.2 until firmware runs = high or low by chance (datasheet SCASE93A section 8.1 p. 19)
+                            U2.3 until firmware runs = high or low by chance (datasheet SCASE93A section 8.1 p. 19)
+                            fix: pulls that hold both transistors off while nothing drives their gates
+```
 
 IO-5 also fires on the test schematics of other checks: `io-4_default_states`.
 

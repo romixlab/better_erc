@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-12, RPT-6, CFG-2 |
 
-**Data it needs:** graph, part classes, values, rail voltages, pin roles, pin functions, signal following. **Folds in:** [`LVL-10`](../lvl/lvl-10.md).
+**Data it needs:** graph, part classes, values, rail voltages, pin roles, ADC inputs, signal following. **Folds in:** [`LVL-10`](../lvl/lvl-10.md).
 
 <!-- berc:facts-end -->
 
@@ -90,6 +90,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U1 ADC full scale = 3.3 V (derived voltage from the net name)
                             fix: a divider that brings the highest voltage under the reference, or a higher reference
                             input in1:61cc7d71ca3f8113
+```
+
+### `ana-13_separate_adc`
+
+```text
+  error      ANA-13 #919    +5V puts 3.333 V on U1.1 (CH0), above the ADC's full scale of 2.5 V (U1.15 on +2V5)
+                            net /OVER, part U1
+                            related: net +2V5, net +5V, pin U1.1, pin U1.15
+                            +5V highest voltage = 5 V (derived voltage from the net name)
+                            U1.1 use = analog input (datasheet DS21298E section 1.0 p. 2, input range in single-ended mode VSS to VREF)
+                            U1 ADC full scale = 2.5 V (derived voltage from the net name)
+                            fix: a divider that brings the highest voltage under the reference, or a higher reference
+                            input in1:a25b84077cd0bcf1
 ```
 
 ANA-13 also fires on the test schematics of other checks: `ana-20_analog_input_rating`.

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, CFG-2 |
 
-**Missing:** boot straps of MCUs other than STM32, RP2350 and the ESP32-WROOM-32E; an ESP32 whose eFuses override IO12.
+**Missing:** boot straps of MCUs other than STM32, RP2350, ESP32-WROOM-32E, ESP32-S3, ESP32-C3 and ESP32-C6.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, boot pins, signal following.
 
@@ -45,6 +45,9 @@ Set them in the project file under `[checks."BOOT-3"]`, or for one run with `--s
 |---|---|---|
 | `BOOT-3.high_share` | 0.7 | share of the rail from which BOOT0 reads high, for a pin with a pull-up and a pull-down |
 | `BOOT-3.strong_pull_down` | 10000 ohm | largest resistance to ground that holds a boot pin low against the chip's internal pull-up, or to a rail that holds a strap high against an internal pull-down |
+| `BOOT-3.low_share` | 0.3 | share of the pin's supply up to which a strap with an LED on it reads low |
+| `BOOT-3.led_forward` | 2 V | forward voltage of a red, orange, amber or yellow LED without part data, at the small current of a pull resistor or less |
+| `BOOT-3.fuses` | `as_delivered` | override_straps: production burns the fuses that set the flash voltage in place of its strap, EFUSE_SDIO_FORCE of an ESP32 or EFUSE_VDD_SPI_FORCE of an ESP32-S3; as_delivered: no fuse is burned |
 
 ## Test schematics
 
@@ -72,6 +75,27 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             R2 = 10 kΩ (sch boot-3_module_straps.kicad_sch)
                             fix: the strap's other level, or the other function of the line on a pin that is no strap
                             input in1:2aa82fdff0801e86
+```
+
+### `boot-3_strap_with_led`
+
+```text
+  warning    BOOT-3 #9ae    U1.27 IO0 stands at about 2.03 V of its 3.3 V at reset, because the LED D1 to /GND is on it: it may read low, and then the module starts its ROM bootloader instead of the flash (estimate)
+                            net /STAT_1, pin U1.27
+                            related: net /GND, part D1, part R1
+                            U1.27 IO0 at reset = a strap, read at reset (ESP32-S3-WROOM-1 table 4-3 p. 14, table 4-1 p. 13) (partdb builtin:espressif/esp32-s3-wroom-1.toml ESP32-S3-WROOM-1/1U without PSRAM)
+                            D1 forward voltage = 2 V (assumed forward voltage by colour (red), BOOT-3 default)
+                            R1 = 1 kΩ (sch boot-3_strap_with_led.kicad_sch)
+                            fix: the LED on a pin that is no strap, or behind a transistor; else the LED to the other supply line, so that it pulls the pin to its right level
+                            input in1:f6473136211817d4
+  warning    BOOT-3 #0dz    U2.26 IO45 stands at about 1.27 V of its 3.3 V at reset, because the LED D2 to /+3V3 is on it: it may read high, and then the module runs its 3.3 V flash from the internal 1.8 V regulator (estimate)
+                            net /STAT_2, pin U2.26
+                            related: net /+3V3, part D2, part R3
+                            U2.26 IO45 at reset = a strap, read at reset (ESP32-S3-WROOM-1 table 4-4 p. 15, section 8 p. 39, table 4-1 p. 13) (partdb builtin:espressif/esp32-s3-wroom-1.toml ESP32-S3-WROOM-1/1U without PSRAM)
+                            D2 forward voltage = 2 V (assumed forward voltage by colour (yellow), BOOT-3 default)
+                            R3 = 1 kΩ (sch boot-3_strap_with_led.kicad_sch)
+                            fix: the LED on a pin that is no strap, or behind a transistor; else the LED to the other supply line, so that it pulls the pin to its right level
+                            input in1:9c85c107609c164e
 ```
 
 ### `boot-3_wrong_boot_level`

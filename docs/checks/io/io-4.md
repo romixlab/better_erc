@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-9, NET-10 |
-
-**Missing:** a multiplexer or analog switch that joins two voltage levels, a half bridge with both transistors on, shift registers with random outputs, the reset states of STM32 ports as part data.
+| warning | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-8, NET-9, NET-10 |
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`IO-5`](io-5.md).
 
@@ -40,6 +38,22 @@ A shift register without a reset of its output register starts with random outpu
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only IO-4` reports on it.
+
+### `io-4_bridges_and_switches`
+
+```text
+  warning    IO-4 #nbf      U2: before firmware runs, U1.9 (PA6) is high-Z, which leaves it closed: U3.4 (Y) and U4.4 (Y) work against each other (estimate)
+                            net /FAR_A, net /NEAR_A, part U2
+                            related: pin U1.9, pin U2.1, pin U3.4, pin U4.4
+                            U1.9 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            fix: a pull that holds the switch open while nothing drives its enable
+  warning    IO-4 #a7a      /OUT_A: before firmware runs, U1.3 (PA0) and U1.4 (PA1) are high-Z, which leaves Q1 and Q2 on together: a short from +3V3 to GND (estimate)
+                            net /OUT_A, part Q1, part Q2
+                            related: net +3V3, net /HS_A, net /LS_A, net GND, pin U1.3, pin U1.4
+                            U1.3 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            U1.4 until firmware runs = high-Z (assumed a port is high-Z until firmware sets it up)
+                            fix: pulls that hold both transistors off while nothing drives their gates
+```
 
 ### `io-4_default_states`
 

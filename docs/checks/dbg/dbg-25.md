@@ -1,6 +1,15 @@
 # `DBG-25` Debug or serial line driven by two hosts
 
 <!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `NET-7` |
+
+**Missing:** an MCU as the on-board probe; two connectors with a probe each; a second bridge on the same lines.
+
+**Data it needs:** graph, part classes, rails, signal following.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The nets of the SWD or JTAG clock and data pins and of the UART inputs of each MCU, SoC and FPGA, over up to two series parts; the USB bridges (USB to UART, USB to JTAG) and the fitted connectors whose pins are on these nets.
@@ -18,4 +27,24 @@
 **References.** Avnet, AUBoard-15P errata V1.3 (JTAG header and USB bridge share the JTAG lines and must not be used together, a selectable buffer is missing).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-25` reports on it.
+
+### `dbg-25_two_hosts`
+
+```text
+  warning    DBG-25 #2kz    U2.5 (ADBUS0) and U2.8 (ADBUS3) and the connector J1 are on the same debug lines of U1, with nothing to cut one of them off: a probe on the connector and the USB bridge drive against each other
+                            part J1, part U2, pin U2.5, pin U2.8
+                            related: net /TCK_1, net /TMS_1, part U1
+                            fix: a buffer or switch that the probe's presence selects, or a jumper or 0 Ω resistor in each line between the bridge and the connector
+  suggestion DBG-25 #xcr    U4.5 (TXD) and the connector J2 drive the same serial line /RX_3 into U3, with nothing to cut one of them off: a serial adapter on the connector works against the USB bridge
+                            part J2, part U4, pin U4.5
+                            related: net /RX_3, net /TX_3, part U3
+                            fix: a jumper, a 0 Ω resistor or a resistor of some 1 kΩ between the bridge's output and the connector, so that the adapter wins or the bridge can be cut off
+```
+
+DBG-25 also fires on the test schematics of other checks: `dbg-28_shared_debug_lines`.
+
 <!-- berc:generated-end -->

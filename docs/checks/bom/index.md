@@ -30,7 +30,7 @@ References used throughout:
 | [`BOM-10` Value that does not parse or is not a standard one](bom-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-11` Same value in two packages](bom-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-12` Value field disagrees with the MPN](bom-12.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`BOM-13` DNP flag disagrees with the per-variant fields](bom-13.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BOM-13` DNP flag disagrees with the per-variant fields](bom-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-14` Mounted part without an MPN](bom-14.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-15` MPN obsolete, not for new designs, or single-source](bom-15.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOM-16` Tolerance missing or loose on a part in a precision role](bom-16.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
@@ -41,5 +41,6 @@ References used throughout:
 | [`BOM-21` MPN whose maker is not settled](bom-21.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-22` Maker field without its MPN field](bom-22.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BOM-23` Order codes of one part that name different parts](bom-23.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BOM-24` BOM or placement file does not match the board](bom-24.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

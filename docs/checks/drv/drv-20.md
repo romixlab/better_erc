@@ -41,6 +41,18 @@ Set them in the project file under `[checks."DRV-20"]`, or for one run with `--s
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-20` reports on it.
 
+### `drv-20_driver_lockout`
+
+```text
+  warning    DRV-20 #jzb    U1 may still switch Q1 when its supply has dropped to 3.45 V, but RDS(on) is specified from 10 V up: at such a supply it may be much higher
+                            part U1
+                            related: part Q1
+                            U1 undervoltage lockout = 3.45 V (SLUSBQ0C electrical characteristics p. 6, VOFF) (partdb builtin:ti/ucc27517a.toml UCC27517A)
+                            Q1 lowest VGS of RDS(on) = 10 V (PSMN4R8 p. 5) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: a driver with a higher undervoltage lockout, an enable from a supervisor of the driver's supply, or a MOSFET with RDS(on) specified at the lockout voltage
+                            input in1:228fc40a48e2d29d
+```
+
 ### `drv-20_on_resistance`
 
 <div class="berc-sheet" markdown>
@@ -52,7 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-20 #hxz    Q1 switches /COIL1 with 3.3 V between gate and source from U1.3 (PA0), but its RDS(on) is specified from 10 V up
                             net /GATE1, part Q1
                             related: net /COIL1, net GND, pin U1.3
-                            Q1 type = N-channel MOSFET (derived class from the library symbol)
+                            Q1 type = N-channel MOSFET (partdb builtin:diodes/bss138w.toml BSS138W)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q1 lowest VGS of RDS(on) = 10 V (DS30206 p. 2) (partdb builtin:diodes/bss138w.toml BSS138W)
                             fix: a MOSFET with RDS(on) specified at this drive, or a higher gate voltage
@@ -60,7 +72,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-20 #254    Q4 switches /+3V3_SENS with 3.3 V between gate and source from U1.6 (PA3), but its RDS(on) is specified from 4.5 V up
                             net /GATE4, part Q4
                             related: net +3V3, net /+3V3_SENS, pin U1.6
-                            Q4 type = P-channel MOSFET (derived class from the library symbol)
+                            Q4 type = P-channel MOSFET (partdb builtin:slkor/slmt330v3cp.toml SLMT330V3CP)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q4 lowest VGS of RDS(on) = 4.5 V (SLMT330V3CP p. 2) (partdb builtin:slkor/slmt330v3cp.toml SLMT330V3CP)
                             fix: a MOSFET with RDS(on) specified at this drive, or a higher gate voltage
@@ -68,11 +80,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-20 #twx    Q6 switches /COIL6 with 3.3 V between gate and source from resistors, but its RDS(on) is specified from 10 V up
                             net /GATE6, part Q6
                             related: net /COIL6, net /SHUNT6
-                            Q6 type = N-channel MOSFET (derived class from the library symbol)
+                            Q6 type = N-channel MOSFET (partdb builtin:diodes/bss138w.toml BSS138W)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             Q6 lowest VGS of RDS(on) = 10 V (DS30206 p. 2) (partdb builtin:diodes/bss138w.toml BSS138W)
                             fix: a MOSFET with RDS(on) specified at this drive, or a higher gate voltage
                             input in1:0ce0114b2b4e75c8
 ```
+
+DRV-20 also fires on the test schematics of other checks: `drv-23_parallel_gates`, `drv-3_pwm_gate`.
 
 <!-- berc:generated-end -->

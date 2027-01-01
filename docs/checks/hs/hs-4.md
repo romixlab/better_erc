@@ -55,6 +55,21 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: mirror the part on the other line, or a two-channel part (array, dual resistor) that treats both lines alike; test points as a pair or off the pair
 ```
 
-HS-4 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-9_relay_contacts`, `hs-15_mipi_lane_parts`, `hs-6_usb_pull_up`, `io-8_fet_switched_pull`, `lvl-3_dead_weight_translators`, `lvl-3_inner_pull_ups`, `name-1_inverted_signal_styles`, `pas-15_capacitors_that_reverse`, `rf-3_dc_blocks`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-12_pair_halves_tied`, `test-3_harness_pins`, `usb-12_vbus_open`.
+### `hs-4_pair_partners`
+
+```text
+  warning    HS-4 #yk4      /A_N is a line of several differential pairs by its labels (A, B), and their other lines are separate nets (/A_P, /B_P): one line of each pair is connected to the others
+                            net /A_N
+                            related: net /A_P, net /B_P
+                            fix: one pair of nets for each pair; rename the label that was copied from the other pair
+  warning    HS-4 #11t      /U3_DP is one line of a differential pair whose other line is missing: J3.2 (D-) and U3.5 (D-) are open
+                            net /U3_DP, pin J3.2, pin U3.5
+                            fix: connect the other line of the pair as well
+  suggestion HS-4 #9vk      /U4_DP is named as one line of a differential pair, and the other line is /U4_DATA: a layout tool does not pair them
+                            net /U4_DATA, net /U4_DP
+                            fix: name /U4_DATA as the other half of /U4_DP
+```
+
+HS-4 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-9_relay_contacts`, `hs-15_mipi_lane_parts`, `hs-6_usb_pull_up`, `io-8_fet_switched_pull`, `lvl-3_dead_weight_translators`, `lvl-3_inner_pull_ups`, `pas-15_capacitors_that_reverse`, `pin-18_usb_on_low_supply`, `rf-3_dc_blocks`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-12_pair_halves_tied`, `test-3_harness_pins`, `usb-12_vbus_open`.
 
 <!-- berc:generated-end -->

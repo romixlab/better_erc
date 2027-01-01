@@ -64,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:8765d83c8d98ec96
 ```
 
-LEAK-3 also fires on the test schematics of other checks: `boot-10_mode_pins`, `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-19_crystal_tolerance`, `clk-1_usb_can_without_crystal`, `clk-4_crystal_pin_loads`, `lvl-6_free_bank`, `mux-7_signal_on_two_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`.
+LEAK-3 also fires on the test schematics of other checks: `boot-10_mode_pins`, `clk-16_rtc_without_crystal`, `clk-16_time_lost`, `clk-19_crystal_tolerance`, `clk-1_usb_can_without_crystal`, `clk-4_crystal_pin_loads`, `lvl-6_free_bank`, `mux-7_signal_on_two_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`, `pin-18_usb_on_low_supply`.
 
 <!-- berc:generated-end -->

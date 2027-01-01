@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, NET-7 |
 
-**Missing:** hysteresis against the cable's drop; batteries other than lithium; a supervisor on the output.
+**Missing:** an input below the output on batteries other than lithium; enable hysteresis set by a current (LV14360); a supervisor on the output.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data, project file: connectors.cable_length.
 
@@ -45,6 +45,25 @@ Set them in the project file under `[checks."PIN-16"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PIN-16` reports on it.
+
+### `pin-16_restart_loop`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-16_restart_loop](../../assets/schematics/pin-16_restart_loop.svg#only-light){ width="2645" }
+![The test schematic pin-16_restart_loop](../../assets/schematics/pin-16_restart_loop-dark.svg#only-dark){ width="2645" }
+</div>
+
+```text
+  warning    PIN-16 #qns    U1 turns off by the divider R6 and R7 on its enable when +12V_A falls to about 10.5 V, and on again 1.02 V above: without its load +12V_A rises by 1.5 V, so U1 starts, sags and stops in a loop (estimate)
+                            net +12V_A, part U1
+                            related: part R6, part R7
+                            +12V_A source resistance = 3 Ω (project pin-16_restart_loop.berc.toml nets."+12V_A".source_resistance)
+                            U1 hysteresis = 110 mV (datasheet DS44123 p. 5, 1.21 V rising less 1.10 V falling)
+                            current of U1 = all of the stated current (assumed the one converter on an input takes the current stated for it)
+                            +12V_A current = 500 mA (project pin-16_restart_loop.berc.toml nets."+12V_A".current)
+                            fix: more hysteresis than the sag, by a divider with a resistor from the output or by a supervisor, or a lockout that stays off until the source is charged or replaced; less resistance in the source
+                            input in1:807e631c150e5d43
+```
 
 ### `pin-16_sagging_inputs`
 

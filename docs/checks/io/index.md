@@ -24,8 +24,8 @@ References used throughout:
 | [`IO-1` Input pin without a drive source](io-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`IO-2` IO drives an input without a pull-up or pull-down](io-2.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`IO-3` Enable driven by a GPIO without a pull](io-3.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`IO-4` Fault under an assumed default state of an IO pin](io-4.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`IO-5` Fault under the known default state of an IO pin](io-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`IO-4` Fault under an assumed default state of an IO pin](io-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`IO-5` Fault under the known default state of an IO pin](io-5.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`IO-6` High-impedance net that acts as a touch button](io-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`IO-7` Button and pull resistor on the same side](io-7.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`IO-8` Pull-up or pull-down missing where one is needed](io-8.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
@@ -39,5 +39,8 @@ References used throughout:
 | [`IO-16` Pull-up and pull-down both on one net](io-16.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`IO-17` Pull resistor too weak for leakage or too strong to drive](io-17.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`IO-18` Button without a debounce capacitor](io-18.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`IO-19` Slow edge into an input with a rise-time limit](io-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`IO-20` Bus-hold input against a weak pull](io-20.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`IO-21` Four-pin push button wired across its joined legs](io-21.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

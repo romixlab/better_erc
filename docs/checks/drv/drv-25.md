@@ -2,6 +2,14 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-2, NET-5 |
+
+**Missing:** ratings at AC; contacts of solid-state relays and of mechanical switches.
+
+**Data it needs:** graph, part classes, values, rails, signal following.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The contacts of relays whose ratings are in the part data, with the supply, the current and the kind of the load.
@@ -21,5 +29,69 @@ Above a limit, or above a rating for the same kind of load at the same or a lowe
 **References.** ECSS-Q-ST-30-11C table 6-24 (relays and switches: shares for inductive, motor and filament loads, smallest contact current); EasyEDA schematic checklist, C-IND-08 (contact voltage and current) and C-IND-10 (suppression).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."DRV-25"]`, or for one run with `--set DRV-25.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `DRV-25.inductive_share` | 0.4 | the share of its resistive rating that a contact may switch of an inductive load, where the datasheet has no inductive rating |
+| `DRV-25.motor_share` | 0.2 | the same for a motor |
+| `DRV-25.lamp_share` | 0.1 | the same for a filament lamp |
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-25` reports on it.
+
+### `drv-25_relay_contacts`
+
+```text
+  error      DRV-25 #3q8    the contact of K1 at /M1 switches 5 A, above the 2 A its contacts are rated for
+                            net /M1, part K1
+                            related: net +24V, part M1
+                            /M1 current = 5 A (project drv-25_relay_contacts.berc.toml nets."/M1".current)
+                            /M1 load = a motor (derived kind of load from the class of the part)
+                            K1 largest current = 2 A (R7002 contact specifications p. 8) (datasheet R7002 contact specifications p. 8)
+                            fix: a relay whose contact is rated for this load at this DC voltage, or a MOSFET
+                            input in1:3cdc18157c1582ff
+  error      DRV-25 #66y    the contact of K2 at /VALVE2 switches 4.5 A at 30 V of an inductive load, above the contact rating of 4 A at 30 V
+                            net /VALVE2, part K2
+                            related: net +30V, part SOL2
+                            /VALVE2 current = 4.5 A (project drv-25_relay_contacts.berc.toml nets."/VALVE2".current)
+                            /VALVE2 load = an inductive load (derived kind of load from the class of the part)
+                            K2 contact rating = 4 A at 30 V (K100-E1-08 ratings p. 1, 4 A at 30 VDC) (datasheet K100-E1-08 ratings p. 1, 4 A at 30 VDC)
+                            fix: a relay whose contact is rated for this load at this DC voltage, or a MOSFET
+                            input in1:b699343808bf375f
+  warning    DRV-25 #v8x    the contact of K3 at /M3 switches 2 A of a motor, above 1.6 A, 0.2 of its resistive rating of 8 A: its datasheet has no rating for such a load (estimate)
+                            net /M3, part K3
+                            related: net +24V, part M3
+                            /M3 current = 2 A (project drv-25_relay_contacts.berc.toml nets."/M3".current)
+                            /M3 load = a motor (derived kind of load from the class of the part)
+                            K3 share of the resistive rating = 0.2 of 8 A (K100-E1-08 ratings p. 1, 8 A at 30 VDC) (assumed DRV-25.motor_share)
+                            fix: a relay whose contact is rated for this load at this DC voltage, or a MOSFET
+                            input in1:3d9964b8db493927
+  warning    DRV-25 #335    the contact of K4 at /SENSE4 switches 500 µA, below the 100 mA that its contacts need: too little to clean them, so their resistance rises with time
+                            net /SENSE4, part K4
+                            related: net GND
+                            K4 smallest contact current = 100 mA (K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC) (datasheet K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC)
+                            fix: a signal relay with gold-plated contacts, or a load resistor that draws the smallest current
+                            input in1:316530b15cf69f69
+  warning    DRV-25 #vmf    the contact of K6 at /HEAT6 switches 9 A at 24 V of a resistive load, which no contact rating covers: the nearest one is 8 A at 30 V
+                            net /HEAT6, part K6
+                            related: net +24V
+                            /HEAT6 current = 9 A (project drv-25_relay_contacts.berc.toml nets."/HEAT6".current)
+                            /HEAT6 load = a resistive load (project drv-25_relay_contacts.berc.toml nets."/HEAT6".load)
+                            K6 contact rating = 8 A at 30 V (K100-E1-08 ratings p. 1, 8 A at 30 VDC) (datasheet K100-E1-08 ratings p. 1, 8 A at 30 VDC)
+                            fix: a relay whose contact is rated for this load at this DC voltage, or a MOSFET
+                            input in1:7c57d18eb7251e28
+  warning    DRV-25 #f66    the contact of K5 at /M5 opens the current of a motor with no diode, TVS or RC across the load or the contact: the arc wears the contact
+                            net /M5, part K5
+                            related: net +24V, part M5
+                            /M5 current = 1 A (project drv-25_relay_contacts.berc.toml nets."/M5".current)
+                            /M5 load = a motor (derived kind of load from the class of the part)
+                            fix: a diode or a TVS across the load at DC, or an RC across the contact
+                            input in1:dcff4ad76cf65824
+```
 
 <!-- berc:generated-end -->

@@ -41,6 +41,22 @@ Set them in the project file under `[checks."SEQ-9"]`, or for one run with `--se
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SEQ-9` reports on it.
 
+### `seq-9_processor_supplies`
+
+<div class="berc-sheet" markdown>
+![The test schematic seq-9_processor_supplies](../../assets/schematics/seq-9_processor_supplies.svg#only-light){ width="2593" }
+![The test schematic seq-9_processor_supplies](../../assets/schematics/seq-9_processor_supplies-dark.svg#only-dark){ width="2593" }
+</div>
+
+```text
+  suggestion SEQ-9 #5ew     +3V3_A keeps the charge of C2 (10 µF) when Q1 switches it off, and nothing but its loads discharges it: U1.1 (VDD) has to fall below 300 mV for a full power-on reset, which a short off time may not reach
+                            net +3V3_A, part Q1
+                            related: part C2, part U1, pin U1.1
+                            Q1 switches +3V3_A = by a pin (derived U3.3 (PA0) drives Q1.1 (G))
+                            U1 off voltage = 300 mV (partdb builtin:ti/am62x.toml AM62x, AM62Ax, AM62D-Q1, AM62Px)
+                            fix: a load switch with output discharge, a transistor that discharges the rail while the switch is off, or a resistor to ground sized for the off time
+```
+
 ### `seq-9_switched_supplies`
 
 <div class="berc-sheet" markdown>

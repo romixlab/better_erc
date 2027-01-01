@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-10 |
 
-**Missing:** capacitor values of USB 3 and DisplayPort, DisplayPort AUX, capacitors inside modules, SATA, lanes through a multiplexer.
+**Missing:** capacitors inside modules, missing capacitors on SATA, lanes through a multiplexer.
 
 **Data it needs:** graph, part classes, values, rails, signal following.
 
@@ -60,8 +60,13 @@ Set them in the project file under `[checks."HS-1"]`, or for one run with `--set
 | Setting | Default | Meaning |
 |---|---|---|
 | `HS-1.max_hops` | 4 parts | how many parts in series (resistors, chokes, switches, capacitors) a line may pass between its two ends |
-| `HS-1.pcie_min` | 0.000000075 F | the smallest coupling capacitor of a PCIe lane (176 nF for 8 GT/s) |
+| `HS-1.pcie_min` | 0.000000075 F | the smallest coupling capacitor of a PCIe lane |
+| `HS-1.pcie_gen3_min` | 0.000000176 F | the smallest coupling capacitor of a PCIe lane whose transmitter supports 8 GT/s by its part data |
 | `HS-1.pcie_max` | 0.000000265 F | the largest coupling capacitor of a PCIe lane |
+| `HS-1.lane_min` | 0.000000075 F | the smallest coupling capacitor of a USB 3 or DisplayPort lane and of DisplayPort AUX |
+| `HS-1.lane_max` | 0.000000265 F | the largest coupling capacitor of a USB 3 or DisplayPort main lane |
+| `HS-1.aux_max` | 0.0000002 F | the largest coupling capacitor of DisplayPort AUX |
+| `HS-1.sata_max` | 0.000000012 F | the largest coupling capacitor of a SATA lane |
 
 ## Test schematics
 
@@ -75,7 +80,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  error      HS-1 #5m1      PCIe lines that U1 sends to U2 have AC coupling capacitors of 10 nF (C1 and C2), the bus takes 75 nF to 265 nF: U1.1 PETP0 to U2.3 PERP0 and U1.2 PETN0 to U2.4 PERN0
+  error      HS-1 #5m1      PCIe lines between U1 and U2 have AC coupling capacitors of 10 nF (C1 and C2), the bus takes 75 nF to 265 nF: U1.1 PETP0 to U2.3 PERP0 and U1.2 PETN0 to U2.4 PERN0
                             net /A_TX_N, net /A_TX_P, part U1, part U2
                             related: part C1, part C2, pin U1.1, pin U1.2, pin U2.3, pin U2.4
                             pcie_min = 75 nF (derived HS-1 default)
@@ -115,6 +120,39 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net /G_ML_N, net /G_ML_P, part J5, part U9
                             related: pin J5.1, pin J5.3, pin U9.1, pin U9.2
                             fix: one capacitor in each line that U9 sends, both of a pair side by side
+```
+
+### `hs-1_values_by_bus`
+
+```text
+  error      HS-1 #g7w      PCIe lines between U1 and J1 have AC coupling capacitors of 100 nF (C1 and C2), a transmitter for 8 GT/s takes 176 nF to 265 nF: U1.AT8 SERDES0_TX0_P/PCIE1_TXP0 to J1.1 PETp0 and U1.AU8 SERDES0_TX0_N/PCIE1_TXN0 to J1.2 PETn0
+                            net /A_TX_N, net /A_TX_P, part J1, part U1
+                            related: part C1, part C2, pin J1.1, pin J1.2, pin U1.AT8, pin U1.AU8
+                            pcie_gen3_min = 176 nF (derived HS-1 default)
+                            pcie_max = 265 nF (derived HS-1 default)
+                            PCIe rate = 8 GT/s or more (partdb builtin:ti/am69.toml AM69, AM69A)
+                            fix: 220 nF in each line, which every PCIe rate takes
+  error      HS-1 #35c      USB 3 lines between U3 and J3 have AC coupling capacitors of 10 nF (C5 and C6), the bus takes 75 nF to 265 nF: U3.1 SSTXP to J3.6 SSTX+ and U3.2 SSTXN to J3.5 SSTX-
+                            net /C_TX_N, net /C_TX_P, part J3, part U3
+                            related: part C5, part C6, pin J3.5, pin J3.6, pin U3.1, pin U3.2
+                            lane_min = 75 nF (derived HS-1 default)
+                            lane_max = 265 nF (derived HS-1 default)
+                            fix: 100 nF in each line
+  error      HS-1 #7rw      DisplayPort AUX lines that U5 sends to J5 have no AC coupling capacitors: U5.3 DP_AUX_P to J5.15 AUX_CH+ and U5.4 DP_AUX_N to J5.17 AUX_CH-
+                            net /E_AUX_N, net /E_AUX_P, part J5, part U5
+                            related: pin J5.15, pin J5.17, pin U5.3, pin U5.4
+                            fix: one capacitor in each line that U5 sends, both of a pair side by side
+  error      HS-1 #1yh      DisplayPort lines between U5 and J5 have AC coupling capacitors of 1 µF (C9 and C10), the bus takes 75 nF to 265 nF: U5.1 DP_ML0_P to J5.1 ML_LANE0+ and U5.2 DP_ML0_N to J5.3 ML_LANE0-
+                            net /E_ML_N, net /E_ML_P, part J5, part U5
+                            related: part C9, part C10, pin J5.1, pin J5.3, pin U5.1, pin U5.2
+                            lane_min = 75 nF (derived HS-1 default)
+                            lane_max = 265 nF (derived HS-1 default)
+                            fix: 100 nF in each line
+  error      HS-1 #dw9      SATA lines between U7 and J7 have AC coupling capacitors of 100 nF (C15, C16, C17 and C18), the bus takes at most 12 nF: U7.1 SATA_TXP to J7.2 SATA_TX+, U7.2 SATA_TXN to J7.3 SATA_TX-, U7.3 SATA_RXP to J7.6 SATA_RX+ and U7.4 SATA_RXN to J7.5 SATA_RX-
+                            net /G_RX_N, net /G_RX_P, net /G_TX_N, net /G_TX_P, part J7, part U7
+                            related: part C15, part C16, part C17, part C18, pin J7.2, pin J7.3, pin J7.5, pin J7.6, pin U7.1, pin U7.2, pin U7.3, pin U7.4
+                            sata_max = 12 nF (derived HS-1 default)
+                            fix: 10 nF in each line
 ```
 
 HS-1 also fires on the test schematics of other checks: `hs-10_pair_polarity`, `hs-12_lane_directions`.

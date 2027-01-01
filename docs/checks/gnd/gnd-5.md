@@ -52,6 +52,16 @@ Set them in the project file under `[checks."GND-5"]`, or for one run with `--se
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only GND-5` reports on it.
 
+### `gnd-5_optocoupler_one_ground`
+
+```text
+  error      GND-5 #4cv     U1 has its input and its output on the side of GND: it isolates nothing, and the project states a barrier for 1.5 kV
+                            net GND, part U1
+                            isolation voltage = 1.5 kV (project gnd-5_optocoupler_one_ground.berc.toml intent.isolation_voltage)
+                            fix: the ground and supply of the other side at the output; waive it where the part is only a switch on one side
+                            input in1:08a670981152a23f
+```
+
 ### `gnd-5_parts_across_barrier`
 
 <div class="berc-sheet" markdown>

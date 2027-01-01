@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-10 |
 
-**Missing:** clocks from a generator IC.
+**Missing:** clock generators whose output enable an MCU drives.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, part data, signal following. **Folds in:** [`SEQ-8`](../seq/seq-8.md).
 
@@ -48,12 +48,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pin U1.15
                             related: part R1, pin U1.5, pin U9.67
                             clock output of U9.67 = off in reset (vendor MCU pin data)
-                            fix: a pull-down on the PHY's reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator for the PHY
+                            fix: a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator
   warning    ETH-12 #95d    nothing on the board holds U2.15 (~{RST}), so the PHY leaves its reset with the supply, while its clock at U2.5 (XTAL1/CLKIN) comes from X1, off until U9.81 (PD0) enables it at X1.1 (EN): it reads its straps and starts its PLL without a clock
                             pin U2.15
                             related: part X1, pin U2.5, pin U9.81, pin X1.1
                             enable of X1 = off in reset (derived the pull on its enable)
-                            fix: a pull-down on the PHY's reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator for the PHY
+                            fix: a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator
   warning    ETH-12 #bpa    nothing holds U4.15 (~{RST}) low at power-up, and the datasheet wants the reset held for at least 25 ms after the supply is valid
                             pin U4.15
                             related: net +3V3, part R4
@@ -97,6 +97,26 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             R3 = 10k (sch eth-12_reset_time.kicad_sch)
                             fix: a larger capacitor on the reset, a supervisor, or a GPIO with a pull-down that releases it after 25 ms
                             input in1:2c4b1f57bc63cbe5
+```
+
+### `eth-12_software_clocks`
+
+```text
+  warning    ETH-12 #z54    R1 holds up U1.15 (~{RST}), so the PHY leaves its reset with the supply, while its clock at U1.5 (XI/CLKIN) comes from U10.A18 (CLKOUT0), which gives none before software sets it up: it reads its straps and starts its PLL without a clock
+                            pin U1.15
+                            related: part R1, pin U1.5, pin U10.A18
+                            clock output U10.A18 (CLKOUT0) = off in reset (datasheet SPRAD21J p. 56, available after the software configures it)
+                            fix: a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator
+  warning    ETH-12 #ayq    R2 holds up U2.15 (~{RST}), so the PHY leaves its reset with the supply, while its clock at U2.5 (XI/CLKIN) comes from U11.10 (CLK0), which gives none before software sets it up: it reads its straps and starts its PLL without a clock
+                            pin U2.15
+                            related: part R2, pin U2.5, pin U11.10
+                            clock output U11.10 (CLK0) = off in reset (datasheet Si5351-B-1.3 table of part numbers p. 4 (blank), section 6 p. 20)
+                            fix: a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator
+  warning    ETH-12 #ajp    R5 holds up U5.26 (~{RESET}), so U5 leaves its reset with the supply, while its clock at U5.33 (XTALIN/CLKIN) comes from U11.9 (CLK1), which gives none before software sets it up: it reads its straps and starts its PLL without a clock
+                            pin U5.26
+                            related: part R5, pin U5.33, pin U11.9
+                            clock output U11.9 (CLK1) = off in reset (datasheet Si5351-B-1.3 table of part numbers p. 4 (blank), section 6 p. 20)
+                            fix: a pull-down on the reset and a GPIO that releases it once the clock runs, or a crystal or a free-running oscillator
 ```
 
 <!-- berc:generated-end -->

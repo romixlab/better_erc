@@ -94,6 +94,7 @@ Each line is a mistake. `berc explain ID` says how to correct it.
 - `WIRE-16` Bus member, width or index mismatch
 - `WIRE-17` ERC or DRC rule silenced in the project file
 - `WIRE-18` Wire joining two different net names
+- `WIRE-19` KiCad's own ERC or DRC has open errors
 
 <!-- berc:from-end -->
 

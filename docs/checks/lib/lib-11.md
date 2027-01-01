@@ -133,4 +133,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:cdeb68062476e89a
 ```
 
+### `lib-11_transistor_polarity`
+
+```text
+  error      LIB-11 #xnn    Q1 (symbol Fixture:NMOS_GSD): the symbol is an N-channel MOSFET, and the part is a P-channel MOSFET by the datasheet
+                            part Q1
+                            part = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
+                            fix: find out which polarity the circuit needs: then change the symbol, or the part and its fields
+                            input in1:2b58102e04526fa8
+  warning    LIB-11 #rkf    Q2 (symbol Fixture:NPN_BEC): the symbol is an NPN BJT, and the part is a PNP BJT by the Description field
+                            part Q2
+                            part = PNP BJT (sch lib-11_transistor_polarity.kicad_sch)
+                            fix: find out which polarity the circuit needs: then change the symbol, or the part and its fields
+                            input in1:50424ece55f97fcf
+```
+
 <!-- berc:generated-end -->

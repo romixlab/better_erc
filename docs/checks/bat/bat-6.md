@@ -79,4 +79,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:54c2b8b5404c3c89
 ```
 
+### `bat-6_restart_loop`
+
+```text
+  warning    BAT-6 #q0w     U1 turns off by its undervoltage lockout when +BATT_A falls to about 2.8 V, and on again 200 mV above: without its load +BATT_A rises by 300 mV, so U1 starts, sags and stops in a loop (estimate)
+                            net +BATT_A, part U1
+                            +BATT_A source resistance = 150 mΩ (project bat-6_restart_loop.berc.toml nets."+BATT_A".source_resistance)
+                            U1 hysteresis = 200 mV (datasheet SLVSAG7F table 7.5 p. 5)
+                            current of U1 = all of the stated current (assumed the one converter on an input takes the current stated for it)
+                            +BATT_A current = 2 A (project bat-6_restart_loop.berc.toml nets."+BATT_A".current)
+                            fix: more hysteresis than the sag, by a divider with a resistor from the output or by a supervisor, or a lockout that stays off until the source is charged or replaced; less resistance in the source
+                            input in1:7caa3d6a9cc002c4
+  warning    BAT-6 #c7f     U4 turns off by its undervoltage lockout when +BATT_D falls to about 2.8 V, and on again 200 mV above: without its load +BATT_D rises by 300 mV, so U4 starts, sags and stops in a loop (estimate)
+                            net +BATT_D, part U4
+                            +BATT_D source resistance = 150 mΩ (project bat-6_restart_loop.berc.toml nets."+BATT_D".source_resistance)
+                            U4 hysteresis = 200 mV (datasheet SLVSAG7F table 7.5 p. 5)
+                            current of U4 = all of the stated current (assumed the one converter on an input takes the current stated for it)
+                            +BATT_D current = 2 A (project bat-6_restart_loop.berc.toml nets."+BATT_D".current)
+                            fix: more hysteresis than the sag, by a divider with a resistor from the output or by a supervisor, or a lockout that stays off until the source is charged or replaced; less resistance in the source
+                            input in1:f96f9c0fa3bcef1e
+```
+
 <!-- berc:generated-end -->

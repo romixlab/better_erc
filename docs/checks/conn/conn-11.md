@@ -30,6 +30,14 @@ A connector without a rating and a net without a current are not judged. The rat
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."CONN-11"]`, or for one run with `--set CONN-11.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `CONN-11.max_share` | 0.7 | the part of its rating that a contact may carry with no margin missing |
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-11` reports on it.
@@ -62,6 +70,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             GND current = 1.2 A (derived the current of +12V_E and +12V_F comes back through the connector's ground)
                             fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
                             input in1:626a638f1c35efec
+```
+
+### `conn-11_contact_margin`
+
+```text
+  suggestion CONN-11 #qdk   J1 is rated 1 A per contact: +12V_A puts 800 mA on its one contact and GND puts 800 mA on its one contact, which leaves little margin for a warm box and worn contacts (estimate)
+                            net +12V_A, net GND, part J1
+                            J1 contact rating = 1 A (project conn-11_contact_margin.berc.toml connectors.J1.contact_current)
+                            +12V_A current = 800 mA (project conn-11_contact_margin.berc.toml nets."+12V_A".current)
+                            GND current = 800 mA (derived the current of +12V_A comes back through the connector's ground)
+                            share without a finding = 0.7 (assumed CONN-11.max_share)
+                            fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
+                            input in1:94f79abfa0c07b79
 ```
 
 CONN-11 also fires on the test schematics of other checks: `conn-6_rated_types`, `conn-6_spare_contacts`.

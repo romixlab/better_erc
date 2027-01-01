@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on `IMP-1` (variant data from the schematic), `IMP-8` |
-
-**Missing:** the BOM and placement files are not compared.
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on `IMP-1` (variant data from the schematic), `IMP-8` |
 
 **Data it needs:** graph, fitted parts.
 

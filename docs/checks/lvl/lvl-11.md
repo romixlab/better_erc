@@ -73,4 +73,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:264487b8ed3b9810
 ```
 
+### `lvl-11_receiver_pulls`
+
+```text
+  warning    LVL-11 #gm5    U2 drives only the edges of a push-pull signal hard, then its internal pull-ups hold the high: the high of U2.7 (B1) reaches only 3.377 V on +5V against R1 and the pull-down inside U3.6 (LI) (68 kΩ)
+                            part U2
+                            related: net +5V, net /LI_A, part R1, pin U2.7, pin U3.6
+                            U3.6 (LI) = listens (sch lvl-11_receiver_pulls.kicad_sch)
+                            U2.7 internal pull-up = 10 kΩ (SCES640L section 7.3.5 p. 17, off with OE low) (partdb builtin:ti/txs0102.toml TXS0102)
+                            U3.6 the pull-down = 68 kΩ (SLUSBL4D section 6.3.1 p. 12) (partdb builtin:ti/ucc27211a.toml UCC27211A)
+                            fix: a translator with a direction pin or fixed directions, which drives the level all the time
+                            input in1:41b96fda54284145
+```
+
 <!-- berc:generated-end -->

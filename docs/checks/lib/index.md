@@ -49,5 +49,6 @@ References used throughout:
 | [`LIB-29` Placed symbol carrying a `ki_` field](lib-29.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LIB-30` Dropped: `mx3:` Datasheet link check](lib-30.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 | [`LIB-31` Footprint attribute disagrees with its pads](lib-31.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LIB-32` Variant's symbol has other pins than the base symbol](lib-32.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

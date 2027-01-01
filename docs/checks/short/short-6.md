@@ -109,6 +109,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
 ```
 
-SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_absolute_maximum`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
+SHORT-6 also fires on the test schematics of other checks: `ana-20_analog_input_rating`, `ana-26_absolute_maximum`, `ana-26_switch_supply`, `ana-2_clock_beside_analog`, `boot-6_blocked_bootloader`, `boot-8_waiting_hubs`, `clk-5_other_functions`, `dbg-27_jtag_enable_level`, `err-1_errata_in_the_circuit`, `mem-4_flash_control_pins`, `mux-8_named_functions`, `mux-8_tolerant_pins`, `mux-9_module_pins`, `rail-5_own_supply_off`, `rf-7_module_antenna`, `ser-19_chip_select_pull_up`, `ser-2_chip_select_grounded`, `ser-6_device_left_out`, `usb-20_dead_battery`, `wire-5_signal_named_like_rail`, `wire-5_stacked_pin`.
 
 <!-- berc:generated-end -->

@@ -2,6 +2,12 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-7 |
+
+**Data it needs:** graph, part classes, values, rails, pin roles.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Pins of one part that have the same name and carry one current: the outputs of a regulator, a load switch or another converter, the supply inputs of such a part with one output, and the drain and source pins of a single MOSFET.
@@ -21,5 +27,31 @@
 **References.** TI TPS22965 datasheet, SLVSBJ0 (two pins each for VIN and VOUT). ST DS12110, section 7.3.2 (an external capacitor at the VCAP pins, two in all).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PIN-19` reports on it.
+
+### `pin-19_joined_pins`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-19_joined_pins](../../assets/schematics/pin-19_joined_pins.svg#only-light){ width="2633" }
+![The test schematic pin-19_joined_pins](../../assets/schematics/pin-19_joined_pins-dark.svg#only-dark){ width="2633" }
+</div>
+
+```text
+  warning    PIN-19 #ay8    the S pins of Q1 are one terminal, and they are on different nets: Q1.1 (S), Q1.2 (S) and Q1.3 (S) on /SRC_1 and GND
+                            net /SRC_1, net GND, part Q1
+                            related: pin Q1.1, pin Q1.2, pin Q1.3
+                            fix: all pins of the terminal on one net; a net label that was renamed at one pin only is the usual cause
+  warning    PIN-19 #9v1    the VOUT pins of U1 are one terminal, and they are on different nets: U1.5 (VOUT) and U1.6 (VOUT) on /VOUT_A and /VOUT_A_1
+                            net /VOUT_A, net /VOUT_A_1, part U1
+                            related: pin U1.5, pin U1.6
+                            fix: all pins of the terminal on one net; a net label that was renamed at one pin only is the usual cause
+  warning    PIN-19 #90k    U2.6 (VOUT) of U2 left open, while U2.5 (VOUT) on +3V3_B: the pins share the current of one terminal
+                            net +3V3_B, part U2
+                            related: pin U2.5, pin U2.6
+                            fix: every pin of the terminal on the net, unless the datasheet allows some of them open
+```
 
 <!-- berc:generated-end -->

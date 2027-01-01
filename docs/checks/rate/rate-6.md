@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on RPT-2, CFG-2, CFG-5 |
 
-**Missing:** in the sum of the loads from part data, switching converters on the rail and parts with several supplies. Few parts have a supply current in the part data yet.
+**Missing:** the sum of the loads at the board's input. Few parts have a supply current in the part data yet.
 
 **Data it needs:** graph, part classes, pin roles, part data.
 
@@ -90,5 +90,50 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
                             input in1:5dc59db54e99f8fb
 ```
+
+### `rate-6_switching_converters`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-6_switching_converters](../../assets/schematics/rate-6_switching_converters.svg#only-light){ width="2279" }
+![The test schematic rate-6_switching_converters](../../assets/schematics/rate-6_switching_converters-dark.svg#only-dark){ width="2279" }
+</div>
+
+```text
+  warning    RATE-6 #kcx    U2 (TLV70218DBVR) is rated for 300 mA at its output +1V8_A and feeds the 700 mA of +1V8_A: beyond its rating it limits the current and the rail sags
+                            net +1V8_A, part U2
+                            U2 rated output current = 300 mA (datasheet SLVSAG6D table 6.3 p. 4)
+                            +1V8_A current = 700 mA (project rate-6_switching_converters.berc.toml nets."+1V8_A".current)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:15a6635d3d809123
+  warning    RATE-6 #qs8    U1 (RT5760A) is rated for 1 A at its output +3V3_A and feeds U2, U11, U12 and U13, whose supply currents and the 700 mA of +1V8_A behind U2 add up to 1.14 A: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_A, part U1
+                            related: net +1V8_A, part U2, part U11, part U12, part U13
+                            U1 rated output current = 1 A (datasheet DS5760-04 p. 1)
+                            loads at the same time = 1.14 A (assumed all parts on the rail run at the same time)
+                            U2 supply current = 35 µA (datasheet SLVSAG6D table 6.5 p. 5, no load)
+                            U11 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U12 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            U13 supply current = 145 mA (datasheet DS00001692E table 6-4 p. 41, high-speed host, four ports in use, industrial grade)
+                            +1V8_A current = 700 mA (project rate-6_switching_converters.berc.toml nets."+1V8_A".current)
+                            fix: a converter with a higher rated current, or the loads split over two rails
+                            input in1:00f13835e4a83f60
+  warning    RATE-6 #7y5    U3 (TLV70233DBVR) is rated for 300 mA at its output +3V3_B and feeds the 364 mA that U4 takes for +1V2_B: beyond its rating it limits the current and the rail sags (estimate)
+                            net +3V3_B, part U3
+                            related: net +1V2_B, part U4
+                            U3 rated output current = 300 mA (datasheet SLVSAG6D table 6.3 p. 4)
+                            loads at the same time = 364 mA (assumed all parts on the rail run at the same time)
+                            U4 input current = 364 mA (derived 1 A at 1.2 V out of 3.3 V, without losses)
+                            +1V2_B current = 1 A (project rate-6_switching_converters.berc.toml nets."+1V2_B".current)
+                            fix: a regulator with a higher rated current, a switching regulator, or the loads split over two rails
+                            input in1:07d8e30d79094f93
+  warning    RATE-6 #pjt    U6 (RT5760A) is rated for 1 A at its output +3V3_D and feeds the 1.5 A of +3V3_D: beyond its rating it limits the current and the rail sags
+                            net +3V3_D, part U6
+                            U6 rated output current = 1 A (datasheet DS5760-04 p. 1)
+                            +3V3_D current = 1.5 A (project rate-6_switching_converters.berc.toml nets."+3V3_D".current)
+                            fix: a converter with a higher rated current, or the loads split over two rails
+                            input in1:5d2a8b1c3ec8942d
+```
+
+RATE-6 also fires on the test schematics of other checks: `pas-39_thermal_ageing`.
 
 <!-- berc:generated-end -->

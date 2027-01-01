@@ -51,5 +51,10 @@ References used throughout:
 | [`DRV-19` No gate resistor between a gate driver and a MOSFET](drv-19.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRV-20` Rds(on) only specified above the available gate voltage](drv-20.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`DRV-21` MOSFET gate held near its threshold](drv-21.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DRV-22` Parallel LEDs share one resistor](drv-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRV-23` Parallel MOSFETs without a gate resistor each](drv-23.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRV-24` Motor energy with no way out of the supply](drv-24.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DRV-25` Relay contact loaded beyond its rating](drv-25.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DRV-26` Changeover contact between a supply and ground](drv-26.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

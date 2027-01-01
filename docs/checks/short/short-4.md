@@ -90,6 +90,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
 ```
 
+### `short-4_rating_by_value`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-4_rating_by_value](../../assets/schematics/short-4_rating_by_value.svg#only-light){ width="1439" }
+![The test schematic short-4_rating_by_value](../../assets/schematics/short-4_rating_by_value-dark.svg#only-dark){ width="1439" }
+</div>
+
+```text
+  error      SHORT-4 #5dd   +12V to GND through R1 (1.2 kΩ): 10 mA from 12 V; R1 dissipates 120 mW and is rated for 100 mW (estimate)
+                            net +12V, net GND, part R1
+                            path resistance = 1.2 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 12 V (derived voltage from the net name)
+                            R1 rated power = 100 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
+```
+
 SHORT-4 also fires on the test schematics of other checks: `ana-14_common_mode`, `ana-8_input_beyond_supply`, `rate-22_zener_power`, `rate-2_supply_shunts`.
 
 <!-- berc:generated-end -->

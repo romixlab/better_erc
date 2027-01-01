@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`GND-5`](../gnd/gnd-5.md).
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`GND-5`](../gnd/gnd-5.md).
 
 <!-- berc:facts-end -->
 
@@ -85,6 +85,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             required at CAP = a capacitor of 220 nF to ground (SBAS890D section 10.1 p. 90, 100 nF where CAP is tied to a DVDD of 2 V or less) (partdb builtin:ti/ads131m04.toml ADS131M04)
                             fix: the capacitor the datasheet gives for this pin, next to it
                             input in1:3d74924ecbda4f3e
+```
+
+### `dec-5_internal_supply`
+
+```text
+  error      DEC-5 #c48     U2.3 (VCAP) is the supply a chip makes for itself, and /VCORE_2 goes to J3: noise, a discharge or a load there disturbs the chip
+                            net /VCORE_2, pin U2.3
+                            related: part J3
+                            fix: keep the net to the chip and its capacitor, unless the datasheet allows an external load
+  error      DEC-5 #b2d     U3.3 (VCAP) is the supply a chip makes for itself, and /VCORE_3 supplies U4: noise, a discharge or a load there disturbs the chip
+                            net /VCORE_3, pin U3.3
+                            related: part U4
+                            fix: keep the net to the chip and its capacitor, unless the datasheet allows an external load
+  error      DEC-5 #ce9     U1.3 (VCAP) is connected to nothing: a chip's internal supply usually needs a capacitor there
+                            pin U1.3
+                            fix: the capacitor the datasheet gives for this pin; if it allows an open pin, waive this
 ```
 
 <!-- berc:generated-end -->

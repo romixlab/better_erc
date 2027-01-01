@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-5, CFG-2, NET-10 |
 
-**Missing:** start and stall current unless stated; the total current of a driver array, whose limit is not in the part data.
+**Missing:** start and stall current unless stated; the voltage lost in the driver of a relay coil.
 
 **Data it needs:** graph, part classes, rails, rail voltages, pin roles, part data.
 
@@ -32,9 +32,69 @@ For a relay, the supply across the coil is compared with two figures of the part
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."RATE-18"]`, or for one run with `--set RATE-18.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `RATE-18.pick_up_margin` | 0.1 | how far a relay coil's voltage has to be above its pick-up voltage, as a fraction |
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-18` reports on it.
+
+### `rate-18_array_total`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-18_array_total](../../assets/schematics/rate-18_array_total.svg#only-light){ width="2613" }
+![The test schematic rate-18_array_total](../../assets/schematics/rate-18_array_total-dark.svg#only-dark){ width="2613" }
+</div>
+
+```text
+  warning    RATE-18 #pj0   U1 (ULN2003ADR) sinks 2.8 A with M1, M2, M3, M4, M5, M6 and M7 on at once, and all its outputs together may sink 2.5 A
+                            part U1
+                            related: net /M1_LOW, net /M2_LOW, net /M3_LOW, net /M4_LOW, net /M5_LOW, net /M6_LOW, net /M7_LOW, part M1, part M2, part M3, part M4, part M5, part M6, part M7
+                            /M1_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M1_LOW".current)
+                            /M2_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M2_LOW".current)
+                            /M3_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M3_LOW".current)
+                            /M4_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M4_LOW".current)
+                            /M5_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M5_LOW".current)
+                            /M6_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M6_LOW".current)
+                            /M7_LOW current = 400 mA (project rate-18_array_total.berc.toml nets."/M7_LOW".current)
+                            U1 highest total current = 2.5 A (SLRS027T section 5.1 p. 4, total emitter-terminal current) (partdb builtin:ti/uln2003a.toml ULN2003A)
+                            fix: fewer loads on the driver, or a second driver; waive it if the firmware never turns all of them on at once
+                            input in1:d9adf30203145e70
+```
+
+### `rate-18_coil_voltage`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-18_coil_voltage](../../assets/schematics/rate-18_coil_voltage.svg#only-light){ width="2605" }
+![The test schematic rate-18_coil_voltage](../../assets/schematics/rate-18_coil_voltage-dark.svg#only-dark){ width="2605" }
+</div>
+
+```text
+  warning    RATE-18 #v9k   K2 (EE2-5NU-L) gets up to 12 V from +12V, above the 5.25 V that its datasheet gives for the coil
+                            net +12V, part K2
+                            +12V voltage = 12 V (derived voltage from the net name)
+                            K2 highest coil voltage = 5.25 V (R7002 recommended relay drive conditions p. 10, nominal voltage +5 %) (partdb builtin:kemet/ec2-ee2.toml EC2/EE2 5 V, non-latching)
+                            fix: a relay with a higher coil voltage, or a lower supply for the coil
+                            input in1:a020e3e74b0836d9
+  warning    RATE-18 #yfa   K1 (EE2-5NU-L) gets 3.3 V from +3V3, below the 4.12 V it takes to pull in for certain (3.75 V with a margin of 10 %)
+                            net +3V3, part K1
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            K1 pick-up voltage = 3.75 V (R7002 non-latch coil specifications p. 9, 20 °C) (partdb builtin:kemet/ec2-ee2.toml EC2/EE2 5 V, non-latching)
+                            margin = 10 % (derived RATE-18 default)
+                            fix: a relay with a lower coil voltage, or a higher supply for the coil
+                            input in1:491231a6bb790294
+  warning    RATE-18 #sa9   K6 (EE2-12NU-L) gets up to 14 V from +BATT, above the 12.6 V that its datasheet gives for the coil
+                            net +BATT, part K6
+                            +BATT voltage = 14 V (project rate-18_coil_voltage.berc.toml nets."+BATT".voltage)
+                            K6 highest coil voltage = 12.6 V (R7002 recommended relay drive conditions p. 10, nominal voltage +5 %) (partdb builtin:kemet/ec2-ee2.toml EC2/EE2 12 V, non-latching)
+                            fix: a relay with a higher coil voltage, or a lower supply for the coil
+                            input in1:56823874861a5df9
+```
 
 ### `rate-18_dual_transistors`
 

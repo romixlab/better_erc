@@ -48,53 +48,53 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 218 in progress and 1 planned.
+Of the 689 checks in the catalogue, better_erc runs 688. By status: 458 done, 230 in progress and 1 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
-| `easy` | v0.5 | 150 | 5 | 1 | 156 | 96 % |
-| `mid` | v0.6 | 261 | 134 | 0 | 395 | 66 % |
-| `hard` | v0.7 | 19 | 60 | 0 | 79 | 24 % |
-| `judgement` | v0.7 | 3 | 19 | 0 | 22 | 13 % |
-| all | | 433 | 218 | 1 | 652 | 66 % |
+| `easy` | v0.5 | 152 | 7 | 1 | 160 | 95 % |
+| `mid` | v0.6 | 280 | 145 | 0 | 425 | 65 % |
+| `hard` | v0.7 | 22 | 59 | 0 | 81 | 27 % |
+| `judgement` | v0.7 | 4 | 19 | 0 | 23 | 17 % |
+| all | | 458 | 230 | 1 | 689 | 66 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
-| [PIN - Power input and output protection](checks/pin/index.md) | 12 | 5 | 0 | 17 | 70 % |
-| [RAIL - Rails and regulators](checks/rail/index.md) | 20 | 6 | 0 | 26 | 76 % |
-| [DEC - Decoupling and datasheet passives](checks/dec/index.md) | 12 | 1 | 0 | 13 | 92 % |
-| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 5 | 5 | 0 | 10 | 50 % |
+| [PIN - Power input and output protection](checks/pin/index.md) | 13 | 6 | 0 | 19 | 68 % |
+| [RAIL - Rails and regulators](checks/rail/index.md) | 21 | 6 | 0 | 27 | 77 % |
+| [DEC - Decoupling and datasheet passives](checks/dec/index.md) | 13 | 1 | 0 | 14 | 92 % |
+| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 9 | 5 | 0 | 14 | 64 % |
 | [GND - Grounds and isolation](checks/gnd/index.md) | 5 | 2 | 0 | 7 | 71 % |
-| [DRV - MOSFETs, switches and drivers](checks/drv/index.md) | 17 | 4 | 0 | 21 | 80 % |
-| [BAT - Batteries and chargers](checks/bat/index.md) | 6 | 1 | 0 | 7 | 85 % |
-| [SHORT - Shorts and net collisions](checks/short/index.md) | 10 | 2 | 0 | 12 | 83 % |
-| [WIRE - Connectivity hygiene](checks/wire/index.md) | 18 | 0 | 0 | 18 | 100 % |
+| [DRV - MOSFETs, switches and drivers](checks/drv/index.md) | 21 | 5 | 0 | 26 | 80 % |
+| [BAT - Batteries and chargers](checks/bat/index.md) | 7 | 1 | 0 | 8 | 87 % |
+| [SHORT - Shorts and net collisions](checks/short/index.md) | 9 | 3 | 0 | 12 | 75 % |
+| [WIRE - Connectivity hygiene](checks/wire/index.md) | 19 | 0 | 0 | 19 | 100 % |
 | [BKF - Backfeed between power domains](checks/bkf/index.md) | 5 | 7 | 0 | 12 | 41 % |
 | [LEAK - Leakage and low power](checks/leak/index.md) | 5 | 2 | 0 | 7 | 71 % |
-| [LVL - Logic levels and IO banks](checks/lvl/index.md) | 11 | 4 | 0 | 15 | 73 % |
-| [IO - Default states and pulls](checks/io/index.md) | 15 | 3 | 0 | 18 | 83 % |
-| [LOGIC - Pin logic and fan-out](checks/logic/index.md) | 4 | 4 | 0 | 8 | 50 % |
-| [MUX - Pin functions](checks/mux/index.md) | 5 | 3 | 0 | 8 | 62 % |
-| [BOOT - Boot modes and strapping pins](checks/boot/index.md) | 1 | 10 | 0 | 11 | 9 % |
-| [CLK - Clocks and reset](checks/clk/index.md) | 17 | 2 | 0 | 19 | 89 % |
+| [LVL - Logic levels and IO banks](checks/lvl/index.md) | 12 | 4 | 0 | 16 | 75 % |
+| [IO - Default states and pulls](checks/io/index.md) | 20 | 1 | 0 | 21 | 95 % |
+| [LOGIC - Pin logic and fan-out](checks/logic/index.md) | 5 | 3 | 0 | 8 | 62 % |
+| [MUX - Pin functions](checks/mux/index.md) | 5 | 4 | 0 | 9 | 55 % |
+| [BOOT - Boot modes and strapping pins](checks/boot/index.md) | 1 | 12 | 0 | 13 | 7 % |
+| [CLK - Clocks and reset](checks/clk/index.md) | 18 | 4 | 0 | 22 | 81 % |
 | [I2C - I2C](checks/i2c/index.md) | 17 | 5 | 0 | 22 | 77 % |
 | [SER - UART, SPI, CAN, RS-485, LVDS and whole-bus checks](checks/ser/index.md) | 19 | 6 | 0 | 25 | 76 % |
 | [ETH - Ethernet](checks/eth/index.md) | 6 | 8 | 0 | 14 | 42 % |
-| [MEM - Memory (DDR, eMMC, SD, flash)](checks/mem/index.md) | 7 | 5 | 0 | 12 | 58 % |
-| [HS - High speed](checks/hs/index.md) | 7 | 9 | 0 | 16 | 43 % |
+| [MEM - Memory (DDR, eMMC, SD, flash)](checks/mem/index.md) | 7 | 6 | 0 | 13 | 53 % |
+| [HS - High speed](checks/hs/index.md) | 7 | 10 | 0 | 17 | 41 % |
 | [RF - RF](checks/rf/index.md) | 5 | 4 | 0 | 9 | 55 % |
 | [USB - USB and Type-C](checks/usb/index.md) | 18 | 2 | 0 | 20 | 90 % |
 | [CONN - Connector protection and pinout](checks/conn/index.md) | 18 | 3 | 0 | 21 | 85 % |
-| [ANA - Analog and sensing](checks/ana/index.md) | 16 | 10 | 0 | 26 | 61 % |
-| [RATE - Ratings and derating](checks/rate/index.md) | 15 | 16 | 0 | 31 | 48 % |
-| [PAS - Passive selection: technology vs where it sits](checks/pas/index.md) | 2 | 39 | 0 | 41 | 4 % |
+| [ANA - Analog and sensing](checks/ana/index.md) | 17 | 10 | 0 | 27 | 62 % |
+| [RATE - Ratings and derating](checks/rate/index.md) | 16 | 16 | 0 | 32 | 50 % |
+| [PAS - Passive selection: technology vs where it sits](checks/pas/index.md) | 2 | 41 | 0 | 43 | 4 % |
 | [ERR - Known errata](checks/err/index.md) | 0 | 1 | 0 | 1 | 0 % |
-| [DBG - Debug access, indicators, rework options](checks/dbg/index.md) | 19 | 5 | 0 | 24 | 79 % |
+| [DBG - Debug access, indicators, rework options](checks/dbg/index.md) | 19 | 9 | 0 | 28 | 67 % |
 | [TEST - Test points and testability](checks/test/index.md) | 11 | 0 | 0 | 11 | 100 % |
-| [BOM - BOM hygiene](checks/bom/index.md) | 17 | 6 | 0 | 23 | 73 % |
+| [BOM - BOM hygiene](checks/bom/index.md) | 19 | 5 | 0 | 24 | 79 % |
 | [NAME - Naming and conventions](checks/name/index.md) | 11 | 2 | 0 | 13 | 84 % |
 | [DRAW - Drawing style](checks/draw/index.md) | 53 | 5 | 0 | 58 | 91 % |
-| [LIB - Library, symbols and footprints](checks/lib/index.md) | 18 | 12 | 1 | 31 | 58 % |
+| [LIB - Library, symbols and footprints](checks/lib/index.md) | 19 | 12 | 1 | 32 | 59 % |
 | [LAY - Layout, placement and fabrication](checks/lay/index.md) | 6 | 19 | 0 | 25 | 24 % |
 
 <!-- berc:status-end -->

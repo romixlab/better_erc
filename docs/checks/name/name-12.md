@@ -48,4 +48,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: annotate the schematic (keep existing numbers on later revisions)
 ```
 
+### `name-12_reused_sheets`
+
+```text
+  error      NAME-12 #xf1   The sheets /CH3/ and /CH4/ are copies of name-12_reused_sheets_channel.kicad_sch with the same designators: C1_C, R1_C and R2_C each stand for 2 parts
+                            part C1_C, part R1_C, part R2_C
+                            fix: annotate the copies, or give each sheet a Reference Suffix of its own; a netlist or BOM merges the parts into one
+  warning    NAME-12 #s78   The project numbers reused sheets by suffix, and the sheet /CH2/ has C1 without its suffix _B, and R5_B with other numbers than the first copy has (R2_A)
+                            part C1, part R5_B
+                            related: part R2_A
+                            annotation = by sheet suffix (pro name-12_reused_sheets.kicad_pro)
+                            fix: annotate the schematic again, so that the copies of a part differ only by the suffix
+```
+
 <!-- berc:generated-end -->

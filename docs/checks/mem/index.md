@@ -38,5 +38,6 @@ References used throughout:
 | [`MEM-10` DDR RESET_n or CKE without a defined level at power-up](mem-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`MEM-11` EEPROM or flash write-protect pin floating](mem-11.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`MEM-12` SD card power not switchable](mem-12.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`MEM-13` Strobe or loopback line of an octal flash not wired](mem-13.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

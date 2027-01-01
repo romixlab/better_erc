@@ -32,6 +32,18 @@ KiCad after version 10 has pin maps: the symbol says which pad of each footprint
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-16` reports on it.
 
+### `lib-16_pin_maps`
+
+```text
+  error      LIB-16 #avh    The pin map of U3 sends U3.1 (EN), U3.1 (IN) to one pad, on nets /EN, /VIN: the pad can carry only one of them
+                            net /EN, net /VIN, part U3, pin U3.1
+                            fix: give each pin a pad of its own in the pin map
+  error      LIB-16 #9z7    U2 on footprint Fixture:DFN-5: no pad for U2.9 (EN); no symbol pin for pad 4; its pin map DFN5 names 7, which the symbol does not have
+                            part U2, pin U2.9, pad U2.4
+                            footprint = Fixture:DFN-5 (pcb lib-16_pin_maps.kicad_pcb)
+                            fix: pick the footprint of the symbol's package, or make the pin and pad numbers match in the library; give an exposed pad a pin
+```
+
 ### `lib-16_pins_and_pads`
 
 <div class="berc-sheet" markdown>

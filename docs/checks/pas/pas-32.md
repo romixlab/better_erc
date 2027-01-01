@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-23, NET-24, TOOL-3 |
 
-**Missing:** audio inputs, other inductors, the winding direction, designs without a board file; a board where shielding is the only passive fact known.
+**Missing:** the winding direction, designs without a board file; a board where shielding is the only passive fact known.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology, layout.
 
@@ -36,12 +36,38 @@ Set them in the project file under `[checks."PAS-32"]`, or for one run with `--s
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `PAS-32.unshielded` | 10 mm | how far an unshielded inductor stays from a sensitive part, from pad edge to pad edge |
+| `PAS-32.unshielded` | 10 mm | how far an unshielded inductor stays from a sensitive part or another unshielded inductor, from pad edge to pad edge |
 | `PAS-32.semi_shielded` | 5 mm | how far a semi-shielded inductor stays from a sensitive part, from pad edge to pad edge |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PAS-32` reports on it.
+
+### `pas-32_inductor_pairs`
+
+<div class="berc-sheet" markdown>
+![The test schematic pas-32_inductor_pairs](../../assets/schematics/pas-32_inductor_pairs.svg#only-light){ width="2517" }
+![The test schematic pas-32_inductor_pairs](../../assets/schematics/pas-32_inductor_pairs-dark.svg#only-dark){ width="2517" }
+</div>
+
+```text
+  warning    PAS-32 #8se    the unshielded power inductor L1 is 6 mm from the audio input U9: its stray field reaches them
+                            part L1
+                            related: part U9
+                            shielding = unshielded (sch pas-32_inductor_pairs.kicad_sch)
+                            positions = pad edge to pad edge (pcb pas-32_inductor_pairs.kicad_pcb)
+                            distance = at least 10 mm (derived PAS-32 default)
+                            fix: a shielded or moulded inductor, or more distance
+                            input in1:9d06699d19121cb4
+  warning    PAS-32 #ncc    the unshielded power inductors L1 and L2 of two converters are 4 mm apart with parallel axes: each couples its ripple into the other
+                            part L1, part L2
+                            related: part U1, part U2
+                            L1 shielding = unshielded (sch pas-32_inductor_pairs.kicad_sch)
+                            L2 shielding = unshielded (sch pas-32_inductor_pairs.kicad_sch)
+                            positions = pad edge to pad edge (pcb pas-32_inductor_pairs.kicad_pcb)
+                            distance = at least 10 mm (derived PAS-32 default)
+                            fix: a shielded or moulded inductor, one of the two turned by 90 degrees, or more distance
+```
 
 ### `pas-32_stray_fields`
 

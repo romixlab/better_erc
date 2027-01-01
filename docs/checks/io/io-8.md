@@ -113,6 +113,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: an external pull-up to the reader's IO rail, or the internal one in the firmware's pin setup and the programmer report
 ```
 
-IO-8 also fires on the test schematics of other checks: `boot-10_fpga_configuration_pins`, `boot-1_floating_boot_pin`, `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `err-1_errata_in_the_circuit`, `io-13_pulled_into_reset`, `io-1_drive_sources`, `logic-7_flags_and_coils`, `logic-7_mcu_open_drain_receiver`, `logic-7_open_drain`, `mux-4_reset_pin_as_gpio`, `short-3_branches`, `short-3_closed_buttons`, `test-6_bring_up_nets`.
+IO-8 also fires on the test schematics of other checks: `bat-8_fixed_battery`, `boot-10_fpga_configuration_pins`, `boot-13_processor_only_reset`, `boot-1_floating_boot_pin`, `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `err-1_errata_in_the_circuit`, `io-13_pulled_into_reset`, `io-1_drive_sources`, `logic-7_flags_and_coils`, `logic-7_mcu_open_drain_receiver`, `logic-7_open_drain`, `mux-4_reset_pin_as_gpio`, `short-3_branches`, `short-3_closed_buttons`, `test-6_bring_up_nets`.
 
 <!-- berc:generated-end -->
