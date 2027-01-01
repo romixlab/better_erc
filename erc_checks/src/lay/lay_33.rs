@@ -167,7 +167,7 @@ fn exposed_numbers(cx: &Ctx, part: PartId, name: &str) -> BTreeSet<String> {
 
 /// The exposed pads of a part: the solder pads on its own side that carry their number, or that the board marks as a
 /// heat sink
-fn pads_of(cx: &Ctx, layout: &Layout, part: PartId) -> Vec<PadId> {
+pub(super) fn exposed_pads_of(cx: &Ctx, layout: &Layout, part: PartId) -> Vec<PadId> {
     let mut out = Vec::new();
     for f in layout.footprints.iter().filter(|f| f.part == Some(part)) {
         let numbers = exposed_numbers(cx, part, &f.lib_id);
@@ -481,7 +481,7 @@ impl Check for Lay33 {
         let layout = board.layout();
         let mut out = Vec::new();
         for part in cx.components().filter(|p| cx.fitted(*p)) {
-            let pads = pads_of(cx, layout, part);
+            let pads = exposed_pads_of(cx, layout, part);
             if pads.is_empty() {
                 continue;
             }
