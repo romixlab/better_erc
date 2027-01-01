@@ -1,0 +1,11 @@
+[docs]
+11599 = "STMicroelectronics DVIULC6-4SC6, Doc ID 11599 Rev 4, September 2012"
+
+[[part]]
+name = "DVIULC6-4"
+match = ["DVIULC6-4*"]
+
+[part.rail_clamps]
+supply = "VBUS"
+lines = ["I/O1", "I/O2", "I/O3", "I/O4"]
+doc = "11599 figure 1 p. 2"

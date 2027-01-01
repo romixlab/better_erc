@@ -445,6 +445,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/nexperia/pmeg60t30elr.toml"),
     ),
     (
+        "nexperia/prtr5v0u2x.toml",
+        include_str!("../../parts/nexperia/prtr5v0u2x.toml"),
+    ),
+    (
         "nexperia/psmn4r8-100bse.toml",
         include_str!("../../parts/nexperia/psmn4r8-100bse.toml"),
     ),
@@ -611,6 +615,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "slkor/slmt330v3cp.toml",
         include_str!("../../parts/slkor/slmt330v3cp.toml"),
+    ),
+    (
+        "st/dviulc6-4.toml",
+        include_str!("../../parts/st/dviulc6-4.toml"),
     ),
     ("st/lm358.toml", include_str!("../../parts/st/lm358.toml")),
     (
@@ -840,6 +848,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "st/stm32wb5mmg.toml",
         include_str!("../../parts/st/stm32wb5mmg.toml"),
+    ),
+    (
+        "st/usblc6-2.toml",
+        include_str!("../../parts/st/usblc6-2.toml"),
     ),
     (
         "taiwan-semi/ss3xlw.toml",

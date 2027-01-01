@@ -1,0 +1,11 @@
+[docs]
+PRTR5V0U2X = "Nexperia PRTR5V0U2X, 1 April 2023"
+
+[[part]]
+name = "PRTR5V0U2X"
+match = ["PRTR5V0U2X*"]
+
+[part.rail_clamps]
+supply = "VCC"
+lines = ["I/O 1", "I/O 2"]
+doc = "PRTR5V0U2X table 2 p. 2"

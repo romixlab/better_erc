@@ -490,6 +490,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="hs-14" class="berc-in-progress"></a>🛑 `HS-14` DisplayPort AUX, HPD or DP_PWR wired wrong · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-14.md) <!-- 21 Oct 2026 -->
 - <a id="hs-15" class="berc-in-progress"></a>🛑 `HS-15` Series part on a MIPI DSI or CSI lane · impl: easy (netlist) · [📖](checks/hs/hs-15.md) <!-- 21 Oct 2026 -->
 - <a id="hs-16" class="berc-in-progress"></a>🛑 `HS-16` Reference clock termination wrong for the receiver · impl: hard (NET-7, NET-10) · [📖](checks/hs/hs-16.md) <!-- 21 Oct 2026 -->
+- <a id="hs-17" class="berc-in-progress"></a>⚠️ `HS-17` ESD array supplied below its lines · impl: mid (NET-5, NET-7, NET-10) · [📖](checks/hs/hs-17.md) <!-- 1 Jan 2027 -->
 
 ### 📡 RF - RF
 - <a id="rf-1" class="berc-done"></a>⚠️ `RF-1` RF port without a tuning network · impl: mid (NET-7) · [📖](checks/rf/rf-1.md) <!-- CHK-72 -->
