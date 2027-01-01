@@ -27,6 +27,8 @@
 | The straps say self-powered, but the hub and the VBUS of its ports have only the VBUS of the host | warning |
 | The straps say bus-powered, but the supply comes from a battery or a supply jack | warning |
 | A port's strap offers charging behind a power switch that gives less than the 1.5 A it needs | warning |
+| An unused port has a pull-up on one data line only | warning |
+| The port power output of the hub is active high, but the enable of the port's power switch is active low | error |
 
 **Why it matters.** Hubs read their straps once at reset and then behave accordingly. A pin with no pull inside and none outside reads at random, and the hub may wait for a controller or an EEPROM that is not there. With VBUS detect tied high, the hub signals a connection without a host, and the host can no longer reset it by switching VBUS. Wrong non-removable straps give the host a false description of the ports, which also counts in USB compliance tests.
 
@@ -38,13 +40,15 @@ The host plans its power by what the hub reports. A self-powered hub may give 50
 
 - The power mode is compared with the supply only while the hub reads its straps. The supply is followed back through regulators and power switches. Another connector, a diode or a switch on the way leaves it unjudged.
 - A pull-up turns a port off if it is on both data lines and is 2 kΩ or more: a device's own pull-up is 1.5 kΩ, on one line.
+- A port with nothing but resistors on its data lines is unused. Only pull-ups on both lines turn it off, so one alone leaves it on.
+- The level that turns a power switch on comes from the circuit in its part data. Two versions of a switch often differ in that level alone, and the pin has the same name in both. If the pin name states the level, `LOGIC-8` compares it.
 - The current of a power switch is the lower of its rating and the limit set by its resistor, both from the part data. A switch without either is not judged.
 
 A hub that waits for a controller is `BOOT-8`.
 
 **Fix.** Wire each strap per the datasheet for the intended mode, and VBUS detect from the upstream VBUS through the datasheet's divider. Soldered devices belong on the first ports, because the straps count from port 1.
 
-**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0], PRT_DIS, BC_EN), §3.3.1, §4.1 (1.5 A), table 5-1 and §5.1.7 (100 mA and 500 mA); USB2514B hardware design checklist DS00004541A, §5.1 and §8.
+**References.** USB251xB datasheet DS00001692E, table 3-2 (VBUS_DET, NON_REM[1:0], PRT_DIS, BC_EN), §3.3 (active levels), §3.3.1, §4.1 (1.5 A), table 5-1 and §5.1.7 (100 mA and 500 mA); USB2514B hardware design checklist DS00004541A, §5.1 and §8.
 
 <!-- berc:generated (written by `just book`) -->
 

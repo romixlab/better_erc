@@ -1176,6 +1176,9 @@ pub struct UsbHub {
     pub lines_high_disable: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub charging: Option<HubCharging>,
+    /// The output of each port that is high to turn its VBUS on, port 1 first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub power_when_high: Vec<String>,
     pub doc: String,
 }
 

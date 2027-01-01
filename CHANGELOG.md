@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An FPGA clock on a pin that is no clock input, or on the N side alone, is reported (CLK-21).
 - A spread-spectrum clock into an input whose maker forbids one is reported (CLK-22).
 - An ESD array whose supply pin is on a rail below its lines is reported (HS-17).
+- USB-14 reports a hub port disabled by one data line only, and a port switch with the wrong enable level.
 
 ## [0.37.0] - 2026-12-31
 

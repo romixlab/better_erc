@@ -954,6 +954,12 @@ impl Problems<'_> {
             }
             self.doc("usb_hub.charging", &charging.doc);
         }
+        if !hub.power_when_high.is_empty() {
+            self.names("usb_hub.power_when_high", &hub.power_when_high);
+            if hub.power_when_high.len() != hub.ports.len() {
+                self.add("usb_hub.power_when_high", "not one for each port");
+            }
+        }
         self.names(
             "usb_hub.vbus_detect",
             std::slice::from_ref(&hub.vbus_detect),
@@ -1938,6 +1944,7 @@ straps_when_low = "SEL0"
 non_removable = ["NR0"]
 bus_powered_when_high = "SEL1"
 charging = { pins = ["BC1", "BC2"], amps = 1.5, doc = "DS1 table 9 p. 13" }
+power_when_high = ["PWR1", "PWR2"]
 doc = "DS1 table 9 p. 13"
 
 [[part.required]]"#;
@@ -1960,6 +1967,11 @@ doc = "DS1 table 9 p. 13"
                 "usb_hub.bus_powered_when_high",
             ),
             ("[\"BC1\", \"BC2\"]", "[\"BC1\"]", "usb_hub.charging.pins"),
+            (
+                "[\"PWR1\", \"PWR2\"]",
+                "[\"PWR1\"]",
+                "usb_hub.power_when_high",
+            ),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
             assert_eq!(entries, 0, "{key}");

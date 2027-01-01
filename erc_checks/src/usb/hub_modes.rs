@@ -6,9 +6,10 @@ use crate::boot::boot_pins::{Level, level};
 use crate::meta::Severity;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::inner::{Kind, When};
 use erc_analysis::feed::{Link, LinkKind};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::named_pins;
+use erc_analysis::pins::{PinUse, named_pins};
 use erc_model::class::ConnectorKind;
 use erc_model::part_data::PartEntry;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
@@ -245,6 +246,144 @@ pub(super) fn disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
             .fix("no pull-ups at the data lines of a port in use")
             .build(),
     )
+}
+
+/// The unused ports with a pull-up on one data line alone: the hub turns a port off only when both are high
+pub(super) fn half_disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
+    if !hub.data.lines_high_disable || !hub.reads_straps(cx) {
+        return None;
+    }
+    let b = cx.board();
+    let (mut pulled, mut open) = (Vec::new(), Vec::new());
+    for names in &hub.data.ports {
+        let [one, other] = named_pins(cx.view(), hub.part, names)[..] else {
+            continue;
+        };
+        if !is_unused(cx, hub, one) || !is_unused(cx, hub, other) {
+            continue;
+        }
+        let held = |pin: PinId| b.pin(pin).net.map(|net| level(cx, net)).unwrap_or_default();
+        let (first, second) = (held(one), held(other));
+        match (first.up.is_empty(), second.up.is_empty()) {
+            (false, true) if first.down.is_empty() => {
+                pulled.push(one);
+                open.push(other);
+            }
+            (true, false) if second.down.is_empty() => {
+                pulled.push(other);
+                open.push(one);
+            }
+            _ => {}
+        }
+    }
+    if pulled.is_empty() {
+        return None;
+    }
+    let name = &b.part(hub.part).designator;
+    Some(
+        hub.finding(cx, "half disabled")
+            .severity(Severity::Warning)
+            .related_pins(pulled.iter().chain(&open).copied())
+            .message(format!(
+                "{} of {name} has a pull-up on an unused port, but {} has none: {name} turns a port off only when \
+                 both lines are high, so the port stays on and may report a device that is not there",
+                pin_list(cx, &pulled),
+                pin_list(cx, &open)
+            ))
+            .fix("the same pull-up at both data lines of the port")
+            .build(),
+    )
+}
+
+/// Whether nothing but resistors and test points is on a data line
+fn is_unused(cx: &Ctx, hub: &Hub, line: PinId) -> bool {
+    let b = cx.board();
+    b.pin(line).net.is_none_or(|net| {
+        net_pins(b, net).all(|pin| {
+            let part = b.pin(pin).part;
+            let class = cx.classes().get(part);
+            part == hub.part
+                || !cx.fitted(part)
+                || class.is_resistor()
+                || class == PartClass::TestPoint
+        })
+    })
+}
+
+/// The power switches that turn on with a low level at the hub's output, which is high to turn a port on. Only a
+/// switch whose part data tells, and whose pin name does not: `LOGIC-8` compares the names.
+pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
+    let b = cx.board();
+    let mut outputs = Vec::new();
+    let mut enables = BTreeSet::new();
+    for output in hub
+        .data
+        .power_when_high
+        .iter()
+        .filter_map(|name| hub.pin(cx, name))
+    {
+        let Some(net) = b.pin(output).net.filter(|n| !cx.power().is_power_net(*n)) else {
+            continue;
+        };
+        let low: Vec<PinId> = crate::conn::protect::joined(cx, net, f64::INFINITY)
+            .into_keys()
+            .flat_map(|net| net_pins(b, net))
+            .filter(|pin| cx.fitted(b.pin(*pin).part) && turns_on_when_low(cx, *pin))
+            .collect();
+        if !low.is_empty() {
+            outputs.push(output);
+            enables.extend(low);
+        }
+    }
+    let first = *enables.first()?;
+    let name = &b.part(hub.part).designator;
+    let pins: Vec<PinId> = enables.into_iter().collect();
+    let entry = cx.part_data().get(b.pin(first).part)?;
+    Some(
+        hub.finding(cx, "switch polarity")
+            .related_pins(outputs.iter().chain(&pins).copied())
+            .message(format!(
+                "{name} drives {} high to turn a port on, but {} turns its switch on with a low level: the port has \
+                 VBUS only while the hub wants it off",
+                pin_list(cx, &outputs),
+                pin_list(cx, &pins)
+            ))
+            .fact(
+                format!("{} turns the switch on", b.pin_name(first)),
+                "when low",
+                Provenance::PartDb {
+                    file: entry.file.clone(),
+                    entry: entry.entry.clone(),
+                },
+            )
+            .fix("the version of the switch with an active-high enable")
+            .build(),
+    )
+}
+
+/// Whether the circuit of the pin's part closes its contacts while the pin is low, and the pin's name does not say so
+fn turns_on_when_low(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    let named_low = cx.pins().what(pin) == Some(PinUse::Enable { active_low: true });
+    let graph = cx.conduction();
+    let levels: BTreeSet<bool> = graph
+        .inner
+        .edges
+        .iter()
+        .filter(|(i, inner)| graph.edges[**i].part == part && inner.kind == Kind::Contact)
+        .filter_map(|(_, inner)| level_wanted(&inner.when, pin))
+        .collect();
+    !named_low && levels == BTreeSet::from([false])
+}
+
+/// The level at `pin` that a condition needs, if it names the pin and holds only with it
+fn level_wanted(when: &When, pin: PinId) -> Option<bool> {
+    match when {
+        When::High(p) if *p == pin => Some(true),
+        When::Low(p) if *p == pin => Some(false),
+        When::All(terms) => terms.iter().find_map(|term| level_wanted(term, pin)),
+        _ => None,
+    }
 }
 
 /// The ports that their straps let charge a device, each behind a power switch that gives less than the hub asks for

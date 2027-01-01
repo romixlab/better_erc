@@ -620,6 +620,7 @@ Each `[[part.io_bank]]` table names the general I/O pins that one supply feeds. 
 | `bus_powered_when_high` | The pin of `mode` that selects bus-powered operation when it is high and self-powered operation when it is low, while the hub reads its straps |
 | `lines_high_disable` | `true` if pull-ups on both data lines of a port turn the port off at reset, while the hub reads its straps |
 | `charging` | The straps that let a port charge a device: `pins`, one for each port and on when high, `amps`, the current that VBUS of such a port has to give, and `doc` |
+| `power_when_high` | The output of each port that is high to turn its VBUS on, port 1 first. Leave it out for a hub whose output has a selectable level |
 
 ## ROM bootloader interfaces
 
