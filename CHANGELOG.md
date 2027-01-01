@@ -19,6 +19,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LIB-32 reports a variant whose symbol has its functions on other pads than the base symbol (LIB-32).
 - KiCad's pin maps are read: a part's pins have the numbers of their pads (IMP-13, LIB-16).
 - LIB-16 reports two nets that a pin map sends to one pad, and map entries without a pin (LIB-16).
+- LIB-11 reports an N-channel or NPN symbol for a P-channel or PNP part, and the reverse (LIB-11).
+- A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
 
 ### Fixed
 

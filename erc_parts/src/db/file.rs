@@ -1623,6 +1623,10 @@ doc = "DS1 p. 10"
         let entries = read("ex.toml", &with("load switch"), &mut errors);
         assert_eq!(errors, []);
         assert_eq!(entries[0].data.class, Some(PartClass::LoadSwitch));
+        let entries = read("ex.toml", &with("P-channel MOSFET"), &mut errors);
+        assert_eq!(errors, []);
+        let class = entries[0].data.class.map(PartClass::describe);
+        assert_eq!(class.as_deref(), Some("P-channel MOSFET"));
         let (entries, errors) = errors_of(&with("switch for loads"));
         assert_eq!(entries, 0);
         assert!(

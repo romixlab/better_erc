@@ -4,6 +4,7 @@
 [[part]]
 name = "2N7002E (onsemi)"
 match = ["2N7002ET*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 60.0, doc = "2N7002E-D p. 1" }

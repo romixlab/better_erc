@@ -4,6 +4,7 @@ DS30144 = "Diodes Incorporated BSS138, BSS138Q, DS30144 Rev. 25"
 [[part]]
 name = "BSS138 (Diodes)"
 match = ["BSS138-7*", "BSS138-13*", "BSS138Q-*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 50.0, doc = "DS30144 p. 2" }
