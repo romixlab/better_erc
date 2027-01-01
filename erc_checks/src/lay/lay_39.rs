@@ -1,7 +1,7 @@
 //! `LAY-39` Connector faces into the board
 
 use super::NM_PER_MM;
-use super::lay_6_marks::{fab_box, polyline};
+use super::lay_6_marks::{box_on, fab_box, polyline};
 use crate::conn::conn_1::external;
 use crate::conn::connectors;
 use crate::meta::*;
@@ -12,7 +12,7 @@ use erc_analysis::board::rim::Rim;
 use erc_model::class::ConnectorKind;
 use erc_model::footprint::rotate;
 use erc_model::geometry::Rect;
-use erc_model::layout::{BoardData, Footprint, Layout, Pt, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pt, Side};
 use erc_model::{PartClass, PartId, Provenance};
 
 pub struct Lay39;
@@ -76,7 +76,7 @@ struct Facing {
     way: (f64, f64),
     /// From `from` to where the board should end: the edge that the footprint draws, or the front of the body, nm
     front: f64,
-    /// `front` is a line or a body, not the place of a text near the edge
+    /// `front` is a line or a body, not the place of a text near the edge or the courtyard around the body
     is_exact: bool,
     source: Provenance,
 }
@@ -98,7 +98,8 @@ fn along(from: Pt, way: (f64, f64), p: Pt) -> f64 {
     (p.x - from.x) as f64 * way.0 + (p.y - from.y) as f64 * way.1
 }
 
-/// The facing that the project states, up to the front of the body the fab layer draws, else to the outermost pad
+/// The facing that the project states, up to the front of the body that the fab layer draws, else of the courtyard
+/// around it. `None` for a footprint without both: the pads do not say where the body ends.
 fn stated(
     layout: &Layout,
     footprint: &Footprint,
@@ -125,20 +126,18 @@ fn stated(
         turned.y as f64 / UNIT_NM as f64,
     );
     let from = middle(pads_box(layout, footprint)?);
-    let corners = match fab_box(footprint) {
-        Some(body) => [
-            body.min,
-            Pt::new(body.max.x, body.min.y),
-            body.max,
-            Pt::new(body.min.x, body.max.y),
-        ]
-        .map(|p| {
-            let p = rotate(p, footprint.rotation);
-            Pt::new(p.x + footprint.at.x, p.y + footprint.at.y)
-        })
-        .to_vec(),
-        None => footprint.pads.iter().map(|id| layout.pad(*id).at).collect(),
-    };
+    let fab = fab_box(footprint);
+    let body = fab.or_else(|| box_on(footprint, LayerKind::Courtyard))?;
+    let corners = [
+        body.min,
+        Pt::new(body.max.x, body.min.y),
+        body.max,
+        Pt::new(body.min.x, body.max.y),
+    ]
+    .map(|p| {
+        let p = rotate(p, footprint.rotation);
+        Pt::new(p.x + footprint.at.x, p.y + footprint.at.y)
+    });
     let front = corners
         .into_iter()
         .map(|p| along(from, way, p))
@@ -147,7 +146,7 @@ fn stated(
         from,
         way,
         front,
-        is_exact: true,
+        is_exact: fab.is_some(),
         source,
     })
 }
@@ -280,6 +279,7 @@ impl Check for Lay39 {
         let b = cx.board();
         let mut out = Vec::new();
         let mut unknown: Vec<&str> = Vec::new();
+        let mut bodiless: Vec<&str> = Vec::new();
         for connector in connectors(cx) {
             if !external(cx, connector) {
                 continue;
@@ -302,6 +302,7 @@ impl Check for Lay39 {
             };
             match facing {
                 Some(facing) => out.extend(judge(cx, connector, &rim, &facing)),
+                None if opening.is_some() => bodiless.push(name),
                 None if is_side_entry(footprint) => unknown.push(name),
                 None => {}
             }
@@ -313,11 +314,19 @@ impl Check for Lay39 {
                 if unknown.len() == 1 { "opens" } else { "open" },
             ));
         }
+        if !bodiless.is_empty() {
+            cx.note(format!(
+                "LAY-39 does not know where the body of {} ends: the footprint draws no outline on the fab or the \
+                 courtyard layer",
+                first_of(&bodiless, NAMES_MAX),
+            ));
+        }
         out
     }
 }
 
-/// The finding for a connector with too much board in front of it
+/// The finding for a connector with too much board in front of it. An opening narrower than `reach` is no edge for
+/// certain: a plug does not fit in, but a milled gap may end the board. What rests on one is a candidate.
 fn judge(cx: &Ctx, connector: PartId, rim: &Rim, facing: &Facing) -> Option<Finding> {
     let b = cx.board();
     let layout = b.layout.as_ref()?;
@@ -325,8 +334,15 @@ fn judge(cx: &Ctx, connector: PartId, rim: &Rim, facing: &Facing) -> Option<Find
         cx.param(&META, "slack") * NM_PER_MM,
         cx.param(&META, "reach") * NM_PER_MM,
     );
-    let ahead = rim.ahead(facing.from, facing.way)?;
-    let behind = rim.ahead(facing.from, (-facing.way.0, -facing.way.1))?;
+    let back = (-facing.way.0, -facing.way.1);
+    let (first, last) = (
+        rim.ahead(facing.from, facing.way)?,
+        rim.ahead_over(facing.from, facing.way, reach)?,
+    );
+    let behind = rim.ahead_over(facing.from, back, reach)?;
+    let turned = |ahead: f64| ahead - facing.front > reach && ahead > behind;
+    let is_sure = turned(first);
+    let ahead = if is_sure { first } else { last };
     let excess = ahead - facing.front;
     if excess <= slack {
         return None;
@@ -340,18 +356,23 @@ fn judge(cx: &Ctx, connector: PartId, rim: &Rim, facing: &Facing) -> Option<Find
             kind: Some(ConnectorKind::Card)
         }
     );
-    let is_turned = excess > reach && ahead > behind;
+    let is_turned = turned(ahead);
     if !is_turned && !facing.is_exact {
         return None;
     }
+    let over = if ahead > first {
+        " past a narrow opening"
+    } else {
+        ""
+    };
     let message = if is_turned {
         format!(
-            "{name} opens into the board: {} of board in front of it, and the edge behind it is nearer",
+            "{name} opens into the board: {} of board in front of it{over}, and the edge behind it is nearer",
             mm(excess)
         )
     } else {
         format!(
-            "{name} stands {} back from the edge of the board it opens to: the plug may hit the board",
+            "{name} stands {} back from the edge of the board it opens to{over}: the plug may hit the board",
             mm(excess)
         )
     };
@@ -368,7 +389,7 @@ fn judge(cx: &Ctx, connector: PartId, rim: &Rim, facing: &Facing) -> Option<Find
         .fact("opening", compass(facing.way), facing.source.clone())
         .fact(limit, mm(value), cx.param_source(&META, limit))
         .fix("turn the connector so that its opening is at the edge of the board, or move it to the edge");
-    Some(if is_turned && !is_card {
+    Some(if is_sure && !is_card {
         finding.build()
     } else {
         finding.candidate().build()
@@ -394,7 +415,7 @@ inventory::submit!(Registered(&Lay39));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::fingerprints;
+    use crate::testing::{fingerprints, report_with, with_project};
 
     // J2 and J6 (on the back) are turned by 180°, and J5, on the back too, opens into the board by the project file. J3
     // stands 3 mm back from the edge, and J7 is a card socket that opens into the board: candidates. Right: J1 at the
@@ -410,5 +431,22 @@ mod tests {
             "LAY-39:part J7",
         ];
         assert_eq!(found, wanted);
+    }
+
+    // J1 opens into the board with a slot of 1 mm in front of it. J2 stands 6 mm back from the edge with such a slot
+    // behind it. Both are candidates, no errors. J3 is right: its footprint has no fab layer, and its courtyard ends at
+    // the edge. J4 has neither, so nothing is said of it but a note.
+    #[test]
+    fn slots_and_bodies_that_are_not_drawn() {
+        const SLOTS: &str = "lay-39_narrow_slots";
+        let report = report_with(&super::Lay39, SLOTS, &with_project(SLOTS));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let listed = report.candidates.iter().map(|f| f.fingerprint_names());
+        let listed: Vec<&str> = listed.collect();
+        assert_eq!(listed, ["LAY-39:part J1", "LAY-39:part J2"]);
+        let notes: Vec<&str> = report.notes.iter().map(|n| n.message.as_str()).collect();
+        let said = |part: &str| notes.iter().any(|n| n.contains(&format!("body of {part} ends")));
+        assert!(said("J4"), "{notes:?}");
+        assert!(!said("J3"), "{notes:?}");
     }
 }
