@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `LVL-5` and `LVL-11` count a pull inside the listening part with its value from the part data.
+- `LOGIC-8` reads active levels from part data, such as a hub port enable on an active-low switch.
 - Part data states the active level of a control or status signal whose name does not show it (`active`).
 - Part data gives the ROM bootloader pins of 37 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
 - `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
