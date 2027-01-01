@@ -11,6 +11,7 @@ vin_abs_max = { max = 20.0, doc = "SLUSBL4D table 5.1 p. 4" }
 
 [part.gate_driver]
 outputs = ["HO", "LO"]
+on_high = ["HI", "LI"]
 doc = "SLUSBL4D table 4-1 p. 3"
 
 [[part.gate_driver.bootstrap]]

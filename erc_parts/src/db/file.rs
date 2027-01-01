@@ -1338,6 +1338,11 @@ impl Problems<'_> {
     /// Named outputs, and a named pin at each end of a bootstrap capacitor
     fn gate_driver(&mut self, key: &str, driver: &GateDriver) {
         self.names(&format!("{key}.outputs"), &driver.outputs);
+        for (list, names) in [("on_high", &driver.on_high), ("on_low", &driver.on_low)] {
+            if names.iter().any(|name| name.trim().is_empty()) {
+                self.add(format!("{key}.{list}"), "a pin name is empty");
+            }
+        }
         for (i, bootstrap) in driver.bootstraps.iter().enumerate() {
             let key = format!("{key}.bootstrap[{i}]");
             for (end, name) in [("pin", &bootstrap.pin), ("switch", &bootstrap.switch)] {

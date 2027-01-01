@@ -10,4 +10,6 @@ vin_abs_max = { max = 20.0, doc = "SLUSBQ0C table 8.1 p. 4" }
 
 [part.gate_driver]
 outputs = ["OUT"]
+on_high = ["IN+"]
+on_low = ["IN-"]
 doc = "SLUSBQ0C p. 4"

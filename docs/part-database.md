@@ -625,6 +625,7 @@ doc = "ER1234 section 2.3 p. 7"
 ```toml
 [part.gate_driver]
 outputs = ["HO", "LO"]
+on_high = ["HI", "LI"]
 doc = "DS7890 table 1 p. 3"
 
 [[part.gate_driver.bootstrap]]
@@ -633,6 +634,8 @@ switch = "HS"
 diode = "external"
 doc = "DS7890 section 8.2 p. 13"
 ```
+
+`on_high` and `on_low` name the inputs that turn an output on while high, and while low. A driver with one of each for the same output, as the UCC27517A with IN+ and IN-, lists both.
 
 Each `[[part.gate_driver.bootstrap]]` table describes one high side that runs from a bootstrap capacitor:
 

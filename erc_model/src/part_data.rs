@@ -764,6 +764,12 @@ pub struct BootstrapSupply {
 pub struct GateDriver {
     /// The output pins that drive a gate, by name
     pub outputs: Vec<String>,
+    /// The input pins that turn an output on while high, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_high: Vec<String>,
+    /// The input pins that turn an output on while low, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_low: Vec<String>,
     /// One for each high side that needs a bootstrap capacitor
     #[serde(default, rename = "bootstrap", skip_serializing_if = "Vec::is_empty")]
     pub bootstraps: Vec<BootstrapSupply>,

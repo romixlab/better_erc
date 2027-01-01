@@ -11,6 +11,7 @@ vin_abs_max = { max = 18.0, doc = "SNVS477C table 6.1 p. 4" }
 
 [part.gate_driver]
 outputs = ["LO", "HO"]
+on_high = ["LI", "HI"]
 doc = "SNVS477C p. 3"
 
 [[part.gate_driver.bootstrap]]
