@@ -30,6 +30,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `IO-19` takes the edge limit at the supply voltage of the input, not the highest one.
 - `LIB-11` does not read `N and P-Channel` as a P-channel part.
 - `LIB-32` is silent on functions that moved to a pad on the same net.
 - `RAIL-15` and `IO-3` count the level of an enable from the own ground pin of the part.

@@ -28,8 +28,8 @@ doc = "SCLSA24 p. 6"
 
 [[part.pin]]
 names = ["SER", "SRCLK", "RCLK", "SRCLR", "OE"]
-edge_rate_max = 50e-9
-doc = "SCLSA24 recommended operating conditions p. 5, 20 ns/V from 3.6 V"
+edge_rates = [{ from = 1.5, rate = 50e-9 }, { from = 3.6, rate = 20e-9 }]
+doc = "SCLSA24 recommended operating conditions p. 5"
 
 [[part.pin]]
 names = ["QA", "QB", "QC", "QD", "QE", "QF", "QG", "QH"]

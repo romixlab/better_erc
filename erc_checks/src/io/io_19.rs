@@ -7,6 +7,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
+use erc_model::part_data::PinData;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
 
@@ -123,6 +124,19 @@ fn line(cx: &Ctx, net: NetId) -> Option<Line> {
     (rc && !(out.low && out.high)).then_some(out)
 }
 
+/// The slowest edge that an input takes at its supply voltage, seconds per volt. With an unknown supply it is the
+/// highest limit, and between two rows of the datasheet that of the lower supply, which allows more.
+fn rate_max(data: &PinData, supply: Option<f64>) -> Option<f64> {
+    let rows = &data.edge_rates;
+    let at_supply = supply.and_then(|volts| {
+        let row = rows.iter().rev().find(|row| row.from <= volts);
+        row.or(rows.first()).map(|row| row.rate)
+    });
+    data.edge_rate_max
+        .or(at_supply)
+        .or_else(|| rows.iter().map(|row| row.rate).reduce(f64::max))
+}
+
 /// An input whose limit the edge passes
 struct Slow {
     pin: PinId,
@@ -135,7 +149,7 @@ struct Slow {
 /// Whether the edge of `line` is too slow for `pin`; `None` where it is not, or where the datasheet gives no limit
 fn slow(cx: &Ctx, pin: PinId, line: &Line) -> Option<Slow> {
     let (data, source) = pin_data(cx, pin, |d| {
-        d.edge_time_max.is_some() || d.edge_rate_max.is_some()
+        d.edge_time_max.is_some() || d.edge_rate_max.is_some() || !d.edge_rates.is_empty()
     })?;
     let seconds = line.seconds();
     let of_time = data
@@ -143,9 +157,9 @@ fn slow(cx: &Ctx, pin: PinId, line: &Line) -> Option<Slow> {
         .filter(|max| seconds > *max)
         .map(|max| (time(seconds), time(max)));
     let of_rate = || {
-        let max = data.edge_rate_max?;
         let own = cx.pins().get(pin)?.supply.as_ref();
         let own = own.and_then(|s| cx.power_tree().volts(s.value));
+        let max = rate_max(data, own)?;
         // The larger swing is the faster edge
         let volts = own.into_iter().chain(line.volts).reduce(f64::max)?;
         let rate = seconds / (MIDDLE_SHARE * volts);
@@ -244,6 +258,7 @@ inventory::submit!(Registered(&Io19));
 #[cfg(test)]
 mod tests {
     use crate::Severity;
+    use erc_model::part_data::{EdgeRate, PinData};
 
     #[test]
     fn slow_edges() {
@@ -271,6 +286,42 @@ mod tests {
             "{found:?}"
         );
         assert_eq!(found.len(), 3, "{found:?}");
+    }
+
+    /// R5 (33 Ω) with 680 pF makes an edge of 14 ns per volt at U7 (1G08 on 3.3 V), which takes 10 ns per volt there and
+    /// 20 at 2.5 V
+    #[test]
+    fn the_limit_is_that_of_the_supply() {
+        let sheet = include_str!("../../../test_schematics/sources/io-19_slow_edges.kicad_sch");
+        let changed = sheet.replace(r#""Value" "10p""#, r#""Value" "680p""#);
+        assert_ne!(changed, sheet);
+        let report = crate::testing::report_of(&super::Io19, &changed);
+        let found = report
+            .findings
+            .iter()
+            .find(|f| f.fingerprint_names() == "IO-19:net /FAST|pin U7.1")
+            .expect("the edge is slower than the limit at 3.3 V");
+        assert!(found.message.contains("10 ns per volt at most"), "{}", found.message);
+    }
+
+    #[test]
+    fn limits_by_supply() {
+        let row = |from, rate| EdgeRate { from, rate };
+        let data = PinData {
+            edge_rates: vec![row(1.65, 20e-9), row(3.0, 10e-9), row(4.5, 5e-9)],
+            ..PinData::default()
+        };
+        for (supply, rate) in [
+            (Some(2.5), 20e-9),
+            (Some(2.85), 20e-9),
+            (Some(3.3), 10e-9),
+            (Some(5.0), 5e-9),
+            (Some(1.2), 20e-9),
+            (None, 20e-9),
+        ] {
+            assert_eq!(super::rate_max(&data, supply), Some(rate), "{supply:?}");
+        }
+        assert_eq!(super::rate_max(&PinData::default(), Some(3.3)), None);
     }
 
     #[test]
