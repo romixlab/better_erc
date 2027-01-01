@@ -20,6 +20,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-30: a protection part after the protected part, on a branch or far from its connector (LAY-30).
 - LAY-42: a clock or another fast net close beside a line that leaves the board without a filter (LAY-42).
+- LAY-39: a connector whose opening points into the board or stands back from its edge (LAY-39).
+- Project file: `opening` under `[connectors]` states the side the plug goes in at (LAY-39).
 - Board copper: tracks that run over each other on neighbouring layers, and the distance to the board edge (NET-38).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 

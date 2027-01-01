@@ -8,15 +8,15 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The connectors with a side entry, the way their opening points, and the board edge.
+**Looks at.** The connectors that a cable or a plug goes into, the way their opening points, and the edge of the board with its cutouts.
 
-**What it catches.** A connector whose opening points into the board, or that sits too far from the edge for its plug.
+**What it catches.** A connector whose opening points into the board. A connector that sits too far from the edge for its plug is listed as a candidate.
 
 **Why it matters.** The cable cannot be plugged in. Nothing but the shape of the part shows it before the boards are there.
 
 **Example.** A USB-C socket is turned by 180°.
 
-**How to check.** Take the mating direction from the footprint's model or the part data. Look from the connector that way: the board has to end before the plug's body begins.
+**How to check.** The way a connector opens comes from `opening` in its table under `[connectors]` in the [project file](../../project-file.md), else from the footprint: many library footprints mark the edge of the board with the text "PCB Edge" and a line. Look from the connector that way: the board has to end at that line, or at the front of the body where the project file states the opening. An error needs more than `reach` of board in front of the connector and less board behind it than in front. Any other connector with more than `slack` of board in front is a candidate, and so is a card socket, as a card may go in over the board. A text without a line gives the side but no exact edge, so only a turned connector is reported there. The 1 mm of `slack` and the 5 mm of `reach` are chosen values: the distance a plug needs is in the connector's datasheet. A note names the connectors with a side entry by their footprint's name and no known opening.
 
 **Fix.** Turn the connector, or move it to the edge.
 
