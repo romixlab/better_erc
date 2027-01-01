@@ -8,19 +8,19 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The fast nets (`NET-37`) and the edge of the plane beside each stretch of them.
+**Looks at.** The fast nets (`NET-37`), the way from one pad of each to the others, and how far the plane beside every stretch of it goes on to the left and the right of the track.
 
-**What it catches.** A clock or another fast net that runs along the edge of its reference plane or of the board.
+**What it catches.** A clock or another fast net that runs along the edge of its reference plane: at the edge of the board, or beside a large opening in the plane.
 
 **Why it matters.** Near the edge the field of the track is not held by the plane any more and leaks out. Long parallel runs there are a common cause of failed emission tests.
 
 **Example.** A 25 MHz clock runs for 40 mm at 0.6 mm from the edge of the board.
 
-**How to check.** Add up the length of each track that runs closer to the edge of its plane than a set distance. A track that only crosses the edge belongs to `LAY-26`. 2 mm is the limit of a commercial tool.
+**How to check.** Add up the length of each fast net that runs closer to the edge of its plane than `distance`, from the middle of the track. TI asks for 90 mil (2.286 mm) between high-speed differential pairs and the edge of the reference plane; that is the default for all fast nets. The edge is looked for at a right angle to the track, so a track that runs straight to a connector at the edge has none beside it. Where the plane goes on again within `opening`, such as behind the hole around a via or a pin, there is no edge. Where a plane on the other side of the track is at most three times as far away as the nearest, it has to end there too. A net is reported when more than `length` of it runs there. The 10 mm of `length` and the 5 mm of `opening` are chosen values. Two lines of a pair are one finding, with the length of the longer one. Zones count by their fill: a net beside a zone without a current fill is left out with a note. A track that crosses the edge or lies outside the plane belongs to `LAY-26`.
 
 **Fix.** Move the track inwards, or extend the plane with a row of ground vias along its edge.
 
-**References.** NEC EMIStream, design rule check ([necam.com](https://www.necam.com/en_US/docs/34901B6B-0047-4562-B236-8CDB173167E4.pdf)).
+**References.** TI SPRAAR7J, *High-Speed Interface Layout Guidelines*, section 3.2 ([ti.com](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf)); NEC EMIStream, design rule check, Traces Near Plane Edge ([necam.com](https://www.necam.com/en_US/docs/34901B6B-0047-4562-B236-8CDB173167E4.pdf)).
 
 <!-- berc:generated (written by `just book`) -->
 <!-- berc:generated-end -->

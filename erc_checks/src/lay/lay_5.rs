@@ -4,8 +4,10 @@ use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_analysis::board::copper::{Copper, Groups, Pour, is_teardrop, pad_copper};
+use erc_analysis::board::copper::{Area, Copper, Groups, Pour, is_teardrop, pad_copper};
+use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::board::holds;
+use erc_analysis::board::strips::{Reach, Squares};
 use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Pt, StackupRole};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -48,6 +50,13 @@ static META: CheckMeta = CheckMeta {
             default: 4.3,
             unit: "",
             doc: "relative permittivity of the board, where the stackup of the board file gives none",
+            choices: &[],
+        },
+        Param {
+            name: "strip",
+            default: 3.0,
+            unit: "mm",
+            doc: "the widest copper that counts as a strip, which needs vias of its own",
             choices: &[],
         },
     ],
@@ -251,6 +260,86 @@ fn widest_gap(layout: &Layout, pair: &Pair, spacing: f64) -> Option<Gap> {
     worst
 }
 
+/// Ground copper that hangs on the other layers at one end, or not at all
+struct Loose {
+    layer: Layer,
+    kind: Hanging,
+    /// Its far end, and how far that is from where it is tied; of a piece tied nowhere its middle and its longer side
+    reach: Reach,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Hanging {
+    /// A piece of a pour that nothing joins to the other layers
+    Nowhere,
+    /// A piece that is joined to them at one place
+    OnePlace,
+    /// A strip of a pour that reaches away from its last via
+    Strip,
+}
+
+/// The copper of a ground net that reaches farther than `allowed` nm from where it is tied to other layers: pieces of
+/// its pours tied at one place at most, and strips no wider than `strip`. Only fills are looked at.
+fn loose(board: &BoardCopper, id: NetId, name: &str, allowed: f64, strip: f64) -> Vec<Loose> {
+    let Some(net) = board.net(id).filter(|n| n.filled) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for layer in &board.layers {
+        let on: Vec<usize> = (0..board.pours.len())
+            .filter(|i| {
+                let pour = &board.pours[*i];
+                pour.layer.role == layer.role
+                    && pour.zone.net_name.as_deref() == Some(name)
+                    && !is_teardrop(pour.zone)
+            })
+            .collect();
+        let pours: Vec<&Pour> = on.iter().map(|i| &board.pours[*i]).collect();
+        let mut pieces: BTreeMap<usize, BTreeSet<usize>> = BTreeMap::new();
+        for (i, piece) in on.iter().zip(joined(&pours)) {
+            pieces.entry(piece).or_default().insert(*i);
+        }
+        for piece in pieces.values() {
+            let areas: Vec<&Area> = piece.iter().map(|i| &board.pours[*i].area).collect();
+            let Some(bbox) = areas.iter().map(|a| a.bbox()).reduce(Rect::union) else {
+                continue;
+            };
+            // No way in it is longer than this, unless it winds
+            let longer = bbox.width().max(bbox.height()) as f64;
+            if longer < allowed {
+                continue;
+            }
+            let hangs = |kind: Hanging, reach: Reach| Loose {
+                layer: layer.clone(),
+                kind,
+                reach,
+            };
+            let ties = board.ties(net, piece);
+            let Some(tied) = Rect::around(ties.iter().copied()) else {
+                let reach = Reach {
+                    at: bbox.center(),
+                    length: longer,
+                };
+                out.push(hangs(Hanging::Nowhere, reach));
+                continue;
+            };
+            let Some(squares) = Squares::of(&areas) else {
+                continue;
+            };
+            if (tied.width().max(tied.height()) as f64) <= strip {
+                let far = squares.farthest(&ties).filter(|r| r.length > allowed);
+                out.extend(far.map(|r| hangs(Hanging::OnePlace, r)));
+                continue;
+            }
+            let strips = squares.strips(&ties, strip).unwrap_or_default();
+            let long = strips.into_iter().filter(|r| r.length > allowed);
+            out.extend(long.map(|r| hangs(Hanging::Strip, r)));
+        }
+    }
+    out.sort_by(|a, b| b.reach.length.total_cmp(&a.reach.length));
+    out
+}
+
 /// The permittivity the wavelength is taken with: the highest of the stackup's, else the setting, and its source
 fn epsilon(cx: &Ctx, layout: &Layout) -> (f64, Provenance) {
     let stated = layout
@@ -282,8 +371,10 @@ impl Check for Lay5 {
     /// For each ground net with pours on two layers or more: a place where both of two pours that follow one another
     /// in the stack have copper, farther from every via and plated hole joining them than the middle of a square of
     /// vias `per_wavelength` to the wavelength would be. In a piece of a fill
-    /// as long as the via spacing only its own vias count. One finding for a net, at its widest gap. A zone without
-    /// a current fill counts by its outline, less the zones of other nets and rule areas.
+    /// as long as the via spacing only its own vias count. A zone without a current fill counts by its outline, less
+    /// the zones of other nets and rule areas. Then, in the fills of these nets, the copper that reaches farther than
+    /// half the via spacing from its last via: pieces held at one place at most, and narrow strips. One finding for a
+    /// net.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -297,60 +388,149 @@ impl Check for Lay5 {
         let spacing = LIGHT_NM_PER_US / megahertz / epsilon.sqrt() / wanted;
         // The middle of a square of four vias `spacing` apart
         let allowed = spacing / SQRT_2;
-        let mut widest: BTreeMap<NetId, Gap> = BTreeMap::new();
+        let mut found: BTreeMap<NetId, Found> = BTreeMap::new();
         for (net, pair) in pairs(cx, layout, cx.pours()) {
+            let of_net = found.entry(net).or_default();
             let Some(gap) = widest_gap(layout, &pair, spacing) else {
                 continue;
             };
             let reach = gap.reach.unwrap_or(f64::INFINITY);
-            let known = widest.get(&net).map(|g| g.reach.unwrap_or(f64::INFINITY));
+            let known = of_net.gap.as_ref();
+            let known = known.map(|g| g.reach.unwrap_or(f64::INFINITY));
             if reach > allowed && known.is_none_or(|k| reach > k) {
-                widest.insert(net, gap);
+                of_net.gap = Some(gap);
             }
         }
-        let u = cx.units();
-        let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);
-        widest
-            .into_iter()
-            .map(|(net, gap)| {
-                let name = &cx.board().net(net).name;
-                let [upper, lower] = &gap.layers;
-                let place = u.xy(gap.at.x, gap.at.y);
-                let what = match gap.reach {
-                    Some(reach) => format!(
-                        "the {name} pours on {upper} and {lower} have no via between them within {} of {place}",
-                        mm(reach)
-                    ),
-                    None if gap.island => format!(
-                        "the pieces of the {name} pours on {upper} and {lower} at {place} have no via between them"
-                    ),
-                    None => format!("no via joins the {name} pours on {upper} and {lower}"),
+        // Copper that hangs at one end resonates at half the length of copper held at both
+        let hanging = spacing / 2.0;
+        let strip = cx.param(&META, "strip") * NM_PER_MM;
+        if let Some(board) = cx.copper() {
+            for (net, of_net) in &mut found {
+                let Some(name) = board.net_name(*net) else {
+                    continue;
                 };
-                cx.finding(&META)
-                    .net(net)
-                    .message(format!(
-                        "{what}; at {megahertz} MHz they need one at least every {}",
-                        mm(spacing)
-                    ))
-                    .fact(
-                        "frequency",
-                        format!("{megahertz} MHz"),
-                        cx.param_source(&META, "frequency"),
-                    )
-                    .fact("permittivity", epsilon, epsilon_source.clone())
-                    .fact(
-                        "vias per wavelength",
-                        wanted,
-                        cx.param_source(&META, "per_wavelength"),
-                    )
-                    .fix(
-                        "ground vias on a grid of this spacing over the pours, along the board edge and beside each \
-                         via of a fast signal that changes layers",
-                    )
-                    .build()
-            })
+                of_net.loose = loose(board, *net, name, hanging, strip);
+                // The widest gap between the layers says the same of the copper around it
+                if let Some(gap) = &of_net.gap {
+                    let is_other = |l: &Loose| {
+                        gap.layers.iter().all(|g| g.role != l.layer.role)
+                            || distance(gap.at, l.reach.at) > l.reach.length.max(spacing)
+                    };
+                    of_net.loose.retain(is_other);
+                }
+            }
+        }
+        let rule = Rule {
+            megahertz,
+            wanted,
+            epsilon,
+            epsilon_source,
+            spacing,
+        };
+        found
+            .iter()
+            .filter_map(|(net, of_net)| finding(cx, *net, of_net, &rule))
             .collect()
     }
+}
+
+/// What is wrong with the pours of a ground net
+#[derive(Default)]
+struct Found {
+    gap: Option<Gap>,
+    /// The one that reaches farthest first
+    loose: Vec<Loose>,
+}
+
+/// The spacing of vias that the highest frequency asks for
+struct Rule {
+    megahertz: f64,
+    wanted: f64,
+    epsilon: f64,
+    epsilon_source: Provenance,
+    /// nm
+    spacing: f64,
+}
+
+/// The finding on a ground net; `None` where nothing is wrong with it
+fn finding(cx: &Ctx, net: NetId, found: &Found, rule: &Rule) -> Option<Finding> {
+    let name = &cx.board().net(net).name;
+    let u = cx.units();
+    let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);
+    let megahertz = rule.megahertz;
+    let between = found.gap.as_ref().map(|gap| {
+        let [upper, lower] = &gap.layers;
+        let place = u.xy(gap.at.x, gap.at.y);
+        let what = match gap.reach {
+            Some(reach) => format!(
+                "the {name} pours on {upper} and {lower} have no via between them within {} of {place}",
+                mm(reach)
+            ),
+            None if gap.island => format!(
+                "the pieces of the {name} pours on {upper} and {lower} at {place} have no via between them"
+            ),
+            None => format!("no via joins the {name} pours on {upper} and {lower}"),
+        };
+        format!("{what}; at {megahertz} MHz they need one at least every {}", mm(rule.spacing))
+    });
+    let hanging = found.loose.first().map(|worst| {
+        let Loose { layer, kind, reach } = worst;
+        let (place, length) = (u.xy(reach.at.x, reach.at.y), mm(reach.length));
+        let what = match kind {
+            Hanging::Nowhere => format!(
+                "a piece of the {name} pour on {layer} at {place}, {length} long, is joined to no other layer"
+            ),
+            Hanging::OnePlace => format!(
+                "a piece of the {name} pour on {layer} is joined to the other layers at one place and reaches \
+                 {length} from there, to {place}"
+            ),
+            Hanging::Strip => format!(
+                "a strip of the {name} pour on {layer} reaches {length} past its last via, to {place}"
+            ),
+        };
+        let more = match found.loose.len() - 1 {
+            0 => String::new(),
+            1 => ", and 1 more like it".to_owned(),
+            n => format!(", and {n} more like it"),
+        };
+        format!(
+            "{what}{more}; at {megahertz} MHz copper held at one end may be {} long",
+            mm(rule.spacing / 2.0)
+        )
+    });
+    let fix = if between.is_some() {
+        "ground vias on a grid of this spacing over the pours, along the board edge and beside each via of a fast \
+         signal that changes layers"
+    } else {
+        "a ground via at the far end of the copper, or a rule area that keeps the pour out of there"
+    };
+    let message: Vec<String> = between.into_iter().chain(hanging).collect();
+    if message.is_empty() {
+        return None;
+    }
+    let mut out = cx
+        .finding(&META)
+        .net(net)
+        .message(message.join(". Also "))
+        .fact(
+            "frequency",
+            format!("{megahertz} MHz"),
+            cx.param_source(&META, "frequency"),
+        )
+        .fact("permittivity", rule.epsilon, rule.epsilon_source.clone())
+        .fact(
+            "vias per wavelength",
+            rule.wanted,
+            cx.param_source(&META, "per_wavelength"),
+        );
+    if found.loose.iter().any(|l| l.kind == Hanging::Strip) {
+        out = out.fact(
+            "strip",
+            mm(cx.param(&META, "strip") * NM_PER_MM),
+            cx.param_source(&META, "strip"),
+        );
+    }
+    Some(out.fix(fix).build())
 }
 
 inventory::submit!(Registered(&Lay5));
@@ -394,6 +574,32 @@ mod tests {
         const FILLS: &str = "lay-5_touching_fills";
         let report = report_with(&super::Lay5, FILLS, &with_project(FILLS));
         assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    // No place where both layers have copper is too far from a via, so that what hangs at one end is left: a
+    // strip of /GND 15 mm long, a piece of /AGND with one via at its end, a piece of /DGND with none. Right: the strip
+    // of /PGND, with a via at its end too.
+    #[test]
+    fn copper_held_at_one_end() {
+        const FINGERS: &str = "lay-5_ground_fingers";
+        let report = report_with(&super::Lay5, FINGERS, &with_project(FINGERS));
+        let mut found: Vec<(&str, &str)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.message.as_str()))
+            .collect();
+        found.sort_unstable();
+        let wanted = [
+            ("LAY-5:net /AGND", "at one place"),
+            ("LAY-5:net /DGND", "joined to no other layer"),
+            ("LAY-5:net /GND", "past its last via"),
+        ];
+        assert_eq!(found.len(), wanted.len(), "{found:?}");
+        for ((name, message), (net, what)) in found.iter().zip(wanted) {
+            assert_eq!(*name, net);
+            assert!(message.contains(what), "{message}");
+            assert!(!message.contains(". Also "), "{message}");
+        }
     }
 
     // Zones that were filled and hold no polygon came out empty: there are no pours to join

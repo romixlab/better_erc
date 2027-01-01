@@ -23,6 +23,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
 - LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
 - LAY-10 also reports paste openings too small for the stencil, by area ratio and aspect ratio (LAY-10).
+- LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
+- LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
+- LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.

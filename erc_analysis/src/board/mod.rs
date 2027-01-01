@@ -13,6 +13,11 @@ pub mod path;
 pub mod planes;
 pub mod solder;
 
+// The return current of a track, the edge of its plane, and copper that hangs at one end (LAY-27, LAY-41, LAY-5)
+pub mod edge;
+pub mod returns;
+pub mod strips;
+
 use erc_model::layout::Pt;
 
 /// Nanometres per millimetre, for thresholds given in millimetres

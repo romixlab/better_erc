@@ -2,11 +2,13 @@
 //! 1.0 mm below that, bottom at 0.2 mm below that
 
 use super::NM_PER_MM;
+use super::edge::Look;
 use super::graph::BoardCopper;
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
 use erc_model::{NetId, Pt, pt_mm};
+use std::collections::BTreeSet;
 
 /// Top, the two inner layers, bottom
 const NAMES: [&str; 4] = ["top", "gnd", "pwr", "bottom"];
@@ -334,6 +336,122 @@ fn a_change_of_the_plane() {
         .collect();
     assert_eq!(near, [0]);
     assert!(near_edge(&copper, pt_mm(59.0, 20.0), 1.0));
+}
+
+/// A signal from the top to the bottom through a via at 30,20, over ground on both inner layers
+fn through_two_grounds(more: impl Fn(&mut Layout)) -> (Layout, PadId, PadId) {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 20.0));
+    let to = pad(&mut b, SIG, 3, (55.0, 20.0));
+    pad(&mut b, GND, 0, (5.0, 35.0));
+    track(&mut b, SIG, 0, &[(5.0, 20.0), (30.0, 20.0)]);
+    via(&mut b, SIG, (30.0, 20.0));
+    track(&mut b, SIG, 3, &[(30.0, 20.0), (55.0, 20.0)]);
+    for on in [1, 2] {
+        pierced(&mut b, GND, on, (60.0, 40.0), (30.0, 20.0));
+    }
+    more(&mut b);
+    (b, from, to)
+}
+
+#[test]
+fn the_return_current_changes_planes() {
+    let (b, from, to) = through_two_grounds(|b| via(b, GND, (33.0, 20.5)));
+    let copper = BoardCopper::of(&b);
+    let (shortest, reach) = (NM_PER_MM, 5.0 * NM_PER_MM);
+    let turns = copper
+        .turns(&path(&copper, from, to), shortest, reach)
+        .unwrap();
+    let [turn] = &turns[..] else {
+        panic!("{turns:?}")
+    };
+    assert_eq!(turn.from, [(layer(1), 0)]);
+    assert_eq!(turn.to, [(layer(2), 1)]);
+    assert_eq!(turn.holes, [(Hole::Via(0), pt_mm(30.0, 20.0))]);
+    assert_eq!(copper.net_of_pour(0), Some(net(GND)));
+    let places = [pt_mm(30.0, 20.0)];
+    let off = copper.nearest_joint(net(GND), [0, 1], &places).unwrap();
+    assert!(near(off, 3.041 * NM_PER_MM), "{off}");
+    assert!(copper.is_joined_near(net(GND), [0, 1], &places, reach));
+    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, 2.0 * NM_PER_MM));
+    // No via of the net at all
+    let (b, _, _) = through_two_grounds(|_| ());
+    let copper = BoardCopper::of(&b);
+    assert_eq!(copper.nearest_joint(net(GND), [0, 1], &places), None);
+    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, reach));
+}
+
+#[test]
+fn a_short_hop_is_no_change_of_planes() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 20.0));
+    let to = pad(&mut b, SIG, 0, (55.0, 20.0));
+    for (on, ends) in [(0, [5.0, 30.0]), (3, [30.0, 30.8]), (0, [30.8, 55.0])] {
+        track(&mut b, SIG, on, &ends.map(|x| (x, 20.0)));
+    }
+    via(&mut b, SIG, (30.0, 20.0));
+    via(&mut b, SIG, (30.8, 20.0));
+    for on in [1, 2] {
+        plane(&mut b, GND, on, (0.0, 0.0), (60.0, 19.0));
+        plane(&mut b, GND, on, (0.0, 19.0), (29.0, 40.0));
+        plane(&mut b, GND, on, (32.0, 19.0), (60.0, 40.0));
+    }
+    let copper = BoardCopper::of(&b);
+    let path = path(&copper, from, to);
+    assert_eq!(path.holes().count(), 2);
+    let turns = copper.turns(&path, NM_PER_MM, 5.0 * NM_PER_MM).unwrap();
+    assert!(turns.is_empty(), "{turns:?}");
+}
+
+#[test]
+fn tracks_at_the_edge_of_a_plane() {
+    let look = Look {
+        within: 2.3 * NM_PER_MM,
+        opening: 5.0 * NM_PER_MM,
+    };
+    let found = |planes: &dyn Fn(&mut Layout)| {
+        let (b, from, to) = over(planes);
+        let copper = BoardCopper::of(&b);
+        let beside = copper.planes(&path(&copper, from, to)).unwrap();
+        copper.along_edge(&beside[0], &look)
+    };
+    let edge = found(&|b| plane(b, GND, 1, (0.0, 0.0), (60.0, 20.8)));
+    let length: f64 = edge.iter().map(|e| e.length).sum();
+    assert!((45.0..=50.0).contains(&(length / NM_PER_MM)), "{length}");
+    assert!(
+        edge.iter().all(|e| (e.off / NM_PER_MM - 0.8).abs() < 0.11),
+        "{edge:?}"
+    );
+    // The edge at its two ends lies across the track, and the plane goes on beyond a slot
+    let whole = found(&|b| plane(b, GND, 1, (0.0, 0.0), (60.0, 40.0)));
+    assert!(whole.is_empty(), "{whole:?}");
+    let slot = found(&|b| {
+        plane(b, GND, 1, (0.0, 0.0), (60.0, 20.8));
+        plane(b, GND, 1, (0.0, 21.5), (60.0, 40.0));
+    });
+    assert!(slot.is_empty(), "{slot:?}");
+}
+
+#[test]
+fn where_a_pour_is_tied() {
+    let mut b = board();
+    pad(&mut b, GND, 0, (5.0, 5.0));
+    // Two pieces on the top over a plane: one with a via in it, one with a track to a via beside it
+    plane(&mut b, GND, 0, (0.0, 0.0), (20.0, 20.0));
+    plane(&mut b, GND, 0, (30.0, 0.0), (50.0, 20.0));
+    plane(&mut b, GND, 0, (30.0, 25.0), (50.0, 40.0));
+    plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
+    via(&mut b, GND, (10.0, 10.0));
+    via(&mut b, GND, (55.0, 10.0));
+    track(&mut b, GND, 0, &[(45.0, 10.0), (55.0, 10.0)]);
+    let copper = BoardCopper::of(&b);
+    let ground = copper.net(net(GND)).unwrap();
+    let ties = |pour: usize| copper.ties(ground, &BTreeSet::from([pour]));
+    assert_eq!(ties(0), [pt_mm(10.0, 10.0)]);
+    let by_track = ties(1);
+    assert!(!by_track.is_empty(), "the track leads to a via");
+    assert!(by_track.iter().all(|p| p.y == 10_000_000), "{by_track:?}");
+    assert!(ties(2).is_empty());
 }
 
 fn near_edge(copper: &BoardCopper, at: Pt, off: f64) -> bool {
