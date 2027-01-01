@@ -261,6 +261,13 @@ mod tests {
     }
 
     #[test]
+    fn reset_inputs_that_no_programmer_moves() {
+        // The capacitor on MCU_PORz of U1 makes the edge of a reset too slow, which IO-19 reports
+        let found = crate::testing::fingerprints(&super::Dbg28, "io-19_reset_limit");
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
     fn programming_pins_of_a_pic() {
         for (name, port) in [
             ("PGEC1/AN2/RB0", Some(("1".to_owned(), 0))),
