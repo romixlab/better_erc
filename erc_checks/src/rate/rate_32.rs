@@ -185,7 +185,10 @@ fn takes_from(cx: &Ctx, stage: &Stage) -> Option<Stated> {
             .value
             .filter(|v| *v > 0.0 && value.unit == Some(Unit::Volt))?;
         let percent = tolerance * 100.0;
-        let rule = format!("the value {}, less {percent:.0} % for the {what}", value.text);
+        let rule = format!(
+            "the value {}, less {percent:.0} % for the {what}",
+            value.text
+        );
         Some(Stated {
             volts: volts * (1.0 - tolerance),
             doc: rule.clone(),
@@ -234,13 +237,7 @@ impl Shared {
 fn finding(cx: &Ctx, stage: &Stage, tvs: &Tvs, shared: &Shared) -> Finding {
     let b = cx.board();
     let volts = |v: f64| format_si(v, Unit::Volt);
-    let name = |part: PartId| {
-        format!(
-            "{} ({})",
-            b.part(part).designator,
-            part_number(cx, part)
-        )
-    };
+    let name = |part: PartId| format!("{} ({})", b.part(part).designator, part_number(cx, part));
     let nets = part_nets(b, stage.part);
     let names: Vec<&str> = nets.iter().map(|n| b.net(*n).name.as_str()).collect();
     let kind = stage.kind.value;
@@ -249,7 +246,10 @@ fn finding(cx: &Ctx, stage: &Stage, tvs: &Tvs, shared: &Shared) -> Finding {
         SurgeKind::GasTube | SurgeKind::SparkGap => "fires",
     };
     let between = if tvs.resistors.is_empty() {
-        format!("with nothing between them: the TVS clamps at {}", volts(shared.clamp.volts))
+        format!(
+            "with nothing between them: the TVS clamps at {}",
+            volts(shared.clamp.volts)
+        )
     } else {
         format!(
             "with only {} ({}) between them: at the rated pulse current of the TVS the {} sees {}",
@@ -293,7 +293,11 @@ fn finding(cx: &Ctx, stage: &Stage, tvs: &Tvs, shared: &Shared) -> Finding {
         .input("clamp_voltage", shared.clamp.volts)
         .input("ohms", tvs.ohms);
     if let Some(current) = &shared.current {
-        let shown = format!("{} ({})", format_si(current.volts, Unit::Ampere), current.doc);
+        let shown = format!(
+            "{} ({})",
+            format_si(current.volts, Unit::Ampere),
+            current.doc
+        );
         // A shorter pulse than the rated one may be larger and fire the stage in time
         f = f
             .fact("rated pulse current", shown, current.source.clone())
@@ -388,7 +392,12 @@ mod tests {
         let report = report_with(&Rate32, SCH, &Default::default());
         for f in &report.findings {
             let small = f.fingerprint.contains("GD3");
-            assert_eq!(f.confidence == crate::Confidence::Candidate, small, "{}", f.message);
+            assert_eq!(
+                f.confidence == crate::Confidence::Candidate,
+                small,
+                "{}",
+                f.message
+            );
         }
     }
 }

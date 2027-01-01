@@ -53,8 +53,7 @@ impl Check for Dbg1 {
             let out_of = |function: PinFunction, pins: &[PinId]| {
                 reached(cx, pins) || in_chain(cx, part, function, pins)
             };
-            let ok =
-                |pins: &[(PinFunction, Vec<PinId>)]| pins.iter().all(|(f, p)| out_of(*f, p));
+            let ok = |pins: &[(PinFunction, Vec<PinId>)]| pins.iter().all(|(f, p)| out_of(*f, p));
             if ground_reached && ports.iter().any(|p| ok(p)) {
                 continue;
             }

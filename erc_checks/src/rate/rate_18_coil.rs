@@ -15,7 +15,12 @@ use erc_model::{NetId, Unit};
 pub(super) const MARGIN: &str = "pick_up_margin";
 
 /// The findings on one coil with a known supply across it
-pub(super) fn voltage(cx: &Ctx, meta: &'static CheckMeta, coil: &Coil, supply: NetId) -> Vec<Finding> {
+pub(super) fn voltage(
+    cx: &Ctx,
+    meta: &'static CheckMeta,
+    coil: &Coil,
+    supply: NetId,
+) -> Vec<Finding> {
     let Some(rail) = cx.power_tree().voltage(supply) else {
         return Vec::new();
     };

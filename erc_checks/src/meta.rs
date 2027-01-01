@@ -314,7 +314,9 @@ impl Need {
             Need::PinThresholds => "input thresholds and output levels (NET-7)",
             Need::PinFunctions => "alternate and reset-time pin functions (NET-12)",
             Need::BootPins => "pins that choose the boot memory at reset (NET-12, CFG-5)",
-            Need::AdcInputs => "inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5)",
+            Need::AdcInputs => {
+                "inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5)"
+            }
             Need::PowerStates => "which rails can be off while others are on (NET-8)",
             Need::Conduction => "signal following through parts (NET-10)",
             Need::PassiveRoles => "what each passive is for (NET-23)",

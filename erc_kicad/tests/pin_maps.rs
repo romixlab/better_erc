@@ -39,7 +39,13 @@ fn pins_have_the_numbers_of_their_pads() {
     let of = |part: &str| pins(&b, b.part_by_designator(part).unwrap());
     assert_eq!(
         of("U1"),
-        ["1 IN /VIN", "2 IN /VIN", "3 GND /GND", "4 EN /EN", "6 OUT /VOUT"]
+        [
+            "1 IN /VIN",
+            "2 IN /VIN",
+            "3 GND /GND",
+            "4 EN /EN",
+            "6 OUT /VOUT"
+        ]
     );
     assert_eq!(
         of("U2"),
@@ -107,7 +113,10 @@ fn a_unit_follows_the_first() {
     let b = &read.design.boards[0];
     let part = b.part_by_designator("U1").unwrap();
     let numbers = pins(b, part).join(" ");
-    assert!(numbers.contains("7 A ") && numbers.contains("8 B "), "{numbers}");
+    assert!(
+        numbers.contains("7 A ") && numbers.contains("8 B "),
+        "{numbers}"
+    );
     let named = PinMapMode::Named("B".to_owned());
     assert!(b.part(part).units.iter().all(|u| u.pin_map.mode == named));
     let variant = &b.part(part).variants[0];

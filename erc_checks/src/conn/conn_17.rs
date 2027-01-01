@@ -66,8 +66,9 @@ fn series(footprint: &str) -> Option<String> {
             })
         })?;
     let pitch = words().find(|word| {
-        word.strip_prefix('P')
-            .is_some_and(|rest| rest.ends_with("mm") && rest.starts_with(|c: char| c.is_ascii_digit()))
+        word.strip_prefix('P').is_some_and(|rest| {
+            rest.ends_with("mm") && rest.starts_with(|c: char| c.is_ascii_digit())
+        })
     })?;
     Some(format!("{} {grid} {pitch}", series.trim_end_matches('_')))
 }
@@ -168,21 +169,25 @@ fn clashing(parts: &[PartId], roles: &BTreeMap<PartId, Roles>) -> Vec<Vec<PartId
             linked.extend(joined);
         }
         if linked.len() > 1 {
-            out.push(parts.iter().copied().filter(|p| linked.contains(p)).collect());
+            out.push(
+                parts
+                    .iter()
+                    .copied()
+                    .filter(|p| linked.contains(p))
+                    .collect(),
+            );
         }
     }
     out
 }
 
-fn finding(
-    cx: &Ctx,
-    key: &str,
-    parts: &[PartId],
-    roles: &BTreeMap<PartId, Roles>,
-) -> Finding {
+fn finding(cx: &Ctx, key: &str, parts: &[PartId], roles: &BTreeMap<PartId, Roles>) -> Finding {
     let b = cx.board();
     let names = |parts: &[PartId]| -> String {
-        let names: Vec<&str> = parts.iter().map(|p| b.part(*p).designator.as_str()).collect();
+        let names: Vec<&str> = parts
+            .iter()
+            .map(|p| b.part(*p).designator.as_str())
+            .collect();
         and_list(&names)
     };
     let mut numbers: Vec<&String> = parts.iter().flat_map(|p| roles[p].keys()).collect();

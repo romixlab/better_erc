@@ -529,7 +529,9 @@ fn driving(cx: &Ctx, pin: PinId) -> Option<Output> {
 
 /// The ports that leave a tri-state output on in the default state
 pub(super) fn drives_by_default(cx: &Ctx, pin: PinId) -> Option<Deciding> {
-    is_output(cx, pin).then(|| driving(cx, pin))?.map(|o| o.ports)
+    is_output(cx, pin)
+        .then(|| driving(cx, pin))?
+        .map(|o| o.ports)
 }
 
 /// The pins that have a control input at a level, `true` for high, in the default state: for sure, or by chance where

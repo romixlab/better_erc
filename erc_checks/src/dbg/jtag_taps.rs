@@ -167,9 +167,7 @@ pub(super) fn taps(cx: &Ctx) -> Vec<Tap> {
         let one = |wanted: DebugLine| -> Option<Line> {
             let mut pins = port.of_line(wanted);
             let pin = pins.next()?;
-            pins.next()
-                .is_none()
-                .then(|| Line::of(cx, pin, &jtag_pins))
+            pins.next().is_none().then(|| Line::of(cx, pin, &jtag_pins))
         };
         let (Some(clock), Some(mode), Some(tdi), Some(tdo)) = (
             one(DebugLine::Clock),

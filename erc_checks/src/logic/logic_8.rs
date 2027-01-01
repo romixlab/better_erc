@@ -146,7 +146,11 @@ fn on_net(cx: &Ctx, n: NetId) -> Option<Finding> {
         if let Some(source) = &signal.source
             && told.insert(signal.pin)
         {
-            f = f.fact(b.pin_name(signal.pin), shown(signal.polarity), source.clone());
+            f = f.fact(
+                b.pin_name(signal.pin),
+                shown(signal.polarity),
+                source.clone(),
+            );
         }
     }
     Some(f.build())

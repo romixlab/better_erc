@@ -422,7 +422,12 @@ mod tests {
         let mut found: Vec<(&str, Vec<&str>)> = report
             .findings
             .iter()
-            .map(|f| (f.fingerprint_names(), f.also.iter().map(String::as_str).collect()))
+            .map(|f| {
+                (
+                    f.fingerprint_names(),
+                    f.also.iter().map(String::as_str).collect(),
+                )
+            })
             .collect();
         found.sort();
         assert_eq!(

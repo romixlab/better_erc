@@ -191,11 +191,7 @@ fn highs(cx: &Ctx, line: PinId, net: NetId, network: &Network) -> Vec<High> {
             out.push(High {
                 line,
                 volts: level,
-                by: format!(
-                    "{} on {}",
-                    pin_list(cx, &[pin]),
-                    rail_text(cx, supply.net)
-                ),
+                by: format!("{} on {}", pin_list(cx, &[pin]), rail_text(cx, supply.net)),
                 rails: vec![supply.net],
                 driver: Some(pin),
                 source: supply.source,

@@ -121,7 +121,9 @@ fn wrong(cx: &Ctx, pin: PinId, wanted: StrapLevel) -> Option<&'static str> {
         .and_then(|model| model.pull.as_ref())
         .map(|pull| StrapLevel::from(pull.value.side));
     match inside {
-        Some(inside) => (inside != wanted).then_some("is open and pulled to the other level inside"),
+        Some(inside) => {
+            (inside != wanted).then_some("is open and pulled to the other level inside")
+        }
         None => floats_inside(cx, pin).map(|_| "is open and floats"),
     }
 }
@@ -146,7 +148,9 @@ mod tests {
         };
         assert_eq!(candidate.fingerprint_names(), "DBG-27:pin U1.7");
         assert!(
-            candidate.message.ends_with("high if JTAG pin sharing is on in the design"),
+            candidate
+                .message
+                .ends_with("high if JTAG pin sharing is on in the design"),
             "{}",
             candidate.message
         );

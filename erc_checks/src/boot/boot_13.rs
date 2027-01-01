@@ -85,7 +85,12 @@ impl Check for Boot13 {
                     continue;
                 }
                 if !own.is_disjoint(&nets) {
-                    out.push(by_watchdog(cx, &watchdog, &for_watchdog, "leads to the reset input of the processor itself"));
+                    out.push(by_watchdog(
+                        cx,
+                        &watchdog,
+                        &for_watchdog,
+                        "leads to the reset input of the processor itself",
+                    ));
                 } else if is_open(cx, watchdog.pin, &own) {
                     out.push(by_watchdog(cx, &watchdog, &for_watchdog, "is open"));
                 }
@@ -174,12 +179,7 @@ fn is_open(cx: &Ctx, pin: PinId, nets: &BTreeSet<NetId>) -> bool {
 const CONSEQUENCE: &str =
     "memories, cards and peripherals keep their state, and the board may not start again";
 
-fn by_button(
-    cx: &Ctx,
-    reset: &Role,
-    inputs: &[&Role],
-    buttons: &BTreeSet<PartId>,
-) -> Finding {
+fn by_button(cx: &Ctx, reset: &Role, inputs: &[&Role], buttons: &BTreeSet<PartId>) -> Finding {
     let pins: Vec<PinId> = inputs.iter().map(|input| input.pin).collect();
     finding(cx, reset)
         .parts(buttons.iter().copied())

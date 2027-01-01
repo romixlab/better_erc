@@ -330,12 +330,7 @@ mod tests {
     fn a_grounded_pin_of_the_modules_flash() {
         let mut f = vec![
             finding("MUX-9", Error, &["part U1", "pin U1.18"], &["net GND"]),
-            finding(
-                "SHORT-6",
-                Error,
-                &["net GND", "part U1", "pin U1.18"],
-                &[],
-            ),
+            finding("SHORT-6", Error, &["net GND", "part U1", "pin U1.18"], &[]),
             finding("SHORT-6", Error, &["net GND", "part U1", "pin U1.9"], &[]),
         ];
         fold(&mut f);

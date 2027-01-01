@@ -217,8 +217,16 @@ impl Check for Name12 {
                 );
             }
         }
-        out.extend(reused.iter().map(|(sheets, parts)| shared_by_copies(cx, sheets, parts)));
-        out.extend(off_suffix(cx).iter().map(|(sheet, off)| suffix_finding(cx, *sheet, off)));
+        out.extend(
+            reused
+                .iter()
+                .map(|(sheets, parts)| shared_by_copies(cx, sheets, parts)),
+        );
+        out.extend(
+            off_suffix(cx)
+                .iter()
+                .map(|(sheet, off)| suffix_finding(cx, *sheet, off)),
+        );
         out
     }
 }

@@ -111,10 +111,7 @@ fn judge(
     let shared = if drive.parts.is_empty() {
         "with no gate resistor".to_owned()
     } else {
-        format!(
-            "behind {}",
-            designators(cx, drive.parts.iter().copied())
-        )
+        format!("behind {}", designators(cx, drive.parts.iter().copied()))
     };
     let (by, pins, stage) = match drive.driver {
         Driver::Pin(pin) => (b.pin_name(pin), vec![pin], BTreeSet::new()),

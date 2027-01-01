@@ -1792,7 +1792,11 @@ pub struct PartData {
     pub spread_spectrum: Option<SpreadSpectrum>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rail_clamps: Option<RailClamps>,
-    #[serde(default, rename = "function_clock", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        default,
+        rename = "function_clock",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub function_clocks: Vec<FunctionClock>,
     /// Its PCIe lanes
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1827,10 +1831,18 @@ pub struct PartData {
     #[serde(default, rename = "contact", skip_serializing_if = "Vec::is_empty")]
     pub contacts: Vec<ContactData>,
     /// The loads at DC that the contacts of a relay are rated to switch
-    #[serde(default, rename = "contact_load", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        default,
+        rename = "contact_load",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub contact_loads: Vec<ContactLoad>,
     /// Where the supply pins of a function go when the board does not use it
-    #[serde(default, rename = "unused_supply", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        default,
+        rename = "unused_supply",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub unused_supplies: Vec<UnusedSupply>,
 }
 

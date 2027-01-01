@@ -12,9 +12,13 @@ pub(crate) fn pin_data<'c>(
     wanted: impl Fn(&PinData) -> bool,
 ) -> Option<(&'c PinData, Provenance)> {
     let part = cx.board().pin(pin).part;
-    let data = cx.part_data().get(part)?.data.pins.iter().find(|data| {
-        wanted(data) && named_pins(cx.view(), part, &data.names).contains(&pin)
-    })?;
+    let data = cx
+        .part_data()
+        .get(part)?
+        .data
+        .pins
+        .iter()
+        .find(|data| wanted(data) && named_pins(cx.view(), part, &data.names).contains(&pin))?;
     let source = Provenance::Datasheet {
         doc: data.doc.clone(),
     };

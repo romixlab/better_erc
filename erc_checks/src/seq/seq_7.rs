@@ -301,9 +301,8 @@ fn apart(
         return None;
     }
     let name = |s: &Supply| b.net(s.net).name.as_str();
-    let after = |a: &Supply, c: &Supply| {
-        waits(cx, a.net, &c.rail, &mut BTreeSet::new()) == Some(true)
-    };
+    let after =
+        |a: &Supply, c: &Supply| waits(cx, a.net, &c.rail, &mut BTreeSet::new()) == Some(true);
     let off = |a: &Supply, c: &Supply| {
         let why = states.off_while(a.net, c.net)?;
         let text = format!(
@@ -497,8 +496,7 @@ mod tests {
             config: file.config,
             ..crate::RunOptions::default()
         };
-        let found =
-            crate::testing::fingerprints_with(&super::Seq7, "seq-7_rise_together", &opts);
+        let found = crate::testing::fingerprints_with(&super::Seq7, "seq-7_rise_together", &opts);
         assert!(
             found.contains(&"SEQ-7:net +3V3_A|net +3V3_AA|part U1".to_owned()),
             "{found:?}"

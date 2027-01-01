@@ -52,7 +52,11 @@ fn shorted_switch(cx: &Ctx, part: PartId) -> Option<NetId> {
         .copied()
         .collect();
     let contacts: BTreeMap<&str, Option<NetId>> = pins()
-        .filter(|pin| !no_contact.iter().any(|n| pin.name.eq_ignore_ascii_case(n) || pin.number == *n))
+        .filter(|pin| {
+            !no_contact
+                .iter()
+                .any(|n| pin.name.eq_ignore_ascii_case(n) || pin.number == *n)
+        })
         .map(|pin| (pin.number.as_str(), pin.net))
         .collect();
     let mut nets = contacts.values();

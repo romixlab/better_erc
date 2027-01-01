@@ -164,7 +164,9 @@ fn lone_line(cx: &Ctx, meta: &'static CheckMeta, net: NetId) -> Option<Finding> 
         nets.collect::<BTreeSet<NetId>>()
     });
     let first = ends.next()?;
-    let common = ends.fold(first, |all, next| all.intersection(&next).copied().collect());
+    let common = ends.fold(first, |all, next| {
+        all.intersection(&next).copied().collect()
+    });
     let other = *common.first()?;
     let other_name = b.net(other).name.as_str();
     // Two halves in two styles are `NAME-2`, a shorted pair is `SHORT-12`, a rail is no line of the pair

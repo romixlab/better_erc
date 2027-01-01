@@ -125,11 +125,6 @@ check = "DEC-7"
 subjects = ["net +5V_B", "part U16"]
 
 [[finding]]
-check = "IO-3"
-subjects = ["part U8"]
-confidence = "candidate"
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part C59", "part C69", "part C89", "part C9"]
 

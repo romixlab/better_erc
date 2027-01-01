@@ -170,7 +170,8 @@ mod tests {
 
     #[test]
     fn a_sheet_of_a_later_format_is_not_opened() {
-        let sheet = |version: u32| format!("(kicad_sch (version {version}) (generator \"eeschema\"))");
+        let sheet =
+            |version: u32| format!("(kicad_sch (version {version}) (generator \"eeschema\"))");
         assert!(opens(10, sheet(20231120).as_bytes()));
         assert!(opens(10, sheet(20260306).as_bytes()));
         assert!(!opens(10, sheet(20260722).as_bytes()));

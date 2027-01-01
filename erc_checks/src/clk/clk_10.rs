@@ -172,7 +172,12 @@ fn missed_functions(
         .data
         .function_clocks
         .iter()
-        .filter(|clock| !clock.frequencies.iter().any(|f| is_same(frequency.value, *f)))
+        .filter(|clock| {
+            !clock
+                .frequencies
+                .iter()
+                .any(|f| is_same(frequency.value, *f))
+        })
         .filter(|clock| is_used(clock))
         .map(|clock| {
             let wanted: Vec<String> = clock.frequencies.iter().map(|f| hertz(*f)).collect();

@@ -3,10 +3,10 @@
 use super::eth_ports::{carries_supply, joined};
 use super::eth_straps::{datasheet, pin_of};
 use crate::boot::boot_pins::{Level, Tie, level};
+use crate::finding::FindingBuilder;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
-use crate::finding::FindingBuilder;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Element, Limits, Mode};
 use erc_analysis::graph::net_pins;

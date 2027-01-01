@@ -62,30 +62,6 @@ check = "CONN-2"
 subjects = ["net /TMS_5", "pin J4.4", "pin J5.4", "pin U5.4", "pin U6.4"]
 
 [[finding]]
-check = "DBG-1"
-subjects = ["part U1", "pin U1.6"]
-
-[[finding]]
-check = "DBG-1"
-subjects = ["part U2", "pin U2.5"]
-
-[[finding]]
-check = "DBG-1"
-subjects = ["part U3", "pin U3.6"]
-
-[[finding]]
-check = "DBG-1"
-subjects = ["part U4", "pin U4.5"]
-
-[[finding]]
-check = "DBG-1"
-subjects = ["part U5", "pin U5.6"]
-
-[[finding]]
-check = "DBG-1"
-subjects = ["part U6", "pin U6.5"]
-
-[[finding]]
 check = "DBG-19"
 subjects = ["part J1", "part U2", "pin J1.1"]
 

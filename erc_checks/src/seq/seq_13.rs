@@ -1,7 +1,7 @@
 //! `SEQ-13` Supplies of one part at levels that do not go together
 
-use super::seq_11::range;
 use super::seq_7::{Supply, describe, per_pair};
+use super::seq_11::range;
 use crate::component::SAME_REL;
 use crate::meta::*;
 use crate::{Ctx, Finding};

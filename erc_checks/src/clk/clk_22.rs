@@ -164,9 +164,7 @@ fn setting_pins(cx: &Ctx, part: PartId, spread: &SpreadSpectrum) -> Vec<PinId> {
 fn spread_of(cx: &Ctx, part: PartId, spread: &SpreadSpectrum) -> Spread {
     match &spread.setting {
         SpreadSetting::Always => Spread::On("this order code always does".to_owned()),
-        SpreadSetting::Programmed => {
-            Spread::Open("its registers or its memory decide".to_owned())
-        }
+        SpreadSetting::Programmed => Spread::Open("its registers or its memory decide".to_owned()),
         SpreadSetting::Pins { names, on, open } => {
             let found: Vec<Option<(PinId, Option<StrapLevel>)>> = names
                 .iter()

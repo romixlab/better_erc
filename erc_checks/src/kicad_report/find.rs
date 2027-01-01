@@ -169,8 +169,10 @@ impl Drop for Scratch {
 fn run(place: Place, program: &OsStr) -> KicadReports {
     let mut out = KicadReports::default();
     let Some(stem) = stem(place.main) else {
-        out.gaps
-            .push(format!("{} is no KiCad design to run its checks on", place.main));
+        out.gaps.push(format!(
+            "{} is no KiCad design to run its checks on",
+            place.main
+        ));
         return out;
     };
     let scratch = match Scratch::new() {
@@ -210,9 +212,10 @@ fn run(place: Place, program: &OsStr) -> KicadReports {
         let text = finish(&mut command).and_then(|()| read_text("KiCad report", &report));
         match text.and_then(|text| parse(MADE_NOW, &text)) {
             Ok(report) => out.reports.push(report),
-            Err(why) => out
-                .gaps
-                .push(format!("`kicad-cli {} {}` on {file}: {why}", args[0], args[1])),
+            Err(why) => out.gaps.push(format!(
+                "`kicad-cli {} {}` on {file}: {why}",
+                args[0], args[1]
+            )),
         }
     }
     out
@@ -313,14 +316,19 @@ mod tests {
     /// The test sets the times itself: one sheet saved an hour after the report, one within the same checkout
     #[test]
     fn files_saved_after_the_report() {
-        let d = dir(&[("a-erc.json", ERC), ("a.kicad_sch", ""), ("b.kicad_sch", "")]);
+        let d = dir(&[
+            ("a-erc.json", ERC),
+            ("a.kicad_sch", ""),
+            ("b.kicad_sch", ""),
+        ]);
         let made = SystemTime::UNIX_EPOCH + Duration::from_secs(1_700_000_000);
         for (name, later) in [("a-erc.json", 0), ("a.kicad_sch", 3600), ("b.kicad_sch", 5)] {
             let file = std::fs::File::options()
                 .write(true)
                 .open(d.0.join(name))
                 .unwrap();
-            file.set_modified(made + Duration::from_secs(later)).unwrap();
+            file.set_modified(made + Duration::from_secs(later))
+                .unwrap();
         }
         let files = ["a.kicad_sch".to_owned(), "b.kicad_sch".to_owned()];
         let found = of_design(place(&d, &files), &Config::default());
@@ -343,8 +351,9 @@ mod tests {
             println!("skipped: kicad-cli missing");
             return;
         }
-        let case = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../test_schematics/sources/wire-17_silenced_rules/wire-17_silenced_rules.kicad_sch");
+        let case = Path::new(env!("CARGO_MANIFEST_DIR")).join(
+            "../test_schematics/sources/wire-17_silenced_rules/wire-17_silenced_rules.kicad_sch",
+        );
         let sheet = std::fs::read_to_string(case).unwrap();
         let d = dir(&[("a.kicad_sch", &sheet)]);
         let found = run(place(&d, &[]), OsStr::new(KICAD_CLI));

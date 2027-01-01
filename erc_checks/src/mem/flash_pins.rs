@@ -71,9 +71,7 @@ impl FlashPins {
     pub(crate) fn wired_lines(&self, cx: &Ctx) -> usize {
         self.data
             .values()
-            .filter(|pin| {
-                connected(cx, **pin).is_some_and(|net| !cx.power().is_power_net(net))
-            })
+            .filter(|pin| connected(cx, **pin).is_some_and(|net| !cx.power().is_power_net(net)))
             .count()
     }
 }

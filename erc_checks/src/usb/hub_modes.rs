@@ -279,7 +279,11 @@ pub(super) fn half_disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
         unequal.push(
             lines
                 .map(|net| Subject::Net(cx.board_id, net))
-                .chain(pull_ups.into_iter().map(|part| Subject::Part(cx.board_id, part)))
+                .chain(
+                    pull_ups
+                        .into_iter()
+                        .map(|part| Subject::Part(cx.board_id, part)),
+                )
                 .collect(),
         );
     }

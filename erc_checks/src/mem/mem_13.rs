@@ -21,11 +21,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Rails,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
     overlaps: &[],
     params: &[],
 };

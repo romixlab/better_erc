@@ -135,7 +135,10 @@ fn unkicked(cx: &Ctx, part: PartId, watchdog: &Watchdog) -> Option<Finding> {
         }
         Some(net) => {
             others = idle(cx, part, net)?;
-            format!("leads to nothing but {}", designators(cx, others.iter().copied()))
+            format!(
+                "leads to nothing but {}",
+                designators(cx, others.iter().copied())
+            )
         }
     };
     let pin = pin_list(cx, &[watchdog.pin]);
@@ -208,7 +211,11 @@ mod tests {
                 "Power_Supervisor:OpenDrain_Fixture",
                 "SUPERVISOR",
                 &[
-                    ("~{RESET}", "open_collector", "unconnected-(U1-~{RESET}-Pad1)"),
+                    (
+                        "~{RESET}",
+                        "open_collector",
+                        "unconnected-(U1-~{RESET}-Pad1)",
+                    ),
                     ("GND", "power_in", "GND"),
                     ("VDD", "power_in", "+3V3"),
                 ],

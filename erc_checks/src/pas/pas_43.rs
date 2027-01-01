@@ -72,7 +72,10 @@ fn ceramic(code: Option<&str>) -> Ceramic {
     match DielectricClass::of(code) {
         Some(DielectricClass::Class1) => Ceramic::Class1,
         Some(DielectricClass::Class2)
-            if matches!(code.trim().to_ascii_uppercase().as_bytes(), [b'X', b'7'..=b'9', ..]) =>
+            if matches!(
+                code.trim().to_ascii_uppercase().as_bytes(),
+                [b'X', b'7'..=b'9', ..]
+            ) =>
         {
             Ceramic::To125C
         }
@@ -81,11 +84,7 @@ fn ceramic(code: Option<&str>) -> Ceramic {
 }
 
 /// A capacitor that asks for more than its case holds. Only a ceramic one: the tables have no other.
-fn too_much_capacitance(
-    passive: &Passive,
-    case: CaseSize,
-    farads: f64,
-) -> Option<Excess> {
+fn too_much_capacitance(passive: &Passive, case: CaseSize, farads: f64) -> Option<Excess> {
     let technology = passive.best(PassiveParam::Technology);
     if !matches!(
         technology.and_then(Stated::technology),
@@ -288,7 +287,12 @@ mod tests {
         let report = report_with(&Pas43, SCH, &Default::default());
         for f in report.findings.iter().chain(&report.candidates) {
             let near = f.fingerprint.ends_with("C4") || f.fingerprint.ends_with("R2");
-            assert_eq!(f.confidence == crate::Confidence::Candidate, near, "{}", f.message);
+            assert_eq!(
+                f.confidence == crate::Confidence::Candidate,
+                near,
+                "{}",
+                f.message
+            );
         }
     }
 
@@ -297,11 +301,23 @@ mod tests {
         // R1 (10 Ω) and R2 (10 mΩ) get 12 W in 2512, where a shunt may have 10 W and another resistor 3 W
         let mut sheet = SHEET.to_owned();
         for (from, to) in [
-            ("\"Power\" \"5W\" (at 220 45 0)", "\"Power\" \"12W\" (at 220 45 0)"),
-            ("\"Power\" \"0.5W\" (at 250 45 0)", "\"Power\" \"12W\" (at 250 45 0)"),
+            (
+                "\"Power\" \"5W\" (at 220 45 0)",
+                "\"Power\" \"12W\" (at 220 45 0)",
+            ),
+            (
+                "\"Power\" \"0.5W\" (at 250 45 0)",
+                "\"Power\" \"12W\" (at 250 45 0)",
+            ),
             ("\"Value\" \"100R\"", "\"Value\" \"10mR\""),
-            ("R_0402_1005Metric\" (at 220 45 0)", "R_2512_6332Metric\" (at 220 45 0)"),
-            ("R_0402_1005Metric\" (at 250 45 0)", "R_2512_6332Metric\" (at 250 45 0)"),
+            (
+                "R_0402_1005Metric\" (at 220 45 0)",
+                "R_2512_6332Metric\" (at 220 45 0)",
+            ),
+            (
+                "R_0402_1005Metric\" (at 250 45 0)",
+                "R_2512_6332Metric\" (at 250 45 0)",
+            ),
         ] {
             assert!(sheet.contains(from), "{from}");
             sheet = sheet.replace(from, to);

@@ -301,7 +301,11 @@ mod tests {
             .iter()
             .find(|f| f.fingerprint_names() == "IO-19:net /FAST|pin U7.1")
             .expect("the edge is slower than the limit at 3.3 V");
-        assert!(found.message.contains("10 ns per volt at most"), "{}", found.message);
+        assert!(
+            found.message.contains("10 ns per volt at most"),
+            "{}",
+            found.message
+        );
     }
 
     #[test]

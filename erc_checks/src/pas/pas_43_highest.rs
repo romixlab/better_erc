@@ -4,34 +4,23 @@
 use erc_analysis::package::CaseSize;
 
 /// The documents the capacitor tables are read from
-pub(super) const CAPACITOR_DOC: &str =
-    "Murata GRM catalogue C02E (2020), TDK C series catalogue (31 Aug 2026), KEMET high voltage C0G and X7R (C1025 in CC101, 7 Jul 2016, tables 1A and 1B)";
+pub(super) const CAPACITOR_DOC: &str = "Murata GRM catalogue C02E (2020), TDK C series catalogue (31 Aug 2026), KEMET high voltage C0G and X7R (C1025 in CC101, 7 Jul 2016, tables 1A and 1B)";
 
 /// The documents the inductor table is read from
-pub(super) const INDUCTOR_DOC: &str = "Murata chip coil catalogue O05E-20, Taiyo Yuden LB, LBMF and LK series (2019), TDK MLG series";
+pub(super) const INDUCTOR_DOC: &str =
+    "Murata chip coil catalogue O05E-20, Taiyo Yuden LB, LBMF and LK series (2019), TDK MLG series";
 
 /// The documents the resistor tables are read from
-pub(super) const RESISTOR_DOC: &str = "Vishay CRCW-HP e3 (20043), WSLF (30193), Yageo PA (V.11), Susumu KRL, ROHM LTR, KOA RK73B";
+pub(super) const RESISTOR_DOC: &str =
+    "Vishay CRCW-HP e3 (20043), WSLF (30193), Yageo PA (V.11), Susumu KRL, ROHM LTR, KOA RK73B";
 
 /// A case size, and the largest capacitance in farads from each rated voltage down, the highest voltage first
 type Row = (&'static str, &'static [(f64, f64)]);
 
 /// Class 1 ceramics (C0G, U2J)
 const CLASS_1: &[Row] = &[
-    (
-        "01005",
-        &[
-            (50.0, 1e-10),
-            (25.0, 2.2e-10),
-        ],
-    ),
-    (
-        "0201",
-        &[
-            (100.0, 1e-10),
-            (50.0, 1e-9),
-        ],
-    ),
+    ("01005", &[(50.0, 1e-10), (25.0, 2.2e-10)]),
+    ("0201", &[(100.0, 1e-10), (50.0, 1e-9)]),
     (
         "0402",
         &[
@@ -111,14 +100,7 @@ const CLASS_1: &[Row] = &[
 
 /// Class 2 ceramics for 125 °C and more (X7R, X7S, X7T)
 const TO_125_C: &[Row] = &[
-    (
-        "01005",
-        &[
-            (16.0, 1e-9),
-            (10.0, 1.5e-9),
-            (2.5, 4.7e-7),
-        ],
-    ),
+    ("01005", &[(16.0, 1e-9), (10.0, 1.5e-9), (2.5, 4.7e-7)]),
     (
         "0201",
         &[

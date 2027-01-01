@@ -282,7 +282,10 @@ impl Supply {
         } else {
             "above"
         };
-        let drop = self.drop.as_ref().filter(|_| miss.broken == Broken::Minimum);
+        let drop = self
+            .drop
+            .as_ref()
+            .filter(|_| miss.broken == Broken::Minimum);
         let lost = drop.map(|d| d.describe(cx)).unwrap_or_default();
         let against = self
             .ground

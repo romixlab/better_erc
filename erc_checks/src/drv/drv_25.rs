@@ -274,9 +274,24 @@ fn above_limits(switched: &Switched, figures: &BTreeMap<String, Figure>) -> Opti
     let amperes = switched.current.as_ref().map(|c| c.amperes);
     let watts = switched.volts.zip(amperes).map(|(v, a)| v * a);
     let checks = [
-        ("contact_switch_voltage", "largest DC voltage", switched.volts, Unit::Volt),
-        ("contact_switch_current", "largest current", amperes, Unit::Ampere),
-        ("contact_switch_power", "largest DC power", watts, Unit::Watt),
+        (
+            "contact_switch_voltage",
+            "largest DC voltage",
+            switched.volts,
+            Unit::Volt,
+        ),
+        (
+            "contact_switch_current",
+            "largest current",
+            amperes,
+            Unit::Ampere,
+        ),
+        (
+            "contact_switch_power",
+            "largest DC power",
+            watts,
+            Unit::Watt,
+        ),
     ];
     checks.into_iter().find_map(|(key, name, value, unit)| {
         let (figure, value) = (figures.get(key)?, value?);
@@ -284,7 +299,10 @@ fn above_limits(switched: &Switched, figures: &BTreeMap<String, Figure>) -> Opti
         let most = format_si(most, unit);
         Some(Fault {
             severity: Some(Severity::Error),
-            message: format!("switches {}, above the {most} its contacts are rated for", about(value, unit)),
+            message: format!(
+                "switches {}, above the {most} its contacts are rated for",
+                about(value, unit)
+            ),
             limit: Some((name, format!("{most} ({})", figure.doc), datasheet(figure))),
             fix: LARGER,
         })
@@ -311,9 +329,8 @@ fn above_rating(
         let above = of_kind(kind)
             .filter(|r| volts >= r.volts && amperes > r.amperes)
             .max_by(|a, b| a.amperes.total_cmp(&b.amperes));
-        let nearest = above.or_else(|| {
-            of_kind(kind).max_by(|a, b| a.amperes.total_cmp(&b.amperes))
-        })?;
+        let nearest =
+            above.or_else(|| of_kind(kind).max_by(|a, b| a.amperes.total_cmp(&b.amperes)))?;
         let rated = format!(
             "{} at {}",
             format_si(nearest.amperes, Unit::Ampere),
@@ -500,9 +517,11 @@ fn finding(cx: &Ctx, switched: &Switched, fault: Fault) -> Finding {
         finding = finding.fact(format!("{load} load"), words(*kind), source.clone());
     }
     if let Some((what, value, source)) = fault.limit {
-        finding = finding
-            .input(format!("{name} {what}"), &value)
-            .fact(format!("{name} {what}"), value, source);
+        finding = finding.input(format!("{name} {what}"), &value).fact(
+            format!("{name} {what}"),
+            value,
+            source,
+        );
     }
     match fault.severity {
         Some(severity) => finding.severity(severity).build(),
@@ -572,7 +591,12 @@ mod tests {
                         ("~", P, "/COIL_B"),
                     ],
                 ),
-                ("R1", "Device:R", ohms, &[("~", P, "/LOAD"), ("~", P, "GND")]),
+                (
+                    "R1",
+                    "Device:R",
+                    ohms,
+                    &[("~", P, "/LOAD"), ("~", P, "GND")],
+                ),
                 (
                     "J1",
                     "Connector_Generic:Conn_01x02",

@@ -381,6 +381,10 @@ mod tests {
     #[test]
     fn open_inductors_side_by_side() {
         let found = crate::testing::fingerprints(&super::Pas32, "pas-32_inductor_pairs");
-        assert_eq!(found, ["PAS-32:part L1", "PAS-32:part L1|part L2"], "{found:?}");
+        assert_eq!(
+            found,
+            ["PAS-32:part L1", "PAS-32:part L1|part L2"],
+            "{found:?}"
+        );
     }
 }

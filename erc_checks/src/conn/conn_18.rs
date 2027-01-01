@@ -142,15 +142,15 @@ mod tests {
         let sheet = "conn-18_keyed_power";
         let found = crate::testing::fingerprints(&super::Conn18, sheet);
         assert_eq!(found, ["CONN-18:part J1", "CONN-18:part J3"], "{found:?}");
-        let without = crate::testing::fingerprints_with(
-            &super::Conn18,
-            sheet,
-            &crate::RunOptions::default(),
-        );
+        let without =
+            crate::testing::fingerprints_with(&super::Conn18, sheet, &crate::RunOptions::default());
         assert!(without.is_empty(), "{without:?}");
         // They are keyed already, so the fix asks for no keyed connector
-        let report =
-            crate::testing::report_with(&super::Conn18, sheet, &crate::testing::with_project(sheet));
+        let report = crate::testing::report_with(
+            &super::Conn18,
+            sheet,
+            &crate::testing::with_project(sheet),
+        );
         let fixes: Vec<&str> = report
             .findings
             .iter()

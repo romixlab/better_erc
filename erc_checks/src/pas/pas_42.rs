@@ -219,7 +219,10 @@ impl Drawn {
     }
 
     fn watts(&self) -> f64 {
-        self.outputs.iter().map(|(i, volts)| i.amperes * volts).sum()
+        self.outputs
+            .iter()
+            .map(|(i, volts)| i.amperes * volts)
+            .sum()
     }
 
     /// The size of the converters' negative input resistance, V²/P
@@ -235,9 +238,17 @@ fn finding(cx: &Ctx, filter: &Filter, drawn: &Drawn) -> Finding {
     let caps = designators(cx, filter.caps.iter().copied());
     let who = designators(
         cx,
-        filter.converters.iter().map(|c| c.part).collect::<BTreeSet<_>>(),
+        filter
+            .converters
+            .iter()
+            .map(|c| c.part)
+            .collect::<BTreeSet<_>>(),
     );
-    let nets: Vec<&str> = filter.input.iter().map(|n| b.net(*n).name.as_str()).collect();
+    let nets: Vec<&str> = filter
+        .input
+        .iter()
+        .map(|n| b.net(*n).name.as_str())
+        .collect();
     let (peak, negative) = (filter.peak(cx), drawn.resistance());
     let mut f = cx
         .finding(&META)
@@ -381,7 +392,12 @@ mod tests {
     fn without_a_resistance_it_is_a_candidate() {
         let report = report_with(&Pas42, SCH, &with_project(SCH));
         for f in report.findings.iter().chain(&report.candidates) {
-            assert_eq!(f.confidence == crate::Confidence::Candidate, f.fingerprint.ends_with("L3"), "{}", f.message);
+            assert_eq!(
+                f.confidence == crate::Confidence::Candidate,
+                f.fingerprint.ends_with("L3"),
+                "{}",
+                f.message
+            );
         }
     }
 }

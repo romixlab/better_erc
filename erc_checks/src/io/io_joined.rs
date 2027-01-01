@@ -33,7 +33,8 @@ pub(super) fn bridges(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<
         let Some(deciding) = together([&of_high, &of_low]) else {
             continue;
         };
-        if deciding.is_empty() || !nodes.insert(low.drain) || Rests::of(&deciding, false) != wanted {
+        if deciding.is_empty() || !nodes.insert(low.drain) || Rests::of(&deciding, false) != wanted
+        {
             continue;
         }
         let rail = match high.channel {
@@ -139,11 +140,7 @@ fn clash(cx: &Ctx, one: &Side, other: &Side) -> bool {
 
 /// The bus and analog switches with one enable that is on by default, and that join two nets which are both held at a
 /// level of their own: one finding for each switch
-pub(super) fn closed_switches(
-    cx: &Ctx,
-    meta: &'static CheckMeta,
-    wanted: Rests,
-) -> Vec<Finding> {
+pub(super) fn closed_switches(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Finding> {
     let mut by_part: BTreeMap<PartId, Vec<&Edge>> = BTreeMap::new();
     for edge in &cx.conduction().edges {
         let is_translator = || cx.classes().get(edge.part).is_translator();

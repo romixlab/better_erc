@@ -451,7 +451,9 @@ impl PartClass {
             .chain(memories.map(|kind| PartClass::Memory { kind }))
             .chain(transceivers.map(|kind| PartClass::Transceiver { kind }))
             .chain([Channel::N, Channel::P].map(|c| PartClass::Mosfet { channel: Some(c) }))
-            .chain([BjtPolarity::Npn, BjtPolarity::Pnp].map(|p| PartClass::Bjt { polarity: Some(p) }))
+            .chain(
+                [BjtPolarity::Npn, BjtPolarity::Pnp].map(|p| PartClass::Bjt { polarity: Some(p) }),
+            )
     }
 
     /// The unit a bare number in the Value field is read in (`10k` on a resistor is 10 kΩ, `100n` on a

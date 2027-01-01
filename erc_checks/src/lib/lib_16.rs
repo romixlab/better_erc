@@ -5,7 +5,9 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::peg_name;
 use erc_model::layout::{Footprint, Layout, Pad, PadId};
-use erc_model::{Board, EcadPinType, NetId, PartId, PinId, PinMapChoice, Provenance, Subject, SymbolDef};
+use erc_model::{
+    Board, EcadPinType, NetId, PartId, PinId, PinMapChoice, Provenance, Subject, SymbolDef,
+};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lib16;
@@ -314,7 +316,9 @@ impl Check for Lib16 {
             // The pins of a part with a pin map have the numbers of their pads, not those of the symbol
             let pad = mapped(b, twice.part)
                 .and_then(|(def, footprint, choice)| {
-                    def.pads_of(footprint, choice, &twice.number).into_iter().next()
+                    def.pads_of(footprint, choice, &twice.number)
+                        .into_iter()
+                        .next()
                 })
                 .unwrap_or_else(|| twice.number.clone());
             let Some(pin) = b.pins_by_number(twice.part, &pad).next() else {

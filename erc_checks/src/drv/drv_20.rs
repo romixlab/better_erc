@@ -130,10 +130,7 @@ fn low_lockout(cx: &Ctx, driver: &GateDriver, tolerance: f64) -> Option<Finding>
         (stops < least * (1.0 - tolerance)).then_some((*part, least))
     };
     let starved: Vec<(PartId, f64)> = parts.iter().filter_map(specified).collect();
-    let (worst, least) = starved
-        .iter()
-        .copied()
-        .max_by(|a, b| a.1.total_cmp(&b.1))?;
+    let (worst, least) = starved.iter().copied().max_by(|a, b| a.1.total_cmp(&b.1))?;
     let name = &b.part(driver.part).designator;
     let needs = rated(cx, worst, "rds_on_vgs")?;
     let worst = &b.part(worst).designator;
@@ -212,7 +209,8 @@ mod tests {
     fn drivers_with_a_low_lockout() {
         // U1 works down to 3.45 V and drives a MOSFET specified at 10 V. Right: U2 drives one specified at 2.5 V
         let sheet = "drv-20_driver_lockout";
-        let report = crate::testing::report_with(&super::Drv20, sheet, &crate::RunOptions::default());
+        let report =
+            crate::testing::report_with(&super::Drv20, sheet, &crate::RunOptions::default());
         assert!(report.findings.is_empty(), "{:?}", report.findings);
         let found: Vec<&str> = report
             .candidates
@@ -248,9 +246,15 @@ mod tests {
         ]);
         let options = crate::RunOptions::default();
         let report = crate::run_with(&[&super::Drv20], &design, &options).unwrap();
-        let messages: Vec<&str> = report.candidates.iter().map(|f| f.message.as_str()).collect();
+        let messages: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.message.as_str())
+            .collect();
         assert!(
-            messages.iter().any(|m| m.contains("dropped to 5.6 V, its typical lockout")),
+            messages
+                .iter()
+                .any(|m| m.contains("dropped to 5.6 V, its typical lockout")),
             "{messages:?}"
         );
     }

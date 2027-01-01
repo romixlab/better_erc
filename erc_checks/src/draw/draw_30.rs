@@ -225,7 +225,15 @@ mod tests {
             .collect();
         let flags: String = flags
             .iter()
-            .map(|i| placed("PWR_FLAG", &format!("#FLG0{i}"), 43.18, 50.8 + row(*i), i + 50))
+            .map(|i| {
+                placed(
+                    "PWR_FLAG",
+                    &format!("#FLG0{i}"),
+                    43.18,
+                    50.8 + row(*i),
+                    i + 50,
+                )
+            })
             .collect();
         format!(
             "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \

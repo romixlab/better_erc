@@ -61,8 +61,7 @@ mod tests {
     fn half_bridges_and_bus_switches() {
         // The pulls of Q1 and Q2 turn both on, and the pull-down of U2 closes it between the outputs of U3 and U4.
         // Right: Q3 and Q4 (both pulled off), Q5 and Q6 (one is pulled off), U5 (pulled open)
-        let found =
-            crate::testing::fingerprints(&super::Io4, "io-4_bridges_and_switches");
+        let found = crate::testing::fingerprints(&super::Io4, "io-4_bridges_and_switches");
         assert_eq!(
             found,
             [

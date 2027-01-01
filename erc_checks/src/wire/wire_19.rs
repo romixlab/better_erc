@@ -219,7 +219,11 @@ fn finding(cx: &Ctx, report: &RuleReport, rule: &str, violations: &[&Violation])
     for v in violations {
         named.read(cx, &v.description, false);
         for item in &v.items {
-            named.read(cx, &item.description, item.description.starts_with("Symbol"));
+            named.read(
+                cx,
+                &item.description,
+                item.description.starts_with("Symbol"),
+            );
         }
     }
     let b = cx.board();
@@ -242,7 +246,9 @@ fn finding(cx: &Ctx, report: &RuleReport, rule: &str, violations: &[&Violation])
         (false, false) => format!(", at {parts}, on {nets}"),
     };
     let first = plain(&violations[0].description);
-    let alike = violations.iter().all(|v| v.description == violations[0].description);
+    let alike = violations
+        .iter()
+        .all(|v| v.description == violations[0].description);
     let (count, what) = match violations.len() {
         1 => ("one violation".to_owned(), first),
         n if alike => (format!("{n} violations"), first),
@@ -273,7 +279,11 @@ fn finding(cx: &Ctx, report: &RuleReport, rule: &str, violations: &[&Violation])
             format!("{}|{}", v.description, items.join("|")),
         );
         if i < FACTS_MAX && !items.is_empty() {
-            f = f.fact(format!("{rule} {}", i + 1), items.join("; "), origin.clone());
+            f = f.fact(
+                format!("{rule} {}", i + 1),
+                items.join("; "),
+                origin.clone(),
+            );
         }
     }
     if let Some(date) = &report.date {
@@ -470,7 +480,10 @@ mod tests {
             assert!(found.contains(&want), "{want:?} in {found:?}");
         }
         assert!(
-            report.notes.iter().any(|n| n.message.contains("severity warning")),
+            report
+                .notes
+                .iter()
+                .any(|n| n.message.contains("severity warning")),
             "{:?}",
             report.notes
         );
@@ -484,9 +497,16 @@ mod tests {
         let all = [violation("net_conflict", "warning", ""), flag.to_owned()];
         let report = with_report(&all.join(","), &[]);
         assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
-        assert!(report.findings[0].fingerprint.ends_with("footprint_symbol_mismatch"));
         assert!(
-            report.notes.iter().any(|n| n.message.contains("1 of `net_conflict` (LAY-1)")),
+            report.findings[0]
+                .fingerprint
+                .ends_with("footprint_symbol_mismatch")
+        );
+        assert!(
+            report
+                .notes
+                .iter()
+                .any(|n| n.message.contains("1 of `net_conflict` (LAY-1)")),
             "{:?}",
             report.notes
         );

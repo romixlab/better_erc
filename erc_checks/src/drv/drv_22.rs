@@ -217,7 +217,11 @@ fn groups(cx: &Ctx) -> Vec<Group> {
     by_nets
         .into_iter()
         .map(|((top, bottom), strings)| Group {
-            parts: strings.iter().flat_map(|s| &s.leds).map(|e| e.part).collect(),
+            parts: strings
+                .iter()
+                .flat_map(|s| &s.leds)
+                .map(|e| e.part)
+                .collect(),
             strings,
             top,
             bottom,
@@ -454,13 +458,11 @@ fn report(cx: &Ctx, groups: &[Group], shared: &Shared) -> Finding {
                 .input("shared current", format!("{amperes:.2e}")),
         };
         if current.amperes() >= cx.param(&META, "warn_current") {
-            finding = finding
-                .severity(Severity::Warning)
-                .fact(
-                    "warn_current",
-                    cx.param(&META, "warn_current"),
-                    cx.param_source(&META, "warn_current"),
-                );
+            finding = finding.severity(Severity::Warning).fact(
+                "warn_current",
+                cx.param(&META, "warn_current"),
+                cx.param_source(&META, "warn_current"),
+            );
         }
     }
     finding

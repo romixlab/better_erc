@@ -6,8 +6,8 @@ use crate::Ctx;
 use erc_analysis::conduction::{Edge, Element, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::part_data::WhenOpen;
 use erc_analysis::power_tree::Span;
+use erc_model::part_data::WhenOpen;
 use erc_model::{Fact, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
 

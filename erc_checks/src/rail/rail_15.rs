@@ -356,11 +356,7 @@ mod tests {
         // output), U4 (R3 to the input is an option that is not fitted), U5 (a connector may supply the rail too), U6
         // (pulled up)
         let found = crate::testing::fingerprints(&super::Rail15, "rail-15_enables_held_off");
-        assert_eq!(
-            found,
-            ["RAIL-15:pin U1.3", "RAIL-15:pin U2.3"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["RAIL-15:pin U1.3", "RAIL-15:pin U2.3"], "{found:?}");
     }
 
     #[test]

@@ -124,6 +124,7 @@ subjects = ["part U4", "pin U4.3", "pin U4.4"]
 [[finding]]
 check = "DBG-27"
 subjects = ["pin U1.7"]
+confidence = "candidate"
 
 [[finding]]
 check = "DBG-27"

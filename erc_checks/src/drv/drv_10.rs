@@ -156,6 +156,10 @@ mod tests {
         let [found] = &report.findings[..] else {
             panic!("one finding: {:#?}", report.findings);
         };
-        assert!(found.message.ends_with("above its rating of 6 V"), "{}", found.message);
+        assert!(
+            found.message.ends_with("above its rating of 6 V"),
+            "{}",
+            found.message
+        );
     }
 }

@@ -360,7 +360,9 @@ mod tests {
             let report = crate::testing::report_with(&super::Gnd5, SCH, opts);
             assert!(report.findings.is_empty(), "never more than a candidate");
             let candidates = report.candidates.iter();
-            candidates.map(|f| f.fingerprint.clone()).collect::<Vec<_>>()
+            candidates
+                .map(|f| f.fingerprint.clone())
+                .collect::<Vec<_>>()
         };
         assert_eq!(run(&opts), ["GND-5:net GND|part U1"]);
         // Without a stated barrier it may be a level shifter

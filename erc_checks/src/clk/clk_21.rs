@@ -82,9 +82,7 @@ fn fits(word: &str, pattern: &str) -> bool {
     let word = word.to_ascii_uppercase();
     word.strip_prefix(head)
         .and_then(|rest| rest.strip_suffix(tail))
-        .is_some_and(|number| {
-            !number.is_empty() && number.chars().all(|c| c.is_ascii_digit())
-        })
+        .is_some_and(|number| !number.is_empty() && number.chars().all(|c| c.is_ascii_digit()))
 }
 
 /// What a pin takes by its name; `None` for a pin that is no user I/O
@@ -153,9 +151,8 @@ fn is_source(cx: &Ctx, pin: PinId) -> bool {
     let Some(entry) = cx.part_data().get(part) else {
         return false;
     };
-    let named = |name: &String| {
-        named_pins(cx.view(), part, std::slice::from_ref(name)).contains(&pin)
-    };
+    let named =
+        |name: &String| named_pins(cx.view(), part, std::slice::from_ref(name)).contains(&pin);
     let data = &entry.data;
     data.clock_outputs
         .iter()

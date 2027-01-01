@@ -206,7 +206,11 @@ fn op_amp(cx: &Ctx, shunt: &Shunt, unit: &AmpUnit) -> Option<Reader> {
             return Some(BTreeSet::from([net]));
         }
         let mut far = BTreeSet::new();
-        for edge in cx.conduction().edges_at(net).filter(|e| e.part != unit.part) {
+        for edge in cx
+            .conduction()
+            .edges_at(net)
+            .filter(|e| e.part != unit.part)
+        {
             match edge.element {
                 Element::Resistor(_) => {
                     far.insert(edge.far(net));
@@ -404,9 +408,7 @@ fn load_on(cx: &Ctx, nets: &BTreeSet<NetId>, charger: PartId) -> Option<PartId> 
     cx.power_tree()
         .converters
         .iter()
-        .find(|c| {
-            c.kind != ConverterKind::Charger && c.part != charger && takes(c.power_input)
-        })
+        .find(|c| c.kind != ConverterKind::Charger && c.part != charger && takes(c.power_input))
         .map(|c| c.part)
 }
 
@@ -539,7 +541,9 @@ fn motor_phase(cx: &Ctx, shunt: &Shunt, near: NetId, far: NetId) -> Option<BothW
                         .filter(|(part, ..)| !shunt.parts.contains(part))
                         .filter(|(_, p, q)| *p == n || *q == n)
                         .map(|(_, p, q)| if p == n { q } else { p });
-                    std::iter::once(n).chain(behind).any(|n| is_half_bridge(cx, n))
+                    std::iter::once(n)
+                        .chain(behind)
+                        .any(|n| is_half_bridge(cx, n))
                 })
         })
         .map(BothWays::Motor)

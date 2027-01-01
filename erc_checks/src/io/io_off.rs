@@ -61,7 +61,12 @@ fn held_pins(cx: &Ctx, part: PartId) -> Vec<Held> {
     };
     enables
         .into_iter()
-        .chain(resets.into_iter().flatten().filter(|h| !lacks_pull_up(cx, h)))
+        .chain(
+            resets
+                .into_iter()
+                .flatten()
+                .filter(|h| !lacks_pull_up(cx, h)),
+        )
         .collect()
 }
 

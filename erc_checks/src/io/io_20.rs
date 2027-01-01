@@ -63,8 +63,7 @@ fn may_be_open(cx: &Ctx, net: NetId, holds: &[Held]) -> bool {
         .filter_map(|pin| cx.pins().drive(pin))
         .filter(|drive| *drive != Drive::Input)
         .collect();
-    !drives.contains(&Drive::PushPull)
-        && (!drives.is_empty() || !outside_pins(cx, net).is_empty())
+    !drives.contains(&Drive::PushPull) && (!drives.is_empty() || !outside_pins(cx, net).is_empty())
 }
 
 impl Check for Io20 {

@@ -436,10 +436,7 @@ fn finding(cx: &Ctx, connector: PartId, behind: Behind, ways: &[Way]) -> Finding
     }
     for total in totals {
         let name = &b.part(total.part).designator;
-        f = f.input(
-            format!("{name}.total"),
-            about(total.amps, Unit::Ampere),
-        );
+        f = f.input(format!("{name}.total"), about(total.amps, Unit::Ampere));
         if let Some((limit, source)) = total.limit {
             f = f.fact(
                 format!("{name} total clamp current allowed"),
@@ -511,7 +508,9 @@ mod tests {
         };
         let above = said("J1");
         assert!(
-            above.ends_with("26 mA in all into U1, above the 20 mA that its clamp diodes stand together"),
+            above.ends_with(
+                "26 mA in all into U1, above the 20 mA that its clamp diodes stand together"
+            ),
             "{above}"
         );
         let below = said("J2");

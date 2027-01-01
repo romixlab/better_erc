@@ -625,7 +625,12 @@ impl<'a> FirstUnits<'a> {
     }
 
     /// What `asked` comes to on the part `reference`, in a variant or in the base design
-    fn choice(&self, asked: &PinMapOverride, reference: &str, variant: Option<&str>) -> PinMapChoice {
+    fn choice(
+        &self,
+        asked: &PinMapOverride,
+        reference: &str,
+        variant: Option<&str>,
+    ) -> PinMapChoice {
         let first = || match variant {
             Some(v) => self.variants.get(&(reference, v)),
             None => self.base.get(reference),

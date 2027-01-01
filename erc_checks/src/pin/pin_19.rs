@@ -57,7 +57,9 @@ fn twins(cx: &Ctx, part: PartId) -> Vec<(PartId, Vec<PinId>)> {
     }
     let carries: BTreeSet<String> = if class.is_mosfet() {
         let is_single = groups.keys().filter(|(_, name)| is_gate(name)).count() == 1
-            && groups.iter().all(|((_, name), pins)| !is_gate(name) || pins.len() == 1);
+            && groups
+                .iter()
+                .all(|((_, name), pins)| !is_gate(name) || pins.len() == 1);
         let main = ["D", "S", "DRAIN", "SOURCE"].map(str::to_owned);
         main.into_iter().filter(|_| is_single).collect()
     } else if class.is_connector() || class.is_programmable() || has_channels(cx, &groups) {
@@ -141,7 +143,9 @@ fn judge(cx: &Ctx, part: PartId, pins: &[PinId]) -> Option<Finding> {
     let b = cx.board();
     let (wired, open): (Vec<PinId>, Vec<PinId>) = pins.iter().copied().partition(|pin| {
         let p = b.pin(*pin);
-        !p.no_connect && p.net.is_some_and(|net| b.net(net).kind != NetKind::Unconnected)
+        !p.no_connect
+            && p.net
+                .is_some_and(|net| b.net(net).kind != NetKind::Unconnected)
     });
     let mut nets: Vec<NetId> = wired.iter().filter_map(|pin| b.pin(*pin).net).collect();
     nets.sort_unstable();
@@ -154,7 +158,10 @@ fn judge(cx: &Ctx, part: PartId, pins: &[PinId]) -> Option<Finding> {
         .any(|net| !region.contains(net) && !(is_ground(first) && is_ground(*net)));
     let who = &b.part(part).designator;
     let name = &b.pin(pins[0]).name;
-    let f = cx.finding(&META).part(part).related_pins(pins.iter().copied());
+    let f = cx
+        .finding(&META)
+        .part(part)
+        .related_pins(pins.iter().copied());
     if is_apart {
         let names: Vec<&str> = nets.iter().map(|net| b.net(*net).name.as_str()).collect();
         let found = f

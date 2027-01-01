@@ -106,7 +106,10 @@ mod tests {
         for (text, kind) in [
             ("Gas Discharge Tube with 2 Pins", SurgeKind::GasTube),
             ("GDT_2Pin", SurgeKind::GasTube),
-            ("spark gap ESD electrostatic suppression", SurgeKind::SparkGap),
+            (
+                "spark gap ESD electrostatic suppression",
+                SurgeKind::SparkGap,
+            ),
             ("SparkGap", SurgeKind::SparkGap),
             ("Voltage dependent resistor", SurgeKind::Varistor),
             ("Varistor_US", SurgeKind::Varistor),
@@ -118,7 +121,14 @@ mod tests {
 
     #[test]
     fn other_parts_have_none() {
-        for text in ["Resistor", "TVS diode", "", "VDR", "gdtx", "Discharge resistor"] {
+        for text in [
+            "Resistor",
+            "TVS diode",
+            "",
+            "VDR",
+            "gdtx",
+            "Discharge resistor",
+        ] {
             assert_eq!(kinds(text), [], "{text}");
         }
     }

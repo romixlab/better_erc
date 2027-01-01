@@ -193,7 +193,9 @@ mod tests {
     /// Two parts of one symbol with the same MPN, each with its reference and value
     fn same_mpn(lib: &str, parts: [(&str, &str); 2]) -> String {
         let property = |name: &str, value: &str| {
-            format!("(property \"{name}\" \"{value}\" (at 0 0 0) (effects (font (size 1.27 1.27))))")
+            format!(
+                "(property \"{name}\" \"{value}\" (at 0 0 0) (effects (font (size 1.27 1.27))))"
+            )
         };
         let prefix = parts[0].0.trim_end_matches(|c: char| c.is_ascii_digit());
         let placed: String = (1..)
@@ -231,9 +233,15 @@ mod tests {
             crate::testing::fingerprints_of(&super::Bom17, &same_mpn(lib, parts))
         };
         for (lib, parts) in [
-            ("Connector:Conn_01x02_Pin", [("J2", "SWD"), ("J3", "Display")]),
+            (
+                "Connector:Conn_01x02_Pin",
+                [("J2", "SWD"), ("J3", "Display")],
+            ),
             ("Switch:SW_Push", [("SW1", "RESET"), ("SW2", "BOOT")]),
-            ("Connector:TestPoint_2Pole", [("TP1", "3V3"), ("TP2", "GND")]),
+            (
+                "Connector:TestPoint_2Pole",
+                [("TP1", "3V3"), ("TP2", "GND")],
+            ),
         ] {
             assert_eq!(found(lib, parts), Vec::<String>::new(), "{lib}");
         }

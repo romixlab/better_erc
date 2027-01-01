@@ -51,7 +51,8 @@ const BUILT_IN: &[&str] = &["LIION", "LITHIUMION", "LIPO", "LITHIUMPOLYMER", "LI
 
 /// The sizes of round cells that are sold loose and sit in a holder as a rule
 const ROUND: &[&str] = &[
-    "10440", "14500", "16340", "18350", "18500", "18650", "20700", "21700", "26650", "32650", "32700",
+    "10440", "14500", "16340", "18350", "18500", "18650", "20700", "21700", "26650", "32650",
+    "32700",
 ];
 
 /// The first letters of the codes of coin cells, before a size: `LIR2032`
@@ -199,10 +200,18 @@ impl Chain {
                 }
             }
         }
-        let transistors = chain.parts.iter().filter(|part| cx.classes().get(**part).is_transistor());
+        let transistors = chain
+            .parts
+            .iter()
+            .filter(|part| cx.classes().get(**part).is_transistor());
         let gates: Vec<PinId> = transistors
             .flat_map(|part| b.part(*part).pins.iter().copied())
-            .filter(|pin| matches!(b.pin(*pin).name.to_uppercase().as_str(), "G" | "GATE" | "B" | "BASE"))
+            .filter(|pin| {
+                matches!(
+                    b.pin(*pin).name.to_uppercase().as_str(),
+                    "G" | "GATE" | "B" | "BASE"
+                )
+            })
             .collect();
         chain.controls.extend(gates);
         chain
@@ -224,7 +233,9 @@ impl Chain {
         let enables = self.controls.iter().filter_map(|pin| b.pin(*pin).net);
         let enables: BTreeSet<NetId> = around(
             cx,
-            enables.filter(|net| !cx.power().is_power_net(*net)).collect(),
+            enables
+                .filter(|net| !cx.power().is_power_net(*net))
+                .collect(),
         );
         let resets = around(cx, resets);
         let is_converter = |p: &&PartId| cx.power_tree().of_part(**p).next().is_some();
@@ -240,25 +251,26 @@ impl Chain {
         };
         // A supervisor acts only when the supply falls; a watchdog and any other part may act by themselves
         let acts = |p: PartId| {
-            Guard::of(cx, p).is_none_or(|g| g.watchdog.is_some_and(|w| connected(cx, w.pin).is_some()))
+            Guard::of(cx, p)
+                .is_none_or(|g| g.watchdog.is_some_and(|w| connected(cx, w.pin).is_some()))
         };
         if guards.iter().any(|p| acts(*p)) || others(cx, &enables).any(drives) {
             return true;
         }
         let near = self.parts.iter().filter(is_converter).chain(&guards);
         let near: BTreeSet<NetId> = near.flat_map(|p| signals(cx, *p)).collect();
-        let all: BTreeSet<NetId> = around(cx, near).into_iter().chain(enables).chain(resets).collect();
+        let all: BTreeSet<NetId> = around(cx, near)
+            .into_iter()
+            .chain(enables)
+            .chain(resets)
+            .collect();
         others(cx, &all).any(|pin| is_button(cx, b.pin(pin).part))
     }
 }
 
 /// The nets that can feed `from` over the links that `pass` takes, each with the parts on the way. A diode is crossed
 /// from its cathode to its anode only: a supply gets nothing from what it feeds through a diode.
-fn upstream(
-    cx: &Ctx,
-    from: NetId,
-    pass: &dyn Fn(&Link) -> bool,
-) -> BTreeMap<NetId, Vec<PartId>> {
+fn upstream(cx: &Ctx, from: NetId, pass: &dyn Fn(&Link) -> bool) -> BTreeMap<NetId, Vec<PartId>> {
     let mut seen = BTreeMap::from([(from, Vec::new())]);
     let mut queue = VecDeque::from([(from, Vec::new())]);
     while let Some((net, path)) = queue.pop_front() {
@@ -364,7 +376,11 @@ mod tests {
         for text in ["3xAA", "Battery_Cell", "NiMH"] {
             assert!(!super::says(text, super::BUILT_IN), "{text}");
         }
-        for sheet in ["clk-16_rtc_without_crystal", "usb-12_battery_devices", "bat-6_low_lockout"] {
+        for sheet in [
+            "clk-16_rtc_without_crystal",
+            "usb-12_battery_devices",
+            "bat-6_low_lockout",
+        ] {
             let found = crate::testing::fingerprints(&super::Bat8, sheet);
             assert!(found.is_empty(), "{sheet}: {found:?}");
         }

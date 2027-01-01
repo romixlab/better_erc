@@ -233,9 +233,9 @@ fn at_pin(cx: &Ctx, part: PartId, name: &str) -> Option<Vec<PartId>> {
         return Some(Vec::new());
     };
     let capacitors = caps_to_ground(cx.view(), cx.classes(), cx.power(), net);
-    let only = net_pins(b, net).map(|p| b.pin(p).part).all(|other| {
-        other == part || !cx.fitted(other) || capacitors.contains(&other)
-    });
+    let only = net_pins(b, net)
+        .map(|p| b.pin(p).part)
+        .all(|other| other == part || !cx.fitted(other) || capacitors.contains(&other));
     only.then_some(capacitors)
 }
 
@@ -277,10 +277,7 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Seq14, "seq-14_supply_ramps");
         assert_eq!(
             found,
-            [
-                "SEQ-14:net +1V8_A|part U1",
-                "SEQ-14:net +3V3_C|part U6",
-            ],
+            ["SEQ-14:net +1V8_A|part U1", "SEQ-14:net +3V3_C|part U6",],
             "{found:?}"
         );
     }

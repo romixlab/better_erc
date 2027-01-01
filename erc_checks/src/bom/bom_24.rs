@@ -372,7 +372,10 @@ fn other_values(m: &Mounted, lists: &Lists) -> Option<Finding> {
     let told: Vec<String> = wrong
         .iter()
         .map(|(p, listed, drawn, _)| {
-            format!("{} {listed} for {drawn} in the schematic", b.part(*p).designator)
+            format!(
+                "{} {listed} for {drawn} in the schematic",
+                b.part(*p).designator
+            )
         })
         .collect();
     let mut f = cx
@@ -387,7 +390,9 @@ fn other_values(m: &Mounted, lists: &Lists) -> Option<Finding> {
         .fix(FIX);
     for (p, listed, _, file) in &wrong {
         let name = format!("{} listed value", b.part(*p).designator);
-        f = f.fact(name.clone(), listed, origin(file)).input(name, listed);
+        f = f
+            .fact(name.clone(), listed, origin(file))
+            .input(name, listed);
     }
     Some(f.build())
 }
@@ -396,7 +401,11 @@ fn other_values(m: &Mounted, lists: &Lists) -> Option<Finding> {
 /// there. Else a note says so, and nothing is compared.
 fn is_ours(m: &Mounted, lists: &Lists, wanted: &[PartId]) -> bool {
     let b = m.cx.board();
-    let known = lists.rows.keys().filter(|d| b.part_by_designator(d).is_some()).count();
+    let known = lists
+        .rows
+        .keys()
+        .filter(|d| b.part_by_designator(d).is_some())
+        .count();
     let found = wanted
         .iter()
         .filter(|p| lists.rows.contains_key(&b.part(**p).designator))
@@ -456,7 +465,11 @@ impl Check for Bom24 {
             let all = missing
                 .map(|d| (Fault::Missing, d))
                 .chain(left_out.map(|d| (Fault::LeftOut, d)))
-                .chain(strangers(&m, lists).into_iter().map(|d| (Fault::Stranger, d)));
+                .chain(
+                    strangers(&m, lists)
+                        .into_iter()
+                        .map(|d| (Fault::Stranger, d)),
+                );
             for fault in all {
                 faults.entry(fault).or_default().push(i);
             }
@@ -517,13 +530,22 @@ mod tests {
     fn files_of_another_board() {
         let mut opts = testing::with_project("bom-24_old_exports");
         let name = "bom-24_old_exports-bom.csv".to_owned();
-        opts.config.paths.insert(FILES_KEY.into(), vec![name.clone()]);
+        opts.config
+            .paths
+            .insert(FILES_KEY.into(), vec![name.clone()]);
         opts.config
             .files
             .insert(name, "Designator,Value\nU1,x\nU2,x\nU3,x\nR1,10k\n".into());
         let report = testing::report_with(&Bom24, "bom-24_old_exports", &opts);
         assert!(report.findings.is_empty(), "{:?}", report.findings);
-        assert!(report.notes.iter().any(|n| n.message.contains("is not compared")), "{:?}", report.notes);
+        assert!(
+            report
+                .notes
+                .iter()
+                .any(|n| n.message.contains("is not compared")),
+            "{:?}",
+            report.notes
+        );
     }
 
     #[test]

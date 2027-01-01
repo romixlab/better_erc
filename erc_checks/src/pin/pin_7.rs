@@ -262,12 +262,7 @@ fn limit_of(cx: &Ctx, part: PartId, rail: &BTreeSet<NetId>) -> Option<(f64, Prov
     if converter.kind != ConverterKind::Buck || !makes_rail {
         return None;
     }
-    let figure = cx
-        .part_data()
-        .get(part)?
-        .data
-        .figures
-        .get("switch_limit")?;
+    let figure = cx.part_data().get(part)?.data.figures.get("switch_limit")?;
     Some((figure.max?, datasheet(figure)))
 }
 

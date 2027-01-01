@@ -4,11 +4,11 @@ use super::designators;
 use super::drv_15::half_bridges;
 use super::drv_driver::gate_drivers;
 use super::drv_gate::volts;
+use crate::finding::FindingBuilder;
 use crate::losses::about;
 use crate::meta::*;
 use crate::project_file::nets::toml_key;
 use crate::rate::rate_11_supply::{database, pin_limits};
-use crate::finding::FindingBuilder;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::feed::SourceKind;
@@ -383,8 +383,9 @@ fn takes_energy(cx: &Ctx, supply: &Supply, bridges: &[Bridge]) -> bool {
         Element::Resistor(ohms) => ohms.is_none_or(|ohms| ohms <= largest),
         _ => false,
     };
-    let is_switch =
-        |e: &Edge| matches!(e.element, Element::Transistor { .. }) && !bridge_parts.contains(&e.part);
+    let is_switch = |e: &Edge| {
+        matches!(e.element, Element::Transistor { .. }) && !bridge_parts.contains(&e.part)
+    };
     supply.nets.iter().any(|net| {
         cx.conduction().edges_at(*net).any(|first| {
             let middle = first.far(*net);

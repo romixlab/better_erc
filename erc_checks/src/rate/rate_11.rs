@@ -87,7 +87,10 @@ mod tests {
         let found = fingerprints(&Rate11, "rate-11_voltage_drop");
         assert_eq!(
             found,
-            ["RATE-11:net /VDD_LOGIC|part U4", "RATE-11:net /VPP_1|part U1"],
+            [
+                "RATE-11:net /VDD_LOGIC|part U4",
+                "RATE-11:net /VPP_1|part U1"
+            ],
             "{found:?}"
         );
     }

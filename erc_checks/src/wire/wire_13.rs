@@ -89,11 +89,7 @@ impl Check for Wire13 {
             let pins: Vec<PinId> = net_pins(b, net)
                 .filter(|q| cx.fitted(b.pin(*q).part))
                 .collect();
-            let drivers: Vec<PinId> = pins
-                .iter()
-                .copied()
-                .filter(|q| output(cx, *q))
-                .collect();
+            let drivers: Vec<PinId> = pins.iter().copied().filter(|q| output(cx, *q)).collect();
             if drivers.is_empty() || pins.len() < 2 {
                 continue;
             }

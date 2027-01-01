@@ -661,8 +661,7 @@ fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availabilit
                 !cx.mcu_pins().pins.is_empty()
                     || ics.any(|part| {
                         let mut own = board.part(*part).pins.iter();
-                        by_data(part)
-                            || own.any(|pin| pins.what(*pin) == Some(PinUse::AnalogInput))
+                        by_data(part) || own.any(|pin| pins.what(*pin) == Some(PinUse::AnalogInput))
                     }),
                 "no MCU the vendor pin data covers, and no pin named as the input of an ADC",
                 "NET-12",

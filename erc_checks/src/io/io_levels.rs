@@ -245,7 +245,10 @@ pub(crate) fn on_fact(cx: &Ctx, pin: PinId) -> Option<Fact<bool>> {
         && let Some(active) = data.active.as_ref().filter(|active| !active.drives)
     {
         let high = active.level == StrapLevel::High;
-        return Some(Fact::new(high == (active.means == ActiveMeaning::Go), source));
+        return Some(Fact::new(
+            high == (active.means == ActiveMeaning::Go),
+            source,
+        ));
     }
     let what = cx.pins().get(pin)?.what.as_ref()?;
     let high = what.value.runs_high()?;

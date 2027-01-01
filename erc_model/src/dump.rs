@@ -2002,8 +2002,7 @@ impl BoardReader {
                     "symbol" => {
                         let name = c.next()?;
                         let symbol = self.symbols.get(name);
-                        pv.symbol =
-                            Some(*symbol.ok_or_else(|| format!("no symbol `{name}`"))?);
+                        pv.symbol = Some(*symbol.ok_or_else(|| format!("no symbol `{name}`"))?);
                     }
                     "pin-map" => pv.pin_map = read_pin_map(c)?,
                     o => return Err(format!("bad variant line `{o}`")),

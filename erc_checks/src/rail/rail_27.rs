@@ -55,7 +55,8 @@ impl Check for Rail27 {
         }
         // A header that chooses nothing is a connector like any other, and may bring power in
         let is_header = |s: &Selector| cx.classes().get(s.part).is_connector();
-        let parts = |list: &[Selector]| -> BTreeSet<PartId> { list.iter().map(|s| s.part).collect() };
+        let parts =
+            |list: &[Selector]| -> BTreeSet<PartId> { list.iter().map(|s| s.part).collect() };
         let without_all = fed_without(cx, &META, &parts(&selectors));
         selectors.retain(|s| {
             let is_choice = s.from.iter().all(|net| without_all.contains_key(net));
@@ -163,7 +164,10 @@ fn finding(
     let names: Vec<&str> = from.iter().map(|net| b.net(*net).name.as_str()).collect();
     let (who, rail) = (designators(cx, parts.iter().copied()), &b.net(net).name);
     let what = designators(cx, loads.iter().copied());
-    let state = if parts.iter().all(|part| cx.classes().get(*part).is_connector()) {
+    let state = if parts
+        .iter()
+        .all(|part| cx.classes().get(*part).is_connector())
+    {
         "nothing says which position is fitted"
     } else if parts.len() == 1 && from.len() == 1 {
         "it is drawn open"
@@ -217,7 +221,12 @@ fn names_position(text: &str) -> bool {
 /// Whether the BOM has a shunt for a header: a part without a connected pin that is called so
 fn has_shunt(cx: &Ctx) -> bool {
     let b = cx.board();
-    let is_loose = |part: PartId| b.part(part).pins.iter().all(|pin| b.pin(*pin).net.is_none());
+    let is_loose = |part: PartId| {
+        b.part(part)
+            .pins
+            .iter()
+            .all(|pin| b.pin(*pin).net.is_none())
+    };
     let called = |part: PartId, field: &str| {
         let text = cx.view().field(part, field).unwrap_or_default();
         let text = text.to_lowercase();

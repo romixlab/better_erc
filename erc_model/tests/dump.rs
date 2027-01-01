@@ -75,10 +75,7 @@ fn sample() -> Design {
         unit_names: vec![(1, "A".into())],
         pin_maps: vec![PinMap {
             name: "two pads".into(),
-            entries: vec![
-                ("1".into(), "2".into()),
-                ("2".into(), "[1,3]".into()),
-            ],
+            entries: vec![("1".into(), "2".into()), ("2".into(), "[1,3]".into())],
         }],
         footprint_maps: vec![
             FootprintMap {

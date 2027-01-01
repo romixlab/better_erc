@@ -148,11 +148,7 @@ fn closed(
 }
 
 /// The candidate for a button with four legs that uses two of one side
-fn one_side(
-    cx: &Ctx,
-    switch: PartId,
-    legs: &BTreeMap<String, (PinId, NetId)>,
-) -> Option<Finding> {
+fn one_side(cx: &Ctx, switch: PartId, legs: &BTreeMap<String, (PinId, NetId)>) -> Option<Finding> {
     let b = cx.board();
     let part = b.part(switch);
     let momentary = PartClass::Switch {
@@ -205,7 +201,10 @@ mod tests {
                 .map(|f| f.fingerprint_names().to_owned())
                 .collect()
         };
-        assert_eq!(names(&report.findings), ["IO-21:net /BTN1|net GND|part SW1"]);
+        assert_eq!(
+            names(&report.findings),
+            ["IO-21:net /BTN1|net GND|part SW1"]
+        );
         assert_eq!(names(&report.candidates), ["IO-21:part SW3"]);
     }
 }

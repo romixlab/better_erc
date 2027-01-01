@@ -72,7 +72,11 @@ pub(super) fn lit(
         return None;
     }
     let (forward, forward_source) = forward(cx, &chain.led, param)?;
-    let from = if high { volts(cx, chain.to)?.nominal } else { supply };
+    let from = if high {
+        volts(cx, chain.to)?.nominal
+    } else {
+        supply
+    };
     let left = from - forward;
     if left <= 0.0 {
         return None;

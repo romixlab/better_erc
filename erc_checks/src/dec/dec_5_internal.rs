@@ -132,7 +132,10 @@ fn used_outside(
         ));
     }
     if !loads.is_empty() {
-        said.push(format!("supplies {}", designators(cx, loads.iter().copied())));
+        said.push(format!(
+            "supplies {}",
+            designators(cx, loads.iter().copied())
+        ));
     }
     if said.is_empty() {
         return None;

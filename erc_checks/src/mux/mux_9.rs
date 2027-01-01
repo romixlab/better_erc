@@ -161,7 +161,11 @@ fn shared(cx: &Ctx, part: PartId, user: &User, pins: &[&Limited]) -> Option<Find
     let ids: Vec<PinId> = pins.iter().map(|l| l.pin).collect();
     let many = ids.len() > 1;
     let what = match user {
-        User::Power(net) => format!("{} tied to {}", if many { "are" } else { "is" }, b.net(*net).name),
+        User::Power(net) => format!(
+            "{} tied to {}",
+            if many { "are" } else { "is" },
+            b.net(*net).name
+        ),
         User::Parts(parts) => format!(
             "{} used for {}",
             if many { "are" } else { "is" },
@@ -303,8 +307,7 @@ fn lights(cx: &Ctx, pin: PinId, own: &Level) -> bool {
         }
         let far = level(cx, e.far(net));
         let ties = || far.up.iter().chain(&far.down);
-        ties().next().is_some()
-            && (own.nets.len() > 1 || ties().all(|tie| !tie.parts.is_empty()))
+        ties().next().is_some() && (own.nets.len() > 1 || ties().all(|tie| !tie.parts.is_empty()))
     })
 }
 

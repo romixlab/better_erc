@@ -156,7 +156,11 @@ mod tests {
         // has only the pull-down R2, which CLK-5 reports. Right: U4 with a test point and U5
         // with a header on EN, U6 with a second resistor that is not fitted, the spare U7, U8 that is on with EN low by
         // the part data, and U9 on its supply
-        let report = crate::testing::report_with(&super::Io3, "io-3_held_off", &crate::RunOptions::default());
+        let report = crate::testing::report_with(
+            &super::Io3,
+            "io-3_held_off",
+            &crate::RunOptions::default(),
+        );
         let found: Vec<&str> = report
             .candidates
             .iter()
@@ -184,7 +188,11 @@ mod tests {
         ] {
             let report =
                 crate::testing::report_with(&super::Io3, sheet, &crate::RunOptions::default());
-            assert!(report.candidates.is_empty(), "{sheet}: {:?}", report.candidates);
+            assert!(
+                report.candidates.is_empty(),
+                "{sheet}: {:?}",
+                report.candidates
+            );
         }
         let report = crate::testing::report_with(
             &super::Io3,

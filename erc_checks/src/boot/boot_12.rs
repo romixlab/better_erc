@@ -106,14 +106,8 @@ fn boot_flashes(cx: &Ctx, processor: PartId, entry: &PartEntry) -> Vec<BootFlash
                 .into_iter()
                 .flat_map(|net| net_pins(b, net))
                 .collect();
-            let parts: BTreeSet<PartId> = on_line
-                .iter()
-                .map(|pin| b.pin(*pin).part)
-                .collect();
-            for pins in parts
-                .into_iter()
-                .filter_map(|part| FlashPins::of(cx, part))
-            {
+            let parts: BTreeSet<PartId> = on_line.iter().map(|pin| b.pin(*pin).part).collect();
+            for pins in parts.into_iter().filter_map(|part| FlashPins::of(cx, part)) {
                 let selected = select && pins.selects.iter().any(|pin| on_line.contains(pin));
                 let clocked = clock && on_line.contains(&pins.clock);
                 if selected || clocked {

@@ -108,8 +108,7 @@ fn between(cx: &Ctx, throws: &[PinId]) -> Option<Throws> {
 /// ends the way.
 fn end(cx: &Ctx, net: NetId) -> Option<NetId> {
     let power = cx.power();
-    let passes =
-        |e: &&Edge| matches!(e.element, Element::Short | Element::Fuse | Element::Ferrite);
+    let passes = |e: &&Edge| matches!(e.element, Element::Short | Element::Fuse | Element::Ferrite);
     if power.is_power_net(net) {
         return Some(net);
     }

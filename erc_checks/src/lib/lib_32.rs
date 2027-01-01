@@ -58,7 +58,10 @@ fn words(pins: &[&PinDef]) -> BTreeSet<String> {
 fn is_open(pins: &[&PinDef]) -> bool {
     let named_open = |p: &&PinDef| {
         let words = functions(&p.name);
-        !words.is_empty() && words.iter().all(|w| matches!(w.as_str(), "NC" | "DNC" | "NIC"))
+        !words.is_empty()
+            && words
+                .iter()
+                .all(|w| matches!(w.as_str(), "NC" | "DNC" | "NIC"))
     };
     pins.iter()
         .all(|p| p.etype == EcadPinType::NoConnect || named_open(p))
@@ -168,9 +171,8 @@ fn drawn_apart<'b>(cx: &Ctx<'b>, part: PartId) -> Vec<Vec<&'b PartVariant>> {
         {
             continue;
         }
-        let same = |of: &&mut Vec<&PartVariant>| {
-            of[0].symbol == v.symbol && of[0].pin_map == v.pin_map
-        };
+        let same =
+            |of: &&mut Vec<&PartVariant>| of[0].symbol == v.symbol && of[0].pin_map == v.pin_map;
         match out.iter_mut().find(same) {
             Some(of) => of.push(v),
             None => out.push(vec![v]),
@@ -216,7 +218,10 @@ fn finding(cx: &Ctx, part: PartId, variants: &[&PartVariant]) -> Option<Finding>
     }
     if !found.missing.is_empty() {
         let missing: Vec<String> = found.missing.iter().map(pin).collect();
-        said.push(format!("it has no pin for {}", first_of(&missing, NAMED_MAX)));
+        said.push(format!(
+            "it has no pin for {}",
+            first_of(&missing, NAMED_MAX)
+        ));
     }
     if !found.extra.is_empty() {
         let extra = found.extra.iter();
@@ -322,11 +327,8 @@ mod tests {
     ) -> [Vec<String>; 3] {
         let (one, two) = (symbol(base), symbol(other));
         let choice = PinMapChoice::default();
-        let found = Differences::between(
-            &pads(&one, "", &choice),
-            &pads(&two, "", &choice),
-            net_at,
-        );
+        let found =
+            Differences::between(&pads(&one, "", &choice), &pads(&two, "", &choice), net_at);
         [found.moved, found.missing, found.extra]
     }
 
@@ -408,7 +410,10 @@ mod tests {
         ];
         assert_eq!(between(&LDO, &less), none());
         // Names that are numbers say nothing
-        assert_eq!(between(&[("1", "1"), ("2", "2")], &[("1", "2"), ("2", "1")]), none());
+        assert_eq!(
+            between(&[("1", "1"), ("2", "2")], &[("1", "2"), ("2", "1")]),
+            none()
+        );
     }
 
     #[test]

@@ -73,8 +73,16 @@ fn column(cell: &str) -> Option<Column> {
         .collect::<String>()
         .to_ascii_lowercase();
     Some(match name.as_str() {
-        "ref" | "refs" | "refdes" | "reference" | "references" | "designator" | "designators"
-        | "referencedesignator" | "referencedesignators" | "partreference" => Column::Designator,
+        "ref"
+        | "refs"
+        | "refdes"
+        | "reference"
+        | "references"
+        | "designator"
+        | "designators"
+        | "referencedesignator"
+        | "referencedesignators"
+        | "partreference" => Column::Designator,
         "x" | "xmm" | "posx" | "posxmm" | "centerx" | "centerxmm" | "centerxmil" | "midx"
         | "midxmm" => Column::X,
         "y" | "ymm" | "posy" | "posymm" | "centery" | "centerymm" | "centerymil" | "midy"
@@ -83,9 +91,20 @@ fn column(cell: &str) -> Option<Column> {
         "val" | "value" | "comment" => Column::Value,
         "dnp" | "dnf" | "dni" | "donotpopulate" | "donotplace" | "donotfit" => Column::NotFitted,
         "fitted" | "populate" | "populated" | "mounted" => Column::Fitted,
-        "qty" | "quantity" | "qnty" | "count" | "footprint" | "package" | "mpn"
-        | "manufacturer" | "partnumber" | "manufacturerpartnumber" | "description" | "datasheet"
-        | "rot" | "rotation" => Column::Other,
+        "qty"
+        | "quantity"
+        | "qnty"
+        | "count"
+        | "footprint"
+        | "package"
+        | "mpn"
+        | "manufacturer"
+        | "partnumber"
+        | "manufacturerpartnumber"
+        | "description"
+        | "datasheet"
+        | "rot"
+        | "rotation" => Column::Other,
         _ => return None,
     })
 }
@@ -289,7 +308,12 @@ mod tests {
 
     #[test]
     fn other_texts() {
-        for text in ["", "a,b\n1,2\n", "Designator\nR1\n", "# Notes\n\nText, and more.\n"] {
+        for text in [
+            "",
+            "a,b\n1,2\n",
+            "Designator\nR1\n",
+            "# Notes\n\nText, and more.\n",
+        ] {
             assert_eq!(read(text), None, "{text:?}");
         }
     }

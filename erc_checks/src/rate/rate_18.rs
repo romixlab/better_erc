@@ -77,7 +77,10 @@ impl Check for Rate18 {
                 }
             }
         }
-        out.extend(sunk.iter().filter_map(|(part, loads)| total(cx, *part, loads)));
+        out.extend(
+            sunk.iter()
+                .filter_map(|(part, loads)| total(cx, *part, loads)),
+        );
         for ((_, supply), coil) in supplied {
             out.extend(voltage(cx, &META, coil, supply));
         }
@@ -222,7 +225,10 @@ fn total(cx: &Ctx, part: PartId, loads: &[Load]) -> Option<Finding> {
     let reference = &cx.board().part(part).designator;
     let parts: BTreeSet<PartId> = loads.iter().flat_map(|l| l.parts.iter().copied()).collect();
     let rated = format_si(limit, Unit::Ampere);
-    let mut finding = cx.finding(&META).part(part).related_parts(parts.iter().copied());
+    let mut finding = cx
+        .finding(&META)
+        .part(part)
+        .related_parts(parts.iter().copied());
     for load in loads {
         if let Some(stated) = &load.stated {
             finding = stated.state(cx, finding);
@@ -250,13 +256,7 @@ fn total(cx: &Ctx, part: PartId, loads: &[Load]) -> Option<Finding> {
     )
 }
 
-fn judge(
-    cx: &Ctx,
-    net: NetId,
-    coils: &[Coil],
-    driver: &Driver,
-    load: &Load,
-) -> Option<Finding> {
+fn judge(cx: &Ctx, net: NetId, coils: &[Coil], driver: &Driver, load: &Load) -> Option<Finding> {
     let limit = driver.limit(cx)?;
     if load.amperes <= limit.value * (1.0 + SAME_REL) {
         return None;
