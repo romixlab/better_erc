@@ -5,6 +5,7 @@
 //! page.
 
 pub mod compare;
+pub mod demo;
 
 use erc_checks::{Report, RunError, RunOptions, run_imported};
 use erc_model::{DirFiles, ImportError, ImportOptions, Imported};

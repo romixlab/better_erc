@@ -331,7 +331,7 @@ A way has at most eight elements. If a circuit is larger than better_erc can fol
 
 ## What the checks do with a circuit
 
-A check asks about a [power state](app.md#choose-a-state): which rails are on, and which pins are high. A way is then conducting, open, or not known. A finding that rests on a way that is not known, or on a block diagram, is an estimate or a warning.
+A check asks about a [power state](app/power-states.md#choose-a-state): which rails are on, and which pins are high. A way is then conducting, open, or not known. A finding that rests on a way that is not known, or on a block diagram, is an estimate or a warning.
 
 | Check | What it takes from the circuit |
 |---|---|
@@ -356,8 +356,8 @@ A circuit also decides the voltages of the power states. A pass gate passes no m
 ## Look at a circuit
 
 - `berc circuit part AOZ1375DI` prints the circuit of a part, and `berc circuit part --list` names the parts that have one. Add `--project PATH` to read the part files of a design too. An entry there replaces the built-in entry of the same name.
-- [The inspector of the app](app.md#look-inside-a-chip) shows a picture of the circuit and lists the ways in it. For each way it says whether it conducts in the state shown, and why not.
-- The [signal trace](app.md#follow-a-signal) names the element that each step through a chip takes.
+- [The inspector of the app](app/trace.md#look-inside-a-chip) shows a picture of the circuit and lists the ways in it. For each way it says whether it conducts in the state shown, and why not.
+- The [signal trace](app/trace.md#start-a-trace) names the element that each step through a chip takes.
 
 ### Read the picture
 

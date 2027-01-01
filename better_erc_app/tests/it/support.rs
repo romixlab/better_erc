@@ -9,6 +9,7 @@ use better_erc_app::views::NetsView;
 use better_erc_app::{AppOptions, BetterErcApp, PuckOptions, shell_options};
 use egui::{Context, FontFamily, FontId, Galley, Shape};
 use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -183,6 +184,21 @@ fn settle_within(h: &mut Harness<'static, BetterErcApp>, patience: Duration) {
             "the drawing does not come to rest: {why}"
         );
     }
+}
+
+/// Types `text` in place of what the field has: the name is at first that of this machine's git
+pub fn fill(h: &mut Harness<'static, BetterErcApp>, field: &str, text: &str) {
+    // The tooltip of a button says its name again
+    h.remove_cursor();
+    h.get_by_label(field).focus();
+    h.run();
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.key_press(egui::Key::Backspace);
+    h.run();
+    if !text.is_empty() {
+        h.get_by_label(field).type_text(text);
+    }
+    settle(h);
 }
 
 /// Draws until `is_done`, for what a thread does that [`settle`] does not wait for: the write of an edit

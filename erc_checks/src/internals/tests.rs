@@ -65,11 +65,15 @@ fn the_docs_page_lists_the_builtins() {
 
 #[test]
 fn the_docs_examples_read() {
-    let page = include_str!("../../../docs/part-internals.md");
-    for block in page.split("```toml\n").skip(1) {
-        let text = block.split("```").next().expect("a closed block");
-        let p = crate::project_file::ProjectFile::parse("board.berc.toml", text).unwrap();
-        assert_eq!(p.warnings, Vec::<String>::new());
+    for page in [
+        include_str!("../../../docs/part-internals.md"),
+        include_str!("../../../docs/linked-boards.md"),
+    ] {
+        for block in page.split("```toml\n").skip(1) {
+            let text = block.split("```").next().expect("a closed block");
+            let p = crate::project_file::ProjectFile::parse("board.berc.toml", text).unwrap();
+            assert_eq!(p.warnings, Vec::<String>::new());
+        }
     }
 }
 

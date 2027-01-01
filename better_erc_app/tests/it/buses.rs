@@ -8,6 +8,7 @@ use egui::accesskit::Role;
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use erc_cases::demo::{self, Step};
 use std::path::PathBuf;
 use ve_app::Layout;
 
@@ -64,6 +65,18 @@ fn a_bus_runs_over_linked_boards() {
     assert!(has_box(&h, "sensor/U1"));
     assert_eq!(h.get_all_by_label("same address").count(), 3);
     h.snapshot("buses_linked");
+}
+
+/// The pull-ups of the demo board go to a rail whose voltage its feedback divider sets
+#[test]
+fn a_computed_rail_voltage_is_rounded() {
+    let dir = tempfile::tempdir().unwrap();
+    demo::copy(Step::Fixed, dir.path()).unwrap();
+    let node = dir.path().join("sensor_node/sensor_node.kicad_pro");
+    let h = app(options(vec![node], buses_view));
+    let texts: Vec<String> = painted(&h).iter().map(|g| g.text().to_owned()).collect();
+    assert!(!texts.iter().any(|t| t.contains("3.3066")), "{texts:?}");
+    assert!(texts.iter().any(|t| t == "3.307 V"), "{texts:?}");
 }
 
 #[test]

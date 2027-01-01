@@ -30,7 +30,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[report]` | the units messages are written in |
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](part-internals.md); the [RGMII delay](#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](#say-what-a-pin-does), and [what holds their lines](#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](#say-what-a-pin-does) do, by part number |
-| `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](part-internals.md) |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](part-internals.md), and boards linked to this one, see [Linked boards](linked-boards.md) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](waivers.md) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](#part-files-of-the-project).
@@ -464,7 +464,7 @@ The panel of the Blocks page writes these entries. Select a block or parts, then
 
 ### Blocks of a linked board
 
-A [linked board](part-internals.md) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
+A [linked board](linked-boards.md) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
 
 The project file of the product can name what is on a linked board the same way:
 

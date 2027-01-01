@@ -11,6 +11,24 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
+- The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
+- The book's page of commands is written from the definitions in `berc`.
+
+### Changed
+
+- The book leads from the installation to answered findings first; guides and reference are apart, internals last.
+- The outputs of `berc` in the book are run on the demo boards, and a test compares them.
+- A part on a rail of the wrong voltage is shown under the divider that sets it (RATE-11, RAIL-2).
+
+### Fixed
+
+- An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.
+- The reason why a check did not run has no Markdown links any more.
+- The Buses page rounds a computed rail voltage: 3.307 V instead of 3.3066666666666666 V.
+
 ## [0.38.0] - 2027-01-01
 
 ### Added

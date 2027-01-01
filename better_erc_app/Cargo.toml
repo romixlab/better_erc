@@ -83,6 +83,8 @@ getrandom = "0.3"
 rustix = { version = "1", features = ["process"] }
 
 [dev-dependencies]
+# The demo boards of the book, at each of its steps
+erc_cases = { path = "../test_schematics/cases" }
 # The pictures of sheets that tests compare, drawn without a GPU
 paint_vello = { path = "../paint_vello", features = ["cpu"] }
 image = { version = "0.25", default-features = false }

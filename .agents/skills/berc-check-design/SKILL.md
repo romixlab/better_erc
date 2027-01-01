@@ -148,46 +148,81 @@ berc check hw/board --format sarif --no-related
 
 <!-- berc:from section start.md#check-a-design -->
 
-Point `berc check` at a project directory, its `.kicad_pro` or its root `.kicad_sch`. better_erc reads the KiCad files itself, so KiCad does not need to be installed:
+Give `berc check` the folder of a project, its `.kicad_pro` file, or its root `.kicad_sch` file. Without a path, it checks the design in the current folder. Here is the start of what it says about the demo board:
 
-```sh
-berc check hw/board
+```console
+$ berc check sensor_node
+sensor_node (kicad: 4 sheets, 29 parts, 45 nets)
+
+RAIL - Rails and regulators
+  error      RAIL-2 #3y9    +3V3 is named for 3.3 V but the divider R3 and R4 sets U2 to 3.933 V
+                            net +3V3, part R3, part R4, part U2
+                            U2 feedback reference = 800 mV (datasheet SLVSAG7F table 7.5 p. 5, PWM mode)
+                            R3 = 470 kΩ (sch power.kicad_sch)
+                            R4 = 120 kΩ (sch power.kicad_sch)
+                            U2 output = 3.933 V (derived the reference of U2 (partdb builtin:ti/tps62130.toml TPS6213x) through its divider R3, R4)
+                            +3V3 voltage by name = 3.3 V (derived voltage from the net name)
+                            fix: resistors for the voltage the rail is meant to have, or a net name with the voltage they set
+                            input in1:08019a4e3ef1a280
+                            leads to error RATE-11 #89a: U3 (STM32G0B1KBT6) VDD/VDDA gets up to 4.069 V from +3V3, above its absolute maximum of 4 V
+                            leads to warning RATE-11 #4x6: U4 (OPT4060DTSR) VDD gets up to 4.069 V from +3V3, above its operating maximum of 3.6 V
+...
 ```
 
-Without a path, `berc check` checks the design in the current directory.
+The first line says what was read: 4 sheets with 29 parts and 45 nets. Then come the findings, the worst first. A *finding* is one thing that a check has to say about your design.
 
-The report lists the findings worst first, grouped by category. Here is one finding from `board.kicad_sch`, a small test schematic with an I2C bus whose pull-ups are 1 kΩ:
+This one is a real mistake, and KiCad's own electrical rules check does not see it, because every pin is connected to something allowed. Two resistors tell the converter U2 which voltage to make. With the values in the schematic it makes 3.9 V on a net that is called `+3V3`, and the board would damage its microcontroller at the first power-up.
 
-```text
-I2C - I2C
-  warning    I2C-9 #ttq     I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ
-                            net /SCL, net /SDA, part R301, part R302
-                            R301 = 1 kΩ (sch board.kicad_sch)
-                            R302 = 1 kΩ (sch board.kicad_sch)
-                            window = 2.2 kΩ..10 kΩ (derived I2C-9 default)
-                            fix: pick a value inside the window for the bus voltage and mode (TI SLVA689)
-```
-
-A finding has these parts, top to bottom:
-
-- **Severity and check ID.** `warning` is the severity; `I2C-9` is the check that fired. The ID never changes, so a waiver or a CI rule that names it stays valid.
-- **Finding id.** `#ttq` names this one finding in this run. Use it to show only this finding (`--only '#ttq'`) or to waive it.
-- **Message.** What is wrong on this design, with the values it found.
-- **Subjects.** The nets and parts involved, as KiCad names them.
-- **Facts.** The values the verdict rests on and where each came from: the schematic file, or the check's default.
-- **Fix.** How to repair it.
+Go on with [the report](https://berc.vhrd.tech/first/report/), which explains what each line of a finding means, or go straight to [the answers](https://berc.vhrd.tech/first/answer/) and correct it.
 
 <!-- berc:from-end -->
 
-<!-- berc:from section start.md#read-the-summary-line -->
+<!-- berc:from section first/report.md#what-a-finding-says -->
 
-The last line sums the run up:
+With `--only` the report has just the checks you name. This is the finding about the 3.3 V supply again:
 
-```text
-1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
+```console
+$ berc check sensor_node --only RAIL-2
+...
+RAIL - Rails and regulators
+  error      RAIL-2 #3y9    +3V3 is named for 3.3 V but the divider R3 and R4 sets U2 to 3.933 V
+                            net +3V3, part R3, part R4, part U2
+                            U2 feedback reference = 800 mV (datasheet SLVSAG7F table 7.5 p. 5, PWM mode)
+                            R3 = 470 kΩ (sch power.kicad_sch)
+                            R4 = 120 kΩ (sch power.kicad_sch)
+                            U2 output = 3.933 V (derived the reference of U2 (partdb builtin:ti/tps62130.toml TPS6213x) through its divider R3, R4)
+                            +3V3 voltage by name = 3.3 V (derived voltage from the net name)
+                            fix: resistors for the voltage the rail is meant to have, or a net name with the voltage they set
+                            input in1:08019a4e3ef1a280
+...
 ```
 
-Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. A drawing fault that a sheet has at several places is one finding with the places below it, and the line counts the others as `, 12 repeated on a sheet`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that threshold.
+A finding has these parts, from top to bottom:
+
+- **Severity.** How bad it is when the finding is right: `error`, `warning`, `suggestion`, or `info`. A fifth one, `candidate`, marks something that better_erc suspects and cannot prove, so that a person looks at it.
+- **Check ID.** `RAIL-2` is the check that reports it, made of a category and a number. The ID of a check never changes.
+- **Finding id.** `#3y9` names this one finding. Use it to see only this finding (`--only '#3y9'`) or to waive it.
+- **Message.** What is wrong on this design, with the values that were found.
+- **Subjects.** The nets, parts, and pins that it is about, with their names from KiCad. Others that the message names follow as `related`.
+- **Facts.** The values that the verdict rests on, and where each comes from: a sheet, a datasheet with its page, a default of the check, or a calculation. If a finding looks wrong, look here first.
+- **Fix.** How such a mistake is usually corrected.
+- **Input.** A short code for all the values above. A [waiver](https://berc.vhrd.tech/waivers/#when-a-waiver-stops-applying) keeps it, so that it ends when one of them changes.
+
+<!-- berc:from-end -->
+
+<!-- berc:from section first/report.md#read-the-summary-line -->
+
+The last line of the numbers sums the run up:
+
+```console
+$ berc check sensor_node
+...
+1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 97 not run, 1 planned · 300 ms
+```
+
+Findings shown under their cause are not in the counts: `under their cause` says how many there are. A drawing fault that a sheet has at several places is one finding with the places below it, and `repeated on a sheet` counts the others. `planned` counts the checks of the catalogue that are not written yet.
+
+The exit code of `berc check` is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that limit.
 
 <!-- berc:from-end -->
 
@@ -223,17 +258,38 @@ berc checks list [OPTIONS]
 
 ## Findings that belong together
 
-<!-- berc:from section start.md#when-one-mistake-causes-several-findings -->
+<!-- berc:from section first/report.md#when-one-mistake-causes-several-findings -->
 
-Several checks can report what one mistake does. A 3.3 V regulator on a rail named for 3.6 V is one mistake, and the regulator then also lacks headroom. The report shows the finding that names the cause, with what follows from it below:
+Several checks can report what one mistake does. On the demo board, the wrong resistor gives the rail 3.9 V, and two parts on that rail are made for 3.3 V. These are three findings, but one mistake:
 
-```text
-  error      RAIL-3 #mw8    +3V6_B is named for 3.6 V but U2 (TLV70233) makes 3.3 V (warning by itself)
-                            ...
-                            leads to error RAIL-9 #326: U2 makes 3.3 V from +3V5 at 3.5 V: that leaves 200 mV for its dropout of 375 mV at 300 mA (estimate)
+```mermaid
+flowchart LR
+    R["R4 has the wrong value"] --> A["RAIL-2: +3V3 gets 3.9 V"]
+    A --> B["RATE-11: too much for U3"]
+    A --> C["RATE-11: too much for U4"]
 ```
 
-The finding shown has the highest severity of all of them. `warning by itself` is the severity it would have without its consequences. Correct the cause first: the consequences go with it.
+The report shows the finding that names the cause, with what follows from it below:
+
+```console
+$ berc check sensor_node --only RAIL-2,RATE-11
+...
+RAIL - Rails and regulators
+  error      RAIL-2 #3y9    +3V3 is named for 3.3 V but the divider R3 and R4 sets U2 to 3.933 V
+                            net +3V3, part R3, part R4, part U2
+                            U2 feedback reference = 800 mV (datasheet SLVSAG7F table 7.5 p. 5, PWM mode)
+                            R3 = 470 kΩ (sch power.kicad_sch)
+                            R4 = 120 kΩ (sch power.kicad_sch)
+                            U2 output = 3.933 V (derived the reference of U2 (partdb builtin:ti/tps62130.toml TPS6213x) through its divider R3, R4)
+                            +3V3 voltage by name = 3.3 V (derived voltage from the net name)
+                            fix: resistors for the voltage the rail is meant to have, or a net name with the voltage they set
+                            input in1:08019a4e3ef1a280
+                            leads to error RATE-11 #89a: U3 (STM32G0B1KBT6) VDD/VDDA gets up to 4.069 V from +3V3, above its absolute maximum of 4 V
+                            leads to warning RATE-11 #4x6: U4 (OPT4060DTSR) VDD gets up to 4.069 V from +3V3, above its operating maximum of 3.6 V
+...
+```
+
+Each line that starts with `leads to` is a consequence. The finding shown has the highest severity of all of them, and says so when its own is lower. Correct the cause first: the consequences go with it. A part that would not stand the right voltage either keeps a finding of its own, because the correction would not help it.
 
 <!-- berc:from-end -->
 
@@ -290,7 +346,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[report]` | the units messages are written in |
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
-| `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
@@ -357,6 +413,19 @@ berc waive hw/board 'BOM-14:part R9' --reason "DNP in every variant" --expires 2
 <!-- berc:from-end -->
 
 <!-- berc:from section waivers.md#when-a-waiver-stops-applying -->
+
+```mermaid
+stateDiagram-v2
+    [*] --> Applied: berc waive
+    Applied --> Stale: a value that it judged changes
+    Applied --> Expired: its last day is over
+    Applied --> Unmatched: the finding is gone
+    Stale --> Applied: waive again
+    Expired --> Applied: waive again
+    Unmatched --> [*]: remove the waiver
+```
+
+While a waiver is stale or expired, its finding counts again.
 
 A waiver is keyed on the finding's fingerprint: the check ID and the sorted names of its subjects. The fingerprint does not change when a sheet is redrawn or parts move, only when the subjects change.
 

@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "filename": "sensor_node.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "a18da772-0726-58df-9444-e96b8e22a2d6",
+      "Root"
+    ],
+    [
+      "29a92b91-489a-5716-b22f-1fac86bedf2e",
+      "USB and power"
+    ],
+    [
+      "bf79a78c-93b6-5895-af30-ae3e6f9c984e",
+      "Microcontroller"
+    ],
+    [
+      "e5e8e254-4f1a-57a4-aa4c-c4585a1657b6",
+      "Sensor and display"
+    ]
+  ]
+}

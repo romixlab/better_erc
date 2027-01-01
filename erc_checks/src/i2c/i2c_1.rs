@@ -194,8 +194,8 @@ mod tests {
         assert_eq!(
             messages,
             [
-                "I2C bus /I2C1_I2C: the pull-ups go to different nets: SCL by R1 to +3V3, SDA by R2 to /BUS_ON",
-                "I2C bus /I2C2_I2C: no pull-up on SDA, only SCL by R3 to +3V3",
+                "I2C bus /I2C1: the pull-ups go to different nets: SCL by R1 to +3V3, SDA by R2 to /BUS_ON",
+                "I2C bus /I2C2: no pull-up on SDA, only SCL by R3 to +3V3",
             ]
         );
     }

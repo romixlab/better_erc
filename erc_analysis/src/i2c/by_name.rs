@@ -98,11 +98,22 @@ fn partners(name: &str) -> Vec<Partner> {
     let upper = name.to_ascii_uppercase();
     let mut out = Vec::new();
     let pin = made_from_pin(name);
-    // `bus` stands in the bus's name where the clock word stood
+    // `bus` stands in the bus's name where the clock word stood, unless the words beside it say I2C already
     let mut add = |at: usize, clock: &str, data: &str, bus: &str, style: Style| {
         let (prefix, rest) = name.split_at(at);
         let (word, suffix) = rest.split_at(clock.len());
-        let bus = collapse_underscores(&format!("{prefix}{bus}{suffix}"));
+        let bus = if says_i2c(base(&format!("{prefix}{suffix}"))) {
+            ""
+        } else {
+            bus
+        };
+        // `/SCL_I2C1` is a line of `/I2C1`
+        let joined = if bus.is_empty() && (prefix.is_empty() || prefix.ends_with('/')) {
+            suffix.trim_start_matches('_')
+        } else {
+            suffix
+        };
+        let bus = collapse_underscores(&format!("{prefix}{bus}{joined}"));
         out.push(Partner {
             style: if pin {
                 Style::Unsure(Doubt::Pin)
@@ -224,6 +235,25 @@ mod tests {
         assert_eq!(
             paired(&["/SDA1", "/SCL2", "/SCL1", "/SDA2", "/SCL_ALONE", "GND"]),
             ["/I2C2: /SCL2 + /SDA2", "/I2C1: /SCL1 + /SDA1"]
+        );
+    }
+
+    #[test]
+    fn a_bus_is_named_i2c_once() {
+        assert_eq!(
+            paired(&["/MCU/I2C_SCL", "/MCU/I2C_SDA", "/I2C2_SCL", "/I2C2_SDA"]),
+            [
+                "/MCU/I2C: /MCU/I2C_SCL + /MCU/I2C_SDA",
+                "/I2C2: /I2C2_SCL + /I2C2_SDA"
+            ]
+        );
+        assert_eq!(
+            paired(&["/SCL_I2C1", "/SDA_I2C1"]),
+            ["/I2C1: /SCL_I2C1 + /SDA_I2C1"]
+        );
+        assert_eq!(
+            paired(&["I2C_INT.SCL", "I2C_INT.SDA"]),
+            ["I2C_INT: I2C_INT.SCL + I2C_INT.SDA"]
         );
     }
 

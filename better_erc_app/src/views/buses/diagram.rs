@@ -5,6 +5,7 @@ use super::query::{Bus, BusPart, BusTree, Clash, Crossing, CrossingKind, Plug, P
 use super::words;
 use crate::draw::BoardInks;
 use crate::session::{Focus, Request};
+use crate::views::power::diagram::volts;
 use better_erc::Severity;
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{I2cNodeKind, Named, Supply};
@@ -156,8 +157,8 @@ impl TreeDiagram {
                 Some(pull_up) => {
                     let value = words::pull_up_value(pull_up);
                     let parts = words::names([&pull_up.scl, &pull_up.sda]);
-                    let volts = match pull_up.volts {
-                        Some(v) => Row::new("rail voltage", format!("{v} V")),
+                    let voltage = match pull_up.volts {
+                        Some(v) => Row::new("rail voltage", volts(v)),
                         None => Row::new("rail voltage", "—")
                             .tooltip("Neither the rail's name nor the project file states it."),
                     };
@@ -169,7 +170,7 @@ impl TreeDiagram {
                         Row::new("to", words::own_name(&pull_up.rail))
                             .tooltip(pull_up.rail.name.as_str()),
                     )
-                    .row(volts)
+                    .row(voltage)
                 }
                 None => node.row(Row::new("pull-ups", "—").tooltip(words::no_pull_up(&bus.row))),
             };

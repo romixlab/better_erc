@@ -9,6 +9,7 @@ mod blocks_page;
 mod board_colours;
 mod board_facts;
 mod boards;
+mod book;
 mod buses;
 mod calc;
 mod closing;
