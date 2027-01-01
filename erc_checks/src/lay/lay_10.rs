@@ -52,9 +52,9 @@ static META: CheckMeta = CheckMeta {
         },
         Param {
             name: "area_ratio",
-            default: 0.66,
+            default: 0.5,
             unit: "",
-            doc: "least area of an opening over the area of its walls in the stencil",
+            doc: "least area of an opening over the area of its walls: 0.5 for a stencil with smooth walls, 0.66 by the classic rule",
             choices: &[],
         },
         Param {
@@ -145,6 +145,9 @@ struct Group {
 /// The most pads a message names
 const NAMED_MAX: usize = 6;
 
+/// The most footprints a message names
+const FOOTPRINTS_MAX: usize = 6;
+
 /// Rounding noise of a length, mm
 const NOISE: f64 = 1e-6;
 
@@ -227,8 +230,8 @@ impl Stencil {
         })
     }
 
-    /// One finding per library footprint with openings that are too small, over all its fitted placements
-    fn findings(&self, cx: &Ctx, layout: &Layout) -> Vec<Finding> {
+    /// One finding per board with openings that are too small, over the library footprints of all fitted parts
+    fn finding(&self, cx: &Ctx, layout: &Layout) -> Option<Finding> {
         let mut groups: BTreeMap<(&str, Vec<String>, Option<PartId>), (Small, Vec<PartId>)> =
             BTreeMap::new();
         for f in &layout.footprints {
@@ -244,46 +247,56 @@ impl Stencil {
             let group = groups.entry(key).or_insert_with(|| (small, Vec::new()));
             group.1.push(part);
         }
-        groups
+        let mut found: Vec<(&str, Small, Vec<PartId>)> = groups
             .into_iter()
-            .map(|((lib_id, ..), (small, parts))| self.finding(cx, layout, lib_id, &small, &parts))
-            .collect()
-    }
-
-    fn finding(
-        &self,
-        cx: &Ctx,
-        layout: &Layout,
-        lib_id: &str,
-        small: &Small,
-        parts: &[PartId],
-    ) -> Finding {
+            .map(|((lib_id, ..), (small, parts))| (lib_id, small, parts))
+            .collect();
+        // Those of one thickness stay in the order of their names
+        found.sort_by(|a, b| a.1.thickest.total_cmp(&b.1.thickest));
+        let worst = found.first()?.1.worst;
         let length = |mm: f64| cx.units().len((mm * NM_PER_MM).round() as i64);
-        let names = designators(cx, parts.iter().copied());
-        let who = if lib_id.is_empty() {
-            names
-        } else {
-            format!("{lib_id} ({names})")
+        let listed: Vec<String> = found
+            .iter()
+            .take(FOOTPRINTS_MAX)
+            .map(|(lib_id, small, parts)| {
+                let names = designators(cx, parts.iter().copied());
+                let who = if lib_id.is_empty() {
+                    names
+                } else {
+                    format!("{lib_id} ({names})")
+                };
+                let pads = if small.pads.len() == 1 { "pad" } else { "pads" };
+                // Rounded down: a stencil of the thickness that is named prints the opening
+                let thickest = (small.thickest * 100.0 + NOISE).floor() / 100.0;
+                format!(
+                    "{who} {pads} {}, at most {}",
+                    first_of(&small.pads, NAMED_MAX),
+                    length(thickest)
+                )
+            })
+            .collect();
+        let more = match found.len() - listed.len() {
+            0 => String::new(),
+            1 => "; and 1 more footprint".to_owned(),
+            n => format!("; and {n} more footprints"),
         };
-        let (openings, print) = match small.pads.len() {
-            1 => ("opening of pad", "prints"),
-            _ => ("openings of pads", "print"),
-        };
-        // Rounded down: a stencil of the thickness that is named prints the opening
-        let thickest = length((small.thickest * 100.0 + NOISE).floor() / 100.0);
-        let board = || Provenance::Board {
-            file: layout.file.clone(),
-        };
-        let worst = &small.worst;
-        cx.finding(&META)
-            .parts(parts.iter().copied())
+        let parts = found.iter().flat_map(|(_, _, parts)| parts).copied();
+        let built = cx
+            .finding(&META)
+            .parts(parts)
             .key("small opening")
             .message(format!(
-                "{who}: the paste {openings} {} {print} well only through a stencil of {thickest} or thinner, not {}",
-                first_of(&small.pads, NAMED_MAX),
-                length(self.thickness)
+                "paste openings too small for a stencil of {}: {}{more}",
+                length(self.thickness),
+                listed.join("; ")
             ))
-            .fact("width", length(worst.width), board())
+            .fact(
+                "width",
+                length(worst.width),
+                Provenance::Board {
+                    file: layout.file.clone(),
+                },
+            )
             .fact(
                 "area ratio",
                 format!(
@@ -308,10 +321,11 @@ impl Stencil {
                 cx.param_source(&META, "stencil"),
             )
             .fix(
-                "make the openings larger where the neighbouring pads leave room, or agree on a thinner, a stepped or \
-                 a coated stencil with the assembler",
+                "make the openings larger where the neighbouring pads leave room, or agree on a thinner or a stepped \
+                 stencil with the assembler",
             )
-            .build()
+            .build();
+        Some(built)
     }
 }
 
@@ -323,7 +337,8 @@ impl Check for Lay10 {
     /// Each library footprint with a copper pad of at least `area` whose one paste opening covers more than
     /// `coverage` of it, over all its placements. Two-terminal parts with equal pads and connectors' mounting and
     /// shield tabs (`MP`, `MP1`, `SH1`) are left out, and so are the equal contacts of a connector or a switch. Then
-    /// each library footprint with openings too small for a stencil of `stencil` by `area_ratio` or `aspect_ratio`.
+    /// one finding over all footprints with openings too small for a stencil of `stencil` by `area_ratio` or
+    /// `aspect_ratio`, the worst first.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -413,7 +428,7 @@ impl Check for Lay10 {
                     .build()
             })
             .collect();
-        out.extend(Stencil::of(cx).findings(cx, layout));
+        out.extend(Stencil::of(cx).finding(cx, layout));
         out
     }
 }
@@ -445,24 +460,33 @@ mod tests {
         );
     }
 
-    // U1: round openings of 0.2 mm. U2: openings of 2 by 0.12 mm, too narrow alone. Right: U3 (0.3 mm), U4 (small
-    // openings that touch and print as one), U5 (a custom shape), U6 (U1's footprint, not fitted).
+    // U1: round openings of 0.15 mm. U2: openings of 2 by 0.12 mm, too narrow alone. Right: U3 (0.25 mm, which only the
+    // classic rule calls too small), U4 (small openings that touch and print as one), U5 (a custom shape), U6 (U1's
+    // footprint, not fitted).
     #[test]
     fn small_openings() {
         const SCHEMATIC: &str = "lay-10_small_openings";
-        let parts = |opts: &crate::RunOptions| {
-            let report = crate::testing::report_with(&super::Lay10, SCHEMATIC, opts);
-            let of = |f: &crate::Finding| f.fingerprint_names().to_owned();
-            report.findings.iter().map(of).collect::<Vec<_>>()
+        let found = |settings: &[(&str, &str)]| {
+            let mut opts = crate::RunOptions::default();
+            for (key, value) in settings {
+                opts.config.set_text(key, value).unwrap();
+            }
+            crate::testing::report_with(&super::Lay10, SCHEMATIC, &opts).findings
         };
-        let mut opts = crate::RunOptions::default();
-        assert_eq!(parts(&opts), ["LAY-10:part U1", "LAY-10:part U2"]);
-        // A thinner stencil prints both
-        opts.config.set_text("LAY-10.stencil", "0.07").unwrap();
-        assert!(parts(&opts).is_empty());
-        // A thicker one not even the openings of 0.3 mm
-        opts.config.set_text("LAY-10.stencil", "0.15").unwrap();
-        assert_eq!(parts(&opts).len(), 3);
+        let names = |settings: &[(&str, &str)]| {
+            let of = |f: &crate::Finding| f.fingerprint_names().to_owned();
+            found(settings).iter().map(of).collect::<Vec<_>>()
+        };
+        assert_eq!(names(&[]), ["LAY-10:part U1|part U2"]);
+        // The worst first
+        let message = found(&[]).remove(0).message;
+        let at = |name| message.find(name).unwrap();
+        assert!(at("(U1)") < at("(U2)"), "{message}");
+        // A thinner stencil prints both, a thicker one not even the openings of 0.25 mm, nor does the classic rule
+        assert!(names(&[("LAY-10.stencil", "0.07")]).is_empty());
+        for setting in [("LAY-10.stencil", "0.15"), ("LAY-10.area_ratio", "0.66")] {
+            assert_eq!(names(&[setting]), ["LAY-10:part U1|part U2|part U3"]);
+        }
     }
 
     #[test]
