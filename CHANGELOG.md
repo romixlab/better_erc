@@ -58,7 +58,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - ODB++ jobs of version 7 and 8 are read: layers, stackup, copper, drills, masks, nets and parts (IMP-24).
 - ODB++ jobs with negative planes, cleared copper, thermals and butterflies give the copper that is left (IMP-24).
-- IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
 - `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).
 - KiCad's own placement format (`.pos`) and the columns `Mid X`, `Mid Y` and `TB` are read (IMP-5).
@@ -67,7 +66,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-11 runs on a placement file (LAY-11).
 - The importers page lists which layout, library and test checks run on which board file (IMP-5).
 - IPC-2581 files of revision A, B and C are read as boards: layers, parts, pads, copper, holes and nets (IMP-23).
-- ODB++ files are recognised and refused with the feature that will read them (IMP-24).
 
 ### Changed
 
