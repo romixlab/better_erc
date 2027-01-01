@@ -230,6 +230,18 @@ pub struct Group {
     pub lines: Vec<NetId>,
 }
 
+/// What a fast net belongs to, so that what is the same on all lines of a bus is said once
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Bundle<'a> {
+    /// The interface of this name
+    Interface(Link, &'a str),
+    /// The lines of an interface without a name that one clock samples, by index in [`FastNets::groups`]
+    Group(usize),
+    /// A differential pair, by the lower of its two nets
+    Pair(NetId),
+    Net(NetId),
+}
+
 /// The fast nets of a board
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct FastNets {
@@ -296,6 +308,26 @@ impl FastNets {
     pub fn pair_of(&self, net: NetId) -> Option<&FastPair> {
         let mut pairs = self.pairs.iter();
         pairs.find(|p| p.positive == net || p.negative == net)
+    }
+
+    /// The bus a net is a line of, else its pair, else the net alone
+    pub fn bundle_of(&self, net: NetId) -> Bundle<'_> {
+        let pair = self.pair_of(net).map(|p| p.positive.min(p.negative));
+        let net = pair.unwrap_or(net);
+        if let Some(fast) = self.get(net)
+            && let Why::Line {
+                interface: Some(name),
+                ..
+            } = &fast.why
+        {
+            return Bundle::Interface(fast.link, name);
+        }
+        let has = |g: &Group| g.clock == Some(net) || g.lines.contains(&net);
+        match (self.groups.iter().position(has), pair) {
+            (Some(group), _) => Bundle::Group(group),
+            (None, Some(pair)) => Bundle::Pair(pair),
+            (None, None) => Bundle::Net(net),
+        }
     }
 
     /// The first that says something of a net stays: the interfaces know more than a clock part's pin
