@@ -35,6 +35,7 @@
 //! - [`i2c_address`]: the addresses a part answers at, from its straps and the part data.
 //! - [`i2c_capacitance`]: the estimated capacitance of an I2C bus segment.
 //! - [`drawing`]: labels with their scopes, sheet pins, no-connect flags.
+//! - [`surge`]: gas discharge tubes, spark gaps and varistors.
 //!
 //! Each analysis is computed once per board and run (the check engine keeps them in its context) and is plain
 //! data, serialisable for the views and the MCP server.
@@ -73,6 +74,7 @@ pub mod power_tree;
 pub mod pull;
 pub mod scene;
 pub mod supply;
+pub mod surge;
 pub mod value;
 
 pub use buses::Interfaces;
