@@ -212,12 +212,19 @@ fn joined_outputs(cx: &Ctx, group: &[&Tap]) -> Vec<Finding> {
         .collect()
 }
 
-/// Unfitted parts in the chain of a fitted one, without a link from their TDI to their TDO
+/// Unfitted parts in the chain of a fitted one, without a link from their TDI to their TDO or a fitted part in their
+/// place
 fn missing_part(cx: &Ctx, group: &[&Tap]) -> Option<Finding> {
+    let replaced = |gap: &Tap| {
+        group
+            .iter()
+            .any(|tap| tap.fitted && tap.tdi.same(&gap.tdi) && tap.tdo.same(&gap.tdo))
+    };
     let missing: Vec<&&Tap> = group
         .iter()
         .filter(|tap| {
             !tap.fitted
+                && !replaced(tap)
                 && !tap.tdi.same(&tap.tdo)
                 && ![&tap.tdi, &tap.tdo]
                     .iter()
@@ -499,6 +506,13 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_fitted_part_in_place_of_another() {
+        // U7 is not fitted, and U6 is in its place on the same lines
+        let found = fingerprints(&super::Dbg26, "dbg-28_shared_debug_lines");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

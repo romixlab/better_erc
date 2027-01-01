@@ -10,7 +10,7 @@
 - parts linked TDO to TDI whose TCK or TMS are not the same line, or are wired across
 - parts on one TCK and TMS of which a TDI or a TDO leads nowhere
 - TDO pins joined of parts that share TCK and TMS
-- a part that is not fitted in this variant and has no link from TDI to TDO in its place
+- a part that is not fitted in this variant and has no link from TDI to TDO and no other part in its place
 - a link from TDI to TDO fitted beside the fitted part
 - nTRST straight on ground while the other lines are in use
 - a board connector in the middle of the chain with no way past it while no board is plugged in (a warning)
