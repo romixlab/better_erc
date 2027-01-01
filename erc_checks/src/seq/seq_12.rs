@@ -7,7 +7,7 @@ use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::{NetId, PartClass, PartId};
 use std::collections::BTreeSet;
 
 pub struct Seq12;

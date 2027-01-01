@@ -11,7 +11,7 @@ use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::Drive;
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartClass, PartId, PinId, Unit};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Drv22;

@@ -1,7 +1,7 @@
 //! `DRV-23` Parallel MOSFETs without a gate resistor each
 
 use super::drv_driver::gate_drivers;
-use super::drv_gate::{Fet, NETS_MAX, fet};
+use super::drv_gate::{NETS_MAX, fet};
 use super::{designators, switches_on};
 use crate::meta::*;
 use crate::{Ctx, Finding};

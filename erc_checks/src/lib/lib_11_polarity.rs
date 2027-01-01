@@ -171,7 +171,7 @@ pub(super) fn findings(cx: &Ctx) -> Vec<Finding> {
                 .severity(severity)
                 .message(format!(
                     "{} (symbol {symbol}): the symbol is an {drawn}, and the part is a {real} by {source}",
-                    designators(cx, &parts)
+                    designators(cx, parts.iter().copied())
                 ))
                 .input("symbol", &symbol)
                 .input("drawn", &drawn)

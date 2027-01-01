@@ -388,7 +388,7 @@ mod tests {
         let report = report_with(&Rate32, SCH, &Default::default());
         for f in &report.findings {
             let small = f.fingerprint.contains("GD3");
-            assert_eq!(f.candidate, small, "{}", f.message);
+            assert_eq!(f.confidence == crate::Confidence::Candidate, small, "{}", f.message);
         }
     }
 }

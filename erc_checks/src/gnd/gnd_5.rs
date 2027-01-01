@@ -360,7 +360,7 @@ mod tests {
         let found: Vec<(&str, bool)> = report
             .findings
             .iter()
-            .map(|f| (f.fingerprint.as_str(), f.candidate))
+            .map(|f| (f.fingerprint.as_str(), f.confidence == crate::Confidence::Candidate))
             .collect();
         assert_eq!(found, [("GND-5:net GND|part U1", true)]);
         // Without a stated barrier it may be a level shifter

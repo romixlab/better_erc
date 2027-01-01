@@ -470,7 +470,7 @@ mod tests {
             assert!(found.contains(&want), "{want:?} in {found:?}");
         }
         assert!(
-            report.notes.iter().any(|n| n.contains("severity warning")),
+            report.notes.iter().any(|n| n.message.contains("severity warning")),
             "{:?}",
             report.notes
         );
@@ -486,7 +486,7 @@ mod tests {
         assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
         assert!(report.findings[0].fingerprint.ends_with("footprint_symbol_mismatch"));
         assert!(
-            report.notes.iter().any(|n| n.contains("1 of `net_conflict` (LAY-1)")),
+            report.notes.iter().any(|n| n.message.contains("1 of `net_conflict` (LAY-1)")),
             "{:?}",
             report.notes
         );
@@ -499,7 +499,7 @@ mod tests {
         let old = with_report(&one, &["a.kicad_pcb"]);
         assert_eq!(now.findings[0].confidence, crate::Confidence::Certain);
         assert_eq!(old.findings[0].confidence, crate::Confidence::Estimate);
-        assert!(old.notes.iter().any(|n| n.contains("a.kicad_pcb")));
+        assert!(old.notes.iter().any(|n| n.message.contains("a.kicad_pcb")));
     }
 
     #[test]

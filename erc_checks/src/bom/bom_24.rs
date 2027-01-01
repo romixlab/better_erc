@@ -521,7 +521,7 @@ mod tests {
             .insert(name, "Designator,Value\nU1,x\nU2,x\nU3,x\nR1,10k\n".into());
         let report = testing::report_with(&Bom24, "bom-24_old_exports", &opts);
         assert!(report.findings.is_empty(), "{:?}", report.findings);
-        assert!(report.notes.iter().any(|n| n.contains("is not compared")), "{:?}", report.notes);
+        assert!(report.notes.iter().any(|n| n.message.contains("is not compared")), "{:?}", report.notes);
     }
 
     #[test]

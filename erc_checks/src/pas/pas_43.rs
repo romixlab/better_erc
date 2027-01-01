@@ -299,7 +299,7 @@ mod tests {
         let report = report_with(&Pas43, SCH, &Default::default());
         for f in &report.findings {
             let near = f.fingerprint.ends_with("C4") || f.fingerprint.ends_with("R2");
-            assert_eq!(f.candidate, near, "{}", f.message);
+            assert_eq!(f.confidence == crate::Confidence::Candidate, near, "{}", f.message);
         }
     }
 

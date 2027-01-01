@@ -123,6 +123,6 @@ mod tests {
             ],
             "{found:?}"
         );
-        assert!(report.findings.iter().all(|f| f.candidate));
+        assert!(report.findings.iter().all(|f| f.confidence == crate::Confidence::Candidate));
     }
 }
