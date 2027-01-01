@@ -26,7 +26,7 @@
 - the earlier rail can be off while the later one is on, because of an absent source or a switch.
 - two converters make the rails and both start by themselves, so their soft starts decide.
 
-For two supplies that have to be equal while they rise and fall too, such as VDD and VDDA of many controllers, the same three findings hold in both directions. Two rails at different levels are [`SEQ-13`](seq-13.md).
+For two supplies that have to be equal while they rise and fall too, such as VDD and VDDA of many controllers, the same three findings hold in both directions. Two rails further apart than the datasheet allows are [`SEQ-13`](seq-13.md).
 
 Quiet when an MCU, a sequencer or another part drives an enable on the way, because it may do so in the right order; when a capacitor on an enable delays one of the converters; and when both rails come straight from connectors. The order at power-down and the times that a datasheet gives between two supplies are not checked.
 
