@@ -306,6 +306,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="lvl-13" class="berc-done"></a>⚠️ `LVL-13` Level shifter output enable floating or active too early · impl: mid (NET-7, NET-8) · [📖](checks/lvl/lvl-13.md) <!-- 21 Oct 2026 -->
 - <a id="lvl-14" class="berc-done"></a>🛑 `LVL-14` Isolator or transceiver channel against the signal direction · impl: mid (NET-7, NET-12) · [📖](checks/lvl/lvl-14.md) <!-- 21 Oct 2026 -->
 - <a id="lvl-15" class="berc-done"></a>⚠️ `LVL-15` Single-MOSFET shifter on a fast push-pull line · impl: mid (NET-10, NET-12) · [📖](checks/lvl/lvl-15.md) <!-- 21 Oct 2026 -->
+- <a id="lvl-16" class="berc-done"></a>⚠️ `LVL-16` Isolator whose default output is unsafe ≈ LVL-14, IO-3 · impl: mid (NET-5, CFG-5) · [📖](checks/lvl/lvl-16.md) <!-- 1 Jan 2027 -->
 
 ### 🎛️ IO - Default states and pulls
 - <a id="io-1" class="berc-done"></a>⚠️ `IO-1` Input pin without a drive source ≈ IO-2 · impl: easy (IMP-1, NET-10) · [📖](checks/io/io-1.md) <!-- CHK-14; split 21 Oct 2026: IO-10 -->
