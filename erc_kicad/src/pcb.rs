@@ -593,6 +593,10 @@ impl<'a> Reader<'a> {
             padstack: s
                 .child("padstack")
                 .map(|p| sexpr::canonical(p, &["uuid", "tstamp"])),
+            die_length: s
+                .child("die_length")
+                .and_then(|l| nm(l, 0))
+                .filter(|l| *l > 0),
         };
         let layers = s.child("layers").map(layer_list).unwrap_or_default();
         let pad = Pad {

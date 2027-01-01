@@ -903,6 +903,7 @@ fn pad_details_tokens(d: &PadDetails) -> String {
         ("clearance", d.clearance),
         ("thermal-width", d.thermal_bridge_width),
         ("thermal-gap", d.thermal_gap),
+        ("die-length", d.die_length),
     ] {
         if let Some(v) = v {
             line += &format!(" {key} {}", Nm(v));
@@ -2399,6 +2400,7 @@ impl BoardReader {
                 "clearance" => p.details.clearance = Some(c.nm()?),
                 "thermal-width" => p.details.thermal_bridge_width = Some(c.nm()?),
                 "thermal-gap" => p.details.thermal_gap = Some(c.nm()?),
+                "die-length" => p.details.die_length = Some(c.nm()?),
                 "thermal-angle" => p.details.thermal_bridge_angle = Some(c.num()?),
                 "padstack" => p.details.padstack = Some(c.next()?.into()),
                 o => return Err(format!("bad pad attribute `{o}`")),

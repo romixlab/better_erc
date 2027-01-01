@@ -357,6 +357,9 @@ pub struct PadDetails {
     pub thermal_bridge_angle: Option<f64>,
     /// A KiCad 9+ padstack (shapes per copper layer), as canonical s-expression text without UUIDs
     pub padstack: Option<String>,
+    /// From the pad to the die inside the package, nm, as the footprint states it for length matching
+    #[serde(default)]
+    pub die_length: Option<i64>,
 }
 
 /// A track segment or arc
