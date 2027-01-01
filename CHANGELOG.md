@@ -30,6 +30,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
+- LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
+- LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
+- LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
+- TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.

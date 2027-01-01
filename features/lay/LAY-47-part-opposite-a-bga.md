@@ -1,10 +1,10 @@
 ---
 id: LAY-47
 title: Part opposite a BGA
-status: planned
+status: done
 summary: Part opposite a BGA.
+code:
+  - erc_checks/src/lay/lay_47.rs
 related:
   - NET-38
 ---
-
-Missing: the whole check. What it can build on: The sides of the footprints and the package class of the part.

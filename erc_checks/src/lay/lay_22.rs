@@ -2,11 +2,13 @@
 
 use super::lay_6_marks::polyline;
 use super::{NM_PER_MM, distance};
+use crate::libraries::{ModelFile, READ};
 use crate::meta::*;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::{Area, Copper, bbox, is_teardrop, measured_copper, nearest};
-use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Layout, Shape};
+use erc_analysis::board::perforation::{Perforation, perforations};
+use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Layout, Pt, Shape};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -48,9 +50,34 @@ static META: CheckMeta = CheckMeta {
             name: "edge",
             default: 0.0,
             unit: "",
-            doc: "how the board outline is cut: routed, or scored, which makes every edge a V-score line",
-            choices: &["routed", "scored"],
+            doc: "how the board outline is cut: routed, or scored, which makes every edge a V-score line, or held by \
+                  break-off tabs (`tabs`) whose places the board file does not show",
+            choices: &["routed", "scored", "tabs"],
         },
+        Param {
+            name: "tab",
+            default: 3.0,
+            unit: "mm",
+            doc: "least distance from tracks, vias and the pads of a part to the holes of a break-off tab",
+            choices: &[],
+        },
+        Param {
+            name: "ceramic",
+            default: 6.35,
+            unit: "mm",
+            doc: "least distance from a ceramic capacitor to the holes of a break-off tab, and to a V-score line that \
+                  it does not lie along",
+            choices: &[],
+        },
+        Param {
+            name: "tall_part",
+            default: 5.0,
+            unit: "mm",
+            doc: "a part that stands higher than this off the board is listed when it is closer than `ceramic` to a \
+                  place where the board is broken out",
+            choices: &[],
+        },
+        READ,
     ],
 };
 
@@ -116,6 +143,8 @@ struct Cuts {
     /// The outline and the V-score lines
     all: Vec<Copper>,
     scores: Vec<Copper>,
+    /// The rows of break-off holes
+    tabs: Vec<Copper>,
     /// How far each of `all` may be off the drawn line, nm; `None` for a curve that is not known so well
     off: Vec<Option<f64>>,
     /// How many of `all` come first and are the edge of the board, which a fill never crosses
@@ -164,6 +193,7 @@ impl Cuts {
         Cuts {
             all,
             scores,
+            tabs: perforations(layout).iter().map(Perforation::strip).collect(),
             off,
             edges,
         }
@@ -298,13 +328,9 @@ fn tidy(gap: f64) -> i64 {
     ((gap / HUNDREDTH_NM).round() * HUNDREDTH_NM) as i64
 }
 
-/// Copper below the limit, one finding for the board: the cause is one design rule. A pad over the edge is made to
-/// be there (an edge contact) and is left out.
-fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> {
-    let b = cx.board();
-    let limit = cx.param(&META, "copper") * NM_PER_MM;
+/// The nets whose tracks or vias are closer to the cuts than `limit`
+fn nets_short_of<'l>(layout: &'l Layout, cuts: &[Copper], limit: f64) -> BTreeMap<&'l str, f64> {
     let mut nets: BTreeMap<&str, f64> = BTreeMap::new();
-    let mut parts: BTreeMap<PartId, f64> = BTreeMap::new();
     let tracks = layout
         .tracks
         .iter()
@@ -314,10 +340,20 @@ fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> 
         .iter()
         .map(|v| (v.net_name.as_deref(), Copper::via(v)));
     for (net, piece) in tracks.chain(vias) {
-        if let Some(gap) = short_of(std::slice::from_ref(&piece), &cuts.all, limit) {
+        if let Some(gap) = short_of(std::slice::from_ref(&piece), cuts, limit) {
             note(&mut nets, net.unwrap_or("no net"), gap);
         }
     }
+    nets
+}
+
+/// Copper below the limit, one finding for the board: the cause is one design rule. A pad over the edge is made to
+/// be there (an edge contact) and is left out.
+fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> {
+    let b = cx.board();
+    let limit = cx.param(&META, "copper") * NM_PER_MM;
+    let nets = nets_short_of(layout, &cuts.all, limit);
+    let mut parts: BTreeMap<PartId, f64> = BTreeMap::new();
     for (part, f) in placed(cx, layout) {
         let around = from_others(&cuts.all, f);
         for pieces in soldered(layout, f) {
@@ -384,17 +420,249 @@ fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> 
     )
 }
 
+/// How far the pads of a part are from the nearest of the cuts, nm, when that is less than `limit`
+fn part_short_of(layout: &Layout, f: &Footprint, cuts: &[Copper], limit: f64) -> Option<f64> {
+    let around = from_others(cuts, f);
+    soldered(layout, f)
+        .filter_map(|pieces| short_of(&pieces, &around, limit))
+        .min_by(f64::total_cmp)
+}
+
+fn is_ceramic(cx: &Ctx, part: PartId) -> bool {
+    cx.classes().get(part) == PartClass::Capacitor { polarized: false }
+}
+
+/// A length setting, nm
+fn limit_nm(cx: &Ctx, name: &str) -> f64 {
+    cx.param(&META, name) * NM_PER_MM
+}
+
+/// The ends of the way from the first pad of a part to its last: the long side of a capacitor
+fn long_side(layout: &Layout, f: &Footprint) -> Option<(Pt, Pt)> {
+    let mut pads = layout.pads_of(f).filter(|p| p.is_copper());
+    let first = pads.next()?.at;
+    let last = pads.last()?.at;
+    (first != last).then_some((first, last))
+}
+
+/// Whether a part lies along a straight cut, its long side less than 45 degrees from it. `None` for a part with one
+/// pad and a cut that is not straight.
+fn lies_along(layout: &Layout, f: &Footprint, cut: &Copper) -> Option<bool> {
+    let (a, b) = long_side(layout, f)?;
+    let [from, to] = cut.points[..] else {
+        return None;
+    };
+    let (px, py) = ((b.x - a.x) as f64, (b.y - a.y) as f64);
+    let (cx, cy) = ((to.x - from.x) as f64, (to.y - from.y) as f64);
+    Some((px * cx + py * cy).abs() > (px * cy - py * cx).abs())
+}
+
+/// The ceramic capacitors across a V-score line that are past the distance for all parts, but closer than `ceramic`
+fn across(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
+    let (all, limit) = (limit_nm(cx, "parts"), limit_nm(cx, "ceramic"));
+    let mut near: BTreeMap<PartId, f64> = BTreeMap::new();
+    for (part, f) in placed(cx, layout) {
+        if !is_ceramic(cx, part) || part_short_of(layout, f, &cuts.scores, all).is_some() {
+            continue;
+        }
+        for score in from_others(&cuts.scores, f) {
+            for ends in score.points.windows(2) {
+                let piece = Copper {
+                    points: ends.to_vec(),
+                    ..score.clone()
+                };
+                if lies_along(layout, f, &piece) == Some(false)
+                    && let Some(gap) = part_short_of(layout, f, &[piece], limit)
+                {
+                    note(&mut near, part, gap);
+                }
+            }
+        }
+    }
+    let near = by_distance(&near);
+    let names = part_names(cx, &near);
+    (!names.is_empty()).then(|| {
+        let limit = cx.units().len(limit.round() as i64);
+        cx.finding(&META)
+            .parts(near.iter().map(|(p, _)| *p))
+            .key("across")
+            .message(format!(
+                "ceramic capacitors closer than {limit} to a V-score line and not along it: {}; the board bends along \
+                 their long side when it is broken out, which can crack them",
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("distance", names.join(", "), board_file(layout))
+            .fact("limit", &limit, cx.param_source(&META, "ceramic"))
+            .input("distance", names.join(", "))
+            .input("limit", &limit)
+            .fix("turn the capacitors so that their long side lies along the line, or move them back")
+            .build()
+    })
+}
+
+fn board_file(layout: &Layout) -> Provenance {
+    Provenance::Board {
+        file: layout.file.clone(),
+    }
+}
+
+/// `D4 (0.3 mm)` of each part
+fn part_names(cx: &Ctx, near: &[(PartId, f64)]) -> Vec<String> {
+    let b = cx.board();
+    near.iter()
+        .map(|(p, gap)| named(cx, &b.part(*p).designator, *gap))
+        .collect()
+}
+
+/// The parts closer to the cuts than they may be: ceramic capacitors by the limit of their own
+fn near_tabs(cx: &Ctx, layout: &Layout, cuts: &[Copper]) -> Vec<(PartId, f64)> {
+    let (limit, ceramic) = (limit_nm(cx, "tab"), limit_nm(cx, "ceramic"));
+    let mut near: BTreeMap<PartId, f64> = BTreeMap::new();
+    for (part, f) in placed(cx, layout) {
+        let limit = if is_ceramic(cx, part) {
+            limit.max(ceramic)
+        } else {
+            limit
+        };
+        if let Some(gap) = part_short_of(layout, f, cuts, limit) {
+            note(&mut near, part, gap);
+        }
+    }
+    by_distance(&near)
+}
+
+/// What is too close to the holes of the break-off tabs, one finding for the board: the limits are `tab` and, for
+/// ceramic capacitors, `ceramic`
+fn tabs(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
+    if cuts.tabs.is_empty() {
+        return None;
+    }
+    let b = cx.board();
+    let limit = limit_nm(cx, "tab");
+    let parts = near_tabs(cx, layout, &cuts.tabs);
+    let nets = by_distance(&nets_short_of(layout, &cuts.tabs, limit));
+    let mut said = Vec::new();
+    if !parts.is_empty() {
+        said.push(first_of(&part_names(cx, &parts), NAMED_MAX));
+    }
+    if !nets.is_empty() {
+        let names: Vec<String> = nets.iter().map(|(n, gap)| named(cx, n, *gap)).collect();
+        said.push(format!("tracks or vias of {}", first_of(&names, NAMED_MAX)));
+    }
+    if said.is_empty() {
+        return None;
+    }
+    let said = said.join("; ");
+    let limit = cx.units().len(limit.round() as i64);
+    let ceramic = cx.units().len(limit_nm(cx, "ceramic").round() as i64);
+    Some(
+        cx.finding(&META)
+            .subject(Subject::Board(cx.board_id))
+            .related_parts(parts.iter().map(|(p, _)| *p))
+            .related_nets(nets.iter().filter_map(|(n, _)| b.net_by_name(n)))
+            .key("tabs")
+            .message(format!(
+                "closer than {limit}, or {ceramic} for ceramic capacitors, to the holes of a break-off tab: {said}; \
+                 breaking the tab bends the board there"
+            ))
+            .fact("distance", &said, board_file(layout))
+            .fact("limit", &limit, cx.param_source(&META, "tab"))
+            .fact("ceramic", &ceramic, cx.param_source(&META, "ceramic"))
+            .input("distance", &said)
+            .input("limit", &limit)
+            .input("ceramic", &ceramic)
+            .fix("move the tab to a free stretch of the edge, or move the parts and the copper back from it")
+            .build(),
+    )
+}
+
+/// With `edge = "tabs"`, the parts that a tab must stay clear of, as a candidate: where the tabs are is not known
+fn keep_tabs_away(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
+    if cx.choice(&META, "edge") != "tabs" {
+        return None;
+    }
+    let near = near_tabs(cx, layout, &cuts.all[..cuts.edges]);
+    let names = part_names(cx, &near);
+    (!names.is_empty()).then(|| {
+        cx.finding(&META)
+            .parts(near.iter().map(|(p, _)| *p))
+            .key("no tab here")
+            .candidate()
+            .message(format!(
+                "too close to the edge for a break-off tab beside them: {}",
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("distance", names.join(", "), board_file(layout))
+            .fact("edge", "tabs", cx.param_source(&META, "edge"))
+            .input("distance", names.join(", "))
+            .fix("tell the maker of the panel where no tab may be, or draw the tabs")
+            .build()
+    })
+}
+
+/// The tall parts near a V-score line or a break-off tab, as a candidate: a tool or a hand that breaks the board out
+/// pushes on them. Their heights are those of the 3D models; without them nothing is said.
+fn tall(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
+    let b = cx.board();
+    let (tall, limit) = (cx.param(&META, "tall_part"), limit_nm(cx, "ceramic"));
+    let broken: Vec<Copper> = cuts.scores.iter().chain(&cuts.tabs).cloned().collect();
+    let heights: BTreeMap<PartId, f64> = layout
+        .footprints
+        .iter()
+        .zip(cx.footprint_models())
+        .filter_map(|(f, models)| {
+            let heights = models.models.iter().filter_map(|m| match &m.file {
+                ModelFile::Placed { extents, .. } => extents.as_ref().map(|e| e.height),
+                _ => None,
+            });
+            Some((f.part?, heights.max_by(f64::total_cmp)?))
+        })
+        .filter(|(_, height)| *height > tall)
+        .collect();
+    let mut near: BTreeMap<PartId, f64> = BTreeMap::new();
+    for (part, f) in placed(cx, layout) {
+        if heights.contains_key(&part)
+            && let Some(gap) = part_short_of(layout, f, &broken, limit)
+        {
+            note(&mut near, part, gap);
+        }
+    }
+    let near = by_distance(&near);
+    let names: Vec<String> = near
+        .iter()
+        .map(|(p, gap)| {
+            let height = cx.units().len(tidy(heights[p] * NM_PER_MM));
+            let gap = cx.units().len(tidy(*gap));
+            format!("{} ({height} high, {gap} away)", b.part(*p).designator)
+        })
+        .collect();
+    (!names.is_empty()).then(|| {
+        let limit = cx.units().len(limit.round() as i64);
+        cx.finding(&META)
+            .parts(near.iter().map(|(p, _)| *p))
+            .key("tall")
+            .candidate()
+            .message(format!(
+                "tall parts closer than {limit} to where the board is broken out: {}",
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("parts", names.join(", "), board_file(layout))
+            .fact("limit", &limit, cx.param_source(&META, "ceramic"))
+            .input("parts", names.join(", "))
+            .input("limit", &limit)
+            .fix("check that the tool which separates the boards clears them, or move them back")
+            .build()
+    })
+}
+
 /// The parts beside a V-score line, one finding for all of them
 fn parts(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
     let b = cx.board();
     let limit = cx.param(&META, "parts") * NM_PER_MM;
     let mut near: BTreeMap<PartId, f64> = BTreeMap::new();
     for (part, f) in placed(cx, layout) {
-        let around = from_others(&cuts.scores, f);
-        for pieces in soldered(layout, f) {
-            if let Some(gap) = short_of(&pieces, &around, limit) {
-                note(&mut near, part, gap);
-            }
+        if let Some(gap) = part_short_of(layout, f, &cuts.scores, limit) {
+            note(&mut near, part, gap);
         }
     }
     let near = by_distance(&near);
@@ -408,7 +676,7 @@ fn parts(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
     let limit = cx.units().len(limit.round() as i64);
     let ceramics = near
         .iter()
-        .any(|(p, _)| cx.classes().get(*p) == PartClass::Capacitor { polarized: false });
+        .any(|(p, _)| is_ceramic(cx, *p));
     let risk = if ceramics {
         "breaking the board out bends it there and can crack ceramic capacitors"
     } else {
@@ -445,8 +713,9 @@ impl Check for Lay22 {
     }
 
     /// Tracks, vias, zone fills and the pads of parts closer than `copper` to the board outline or a V-score line, in
-    /// one finding, and the parts closer than `parts` to a V-score line in another. A board file without an outline is a
-    /// draft and is left alone.
+    /// one finding, and the parts closer than `parts` to a V-score line in another. So are ceramic capacitors across
+    /// such a line, and what is near the holes of a break-off tab. A board file without an outline is a draft and is
+    /// left alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -458,6 +727,10 @@ impl Check for Lay22 {
         copper(cx, layout, &cuts)
             .into_iter()
             .chain(parts(cx, layout, &cuts))
+            .chain(across(cx, layout, &cuts))
+            .chain(tabs(cx, layout, &cuts))
+            .chain(keep_tabs_away(cx, layout, &cuts))
+            .chain(tall(cx, layout, &cuts))
             .collect()
     }
 }
@@ -471,10 +744,10 @@ mod tests {
 
     const SCHEMATIC: &str = "lay-22_board_edge";
 
-    // A 60 by 40 mm board with a V-score line labelled V-CUT across it. A track of /SIG and a via of /GND 0.3 mm
-    // from the edge, R1 0.3 mm from it, C1 1 mm from the line. Right: a track of /SDA at 0.5 mm, J1 (a connector)
-    // at the edge, C2 1 mm from the edge and far from the line, C3 beside a line without a label and with a slot of its
-    // own footprint 0.4 mm from its pads.
+    // A 60 by 40 mm board with a V-score line labelled V-CUT across it. A track of /SIG and a via of /GND 0.3 mm from
+    // the edge, R1 0.3 mm from it, C1 1 mm from the line. Right: a track of /SDA at 0.5 mm, J1 (a connector) at the
+    // edge, C2 1 mm from the edge and far from the line, C3 beside a line without a label and with a slot of its own
+    // footprint 0.4 mm from its pads.
     #[test]
     fn copper_and_parts() {
         let found = fingerprints(&super::Lay22, SCHEMATIC);
@@ -526,6 +799,63 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    const TABS: &str = "lay-22_break_off_tabs";
+
+    // A row of five 0.5 mm holes at the top edge holds the board. C1 is 5 mm from it, R1 and a track of /SIG 2 mm. C2
+    // lies across the V-score line, 4 mm from it. Right: R2, 5 mm from the holes; C3, 4 mm from the line and along it;
+    // three holes far apart beside R3.
+    #[test]
+    fn near_a_break_off_tab() {
+        let report = report_with(&super::Lay22, TABS, &with_project(TABS));
+        let mut found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        found.sort_unstable();
+        assert_eq!(
+            found,
+            ["LAY-22:board lay-22_break_off_tabs", "LAY-22:part C2"]
+        );
+        let of_tab = |f: &&crate::Finding| f.message.contains("break-off tab");
+        let tab = report.findings.iter().find(of_tab).unwrap();
+        for said in ["R1 (2 mm)", "C1 (5 mm)", "tracks or vias of /SIG (2 mm)"] {
+            assert!(tab.message.contains(said), "{said}: {}", tab.message);
+        }
+        assert!(!tab.message.contains("R2"), "{}", tab.message);
+        assert!(report.candidates.is_empty(), "{:?}", report.candidates);
+    }
+
+    // Tabs in places the file does not show: what is near the edge at all is listed, not judged
+    #[test]
+    fn tabs_not_drawn() {
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.set_text("LAY-22.edge", "tabs").unwrap();
+        let report = report_with(&super::Lay22, SCHEMATIC, &opts);
+        let listed: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(listed, ["LAY-22:part C2|part R1"]);
+    }
+
+    // L1 is 8 mm high and 4 mm from the V-score line, L2 2 mm high at the same distance, L3 8 mm high and 10 mm from
+    // it
+    #[test]
+    fn tall_parts_by_their_models() {
+        const TALL: &str = "lay-22_tall_parts";
+        let report = report_with(&super::Lay22, TALL, &with_project(TALL));
+        let listed: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(listed, ["LAY-22:part L1"], "{:?}", report.candidates);
+        let report = report_with(&super::Lay22, TALL, &crate::RunOptions::default());
+        assert!(report.candidates.is_empty(), "no heights without the models");
     }
 
     #[test]
