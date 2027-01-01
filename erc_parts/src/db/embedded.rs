@@ -59,6 +59,14 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/amass/xt30pw-m.toml"),
     ),
     (
+        "amd/7-series.toml",
+        include_str!("../../parts/amd/7-series.toml"),
+    ),
+    (
+        "amd/ultrascale.toml",
+        include_str!("../../parts/amd/ultrascale.toml"),
+    ),
+    (
         "amphenol/sfv-r.toml",
         include_str!("../../parts/amphenol/sfv-r.toml"),
     ),
