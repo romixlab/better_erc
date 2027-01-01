@@ -19,7 +19,6 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
-        Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,

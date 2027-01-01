@@ -22,7 +22,6 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
-        Need::PassiveTech,
     ],
     overlaps: &[],
     params: &[],

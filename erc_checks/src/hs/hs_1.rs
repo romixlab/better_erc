@@ -29,7 +29,6 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[
