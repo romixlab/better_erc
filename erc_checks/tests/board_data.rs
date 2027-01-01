@@ -117,6 +117,25 @@ fn fiducials_of_a_placement_file_count_from_the_body() {
     );
 }
 
+// Three fiducials and R1 on top. On the bottom a through-hole header and a part whose package tells nothing (right);
+// with R2 there too, the bottom has an SMD part and no fiducial.
+#[test]
+fn only_smd_parts_of_a_placement_file_want_fiducials() {
+    let text = format!(
+        "{HEAD}FID1,,Fiducial_1mm,0,0,0,top\nFID2,,Fiducial_1mm,50,0,0,top\nFID3,,Fiducial_1mm,0,40,0,top\n\
+         R1,10k,R_0402_1005Metric,10,10,0,top\nJ1,IO,PinHeader_1x04_P2.54mm_Vertical,20,10,0,bottom\n\
+         U1,Module,MODULE-A,30,10,0,bottom\n"
+    );
+    let settings = [("LAY-8.assembly", "machine")];
+    assert!(messages("LAY-8", &text, &settings).is_empty());
+    let text = text + "R2,10k,R_0402_1005Metric,40,10,0,bottom\n";
+    let found = messages("LAY-8", &text, &settings);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.contains("0 on the bottom"), "{message}");
+}
+
 // R1 to R4: 0402 parts side by side, 0.8 mm between their middles, so at most 0.3 mm between the bodies. R5 to R8: the
 // same with 1 mm (right, as they can be 0.5 mm apart).
 #[test]

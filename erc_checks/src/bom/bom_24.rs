@@ -92,15 +92,10 @@ struct Mounted<'c, 'a> {
 impl<'c, 'a> Mounted<'c, 'a> {
     fn new(cx: &'c Ctx<'a>) -> Mounted<'c, 'a> {
         let b = cx.board();
-        let mut views = vec![cx.view()];
-        if cx.view().variant.is_none() {
-            let all = (0..b.variants.len()).map(erc_model::VariantId::from_index);
-            views.extend(all.map(|v| b.view(Some(v))));
-        }
         let placed = b.layout.iter().flat_map(|l| &l.footprints);
         Mounted {
             cx,
-            views,
+            views: cx.exported_views(),
             footprints: placed.filter_map(|f| Some((f.part?, f))).collect(),
         }
     }
