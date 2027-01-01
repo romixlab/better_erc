@@ -4,7 +4,7 @@ DS70005439B = "Microchip Basic 32-Bit MCU Design and Troubleshooting Checklist, 
 
 [[part]]
 name = "PIC32MM, PIC32MX, PIC32MK, PIC32MZ"
-match = ["PIC32MM*", "PIC32MX*", "PIC32MK*", "PIC32MZ*"]
+match = ["PIC32MM*", "PIC32MX*", "PIC32MK*", "PIC32MZ", "PIC32MZ????", "PIC32MZ????DA*", "PIC32MZ????EC*", "PIC32MZ????W1*"]
 
 [[part.pin]]
 names = ["MCLR"]

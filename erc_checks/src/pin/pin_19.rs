@@ -32,7 +32,7 @@ impl Check for Pin19 {
     }
 
     /// The pins of one name that carry one current, on nets that nothing joins: the outputs of a regulator, load
-    /// switch or other power source, its inputs where it has one output, and the drain and source of a single MOSFET.
+    /// switch or other converter, its inputs where it has one output, and the drain and source of a single MOSFET.
     /// Candidates where some of the pins are on the net and others open.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let fitted = cx.view().fitted_components();
@@ -60,7 +60,8 @@ fn twins(cx: &Ctx, part: PartId) -> Vec<(PartId, Vec<PinId>)> {
             && groups.iter().all(|((_, name), pins)| !is_gate(name) || pins.len() == 1);
         let main = ["D", "S", "DRAIN", "SOURCE"].map(str::to_owned);
         main.into_iter().filter(|_| is_single).collect()
-    } else if class.is_connector() || has_channels(cx, &groups) {
+    } else if class.is_connector() || class.is_programmable() || has_channels(cx, &groups) {
+        // The core regulator of a controller has a capacitor of its own at each output pin (the VCAP pins of an STM32)
         BTreeSet::new()
     } else {
         power_names(cx, part)
@@ -104,18 +105,21 @@ fn has_channels(cx: &Ctx, groups: &BTreeMap<(u32, String), Vec<PinId>>) -> bool 
         .any(|pins| pins.len() > 1 && pins.iter().all(|p| is_signal(p) && !own_source(p)))
 }
 
-/// The names of the pins through which a part gives power, and of those it takes it in by where it has one output
+/// The names of the pins through which a part gives power, and of those it takes it in by where it has one output. The
+/// power outputs of a part that is no converter, such as the core supply of a hub, may want a capacitor each: left out.
 fn power_names(cx: &Ctx, part: PartId) -> BTreeSet<String> {
     let b = cx.board();
     let pins = &b.part(part).pins;
+    let is_converter = cx.power_tree().of_part(part).next().is_some();
     let is_source = |pin: &PinId| {
         b.pin(*pin).net.is_some_and(|net| {
             cx.feeds().sources_on(net).iter().any(|s| {
-                s.pin == *pin
-                    && matches!(
-                        s.kind,
-                        SourceKind::Regulator | SourceKind::LoadSwitch | SourceKind::PowerOut
-                    )
+                let gives = match s.kind {
+                    SourceKind::Regulator | SourceKind::LoadSwitch => true,
+                    SourceKind::PowerOut => is_converter,
+                    SourceKind::Connector | SourceKind::Battery => false,
+                };
+                s.pin == *pin && gives
             })
         })
     };
@@ -214,5 +218,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn core_supply_pins_with_a_capacitor_each() {
+        // The two VCAP pins of an STM32H743 have the same name and a net each
+        let found = crate::testing::fingerprints(&super::Pin19, "dec-3_stm32_vcap");
+        assert!(found.is_empty(), "{found:?}");
     }
 }

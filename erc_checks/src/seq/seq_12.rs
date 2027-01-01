@@ -125,13 +125,18 @@ fn unkicked(cx: &Ctx, part: PartId, watchdog: &Watchdog) -> Option<Finding> {
     if pins.any(|pin| *pin != watchdog.pin && may_disable(&word(cx, *pin))) {
         return None;
     }
+    let mut tied = None;
+    let mut others = BTreeSet::new();
     let how = match connected(cx, watchdog.pin) {
         None if watchdog.is_off_open => return None,
         None => "is open".to_owned(),
-        Some(net) if cx.power().is_power_net(net) => format!("is tied to {}", b.net(net).name),
+        Some(net) if cx.power().is_power_net(net) => {
+            tied = Some(net);
+            format!("is tied to {}", b.net(net).name)
+        }
         Some(net) => {
-            let parts = idle(cx, part, net)?;
-            format!("leads to nothing but {}", designators(cx, parts))
+            others = idle(cx, part, net)?;
+            format!("leads to nothing but {}", designators(cx, others.iter().copied()))
         }
     };
     let pin = pin_list(cx, &[watchdog.pin]);
@@ -139,6 +144,8 @@ fn unkicked(cx: &Ctx, part: PartId, watchdog: &Watchdog) -> Option<Finding> {
         cx.finding(&META)
             .part(part)
             .pin(watchdog.pin)
+            .related_nets(tied)
+            .related_parts(others)
             .candidate()
             .message(format!(
                 "{pin} {how}: nothing kicks the watchdog, which resets the board again and again unless the datasheet says that this turns it off"

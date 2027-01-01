@@ -4,11 +4,11 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Pins of one part that have the same name and carry one current: the outputs of a regulator, a load switch or another power source, the supply inputs of such a part with one output, and the drain and source pins of a single MOSFET.
+**Looks at.** Pins of one part that have the same name and carry one current: the outputs of a regulator, a load switch or another converter, the supply inputs of such a part with one output, and the drain and source pins of a single MOSFET.
 
 **What it catches.** Such pins on different nets. In the list of candidates: some of the pins on the net and others open.
 
-**What it leaves out.** Pins whose nets a resistor up to 100 Ω, a ferrite bead, an inductor, a fuse, a jumper or a net tie joins, such as two outputs with a ballast resistor each. A part with several channels whose pins share their names: a signal pin such as `EN` comes twice, or the pins are in different units of the symbol. Connectors. Joined pins with different names, such as `SW` and `SWA`: the part data states those as a tie, which the checks on required connections read.
+**What it leaves out.** Pins whose nets a resistor up to 100 Ω, a ferrite bead, an inductor, a fuse, a jumper or a net tie joins, such as two outputs with a ballast resistor each. A part with several channels whose pins share their names: a signal pin such as `EN` comes twice, or the pins are in different units of the symbol. Connectors. The core supply outputs of a controller and of any other part that is no converter: each such pin may have a capacitor of its own. ST allows that for the `VCAP` pins of an STM32. Joined pins with different names, such as `SW` and `SWA`: the part data states those as a tie, which the checks on required connections read.
 
 **Why it matters.** The part joins the pins inside, so the two nets are shorted through its package, and one pin may carry the current that two were meant for. In the layout the second net is a separate one, and nothing says that its copper is missing.
 
@@ -18,7 +18,7 @@
 
 **Fix.** All pins of the terminal on one net. A pin that the datasheet allows open gets a waiver with the section that says so.
 
-**References.** TI TPS22965 datasheet, SLVSBJ0 (two pins each for VIN and VOUT).
+**References.** TI TPS22965 datasheet, SLVSBJ0 (two pins each for VIN and VOUT). ST DS12110, section 7.3.2 (an external capacitor at the VCAP pins, two in all).
 
 <!-- berc:generated (written by `just book`) -->
 

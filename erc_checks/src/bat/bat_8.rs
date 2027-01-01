@@ -38,13 +38,27 @@ static META: CheckMeta = CheckMeta {
         name: BATTERY,
         default: 0.0,
         unit: "",
-        doc: "removable: the user can take the battery out; fixed: nobody can, also where it plugs in or sits in a holder; unstated: a cell on the board counts as fixed unless it is called a holder",
+        doc: "removable: the user can take the battery out; fixed: nobody can, also where it plugs in or sits in a holder; unstated: only a lithium pack (Li-ion, LiPo, LiFePO4) on the board counts as fixed, not a holder, a coin cell or a cell of a standard round size",
         choices: &["unstated", "removable", "fixed"],
     }],
 };
 
 /// The words of a part that a cell is put into
 const HOLDERS: &[&str] = &["HOLDER", "CLIP", "SOCKET", "RETAINER"];
+
+/// The types of cells that are built into a device
+const BUILT_IN: &[&str] = &["LIION", "LITHIUMION", "LIPO", "LITHIUMPOLYMER", "LIFEPO"];
+
+/// The sizes of round cells that are sold loose and sit in a holder as a rule
+const ROUND: &[&str] = &[
+    "10440", "14500", "16340", "18350", "18500", "18650", "20700", "21700", "26650", "32650", "32700",
+];
+
+/// The first letters of the codes of coin cells, before a size: `LIR2032`
+const COINS: &[&str] = &["CR", "BR", "LR", "SR", "LIR", "ML", "VL", "MS"];
+
+/// The names of a backup supply pin
+const BACKUP_PINS: &[&str] = &["VBAT", "VBACKUP", "VBKP"];
 
 impl Check for Bat8 {
     fn meta(&self) -> &'static CheckMeta {
@@ -88,19 +102,53 @@ fn batteries(cx: &Ctx) -> BTreeSet<PartId> {
         "fixed" => all()
             .chain(packs(cx).into_iter().flat_map(|pack| pack.plugs))
             .collect(),
-        _ => all().filter(|part| !is_holder(cx, *part)).collect(),
+        _ => all().filter(|part| is_built_in(cx, *part)).collect(),
     }
 }
 
-fn is_holder(cx: &Ctx, part: PartId) -> bool {
+/// Whether the texts of a battery name a type that is built in, and none a holder or a loose cell
+fn is_built_in(cx: &Ctx, part: PartId) -> bool {
     let footprint = cx.view().field(part, "Footprint").unwrap_or_default();
-    let says = |text: &str| {
-        let upper = text.to_uppercase();
-        let words: Vec<&str> = words(&upper).collect();
-        names_any(&words, HOLDERS)
+    let texts = texts(cx, part);
+    !footprint.to_uppercase().contains("HOLDER")
+        && !texts.iter().any(|(text, _)| is_loose(text))
+        && texts.iter().any(|(text, _)| says(text, BUILT_IN))
+}
+
+fn says(text: &str, phrases: &[&str]) -> bool {
+    let upper = text.to_uppercase();
+    let words: Vec<&str> = words(&upper).collect();
+    names_any(&words, phrases)
+}
+
+/// Whether a text names a holder, a coin cell or a cell of a standard round size
+fn is_loose(text: &str) -> bool {
+    let upper = text.to_uppercase();
+    let is_coin = |word: &str| {
+        COINS.iter().any(|code| {
+            let size = word.strip_prefix(code).and_then(|rest| rest.get(..3));
+            size.is_some_and(|size| size.chars().all(|c| c.is_ascii_digit()))
+        })
     };
-    footprint.to_uppercase().contains("HOLDER")
-        || texts(cx, part).iter().any(|(text, _)| says(text))
+    says(text, HOLDERS)
+        || says(text, &["COINCELL", "BUTTONCELL"])
+        || words(&upper).any(|word| is_coin(word) || ROUND.iter().any(|size| word.contains(size)))
+}
+
+/// The nets that a part runs from. A backup supply beside another one is left out: what the other one comes from can
+/// restart the part.
+fn main_supplies(cx: &Ctx, part: PartId) -> Vec<NetId> {
+    let b = cx.board();
+    let is_backup = |pin: &PinId| BACKUP_PINS.contains(&b.pin(*pin).name.to_uppercase().as_str());
+    let (backup, main): (Vec<PinId>, Vec<PinId>) = cx
+        .pins()
+        .of_part(cx.view(), part, |u| u == PinUse::Supply)
+        .partition(is_backup);
+    let nets = |pins: Vec<PinId>| -> Vec<NetId> {
+        pins.into_iter().filter_map(|pin| b.pin(pin).net).collect()
+    };
+    let main = nets(main);
+    if main.is_empty() { nets(backup) } else { main }
 }
 
 /// The nets of a battery's terminals, grounds left out
@@ -133,11 +181,7 @@ impl Chain {
             parts: BTreeSet::new(),
             controls: BTreeSet::new(),
         };
-        let mut open: Vec<NetId> = cx
-            .pins()
-            .of_part(cx.view(), part, |u| u == PinUse::Supply)
-            .filter_map(|pin| b.pin(pin).net)
-            .collect();
+        let mut open = main_supplies(cx, part);
         while let Some(net) = open.pop() {
             if cx.power().is_ground(net) || chain.nets.contains(&net) {
                 continue;
@@ -272,5 +316,40 @@ mod tests {
         // BT5 (a slide switch in the supply), BT6 (a holder), BT7 (a button at the manual reset of the supervisor)
         let found = crate::testing::fingerprints(&super::Bat8, "bat-8_fixed_battery");
         assert_eq!(found, ["BAT-8:part BT1", "BAT-8:part BT2"], "{found:?}");
+    }
+
+    #[test]
+    fn cells_that_come_out() {
+        for text in [
+            "CR2032",
+            "LIR2032 Li-Ion",
+            "Li-Ion 18650",
+            "INR21700-50E Li-Ion",
+            "Battery holder, LiPo",
+            "Li-Ion coin cell",
+        ] {
+            assert!(super::is_loose(text), "{text}");
+        }
+        for text in ["LiPo 1000 mAh", "Li-ion 3.7V", "LP503450 Li-Po"] {
+            assert!(!super::is_loose(text), "{text}");
+            assert!(super::says(text, super::BUILT_IN), "{text}");
+        }
+        for text in ["3xAA", "Battery_Cell", "NiMH"] {
+            assert!(!super::says(text, super::BUILT_IN), "{text}");
+        }
+        for sheet in ["clk-16_rtc_without_crystal", "usb-12_battery_devices", "bat-6_low_lockout"] {
+            let found = crate::testing::fingerprints(&super::Bat8, sheet);
+            assert!(found.is_empty(), "{sheet}: {found:?}");
+        }
+    }
+
+    #[test]
+    fn a_backup_cell_restarts_nothing() {
+        // BT1 feeds the VBAT pin of U2 alone, whose VDD comes from a connector
+        let sheet = "pas-4_backup_leakage";
+        let mut opts = crate::testing::with_project(sheet);
+        opts.config.set_text("BAT-8.battery", "fixed").unwrap();
+        let found = crate::testing::fingerprints_with(&super::Bat8, sheet, &opts);
+        assert!(found.is_empty(), "{found:?}");
     }
 }

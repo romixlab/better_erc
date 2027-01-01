@@ -58,9 +58,18 @@ impl Check for Rail15 {
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         converter_pins(cx, PinUse::is_enable)
             .into_iter()
-            .filter_map(|pin| judged(cx, pin).or_else(|| held_off(cx, pin)))
+            .filter_map(|pin| found_at(cx, pin))
             .collect()
     }
+}
+
+fn found_at(cx: &Ctx, pin: PinId) -> Option<Finding> {
+    judged(cx, pin).or_else(|| held_off(cx, pin))
+}
+
+/// Whether this check has a finding on an enable, so that another check says nothing of the same pin.
+pub(crate) fn reports(cx: &Ctx, pin: PinId) -> bool {
+    converter_pins(cx, PinUse::is_enable).contains(&pin) && found_at(cx, pin).is_some()
 }
 
 fn judged(cx: &Ctx, pin: PinId) -> Option<Finding> {
