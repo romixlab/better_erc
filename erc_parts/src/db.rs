@@ -1424,6 +1424,34 @@ mod tests {
         }
     }
 
+    // A number that two entries match equally well gets the data of neither, so a variant has to be as narrow as its
+    // entry: what pin 1 does (E, S or N) in both, and the standard drive strength (`-`) for the rise time
+    #[test]
+    fn a_variant_keeps_the_data_of_its_entry() {
+        let numbers = [
+            "SiT8008BC-12-33E-25.000000",
+            "SiT8008BC-12-33N-25.000000",
+            "SiT8008BCL12-33E-25.000000",
+        ];
+        let entries = entries_of(&BTreeMap::new(), &numbers);
+        let found: Vec<(&str, bool, bool)> = entries
+            .iter()
+            .map(|e| {
+                let e = e.as_ref().expect("one entry matches the number");
+                let has_rise_time = e.data.figures.contains_key("rise_time");
+                (e.entry.as_str(), has_rise_time, e.data.pins.is_empty())
+            })
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("SiT8008B", true, false),
+                ("SiT8008B-NC", true, false),
+                ("SiT8008B", false, false)
+            ]
+        );
+    }
+
     #[test]
     fn embedded_variants_do_not_tie() {
         for e in &builtin().0 {
