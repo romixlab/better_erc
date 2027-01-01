@@ -2,6 +2,7 @@
 //! 1.0 mm below that, bottom at 0.2 mm below that
 
 use super::NM_PER_MM;
+use super::copper::Copper;
 use super::graph::BoardCopper;
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
@@ -383,4 +384,100 @@ fn what_joins_a_pad_and_a_loop() {
     assert!(near(around.length, 28.0 * NM_PER_MM), "{around:?}");
     let held = copper.copper_around(net(GND), layer(1).role, pt_mm(30.0, 20.0), 5.0 * NM_PER_MM);
     assert!((held - 78.5).abs() < 2.0, "{held} mm²");
+}
+
+#[test]
+fn near_a_noisy_net_through_the_board() {
+    // A track on the top, and copper of another net on the layer below the next one, under 10 mm of it
+    let (mut b, _, _) = over(|_| ());
+    pad(&mut b, OTHER, 3, (20.0, 20.0));
+    plane(&mut b, OTHER, 2, (15.0, 18.0), (25.0, 22.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM).unwrap();
+    let on: Vec<LayerRole> = found.iter().map(|c| c.other).collect();
+    // The pour, and the pad of 1 mm on the bottom with nothing but that pour between
+    assert_eq!(on, [layer(2).role, layer(3).role], "{found:?}");
+    assert_eq!((found[0].layer, found[0].gap), (layer(0).role, 0.0));
+    let length = found[0].length / NM_PER_MM;
+    assert!((10.0..=11.4).contains(&length), "{length} mm");
+    // A ground plane between the two
+    plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM);
+    assert_eq!(found, Ok(Vec::new()));
+    // One that is not filled decides nothing
+    b.zones[1].filled = false;
+    b.zones[1].fills.clear();
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM);
+    assert_eq!(found.unwrap_err().zones, ["GND"]);
+}
+
+#[test]
+fn near_a_track_beside_it() {
+    let (mut b, _, _) = over(|_| ());
+    pad(&mut b, OTHER, 0, (10.0, 30.0));
+    // 0.3 mm from edge to edge for 10 mm
+    track(&mut b, OTHER, 0, &[(10.0, 20.5), (20.0, 20.5)]);
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.4 * NM_PER_MM).unwrap();
+    let [close] = &found[..] else {
+        panic!("{found:?}")
+    };
+    assert!(near(close.gap, 0.3 * NM_PER_MM), "{close:?}");
+    assert!((close.length / NM_PER_MM - 10.0).abs() < 1.0, "{close:?}");
+}
+
+#[test]
+fn under_a_part() {
+    // A part on the bottom between two pads, across the track on the top
+    let (mut b, _, _) = over(|_| ());
+    let cover = Copper {
+        points: vec![pt_mm(30.0, 15.0), pt_mm(30.0, 25.0)],
+        radius: mm(1.5),
+        closed: false,
+    };
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back).unwrap();
+    let [close] = &found[..] else {
+        panic!("{found:?}")
+    };
+    assert_eq!((close.layer, close.other), (layer(0).role, layer(3).role));
+    assert!((close.length / NM_PER_MM - 3.0).abs() < 0.5, "{close:?}");
+    plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back);
+    assert_eq!(found, Ok(Vec::new()));
+}
+
+#[test]
+fn from_pad_to_pad_along_the_copper() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let beside = pad(&mut b, SIG, 0, (5.0, 8.0));
+    let apart = pad(&mut b, SIG, 0, (15.0, 5.0));
+    // There, across and back: 23 mm from middle to middle, a little less where the way cuts the corner in a pad
+    let corners = [(5.0, 5.0), (15.0, 5.0), (15.0, 8.0), (5.0, 8.0)];
+    track(&mut b, SIG, 0, &corners);
+    let alone = pad(&mut b, GND, 0, (30.0, 5.0));
+    let other = pad(&mut b, GND, 0, (30.0, 8.0));
+    let copper = BoardCopper::of(&b);
+    let reach = |a, b| copper.reach(a, b) / NM_PER_MM;
+    assert!((reach(from, beside) - 22.0).abs() < 0.5);
+    assert!((reach(from, apart) - 9.0).abs() < 0.05);
+    assert!((reach(alone, other) - 2.0).abs() < 0.05, "no copper: straight");
+}
+
+#[test]
+fn the_copper_of_a_net() {
+    let mut b = board();
+    pad(&mut b, SIG, 0, (20.0, 20.0));
+    plane(&mut b, SIG, 0, (10.0, 10.0), (30.0, 25.0));
+    plane(&mut b, SIG, 3, (10.0, 10.0), (20.0, 20.0));
+    let copper = BoardCopper::of(&b);
+    let area = copper.net_mm2(net(SIG)).unwrap();
+    assert!((area - 400.0).abs() < 12.0, "{area} mm²");
+    b.zones[1].filled = false;
+    b.zones[1].fills.clear();
+    assert_eq!(BoardCopper::of(&b).net_mm2(net(SIG)), None);
 }
