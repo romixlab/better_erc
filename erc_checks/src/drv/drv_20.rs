@@ -110,7 +110,11 @@ impl Check for Drv20 {
 fn low_lockout(cx: &Ctx, driver: &GateDriver, tolerance: f64) -> Option<Finding> {
     let b = cx.board();
     let lockout = rated(cx, driver.part, "gate_uvlo")?;
-    let stops = lockout.figure.min?;
+    // A typical threshold is no limit, and the message says so
+    let (stops, typically) = match (lockout.figure.min, lockout.figure.typ) {
+        (Some(lowest), _) => (lowest, ""),
+        (None, typical) => (typical?, ", its typical lockout"),
+    };
     let outputs = driver.outputs.iter().filter_map(|p| b.pin(*p).net);
     let nets = joined(cx, outputs, true);
     let gates = nets
@@ -138,7 +142,7 @@ fn low_lockout(cx: &Ctx, driver: &GateDriver, tolerance: f64) -> Option<Finding>
         .part(driver.part)
         .related_parts(starved.iter().map(|(part, _)| *part))
         .message(format!(
-            "{name} may still switch {} when its supply has dropped to {}, but RDS(on) is specified from {} up: at such a supply it may be much higher",
+            "{name} may still switch {} when its supply has dropped to {}{typically}, but RDS(on) is specified from {} up: at such a supply it may be much higher",
             designators(cx, starved.iter().map(|(part, _)| *part)),
             format_si(stops, Unit::Volt),
             format_si(least, Unit::Volt),
@@ -216,5 +220,38 @@ mod tests {
             .map(|f| f.fingerprint.as_str())
             .collect();
         assert_eq!(found, ["DRV-20:part U1"]);
+        // The datasheet of the UCC27517A gives the lowest threshold
+        assert!(!report.candidates[0].message.contains("typical"));
+    }
+
+    #[test]
+    fn a_typical_lockout_is_named_as_typical() {
+        // The datasheet of the UCC27211A gives the falling threshold by typical values only
+        const P: &str = "passive";
+        let design = crate::testing::netlist(&[
+            (
+                "U1",
+                "Driver_FET:UCC27211A",
+                "UCC27211A",
+                &[
+                    ("LO", "output", "/GATE"),
+                    ("VSS", "power_in", "GND"),
+                    ("VDD", "power_in", "+12V"),
+                ],
+            ),
+            (
+                "Q1",
+                "Transistor_FET:Q_NMOS_GSD",
+                "PSMN4R8-100BSE",
+                &[("G", "input", "/GATE"), ("S", P, "GND"), ("D", P, "/LOAD")],
+            ),
+        ]);
+        let options = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Drv20], &design, &options).unwrap();
+        let messages: Vec<&str> = report.candidates.iter().map(|f| f.message.as_str()).collect();
+        assert!(
+            messages.iter().any(|m| m.contains("dropped to 5.6 V, its typical lockout")),
+            "{messages:?}"
+        );
     }
 }

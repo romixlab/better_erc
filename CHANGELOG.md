@@ -13,7 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
-- Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
+- Part data: EPC2001C, and the undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - DRV-26 finds changeover contacts that switch a load between a supply and ground.
 - DRV-25 holds the load of a relay contact against its ratings and its smallest current.
 - DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
