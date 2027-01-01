@@ -29,6 +29,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
+- LAY-38: light pipes, shield cans, heat sinks and modules may stand over parts; courtyard overlaps are one finding per side.
 - LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
 - LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
 - TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).

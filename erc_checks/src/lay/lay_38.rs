@@ -1,7 +1,9 @@
 //! `LAY-38` Part bodies overlap or hang over a cutout
 
 use super::lay_6_marks::fab_box;
+use super::lay_38_over::{Over, heights, is_clear_above, is_meant, stands_over};
 use super::{NM_PER_MM, side_name};
+use crate::libraries::READ;
 use crate::meta::*;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
@@ -29,13 +31,23 @@ static META: CheckMeta = CheckMeta {
         Need::Board(BoardData::Outline),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "overhang",
-        default: 0.5,
-        unit: "mm",
-        doc: "how far a body may reach past its pads over the edge of the board or a cutout before it is listed",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "overhang",
+            default: 0.5,
+            unit: "mm",
+            doc: "how far a body may reach past its pads over the edge of the board or a cutout before it is listed",
+            choices: &[],
+        },
+        Param {
+            name: "spacing",
+            default: 0.25,
+            unit: "mm",
+            doc: "the least distance between two bodies that the assembler places without trouble",
+            choices: &[],
+        },
+        READ,
+    ],
 };
 
 /// Two outlines that share less than this only touch, nm
@@ -114,10 +126,13 @@ struct Placed<'l> {
     f: &'l Footprint,
     spaces: [Space; 2],
     body: Option<Region>,
+    over: Option<Over>,
+    /// From where to where its 3D models reach above the board, mm
+    heights: Option<(f64, f64)>,
 }
 
 impl<'l> Placed<'l> {
-    fn of(layout: &'l Layout, part: PartId, f: &'l Footprint) -> Placed<'l> {
+    fn of(cx: &Ctx, layout: &'l Layout, part: PartId, f: &'l Footprint) -> Placed<'l> {
         let space = |side| match region::courtyard(f, side) {
             Some(courtyard) => Space::Courtyard(courtyard),
             None => Space::Pads(solder_pads(layout, f, side)),
@@ -127,8 +142,28 @@ impl<'l> Placed<'l> {
             f,
             spaces: Side::BOTH.map(space),
             body: body(f),
+            over: stands_over(cx, layout, part, f),
+            heights: layout
+                .footprints
+                .iter()
+                .position(|other| std::ptr::eq(other, f))
+                .and_then(|i| heights(cx, i)),
         }
     }
+
+    /// Its body, when it stands on this side
+    fn body_on(&self, side: Side) -> Option<&Region> {
+        self.body.as_ref().filter(|_| self.f.side == side)
+    }
+}
+
+/// Whether two parts on a side may share a place: one is made to stand over the other, or ends below it by the 3D
+/// models
+fn may_share(cx: &Ctx, a: &Placed, b: &Placed) -> bool {
+    a.f.side == b.f.side
+        && (is_meant(cx, a.over, b.part)
+            || is_meant(cx, b.over, a.part)
+            || is_clear_above(a.heights, b.heights))
 }
 
 /// The deeper of two places
@@ -155,24 +190,51 @@ fn share_space(a: &Space, b: &Space) -> Option<Deep> {
     .filter(|d| d.depth > TOUCH_NM)
 }
 
-/// The place where the body of one of two parts lies on the body or the pads of the other, on a side
-fn share_body(layout: &Layout, a: &Placed, b: &Placed, side: Side) -> Option<Deep> {
-    let body = |p: &'_ Placed| p.body.clone().filter(|_| p.f.side == side);
-    let (of_a, of_b) = (body(a), body(b));
-    let bodies = of_a.as_ref().zip(of_b.as_ref());
-    let onto = |body: &Option<Region>, other: &Placed| {
-        on_pads(body.as_ref()?, &solder_pads(layout, other.f, side))
+/// The place where the body of one of two parts lies on the body or the pads of the other, on a side. A part that may
+/// stand over the other still has to have its pads free.
+fn share_body(cx: &Ctx, layout: &Layout, a: &Placed, b: &Placed, side: Side) -> Option<Deep> {
+    let (of_a, of_b) = (a.body_on(side), b.body_on(side));
+    let onto = |body: Option<&Region>, other: &Placed| {
+        on_pads(body?, &solder_pads(layout, other.f, side))
     };
-    let on_leads = deeper(onto(&of_a, b), onto(&of_b, a));
-    deeper(bodies.and_then(|(a, b)| a.shared(b)), on_leads).filter(|d| d.depth > TOUCH_NM)
+    let found = if may_share(cx, a, b) {
+        // The lower one is the one that is not made to stand over others
+        match (a.over.is_some(), b.over.is_some()) {
+            (true, false) => onto(of_b, a),
+            (false, true) => onto(of_a, b),
+            _ => None,
+        }
+    } else {
+        let bodies = of_a.zip(of_b).and_then(|(a, b)| a.shared(b));
+        deeper(bodies, deeper(onto(of_a, b), onto(of_b, a)))
+    };
+    found.filter(|d| d.depth > TOUCH_NM)
 }
 
-/// How sure it is that two parts are in each other's way
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+/// How far the bodies of two parts are apart on a side, nm; of a part that stands on the other side its leads count.
+/// `None` where a body is not drawn.
+fn apart(layout: &Layout, a: &Placed, b: &Placed, side: Side) -> Option<f64> {
+    let to_leads = |body: &Region, other: &Placed| {
+        solder_pads(layout, other.f, side)
+            .iter()
+            .map(|lead| body.apart(lead))
+            .min_by(f64::total_cmp)
+    };
+    match (a.body_on(side), b.body_on(side)) {
+        (Some(a), Some(b)) => Some(a.apart(b)),
+        (Some(body), None) if b.f.side != side => to_leads(body, b),
+        (None, Some(body)) if a.f.side != side => to_leads(body, a),
+        _ => None,
+    }
+}
+
+/// How two parts are in each other's way
+#[derive(Clone, Copy)]
 enum Clash {
-    Bodies,
-    /// The drawn bodies are clear of each other or not known
-    Courtyards,
+    /// The body of one lies this deep on the other, nm
+    Bodies(f64),
+    /// Only the courtyards overlap; the bodies are this far apart, nm, where both are drawn
+    Courtyards(Option<f64>),
 }
 
 /// Two parts in one place, by their position in the list
@@ -181,11 +243,10 @@ struct Pair {
     b: usize,
     side: Side,
     clash: Clash,
-    deep: Deep,
 }
 
-/// The pairs of parts in each other's way, each once
-fn pairs(layout: &Layout, parts: &[Placed]) -> Vec<Pair> {
+/// The pairs of parts in each other's way, each once: on the side where their bodies meet, else on the first
+fn pairs(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Pair> {
     let mut out = Vec::new();
     for (i, a) in parts.iter().enumerate() {
         for (j, b) in parts.iter().enumerate().skip(i + 1) {
@@ -193,22 +254,20 @@ fn pairs(layout: &Layout, parts: &[Placed]) -> Vec<Pair> {
                 continue;
             }
             let found = Side::BOTH.into_iter().enumerate().filter_map(|(n, side)| {
-                let space = share_space(&a.spaces[n], &b.spaces[n])?;
-                let body = share_body(layout, a, b, side);
-                let clash = if body.is_some() {
-                    Clash::Bodies
-                } else {
-                    Clash::Courtyards
+                share_space(&a.spaces[n], &b.spaces[n])?;
+                let clash = match share_body(cx, layout, a, b, side) {
+                    Some(deep) => Clash::Bodies(deep.depth),
+                    None if may_share(cx, a, b) => return None,
+                    None => Clash::Courtyards(apart(layout, a, b, side)),
                 };
                 Some(Pair {
                     a: i,
                     b: j,
                     side,
                     clash,
-                    deep: body.unwrap_or(space),
                 })
             });
-            out.extend(found.min_by_key(|p| p.clash));
+            out.extend(found.min_by_key(|p| matches!(p.clash, Clash::Courtyards(_))));
         }
     }
     out
@@ -227,69 +286,138 @@ fn measured(cx: &Ctx, name: &str, depth: f64) -> String {
     format!("{name} ({})", cx.units().len(depth))
 }
 
-/// One finding for each group of parts that are in each other's way on a side
+/// The parts in each other's way: one finding for each group of parts whose bodies meet on a side, and one for each
+/// side with all pairs of which only the courtyards overlap
 fn overlapping(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Finding> {
-    let mut by_kind: BTreeMap<(Clash, bool), Vec<Pair>> = BTreeMap::new();
-    for pair in pairs(layout, parts) {
-        let key = (pair.clash, pair.side == Side::Back);
-        by_kind.entry(key).or_default().push(pair);
-    }
+    let pairs = pairs(cx, layout, parts);
     let mut out = Vec::new();
-    for ((clash, _), pairs) in by_kind {
+    for side in Side::BOTH {
+        let on_side = || pairs.iter().filter(|p| p.side == side);
+        let bodies: Vec<(&Pair, f64)> = on_side()
+            .filter_map(|p| match p.clash {
+                Clash::Bodies(depth) => Some((p, depth)),
+                Clash::Courtyards(_) => None,
+            })
+            .collect();
         let mut groups = Groups::new(parts.len());
-        for pair in &pairs {
+        for (pair, _) in &bodies {
             groups.join(pair.a, pair.b);
         }
-        let mut by_group: BTreeMap<usize, Vec<&Pair>> = BTreeMap::new();
-        for pair in &pairs {
-            by_group.entry(groups.of(pair.a)).or_default().push(pair);
+        let mut by_group: BTreeMap<usize, Vec<(&Pair, f64)>> = BTreeMap::new();
+        for (pair, depth) in bodies {
+            let group = by_group.entry(groups.of(pair.a)).or_default();
+            group.push((pair, depth));
         }
         out.extend(
             by_group
                 .into_values()
-                .map(|pairs| overlap(cx, layout, parts, clash, &pairs)),
+                .map(|group| bodies_meet(cx, layout, parts, side, &group)),
         );
+        let close: Vec<(&Pair, Option<f64>)> = on_side()
+            .filter_map(|p| match p.clash {
+                Clash::Courtyards(gap) => Some((p, gap)),
+                Clash::Bodies(_) => None,
+            })
+            .collect();
+        out.extend(courtyards_meet(cx, layout, parts, side, close));
     }
     out
 }
 
-fn overlap(cx: &Ctx, layout: &Layout, parts: &[Placed], clash: Clash, pairs: &[&Pair]) -> Finding {
-    let b = cx.board();
-    let name = |i: usize| b.part(parts[i].part).designator.as_str();
+/// `C4 and J1`, joined by this word
+fn both(cx: &Ctx, parts: &[Placed], pair: &Pair, word: &str) -> String {
+    let name = |i: usize| &cx.board().part(parts[i].part).designator;
+    format!("{} {word} {}", name(pair.a), name(pair.b))
+}
+
+/// The parts of some pairs, each once
+fn members<'p>(parts: &[Placed], pairs: impl Iterator<Item = &'p Pair>) -> BTreeSet<PartId> {
+    pairs
+        .flat_map(|p| [parts[p.a].part, parts[p.b].part])
+        .collect()
+}
+
+fn bodies_meet(
+    cx: &Ctx,
+    layout: &Layout,
+    parts: &[Placed],
+    side: Side,
+    pairs: &[(&Pair, f64)],
+) -> Finding {
     let names: Vec<String> = pairs
         .iter()
-        .map(|p| {
-            let both = format!("{} and {}", name(p.a), name(p.b));
-            measured(cx, &both, p.deep.depth)
-        })
-        .collect();
-    let side = pairs.first().map_or("board", |p| side_name(p.side));
-    let named = first_of(&names, NAMED_MAX);
-    let (severity, message, fix) = match clash {
-        Clash::Bodies => (
-            Severity::Error,
-            format!("the body of one part lies on another part on the {side}: {named}"),
-            "move one of the parts; for parts stacked on purpose, waive the finding",
-        ),
-        Clash::Courtyards => (
-            Severity::Warning,
-            format!("parts on the {side} are closer than their courtyards allow: {named}"),
-            "move the parts apart, or draw the courtyard smaller where the assembler can place them so close",
-        ),
-    };
-    let members: BTreeSet<PartId> = pairs
-        .iter()
-        .flat_map(|p| [parts[p.a].part, parts[p.b].part])
+        .map(|(p, depth)| measured(cx, &both(cx, parts, p, "and"), *depth))
         .collect();
     cx.finding(&META)
-        .parts(members)
-        .key(side)
-        .severity(severity)
-        .message(message)
+        .parts(members(parts, pairs.iter().map(|(p, _)| *p)))
+        .key(side_name(side))
+        .message(format!(
+            "the body of one part lies on another part on the {}: {}",
+            side_name(side),
+            first_of(&names, NAMED_MAX)
+        ))
         .fact("overlap", names.join(", "), board_file(layout))
         .input("overlap", names.join(", "))
-        .fix(fix)
+        .fix("move one of the parts; for parts stacked on purpose, waive the finding")
         .build()
+}
+
+/// The pairs on a side of which only the courtyards overlap, the tightest first: a warning when two bodies are closer
+/// than `spacing`, else a suggestion
+fn courtyards_meet(
+    cx: &Ctx,
+    layout: &Layout,
+    parts: &[Placed],
+    side: Side,
+    mut pairs: Vec<(&Pair, Option<f64>)>,
+) -> Option<Finding> {
+    /// A distance written as the limit is not below it, nm
+    const ROUNDING_NM: f64 = 1_000.0;
+    // Bodies that are not drawn come last: nothing is known of them
+    pairs.sort_by(|a, b| {
+        let gap = |gap: Option<f64>| gap.unwrap_or(f64::INFINITY);
+        gap(a.1).total_cmp(&gap(b.1))
+    });
+    let (_, tightest) = pairs.first()?;
+    let spacing = cx.param(&META, "spacing") * NM_PER_MM;
+    let is_tight = tightest.is_some_and(|gap| gap < spacing - ROUNDING_NM);
+    let limit = cx.units().len(spacing.round() as i64);
+    let names: Vec<String> = pairs
+        .iter()
+        .map(|(p, gap)| match gap {
+            Some(gap) => measured(cx, &both(cx, parts, p, "to"), *gap),
+            None => format!("{} (body not drawn)", both(cx, parts, p, "to")),
+        })
+        .collect();
+    let (severity, verdict) = if is_tight {
+        let verdict = format!("the closest bodies have less than {limit} between them");
+        (Severity::Warning, verdict)
+    } else if tightest.is_some() {
+        let verdict = format!("the drawn bodies have {limit} or more between them");
+        (Severity::Suggestion, verdict)
+    } else {
+        let verdict = "how far the bodies are apart is not known".to_owned();
+        (Severity::Suggestion, verdict)
+    };
+    Some(
+        cx.finding(&META)
+            .parts(members(parts, pairs.iter().map(|(p, _)| *p)))
+            .key(side_name(side))
+            .severity(severity)
+            .message(format!(
+                "courtyards overlap on the {}, with this distance between the bodies: {}; {verdict}",
+                side_name(side),
+                first_of(&names, NAMED_MAX)
+            ))
+            .fact("between the bodies", names.join(", "), board_file(layout))
+            .fact("spacing", &limit, cx.param_source(&META, "spacing"))
+            .input("between the bodies", names.join(", "))
+            .input("spacing", &limit)
+            .fix(
+                "move the parts apart, or draw the courtyard smaller where the assembler can place them so close",
+            )
+            .build(),
+    )
 }
 
 /// Whether a pad is made to be at the edge: a castellation, a contact finger, or a plated hole that the edge cuts
@@ -378,6 +506,7 @@ fn over_edge(cx: &Ctx, layout: &Layout, board: &Region, parts: &[Placed]) -> Vec
         if let Some(depth) = pads_over(layout, board, p.f) {
             unsoldered.push((p.part, depth));
         } else if !belongs_at_edge(class)
+            && p.over != Some(Over::Leds)
             && let Some(depth) = body_over(layout, board, p.f).filter(|d| *d > limit)
         {
             hanging.push((p.part, depth));
@@ -462,15 +591,16 @@ impl Check for Lay38 {
     }
 
     /// The fitted parts of the board: pairs whose courtyards share area on a side, as an error where the drawn body of
-    /// one lies on the body or the pads of the other; pads over a cutout or past the edge; and, as a candidate, bodies
-    /// that hang over it farther than `overhang`. A connector may stand over the edge.
+    /// one lies on the body or the pads of the other and is not made to stand there, else one finding for the side;
+    /// pads over a cutout or past the edge; and, as a candidate, bodies that hang over it farther than `overhang`. A
+    /// connector may stand over the edge.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
         let parts: Vec<Placed> = with_body(cx, layout)
             .into_iter()
-            .map(|(part, f)| Placed::of(layout, part, f))
+            .map(|(part, f)| Placed::of(cx, layout, part, f))
             .collect();
         say_unknown(cx, layout, &parts);
         let mut out = overlapping(cx, layout, &parts);
@@ -495,10 +625,10 @@ mod tests {
 
     const SCHEMATIC: &str = "lay-38_bodies_in_one_place";
 
-    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies do not. C2 on the bottom
-    // lies on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5, whose
-    // courtyards touch; R6, which is not fitted, on R4; C3 on the bottom under C4; J3, a connector over the edge; R7,
-    // which spans the slot between its pads.
+    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies are 1.06 mm apart. C2 on
+    // the bottom lies on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5,
+    // whose courtyards touch; R6, which is not fitted, on R4; C3 on the bottom under C4; J3, a connector over the
+    // edge; R7, which spans the slot between its pads.
     #[test]
     fn bodies_and_edges() {
         let found = fingerprints(&super::Lay38, SCHEMATIC);
@@ -526,9 +656,46 @@ mod tests {
             found.collect::<Vec<Severity>>()
         };
         assert_eq!(severity("part J1"), [Severity::Error]);
-        assert_eq!(severity("part R2"), [Severity::Warning]);
+        assert_eq!(severity("part R2"), [Severity::Suggestion]);
         assert_eq!(severity("part R3"), [Severity::Error]);
         assert_eq!(report.candidates.len(), 1, "R8 only hangs over");
+    }
+
+    const MEANT: &str = "lay-38_made_to_stand_over";
+
+    // D1 under the light pipe J1, C1 and C2 in the shield can SH1, C3 under the display J2 on its header: right. C4
+    // lies under the light pipe and is no LED. On the top R1 and R2 have 0.16 mm between their bodies, R3 and R4 1.06
+    // mm: one finding.
+    #[test]
+    fn what_is_made_to_stand_over_others() {
+        let report = report_with(&super::Lay38, MEANT, &with_project(MEANT));
+        let found: Vec<(&str, Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.severity))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("LAY-38:part C4|part J1", Severity::Error),
+                ("LAY-38:part R1|part R2|part R3|part R4", Severity::Warning),
+            ],
+            "{found:?}"
+        );
+        let close = &report.findings[1].message;
+        assert!(
+            close.contains("R1 to R2 (0.16 mm) and R3 to R4 (1.06 mm)"),
+            "{close}"
+        );
+    }
+
+    #[test]
+    fn a_closer_spacing_allowed() {
+        let mut opts = with_project(MEANT);
+        opts.config.set("LAY-38.spacing", 0.15).unwrap();
+        let report = report_with(&super::Lay38, MEANT, &opts);
+        let warned = report.findings.iter().any(|f| f.severity == Severity::Warning);
+        assert!(!warned, "0.16 mm is enough then");
     }
 
     #[test]
