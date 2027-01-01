@@ -2,7 +2,7 @@
 //! 1.0 mm below that, bottom at 0.2 mm below that
 
 use super::NM_PER_MM;
-use super::graph::BoardCopper;
+use super::graph::{BoardCopper, Node};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
@@ -383,4 +383,48 @@ fn what_joins_a_pad_and_a_loop() {
     assert!(near(around.length, 28.0 * NM_PER_MM), "{around:?}");
     let held = copper.copper_around(net(GND), layer(1).role, pt_mm(30.0, 20.0), 5.0 * NM_PER_MM);
     assert!((held - 78.5).abs() < 2.0, "{held} mm²");
+}
+
+#[test]
+fn the_least_track_to_a_pour_or_a_pad() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let to = pad(&mut b, SIG, 0, (20.0, 5.0));
+    let alone = pad(&mut b, SIG, 0, (50.0, 30.0));
+    // 15 mm of track straight to the other pad, and 2 mm at each pad to a via into a plane
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (20.0, 5.0)]);
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (5.0, 7.0)]);
+    track(&mut b, SIG, 0, &[(20.0, 5.0), (20.0, 7.0)]);
+    via(&mut b, SIG, (5.0, 7.0));
+    via(&mut b, SIG, (20.0, 7.0));
+    plane(&mut b, SIG, 1, (1.0, 1.0), (40.0, 20.0));
+    let copper = BoardCopper::of(&b);
+    let to_via = copper.track_to(from, |n| matches!(n, Node::Via(_)));
+    let to_via = to_via.expect("a via joins the pad");
+    // From the edge of the pad to that of the via
+    let is_about = |nm: f64, mm: f64| (nm / NM_PER_MM - mm).abs() < 0.25;
+    assert!(is_about(to_via.track, 1.2) && !to_via.poured, "{to_via:?}");
+    let to_pad = copper.track_to(from, |n| n == Node::Pad(to));
+    let to_pad = to_pad.expect("the plane joins the pads");
+    assert!(is_about(to_pad.track, 2.4) && to_pad.poured, "{to_pad:?}");
+    assert_eq!(copper.track_to(alone, |n| n == Node::Pad(to)), None);
+}
+
+#[test]
+fn a_delay_without_a_stackup() {
+    let way = |stackup: bool| {
+        let mut b = board();
+        if !stackup {
+            b.stackup.clear();
+        }
+        let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+        let to = pad(&mut b, SIG, 0, (55.0, 5.0));
+        track(&mut b, SIG, 0, &[(5.0, 5.0), (55.0, 5.0)]);
+        let copper = BoardCopper::of(&b);
+        copper.delay_or_typical(&path(&copper, from, to))
+    };
+    let (known, guessed) = (way(true), way(false));
+    assert!(!known.typical && guessed.typical);
+    assert!((guessed.ps - 290.0).abs() < 1.0, "{guessed:?}");
+    assert!((known.ps - guessed.ps).abs() < 0.1 * known.ps, "{known:?}");
 }
