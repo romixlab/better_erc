@@ -14,7 +14,7 @@
 
 **Looks at.** The silk and fab graphics of the footprints of diodes, polarized capacitors, transistors, ICs and connectors, as the board file has them, with their pads and nets.
 
-**What it catches.** A footprint of a polarized or orientation-sensitive part that also fits its pads turned, with no pin-1 or polarity mark on the silkscreen, a mark that lies under the part's own body only, or a fabrication layer without a bevel, dot or symbol that shows the orientation.
+**What it catches.** A footprint of a polarized or orientation-sensitive part that also fits its pads turned, with no pin-1 or polarity mark on the silkscreen, a mark that lies under the part's own body only, or a fabrication layer without a bevel, dot or symbol that shows the orientation. Also a through-hole part that can be put in beside its place, because a free hole of similar size stands in line with its pins.
 
 **Why it matters.** Without a mark, the person or the inspection camera that checks orientation has nothing to compare against: rotated ICs and reversed diodes pass inspection and the board is dead or burns at first power. Marks hidden under the part body are just as useless after placement. Since the mark lives in the library footprint, every board that uses the footprint inherits the gap; `LAY-6` checks the board, this check fixes it at the source.
 
@@ -22,9 +22,11 @@
 
 **How to check.** Turn the footprint by 90, 180 and 270 degrees. Where the pads take the part turned and a pad would get another net, the silk beside the body must look different from the silk turned, by at least 0.15 mm somewhere (a chosen value) or by a short text such as `1` or `+`, and so must the fab layer. The body is the fab outline between the outermost pads. One finding covers all parts with the footprint. Left out: footprints that fit one way only (SOT-23, a header whose pad 1 has its own shape), a placement the board's own silk marks beside the pads, a fab layer with nothing on it, a footprint with nothing drawn at all, footprints kept out of the BOM, and TVS diodes that may be bidirectional. A mark hidden by another part on the board is `LAY-6`'s finding.
 
-**Fix.** Add the mark per KLC F5.1 (a filled chevron for SMD, a bar for diodes, `+` for polarized capacitors, placed so it stays visible after assembly) and the bevel or arrow on the fab layer per F5.2.
+For a part held by holes alone, each free hole of the board within 5.08 mm is tried as the place of a lead. The part is a candidate when every lead and peg then stands in a hole again, at most 0.2 mm off its middle. That hole is at most 0.05 mm narrower and 0.3 mm wider than the lead's own. These figures are chosen values. A free hole belongs to a footprint that has only holes without plating, such as a tooling hole. The holes of parts that are not fitted are left out, since their silk names them.
 
-**References.** KLC F5.1 (silkscreen: polarity marking / pin-1 designator), F5.2 (fabrication layer: pin-1 location).
+**Fix.** Add the mark per KLC F5.1 (a filled chevron for SMD, a bar for diodes, `+` for polarized capacitors, placed so it stays visible after assembly) and the bevel or arrow on the fab layer per F5.2. Move a free hole off the grid of the pins, or give it another size.
+
+**References.** KLC F5.1 (silkscreen: polarity marking / pin-1 designator), F5.2 (fabrication layer: pin-1 location); Altair PollEx DFM, *Similar hole size*.
 
 <!-- berc:generated (written by `just book`) -->
 

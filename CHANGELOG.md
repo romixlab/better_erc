@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-37: tracks, gaps, holes, rings, mask webs and inner corners below the limits of the chosen fab (LAY-37).
 - LAY-23: silk lines over open vias, silk thinner than `line_width`, and designators nearer to another part (LAY-23).
+- LIB-9: a through-hole part that also goes in shifted, with a lead in a free hole beside it (LIB-9).
 - LAY-46: a lead of the 3D model that does not fit its hole, or ends inside the board (LAY-46).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
