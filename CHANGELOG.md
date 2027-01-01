@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
+- LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed
