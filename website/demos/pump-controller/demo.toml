@@ -2,7 +2,18 @@ title = "Find the eight mistakes"
 summary = "A pump controller with eight mistakes in it. Find them, or let better_erc do it."
 address = ""
 whole_report = true
-checks = ["USB-1", "DEC-12", "SEQ-2", "I2C-1", "I2C-8", "I2C-9", "I2C-5", "DRV-9", "IO-11", "DRV-17"]
+checks = [
+  "USB-1",
+  "DEC-12",
+  "SEQ-2",
+  "I2C-1",
+  "I2C-8",
+  "I2C-9",
+  "I2C-5",
+  "DRV-9",
+  "IO-11",
+  "DRV-17",
+]
 
 [project.nets.VBUS]
 voltage = 5.0
@@ -18,7 +29,19 @@ good = "fitted"
 id = "none"
 label = "none"
 finds = ["USB-1"]
-sheet = { remove = ["R1", "R2"], net = [{ at = [63.5, 68.58], to = "" }, { at = [63.5, 71.12], to = "" }] }
+sheet = { remove = [
+  "R1",
+  "R2",
+], net = [
+  { at = [
+    63.5,
+    68.58,
+  ], to = "" },
+  { at = [
+    63.5,
+    71.12,
+  ], to = "" },
+] }
 
 [[control.option]]
 id = "fitted"

@@ -91,7 +91,16 @@ good = "5"
 [[control.option]]
 id = "3.3"
 label = "3.3 V"
-sheet = { net = [{ at = [63.5, 78.74], to = "+3V3" }, { at = [109.22, 66.04], to = "+3V3" }] }
+sheet = { net = [
+  { at = [
+    63.5,
+    78.74,
+  ], to = "+3V3" },
+  { at = [
+    109.22,
+    66.04,
+  ], to = "+3V3" },
+] }
 
 [[control.option]]
 id = "5"
@@ -100,7 +109,16 @@ label = "5 V"
 [[control.option]]
 id = "12"
 label = "12 V"
-sheet = { net = [{ at = [63.5, 78.74], to = "+12V" }, { at = [109.22, 66.04], to = "+12V" }] }
+sheet = { net = [
+  { at = [
+    63.5,
+    78.74,
+  ], to = "+12V" },
+  { at = [
+    109.22,
+    66.04,
+  ], to = "+12V" },
+] }
 
 [[expect]]
 at = { r = "220", v = "12" }

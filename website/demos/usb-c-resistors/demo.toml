@@ -16,7 +16,19 @@ good = "two"
 id = "none"
 label = "nothing"
 finds = ["USB-1"]
-sheet = { remove = ["R1", "R2"], net = [{ at = [78.74, 86.36], to = "" }, { at = [78.74, 88.9], to = "" }] }
+sheet = { remove = [
+  "R1",
+  "R2",
+], net = [
+  { at = [
+    78.74,
+    86.36,
+  ], to = "" },
+  { at = [
+    78.74,
+    88.9,
+  ], to = "" },
+] }
 
 [[control.option]]
 id = "one"
@@ -28,7 +40,16 @@ sheet = { remove = ["R2"], net = [{ at = [78.74, 88.9], to = "CC1" }] }
 id = "up"
 label = "two, to VBUS"
 finds = ["USB-8"]
-sheet = { net = [{ at = [109.22, 116.84], to = "VBUS" }, { at = [129.54, 116.84], to = "VBUS" }] }
+sheet = { net = [
+  { at = [
+    109.22,
+    116.84,
+  ], to = "VBUS" },
+  { at = [
+    129.54,
+    116.84,
+  ], to = "VBUS" },
+] }
 
 [[control.option]]
 id = "two"
