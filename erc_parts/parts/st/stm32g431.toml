@@ -1,6 +1,7 @@
 [docs]
 DS12589 = "STMicroelectronics STM32G431, DS12589 Rev. 6"
 ES0431 = "STMicroelectronics STM32G431xx/441xx device errata, ES0431 Rev 10, November 2026"
+RM0440 = "STMicroelectronics STM32G4 series reference manual, RM0440 Rev 9, March 2025"
 
 [[part]]
 name = "STM32G431"
@@ -52,3 +53,16 @@ effect = "after a dip of the supply to between 100 mV and 700 mV the reset of th
 fix = "firmware that resets the backup domain after each power-on reset, or a supply that falls below 100 mV for more than 200 ms before it rises again"
 by_firmware = true
 doc = "ES0431 section 2.2.5 p. 8"
+
+[[part.pin]]
+names = [
+    "PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PB0", "PB1",
+    "PB2", "PB5", "PB7", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PB15", "PC0", "PC1", "PC2", "PC3", "PC4",
+    "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "PD0", "PD1", "PD2", "PD3",
+    "PD4", "PD5", "PD6", "PD7", "PD8", "PD9", "PD10", "PD11", "PD12", "PD13", "PD14", "PD15", "PE0", "PE1", "PE2",
+    "PE3", "PE4", "PE5", "PE6", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15", "PF0", "PF1",
+    "PF2", "PF3", "PF4", "PF5", "PF6", "PF7", "PF8", "PF9", "PF10", "PF11", "PF12", "PF13", "PF14", "PF15", "PG0",
+    "PG1", "PG2", "PG3", "PG4", "PG5", "PG6", "PG7", "PG8", "PG9", "PG11", "PG12", "PG13", "PG14", "PG15",
+]
+reset = "analog"
+doc = "RM0440 section 9.3.1 p. 348, reset value of GPIOx_MODER p. 355"

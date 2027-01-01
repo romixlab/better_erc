@@ -80,4 +80,5 @@ names = [
     "PG9", "PG10", "PG11", "PG12", "PG13", "PG14", "PG15",
 ]
 reset_input = true
+reset = "high_z"
 doc = "RM0008 section 9.1.1 p. 160"
