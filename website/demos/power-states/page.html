@@ -1,0 +1,21 @@
+<div>
+<h2>A way in that no wire shows</h2>
+<p>Most inputs have a small diode from the pin to the supply of the part. While the part has power, this diode is off. When the rail of the part is switched off and a line into it stays high, the diode conducts. Current then flows from the line, through the pin, into the rail that should be dead.</p>
+<h2>What it does to a board</h2>
+<p>The part behind the switch is neither on nor off. It may hold its outputs at wrong levels, or not reset when the rail returns. The pin that feeds it is loaded beyond its rating, and a battery drains while the product seems to be off.</p>
+<h2>Three ways to cross</h2>
+<p>The lines into U5 go straight, so this is an error. The lines into U6 pass through 47&nbsp;kΩ, which keeps the current small, so better_erc asks only what the firmware does with these pins. The line into U7 needs nothing: its inputs may have a voltage while the part has no supply, and better_erc knows that from the part data.</p>
+<h2>Every state is checked</h2>
+<p>better_erc reads the switches from the circuit: a connector that may be empty, a regulator whose enable comes from a pin. It runs the checks with everything on, with everything off, and in each state that the project file names.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc states hw/board</b>
+<b>berc check hw/board --only BKF,LEAK</b></pre>
+<p>A state of your product gets a name in the project file:</p>
+<pre tabindex="0" aria-label="Project file">[states.sleep]
+off = ["+3V3_A"]</pre>
+<p>The figure leaves out the ground pins, the capacitors, and the pull resistors on the enable and select lines. They are on the checked sheet.</p>
+<h2>Read more</h2>
+<p><a href="{{book BKF-1}}">BKF-1</a> and <a href="{{book LEAK-2}}">LEAK-2</a> in the book.</p>
+</div>

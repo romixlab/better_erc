@@ -1,0 +1,17 @@
+<div>
+<h2>The chip compares, the resistors decide</h2>
+<p>A converter with an adjustable output has a feedback pin, FB. It raises its output until the voltage at FB equals a reference inside the chip, 0.6&nbsp;V for the RT5760A. Two resistors divide the output down to that pin, so their ratio sets the voltage of the rail: 0.6&nbsp;V × (1 + R1 / R2).</p>
+<h2>A wrong value looks like a right one</h2>
+<p>On a schematic, 31.6k looks as good as 45.3k. The rules checker of an EDA tool does not read values, and the mistake shows at the first power-up, on every part of the rail at once. better_erc finds the feedback pin, follows it to the two resistors, takes the reference from its part data, and compares the result with the voltage that the net name or the project file states.</p>
+<h2>Swapped resistors have a finding of their own</h2>
+<p>Set R1 to 10&nbsp;kΩ and R2 to 45.3&nbsp;kΩ: these are the right two values, each in the place of the other. better_erc tries the swap, and the fix says so: “{{said RAIL-2 top=10k bot=45.3k: swap R1 and R2: the other way round they set 3.318 V}}”.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only RAIL-2</b></pre>
+<p>When the name of a rail does not say its voltage, the project file does:</p>
+<pre tabindex="0" aria-label="Project file">[nets.VCORE]
+voltage = 1.1</pre>
+<h2>Read more</h2>
+<p><a href="{{book RAIL-2}}">RAIL-2</a> in the book. Sources: the RT5760 pin description (FB, 0.6&nbsp;V) and TI SLVA477 section 5.</p>
+</div>

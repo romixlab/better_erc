@@ -79,7 +79,10 @@ mod tests {
     fn a_link_to_a_folder_names_its_file() {
         let of = |link: &str| relink(&format!("<a href=\"{link}\">"), "../");
         assert_eq!(of("atlas/"), "<a href=\"atlas/index.html\">");
-        assert_eq!(of("../checks/#i2c"), "<a href=\"../checks/index.html#i2c\">");
+        assert_eq!(
+            of("../checks/#i2c"),
+            "<a href=\"../checks/index.html#i2c\">"
+        );
         assert_eq!(of("#top"), "<a href=\"#top\">");
         assert_eq!(of("web/a.css"), "<a href=\"web/a.css\">");
         assert_eq!(of("https://kicad.org/"), "<a href=\"https://kicad.org/\">");
@@ -87,6 +90,9 @@ mod tests {
             of("https://berc.vhrd.tech/try/x/"),
             "<a href=\"../try/x/index.html\">"
         );
-        assert_eq!(relink("<a href=../.. x>", ""), "<a href=../../index.html x>");
+        assert_eq!(
+            relink("<a href=../.. x>", ""),
+            "<a href=../../index.html x>"
+        );
     }
 }

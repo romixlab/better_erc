@@ -174,7 +174,10 @@ pub fn cut(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
         return text.to_owned();
     }
-    let end = text.char_indices().nth(max - 2).map_or(text.len(), |(i, _)| i);
+    let end = text
+        .char_indices()
+        .nth(max - 2)
+        .map_or(text.len(), |(i, _)| i);
     let head = &text[..end];
     let at = |marks: &[&str]| marks.iter().filter_map(|m| head.rfind(m)).max();
     if let Some(i) = at(&[". "]).filter(|i| *i > max / 3) {
@@ -195,7 +198,10 @@ mod tests {
     fn a_long_text_ends_at_a_sentence_or_says_that_it_goes_on() {
         assert_eq!(cut("short", 20), "short");
         assert_eq!(cut("One sentence. And a second one", 20), "One sentence.");
-        assert_eq!(cut("no end, just more and more words", 20), "no end, just more …");
+        assert_eq!(
+            cut("no end, just more and more words", 20),
+            "no end, just more …"
+        );
         assert!(cut(&"ß".repeat(50), 20).chars().count() <= 20);
     }
 

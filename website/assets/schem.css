@@ -1,0 +1,25 @@
+/* Look of the drawn circuits. A page sets the --s-* colours; these are the VHRD sheet colours. */
+:root{--s-part:#c8141c;--s-body:#fcf3f4;--s-pin:#966c00;--s-wire:#4a4a4a;--s-text:#1a1a1a;--s-val:#5f5f5f;--s-pwr:#b85600;--s-gnd:#1f6b2a;--s-lab:#1a1a1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--s-part:#f24c44;--s-body:#211414;--s-pin:#c9a63a;--s-wire:#a5a5a5;--s-text:#ececec;--s-val:#a8a8a8;--s-pwr:#ff9a3c;--s-gnd:#5cb860;--s-lab:#ececec}}
+:root[data-theme=dark]{--s-part:#f24c44;--s-body:#211414;--s-pin:#c9a63a;--s-wire:#a5a5a5;--s-text:#ececec;--s-val:#a8a8a8;--s-pwr:#ff9a3c;--s-gnd:#5cb860;--s-lab:#ececec}
+.sch{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;overflow:visible}
+.sch path,.sch circle,.sch rect{fill:none;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}
+.sch .hit{fill:transparent;stroke:none}
+.sch .pin{stroke:var(--s-pin)}
+.sch .part{stroke:var(--s-part)}.sch .part.b{stroke-width:2.200}
+.sch .body{stroke:var(--s-part);fill:var(--s-body)}
+.sch .disc{stroke:none;fill:var(--s-body)}
+.sch .fillp{fill:var(--s-part);stroke:none}
+.sch .wire{stroke:var(--s-wire)}
+.sch .dot{fill:var(--s-wire);stroke:none}
+.sch .nc{stroke:var(--s-val)}
+.sch .gnd path{stroke:var(--s-gnd)}
+.sch .pwr path{stroke:var(--s-pwr);fill:var(--s-pwr)}
+.sch .pwr text{fill:var(--s-pwr);font:600 10px "IBM Plex Sans",sans-serif}
+.sch text{stroke:none}
+.sch .ref{fill:var(--s-text);font:600 10.500px "IBM Plex Sans",sans-serif}
+.sch .val{fill:var(--s-val);font:400 10px "IBM Plex Sans",sans-serif}
+.sch .pn{fill:var(--s-text);font:400 9.500px "IBM Plex Sans",sans-serif}
+.sch .nn{fill:var(--s-val);font:400 7.500px "IBM Plex Mono",monospace}
+.sch .lab{fill:var(--s-lab);font:500 9.500px "IBM Plex Mono",monospace}
+.sch .port path{stroke:var(--s-part);fill:var(--s-body)}.sch .port text{fill:var(--s-text);font:500 9px "IBM Plex Mono",monospace}

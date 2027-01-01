@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The atlas of board mistakes: all {{checks}} checks of better_erc</title>
+<meta name="description" content="Every check of better_erc on one page, with what it catches, a finding of it, and small circuits that have the mistake.">
+<link rel="icon" href="{{root}}web/logo/icon-small.svg">
+<link rel="preload" href="{{root}}web/fonts/IBMPlexSerif-Medium-Core.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{root}}web/fonts/IBMPlexSans-Regular-Core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}web/fonts/fonts.css"><link rel="stylesheet" href="{{root}}web/schem.css"><link rel="stylesheet" href="{{root}}web/atlas.css">
+<script src="{{root}}web/theme.js"></script>
+</head><body>
+<a class="skip" href="#atlas">Skip to the atlas</a>
+{{include top}}
+<main>
+<section class="hero">
+  <h1><span class="num">{{checks}}</span> ways a&nbsp;board goes&nbsp;wrong</h1>
+  <div class="lead">
+    <p>This is an atlas of the mistakes that <b>better_erc</b> looks for in an electronics design, before the board is made. Each check has a number that never changes and a page that explains it. The small circuits each have the mistake that is marked.</p>
+    <form role="search" onsubmit="return false"><label for="q">What went wrong on your last board?</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="pull-up, relay, USB, hot, battery…">
+      <output id="hits" for="q"></output></form>
+    <p class="words" id="words">Try <button type="button">flyback</button> <button type="button">floating</button> <button type="button">5 V</button> <button type="button">crystal</button> <button type="button">footprint</button></p>
+  </div>
+</section>
+<div class="key" role="group" aria-label="Key">
+  <span class="k"><i class="c error s2"></i>error</span><span class="k"><i class="c warning s2"></i>warning</span><span class="k"><i class="c suggestion s2"></i>suggestion</span><span class="k"><i class="c info s2"></i>info</span>
+  <span class="gap"></span>
+  <span class="k"><i class="c s2"></i><b>{{done}}</b> done</span><span class="k"><i class="c s1"></i><b>{{progress}}</b> in progress: a part of the check is missing</span><span class="k"><i class="c s0"></i><b>{{planned}}</b> planned</span>
+</div>
+<section id="atlas" aria-label="The atlas"><noscript><p>The atlas needs JavaScript. The <a href="{{root}}checks/">list of checks in the book</a> works without it.</p></noscript></section>
+<section class="app">
+  <figure><img class="lt" src="{{root}}web/app/sheets-light.webp" alt="The Sheets page of the better_erc app with the findings marked on a test schematic" loading="lazy" width="1300" height="800"><img class="dk" src="{{root}}web/app/sheets-dark.webp" alt="The Sheets page of the better_erc app with the findings marked on a test schematic" loading="lazy" width="1300" height="800">
+  <figcaption><b>The desktop app</b> shows the same findings where they are, on the sheet, the nets, the parts, and the power tree. Here it has a test schematic open. The app is a first prototype.</figcaption></figure>
+</section>
+</main>
+{{include foot}}
+<aside id="panel" aria-label="The selected check">
+  <div class="l"><p class="id" id="p-id"></p><p class="kind" id="p-kind"></p><p class="go"><a id="p-page" href="#">Read the page</a><a id="p-try" href="#">Try it</a></p></div>
+  <div class="m"><h2 id="p-title"></h2><p class="what" id="p-what"></p></div>
+  <div class="r" aria-live="polite"><p class="say" id="p-say"></p><p class="fix" id="p-fix"></p></div>
+  <button id="pin" type="button" aria-pressed="false">Keep</button>
+</aside>
+<script src="{{root}}web/schem.js"></script><script src="{{root}}web/catalogue.js"></script><script src="{{root}}web/specimens.js"></script><script src="{{root}}web/atlas.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+<div>
+<h2>A USB-C charger waits for a sign</h2>
+<p>An old USB charger has 5&nbsp;V on its socket all the time. A USB-C charger has none until it finds a device. The sign is a resistor of 5.1&nbsp;kΩ from a CC pin to ground. Without it, a board that is otherwise perfect gets no power from a USB-C charger or a new laptop.</p>
+<h2>The mistake passes the first test</h2>
+<p>A cable from an old USB-A port always has 5&nbsp;V, so the board works on the bench. The first user with a USB-C to USB-C cable finds the mistake.</p>
+<h2>Two pins, two resistors</h2>
+<p>The plug fits both ways round, and the charger learns which way from the CC pin that answers. One resistor for both pins seems to save a part. A cable with a marker chip puts about 1&nbsp;kΩ of its own on the second pin. With the pins joined, the charger reads a value that means no device, and it stays off.</p>
+<h2>A pull-up says the opposite</h2>
+<p>A resistor from CC to the supply is the sign of a source. Then the charger sees another charger, and both wait.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only USB</b></pre>
+<p>A controller that terminates the CC pins itself, such as the UCPD of an STM32, counts as the resistor.</p>
+<h2>Read more</h2>
+<p><a href="{{book USB-1}}">USB-1</a>, <a href="{{book USB-8}}">USB-8</a>, and <a href="{{book USB-9}}">USB-9</a> in the book. Source: the USB Type-C specification, section 4.5 and tables 4-10 and 4-28.</p>
+</div>

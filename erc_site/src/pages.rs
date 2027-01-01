@@ -56,6 +56,10 @@ struct Page<'s> {
 pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
     let start = Instant::now();
     let site = Site::read(repo)?;
+    // Before the recording, which takes longest
+    for address in site.addresses() {
+        free(out, &Path::new(&address).join("index.html"))?;
+    }
     let wrong = site.disagreements()?;
     if !wrong.is_empty() {
         return Err(Error::demo("website/demos", wrong.join("\n")));
@@ -64,12 +68,7 @@ pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
     pages.extend(site.scripts()?);
     let recorded = start.elapsed();
     for path in pages.keys() {
-        if out.join(path).exists() {
-            return Err(Error::demo(
-                path.display(),
-                "the book has a page at this address",
-            ));
-        }
+        free(out, path)?;
     }
     for (path, text) in &pages {
         write(&out.join(path), text)?;
@@ -93,6 +92,17 @@ pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
         site.recordings.len(),
         recorded.as_secs_f32()
     ))
+}
+
+/// Refuses an address that the book has
+fn free(out: &Path, path: &Path) -> Result<(), Error> {
+    if out.join(path).exists() {
+        return Err(Error::demo(
+            path.display(),
+            "the book has a page at this address",
+        ));
+    }
+    Ok(())
 }
 
 /// The book's pages keep their addresses: each Markdown file of `docs` has its page
@@ -142,8 +152,7 @@ impl Site {
     pub fn read(repo: &Path) -> Result<Site, Error> {
         let website = repo.join("website");
         let path = website.join("specimens.toml");
-        let hints =
-            toml::from_str(&read(&path)?).map_err(|e| Error::demo(path.display(), e))?;
+        let hints = toml::from_str(&read(&path)?).map_err(|e| Error::demo(path.display(), e))?;
         let atlas = Atlas::read(&repo.join("docs"), &hints)?;
         let demos = Demo::all(&website)?;
         let recordings = demos
@@ -255,7 +264,9 @@ impl Site {
         while let Some(open) = rest.find("{{") {
             out.push_str(&rest[..open]);
             let slot = &rest[open + 2..];
-            let close = slot.find("}}").ok_or_else(|| self.wrong(page, "{{ without }}"))?;
+            let close = slot
+                .find("}}")
+                .ok_or_else(|| self.wrong(page, "{{ without }}"))?;
             out.push_str(&self.slot(slot[..close].trim(), page, depth)?);
             rest = &slot[close + 2..];
         }
@@ -326,7 +337,9 @@ impl Site {
         } else {
             let want: BTreeSet<&str> = checks.split(',').filter(|c| *c != "-").collect();
             let own = said.iter().map(|s| s.check.as_str());
-            let got: BTreeSet<&str> = own.filter(|c| r.demo.checks.iter().any(|d| d == c)).collect();
+            let got: BTreeSet<&str> = own
+                .filter(|c| r.demo.checks.iter().any(|d| d == c))
+                .collect();
             if got != want {
                 return Err(wrong(&format!("better_erc reports {got:?}")));
             }

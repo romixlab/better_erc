@@ -127,7 +127,8 @@ impl Demo {
     }
 
     fn run(&self, sheet: &Sheet, setting: &Setting, only: &[String]) -> Result<Vec<Said>, Error> {
-        let wrong = |e: &dyn std::fmt::Display| Error::demo(&self.name, format!("{setting:?}: {e}"));
+        let wrong =
+            |e: &dyn std::fmt::Display| Error::demo(&self.name, format!("{setting:?}: {e}"));
         let (text, project) = self.files_of(sheet, setting)?;
         let file = self.sheet_file();
         let files = MemFiles::default().with(file.as_str(), text);
@@ -185,6 +186,7 @@ impl Recording {
                                 runs.insert((*s).clone(), said);
                             }
                             Err(e) => {
+                                let e = Error::demo(&self.demo.name, e);
                                 *failed.lock().expect(NO_PANIC) = Some(e);
                                 return;
                             }

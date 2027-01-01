@@ -7,16 +7,18 @@ use erc_model::geometry::{DrawnSymbol, SheetGeometry};
 use erc_model::layout::Pt;
 use erc_model::{ImportOptions, MemFiles};
 use serde::Deserialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// What one option of a control changes on the sheet
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct SheetEdit {
-    /// The new Value field of parts, by reference
+    /// The new Value field of parts, by reference. It counts for nothing where another option takes the part away.
     pub value: BTreeMap<String, String>,
     /// Parts that are not there, with the stubs of wire, labels and power symbols at their pins
     pub remove: Vec<String>,
+    /// Parts with two pins that a wire takes the place of
+    pub bridge: Vec<String>,
     /// Parts that are turned by 180 degrees where they are
     pub turn: Vec<String>,
     /// Nets of stubs that get another name
@@ -90,8 +92,12 @@ impl<'t> Sheet<'t> {
     pub fn edited(&self, all: &[&SheetEdit]) -> Result<String, Error> {
         let top = self.top()?;
         let mut edits = Edits::new();
+        let gone: BTreeSet<&String> = all
+            .iter()
+            .flat_map(|e| e.remove.iter().chain(&e.bridge))
+            .collect();
         for edit in all {
-            for (part, value) in &edit.value {
+            for (part, value) in edit.value.iter().filter(|(p, _)| !gone.contains(p)) {
                 let symbol = self.symbol(top, part)?;
                 let field = self
                     .tree
@@ -101,7 +107,7 @@ impl<'t> Sheet<'t> {
                 let field = field.ok_or_else(|| Error::demo(part, "no Value field"))?;
                 edits.replace(field.span.clone(), quote(value));
             }
-            for part in &edit.turn {
+            for part in edit.turn.iter().filter(|p| !gone.contains(p)) {
                 let symbol = self.symbol(top, part)?;
                 let angle = self.tree.child(symbol, "at").and_then(|a| items(a).get(3));
                 let angle = angle.ok_or_else(|| Error::demo(part, "no rotation"))?;
@@ -110,6 +116,10 @@ impl<'t> Sheet<'t> {
             }
             for part in &edit.remove {
                 self.remove(top, part, &mut edits)?;
+            }
+            for part in &edit.bridge {
+                let wire = self.wire_for(part)?;
+                edits.replace(self.symbol(top, part)?.span.clone(), wire);
             }
             for net in &edit.net {
                 self.rename(top, net, &mut edits)?;
@@ -196,11 +206,26 @@ impl<'t> Sheet<'t> {
         Ok(())
     }
 
+    /// The wire from pin to pin that takes the place of a part
+    fn wire_for(&self, part: &str) -> Result<String, Error> {
+        let drawn = self.drawn(part)?;
+        let [a, b] = &drawn.pins[..] else {
+            return Err(Error::demo(part, "a wire takes the place of two pins only"));
+        };
+        let xy = |p: Pt| format!("(xy {} {})", p.x as f64 / 1e6, p.y as f64 / 1e6);
+        Ok(format!(
+            "(wire (pts {} {}) (stroke (width 0) (type default)) (uuid \"{}\"))",
+            xy(a.at),
+            xy(b.at),
+            drawn.uuid
+        ))
+    }
+
     fn rename(&self, top: &Node, net: &NetEdit, edits: &mut Edits) -> Result<(), Error> {
         let [x, y] = net.at;
-        let old = self.names_at(top, point(net.at)).ok_or_else(|| {
-            Error::demo("sheet", format!("no label or power symbol at {x}, {y}"))
-        })?;
+        let old = self
+            .names_at(top, point(net.at))
+            .ok_or_else(|| Error::demo("sheet", format!("no label or power symbol at {x}, {y}")))?;
         // Fixed for the place, so the same setting gives the same file
         let uuid = format!(
             "5173e000-0000-4000-8000-{:012x}",

@@ -1,0 +1,16 @@
+<div>
+<h2>A coil does not stop at once</h2>
+<p>The coil of a relay stores energy in its magnetic field. When the transistor turns off, the current goes on, and the voltage at the transistor rises until something conducts. With nothing else there, this is the transistor itself. It breaks down, and the energy of the coil turns into heat in it, each time the relay is switched off.</p>
+<h2>It works on the bench</h2>
+<p>The transistor may survive this many times, so the prototype passes every test. Each switching also sends a fast, high voltage step into the wires around it. That is why the mistake is often found as a resetting microcontroller, or in the field.</p>
+<h2>Another way for the current</h2>
+<p>A diode across the coil, with its cathode at the supply, gives the current a way round. It is off while the relay is on. Because the current dies away slowly, the contacts open later. Where that wears the contacts, a Zener diode in series makes the release faster.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only DRV-9</b></pre>
+<p>The diodes inside a driver such as the ULN2003 count too, when its COM pin goes to the supply of the coil.</p>
+<h2>Read more</h2>
+<p><a href="{{book DRV-9}}">DRV-9</a> in the book. Source: TE Connectivity, “Suggested Methods for Relay Coil Suppression”.</p>
+<p>The voltage above is a sketch: its height and its length depend on the coil.</p>
+</div>

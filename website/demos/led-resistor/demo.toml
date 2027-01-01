@@ -13,7 +13,7 @@ good = "4.7k"
 id = "none"
 label = "none"
 finds = ["DRV-17"]
-sheet = { remove = ["R1"], net = [{ at = [109.22, 93.98], to = "+5V" }] }
+sheet = { bridge = ["R1"] }
 
 [[control.option]]
 id = "22"
@@ -109,3 +109,7 @@ finds = ["RATE-10"]
 [[expect]]
 at = { r = "100", v = "3.3" }
 finds = ["RATE-7"]
+
+[[expect]]
+at = { r = "none", v = "12" }
+finds = ["DRV-17"]
