@@ -1,10 +1,11 @@
 ---
 id: LAY-36
 title: Pad without a mask opening or paste
-status: planned
+status: done
 summary: Pad without a mask opening or paste.
+code:
+  - erc_checks/src/lay/lay_36.rs
+  - erc_analysis/src/board/solder.rs
 related:
   - NET-38
 ---
-
-Missing: the whole check. What it can build on: The layers of a pad have a role and a side: `Covers` in `erc_model::layer`.

@@ -149,8 +149,11 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `vias_near(at, radius)`, `to_edge(pour, at)` | vias close by, and the distance to the edge of a pour |
 | `along(net, within)` | the tracks of other nets that run beside those of a net |
 | `joined(pad)` | the tracks, vias and pours at a pad |
+| `edge(pad, layer)` | the length of a pad's edge, and over how much of it copper of its net goes on |
 | `copper_around(net, layer, at, radius)` | the area of a net's copper near a place, mm² |
 | `loop_through(&pads)` | the area and the length of a current loop through pads |
+
+`solder` in the same folder needs no graph: `Openings` holds what is open in the mask or the stencil of a side, and `Aperture` the area and aspect ratio of one paste opening.
 
 Where a zone has no fill, or an old one, the geometry never guesses. `planes` returns `NotFilled` with the names of the zones. A way or a loop that leads through the outline of such a zone says so in `by_outline`. A check reports neither, and writes a note.
 
