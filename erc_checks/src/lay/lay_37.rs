@@ -500,7 +500,7 @@ fn finding(cx: &Ctx, layout: &Layout, fab: &Fab, kind: Kind, found: &Found) -> O
     let figure = |v: f64| match kind {
         Kind::Aspect => format!("{} times the width", (10.0 / v).round() / 10.0),
         Kind::Corner if v <= 0.0 => "no radius".into(),
-        _ => u.len((v / 100.0).round() as i64 * 100),
+        _ => u.fine_len(v.round() as i64),
     };
     let nets: Vec<NetId> = worst
         .nets

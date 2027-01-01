@@ -50,7 +50,7 @@ pub(super) fn thin(cx: &Ctx, layout: &Layout) -> Option<Finding> {
         .flatten()
         .collect();
     let what = what.join(" and ");
-    let (least, thinnest) = (cx.units().len(least), cx.units().len(thinnest));
+    let (least, thinnest) = (cx.units().fine_len(least), cx.units().fine_len(thinnest));
     let owners = layout.footprints.iter().filter(|f| {
         let line = |s: &Shape| s.layer.kind() == LayerKind::Silk && !s.filled && is_thin(s.width);
         f.graphics.iter().any(line)

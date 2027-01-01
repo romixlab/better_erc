@@ -512,6 +512,17 @@ mod tests {
         assert!(listed[0].contains("R2 (beside C1)"), "{listed:?}");
     }
 
+    // 5 mil, which two decimals of a millimetre would show as 0.13 mm
+    #[test]
+    fn the_line_width_of_the_fab_is_shown_whole() {
+        let sheet = "lay-23_silk_lines";
+        let mut opts = with_project(sheet);
+        opts.config.set_text("LAY-23.line_width", "0.127").unwrap();
+        let report = crate::testing::report_with(&super::Lay23, sheet, &opts);
+        let whole = |m: &str| m.contains("drawn thinner than 0.127 mm, down to 0.08 mm");
+        assert!(report.findings.iter().any(|f| whole(&f.message)));
+    }
+
     #[test]
     fn a_fab_that_prints_small_text() {
         let mut opts = with_project(SCHEMATIC);
