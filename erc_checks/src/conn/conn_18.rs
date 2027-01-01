@@ -108,7 +108,11 @@ impl Check for Conn18 {
                             "a loose strand or a bent contact"
                         }
                     ))
-                    .fix("a signal or a spare pin between supply and ground, or a shrouded, keyed connector")
+                    .fix(if keyed {
+                        "a signal or a spare pin between supply and ground"
+                    } else {
+                        "a signal or a spare pin between supply and ground, or a shrouded, keyed connector"
+                    })
                     .build(),
             );
         }
@@ -144,5 +148,17 @@ mod tests {
             &crate::RunOptions::default(),
         );
         assert!(without.is_empty(), "{without:?}");
+        // They are keyed already, so the fix asks for no keyed connector
+        let report =
+            crate::testing::report_with(&super::Conn18, sheet, &crate::testing::with_project(sheet));
+        let fixes: Vec<&str> = report
+            .findings
+            .iter()
+            .filter_map(|f| f.fix.as_deref())
+            .collect();
+        assert_eq!(
+            fixes,
+            ["a signal or a spare pin between supply and ground"; 2]
+        );
     }
 }

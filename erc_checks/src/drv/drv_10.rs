@@ -48,6 +48,8 @@ impl Check for Drv10 {
 /// Above the rating that holds for both directions, or for the one that turns the MOSFET on
 fn beyond(cx: &Ctx, gate: &GateDrive) -> Option<Finding> {
     let peak = gate.vgs(cx)?.peak;
+    // The other direction may have a smaller rating of its own
+    let both_ways = rated(cx, gate.part, "vgs_reverse_max").is_none();
     let rated = rated(cx, gate.part, "vgs_max")?;
     let limit = rated.figure.max?;
     if peak <= limit + SAME_VOLTS {
@@ -58,9 +60,10 @@ fn beyond(cx: &Ctx, gate: &GateDrive) -> Option<Finding> {
     let f = gate
         .subjects(cx, cx.finding(&META))
         .message(format!(
-            "{name} sees up to {reached} between gate and {} (gate set by {}), above its rating of ±{}",
+            "{name} sees up to {reached} between gate and {} (gate set by {}), above its rating of {}{}",
             cx.board().net(gate.source).name,
             gate.driven_by(cx),
+            if both_ways { "±" } else { "" },
             format_si(limit, Unit::Volt)
         ))
         .input(format!("{name}.vgs_peak"), reached);
@@ -125,5 +128,34 @@ mod tests {
         // The EPC2001C stands 6 V one way and 4 V the other. Q1 is turned off with -5 V, Q3 (right) with -3.3 V
         let found = crate::testing::fingerprints(&super::Drv10, "drv-10_reverse_rating");
         assert_eq!(found, ["DRV-10:net /GATE1|part Q1"], "{found:?}");
+    }
+
+    #[test]
+    fn a_rating_for_one_direction_is_not_told_for_both() {
+        // 12 V on the gate of an EPC2001C: 6 V that way, 4 V the other
+        let design = crate::testing::netlist(&[
+            (
+                "Q1",
+                "Transistor_FET:Q_NMOS_GDS",
+                "EPC2001C",
+                &[
+                    ("G", "input", "/GATE"),
+                    ("D", "passive", "/LOAD"),
+                    ("S", "passive", "GND"),
+                ],
+            ),
+            (
+                "R1",
+                "Device:R",
+                "1k",
+                &[("~", "passive", "+12V"), ("~", "passive", "/GATE")],
+            ),
+        ]);
+        let options = crate::RunOptions::default();
+        let report = crate::run_with(&[&super::Drv10], &design, &options).unwrap();
+        let [found] = &report.findings[..] else {
+            panic!("one finding: {:#?}", report.findings);
+        };
+        assert!(found.message.ends_with("above its rating of 6 V"), "{}", found.message);
     }
 }

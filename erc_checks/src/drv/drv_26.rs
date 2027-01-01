@@ -145,8 +145,14 @@ fn arcing(cx: &Ctx, part: PartId, pole: Pole) -> Option<Arcing> {
         None => resistor_current(cx, common, throws.volts, &BTreeSet::from([part])),
     };
     let is_high = throws.volts >= cx.param(&META, "arc_volts");
-    // Below the voltage only a known current counts; above it only a known small one clears the contact
-    let counts = drawn.map_or(is_high, |amperes| amperes >= cx.param(&META, "arc_amperes"));
+    // Below the voltage only a stated current counts, as the resistors give no more than the largest one; above it only
+    // a known small one clears the contact
+    let arcs = |amperes: f64| amperes >= cx.param(&META, "arc_amperes");
+    let counts = if is_high {
+        drawn.is_none_or(arcs)
+    } else {
+        stated.as_ref().is_some_and(|stated| arcs(stated.amperes))
+    };
     counts.then_some(Arcing {
         common,
         throws,
@@ -193,6 +199,9 @@ inventory::submit!(Registered(&Drv26));
 
 #[cfg(test)]
 mod tests {
+    use crate::testing::{Row, netlist};
+    use crate::{RunOptions, run_with};
+
     #[test]
     fn changeover_contacts() {
         // Wrong: K1 (part data) and K2 (EN 50005 numbers) at 24 V, K3 behind a fuse, SW1 a switch, K4 at 5 V with
@@ -210,5 +219,62 @@ mod tests {
                 "DRV-26:net /M9A|net /M9B|part K9",
             ]
         );
+    }
+
+    /// What is found for a switch with its contacts on a supply and ground, with these parts on the moving one (`/OUT`)
+    fn switched(supply: &str, parts: &[Row]) -> usize {
+        let contacts = [
+            ("COM", "passive", "/OUT"),
+            ("NO", "passive", supply),
+            ("NC", "passive", "GND"),
+        ];
+        let switch: Row = ("SW1", "Switch:SW_Changeover", "SW_Changeover", &contacts);
+        let mut rows = vec![switch];
+        rows.extend(parts);
+        let report = run_with(&[&super::Drv26], &netlist(&rows), &RunOptions::default()).unwrap();
+        report.findings.len()
+    }
+
+    #[test]
+    fn small_loads_of_a_switch() {
+        let pull_down: Row = (
+            "R1",
+            "Device:R",
+            "100k",
+            &[("~", "passive", "/OUT"), ("~", "passive", "GND")],
+        );
+        let gate: Row = (
+            "Q1",
+            "Transistor_FET:Q_NMOS_GDS",
+            "NMOS",
+            &[
+                ("G", "input", "/OUT"),
+                ("D", "passive", "/LOAD"),
+                ("S", "passive", "GND"),
+            ],
+        );
+        let motor: Row = (
+            "M1",
+            "Motor:Motor_DC",
+            "Motor",
+            &[("+", "passive", "/OUT"), ("-", "passive", "GND")],
+        );
+        assert_eq!(switched("+12V", &[motor]), 1);
+        // The gate of a MOSFET takes no current
+        assert_eq!(switched("+12V", &[gate, pull_down]), 0);
+        // A filter: 47 Ω at 5 V could pass 0.11 A, but only charges the capacitor
+        let series: Row = (
+            "R2",
+            "Device:R",
+            "47",
+            &[("~", "passive", "/OUT"), ("~", "passive", "/IN")],
+        );
+        let capacitor: Row = (
+            "C1",
+            "Device:C",
+            "100n",
+            &[("~", "passive", "/IN"), ("~", "passive", "GND")],
+        );
+        assert_eq!(switched("+5V", &[series, capacitor]), 0);
     }
 }
