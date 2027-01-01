@@ -541,6 +541,18 @@ doc = "DS60001527 section 59 p. 1950"
 | `frequencies` | The crystal frequencies it works with, in Hz |
 | `pins` | Its pins. It counts as used if one of them is connected. Leave the key out for a function that is always in use |
 
+## PCIe lanes
+
+`[part.pcie_lanes]` gives the highest rate that the PCIe transmitters of a part support, in transfers per second. A transmitter for 8 GT/s needs larger coupling capacitors than one for 5 GT/s.
+
+```toml
+[part.pcie_lanes]
+rate_max = 8e9
+doc = "SPRSP92F section 1 p. 2"
+```
+
+Leave the table out for a part whose rate depends on its configuration, such as an FPGA.
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.

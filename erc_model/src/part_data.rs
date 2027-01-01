@@ -1399,6 +1399,15 @@ pub struct FunctionClock {
     pub doc: String,
 }
 
+/// The PCIe lanes of a part
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PcieLanes {
+    /// The highest rate its transmitters support, transfers per second
+    pub rate_max: f64,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1519,6 +1528,9 @@ pub struct PartData {
     pub rail_clamps: Option<RailClamps>,
     #[serde(default, rename = "function_clock", skip_serializing_if = "Vec::is_empty")]
     pub function_clocks: Vec<FunctionClock>,
+    /// Its PCIe lanes
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pcie_lanes: Option<PcieLanes>,
 }
 
 /// The transformer or coupled inductor of a switching converter

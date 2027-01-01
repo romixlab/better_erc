@@ -874,6 +874,7 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/ti/ads131m04.toml"),
     ),
     ("ti/am62x.toml", include_str!("../../parts/ti/am62x.toml")),
+    ("ti/am69.toml", include_str!("../../parts/ti/am69.toml")),
     (
         "ti/bq2407x.toml",
         include_str!("../../parts/ti/bq2407x.toml"),
@@ -1089,6 +1090,7 @@ pub const FILES: &[(&str, &str)] = &[
         "ti/tcan33x.toml",
         include_str!("../../parts/ti/tcan33x.toml"),
     ),
+    ("ti/tda4vm.toml", include_str!("../../parts/ti/tda4vm.toml")),
     (
         "ti/thvd1450.toml",
         include_str!("../../parts/ti/thvd1450.toml"),
