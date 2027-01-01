@@ -25,9 +25,6 @@ static META: CheckMeta = CheckMeta {
         Need::Graph,
         Need::PartClasses,
         Need::Rails,
-        Need::PinRoles,
-        Need::PinFunctions,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[],
@@ -147,6 +144,8 @@ fn judge_strobe(cx: &Ctx, flash: &FlashPins, strobe: PinId, host: PinId) -> Opti
             !(class.is_resistor() || class.is_capacitor() || class == PartClass::TestPoint)
         })
         .collect();
+    let mut involved = vec![flash.clock, host];
+    involved.extend(wanted.as_ref().map(|wanted| wanted.pin));
     let how = if active.is_empty() {
         "leads nowhere".to_owned()
     } else {
@@ -160,6 +159,7 @@ fn judge_strobe(cx: &Ctx, flash: &FlashPins, strobe: PinId, host: PinId) -> Opti
         if right {
             return None;
         }
+        involved.push(at_host);
         format!(
             "leads to {}, which is no strobe input of a flash port",
             pin_list(cx, &[at_host])
@@ -173,7 +173,7 @@ fn judge_strobe(cx: &Ctx, flash: &FlashPins, strobe: PinId, host: PinId) -> Opti
         .finding(&META)
         .pin(strobe)
         .related_parts([flash.part])
-        .related_pins([host])
+        .related_pins(involved)
         .message(format!(
             "the data strobe {} {how}: without it at the controller the octal flash is read only at a low clock, and not at the double data rate",
             pin_list(cx, &[strobe]),

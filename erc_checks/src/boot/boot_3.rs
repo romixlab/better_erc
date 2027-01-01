@@ -23,11 +23,9 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
-        Need::RailVoltages,
         Need::PinRoles,
         Need::BootPins,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[

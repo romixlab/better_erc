@@ -230,7 +230,7 @@ mod tests {
 
     #[test]
     fn boot_flash_without_a_reset() {
-        // U2 of 32 MB has no reset pin, U4 of 32 MB one with a pull-up only, and U8 is on the OSPI port of U7, whose
+        // U2 of 32 MB has no reset pin, U4 of 32 MB one with a pull-up and the reset input of U11 only, and U8 is on the OSPI port of U7, whose
         // ROM is not known to end continuous read. Right: U6 of 16 MB at a ROM that ends it, and U10 of 32 MB with its
         // reset pin on the reset line of U9
         let schematic = "boot-12_flash_reset";
