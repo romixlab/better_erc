@@ -832,7 +832,8 @@ mod tests {
     const HDMI: &str = "LAY-28:net /TMDS_D0_N|net /TMDS_D0_P|net /TMDS_D1_N|net /TMDS_D1_P|net /TMDS_D2_N|\
                         net /TMDS_D2_P";
     const HOST: &str = "LAY-28:net /USB_HOST_DM|net /USB_HOST_DP";
-    const RETIMER: &str = "LAY-28:net /HDMI_D0_N|net /HDMI_D0_P|net /HDMI_D1_N|net /HDMI_D1_P";
+    const RETIMER: &str =
+        "LAY-28:net /RT_TMDS_D0_N|net /RT_TMDS_D0_P|net /RT_TMDS_D1_N|net /RT_TMDS_D1_P";
     const LINK: &str = "LAY-28:net /USB_LINK_DM|net /USB_LINK_DP";
 
     /// The findings on the test board with this project file over its own, each with its severity, a candidate without
@@ -859,8 +860,8 @@ mod tests {
     // TMDS_D0 is 5 mm longer on one line, TMDS_D1 has vias on one line only, the two lines of TMDS_D2 run apart: one
     // finding for the port. USB_HOST is 3 mm longer on one line, and so is USB_AUX, whose rate is not known. The
     // capacitors of SSTX are out of step. TMDS_CLK is right, and so is SSRX, whose longer line is as much shorter
-    // inside the package, and USB_SLOW at 12 Mbit/s. HDMI_D0 goes into its chip and is 10 mm longer on one line,
-    // HDMI_D1 comes out of it and is 6 mm longer. The two lines of USB_LINK run on different layers.
+    // inside the package, and USB_SLOW at 12 Mbit/s. RT_TMDS_D0 goes into its chip and is 10 mm longer on one line,
+    // RT_TMDS_D1 comes out of it and is 6 mm longer. The two lines of USB_LINK run on different layers.
     #[test]
     fn a_standard_warns_and_a_guide_suggests() {
         let wanted = [
@@ -887,11 +888,11 @@ mod tests {
         assert_eq!(level(fast, HDMI), Some(Severity::Warning));
     }
 
-    // The 10 mm of HDMI_D0 are 59 ps, which an input stands. The 6 mm of HDMI_D1 are 35 ps, too much for an output at
-    // 6 Gbit/s, though the other pair of the port goes into the chip.
+    // The 10 mm of RT_TMDS_D0 are 59 ps, which an input stands. The 6 mm of RT_TMDS_D1 are 35 ps, too much for an
+    // output at 6 Gbit/s, though the other pair of the port goes into the chip.
     #[test]
     fn each_pair_has_the_limit_of_its_direction() {
-        let fast = "[nets.\"/HDMI_D1_P\"]\nspeed = \"6000M\"\n";
+        let fast = "[nets.\"/RT_TMDS_D1_P\"]\nspeed = \"6000M\"\n";
         assert_eq!(level(fast, RETIMER), Some(Severity::Warning));
     }
 
