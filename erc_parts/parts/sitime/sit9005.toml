@@ -1,0 +1,24 @@
+[docs]
+SiT9005 = "SiTime SiT9005 1 to 141 MHz EMI reduction oscillator, Rev. 1.01, 11 March 2021"
+
+# Pin 1 is an output enable (E), a standby input (S) or has no function (N): the spread spectrum is always on
+[[part]]
+name = "SiT9005"
+class = "oscillator"
+match = ["SIT9005*-??-??[ENS]*"]
+
+[part.spread_spectrum]
+setting = "always"
+outputs = ["OUT"]
+doc = "SiT9005 table 2 p. 2, ordering information p. 9"
+
+# Pin 1 turns the spread spectrum on and off
+[[part]]
+name = "SiT9005 with spread disable"
+class = "oscillator"
+match = ["SIT9005*-??-??D*"]
+
+[part.spread_spectrum]
+setting = { pins = { names = ["SD"], on = [["high"]] } }
+outputs = ["OUT"]
+doc = "SiT9005 table 4 p. 3, ordering information p. 9"

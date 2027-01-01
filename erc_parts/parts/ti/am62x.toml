@@ -9,3 +9,8 @@ match = ["AM620*", "AM623*", "AM625*", "AM62A*", "AM62D*", "AM62P*"]
 names = ["MCU_PORz", "MCU_RESETz", "RESET_REQz"]
 reset_capacitor = "none"
 doc = "SPRAD21J section 6.1.4.1 p. 33, slow edges not allowed"
+
+[[part.pin]]
+names = ["MCU_OSC0_XI"]
+spread_clock = false
+doc = "SPRAD21J section 6.1.3.1.1 p. 30"

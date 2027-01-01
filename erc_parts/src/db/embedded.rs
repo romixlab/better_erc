@@ -589,6 +589,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/sitime/sit8008b.toml"),
     ),
     (
+        "sitime/sit9005.toml",
+        include_str!("../../parts/sitime/sit9005.toml"),
+    ),
+    (
         "sitime/sit9121.toml",
         include_str!("../../parts/sitime/sit9121.toml"),
     ),
@@ -877,6 +881,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "ti/cd74hc4067.toml",
         include_str!("../../parts/ti/cd74hc4067.toml"),
+    ),
+    (
+        "ti/cdce913.toml",
+        include_str!("../../parts/ti/cdce913.toml"),
     ),
     (
         "ti/csd23382f4.toml",
