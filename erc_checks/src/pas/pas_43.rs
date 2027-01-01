@@ -22,12 +22,8 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Values,
-        Need::PassiveTech,
-    ],
+    // What a capacitor is made of is optional: resistors and inductors are judged without it
+    needs: &[Need::Graph, Need::PartClasses, Need::Values],
     overlaps: &["BOM-2", "BOM-12"],
     params: &[Param {
         name: "far",
@@ -234,13 +230,16 @@ impl Check for Pas43 {
     }
 
     /// Each fitted chip passive without an order code whose value and ratings are above what the catalogues have in its
-    /// case: a warning where it is `far` above, else a candidate. Equal parts are one finding.
+    /// case: a warning where it is `far` above, else a candidate. Parts that ask for the same against the same limit
+    /// with the same certainty are one finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let mut groups: BTreeMap<(CaseSize, String), (Excess, Vec<PartId>)> = BTreeMap::new();
+        let mut groups: BTreeMap<(CaseSize, String, String, bool), (Excess, Vec<PartId>)> =
+            BTreeMap::new();
         for part in cx.view().fitted_components() {
             if let Some((case, excess)) = excess(cx, part) {
+                let (asked, most) = (excess.asked.clone(), excess.most.clone());
                 groups
-                    .entry((case, excess.asked.clone()))
+                    .entry((case, asked, most, excess.guessed))
                     .or_insert_with(|| (excess, Vec::new()))
                     .1
                     .push(part);
@@ -248,7 +247,7 @@ impl Check for Pas43 {
         }
         groups
             .iter()
-            .map(|((case, _), (excess, parts))| finding(cx, *case, excess, parts))
+            .map(|((case, ..), (excess, parts))| finding(cx, *case, excess, parts))
             .collect()
     }
 }
@@ -258,9 +257,11 @@ inventory::submit!(Registered(&Pas43));
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::testing::{fingerprints, report_with};
+    use crate::testing::{fingerprints, fingerprints_of, report_with};
 
     const SCH: &str = "pas-43_parts_that_cannot_exist";
+    const SHEET: &str =
+        include_str!("../../../test_schematics/sources/pas-43_parts_that_cannot_exist.kicad_sch");
 
     #[test]
     fn parts_no_catalogue_has() {
@@ -289,6 +290,42 @@ mod tests {
             let near = f.fingerprint.ends_with("C4") || f.fingerprint.ends_with("R2");
             assert_eq!(f.confidence == crate::Confidence::Candidate, near, "{}", f.message);
         }
+    }
+
+    #[test]
+    fn a_shunt_has_a_limit_of_its_own() {
+        // R1 (10 Ω) and R2 (10 mΩ) get 12 W in 2512, where a shunt may have 10 W and another resistor 3 W
+        let mut sheet = SHEET.to_owned();
+        for (from, to) in [
+            ("\"Power\" \"5W\" (at 220 45 0)", "\"Power\" \"12W\" (at 220 45 0)"),
+            ("\"Power\" \"0.5W\" (at 250 45 0)", "\"Power\" \"12W\" (at 250 45 0)"),
+            ("\"Value\" \"100R\"", "\"Value\" \"10mR\""),
+            ("R_0402_1005Metric\" (at 220 45 0)", "R_2512_6332Metric\" (at 220 45 0)"),
+            ("R_0402_1005Metric\" (at 250 45 0)", "R_2512_6332Metric\" (at 250 45 0)"),
+        ] {
+            assert!(sheet.contains(from), "{from}");
+            sheet = sheet.replace(from, to);
+        }
+        let found = fingerprints_of(&Pas43, &sheet);
+        let resistors: Vec<&String> = found.iter().filter(|f| f.contains("part R")).collect();
+        assert_eq!(resistors, ["PAS-43:part R1", "PAS-43:part R2"], "{found:?}");
+    }
+
+    #[test]
+    fn an_inductor_needs_no_technology() {
+        // Nothing but the inductors is left, and nothing says what they are made of
+        const SYMBOL: &str = "\n\t(symbol (lib_id ";
+        let (head, symbols) = SHEET.split_once(SYMBOL).unwrap();
+        let mut sheet = vec![head];
+        sheet.extend(
+            symbols
+                .split(SYMBOL)
+                .filter(|s| !s.contains("\"Reference\" \"C") && !s.contains("\"Reference\" \"R")),
+        );
+        assert_eq!(
+            fingerprints_of(&Pas43, &sheet.join(SYMBOL)),
+            ["PAS-43:part L1"]
+        );
     }
 
     #[test]
