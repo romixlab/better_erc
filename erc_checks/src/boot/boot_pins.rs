@@ -64,7 +64,8 @@ pub(crate) struct WrongStrap<'c> {
     pub source: Provenance,
 }
 
-/// The strap pins of fitted parts whose wrong level the part data gives
+/// The strap pins of fitted parts whose wrong level the part data gives, without those that a burned fuse overrides by
+/// the setting of `BOOT-3`
 pub(crate) fn wrong_straps<'c>(cx: &'c Ctx<'_>) -> Vec<WrongStrap<'c>> {
     let mut out = Vec::new();
     for (part, entry) in &cx.part_data().entries {
@@ -75,6 +76,9 @@ pub(crate) fn wrong_straps<'c>(cx: &'c Ctx<'_>) -> Vec<WrongStrap<'c>> {
             let Some(wrong) = data.strap.as_ref().and_then(|s| s.wrong.as_ref()) else {
                 continue;
             };
+            if wrong.overridden_by.is_some() && super::boot_3::fuses_override(cx) {
+                continue;
+            }
             if let [pin] = named_pins(cx.view(), *part, &data.names)[..] {
                 out.push(WrongStrap {
                     pin,

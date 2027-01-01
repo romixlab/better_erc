@@ -8,6 +8,7 @@ mod boot_12;
 mod boot_13;
 mod boot_2;
 mod boot_3;
+mod boot_3_led;
 mod boot_4;
 mod boot_5;
 mod boot_6;
