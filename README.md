@@ -22,12 +22,15 @@ It also checks how a sheet is drawn (orientation, alignment, overlapping text, n
 
 ```sh
 cargo install --locked --git https://github.com/romixlab/better_erc berc
-berc check hw/board        # findings worst first, and the checks that could not run and why
+git clone https://github.com/romixlab/better_erc && cd better_erc   # for the demo boards
+berc check examples/sensor_node   # mistakes on purpose; findings worst first, and the checks that could not run and why
 berc explain I2C-3         # what a check catches, why it matters, how to fix it
 berc check hw/board --format sarif > berc.sarif   # for GitHub code scanning; also json, md
 ```
 
 A check that lacks data, such as a rail's voltage, never guesses: the report lists it as not run, with what would enable it. The project file `<name>.berc.toml` gives that data, sets thresholds and records waivers.
+
+`better_erc` is the desktop app: the same findings beside the parts, nets, power tree, buses and sheets of the design. [`examples/`](examples) has two linked demo boards to try both on, and [the first steps](docs/start.md) of the book go through them.
 
 ## Inside KiCad
 

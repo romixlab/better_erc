@@ -173,59 +173,7 @@ impl Skills<'_> {
             ));
         }
         self.commands_used.insert(path.to_owned());
-        let mut out = String::new();
-        if let Some(about) = command.get_long_about().or(command.get_about()) {
-            writeln!(out, "{}\n", help_text(&about.to_string())).unwrap();
-        }
-        let usage = command.clone().render_usage().to_string();
-        let usage: Vec<&str> = usage
-            .trim_start_matches("Usage:")
-            .lines()
-            .map(str::trim)
-            .collect();
-        let usage = usage.join("\n");
-        let usage = usage.trim();
-        writeln!(out, "```sh\n{usage}\n```\n").unwrap();
-        for a in command.get_arguments() {
-            if a.is_hide_set() || ["help", "version"].contains(&a.get_id().as_str()) {
-                continue;
-            }
-            write!(out, "- `{a}`").unwrap();
-            if let Some(help) = a.get_help() {
-                write!(out, ": {help}").unwrap();
-            }
-            let takes_value = a.get_action().takes_values();
-            let words: Vec<String> = a
-                .get_possible_values()
-                .iter()
-                .filter(|v| takes_value && !v.is_hide_set())
-                .map(|v| format!("`{}`", v.get_name()))
-                .collect();
-            if !words.is_empty() && words.len() <= WORDS_MAX {
-                write!(out, " ({})", words.join(", ")).unwrap();
-            }
-            let defaults: Vec<_> = a
-                .get_default_values()
-                .iter()
-                .map(|v| v.to_string_lossy())
-                .collect();
-            if takes_value && !defaults.is_empty() {
-                write!(out, "; default `{}`", defaults.join(" ")).unwrap();
-            }
-            out.push('\n');
-        }
-        if let Some(after) = command.get_after_help() {
-            for part in after.to_string().split("\n\n") {
-                match part.trim().strip_prefix("Examples:\n") {
-                    Some(lines) => {
-                        let lines: Vec<&str> = lines.lines().map(str::trim).collect();
-                        write!(out, "\n```sh\n{}\n```\n", lines.join("\n")).unwrap();
-                    }
-                    None => write!(out, "\n{}\n", part.trim()).unwrap(),
-                }
-            }
-        }
-        Ok(out)
+        Ok(describe(command))
     }
 
     fn features(&mut self, ids: &str) -> Result<String, String> {
@@ -432,6 +380,86 @@ fn prose(text: &str, page: &str) -> String {
         }
     }
     out
+}
+
+/// What a command does, how it is called, each option, exit codes and examples
+fn describe(command: &clap::Command) -> String {
+    let mut out = String::new();
+    if let Some(about) = command.get_long_about().or(command.get_about()) {
+        writeln!(out, "{}\n", help_text(&about.to_string())).unwrap();
+    }
+    let usage = command.clone().render_usage().to_string();
+    let usage: Vec<&str> = usage
+        .trim_start_matches("Usage:")
+        .lines()
+        .map(str::trim)
+        .collect();
+    let usage = usage.join("\n");
+    let usage = usage.trim();
+    writeln!(out, "```sh\n{usage}\n```\n").unwrap();
+    for a in command.get_arguments() {
+        if a.is_hide_set() || ["help", "version"].contains(&a.get_id().as_str()) {
+            continue;
+        }
+        write!(out, "- `{a}`").unwrap();
+        if let Some(help) = a.get_help() {
+            write!(out, ": {help}").unwrap();
+        }
+        let takes_value = a.get_action().takes_values();
+        let words: Vec<String> = a
+            .get_possible_values()
+            .iter()
+            .filter(|v| takes_value && !v.is_hide_set())
+            .map(|v| format!("`{}`", v.get_name()))
+            .collect();
+        if !words.is_empty() && words.len() <= WORDS_MAX {
+            write!(out, " ({})", words.join(", ")).unwrap();
+        }
+        let defaults: Vec<_> = a
+            .get_default_values()
+            .iter()
+            .map(|v| v.to_string_lossy())
+            .collect();
+        if takes_value && !defaults.is_empty() {
+            write!(out, "; default `{}`", defaults.join(" ")).unwrap();
+        }
+        out.push('\n');
+    }
+    if let Some(after) = command.get_after_help() {
+        for part in after.to_string().split("\n\n") {
+            match part.trim().strip_prefix("Examples:\n") {
+                Some(lines) => {
+                    let lines: Vec<&str> = lines.lines().map(str::trim).collect();
+                    write!(out, "\n```sh\n{}\n```\n", lines.join("\n")).unwrap();
+                }
+                None => write!(out, "\n{}\n", part.trim()).unwrap(),
+            }
+        }
+    }
+    out
+}
+
+/// Every command with what it does, its options and its examples: the book's page of commands
+pub fn commands() -> String {
+    let mut root = berc::cli::command();
+    root.build();
+    let mut out = String::new();
+    add_commands(&root, "berc", &mut out);
+    out
+}
+
+fn add_commands(group: &clap::Command, name: &str, out: &mut String) {
+    for command in group.get_subcommands() {
+        if command.is_hide_set() || command.get_name() == "help" {
+            continue;
+        }
+        let name = format!("{name} {}", command.get_name());
+        if command.has_subcommands() {
+            add_commands(command, &name, out);
+        } else {
+            write!(out, "## {name}\n\n{}\n", describe(command)).unwrap();
+        }
+    }
 }
 
 /// The links of a text with absolute targets; `page` is the page of `docs/` it is on

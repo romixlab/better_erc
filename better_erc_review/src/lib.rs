@@ -47,6 +47,8 @@ use ve_basics::Repainter;
 
 pub mod app;
 mod blend;
+#[cfg(test)]
+mod book_tests;
 mod centre;
 mod docindex;
 mod docview;

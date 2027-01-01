@@ -4,6 +4,11 @@
 
 Use it for the review step of [Footprint review](footprint-review.md): `berc fp todo` says what to review, `berc-footprints` does the review, and `berc fp check` confirms the board.
 
+![A footprint over the land pattern of its datasheet: pad 4 ends before the outline does](assets/app/footprint-review-light.png#only-light)
+![A footprint over the land pattern of its datasheet: pad 4 ends before the outline does](assets/app/footprint-review-dark.png#only-dark)
+
+In the picture, the outlines are the datasheet's and the filled pads are the footprint's. Four pads match. Pad 4, at the bottom right, ends 0.3 mm before its outline does, so the footprint needs a correction before anyone accepts it.
+
 ## Before you start
 
 Accept needs a part source: a file in the parts snapshot's shape where reviews are recorded. Set it under Settings, Review record: part source. Without it the app still draws and measures, but Accept is off and says so.

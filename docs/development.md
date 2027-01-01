@@ -116,6 +116,57 @@ The analyses have test schematics of their own in `test_schematics/analyses` (`p
 
 `just check` runs `berc check` on all test schematics against the committed baseline, since they have findings on purpose. `just netlists` exports the pictures that the check pages show.
 
+## The book's outputs and pictures
+
+What the book shows of `berc` and of the app comes from the two demo boards in `examples/`. A test fails when a page shows something else than the program does now.
+
+**Outputs.** A block between two marker lines holds what a command prints:
+
+```markdown
+<!-- berc:run fixed | berc net FB_BUCK sensor_node | to rails -->
+
+```console
+$ berc net FB_BUCK sensor_node
+/USB and power/FB_BUCK  signal
+  names   FB_BUCK  local  /USB and power/
+  sheets  /USB and power/
+
+pins (3)
+  IC       U2.5  FB  input    TPS62130RGTR  buck regulator  /USB and power/
+  passive  R3.2      passive  470k                          /USB and power/
+           R4.1      passive  150k                          /USB and power/
+
+through passives (depth 1)
+  ├─ R3 470k resistor, divider top -> +3V3 (rail 3.3 V)
+  │  =  U2.14  VOS    input    TPS62130RGTR  buck regulator
+  │  =  J2.1   Pin_1  passive  SWD
+  │  =  J3.1   Pin_1  passive  Display
+  └─ R4 150k resistor, divider bottom -> GND (ground)
+
+divider  R3 470k from +3V3, R4 150k to GND: ratio 0.242, 798.387 mV
+...
+```
+
+<!-- berc:run-end -->
+```
+
+The first word is the step of the book that the boards are at: `drawn`, `fixed`, `stated`, `waived`, `linked`, or `finished`. `erc_cases::demo` defines the steps. The command follows, and then these options, each after a `|`:
+
+| Option | What it does |
+|---|---|
+| `from TEXT` | starts at the first line that holds the text |
+| `to TEXT` | ends before the next line that holds the text |
+| `width N` | cuts longer lines at N characters |
+
+`just book-outputs` runs the commands and writes the blocks.
+
+**Pictures.** `better_erc_app/tests/it/book.rs` opens the app on the demo boards, goes to a page, selects something, and compares the part of the window that matters with a file in `docs/assets/app`. Each picture exists for the light and the dark theme. `just book-pictures` draws them all. To add one, write a test there, and put both files into the page:
+
+```markdown
+![What the picture shows](../assets/app/NAME-light.png#only-light)
+![What the picture shows](../assets/app/NAME-dark.png#only-dark)
+```
+
 ## Comparing two versions on real designs
 
 A change to a check or an analysis can alter findings on designs that no test schematic resembles. `berc checks compare` runs two berc versions on the same designs and lists the findings that are gone and those that were added. Keep a copy of the binary from before the change, then name it with `--against`:

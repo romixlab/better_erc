@@ -7,8 +7,11 @@ code:
   - erc_checks/src/cause.rs
   - erc_checks/src/engine.rs
   - better_erc_app/src/views/findings/block.rs
-related: [RPT-28, RAIL-3, RAIL-9, WIRE-5, SHORT-6, MUX-4, BOOT-6, IO-13]
+related: [RPT-28, RAIL-2, RAIL-3, RAIL-9, RATE-11, WIRE-5, SHORT-6, MUX-4, BOOT-6, IO-13]
 ---
 
 The app's Findings view lists what a finding leads to under it and does not count it. Its filters judge the cause, and
 the text filter looks in both. The open finding links to its cause and its consequences.
+
+Some pairs hold for some findings only: `RATE-11` follows from `RAIL-2` where the voltage that the rail is meant to have
+suits the part. The finding of `RATE-11` says so itself (`Finding::settled_by`).
