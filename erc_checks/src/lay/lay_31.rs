@@ -108,14 +108,45 @@ struct HotLoop {
     low: Vec<PinId>,
 }
 
-/// A converter's own pins on a net with one of these uses
-fn own_pins(cx: &Ctx, c: &Converter, is_on: &dyn Fn(NetId) -> bool, uses: &[PinUse]) -> Vec<PinId> {
+/// Names of the supply pins that carry the pulsed current, the surest first: beside `PVIN` a `VIN` only feeds the
+/// control circuit, as `AVIN` does beside `VIN`
+const POWER_SUPPLIES: &[&[&str]] = &[&["PVIN", "PVDD", "PVCC", "VINP"], &["VIN", "IN", "VI"]];
+
+/// The same for the ground pins, beside an `AGND`
+const POWER_GROUNDS: &[&[&str]] = &[&["PGND", "GNDP", "PVSS", "PWRGND"]];
+
+/// Whether a word of a pin name, without the number after it, is one of these
+fn is_named(name: &str, names: &[&str]) -> bool {
+    let name = name.to_uppercase();
+    let mut words = name.split(|c: char| !c.is_ascii_alphanumeric());
+    words.any(|w| names.contains(&w.trim_end_matches(|c: char| c.is_ascii_digit())))
+}
+
+/// A converter's own pins on a net with one of these uses. Where some are named as those of the power stage, the
+/// others are left out, but for an exposed pad.
+fn own_pins(
+    cx: &Ctx,
+    c: &Converter,
+    is_on: &dyn Fn(NetId) -> bool,
+    uses: &[PinUse],
+    power: &[&[&str]],
+) -> Vec<PinId> {
     let b = cx.board();
     let pins = b.part(c.part).pins.iter().copied();
-    pins.filter(|p| {
-        b.pin(*p).net.is_some_and(is_on) && cx.pins().what(*p).is_some_and(|u| uses.contains(&u))
-    })
-    .collect()
+    let all: Vec<PinId> = pins
+        .filter(|p| {
+            b.pin(*p).net.is_some_and(is_on)
+                && cx.pins().what(*p).is_some_and(|u| uses.contains(&u))
+        })
+        .collect();
+    let named = |p: PinId, names: &[&str]| is_named(b.pin(p).function_text(), names);
+    let Some(names) = power.iter().copied().find(|n| all.iter().any(|p| named(*p, n))) else {
+        return all;
+    };
+    let is_pad = |p: PinId| cx.pins().what(p) == Some(PinUse::ExposedPad);
+    all.into_iter()
+        .filter(|p| named(*p, names) || is_pad(*p))
+        .collect()
 }
 
 /// The loops of a converter. None where the schematic does not show both switches: a current shunt under the low-side
@@ -157,11 +188,12 @@ fn hot_loops(cx: &Ctx, c: &Converter) -> Vec<HotLoop> {
         let mut high = pins_to(&|n| n == net);
         if high.is_empty() {
             let uses = [PinUse::Supply, PinUse::PowerOutput];
-            high = own_pins(cx, c, &|n| n == net, &uses);
+            high = own_pins(cx, c, &|n| n == net, &uses, POWER_SUPPLIES);
         }
         let mut low = pins_to(&ground);
         if low.is_empty() {
-            low = own_pins(cx, c, &ground, &[PinUse::Ground, PinUse::ExposedPad]);
+            let uses = [PinUse::Ground, PinUse::ExposedPad];
+            low = own_pins(cx, c, &ground, &uses, POWER_GROUNDS);
         }
         if !high.is_empty() && !low.is_empty() {
             out.push(HotLoop {
@@ -212,21 +244,48 @@ fn carries(cx: &Ctx, part: PartId, farads: Option<f64>) -> bool {
 }
 
 /// The two pads closest to each other, along the copper, with that length and the straight gap. A file that states no
-/// tracks or no fills cannot tell the way: straight then.
-fn closest(copper: &BoardCopper, from: &[PadId], to: &[PadId]) -> Option<(PadId, PadId, f64, f64)> {
+/// tracks or no fills cannot tell the way: straight then, and so for pads farther apart than `far`. No way is shorter
+/// than the gap, so the search ends at the first gap that is no better than the best way.
+fn closest(
+    copper: &BoardCopper,
+    from: &[PadId],
+    to: &[PadId],
+    far: f64,
+) -> Option<(PadId, PadId, f64, f64)> {
     let layout = copper.layout();
     let states = [BoardData::Copper, BoardData::Fills];
     let routed = states.iter().all(|d| layout.states.has(*d));
     let pairs = from.iter().flat_map(|a| to.iter().map(move |b| (*a, *b)));
-    let all = pairs.map(|(a, b)| {
-        let gap = pads_gap(layout.pad(a), layout.pad(b));
-        (a, b, if routed { copper.reach(a, b) } else { gap }, gap)
-    });
-    all.min_by(|x, y| x.2.total_cmp(&y.2))
+    let mut pairs: Vec<(PadId, PadId, f64)> = pairs
+        .map(|(a, b)| (a, b, pads_gap(layout.pad(a), layout.pad(b)).max(0.0)))
+        .collect();
+    pairs.sort_by(|x, y| x.2.total_cmp(&y.2));
+    let mut best: Option<(PadId, PadId, f64, f64)> = None;
+    for (a, b, gap) in pairs {
+        if best.is_some_and(|found| gap >= found.2 || gap > far) {
+            break;
+        }
+        let way = if routed && gap <= far {
+            copper.reach(a, b)
+        } else {
+            gap
+        };
+        if best.is_none_or(|found| way < found.2) {
+            best = Some((a, b, way, gap));
+        }
+    }
+    best
 }
 
-/// The capacitors that can close the loop, each with its way to the switch
-fn capacitors(cx: &Ctx, copper: &BoardCopper, of: &HotLoop) -> Vec<Placed> {
+/// The pin that a pad belongs to, among these; the first one where none does
+fn pin_of(cx: &Ctx, layout: &Layout, pins: &[PinId], pad: PadId) -> PinId {
+    let mut all = pins.iter().copied();
+    all.find(|p| pads_of(cx, layout, &[*p]).contains(&pad))
+        .unwrap_or(pins[0])
+}
+
+/// The capacitors that can close the loop, each with its way to the switch: along the copper up to `far`, nm
+fn capacitors(cx: &Ctx, copper: &BoardCopper, of: &HotLoop, far: f64) -> Vec<Placed> {
     let layout = copper.layout();
     let (high, low) = (pads_of(cx, layout, &of.high), pads_of(cx, layout, &of.low));
     let sides = |pads: &[PadId], side: Side| {
@@ -244,9 +303,10 @@ fn capacitors(cx: &Ctx, copper: &BoardCopper, of: &HotLoop) -> Vec<Placed> {
         }
         let hot = pads_of(cx, layout, &[edge.pin_at(of.net)]);
         let cold = pads_of(cx, layout, &[edge.pin_at(ground)]);
-        let (Some(there), Some(back)) =
-            (closest(copper, &hot, &high), closest(copper, &cold, &low))
-        else {
+        let (Some(there), Some(back)) = (
+            closest(copper, &hot, &high, far),
+            closest(copper, &cold, &low, far),
+        ) else {
             continue;
         };
         out.push(Placed {
@@ -277,7 +337,7 @@ enum Fault {
 fn judge(cx: &Ctx, copper: &BoardCopper, c: &Converter, of: &HotLoop) -> Option<Finding> {
     let nm = |name| cx.param(&META, name) * NM_PER_MM;
     let (distance, far) = (nm("distance"), nm("far"));
-    let caps = capacitors(cx, copper, of);
+    let caps = capacitors(cx, copper, of, far);
     let best = |on: &dyn Fn(&&Placed) -> bool| {
         caps.iter()
             .filter(on)
@@ -314,7 +374,11 @@ fn report(
     let net = &b.net(of.net).name;
     let role = of.role;
     let len = |nm: f64| cx.units().len(nm.round() as i64);
-    let (high, low) = (of.high[0], of.low[0]);
+    // The pins that the lengths are measured to
+    let layout = copper.layout();
+    let [_, at_high, at_low, _] = cap.pads;
+    let high = pin_of(cx, layout, &of.high, at_high);
+    let low = pin_of(cx, layout, &of.low, at_low);
     let ends = format!("{} and {}", b.pin_name(high), b.pin_name(low));
     let board = || Provenance::Board {
         file: copper.layout().file.clone(),
@@ -458,7 +522,7 @@ mod tests {
 
     // U3 has its capacitor on the bottom only, U4's is 24 mm away. Listed: U2 and U8 with a ceramic capacitor 10 mm
     // away (an electrolytic one beside U8 does not close the loop), U5, a boost converter, with its output capacitor
-    // 15 mm away, and U7 with a switch node on two layers. Right: U1, and U6 with its output capacitor at the diode.
+    // 15 mm away, U7 with a switch node on two layers, and U9, whose near capacitor is at AVIN and AGND. Right: U1, and U6 with its output capacitor at the diode.
     #[test]
     fn loops_and_switch_nodes() {
         let report = report_with(&super::Lay31, SCHEMATIC, &with_project(SCHEMATIC));
@@ -476,9 +540,29 @@ mod tests {
             "LAY-31:net /+12V_2|part U2",
             "LAY-31:net /+12V_5|part U5",
             "LAY-31:net /+12V_8|part U8",
+            "LAY-31:net /+12V_9|part U9",
             "LAY-31:net /SW7|part U7",
         ];
         assert_eq!(names(&report.candidates), listed);
+        // The pins of the power stage that the lengths are measured to: the nearer one of the two named PGND
+        let of_u9 = (report.candidates.iter())
+            .find(|f| f.fingerprint_names().ends_with("part U9"))
+            .map_or("", |f| f.message.as_str());
+        assert!(of_u9.contains("U9.5") && of_u9.contains("U9.7"), "{of_u9}");
+    }
+
+    #[test]
+    fn names_of_the_power_stage() {
+        let supply = |name: &str| {
+            let tiers = super::POWER_SUPPLIES.iter();
+            tiers.copied().position(|names| super::is_named(name, names))
+        };
+        assert_eq!(supply("PVIN1"), Some(0));
+        assert_eq!(supply("VIN"), Some(1));
+        assert_eq!(supply("AVIN"), None);
+        let is_ground = |name: &str| super::is_named(name, super::POWER_GROUNDS[0]);
+        assert!(is_ground("PGND2"));
+        assert!(!is_ground("AGND") && !is_ground("GND"));
     }
 
     #[test]

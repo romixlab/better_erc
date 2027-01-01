@@ -151,7 +151,7 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `along(net, within)` | the tracks of other nets that run beside those of a net |
 | `stacked(net, within)` | the same on the layers above and below, up to the next copper that shields them |
 | `close_to(net, other, within)` | the tracks of a net near the copper of another, on any layer with no plane between, or `NotFilled` |
-| `under(net, &outline, side)` | the tracks of a net under a part with no plane between, or `NotFilled` |
+| `under(net, &outline, side, &noisy)` | the tracks of a net under a part with no plane between, or `NotFilled`; a pour of a noisy net is no plane |
 | `screened(a, b, at, &but)` | whether a plane lies between two layers at a place |
 | `reach(pad, pad)` | from pad edge to pad edge along the copper, straight where none joins them |
 | `through_pour(net, node, from, to)`, `neck(..)` | where a current enters and leaves a pour, and a place between that is narrower than it needs |

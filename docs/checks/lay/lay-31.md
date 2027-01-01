@@ -18,6 +18,7 @@
 
 **How to check.** Find the capacitor nearest to the supply and ground pins of the switch. Measure the loop: capacitor, supply pin, ground pin, back to the capacitor. For a boost converter it is the output capacitor and the rectifier.
 
+- Where a converter has pins named for its power stage, such as `PVIN` and `PGND`, only these and an exposed pad count: a capacitor at `AVIN` and `AGND` does not close the loop. Beside an `AVIN`, a `VIN` is the power pin.
 - A capacitor counts from 0.1 µF on, the smallest bypass capacitor that AN-1229 names, and when its value does not read. Electrolytic, tantalum and other polarized capacitors do not close the loop.
 - The way is measured from pad edge to pad edge along the copper, or straight where the board file does not state tracks and fills or a zone on the way is not filled.
 - On the other side: a warning when no capacitor within `far` shares a side with the switch. The ROHM guide shows this layout as one not to use, and AN-1229 reports failures in the field with a bypass capacitor joined through vias. A part with through-hole pads is on both sides.
