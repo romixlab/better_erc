@@ -125,6 +125,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - ETH-12 knows clock outputs of processors and generators that wait for software, and lists other ICs as candidates
 - HS-4 no longer reports the equal pull-ups on D+ and D- that disable a hub port
 
+### Fixed
+
+- DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
