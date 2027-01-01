@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.38.0] - 2027-01-01
+
 ### Added
 
 - `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
