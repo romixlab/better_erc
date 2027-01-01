@@ -155,6 +155,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A lone pull-up of a hub port, or a power switch of the wrong polarity, is one finding (USB-14).
 - An FPGA clock that also reaches a clock input is not reported at a plain pin (CLK-21).
 - DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
+- A chain that shares a probe connector or a capacitor gives one finding, not one per part (DBG-25, DBG-28).
+- An unfitted part with a fitted one in its place no longer breaks a JTAG chain (DBG-26).
+- Capacitors on PIC programming pins count only where the connector carries MCLR too (DBG-28).
+- The TDO to TDI link inside a JTAG chain no longer counts as a debug port not brought out (DBG-1).
+- A pin of the module's own flash tied to a rail or ground is one finding (MUX-9, SHORT-6).
 
 ### Fixed
 

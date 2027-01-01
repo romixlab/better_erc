@@ -18,7 +18,7 @@
 
 **Example.** An STM32G030 board where PA13 (SWDIO) drives a status LED and PA14 (SWCLK/BOOT0) a button, with no header and no pads: the factory-blank part can only be programmed by soldering wires to the LED resistor and the button, and once the firmware turns the pins into GPIO even that stops working (`MUX-5`).
 
-**How to check.** Find each part's debug pins by name (`SWDIO`, `SWCLK`, `TCK`, `TMS`, `TDI`, `TDO`, or the port pin they share once `NET-12` maps alternate functions) and follow their nets through series resistors; at least SWDIO, SWCLK and GND (or the four JTAG signals) must reach a connector or test points.
+**How to check.** Find each part's debug pins by name (`SWDIO`, `SWCLK`, `TCK`, `TMS`, `TDI`, `TDO`, or the port pin they share once `NET-12` maps alternate functions) and follow their nets through series resistors; at least SWDIO, SWCLK and GND (or the four JTAG signals) must reach a connector or test points. In a JTAG chain the TDI or TDO of the next part counts as well; the chain itself is `DBG-26`.
 
 **Fix.** A debug header (ARM 10-pin 1.27 mm, a Tag-Connect footprint, or at least test points for SWDIO, SWCLK, NRST, VTref and GND); keep the pins free of other functions, or share them only through resistors (`DBG-2`).
 

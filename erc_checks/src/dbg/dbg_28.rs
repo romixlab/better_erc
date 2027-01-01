@@ -47,15 +47,24 @@ impl Check for Dbg28 {
     /// resistor
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
+        // The parts of a JTAG chain share lines and their capacitors
+        let mut slow: BTreeMap<BTreeSet<PartId>, SlowLine> = BTreeMap::new();
         for part in programmable(cx) {
             let mut lines = debug_lines(cx, part);
             lines.extend(icsp_lines(cx, part));
             lines.sort();
             lines.dedup();
             for pin in lines {
-                out.extend(slow_line(cx, pin));
+                let Some((capacitors, line)) = SlowLine::of(cx, pin) else {
+                    continue;
+                };
+                let found = slow.entry(capacitors).or_default();
+                found.pins.extend(line.pins);
+                found.nets.extend(line.nets);
+                found.farads = line.farads;
             }
         }
+        out.extend(slow.iter().map(|(parts, line)| slow_line(cx, parts, line)));
         out.extend(slow_resets(cx));
         out
     }
@@ -69,7 +78,7 @@ fn debug_lines(cx: &Ctx, part: PartId) -> Vec<PinId> {
     };
     let of = |line: DebugLine| -> Vec<PinId> { port.of_line(line).collect() };
     let (clock, data) = (of(DebugLine::Clock), of(DebugLine::Data));
-    if !taken_out(cx, &clock, &data) {
+    if !taken_out(cx, &[&clock, &data]) {
         return Vec::new();
     }
     let mut out = [clock, data].concat();
@@ -81,20 +90,31 @@ fn debug_lines(cx: &Ctx, part: PartId) -> Vec<PinId> {
 }
 
 /// The pins of each programming port of a PIC (PGEC1 with PGED1, PGC with PGD) that a connector or test points take
-/// out. The other ports of the part are GPIOs.
+/// out together with the reset input, without which no programmer starts. The other ports of the part are GPIOs.
 fn icsp_lines(cx: &Ctx, part: PartId) -> Vec<PinId> {
     let b = cx.board();
     let mut ports: BTreeMap<String, [Vec<PinId>; 2]> = BTreeMap::new();
+    let mut resets = Vec::new();
     for pin in &b.part(part).pins {
+        if is_icsp_reset(b.pin(*pin).function_text()) {
+            resets.push(*pin);
+        }
         if let Some((port, side)) = icsp_pin(b.pin(*pin).function_text()) {
             ports.entry(port).or_default()[side].push(*pin);
         }
     }
     ports
         .into_values()
-        .filter(|[clock, data]| taken_out(cx, clock, data))
+        .filter(|[clock, data]| taken_out(cx, &[clock, data, &resets]))
         .flat_map(|sides| sides.concat())
         .collect()
+}
+
+/// Whether a pin name states the reset input of a PIC, which takes the programmer's voltage too: `~{MCLR}/VPP/RE3`
+fn is_icsp_reset(name: &str) -> bool {
+    name.to_uppercase()
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .any(|word| matches!(word, "MCLR" | "VPP"))
 }
 
 /// The programming port a pin name states, by its number, and whether the pin is its clock (0) or data (1)
@@ -118,22 +138,30 @@ fn icsp_pin(name: &str) -> Option<(String, usize)> {
         })
 }
 
-/// Whether one connector, or test points, take out both lines
-fn taken_out(cx: &Ctx, clock: &[PinId], data: &[PinId]) -> bool {
+/// Whether one connector, or test points, take out all of these lines, each given by its pins
+fn taken_out(cx: &Ctx, lines: &[&[PinId]]) -> bool {
     let b = cx.board();
-    let parts = |pins: &[PinId]| -> BTreeSet<PartId> {
-        pins.iter()
-            .flat_map(|pin| pin_reach(cx, *pin))
-            .map(|reach| b.pin(reach.pin).part)
-            .collect()
+    let parts: Vec<BTreeSet<PartId>> = lines
+        .iter()
+        .map(|pins| {
+            pins.iter()
+                .flat_map(|pin| pin_reach(cx, *pin))
+                .map(|reach| b.pin(reach.pin).part)
+                .collect()
+        })
+        .collect();
+    let Some((first, others)) = parts.split_first() else {
+        return false;
     };
-    let (clock, data) = (parts(clock), parts(data));
     let on_points = |parts: &BTreeSet<PartId>| {
         parts
             .iter()
             .any(|part| !cx.classes().get(*part).is_connector())
     };
-    clock.intersection(&data).next().is_some() || (on_points(&clock) && on_points(&data))
+    first
+        .iter()
+        .any(|part| others.iter().all(|line| line.contains(part)))
+        || parts.iter().all(on_points)
 }
 
 /// The capacitors from any of `nets` to a supply or ground, with the sum of their values. One whose value does not read
@@ -154,42 +182,58 @@ fn capacitors(cx: &Ctx, nets: &BTreeSet<NetId>) -> (BTreeSet<PartId>, f64) {
     (parts, farads)
 }
 
-fn slow_line(cx: &Ctx, pin: PinId) -> Option<Finding> {
-    let b = cx.board();
-    let own = b.pin(pin).net?;
-    if cx.power().is_power_net(own) {
-        return None;
+/// A line with too much capacitance
+#[derive(Default)]
+struct SlowLine {
+    pins: BTreeSet<PinId>,
+    nets: BTreeSet<NetId>,
+    farads: f64,
+}
+
+impl SlowLine {
+    /// The line at a debug pin, with its capacitors; `None` where they are small enough
+    fn of(cx: &Ctx, pin: PinId) -> Option<(BTreeSet<PartId>, SlowLine)> {
+        let b = cx.board();
+        let own = b.pin(pin).net?;
+        if cx.power().is_power_net(own) {
+            return None;
+        }
+        let nets: BTreeSet<NetId> = pin_reach(cx, pin)
+            .into_iter()
+            .filter_map(|reach| b.pin(reach.pin).net)
+            .chain([own])
+            .collect();
+        let (parts, farads) = capacitors(cx, &nets);
+        let line = SlowLine {
+            pins: BTreeSet::from([pin]),
+            nets,
+            farads,
+        };
+        (farads > cx.param(&META, "capacitance_max")).then_some((parts, line))
     }
-    let nets: BTreeSet<NetId> = pin_reach(cx, pin)
-        .into_iter()
-        .filter_map(|reach| b.pin(reach.pin).net)
-        .chain([own])
-        .collect();
-    let (parts, farads) = capacitors(cx, &nets);
+}
+
+fn slow_line(cx: &Ctx, parts: &BTreeSet<PartId>, line: &SlowLine) -> Finding {
+    let pins: Vec<PinId> = line.pins.iter().copied().collect();
     let limit = cx.param(&META, "capacitance_max");
-    if farads <= limit {
-        return None;
-    }
-    Some(
-        cx.finding(&META)
-            .pin(pin)
-            .related_parts(parts.iter().copied())
-            .related_nets(nets)
-            .message(format!(
-                "{} ({}) on the programming line {}: it rounds the edges of the programmer, which then connects only slowly or not at all",
-                designators(cx, parts.iter().copied()),
-                format_si(farads, Unit::Farad),
-                pin_list(cx, &[pin]),
-            ))
-            .fact(
-                "capacitance a debug line may have",
-                format_si(limit, Unit::Farad),
-                cx.param_source(&META, "capacitance_max"),
-            )
-            .input("capacitance", farads)
-            .fix("no capacitor on the line: 22 to 100 Ω in series against ringing, an ESD array of a few pF against discharges")
-            .build(),
-    )
+    cx.finding(&META)
+        .pins(pins.iter().copied())
+        .related_parts(parts.iter().copied())
+        .related_nets(line.nets.iter().copied())
+        .message(format!(
+            "{} ({}) on the programming line {}: it rounds the edges of the programmer, which then connects only slowly or not at all",
+            designators(cx, parts.iter().copied()),
+            format_si(line.farads, Unit::Farad),
+            pin_list(cx, &pins),
+        ))
+        .fact(
+            "capacitance a debug line may have",
+            format_si(limit, Unit::Farad),
+            cx.param_source(&META, "capacitance_max"),
+        )
+        .input("capacitance", line.farads)
+        .fix("no capacitor on the line: 22 to 100 Ω in series against ringing, an ESD array of a few pF against discharges")
+        .build()
 }
 
 /// The reset inputs with a capacitor straight on the pin that the part data wants behind a resistor
@@ -246,7 +290,7 @@ inventory::submit!(Registered(&Dbg28));
 
 #[cfg(test)]
 mod tests {
-    use super::icsp_pin;
+    use super::{icsp_pin, is_icsp_reset};
 
     #[test]
     fn slow_debug_lines() {
@@ -258,6 +302,14 @@ mod tests {
             ["DBG-28:pin U1.4", "DBG-28:pin U3.3", "DBG-28:pin U3.5"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn one_capacitor_on_a_chain() {
+        // C1 is on TCK of U1 and U2. Right: C2 and C3 on PGED1 and PGEC1 of U8, which a sensor connector takes out
+        // without MCLR; the programmer is on PGED2 and PGEC2
+        let found = crate::testing::fingerprints(&super::Dbg28, "dbg-28_shared_debug_lines");
+        assert_eq!(found, ["DBG-28:pin U1.3|pin U2.3"], "{found:?}");
     }
 
     #[test]
@@ -278,5 +330,7 @@ mod tests {
         ] {
             assert_eq!(icsp_pin(name), port, "{name}");
         }
+        assert!(is_icsp_reset("~{MCLR}/VPP/RE3"));
+        assert!(!is_icsp_reset("RE3"));
     }
 }
