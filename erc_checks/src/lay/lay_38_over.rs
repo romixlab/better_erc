@@ -3,7 +3,7 @@
 use crate::Ctx;
 use crate::libraries::ModelFile;
 use erc_model::PartId;
-use erc_model::layout::{Footprint, LayerKind, Layout};
+use erc_model::layout::{Footprint, Layout};
 
 /// What a part may have under its body
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
