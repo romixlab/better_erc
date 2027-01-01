@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.
+- The reason why a check did not run has no Markdown links any more.
 
 ## [0.38.0] - 2027-01-01
 

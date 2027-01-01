@@ -320,3 +320,21 @@ fn pdf_connectivity() {
             .all(|f| f.confidence == Confidence::Estimate)
     );
 }
+
+/// A terminal shows the hint as it is
+#[test]
+fn hints_have_no_markdown_links() {
+    let report = run(&import("bom-10_values").design, &RunOptions::default()).unwrap();
+    let hints: Vec<&str> = report
+        .checks
+        .iter()
+        .filter_map(|c| match &c.status {
+            Status::NotRun(n) => Some(n.hint.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert!(!hints.is_empty());
+    for hint in hints {
+        assert!(!hint.contains("]("), "{hint}");
+    }
+}
