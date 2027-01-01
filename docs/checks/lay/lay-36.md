@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The surface-mount pads of fitted parts, and the mask and paste layers over them.

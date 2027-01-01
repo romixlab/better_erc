@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The protection parts on lines that leave the board, and the order of the parts along the track from the connector.

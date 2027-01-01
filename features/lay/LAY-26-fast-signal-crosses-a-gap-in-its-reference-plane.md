@@ -12,5 +12,3 @@ related:
 ---
 
 Missing: a track that leaves its plane for good, such as at the edge of the plane.
-
-The example for the checks LAY-27 to LAY-47: it takes the nets from `Ctx::fast_nets`, the geometry from `Ctx::copper`, and leaves a net out with a note where a zone has no current fill.

@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The clocks and other fast nets (`NET-37`), and the lines between a connector and its filter or protection, outwards.

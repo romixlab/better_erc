@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The fast nets of the board (`NET-37`), the way of each from its driver to its loads, and the plane beside every stretch of it.

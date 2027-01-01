@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The exposed pads of power packages, and the vias in and beside them.

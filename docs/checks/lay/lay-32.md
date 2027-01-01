@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The feedback, current-sense and other high-impedance tracks of each converter, and the copper of its switch node and inductor.

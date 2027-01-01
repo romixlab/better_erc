@@ -62,6 +62,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:3081d2709dccc46e
 ```
 
-LIB-9 also fires on the test schematics of other checks: `lay-19_codes_listed`, `lay-19_look_alikes`, `lay-3_uneven_courtyards`, `lay-6_hidden_marks`, `lib-16_pin_maps`, `lib-16_pins_and_pads`, `lib-18_mirrored_footprint`, `lib-22_missing_model`, `lib-23_model_off_courtyard`, `lib-24_bare_pad`, `lib-25_scaled_model`, `lib-26_inch_model`, `lib-27_turned_model`, `lib-28_no_model_shown`, `lib-8_chip_pads`, `test-7_tall_parts`.
+LIB-9 also fires on the test schematics of other checks: `lay-19_codes_listed`, `lay-19_look_alikes`, `lay-26_split_planes`, `lay-3_uneven_courtyards`, `lay-6_hidden_marks`, `lib-16_pin_maps`, `lib-16_pins_and_pads`, `lib-18_mirrored_footprint`, `lib-22_missing_model`, `lib-23_model_off_courtyard`, `lib-24_bare_pad`, `lib-25_scaled_model`, `lib-26_inch_model`, `lib-27_turned_model`, `lib-28_no_model_shown`, `lib-8_chip_pads`, `test-7_tall_parts`.
 
 <!-- berc:generated-end -->

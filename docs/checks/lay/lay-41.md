@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The fast nets (`NET-37`) and the edge of the plane beside each stretch of them.

@@ -10,7 +10,7 @@ use erc_model::layout::{LayerRole, PadId, Pt, Track};
 use std::collections::BTreeMap;
 
 /// Two tracks run along each other up to this angle between them, as its sine: 15°
-const PARALLEL_SINE: f64 = 0.26;
+pub(super) const PARALLEL_SINE: f64 = 0.26;
 
 /// The pitch of the places looked at along a track, nm
 const PITCH_NM: f64 = 200_000.0;
@@ -54,20 +54,21 @@ pub struct Loop {
 }
 
 /// A point and the direction of a track there
-struct Spot {
-    at: Pt,
-    dir: (f64, f64),
+pub(super) struct Spot {
+    pub at: Pt,
+    pub dir: (f64, f64),
     /// The length it stands for, nm
-    share: f64,
+    pub share: f64,
 }
 
-fn direction(s: Segment) -> Option<(f64, f64)> {
+pub(super) fn direction(s: Segment) -> Option<(f64, f64)> {
     let length = distance(s.a, s.b);
     let d = |a: i64, b: i64| (b - a) as f64 / length;
     (length > 0.0).then(|| (d(s.a.x, s.b.x), d(s.a.y, s.b.y)))
 }
 
-fn spots(track: &Track) -> Vec<Spot> {
+/// The places looked at along a track, each in the middle of its share
+pub(super) fn spots(track: &Track) -> Vec<Spot> {
     let points = Copper::track(track).points;
     let mut out = Vec::new();
     for pair in points.windows(2) {

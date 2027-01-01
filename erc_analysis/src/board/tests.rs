@@ -2,7 +2,7 @@
 //! 1.0 mm below that, bottom at 0.2 mm below that
 
 use super::NM_PER_MM;
-use super::graph::BoardCopper;
+use super::graph::{BoardCopper, Node};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
 use erc_model::layout::*;
@@ -383,4 +383,59 @@ fn what_joins_a_pad_and_a_loop() {
     assert!(near(around.length, 28.0 * NM_PER_MM), "{around:?}");
     let held = copper.copper_around(net(GND), layer(1).role, pt_mm(30.0, 20.0), 5.0 * NM_PER_MM);
     assert!((held - 78.5).abs() < 2.0, "{held} mm²");
+}
+
+#[test]
+fn from_a_pad_to_a_via_or_a_pour() {
+    let mut b = board();
+    let by_track = pad(&mut b, GND, 0, (10.0, 10.0));
+    track(&mut b, GND, 0, &[(10.0, 10.0), (16.0, 10.0), (16.0, 14.0)]);
+    track(&mut b, GND, 0, &[(10.0, 10.0), (5.0, 10.0)]);
+    via(&mut b, GND, (16.0, 14.0));
+    let at_via = pad(&mut b, GND, 0, (30.0, 10.0));
+    via(&mut b, GND, (30.2, 10.0));
+    let alone = pad(&mut b, SIG, 0, (40.0, 30.0));
+    track(&mut b, SIG, 0, &[(40.0, 30.0), (45.0, 30.0)]);
+    let copper = BoardCopper::of(&b);
+    let far = copper.to_spread(by_track).unwrap();
+    assert_eq!(far.node, Node::Via(0));
+    // Up to half a millimetre of it lies in the pad and the via
+    let length = far.length / NM_PER_MM;
+    assert!((9.0..=10.0).contains(&length), "{far:?}");
+    let near = copper.to_spread(at_via).unwrap();
+    assert_eq!((near.node, near.length), (Node::Via(1), 0.0));
+    assert_eq!(copper.to_spread(alone), None);
+}
+
+#[test]
+fn tracks_over_each_other() {
+    let within = 0.5 * NM_PER_MM;
+    // On the bottom and on the layer 0.2 mm above it for 10 mm, then away
+    let crossing = |shield: bool| {
+        let mut b = board();
+        pad(&mut b, SIG, 3, (5.0, 5.0));
+        track(&mut b, SIG, 3, &[(5.0, 5.0), (35.0, 5.0)]);
+        track(&mut b, OTHER, 2, &[(10.0, 5.2), (20.0, 5.2), (20.0, 15.0)]);
+        // Far above, past the 1.0 mm in the middle
+        track(&mut b, OTHER, 1, &[(5.0, 5.0), (35.0, 5.0)]);
+        if shield {
+            plane(&mut b, GND, 2, (0.0, 0.0), (60.0, 5.1));
+            b.tracks.retain(|t| t.layer != layer(2));
+        }
+        b
+    };
+    let b = crossing(false);
+    let copper = BoardCopper::of(&b);
+    let found = copper.stacked(net(SIG), within);
+    let [one] = &found[..] else {
+        panic!("{found:?}")
+    };
+    assert_eq!((one.net, one.layers), ("OTHER", [layer(3).role, layer(2).role]));
+    assert!(near(one.gap, 0.2 * NM_PER_MM), "{one:?}");
+    assert!((one.length / NM_PER_MM - 10.0).abs() < 1.6, "{one:?}");
+    // 1.235 mm through the board to the next one: near enough with a wider look, and behind a plane never
+    let wide = 1.3 * NM_PER_MM;
+    assert_eq!(copper.stacked(net(SIG), wide).len(), 2);
+    let b = crossing(true);
+    assert!(BoardCopper::of(&b).stacked(net(SIG), wide).is_empty());
 }

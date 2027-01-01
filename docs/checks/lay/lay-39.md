@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The connectors with a side entry, the way their opening points, and the board edge.

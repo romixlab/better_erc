@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The BGA and chip-scale packages, and the parts on the other side of the board under them.

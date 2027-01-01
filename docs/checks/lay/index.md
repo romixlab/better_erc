@@ -45,5 +45,27 @@ References used throughout:
 | [`LAY-23` Silk over pads, text too small, bottom text not mirrored](lay-23.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-24` Fab notes without stackup, impedance or IPC-356 netlist](lay-24.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LAY-25` Hot part next to a sensitive one](lay-25.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LAY-26` Fast signal crosses a gap in its reference plane](lay-26.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LAY-27` Fast signal changes its reference plane without a return via](lay-27.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-28` Differential pair skewed, uncoupled or uneven](lay-28.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-29` Bus lines of unequal length](lay-29.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-30` Protection part far from its connector or after the branch](lay-30.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-31` Hot loop of a converter too large](lay-31.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-32` Feedback or sense track far from its pin or beside the switch node](lay-32.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-33` Exposed pad without enough thermal vias](lay-33.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-34` Open via in a solder pad](lay-34.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-35` Small part with uneven copper on its two pads](lay-35.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-36` Pad without a mask opening or paste](lay-36.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-37` Board feature below the fab's limits](lay-37.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-38` Part bodies overlap or hang over a cutout](lay-38.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-39` Connector faces into the board](lay-39.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-40` Part, via or copper step in a flex bend](lay-40.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-41` Fast track along the edge of its plane](lay-41.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-42` Clock beside a line that leaves the board](lay-42.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-43` Series or filter part at the wrong end of its line](lay-43.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-44` Long fast line without termination](lay-44.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-45` Stub on a fast net](lay-45.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-46` Hole does not fit the lead](lay-46.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-47` Part opposite a BGA](lay-47.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
 
 <!-- berc:checks-end -->
