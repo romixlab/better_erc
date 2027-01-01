@@ -4,20 +4,20 @@ fp FRAME1 gfx Edge.Cuts width 0.1 line 100,125 100,100
 fp FRAME1 gfx Edge.Cuts width 0.1 line 140,100 140,125
 fp FRAME1 gfx Edge.Cuts width 0.1 line 140,125 100,125
 fp FRAME1 lib Fixture:Board_40x25mm value Board side front at 100,100 rot 0 board_only exclude_from_pos_files exclude_from_bom
-fp FRAME1 text F.Fab Board at 120,96 size 1
-fp FRAME1 text F.Fab FRAME1 at 120,98 size 1
+fp FRAME1 text F.Fab Board at 120,96 size 1 stroke 0.15
+fp FRAME1 text F.Fab FRAME1 at 120,98 size 1 stroke 0.15
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 120,123 rot 90 mount through_hole
-fp J1 text F.Fab Conn_01x02 at 122.5,123 size 1
-fp J1 text F.SilkS J1 at 117.5,123 size 1
+fp J1 text F.Fab Conn_01x02 at 122.5,123 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 117.5,123 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 103.225,112 rot 0 mount smd
-fp R1 text F.Fab 10k at 103.225,114.5 size 1
-fp R1 text F.SilkS R1 at 103.225,109.5 size 1
+fp R1 text F.Fab 10k at 103.225,114.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 103.225,109.5 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 136.775,112 rot 0 mount smd
-fp R2 text F.Fab 10k at 136.775,114.5 size 1
-fp R2 text F.SilkS R2 at 136.775,109.5 size 1
+fp R2 text F.Fab 10k at 136.775,114.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 136.775,109.5 size 1 stroke 0.15
 fp U1 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 120,105 rot 0 mount smd
-fp U1 text F.Fab IC8 at 120,107.5 size 1
-fp U1 text F.SilkS U1 at 120,102.5 size 1
+fp U1 text F.Fab IC8 at 120,107.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 120,102.5 size 1 stroke 0.15
 layer 0 F.Cu signal
 layer 31 B.Cu signal
 layer 37 F.SilkS user user F.Silkscreen
@@ -166,4 +166,4 @@ symbol Fixture:IC8 pin 6 unit 1 body 1 name IO5 type passive style line
 symbol Fixture:IC8 pin 7 unit 1 body 1 name IO6 type passive style line
 symbol Fixture:IC8 pin 8 unit 1 body 1 name GND type passive style line
 symbol Fixture:IC8 units 1
-text F.SilkS "Widget rev B, May 2026" at 120,115 size 1
+text F.SilkS "Widget rev B, May 2026" at 120,115 size 1 stroke 0.15

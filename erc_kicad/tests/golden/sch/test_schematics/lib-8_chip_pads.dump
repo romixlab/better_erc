@@ -1,52 +1,52 @@
 board lib-8_chip_pads
 fp C1 gfx F.CrtYd width 0.05 rect 126,98 134,102
 fp C1 lib Fixture:C_0402_WidePads value 100nF side front at 130,100 rot 0 mount smd
-fp C1 text F.Fab 100nF at 130,100 size 1
-fp C1 text F.SilkS C1 at 130,100 size 1
+fp C1 text F.Fab 100nF at 130,100 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 130,100 size 1 stroke 0.15
 fp C2 gfx F.CrtYd width 0.05 rect 141,98 149,102
 fp C2 lib Fixture:C_0402_UnevenPads value 100nF side front at 145,100 rot 0 mount smd
-fp C2 text F.Fab 100nF at 145,100 size 1
-fp C2 text F.SilkS C2 at 145,100 size 1
+fp C2 text F.Fab 100nF at 145,100 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 145,100 size 1 stroke 0.15
 fp C3 gfx B.CrtYd width 0.05 rect 96,128 104,132
 fp C3 lib Fixture:C_0402_Upright value 100nF side back at 100,130 rot 0 mount smd
-fp C3 text B.Fab 100nF at 100,130 size 1
-fp C3 text B.SilkS C3 at 100,130 size 1
+fp C3 text B.Fab 100nF at 100,130 size 1 stroke 0.15
+fp C3 text B.SilkS C3 at 100,130 size 1 stroke 0.15
 fp D1 gfx F.CrtYd width 0.05 rect 96,113 104,117
 fp D1 lib Fixture:D_0805_PadsApart value DIODE side front at 100,115 rot 0 mount smd
-fp D1 text F.Fab DIODE at 100,115 size 1
-fp D1 text F.SilkS D1 at 100,115 size 1
+fp D1 text F.Fab DIODE at 100,115 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,115 size 1 stroke 0.15
 fp FB1 gfx F.CrtYd width 0.05 rect 111,128 119,132
 fp FB1 lib Fixture:L_0603_TurnedPads value 600R side front at 115,130 rot 0 mount smd
-fp FB1 text F.Fab 600R at 115,130 size 1
-fp FB1 text F.SilkS FB1 at 115,130 size 1
+fp FB1 text F.Fab 600R at 115,130 size 1 stroke 0.15
+fp FB1 text F.SilkS FB1 at 115,130 size 1 stroke 0.15
 fp R1 gfx F.CrtYd width 0.05 rect 96,98 104,102
 fp R1 lib Fixture:R_0603_ShortToe value 10k side front at 100,100 rot 0 mount smd
-fp R1 text F.Fab 10k at 100,100 size 1
-fp R1 text F.SilkS R1 at 100,100 size 1
+fp R1 text F.Fab 10k at 100,100 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 100,100 size 1 stroke 0.15
 fp R2 gfx F.CrtYd width 0.05 rect 111,98 119,102
 fp R2 lib Fixture:R_1206_PadsUnderBody value 10k side front at 115,100 rot 0 mount smd
-fp R2 text F.Fab 10k at 115,100 size 1
-fp R2 text F.SilkS R2 at 115,100 size 1
+fp R2 text F.Fab 10k at 115,100 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 115,100 size 1 stroke 0.15
 fp R3 gfx F.CrtYd width 0.05 rect 126,113 134,117
 fp R3 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 130,115 rot 0 mount smd
-fp R3 text F.Fab 10k at 130,115 size 1
-fp R3 text F.SilkS R3 at 130,115 size 1
+fp R3 text F.Fab 10k at 130,115 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 130,115 size 1 stroke 0.15
 fp R4 gfx F.CrtYd width 0.05 rect 141,113 149,117
 fp R4 lib Resistor_SMD:R_2512_6332Metric value 1R side front at 145,115 rot 0 mount smd
-fp R4 text F.Fab 1R at 145,115 size 1
-fp R4 text F.SilkS R4 at 145,115 size 1
+fp R4 text F.Fab 1R at 145,115 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 145,115 size 1 stroke 0.15
 fp R5 gfx F.CrtYd width 0.05 rect 126,128 134,132
 fp R5 lib Fixture:R_2512_SplitPad value 1R side front at 130,130 rot 0 mount smd
-fp R5 text F.Fab 1R at 130,130 size 1
-fp R5 text F.SilkS R5 at 130,130 size 1
+fp R5 text F.Fab 1R at 130,130 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 130,130 size 1 stroke 0.15
 fp R6 gfx F.CrtYd width 0.05 rect 141,128 149,132
 fp R6 lib Fixture:R_OwnShape value 10k side front at 145,130 rot 0 mount smd
-fp R6 text F.Fab 10k at 145,130 size 1
-fp R6 text F.SilkS R6 at 145,130 size 1
+fp R6 text F.Fab 10k at 145,130 size 1 stroke 0.15
+fp R6 text F.SilkS R6 at 145,130 size 1 stroke 0.15
 fp R7 gfx F.CrtYd width 0.05 rect 111,113 119,117
 fp R7 lib Fixture:R_ShortToe value 10k side front at 115,115 rot 0 mount smd
-fp R7 text F.Fab 10k at 115,115 size 1
-fp R7 text F.SilkS R7 at 115,115 size 1
+fp R7 text F.Fab 10k at 115,115 size 1 stroke 0.15
+fp R7 text F.SilkS R7 at 115,115 size 1 stroke 0.15
 layout file lib-8_chip_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(C1-Pad1) class = Default @ sch lib-8_chip_pads.kicad_sch note "effective net class"
 net unconnected-(C1-Pad1) kind unconnected

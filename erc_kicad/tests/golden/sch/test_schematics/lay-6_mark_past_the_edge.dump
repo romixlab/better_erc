@@ -2,13 +2,13 @@ board lay-6_mark_past_the_edge
 fp D1 gfx F.Fab width 0.12 poly 99.1,99.1 101.4,99.1 101.4,100.9 98.6,100.9 98.6,99.6
 fp D1 gfx F.SilkS width 0.12 line 96.5,99.4 96.5,100.6
 fp D1 lib Fixture:D_SOD-123_Far_Bar value SCHOTTKY side front at 100,100 rot 0 mount smd
-fp D1 text F.Fab SCHOTTKY at 100,102.5 size 1
-fp D1 text F.SilkS D1 at 100,97.5 size 1
+fp D1 text F.Fab SCHOTTKY at 100,102.5 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,97.5 size 1 stroke 0.15
 fp D2 gfx F.Fab width 0.12 poly 114.1,99.1 116.4,99.1 116.4,100.9 113.6,100.9 113.6,99.6
 fp D2 gfx F.SilkS width 0.12 line 111.5,99.4 111.5,100.6
 fp D2 lib Fixture:D_SOD-123_Far_Bar value SCHOTTKY side front at 115,100 rot 0 mount smd
-fp D2 text F.Fab SCHOTTKY at 115,102.5 size 1
-fp D2 text F.SilkS D2 at 115,97.5 size 1
+fp D2 text F.Fab SCHOTTKY at 115,102.5 size 1 stroke 0.15
+fp D2 text F.SilkS D2 at 115,97.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 97.5,90 125,110
 label / local IN at 30.48,50.8 net /IN
 label / local IN at 81.28,50.8 net /IN

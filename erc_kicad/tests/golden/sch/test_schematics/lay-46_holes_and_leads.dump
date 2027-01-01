@@ -1,0 +1,207 @@
+board lay-46_holes_and_leads
+fp J1 gfx F.CrtYd width 0.05 rect 107.25,107.25 117.83,112.75
+fp J1 gfx F.SilkS width 0.12 rect 107.4,107.4 117.68,112.6
+fp J1 lib Fixture:Terminal_Hole1.5mm value TERMINAL side front at 110,110 rot 0 path /1a460000-0000-4000-8000-000000000002 mount through_hole
+fp J1 model ${KIPRJMOD}/Fixture.3dshapes/pins_1.3mm.step
+fp J1 text F.Fab TERMINAL at 112.54,114 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 112.54,106 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 127.25,107.25 137.83,112.75
+fp J2 gfx F.SilkS width 0.12 rect 127.4,107.4 137.68,112.6
+fp J2 lib Fixture:Terminal_Hole2.0mm value TERMINAL side front at 130,110 rot 0 path /1a460000-0000-4000-8000-000000000009 mount through_hole
+fp J2 model ${KIPRJMOD}/Fixture.3dshapes/pins_1.3mm.step
+fp J2 text F.Fab TERMINAL at 132.54,114 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 132.54,106 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 147.25,107.25 157.83,112.75
+fp J3 gfx F.SilkS width 0.12 rect 147.4,107.4 157.68,112.6
+fp J3 lib Fixture:Terminal_ThinPins value TERMINAL side front at 150,110 rot 0 path /1a460000-0000-4000-8000-000000000016 mount through_hole
+fp J3 model ${KIPRJMOD}/Fixture.3dshapes/pins_0.5mm.step
+fp J3 text F.Fab TERMINAL at 152.54,114 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 152.54,106 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 107.25,127.25 117.83,132.75
+fp J4 gfx F.SilkS width 0.12 rect 107.4,127.4 117.68,132.6
+fp J4 lib Fixture:Terminal_ShortPins value TERMINAL side front at 110,130 rot 0 path /1a460000-0000-4000-8000-000000000023 mount through_hole
+fp J4 model ${KIPRJMOD}/Fixture.3dshapes/pins_short.step
+fp J4 text F.Fab TERMINAL at 112.54,134 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 112.54,126 size 1 stroke 0.15
+fp J5 gfx F.CrtYd width 0.05 rect 127.25,127.25 137.83,132.75
+fp J5 gfx F.SilkS width 0.12 rect 127.4,127.4 137.68,132.6
+fp J5 lib Fixture:Terminal_NoModel value TERMINAL side front at 130,130 rot 0 path /1a460000-0000-4000-8000-000000000030 mount through_hole
+fp J5 model ${KIPRJMOD}/Fixture.3dshapes/missing.step
+fp J5 text F.Fab TERMINAL at 132.54,134 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 132.54,126 size 1 stroke 0.15
+fp J6 gfx F.CrtYd width 0.05 rect 147.25,127.25 157.83,132.75
+fp J6 gfx F.SilkS width 0.12 rect 147.4,127.4 157.68,132.6
+fp J6 lib Fixture:Terminal_SunkBody value TERMINAL side front at 150,130 rot 0 path /1a460000-0000-4000-8000-000000000037 mount through_hole
+fp J6 model ${KIPRJMOD}/Fixture.3dshapes/sunk_body.step
+fp J6 text F.Fab TERMINAL at 152.54,134 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 152.54,126 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 line 100,100 165,100
+gfx Edge.Cuts width 0.1 line 100,140 100,100
+gfx Edge.Cuts width 0.1 line 165,100 165,140
+gfx Edge.Cuts width 0.1 line 165,140 100,140
+label / local A at 48.26,50.8 net /A
+label / local A at 48.26,86.36 net /A
+label / local A at 99.06,50.8 net /A
+label / local A at 99.06,86.36 net /A
+label / local A at 149.86,50.8 net /A
+label / local A at 200.66,50.8 net /A
+label / local B at 48.26,53.34 net /B
+label / local B at 48.26,88.9 net /B
+label / local B at 99.06,53.34 net /B
+label / local B at 99.06,88.9 net /B
+label / local B at 149.86,53.34 net /B
+label / local B at 200.66,53.34 net /B
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-46_holes_and_leads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
+net /A class = Default @ sch lay-46_holes_and_leads.kicad_sch note "effective net class"
+net /A kind named
+net /B class = Default @ sch lay-46_holes_and_leads.kicad_sch note "effective net class"
+net /B kind named
+pad J1 1 kind thru_hole shape rect at 110,110 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /A
+pad J1 2 kind thru_hole shape circle at 115.08,110 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /B
+pad J2 1 kind thru_hole shape rect at 130,110 rot 0 size 3.2,3.2 drill 2,2 layers *.Cu,*.Mask net /A
+pad J2 2 kind thru_hole shape circle at 135.08,110 rot 0 size 3.2,3.2 drill 2,2 layers *.Cu,*.Mask net /B
+pad J3 1 kind thru_hole shape rect at 150,110 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /A
+pad J3 2 kind thru_hole shape circle at 155.08,110 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /B
+pad J4 1 kind thru_hole shape rect at 110,130 rot 0 size 2.2,2.2 drill 1,1 layers *.Cu,*.Mask net /A
+pad J4 2 kind thru_hole shape circle at 115.08,130 rot 0 size 2.2,2.2 drill 1,1 layers *.Cu,*.Mask net /B
+pad J5 1 kind thru_hole shape rect at 130,130 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /A
+pad J5 2 kind thru_hole shape circle at 135.08,130 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /B
+pad J6 1 kind thru_hole shape rect at 150,130 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /A
+pad J6 2 kind thru_hole shape circle at 155.08,130 rot 0 size 2.7,2.7 drill 1.5,1.5 layers *.Cu,*.Mask net /B
+part J1 field Footprint = Fixture:Terminal_Hole1.5mm @ sch lay-46_holes_and_leads.kicad_sch
+part J1 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J1 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J1 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J1 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000002 line 44 at 63.5,50.8 rot 0
+part J1 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:Terminal_Hole2.0mm @ sch lay-46_holes_and_leads.kicad_sch
+part J2 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J2 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J2 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J2 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000009 line 51 at 114.3,50.8 rot 0
+part J2 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:Terminal_ThinPins @ sch lay-46_holes_and_leads.kicad_sch
+part J3 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J3 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J3 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J3 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000016 line 58 at 165.1,50.8 rot 0
+part J3 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+part J4 field Footprint = Fixture:Terminal_ShortPins @ sch lay-46_holes_and_leads.kicad_sch
+part J4 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J4 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J4 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J4 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000023 line 65 at 215.9,50.8 rot 0
+part J4 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+part J5 field Footprint = Fixture:Terminal_NoModel @ sch lay-46_holes_and_leads.kicad_sch
+part J5 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J5 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J5 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J5 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000030 line 72 at 63.5,86.36 rot 0
+part J5 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+part J6 field Footprint = Fixture:Terminal_SunkBody @ sch lay-46_holes_and_leads.kicad_sch
+part J6 field Value = TERMINAL @ sch lay-46_holes_and_leads.kicad_sch
+part J6 flag dnp = no @ sch lay-46_holes_and_leads.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lay-46_holes_and_leads.kicad_sch
+part J6 flag in_bom = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J6 flag on_board = yes @ sch lay-46_holes_and_leads.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 1a460000-0000-4000-8000-000000000037 line 79 at 114.3,86.36 rot 0
+part J6 value = text TERMINAL @ sch lay-46_holes_and_leads.kicad_sch note "from the Value field"
+pcbnet /A
+pcbnet /B
+pin J1 1 name Pin_1 unit 1 net /A
+pin J1 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /B
+pin J1 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /A
+pin J2 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /B
+pin J2 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /A
+pin J3 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /B
+pin J3 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /A
+pin J4 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /B
+pin J4 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /A
+pin J5 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /B
+pin J5 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /A
+pin J6 1 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /B
+pin J6 2 type = passive @ sch lay-46_holes_and_leads.kicad_sch
+setup pad_to_mask_clearance 0
+sheet / name "" file lay-46_holes_and_leads.kicad_sch uuid /
+source file lay-46_holes_and_leads.kicad_pcb
+source file lay-46_holes_and_leads.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ca407a089d8d2bf6
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+track B.Cu 105,115 105,125 width 0.5 net /A
+track B.Cu 105,125 110,130 width 0.5 net /A
+track B.Cu 110,110 105,115 width 0.5 net /A
+track B.Cu 110,110 113,106 width 0.5 net /A
+track B.Cu 110,130 113,126 width 0.5 net /A
+track B.Cu 113,106 127,106 width 0.5 net /A
+track B.Cu 113,126 127,126 width 0.5 net /A
+track B.Cu 127,106 130,110 width 0.5 net /A
+track B.Cu 127,126 130,130 width 0.5 net /A
+track B.Cu 130,110 133,106 width 0.5 net /A
+track B.Cu 130,130 133,126 width 0.5 net /A
+track B.Cu 133,106 147,106 width 0.5 net /A
+track B.Cu 133,126 147,126 width 0.5 net /A
+track B.Cu 147,106 150,110 width 0.5 net /A
+track B.Cu 147,126 150,130 width 0.5 net /A
+track F.Cu 115.08,110 118,114 width 0.5 net /B
+track F.Cu 115.08,130 118,134 width 0.5 net /B
+track F.Cu 118,114 132,114 width 0.5 net /B
+track F.Cu 118,134 132,134 width 0.5 net /B
+track F.Cu 132,114 135.08,110 width 0.5 net /B
+track F.Cu 132,134 135.08,130 width 0.5 net /B
+track F.Cu 135.08,110 138,114 width 0.5 net /B
+track F.Cu 135.08,130 138,134 width 0.5 net /B
+track F.Cu 138,114 152,114 width 0.5 net /B
+track F.Cu 138,134 152,134 width 0.5 net /B
+track F.Cu 152,114 155.08,110 width 0.5 net /B
+track F.Cu 152,134 155.08,130 width 0.5 net /B
+track F.Cu 155.08,110 160,115 width 0.5 net /B
+track F.Cu 160,115 160,125 width 0.5 net /B
+track F.Cu 160,125 155.08,130 width 0.5 net /B

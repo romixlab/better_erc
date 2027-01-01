@@ -1,19 +1,19 @@
 board lay-25_hot_diode
 fp D1 lib Diode_SMD:D_SOD-323 value CUS15S40 side front at 100,100 rot 0 mount smd
-fp D1 text F.Fab CUS15S40 at 100,102.5 size 1
-fp D1 text F.SilkS D1 at 100,97.5 size 1
+fp D1 text F.Fab CUS15S40 at 100,102.5 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 100,97.5 size 1 stroke 0.15
 fp J1 lib Fixture:Pads value Supply side front at 90,120 rot 0 mount smd
-fp J1 text F.Fab Supply at 90,122.5 size 1
-fp J1 text F.SilkS J1 at 90,117.5 size 1
+fp J1 text F.Fab Supply at 90,122.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 90,117.5 size 1 stroke 0.15
 fp U1 lib Package_TO_SOT_SMD:SOT-23-5 value AP2112K-3.3TRG1 side front at 140,120 rot 0 mount smd
-fp U1 text F.Fab AP2112K-3.3TRG1 at 140,122.5 size 1
-fp U1 text F.SilkS U1 at 140,117.5 size 1
+fp U1 text F.Fab AP2112K-3.3TRG1 at 140,122.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 140,117.5 size 1 stroke 0.15
 fp U2 lib Fixture:Pads value Sensor side front at 106,100 rot 0 mount smd
-fp U2 text F.Fab Sensor at 106,102.5 size 1
-fp U2 text F.SilkS U2 at 106,97.5 size 1
+fp U2 text F.Fab Sensor at 106,102.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 106,97.5 size 1 stroke 0.15
 fp Y1 lib Fixture:Pads value 8MHz side front at 100,120 rot 0 mount smd
-fp Y1 text F.Fab 8MHz at 100,122.5 size 1
-fp Y1 text F.SilkS Y1 at 100,117.5 size 1
+fp Y1 text F.Fab 8MHz at 100,122.5 size 1 stroke 0.15
+fp Y1 text F.SilkS Y1 at 100,117.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 80,80 160,140
 label / local +3V3 at 132.08,50.8 net /+3V3
 label / local +3V3 at 182.88,43.18 net /+3V3

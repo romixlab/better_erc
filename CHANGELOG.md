@@ -20,15 +20,19 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
 - LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
-- LAY-10 also reports paste openings too small for the stencil, by area ratio and aspect ratio (LAY-10).
+- LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
+- LAY-27 and LAY-41 report the lines of a bus once; LAY-27 lists missing capacitors as candidates (LAY-27, LAY-41).
 - LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
 - LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
 - LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
+- LAY-28 warns past the limit of the standard, only suggests past a layout guide, and groups the pairs of a port (LAY-28).
+- LAY-29 judges by the timing or the clock of the bus; past a layout guide it only suggests (LAY-29).
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
+- LAY-38: light pipes, shield cans, heat sinks and modules may stand over parts; courtyard overlaps are one finding per side.
 - LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
 - LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
 - TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).

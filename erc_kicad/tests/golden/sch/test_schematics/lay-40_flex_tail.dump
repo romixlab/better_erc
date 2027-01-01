@@ -1,0 +1,154 @@
+board lay-40_flex_tail
+fp J1 lib Fixture:Flex_Pads_1x05 value Conn_01x05 side front at 104,100 rot 0 path /1a400000-0000-4000-8000-000000000002 mount smd
+fp J1 text F.Fab Conn_01x05 at 104,104 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 104,97 size 1 stroke 0.15
+fp J2 lib Fixture:Flex_Pads_1x05 value Conn_01x05 side front at 156,100 rot 0 path /1a400000-0000-4000-8000-000000000018 mount smd
+fp J2 text F.Fab Conn_01x05 at 156,104 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 156,97 size 1 stroke 0.15
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 120,103 rot 0 path /1a400000-0000-4000-8000-000000000013 mount smd
+fp R1 text F.Fab 33R at 120,107 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 120,100 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 160,120
+label / local GND at 58.42,60.96 net /GND
+label / local GND at 134.62,60.96 net /GND
+label / local OUT_A at 101.6,67.31 net /OUT_A
+label / local OUT_A at 134.62,58.42 net /OUT_A
+label / local SIG_A at 58.42,58.42 net /SIG_A
+label / local SIG_A at 101.6,59.69 net /SIG_A
+label / local SIG_B at 58.42,63.5 net /SIG_B
+label / local SIG_B at 134.62,63.5 net /SIG_B
+label / local SIG_C at 58.42,66.04 net /SIG_C
+label / local SIG_C at 134.62,66.04 net /SIG_C
+label / local SIG_D at 58.42,68.58 net /SIG_D
+label / local SIG_D at 134.62,68.58 net /SIG_D
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-40_flex_tail.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
+net /GND class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /GND kind named
+net /OUT_A class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /OUT_A kind named
+net /SIG_A class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /SIG_B class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /SIG_B kind named
+net /SIG_C class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /SIG_C kind named
+net /SIG_D class = Default @ sch lay-40_flex_tail.kicad_sch note "effective net class"
+net /SIG_D kind named
+pad J1 1 kind smd shape rect at 104,103 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_A
+pad J1 2 kind smd shape rect at 104,106 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad J1 3 kind smd shape rect at 104,109 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_B
+pad J1 4 kind smd shape rect at 104,111 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_C
+pad J1 5 kind smd shape rect at 104,117 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_D
+pad J2 1 kind smd shape rect at 156,103 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /OUT_A
+pad J2 2 kind smd shape rect at 156,106 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /GND
+pad J2 3 kind smd shape rect at 156,109 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_B
+pad J2 4 kind smd shape rect at 156,115 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_C
+pad J2 5 kind smd shape rect at 156,117 rot 0 size 2,0.8 layers F.Cu,F.Paste,F.Mask net /SIG_D
+pad R1 1 kind smd shape rect at 119.175,103 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /SIG_A
+pad R1 2 kind smd shape rect at 120.825,103 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /OUT_A
+part J1 field Footprint = Fixture:Flex_Pads_1x05 @ sch lay-40_flex_tail.kicad_sch
+part J1 field Value = Conn_01x05 @ sch lay-40_flex_tail.kicad_sch
+part J1 flag dnp = no @ sch lay-40_flex_tail.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-40_flex_tail.kicad_sch
+part J1 flag in_bom = yes @ sch lay-40_flex_tail.kicad_sch
+part J1 flag on_board = yes @ sch lay-40_flex_tail.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid 1a400000-0000-4000-8000-000000000002 line 33 at 63.5,63.5 rot 0
+part J1 value = text Conn_01x05 @ sch lay-40_flex_tail.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:Flex_Pads_1x05 @ sch lay-40_flex_tail.kicad_sch
+part J2 field Value = Conn_01x05 @ sch lay-40_flex_tail.kicad_sch
+part J2 flag dnp = no @ sch lay-40_flex_tail.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-40_flex_tail.kicad_sch
+part J2 flag in_bom = yes @ sch lay-40_flex_tail.kicad_sch
+part J2 flag on_board = yes @ sch lay-40_flex_tail.kicad_sch
+part J2 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J2 unit 1 sheet / uuid 1a400000-0000-4000-8000-000000000018 line 57 at 139.7,63.5 rot 0
+part J2 value = text Conn_01x05 @ sch lay-40_flex_tail.kicad_sch note "from the Value field"
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-40_flex_tail.kicad_sch
+part R1 field Value = 33R @ sch lay-40_flex_tail.kicad_sch
+part R1 flag dnp = no @ sch lay-40_flex_tail.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-40_flex_tail.kicad_sch
+part R1 flag in_bom = yes @ sch lay-40_flex_tail.kicad_sch
+part R1 flag on_board = yes @ sch lay-40_flex_tail.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1a400000-0000-4000-8000-000000000013 line 48 at 101.6,63.5 rot 0
+part R1 value = qty 33 ohm @ sch lay-40_flex_tail.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /OUT_A
+pcbnet /SIG_A
+pcbnet /SIG_B
+pcbnet /SIG_C
+pcbnet /SIG_D
+pin J1 1 name Pin_1 unit 1 net /SIG_A
+pin J1 1 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /SIG_B
+pin J1 3 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /SIG_C
+pin J1 4 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /SIG_D
+pin J1 5 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /OUT_A
+pin J2 1 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /SIG_B
+pin J2 3 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /SIG_C
+pin J2 4 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /SIG_D
+pin J2 5 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin R1 1 name "" unit 1 net /SIG_A
+pin R1 1 type = passive @ sch lay-40_flex_tail.kicad_sch
+pin R1 2 name "" unit 1 net /OUT_A
+pin R1 2 type = passive @ sch lay-40_flex_tail.kicad_sch
+sheet / name "" file lay-40_flex_tail.kicad_sch uuid /
+source file lay-40_flex_tail.kicad_pcb
+source file lay-40_flex_tail.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description "Generic connector"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 067b67a62f29719f
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 9aa6f26bf3560823
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+text F.SilkS "Flex tail rev A" at 134,119 size 1 stroke 0.15
+track B.Cu 120,106 150,106 width 0.3 net /GND
+track F.Cu 104,103 119.175,103 width 0.2 net /SIG_A
+track F.Cu 104,106 120,106 width 0.3 net /GND
+track F.Cu 104,109 120,109 width 0.2 net /SIG_B
+track F.Cu 104,111 118,111 width 0.2 net /SIG_C
+track F.Cu 104,117 156,117 width 0.2 net /SIG_D
+track F.Cu 118,111 122,115 width 0.2 net /SIG_C
+track F.Cu 120,109 152,109 width 0.4 net /SIG_B
+track F.Cu 120.825,103 156,103 width 0.2 net /OUT_A
+track F.Cu 122,115 156,115 width 0.2 net /SIG_C
+track F.Cu 150,106 156,106 width 0.3 net /GND
+track F.Cu 152,109 156,109 width 0.2 net /SIG_B
+via at 120,106 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 150,106 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND

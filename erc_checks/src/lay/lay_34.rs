@@ -270,10 +270,7 @@ fn finding(cx: &Ctx, layout: &Layout, stated_open: bool, g: &Group) -> Finding {
             format!("pads smaller than {} mm²", cx.param(&META, "area")),
             cx.param_source(&META, "area"),
         );
-    let start = format!(
-        "{}: {what}",
-        designators(cx, g.parts.iter().copied())
-    );
+    let start = format!("{}: {what}", designators(cx, g.parts.iter().copied()));
     if stated_open {
         return f
             .message(format!(

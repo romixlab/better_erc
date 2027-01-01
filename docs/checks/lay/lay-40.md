@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The bends and the stiffeners of a flexible board as the project file states them ([`[bends]` and `[stiffeners]`](../../project-file.md#say-where-a-flex-board-bends)), and the pads, vias and tracks in each bend.
+**Looks at.** The bends and the stiffeners of a flexible board as the project file states them ([`bends` and `stiffeners`](../../project-file.md#say-where-a-flex-board-bends)), and the pads, vias and tracks in each bend.
 
 **What it catches.** A part, a via or a stiffener in a bend, a track that changes its width or does not cross at a right angle there, and a bend radius too small for the thickness and the number of copper layers.
 

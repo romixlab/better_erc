@@ -2,38 +2,38 @@ board test-7_tall_parts
 fp J1 gfx F.CrtYd width 0.05 rect 107,108.25 113,111.75
 fp J1 lib Fixture:Hdr_Tall value HDR2 side front at 110,110 rot 0 mount smd
 fp J1 model ${KIPRJMOD}/Fixture.3dshapes/hdr_tall.step
-fp J1 text F.Fab HDR2 at 110,110 size 1
-fp J1 text F.SilkS J1 at 110,110 size 1
+fp J1 text F.Fab HDR2 at 110,110 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 110,110 size 1 stroke 0.15
 fp J2 gfx F.CrtYd width 0.05 rect 127,108.25 133,111.75
 fp J2 lib Fixture:Hdr value HDR2 side front at 130,110 rot 0 mount smd
 fp J2 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
-fp J2 text F.Fab HDR2 at 130,110 size 1
-fp J2 text F.SilkS J2 at 130,110 size 1
+fp J2 text F.Fab HDR2 at 130,110 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 130,110 size 1 stroke 0.15
 fp J3 gfx F.CrtYd width 0.05 rect 148.25,107 151.75,113
 fp J3 lib Fixture:Hdr_Tall value HDR2 side front at 150,110 rot 90 mount smd
 fp J3 model ${KIPRJMOD}/Fixture.3dshapes/hdr_tall.step
-fp J3 text F.Fab HDR2 at 150,110 size 1
-fp J3 text F.SilkS J3 at 150,110 size 1
+fp J3 text F.Fab HDR2 at 150,110 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 150,110 size 1 stroke 0.15
 fp J4 gfx B.CrtYd width 0.05 rect 167,108.25 173,111.75
 fp J4 lib Fixture:Hdr_Tall value HDR2 side back at 170,110 rot 0 mount smd
 fp J4 model ${KIPRJMOD}/Fixture.3dshapes/hdr_tall.step
-fp J4 text B.Fab HDR2 at 170,110 size 1
-fp J4 text B.SilkS J4 at 170,110 size 1
+fp J4 text B.Fab HDR2 at 170,110 size 1 stroke 0.15
+fp J4 text B.SilkS J4 at 170,110 size 1 stroke 0.15
 fp TP1 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 110,113 rot 0 exclude_from_pos_files exclude_from_bom
-fp TP1 text F.Fab TestPoint at 110,117 size 1
-fp TP1 text F.SilkS TP1 at 110,115.5 size 1
+fp TP1 text F.Fab TestPoint at 110,117 size 1 stroke 0.15
+fp TP1 text F.SilkS TP1 at 110,115.5 size 1 stroke 0.15
 fp TP2 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 130,113 rot 0 exclude_from_pos_files exclude_from_bom
-fp TP2 text F.Fab TestPoint at 130,117 size 1
-fp TP2 text F.SilkS TP2 at 130,115.5 size 1
+fp TP2 text F.Fab TestPoint at 130,117 size 1 stroke 0.15
+fp TP2 text F.SilkS TP2 at 130,115.5 size 1 stroke 0.15
 fp TP3 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 150,114.5 rot 0 exclude_from_pos_files exclude_from_bom
-fp TP3 text F.Fab TestPoint at 150,118.5 size 1
-fp TP3 text F.SilkS TP3 at 150,117 size 1
+fp TP3 text F.Fab TestPoint at 150,118.5 size 1 stroke 0.15
+fp TP3 text F.SilkS TP3 at 150,117 size 1 stroke 0.15
 fp TP4 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 116.5,110 rot 0 exclude_from_pos_files exclude_from_bom
-fp TP4 text F.Fab TestPoint at 116.5,114 size 1
-fp TP4 text F.SilkS TP4 at 116.5,112.5 size 1
+fp TP4 text F.Fab TestPoint at 116.5,114 size 1 stroke 0.15
+fp TP4 text F.SilkS TP4 at 116.5,112.5 size 1 stroke 0.15
 fp TP5 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 170,113 rot 0 exclude_from_pos_files exclude_from_bom
-fp TP5 text F.Fab TestPoint at 170,117 size 1
-fp TP5 text F.SilkS TP5 at 170,115.5 size 1
+fp TP5 text F.Fab TestPoint at 170,117 size 1 stroke 0.15
+fp TP5 text F.SilkS TP5 at 170,115.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 100,100 180,125
 label / local SIG1 at 25.4,101.6 net /SIG1
 label / local SIG2 at 50.8,101.6 net /SIG2

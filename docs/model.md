@@ -175,6 +175,7 @@ Where a zone has no fill, or an old one, the geometry never guesses. `planes` re
 - `iter` and `get` give a `FastNet`: its role (clock, pair or data), its link and the reason it counts. `FastNet::reason` is the text for a finding, `Ctx::fast_source` its source.
 - `pairs` and `pair_of` give the differential pairs. A pair with parts in series has one on each side of them.
 - `groups` are the lines that one clock or strobe samples, with that clock.
+- `bundle_of` tells what a net belongs to: its bus, else its pair, else the net alone. A check groups by it to say what is the same on all lines once.
 - `Link::limits` gives the impedance, the skew and the length an interface allows, each with the document it is from. A limit that no document at hand sets is `None`.
 
 `LAY-26` (`erc_checks/src/lay/lay_26.rs`) uses all of this and is the example to copy.

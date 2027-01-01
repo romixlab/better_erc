@@ -345,8 +345,8 @@ fn candidates(piece: &Piece) -> Vec<Pt> {
                 let y = top + (bottom - top) * cut / (CUTS + 1);
                 let mut crossed = geometry::crossings(corners, y);
                 crossed.sort_by(f64::total_cmp);
-                out.extend(crossed.chunks_exact(2).map(|x| {
-                    let middle = (x[0] + x[1]) / 2.0;
+                out.extend(crossed.as_chunks::<2>().0.iter().map(|[a, b]| {
+                    let middle = (a + b) / 2.0;
                     Pt::new(middle.round() as i64, y)
                 }));
             }

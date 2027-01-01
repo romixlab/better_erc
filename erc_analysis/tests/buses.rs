@@ -5,7 +5,7 @@ use erc_analysis::buses::{
     Inputs, Interface, InterfaceKind, Line, Member, MemberRole, Termination, Terminator, Told,
 };
 use erc_analysis::conduction::Conduction;
-use erc_analysis::fast::{FastNets, Group, Inputs as FastInputs};
+use erc_analysis::fast::{Bundle, FastNets, Group, Inputs as FastInputs, Link};
 use erc_analysis::pins::Pins;
 use erc_analysis::{Interfaces, PartClasses, Power, Values};
 use erc_model::part_data::McuPins;
@@ -980,4 +980,36 @@ fn groups_of_the_lines_to_an_ethernet_phy() {
     let reduced = ["/ETH_TX_EN", "/ETH_CRS_DV", "/ETH_REF_CLK"].map(str::to_owned);
     let found = named(&[data("TX", 2), data("RX", 2), reduced.to_vec()]);
     assert_eq!(found, [("ETH".to_owned(), 6, true)]);
+}
+
+#[test]
+fn the_lines_of_a_bus_are_one_bundle() {
+    const PHY: &str = "Interface_Ethernet:RTL8211F";
+    let names = [
+        "TXD0", "TXD1", "TXD2", "TXD3", "TXC", "TXCTL", "RXD0", "RXD1", "RXD2", "RXD3", "RXC",
+        "RXCTL",
+    ];
+    let nets = names.map(|name| format!("/ETH_{name}"));
+    let pins: Vec<(&str, &str)> = names
+        .into_iter()
+        .zip(nets.iter().map(String::as_str))
+        .collect();
+    let board = built(&[("U1", MCU, "STM32", &pins), ("U2", PHY, "RTL8211F", &pins)]);
+    let view = board.view(None);
+    let classes = PartClasses::of(&board);
+    let values = Values::of(view, &classes);
+    let fast = FastNets::of(FastInputs {
+        view,
+        interfaces: &found(&board),
+        power: &Power::of(view, &classes, &values),
+        clock_parts: &[],
+        ethernet: &[],
+        stated: &BTreeMap::new(),
+    });
+    // Both directions, each with its clock
+    for name in &nets {
+        let net = board.net_by_name(name).unwrap();
+        let bundle = fast.bundle_of(net);
+        assert_eq!(bundle, Bundle::Interface(Link::Rgmii, "ETH"), "{name}");
+    }
 }

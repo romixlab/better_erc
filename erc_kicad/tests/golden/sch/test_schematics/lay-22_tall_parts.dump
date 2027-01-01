@@ -1,0 +1,104 @@
+board lay-22_tall_parts
+fp L1 gfx F.CrtYd width 0.05 rect 132.77,108.25 138.77,111.75
+fp L1 lib Fixture:Hdr_Tall value 10uH side front at 135.77,110 rot 0 path /1a220200-0000-4000-8000-000000000002 mount smd
+fp L1 model ${KIPRJMOD}/Fixture.3dshapes/hdr_tall.step
+fp L1 text F.Fab 10uH at 135.77,113 size 0.8 stroke 0.12
+fp L1 text F.SilkS L1 at 135.77,107 size 0.8 stroke 0.12
+fp L2 gfx F.CrtYd width 0.05 rect 132.77,118.25 138.77,121.75
+fp L2 lib Fixture:Hdr value 10uH side front at 135.77,120 rot 0 path /1a220200-0000-4000-8000-000000000003 mount smd
+fp L2 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
+fp L2 text F.Fab 10uH at 135.77,123 size 0.8 stroke 0.12
+fp L2 text F.SilkS L2 at 135.77,117 size 0.8 stroke 0.12
+fp L3 gfx F.CrtYd width 0.05 rect 138.77,128.25 144.77,131.75
+fp L3 lib Fixture:Hdr_Tall value 10uH side front at 141.77,130 rot 0 path /1a220200-0000-4000-8000-000000000004 mount smd
+fp L3 model ${KIPRJMOD}/Fixture.3dshapes/hdr_tall.step
+fp L3 text F.Fab 10uH at 141.77,133 size 0.8 stroke 0.12
+fp L3 text F.SilkS L3 at 141.77,127 size 0.8 stroke 0.12
+gfx Cmts.User width 0.1 line 130,98 130,142
+gfx Edge.Cuts width 0.1 rect 100,100 160,140
+label / local A at 45.72,48.26 net /A
+label / local A at 91.44,48.26 net /A
+label / local A at 137.16,48.26 net /A
+label / local GND at 45.72,50.8 net /GND
+label / local GND at 91.44,50.8 net /GND
+label / local GND at 137.16,50.8 net /GND
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 41 Cmts.User user user User.Comments
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-22_tall_parts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
+net /A class = Default @ sch lay-22_tall_parts.kicad_sch note "effective net class"
+net /A kind named
+net /GND class = Default @ sch lay-22_tall_parts.kicad_sch note "effective net class"
+net /GND kind named
+pad L1 1 kind smd shape rect at 134.5,110 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /A
+pad L1 2 kind smd shape rect at 137.04,110 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad L2 1 kind smd shape rect at 134.5,120 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /A
+pad L2 2 kind smd shape rect at 137.04,120 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad L3 1 kind smd shape rect at 140.5,130 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /A
+pad L3 2 kind smd shape rect at 143.04,130 rot 0 size 1,2 layers F.Cu,F.Paste,F.Mask net /GND
+part L1 field Footprint = Fixture:Hdr_Tall @ sch lay-22_tall_parts.kicad_sch
+part L1 field Value = 10uH @ sch lay-22_tall_parts.kicad_sch
+part L1 flag dnp = no @ sch lay-22_tall_parts.kicad_sch
+part L1 flag exclude_from_sim = no @ sch lay-22_tall_parts.kicad_sch
+part L1 flag in_bom = yes @ sch lay-22_tall_parts.kicad_sch
+part L1 flag on_board = yes @ sch lay-22_tall_parts.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 1a220200-0000-4000-8000-000000000002 line 18 at 50.8,50.8 rot 0
+part L1 value = qty 0.00001 H @ sch lay-22_tall_parts.kicad_sch note "from the Value field"
+part L2 field Footprint = Fixture:Hdr @ sch lay-22_tall_parts.kicad_sch
+part L2 field Value = 10uH @ sch lay-22_tall_parts.kicad_sch
+part L2 flag dnp = no @ sch lay-22_tall_parts.kicad_sch
+part L2 flag exclude_from_sim = no @ sch lay-22_tall_parts.kicad_sch
+part L2 flag in_bom = yes @ sch lay-22_tall_parts.kicad_sch
+part L2 flag on_board = yes @ sch lay-22_tall_parts.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 1a220200-0000-4000-8000-000000000003 line 27 at 96.52,50.8 rot 0
+part L2 value = qty 0.00001 H @ sch lay-22_tall_parts.kicad_sch note "from the Value field"
+part L3 field Footprint = Fixture:Hdr_Tall @ sch lay-22_tall_parts.kicad_sch
+part L3 field Value = 10uH @ sch lay-22_tall_parts.kicad_sch
+part L3 flag dnp = no @ sch lay-22_tall_parts.kicad_sch
+part L3 flag exclude_from_sim = no @ sch lay-22_tall_parts.kicad_sch
+part L3 flag in_bom = yes @ sch lay-22_tall_parts.kicad_sch
+part L3 flag on_board = yes @ sch lay-22_tall_parts.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 1a220200-0000-4000-8000-000000000004 line 36 at 142.24,50.8 rot 0
+part L3 value = qty 0.00001 H @ sch lay-22_tall_parts.kicad_sch note "from the Value field"
+pcbnet /A
+pcbnet /GND
+pin L1 1 name "" unit 1 net /A
+pin L1 1 type = passive @ sch lay-22_tall_parts.kicad_sch
+pin L1 2 name "" unit 1 net /GND
+pin L1 2 type = passive @ sch lay-22_tall_parts.kicad_sch
+pin L2 1 name "" unit 1 net /A
+pin L2 1 type = passive @ sch lay-22_tall_parts.kicad_sch
+pin L2 2 name "" unit 1 net /GND
+pin L2 2 type = passive @ sch lay-22_tall_parts.kicad_sch
+pin L3 1 name "" unit 1 net /A
+pin L3 1 type = passive @ sch lay-22_tall_parts.kicad_sch
+pin L3 2 name "" unit 1 net /GND
+pin L3 2 type = passive @ sch lay-22_tall_parts.kicad_sch
+sheet / name "" file lay-22_tall_parts.kicad_sch uuid /
+source file lay-22_tall_parts.kicad_pcb
+source file lay-22_tall_parts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash 076a9dbbea34fe73
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
+text Cmts.User V-CUT at 130,96 size 1 stroke 0.15

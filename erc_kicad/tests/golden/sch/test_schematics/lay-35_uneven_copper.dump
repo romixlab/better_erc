@@ -1,0 +1,237 @@
+board lay-35_uneven_copper
+fp C1 gfx F.CrtYd width 0.05 rect 110.99,105.44 113.01,106.56
+fp C1 lib Fixture:C_0402_1005Metric value 100n side front at 112,106 rot 0 path /1a350000-0000-4000-8000-000000000004 mount smd
+fp C1 text F.Fab 100n at 112,108.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 120,106 size 1 stroke 0.15
+fp C2 gfx F.CrtYd width 0.05 rect 110.525,108.275 113.475,109.725
+fp C2 lib Fixture:C_0603_1608Metric value 100n side front at 112,109 rot 0 path /1a350000-0000-4000-8000-000000000011 mount smd
+fp C2 text F.Fab 100n at 112,111.5 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 120,109 size 1 stroke 0.15
+fp C3 gfx F.CrtYd width 0.05 rect 110.99,111.44 113.01,112.56
+fp C3 lib Fixture:C_0402_1005Metric_Spokes value 100n side front at 112,112 rot 0 path /1a350000-0000-4000-8000-000000000018 mount smd
+fp C3 text F.Fab 100n at 112,114.5 size 1 stroke 0.15
+fp C3 text F.SilkS C3 at 120,112 size 1 stroke 0.15
+fp C4 gfx F.CrtYd width 0.05 rect 110.99,134.44 113.01,135.56
+fp C4 lib Fixture:C_0402_1005Metric value 100n side front at 112,135 rot 0 path /1a350000-0000-4000-8000-000000000025 mount smd
+fp C4 text F.Fab 100n at 112,137.5 size 1 stroke 0.15
+fp C4 text F.SilkS C4 at 120,135 size 1 stroke 0.15
+fp C5 gfx F.CrtYd width 0.05 rect 110.3,117.025 113.7,118.975
+fp C5 lib Fixture:C_0805_2012Metric value 100n side front at 112,118 rot 0 path /1a350000-0000-4000-8000-000000000032 mount smd
+fp C5 text F.Fab 100n at 112,120.5 size 1 stroke 0.15
+fp C5 text F.SilkS C5 at 120,118 size 1 stroke 0.15
+fp C6 gfx F.CrtYd width 0.05 rect 110.99,120.44 113.01,121.56
+fp C6 lib Fixture:C_0402_1005Metric value 100n side front at 112,121 rot 0 path /1a350000-0000-4000-8000-000000000039 mount smd
+fp C6 text F.Fab 100n at 112,123.5 size 1 stroke 0.15
+fp C6 text F.SilkS C6 at 120,121 size 1 stroke 0.15
+fp C7 gfx F.CrtYd width 0.05 rect 110.99,123.44 113.01,124.56
+fp C7 lib Fixture:C_0402_1005Metric value 100n side front at 112,124 rot 0 path /1a350000-0000-4000-8000-000000000046 mount smd
+fp C7 text F.Fab 100n at 112,126.5 size 1 stroke 0.15
+fp C7 text F.SilkS C7 at 120,124 size 1 stroke 0.15
+fp C8 gfx F.CrtYd width 0.05 rect 110.99,126.44 113.01,127.56
+fp C8 lib Fixture:C_Small value 100n side front at 112,127 rot 0 path /1a350000-0000-4000-8000-000000000053 mount smd
+fp C8 text F.Fab 100n at 112,129.5 size 1 stroke 0.15
+fp C8 text F.SilkS C8 at 120,127 size 1 stroke 0.15
+fp C9 gfx F.CrtYd width 0.05 rect 110.99,129.44 113.01,130.56
+fp C9 lib Fixture:C_0402_1005Metric value 100n side front at 112,130 rot 0 path /1a350000-0000-4000-8000-000000000060 mount smd dnp
+fp C9 text F.Fab 100n at 112,132.5 size 1 stroke 0.15
+fp C9 text F.SilkS C9 at 120,130 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 125,140
+label / local GND at 50.8,57.15 net /GND
+label / local GND at 50.8,95.25 net /GND
+label / local GND at 101.6,57.15 net /GND
+label / local GND at 101.6,95.25 net /GND
+label / local GND at 152.4,57.15 net /GND
+label / local GND at 152.4,95.25 net /GND
+label / local GND at 203.2,57.15 net /GND
+label / local GND at 254,57.15 net /GND
+label / local GND at 304.8,57.15 net /GND
+label / local VDD at 50.8,44.45 net /VDD
+label / local VDD at 50.8,82.55 net /VDD
+label / local VDD at 101.6,44.45 net /VDD
+label / local VDD at 101.6,82.55 net /VDD
+label / local VDD at 152.4,44.45 net /VDD
+label / local VDD at 152.4,82.55 net /VDD
+label / local VDD at 203.2,44.45 net /VDD
+label / local VDD at 254,44.45 net /VDD
+label / local VDD at 304.8,44.45 net /VDD
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-35_uneven_copper.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
+net /GND class = Default @ sch lay-35_uneven_copper.kicad_sch note "effective net class"
+net /GND kind named
+net /VDD class = Default @ sch lay-35_uneven_copper.kicad_sch note "effective net class"
+net /VDD kind named
+pad C1 1 kind smd shape rect at 111.52,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C1 2 kind smd shape rect at 112.48,106 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C2 1 kind smd shape rect at 111.225,109 rot 0 size 0.9,0.95 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C2 2 kind smd shape rect at 112.775,109 rot 0 size 0.9,0.95 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C3 1 kind smd shape rect at 111.52,112 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C3 2 kind smd shape rect at 112.48,112 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 1
+pad C4 1 kind smd shape rect at 111.52,135 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C4 2 kind smd shape rect at 112.48,135 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C5 1 kind smd shape rect at 111.05,118 rot 0 size 1,1.45 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C5 2 kind smd shape rect at 112.95,118 rot 0 size 1,1.45 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C6 1 kind smd shape rect at 111.52,121 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C6 2 kind smd shape rect at 112.48,121 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C7 1 kind smd shape rect at 111.52,124 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C7 2 kind smd shape rect at 112.48,124 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C8 1 kind smd shape rect at 111.52,127 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C8 2 kind smd shape rect at 112.48,127 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+pad C9 1 kind smd shape rect at 111.52,130 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /VDD
+pad C9 2 kind smd shape rect at 112.48,130 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /GND zone-connect 2
+part C1 field Footprint = Fixture:C_0402_1005Metric @ sch lay-35_uneven_copper.kicad_sch
+part C1 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C1 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C1 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C1 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000004 line 19 at 50.8,50.8 rot 0
+part C1 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C2 field Footprint = Fixture:C_0603_1608Metric @ sch lay-35_uneven_copper.kicad_sch
+part C2 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C2 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C2 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C2 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000011 line 30 at 101.6,50.8 rot 0
+part C2 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C3 field Footprint = Fixture:C_0402_1005Metric_Spokes @ sch lay-35_uneven_copper.kicad_sch
+part C3 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C3 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C3 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C3 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C3 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000018 line 41 at 152.4,50.8 rot 0
+part C3 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C4 field Footprint = Fixture:C_0402_1005Metric @ sch lay-35_uneven_copper.kicad_sch
+part C4 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C4 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C4 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C4 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C4 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000025 line 52 at 203.2,50.8 rot 0
+part C4 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C5 field Footprint = Fixture:C_0805_2012Metric @ sch lay-35_uneven_copper.kicad_sch
+part C5 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C5 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C5 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C5 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C5 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000032 line 63 at 254,50.8 rot 0
+part C5 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C6 field Footprint = Fixture:C_0402_1005Metric @ sch lay-35_uneven_copper.kicad_sch
+part C6 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C6 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C6 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C6 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C6 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000039 line 74 at 304.8,50.8 rot 0
+part C6 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C7 field Footprint = Fixture:C_0402_1005Metric @ sch lay-35_uneven_copper.kicad_sch
+part C7 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C7 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C7 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C7 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C7 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000046 line 85 at 50.8,88.9 rot 0
+part C7 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C8 field Footprint = Fixture:C_Small @ sch lay-35_uneven_copper.kicad_sch
+part C8 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C8 flag dnp = no @ sch lay-35_uneven_copper.kicad_sch
+part C8 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C8 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C8 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000053 line 96 at 101.6,88.9 rot 0
+part C8 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+part C9 field Footprint = Fixture:C_0402_1005Metric @ sch lay-35_uneven_copper.kicad_sch
+part C9 field Value = 100n @ sch lay-35_uneven_copper.kicad_sch
+part C9 flag dnp = yes @ sch lay-35_uneven_copper.kicad_sch
+part C9 flag exclude_from_sim = no @ sch lay-35_uneven_copper.kicad_sch
+part C9 flag in_bom = yes @ sch lay-35_uneven_copper.kicad_sch
+part C9 flag on_board = yes @ sch lay-35_uneven_copper.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid 1a350000-0000-4000-8000-000000000060 line 107 at 152.4,88.9 rot 0
+part C9 value = text 100n @ sch lay-35_uneven_copper.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /VDD
+pin C1 1 name "" unit 1 net /VDD
+pin C1 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C2 1 name "" unit 1 net /VDD
+pin C2 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C3 1 name "" unit 1 net /VDD
+pin C3 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C3 2 name "" unit 1 net /GND
+pin C3 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C4 1 name "" unit 1 net /VDD
+pin C4 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C4 2 name "" unit 1 net /GND
+pin C4 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C5 1 name "" unit 1 net /VDD
+pin C5 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C5 2 name "" unit 1 net /GND
+pin C5 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C6 1 name "" unit 1 net /VDD
+pin C6 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C6 2 name "" unit 1 net /GND
+pin C6 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C7 1 name "" unit 1 net /VDD
+pin C7 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C7 2 name "" unit 1 net /GND
+pin C7 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C8 1 name "" unit 1 net /VDD
+pin C8 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C8 2 name "" unit 1 net /GND
+pin C8 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C9 1 name "" unit 1 net /VDD
+pin C9 1 type = passive @ sch lay-35_uneven_copper.kicad_sch
+pin C9 2 name "" unit 1 net /GND
+pin C9 2 type = passive @ sch lay-35_uneven_copper.kicad_sch
+setup pad_to_mask_clearance 0
+sheet / name "" file lay-35_uneven_copper.kicad_sch uuid /
+source file lay-35_uneven_copper.kicad_pcb
+source file lay-35_uneven_copper.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+track B.Cu 105,124 111.52,124 width 0.5 net /VDD
+track F.Cu 105,106 105,135 width 0.5 net /VDD
+track F.Cu 105,106 111.52,106 width 0.2 net /VDD
+track F.Cu 105,109 111.225,109 width 0.2 net /VDD
+track F.Cu 105,112 111.52,112 width 0.2 net /VDD
+track F.Cu 105,118 111.05,118 width 0.2 net /VDD
+track F.Cu 105,124 111.52,124 width 0.2 net /VDD
+track F.Cu 105,127 111.52,127 width 0.2 net /VDD
+track F.Cu 105,130 111.52,130 width 0.2 net /VDD
+track F.Cu 105,135 111.52,135 width 0.2 net /VDD
+track F.Cu 112.48,135 115,135 width 0.2 net /GND
+track F.Cu 115,135 115,131 width 0.2 net /GND
+via at 105,124 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /VDD
+via at 111.52,124 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /VDD
+zone net /GND layers F.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.25 thermal-bridge 0.2 filled fill F.Cu 479 122.959191,101.018907 122.995155,101.068407 123,101.099 123,131.901 122.981093,131.959191 122.931593,131.995155 122.901,132 107.099,132 107.040809,131.981093 107.004845,131.931593 107,131.901 107,130.3995 107.018907,130.341309 107.068407,130.305345 107.099,130.3005 110.952435,130.3005 111.010626,130.319407 111.04659,130.368907 111.049532,130.380183 111.051132,130.388228 111.051134,130.388233 111.095445,130.454548 111.095448,130.454552 111.161769,130.498867 111.206231,130.507711 111.220241,130.510498 111.220246,130.510498 111.220252,130.5105 111.220253,130.5105 111.819747,130.5105 111.819748,130.5105 111.878231,130.498867 111.944552,130.454552 111.988867,130.388231 112.0005,130.329748 112.0005,129.670252 111.988867,129.611769 111.944552,129.545448 111.944548,129.545445 111.878233,129.501134 111.878231,129.501133 111.878228,129.501132 111.878227,129.501132 111.819758,129.489501 111.819748,129.4895 111.220252,129.4895 111.220251,129.4895 111.220241,129.489501 111.161772,129.501132 111.161766,129.501134 111.095451,129.545445 111.095445,129.545451 111.051134,129.611766 111.051132,129.611771 111.049532,129.619817 111.019634,129.6732 110.964068,129.698814 110.952435,129.6995 107.099,129.6995 107.040809,129.680593 107.004845,129.631093 107,129.6005 107,127.3995 107.018907,127.341309 107.068407,127.305345 107.099,127.3005 110.952435,127.3005 111.010626,127.319407 111.04659,127.368907 111.049532,127.380183 111.051132,127.388228 111.051134,127.388233 111.095445,127.454548 111.095448,127.454552 111.161769,127.498867 111.206231,127.507711 111.220241,127.510498 111.220246,127.510498 111.220252,127.5105 111.220253,127.5105 111.819747,127.5105 111.819748,127.5105 111.878231,127.498867 111.944552,127.454552 111.988867,127.388231 112.0005,127.329748 112.0005,126.670252 111.988867,126.611769 111.944552,126.545448 111.944548,126.545445 111.878233,126.501134 111.878231,126.501133 111.878228,126.501132 111.878227,126.501132 111.819758,126.489501 111.819748,126.4895 111.220252,126.4895 111.220251,126.4895 111.220241,126.489501 111.161772,126.501132 111.161766,126.501134 111.095451,126.545445 111.095445,126.545451 111.051134,126.611766 111.051132,126.611771 111.049532,126.619817 111.019634,126.6732 110.964068,126.698814 110.952435,126.6995 107.099,126.6995 107.040809,126.680593 107.004845,126.631093 107,126.6005 107,124.3995 107.018907,124.341309 107.068407,124.305345 107.099,124.3005 110.952435,124.3005 111.010626,124.319407 111.04659,124.368907 111.049532,124.380183 111.051132,124.388228 111.051134,124.388233 111.095445,124.454548 111.095448,124.454552 111.161769,124.498867 111.206231,124.507711 111.220241,124.510498 111.220246,124.510498 111.220252,124.5105 111.220253,124.5105 111.819747,124.5105 111.819748,124.5105 111.878231,124.498867 111.944552,124.454552 111.988867,124.388231 112.0005,124.329748 112.0005,124.153567 112.003873,124.127944 112.0205,124.065892 112.0205,123.934108 112.003873,123.872053 112.0005,123.846431 112.0005,123.670253 112.000498,123.670241 111.997711,123.656231 111.988867,123.611769 111.944552,123.545448 111.944548,123.545445 111.878233,123.501134 111.878231,123.501133 111.878228,123.501132 111.878227,123.501132 111.819758,123.489501 111.819748,123.4895 111.220252,123.4895 111.220251,123.4895 111.220241,123.489501 111.161772,123.501132 111.161766,123.501134 111.095451,123.545445 111.095445,123.545451 111.051134,123.611766 111.051132,123.611771 111.049532,123.619817 111.019634,123.6732 110.964068,123.698814 110.952435,123.6995 107.099,123.6995 107.040809,123.680593 107.004845,123.631093 107,123.6005 107,120.670253 111.0395,120.670253 111.0395,121.329746 111.039501,121.329758 111.051132,121.388227 111.051133,121.388231 111.095448,121.454552 111.161769,121.498867 111.206231,121.507711 111.220241,121.510498 111.220246,121.510498 111.220252,121.5105 111.220253,121.5105 111.819747,121.5105 111.819748,121.5105 111.878231,121.498867 111.944552,121.454552 111.988867,121.388231 112.0005,121.329748 112.0005,120.670252 111.988867,120.611769 111.944552,120.545448 111.944548,120.545445 111.878233,120.501134 111.878231,120.501133 111.878228,120.501132 111.878227,120.501132 111.819758,120.489501 111.819748,120.4895 111.220252,120.4895 111.220251,120.4895 111.220241,120.489501 111.161772,120.501132 111.161766,120.501134 111.095451,120.545445 111.095445,120.545451 111.051134,120.611766 111.051132,120.611772 111.039501,120.670241 111.0395,120.670253 107,120.670253 107,118.3995 107.018907,118.341309 107.068407,118.305345 107.099,118.3005 110.2505,118.3005 110.308691,118.319407 110.344655,118.368907 110.3495,118.3995 110.3495,118.744746 110.349501,118.744758 110.361132,118.803227 110.361133,118.803231 110.405448,118.869552 110.471769,118.913867 110.516231,118.922711 110.530241,118.925498 110.530246,118.925498 110.530252,118.9255 110.530253,118.9255 111.569747,118.9255 111.569748,118.9255 111.628231,118.913867 111.694552,118.869552 111.738867,118.803231 111.7505,118.744748 111.7505,117.255252 111.738867,117.196769 111.694552,117.130448 111.694548,117.130445 111.628233,117.086134 111.628231,117.086133 111.628228,117.086132 111.628227,117.086132 111.569758,117.074501 111.569748,117.0745 110.530252,117.0745 110.530251,117.0745 110.530241,117.074501 110.471772,117.086132 110.471766,117.086134 110.405451,117.130445 110.405445,117.130451 110.361134,117.196766 110.361132,117.196772 110.349501,117.255241 110.3495,117.255253 110.3495,117.6005 110.330593,117.658691 110.281093,117.694655 110.2505,117.6995 107.099,117.6995 107.040809,117.680593 107.004845,117.631093 107,117.6005 107,112.3995 107.018907,112.341309 107.068407,112.305345 107.099,112.3005 110.952435,112.3005 111.010626,112.319407 111.04659,112.368907 111.049532,112.380183 111.051132,112.388228 111.051134,112.388233 111.064039,112.407546 111.095448,112.454552 111.095451,112.454554 111.148853,112.490237 111.161769,112.498867 111.206231,112.507711 111.220241,112.510498 111.220246,112.510498 111.220252,112.5105 111.220253,112.5105 111.819747,112.5105 111.819748,112.5105 111.878231,112.498867 111.900688,112.48386 111.959572,112.467252 112.010773,112.486139 112.011653,112.484823 112.102451,112.545492 112.102453,112.545493 112.175375,112.559999 112.175377,112.56 112.379999,112.56 112.38,112.559999 112.38,112.100001 112.58,112.100001 112.58,112.559999 112.580001,112.56 112.784623,112.56 112.784624,112.559999 112.857546,112.545493 112.857548,112.545492 112.940237,112.490241 112.940241,112.490237 112.995492,112.407548 112.995493,112.407546 113.009999,112.334624 113.01,112.334622 113.01,112.100001 113.009999,112.1 112.580001,112.1 112.58,112.100001 112.38,112.100001 112.38,111.440001 112.58,111.440001 112.58,111.899999 112.580001,111.9 113.009999,111.9 113.01,111.899999 113.01,111.665377 113.009999,111.665375 112.995493,111.592453 112.995492,111.592451 112.940241,111.509762 112.940237,111.509758 112.857548,111.454507 112.857546,111.454506 112.784624,111.44 112.580001,111.44 112.58,111.440001 112.38,111.440001 112.379999,111.44 112.175375,111.44 112.102453,111.454506 112.102451,111.454507 112.011653,111.515177 112.009564,111.512051 111.971125,111.531612 111.910698,111.522009 111.900687,111.516138 111.878233,111.501134 111.878231,111.501133 111.878228,111.501132 111.878227,111.501132 111.819758,111.489501 111.819748,111.4895 111.220252,111.4895 111.220251,111.4895 111.220241,111.489501 111.161772,111.501132 111.161766,111.501134 111.095451,111.545445 111.095445,111.545451 111.051134,111.611766 111.051132,111.611771 111.049532,111.619817 111.019634,111.6732 110.964068,111.698814 110.952435,111.6995 107.099,111.6995 107.040809,111.680593 107.004845,111.631093 107,111.6005 107,109.3995 107.018907,109.341309 107.068407,109.305345 107.099,109.3005 110.4755,109.3005 110.533691,109.319407 110.569655,109.368907 110.5745,109.3995 110.5745,109.494746 110.574501,109.494758 110.586132,109.553227 110.586133,109.553231 110.630448,109.619552 110.696769,109.663867 110.741231,109.672711 110.755241,109.675498 110.755246,109.675498 110.755252,109.6755 110.755253,109.6755 111.694747,109.6755 111.694748,109.6755 111.753231,109.663867 111.819552,109.619552 111.863867,109.553231 111.8755,109.494748 111.8755,108.505252 111.863867,108.446769 111.819552,108.380448 111.819548,108.380445 111.753233,108.336134 111.753231,108.336133 111.753228,108.336132 111.753227,108.336132 111.694758,108.324501 111.694748,108.3245 110.755252,108.3245 110.755251,108.3245 110.755241,108.324501 110.696772,108.336132 110.696766,108.336134 110.630451,108.380445 110.630445,108.380451 110.586134,108.446766 110.586132,108.446772 110.574501,108.505241 110.5745,108.505253 110.5745,108.6005 110.555593,108.658691 110.506093,108.694655 110.4755,108.6995 107.099,108.6995 107.040809,108.680593 107.004845,108.631093 107,108.6005 107,106.3995 107.018907,106.341309 107.068407,106.305345 107.099,106.3005 110.952435,106.3005 111.010626,106.319407 111.04659,106.368907 111.049532,106.380183 111.051132,106.388228 111.051134,106.388233 111.095445,106.454548 111.095448,106.454552 111.161769,106.498867 111.206231,106.507711 111.220241,106.510498 111.220246,106.510498 111.220252,106.5105 111.220253,106.5105 111.819747,106.5105 111.819748,106.5105 111.878231,106.498867 111.944552,106.454552 111.988867,106.388231 112.0005,106.329748 112.0005,105.670252 111.988867,105.611769 111.944552,105.545448 111.944548,105.545445 111.878233,105.501134 111.878231,105.501133 111.878228,105.501132 111.878227,105.501132 111.819758,105.489501 111.819748,105.4895 111.220252,105.4895 111.220251,105.4895 111.220241,105.489501 111.161772,105.501132 111.161766,105.501134 111.095451,105.545445 111.095445,105.545451 111.051134,105.611766 111.051132,105.611771 111.049532,105.619817 111.019634,105.6732 110.964068,105.698814 110.952435,105.6995 107.099,105.6995 107.040809,105.680593 107.004845,105.631093 107,105.6005 107,101.099 107.018907,101.040809 107.068407,101.004845 107.099,101 122.901,101 outline 107,101 123,101 123,132 107,132

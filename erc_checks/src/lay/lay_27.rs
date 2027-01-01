@@ -1,6 +1,8 @@
 //! `LAY-27` Fast signal changes its reference plane without a return via
 
+use super::lay_28::is_set;
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::access::is_zero_ohm;
 use erc_analysis::board::copper::Groups;
@@ -9,7 +11,8 @@ use erc_analysis::board::path::Hole;
 use erc_analysis::board::planes::{NotFilled, pour_name};
 use erc_analysis::board::returns::Turn;
 use erc_analysis::board::{NM_PER_MM, distance};
-use erc_model::layout::{BoardData, Layer, PadId, Pt};
+use erc_analysis::fast::Bundle;
+use erc_model::layout::{BoardData, Layer, LayerRole, PadId, Pt};
 use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -51,6 +54,10 @@ static META: CheckMeta = CheckMeta {
     ],
 };
 
+/// Where the distance to a via comes from; it is for two planes of one net
+const DISTANCE_SOURCE: &str =
+    "TI SPRAAR7J, High-Speed Interface Layout Guidelines, 2.4: within 200 mil, closer is better";
+
 /// The settings, nm
 struct Limits {
     distance: f64,
@@ -79,6 +86,13 @@ struct Found {
 impl Found {
     fn far(&self) -> f64 {
         self.nearest.unwrap_or(f64::INFINITY)
+    }
+
+    /// Its two planes, the same whichever way the signal goes
+    fn planes(&self) -> [(LayerRole, String); 2] {
+        let mut out = [&self.from, &self.to].map(|side| (side.layer.role, side.name.clone()));
+        out.sort();
+        out
     }
 }
 
@@ -227,8 +241,10 @@ impl Check for Lay27 {
 
     /// For each fast net the ways from one of its pads to the others, and the planes beside them before and after each
     /// hole. Where none of the planes goes on, the return current has to get from one to the other: over a via or a
-    /// plated hole close by that joins both when they are of one net, else over a capacitor. One finding for a net,
-    /// or for the two lines of a pair, at the change farthest from what joins its planes.
+    /// plated hole close by that joins both when they are of one net, else over a capacitor. One finding for
+    /// the lines of a bus or a pair, or for a net of its own, and each two planes they change between, the change
+    /// farthest from what joins the planes first. No document at hand says how close a capacitor has to be, so those
+    /// are candidates.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -239,7 +255,8 @@ impl Check for Lay27 {
             stretch: nm("stretch"),
         };
         let fast = cx.fast_nets();
-        let mut found: BTreeMap<NetId, Vec<Found>> = BTreeMap::new();
+        let mut found: BTreeMap<(Bundle<'_>, [(LayerRole, String); 2]), Vec<Found>> =
+            BTreeMap::new();
         for net in fast.iter().map(|f| f.net) {
             let turns = match changes(board, net, board.pads_of(net), &limits) {
                 Ok(turns) => turns,
@@ -251,45 +268,39 @@ impl Check for Lay27 {
                     continue;
                 }
             };
-            let own: Vec<Found> = turns
+            for change in turns
                 .iter()
                 .filter_map(|turn| judged(cx, board, net, turn, &limits))
-                .collect();
-            if !own.is_empty() {
-                let subject = fast
-                    .pair_of(net)
-                    .map_or(net, |p| p.positive.min(p.negative));
-                found.entry(subject).or_default().extend(own);
+            {
+                let of = (fast.bundle_of(net), change.planes());
+                found.entry(of).or_default().push(change);
             }
         }
         found
-            .values()
+            .into_values()
             .filter_map(|changes| finding(cx, changes))
             .collect()
     }
 }
 
-/// The finding on the changes of a net or of a pair
-fn finding(cx: &Ctx, changes: &[Found]) -> Option<Finding> {
-    let worst = changes
-        .iter()
-        .reduce(|a, b| if b.far() > a.far() { b } else { a })?;
+/// The finding on the changes of a net, a pair or a bus between two planes
+fn finding(cx: &Ctx, mut changes: Vec<Found>) -> Option<Finding> {
+    changes.sort_by(|a, b| b.far().total_cmp(&a.far()));
+    let worst = changes.first()?;
     let layout = cx.board().layout.as_ref()?;
     let u = cx.units();
     let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);
     let nets: BTreeSet<NetId> = changes.iter().map(|c| c.net).collect();
-    let names: Vec<&str> = nets
-        .iter()
-        .map(|n| cx.board().net(*n).name.as_str())
-        .collect();
-    let verb = if names.len() > 1 { "come" } else { "comes" };
+    let name = |net: NetId| cx.board().net(net).name.as_str();
+    let names: Vec<&str> = nets.iter().map(|n| name(*n)).collect();
+    let verb = if names.len() > 1 { "change" } else { "changes" };
     let (from, to) = (&worst.from, &worst.to);
     let joint = if worst.is_one_net { "via" } else { "capacitor" };
+    let place = |c: &Found| u.xy(c.at.x, c.at.y);
     let nearest = match worst.nearest {
-        Some(off) => format!("the nearest is {} away", mm(off)),
-        None => "there is none on the board".to_owned(),
+        Some(off) => format!("at {} the nearest is {} away", place(worst), mm(off)),
+        None => format!("at {}, and there is none on the board", place(worst)),
     };
-    let place = |at: Pt| u.xy(at.x, at.y);
     let more = match changes.len() - 1 {
         0 => String::new(),
         1 => "; the same at 1 more via".to_owned(),
@@ -300,10 +311,16 @@ fn finding(cx: &Ctx, changes: &[Found]) -> Option<Finding> {
         .iter()
         .filter_map(|side| cx.board().net_by_name(&side.name))
         .collect();
-    let source = Provenance::Board {
+    let board = Provenance::Board {
         file: layout.file.clone(),
     };
-    let places: Vec<String> = changes.iter().map(|c| place(c.at)).collect();
+    let places: Vec<String> = changes
+        .iter()
+        .map(|c| {
+            let off = c.nearest.map_or("none".to_owned(), mm);
+            format!("{} ({}, {off})", place(c), name(c.net))
+        })
+        .collect();
     let fix = if worst.is_one_net {
         format!(
             "put a via of {} right beside the signal's via, or keep the track at one plane",
@@ -315,30 +332,42 @@ fn finding(cx: &Ctx, changes: &[Found]) -> Option<Finding> {
             from.name, to.name
         )
     };
+    let source = if worst.is_one_net && !is_set(cx, &META, "distance") {
+        Provenance::Datasheet {
+            doc: DISTANCE_SOURCE.into(),
+        }
+    } else {
+        cx.param_source(&META, "distance")
+    };
+    let limit = mm(cx.param(&META, "distance") * NM_PER_MM);
+    let pair = worst
+        .planes()
+        .map(|(layer, net)| format!("{layer:?} {net}"));
+    let out = cx
+        .finding(&META)
+        .nets(nets.iter().copied())
+        .related_nets(planes)
+        .key(pair.join(" "))
+        .message(format!(
+            "{} {verb} from the plane {} on {} to {} on {}, with no {joint} between the two planes within {limit}: \
+             {nearest}{more}",
+            and_list(&names),
+            from.name,
+            from.layer,
+            to.name,
+            to.layer,
+        ))
+        .fact("fast", fast.reason(cx.board()), cx.fast_source(fast))
+        .fact(format!("changes, with the nearest {joint}"), places.join(", "), board)
+        .fact("distance", limit, source)
+        .fix(fix);
     Some(
-        cx.finding(&META)
-            .nets(nets.iter().copied())
-            .related_nets(planes)
-            .message(format!(
-                "{} {verb} from the plane {} on {} to {} on {} at {}, with no {joint} between the two planes within \
-                 {}: {nearest}{more}",
-                names.join(" and "),
-                from.name,
-                from.layer,
-                to.name,
-                to.layer,
-                place(worst.at),
-                mm(cx.param(&META, "distance") * NM_PER_MM),
-            ))
-            .fact("fast", fast.reason(cx.board()), cx.fast_source(fast))
-            .fact("changes at", places.join(", "), source)
-            .fact(
-                "distance",
-                mm(cx.param(&META, "distance") * NM_PER_MM),
-                cx.param_source(&META, "distance"),
-            )
-            .fix(fix)
-            .build(),
+        if worst.is_one_net {
+            out
+        } else {
+            out.candidate()
+        }
+        .build(),
     )
 }
 
@@ -371,10 +400,29 @@ mod tests {
             let of = |f: &&Finding| f.fingerprint_names().ends_with(net);
             report.findings.iter().find(of).unwrap().message.clone()
         };
+        let supply = |f: &&Finding| f.fingerprint_names().ends_with("/CLK_SUPPLY");
         let grounds = message("/CLK_GROUNDS");
         assert!(grounds.contains("no via between"), "{grounds}");
-        let supply = message("/CLK_SUPPLY");
+        // No document says how close a capacitor has to be
+        assert!(!report.findings.iter().any(|f| supply(&f)));
+        let supply = &report.candidates.iter().find(supply).unwrap().message;
         assert!(supply.contains("no capacitor between"), "{supply}");
+    }
+
+    // Five lines of a bus go from ground to 3.3 V on the other side with no capacitor near, and come back beside two
+    #[test]
+    fn a_bus_is_one_finding() {
+        const BUS: &str = "lay-27_quad_spi";
+        let report = report_with(&Lay27, BUS, &with_project(BUS));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let [bus] = &report.candidates[..] else {
+            panic!("{:?}", report.candidates)
+        };
+        assert_eq!(
+            bus.fingerprint_names(),
+            "LAY-27:net /QSPI_IO0|net /QSPI_IO1|net /QSPI_IO2|net /QSPI_IO3|net /QSPI_SCK"
+        );
+        assert!(bus.message.contains("at 4 more vias"), "{}", bus.message);
     }
 
     // The ground via and the capacitor of the right cases are 1.5 mm and more from the signal's vias

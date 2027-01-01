@@ -1,34 +1,34 @@
 board lay-17_far_capacitor
 fp C1 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 103.175,108.095 rot 0 mount smd
-fp C1 text F.Fab 100nF at 103.175,110.595 size 1
-fp C1 text F.SilkS C1 at 103.175,105.595 size 1
+fp C1 text F.Fab 100nF at 103.175,110.595 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 103.175,105.595 size 1 stroke 0.15
 fp C2 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 134.675,111.905 rot 0 mount smd
-fp C2 text F.Fab 100nF at 134.675,114.405 size 1
-fp C2 text F.SilkS C2 at 134.675,109.405 size 1
+fp C2 text F.Fab 100nF at 134.675,114.405 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 134.675,109.405 size 1 stroke 0.15
 fp C3 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 104.175,128.095 rot 0 mount smd
-fp C3 text F.Fab 100nF at 104.175,130.595 size 1
-fp C3 text F.SilkS C3 at 104.175,125.595 size 1
+fp C3 text F.Fab 100nF at 104.175,130.595 size 1 stroke 0.15
+fp C3 text F.SilkS C3 at 104.175,125.595 size 1 stroke 0.15
 fp C4 lib Capacitor_SMD:C_0603_1608Metric value 100nF side back at 136.7,128.095 rot 0 mount smd
-fp C4 text B.Fab 100nF at 136.7,130.595 size 1 mirrored
-fp C4 text B.SilkS C4 at 136.7,125.595 size 1 mirrored
+fp C4 text B.Fab 100nF at 136.7,130.595 size 1 mirrored stroke 0.15
+fp C4 text B.SilkS C4 at 136.7,125.595 size 1 mirrored stroke 0.15
 fp C5 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 195,120 rot 0 mount smd
-fp C5 text F.Fab 100nF at 195,122.5 size 1
-fp C5 text F.SilkS C5 at 195,117.5 size 1
+fp C5 text F.Fab 100nF at 195,122.5 size 1 stroke 0.15
+fp C5 text F.SilkS C5 at 195,117.5 size 1 stroke 0.15
 fp U1 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 110,110 rot 0 mount smd
-fp U1 text F.Fab IC8 at 110,112.5 size 1
-fp U1 text F.SilkS U1 at 110,107.5 size 1
+fp U1 text F.Fab IC8 at 110,112.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 110,107.5 size 1 stroke 0.15
 fp U2 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC4 side front at 110,130 rot 0 mount smd
-fp U2 text F.Fab IC4 at 110,132.5 size 1
-fp U2 text F.SilkS U2 at 110,127.5 size 1
+fp U2 text F.Fab IC4 at 110,132.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 110,127.5 size 1 stroke 0.15
 fp U3 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC4 side front at 140,130 rot 0 mount smd
-fp U3 text F.Fab IC4 at 140,132.5 size 1
-fp U3 text F.SilkS U3 at 140,127.5 size 1
+fp U3 text F.Fab IC4 at 140,132.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 140,127.5 size 1 stroke 0.15
 fp U4 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC4 side front at 170,110 rot 0 mount smd
-fp U4 text F.Fab IC4 at 170,112.5 size 1
-fp U4 text F.SilkS U4 at 170,107.5 size 1
+fp U4 text F.Fab IC4 at 170,112.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 170,107.5 size 1 stroke 0.15
 fp U5 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC4 side front at 170,130 rot 0 mount smd
-fp U5 text F.Fab IC4 at 170,132.5 size 1
-fp U5 text F.SilkS U5 at 170,127.5 size 1
+fp U5 text F.Fab IC4 at 170,132.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 170,127.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 95,100 200,140
 label / local +3V3 at 25.4,148.59 net /+3V3
 label / local +3V3 at 43.18,33.02 net /+3V3

@@ -1,0 +1,181 @@
+board lay-14_barrier_inside
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical value Conn_01x03 side front at 108,110 rot 0 path /1c140000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab Conn_01x03 at 108,114 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 108,107 size 1 stroke 0.15
+fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical value Conn_01x03 side front at 152,110 rot 0 path /1c140000-0000-4000-8000-000000000022 mount through_hole
+fp J2 text F.Fab Conn_01x03 at 152,114 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 152,107 size 1 stroke 0.15
+fp U1 lib Fixture:SOIC-6_WideBody value ISO_1CH_Test side front at 130,112.54 rot 0 path /1c140000-0000-4000-8000-000000000009 mount smd
+fp U1 text F.Fab ISO_1CH_Test at 130,116.54 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 130,109.54 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 102,100 158,130
+label / local GND at 58.42,66.04 net /GND
+label / local GND at 93.98,66.04 net /GND
+label / local GND_ISO at 109.22,66.04 net /GND_ISO
+label / local GND_ISO at 134.62,66.04 net /GND_ISO
+label / local LINK at 109.22,63.5 net /LINK
+label / local LINK at 134.62,63.5 net /LINK
+label / local SIG_A at 58.42,63.5 net /SIG_A
+label / local SIG_A at 93.98,63.5 net /SIG_A
+label / local VDD_A at 58.42,60.96 net /VDD_A
+label / local VDD_A at 93.98,60.96 net /VDD_A
+label / local VDD_B at 109.22,60.96 net /VDD_B
+label / local VDD_B at 134.62,60.96 net /VDD_B
+layer 0 F.Cu signal
+layer 1 In1.Cu signal
+layer 2 In2.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-14_barrier_inside.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /GND class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /GND kind named
+net /GND_ISO class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /GND_ISO kind named
+net /LINK class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /LINK kind named
+net /SIG_A class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /VDD_A class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /VDD_A kind named
+net /VDD_B class = Default @ sch lay-14_barrier_inside.kicad_sch note "effective net class"
+net /VDD_B kind named
+pad J1 1 kind thru_hole shape circle at 108,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /VDD_A
+pad J1 2 kind thru_hole shape circle at 108,112.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /SIG_A
+pad J1 3 kind thru_hole shape circle at 108,115.08 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J2 1 kind thru_hole shape circle at 152,110 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /VDD_B
+pad J2 2 kind thru_hole shape circle at 152,112.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /LINK
+pad J2 3 kind thru_hole shape circle at 152,115.08 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND_ISO
+pad U1 1 kind smd shape rect at 125.7,111.27 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /VDD_A
+pad U1 2 kind smd shape rect at 125.7,112.54 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /SIG_A
+pad U1 3 kind smd shape rect at 125.7,113.81 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 4 kind smd shape rect at 134.3,113.81 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND_ISO
+pad U1 5 kind smd shape rect at 134.3,112.54 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /LINK
+pad U1 6 kind smd shape rect at 134.3,111.27 rot 0 size 1.6,0.6 layers F.Cu,F.Paste,F.Mask net /VDD_B
+part J1 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical @ sch lay-14_barrier_inside.kicad_sch
+part J1 field Value = Conn_01x03 @ sch lay-14_barrier_inside.kicad_sch
+part J1 flag dnp = no @ sch lay-14_barrier_inside.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-14_barrier_inside.kicad_sch
+part J1 flag in_bom = yes @ sch lay-14_barrier_inside.kicad_sch
+part J1 flag on_board = yes @ sch lay-14_barrier_inside.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 1c140000-0000-4000-8000-000000000002 line 35 at 63.5,63.5 rot 0
+part J1 value = text Conn_01x03 @ sch lay-14_barrier_inside.kicad_sch note "from the Value field"
+part J2 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical @ sch lay-14_barrier_inside.kicad_sch
+part J2 field Value = Conn_01x03 @ sch lay-14_barrier_inside.kicad_sch
+part J2 flag dnp = no @ sch lay-14_barrier_inside.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-14_barrier_inside.kicad_sch
+part J2 flag in_bom = yes @ sch lay-14_barrier_inside.kicad_sch
+part J2 flag on_board = yes @ sch lay-14_barrier_inside.kicad_sch
+part J2 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J2 unit 1 sheet / uuid 1c140000-0000-4000-8000-000000000022 line 63 at 139.7,63.5 rot 0
+part J2 value = text Conn_01x03 @ sch lay-14_barrier_inside.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:SOIC-6_WideBody @ sch lay-14_barrier_inside.kicad_sch
+part U1 field Value = ISO_1CH_Test @ sch lay-14_barrier_inside.kicad_sch
+part U1 flag dnp = no @ sch lay-14_barrier_inside.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-14_barrier_inside.kicad_sch
+part U1 flag in_bom = yes @ sch lay-14_barrier_inside.kicad_sch
+part U1 flag on_board = yes @ sch lay-14_barrier_inside.kicad_sch
+part U1 lib Isolator:ISO_1CH_Test sheet / symbol Isolator:ISO_1CH_Test
+part U1 unit 1 sheet / uuid 1c140000-0000-4000-8000-000000000009 line 46 at 101.6,63.5 rot 0
+part U1 value = text ISO_1CH_Test @ sch lay-14_barrier_inside.kicad_sch note "from the Value field"
+pcbnet /GND
+pcbnet /GND_ISO
+pcbnet /LINK
+pcbnet /SIG_A
+pcbnet /VDD_A
+pcbnet /VDD_B
+pin J1 1 name Pin_1 unit 1 net /VDD_A
+pin J1 1 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /SIG_A
+pin J1 2 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /GND
+pin J1 3 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /VDD_B
+pin J2 1 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /LINK
+pin J2 2 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /GND_ISO
+pin J2 3 type = passive @ sch lay-14_barrier_inside.kicad_sch
+pin U1 1 name VDD1 unit 1 net /VDD_A
+pin U1 1 type = power_in @ sch lay-14_barrier_inside.kicad_sch
+pin U1 2 name IN unit 1 net /SIG_A
+pin U1 2 type = input @ sch lay-14_barrier_inside.kicad_sch
+pin U1 3 name GND1 unit 1 net /GND
+pin U1 3 type = power_in @ sch lay-14_barrier_inside.kicad_sch
+pin U1 4 name GND2 unit 1 net /GND_ISO
+pin U1 4 type = power_in @ sch lay-14_barrier_inside.kicad_sch
+pin U1 5 name OUT unit 1 net /LINK
+pin U1 5 type = output @ sch lay-14_barrier_inside.kicad_sch
+pin U1 6 name VDD2 unit 1 net /VDD_B
+pin U1 6 type = power_in @ sch lay-14_barrier_inside.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-14_barrier_inside.kicad_sch uuid /
+source file lay-14_barrier_inside.kicad_pcb
+source file lay-14_barrier_inside.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.3
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x03 description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 9941b59e60082a2c
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Isolator:ISO_1CH_Test description "Digital isolator, one channel, test symbol"
+symbol Isolator:ISO_1CH_Test field Description "Digital isolator, one channel, test symbol"
+symbol Isolator:ISO_1CH_Test field Reference U
+symbol Isolator:ISO_1CH_Test field Value ISO_1CH_Test
+symbol Isolator:ISO_1CH_Test hash 2f08b04f92df015b
+symbol Isolator:ISO_1CH_Test pin 1 unit 1 body 1 name VDD1 type power_in style line
+symbol Isolator:ISO_1CH_Test pin 2 unit 1 body 1 name IN type input style line
+symbol Isolator:ISO_1CH_Test pin 3 unit 1 body 1 name GND1 type power_in style line
+symbol Isolator:ISO_1CH_Test pin 4 unit 1 body 1 name GND2 type power_in style line
+symbol Isolator:ISO_1CH_Test pin 5 unit 1 body 1 name OUT type output style line
+symbol Isolator:ISO_1CH_Test pin 6 unit 1 body 1 name VDD2 type power_in style line
+symbol Isolator:ISO_1CH_Test units 1
+text F.SilkS "Barrier rev A" at 130,106 size 1 stroke 0.15
+track F.Cu 108,110 122,110 width 0.3 net /VDD_A
+track F.Cu 108,112.54 125.7,112.54 width 0.3 net /SIG_A
+track F.Cu 108,115.08 122,115.08 width 0.3 net /GND
+track F.Cu 122,110 123.27,111.27 width 0.3 net /VDD_A
+track F.Cu 122,115.08 123.27,113.81 width 0.3 net /GND
+track F.Cu 123.27,111.27 125.7,111.27 width 0.3 net /VDD_A
+track F.Cu 123.27,113.81 125.7,113.81 width 0.3 net /GND
+track F.Cu 129,120 129,124 width 0.3 net /GND_ISO
+track F.Cu 129,124 142,124 width 0.3 net /GND_ISO
+track F.Cu 134.3,111.27 137,111.27 width 0.3 net /VDD_B
+track F.Cu 134.3,112.54 152,112.54 width 0.3 net /LINK
+track F.Cu 134.3,113.81 134.3,120 width 0.3 net /GND_ISO
+track F.Cu 134.3,113.81 137,113.81 width 0.3 net /GND_ISO
+track F.Cu 134.3,120 129,120 width 0.3 net /GND_ISO
+track F.Cu 137,111.27 138.27,110 width 0.3 net /VDD_B
+track F.Cu 137,113.81 138.27,115.08 width 0.3 net /GND_ISO
+track F.Cu 138.27,110 152,110 width 0.3 net /VDD_B
+track F.Cu 138.27,115.08 152,115.08 width 0.3 net /GND_ISO
+track F.Cu 142,124 142,115.08 width 0.3 net /GND_ISO
+via at 118,115.08 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 142,115.08 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND_ISO
+zone net /GND layers In1.Cu priority 0 connect solid clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 4 112,103 129.5,103 129.5,127 112,127 outline 112,103 129.5,103 129.5,127 112,127
+zone net /GND layers In2.Cu priority 0 connect solid clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In2.Cu 4 112,103 129.85,103 129.85,127 112,127 outline 112,103 129.85,103 129.85,127 112,127
+zone net /GND_ISO layers In1.Cu priority 0 connect solid clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 4 130.5,103 148,103 148,127 130.5,127 outline 130.5,103 148,103 148,127 130.5,127
+zone net /GND_ISO layers In2.Cu priority 0 connect solid clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In2.Cu 4 130.15,103 148,103 148,127 130.15,127 outline 130.15,103 148,103 148,127 130.15,127

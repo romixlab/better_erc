@@ -10,3 +10,5 @@ related:
   - NET-38
   - NET-37
 ---
+
+The lines of a bus or a pair that change between the same two planes are one finding (`FastNets::bundle_of`). A change between planes of different nets is a candidate: no document at hand gives the distance of a capacitor.
