@@ -8,12 +8,13 @@ use super::{Bound, FIGURES, PartFileError};
 use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
-    ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
-    Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames,
-    PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
-    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
-    SupplyOrder, TapSupply, UsbHub,
+    Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs,
+    CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy,
+    Exclusive, Figure, FuelGauge, GateDriver, GpioLimit, I2cData, Magnetics, Marking, OneWire,
+    OptoChannel, PadNames, PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade,
+    PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind, RequiredTo, RgmiiSkew,
+    RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow, SupplyOrder, TapSupply,
+    UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -116,6 +117,14 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default, rename = "gpio_limit")]
+    gpio_limits: Vec<GpioLimit>,
+    #[serde(default)]
+    clock_inputs: Option<ClockInputs>,
+    #[serde(default)]
+    spread_spectrum: Option<SpreadSpectrum>,
+    #[serde(default)]
+    rail_clamps: Option<RailClamps>,
 }
 
 /// One `[[part.variant]]` table
@@ -256,6 +265,8 @@ impl Entry {
         data.errata.retain(|e| applies(&e.patterns));
         data.precision = data.precision.filter(|p| applies(&p.patterns));
         data.markings.retain(|m| applies(&m.patterns));
+        data.gpio_limits.retain(|g| applies(&g.patterns));
+        data.spread_spectrum = data.spread_spectrum.filter(|s| applies(&s.patterns));
         data
     }
 }
@@ -503,6 +514,7 @@ impl Problems<'_> {
         }
         self.io_banks(&part.io_banks);
         self.markings(&part.markings);
+        self.clocks_and_lines(&part);
         if let Some(device) = &part.one_wire {
             self.one_wire("one_wire", device);
         }
@@ -611,6 +623,10 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                gpio_limits: part.gpio_limits,
+                clock_inputs: part.clock_inputs,
+                spread_spectrum: part.spread_spectrum,
+                rail_clamps: part.rail_clamps,
             },
             variants,
         }
@@ -982,6 +998,41 @@ impl Problems<'_> {
             }
             self.patterns(&format!("{key}.match"), &marking.patterns);
             self.doc(&key, &marking.doc);
+        }
+    }
+
+    /// The pins that are no plain GPIOs, the clock pins of an FPGA, the spread spectrum of a clock source and the diodes
+    /// of an ESD array: named pins, patterns that read, and as many levels as pins
+    fn clocks_and_lines(&mut self, part: &PartTable) {
+        for (i, limit) in part.gpio_limits.iter().enumerate() {
+            let key = format!("gpio_limit[{i}]");
+            self.names(&format!("{key}.names"), &limit.names);
+            self.patterns(&format!("{key}.match"), &limit.patterns);
+            self.doc(&key, &limit.doc);
+        }
+        if let Some(inputs) = &part.clock_inputs {
+            self.names("clock_inputs.marks", &inputs.marks);
+            self.names("clock_inputs.io", &inputs.io);
+            self.doc("clock_inputs", &inputs.doc);
+        }
+        if let Some(spread) = &part.spread_spectrum {
+            self.names("spread_spectrum.outputs", &spread.outputs);
+            self.patterns("spread_spectrum.match", &spread.patterns);
+            if let SpreadSetting::Pins { names, on, .. } = &spread.setting {
+                self.names("spread_spectrum.setting.names", names);
+                if on.is_empty() || on.iter().any(|levels| levels.len() != names.len()) {
+                    self.add(
+                        "spread_spectrum.setting.on",
+                        "not one level for each pin of `names`",
+                    );
+                }
+            }
+            self.doc("spread_spectrum", &spread.doc);
+        }
+        if let Some(clamps) = &part.rail_clamps {
+            self.names("rail_clamps.supply", std::slice::from_ref(&clamps.supply));
+            self.names("rail_clamps.lines", &clamps.lines);
+            self.doc("rail_clamps", &clamps.doc);
         }
     }
 
@@ -1563,6 +1614,35 @@ doc = "DS1 p. 10"
         assert_eq!((count, errors.len()), (0, 1), "{errors:?}");
         assert!(
             errors[0].contains("variant[0].light_load_skips.doc"),
+            "{errors:?}"
+        );
+    }
+
+    #[test]
+    fn limited_gpios_and_clock_tables() {
+        let text = format!(
+            "{FILE}\n[part.spread_spectrum]\nsetting = {{ pins = {{ names = [\"S1\", \"S0\"], on = [[\"low\", \"high\"]], \
+             open = \"high\" }} }}\noutputs = [\"CLK\"]\nmatch = [\"EX100S*\"]\ndoc = \"DS1 p. 2\"\n\n\
+             [part.rail_clamps]\nsupply = \"VBUS\"\nlines = [\"IO1\"]\ndoc = \"DS1 p. 1\"\n\n\
+             [part.clock_inputs]\nmarks = [\"MRCC\"]\nio = [\"IO_\"]\nrequired = true\ndoc = \"DS1 p. 1\"\n\n\
+             [[part.gpio_limit]]\nnames = [\"IO16\"]\nlimit = \"own_memory\"\nmatch = [\"EX100-N?R2*\"]\n\
+             doc = \"DS1 p. 3\"\n\n\
+             [[part.gpio_limit]]\nnames = [\"IO34\"]\nlimit = \"input_only\"\ndoc = \"DS1 p. 3\"\n"
+        );
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let plain = entries[0].data_of("EX100-N4");
+        assert_eq!(plain.gpio_limits.len(), 1);
+        assert_eq!(plain.gpio_limits[0].names, ["IO34"]);
+        assert!(plain.spread_spectrum.is_none());
+        assert!(plain.rail_clamps.is_some() && plain.clock_inputs.is_some());
+        assert_eq!(entries[0].data_of("EX100-N8R2").gpio_limits.len(), 2);
+        assert!(entries[0].data_of("EX100S-1").spread_spectrum.is_some());
+        // One level for two pins
+        let (_, errors) = errors_of(&text.replace("[\"low\", \"high\"]", "[\"low\"]"));
+        assert!(
+            errors.iter().any(|e| e.contains("spread_spectrum.setting.on")),
             "{errors:?}"
         );
     }
