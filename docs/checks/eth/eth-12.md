@@ -12,21 +12,23 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The PHY's clock input and what drives it, the enable of an oscillator there, and the pulls, capacitors and drivers on the PHY's reset pin.
+**Looks at.** The PHY's clock input and what drives it, the enable of an oscillator there, and the pulls, capacitors and drivers on the PHY's reset pin. Clock outputs that wait for software come from the MCU pin data and the part data ([`late_clock`](../../part-database.md#clock-outputs-that-wait-for-software)). The same is read on other ICs with a reference clock and a reset input.
 
-**What it catches.** A PHY reset that rises before the PHY's clock runs: the clock comes from an MCU output, or from an oscillator that an MCU has to enable, and nothing holds the reset low until then. Also a reset that only a resistor and a capacitor act on, or only a pull-up, and that ends before the time the datasheet asks for after the supply is valid.
+**What it catches.** A PHY reset that rises before the PHY's clock runs: the clock comes from an output of an MCU, a processor or a clock generator that software has to set up, or from an oscillator that an MCU has to enable, and nothing holds the reset low until then. Also a reset that only a resistor and a capacitor act on, or only a pull-up, and that ends before the time the datasheet asks for after the supply is valid.
 
 **Why it matters.** The PHY samples its straps and starts its PLL when reset is released; without a clock it latches garbage or never starts. The LAN8720A needs a hardware reset after power-up, held for at least 25 ms after the supplies are valid, with the clock already present on XTAL1/CLKIN; the DP83867 wants XI stable for at least 1 µs during the reset pulse. A floating reset follows whatever the MCU pin does in its own reset and boot.
 
 **Example.** LAN8720A clocked from an STM32's MCO output, nRST wired to a GPIO with no pull-down: the PHY comes out of power-on reset with no clock, MCO starts only when firmware configures it, and link works only after a soft reset of the PHY that the firmware happens to do.
 
-**How to check.** Follow the clock input of each PHY to its source. A crystal or an oscillator that runs with the supply passes. An MCU pin with a clock output among its functions gives no clock before firmware sets it up, and an oscillator with its enable pulled to off gives none before an MCU pin enables it. In those two cases the reset pin has to be held low by a pull-down, or set by another part such as a supervisor. A capacitor to ground on the reset delays it, and is not judged against the clock, as the time that firmware takes is not known.
+**How to check.** Follow the clock input of each PHY to its source. A crystal or an oscillator that runs with the supply passes. An MCU pin with a clock output among its functions gives no clock before firmware sets it up, and an oscillator with its enable pulled to off gives none before an MCU pin enables it. Clock outputs that the part data lists are the third case: `CLKOUT0` of an AM62x, or a Si5351 sold without a configuration. In those cases the reset pin has to be held low by a pull-down, or set by another part such as a supervisor. A capacitor to ground on the reset delays it, and is not judged against the clock, as the time that firmware takes is not known.
 
 Where the part data gives the least time of the reset after power-up, a reset with nothing but resistors, capacitors, diodes, push buttons and test points on it is compared with that time. The reset ends when its capacitors, charged through the pull-up, reach the input level at which the datasheet has it released: 10 kΩ and 100 nF from 3.3 V to 1.90 V take 0.86 ms, and 25 ms are asked for. The supply is taken to rise at once and the pull-up inside the PHY is left out, so the real time after a valid supply is shorter. No capacitor means no delay. A value that does not read, a pull-up to a rail that does not supply the PHY, or a capacitor without a pull-up outside is not judged. A reset pin without a pull-up is `CLK-5`.
 
+Another IC with such a clock at its crystal or reference input and a reset that nothing holds is a candidate for review: a USB hub on a processor's clock output may or may not start from a clock that comes late. Inputs named `MCLK`, as on audio codecs, are left out, and so are MCUs and FPGAs.
+
 **Fix.** Pull the PHY reset low and release it from firmware after the clock runs, or use a free-running crystal on the PHY; add a supervisor, or an RC long enough for the datasheet, if no GPIO is free.
 
-**References.** LAN8720A §3.8.5.1 (hardware reset required after power-up, clock during reset), §5.5.3 (table 5-8: 25 ms after the supplies, 100 µs for a later reset); DP83867 §6.6 (power-up timing), §6.7 (reset timing, T4: XI stable during reset); SNLA079 §11.1.
+**References.** LAN8720A §3.8.5.1 (hardware reset required after power-up, clock during reset), §5.5.3 (table 5-8: 25 ms after the supplies, 100 µs for a later reset); DP83867 §6.6 (power-up timing), §6.7 (reset timing, T4: XI stable during reset); SNLA079 §11.1; TI *AM62x, AM62Ax, AM62D-Q1 and AM62Px Hardware Design Considerations*, SPRAD21J, §6.1.3.2 and p. 56-57 (`CLKOUT0` after software, `WKUP_CLKOUT0` after reset), [ti.com/lit/pdf/sprad21](https://www.ti.com/lit/pdf/sprad21); Skyworks *Si5351A/B/C-B* rev. 1.3, p. 4 and §6.
 
 <!-- berc:generated (written by `just book`) -->
 

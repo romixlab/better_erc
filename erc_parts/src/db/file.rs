@@ -10,11 +10,11 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs,
     CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy,
-    Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, LateClock, Magnetics,
-    Marking, OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses, PoweredDevice,
-    PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind,
-    RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow,
-    SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
+    Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, LateClock,
+    Magnetics, Marking, OneWire, OptoChannel, PadNames, PartData, PcieLanes, PinData, PoeClasses,
+    PoweredDevice, PrecisionGrade, PrimarySense, PulsePower, RadioData, RailClamps, Required,
+    RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, SpreadSetting, SpreadSpectrum,
+    StrapWindow, SupplyOrder, TapSupply, UnbiasedInputs, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
