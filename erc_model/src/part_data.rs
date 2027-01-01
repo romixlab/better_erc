@@ -348,10 +348,13 @@ pub struct PinData {
     /// edge has none
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub edge_time_max: Option<f64>,
-    /// The slowest edge that the datasheet allows at the input, in seconds per volt: the highest figure over the supply
-    /// range of the part
+    /// The slowest edge that the datasheet allows at the input, in seconds per volt, where one figure holds for every
+    /// supply voltage of the part
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub edge_rate_max: Option<f64>,
+    /// The same where the figure depends on the supply voltage of the input, lowest supply first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub edge_rates: Vec<EdgeRate>,
     /// What it takes to change the level that a bus-hold circuit keeps on the input, lowest supply first
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bus_hold: Vec<BusHold>,
@@ -412,6 +415,16 @@ pub enum FlashPortLine {
     Strobe,
     /// Gives the clock that goes back to the strobe pin over the board
     LoopbackClock,
+}
+
+/// The slowest edge that an input takes from one supply voltage up
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EdgeRate {
+    /// The lowest supply voltage of the input that the limit holds for, V. It holds up to the next row
+    pub from: f64,
+    /// The slowest edge, seconds per volt
+    pub rate: f64,
 }
 
 /// The overdrive of a bus-hold circuit at one supply voltage

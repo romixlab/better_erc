@@ -28,5 +28,5 @@ doc = "SCES296AG tables 5.1 and 5.3 p. 4 and 5, table 5.5 p. 6, VOL at VCC = 3 V
 
 [[part.pin]]
 names = ["A"]
-edge_rate_max = 20e-9
-doc = "SCES296AG recommended operating conditions p. 5, 10 ns/V at 3.3 V, 5 ns/V at 5 V"
+edge_rates = [{ from = 1.65, rate = 20e-9 }, { from = 3.0, rate = 10e-9 }, { from = 4.5, rate = 5e-9 }]
+doc = "SCES296AG recommended operating conditions p. 5"
