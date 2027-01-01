@@ -794,6 +794,19 @@ fn trickle_charges() {
 }
 
 #[test]
+fn source_resistances() {
+    let c = config("[nets.\"+VBAT\"]\nsource_resistance = \"150 mΩ\"\n[nets.VIN]\ncurrent = 1\n");
+    let ohms = c.nets["+VBAT"].source_resistance.expect("it is stated");
+    assert!((ohms - 0.15).abs() < 1e-9, "{ohms}");
+    assert_eq!(c.nets["VIN"].source_resistance, None);
+    assert!(c.sets("nets.source_resistance") && !c.sets("nets.VIN.source_resistance"));
+    assert!(
+        err("[nets.X]\nsource_resistance = 0\n")
+            .starts_with("b.berc.toml: nets.X.source_resistance: ohms above 0")
+    );
+}
+
+#[test]
 fn rgmii_delays() {
     let c = config(
         "[parts.U1]\nrgmii_delay = \"phy\"\n[parts.U2]\nrgmii_delay = { tx = \"mac\", rx = \"trace\" }\n[parts.U3]\nvalue = \"X\"\n",

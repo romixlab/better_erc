@@ -34,6 +34,9 @@ pub struct NetFacts {
     /// Whether another supply charges the battery on this net on purpose, with no charger
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trickle_charge: Option<bool>,
+    /// The resistance of what feeds the net, ohms: a cell with its contacts, or a supply with its cable
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_resistance: Option<f64>,
 }
 
 impl NetFacts {
@@ -46,6 +49,7 @@ impl NetFacts {
         "sleep",
         "impedance",
         "trickle_charge",
+        "source_resistance",
     ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
@@ -58,6 +62,7 @@ impl NetFacts {
             "sleep" => self.sleep.is_some(),
             "impedance" => self.impedance.is_some(),
             "trickle_charge" => self.trickle_charge.is_some(),
+            "source_resistance" => self.source_resistance.is_some(),
             _ => false,
         }
     }
@@ -71,6 +76,7 @@ impl NetFacts {
         self.sleep = other.sleep.or(self.sleep);
         self.impedance = other.impedance.or(self.impedance);
         self.trickle_charge = other.trickle_charge.or(self.trickle_charge);
+        self.source_resistance = other.source_resistance.or(self.source_resistance);
     }
 }
 
