@@ -8,9 +8,9 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::pads_gap;
 use erc_analysis::board::graph::{BoardCopper, Node};
-use erc_model::layout::{BoardData, Footprint, Layout, Pad, PadId};
+use erc_model::layout::{BoardData, Footprint, Layout, PadId};
 use erc_model::{NetId, PartId, PinId, Provenance, natural_cmp};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lay17;
 
@@ -58,56 +58,56 @@ struct Far {
     by_track: bool,
 }
 
-/// The pads of a part's footprint that carry the pin's number
-fn pads_of<'l>(
-    cx: &Ctx,
+/// Where the parts are on the board, so that the many capacitors of a rail are not looked up in all footprints for each
+/// pin
+struct Places<'l> {
     layout: &'l Layout,
-    footprint: &'l Footprint,
-    pin: PinId,
-) -> impl Iterator<Item = &'l Pad> {
-    let number = cx.board().pin(pin).number.clone();
-    footprint
-        .pads
-        .iter()
-        .map(|id| layout.pad(*id))
-        .filter(move |p| p.number == number)
+    by_part: BTreeMap<PartId, &'l Footprint>,
 }
 
-fn placed(layout: &Layout, part: PartId) -> Option<&Footprint> {
-    layout.footprints.iter().find(|f| f.part == Some(part))
-}
-
-/// The pads of the capacitors on the net, each with its capacitor
-fn cap_pads<'l>(
-    cx: &Ctx,
-    layout: &'l Layout,
-    net: NetId,
-    caps: &[PartId],
-) -> Vec<(PartId, &'l Pad)> {
-    let b = cx.board();
-    let mut out = Vec::new();
-    for cap in caps {
-        let Some(f) = placed(layout, *cap) else {
-            continue;
-        };
-        for pin in b
-            .part(*cap)
-            .pins
-            .iter()
-            .filter(|p| b.pin(**p).net == Some(net))
-        {
-            out.extend(pads_of(cx, layout, f, *pin).map(|pad| (*cap, pad)));
+impl<'l> Places<'l> {
+    fn of(layout: &'l Layout) -> Places<'l> {
+        let mut by_part = BTreeMap::new();
+        for f in &layout.footprints {
+            if let Some(part) = f.part {
+                by_part.entry(part).or_insert(f);
+            }
         }
+        Places { layout, by_part }
     }
-    out
+
+    /// The pads of a pin of a part
+    fn pads(&self, cx: &Ctx, part: PartId, pin: PinId) -> Vec<PadId> {
+        let number = &cx.board().pin(pin).number;
+        let pads = self.by_part.get(&part).map_or(&[][..], |f| &f.pads[..]);
+        let is_own = |id: &PadId| self.layout.pad(*id).number == *number;
+        pads.iter().copied().filter(is_own).collect()
+    }
+
+    /// The pads of the capacitors on a net, each with its capacitor
+    fn of_caps(&self, cx: &Ctx, net: NetId, caps: &[PartId]) -> Vec<(PartId, PadId)> {
+        let b = cx.board();
+        let mut out = Vec::new();
+        for cap in caps {
+            let pins = b.part(*cap).pins.iter();
+            for pin in pins.filter(|p| b.pin(**p).net == Some(net)) {
+                out.extend(self.pads(cx, *cap, *pin).into_iter().map(|pad| (*cap, pad)));
+            }
+        }
+        out
+    }
+
+    /// From the edge of one pad to the edge of another, nm
+    fn gap(&self, a: PadId, b: PadId) -> f64 {
+        pads_gap(self.layout.pad(a), self.layout.pad(b))
+    }
 }
 
-/// The pads of a pin of a part, by id
-fn pad_ids(cx: &Ctx, layout: &Layout, part: PartId, pin: PinId) -> Vec<PadId> {
-    let number = &cx.board().pin(pin).number;
-    let pads = placed(layout, part).map_or(&[][..], |f| &f.pads[..]);
-    let is_own = |id: &PadId| layout.pad(*id).number == *number;
-    pads.iter().copied().filter(is_own).collect()
+/// A part, the net of its supply pins and the pads of the capacitors that can serve them
+struct Served<'c> {
+    net: NetId,
+    load: &'c Decoupled,
+    caps: Vec<(PartId, PadId)>,
 }
 
 /// The tracks of the board, where its file states them and the nets of its pads
@@ -126,17 +126,13 @@ fn by_track(
     layout: &Layout,
     pin: PinId,
     own: &[PadId],
-    caps: &[(PartId, &Pad)],
+    caps: &[(PartId, PadId)],
 ) -> Option<Far> {
     own.iter()
         .filter_map(|from| {
             let net = board.net(layout.pad(*from).net?)?;
             let of = |node: Node| match node {
-                Node::Pad(pad) => {
-                    let pad = layout.pad(pad);
-                    let mut caps = caps.iter();
-                    caps.find(|(_, c)| std::ptr::eq(*c, pad))
-                }
+                Node::Pad(pad) => caps.iter().find(|(_, c)| *c == pad),
                 _ => None,
             };
             let reach = board.track_to(*from, |node| of(node).is_some())?;
@@ -177,29 +173,23 @@ fn is_fed(
 fn behind_pins(
     cx: &Ctx,
     board: &BoardCopper,
-    net: NetId,
-    load: &Decoupled,
+    places: &Places,
+    served: &Served,
     max: f64,
 ) -> Vec<(PinId, PartId)> {
-    let layout = board.layout();
+    let (net, load) = (served.net, served.load);
     let mut out = Vec::new();
     for pin in &load.pins {
-        let own = pad_ids(cx, layout, load.part, *pin);
+        let own = places.pads(cx, load.part, *pin);
         // Several pads of one pin have several ways in
         let [pad] = own[..] else {
             continue;
         };
-        let mut near: Vec<(PartId, PadId, f64)> = Vec::new();
-        for cap in &load.caps {
-            for cap_pin in &cx.board().part(*cap).pins {
-                if cx.board().pin(*cap_pin).net != Some(net) {
-                    continue;
-                }
-                let pads = pad_ids(cx, layout, *cap, *cap_pin).into_iter();
-                near.extend(pads.map(|c| (*cap, c, pads_gap(layout.pad(pad), layout.pad(c)))));
-            }
-        }
-        near.retain(|(_, _, gap)| *gap <= max);
+        let caps = served.caps.iter();
+        let near: Vec<(PartId, PadId, f64)> = caps
+            .map(|(cap, c)| (*cap, *c, places.gap(pad, *c)))
+            .filter(|(_, _, gap)| *gap <= max)
+            .collect();
         let nearest = near.iter().min_by(|a, b| a.2.total_cmp(&b.2));
         let Some((cap, cap_pad, _)) = nearest else {
             continue;
@@ -261,25 +251,30 @@ fn behind_finding(
 
 /// The track between the ground pads of a capacitor and the nearest ground pour, nm; `None` where no copper leads
 /// to one
-fn ground_track(cx: &Ctx, board: &BoardCopper, cap: PartId) -> Option<f64> {
+fn ground_track(cx: &Ctx, board: &BoardCopper, places: &Places, cap: PartId) -> Option<f64> {
     let b = cx.board();
     b.part(cap)
         .pins
         .iter()
         .filter(|pin| b.pin(**pin).net.is_some_and(|n| cx.power().is_ground(n)))
-        .flat_map(|pin| pad_ids(cx, board.layout(), cap, *pin))
+        .flat_map(|pin| places.pads(cx, cap, *pin))
         .filter_map(|pad| board.track_to(pad, |node| matches!(node, Node::Pour(_))))
         .map(|reach| reach.track)
         .min_by(f64::total_cmp)
 }
 
 /// The capacitors with a long track to the ground pour, as one candidate for the board
-fn ground_finding(cx: &Ctx, board: &BoardCopper, caps: &BTreeSet<PartId>) -> Option<Finding> {
+fn ground_finding(
+    cx: &Ctx,
+    board: &BoardCopper,
+    places: &Places,
+    caps: &BTreeSet<PartId>,
+) -> Option<Finding> {
     let b = cx.board();
     let max = cx.param(&META, "ground_via") * NM_PER_MM;
     let mut long: Vec<(PartId, f64)> = caps
         .iter()
-        .filter_map(|cap| Some((*cap, ground_track(cx, board, *cap)?)))
+        .filter_map(|cap| Some((*cap, ground_track(cx, board, places, *cap)?)))
         .filter(|(_, track)| *track > max)
         .collect();
     if long.is_empty() {
@@ -319,22 +314,20 @@ fn ground_finding(cx: &Ctx, board: &BoardCopper, caps: &BTreeSet<PartId>) -> Opt
 /// By the straight line first, then by the track, where the board file has the tracks.
 fn far_pins(
     cx: &Ctx,
-    layout: &Layout,
     board: Option<&BoardCopper>,
-    net: NetId,
-    load: &Decoupled,
+    places: &Places,
+    served: &Served,
     max: f64,
 ) -> Vec<Far> {
-    let Some(f) = placed(layout, load.part) else {
-        return Vec::new();
-    };
-    let caps = cap_pads(cx, layout, net, &load.caps);
+    let (load, caps) = (served.load, &served.caps);
     let mut out: Vec<Far> = load
         .pins
         .iter()
         .filter_map(|pin| {
-            pads_of(cx, layout, f, *pin)
-                .flat_map(|pad| caps.iter().map(move |(cap, c)| (*cap, pads_gap(pad, c))))
+            places
+                .pads(cx, load.part, *pin)
+                .into_iter()
+                .flat_map(|pad| caps.iter().map(move |(cap, c)| (*cap, places.gap(pad, *c))))
                 .min_by(|a, b| a.1.total_cmp(&b.1))
                 .map(|(cap, gap)| Far {
                     pin: *pin,
@@ -347,8 +340,8 @@ fn far_pins(
             if near.gap > max {
                 return Some(near);
             }
-            let own: Vec<PadId> = pad_ids(cx, layout, load.part, near.pin);
-            by_track(board?, layout, near.pin, &own, &caps).filter(|far| far.gap > max)
+            let own = places.pads(cx, load.part, near.pin);
+            by_track(board?, places.layout, near.pin, &own, caps).filter(|far| far.gap > max)
         })
         .collect();
     let b = cx.board();
@@ -437,6 +430,7 @@ impl Check for Lay17 {
         };
         let max = cx.param(&META, "distance") * NM_PER_MM;
         let board = copper(cx, layout);
+        let places = Places::of(layout);
         let mut caps: BTreeSet<PartId> = BTreeSet::new();
         let mut out = Vec::new();
         for net in cx.power().rails.keys() {
@@ -444,14 +438,19 @@ impl Check for Lay17 {
                 if cx.classes().get(load.part).is_connector() {
                     continue;
                 }
-                let far = far_pins(cx, layout, board, *net, &load, max);
+                let served = Served {
+                    net: *net,
+                    load: &load,
+                    caps: places.of_caps(cx, *net, &load.caps),
+                };
+                let far = far_pins(cx, board, &places, &served, max);
                 if !far.is_empty() {
                     out.push(finding(cx, layout, *net, load.part, &far, max));
                 }
                 let Some(board) = board else {
                     continue;
                 };
-                let mut behind = behind_pins(cx, board, *net, &load, max);
+                let mut behind = behind_pins(cx, board, &places, &served, max);
                 // A capacitor with a long way to the pin is said already
                 behind.retain(|(pin, _)| !far.iter().any(|f| f.pin == *pin));
                 if !behind.is_empty() {
@@ -460,7 +459,7 @@ impl Check for Lay17 {
                 caps.extend(load.caps.iter().copied());
             }
         }
-        out.extend(board.and_then(|board| ground_finding(cx, board, &caps)));
+        out.extend(board.and_then(|board| ground_finding(cx, board, &places, &caps)));
         out
     }
 }
