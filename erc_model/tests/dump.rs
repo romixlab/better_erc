@@ -71,6 +71,23 @@ fn sample() -> Design {
         hash: Some("1a2b".into()),
         jumper_pin_groups: vec![vec!["1".into(), "2".into()]],
         unit_names: vec![(1, "A".into())],
+        pin_maps: vec![PinMap {
+            name: "two pads".into(),
+            entries: vec![
+                ("1".into(), "2".into()),
+                ("2".into(), "[1,3]".into()),
+            ],
+        }],
+        footprint_maps: vec![
+            FootprintMap {
+                footprint: "Resistor_SMD:R_0603".into(),
+                map: Some("two pads".into()),
+            },
+            FootprintMap {
+                footprint: "Resistor_SMD:R_0402".into(),
+                map: None,
+            },
+        ],
         ..SymbolDef::default()
     });
     b.variants.push(Variant {
@@ -163,6 +180,10 @@ fn sample() -> Design {
                     rotation: 90.0,
                     mirror: Some('x'),
                 }),
+                pin_map: PinMapChoice {
+                    mode: PinMapMode::Named("two pads".into()),
+                    edits: vec![("1".into(), "4".into())],
+                },
             }],
             fields: fields.clone(),
             value: value.clone(),
@@ -180,6 +201,11 @@ fn sample() -> Design {
                     "Mpn1",
                     Fact::new("other".into(), sch("power.kicad_sch")),
                 )],
+                symbol: Some(SymbolId(0)),
+                pin_map: PinMapChoice {
+                    mode: PinMapMode::Identity,
+                    edits: Vec::new(),
+                },
             }],
             pins: vec![],
             ties: vec![],

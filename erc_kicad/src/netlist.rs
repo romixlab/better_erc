@@ -430,6 +430,8 @@ impl Reader {
                             variant: id,
                             flags: PartFlags::default(),
                             fields: Vec::new(),
+                            symbol: None,
+                            pin_map: PinMapChoice::default(),
                         };
                         for x in v.args() {
                             match x.head() {
@@ -511,6 +513,7 @@ impl Reader {
                 uuid: u.clone(),
                 line: None,
                 at: None,
+                pin_map: PinMapChoice::default(),
             })
             .collect();
         if self.parts.contains_key(&designator) {

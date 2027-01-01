@@ -5,7 +5,9 @@
 use crate::notes::Notes;
 use crate::sexpr::{Lines, Sexp};
 use erc_model::layout::pt_mm;
-use erc_model::{EcadPinType, PinAlternate, PowerScope, Pt};
+use erc_model::{
+    EcadPinType, FootprintMap, PinAlternate, PinMap, PinMapChoice, PinMapMode, PowerScope, Pt,
+};
 use std::collections::HashMap;
 
 /// A schematic file
@@ -49,6 +51,8 @@ pub struct LibSymbol {
     pub jumper_pin_groups: Vec<Vec<String>>,
     /// Hash of the library copy as written, for LIB-17
     pub hash: String,
+    pub pin_maps: Vec<PinMap>,
+    pub footprint_maps: Vec<FootprintMap>,
 }
 
 /// A pin of a library symbol
@@ -90,6 +94,7 @@ pub struct SchSymbol {
     /// Alternate pin functions chosen, by pin number
     pub alternates: HashMap<String, String>,
     pub instances: Vec<SymbolInstance>,
+    pub pin_map: PinMapOverride,
 }
 
 impl SchSymbol {
@@ -123,6 +128,23 @@ pub struct VariantOverride {
     pub name: String,
     pub flags: Vec<(String, bool)>,
     pub fields: Vec<(String, String)>,
+    /// The library symbol it draws instead of the symbol's own
+    pub symbol: Option<String>,
+    pub pin_map: PinMapOverride,
+}
+
+/// The pin map a placed symbol or one of its variants asks for
+#[derive(Debug, Clone)]
+pub enum PinMapOverride {
+    Own(PinMapChoice),
+    /// What unit 1 of the part asks for
+    FirstUnit,
+}
+
+impl Default for PinMapOverride {
+    fn default() -> Self {
+        PinMapOverride::Own(PinMapChoice::default())
+    }
 }
 
 /// Kind of label
@@ -403,6 +425,24 @@ fn lib_symbol(s: &Sexp, notes: &mut Notes) -> LibSymbol {
                     }
                 }
             }
+            Some("pin_maps") => {
+                ls.pin_maps = item
+                    .children("pin_map")
+                    .map(|m| PinMap {
+                        name: m.arg(0).unwrap_or("").to_string(),
+                        entries: m.children("entry").filter_map(pin_and_pad).collect(),
+                    })
+                    .collect()
+            }
+            Some("associated_footprints") => {
+                ls.footprint_maps = item
+                    .children("footprint")
+                    .map(|f| FootprintMap {
+                        footprint: f.arg(0).unwrap_or("").to_string(),
+                        map: f.value("map").filter(|m| !m.is_empty()).map(String::from),
+                    })
+                    .collect()
+            }
             Some("symbol") => {
                 let sub = item.arg(0).unwrap_or("");
                 let (unit, body) = unit_body(sub);
@@ -442,6 +482,28 @@ fn lib_symbol(s: &Sexp, notes: &mut Notes) -> LibSymbol {
     }
     ls.units = max_unit.max(1);
     ls
+}
+
+/// The two texts of `(entry "4" "[4,9]")` and `(edit "1" "3")`
+fn pin_and_pad(s: &Sexp) -> Option<(String, String)> {
+    Some((s.arg(0)?.to_string(), s.arg(1)?.to_string()))
+}
+
+fn pin_map_override(s: &Sexp, ctx: &str, notes: &mut Notes) -> PinMapOverride {
+    let mode = match s.value("mode") {
+        Some("delegate") => return PinMapOverride::FirstUnit,
+        Some("identity") => PinMapMode::Identity,
+        Some("named_map") => PinMapMode::Named(s.value("map").unwrap_or("").to_string()),
+        Some("library_default") | None => PinMapMode::Library,
+        Some(other) => {
+            notes.invalid(ctx, &format!("pin map mode `{other}`"));
+            PinMapMode::Library
+        }
+    };
+    PinMapOverride::Own(PinMapChoice {
+        mode,
+        edits: s.children("edit").filter_map(pin_and_pad).collect(),
+    })
 }
 
 fn pin_type(name: &str, ctx: &str, notes: &mut Notes) -> EcadPinType {
@@ -520,6 +582,7 @@ fn symbol(s: &Sexp, notes: &mut Notes) -> SchSymbol {
                     text.unwrap_or("").to_string(),
                 ));
             }
+            Some("pin_map_override") => sym.pin_map = pin_map_override(item, &ctx, notes),
             Some("pin") => {
                 if let (Some(n), Some(alt)) = (item.arg(0), item.value("alternate")) {
                     sym.alternates.insert(n.to_string(), alt.to_string());
@@ -578,6 +641,8 @@ fn variant(v: &Sexp, ctx: &str, notes: &mut Notes) -> VariantOverride {
                 let val = x.value("value").unwrap_or("").to_string();
                 o.fields.push((n, val));
             }
+            Some("symbol_override") => o.symbol = x.arg(0).map(String::from),
+            Some("pin_map_override") => o.pin_map = pin_map_override(x, ctx, notes),
             _ => notes.unknown(&format!("{ctx} variant {}", o.name), x),
         }
     }

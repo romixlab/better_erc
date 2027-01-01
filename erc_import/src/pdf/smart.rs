@@ -381,6 +381,7 @@ impl Reader<'_> {
                         uuid: String::new(),
                         line: None,
                         at: None,
+                        pin_map: Default::default(),
                     });
                 }
                 self.units.insert(title.clone(), (part, unit_no));

@@ -26,6 +26,7 @@ use crate::canon::natural_cmp;
 use crate::design::*;
 use crate::fact::{Fact, Facts, Provenance, Rank, Time};
 use crate::layout::*;
+use crate::pin_map::{FootprintMap, PinMap, PinMapChoice, PinMapMode};
 use crate::value::{Quantity, Unit, Value};
 use std::collections::HashMap;
 use std::fmt;
@@ -237,6 +238,56 @@ struct Keys {
     pad: Vec<String>,
 }
 
+/// ` PIN PAD PIN PAD`
+fn pair_tokens(pairs: &[(String, String)]) -> String {
+    pairs
+        .iter()
+        .map(|(a, b)| format!(" {} {}", tok(a), tok(b)))
+        .collect()
+}
+
+/// ` pin-map MODE [edits PIN PAD ...]`; nothing for the library's map without edits
+fn pin_map_tokens(c: &PinMapChoice) -> String {
+    if *c == PinMapChoice::default() {
+        return String::new();
+    }
+    let mode = match &c.mode {
+        PinMapMode::Library => "library".to_string(),
+        PinMapMode::Identity => "identity".to_string(),
+        PinMapMode::Named(name) => format!("named {}", tok(name)),
+    };
+    let edits = if c.edits.is_empty() {
+        String::new()
+    } else {
+        format!(" edits{}", pair_tokens(&c.edits))
+    };
+    format!(" pin-map {mode}{edits}")
+}
+
+fn read_pairs(c: &mut Cur) -> R<Vec<(String, String)>> {
+    let mut out = Vec::new();
+    while !c.done() {
+        out.push((c.next()?.to_string(), c.next()?.to_string()));
+    }
+    Ok(out)
+}
+
+/// The tokens [`pin_map_tokens`] writes after `pin-map`
+fn read_pin_map(c: &mut Cur) -> R<PinMapChoice> {
+    let mode = match c.next()? {
+        "library" => PinMapMode::Library,
+        "identity" => PinMapMode::Identity,
+        "named" => PinMapMode::Named(c.next()?.to_string()),
+        o => return Err(format!("bad pin map mode `{o}`")),
+    };
+    let edits = if c.opt("edits") {
+        read_pairs(c)?
+    } else {
+        Vec::new()
+    };
+    Ok(PinMapChoice { mode, edits })
+}
+
 fn keyed<'a>(names: impl Iterator<Item = &'a str>) -> Vec<String> {
     let mut seen: HashMap<String, usize> = HashMap::new();
     names
@@ -379,6 +430,15 @@ fn board_lines(b: &Board) -> Vec<String> {
             let g: Vec<String> = g.iter().map(|x| tok(x)).collect();
             out.push(format!("symbol {n} jumper-group {}", g.join(" ")));
         }
+        for m in &s.pin_maps {
+            let entries = pair_tokens(&m.entries);
+            out.push(format!("symbol {n} pin-map {}{entries}", tok(&m.name)));
+        }
+        for f in &s.footprint_maps {
+            let map = f.map.as_ref().map(|m| format!(" map {}", tok(m)));
+            let map = map.unwrap_or_default();
+            out.push(format!("symbol {n} footprint {}{map}", tok(&f.footprint)));
+        }
         for p in &s.pins {
             let key = format!(
                 "symbol {n} pin {} unit {} body {}",
@@ -482,6 +542,7 @@ fn board_lines(b: &Board) -> Vec<String> {
                     line += &format!(" mirror {m}");
                 }
             }
+            line += &pin_map_tokens(&u.pin_map);
             out.push(line);
         }
         for f in &p.fields {
@@ -503,6 +564,13 @@ fn board_lines(b: &Board) -> Vec<String> {
                 tok(&b.variants[v.variant.index()].name)
             );
             out.push(vk.clone());
+            if let Some(s) = v.symbol {
+                let name = tok(&b.symbols[s.index()].name);
+                out.push(format!("{vk} symbol {name}"));
+            }
+            if v.pin_map != PinMapChoice::default() {
+                out.push(format!("{vk}{}", pin_map_tokens(&v.pin_map)));
+            }
             flag_lines(&mut out, &vk, &v.flags);
             for f in &v.fields {
                 fact_lines(
@@ -1720,6 +1788,20 @@ impl BoardReader {
                 s.unit_names.push((u, name));
             }
             "jumper-group" => s.jumper_pin_groups.push(c.rest()),
+            "pin-map" => {
+                let name = c.next()?.to_string();
+                let entries = read_pairs(c)?;
+                s.pin_maps.push(PinMap { name, entries });
+            }
+            "footprint" => {
+                let footprint = c.next()?.to_string();
+                let map = if c.opt("map") {
+                    Some(c.next()?.to_string())
+                } else {
+                    None
+                };
+                s.footprint_maps.push(FootprintMap { footprint, map });
+            }
             "pin" => {
                 let number = c.next()?.to_string();
                 c.word("unit")?;
@@ -1830,12 +1912,18 @@ impl BoardReader {
                 } else {
                     None
                 };
+                let pin_map = if c.opt("pin-map") {
+                    read_pin_map(c)?
+                } else {
+                    PinMapChoice::default()
+                };
                 self.b.parts[id.index()].units.push(UnitPlacement {
                     unit,
                     sheet,
                     uuid,
                     line,
                     at,
+                    pin_map,
                 });
             }
             "field" => {
@@ -1875,6 +1963,8 @@ impl BoardReader {
                             variant: vid,
                             flags: PartFlags::default(),
                             fields: Vec::new(),
+                            symbol: None,
+                            pin_map: PinMapChoice::default(),
                         });
                         part.variants.len() - 1
                     }
@@ -1898,6 +1988,13 @@ impl BoardReader {
                         let f = c.fact(read_string)?;
                         add_field(&mut pv.fields, name, f);
                     }
+                    "symbol" => {
+                        let name = c.next()?;
+                        let symbol = self.symbols.get(name);
+                        pv.symbol =
+                            Some(*symbol.ok_or_else(|| format!("no symbol `{name}`"))?);
+                    }
+                    "pin-map" => pv.pin_map = read_pin_map(c)?,
                     o => return Err(format!("bad variant line `{o}`")),
                 }
             }
