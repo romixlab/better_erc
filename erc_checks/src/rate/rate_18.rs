@@ -1,4 +1,4 @@
-//! `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating
+//! `RATE-18` Relay, solenoid or motor beyond its driver or coil rating
 
 use super::diode_source::{Toward, rail_facts};
 use super::rate_11_supply::{database, part_number};

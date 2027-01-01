@@ -1,8 +1,8 @@
 ---
 id: RATE-18
-title: Relay, solenoid or motor outside its driver's or coil's rating
+title: Relay, solenoid or motor beyond its driver or coil rating
 status: wip
-summary: Relay, solenoid or motor outside its driver's or coil's rating.
+summary: Relay, solenoid or motor beyond its driver or coil rating.
 code:
   - erc_checks/src/rate/rate_18.rs
   - erc_checks/src/rate/rate_18_coil.rs

@@ -1,4 +1,4 @@
-# `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating
+# `RATE-18` Relay, solenoid or motor beyond its driver or coil rating
 
 <!-- berc:facts (written by `just book`) -->
 

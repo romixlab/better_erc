@@ -224,9 +224,9 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="drv-19" class="berc-done"></a>💡 `DRV-19` No gate resistor between a gate driver and a MOSFET · impl: mid (NET-7) · [📖](checks/drv/drv-19.md) <!-- 21 Oct 2026 -->
 - <a id="drv-20" class="berc-done"></a>⚠️ `DRV-20` Rds(on) only specified above the available gate voltage ≈ DRV-1 · impl: mid (NET-7, NET-5) · [📖](checks/drv/drv-20.md) <!-- 21 Oct 2026 -->
 - <a id="drv-21" class="berc-in-progress"></a>⚠️ `DRV-21` MOSFET gate held near its threshold · impl: mid (NET-5, NET-7, CFG-5) · [📖](checks/drv/drv-21.md) <!-- 23 Dec 2026 -->
-- <a id="drv-22" class="berc-done"></a>💡 `DRV-22` Parallel LEDs share one resistor · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-22.md) <!-- 1 Jan 2027 -->
-- <a id="drv-23" class="berc-done"></a>💡 `DRV-23` Parallel MOSFETs without a gate resistor each · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-23.md) <!-- 1 Jan 2027 -->
-- <a id="drv-24" class="berc-done"></a>⚠️ `DRV-24` Motor energy with no way out of the supply · impl: hard (NET-5, NET-7, CFG-2) · [📖](checks/drv/drv-24.md) <!-- 1 Jan 2027 -->
+- <a id="drv-22" class="berc-done"></a>💡 `DRV-22` Parallel LEDs share one resistor ≈ DRV-17 · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-22.md) <!-- 1 Jan 2027 -->
+- <a id="drv-23" class="berc-done"></a>💡 `DRV-23` Parallel MOSFETs without a gate resistor each ≈ DRV-19 · impl: mid (NET-5, NET-7) · [📖](checks/drv/drv-23.md) <!-- 1 Jan 2027 -->
+- <a id="drv-24" class="berc-done"></a>⚠️ `DRV-24` Motor energy with no way out of the supply ≈ DRV-14 · impl: hard (NET-5, NET-7, CFG-2) · [📖](checks/drv/drv-24.md) <!-- 1 Jan 2027 -->
 - <a id="drv-25" class="berc-in-progress"></a>⚠️ `DRV-25` Relay contact loaded beyond its rating · impl: mid (CFG-5, CFG-2, NET-5) · [📖](checks/drv/drv-25.md) <!-- 1 Jan 2027 -->
 - <a id="drv-26" class="berc-done"></a>⚠️ `DRV-26` Changeover contact between a supply and ground · impl: easy (NET-5, CFG-5) · [📖](checks/drv/drv-26.md) <!-- 1 Jan 2027 -->
 
@@ -621,7 +621,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-15" class="berc-done"></a>🛑 `RATE-15` Inductor saturates below the converter's peak current · impl: mid (CFG-2, CFG-9, RPT-3) · [📖](checks/rate/rate-15.md) <!-- 21 Oct 2026 -->
 - <a id="rate-16" class="berc-in-progress"></a>⚠️ `RATE-16` Ceramic capacitor DC-bias derating ignored · impl: mid (CFG-5, RPT-1) · [📖](checks/rate/rate-16.md) <!-- 21 Oct 2026 -->
 - <a id="rate-17" class="berc-in-progress"></a>⚠️ `RATE-17` Electrolytic or tantalum without derating · impl: mid (NET-5, CFG-5) · [📖](checks/rate/rate-17.md) <!-- 21 Oct 2026 -->
-- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
+- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor beyond its driver or coil rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
 - <a id="rate-19" class="berc-done"></a>⚠️ `RATE-19` Parts on a PD-capable VBUS rated below 22 V · impl: mid (NET-5, CFG-2, CFG-5) · [📖](checks/rate/rate-19.md) <!-- 21 Oct 2026 -->
 - <a id="rate-20" class="berc-in-progress"></a>⚠️ `RATE-20` Bus termination resistors not rated for a bus fault · impl: mid (CFG-2, CFG-5) · [📖](checks/rate/rate-20.md) <!-- 21 Oct 2026 -->
 - <a id="rate-21" class="berc-done"></a>⚠️ `RATE-21` Linear regulator dissipation too high for its package ≈ RATE-6 · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-21.md) <!-- 21 Oct 2026 -->

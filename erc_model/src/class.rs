@@ -594,7 +594,10 @@ mod tests {
     fn stated_by_name() {
         for class in PartClass::stated_classes() {
             assert_eq!(PartClass::stated(&class.describe()), Some(class));
-            assert!(class.is_ic() || class == PartClass::SolidStateRelay);
+            assert!(
+                class.is_ic() || class.is_transistor() || class == PartClass::SolidStateRelay,
+                "{class:?}"
+            );
         }
         assert_eq!(
             PartClass::stated("load switch"),

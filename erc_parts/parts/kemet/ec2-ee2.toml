@@ -342,6 +342,8 @@ voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, n
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 9.0, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -358,5 +360,3 @@ doc = "R7002 pin configurations p. 3"
 [[part.variant]]
 match = ["EC2-12TNQ*", "EE2-12TNQ*"]
 figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
-pick_up = { max = 9.0, doc = "R7002 double coil latch type p. 9, 20 °C" }
-voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }

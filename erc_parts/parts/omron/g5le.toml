@@ -86,6 +86,8 @@ contact_voltage_min = { min = 5.0, doc = "K100-E1-08 characteristics p. 2, failu
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 1296.0, typ = 1440.0, max = 1584.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 18.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 40.8, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
 
 [[part.contact]]
 common = "1"
@@ -104,5 +106,3 @@ kind = "inductive"
 volts = 30.0
 amperes = 4.0
 doc = "K100-E1-08 ratings p. 1, 4 A at 30 VDC"
-pick_up = { max = 18.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
-voltage = { max = 40.8, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }

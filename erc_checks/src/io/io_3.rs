@@ -155,7 +155,7 @@ mod tests {
         // EN of U1 is on ground, R1 alone holds EN of U2 low, and R2 RESET of U3. Right: U4 with a test point and U5
         // with a header on EN, U6 with a second resistor that is not fitted, the spare U7, U8 that is on with EN low by
         // the part data, and U9 on its supply
-        let report = crate::testing::report_of(&super::Io3, "io-3_held_off");
+        let report = crate::testing::report_with(&super::Io3, "io-3_held_off", &crate::RunOptions::default());
         let found: Vec<&str> = report
             .candidates
             .iter()

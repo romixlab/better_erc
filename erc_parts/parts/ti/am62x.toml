@@ -56,7 +56,7 @@ names = ["VPP"]
 abs_max = { volts = 1.98 }
 operating_max = { volts = 1.89 }
 operating_min = { volts = 1.71 }
-doc = "SPRSP58D, SPRSP77F, SPRSP89F and SPRSPB5A sections 6.1 and 6.9.1, while the eFuses are programmed"
+doc = "SPRSP58D sections 6.1 and 6.9.1, the same in SPRSP77F, SPRSP89F and SPRSPB5A, while the eFuses are programmed"
 
 [[part.pin]]
 names = ["OSPI0_CLK"]
