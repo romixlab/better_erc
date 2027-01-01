@@ -167,11 +167,11 @@ pub fn perforations(layout: &Layout) -> Vec<Perforation> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use erc_model::layout::{Layer, LayerRole};
+    use erc_model::layout::LayerRole;
 
     fn outline(geom: Geom) -> Shape {
         Shape {
-            layer: Layer::named(LayerRole::Outline),
+            layer: erc_model::layer::kicad::named(LayerRole::Outline),
             geom,
             width: 0,
             filled: false,

@@ -12,7 +12,7 @@ use draw_check::Rect;
 use erc_analysis::board::copper::{Copper, measured_copper};
 use erc_model::layout::{BoardData, Footprint, LayerRole, Layout, Pad, Pt, Track};
 use erc_model::{NetId, PartId, Provenance, Subject, pt_mm};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 pub struct Lay40;
 

@@ -111,7 +111,7 @@ fn pad_ids(cx: &Ctx, layout: &Layout, part: PartId, pin: PinId) -> Vec<PadId> {
 }
 
 /// The tracks of the board, where its file states them and the nets of its pads
-fn copper<'a>(cx: &'a Ctx, layout: &Layout) -> Option<&'a BoardCopper<'a>> {
+fn copper<'c, 'a>(cx: &'c Ctx<'a>, layout: &Layout) -> Option<&'c BoardCopper<'a>> {
     let stated = [BoardData::Copper, BoardData::Nets];
     stated
         .iter()

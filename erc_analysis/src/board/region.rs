@@ -253,11 +253,11 @@ pub fn courtyard(f: &Footprint, side: Side) -> Option<Region> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use erc_model::layout::{Geom, Layer};
+    use erc_model::layout::Geom;
 
     fn shape(geom: Geom) -> Shape {
         Shape {
-            layer: Layer::named(LayerRole::Outline),
+            layer: erc_model::layer::kicad::named(LayerRole::Outline),
             geom,
             width: 0,
             filled: false,

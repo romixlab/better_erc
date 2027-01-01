@@ -304,11 +304,11 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
 }
 
 /// The worst narrow place in a pour that the whole current passes
-fn narrow_pour(
+fn narrow_pour<'l>(
     cx: &Ctx,
     layout: &Layout,
-    limits: &Limits,
-    network: &Network,
+    limits: &Limits<'_, 'l>,
+    network: &Network<'_, 'l>,
     net: NetId,
     stated: &Stated,
     sides: &Sides,
