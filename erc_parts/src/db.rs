@@ -795,6 +795,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the recommended inductor ripple current as a fraction of the rated output current",
     ),
     key(
+        "rise_time",
+        "s",
+        Bound::Any,
+        "how long the edge of a clock part's output takes, by the datasheet's own thresholds",
+    ),
+    key(
         "soft_start_time",
         "s",
         Bound::Any,
