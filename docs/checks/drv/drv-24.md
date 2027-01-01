@@ -4,7 +4,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The supply of each bridge that drives a motor or a coil both ways, or that leads to a connector: two transistors between the supply and ground, or an IC that its symbol describes as a motor driver or a bridge.
+**Looks at.** The supply of each bridge that drives a motor or a coil both ways, or that leads to a connector: two transistors between the supply and ground, or an IC that its symbol describes as a motor driver or a bridge, but not as a converter, a regulator or an amplifier.
 
 **What it catches.** A supply that takes no energy back. All its sources sit behind a diode, an ideal diode or a converter, and nothing on it takes the energy: no TVS or zener to ground, and no brake resistor with a transistor.
 

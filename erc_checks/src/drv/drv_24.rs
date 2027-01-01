@@ -48,7 +48,15 @@ static META: CheckMeta = CheckMeta {
     }],
 };
 
-/// What the description of an IC with a power bridge inside says
+/// What the description of an IC with a bridge for motors inside says
+const MOTOR_WORDS: &[&str] = &[
+    "motor driver",
+    "motor controller",
+    "stepper driver",
+    "stepper motor",
+];
+
+/// What the description of an IC with a power bridge inside says, whatever the bridge drives
 const BRIDGE_WORDS: &[&str] = &[
     "h-bridge",
     "h bridge",
@@ -56,10 +64,17 @@ const BRIDGE_WORDS: &[&str] = &[
     "half bridge",
     "full-bridge",
     "full bridge",
-    "motor driver",
-    "motor controller",
-    "stepper driver",
-    "stepper motor",
+];
+
+/// What the description of an IC says whose bridge drives a transformer, a filter or a loudspeaker
+const OTHER_BRIDGE_WORDS: &[&str] = &[
+    "converter",
+    "regulator",
+    "dc-dc",
+    "dc/dc",
+    "amplifier",
+    "class-d",
+    "class d",
 ];
 
 /// What the description of an IC that makes a transistor pass current one way only says
@@ -170,7 +185,7 @@ fn bridges(cx: &Ctx) -> Vec<Bridge> {
     for part in cx.view().fitted_components() {
         if drivers.contains(&part)
             || !cx.classes().get(part).is_ic()
-            || !described(cx, part, BRIDGE_WORDS)
+            || !is_load_bridge(&description(cx, part))
         {
             continue;
         }
@@ -221,18 +236,25 @@ fn stage_supply(cx: &Ctx, part: PartId) -> Option<NetId> {
     })
 }
 
-fn described(cx: &Ctx, part: PartId, words: &[&str]) -> bool {
+/// Whether an IC so described has a bridge that may drive a motor or a coil: one for motors, or a bridge that is not
+/// said to be of a converter or an amplifier
+fn is_load_bridge(text: &str) -> bool {
+    let says = |words: &[&str]| words.iter().any(|w| text.contains(w));
+    says(MOTOR_WORDS) || (says(BRIDGE_WORDS) && !says(OTHER_BRIDGE_WORDS))
+}
+
+/// The description and the keywords of a part, in lower case
+fn description(cx: &Ctx, part: PartId) -> String {
     let b = cx.board();
     let placed = b.part(part);
     let symbol = placed.symbol.map(|s| &b.symbols[s.index()]);
-    let text = [
+    [
         placed.field("Description").unwrap_or_default(),
         symbol.map_or("", |s| s.description.as_str()),
         symbol.map_or("", |s| s.keywords.as_str()),
     ]
     .join("\n")
-    .to_lowercase();
-    words.iter().any(|w| text.contains(w))
+    .to_lowercase()
 }
 
 /// Whether a channel joins two nets with next to no resistance
@@ -347,7 +369,8 @@ fn is_ideal_diode(cx: &Ctx, edge: &Edge) -> bool {
     net_pins(b, gate)
         .map(|p| b.pin(p).part)
         .filter(|p| cx.fitted(*p) && cx.classes().get(*p).is_ic())
-        .any(|p| described(cx, p, IDEAL_DIODE_WORDS))
+        .map(|p| description(cx, p))
+        .any(|text| IDEAL_DIODE_WORDS.iter().any(|w| text.contains(w)))
 }
 
 /// Whether something on the supply takes energy: a TVS, a zener or another clamp to ground, or a brake resistor that a
@@ -613,7 +636,7 @@ inventory::submit!(Registered(&Drv24));
 
 #[cfg(test)]
 mod tests {
-    use super::Drv24;
+    use super::{Drv24, is_load_bridge};
     use crate::testing::{netlist, report_with, with_project};
     use crate::{RunOptions, run_with};
 
@@ -638,6 +661,20 @@ mod tests {
                 "DRV-24:net +24V_B",
             ]
         );
+    }
+
+    #[test]
+    fn bridges_by_their_description() {
+        for (text, expected) in [
+            ("dual h-bridge, 1.5 a", true),
+            ("half-bridge with current sense", true),
+            ("full-bridge motor driver with a buck regulator", true),
+            ("isolated half-bridge converter", false),
+            ("stereo class-d amplifier, full-bridge output", false),
+            ("dual op-amp", false),
+        ] {
+            assert_eq!(is_load_bridge(text), expected, "{text}");
+        }
     }
 
     #[test]
