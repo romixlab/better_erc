@@ -18,51 +18,7 @@ subjects = ["part X5"]
 
 [[finding]]
 check = "CONN-17"
-subjects = ["part J1", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J1", "part J9"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J2", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J2", "part J9"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J3", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J3", "part J9"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J4", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J4", "part J9"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J6", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J6", "part J9"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J7", "part J8"]
-
-[[finding]]
-check = "CONN-17"
-subjects = ["part J7", "part J9"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J6", "part J7", "part J8", "part J9"]
 
 [[finding]]
 check = "DBG-4"
