@@ -533,6 +533,7 @@ impl Judge<'_, '_> {
                 .part(s.part)
                 .net(s.output)
                 .related_pins([s.by])
+                .related_pins(s.from.iter().copied())
                 .related_parts([cap])
                 .message(format!(
                     "{who} senses {net} at {} before its output capacitor: the track to {} leaves {} before {name}, the nearest one",
