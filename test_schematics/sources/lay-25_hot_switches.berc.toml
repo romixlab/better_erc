@@ -1,0 +1,11 @@
+[nets."/+5V"]
+current = "6 A"
+
+[nets."/+3V3_SWA"]
+current = "4 A"
+
+[nets."/+3V3_SWB"]
+current = "1 A"
+
+[nets."/LOAD"]
+current = "5 A"

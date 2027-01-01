@@ -56,6 +56,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-44: fast lines without termination that are longer than the edge of their driver or their interface allows (LAY-44).
 - LAY-45: branches of fast nets to test points, unfitted parts, second loads and nothing (LAY-45).
 - Project key `rise_time` on a net, and the figure `rise_time` in part data: how long an edge takes (LAY-44).
+- LAY-31: a converter's loop capacitor far away or on the other side, and an oversized switch node (LAY-31).
+- LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
@@ -65,6 +67,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - LAY-17 measures the track to the capacitor and to ground, and finds pins that the supply reaches before their capacitor (LAY-17).
 - LAY-18 finds vias of other signals at a crystal, crystals far from their pins, and vias in their lines (LAY-18).
+- LAY-25 also knows the heat of MOSFETs and switching regulators, and warns of aluminium electrolytic capacitors beside hot parts (LAY-25).
+- LAY-16 also reports too few or too small vias at a change of layers, and narrow places in a pour (LAY-16).
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
 - The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).
 - The book leads from the installation to answered findings first; guides and reference are apart, internals last.

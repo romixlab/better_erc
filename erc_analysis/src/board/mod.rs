@@ -13,6 +13,8 @@
 //! track ([`planes`]), copper side by side ([`beside`]), and the way along the surface round cutouts ([`surface`]).
 //! track ([`planes`]), copper side by side ([`beside`]), and the track that a pad is away from a via or a pour
 //! ([`reach`]).
+//! track ([`planes`]), copper side by side ([`beside`]), what disturbs a track with no plane between ([`near`]), and
+//! narrow places in a pour ([`neck`]).
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
@@ -23,6 +25,8 @@ pub mod copper;
 pub mod fab;
 pub mod graph;
 pub mod line;
+pub mod near;
+pub mod neck;
 pub mod path;
 pub mod perforation;
 pub mod planes;

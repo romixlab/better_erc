@@ -442,6 +442,17 @@ pub(crate) fn hottest_ambient(cx: &Ctx) -> Option<(f64, Provenance)> {
     Some((max, source))
 }
 
+/// The lowest on-resistance that the datasheet of a MOSFET guarantees at any gate voltage: never too high while the
+/// gate voltage is not known
+pub(crate) fn least_on_ohms<'c>(cx: &'c Ctx, part: PartId) -> Option<(f64, &'c Figure)> {
+    let figures = &cx.part_data().get(part)?.data.figures;
+    ["rds_on", "rds_on_4v5", "rds_on_10v"]
+        .iter()
+        .filter_map(|key| figures.get(*key))
+        .filter_map(|figure| Some((figure.max?, figure)))
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+}
+
 /// Where a figure of the check's own comes from: the project's setting, else an assumption
 pub(crate) fn assumed(cx: &Ctx, meta: &CheckMeta, param: &str) -> Provenance {
     match cx.param_source(meta, param) {

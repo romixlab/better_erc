@@ -5,6 +5,7 @@ use super::NM_PER_MM;
 use super::edge::Look;
 use super::graph::BoardCopper;
 use super::line::{Hop, Way, widest};
+use super::copper::Copper;
 use super::graph::{BoardCopper, Node};
 use super::path::{Hole, Leg, Path};
 use super::planes::Crossing;
@@ -721,4 +722,179 @@ fn what_is_left_without_a_pad() {
     let fed = copper.reached_without(feed, behind);
     let fed = fed.expect("both pads are on one net");
     assert!(fed.contains(&node(pin)) && !fed.contains(&node(behind)));
+}
+
+#[test]
+fn near_a_noisy_net_through_the_board() {
+    // A track on the top, and copper of another net on the layer below the next one, under 10 mm of it
+    let (mut b, _, _) = over(|_| ());
+    pad(&mut b, OTHER, 3, (20.0, 20.0));
+    plane(&mut b, OTHER, 2, (15.0, 18.0), (25.0, 22.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM).unwrap();
+    let on: Vec<LayerRole> = found.iter().map(|c| c.other).collect();
+    // The pour, and the pad of 1 mm on the bottom with nothing but that pour between
+    assert_eq!(on, [layer(2).role, layer(3).role], "{found:?}");
+    assert_eq!((found[0].layer, found[0].gap), (layer(0).role, 0.0));
+    let length = found[0].length / NM_PER_MM;
+    assert!((10.0..=11.4).contains(&length), "{length} mm");
+    // A ground plane between the two
+    plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM);
+    assert_eq!(found, Ok(Vec::new()));
+    // One that is not filled decides nothing
+    b.zones[1].filled = false;
+    b.zones[1].fills.clear();
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.5 * NM_PER_MM);
+    assert_eq!(found.unwrap_err().zones, ["GND"]);
+}
+
+#[test]
+fn near_a_track_beside_it() {
+    let (mut b, _, _) = over(|_| ());
+    pad(&mut b, OTHER, 0, (10.0, 30.0));
+    // 0.3 mm from edge to edge for 10 mm
+    track(&mut b, OTHER, 0, &[(10.0, 20.5), (20.0, 20.5)]);
+    let copper = BoardCopper::of(&b);
+    let found = copper.close_to(net(SIG), net(OTHER), 0.4 * NM_PER_MM).unwrap();
+    let [close] = &found[..] else {
+        panic!("{found:?}")
+    };
+    assert!(near(close.gap, 0.3 * NM_PER_MM), "{close:?}");
+    assert!((close.length / NM_PER_MM - 10.0).abs() < 1.0, "{close:?}");
+}
+
+#[test]
+fn under_a_part() {
+    // A part on the bottom between two pads, across the track on the top
+    let (mut b, _, _) = over(|_| ());
+    let cover = Copper {
+        points: vec![pt_mm(30.0, 15.0), pt_mm(30.0, 25.0)],
+        radius: mm(1.5),
+        closed: false,
+    };
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back).unwrap();
+    let [close] = &found[..] else {
+        panic!("{found:?}")
+    };
+    assert_eq!((close.layer, close.other), (layer(0).role, layer(3).role));
+    assert!((close.length / NM_PER_MM - 3.0).abs() < 0.5, "{close:?}");
+    plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back);
+    assert_eq!(found, Ok(Vec::new()));
+}
+
+#[test]
+fn from_pad_to_pad_along_the_copper() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let beside = pad(&mut b, SIG, 0, (5.0, 8.0));
+    let apart = pad(&mut b, SIG, 0, (15.0, 5.0));
+    // There, across and back: 23 mm from middle to middle, a little less where the way cuts the corner in a pad
+    let corners = [(5.0, 5.0), (15.0, 5.0), (15.0, 8.0), (5.0, 8.0)];
+    track(&mut b, SIG, 0, &corners);
+    let alone = pad(&mut b, GND, 0, (30.0, 5.0));
+    let other = pad(&mut b, GND, 0, (30.0, 8.0));
+    let copper = BoardCopper::of(&b);
+    let reach = |a, b| copper.reach(a, b) / NM_PER_MM;
+    assert!((reach(from, beside) - 22.0).abs() < 0.5);
+    assert!((reach(from, apart) - 9.0).abs() < 0.05);
+    assert!((reach(alone, other) - 2.0).abs() < 0.05, "no copper: straight");
+}
+
+#[test]
+fn the_copper_of_a_net() {
+    let mut b = board();
+    pad(&mut b, SIG, 0, (20.0, 20.0));
+    plane(&mut b, SIG, 0, (10.0, 10.0), (30.0, 25.0));
+    plane(&mut b, SIG, 3, (10.0, 10.0), (20.0, 20.0));
+    let copper = BoardCopper::of(&b);
+    let area = copper.net_mm2(net(SIG)).unwrap();
+    assert!((area - 400.0).abs() < 12.0, "{area} mm²");
+    b.zones[1].filled = false;
+    b.zones[1].fills.clear();
+    assert_eq!(BoardCopper::of(&b).net_mm2(net(SIG)), None);
+}
+
+/// A pour on the top with a waist of 1 mm by `length` mm in its middle, between two pads
+fn waisted(length: f64) -> (Layout, [PadId; 2]) {
+    let mut b = board();
+    let ends = [
+        pad(&mut b, SIG, 0, (5.0, 20.0)),
+        pad(&mut b, SIG, 0, (55.0, 20.0)),
+    ];
+    let (left, right) = (30.0 - length / 2.0, 30.0 + length / 2.0);
+    let corners = [
+        (0.0, 10.0),
+        (left, 10.0),
+        (left, 19.5),
+        (right, 19.5),
+        (right, 10.0),
+        (60.0, 10.0),
+        (60.0, 30.0),
+        (right, 30.0),
+        (right, 20.5),
+        (left, 20.5),
+        (left, 30.0),
+        (0.0, 30.0),
+    ];
+    poured(&mut b, SIG, 0, &corners);
+    (b, ends)
+}
+
+/// The neck narrower than `needed` mm and longer than 2 mm between two pads in a pour
+fn neck_of(b: &Layout, ends: [PadId; 2], needed: f64) -> Option<(f64, usize)> {
+    let copper = BoardCopper::of(b);
+    let of_net = copper.net(net(SIG)).unwrap();
+    let pour = of_net
+        .nodes
+        .iter()
+        .position(|n| matches!(n, Node::Pour(_)))
+        .unwrap();
+    let [from, to] = ends.map(|id| BTreeSet::from([of_net.of_pad(id).unwrap()]));
+    let through = copper.through_pour(of_net, pour, &from, &to)?;
+    let neck = copper.neck(
+        of_net,
+        pour,
+        &through,
+        needed * NM_PER_MM,
+        2.0 * NM_PER_MM,
+    )?;
+    assert_eq!(neck.layer, layer(0).role);
+    for (_, at) in &neck.ways {
+        assert!((20.0..40.0).contains(&(at.x as f64 / NM_PER_MM)), "{neck:?}");
+    }
+    let width: f64 = neck.ways.iter().map(|(width, _)| width).sum();
+    Some((width / NM_PER_MM, neck.ways.len()))
+}
+
+#[test]
+fn a_waist_in_a_pour() {
+    let (b, ends) = waisted(8.0);
+    let (width, ways) = neck_of(&b, ends, 2.0).unwrap();
+    assert!((width - 1.0).abs() < 0.3, "{width} mm");
+    assert_eq!(ways, 1);
+    assert_eq!(neck_of(&b, ends, 0.8), None, "wide enough");
+    let (b, ends) = waisted(1.5);
+    assert_eq!(neck_of(&b, ends, 2.0), None, "a short one");
+}
+
+#[test]
+fn a_waist_beside_another_way() {
+    // A track of the same net beside the waist adds its width
+    let (mut b, ends) = waisted(8.0);
+    track(&mut b, SIG, 0, &[(20.0, 15.0), (40.0, 15.0)]);
+    let (width, ways) = neck_of(&b, ends, 2.0).unwrap();
+    assert!((1.1..1.8).contains(&width), "{width} mm");
+    assert_eq!(ways, 2);
+    // One on another layer leaves the share of the pour open
+    let (mut b, ends) = waisted(8.0);
+    via(&mut b, SIG, (10.0, 15.0));
+    via(&mut b, SIG, (50.0, 15.0));
+    track(&mut b, SIG, 3, &[(10.0, 15.0), (50.0, 15.0)]);
+    assert_eq!(neck_of(&b, ends, 2.0), None);
 }
