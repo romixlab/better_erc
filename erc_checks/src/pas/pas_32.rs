@@ -62,7 +62,10 @@ const MAGNETIC: &[&str] = &[
 ];
 
 /// The words that, next to `audio`, name a part with an audio input of low level
-const AUDIO_INPUTS: &[&str] = &["codec", "adc", "preamplifier", "preamp", "input"];
+const AUDIO_INPUTS: &[&str] = &["codec", "adc", "preamplifier", "preamp"];
+
+/// The words that make an `input` beside `audio` the one of a power amplifier (`class-D`), which has no low level
+const POWER_AMPLIFIER: &[&str] = &["power", "speaker", "loudspeaker", "class"];
 
 /// How far two axes may be from parallel, degrees: nearer to a right angle the fields hardly couple
 const PARALLEL: f64 = 45.0;
@@ -155,11 +158,18 @@ fn by_kind(cx: &Ctx, part: PartId) -> Option<&'static str> {
         Some("magnetic sensor")
     } else if words.contains("microphone") {
         Some("microphone")
-    } else if words.contains("audio") && AUDIO_INPUTS.iter().any(|w| words.contains(*w)) {
+    } else if is_audio_input(&words) {
         Some("audio input")
     } else {
         None
     }
+}
+
+/// Whether the words of a description, in lower case, name a part with an audio input of low level
+fn is_audio_input(words: &BTreeSet<String>) -> bool {
+    let any = |of: &[&str]| of.iter().any(|w| words.contains(*w));
+    words.contains("audio")
+        && (any(AUDIO_INPUTS) || (words.contains("input") && !any(POWER_AMPLIFIER)))
 }
 
 fn pads_of(layout: &Layout, part: PartId) -> Vec<&Pad> {
@@ -345,6 +355,19 @@ inventory::submit!(Registered(&Pas32));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn audio_inputs_of_low_level() {
+        let is_input = |text: &str| {
+            let words = text.split(' ').map(str::to_owned).collect();
+            super::is_audio_input(&words)
+        };
+        assert!(is_input("stereo audio codec with speaker driver"));
+        assert!(is_input("audio input selector"));
+        assert!(!is_input("class d audio amplifier with differential input"));
+        assert!(!is_input("audio power amplifier analog input"));
+        assert!(!is_input("audio dac"));
+    }
+
     // L1 (unshielded) 6 mm from the crystal Y1. L2 (semi-shielded) 3 mm from the Hall sensor U5. Right: L3 (shielded) 3 mm
     // from the crystal Y2, L4 (semi-shielded) 8 mm from the crystal Y3
     #[test]
