@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- CONN-17 compares upright and lying connectors of one series, which take the same plug.
 - CONN-11 suggests more margin for contacts above 70 % of their rating.
 - CONN-10 suggests more ground contacts on a power connector with fewer of them than supply contacts.
 - DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
