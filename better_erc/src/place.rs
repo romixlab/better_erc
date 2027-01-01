@@ -98,6 +98,7 @@ pub fn place(path: &Path, opts: &PlaceOptions) -> Result<Placed, PlaceFieldsErro
         font_dirs: Vec::new(),
         path_vars: BTreeMap::new(),
         boards: None,
+        board_file: None,
     };
     let project = Project::open_with(path, &open, &mut |_| {}).map_err(PlaceFieldsError::Open)?;
     let design = &project.imported.design;

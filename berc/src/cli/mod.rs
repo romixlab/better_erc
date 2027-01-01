@@ -654,6 +654,10 @@ struct CheckArgs {
     /// The design: a directory or a file
     #[arg(value_hint = ValueHint::AnyPath, default_value = ".")]
     project: PathBuf,
+    /// The board of the design, from a file of any tool (IPC-2581, ODB++, a placement file, a .kicad_pcb), for a
+    /// schematic or netlist that comes without it; in place of the design's own board
+    #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath)]
+    board: Option<PathBuf>,
     /// Check this variant (DNP and field overrides applied) instead of the base design
     #[arg(long, value_name = "V", add = ArgValueCandidates::new(complete::variants))]
     variant: Option<String>,
@@ -945,6 +949,7 @@ fn open_options(config: &better_erc::Config) -> better_erc::OpenOptions {
         font_dirs: Vec::new(),
         path_vars: better_erc::kicad::settings::path_vars(),
         boards: None,
+        board_file: None,
     }
 }
 
@@ -1253,7 +1258,10 @@ fn check(args: CheckArgs) -> ExitCode {
         today: better_erc::checks::project::today(),
     };
     let spinner = progress::Delayed::start();
-    let open = open_options(&opts.run.config);
+    let open = better_erc::OpenOptions {
+        board_file: args.board,
+        ..open_options(&opts.run.config)
+    };
     let run = better_erc::check_path(&args.project, &open, &opts, &mut |stage| {
         spinner.set(match stage {
             Stage::Importing(file) => format!("reading {file}"),

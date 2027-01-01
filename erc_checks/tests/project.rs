@@ -306,3 +306,70 @@ fn an_exported_board_file_is_not_the_design_of_a_directory() {
     std::fs::copy(sheet, dir.join("design.kicad_sch")).unwrap();
     assert_eq!(pick_main(&registry, &dir).unwrap(), "design.kicad_sch");
 }
+
+/// A netlist of one tool with the placement file of another one, from another directory
+#[test]
+fn a_netlist_takes_its_board_from_a_file() {
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("../erc_import/tests/fixtures");
+    let netlist = fixtures.join("netlist_altium_edif.edf");
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("board_of_a_netlist");
+    std::fs::create_dir_all(&dir).unwrap();
+    let placed = dir.join("placed.csv");
+    let head = "Designator,Comment,Layer,Footprint,Center-X(mm),Center-Y(mm),Rotation\n";
+    std::fs::write(&placed, format!("{head}J2,IO,TopLayer,HEADER,10,20,90\n")).unwrap();
+    let open = |board: &Path| {
+        let opts = erc_checks::OpenOptions {
+            board_file: Some(board.to_path_buf()),
+            ..Default::default()
+        };
+        Project::open_with(&netlist, &opts, &mut |_| {})
+    };
+    let project = open(&placed).unwrap();
+    assert_eq!(project.importer, "altium");
+    let board = &project.imported.design.boards[0];
+    let layout = board.layout.as_ref().unwrap();
+    assert_eq!(layout.footprints[0].part, board.part_by_designator("J2"));
+    assert!(board.source.files.contains(&"placed.csv".to_owned()));
+    let run = project
+        .check(&CheckOptions {
+            require: vec![Need::Graph, Need::Layout, Need::Schematic],
+            ..i2c()
+        })
+        .unwrap();
+    assert_eq!(run.verdict.unavailable, []);
+
+    let refused = |board: &Path| open(board).err().unwrap().to_string();
+    let other = dir.join("other.csv");
+    std::fs::write(&other, format!("{head}ZZ99,IO,TopLayer,HEADER,10,20,90\n")).unwrap();
+    assert!(refused(&other).contains("another design"), "{}", refused(&other));
+    assert!(refused(&netlist).contains("no board in it"), "{}", refused(&netlist));
+    assert!(matches!(
+        open(&dir.join("nothing.csv")),
+        Err(CheckError::NotFound(_))
+    ));
+}
+
+/// A board file in place of the project's own: the nets that the schematic does not have are a note
+#[test]
+fn another_board_file_takes_the_place_of_the_own_one() {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("another_board_file");
+    std::fs::create_dir_all(&dir).unwrap();
+    let text = std::fs::read_to_string(sources().join("lay-1_board_out_of_step.kicad_pcb")).unwrap();
+    let revised = dir.join("revised.kicad_pcb");
+    std::fs::write(&revised, text.replace("\"/GND\"", "\"/GROUND\"")).unwrap();
+    let opts = erc_checks::OpenOptions {
+        board_file: Some(revised),
+        ..Default::default()
+    };
+    let main = sources().join("lay-1_board_out_of_step.kicad_sch");
+    let project = Project::open_with(&main, &opts, &mut |_| {}).unwrap();
+    let board = &project.imported.design.boards[0];
+    assert_eq!(board.layout.as_ref().unwrap().file, "revised.kicad_pcb");
+    let files = &board.source.files;
+    assert!(!files.contains(&"lay-1_board_out_of_step.kicad_pcb".to_owned()), "{files:?}");
+    let notes = &project.imported.notes;
+    assert!(
+        notes.iter().any(|n| n.file == "revised.kicad_pcb" && n.message.contains("/GROUND")),
+        "{notes:?}"
+    );
+}

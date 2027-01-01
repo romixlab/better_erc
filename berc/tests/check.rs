@@ -1281,3 +1281,25 @@ fn short_ids_find_one_finding() {
     before.sort();
     assert_eq!(after, before, "a waiver shifts no id");
 }
+
+/// `--board` joins a netlist with a board file: the checks on positions run
+#[test]
+fn a_netlist_is_checked_with_a_board_file() {
+    let netlist = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../erc_import/tests/fixtures/netlist_altium_edif.edf");
+    let placed = scratch("check_board").join("placed.csv");
+    std::fs::write(
+        &placed,
+        "Designator,Layer,Center-X,Center-Y,Rotation\nJ2,TopLayer,10,20,90\n",
+    )
+    .unwrap();
+    let run = |more: &[&str]| {
+        let mut args = vec!["check", netlist.to_str().unwrap(), "--only", "LAY-2"];
+        args.extend(["--require", "board-positions"]);
+        args.extend(more);
+        code(&berc(&args))
+    };
+    assert_eq!(run(&[]), 3, "no board");
+    assert_eq!(run(&["--board", placed.to_str().unwrap()]), 0);
+    assert_eq!(run(&["--board", "/nonexistent/board.xml"]), 2);
+}

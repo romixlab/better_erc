@@ -37,6 +37,7 @@ fn overlaps(dir: &Path, config: Config, kicad_font: Option<&str>) -> usize {
         ],
         path_vars: Default::default(),
         boards: None,
+        board_file: None,
     };
     let project = Project::open_with(&dir.join("t.kicad_sch"), &open, &mut |_| {}).unwrap();
     let mut opts = CheckOptions::default();
