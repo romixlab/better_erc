@@ -358,6 +358,8 @@ mod tests {
             .zip(&nets)
             .map(|(name, net)| (name.as_str(), "passive", net.as_str()))
             .collect();
+        // The vendor's data knows the part by its GPIOs
+        pins[9].0 = "PA0";
         pins[22] = ("VSS", "power_in", "GND");
         pins[23] = ("VDD", "power_in", "+3V3");
         pins[43] = ("BOOT0", "input", "BOOT0");
