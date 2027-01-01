@@ -1,6 +1,6 @@
 //! `LAY-38` Part bodies overlap or hang over a cutout
 
-use super::lay_6_marks::fab_box;
+use super::lay_6_marks::{fab_box, fab_shapes};
 use super::lay_38_over::{Over, heights, is_clear_above, is_meant, stands_over};
 use super::{NM_PER_MM, side_name};
 use crate::libraries::READ;
@@ -56,8 +56,11 @@ const TOUCH_NM: f64 = 50_000.0;
 /// The most pairs or parts a message names
 const NAMED_MAX: usize = 6;
 
-/// The body of a part on the board: the box around its fab drawing
+/// The body of a part on the board: the outline around its fab drawing, without one the box around that
 pub(crate) fn body(f: &Footprint) -> Option<Region> {
+    if let Some(outline) = Region::around_all(fab_shapes(f)) {
+        return Some(outline);
+    }
     let b = fab_box(f)?;
     let corners = [
         b.min,
@@ -190,6 +193,18 @@ fn share_space(a: &Space, b: &Space) -> Option<Deep> {
     .filter(|d| d.depth > TOUCH_NM)
 }
 
+/// Whether two parts may be in each other's way on a side, the `n`th: their courtyards share area, or their bodies
+/// where neither has a courtyard
+fn is_close(a: &Placed, b: &Placed, n: usize, side: Side) -> bool {
+    if let (Space::Pads(_), Space::Pads(_)) = (&a.spaces[n], &b.spaces[n]) {
+        let bodies = a.body_on(side).zip(b.body_on(side));
+        return bodies
+            .and_then(|(a, b)| a.shared(b))
+            .is_some_and(|d| d.depth > TOUCH_NM);
+    }
+    share_space(&a.spaces[n], &b.spaces[n]).is_some()
+}
+
 /// The place where the body of one of two parts lies on the body or the pads of the other, on a side. A part that may
 /// stand over the other still has to have its pads free.
 fn share_body(cx: &Ctx, layout: &Layout, a: &Placed, b: &Placed, side: Side) -> Option<Deep> {
@@ -253,7 +268,9 @@ fn pairs(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Pair> {
                 continue;
             }
             let found = Side::BOTH.into_iter().enumerate().filter_map(|(n, side)| {
-                share_space(&a.spaces[n], &b.spaces[n])?;
+                if !is_close(a, b, n, side) {
+                    return None;
+                }
                 let clash = match share_body(cx, layout, a, b, side) {
                     Some(deep) => Clash::Bodies(deep.depth),
                     None if may_share(cx, a, b) => return None,
@@ -561,7 +578,7 @@ fn over_edge(cx: &Ctx, layout: &Layout, board: &Region, parts: &[Placed]) -> Vec
 fn say_unknown(cx: &Ctx, layout: &Layout, parts: &[Placed]) {
     if !layout.states.has(BoardData::Courtyard) {
         cx.note(
-            "LAY-38: the board file states no courtyards, so parts are not held against each other"
+            "LAY-38: the board file states no courtyards, so only parts whose drawn bodies overlap are found"
                 .to_owned(),
         );
         return;
@@ -580,6 +597,18 @@ fn say_unknown(cx: &Ctx, layout: &Layout, parts: &[Placed]) {
         cx.note(format!(
             "LAY-38: the courtyard of {} is not a closed outline, so only the pads are looked at",
             and_list(&open)
+        ));
+    }
+    let is_bare = |p: &&Placed| !region::has_courtyard(p.f, p.f.side) && p.body.is_none();
+    let bare: Vec<&str> = parts
+        .iter()
+        .filter(is_bare)
+        .map(|p| cx.board().part(p.part).designator.as_str())
+        .collect();
+    if !bare.is_empty() {
+        cx.note(format!(
+            "LAY-38: neither a courtyard nor a fab drawing for {}, so only the pads are looked at",
+            first_of(&bare, NAMED_MAX)
         ));
     }
 }
@@ -685,6 +714,29 @@ mod tests {
         assert!(
             close.contains("R1 to R2 (0.16 mm) and R3 to R4 (1.06 mm)"),
             "{close}"
+        );
+    }
+
+    // C2 stands beside the round body of C1, in the corner of the box around it: their courtyards overlap. C3 lies
+    // under the 7-segment display J1, which stands flat on the board. R1 and R2 have no courtyards and share 0.2 mm of
+    // their bodies. Right: R3 and R4, without courtyards and apart.
+    #[test]
+    fn bodies_by_their_shape() {
+        const SHAPES: &str = "lay-38_bodies_by_shape";
+        let report = report_with(&super::Lay38, SHAPES, &with_project(SHAPES));
+        let found: Vec<(&str, Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.severity))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("LAY-38:part C3|part J1", Severity::Error),
+                ("LAY-38:part R1|part R2", Severity::Error),
+                ("LAY-38:part C1|part C2", Severity::Suggestion),
+            ],
+            "{found:?}"
         );
     }
 

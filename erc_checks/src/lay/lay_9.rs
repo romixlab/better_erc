@@ -5,7 +5,7 @@ use super::lay_8;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, Layout, Pad, Pt};
+use erc_model::layout::{BoardData, Footprint, Geom, LayerKind, LayerRole, Layout, Pad, Pt};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::BTreeSet;
 
@@ -167,8 +167,34 @@ struct Holes {
     plated: usize,
 }
 
-/// Counts the round holes of at least `smallest` nm, by their places. A hole in a footprint with copper pads is for the
-/// pegs of that part. `None` when the board file does not state its holes.
+/// The middles of the circles of at least `smallest` nm that are cut out of the board: a hole drawn on the outline
+/// layer has no plating. The circle that is the edge of a round board is none, and one in a footprint with copper pads
+/// is for the pegs of that part.
+fn drawn_holes(layout: &Layout, smallest: f64) -> Vec<Pt> {
+    let edge = outline_box(layout);
+    let free = layout
+        .footprints
+        .iter()
+        .filter(|f| !layout.pads_of(f).any(Pad::is_copper));
+    layout
+        .graphics
+        .iter()
+        .chain(free.flat_map(|f| &f.graphics))
+        .filter(|s| s.layer.role == LayerRole::Outline)
+        .filter_map(|s| match s.geom {
+            Geom::Circle { center, radius } => Some((center, radius)),
+            _ => None,
+        })
+        .filter(|(at, r)| {
+            let own = (Pt::new(at.x - r, at.y - r), Pt::new(at.x + r, at.y + r));
+            2.0 * *r as f64 >= smallest && edge != Some(own)
+        })
+        .map(|(at, _)| at)
+        .collect()
+}
+
+/// Counts the round holes of at least `smallest` nm, by their places, those drawn as circles included. A hole in a
+/// footprint with copper pads is for the pegs of that part. `None` when the board file does not state its holes.
 fn tooling_holes(cx: &Ctx, layout: &Layout, smallest: f64) -> Option<Holes> {
     if !layout.states.has(BoardData::Drills) {
         return None;
@@ -177,7 +203,9 @@ fn tooling_holes(cx: &Ctx, layout: &Layout, smallest: f64) -> Option<Holes> {
         p.drill
             .is_some_and(|d| d.x == d.y && d.x as f64 >= smallest)
     };
-    let (mut bare, mut plated) = (BTreeSet::new(), BTreeSet::new());
+    let drawn = drawn_holes(layout, smallest);
+    let mut bare: BTreeSet<(i64, i64)> = drawn.iter().map(|at| (at.x, at.y)).collect();
+    let mut plated = BTreeSet::new();
     for f in &layout.footprints {
         // A mounting hole of the schematic, or one that was only put on the board
         let mounting = match f.part {
@@ -343,8 +371,8 @@ inventory::submit!(Registered(&Lay9));
 
 #[cfg(test)]
 mod tests {
-    use crate::RunOptions;
-    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
+    use crate::testing::{design, fingerprints, fingerprints_with, report_with, with_project};
+    use crate::{RunOptions, run_with};
     use erc_model::layout::{Geom, Layout, Shape};
     use erc_model::pt_mm;
 
@@ -424,6 +452,45 @@ mod tests {
         opts.config.set_text("LAY-9.tooling_hole", "1").unwrap();
         let found = fingerprints_with(&super::Lay9, HOLES, &opts);
         assert!(found.is_empty(), "{found:?}");
+    }
+
+    fn circle(x: f64, y: f64, radius: i64) -> Shape {
+        Shape {
+            layer: erc_model::layer::kicad::layer("Edge.Cuts"),
+            geom: Geom::Circle {
+                center: pt_mm(x, y),
+                radius,
+            },
+            width: 100_000,
+            filled: false,
+        }
+    }
+
+    #[test]
+    fn a_hole_drawn_on_the_outline_layer_serves() {
+        let mut opts = with_project(HOLES);
+        opts.config.set_text("LAY-9.tooling_hole", "1.2").unwrap();
+        let mut board = design(HOLES);
+        let layout = board.boards[0].layout.as_mut().unwrap();
+        let (low, high) = super::outline_box(layout).unwrap();
+        let middle = [low.x.midpoint(high.x), low.y.midpoint(high.y)].map(|v| v as f64 / 1e6);
+        layout
+            .graphics
+            .push(circle(middle[0], middle[1], 1_500_000));
+        let report = run_with(&[&super::Lay9], &board, &opts).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    #[test]
+    fn the_edge_of_a_round_board_is_no_hole() {
+        let layout = Layout {
+            graphics: vec![
+                circle(20.0, 20.0, 15_000_000),
+                circle(12.0, 20.0, 1_500_000),
+            ],
+            ..Layout::default()
+        };
+        assert_eq!(super::drawn_holes(&layout, 1e6), [pt_mm(12.0, 20.0)]);
     }
 
     #[test]

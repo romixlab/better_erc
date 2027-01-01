@@ -83,7 +83,10 @@ board_data! {
         "import the board from its own tool: exchange files do not carry library data",
     /// Texts as characters, not as the strokes they are drawn with
     Texts "texts" "the texts of the board as characters"
-        "import the board from its own tool: exchange files draw their texts as lines",
+        "import the board from its own tool: many exchange files draw their texts as lines without the words",
+    /// The part that each shape of the silkscreen belongs to. Without it the silkscreen is one drawing of the board.
+    PartSilk "part-silk" "which part each shape of the silkscreen belongs to"
+        "import the board itself or its IPC-2581 export: an ODB++ job does not say it",
 }
 
 impl BoardData {

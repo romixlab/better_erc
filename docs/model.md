@@ -122,7 +122,7 @@ A kind the source does not tell is `None`, never a guess. `PartClass::value_unit
 
 **Layers have a role, not a name.** A `Layer` is a `LayerRole` and the name that the source gives it. The role says what the layer is for and on which side: `Copper(Depth)`, `Mask(Side)`, `Paste(Side)`, `Silk(Side)`, `Courtyard(Side)`, `Fab(Side)`, `Outline` or `Other`. A `Depth` is the place of a copper layer in the board, from the top to the bottom. Checks compare roles and use the name in messages only, so a board from any tool is checked alike. The names `F.Cu` and `Edge.Cuts` are read in one place, `erc_model::layer::kicad`.
 
-**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards, texts and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. A check names the data it needs in its `needs`:
+**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards, texts and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. `Silk` is the silkscreen as a drawing, and `PartSilk` says that each shape of a part is with its footprint. A check names the data it needs in its `needs`:
 
 | Need | The check runs when |
 |---|---|
@@ -142,7 +142,7 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `net(net)` | the copper of a net as a graph: pads, vias, pours and the places where tracks meet, joined by links |
 | `path(net, from, to)` | the shortest way between two pads: its length, its stretches by layer and the holes between them |
 | `delay(&path)` | its delay in ps, `None` without the stackup |
-| `branches(&path)`, `Branch::is_stub` | what leaves the way, and whether it ends at no pad |
+| `branches(&path)`, `Branch::is_stub`, `Branch::meets_again` | what leaves the way, whether it ends at no pad, and whether it comes back to the way |
 | `order(&path)` | the pads along the way, each with how far along it is and how far off the way |
 | `planes(&path)` | the plane above and below each stretch, with the gaps in it, or `NotFilled` |
 | `crossing(&gap)` | whether a gap is a slot, a split between two nets or the end of the plane |
@@ -151,7 +151,7 @@ A check whose need is not met is "not run", with the reason and what would give 
 | `along(net, within)` | the tracks of other nets that run beside those of a net |
 | `stacked(net, within)` | the same on the layers above and below, up to the next copper that shields them |
 | `close_to(net, other, within)` | the tracks of a net near the copper of another, on any layer with no plane between, or `NotFilled` |
-| `under(net, &outline, side)` | the tracks of a net under a part with no plane between, or `NotFilled` |
+| `under(net, &outline, side, &noisy)` | the tracks of a net under a part with no plane between, or `NotFilled`; a pour of a noisy net is no plane |
 | `screened(a, b, at, &but)` | whether a plane lies between two layers at a place |
 | `reach(pad, pad)` | from pad edge to pad edge along the copper, straight where none joins them |
 | `through_pour(net, node, from, to)`, `neck(..)` | where a current enters and leaves a pour, and a place between that is narrower than it needs |

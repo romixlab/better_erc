@@ -113,6 +113,8 @@ struct Reader<'j, 'f> {
     named: BTreeMap<String, usize>,
     /// The silkscreen has texts as characters
     has_silk_texts: bool,
+    /// Each layer of the silkscreen: its side, and whether all of it is read
+    silk: Vec<(Option<Side>, bool)>,
     layout: Layout,
     matches: usize,
 }
@@ -166,6 +168,7 @@ pub(super) fn read(files: &dyn Files, root: &str, file: &str) -> Result<Imported
         profile: Vec::new(),
         named: BTreeMap::new(),
         has_silk_texts: false,
+        silk: Vec::new(),
         layout,
         matches: MATCHES_MAX,
     };
@@ -1148,10 +1151,15 @@ impl Reader<'_, '_> {
             if !matches!(kind, Kind::Silk | Kind::Document) || layer.role == LayerRole::Outline {
                 continue;
             }
-            if self.matrix.rows[row].is_negative {
-                continue;
-            }
-            let Some(sheet) = self.sheet(row)? else {
+            let is_silk = layer.kind() == LayerKind::Silk;
+            let sheet = match self.matrix.rows[row].is_negative {
+                true => None,
+                false => self.sheet(row)?,
+            };
+            let Some(sheet) = sheet else {
+                if is_silk {
+                    self.silk.push((layer.side(), false));
+                }
                 continue;
             };
             if self.writer.is_kicad && self.via_layer(row, &sheet) {
@@ -1159,7 +1167,11 @@ impl Reader<'_, '_> {
             }
             let left = self.drawing(&layer, &sheet);
             self.texts(row, &sheet);
-            self.has_silk_texts |= layer.kind() == LayerKind::Silk
+            if is_silk {
+                let is_read = left == 0 && sheet.features.first_unread.is_none();
+                self.silk.push((layer.side(), is_read));
+            }
+            self.has_silk_texts |= is_silk
                 && sheet
                     .features
                     .features
@@ -1290,6 +1302,15 @@ impl Reader<'_, '_> {
         Ok(())
     }
 
+    /// Whether the silkscreen is in the job, on each side that has parts
+    fn tells_silk(&self) -> bool {
+        let is_used = |side: Side| self.layout.footprints.iter().any(|f| f.side == side);
+        let has = |side: Side| self.silk.iter().any(|(s, _)| *s == Some(side));
+        !self.silk.is_empty()
+            && self.silk.iter().all(|(_, is_read)| *is_read)
+            && Side::BOTH.iter().all(|s| has(*s) || !is_used(*s))
+    }
+
     /// The pads put together, and what the job states
     fn finish(mut self) -> Imported {
         let rows = &self.matrix.rows;
@@ -1305,6 +1326,9 @@ impl Reader<'_, '_> {
             self.layout.states.remove(BoardData::Pads);
             let told = format!("{unclear} pads with a symbol that is not known, without a shape");
             self.notes.add(self.file, "pads", NoteKind::Unknown, told);
+        }
+        if self.tells_silk() {
+            self.layout.states.insert(BoardData::Silk);
         }
         if self.has_silk_texts {
             self.layout.states.insert(BoardData::Texts);

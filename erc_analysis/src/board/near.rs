@@ -9,6 +9,7 @@ use draw_check::Rect;
 use erc_model::NetId;
 use erc_model::layout::{LayerRole, PadId, Pt, Side, Track};
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 /// The pitch of the places looked at along a track, nm
 const PITCH_NM: f64 = 200_000.0;
@@ -66,8 +67,13 @@ impl BoardCopper<'_> {
         let (Some(a), Some(b)) = (self.rank(a), self.rank(b)) else {
             return Ok(false);
         };
+        self.poured(a.min(b) + 1..a.max(b), at, but)
+    }
+
+    /// Whether a filled pour of none of the nets `but` is at a place on one of the layers with these ranks
+    fn poured(&self, ranks: Range<usize>, at: Pt, but: &[&str]) -> Result<bool, NotFilled> {
         let mut unfilled = None;
-        for layer in self.layers.iter().take(a.max(b)).skip(a.min(b) + 1) {
+        for layer in self.layers.iter().take(ranks.end).skip(ranks.start) {
             let pours = self.pours_on(layer.role).iter().map(|i| &self.pours[*i]);
             for pour in pours {
                 let net = pour.zone.net_name.as_deref().unwrap_or_default();
@@ -121,17 +127,26 @@ impl BoardCopper<'_> {
                 let least = of_piece.into_iter().chain(of_pour).min_by(f64::total_cmp)?;
                 Some((least - half).max(0.0))
             };
-            out.extend(self.stretches_near(own, name, layer.role, within, &gap)?);
+            let shielded = |on: LayerRole, at: Pt| self.screened(on, layer.role, at, &[own, name]);
+            out.extend(self.stretches_near(own, layer.role, within, &gap, &shielded)?);
         }
         Ok(out)
     }
 
-    /// The tracks of `net` under `cover`, the outline of a part on `side` of the board, with no plane between
+    /// The tracks of `net` under `cover`, the outline of a part on `side` of the board, with no plane between. A pour
+    /// on the part's own layer is between the part and the tracks on the other layers; one of the nets `noisy` is no
+    /// shield.
     ///
     /// # Errors
     ///
     /// A zone that could be a plane between them is not filled.
-    pub fn under(&self, net: NetId, cover: &Copper, side: Side) -> Result<Vec<Close>, NotFilled> {
+    pub fn under(
+        &self,
+        net: NetId,
+        cover: &Copper,
+        side: Side,
+        noisy: &[NetId],
+    ) -> Result<Vec<Close>, NotFilled> {
         let Some(own) = self.net_name(net) else {
             return Ok(Vec::new());
         };
@@ -144,18 +159,32 @@ impl BoardCopper<'_> {
             return Ok(Vec::new());
         };
         let gap = |at: Pt, _: f64| Some(Copper::point(at).nearest(cover)?.gap.max(0.0));
-        self.stretches_near(own, own, outer, 0.0, &gap)
+        let noisy = noisy.iter().filter_map(|n| self.net_name(*n));
+        let but: Vec<&str> = noisy.chain([own]).collect();
+        let shielded = |on: LayerRole, at: Pt| {
+            let (Some(part), Some(track)) = (self.rank(outer), self.rank(on)) else {
+                return Ok(false);
+            };
+            let between = if part <= track {
+                part..track
+            } else {
+                track + 1..part + 1
+            };
+            self.poured(between, at, &but)
+        };
+        self.stretches_near(own, outer, 0.0, &gap, &shielded)
     }
 
-    /// The tracks of the net `own` whose places have `gap` at most `within`, where no plane is between them and the
-    /// layer `other`. `gap` takes a place and half the width of the track there.
+    /// The tracks of the net `own` whose places have `gap` at most `within` and are not shielded from the layer
+    /// `other`. `gap` takes a place and half the width of the track there, `shielded` the layer of the track and the
+    /// place.
     fn stretches_near(
         &self,
         own: &str,
-        name: &str,
         other: LayerRole,
         within: f64,
         gap: &dyn Fn(Pt, f64) -> Option<f64>,
+        shielded: &dyn Fn(LayerRole, Pt) -> Result<bool, NotFilled>,
     ) -> Result<Vec<Close>, NotFilled> {
         let mut found: BTreeMap<LayerRole, Close> = BTreeMap::new();
         for track in self
@@ -169,7 +198,7 @@ impl BoardCopper<'_> {
                 let Some(gap) = gap(at, track.width as f64 / 2.0).filter(|g| *g <= within) else {
                     continue;
                 };
-                if self.screened(layer, other, at, &[own, name])? {
+                if shielded(layer, at)? {
                     continue;
                 }
                 let entry = found.entry(layer).or_insert(Close {

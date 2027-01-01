@@ -252,6 +252,24 @@ fn branches_and_the_order_of_pads() {
     assert_eq!(branches[1].tip, pt_mm(28.0, 2.0));
 }
 
+#[test]
+fn a_track_beside_the_path_is_no_stub() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let to = pad(&mut b, SIG, 0, (35.0, 5.0));
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (35.0, 5.0)]);
+    let around = [(12.0, 5.0), (12.0, 9.0), (20.0, 9.0), (20.0, 5.0)];
+    track(&mut b, SIG, 0, &around);
+    track(&mut b, SIG, 0, &[(28.0, 5.0), (28.0, 8.0), (30.0, 8.0)]);
+    let copper = BoardCopper::of(&b);
+    let branches = copper.branches(&path(&copper, from, to));
+    let found: Vec<(bool, bool)> = branches
+        .iter()
+        .map(|b| (b.meets_again, b.is_stub()))
+        .collect();
+    assert_eq!(found, [(true, false), (false, true)], "{branches:?}");
+}
+
 /// Two pads on the top, 50 mm apart, over what `planes` puts on the layer below
 fn over(planes: impl Fn(&mut Layout)) -> (Layout, PadId, PadId) {
     let mut b = board();
@@ -372,15 +390,59 @@ fn the_return_current_changes_planes() {
     assert_eq!(turn.holes, [(Hole::Via(0), pt_mm(30.0, 20.0))]);
     assert_eq!(copper.net_of_pour(0), Some(net(GND)));
     let places = [pt_mm(30.0, 20.0)];
-    let off = copper.nearest_joint(net(GND), [0, 1], &places).unwrap();
+    let off = copper.joined_within(net(GND), [0, 1], &places).unwrap();
     assert!(near(off, 3.041 * NM_PER_MM), "{off}");
-    assert!(copper.is_joined_near(net(GND), [0, 1], &places, reach));
-    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, 2.0 * NM_PER_MM));
     // No via of the net at all
     let (b, _, _) = through_two_grounds(|_| ());
     let copper = BoardCopper::of(&b);
-    assert_eq!(copper.nearest_joint(net(GND), [0, 1], &places), None);
-    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, reach));
+    assert_eq!(copper.joined_within(net(GND), [0, 1], &places), None);
+}
+
+#[test]
+fn two_pours_joined_over_a_third() {
+    let mut b = board();
+    pad(&mut b, GND, 0, (5.0, 35.0));
+    for on in [0, 1, 3] {
+        plane(&mut b, GND, on, (0.0, 0.0), (60.0, 40.0));
+    }
+    // From the top to the inner plane 4 mm away, from there to the bottom 7 mm away
+    for (x, ends) in [(34.0, [0, 1]), (37.0, [1, 3])] {
+        via(&mut b, GND, (x, 20.0));
+        b.vias.last_mut().unwrap().layers = ends.map(layer).to_vec();
+    }
+    let copper = BoardCopper::of(&b);
+    let places = [pt_mm(30.0, 20.0)];
+    let off = copper.joined_within(net(GND), [0, 2], &places).unwrap();
+    assert!(near(off, 7.0 * NM_PER_MM), "{off}");
+}
+
+// From a pin over ground 2.5 mm to a via, along the bottom over 3.3 V, and back to the top at the other pin
+#[test]
+fn a_short_way_out_of_a_pin_counts() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 20.0));
+    let to = pad(&mut b, SIG, 0, (55.0, 20.0));
+    for (on, ends) in [(0, [5.0, 7.5]), (3, [7.5, 52.5]), (0, [52.5, 55.0])] {
+        track(&mut b, SIG, on, &ends.map(|x| (x, 20.0)));
+    }
+    via(&mut b, SIG, (7.5, 20.0));
+    via(&mut b, SIG, (52.5, 20.0));
+    for (own, on) in [(GND, 1), (3, 2)] {
+        plane(&mut b, own, on, (0.0, 0.0), (60.0, 19.0));
+        for (left, right) in [(0.0, 7.0), (8.0, 52.0), (53.0, 60.0)] {
+            plane(&mut b, own, on, (left, 19.0), (right, 40.0));
+        }
+    }
+    let copper = BoardCopper::of(&b);
+    let (shortest, reach) = (3.0 * NM_PER_MM, 5.0 * NM_PER_MM);
+    let turns = copper
+        .turns(&path(&copper, from, to), shortest, reach)
+        .unwrap();
+    let holes: Vec<Hole> = turns
+        .iter()
+        .flat_map(|t| t.holes.iter().map(|(hole, _)| *hole))
+        .collect();
+    assert_eq!(holes, [Hole::Via(0), Hole::Via(1)], "{turns:?}");
 }
 
 #[test]
@@ -542,6 +604,15 @@ fn detour(b: &mut Layout) {
         (35.0, 10.0),
     ];
     track(b, OTHER, 0, &corners);
+}
+
+#[test]
+fn a_place_beside_leaves_out_the_detour_before_it() {
+    let (straight, longer) = beside(detour, |_| {});
+    // Both are at (26, y): the longer one went 4 mm more up to there
+    let at = longer.beside(25.0 * NM_PER_MM, &straight);
+    let off = at.map(|at| (at - 21.0 * NM_PER_MM).abs());
+    assert!(off.is_some_and(|off| off < 0.2 * NM_PER_MM), "{at:?}");
 }
 
 /// On the bottom for 20 of the 30 mm
@@ -798,7 +869,7 @@ fn under_a_part() {
         closed: false,
     };
     let copper = BoardCopper::of(&b);
-    let found = copper.under(net(SIG), &cover, Side::Back).unwrap();
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]).unwrap();
     let [close] = &found[..] else {
         panic!("{found:?}")
     };
@@ -806,8 +877,33 @@ fn under_a_part() {
     assert!((close.length / NM_PER_MM - 3.0).abs() < 0.5, "{close:?}");
     plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
     let copper = BoardCopper::of(&b);
-    let found = copper.under(net(SIG), &cover, Side::Back);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]);
     assert_eq!(found, Ok(Vec::new()));
+}
+
+#[test]
+fn under_a_part_with_a_pour_on_its_own_layer() {
+    // The part on the bottom over a pour there, the track on the top
+    let (mut b, _, _) = over(|_| ());
+    let cover = Copper {
+        points: vec![pt_mm(30.0, 15.0), pt_mm(30.0, 25.0)],
+        radius: mm(1.5),
+        closed: false,
+    };
+    pad(&mut b, GND, 3, (22.0, 28.0));
+    plane(&mut b, GND, 3, (20.0, 10.0), (40.0, 30.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]);
+    assert_eq!(found, Ok(Vec::new()));
+    // A pour of the noisy net is no shield
+    let found = copper.under(net(SIG), &cover, Side::Back, &[net(GND)]);
+    assert_eq!(found.unwrap().len(), 1);
+    // Nor is the pour between the part and a track on its own layer
+    track(&mut b, SIG, 3, &[(5.0, 20.0), (55.0, 20.0)]);
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]).unwrap();
+    let on: Vec<LayerRole> = found.iter().map(|c| c.layer).collect();
+    assert_eq!(on, [layer(3).role], "{found:?}");
 }
 
 #[test]

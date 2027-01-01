@@ -230,6 +230,7 @@ impl Need {
         Need::Board(BoardData::ViaFill),
         Need::Board(BoardData::Library),
         Need::Board(BoardData::Texts),
+        Need::Board(BoardData::PartSilk),
         Need::CurrentFills,
         Need::Drawing,
         Need::Geometry,

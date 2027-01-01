@@ -209,15 +209,16 @@ impl BoardCopper<'_> {
         }
         let around = Rect::around(outline.iter().copied())?.grown(OFF_EDGE_NM as i64 * 2);
         let items = self.items(net);
-        let tracks = items.tracks.iter().map(|i| &self.layout().tracks[*i]);
-        let mut pieces: Vec<Copper> = tracks
-            .filter(|t| t.layer.role == layer)
+        let mut pieces: Vec<Copper> = self
+            .tracks_in(layer, around)
+            .filter(|t| t.net_name.as_deref() == Some(net))
             .map(Copper::track)
             .collect();
         let pads = items.pads.iter().filter(|other| **other != id);
         let pads = pads.map(|other| self.layout().pad(*other));
+        // A large net has thousands of pads: their shapes are worked out only near this one
         pieces.extend(
-            pads.filter(|p| p.is_copper() && p.on(layer))
+            pads.filter(|p| may_reach(p, around) && p.is_copper() && p.on(layer))
                 .flat_map(pad_copper),
         );
         pieces.retain(|c| c.bbox().is_some_and(|b| b.touches(around)));
@@ -242,6 +243,16 @@ impl BoardCopper<'_> {
         }
         (edge.length > 0.0).then_some(edge)
     }
+}
+
+/// Whether the copper of a pad may touch a place, by its middle and size alone. Of a pad with drawn shapes or a shape
+/// per layer the size does not say how far it reaches.
+fn may_reach(pad: &Pad, place: Rect) -> bool {
+    let offset = pad.details.drill_offset.unwrap_or_default();
+    let reach = pad.size.x + pad.size.y + offset.x.abs() + offset.y.abs();
+    pad.details.padstack.is_some()
+        || !pad.primitives.is_empty()
+        || place.grown(reach).contains(pad.at)
 }
 
 /// Places just outside an outline, each with the length of the edge it stands for, nm
@@ -471,5 +482,63 @@ mod tests {
         assert!((edge.share() - 0.5).abs() < 0.01, "{edge:?}");
         let back = BoardCopper::of(&board).edge(PadId(0), kicad::role("B.Cu"));
         assert!(back.is_some_and(|e| e.joined == 0.0));
+    }
+
+    #[test]
+    fn another_pad_or_net_beside_a_pad() {
+        let top = kicad::role("F.Cu");
+        let joined = |change: &dyn Fn(&mut Pad)| {
+            let mut other = pad("rect", &["F.Cu"]);
+            change(&mut other);
+            let board = layout(vec![pad("rect", &["F.Cu"]), other]);
+            BoardCopper::of(&board).edge(PadId(0), top).unwrap().joined
+        };
+        // It touches the right end of the pad, 0.5 mm long; then it is turned, its middle 0.75 mm off
+        assert!((joined(&|p| p.at = pt_mm(1.0, 0.0)) - 5e5).abs() < 4e4);
+        let turned = |p: &mut Pad| {
+            p.at = pt_mm(0.0, 0.75);
+            p.rotation = 90.0;
+        };
+        assert!((joined(&turned) - 5e5).abs() < 4e4);
+        // Its shape is 2 mm off its middle and reaches the pad from there
+        let offset = |p: &mut Pad| {
+            p.at = pt_mm(3.0, 0.0);
+            p.details.drill_offset = Some(pt_mm(-2.0, 0.0));
+        };
+        assert!((joined(&offset) - 5e5).abs() < 4e4);
+        assert_eq!(joined(&|p| p.at = pt_mm(5.0, 0.0)), 0.0);
+        let mut board = layout(vec![pad("rect", &["F.Cu"])]);
+        board.tracks.push(Track {
+            layer: kicad::layer("F.Cu"),
+            start: pt_mm(0.0, 0.0),
+            mid: None,
+            end: pt_mm(3.0, 0.0),
+            width: 200_000,
+            net_name: Some("/B".into()),
+        });
+        let edge = BoardCopper::of(&board).edge(PadId(0), top).unwrap();
+        assert_eq!(edge.joined, 0.0, "a track of another net");
+    }
+
+    /// Four spokes of 0.5 mm leave little of the edge of an 0402 pad free
+    #[test]
+    fn wide_spokes_on_a_small_pad() {
+        let mut small = pad("rect", &["F.Cu"]);
+        small.size = pt_mm(0.56, 0.62);
+        let mut board = layout(vec![small]);
+        for end in [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)] {
+            board.tracks.push(Track {
+                layer: kicad::layer("F.Cu"),
+                start: pt_mm(0.0, 0.0),
+                mid: None,
+                end: pt_mm(end.0, end.1),
+                width: 500_000,
+                net_name: Some("/A".into()),
+            });
+        }
+        let edge = BoardCopper::of(&board)
+            .edge(PadId(0), kicad::role("F.Cu"))
+            .unwrap();
+        assert!((edge.share() - 0.85).abs() < 0.04, "{edge:?}");
     }
 }

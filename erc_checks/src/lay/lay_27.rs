@@ -79,7 +79,7 @@ struct Found {
     to: Side,
     /// Both planes are of one net, so a via joins them; else it takes a capacitor
     is_one_net: bool,
-    /// To the nearest via or part that joins the two planes, nm
+    /// To the nearest via or part that joins the two planes, nm; where it takes several, to the farthest of them
     nearest: Option<f64>,
 }
 
@@ -129,28 +129,25 @@ fn links<'l>(cx: &Ctx, board: &BoardCopper<'l>, places: &[Pt]) -> Vec<(f64, BTre
         .collect()
 }
 
-/// Whether the links within `reach` join two nets, one after the other if need be: two capacitors to ground also join
-/// two supplies
-fn are_linked(links: &[(f64, BTreeSet<&str>)], nets: [&str; 2], reach: f64) -> bool {
-    let near: Vec<&BTreeSet<&str>> = links
-        .iter()
-        .filter(|(off, _)| *off <= reach)
-        .map(|(_, nets)| nets)
-        .collect();
-    let mut groups = Groups::new(near.len());
-    for (i, one) in near.iter().enumerate() {
-        for (j, other) in near[..i].iter().enumerate() {
-            if !one.is_disjoint(other) {
-                groups.join(i, j);
-            }
+/// How far the links are that join two nets, one after the other if need be: two capacitors to ground also join two
+/// supplies. To the farthest one of the closest way, nm; `None` where nothing joins them.
+fn joined_within(links: &[(f64, BTreeSet<&str>)], nets: [&str; 2]) -> Option<f64> {
+    let all: BTreeSet<&str> = links.iter().flat_map(|(_, own)| own).copied().collect();
+    let index: BTreeMap<&str, usize> = all.into_iter().zip(0..).collect();
+    let [from, to] = [*index.get(nets[0])?, *index.get(nets[1])?];
+    let mut groups = Groups::new(index.len());
+    let mut by_distance: Vec<&(f64, BTreeSet<&str>)> = links.iter().collect();
+    by_distance.sort_by(|a, b| a.0.total_cmp(&b.0));
+    for (off, own) in by_distance {
+        let mut own = own.iter().filter_map(|net| index.get(net).copied());
+        if let Some(first) = own.next() {
+            own.for_each(|other| groups.join(first, other));
+        }
+        if groups.of(from) == groups.of(to) {
+            return Some(*off);
         }
     }
-    let mut of_net = |net: &str| -> BTreeSet<usize> {
-        let with = (0..near.len()).filter(|i| near[*i].contains(net));
-        with.map(|i| groups.of(i)).collect()
-    };
-    let [from, to] = nets.map(&mut of_net);
-    !from.is_disjoint(&to)
+    None
 }
 
 /// What is wrong at a change of planes; `None` where the return current gets over, or where that cannot be told
@@ -173,28 +170,21 @@ fn judged(
         }
     }
     let links = links(cx, board, &places);
-    let gets_over = |(pours, nets): &([usize; 2], [&str; 2])| {
+    let within = |(pours, nets): &([usize; 2], [&str; 2])| {
         if nets[0] == nets[1] {
-            board
-                .net_of_pour(pours[0])
-                .is_some_and(|n| board.is_joined_near(n, *pours, &places, limits.distance))
+            let net = board.net_of_pour(pours[0])?;
+            board.joined_within(net, *pours, &places)
         } else {
-            are_linked(&links, *nets, limits.distance)
+            joined_within(&links, *nets)
         }
     };
-    if all.iter().any(gets_over) {
+    let ways: Vec<Option<f64>> = all.iter().map(within).collect();
+    if ways.iter().flatten().any(|off| *off <= limits.distance) {
         return None;
     }
-    let (pours, nets) = all.first().copied()?;
+    let (_, nets) = all.first()?;
     let is_one_net = nets[0] == nets[1];
-    let nearest = if is_one_net {
-        board.nearest_joint(board.net_of_pour(pours[0])?, pours, &places)
-    } else {
-        let between = links
-            .iter()
-            .filter(|(_, l)| nets.iter().all(|n| l.contains(n)));
-        between.map(|(off, _)| *off).min_by(f64::total_cmp)
-    };
+    let nearest = ways.first().copied().flatten();
     let side = |(layer, pour): &(Layer, usize)| Side {
         layer: layer.clone(),
         name: pour_name(&board.pours[*pour]).to_owned(),
@@ -441,9 +431,9 @@ mod tests {
     fn nets_joined_by_parts() {
         let link = |off: f64, nets: [&'static str; 2]| (off, BTreeSet::from(nets));
         let links = [link(1.0, ["3V3", "GND"]), link(2.0, ["GND", "1V8"])];
-        assert!(are_linked(&links, ["GND", "3V3"], 1.0));
-        assert!(are_linked(&links, ["3V3", "1V8"], 2.0));
-        assert!(!are_linked(&links, ["3V3", "1V8"], 1.5));
-        assert!(!are_linked(&links, ["3V3", "5V"], 2.0));
+        assert_eq!(joined_within(&links, ["GND", "3V3"]), Some(1.0));
+        // Over ground, as far as the second capacitor
+        assert_eq!(joined_within(&links, ["3V3", "1V8"]), Some(2.0));
+        assert_eq!(joined_within(&links, ["3V3", "5V"]), None);
     }
 }

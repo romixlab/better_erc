@@ -21,7 +21,7 @@
 - **Length.** There are two limits. Past the limit of the standard the finding is a warning. Past the length of the layout guide, but within the standard, it is a suggestion. The table lists both.
 - **Vias.** Both lines need the same number. Another number is a suggestion on the interfaces of the two TI guides, and a candidate elsewhere.
 - **Stretches apart.** The two lines count as apart where they are more than `spread` times their usual distance from each other, or on different layers. The first `breakout` beside each part is left out. More than `apart` in all is a candidate.
-- **Parts.** A series part or a test point that sits more than `uneven` farther along one line than on the other is a candidate.
+- **Parts.** A series part or a test point that sits more than `uneven` farther along one line than on the other is a candidate. Two that stand side by side on the board are right, also where one line is longer before them.
 
 | Link | Layout guide | Limit | Where the limit is from |
 |---|---|---|---|
@@ -33,7 +33,7 @@
 | USB 3, PCIe | 0.127 mm | none at hand | |
 | DDR clock and strobes | 0.508 mm | none at hand | |
 
-HDMI counts as 6 Gbit/s, the top rate of HDMI 2.0. Where the pins of the IC are inputs, the limit is 112 ps, which an HDMI input tolerates. Where the project file states the `speed` of its data pairs, the limit follows that. Without a stackup the delay is not known, and the check takes the least it can be, at the speed of light. A limit that the project file sets for a link takes the place of both: more than that is a warning, less is no finding.
+Where the project file states the `speed` of the HDMI data pairs, the limit follows that. Where it does not, HDMI counts as 6 Gbit/s, the top rate of HDMI 2.0, and a pair past that limit is only a suggestion. A pair that goes into an IC has the limit of an HDMI input, 112 ps at any rate; each pair of a port counts by its own direction. Without a stackup the delay is not known, and the check takes the least it can be, at the speed of light. A limit that the project file sets for a link takes the place of both: more than that is a warning, less is no finding.
 
 USB 2.0 has its limits at 480 Mbit/s only. A pair with a slower `speed` in the project file, or with a slower part at one end, is not judged. Where the speed is not known, the pair is a candidate. Ethernet MDI, MIPI, clock, and other pairs have no limit in the documents below: a difference above `other` is a candidate, and a warning once the project file sets `other`. A pair that leads over a copper pour is left out with a note. The values of `other`, `spread`, `apart`, and `uneven` are chosen; `breakout` is the 0.25 inch of SPRAAR7J, 3.3.
 

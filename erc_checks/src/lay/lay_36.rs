@@ -43,15 +43,8 @@ enum Lack {
     MaskUnsure,
     /// No pad of the part has paste, which may be on purpose
     PasteUnsure,
-}
-
-impl Lack {
-    fn kind(self) -> LayerKind {
-        match self {
-            Lack::Mask | Lack::MaskUnsure => LayerKind::Mask,
-            Lack::Paste | Lack::PasteUnsure => LayerKind::Paste,
-        }
-    }
+    /// Another pad of the same number has paste: the footprint may be drawn for two packages
+    PasteSpare,
 }
 
 /// What is open on each side of the board, in the order of [`Side::BOTH`]
@@ -111,7 +104,8 @@ fn is_used(cx: &Ctx, part: PartId, pad: &Pad) -> bool {
         .any(|net| b.net(net).pins.len() > 1)
 }
 
-/// Whether a part without any paste may be one that needs none: pressed or screwed on, or contacts under a key
+/// Whether a part may have pads that need no paste: it is pressed or screwed on, or some of its pads are contacts under
+/// a key or a coin cell
 fn may_need_none(class: PartClass) -> bool {
     class.is_connector()
         || matches!(
@@ -171,6 +165,12 @@ fn lacks(
         .collect();
     let any_mask = mask.contains(&true);
     let any_paste = paste.contains(&Some(true));
+    // Two pads of one number that do not touch: paste on one of them is enough for one package
+    let has_twin = |number: &str| {
+        pads.iter()
+            .zip(&paste)
+            .any(|((p, _), paste)| p.number == number && *paste == Some(true))
+    };
     let by_hand = f.attrs.exclude_from_pos_files
         || PadMount::of(layout, f).is_some_and(|m| m.mount == Mount::Tht);
     let mut out: BTreeMap<Lack, Vec<String>> = BTreeMap::new();
@@ -183,11 +183,11 @@ fn lacks(
             }
         } else if paste[i] != Some(false) || !is_soldered(pad) {
             continue;
-        } else if any_paste {
-            Lack::Paste
-        } else if by_hand {
+        } else if has_twin(&pad.number) {
+            Lack::PasteSpare
+        } else if by_hand && !any_paste {
             continue;
-        } else if !sure || may_need_none(cx.classes().get(part)) {
+        } else if !(sure || any_paste) || may_need_none(cx.classes().get(part)) {
             Lack::PasteUnsure
         } else {
             Lack::Paste
@@ -231,14 +231,21 @@ fn finding(cx: &Ctx, layout: &Layout, of: &Group, parts: &[PartId]) -> Finding {
     } else {
         format!("{} ({names})", of.lib_id)
     };
-    let (message, fact, fix) = match of.lack.kind() {
-        LayerKind::Mask => (
+    let (message, fact, fix) = match of.lack {
+        Lack::Mask | Lack::MaskUnsure => (
             format!("{who}: no opening in the solder mask over {pads}"),
             "mask",
             "add the mask layer of their side to these pads, and the paste layer where the oven solders them; \
              check the margins where they have it",
         ),
-        _ => (
+        Lack::PasteSpare => (
+            format!(
+                "{who}: another pad of the same number has solder paste, but not each of {pads}"
+            ),
+            "paste on one of two",
+            "add the paste layer to these pads too, or waive the finding where the footprint takes one of two packages",
+        ),
+        Lack::Paste | Lack::PasteUnsure => (
             format!("{who}: no solder paste on {pads}"),
             "paste",
             "add the paste layer of their side to these pads, or a pad on that layer alone over each of them",
@@ -260,7 +267,7 @@ fn finding(cx: &Ctx, layout: &Layout, of: &Group, parts: &[PartId]) -> Finding {
     match of.lack {
         Lack::Mask => built,
         Lack::Paste => built.severity(Severity::Warning),
-        Lack::MaskUnsure | Lack::PasteUnsure => built.candidate(),
+        Lack::MaskUnsure | Lack::PasteUnsure | Lack::PasteSpare => built.candidate(),
     }
     .build()
 }
@@ -323,7 +330,7 @@ inventory::submit!(Registered(&Lay36));
 mod tests {
     use crate::testing::{design, report_with};
     use crate::{Report, RunOptions, run_with};
-    use erc_model::layout::BoardData;
+    use erc_model::layout::{BoardData, Layout, PadId};
 
     const SCHEMATIC: &str = "lay-36_closed_pads";
 
@@ -336,14 +343,27 @@ mod tests {
         out
     }
 
+    /// The report on the board with its layout changed
+    fn changed(change: impl FnOnce(&mut Layout)) -> Report {
+        let mut design = design(SCHEMATIC);
+        change(design.boards[0].layout.as_mut().unwrap());
+        run_with(&[&super::Lay36], &design, &RunOptions::default()).unwrap()
+    }
+
     /// The report on the board when its file leaves these kinds of data out
     fn without(data: &[BoardData]) -> Report {
-        let mut design = design(SCHEMATIC);
-        let layout = design.boards[0].layout.as_mut().unwrap();
-        for d in data {
-            layout.states.remove(*d);
-        }
-        run_with(&[&super::Lay36], &design, &RunOptions::default()).unwrap()
+        changed(|layout| {
+            for d in data {
+                layout.states.remove(*d);
+            }
+        })
+    }
+
+    /// The pad of a part by its number
+    fn pad_of(layout: &Layout, part: &str, number: &str) -> PadId {
+        let f = layout.footprints.iter().find(|f| f.reference == part);
+        let mut pads = f.unwrap().pads.iter().copied();
+        pads.find(|id| layout.pad(*id).number == number).unwrap()
     }
 
     // R1, R2: pads on copper alone. U1: no paste on pad 3. U4: a margin closes the mask over pad 2. J1: no pad has
@@ -380,6 +400,41 @@ mod tests {
         let said =
             |n: &crate::report::Note| n.message.contains("LAY-36 looks at the solder mask only");
         assert!(report.notes.iter().any(said));
+    }
+
+    /// Like the contact of a coin cell between two soldered clips: pad 1 of J1 has paste, pad 2 has none
+    #[test]
+    fn a_contact_beside_soldered_pads_is_a_candidate() {
+        let report = changed(|layout| {
+            let pasted = layout.pad(pad_of(layout, "U1", "1")).layers.clone();
+            let id = pad_of(layout, "J1", "1");
+            layout.pads[id.index()].layers = pasted;
+        });
+        assert!(!names(&report.findings).iter().any(|n| n.contains("J1")));
+        let of_j1 = |f: &&crate::Finding| f.fingerprint_names().ends_with("part J1");
+        let found = report.candidates.iter().find(of_j1).unwrap();
+        assert!(
+            found.message.ends_with("no solder paste on pad 2"),
+            "{}",
+            found.message
+        );
+    }
+
+    /// A footprint for two packages: U1 has a second pad 3 apart from the first, and only that one has paste
+    #[test]
+    fn a_number_with_paste_on_another_pad_is_a_candidate() {
+        let report = changed(|layout| {
+            let pasted = layout.pad(pad_of(layout, "U1", "1")).layers.clone();
+            let mut outer = layout.pad(pad_of(layout, "U1", "3")).clone();
+            outer.at.y += 5_000_000;
+            outer.layers = pasted;
+            let id = PadId::from_index(layout.pads.len());
+            layout.footprints[outer.footprint.index()].pads.push(id);
+            layout.pads.push(outer);
+        });
+        let of_u1 = |n: &String| n.ends_with("part U1");
+        assert!(!names(&report.findings).iter().any(of_u1));
+        assert!(names(&report.candidates).iter().any(of_u1));
     }
 
     /// Without the attributes of the footprints, R1 and R2 may be drawn in copper on purpose

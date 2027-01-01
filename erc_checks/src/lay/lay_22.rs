@@ -1,6 +1,6 @@
 //! `LAY-22` Copper or parts too close to the board edge or V-score
 
-use super::lay_6_marks::polyline;
+use super::lay_6_marks::{places, polyline};
 use super::{NM_PER_MM, distance};
 use crate::libraries::{ModelFile, READ};
 use crate::meta::*;
@@ -331,8 +331,55 @@ fn tidy(gap: f64) -> i64 {
     ((gap / HUNDREDTH_NM).round() * HUNDREDTH_NM) as i64
 }
 
-/// The nets whose tracks or vias are closer to the cuts than `limit`
-fn nets_short_of<'l>(layout: &'l Layout, cuts: &[Copper], limit: f64) -> BTreeMap<&'l str, f64> {
+/// A pad made to be at the edge of the board: a castellated one, or one that the edge runs through
+struct EdgePad<'l> {
+    net: &'l str,
+    copper: Vec<Copper>,
+}
+
+fn edge_pads<'l>(layout: &'l Layout, cuts: &[Copper]) -> Vec<EdgePad<'l>> {
+    let soldered = layout
+        .pads
+        .iter()
+        .filter(|p| p.kind != "np_thru_hole" && p.has(LayerKind::Copper));
+    soldered
+        .filter_map(|p| {
+            let net = p.net_name.as_deref().filter(|n| !n.is_empty())?;
+            let copper = measured_copper(p)?;
+            let is_there = p.property.as_deref() == Some("pad_prop_castellated")
+                || short_of(&copper, cuts, 2.0 * ROUNDING_NM).is_some();
+            is_there.then_some(EdgePad { net, copper })
+        })
+        .collect()
+}
+
+/// The places of a track or via that are farther than `limit` from the pads at the edge it leads to
+fn past_pads(piece: &Copper, pads: &[&EdgePad], limit: f64) -> Vec<Copper> {
+    const STEP_NM: f64 = 50_000.0;
+    let is_past = |at: &Pt| {
+        let place = [Copper::point(*at)];
+        let gaps = pads.iter().filter_map(|p| nearest(&place, &p.copper));
+        gaps.map(|n| n.gap).all(|gap| gap > limit)
+    };
+    places(&piece.points, STEP_NM)
+        .into_iter()
+        .filter(is_past)
+        .map(|at| Copper {
+            points: vec![at],
+            radius: piece.radius,
+            closed: false,
+        })
+        .collect()
+}
+
+/// The nets whose tracks or vias are closer to the cuts than `limit`. What leads to a pad of its net in `at_edge` has
+/// to come close there.
+fn nets_short_of<'l>(
+    layout: &'l Layout,
+    cuts: &[Copper],
+    limit: f64,
+    at_edge: &[EdgePad],
+) -> BTreeMap<&'l str, f64> {
     let mut nets: BTreeMap<&str, f64> = BTreeMap::new();
     let tracks = layout
         .tracks
@@ -343,7 +390,20 @@ fn nets_short_of<'l>(layout: &'l Layout, cuts: &[Copper], limit: f64) -> BTreeMa
         .iter()
         .map(|v| (v.net_name.as_deref(), Copper::via(v)));
     for (net, piece) in tracks.chain(vias) {
-        if let Some(gap) = short_of(std::slice::from_ref(&piece), cuts, limit) {
+        let short = |c: &Copper| short_of(std::slice::from_ref(c), cuts, limit);
+        let Some(gap) = short(&piece) else { continue };
+        let beside = |p: &&EdgePad| {
+            Some(p.net) == net
+                && nearest(std::slice::from_ref(&piece), &p.copper).is_some_and(|n| n.gap <= limit)
+        };
+        let own: Vec<&EdgePad> = at_edge.iter().filter(beside).collect();
+        let gap = if own.is_empty() {
+            Some(gap)
+        } else {
+            let rest = past_pads(&piece, &own, limit);
+            rest.iter().filter_map(short).min_by(f64::total_cmp)
+        };
+        if let Some(gap) = gap {
             note(&mut nets, net.unwrap_or("no net"), gap);
         }
     }
@@ -355,7 +415,7 @@ fn nets_short_of<'l>(layout: &'l Layout, cuts: &[Copper], limit: f64) -> BTreeMa
 fn copper<'l>(cx: &Ctx<'l>, layout: &'l Layout, cuts: &Cuts) -> Option<Finding> {
     let b = cx.board();
     let limit = cx.param(&META, "copper") * NM_PER_MM;
-    let nets = nets_short_of(layout, &cuts.all, limit);
+    let nets = nets_short_of(layout, &cuts.all, limit, &edge_pads(layout, &cuts.all));
     let mut parts: BTreeMap<PartId, f64> = BTreeMap::new();
     for (part, f) in placed(cx, layout) {
         let around = from_others(&cuts.all, f);
@@ -543,7 +603,7 @@ fn tabs(cx: &Ctx, layout: &Layout, cuts: &Cuts) -> Option<Finding> {
     let b = cx.board();
     let limit = limit_nm(cx, "tab");
     let parts = near_tabs(cx, layout, &cuts.tabs);
-    let nets = by_distance(&nets_short_of(layout, &cuts.tabs, limit));
+    let nets = by_distance(&nets_short_of(layout, &cuts.tabs, limit, &[]));
     let mut said = Vec::new();
     if !parts.is_empty() {
         said.push(first_of(&part_names(cx, &parts), NAMED_MAX));
@@ -827,6 +887,20 @@ mod tests {
         }
         assert!(!tab.message.contains("R2"), "{}", tab.message);
         assert!(report.candidates.is_empty(), "{:?}", report.candidates);
+    }
+
+    // The tracks of /SIG and /GND end in castellated pads, that of /CLK is 0.3 mm from the edge. Right: a row of vent
+    // holes 3 mm inside the edge and along it, with C1 beside it.
+    #[test]
+    fn castellated_pads_and_vent_holes() {
+        const EDGE: &str = "lay-22_castellated_and_vents";
+        let report = report_with(&super::Lay22, EDGE, &with_project(EDGE));
+        assert_eq!(report.findings.len(), 1, "{:?}", report.findings);
+        let message = &report.findings[0].message;
+        assert!(
+            message.ends_with("tracks or vias of /CLK (0.3 mm)"),
+            "{message}"
+        );
     }
 
     // Tabs in places the file does not show: what is near the edge at all is listed, not judged

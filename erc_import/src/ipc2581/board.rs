@@ -1077,6 +1077,16 @@ impl<'a, 'd> Builder<'a, 'd> {
         Side::BOTH.iter().any(|s| has(*s)) && Side::BOTH.iter().all(|s| has(*s) || !is_used(*s))
     }
 
+    /// Whether the file says which part the silkscreen belongs to. Where all its shapes are the board's own, the tool
+    /// may have left the parts out.
+    fn tells_part_silk(&self) -> bool {
+        let is_silk = |s: &Shape| s.layer.kind() == LayerKind::Silk;
+        let mut parts = self.layout.footprints.iter();
+        self.tells_silk()
+            && (parts.any(|f| f.graphics.iter().any(is_silk))
+                || !self.layout.graphics.iter().any(is_silk))
+    }
+
     fn tells_holes(&self) -> bool {
         let (layers, features) = (self.src.layers, self.src.features);
         let is_drilled = (0..layers.all.len()).any(|l| layers.is_drilled(l) && self.is_told(l));
@@ -1103,6 +1113,7 @@ impl<'a, 'd> Builder<'a, 'd> {
             (BoardData::Paste, self.tells_paste()),
             (BoardData::Silk, self.tells_silk()),
             (BoardData::Texts, self.tells_texts(LayerKind::Silk)),
+            (BoardData::PartSilk, self.tells_part_silk()),
             (BoardData::Fab, self.tells_texts(LayerKind::Fab)),
             (
                 BoardData::Courtyard,

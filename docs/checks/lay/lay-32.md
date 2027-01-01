@@ -18,7 +18,7 @@
 
 **How to check.** Measure the track from the FB pin to the divider, and how long it runs within a set distance of switch-node copper on its own layer and the layers beside it without a plane between.
 
-- Under the inductor or the diode: a warning from 1 mm on (`under`). The part counts as the strip between its two pads, as wide as the narrower one, so a track under the rim of a larger body is not seen. AN-1229 asks for no feedback track there on either side of the board; a ground plane between the two is the shield that the check accepts.
+- Under the inductor or the diode: a warning from 1 mm on (`under`). The part counts as the strip between its two pads, as wide as the narrower one, so a track under the rim of a larger body is not seen. AN-1229 asks for no feedback track there on either side of the board; a ground plane between the two is the shield that the check accepts. For a track on another layer, a pour under the part on its own layer is one too. A pour of the switch node never is.
 - Sensed too early: a warning when the track to the divider, or to a feedback pin at the output itself, leaves the output more than `tap` before the nearest output capacitor. The ROHM guide asks for a sense point at the output capacitor or behind it. An output with a pour on it is not judged, as the current has no one way there.
 - Far from the pin: a candidate. The guides ask for parts close to the pin and give no limit. The 10 mm of `distance` are a chosen value.
 - Beside the switch node: a candidate when a track runs longer than `beside` within `gap` of copper of the switch node, seen from above, on its own layer or on another one with no plane between. Both limits are chosen values. A short crossing does not count.

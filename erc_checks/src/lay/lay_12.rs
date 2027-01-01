@@ -281,7 +281,7 @@ struct Joined {
     tie: Tie,
     /// The piece is large enough to draw the heat away
     is_plane: bool,
-    /// By the settings, or as the fill lies around the pad
+    /// By the settings; where the file does not state them, as the fill lies around the pad
     is_solid: bool,
 }
 
@@ -327,11 +327,16 @@ impl Spokes<'_, '_> {
         });
         let ties = pours.filter_map(|p| {
             let tie = lines.tie(&p.area)?;
-            let set_solid = by_settings && solid(layout, f, pad, p.zone, p.layer.role);
+            // Wide spokes that cover most of the edge are still spokes, and the worst of them
+            let is_solid = if by_settings {
+                solid(layout, f, pad, p.zone, p.layer.role)
+            } else {
+                tie.is_solid()
+            };
             Some(Joined {
                 layer: p.layer.role,
                 tie,
-                is_solid: set_solid || tie.is_solid(),
+                is_solid,
                 is_plane: p.area.covers_mm2() >= self.plane,
             })
         });
@@ -379,7 +384,7 @@ impl Spokes<'_, '_> {
                 }
             }
             for j in self.joined(f, self.board.layout().pad(*id))? {
-                if j.is_solid {
+                if j.is_solid || j.tie.is_solid() {
                     return None;
                 }
                 let one = j.tie.width / j.tie.spokes as f64;
@@ -679,7 +684,8 @@ mod tests {
         );
     }
 
-    // Five ground planes. J1: pin 2 has four spokes of 0.4 mm into each of them, 8 mm in total. J4: four spokes of
+    // Five ground planes. J1: pin 2 has four spokes of 0.4 mm into each of them, 8 mm in total, and
+    // pin 2 of J5 four of 1.1 mm, which cover more than half of the edge. J4: four spokes of
     // 0.25 mm carry less than the 8 A of /VMAIN, a candidate. Right: J2, whose ground pin joins two planes only, J3
     // with the same spokes as J4 for the 1 A of /VAUX, and the ground pins of J3 and J4, whose current is not stated.
     #[test]
@@ -687,7 +693,11 @@ mod tests {
         const SCHEMATIC: &str = "lay-12_spokes";
         let opts = with_project(SCHEMATIC);
         let found = fingerprints_with(&super::Lay12, SCHEMATIC, &opts);
-        assert_eq!(found, ["LAY-12:part J1", "LAY-12:part J4"], "{found:?}");
+        assert_eq!(
+            found,
+            ["LAY-12:part J1", "LAY-12:part J4", "LAY-12:part J5"],
+            "{found:?}"
+        );
         let report = report_with(&super::Lay12, SCHEMATIC, &opts);
         let listed: Vec<&str> = report
             .candidates

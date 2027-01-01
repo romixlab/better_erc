@@ -12,6 +12,12 @@ const JOIN_NM: f64 = 10_000.0;
 /// The distance between the places looked at along an outline, nm
 const STEP_NM: f64 = 200_000.0;
 
+/// How far a drawing may reach past the outline around it, nm: half the width of a line, about
+const PAST_NM: f64 = 50_000.0;
+
+/// The most lines of a drawing that are searched for an outline
+const LINES_MAX: usize = 200;
+
 /// An area by its outlines. What lies inside an even number of them is a hole.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Region {
@@ -32,19 +38,28 @@ impl Region {
     /// The area within drawn shapes; `None` when there is none, when a line of them leads nowhere, or when two
     /// outlines cross, so that what is inside is not clear
     pub fn of<'s>(shapes: impl IntoIterator<Item = &'s Shape>) -> Option<Region> {
-        let mut closed = Vec::new();
-        let mut open = Vec::new();
-        for shape in shapes {
-            let (points, is_closed) = shape_points(&shape.geom);
-            let points: Vec<Pt> = points.into_iter().map(|[x, y]| pt_mm(x, y)).collect();
-            if is_closed {
-                closed.push(points);
-            } else {
-                open.push(points);
-            }
-        }
+        let (mut closed, open) = drawn(shapes);
         closed.extend(stitched(open)?);
         Region::new(closed)
+    }
+
+    /// The area within the one outline of a drawing that everything else of it lies in, such as the circle of a round
+    /// part around its plus sign. `None` when no outline is around all of it.
+    pub fn around_all<'s>(shapes: impl IntoIterator<Item = &'s Shape>) -> Option<Region> {
+        let (closed, open) = drawn(shapes);
+        if open.len() > LINES_MAX {
+            return None;
+        }
+        let places: Vec<Pt> = closed.iter().chain(&open).flatten().copied().collect();
+        let joined = stitched(without_loose(open)).unwrap_or_default();
+        closed
+            .into_iter()
+            .chain(joined)
+            .filter_map(Region::of_corners)
+            .find(|area| {
+                let has = |p: &Pt| area.holds(*p) || area.off_edge(*p) <= PAST_NM;
+                places.iter().all(has)
+            })
     }
 
     /// The area within one outline given by its corners
@@ -190,6 +205,44 @@ impl Region {
     }
 }
 
+/// The corners of the closed shapes, and the lines of the others
+fn drawn<'s>(shapes: impl IntoIterator<Item = &'s Shape>) -> (Vec<Vec<Pt>>, Vec<Vec<Pt>>) {
+    let (mut closed, mut open) = (Vec::new(), Vec::new());
+    for shape in shapes {
+        let (points, is_closed) = shape_points(&shape.geom);
+        let points: Vec<Pt> = points.into_iter().map(|[x, y]| pt_mm(x, y)).collect();
+        if is_closed {
+            closed.push(points);
+        } else {
+            open.push(points);
+        }
+    }
+    (closed, open)
+}
+
+/// The lines without those that lead nowhere: one end meets no end of another line
+fn without_loose(mut lines: Vec<Vec<Pt>>) -> Vec<Vec<Pt>> {
+    loop {
+        let meets = |i: usize, end: Option<&Pt>| {
+            let Some(end) = end else { return false };
+            lines.iter().enumerate().any(|(j, other)| {
+                let mut ends = other.first().into_iter().chain(other.last());
+                j != i && ends.any(|p| distance(*p, *end) <= JOIN_NM)
+            })
+        };
+        let kept: Vec<Vec<Pt>> = lines
+            .iter()
+            .enumerate()
+            .filter(|(i, line)| meets(*i, line.first()) && meets(*i, line.last()))
+            .map(|(_, line)| line.clone())
+            .collect();
+        if kept.len() == lines.len() {
+            return lines;
+        }
+        lines = kept;
+    }
+}
+
 /// Outlines made of lines that meet at their ends; `None` when one of them leads nowhere
 fn stitched(lines: Vec<Vec<Pt>>) -> Option<Vec<Vec<Pt>>> {
     let mut left: Vec<Vec<Pt>> = Vec::new();
@@ -321,6 +374,30 @@ mod tests {
             shape(Geom::Rect(pt_mm(2.0, 2.0), pt_mm(6.0, 6.0))),
         ];
         assert!(Region::of(&crossing).is_none());
+    }
+
+    #[test]
+    fn the_outline_around_a_drawing() {
+        let round = shape(Geom::Circle {
+            center: pt_mm(0.0, 0.0),
+            radius: 5_000_000,
+        });
+        let plus = [
+            line((-4.0, 0.0), (-3.0, 0.0)),
+            line((-3.5, -0.5), (-3.5, 0.5)),
+        ];
+        let body = Region::around_all([&round, &plus[0], &plus[1]]).unwrap();
+        assert!(!body.holds(pt_mm(4.0, 4.0)), "the corner of its box");
+        assert!(body.holds(pt_mm(-3.5, 0.2)), "the plus sign is no hole");
+        // A square of four lines with a bar in it, and the same with a lead that reaches out of it
+        let corners = [(0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (0.0, 4.0)];
+        let mut square: Vec<Shape> = (0..4)
+            .map(|i| line(corners[i], corners[(i + 1) % 4]))
+            .collect();
+        square.push(line((1.0, 0.0), (1.0, 4.0)));
+        assert!(Region::around_all(&square).unwrap().holds(pt_mm(2.0, 2.0)));
+        square.push(line((4.0, 2.0), (6.0, 2.0)));
+        assert!(Region::around_all(&square).is_none());
     }
 
     #[test]

@@ -44,7 +44,7 @@ label / local SWCLK at 127,109.22 net /SWCLK
 label / local SWDIO at 50.8,50.8 net /SWDIO
 label / local UART_TX at 25.4,101.6 net /UART_TX
 label / local VBUS at 101.6,50.8 net /VBUS
-layout file lay-2_areas.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-2_areas.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3 class = Default @ sch lay-2_areas.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /BOOT0 class = Default @ sch lay-2_areas.kicad_sch note "effective net class"

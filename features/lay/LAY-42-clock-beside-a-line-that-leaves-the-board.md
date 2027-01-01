@@ -10,4 +10,4 @@ related:
   - NET-37
 ---
 
-Missing: a ground track with vias between the two nets, which takes most of the coupling away.
+Missing: a ground track with vias between the two nets, which takes most of the coupling away; a capacitor to ground at the connector, which filters the line too.

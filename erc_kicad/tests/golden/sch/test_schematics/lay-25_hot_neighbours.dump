@@ -49,7 +49,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-25_hot_neighbours.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-25_hot_neighbours.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3_A class = Default @ sch lay-25_hot_neighbours.kicad_sch note "effective net class"
 net /+3V3_A kind named
 net /+3V3_B class = Default @ sch lay-25_hot_neighbours.kicad_sch note "effective net class"

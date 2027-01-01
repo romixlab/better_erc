@@ -229,6 +229,8 @@ enum Owner<'l> {
     /// A library footprint over the pads of others
     Beside(&'l str),
     Board,
+    /// The file does not say which part the silk belongs to
+    Unknown,
 }
 
 /// The silk on pads of one owner, over all placements of a library footprint
@@ -242,6 +244,7 @@ struct Group {
 /// its own pads on purpose.
 fn on_pads<'l>(cx: &Ctx, layout: &'l Layout) -> BTreeMap<Owner<'l>, Group> {
     let overlap = cx.param(&META, "overlap") * NM_PER_MM;
+    let is_owned = layout.states.has(BoardData::PartSilk);
     let mut out: BTreeMap<Owner, Group> = BTreeMap::new();
     let mut add = |owner: Owner<'l>, part: Option<PartId>, found: OnPads| {
         if !found.is_empty() {
@@ -255,6 +258,10 @@ fn on_pads<'l>(cx: &Ctx, layout: &'l Layout) -> BTreeMap<Owner<'l>, Group> {
         for (i, f) in layout.footprints.iter().enumerate() {
             let mut found = OnPads::default();
             found.look(side, &openings, &f.graphics, &f.texts, overlap);
+            if !is_owned {
+                add(Owner::Unknown, None, found);
+                continue;
+            }
             let itself = found.take(FootprintId::from_index(i));
             add(Owner::Beside(&f.lib_id), f.part, found);
             if !f.attrs.exclude_from_bom && !f.attrs.board_only {
@@ -263,7 +270,12 @@ fn on_pads<'l>(cx: &Ctx, layout: &'l Layout) -> BTreeMap<Owner<'l>, Group> {
         }
         let mut found = OnPads::default();
         found.look(side, &openings, &layout.graphics, &layout.texts, overlap);
-        add(Owner::Board, None, found);
+        let owner = if is_owned {
+            Owner::Board
+        } else {
+            Owner::Unknown
+        };
+        add(owner, None, found);
     }
     out
 }
@@ -307,6 +319,7 @@ fn pads_finding(cx: &Ctx, layout: &Layout, owner: Owner, group: &Group) -> Findi
             format!("{what} of the board on pads of {pads}"),
             "board".to_owned(),
         ),
+        Owner::Unknown => (format!("silk on pads of {pads}"), "silk".to_owned()),
     };
     let finding = cx.finding(&META).parts(group.owners.iter().copied());
     let finding = if group.owners.is_empty() {
@@ -314,7 +327,7 @@ fn pads_finding(cx: &Ctx, layout: &Layout, owner: Owner, group: &Group) -> Findi
     } else {
         finding
     };
-    finding
+    let finding = finding
         .related_parts(under.iter().filter_map(|id| layout.footprint(*id).part))
         .key(key)
         .message(format!(
@@ -322,8 +335,12 @@ fn pads_finding(cx: &Ctx, layout: &Layout, owner: Owner, group: &Group) -> Findi
         ))
         .fact("silk", format!("on pads of {pads}"), board_file(layout))
         .input("pads", &pads)
-        .fix("keep silk 0.2 mm clear of pads; move the text or the parts")
-        .build()
+        .fix("keep silk 0.2 mm clear of pads; move the text or the parts");
+    // A footprint kept out of the BOM may draw over its own pads, and here nobody knows whose silk it is
+    match owner {
+        Owner::Unknown => finding.candidate().build(),
+        _ => finding.build(),
+    }
 }
 
 /// `"REV B"`, a long text cut short and its lines joined
@@ -439,7 +456,7 @@ impl Check for Lay23 {
 
     /// Silk lines that run over at least `overlap` of a pad open in the solder mask, and silk texts placed on one:
     /// a finding per library footprint that draws them, one for its own pads and one for pads of others, and one
-    /// for the board's own silk. Silk texts lower than `text_height`, in one finding. Texts on the silk or copper
+    /// for the board's own silk. Where the file does not say whose the silk is, all of it is one candidate. Silk texts lower than `text_height`, in one finding. Texts on the silk or copper
     /// of a side that read backwards from it, in one finding per side. Silk lines over vias that the mask leaves
     /// open, and silk thinner than `line_width`, in one finding each. Designators nearer to another part than to
     /// their own are one candidate.

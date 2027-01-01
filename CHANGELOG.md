@@ -22,17 +22,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
 - LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
-- LAY-27 and LAY-41 report the lines of a bus once; LAY-27 lists missing capacitors as candidates (LAY-27, LAY-41).
 - LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
 - LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
 - LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
-- LAY-28 warns past the limit of the standard, only suggests past a layout guide, and groups the pairs of a port (LAY-28).
-- LAY-29 judges by the timing or the clock of the bus; past a layout guide it only suggests (LAY-29).
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
-- LAY-38: light pipes, shield cans, heat sinks and modules may stand over parts; courtyard overlaps are one finding per side.
 - LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
 - LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
 - TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).
@@ -61,8 +57,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-31: a converter's loop capacitor far away or on the other side, and an oversized switch node (LAY-31).
 - LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - ODB++ jobs of version 7 and 8 are read: layers, stackup, copper, drills, masks, nets and parts (IMP-24).
-- The texts of the silkscreen are read from ODB++ jobs that draw them with lines (IMP-24).
-- ODB++ jobs with negative planes, cleared copper, thermals and butterflies give the copper that is left (IMP-24).
+- LAY-21 takes a silk rectangle drawn as four lines or as an area for a serial blank (LAY-21).
 - A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
 - `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).
 - KiCad's own placement format (`.pos`) and the columns `Mid X`, `Mid Y` and `TB` are read (IMP-5).
@@ -83,7 +78,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- LAY-9: a circle drawn on the outline layer counts as an unplated tooling hole (LAY-9).
 - LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
+- A placement file's unit comes from its header first, then from a stated unit, never from a stray word (IMP-5).
 - LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
 - LAY-1 does not run on a board file without its schematic (LAY-1).
 - LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
