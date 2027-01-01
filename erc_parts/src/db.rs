@@ -698,6 +698,12 @@ pub const FIGURES: &[FigureKey] = &[
         "how long an MCU holds itself in reset after its supply has risen",
     ),
     key(
+        "reset_threshold",
+        "V",
+        Bound::Any,
+        "the falling voltage at which a supply supervisor resets, over temperature",
+    ),
+    key(
         "reverse_leakage",
         "A",
         Bound::Max,

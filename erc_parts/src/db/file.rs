@@ -116,6 +116,16 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default)]
+    supervisor: Option<erc_model::part_data::Supervisor>,
+    #[serde(default)]
+    supply_relation: Vec<erc_model::part_data::SupplyRelation>,
+    #[serde(default)]
+    supply_ramp: Vec<erc_model::part_data::SupplyRamp>,
+    #[serde(default)]
+    function_supply: Vec<erc_model::part_data::FunctionSupply>,
+    #[serde(default)]
+    output_ramp: Option<erc_model::part_data::OutputRamp>,
 }
 
 /// One `[[part.variant]]` table
@@ -256,6 +266,7 @@ impl Entry {
         data.errata.retain(|e| applies(&e.patterns));
         data.precision = data.precision.filter(|p| applies(&p.patterns));
         data.markings.retain(|m| applies(&m.patterns));
+        data.supply_ramp.retain(|r| applies(&r.patterns));
         data
     }
 }
@@ -486,6 +497,7 @@ impl Problems<'_> {
             self.doc("radio", &radio.doc);
         }
         self.supplies(&part);
+        self.supply_limits(&part);
         self.ethernet(&part);
         self.errata(&part.errata);
         if let Some(precision) = &part.precision {
@@ -611,6 +623,11 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                supervisor: part.supervisor,
+                supply_relation: part.supply_relation,
+                supply_ramp: part.supply_ramp,
+                function_supply: part.function_supply,
+                output_ramp: part.output_ramp,
             },
             variants,
         }
@@ -1063,6 +1080,66 @@ impl Problems<'_> {
             self.names(&format!("{key}.first"), &order.first);
             self.names(&format!("{key}.then"), &order.then);
             self.doc(&key, &order.doc);
+        }
+    }
+
+    /// The supervisor, the relations and ramps of the supplies, what functions need of them, and the ramp of an output
+    fn supply_limits(&mut self, part: &PartTable) {
+        if let Some(supervisor) = &part.supervisor {
+            self.names("supervisor.outputs", &supervisor.outputs);
+            for (name, pin) in [
+                ("sense", &supervisor.sense),
+                ("watchdog_input", &supervisor.watchdog_input),
+            ] {
+                if let Some(pin) = pin {
+                    self.names(&format!("supervisor.{name}"), std::slice::from_ref(pin));
+                }
+            }
+            if supervisor.watchdog_off_open && supervisor.watchdog_input.is_none() {
+                self.add("supervisor.watchdog_off_open", "without `watchdog_input`");
+            }
+            self.doc("supervisor", &supervisor.doc);
+        }
+        for (i, relation) in part.supply_relation.iter().enumerate() {
+            let key = format!("supply_relation[{i}]");
+            self.names(&format!("{key}.pins"), &relation.pins);
+            self.names(&format!("{key}.to"), &relation.to);
+            if relation.within.is_some_and(|v| !v.is_finite() || v < 0.0) {
+                self.add(format!("{key}.within"), "not a voltage of 0 or more");
+            }
+            self.doc(&key, &relation.doc);
+        }
+        for (i, ramp) in part.supply_ramp.iter().enumerate() {
+            let key = format!("supply_ramp[{i}]");
+            if !ramp.patterns.is_empty() {
+                self.patterns(&format!("{key}.match"), &ramp.patterns);
+            }
+            self.names(&format!("{key}.pins"), &ramp.pins);
+            self.positive(&format!("{key}.rate"), &ramp.rate);
+            if ramp.rate.min.is_none() && ramp.rate.max.is_none() {
+                self.add(format!("{key}.rate"), "neither `min` nor `max`");
+            }
+        }
+        for (i, function) in part.function_supply.iter().enumerate() {
+            let key = format!("function_supply[{i}]");
+            if function.function.trim().is_empty() {
+                self.add(format!("{key}.function"), "empty");
+            }
+            self.names(&format!("{key}.pins"), &function.pins);
+            self.names(&format!("{key}.supplies"), &function.supplies);
+            self.positive(&format!("{key}.volts"), &function.volts);
+            if function.volts.min.is_none() {
+                self.add(format!("{key}.volts"), "this figure is given as `min`");
+            }
+        }
+        if let Some(ramp) = &part.output_ramp {
+            self.names("output_ramp.pin", std::slice::from_ref(&ramp.pin));
+            for (name, value) in [("open", ramp.open), ("per_farad", ramp.per_farad)] {
+                if !value.is_finite() || value <= 0.0 {
+                    self.add(format!("output_ramp.{name}"), "not a number above zero");
+                }
+            }
+            self.doc("output_ramp", &ramp.doc);
         }
     }
 
@@ -2235,6 +2312,67 @@ doc = "DS1 p. 5"
             errors[0].starts_with("ex.toml: part.EX100.any_supply_order: "),
             "{errors:?}"
         );
+    }
+
+    #[test]
+    fn limits_of_supplies() {
+        let data = r#"[part.supervisor]
+outputs = ["RESET"]
+watchdog_input = "WDI"
+watchdog_off_open = true
+doc = "DS1 p. 5"
+
+[[part.supply_relation]]
+pins = ["AVDD"]
+level = "not_below"
+to = ["VDDIO"]
+within = 0.3
+doc = "DS1 p. 5"
+
+[[part.supply_ramp]]
+match = ["EX100??T*"]
+pins = ["VDD"]
+rate = { min = 20.0, max = 18e3, doc = "DS1 p. 6" }
+
+[[part.function_supply]]
+function = "USB"
+pins = ["DP", "DM"]
+supplies = ["VDD"]
+volts = { min = 3.0, doc = "DS1 p. 7" }
+
+[part.output_ramp]
+pin = "CT"
+open = 30e-6
+per_farad = 5.5e5
+doc = "DS1 p. 8"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert_eq!(entries[0].data_of("EX10033T7").supply_ramp.len(), 1);
+        assert_eq!(entries[0].data_of("EX10033U7").supply_ramp, []);
+        let data = &entries[0].data;
+        assert!(data.supervisor.as_ref().unwrap().watchdog_off_open);
+        assert_eq!(data.supply_relation[0].within, Some(0.3));
+        assert!(!data.supply_relation[0].ramp);
+        assert_eq!(data.function_supply[0].volts.min, Some(3.0));
+        assert_eq!(data.output_ramp.as_ref().unwrap().pin, "CT");
+        for (from, to, key) in [
+            ("outputs = [\"RESET\"]", "outputs = []", "supervisor.outputs"),
+            ("within = 0.3", "within = -0.3", "supply_relation[0].within"),
+            ("min = 20.0, max = 18e3", "typ = 20.0", "supply_ramp[0].rate"),
+            ("min = 3.0", "typ = 3.0", "function_supply[0].volts"),
+            ("open = 30e-6", "open = 0.0", "output_ramp.open"),
+        ] {
+            let (entries, errors) = errors_of(&text.replacen(from, to, 1));
+            assert_eq!(entries, 0);
+            assert!(
+                errors[0].starts_with(&format!("ex.toml: part.EX100.{key}: ")),
+                "{errors:?}"
+            );
+        }
     }
 
     #[test]

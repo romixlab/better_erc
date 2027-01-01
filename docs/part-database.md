@@ -174,6 +174,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reference_noise` | | | The noise of a voltage reference from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output: 3e-6 for 3 µVpp/V |
 | `reference_voltage` | V | | The output of a voltage reference, usually a figure of a variant |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
+| `reset_threshold` | V | | The falling voltage at which a supply supervisor asserts its output, over temperature: usually a figure of a variant. For a part with a `sense` pin, the voltage at that pin |
 | `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
 | `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
 | `reverse_recovery` | s | | A diode's reverse recovery time |
@@ -869,6 +870,65 @@ doc = "DS1234 section 5.5 p. 26"
 ```toml
 any_supply_order = { is = true, doc = "DS1234 section 8.3 p. 15" }
 ```
+
+## Limits between supplies
+
+Each `[[part.supply_relation]]` table states how two supplies of a part have to stand to each other while the part is powered. `level` is `equal` or `not_below`: the supplies in `pins` are equal to those in `to`, or at least as high. `within` is the difference in volts that the datasheet allows. Leave it out if the datasheet gives no figure. `ramp = true` says that the datasheet wants the relation while the supplies rise and fall too. [SEQ-13](checks/seq/seq-13.md) reads the table, and [SEQ-7](checks/seq/seq-7.md) the relations with `ramp`.
+
+```toml
+[[part.supply_relation]]
+pins = ["VDDIN"]
+level = "equal"
+to = ["VDDIO"]
+doc = "DS1234 section 7.2 p. 41"
+```
+
+Each `[[part.supply_ramp]]` table states how fast supplies may rise, for [SEQ-14](checks/seq/seq-14.md). `rate` is in volts per second: `min` is the slowest rise and `max` the fastest. Convert 18 mV/µs to 18e3, and 20 µs/V as the shortest time to a `max` of 50e3. `match` limits the table to some part numbers of the entry.
+
+```toml
+[[part.supply_ramp]]
+pins = ["VDDIO", "VDDIN"]
+rate = { min = 1.9e3, max = 30e3, doc = "DS1234 table 58-3 p. 1902" }
+```
+
+Each `[[part.function_supply]]` table names a function that needs a higher supply than the part itself, for [PIN-18](checks/pin/pin-18.md). `pins` are the signal pins that carry the function, `supplies` the supply pins it needs, and `volts` the lowest voltage as `min`.
+
+```toml
+[[part.function_supply]]
+function = "USB"
+pins = ["HSDP", "HSDM"]
+supplies = ["VDDUTMII", "VDDIO"]
+volts = { min = 3.0, doc = "DS1234 section 7.2 p. 41" }
+```
+
+`[part.output_ramp]` says how fast a load switch raises its output. `open` is the time in seconds per volt with nothing at `pin`, and `per_farad` what each farad there adds: 0.55 µs/V per picofarad is 5.5e5.
+
+```toml
+[part.output_ramp]
+pin = "CT"
+open = 30e-6
+per_farad = 5.5e5
+doc = "DS1234 equation 3 p. 14"
+```
+
+## Supervisors
+
+`[part.supervisor]` describes a supply supervisor, a reset generator or an external watchdog, for [SEQ-11](checks/seq/seq-11.md) and [SEQ-12](checks/seq/seq-12.md). Its threshold is the figure `reset_threshold`.
+
+```toml
+[part.supervisor]
+outputs = ["RESET"]
+watchdog_input = "WDI"
+watchdog_off_open = true
+doc = "DS1234 table 5-1 p. 4"
+```
+
+| Key | Meaning |
+|---|---|
+| `outputs` | The pins that tell of a low supply or a missed kick |
+| `sense` | The pin whose voltage is compared with the threshold. Leave it out for a part that watches its own supply |
+| `watchdog_input` | The pin that firmware has to toggle in time |
+| `watchdog_off_open` | `true` if the datasheet says that an open watchdog input turns the watchdog off |
 
 ## Precision grades
 
