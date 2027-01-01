@@ -1,13 +1,13 @@
 //! Where the return current of a track has to change planes, and whether the copper there lets it: the planes on both
 //! sides of a hole that count, and the vias and plated holes near it that join two pours.
 
+use super::copper::Groups;
 use super::distance;
 use super::graph::{BoardCopper, NetCopper, Node};
 use super::path::{Hole, Path};
 use super::planes::{Beside, NotFilled};
 use erc_model::NetId;
 use erc_model::layout::{Layer, LayerRole, Pt};
-use std::collections::BTreeSet;
 
 /// Of two planes beside a track the farther one carries a share of the return current that counts when it is at most
 /// this many times as far away
@@ -37,10 +37,11 @@ impl Beside {
 }
 
 impl BoardCopper<'_> {
-    /// The places where a path leaves all planes that carried its return current and comes to others. Pieces of the
-    /// path shorter than `shortest` nm are passed over: the openings around the holes at their ends say more of them
-    /// than the planes do. Left out are changes where the planes within `reach` nm of the holes cannot be told: none
-    /// is there, or copper of a layer in between lies under a part of the way.
+    /// The places where a path leaves all planes that carried its return current and comes to others. Pieces
+    /// between two holes that are shorter than `shortest` nm are passed over: the openings around the holes say more
+    /// of them than the planes do. The first and the last piece count however short they are, as the signal comes from
+    /// one plane and ends at the other. Left out are changes where the planes within `reach` nm of the holes cannot be
+    /// told: none is there, or copper of a layer in between lies under a part of the way.
     ///
     /// # Errors
     ///
@@ -51,9 +52,10 @@ impl BoardCopper<'_> {
         let mut out = Vec::new();
         let mut before: Option<&Beside> = None;
         let mut holes: Vec<(Hole, Pt)> = Vec::new();
-        for after in &beside {
+        for (i, after) in beside.iter().enumerate() {
             holes.extend(after.stretch.hole);
-            if after.stretch.length() < shortest {
+            let is_end = i == 0 || i + 1 == beside.len();
+            if !is_end && after.stretch.length() < shortest {
                 continue;
             }
             let passed = std::mem::take(&mut holes);
@@ -125,45 +127,46 @@ impl BoardCopper<'_> {
         pads.find_map(|p| p.net.filter(|_| p.net_name.as_deref() == Some(name)))
     }
 
-    /// Whether vias and plated holes within `reach` nm of one of `places` join two pours of a net, if need be over
-    /// pours on the layers between them
-    pub fn is_joined_near(&self, net: NetId, pours: [usize; 2], places: &[Pt], reach: f64) -> bool {
-        let Some(copper) = self.net(net) else {
-            return false;
-        };
-        let is_near = |node: usize| match copper.nodes[node] {
-            Node::Pour(_) => true,
-            Node::Via(_) | Node::Pad(_) => to_nearest(places, copper.at[node]) <= reach,
-            Node::Spot | Node::End => false,
-        };
-        let Some(start) = copper.of_pour(pours[0]) else {
-            return false;
-        };
-        let at = copper.by_node();
-        let mut seen = BTreeSet::from([start]);
-        let mut open = vec![start];
-        while let Some(node) = open.pop() {
-            if copper.nodes[node] == Node::Pour(pours[1]) {
-                return true;
-            }
-            for link in &at[node] {
-                let far = copper.links[*link].far(node);
-                if is_near(far) && seen.insert(far) {
-                    open.push(far);
-                }
+    /// How far from `places` the vias and plated holes are that join two pours of a net, if need be over pours on the
+    /// layers between them: to the farthest one of the closest way, nm. `None` where nothing joins them.
+    pub fn joined_within(&self, net: NetId, pours: [usize; 2], places: &[Pt]) -> Option<f64> {
+        let copper = self.net(net)?;
+        let [from, to] = [copper.of_pour(pours[0])?, copper.of_pour(pours[1])?];
+        let mut taken: Vec<bool> = copper
+            .nodes
+            .iter()
+            .map(|n| matches!(n, Node::Pour(_)))
+            .collect();
+        let mut groups = Groups::new(copper.nodes.len());
+        for link in &copper.links {
+            let [a, b] = link.ends;
+            if taken[a] && taken[b] {
+                groups.join(a, b);
             }
         }
-        false
-    }
-
-    /// From one of `places` to the nearest via or plated hole that touches both of two pours of a net, nm
-    pub fn nearest_joint(&self, net: NetId, pours: [usize; 2], places: &[Pt]) -> Option<f64> {
-        let copper = self.net(net)?;
-        let [a, b] = pours.map(|pour| copper.beside_pour(pour));
-        a.intersection(&b)
-            .filter(|n| matches!(copper.nodes[**n], Node::Via(_) | Node::Pad(_)))
-            .map(|n| to_nearest(places, copper.at[*n]))
-            .min_by(f64::total_cmp)
+        if groups.of(from) == groups.of(to) {
+            return Some(0.0);
+        }
+        let mut holes: Vec<(f64, usize)> = (0..copper.nodes.len())
+            .filter(|n| matches!(copper.nodes[*n], Node::Via(_) | Node::Pad(_)))
+            .map(|n| (to_nearest(places, copper.at[n]), n))
+            .collect();
+        holes.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let at = copper.by_node();
+        // From the closest hole on, until the two pours hang together
+        for (off, node) in holes {
+            taken[node] = true;
+            for link in &at[node] {
+                let far = copper.links[*link].far(node);
+                if taken[far] {
+                    groups.join(node, far);
+                }
+            }
+            if groups.of(from) == groups.of(to) {
+                return Some(off);
+            }
+        }
+        None
     }
 }
 
@@ -171,15 +174,6 @@ impl NetCopper<'_> {
     /// The node of a pour
     pub fn of_pour(&self, pour: usize) -> Option<usize> {
         self.nodes.iter().position(|n| *n == Node::Pour(pour))
-    }
-
-    /// The nodes that touch a pour
-    fn beside_pour(&self, pour: usize) -> BTreeSet<usize> {
-        let Some(node) = self.of_pour(pour) else {
-            return BTreeSet::new();
-        };
-        let links = self.links.iter().filter(|l| l.ends.contains(&node));
-        links.map(|l| l.far(node)).collect()
     }
 }
 
