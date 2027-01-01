@@ -47,6 +47,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Project file: `opening` under `[connectors]` states the side the plug goes in at (LAY-39).
 - LAY-39: a narrow slot is no certain edge, and a footprint without a drawn body is left out (LAY-39).
 - LAY-30: terminating and bias resistors no longer count as parts to protect (LAY-30).
+- LAY-42: USB pairs count by their rate, lengths add up over layers, and every line beside a clock is named (LAY-42).
 - Board copper: tracks that run over each other on neighbouring layers, and the distance to the board edge (NET-38).
 - LAY-37: tracks, gaps, holes, rings, mask webs and inner corners below the limits of the chosen fab (LAY-37).
 - LAY-23: silk lines over open vias, silk thinner than `line_width`, and designators nearer to another part (LAY-23).
