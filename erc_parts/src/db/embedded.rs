@@ -193,8 +193,36 @@ pub const FILES: &[(&str, &str)] = &[
     ),
     ("efinix/t8.toml", include_str!("../../parts/efinix/t8.toml")),
     (
+        "espressif/esp32-c3-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-c3-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-c3-wroom-02.toml",
+        include_str!("../../parts/espressif/esp32-c3-wroom-02.toml"),
+    ),
+    (
         "espressif/esp32-c3.toml",
         include_str!("../../parts/espressif/esp32-c3.toml"),
+    ),
+    (
+        "espressif/esp32-c6-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-c6-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-c6-wroom-1.toml",
+        include_str!("../../parts/espressif/esp32-c6-wroom-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3-mini-1.toml",
+        include_str!("../../parts/espressif/esp32-s3-mini-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3-wroom-1.toml",
+        include_str!("../../parts/espressif/esp32-s3-wroom-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3.toml",
+        include_str!("../../parts/espressif/esp32-s3.toml"),
     ),
     (
         "espressif/esp32-wroom-32e.toml",

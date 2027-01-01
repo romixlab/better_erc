@@ -774,6 +774,10 @@ impl Problems<'_> {
             {
                 self.add(format!("{key}.strap.wrong.effect"), "empty");
             }
+            let fuse = strap.wrong.as_ref().and_then(|w| w.overridden_by.as_ref());
+            if fuse.is_some_and(|fuse| fuse.trim().is_empty()) {
+                self.add(format!("{key}.strap.wrong.overridden_by"), "empty");
+            }
         }
         if let Some(hold) = &pin.reset_hold {
             let key = format!("{key}.reset_hold");
@@ -1927,6 +1931,10 @@ doc = "DS1 table 4 p. 3"
         let (entries, errors) = errors_of(&text.replacen("it starts its ROM", " ", 1));
         assert_eq!(entries, 0);
         assert!(errors[0].contains("strap.wrong.effect"), "{errors:?}");
+        let fuse = text.replacen("starts_rom = true", r#"overridden_by = """#, 1);
+        let (entries, errors) = errors_of(&fuse);
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("strap.wrong.overridden_by"), "{errors:?}");
     }
 
     #[test]

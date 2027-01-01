@@ -171,6 +171,9 @@ pub struct WrongLevel {
     /// It starts the ROM bootloader, so something on the board should be able to set it
     #[serde(default)]
     pub starts_rom: bool,
+    /// The fuse that, once burned, sets in place of the pin what the pin sets as delivered: `EFUSE_SDIO_FORCE`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub overridden_by: Option<String>,
 }
 
 /// The range of voltages at a strap pin that the part reads as one mode, as shares of the pin's supply
