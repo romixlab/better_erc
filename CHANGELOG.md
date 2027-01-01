@@ -139,6 +139,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- A changeover switch with only a debounce capacitor and resistors on it is not reported (DRV-26).
 - A relay contact below its smallest current is a candidate above the voltage the datasheet gives it at (DRV-25).
 - A lone pull-up of a hub port, or a power switch of the wrong polarity, is one finding (USB-14).
 - An FPGA clock that also reaches a clock input is not reported at a plain pin (CLK-21).

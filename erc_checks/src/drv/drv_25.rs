@@ -411,7 +411,7 @@ fn below_minimum(
         Some(stated) => stated.amperes,
         None => {
             let itself = BTreeSet::from([switched.relay]);
-            resistor_current(cx, switched.load, switched.volts?, &itself)?
+            resistor_current(cx, switched.load, switched.volts?, &itself, false)?
         }
     };
     // A net where nothing takes current tells nothing about the load
