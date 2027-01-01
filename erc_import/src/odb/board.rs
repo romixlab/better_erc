@@ -1514,6 +1514,7 @@ fn lettering(layer: &Layer, text: &features::Lettering) -> BoardText {
         size: text.height,
         hidden: false,
         mirrored: text.turn.is_mirrored,
+        stroke: None,
     }
 }
 

@@ -476,7 +476,7 @@ fn vias_of_every_kind() {
         let [via] = layout.vias.as_slice() else {
             panic!("one via, not {}", layout.vias.len());
         };
-        let names: Vec<&str> = via.layers.iter().map(|l| l.name.as_str()).collect();
+        let names: Vec<&str> = via.layers.iter().map(|l| &*l.name).collect();
         assert_eq!((via.kind.as_str(), names), (kind, on.to_vec()));
         assert_eq!(
             (via.cover.filled, via.cover.tented_front),

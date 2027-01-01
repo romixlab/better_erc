@@ -905,6 +905,8 @@ impl<'a, 'd> Builder<'a, 'd> {
                 hidden: false,
                 // The file does not say which way it reads: as it should on its side
                 mirrored: layer.side() == Some(Side::Back),
+                // Its strokes are drawings of their own, each with its width
+                stroke: None,
             };
             match lettering.part.and_then(|p| self.src.parts.get(p)) {
                 Some(part) => self.layout.footprints[part].texts.push(text),
