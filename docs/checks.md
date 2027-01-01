@@ -891,7 +891,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-6" class="berc-in-progress"></a>⚠️ `LAY-6` Polarized part without a pin-1 mark on the silk · impl: hard (TOOL-3) · [📖](checks/lay/lay-6.md) <!-- 21 Oct 2026 -->
 - <a id="lay-7" class="berc-done"></a>💡 `LAY-7` Test point without its net name on the silk · impl: mid (TOOL-3) · [📖](checks/lay/lay-7.md) <!-- 21 Oct 2026 -->
 - <a id="lay-8" class="berc-done"></a>⚠️ `LAY-8` No fiducials on a machine-assembled board · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-8.md) <!-- 21 Oct 2026 -->
-- <a id="lay-9" class="berc-in-progress"></a>💡 `LAY-9` No tooling holes or panel rails · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-9.md) <!-- 21 Oct 2026 -->
+- <a id="lay-9" class="berc-done"></a>💡 `LAY-9` No tooling holes or panel rails · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-9.md) <!-- 1 Jan 2027 -->
 - <a id="lay-10" class="berc-done"></a>💡 `LAY-10` Large pad with a full paste aperture · impl: mid (TOOL-3) · [📖](checks/lay/lay-10.md) <!-- 21 Oct 2026 -->
 - <a id="lay-11" class="berc-in-progress"></a>💡 `LAY-11` Small parts too close for hand assembly · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-11.md) <!-- 21 Oct 2026 -->
 - <a id="lay-12" class="berc-done"></a>⚠️ `LAY-12` Big through-hole pad in a plane without thermal relief · impl: mid (TOOL-3) · [📖](checks/lay/lay-12.md) <!-- 21 Oct 2026 -->

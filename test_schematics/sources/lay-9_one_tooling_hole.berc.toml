@@ -1,0 +1,5 @@
+[checks."LAY-8"]
+assembly = "machine"
+
+[checks."LAY-9"]
+tooling_hole = 1.2
