@@ -61,6 +61,15 @@
 //! rotation = 180
 //! side = "bottom"
 //!
+//! [bends.hinge]
+//! line = [[120.0, 80.0], [120.0, 95.0]]
+//! radius = 2.0
+//! angle = 90
+//! thickness = 0.14
+//!
+//! [stiffeners.tail]
+//! outline = [[122.0, 80.0], [130.0, 80.0], [130.0, 95.0], [122.0, 95.0]]
+//!
 //! [states.sleep]
 //! off = ["+3V3_SENS"]
 //!
@@ -78,6 +87,7 @@
 //! expires = 2027-06-01
 //! ```
 
+pub mod bends;
 pub mod blocks;
 pub mod derating;
 pub mod edit;
@@ -337,6 +347,8 @@ impl ProjectFile {
                 "internals" => read_internals(&mut r, v, &mut config)?,
                 "functions" => functions::read(&mut r, v, &mut config)?,
                 "links" => links::read(&mut r, v, &mut config)?,
+                "bends" => bends::read(&mut r, v, &mut config)?,
+                "stiffeners" => bends::read_stiffeners(&mut r, v, &mut config)?,
                 blocks::TABLE => blocks::read(&mut r, v, &mut config.blocks)?,
                 states::TABLE => states::read(&mut r, v, &mut config.states)?,
                 states::OLD_TABLE => return Err(states::old_table(&r, v)),

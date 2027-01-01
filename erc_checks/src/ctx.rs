@@ -117,6 +117,12 @@ pub struct Config {
     /// The intent of each linked board, by its name, in the settings of the boards joined into one (CFG-15)
     #[serde(skip)]
     pub linked_intents: BTreeMap<String, crate::board_facts::LinkedIntent>,
+    /// Where the board is bent, by the name of the bend (LAY-40)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub bends: BTreeMap<String, crate::project_file::bends::BendDef>,
+    /// The stiffeners glued to the board, by name (LAY-40)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub stiffeners: BTreeMap<String, crate::project_file::bends::StiffenerDef>,
 }
 
 /// Where a project file states something
@@ -171,6 +177,7 @@ impl Config {
             None => match key {
                 "nets" => !self.nets.is_empty(),
                 "links" => !self.positions.is_empty(),
+                "bends" => !self.bends.is_empty(),
                 "connectors" => !self.connectors.is_empty(),
                 "intent" => self.intent != Intent::default(),
                 _ => false,
@@ -242,6 +249,10 @@ impl Config {
             .extend(other.blocks.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.positions
             .extend(other.positions.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.bends
+            .extend(other.bends.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.stiffeners
+            .extend(other.stiffeners.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
 
     /// Sets a threshold by its key: a setting of `CHECK-ID.param`, or a shared one by its own name. A key no
