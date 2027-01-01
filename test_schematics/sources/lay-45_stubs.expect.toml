@@ -1,0 +1,178 @@
+# What better_erc finds on lay-45_stubs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1", "part X2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+
+[[finding]]
+check = "CLK-18"
+subjects = ["net /CLK_TWO", "pin X4.3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X2.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X3.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X4.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X5.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X6.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X7.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X8.1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-45_stubs"]
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /REF_N", "net /REF_P"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /THRU_N", "net /THRU_P"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /CLK_DNP"]
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /CLK_NEAR"]
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /CLK_TWO"]
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /CLK_DEAD"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /CLK_DNP"]
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /CLK_SER_R"]
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /CLK_TWO"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /REF_N", "net /REF_P"]
+
+[[finding]]
+check = "LAY-7"
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5", "part TP6", "part TP7"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part X1", "part X2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part X1", "part X2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_DEAD"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_DNP"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_TWO"]

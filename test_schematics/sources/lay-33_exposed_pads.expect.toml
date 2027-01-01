@@ -1,0 +1,172 @@
+# What better_erc finds on lay-33_exposed_pads.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+5V", "pin U1.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+5V", "pin U2.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+5V", "pin U3.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+5V", "pin U6.5"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1A", "pin U4.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN1B", "pin U4.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2A", "pin U5.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /IN2B", "pin U5.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-33_exposed_pads"]
+
+[[finding]]
+check = "LAY-33"
+subjects = ["part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LAY-33"
+subjects = ["part U3"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-33"
+subjects = ["part U4"]
+confidence = "candidate"
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U5"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J3"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+5V", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

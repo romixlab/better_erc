@@ -1,0 +1,49 @@
+# What better_erc finds on lay-5_ground_fingers.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-5_ground_fingers"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-5_ground_fingers"]
+
+[[finding]]
+check = "LAY-5"
+subjects = ["net /AGND"]
+
+[[finding]]
+check = "LAY-5"
+subjects = ["net /DGND"]
+
+[[finding]]
+check = "LAY-5"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2", "part R3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /AGND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /DGND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /PGND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /AGND", "pin R2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /DGND", "pin R3.2"]

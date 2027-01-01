@@ -1,0 +1,63 @@
+# What better_erc finds on lay-35_uneven_copper.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-11"
+subjects = ["part C1", "part C2", "part C3", "part C4", "part C5", "part C6", "part C7", "part C8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-35_uneven_copper"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part C2", "part C5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VDD"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-35_uneven_copper"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-35_uneven_copper"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-35"
+subjects = ["part C1", "part C2", "part C8"]
+confidence = "candidate"
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1", "part C4", "part C6", "part C7", "part C9"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C8"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lay-35_uneven_copper"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VDD"]

@@ -58,6 +58,11 @@ subjects = ["board lay-26_split_planes"]
 
 [[finding]]
 check = "LAY-23"
+subjects = ["board lay-26_split_planes"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-23"
 subjects = ["part J5"]
 
 [[finding]]
@@ -71,6 +76,11 @@ subjects = ["net /CLK_SPLIT"]
 [[finding]]
 check = "LAY-26"
 subjects = ["net /REF_N", "net /REF_P"]
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /REF_N", "net /REF_P"]
+confidence = "candidate"
 
 [[finding]]
 check = "LAY-4"

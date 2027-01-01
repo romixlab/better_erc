@@ -25,6 +25,14 @@ check = "BOM-3"
 subjects = ["part Q2"]
 
 [[finding]]
+check = "LAY-10"
+subjects = ["part U3"]
+
+[[finding]]
+check = "LAY-10"
+subjects = ["part U4"]
+
+[[finding]]
 check = "LAY-23"
 subjects = ["board lib-18_mirrored_footprint"]
 

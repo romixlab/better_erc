@@ -1,0 +1,37 @@
+# What better_erc finds on lay-9_one_tooling_hole.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-9_one_tooling_hole"]
+
+[[finding]]
+check = "LAY-8"
+subjects = ["board lay-9_one_tooling_hole"]
+
+[[finding]]
+check = "LAY-9"
+subjects = ["board lay-9_one_tooling_hole"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1"]

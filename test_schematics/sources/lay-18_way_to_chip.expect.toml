@@ -1,0 +1,78 @@
+# What better_erc finds on lay-18_way_to_chip.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "LAY-18"
+subjects = ["part Y1"]
+
+[[finding]]
+check = "LAY-18"
+subjects = ["part Y2"]
+
+[[finding]]
+check = "LAY-18"
+subjects = ["part Y3"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-18_way_to_chip"]
+
+[[finding]]
+check = "LAY-4"
+subjects = ["board lay-18_way_to_chip"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

@@ -1,0 +1,161 @@
+# What better_erc finds on lay-36_closed_pads.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-36_closed_pads"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part AE1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VDD"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-36_closed_pads"]
+
+[[finding]]
+check = "LAY-34"
+subjects = ["part U5"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-36"
+subjects = ["part J1"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-36"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LAY-36"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LAY-36"
+subjects = ["part U4"]
+
+[[finding]]
+check = "LAY-7"
+subjects = ["part TP1"]
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U2"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U3"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U4"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U5"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U6"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part AE1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2", "part R4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U6"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U5"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J2"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lay-36_closed_pads"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /GND", "net /SIG", "part J1", "part J2", "part JP1", "part R1", "part R2", "part R3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VDD"]
+
+[[finding]]
+check = "TEST-7"
+subjects = ["part TP1"]

@@ -1,0 +1,227 @@
+# What better_erc finds on lay-29_bus_lengths.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1"]
+
+[[finding]]
+check = "CLK-18"
+subjects = ["net /RMII_REF_CLK", "pin X1.3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RGMII_RX_CLK", "pin U1.7", "pin U2.7"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RGMII_RX_CTL", "pin U1.8", "pin U2.8"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RGMII_TX_CLK", "pin U1.6", "pin U2.6"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RGMII_TX_CTL", "pin U1.5", "pin U2.5"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RMII_TX_EN", "pin U3.3", "pin U4.3"]
+
+[[finding]]
+check = "DBG-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /RMII_TX_EN", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /RMII_TX_EN", "pin U4.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CSI_CLK_N", "pin U9.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CSI_CLK_P", "pin U9.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CSI_D0_N", "pin U9.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CSI_D0_P", "pin U9.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-29_bus_lengths"]
+
+[[finding]]
+check = "LAY-29"
+subjects = ["net /CSI_CLK_P", "net /CSI_D0_P"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-29"
+subjects = ["net /M_A0", "net /M_A1", "net /M_A2", "net /M_CK_P"]
+
+[[finding]]
+check = "LAY-29"
+subjects = ["net /M_DM", "net /M_DQ0", "net /M_DQ1", "net /M_DQ2", "net /M_DQ3", "net /M_DQ4", "net /M_DQ5", "net /M_DQ6", "net /M_DQ7", "net /M_DQS_P"]
+
+[[finding]]
+check = "LAY-29"
+subjects = ["net /QSPI_IO0", "net /QSPI_IO1", "net /QSPI_IO2", "net /QSPI_IO3", "net /QSPI_SCK"]
+
+[[finding]]
+check = "LAY-29"
+subjects = ["net /RGMII_TXD0", "net /RGMII_TXD1", "net /RGMII_TXD2", "net /RGMII_TXD3", "net /RGMII_TX_CLK", "net /RGMII_TX_CTL"]
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /RMII_REF_CLK"]
+confidence = "candidate"
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part X1"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part J1", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part X1"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J2"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /QSPI_NCS", "pin U6.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.90"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J2.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RGMII_RX_CLK"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RGMII_RX_CTL"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RGMII_TX_CLK"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RGMII_TX_CTL"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RMII_TX_EN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /QSPI_SCK"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RMII_REF_CLK"]

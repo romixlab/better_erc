@@ -155,9 +155,9 @@ An exchange file is counted here as one exported with all its layers. Where a la
 | [`LAY-9`](checks/lay/lay-9.md) | no | yes | `LAY-8.assembly` |
 | [`LAY-10`](checks/lay/lay-10.md) | no | yes |  |
 | [`LAY-11`](checks/lay/lay-11.md) | yes | yes | `LAY-8.assembly` |
-| [`LAY-12`](checks/lay/lay-12.md) | no | no | zone settings |
+| [`LAY-12`](checks/lay/lay-12.md) | no | yes |  |
 | [`LAY-13`](checks/lay/lay-13.md) | no | yes |  |
-| [`LAY-14`](checks/lay/lay-14.md) | no | yes | `LAY-14.distance` |
+| [`LAY-14`](checks/lay/lay-14.md) | no | yes |  |
 | [`LAY-15`](checks/lay/lay-15.md) | no | yes |  |
 | [`LAY-16`](checks/lay/lay-16.md) | no | yes | `nets.current` |
 | [`LAY-17`](checks/lay/lay-17.md) | no | yes |  |
@@ -182,9 +182,14 @@ An exchange file is counted here as one exported with all its layers. Where a la
 | [`LAY-36`](checks/lay/lay-36.md) | no | yes |  |
 | [`LAY-37`](checks/lay/lay-37.md) | no | yes | `LAY-37.fab` |
 | [`LAY-38`](checks/lay/lay-38.md) | no | yes |  |
+| [`LAY-39`](checks/lay/lay-39.md) | no | yes |  |
 | [`LAY-40`](checks/lay/lay-40.md) | no | yes | `bends` |
 | [`LAY-41`](checks/lay/lay-41.md) | no | yes |  |
 | [`LAY-42`](checks/lay/lay-42.md) | no | yes |  |
+| [`LAY-43`](checks/lay/lay-43.md) | no | yes |  |
+| [`LAY-44`](checks/lay/lay-44.md) | no | yes |  |
+| [`LAY-45`](checks/lay/lay-45.md) | no | yes |  |
+| [`LAY-46`](checks/lay/lay-46.md) | no | no | library data, KiCad libraries |
 | [`LAY-47`](checks/lay/lay-47.md) | no | yes |  |
 | [`LIB-1`](checks/lib/lib-1.md) | with the schematic | yes |  |
 | [`LIB-2`](checks/lib/lib-2.md) | with the schematic | yes |  |
