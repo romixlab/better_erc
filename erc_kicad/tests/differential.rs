@@ -298,6 +298,11 @@ fn test_schematics_equal_kicad() {
     let mut failed = Vec::new();
     for sch in &sheets {
         let stem = sch.file_stem().unwrap().to_str().unwrap();
+        if !project::opens(major, &std::fs::read(sch).unwrap()) {
+            eprintln!("{stem}: its format is newer than the installed KiCad, not compared with it");
+            golden(sch, &format!("test_schematics/{stem}"), &mut failed);
+            continue;
+        }
         let own_dir = sch.parent() != Some(sources.as_path());
         let rel = if own_dir {
             format!("test_schematics/sources/{stem}/{stem}.kicad_sch")

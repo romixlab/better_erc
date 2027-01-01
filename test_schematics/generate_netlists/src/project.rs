@@ -48,6 +48,19 @@ pub fn installed_major() -> Option<u32> {
     installed_version()?.split('.').next()?.parse().ok()
 }
 
+/// The newest file format KiCad 10 writes. It does not open a sheet of a later one.
+const KICAD_10_FORMAT: u32 = 20260306;
+
+/// Whether KiCad `major` can open the sheet with this text. A few test schematics show what only a later KiCad can
+/// draw (pin maps, a variant's own symbol): they are not exported until that KiCad is installed.
+pub fn opens(major: u32, sheet: &[u8]) -> bool {
+    let text = String::from_utf8_lossy(sheet);
+    let version = text
+        .split_once("(version ")
+        .and_then(|(_, rest)| rest.split(')').next()?.trim().parse::<u32>().ok());
+    major > 10 || version.is_none_or(|v| v <= KICAD_10_FORMAT)
+}
+
 /// Whether podman is there to run the container images
 pub fn podman_available() -> bool {
     Command::new("podman")
@@ -149,4 +162,18 @@ pub fn cached_project_netlist(root_sch: &Path, kicad: Kicad, cache: &Path) -> io
     fs::rename(&produced, &out)?;
     fs::remove_dir_all(&work)?;
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::opens;
+
+    #[test]
+    fn a_sheet_of_a_later_format_is_not_opened() {
+        let sheet = |version: u32| format!("(kicad_sch (version {version}) (generator \"eeschema\"))");
+        assert!(opens(10, sheet(20231120).as_bytes()));
+        assert!(opens(10, sheet(20260306).as_bytes()));
+        assert!(!opens(10, sheet(20260722).as_bytes()));
+        assert!(opens(11, sheet(20260722).as_bytes()));
+    }
 }

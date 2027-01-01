@@ -165,6 +165,8 @@ fn export(pictures: Option<(&Themes, &Path)>) {
     println!("generated netlists folder: {:?}", generated_netlists_folder);
     let kicad_cli_path = kicad_cli_path();
 
+    let major = project::installed_major();
+
     let mut cache_hits = 0;
     for sch_path in collect_schematics() {
         let file_name = sch_path
@@ -175,6 +177,10 @@ fn export(pictures: Option<(&Themes, &Path)>) {
             .unwrap();
 
         let contents = fs::read(&sch_path).unwrap();
+        if major.is_some_and(|m| !project::opens(m, &contents)) {
+            println!("Not exported, its format is newer than KiCad: {file_name}");
+            continue;
+        }
         let mut hasher = Sha256::new();
         hasher.update(&contents);
         let sha256 = hex::encode(hasher.finalize());
