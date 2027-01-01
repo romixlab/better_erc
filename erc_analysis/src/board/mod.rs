@@ -1,6 +1,8 @@
 //! The geometry of a board, worked out once and shared by all checks: the shapes of its copper ([`copper`]), the
 //! copper of a net as a graph ([`graph`]), the way between two pads with its branches ([`path`]), the planes beside a
-//! track ([`planes`]), and copper side by side ([`beside`]).
+//! track ([`planes`]), and copper side by side ([`beside`]). Beside the copper: areas with a drawn outline, such as the
+//! board and the courtyards ([`region`]), and the rows of holes at which a board is broken out of its panel
+//! ([`perforation`]).
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
@@ -10,7 +12,9 @@ pub mod beside;
 pub mod copper;
 pub mod graph;
 pub mod path;
+pub mod perforation;
 pub mod planes;
+pub mod region;
 
 use erc_model::layout::Pt;
 
