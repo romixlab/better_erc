@@ -2,25 +2,25 @@ board lay-23_silk_print
 fp C1 gfx F.SilkS width 0.12 line 119.7,102.3 120.3,102.3
 fp C1 gfx F.SilkS width 0.12 line 119.7,103.7 120.3,103.7
 fp C1 lib Fixture:C_0603 value 100nF side front at 120,103 rot 0 mount smd
-fp C1 text F.Fab 100nF at 120,105.5 size 1
-fp C1 text F.SilkS C1 at 120,104.8 size 1
+fp C1 text F.Fab 100nF at 120,105.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 120,104.8 size 1 stroke 0.15
 fp C2 gfx F.SilkS width 0.12 line 134.7,102.3 135.3,102.3
 fp C2 gfx F.SilkS width 0.12 line 134.7,103.7 135.3,103.7
 fp C2 lib Fixture:C_0603 value 100nF side front at 135,103 rot 0 mount smd
-fp C2 text F.Fab 100nF at 135,105.5 size 1
-fp C2 text F.SilkS C2 at 135,104.8 size 1
+fp C2 text F.Fab 100nF at 135,105.5 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 135,104.8 size 1 stroke 0.15
 fp R1 gfx F.SilkS width 0.12 line 103.8,100 106.2,100
 fp R1 lib Fixture:R_0603_SilkAcross value 10k side front at 105,100 rot 0 mount smd
-fp R1 text F.Fab 10k at 105,102.5 size 1
-fp R1 text F.SilkS R1 at 105,98.4 size 1
+fp R1 text F.Fab 10k at 105,102.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 105,98.4 size 1 stroke 0.15
 fp R2 gfx F.SilkS width 0.12 line 119.575,100 120.425,100
 fp R2 lib Fixture:R_0603 value 10k side front at 120,100 rot 0 mount smd
-fp R2 text F.Fab 10k at 120,102.5 size 1
-fp R2 text F.SilkS R2 at 119.175,103 size 1
+fp R2 text F.Fab 10k at 120,102.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 119.175,103 size 1 stroke 0.15
 fp R3 gfx F.SilkS width 0.12 line 134.575,100 135.425,100
 fp R3 lib Fixture:R_0603 value 10k side front at 135,100 rot 0 mount smd
-fp R3 text F.Fab 10k at 135,102.5 size 1
-fp R3 text F.SilkS R3 at 135,98.4 size 1
+fp R3 text F.Fab 10k at 135,102.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 135,98.4 size 1 stroke 0.15
 layer 0 F.Cu signal
 layer 31 B.Cu signal
 layer 36 B.SilkS user user B.Silkscreen
@@ -30,7 +30,7 @@ layer 39 F.Mask user
 layer 41 Cmts.User user user User.Comments
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-23_silk_print.kicad_pcb
+layout file lay-23_silk_print.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(C1-Pad1) class = Default @ sch lay-23_silk_print.kicad_sch note "effective net class"
 net unconnected-(C1-Pad1) kind unconnected
 net unconnected-(C1-Pad2) class = Default @ sch lay-23_silk_print.kicad_sch note "effective net class"
@@ -147,7 +147,7 @@ symbol Device:R hash 8d4237cb2cb756ad
 symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Device:R units 1
-text B.SilkS BOTTOM at 105,115 size 1
-text B.SilkS MIRRORED at 120,115 size 1 mirrored
-text F.Fab DRAWING at 120,110 size 0.7
-text F.SilkS "INPUT 24V" at 105,110 size 0.7
+text B.SilkS BOTTOM at 105,115 size 1 stroke 0.15
+text B.SilkS MIRRORED at 120,115 size 1 mirrored stroke 0.15
+text F.Fab DRAWING at 120,110 size 0.7 stroke 0.15
+text F.SilkS "INPUT 24V" at 105,110 size 0.7 stroke 0.15

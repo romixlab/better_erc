@@ -1,6 +1,6 @@
 //! `LAY` - layout, placement and fabrication, on the board file as [`erc_model::layout::Layout`] keeps it
 
-pub(crate) mod copper;
+mod bodies;
 mod lay_1;
 mod lay_10;
 mod lay_11;
@@ -9,11 +9,11 @@ mod lay_13;
 mod lay_14;
 mod lay_15;
 mod lay_16;
-pub(crate) mod lay_16_copper;
 mod lay_16_flow;
 mod lay_17;
 mod lay_18;
 mod lay_19;
+mod lay_1_listed;
 mod lay_2;
 mod lay_20;
 mod lay_21;
@@ -21,8 +21,31 @@ mod lay_22;
 mod lay_23;
 mod lay_24;
 pub(crate) mod lay_25;
+mod lay_26;
+mod lay_27;
+mod lay_28;
+mod lay_29;
 mod lay_3;
+mod lay_30;
+mod lay_31;
+mod lay_32;
+mod lay_33;
+mod lay_34;
+mod lay_35;
+mod lay_36;
+mod lay_37;
+pub(crate) mod lay_38;
+mod lay_38_over;
+mod lay_39;
 mod lay_4;
+mod lay_40;
+mod lay_41;
+mod lay_42;
+mod lay_43;
+mod lay_44;
+mod lay_45;
+mod lay_46;
+mod lay_47;
 mod lay_5;
 mod lay_6;
 pub(crate) mod lay_6_marks;
@@ -30,35 +53,8 @@ mod lay_7;
 mod lay_8;
 mod lay_9;
 
-use erc_model::layout::{Pad, Pt, Side};
-
-/// Nanometres per millimetre, for thresholds given in millimetres
-const NM_PER_MM: f64 = 1e6;
-
-/// The two sides of a board
-const SIDES: [Side; 2] = [Side::Front, Side::Back];
-
-/// The distance between two points, nm
-fn distance(a: Pt, b: Pt) -> f64 {
-    ((a.x - b.x) as f64).hypot((a.y - b.y) as f64)
-}
-
-/// Whether a pad is on a side's layer of this kind (`Cu`, `Paste`), named itself (`F.Cu`) or by KiCad's wildcards
-/// for both sides (`*.Cu`, `F&B.Cu`)
-fn on_layer(pad: &Pad, side: Side, kind: &str) -> bool {
-    pad.layers.iter().any(|l| {
-        l.split_once('.')
-            .is_some_and(|(s, k)| k == kind && (matches!(s, "*" | "F&B") || s == prefix(side)))
-    })
-}
-
-/// The first letter of a side's layer names
-fn prefix(side: Side) -> &'static str {
-    match side {
-        Side::Front => "F",
-        Side::Back => "B",
-    }
-}
+use erc_analysis::board::{NM_PER_MM, distance};
+use erc_model::layout::Side;
 
 /// How messages name a side
 fn side_name(side: Side) -> &'static str {

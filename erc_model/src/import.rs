@@ -22,6 +22,13 @@ pub trait Files {
         }
     }
 
+    /// The first bytes of a file, `bytes_max` at most, to tell what it is
+    fn head(&self, path: &str, bytes_max: usize) -> Option<Vec<u8>> {
+        let mut bytes = self.read(path)?;
+        bytes.truncate(bytes_max);
+        Some(bytes)
+    }
+
     /// All file paths, sorted
     fn list(&self) -> Vec<String>;
 }
@@ -89,6 +96,9 @@ impl Files for DirFiles {
         if !about.is_file() {
             return Err(ReadError::NotAFile);
         }
+        if about.len() > bytes_max as u64 {
+            return Err(ReadError::TooLarge(bytes_max));
+        }
         let file = std::fs::File::open(&path).ok().ok_or(ReadError::Missing)?;
         let mut bytes = Vec::new();
         file.take(bytes_max as u64 + 1)
@@ -99,6 +109,19 @@ impl Files for DirFiles {
             true => Err(ReadError::TooLarge(bytes_max)),
             false => Ok(bytes),
         }
+    }
+
+    fn head(&self, path: &str, bytes_max: usize) -> Option<Vec<u8>> {
+        use std::io::Read;
+        let path = self.0.join(path);
+        // Asked before it is opened: opening a pipe would wait for its other end
+        if !std::fs::metadata(&path).ok()?.is_file() {
+            return None;
+        }
+        let file = std::fs::File::open(&path).ok()?;
+        let mut bytes = Vec::new();
+        file.take(bytes_max as u64).read_to_end(&mut bytes).ok()?;
+        Some(bytes)
     }
 
     fn list(&self) -> Vec<String> {
@@ -224,6 +247,13 @@ pub enum ImportError {
     Invalid { file: String, message: String },
     /// No importer reads this source
     Unsupported(String),
+    /// The file is of a format whose importer is planned and not written yet
+    NotBuilt {
+        file: String,
+        format: &'static str,
+        /// The feature that builds it (`IMP-23`)
+        feature: &'static str,
+    },
 }
 
 impl fmt::Display for ImportError {
@@ -232,6 +262,14 @@ impl fmt::Display for ImportError {
             ImportError::Missing(p) => write!(f, "{p}: no such file"),
             ImportError::Invalid { file, message } => write!(f, "{file}: {message}"),
             ImportError::Unsupported(p) => write!(f, "{p}: no importer reads this"),
+            ImportError::NotBuilt {
+                file,
+                format,
+                feature,
+            } => write!(
+                f,
+                "{file}: a {format} file; its importer is not built yet ({feature})"
+            ),
         }
     }
 }
@@ -245,6 +283,12 @@ pub trait Importer {
 
     /// Whether this importer reads `src`
     fn sniff(&self, src: &Source) -> Confidence;
+
+    /// Whether its files hold a board without a schematic. Beside a schematic or a netlist such a file is an export
+    /// of the design and not the design.
+    fn is_board_only(&self) -> bool {
+        false
+    }
 
     /// Reads `src` into a design
     fn import(&self, src: &Source, opts: &ImportOptions) -> Result<Imported, ImportError>;

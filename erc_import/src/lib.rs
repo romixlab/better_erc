@@ -1,6 +1,9 @@
 //! Every importer of better_erc behind one [`Registry`]: KiCad (through [`erc_kicad`]), Altium (EDIF plus
 //! WireList), OrCAD Capture (pstxnet, pstxprt, pstchip), pick-and-place CSV files from KiCad, Altium and Allegro,
-//! and schematic PDFs (Altium Smart PDF).
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: IPC-2581, and ODB++, recognised and
+//! not read yet.
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: ODB++, and IPC-2581,
+//! recognised and not read yet.
 //!
 //! Each importer implements [`erc_model::Importer`] and fills the same [`erc_model::Design`]: every attribute a
 //! [`erc_model::Fact`] with the file it came from, everything read past an [`erc_model::ImportNote`], no panic on
@@ -9,14 +12,38 @@
 //!
 //! The dependency points this way: `erc_import` → `erc_kicad` → `erc_model`. The trait lives in `erc_model`, so
 //! `erc_kicad` stands alone (a KiCad-only tool needs nothing else) and registers here through its public
-//! [`erc_kicad::importers`]. Each importer is a cargo feature (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, all on by
-//! default), so a build that only reads KiCad, or a wasm GUI, leaves the rest out.
+//! [`erc_kicad::importers`]. Each importer is a cargo feature (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, `ipc2581`,
+//! `odb`, all on by default), so a build that only reads KiCad, or a wasm GUI, leaves the rest out.
 
 #[cfg(feature = "altium")]
 pub mod altium;
-#[cfg(any(feature = "altium", feature = "orcad", feature = "pdf"))]
+#[cfg(feature = "archive")]
+pub mod archive;
+#[cfg(any(
+    feature = "kicad",
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
+))]
+#[cfg(any(feature = "pnp", feature = "ipc2581", feature = "odb"))]
+mod board_parts;
+#[cfg(any(
+    feature = "altium",
+    feature = "kicad",
+    feature = "orcad",
+    feature = "pdf",
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
+))]
 mod build;
+#[cfg(feature = "ipc2581")]
+pub mod ipc2581;
+#[cfg(feature = "kicad")]
+pub mod kicad_board;
 mod notes;
+#[cfg(feature = "odb")]
+pub mod odb;
 #[cfg(feature = "orcad")]
 pub mod orcad;
 #[cfg(feature = "pdf")]
@@ -41,6 +68,8 @@ pub struct Candidate {
     /// The importer's [`Importer::name`]
     pub importer: &'static str,
     pub confidence: Confidence,
+    /// It is a board without a schematic ([`Importer::is_board_only`])
+    pub is_board_only: bool,
 }
 
 impl Default for Registry {
@@ -49,6 +78,9 @@ impl Default for Registry {
         // Without any importer feature nothing is registered
         #[allow(unused_mut)]
         let mut r = Registry::empty();
+        // Before the project's importer, which takes a board file as well
+        #[cfg(feature = "kicad")]
+        r.register(Box::new(kicad_board::KicadBoardImporter));
         #[cfg(feature = "kicad")]
         for i in erc_kicad::importers() {
             r.register(i);
@@ -61,6 +93,10 @@ impl Default for Registry {
         r.register(Box::new(pnp::PnpImporter));
         #[cfg(feature = "pdf")]
         r.register(Box::new(pdf::PdfImporter));
+        #[cfg(feature = "ipc2581")]
+        r.register(Box::new(ipc2581::Ipc2581Importer));
+        #[cfg(feature = "odb")]
+        r.register(Box::new(odb::OdbImporter));
         r
     }
 }
@@ -111,13 +147,22 @@ impl Registry {
     /// when it is given a directory
     pub fn scan(&self, files: &dyn Files) -> Vec<Candidate> {
         let mut out = Vec::new();
-        for f in files.list() {
+        let listed = files.list();
+        // An ODB++ job in a directory has nothing but directories at its top
+        #[cfg(feature = "odb")]
+        let job = (!listed.iter().any(|n| n == odb::MATRIX)
+            && files.head(odb::MATRIX, 1).is_some())
+        .then(|| odb::MATRIX.to_owned());
+        #[cfg(not(feature = "odb"))]
+        let job: Option<String> = None;
+        for f in listed.into_iter().chain(job) {
             let src = Source::new(f.clone(), files);
             if let Some((i, c)) = self.pick(&src) {
                 out.push(Candidate {
                     main: f,
                     importer: i.name(),
                     confidence: c,
+                    is_board_only: i.is_board_only(),
                 });
             }
         }
@@ -139,9 +184,12 @@ fn dir_of(path: &str) -> &str {
 #[cfg_attr(
     not(any(
         feature = "altium",
+        feature = "kicad",
         feature = "orcad",
         feature = "pnp",
-        feature = "pdf"
+        feature = "pdf",
+        feature = "ipc2581",
+        feature = "odb"
     )),
     allow(dead_code)
 )]

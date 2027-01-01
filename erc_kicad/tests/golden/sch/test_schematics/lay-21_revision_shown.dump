@@ -1,8 +1,8 @@
 board lay-21_revision_shown
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,110 rot 0 mount smd
-fp R1 text F.Fab 10k at 120,112.5 size 1
-fp R1 text F.SilkS R1 at 120,107.5 size 1
-fp R1 text F.SilkS XY12C at 120,111.8 size 1
+fp R1 text F.Fab 10k at 120,112.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 120,107.5 size 1 stroke 0.15
+fp R1 text F.SilkS XY12C at 120,111.8 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 line 100,100 140,100
 gfx Edge.Cuts width 0.1 line 100,130 100,100
 gfx Edge.Cuts width 0.1 line 140,100 140,130
@@ -14,7 +14,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-21_revision_shown.kicad_pcb
+layout file lay-21_revision_shown.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(R1-Pad1) class = Default @ sch lay-21_revision_shown.kicad_sch note "effective net class"
 net unconnected-(R1-Pad1) kind unconnected
 net unconnected-(R1-Pad2) class = Default @ sch lay-21_revision_shown.kicad_sch note "effective net class"
@@ -47,6 +47,6 @@ symbol Device:R hash 8d4237cb2cb756ad
 symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Device:R units 1
-text F.Mask "May 2026" at 110,128 size 1
-text F.SilkS "Widget ${REVISION}" at 110,125 size 1
-text F.SilkS Widget at 110,105 size 1
+text F.Mask "May 2026" at 110,128 size 1 stroke 0.15
+text F.SilkS "Widget ${REVISION}" at 110,125 size 1 stroke 0.15
+text F.SilkS Widget at 110,105 size 1 stroke 0.15

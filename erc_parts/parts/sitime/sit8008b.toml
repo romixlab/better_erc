@@ -13,6 +13,12 @@ vil = { of_supply = 0.3 }
 when_open = "forbidden"
 doc = "SiT8008B input characteristics p. 2, table 2 note 1 p. 2"
 
+# The `-` behind the temperature range is the standard drive strength; the letters of the others slow the edge down
+# (tables 7 to 11)
+[[part.variant]]
+match = ["SIT8008B?-??-??[ES]*"]
+figures.rise_time = { typ = 1e-9, max = 2e-9, doc = "SiT8008B table 1 p. 2, 20 % to 80 % at 2.5 V to 3.3 V" }
+
 # Pin 1 has no function
 [[part]]
 name = "SiT8008B-NC"
@@ -22,3 +28,7 @@ match = ["SIT8008B????-??N*"]
 names = ["OE", "ST", "EN", "NC"]
 when_open = "allowed"
 doc = "SiT8008B table 2 p. 2"
+
+[[part.variant]]
+match = ["SIT8008B?-??-??N*"]
+figures.rise_time = { typ = 1e-9, max = 2e-9, doc = "SiT8008B table 1 p. 2, 20 % to 80 % at 2.5 V to 3.3 V" }

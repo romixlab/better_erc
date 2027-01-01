@@ -880,6 +880,7 @@ fn pass(
             None => runnable.push(*c),
         }
     }
+    cx.set_running(runnable.iter().map(|c| c.meta().id).collect());
     for (need, a) in &avail {
         if let Availability::Partial { have, of, what } = a {
             notes.push(Note {
@@ -954,6 +955,8 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
                 Need::Drawing
                     | Need::Geometry
                     | Need::Layout
+                    | Need::Board(_)
+                    | Need::CurrentFills
                     | Need::ColourTheme
                     | Need::EcadProject
                     | Need::KicadReport

@@ -22,7 +22,7 @@
 
 **How to check.** For chokes on a recognised bus, work out the cut-off frequency from the leakage inductance and the impedance of the pair, and compare it with half the bit rate.
 
-better_erc (`erc_checks/src/pas/pas_36.rs`) takes the bit rate from `speed` under `[nets]` in the project file, else for USB 2.0 from the part data of the transceivers on the pair. The stray inductance and the impedance of the pair (`pair_impedance`, 100 Ω) give the cut-off frequency `2 Z / (2 π L)`: the inductance lies between a driver and a load that both have the impedance of the pair. A choke is reported when that is below half the bit rate, the fundamental of alternating bits. A choke without data, a pair of unknown rate and the current through the choke are not judged. Chokes on multi-gigabit lanes are reported by `HS-9`.
+better_erc (`erc_checks/src/pas/pas_36.rs`) takes the bit rate from `speed` under `[nets]` in the project file, else for USB 2.0 from the part data of the transceivers on the pair, else 12 Mbit/s where a net or a pin of the pair is named for full speed (`USB_FS`, `USBFS`, `OTG_FS`). The stray inductance and the impedance of the pair (`pair_impedance`, 100 Ω) give the cut-off frequency `2 Z / (2 π L)`: the inductance lies between a driver and a load that both have the impedance of the pair. A choke is reported when that is below half the bit rate, the fundamental of alternating bits. A choke without data, a pair of unknown rate and the current through the choke are not judged. Chokes on multi-gigabit lanes are reported by `HS-9`.
 
 The defaults of `pair_impedance` and `series_max` are chosen values: no source states them.
 

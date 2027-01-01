@@ -1,0 +1,578 @@
+board lay-33_exposed_pads
+fp J1 gfx F.CrtYd width 0.05 rect 101.9,102.9 104.1,107.64
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Supply side front at 103,104 rot 0 path /1a330000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab Supply at 103,108.64 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 103,101.9 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 161.9,102.9 164.1,115.26
+fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical value Rails side front at 163,104 rot 0 path /1a330000-0000-4000-8000-000000000015 mount through_hole
+fp J2 text F.Fab Rails at 163,116.26 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 163,101.9 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 129.9,121.4 149.88,123.6
+fp J3 lib Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical value Motors side front at 131,122.5 rot 90 path /1a330000-0000-4000-8000-000000000040 mount through_hole
+fp J3 text F.Fab Motors at 150.88,122.5 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 128.9,122.5 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 107.95,110.86 112.05,113.14
+fp U1 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value LDO-3V3 side front at 110,112 rot 0 path /1a330000-0000-4000-8000-000000000077 mount smd
+fp U1 text F.Fab LDO-3V3 at 110,114.14 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 110,109.86 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 116.95,110.86 121.05,113.14
+fp U2 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value LDO-3V3 side front at 119,112 rot 0 path /1a330000-0000-4000-8000-000000000110 mount smd
+fp U2 text F.Fab LDO-3V3 at 119,114.14 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 119,109.86 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 125.95,110.86 130.05,113.14
+fp U3 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value LDO-3V3 side front at 128,112 rot 0 path /1a330000-0000-4000-8000-000000000143 mount smd
+fp U3 text F.Fab LDO-3V3 at 128,114.14 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 128,109.86 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 134.95,110.86 139.05,113.14
+fp U4 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value Driver side front at 137,112 rot 0 path /1a330000-0000-4000-8000-000000000176 mount smd
+fp U4 text F.Fab Driver at 137,114.14 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 137,109.86 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 143.95,110.86 148.05,113.14
+fp U5 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value Driver side front at 146,112 rot 0 path /1a330000-0000-4000-8000-000000000213 mount smd
+fp U5 text F.Fab Driver at 146,114.14 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 146,109.86 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 152.95,110.86 157.05,113.14
+fp U6 lib Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm value LDO-3V3 side front at 155,112 rot 0 path /1a330000-0000-4000-8000-000000000255 mount smd
+fp U6 text F.Fab LDO-3V3 at 155,114.14 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 155,109.86 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 166,126
+label / local +3V3_A at 96.52,40.64 net /+3V3_A
+label / local +3V3_A at 228.6,35.56 net /+3V3_A
+label / local +3V3_B at 96.52,43.18 net /+3V3_B
+label / local +3V3_B at 294.64,35.56 net /+3V3_B
+label / local +3V3_C at 30.48,86.36 net /+3V3_C
+label / local +3V3_C at 96.52,45.72 net /+3V3_C
+label / local +3V3_D at 96.52,48.26 net /+3V3_D
+label / local +3V3_D at 228.6,86.36 net /+3V3_D
+label / local +5V at 30.48,43.18 net /+5V
+label / local +5V at 30.48,96.52 net /+5V
+label / local +5V at 30.48,104.14 net /+5V
+label / local +5V at 96.52,104.14 net /+5V
+label / local +5V at 162.56,104.14 net /+5V
+label / local +5V at 228.6,45.72 net /+5V
+label / local +5V at 228.6,53.34 net /+5V
+label / local +5V at 228.6,96.52 net /+5V
+label / local +5V at 228.6,104.14 net /+5V
+label / local +5V at 294.64,45.72 net /+5V
+label / local +5V at 294.64,53.34 net /+5V
+label / local GND at 30.48,45.72 net /GND
+label / local GND at 30.48,93.98 net /GND
+label / local GND at 30.48,106.68 net /GND
+label / local GND at 96.52,50.8 net /GND
+label / local GND at 96.52,93.98 net /GND
+label / local GND at 96.52,106.68 net /GND
+label / local GND at 162.56,93.98 net /GND
+label / local GND at 162.56,106.68 net /GND
+label / local GND at 228.6,43.18 net /GND
+label / local GND at 228.6,55.88 net /GND
+label / local GND at 228.6,93.98 net /GND
+label / local GND at 228.6,106.68 net /GND
+label / local GND at 294.64,43.18 net /GND
+label / local GND at 294.64,55.88 net /GND
+label / local IN1A at 96.52,86.36 net /IN1A
+label / local IN1A at 162.56,35.56 net /IN1A
+label / local IN1B at 96.52,88.9 net /IN1B
+label / local IN1B at 162.56,38.1 net /IN1B
+label / local IN2A at 162.56,45.72 net /IN2A
+label / local IN2A at 162.56,86.36 net /IN2A
+label / local IN2B at 162.56,48.26 net /IN2B
+label / local IN2B at 162.56,88.9 net /IN2B
+label / local OUT1A at 96.52,99.06 net /OUT1A
+label / local OUT1A at 162.56,40.64 net /OUT1A
+label / local OUT1B at 96.52,96.52 net /OUT1B
+label / local OUT1B at 162.56,43.18 net /OUT1B
+label / local OUT2A at 162.56,50.8 net /OUT2A
+label / local OUT2A at 162.56,99.06 net /OUT2A
+label / local OUT2B at 162.56,53.34 net /OUT2B
+label / local OUT2B at 162.56,96.52 net /OUT2B
+layer 0 F.Cu signal
+layer 1 In1.Cu power
+layer 2 In2.Cu power
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-33_exposed_pads.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+3V3_A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /+3V3_A kind named
+net /+3V3_B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /+3V3_B kind named
+net /+3V3_C class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /+3V3_C kind named
+net /+3V3_D class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /+3V3_D kind named
+net /+5V class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /+5V kind named
+net /GND class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /GND kind named
+net /IN1A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /IN1A kind named
+net /IN1B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /IN1B kind named
+net /IN2A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /IN2A kind named
+net /IN2B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /IN2B kind named
+net /OUT1A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /OUT1A kind named
+net /OUT1B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /OUT1B kind named
+net /OUT2A class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /OUT2A kind named
+net /OUT2B class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net /OUT2B kind named
+net unconnected-(U1-NC-Pad2) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad2) kind unconnected
+net unconnected-(U1-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad3) kind unconnected
+net unconnected-(U1-NC-Pad6) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad6) kind unconnected
+net unconnected-(U1-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad7) kind unconnected
+net unconnected-(U2-NC-Pad2) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad2) kind unconnected
+net unconnected-(U2-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad3) kind unconnected
+net unconnected-(U2-NC-Pad6) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad6) kind unconnected
+net unconnected-(U2-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad7) kind unconnected
+net unconnected-(U3-NC-Pad2) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad2) kind unconnected
+net unconnected-(U3-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad3) kind unconnected
+net unconnected-(U3-NC-Pad6) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad6) kind unconnected
+net unconnected-(U3-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad7) kind unconnected
+net unconnected-(U4-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U4-NC-Pad3) kind unconnected
+net unconnected-(U4-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U4-NC-Pad7) kind unconnected
+net unconnected-(U5-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U5-NC-Pad3) kind unconnected
+net unconnected-(U5-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U5-NC-Pad7) kind unconnected
+net unconnected-(U6-NC-Pad2) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U6-NC-Pad2) kind unconnected
+net unconnected-(U6-NC-Pad3) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U6-NC-Pad3) kind unconnected
+net unconnected-(U6-NC-Pad6) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U6-NC-Pad6) kind unconnected
+net unconnected-(U6-NC-Pad7) class = Default @ sch lay-33_exposed_pads.kicad_sch note "effective net class"
+net unconnected-(U6-NC-Pad7) kind unconnected
+pad J1 1 kind thru_hole shape circle at 103,104 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+5V
+pad J1 2 kind thru_hole shape circle at 103,106.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J2 1 kind thru_hole shape circle at 163,104 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+3V3_A
+pad J2 2 kind thru_hole shape circle at 163,106.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+3V3_B
+pad J2 3 kind thru_hole shape circle at 163,109.08 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+3V3_C
+pad J2 4 kind thru_hole shape circle at 163,111.62 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /+3V3_D
+pad J2 5 kind thru_hole shape circle at 163,114.16 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /GND
+pad J3 1 kind thru_hole shape circle at 131,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /IN1A
+pad J3 2 kind thru_hole shape circle at 133.54,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /IN1B
+pad J3 3 kind thru_hole shape circle at 136.08,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /OUT1A
+pad J3 4 kind thru_hole shape circle at 138.62,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /OUT1B
+pad J3 5 kind thru_hole shape circle at 141.16,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /IN2A
+pad J3 6 kind thru_hole shape circle at 143.7,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /IN2B
+pad J3 7 kind thru_hole shape circle at 146.24,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /OUT2A
+pad J3 8 kind thru_hole shape circle at 148.78,122.5 rot 90 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /OUT2B
+pad U1 1 kind smd shape rect at 108.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+3V3_A
+pad U1 2 kind smd shape rect at 108.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U1 3 kind smd shape rect at 108.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U1 4 kind smd shape rect at 108.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 5 kind smd shape rect at 111.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U1 6 kind smd shape rect at 111.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U1 7 kind smd shape rect at 111.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U1 8 kind smd shape rect at 111.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U1 9 kind smd shape rect at 110,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 1 kind smd shape rect at 117.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+3V3_B
+pad U2 2 kind smd shape rect at 117.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U2 3 kind smd shape rect at 117.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U2 4 kind smd shape rect at 117.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 5 kind smd shape rect at 120.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U2 6 kind smd shape rect at 120.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U2 7 kind smd shape rect at 120.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U2 8 kind smd shape rect at 120.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U2 9 kind smd shape rect at 119,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 1 kind smd shape rect at 126.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+3V3_C
+pad U3 2 kind smd shape rect at 126.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U3 3 kind smd shape rect at 126.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U3 4 kind smd shape rect at 126.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 5 kind smd shape rect at 129.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U3 6 kind smd shape rect at 129.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U3 7 kind smd shape rect at 129.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U3 8 kind smd shape rect at 129.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U3 9 kind smd shape rect at 128,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 1 kind smd shape rect at 135.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /IN1A
+pad U4 2 kind smd shape rect at 135.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /IN1B
+pad U4 3 kind smd shape rect at 135.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U4 4 kind smd shape rect at 135.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 5 kind smd shape rect at 138.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /OUT1B
+pad U4 6 kind smd shape rect at 138.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /OUT1A
+pad U4 7 kind smd shape rect at 138.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U4 8 kind smd shape rect at 138.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U4 9 kind smd shape rect at 137,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 1 kind smd shape rect at 144.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /IN2A
+pad U5 2 kind smd shape rect at 144.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /IN2B
+pad U5 3 kind smd shape rect at 144.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U5 4 kind smd shape rect at 144.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 5 kind smd shape rect at 147.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /OUT2B
+pad U5 6 kind smd shape rect at 147.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /OUT2A
+pad U5 7 kind smd shape rect at 147.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U5 8 kind smd shape rect at 147.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U5 9 #2 kind thru_hole shape circle at 145.42,112.58 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu net /GND zone-connect 2
+pad U5 9 #3 kind thru_hole shape circle at 146,112 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu net /GND zone-connect 2
+pad U5 9 #4 kind smd shape rect at 146,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 9 #5 kind thru_hole shape circle at 146.58,111.42 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu net /GND zone-connect 2
+pad U5 9 #6 kind thru_hole shape circle at 146.58,112.58 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu net /GND zone-connect 2
+pad U5 9 kind thru_hole shape circle at 145.42,111.42 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu net /GND zone-connect 2
+pad U6 1 kind smd shape rect at 153.55,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+3V3_D
+pad U6 2 kind smd shape rect at 153.55,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U6 3 kind smd shape rect at 153.55,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U6 4 kind smd shape rect at 153.55,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /GND
+pad U6 5 kind smd shape rect at 156.45,112.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U6 6 kind smd shape rect at 156.45,112.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U6 7 kind smd shape rect at 156.45,111.75 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask
+pad U6 8 kind smd shape rect at 156.45,111.25 rot 0 size 0.7,0.28 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U6 9 kind smd shape rect at 155,112 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask net /GND
+part J1 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lay-33_exposed_pads.kicad_sch
+part J1 field Value = Supply @ sch lay-33_exposed_pads.kicad_sch
+part J1 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part J1 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part J1 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000002 line 99 at 40.64,45.72 rot 0
+part J1 value = text Supply @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part J2 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical @ sch lay-33_exposed_pads.kicad_sch
+part J2 field Value = Rails @ sch lay-33_exposed_pads.kicad_sch
+part J2 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part J2 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part J2 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part J2 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J2 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000015 line 110 at 106.68,45.72 rot 0
+part J2 value = text Rails @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part J3 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical @ sch lay-33_exposed_pads.kicad_sch
+part J3 field Value = Motors @ sch lay-33_exposed_pads.kicad_sch
+part J3 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part J3 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part J3 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part J3 lib Connector_Generic:Conn_01x08 sheet / symbol Connector_Generic:Conn_01x08
+part J3 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000040 line 130 at 172.72,45.72 rot 0
+part J3 value = text Motors @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U1 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U1 field Value = LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch
+part U1 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U1 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U1 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U1 lib Regulator_Linear:LDO_EP_Test sheet / symbol Regulator_Linear:LDO_EP_Test
+part U1 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000077 line 159 at 238.76,45.72 rot 0
+part U1 value = text LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U2 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U2 field Value = LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch
+part U2 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U2 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U2 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U2 lib Regulator_Linear:LDO_EP_Test sheet / symbol Regulator_Linear:LDO_EP_Test
+part U2 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000110 line 183 at 304.8,45.72 rot 0
+part U2 value = text LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U3 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U3 field Value = LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch
+part U3 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U3 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U3 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U3 lib Regulator_Linear:LDO_EP_Test sheet / symbol Regulator_Linear:LDO_EP_Test
+part U3 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000143 line 207 at 40.64,96.52 rot 0
+part U3 value = text LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U4 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U4 field Value = Driver @ sch lay-33_exposed_pads.kicad_sch
+part U4 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U4 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U4 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U4 lib Driver_Motor:Driver_EP_Test sheet / symbol Driver_Motor:Driver_EP_Test
+part U4 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000176 line 231 at 106.68,96.52 rot 0
+part U4 value = text Driver @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U5 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U5 field Value = Driver @ sch lay-33_exposed_pads.kicad_sch
+part U5 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U5 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U5 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U5 lib Driver_Motor:Driver_EP_Test sheet / symbol Driver_Motor:Driver_EP_Test
+part U5 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000213 line 259 at 172.72,96.52 rot 0
+part U5 value = text Driver @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+part U6 field Footprint = Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.7x1.7mm @ sch lay-33_exposed_pads.kicad_sch
+part U6 field Value = LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch
+part U6 flag dnp = no @ sch lay-33_exposed_pads.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-33_exposed_pads.kicad_sch
+part U6 flag in_bom = yes @ sch lay-33_exposed_pads.kicad_sch
+part U6 flag on_board = yes @ sch lay-33_exposed_pads.kicad_sch
+part U6 lib Regulator_Linear:LDO_EP_Test sheet / symbol Regulator_Linear:LDO_EP_Test
+part U6 unit 1 sheet / uuid 1a330000-0000-4000-8000-000000000255 line 287 at 238.76,96.52 rot 0
+part U6 value = text LDO-3V3 @ sch lay-33_exposed_pads.kicad_sch note "from the Value field"
+pcbnet /+3V3_A
+pcbnet /+3V3_B
+pcbnet /+3V3_C
+pcbnet /+3V3_D
+pcbnet /+5V
+pcbnet /GND
+pcbnet /IN1A
+pcbnet /IN1B
+pcbnet /IN2A
+pcbnet /IN2B
+pcbnet /OUT1A
+pcbnet /OUT1B
+pcbnet /OUT2A
+pcbnet /OUT2B
+pin J1 1 name Pin_1 unit 1 net /+5V
+pin J1 1 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+3V3_A
+pin J2 1 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /+3V3_B
+pin J2 2 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /+3V3_C
+pin J2 3 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /+3V3_D
+pin J2 4 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /GND
+pin J2 5 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /IN1A
+pin J3 1 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /IN1B
+pin J3 2 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /OUT1A
+pin J3 3 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /OUT1B
+pin J3 4 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /IN2A
+pin J3 5 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 6 name Pin_6 unit 1 net /IN2B
+pin J3 6 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 7 name Pin_7 unit 1 net /OUT2A
+pin J3 7 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin J3 8 name Pin_8 unit 1 net /OUT2B
+pin J3 8 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U1 1 name VOUT unit 1 net /+3V3_A
+pin U1 1 type = power_out @ sch lay-33_exposed_pads.kicad_sch
+pin U1 2 name NC unit 1 nc net unconnected-(U1-NC-Pad2)
+pin U1 2 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U1 3 name NC unit 1 nc net unconnected-(U1-NC-Pad3)
+pin U1 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U1 4 name GND unit 1 net /GND
+pin U1 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U1 5 name EN unit 1 net /+5V
+pin U1 5 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U1 6 name NC unit 1 nc net unconnected-(U1-NC-Pad6)
+pin U1 6 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U1 7 name NC unit 1 nc net unconnected-(U1-NC-Pad7)
+pin U1 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U1 8 name VIN unit 1 net /+5V
+pin U1 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U1 9 name EP unit 1 net /GND
+pin U1 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U2 1 name VOUT unit 1 net /+3V3_B
+pin U2 1 type = power_out @ sch lay-33_exposed_pads.kicad_sch
+pin U2 2 name NC unit 1 nc net unconnected-(U2-NC-Pad2)
+pin U2 2 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U2 3 name NC unit 1 nc net unconnected-(U2-NC-Pad3)
+pin U2 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U2 4 name GND unit 1 net /GND
+pin U2 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U2 5 name EN unit 1 net /+5V
+pin U2 5 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U2 6 name NC unit 1 nc net unconnected-(U2-NC-Pad6)
+pin U2 6 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U2 7 name NC unit 1 nc net unconnected-(U2-NC-Pad7)
+pin U2 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U2 8 name VIN unit 1 net /+5V
+pin U2 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U2 9 name EP unit 1 net /GND
+pin U2 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U3 1 name VOUT unit 1 net /+3V3_C
+pin U3 1 type = power_out @ sch lay-33_exposed_pads.kicad_sch
+pin U3 2 name NC unit 1 nc net unconnected-(U3-NC-Pad2)
+pin U3 2 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U3 3 name NC unit 1 nc net unconnected-(U3-NC-Pad3)
+pin U3 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U3 4 name GND unit 1 net /GND
+pin U3 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U3 5 name EN unit 1 net /+5V
+pin U3 5 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U3 6 name NC unit 1 nc net unconnected-(U3-NC-Pad6)
+pin U3 6 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U3 7 name NC unit 1 nc net unconnected-(U3-NC-Pad7)
+pin U3 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U3 8 name VIN unit 1 net /+5V
+pin U3 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U3 9 name EP unit 1 net /GND
+pin U3 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U4 1 name INA unit 1 net /IN1A
+pin U4 1 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U4 2 name INB unit 1 net /IN1B
+pin U4 2 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U4 3 name NC unit 1 nc net unconnected-(U4-NC-Pad3)
+pin U4 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U4 4 name GND unit 1 net /GND
+pin U4 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U4 5 name OUTB unit 1 net /OUT1B
+pin U4 5 type = output @ sch lay-33_exposed_pads.kicad_sch
+pin U4 6 name OUTA unit 1 net /OUT1A
+pin U4 6 type = output @ sch lay-33_exposed_pads.kicad_sch
+pin U4 7 name NC unit 1 nc net unconnected-(U4-NC-Pad7)
+pin U4 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U4 8 name VDD unit 1 net /+5V
+pin U4 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U4 9 name EP unit 1 net /GND
+pin U4 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U5 1 name INA unit 1 net /IN2A
+pin U5 1 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U5 2 name INB unit 1 net /IN2B
+pin U5 2 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U5 3 name NC unit 1 nc net unconnected-(U5-NC-Pad3)
+pin U5 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U5 4 name GND unit 1 net /GND
+pin U5 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U5 5 name OUTB unit 1 net /OUT2B
+pin U5 5 type = output @ sch lay-33_exposed_pads.kicad_sch
+pin U5 6 name OUTA unit 1 net /OUT2A
+pin U5 6 type = output @ sch lay-33_exposed_pads.kicad_sch
+pin U5 7 name NC unit 1 nc net unconnected-(U5-NC-Pad7)
+pin U5 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U5 8 name VDD unit 1 net /+5V
+pin U5 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U5 9 name EP unit 1 net /GND
+pin U5 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+pin U6 1 name VOUT unit 1 net /+3V3_D
+pin U6 1 type = power_out @ sch lay-33_exposed_pads.kicad_sch
+pin U6 2 name NC unit 1 nc net unconnected-(U6-NC-Pad2)
+pin U6 2 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U6 3 name NC unit 1 nc net unconnected-(U6-NC-Pad3)
+pin U6 3 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U6 4 name GND unit 1 net /GND
+pin U6 4 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U6 5 name EN unit 1 net /+5V
+pin U6 5 type = input @ sch lay-33_exposed_pads.kicad_sch
+pin U6 6 name NC unit 1 nc net unconnected-(U6-NC-Pad6)
+pin U6 6 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U6 7 name NC unit 1 nc net unconnected-(U6-NC-Pad7)
+pin U6 7 type = no_connect @ sch lay-33_exposed_pads.kicad_sch
+pin U6 8 name VIN unit 1 net /+5V
+pin U6 8 type = power_in @ sch lay-33_exposed_pads.kicad_sch
+pin U6 9 name EP unit 1 net /GND
+pin U6 9 type = passive @ sch lay-33_exposed_pads.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-33_exposed_pads.kicad_sch uuid /
+source file lay-33_exposed_pads.kicad_pcb
+source file lay-33_exposed_pads.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.4
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.4
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.4
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 1daf313bd773dd50
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash cef8daf5408b57e1
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Connector_Generic:Conn_01x08 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x08 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x08 field Reference J
+symbol Connector_Generic:Conn_01x08 field Value Conn_01x08
+symbol Connector_Generic:Conn_01x08 hash 82d52372e2998110
+symbol Connector_Generic:Conn_01x08 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 7 unit 1 body 1 name Pin_7 type passive style line
+symbol Connector_Generic:Conn_01x08 pin 8 unit 1 body 1 name Pin_8 type passive style line
+symbol Connector_Generic:Conn_01x08 units 1
+symbol Driver_Motor:Driver_EP_Test description "Dual low-side driver with an exposed pad, test symbol"
+symbol Driver_Motor:Driver_EP_Test field Description "Dual low-side driver with an exposed pad, test symbol"
+symbol Driver_Motor:Driver_EP_Test field Reference U
+symbol Driver_Motor:Driver_EP_Test field Value Driver_EP_Test
+symbol Driver_Motor:Driver_EP_Test hash 2751923f7be440ea
+symbol Driver_Motor:Driver_EP_Test pin 1 unit 1 body 1 name INA type input style line
+symbol Driver_Motor:Driver_EP_Test pin 2 unit 1 body 1 name INB type input style line
+symbol Driver_Motor:Driver_EP_Test pin 3 unit 1 body 1 name NC type no_connect style line
+symbol Driver_Motor:Driver_EP_Test pin 4 unit 1 body 1 name GND type power_in style line
+symbol Driver_Motor:Driver_EP_Test pin 5 unit 1 body 1 name OUTB type output style line
+symbol Driver_Motor:Driver_EP_Test pin 6 unit 1 body 1 name OUTA type output style line
+symbol Driver_Motor:Driver_EP_Test pin 7 unit 1 body 1 name NC type no_connect style line
+symbol Driver_Motor:Driver_EP_Test pin 8 unit 1 body 1 name VDD type power_in style line
+symbol Driver_Motor:Driver_EP_Test pin 9 unit 1 body 1 name EP type passive style line
+symbol Driver_Motor:Driver_EP_Test units 1
+symbol Regulator_Linear:LDO_EP_Test description "Low dropout regulator with an exposed pad, test symbol"
+symbol Regulator_Linear:LDO_EP_Test field Description "Low dropout regulator with an exposed pad, test symbol"
+symbol Regulator_Linear:LDO_EP_Test field Reference U
+symbol Regulator_Linear:LDO_EP_Test field Value LDO_EP_Test
+symbol Regulator_Linear:LDO_EP_Test hash fd09e1c98e7d3fe5
+symbol Regulator_Linear:LDO_EP_Test pin 1 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_EP_Test pin 2 unit 1 body 1 name NC type no_connect style line
+symbol Regulator_Linear:LDO_EP_Test pin 3 unit 1 body 1 name NC type no_connect style line
+symbol Regulator_Linear:LDO_EP_Test pin 4 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_EP_Test pin 5 unit 1 body 1 name EN type input style line
+symbol Regulator_Linear:LDO_EP_Test pin 6 unit 1 body 1 name NC type no_connect style line
+symbol Regulator_Linear:LDO_EP_Test pin 7 unit 1 body 1 name NC type no_connect style line
+symbol Regulator_Linear:LDO_EP_Test pin 8 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_EP_Test pin 9 unit 1 body 1 name EP type passive style line
+symbol Regulator_Linear:LDO_EP_Test units 1
+track F.Cu 108.55,112.75 108.55,115.5 width 0.3 net /GND
+track F.Cu 117.55,112.75 117.55,115.5 width 0.3 net /GND
+track F.Cu 126.55,112.75 126.55,115.5 width 0.3 net /GND
+track F.Cu 135.55,112.75 135.55,115.5 width 0.3 net /GND
+track F.Cu 144.55,112.75 144.55,115.5 width 0.3 net /GND
+track F.Cu 153.55,112.75 153.55,115.5 width 0.3 net /GND
+via at 108.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 118.42,111.42 size 0.45 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 118.42,112.58 size 0.45 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 119,112 size 0.45 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 119.58,111.42 size 0.45 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 119.58,112.58 size 0.45 drill 0.2 layers F.Cu,B.Cu kind through net /GND
+via at 126.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 128,112 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 135.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 144.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 153.55,115.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 701 165.458691,100.519407 165.494655,100.568907 165.4995,100.5995 165.4995,125.4005 165.480593,125.458691 165.431093,125.494655 165.4005,125.4995 100.5995,125.4995 100.541309,125.480593 100.505345,125.431093 100.5005,125.4005 100.5005,122.396532 129.9495,122.396532 129.9495,122.603467 129.989869,122.806418 130.069058,122.997597 130.069059,122.997598 130.184023,123.169655 130.330345,123.315977 130.502402,123.430941 130.69358,123.51013 130.896535,123.5505 130.896536,123.5505 131.103464,123.5505 131.103465,123.5505 131.30642,123.51013 131.497598,123.430941 131.669655,123.315977 131.815977,123.169655 131.930941,122.997598 132.01013,122.80642 132.0505,122.603465 132.0505,122.396535 132.050499,122.396532 132.4895,122.396532 132.4895,122.603467 132.529869,122.806418 132.609058,122.997597 132.609059,122.997598 132.724023,123.169655 132.870345,123.315977 133.042402,123.430941 133.23358,123.51013 133.436535,123.5505 133.436536,123.5505 133.643464,123.5505 133.643465,123.5505 133.84642,123.51013 134.037598,123.430941 134.209655,123.315977 134.355977,123.169655 134.470941,122.997598 134.55013,122.80642 134.5905,122.603465 134.5905,122.396535 134.590499,122.396532 135.0295,122.396532 135.0295,122.603467 135.069869,122.806418 135.149058,122.997597 135.149059,122.997598 135.264023,123.169655 135.410345,123.315977 135.582402,123.430941 135.77358,123.51013 135.976535,123.5505 135.976536,123.5505 136.183464,123.5505 136.183465,123.5505 136.38642,123.51013 136.577598,123.430941 136.749655,123.315977 136.895977,123.169655 137.010941,122.997598 137.09013,122.80642 137.1305,122.603465 137.1305,122.396535 137.130499,122.396532 137.5695,122.396532 137.5695,122.603467 137.609869,122.806418 137.689058,122.997597 137.689059,122.997598 137.804023,123.169655 137.950345,123.315977 138.122402,123.430941 138.31358,123.51013 138.516535,123.5505 138.516536,123.5505 138.723464,123.5505 138.723465,123.5505 138.92642,123.51013 139.117598,123.430941 139.289655,123.315977 139.435977,123.169655 139.550941,122.997598 139.63013,122.80642 139.6705,122.603465 139.6705,122.396535 139.670499,122.396532 140.1095,122.396532 140.1095,122.603467 140.149869,122.806418 140.229058,122.997597 140.229059,122.997598 140.344023,123.169655 140.490345,123.315977 140.662402,123.430941 140.85358,123.51013 141.056535,123.5505 141.056536,123.5505 141.263464,123.5505 141.263465,123.5505 141.46642,123.51013 141.657598,123.430941 141.829655,123.315977 141.975977,123.169655 142.090941,122.997598 142.17013,122.80642 142.2105,122.603465 142.2105,122.396535 142.210499,122.396532 142.6495,122.396532 142.6495,122.603467 142.689869,122.806418 142.769058,122.997597 142.769059,122.997598 142.884023,123.169655 143.030345,123.315977 143.202402,123.430941 143.39358,123.51013 143.596535,123.5505 143.596536,123.5505 143.803464,123.5505 143.803465,123.5505 144.00642,123.51013 144.197598,123.430941 144.369655,123.315977 144.515977,123.169655 144.630941,122.997598 144.71013,122.80642 144.7505,122.603465 144.7505,122.396535 144.750499,122.396532 145.1895,122.396532 145.1895,122.603467 145.229869,122.806418 145.309058,122.997597 145.309059,122.997598 145.424023,123.169655 145.570345,123.315977 145.742402,123.430941 145.93358,123.51013 146.136535,123.5505 146.136536,123.5505 146.343464,123.5505 146.343465,123.5505 146.54642,123.51013 146.737598,123.430941 146.909655,123.315977 147.055977,123.169655 147.170941,122.997598 147.25013,122.80642 147.2905,122.603465 147.2905,122.396535 147.290499,122.396532 147.7295,122.396532 147.7295,122.603467 147.769869,122.806418 147.849058,122.997597 147.849059,122.997598 147.964023,123.169655 148.110345,123.315977 148.282402,123.430941 148.47358,123.51013 148.676535,123.5505 148.676536,123.5505 148.883464,123.5505 148.883465,123.5505 149.08642,123.51013 149.277598,123.430941 149.449655,123.315977 149.595977,123.169655 149.710941,122.997598 149.79013,122.80642 149.8305,122.603465 149.8305,122.396535 149.79013,122.19358 149.710941,122.002402 149.595977,121.830345 149.449655,121.684023 149.277598,121.569059 149.277599,121.569059 149.277597,121.569058 149.086418,121.489869 148.883467,121.4495 148.883465,121.4495 148.676535,121.4495 148.676532,121.4495 148.473581,121.489869 148.282402,121.569058 148.110348,121.68402 147.96402,121.830348 147.849058,122.002402 147.769869,122.193581 147.7295,122.396532 147.290499,122.396532 147.25013,122.19358 147.170941,122.002402 147.055977,121.830345 146.909655,121.684023 146.737598,121.569059 146.737599,121.569059 146.737597,121.569058 146.546418,121.489869 146.343467,121.4495 146.343465,121.4495 146.136535,121.4495 146.136532,121.4495 145.933581,121.489869 145.742402,121.569058 145.570348,121.68402 145.42402,121.830348 145.309058,122.002402 145.229869,122.193581 145.1895,122.396532 144.750499,122.396532 144.71013,122.19358 144.630941,122.002402 144.515977,121.830345 144.369655,121.684023 144.197598,121.569059 144.197599,121.569059 144.197597,121.569058 144.006418,121.489869 143.803467,121.4495 143.803465,121.4495 143.596535,121.4495 143.596532,121.4495 143.393581,121.489869 143.202402,121.569058 143.030348,121.68402 142.88402,121.830348 142.769058,122.002402 142.689869,122.193581 142.6495,122.396532 142.210499,122.396532 142.17013,122.19358 142.090941,122.002402 141.975977,121.830345 141.829655,121.684023 141.657598,121.569059 141.657599,121.569059 141.657597,121.569058 141.466418,121.489869 141.263467,121.4495 141.263465,121.4495 141.056535,121.4495 141.056532,121.4495 140.853581,121.489869 140.662402,121.569058 140.490348,121.68402 140.34402,121.830348 140.229058,122.002402 140.149869,122.193581 140.1095,122.396532 139.670499,122.396532 139.63013,122.19358 139.550941,122.002402 139.435977,121.830345 139.289655,121.684023 139.117598,121.569059 139.117599,121.569059 139.117597,121.569058 138.926418,121.489869 138.723467,121.4495 138.723465,121.4495 138.516535,121.4495 138.516532,121.4495 138.313581,121.489869 138.122402,121.569058 137.950348,121.68402 137.80402,121.830348 137.689058,122.002402 137.609869,122.193581 137.5695,122.396532 137.130499,122.396532 137.09013,122.19358 137.010941,122.002402 136.895977,121.830345 136.749655,121.684023 136.577598,121.569059 136.577599,121.569059 136.577597,121.569058 136.386418,121.489869 136.183467,121.4495 136.183465,121.4495 135.976535,121.4495 135.976532,121.4495 135.773581,121.489869 135.582402,121.569058 135.410348,121.68402 135.26402,121.830348 135.149058,122.002402 135.069869,122.193581 135.0295,122.396532 134.590499,122.396532 134.55013,122.19358 134.470941,122.002402 134.355977,121.830345 134.209655,121.684023 134.037598,121.569059 134.037599,121.569059 134.037597,121.569058 133.846418,121.489869 133.643467,121.4495 133.643465,121.4495 133.436535,121.4495 133.436532,121.4495 133.233581,121.489869 133.042402,121.569058 132.870348,121.68402 132.72402,121.830348 132.609058,122.002402 132.529869,122.193581 132.4895,122.396532 132.050499,122.396532 132.01013,122.19358 131.930941,122.002402 131.815977,121.830345 131.669655,121.684023 131.497598,121.569059 131.497599,121.569059 131.497597,121.569058 131.306418,121.489869 131.103467,121.4495 131.103465,121.4495 130.896535,121.4495 130.896532,121.4495 130.693581,121.489869 130.502402,121.569058 130.330348,121.68402 130.18402,121.830348 130.069058,122.002402 129.989869,122.193581 129.9495,122.396532 100.5005,122.396532 100.5005,114.069489 161.85,114.069489 161.85,114.25051 161.878316,114.429289 161.93425,114.60144 162.01643,114.762728 162.087424,114.860442 162.556328,114.391536 162.599901,114.467007 162.692993,114.560099 162.76846,114.60367 162.299556,115.072574 162.299556,115.072575 162.397263,115.143564 162.397269,115.143568 162.558559,115.225749 162.73071,115.281683 162.90949,115.31 163.09051,115.31 163.269289,115.281683 163.44144,115.225749 163.60273,115.143568 163.602735,115.143564 163.700442,115.072575 163.700442,115.072574 163.231538,114.60367 163.307007,114.560099 163.400099,114.467007 163.44367,114.391538 163.912574,114.860442 163.912575,114.860442 163.983564,114.762735 163.983568,114.76273 164.065749,114.60144 164.121683,114.429289 164.15,114.25051 164.15,114.069489 164.121683,113.89071 164.065749,113.718559 163.983568,113.557269 163.983564,113.557263 163.912575,113.459556 163.912574,113.459556 163.44367,113.92846 163.400099,113.852993 163.307007,113.759901 163.231536,113.716328 163.700442,113.247424 163.602728,113.17643 163.44144,113.09425 163.269289,113.038316 163.09051,113.01 162.90949,113.01 162.73071,113.038316 162.558559,113.09425 162.397269,113.176431 162.397265,113.176433 162.299556,113.247423 162.768461,113.716328 162.692993,113.759901 162.599901,113.852993 162.556328,113.928461 162.087423,113.459556 162.016433,113.557265 162.016431,113.557269 161.93425,113.718559 161.878316,113.89071 161.85,114.069489 100.5005,114.069489 100.5005,111.516532 161.9495,111.516532 161.9495,111.723467 161.989869,111.926418 162.069058,112.117597 162.069059,112.117598 162.184023,112.289655 162.330345,112.435977 162.502402,112.550941 162.69358,112.63013 162.896535,112.6705 162.896536,112.6705 163.103464,112.6705 163.103465,112.6705 163.30642,112.63013 163.497598,112.550941 163.669655,112.435977 163.815977,112.289655 163.930941,112.117598 164.01013,111.92642 164.0505,111.723465 164.0505,111.516535 164.01013,111.31358 163.930941,111.122402 163.815977,110.950345 163.669655,110.804023 163.497598,110.689059 163.497599,110.689059 163.497597,110.689058 163.306418,110.609869 163.103467,110.5695 163.103465,110.5695 162.896535,110.5695 162.896532,110.5695 162.693581,110.609869 162.502402,110.689058 162.330348,110.80402 162.18402,110.950348 162.069058,111.122402 161.989869,111.313581 161.9495,111.516532 100.5005,111.516532 100.5005,108.976532 161.9495,108.976532 161.9495,109.183467 161.989869,109.386418 162.069058,109.577597 162.069059,109.577598 162.184023,109.749655 162.330345,109.895977 162.502402,110.010941 162.69358,110.09013 162.896535,110.1305 162.896536,110.1305 163.103464,110.1305 163.103465,110.1305 163.30642,110.09013 163.497598,110.010941 163.669655,109.895977 163.815977,109.749655 163.930941,109.577598 164.01013,109.38642 164.0505,109.183465 164.0505,108.976535 164.01013,108.77358 163.930941,108.582402 163.815977,108.410345 163.669655,108.264023 163.497598,108.149059 163.497599,108.149059 163.497597,108.149058 163.306418,108.069869 163.103467,108.0295 163.103465,108.0295 162.896535,108.0295 162.896532,108.0295 162.693581,108.069869 162.502402,108.149058 162.330348,108.26402 162.18402,108.410348 162.069058,108.582402 161.989869,108.773581 161.9495,108.976532 100.5005,108.976532 100.5005,106.449489 101.85,106.449489 101.85,106.63051 101.878316,106.809289 101.93425,106.98144 102.01643,107.142728 102.087424,107.240442 102.556328,106.771536 102.599901,106.847007 102.692993,106.940099 102.76846,106.98367 102.299556,107.452574 102.299556,107.452575 102.397263,107.523564 102.397269,107.523568 102.558559,107.605749 102.73071,107.661683 102.90949,107.69 103.09051,107.69 103.269289,107.661683 103.44144,107.605749 103.60273,107.523568 103.602735,107.523564 103.700442,107.452575 103.700442,107.452574 103.231538,106.98367 103.307007,106.940099 103.400099,106.847007 103.44367,106.771538 103.912574,107.240442 103.912575,107.240442 103.983564,107.142735 103.983568,107.14273 104.065749,106.98144 104.121683,106.809289 104.15,106.63051 104.15,106.449489 104.14963,106.447153 104.14963,106.447152 104.147948,106.436532 161.9495,106.436532 161.9495,106.643467 161.989869,106.846418 162.069058,107.037597 162.18402,107.209651 162.184023,107.209655 162.330345,107.355977 162.502402,107.470941 162.69358,107.55013 162.896535,107.5905 162.896536,107.5905 163.103464,107.5905 163.103465,107.5905 163.30642,107.55013 163.497598,107.470941 163.669655,107.355977 163.815977,107.209655 163.930941,107.037598 164.01013,106.84642 164.0505,106.643465 164.0505,106.436535 164.01013,106.23358 163.930941,106.042402 163.815977,105.870345 163.669655,105.724023 163.669651,105.72402 163.497597,105.609058 163.306418,105.529869 163.103467,105.4895 163.103465,105.4895 162.896535,105.4895 162.896532,105.4895 162.693581,105.529869 162.502402,105.609058 162.330348,105.72402 162.18402,105.870348 162.069058,106.042402 161.989869,106.233581 161.9495,106.436532 104.147948,106.436532 104.121683,106.27071 104.065749,106.098559 103.983568,105.937269 103.983564,105.937263 103.912575,105.839556 103.912574,105.839556 103.44367,106.30846 103.400099,106.232993 103.307007,106.139901 103.231536,106.096328 103.700442,105.627424 103.602728,105.55643 103.44144,105.47425 103.269289,105.418316 103.09051,105.39 102.90949,105.39 102.73071,105.418316 102.558559,105.47425 102.397269,105.556431 102.397265,105.556433 102.299556,105.627423 102.768461,106.096328 102.692993,106.139901 102.599901,106.232993 102.556328,106.308461 102.087423,105.839556 102.016433,105.937265 102.016431,105.937269 101.93425,106.098559 101.878316,106.27071 101.85,106.449489 100.5005,106.449489 100.5005,103.896532 101.9495,103.896532 101.9495,104.103467 101.989869,104.306418 102.069058,104.497597 102.069059,104.497598 102.184023,104.669655 102.330345,104.815977 102.502402,104.930941 102.69358,105.01013 102.896535,105.0505 102.896536,105.0505 103.103464,105.0505 103.103465,105.0505 103.30642,105.01013 103.497598,104.930941 103.669655,104.815977 103.815977,104.669655 103.930941,104.497598 104.01013,104.30642 104.0505,104.103465 104.0505,103.896535 104.050499,103.896532 161.9495,103.896532 161.9495,104.103467 161.989869,104.306418 162.069058,104.497597 162.069059,104.497598 162.184023,104.669655 162.330345,104.815977 162.502402,104.930941 162.69358,105.01013 162.896535,105.0505 162.896536,105.0505 163.103464,105.0505 163.103465,105.0505 163.30642,105.01013 163.497598,104.930941 163.669655,104.815977 163.815977,104.669655 163.930941,104.497598 164.01013,104.30642 164.0505,104.103465 164.0505,103.896535 164.01013,103.69358 163.930941,103.502402 163.815977,103.330345 163.669655,103.184023 163.497598,103.069059 163.497599,103.069059 163.497597,103.069058 163.306418,102.989869 163.103467,102.9495 163.103465,102.9495 162.896535,102.9495 162.896532,102.9495 162.693581,102.989869 162.502402,103.069058 162.330348,103.18402 162.18402,103.330348 162.069058,103.502402 161.989869,103.693581 161.9495,103.896532 104.050499,103.896532 104.01013,103.69358 103.930941,103.502402 103.815977,103.330345 103.669655,103.184023 103.497598,103.069059 103.497599,103.069059 103.497597,103.069058 103.306418,102.989869 103.103467,102.9495 103.103465,102.9495 102.896535,102.9495 102.896532,102.9495 102.693581,102.989869 102.502402,103.069058 102.330348,103.18402 102.18402,103.330348 102.069058,103.502402 101.989869,103.693581 101.9495,103.896532 100.5005,103.896532 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 165.4005,100.5005 outline 100.5,100.5 165.5,100.5 165.5,125.5 100.5,125.5
+zone net /GND layers In2.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In2.Cu 701 165.458691,100.519407 165.494655,100.568907 165.4995,100.5995 165.4995,125.4005 165.480593,125.458691 165.431093,125.494655 165.4005,125.4995 100.5995,125.4995 100.541309,125.480593 100.505345,125.431093 100.5005,125.4005 100.5005,122.396532 129.9495,122.396532 129.9495,122.603467 129.989869,122.806418 130.069058,122.997597 130.069059,122.997598 130.184023,123.169655 130.330345,123.315977 130.502402,123.430941 130.69358,123.51013 130.896535,123.5505 130.896536,123.5505 131.103464,123.5505 131.103465,123.5505 131.30642,123.51013 131.497598,123.430941 131.669655,123.315977 131.815977,123.169655 131.930941,122.997598 132.01013,122.80642 132.0505,122.603465 132.0505,122.396535 132.050499,122.396532 132.4895,122.396532 132.4895,122.603467 132.529869,122.806418 132.609058,122.997597 132.609059,122.997598 132.724023,123.169655 132.870345,123.315977 133.042402,123.430941 133.23358,123.51013 133.436535,123.5505 133.436536,123.5505 133.643464,123.5505 133.643465,123.5505 133.84642,123.51013 134.037598,123.430941 134.209655,123.315977 134.355977,123.169655 134.470941,122.997598 134.55013,122.80642 134.5905,122.603465 134.5905,122.396535 134.590499,122.396532 135.0295,122.396532 135.0295,122.603467 135.069869,122.806418 135.149058,122.997597 135.149059,122.997598 135.264023,123.169655 135.410345,123.315977 135.582402,123.430941 135.77358,123.51013 135.976535,123.5505 135.976536,123.5505 136.183464,123.5505 136.183465,123.5505 136.38642,123.51013 136.577598,123.430941 136.749655,123.315977 136.895977,123.169655 137.010941,122.997598 137.09013,122.80642 137.1305,122.603465 137.1305,122.396535 137.130499,122.396532 137.5695,122.396532 137.5695,122.603467 137.609869,122.806418 137.689058,122.997597 137.689059,122.997598 137.804023,123.169655 137.950345,123.315977 138.122402,123.430941 138.31358,123.51013 138.516535,123.5505 138.516536,123.5505 138.723464,123.5505 138.723465,123.5505 138.92642,123.51013 139.117598,123.430941 139.289655,123.315977 139.435977,123.169655 139.550941,122.997598 139.63013,122.80642 139.6705,122.603465 139.6705,122.396535 139.670499,122.396532 140.1095,122.396532 140.1095,122.603467 140.149869,122.806418 140.229058,122.997597 140.229059,122.997598 140.344023,123.169655 140.490345,123.315977 140.662402,123.430941 140.85358,123.51013 141.056535,123.5505 141.056536,123.5505 141.263464,123.5505 141.263465,123.5505 141.46642,123.51013 141.657598,123.430941 141.829655,123.315977 141.975977,123.169655 142.090941,122.997598 142.17013,122.80642 142.2105,122.603465 142.2105,122.396535 142.210499,122.396532 142.6495,122.396532 142.6495,122.603467 142.689869,122.806418 142.769058,122.997597 142.769059,122.997598 142.884023,123.169655 143.030345,123.315977 143.202402,123.430941 143.39358,123.51013 143.596535,123.5505 143.596536,123.5505 143.803464,123.5505 143.803465,123.5505 144.00642,123.51013 144.197598,123.430941 144.369655,123.315977 144.515977,123.169655 144.630941,122.997598 144.71013,122.80642 144.7505,122.603465 144.7505,122.396535 144.750499,122.396532 145.1895,122.396532 145.1895,122.603467 145.229869,122.806418 145.309058,122.997597 145.309059,122.997598 145.424023,123.169655 145.570345,123.315977 145.742402,123.430941 145.93358,123.51013 146.136535,123.5505 146.136536,123.5505 146.343464,123.5505 146.343465,123.5505 146.54642,123.51013 146.737598,123.430941 146.909655,123.315977 147.055977,123.169655 147.170941,122.997598 147.25013,122.80642 147.2905,122.603465 147.2905,122.396535 147.290499,122.396532 147.7295,122.396532 147.7295,122.603467 147.769869,122.806418 147.849058,122.997597 147.849059,122.997598 147.964023,123.169655 148.110345,123.315977 148.282402,123.430941 148.47358,123.51013 148.676535,123.5505 148.676536,123.5505 148.883464,123.5505 148.883465,123.5505 149.08642,123.51013 149.277598,123.430941 149.449655,123.315977 149.595977,123.169655 149.710941,122.997598 149.79013,122.80642 149.8305,122.603465 149.8305,122.396535 149.79013,122.19358 149.710941,122.002402 149.595977,121.830345 149.449655,121.684023 149.277598,121.569059 149.277599,121.569059 149.277597,121.569058 149.086418,121.489869 148.883467,121.4495 148.883465,121.4495 148.676535,121.4495 148.676532,121.4495 148.473581,121.489869 148.282402,121.569058 148.110348,121.68402 147.96402,121.830348 147.849058,122.002402 147.769869,122.193581 147.7295,122.396532 147.290499,122.396532 147.25013,122.19358 147.170941,122.002402 147.055977,121.830345 146.909655,121.684023 146.737598,121.569059 146.737599,121.569059 146.737597,121.569058 146.546418,121.489869 146.343467,121.4495 146.343465,121.4495 146.136535,121.4495 146.136532,121.4495 145.933581,121.489869 145.742402,121.569058 145.570348,121.68402 145.42402,121.830348 145.309058,122.002402 145.229869,122.193581 145.1895,122.396532 144.750499,122.396532 144.71013,122.19358 144.630941,122.002402 144.515977,121.830345 144.369655,121.684023 144.197598,121.569059 144.197599,121.569059 144.197597,121.569058 144.006418,121.489869 143.803467,121.4495 143.803465,121.4495 143.596535,121.4495 143.596532,121.4495 143.393581,121.489869 143.202402,121.569058 143.030348,121.68402 142.88402,121.830348 142.769058,122.002402 142.689869,122.193581 142.6495,122.396532 142.210499,122.396532 142.17013,122.19358 142.090941,122.002402 141.975977,121.830345 141.829655,121.684023 141.657598,121.569059 141.657599,121.569059 141.657597,121.569058 141.466418,121.489869 141.263467,121.4495 141.263465,121.4495 141.056535,121.4495 141.056532,121.4495 140.853581,121.489869 140.662402,121.569058 140.490348,121.68402 140.34402,121.830348 140.229058,122.002402 140.149869,122.193581 140.1095,122.396532 139.670499,122.396532 139.63013,122.19358 139.550941,122.002402 139.435977,121.830345 139.289655,121.684023 139.117598,121.569059 139.117599,121.569059 139.117597,121.569058 138.926418,121.489869 138.723467,121.4495 138.723465,121.4495 138.516535,121.4495 138.516532,121.4495 138.313581,121.489869 138.122402,121.569058 137.950348,121.68402 137.80402,121.830348 137.689058,122.002402 137.609869,122.193581 137.5695,122.396532 137.130499,122.396532 137.09013,122.19358 137.010941,122.002402 136.895977,121.830345 136.749655,121.684023 136.577598,121.569059 136.577599,121.569059 136.577597,121.569058 136.386418,121.489869 136.183467,121.4495 136.183465,121.4495 135.976535,121.4495 135.976532,121.4495 135.773581,121.489869 135.582402,121.569058 135.410348,121.68402 135.26402,121.830348 135.149058,122.002402 135.069869,122.193581 135.0295,122.396532 134.590499,122.396532 134.55013,122.19358 134.470941,122.002402 134.355977,121.830345 134.209655,121.684023 134.037598,121.569059 134.037599,121.569059 134.037597,121.569058 133.846418,121.489869 133.643467,121.4495 133.643465,121.4495 133.436535,121.4495 133.436532,121.4495 133.233581,121.489869 133.042402,121.569058 132.870348,121.68402 132.72402,121.830348 132.609058,122.002402 132.529869,122.193581 132.4895,122.396532 132.050499,122.396532 132.01013,122.19358 131.930941,122.002402 131.815977,121.830345 131.669655,121.684023 131.497598,121.569059 131.497599,121.569059 131.497597,121.569058 131.306418,121.489869 131.103467,121.4495 131.103465,121.4495 130.896535,121.4495 130.896532,121.4495 130.693581,121.489869 130.502402,121.569058 130.330348,121.68402 130.18402,121.830348 130.069058,122.002402 129.989869,122.193581 129.9495,122.396532 100.5005,122.396532 100.5005,114.069489 161.85,114.069489 161.85,114.25051 161.878316,114.429289 161.93425,114.60144 162.01643,114.762728 162.087424,114.860442 162.556328,114.391536 162.599901,114.467007 162.692993,114.560099 162.76846,114.60367 162.299556,115.072574 162.299556,115.072575 162.397263,115.143564 162.397269,115.143568 162.558559,115.225749 162.73071,115.281683 162.90949,115.31 163.09051,115.31 163.269289,115.281683 163.44144,115.225749 163.60273,115.143568 163.602735,115.143564 163.700442,115.072575 163.700442,115.072574 163.231538,114.60367 163.307007,114.560099 163.400099,114.467007 163.44367,114.391538 163.912574,114.860442 163.912575,114.860442 163.983564,114.762735 163.983568,114.76273 164.065749,114.60144 164.121683,114.429289 164.15,114.25051 164.15,114.069489 164.121683,113.89071 164.065749,113.718559 163.983568,113.557269 163.983564,113.557263 163.912575,113.459556 163.912574,113.459556 163.44367,113.92846 163.400099,113.852993 163.307007,113.759901 163.231536,113.716328 163.700442,113.247424 163.602728,113.17643 163.44144,113.09425 163.269289,113.038316 163.09051,113.01 162.90949,113.01 162.73071,113.038316 162.558559,113.09425 162.397269,113.176431 162.397265,113.176433 162.299556,113.247423 162.768461,113.716328 162.692993,113.759901 162.599901,113.852993 162.556328,113.928461 162.087423,113.459556 162.016433,113.557265 162.016431,113.557269 161.93425,113.718559 161.878316,113.89071 161.85,114.069489 100.5005,114.069489 100.5005,111.516532 161.9495,111.516532 161.9495,111.723467 161.989869,111.926418 162.069058,112.117597 162.069059,112.117598 162.184023,112.289655 162.330345,112.435977 162.502402,112.550941 162.69358,112.63013 162.896535,112.6705 162.896536,112.6705 163.103464,112.6705 163.103465,112.6705 163.30642,112.63013 163.497598,112.550941 163.669655,112.435977 163.815977,112.289655 163.930941,112.117598 164.01013,111.92642 164.0505,111.723465 164.0505,111.516535 164.01013,111.31358 163.930941,111.122402 163.815977,110.950345 163.669655,110.804023 163.497598,110.689059 163.497599,110.689059 163.497597,110.689058 163.306418,110.609869 163.103467,110.5695 163.103465,110.5695 162.896535,110.5695 162.896532,110.5695 162.693581,110.609869 162.502402,110.689058 162.330348,110.80402 162.18402,110.950348 162.069058,111.122402 161.989869,111.313581 161.9495,111.516532 100.5005,111.516532 100.5005,108.976532 161.9495,108.976532 161.9495,109.183467 161.989869,109.386418 162.069058,109.577597 162.069059,109.577598 162.184023,109.749655 162.330345,109.895977 162.502402,110.010941 162.69358,110.09013 162.896535,110.1305 162.896536,110.1305 163.103464,110.1305 163.103465,110.1305 163.30642,110.09013 163.497598,110.010941 163.669655,109.895977 163.815977,109.749655 163.930941,109.577598 164.01013,109.38642 164.0505,109.183465 164.0505,108.976535 164.01013,108.77358 163.930941,108.582402 163.815977,108.410345 163.669655,108.264023 163.497598,108.149059 163.497599,108.149059 163.497597,108.149058 163.306418,108.069869 163.103467,108.0295 163.103465,108.0295 162.896535,108.0295 162.896532,108.0295 162.693581,108.069869 162.502402,108.149058 162.330348,108.26402 162.18402,108.410348 162.069058,108.582402 161.989869,108.773581 161.9495,108.976532 100.5005,108.976532 100.5005,106.449489 101.85,106.449489 101.85,106.63051 101.878316,106.809289 101.93425,106.98144 102.01643,107.142728 102.087424,107.240442 102.556328,106.771536 102.599901,106.847007 102.692993,106.940099 102.76846,106.98367 102.299556,107.452574 102.299556,107.452575 102.397263,107.523564 102.397269,107.523568 102.558559,107.605749 102.73071,107.661683 102.90949,107.69 103.09051,107.69 103.269289,107.661683 103.44144,107.605749 103.60273,107.523568 103.602735,107.523564 103.700442,107.452575 103.700442,107.452574 103.231538,106.98367 103.307007,106.940099 103.400099,106.847007 103.44367,106.771538 103.912574,107.240442 103.912575,107.240442 103.983564,107.142735 103.983568,107.14273 104.065749,106.98144 104.121683,106.809289 104.15,106.63051 104.15,106.449489 104.14963,106.447153 104.14963,106.447152 104.147948,106.436532 161.9495,106.436532 161.9495,106.643467 161.989869,106.846418 162.069058,107.037597 162.18402,107.209651 162.184023,107.209655 162.330345,107.355977 162.502402,107.470941 162.69358,107.55013 162.896535,107.5905 162.896536,107.5905 163.103464,107.5905 163.103465,107.5905 163.30642,107.55013 163.497598,107.470941 163.669655,107.355977 163.815977,107.209655 163.930941,107.037598 164.01013,106.84642 164.0505,106.643465 164.0505,106.436535 164.01013,106.23358 163.930941,106.042402 163.815977,105.870345 163.669655,105.724023 163.669651,105.72402 163.497597,105.609058 163.306418,105.529869 163.103467,105.4895 163.103465,105.4895 162.896535,105.4895 162.896532,105.4895 162.693581,105.529869 162.502402,105.609058 162.330348,105.72402 162.18402,105.870348 162.069058,106.042402 161.989869,106.233581 161.9495,106.436532 104.147948,106.436532 104.121683,106.27071 104.065749,106.098559 103.983568,105.937269 103.983564,105.937263 103.912575,105.839556 103.912574,105.839556 103.44367,106.30846 103.400099,106.232993 103.307007,106.139901 103.231536,106.096328 103.700442,105.627424 103.602728,105.55643 103.44144,105.47425 103.269289,105.418316 103.09051,105.39 102.90949,105.39 102.73071,105.418316 102.558559,105.47425 102.397269,105.556431 102.397265,105.556433 102.299556,105.627423 102.768461,106.096328 102.692993,106.139901 102.599901,106.232993 102.556328,106.308461 102.087423,105.839556 102.016433,105.937265 102.016431,105.937269 101.93425,106.098559 101.878316,106.27071 101.85,106.449489 100.5005,106.449489 100.5005,103.896532 101.9495,103.896532 101.9495,104.103467 101.989869,104.306418 102.069058,104.497597 102.069059,104.497598 102.184023,104.669655 102.330345,104.815977 102.502402,104.930941 102.69358,105.01013 102.896535,105.0505 102.896536,105.0505 103.103464,105.0505 103.103465,105.0505 103.30642,105.01013 103.497598,104.930941 103.669655,104.815977 103.815977,104.669655 103.930941,104.497598 104.01013,104.30642 104.0505,104.103465 104.0505,103.896535 104.050499,103.896532 161.9495,103.896532 161.9495,104.103467 161.989869,104.306418 162.069058,104.497597 162.069059,104.497598 162.184023,104.669655 162.330345,104.815977 162.502402,104.930941 162.69358,105.01013 162.896535,105.0505 162.896536,105.0505 163.103464,105.0505 163.103465,105.0505 163.30642,105.01013 163.497598,104.930941 163.669655,104.815977 163.815977,104.669655 163.930941,104.497598 164.01013,104.30642 164.0505,104.103465 164.0505,103.896535 164.01013,103.69358 163.930941,103.502402 163.815977,103.330345 163.669655,103.184023 163.497598,103.069059 163.497599,103.069059 163.497597,103.069058 163.306418,102.989869 163.103467,102.9495 163.103465,102.9495 162.896535,102.9495 162.896532,102.9495 162.693581,102.989869 162.502402,103.069058 162.330348,103.18402 162.18402,103.330348 162.069058,103.502402 161.989869,103.693581 161.9495,103.896532 104.050499,103.896532 104.01013,103.69358 103.930941,103.502402 103.815977,103.330345 103.669655,103.184023 103.497598,103.069059 103.497599,103.069059 103.497597,103.069058 103.306418,102.989869 103.103467,102.9495 103.103465,102.9495 102.896535,102.9495 102.896532,102.9495 102.693581,102.989869 102.502402,103.069058 102.330348,103.18402 102.18402,103.330348 102.069058,103.502402 101.989869,103.693581 101.9495,103.896532 100.5005,103.896532 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 165.4005,100.5005 outline 100.5,100.5 165.5,100.5 165.5,125.5 100.5,125.5

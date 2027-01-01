@@ -1,15 +1,21 @@
-//! `LAY-14` Creepage or clearance too small across high voltage
+//! `LAY-14` Creepage or clearance too small across high voltage: the surface between the two sides of an isolation
+//! barrier here, the inside of the board in [`inside`], and nets by the voltage between them in [`volts`]
 
-use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest, via_on};
-use super::lay_12::lists;
-use super::{NM_PER_MM, SIDES, prefix, side_name};
+mod inside;
+mod volts;
+
+use super::{NM_PER_MM, side_name};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};
 use crate::meta::*;
-use crate::text::and_list;
+use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
-use draw_check::{Rect, Segment};
+use draw_check::Rect;
+use erc_analysis::board::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
+use erc_analysis::board::surface::{End, Round, Surface};
 use erc_analysis::conduction::Element;
-use erc_model::layout::{FootprintId, Geom, Layout, PadId, Pt, Side};
+use erc_model::layout::{
+    BoardData, Depth, FootprintId, LayerKind, LayerRole, Layout, PadId, Pt, Side,
+};
 use erc_model::{NetId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -27,18 +33,81 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Conduction,
         Need::Layout,
-        Need::Project("LAY-14.distance"),
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Outline),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "distance",
-        default: 8.0,
-        unit: "mm",
-        doc: "the distance the standard of the application asks for along the surface between the two sides of an \
-              isolation barrier, for its voltage, insulation, pollution degree and material group",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: DISTANCE,
+            default: 8.0,
+            unit: "mm",
+            doc: "the distance the standard of the application asks for along the surface between the two sides of an \
+                  isolation barrier, for its voltage, insulation, pollution degree and material group; the surface is \
+                  judged only when it is set",
+            choices: &[],
+        },
+        Param {
+            name: SLOT,
+            default: 1.0,
+            unit: "mm",
+            doc: "the width from which a slot makes the way along the surface longer, by the pollution degree: 0.25 at \
+                  1, 1 at 2, 1.5 at 3; at most a third of a `distance` below 3",
+            choices: &[],
+        },
+        Param {
+            name: INSIDE,
+            default: 0.4,
+            unit: "mm",
+            doc: "the distance between the two sides of an isolation barrier inside the board, on one inner layer and \
+                  from layer to layer; candidates with the default, errors when it is set",
+            choices: &[],
+        },
+        Param {
+            name: FROM_VOLTS,
+            default: 30.0,
+            unit: "V",
+            doc: "two nets are held to the distances of IPC-2221 when more than this lies between them",
+            choices: &[],
+        },
+        Param {
+            name: FACTOR,
+            default: 1.0,
+            unit: "",
+            doc: "the distances of IPC-2221 are multiplied by this",
+            choices: &[],
+        },
+        Param {
+            name: COATING,
+            default: 0.0,
+            unit: "",
+            doc: "whether the assembled board gets a conformal coating, which allows shorter distances between pads",
+            choices: &["none", "conformal"],
+        },
+    ],
 };
+
+const DISTANCE: &str = "distance";
+const SLOT: &str = "slot";
+const INSIDE: &str = "inner_distance";
+const FROM_VOLTS: &str = "from_volts";
+const FACTOR: &str = "factor";
+const COATING: &str = "coating";
+
+/// The project-file key of the distance along the surface
+const DISTANCE_KEY: &str = "LAY-14.distance";
+
+/// A way round a cutout is measured along short straight pieces: this share shorter than the distance counts as equal
+const ROUND_SHARE: f64 = 0.01;
+
+/// A slot counts from a third of the required distance where that is less than this, mm (IEC 62368-1, Table O.1)
+const THIRD_BELOW_MM: f64 = 3.0;
+
+/// How many pairs of nets a note lists
+const PAIRS_MAX: usize = 6;
 
 /// The rounding of two rotated positions, nm
 const ROUNDING_NM: f64 = 1_000.0;
@@ -79,11 +148,21 @@ impl Extent<'_> {
             (Extent::Area(a), Extent::Pieces(b)) => a.nearest_of(b, within),
         }
     }
+
+    /// How far a place is from the item, when that is within `within` nm, and the point of the item that is nearest
+    fn reach(&self, place: Pt, within: f64) -> Option<(f64, Pt)> {
+        let place = Copper::point(place);
+        match self {
+            Extent::Pieces(copper) => nearest(copper, &[place]).map(|n| (n.gap, n.from)),
+            Extent::Area(area) => area.nearest(&place, within).map(|n| (n.gap, n.to)),
+        }
+    }
 }
 
-/// A piece of copper on one side of the board and of a barrier
+/// A piece of copper on one layer
 struct Item<'c> {
     net: NetId,
+    /// Its side of a barrier
     domain: NetId,
     body: Body,
     extent: Extent<'c>,
@@ -97,6 +176,8 @@ type Barrier = (NetId, NetId);
 struct Place {
     side: Side,
     near: Near,
+    /// The way goes round a cutout
+    round: bool,
     items: [(NetId, Body); 2],
 }
 
@@ -109,6 +190,8 @@ struct Found {
     copper: Vec<(Barrier, Place)>,
     /// By barrier: the nets of zones that count by their outline, where that comes too close
     zones: BTreeMap<Barrier, BTreeSet<NetId>>,
+    /// The nets between which too many holes and cutouts lie to find the way round them
+    unknown: BTreeSet<[NetId; 2]>,
 }
 
 fn put<K: Ord>(into: &mut BTreeMap<K, Place>, key: K, place: Place) {
@@ -176,15 +259,14 @@ fn domains(cx: &Ctx, isolation: &Isolation) -> BTreeMap<NetId, NetId> {
     }
 }
 
-/// The copper on one side of the board of the nets that are on one side of a barrier
+/// The copper on one layer of the nets in `domains`
 fn items<'c>(
     cx: &'c Ctx,
     layout: &'c Layout,
     domains: &BTreeMap<NetId, NetId>,
-    side: Side,
+    layer: LayerRole,
 ) -> Vec<Item<'c>> {
     let board = cx.board();
-    let layer = format!("{}.Cu", prefix(side));
     let by_name: BTreeMap<&str, NetId> = domains
         .keys()
         .map(|n| (board.net(*n).name.as_str(), *n))
@@ -192,18 +274,18 @@ fn items<'c>(
     let tracks = layout
         .tracks
         .iter()
-        .filter(|t| t.layer == layer)
+        .filter(|t| t.layer.role == layer)
         .map(|t| (&t.net_name, Body::Track, vec![Copper::track(t)]));
     let vias = layout
         .vias
         .iter()
-        .filter(|v| via_on(v, &layer))
+        .filter(|v| v.on(layer))
         .map(|v| (&v.net_name, Body::Via, vec![Copper::via(v)]));
     let pads = layout
         .pads
         .iter()
         .enumerate()
-        .filter(|(_, p)| p.kind != "np_thru_hole" && lists(&p.layers, &layer))
+        .filter(|(_, p)| p.kind != "np_thru_hole" && p.on(layer))
         .filter_map(|(i, p)| {
             let body = Body::Pad(PadId::from_index(i));
             Some((&p.net_name, body, measured_copper(p)?))
@@ -212,10 +294,14 @@ fn items<'c>(
         .chain(vias)
         .chain(pads)
         .map(|(net, body, copper)| (net, body, Extent::Pieces(copper)));
-    let zones = cx.pours().iter().filter(|p| p.layer == layer).map(|p| {
-        let body = if p.filled { Body::Fill } else { Body::Outline };
-        (&p.zone.net_name, body, Extent::Area(&p.area))
-    });
+    let zones = cx
+        .pours()
+        .iter()
+        .filter(|p| p.layer.role == layer)
+        .map(|p| {
+            let body = if p.filled { Body::Fill } else { Body::Outline };
+            (&p.zone.net_name, body, Extent::Area(&p.area))
+        });
     let mut out: Vec<Item> = pieces
         .chain(zones)
         .filter_map(|(name, body, extent)| {
@@ -233,43 +319,98 @@ fn items<'c>(
     out
 }
 
-/// The straight pieces of the board's edges and cutouts, those that footprints bring included
-fn cuts(layout: &Layout) -> Vec<Segment> {
-    let mut out = Vec::new();
-    for shape in layout.outline() {
-        let points: Vec<Pt> = match &shape.geom {
-            Geom::Line(a, b) => vec![*a, *b],
-            Geom::Arc { start, mid, end } => vec![*start, *mid, *end],
-            Geom::Bezier(controls) => controls.to_vec(),
-            Geom::Rect(a, b) => vec![*a, Pt::new(b.x, a.y), *b, Pt::new(a.x, b.y), *a],
-            Geom::Circle { center, radius } => {
-                let (x, y, r) = (center.x, center.y, *radius);
-                [(-r, 0), (0, -r), (r, 0), (0, r), (-r, 0)]
-                    .map(|(dx, dy)| Pt::new(x + dx, y + dy))
-                    .to_vec()
-            }
-            Geom::Poly(corners) => corners.iter().chain(corners.first()).copied().collect(),
-        };
-        out.extend(points.windows(2).map(|p| Segment::new(p[0], p[1])));
+/// How a message names a copper layer
+fn layer_word(layer: LayerRole) -> String {
+    match layer.depth() {
+        Some(Depth::TOP) => "the top".to_owned(),
+        Some(Depth::BOTTOM) => "the bottom".to_owned(),
+        Some(inner) => match inner.inner_number() {
+            Some(number) => format!("inner layer {number}"),
+            None => "an inner layer".to_owned(),
+        },
+        None => "the board".to_owned(),
     }
-    out
 }
 
-/// The items on opposite sides of a barrier that come closer than `required` nm on one side of the board. Where a
-/// cutout lies between the two, the surface is longer than the straight line, and the pair is left out.
+/// How the surface is measured, nm
+struct Limits {
+    required: f64,
+    /// The width from which a slot counts
+    slot: f64,
+}
+
+/// The width from which a slot counts, mm: as set, and no more than a third of a short distance
+fn slot_from(slot: f64, distance: f64) -> f64 {
+    if distance < THIRD_BELOW_MM {
+        slot.min(distance / 3.0)
+    } else {
+        slot
+    }
+}
+
+/// How close two items come over the surface
+enum Gap {
+    /// As far as required, or farther
+    Far,
+    /// Closer than required, and whether the way goes round a cutout
+    Close(Near, bool),
+    Unknown,
+}
+
+/// Where two items come closest over the surface
+fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Gap {
+    let Limits { required, slot } = *limits;
+    let clear = |near: &Near| surface.open(near.from, near.to, slot);
+    let straight = a.extent.nearest(&b.extent, required, &clear);
+    match (straight, &a.extent, &b.extent) {
+        // No way is shorter than the straight line
+        (Some(near), ..) if near.gap >= required - ROUNDING_NM => return Gap::Far,
+        (Some(near), ..) if clear(&near) => return Gap::Close(near, false),
+        // Of two areas only the clear places were looked at
+        (Some(_), ..) | (None, Extent::Area(_), Extent::Area(_)) => {}
+        (None, ..) => return Gap::Far,
+    }
+    let [from_a, from_b] = [a, b].map(|i| move |p: Pt| i.extent.reach(p, required));
+    let ends = [
+        End {
+            bbox: a.bbox,
+            nearest: &from_a,
+        },
+        End {
+            bbox: b.bbox,
+            nearest: &from_b,
+        },
+    ];
+    let within = required * (1.0 - ROUND_SHARE);
+    let way = match surface.way([&ends[0], &ends[1]], slot, within) {
+        Round::Way(way) => way,
+        Round::Far => return Gap::Far,
+        Round::Unknown => return Gap::Unknown,
+    };
+    let [Some(from), Some(to)] =
+        [way.corners.first(), way.corners.last()].map(Option::<&Pt>::copied)
+    else {
+        return Gap::Far;
+    };
+    let near = Near {
+        gap: way.length,
+        from,
+        to,
+    };
+    Gap::Close(near, true)
+}
+
+/// The items on opposite sides of a barrier that come closer than required on one side of the board, round the
+/// cutouts between them
 fn search(
     layout: &Layout,
     isolation: &Isolation,
-    side: Side,
-    items: &[Item],
-    required: f64,
+    surface: &Surface,
+    limits: &Limits,
+    (side, items): (Side, &[Item]),
     found: &mut Found,
 ) {
-    let cuts = cuts(layout);
-    let clear = |near: &Near| {
-        let across = Segment::new(near.from, near.to);
-        !cuts.iter().any(|c| c.touches(across))
-    };
+    let required = limits.required;
     for (i, a) in items.iter().enumerate() {
         for b in &items[i + 1..] {
             if (b.bbox.min.x - a.bbox.max.x) as f64 >= required {
@@ -279,16 +420,19 @@ fn search(
             {
                 continue;
             }
-            let Some(near) = a.extent.nearest(&b.extent, required, &clear) else {
-                continue;
+            let (near, round) = match apart(surface, limits, a, b) {
+                Gap::Close(near, round) => (near, round),
+                Gap::Far => continue,
+                Gap::Unknown => {
+                    found.unknown.insert([a.net.min(b.net), a.net.max(b.net)]);
+                    continue;
+                }
             };
-            if near.gap >= required - ROUNDING_NM || !clear(&near) {
-                continue;
-            }
             let barrier = (a.domain.min(b.domain), a.domain.max(b.domain));
             let place = Place {
                 side,
                 near,
+                round,
                 items: [(a.net, a.body), (b.net, b.body)],
             };
             match (a.body, b.body) {
@@ -330,6 +474,17 @@ fn named(cx: &Ctx, layout: &Layout, (net, body): (NetId, Body)) -> String {
     }
 }
 
+/// The pins of the pads among two pieces of copper
+fn pins(cx: &Ctx, layout: &Layout, bodies: [Body; 2]) -> Vec<PinId> {
+    let pads = bodies.into_iter().filter_map(|body| match body {
+        Body::Pad(p) => Some(layout.pad(p)),
+        _ => None,
+    });
+    pads.filter_map(|p| Some((layout.footprint(p.footprint).part?, p)))
+        .flat_map(|(part, p)| cx.board().pins_by_number(part, &p.number))
+        .collect()
+}
+
 fn finding(
     cx: &Ctx,
     layout: &Layout,
@@ -341,16 +496,10 @@ fn finding(
     let u = cx.units();
     let [one, two] = grounds.map(|g| &b.net(g).name);
     let measured = u.len(place.near.gap.max(0.0).round() as i64);
-    let required = u.len((cx.param(&META, "distance") * NM_PER_MM).round() as i64);
+    let required = u.len((cx.param(&META, DISTANCE) * NM_PER_MM).round() as i64);
     let side = side_name(place.side);
-    let pads = place.items.iter().filter_map(|(_, body)| match body {
-        Body::Pad(p) => Some(layout.pad(*p)),
-        _ => None,
-    });
-    let pins: Vec<PinId> = pads
-        .filter_map(|p| Some((layout.footprint(p.footprint).part?, p)))
-        .flat_map(|(part, p)| b.pins_by_number(part, &p.number))
-        .collect();
+    let round = if place.round { " round the cutout" } else { "" };
+    let pins = pins(cx, layout, place.items.map(|(_, body)| body));
     let between = format!(
         "{} and {}",
         named(cx, layout, place.items[0]),
@@ -363,8 +512,8 @@ fn finding(
             .part(part)
             .related_nets(grounds)
             .message(format!(
-                "the pads of {} between {one} and {two} are {measured} apart on the {side}, and {required} is \
-                 required: {between}",
+                "the pads of {} between {one} and {two} are {measured} apart{round} on the {side}, and \
+                 {required} is required: {between}",
                 layout.footprint(f).reference
             ))
             .fix("a package with a wider body, or a slot in the board between its two rows of pads"),
@@ -373,8 +522,8 @@ fn finding(
             cx.finding(&META)
                 .nets(grounds)
                 .message(format!(
-                    "copper on the {one} side and on the {two} side of the barrier is {measured} apart on the {side}, \
-                     and {required} is required: {between}, at {}",
+                    "copper on the {one} side and on the {two} side of the barrier is {measured} apart{round} on the \
+                     {side}, and {required} is required: {between}, at {}",
                     u.xy(middle.x, middle.y)
                 ))
                 .fix("keep a strip of the required width free of copper on all layers along the whole barrier")
@@ -390,7 +539,7 @@ fn finding(
                 file: layout.file.clone(),
             },
         )
-        .fact("required", required, cx.param_source(&META, "distance"))
+        .fact("required", required, cx.param_source(&META, DISTANCE))
         .build()
 }
 
@@ -423,52 +572,110 @@ fn closest(layout: &Layout, found: &mut Found) -> BTreeMap<Barrier, Place> {
     out
 }
 
+/// Across each isolation barrier, the closest pads, tracks, vias and zone fills of its two sides on the top and the
+/// bottom, where they are closer than `distance`: a finding for each part whose own pads are, and one for the rest of
+/// the copper. A zone whose fill is missing or stale is measured by its outline, which says how close its fill may
+/// come: a note names it.
+fn over_the_surface(
+    cx: &Ctx,
+    layout: &Layout,
+    isolation: &Isolation,
+    surface: &Surface,
+    domains: &BTreeMap<NetId, NetId>,
+) -> Vec<Finding> {
+    let required = cx.param(&META, DISTANCE) * NM_PER_MM;
+    let limits = Limits {
+        required,
+        slot: slot_from(cx.param(&META, SLOT), cx.param(&META, DISTANCE)) * NM_PER_MM,
+    };
+    let mut found = Found::default();
+    for side in Side::BOTH {
+        let items = items(cx, layout, domains, LayerRole::on(LayerKind::Copper, side));
+        search(
+            layout,
+            isolation,
+            surface,
+            &limits,
+            (side, &items),
+            &mut found,
+        );
+    }
+    let grounds = |barrier: Barrier| [barrier.0, barrier.1].map(|d| isolation.ground(cx, d));
+    for (barrier, nets) in &found.zones {
+        let names: Vec<&str> = nets
+            .iter()
+            .map(|n| cx.board().net(*n).name.as_str())
+            .collect();
+        let [one, two] = grounds(*barrier).map(|g| &cx.board().net(g).name);
+        cx.note(format!(
+            "LAY-14: zones on {} without a current fill have outlines closer than {} to copper across the barrier \
+             between {one} and {two}; fill the zones and save the board to have them measured",
+            and_list(&names),
+            cx.units().len(required.round() as i64)
+        ));
+    }
+    if !found.unknown.is_empty() {
+        let name = |net: NetId| cx.board().net(net).name.as_str();
+        let pairs: Vec<String> = found
+            .unknown
+            .iter()
+            .map(|[a, b]| format!("{} to {}", name(*a), name(*b)))
+            .collect();
+        cx.note(format!(
+            "LAY-14: the way along the surface is not judged everywhere for {}: too many holes and cutouts lie \
+             between their copper",
+            first_of(&pairs, PAIRS_MAX)
+        ));
+    }
+    let copper = closest(layout, &mut found);
+    let parts = found
+        .parts
+        .iter()
+        .map(|((barrier, f), place)| finding(cx, layout, grounds(*barrier), place, Some(*f)));
+    let copper = copper
+        .iter()
+        .map(|(barrier, place)| finding(cx, layout, grounds(*barrier), place, None));
+    parts.chain(copper).collect()
+}
+
 impl Check for Lay14 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// Across each isolation barrier, the closest pads, tracks, vias and zone fills of its two sides on the top and
-    /// the bottom, where they are closer than `distance`: a finding for each part whose own pads are, and one for the
-    /// rest of the copper. A zone whose fill is missing or stale is measured by its outline, which says how close its
-    /// fill may come: a note names it. Inner layers and pairs with a cutout between them are not judged.
+    /// The copper on the two sides of each isolation barrier, over the surface when the project sets `distance` and
+    /// inside the board; then the nets with a known voltage between them, and the nets of parts rated for a high one,
+    /// against the distances of IPC-2221.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
-        let required = cx.param(&META, "distance") * NM_PER_MM;
+        let surface = Surface::of(layout);
         let isolation = Isolation::of(cx);
-        let mut domains = domains(cx, &isolation);
-        let split = split(&isolation, &domains);
-        domains.retain(|_, domain| split.contains(domain));
-        let mut found = Found::default();
-        for side in SIDES {
-            let items = items(cx, layout, &domains, side);
-            search(layout, &isolation, side, &items, required, &mut found);
+        let all = domains(cx, &isolation);
+        let split = split(&isolation, &all);
+        let mut out = Vec::new();
+        if !split.is_empty() {
+            let mut sides = all.clone();
+            sides.retain(|_, domain| split.contains(domain));
+            if cx.config().sets(DISTANCE_KEY) {
+                out.extend(over_the_surface(cx, layout, &isolation, &surface, &sides));
+            } else {
+                cx.note(
+                    "LAY-14: the surface between the two sides of an isolation barrier is not judged: set `distance` \
+                     under `[checks.\"LAY-14\"]` in the project file to what the standard of the application asks for"
+                        .to_owned(),
+                );
+            }
+            out.extend(inside::findings(cx, layout, &isolation, &surface, &sides));
         }
-        let grounds = |barrier: Barrier| [barrier.0, barrier.1].map(|d| isolation.ground(cx, d));
-        for (barrier, nets) in &found.zones {
-            let names: Vec<&str> = nets
-                .iter()
-                .map(|n| cx.board().net(*n).name.as_str())
-                .collect();
-            let [one, two] = grounds(*barrier).map(|g| &cx.board().net(g).name);
-            cx.note(format!(
-                "LAY-14: zones on {} without a current fill have outlines closer than {} to copper across the barrier \
-                 between {one} and {two}; fill the zones and save the board to have them measured",
-                and_list(&names),
-                cx.units().len(required.round() as i64)
-            ));
-        }
-        let copper = closest(layout, &mut found);
-        let parts = found
-            .parts
-            .iter()
-            .map(|((barrier, f), place)| finding(cx, layout, grounds(*barrier), place, Some(*f)));
-        let copper = copper
-            .iter()
-            .map(|(barrier, place)| finding(cx, layout, grounds(*barrier), place, None));
-        parts.chain(copper).collect()
+        let sides = volts::Sides {
+            isolation: &isolation,
+            domains: &all,
+            split: !split.is_empty(),
+        };
+        out.extend(volts::findings(cx, layout, &surface, &sides));
+        out
     }
 }
 
@@ -522,9 +729,36 @@ mod tests {
     }
 
     #[test]
-    fn not_run_without_a_distance() {
+    fn a_wide_slot_counts_and_a_narrow_one_does_not() {
+        // The way round the slot of C2 is 6.5 mm long
+        let mut opts = with_project(SCHEMATIC);
+        opts.config.set_text("LAY-14.distance", "7.2").unwrap();
+        let found = fingerprints_with(&super::Lay14, SCHEMATIC, &opts);
+        assert!(found.contains(&"LAY-14:part C2".to_owned()), "{found:?}");
+        // With a slot that is too narrow to count the pads are 3.4 mm apart
+        opts.config.set_text("LAY-14.distance", "6").unwrap();
+        opts.config.set_text("LAY-14.slot", "1.5").unwrap();
+        let found = fingerprints_with(&super::Lay14, SCHEMATIC, &opts);
+        assert!(found.contains(&"LAY-14:part C2".to_owned()), "{found:?}");
+    }
+
+    #[test]
+    fn a_third_of_the_distance_counts_below_3_mm_alone() {
+        assert_eq!(super::slot_from(1.5, 4.0), 1.5);
+        assert_eq!(super::slot_from(1.5, 3.0), 1.5);
+        assert_eq!(super::slot_from(1.0, 2.4), 2.4 / 3.0);
+        assert_eq!(super::slot_from(0.25, 2.4), 0.25);
+    }
+
+    #[test]
+    fn the_surface_needs_a_distance() {
         let report = report_with(&super::Lay14, SCHEMATIC, &RunOptions::default());
-        assert!(report.findings.is_empty());
-        assert!(report.not_run().any(|n| n.check == "LAY-14"));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let noted = |n: &str| n.starts_with("LAY-14: the surface between the two sides");
+        assert!(
+            report.notes.iter().any(|n| noted(&n.message)),
+            "{:?}",
+            report.notes
+        );
     }
 }

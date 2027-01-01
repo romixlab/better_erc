@@ -1,0 +1,290 @@
+board lay-25_two_outputs
+fp C1 gfx F.CrtYd width 0.05 rect 123.05,108 124.95,112
+fp C1 lib Fixture:Pads value 1uF side front at 124,110 rot 0 path /1a2b0000-0000-4000-8000-000000000008 mount smd
+fp C1 text F.Fab 1uF at 124,110 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 124,107.23 size 1 stroke 0.15
+fp C2 gfx F.CrtYd width 0.05 rect 135.05,105 136.95,109
+fp C2 lib Fixture:Pads value 1uF side front at 136,107 rot 0 path /1a2b0000-0000-4000-8000-000000000011 mount smd
+fp C2 text F.Fab 1uF at 136,107 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 136,104.23 size 1 stroke 0.15
+fp C3 gfx F.CrtYd width 0.05 rect 135.05,112 136.95,116
+fp C3 lib Fixture:Pads value 1uF side front at 136,114 rot 0 path /1a2b0000-0000-4000-8000-000000000014 mount smd
+fp C3 text F.Fab 1uF at 136,114 size 1 stroke 0.15
+fp C3 text F.SilkS C3 at 136,111.23 size 1 stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 115.05,108 116.95,112
+fp J1 lib Fixture:Pads value Supply side front at 116,110 rot 0 path /1a2b0000-0000-4000-8000-000000000002 mount smd
+fp J1 text F.Fab Supply at 116,110 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 116,107.23 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 126.3,107.4 133.7,112.6
+fp U1 lib Fixture:Pads value "Dual LDO" side front at 130,110 rot 0 path /1a2b0000-0000-4000-8000-000000000005 mount smd
+fp U1 text F.Fab "Dual LDO" at 130,110 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 130,107.43 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 129.05,102 130.95,106
+fp U2 lib Fixture:Pads value Sensor side front at 130,104 rot 0 path /1a2b0000-0000-4000-8000-000000000017 mount smd
+fp U2 text F.Fab Sensor at 130,104 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 130,101.23 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 153.05,105 154.95,109
+fp U3 lib Fixture:Pads value Sensor side front at 154,107 rot 0 path /1a2b0000-0000-4000-8000-000000000020 mount smd
+fp U3 text F.Fab Sensor at 154,107 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 154,104.23 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 147.05,112 148.95,116
+fp U4 lib Fixture:Pads value Load side front at 148,114 rot 0 path /1a2b0000-0000-4000-8000-000000000023 mount smd
+fp U4 text F.Fab Load at 148,114 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 148,111.23 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 110,98 160,122
+label / local +1V8 at 48.26,30.48 net /+1V8
+label / local +1V8 at 147.32,21.59 net /+1V8
+label / local +1V8 at 238.76,21.59 net /+1V8
+label / local +3V3 at 48.26,27.94 net /+3V3
+label / local +3V3 at 116.84,21.59 net /+3V3
+label / local +3V3 at 177.8,21.59 net /+3V3
+label / local +3V3 at 208.28,21.59 net /+3V3
+label / local +5V at 25.4,21.59 net /+5V
+label / local +5V at 48.26,22.86 net /+5V
+label / local +5V at 86.36,21.59 net /+5V
+label / local GND at 25.4,29.21 net /GND
+label / local GND at 48.26,25.4 net /GND
+label / local GND at 86.36,29.21 net /GND
+label / local GND at 116.84,29.21 net /GND
+label / local GND at 147.32,29.21 net /GND
+label / local GND at 177.8,29.21 net /GND
+label / local GND at 208.28,29.21 net /GND
+label / local GND at 238.76,29.21 net /GND
+layer 0 F.Cu signal
+layer 1 In1.Cu power
+layer 2 In2.Cu power
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-25_two_outputs.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+1V8 class = Default @ sch lay-25_two_outputs.kicad_sch note "effective net class"
+net /+1V8 kind named
+net /+3V3 class = Default @ sch lay-25_two_outputs.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /+5V class = Default @ sch lay-25_two_outputs.kicad_sch note "effective net class"
+net /+5V kind named
+net /GND class = Default @ sch lay-25_two_outputs.kicad_sch note "effective net class"
+net /GND kind named
+pad C1 1 kind smd shape rect at 124,108.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V
+pad C1 2 kind smd shape rect at 124,111.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C2 1 kind smd shape rect at 136,105.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad C2 2 kind smd shape rect at 136,108.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C3 1 kind smd shape rect at 136,112.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+1V8
+pad C3 2 kind smd shape rect at 136,115.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J1 1 kind smd shape rect at 116,108.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V
+pad J1 2 kind smd shape rect at 116,111.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 1 kind smd shape rect at 127.3,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+5V
+pad U1 2 kind smd shape rect at 127.3,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 3 kind smd shape rect at 132.7,108.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U1 4 kind smd shape rect at 132.7,111.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+1V8
+pad U2 1 kind smd shape rect at 130,102.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 2 kind smd shape rect at 130,105.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 1 kind smd shape rect at 154,105.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U3 2 kind smd shape rect at 154,108.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 1 kind smd shape rect at 148,112.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+1V8
+pad U4 2 kind smd shape rect at 148,115.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+part C1 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part C1 field Value = 1uF @ sch lay-25_two_outputs.kicad_sch
+part C1 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part C1 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part C1 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000008 line 85 at 86.36,25.4 rot 0
+part C1 value = qty 0.000001 F @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part C2 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part C2 field Value = 1uF @ sch lay-25_two_outputs.kicad_sch
+part C2 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part C2 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part C2 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000011 line 94 at 116.84,25.4 rot 0
+part C2 value = qty 0.000001 F @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part C3 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part C3 field Value = 1uF @ sch lay-25_two_outputs.kicad_sch
+part C3 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part C3 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part C3 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part C3 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000014 line 103 at 147.32,25.4 rot 0
+part C3 value = qty 0.000001 F @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part J1 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part J1 field Value = Supply @ sch lay-25_two_outputs.kicad_sch
+part J1 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part J1 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part J1 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000002 line 63 at 25.4,25.4 rot 0
+part J1 value = text Supply @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part U1 field Value = "Dual LDO" @ sch lay-25_two_outputs.kicad_sch
+part U1 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part U1 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part U1 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part U1 lib Regulator_Linear:Dual_LDO_Test sheet / symbol Regulator_Linear:Dual_LDO_Test
+part U1 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000005 line 72 at 55.88,25.4 rot 0
+part U1 value = text "Dual LDO" @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part U2 field Value = Sensor @ sch lay-25_two_outputs.kicad_sch
+part U2 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part U2 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part U2 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part U2 lib Fixture:Sensor sheet / symbol Fixture:Sensor
+part U2 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000017 line 112 at 177.8,25.4 rot 0
+part U2 value = text Sensor @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part U3 field Value = Sensor @ sch lay-25_two_outputs.kicad_sch
+part U3 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part U3 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part U3 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part U3 lib Fixture:Sensor sheet / symbol Fixture:Sensor
+part U3 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000020 line 121 at 208.28,25.4 rot 0
+part U3 value = text Sensor @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:Pads @ sch lay-25_two_outputs.kicad_sch
+part U4 field Value = Load @ sch lay-25_two_outputs.kicad_sch
+part U4 flag dnp = no @ sch lay-25_two_outputs.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-25_two_outputs.kicad_sch
+part U4 flag in_bom = yes @ sch lay-25_two_outputs.kicad_sch
+part U4 flag on_board = yes @ sch lay-25_two_outputs.kicad_sch
+part U4 lib Fixture:Load sheet / symbol Fixture:Load
+part U4 unit 1 sheet / uuid 1a2b0000-0000-4000-8000-000000000023 line 130 at 238.76,25.4 rot 0
+part U4 value = text Load @ sch lay-25_two_outputs.kicad_sch note "from the Value field"
+pcbnet /+1V8
+pcbnet /+3V3
+pcbnet /+5V
+pcbnet /GND
+pin C1 1 name "" unit 1 net /+5V
+pin C1 1 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin C1 2 name "" unit 1 net /GND
+pin C1 2 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin C2 1 name "" unit 1 net /+3V3
+pin C2 1 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin C2 2 name "" unit 1 net /GND
+pin C2 2 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin C3 1 name "" unit 1 net /+1V8
+pin C3 1 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin C3 2 name "" unit 1 net /GND
+pin C3 2 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+5V
+pin J1 1 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-25_two_outputs.kicad_sch
+pin U1 1 name VIN unit 1 net /+5V
+pin U1 1 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U1 3 name VOUT1 unit 1 net /+3V3
+pin U1 3 type = power_out @ sch lay-25_two_outputs.kicad_sch
+pin U1 4 name VOUT2 unit 1 net /+1V8
+pin U1 4 type = power_out @ sch lay-25_two_outputs.kicad_sch
+pin U2 1 name VDD unit 1 net /+3V3
+pin U2 1 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U3 1 name VDD unit 1 net /+3V3
+pin U3 1 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U4 1 name VDD unit 1 net /+1V8
+pin U4 1 type = power_in @ sch lay-25_two_outputs.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch lay-25_two_outputs.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-25_two_outputs.kicad_sch uuid /
+source file lay-25_two_outputs.kicad_pcb
+source file lay-25_two_outputs.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.3
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Fixture:Load description "Integrated circuit"
+symbol Fixture:Load field Description "Integrated circuit"
+symbol Fixture:Load field Reference U
+symbol Fixture:Load field Value Load
+symbol Fixture:Load hash 160e624d589acf01
+symbol Fixture:Load pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:Load pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:Load units 1
+symbol Fixture:Sensor description "Digital temperature sensor"
+symbol Fixture:Sensor field Description "Digital temperature sensor"
+symbol Fixture:Sensor field Reference U
+symbol Fixture:Sensor field Value Sensor
+symbol Fixture:Sensor hash 92154a5e73447311
+symbol Fixture:Sensor pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:Sensor pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:Sensor units 1
+symbol Regulator_Linear:Dual_LDO_Test description "Dual low dropout regulator"
+symbol Regulator_Linear:Dual_LDO_Test field Description "Dual low dropout regulator"
+symbol Regulator_Linear:Dual_LDO_Test field Reference U
+symbol Regulator_Linear:Dual_LDO_Test field Value Dual_LDO_Test
+symbol Regulator_Linear:Dual_LDO_Test hash e74c9f9414543d3c
+symbol Regulator_Linear:Dual_LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:Dual_LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:Dual_LDO_Test pin 3 unit 1 body 1 name VOUT1 type power_out style line
+symbol Regulator_Linear:Dual_LDO_Test pin 4 unit 1 body 1 name VOUT2 type power_out style line
+symbol Regulator_Linear:Dual_LDO_Test units 1
+track F.Cu 116,108.73 124,108.73 width 1 net /+5V
+track F.Cu 116,111.27 116,112.77 width 0.5 net /GND
+track F.Cu 124,108.73 127.3,108.73 width 0.6 net /+5V
+track F.Cu 124,111.27 124,112.77 width 0.5 net /GND
+track F.Cu 127.3,111.27 127.3,112.77 width 0.5 net /GND
+track F.Cu 130,105.27 130,106.77 width 0.5 net /GND
+track F.Cu 132.7,102.73 130,102.73 width 0.5 net /+3V3
+track F.Cu 132.7,105.73 132.7,102.73 width 0.5 net /+3V3
+track F.Cu 132.7,105.73 154,105.73 width 0.5 net /+3V3
+track F.Cu 132.7,108.73 132.7,105.73 width 0.5 net /+3V3
+track F.Cu 132.7,111.27 132.7,112.73 width 0.5 net /+1V8
+track F.Cu 132.7,112.73 148,112.73 width 0.5 net /+1V8
+track F.Cu 136,108.27 136,109.77 width 0.5 net /GND
+track F.Cu 136,115.27 136,116.77 width 0.5 net /GND
+track F.Cu 148,115.27 148,116.77 width 0.5 net /GND
+track F.Cu 154,108.27 154,109.77 width 0.5 net /GND
+via at 116,112.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 124,112.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 127.3,112.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 130,106.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 136,109.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 136,116.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 148,116.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 154,109.77 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+zone net /GND layers In1.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill In1.Cu 4 111,99 159,99 159,121 111,121 outline 111,99 159,99 159,121 111,121

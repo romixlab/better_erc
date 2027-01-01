@@ -1,0 +1,240 @@
+# What better_erc finds on lay-42_clock_beside_cable.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-42_clock_beside_cable"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1", "part X2", "part X3", "part X4", "part X5", "part X6"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J1", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SIG_B", "pin J4.2", "pin U6.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SIG_C", "pin J5.2", "pin U10.2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN", "net /VIN_FUSED"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN_RAW"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X2.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X3.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X4.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X5.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X6.1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net /VIN", "net /VIN_FUSED", "part FB1"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SIG_A_F", "pin U4.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SIG_B", "pin U6.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SIG_C", "pin U10.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-42_clock_beside_cable"]
+
+[[finding]]
+check = "LAY-27"
+subjects = ["net /CLK_BACK"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-27"
+subjects = ["net /CLK_UNDER"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_IN", "part J1"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_UNDER", "part J5"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_USB", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part F1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part FB1", "part FB2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part X1", "part X2", "part X3", "part X4", "part X5", "part X6"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part X1", "part X2", "part X3", "part X4", "part X5", "part X6"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J7.2"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-42_clock_beside_cable"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN_FUSED"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN_RAW"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_AWAY"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_BACK"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_IN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_INSIDE"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_UNDER"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_USB"]
+
+[[finding]]
+check = "USB-12"
+subjects = ["part J2", "pin U2.2"]

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="163.40mm" height="72.19mm" viewBox="2094 3087 16340 7219" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#211414;stroke:none}.b{fill:none;stroke:#F24C44;stroke-width:25.4}.c{fill:none;stroke:#E8C452;stroke-width:15.24}.d{fill:#ECECEC}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:#ECECEC;text-anchor:middle}.g{fill:#D0D0D0;text-anchor:middle}.h{fill:#ECECEC;text-anchor:end}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="d">Pin_1</text>
+<text x="-110" y="-36" class="e">1</text>
+</g>
+</g>
+</defs>
+<g class="a">
+<path d="M16764 9144h1270v762h-1270z"/>
+<path d="M3556 4064h1270v762h-1270z"/>
+<path d="M3556 9144h1270v762h-1270z"/>
+<path d="M10160 4064h1270v762h-1270z"/>
+<path d="M16764 4064h1270v762h-1270z"/>
+<path d="M10160 8890h1270v1016h-1270z"/>
+</g>
+<path class="b" d="M16764 9144h1270v762h-1270zM3556 4064h1270v762h-1270zm0 5080h1270v762h-1270zM10160 4064h1270v762h-1270zm6604 0h1270v762h-1270zM10160 8890h1270v1016h-1270z"/>
+<path class="c" d="M16764 9652h-254M3556 4572h-254m254 5080h-254M10160 4572h-254m6858 0h-254M10160 9144h-254m254 254h-254m254 254h-254"/>
+<path class="i" d="M16510 9398h-254M9906 9652h-254m6858 0h-254M3302 9398h-254m6858 0h-254m254-254h-254M3302 9652h-254M16510 4572h-254m254-254h-254M9906 4572h-254m254-254h-254M3302 4572h-254m254-254h-254"/>
+<use href="#a" x="16764" y="9398"/>
+<use href="#a" x="3556" y="4318"/>
+<use href="#a" x="3556" y="9398"/>
+<use href="#a" x="10160" y="4318"/>
+<use href="#a" x="16764" y="4318"/>
+<g transform="scale(1.15 1)">
+<text x="14622" y="9716" class="d">Pin_2</text>
+<text x="14467" y="9616" class="e">2</text>
+<text x="15019" y="8700" class="f">J5</text>
+<text x="15019" y="8954" class="g">Signal</text>
+<text x="3137" y="4636" class="d">Pin_2</text>
+<text x="2982" y="4536" class="e">2</text>
+<text x="3534" y="3620" class="f">J1</text>
+<text x="3534" y="3874" class="g">Signal</text>
+<text x="3137" y="9716" class="d">Pin_2</text>
+<text x="2982" y="9616" class="e">2</text>
+<text x="3534" y="8700" class="f">J4</text>
+<text x="3534" y="8954" class="g">Power</text>
+<text x="8879" y="4636" class="d">Pin_2</text>
+<text x="8724" y="4536" class="e">2</text>
+<text x="9277" y="3620" class="f">J2</text>
+<text x="9277" y="3874" class="g">Signal</text>
+<text x="14622" y="4636" class="d">Pin_2</text>
+<text x="14467" y="4536" class="e">2</text>
+<text x="15019" y="3620" class="f">J3</text>
+<text x="15019" y="3874" class="g">Power</text>
+<text x="8879" y="9208" class="d">VM</text>
+<text x="8724" y="9108" class="e">1</text>
+<text x="8879" y="9462" class="d">VAUX</text>
+<text x="8724" y="9362" class="e">2</text>
+<text x="8879" y="9716" class="d">GND</text>
+<text x="8724" y="9616" class="e">3</text>
+<text x="9277" y="8446" class="f">U1</text>
+<text x="9277" y="8700" class="g">Driver</text>
+<text x="8393" y="9109" class="h">VMAIN</text>
+<text x="8393" y="9363" class="h">VAUX</text>
+<text x="8393" y="9617" class="h">GND</text>
+<text x="2650" y="9363" class="h">VMAIN</text>
+<text x="2650" y="4537" class="h">GND</text>
+<text x="2650" y="9617" class="h">GND</text>
+<text x="14136" y="4283" class="h">VAUX</text>
+<text x="14136" y="9617" class="h">GND</text>
+<text x="14136" y="4537" class="h">GND</text>
+<text x="8393" y="4283" class="h">SIG</text>
+<text x="14136" y="9363" class="h">SIG</text>
+<text x="8393" y="4537" class="h">GND</text>
+<text x="2650" y="4283" class="h">SIG</text>
+</g>
+</svg>

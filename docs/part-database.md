@@ -54,7 +54,7 @@ Each `[[part]]` table is an entry. Only `name` is always required, and no two en
 
 A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](checks/lib/lib-11.md) compares it with the symbol.
 
-All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds. Ratings of P-channel MOSFETs are magnitudes, without a sign.
+All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds, metres. Ratings of P-channel MOSFETs are magnitudes, without a sign.
 
 ### The source of each value
 
@@ -77,6 +77,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `adc_sample_cap` | F | | The sampling capacitance of an MCU's ADC |
 | `adc_source_ohms` | Ω | `max` | The highest source resistance that an MCU's ADC converts at 12 bits, with its longest sampling time. Where silicon revisions differ, the lowest, with the revision in `doc` |
 | `ambient_range` | °C | | The ambient temperatures that a part is specified for, as `min` and `max`. Leave it out if the datasheet limits only the junction |
+| `body_length` | m | | The longer side of the body seen from above, without leads, from the mechanical drawing: `min` and `max` in metres, 2.8e-3 for 2.8 mm. Needed where the package name does not state the size, as for SOT-23 |
+| `body_width` | m | | The shorter side of the same body |
 | `bus_short_current` | A | `max` | The highest steady current that a CAN or RS-485 transceiver drives into a bus line shorted to a supply (IOS), as a magnitude. For CAN, the figure of the dominant state |
 | `cap_load` | F | | A crystal's specified load capacitance |
 | `cap_load_max` | F | `max` | The load capacitance that an amplifier's output is stable with |
@@ -193,6 +195,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reverse_recovery` | s | | A diode's reverse recovery time |
 | `reverse_voltage_max` | V | `max` | The reverse voltage that a diode or an LED is rated for: the DC rating if the datasheet also gives a higher peak rating |
 | `ripple_ratio` | | | The recommended peak-to-peak ripple current of the inductor, as a fraction of `iout_max` |
+| `rise_time` | s | | How long the edge of a clock part's output takes, as `typ`: 1e-9 for 1 ns. Name the thresholds and the supply voltage in `doc`, such as 20 % to 80 % at 3.3 V. [LAY-43](checks/lay/lay-43.md), [LAY-44](checks/lay/lay-44.md), and [LAY-45](checks/lay/lay-45.md) compare track lengths with it |
 | `soft_start_time` | s | | The time that a regulator takes to raise its output at start-up: 1e-3 for 1 ms. Leave it out if a capacitor on the board sets it |
 | `sparkover` | V | `min` | The voltage at which a gas discharge tube fires when the voltage rises slowly (100 V/s): the DC sparkover voltage with its tolerance |
 | `standoff` | V | `max` | The reverse stand-off voltage of a TVS |
@@ -201,6 +204,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `supply_current_sleep` | A |  | The same while the part sleeps, stands by or is shut down. Name the mode in `doc`; with several modes, take the one that the part is meant to wait in |
 | `switch_current_max` | A | `max` | The continuous drain or collector current that a transistor is rated for, as a magnitude: the highest steady-state figure at 25 °C if the datasheet gives several, with its condition in `doc` |
 | `switch_limit` | A | | The current at which a converter turns its own switch off in each cycle, at 25 °C or over temperature as the datasheet gives it. Leave it out for a controller, whose sense resistor sets the limit |
+| `switch_ohms_high` | Ω | | The on-resistance at 25 °C of the switch that a converter has inside between its switch node and the higher voltage: the input of a buck, the output of a boost. Leave it out for a controller and where a diode does this |
+| `switch_ohms_low` | Ω | | The same of the switch to ground |
 | `theta_ja` | °C/W | `max` | The thermal resistance from junction to ambient of a regulator or MOSFET in its package, usually a figure of a variant. `doc` names the package and the board it was measured on |
 | `tripped_ohms` | Ω | `max` | The highest resistance of a resettable fuse after it has tripped once and cooled down (R1max) |
 | `ts_resistor` | Ω | | The fixed resistor to ground that replaces the thermistor on a charger's temperature input (TS), as `typ`. `min` and `max`: the resistances that the charger still reads as a battery in its temperature range |

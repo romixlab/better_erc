@@ -1,20 +1,23 @@
 //! `LAY-16` Trace width below the current it carries
 
 use super::NM_PER_MM;
-use super::lay_16_copper::{BoardCopper, NetCopper, Run};
 use super::lay_16_flow::{Network, carry};
+use crate::finding::FindingBuilder;
 use crate::losses::{Stated, about, assumed, net_current, series_current};
 use crate::meta::*;
-use crate::text::{designators, first_of};
+use crate::text::{and_list, designators, first_of};
 use crate::{Ctx, Finding};
+use erc_analysis::board::graph::{BoardCopper, NetCopper, Node, Run};
+use erc_analysis::board::neck::Neck;
 use erc_analysis::feed::{MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::class::DiodeKind;
-use erc_model::layout::{Layout, Track};
+use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Track, Via};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
+use std::f64::consts::PI;
 
 pub struct Lay16;
 
@@ -32,6 +35,10 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
         Need::Project("nets.current"),
     ],
     overlaps: &[],
@@ -57,6 +64,13 @@ static META: CheckMeta = CheckMeta {
             doc: "a narrow stretch shorter than this is not judged: the wider copper at its ends cools it",
             choices: &[],
         },
+        Param {
+            name: "plating",
+            default: 20.0,
+            unit: "µm",
+            doc: "the thickness of the copper in the hole of a via",
+            choices: &[],
+        },
     ],
 };
 
@@ -78,11 +92,13 @@ struct Limits<'c, 'l> {
     rise: f64,
     /// Of layers that state none, nm
     thickness: f64,
+    /// Of the copper in a via, nm
+    plating: f64,
 }
 
 impl Limits<'_, '_> {
-    fn factor(&self, layer: &str) -> f64 {
-        let k = if matches!(layer, "F.Cu" | "B.Cu") {
+    fn factor(&self, layer: LayerRole) -> f64 {
+        let k = if layer.side().is_some() {
             OUTER_K
         } else {
             INNER_K
@@ -90,20 +106,36 @@ impl Limits<'_, '_> {
         k * self.rise.powf(RISE_EXPONENT)
     }
 
+    /// The current of copper this wide on a layer, A
+    fn of_width(&self, layer: LayerRole, width: f64) -> f64 {
+        let area = width * self.thickness(layer) / (NM_PER_MIL * NM_PER_MIL);
+        self.factor(layer) * area.powf(AREA_EXPONENT)
+    }
+
+    /// The current that the barrel of a via carries from one layer to another, A: its ring of copper as a conductor
+    /// inside the board. One filled through may be full of copper, and one without a drill is not stated: no limit.
+    fn barrel(&self, via: &Via) -> f64 {
+        if via.drill <= 0 || via.cover.filled == Some(true) {
+            return f64::INFINITY;
+        }
+        let ring = PI * self.plating * (via.drill as f64 + self.plating);
+        let area = ring / (NM_PER_MIL * NM_PER_MIL);
+        INNER_K * self.rise.powf(RISE_EXPONENT) * area.powf(AREA_EXPONENT)
+    }
+
     /// The thickness of a layer's copper, nm
-    fn thickness(&self, layer: &str) -> f64 {
+    fn thickness(&self, layer: LayerRole) -> f64 {
         let stated = self.copper.thickness(layer);
         stated.map_or(self.thickness, |nm| nm as f64)
     }
 
     /// The current at which a track is `rise` warmer than the board, A
     fn amperes(&self, track: &Track) -> f64 {
-        let area = track.width as f64 * self.thickness(&track.layer) / (NM_PER_MIL * NM_PER_MIL);
-        self.factor(&track.layer) * area.powf(AREA_EXPONENT)
+        self.of_width(track.layer.role, track.width as f64)
     }
 
     /// The width that carries a current on a layer, nm
-    fn width(&self, layer: &str, amperes: f64) -> f64 {
+    fn width(&self, layer: LayerRole, amperes: f64) -> f64 {
         let area = (amperes / self.factor(layer)).powf(1.0 / AREA_EXPONENT);
         area * NM_PER_MIL * NM_PER_MIL / self.thickness(layer)
     }
@@ -205,7 +237,7 @@ fn sides(cx: &Ctx, net: NetId, copper: &NetCopper) -> Option<Sides> {
         if !cx.fitted(part) || takes_none(cx, pin) {
             continue;
         }
-        let nodes = copper.of_pin(cx, pin);
+        let nodes = copper.of_pin(cx.board(), pin);
         if nodes.is_empty() {
             return None;
         }
@@ -232,16 +264,20 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
         return None;
     }
     let of_net = limits.copper.net(net)?;
-    let sides = sides(cx, net, &of_net)?;
+    let sides = sides(cx, net, of_net)?;
     let sinks: BTreeSet<usize> = sides.loads.iter().flat_map(|(_, n)| n).copied().collect();
     let network = Network {
-        copper: &of_net,
+        board: limits.copper,
+        copper: of_net,
         from: &sides.sources,
         to: &sinks,
         needed: stated.amperes,
         neck: cx.param(&META, "neck") * NM_PER_MM,
     };
-    let cut = carry(&network, &|run: &Run| limits.amperes(run.track))?;
+    let barrel = |via: &Via| limits.barrel(via);
+    let Some(cut) = carry(&network, &|run: &Run| limits.amperes(run.track), &barrel) else {
+        return narrow_pour(cx, layout, limits, &network, net, &stated, &sides);
+    };
     let mut narrow: Vec<usize> = cut.links;
     narrow.sort_by_key(|i| of_net.links[*i].run.map_or(0, |r| r.track.width));
     let behind = sides
@@ -260,10 +296,86 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
             from: sides.from,
             behind,
             carries: cut.amperes,
-            copper: &of_net,
+            copper: of_net,
             links: narrow,
+            vias: cut.vias,
         },
     ))
+}
+
+/// The worst narrow place in a pour that the whole current passes
+fn narrow_pour<'l>(
+    cx: &Ctx,
+    layout: &Layout,
+    limits: &Limits<'_, 'l>,
+    network: &Network<'_, 'l>,
+    net: NetId,
+    stated: &Stated,
+    sides: &Sides,
+) -> Option<Finding> {
+    let (board, copper) = (limits.copper, network.copper);
+    let mut worst: Option<(f64, Neck)> = None;
+    for (node, what) in copper.nodes.iter().enumerate() {
+        let Node::Pour(pour) = *what else {
+            continue;
+        };
+        if !board.pours[pour].filled {
+            continue;
+        }
+        let Some(through) = board.through_pour(copper, node, network.from, network.to) else {
+            continue;
+        };
+        let needed = limits.width(board.pours[pour].layer.role, network.needed);
+        let Some(neck) = board.neck(copper, node, &through, needed, network.neck) else {
+            continue;
+        };
+        let ways = neck.ways.iter();
+        let carries: f64 = ways.map(|(w, _)| limits.of_width(neck.layer, *w)).sum();
+        if carries < network.needed && worst.as_ref().is_none_or(|(least, _)| carries < *least) {
+            worst = Some((carries, neck));
+        }
+    }
+    let (carries, neck) = worst?;
+    let (b, u) = (cx.board(), cx.units());
+    let layer = layout.copper().into_iter().find(|l| l.role == neck.layer)?;
+    let len = |nm: f64| u.len((nm / 1e5).round() as i64 * 100_000);
+    let places = neck.ways.iter().map(|(width, at)| {
+        let place = u.xy(at.x, at.y);
+        format!("about {} at {place}", len(*width))
+    });
+    let places = first_of(&places.collect::<Vec<_>>(), NAMED_MAX);
+    let behind: BTreeSet<PartId> = sides.loads.iter().map(|(p, _)| b.pin(*p).part).collect();
+    let loads: Vec<String> = behind.iter().map(|p| designators(cx, [*p])).collect();
+    let (name, from) = (&b.net(net).name, &b.part(sides.from).designator);
+    let source = Provenance::Board {
+        file: layout.file.clone(),
+    };
+    let f = cx
+        .finding(&META)
+        .net(net)
+        .related_parts([sides.from])
+        .related_parts(behind.iter().copied())
+        .message(format!(
+            "{name} carries up to {}, but between {from} and {} its pour on {layer} narrows to {places}, which carries only {} when {} °C warmer than the board",
+            format_si(stated.amperes, Unit::Ampere),
+            first_of(&loads, NAMED_MAX),
+            about(carries, Unit::Ampere),
+            limits.rise,
+        ))
+        .fact("pour width", places, source);
+    let f = limits
+        .state(cx, f, Some(&layer), false)
+        .input("carries", format!("{carries:.1}"));
+    let needed = limits.width(neck.layer, network.needed);
+    Some(
+        stated
+            .state(cx, f)
+            .fix(format!(
+                "make the pour {} wide there, or add copper on another layer with vias on both sides of the place",
+                len(needed)
+            ))
+            .build(),
+    )
 }
 
 /// The tracks that are together too narrow for the current of a net
@@ -276,6 +388,8 @@ struct Narrow<'c, 'l> {
     carries: f64,
     copper: &'c NetCopper<'l>,
     links: Vec<usize>,
+    /// By index in the layout
+    vias: BTreeSet<usize>,
 }
 
 fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Finding {
@@ -298,16 +412,33 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
             Some((track, text))
         })
         .collect();
-    let names: Vec<&str> = runs.iter().map(|(_, text)| text.as_str()).collect();
-    let layer = runs.first().map_or("F.Cu", |(t, _)| t.layer.as_str());
-    let needed = limits.width(layer, narrow.stated.amperes);
+    let tracks: Vec<&str> = runs.iter().map(|(_, text)| text.as_str()).collect();
+    let vias: Vec<&Via> = narrow.vias.iter().map(|i| &layout.vias[*i]).collect();
+    let holes: Vec<String> = vias
+        .iter()
+        .map(|v| format!("{} at {}", u.len(v.drill), u.xy(v.at.x, v.at.y)))
+        .collect();
+    let mut what = Vec::new();
+    match tracks.len() {
+        0 => {}
+        1 => what.push(format!("a track {}", tracks[0])),
+        _ => what.push(format!("tracks {}", first_of(&tracks, NAMED_MAX))),
+    }
+    match holes.len() {
+        0 => {}
+        1 => what.push(format!("a via with a hole of {}", holes[0])),
+        n => what.push(format!(
+            "{n} vias with holes of {}",
+            first_of(&holes, NAMED_MAX)
+        )),
+    }
+    let carry = if runs.len() + vias.len() == 1 {
+        "carries"
+    } else {
+        "together carry"
+    };
     let source = Provenance::Board {
         file: layout.file.clone(),
-    };
-    let (tracks, carry) = if runs.len() == 1 {
-        ("a track", "carries")
-    } else {
-        ("tracks", "together carry")
     };
     let name = &b.net(narrow.net).name;
     let loads: Vec<String> = narrow
@@ -315,52 +446,82 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         .iter()
         .map(|p| designators(cx, [*p]))
         .collect();
-    let thickness = if limits.copper.thickness(layer).is_some() {
-        source.clone()
-    } else {
-        assumed(cx, &META, "copper")
-    };
-    let f = cx
+    let mut f = cx
         .finding(&META)
         .net(narrow.net)
         .related_parts([narrow.from])
         .related_parts(narrow.behind.iter().copied())
         .message(format!(
-            "{name} carries up to {}, but between {} and {} it runs through {tracks} {}, which {carry} only {} when {} °C warmer than the board",
+            "{name} carries up to {}, but between {} and {} it runs through {}, which {carry} only {} when {} °C warmer than the board",
             format_si(narrow.stated.amperes, Unit::Ampere),
             b.part(narrow.from).designator,
             first_of(&loads, NAMED_MAX),
-            first_of(&names, NAMED_MAX),
+            and_list(&what),
             about(narrow.carries, Unit::Ampere),
             limits.rise,
-        ))
-        .fact("track widths", first_of(&names, NAMED_MAX), source)
-        .fact(
-            format!("{layer} copper thickness"),
-            format!("{} µm", limits.thickness(layer) / NM_PER_UM),
-            thickness,
-        )
-        .fact(
+        ));
+    let mut fixes = Vec::new();
+    let layer = runs.first().map(|(t, _)| t.layer.clone());
+    if let Some(layer) = &layer {
+        let needed = limits.width(layer.role, narrow.stated.amperes);
+        f = f.fact("track widths", first_of(&tracks, NAMED_MAX), source.clone());
+        fixes.push(format!(
+            "a pour, or a track {} wide on {layer}, along the whole way",
+            len(needed)
+        ));
+    }
+    if let Some(via) = vias.iter().min_by_key(|v| v.drill) {
+        let count = (narrow.stated.amperes / limits.barrel(via)).ceil();
+        f = f.fact("via holes", first_of(&holes, NAMED_MAX), source);
+        fixes.push(format!(
+            "{count} vias with a hole of {} side by side where the current changes layers",
+            u.len(via.drill)
+        ));
+    }
+    let f = limits
+        .state(cx, f, layer.as_ref(), !vias.is_empty())
+        .input("carries", format!("{:.2}", narrow.carries));
+    narrow.stated.state(cx, f).fix(fixes.join("; ")).build()
+}
+
+impl Limits<'_, '_> {
+    /// Adds what the currents were worked out from: for copper on a layer, and for vias
+    fn state<'f, 'a>(
+        &self,
+        cx: &Ctx,
+        mut f: FindingBuilder<'f, 'a>,
+        layer: Option<&Layer>,
+        vias: bool,
+    ) -> FindingBuilder<'f, 'a> {
+        let um = |nm: f64| format!("{} µm", nm / NM_PER_UM);
+        if let Some(layer) = layer {
+            let thickness = if self.copper.thickness(layer.role).is_some() {
+                Provenance::Board {
+                    file: self.copper.layout().file.clone(),
+                }
+            } else {
+                assumed(cx, &META, "copper")
+            };
+            let name = format!("{layer} copper thickness");
+            f = f.fact(name, um(self.thickness(layer.role)), thickness);
+        }
+        if vias {
+            let source = assumed(cx, &META, "plating");
+            f = f.fact("copper in the holes", um(self.plating), source);
+        }
+        f.fact(
             "temperature rise",
-            format!("{} °C", limits.rise),
+            format!("{} °C", self.rise),
             cx.param_source(&META, "rise"),
         )
         .fact(
-            "current of a track",
+            "current of the copper",
             "I = k · ΔT^0.44 · A^0.725",
             Provenance::Derived {
                 rule: "the formula of the IPC-2221 charts".to_owned(),
             },
         )
-        .input("carries", format!("{:.2}", narrow.carries));
-    narrow
-        .stated
-        .state(cx, f)
-        .fix(format!(
-            "a pour, or a track {} wide on {layer}, along the whole way",
-            len(needed)
-        ))
-        .build()
+    }
 }
 
 impl Check for Lay16 {
@@ -369,21 +530,22 @@ impl Check for Lay16 {
     }
 
     /// The nets with a stated current of their own and one supply on them: the most that the copper between the pads
-    /// of the supply and those of all loads together can carry. Zone fills, vias and pads limit nothing, nor does a
-    /// narrow stretch shorter than `neck`. A net with a load that no copper reaches yet is not judged.
+    /// of the supply and those of all loads together can carry. A via limits what changes layers in it. A zone fill
+    /// limits what has no other way than through it. Pads limit nothing, nor does a narrow stretch shorter than
+    /// `neck`. A net with a load that no copper reaches yet is not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let Some(layout) = cx.board().layout.as_ref() else {
+        let (Some(layout), Some(copper)) = (cx.board().layout.as_ref(), cx.copper()) else {
             return Vec::new();
         };
         // Notes the zones whose fill is missing or stale
         cx.pours();
-        let copper = BoardCopper::of(layout);
         let limits = Limits {
-            copper: &copper,
+            copper,
             rise: cx.param(&META, "rise"),
             thickness: cx.param(&META, "copper") * NM_PER_UM,
+            plating: cx.param(&META, "plating") * NM_PER_UM,
         };
-        if limits.rise <= 0.0 || limits.thickness <= 0.0 {
+        if limits.rise <= 0.0 || limits.thickness <= 0.0 || limits.plating <= 0.0 {
             return Vec::new();
         }
         (0..cx.board().nets.len())
@@ -428,5 +590,19 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    // Nets of 3 A. /+5V_A changes layers through one via of 0.3 mm, /+5V_C passes a waist of 0.5 mm by 8 mm in its pour.
+    // Right: /+5V_B with four vias, /+5V_D with a waist 1 mm long, and /+5V_F with a via to a capacitor only. Not
+    // judged: /+5V_E, whose pour on the other side shares the current.
+    #[test]
+    fn vias_and_pours_too_narrow() {
+        const SHEET: &str = "lay-16_vias_and_pours";
+        let found = fingerprints_with(&super::Lay16, SHEET, &with_project(SHEET));
+        assert_eq!(found, ["LAY-16:net /+5V_A", "LAY-16:net /+5V_C"]);
+        let mut opts = with_project(SHEET);
+        opts.config.set("LAY-16.plating", 80.0).unwrap();
+        let found = fingerprints_with(&super::Lay16, SHEET, &opts);
+        assert_eq!(found, ["LAY-16:net /+5V_C"], "thicker copper in the via");
     }
 }

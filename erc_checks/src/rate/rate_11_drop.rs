@@ -3,7 +3,9 @@
 
 use crate::Ctx;
 use crate::finding::FindingBuilder;
-use crate::losses::{Stated, about, datasheet, output_current, series_current, switched_current};
+use crate::losses::{
+    Stated, about, datasheet, least_on_ohms, output_current, series_current, switched_current,
+};
 use erc_analysis::conduction::Element;
 use erc_analysis::power_tree::{ConverterKind, VoltageBy};
 use erc_model::passive::PassiveParam;
@@ -108,12 +110,7 @@ fn series(cx: &Ctx, part: PartId, net: NetId) -> Option<SeriesDrop> {
         }
         // The gate voltage is not looked at: the lowest of the guaranteed figures is the one that is never too high
         Element::Transistor { .. } => {
-            let figures = &cx.part_data().get(part)?.data.figures;
-            let (ohms, figure) = ["rds_on", "rds_on_4v5", "rds_on_10v"]
-                .iter()
-                .filter_map(|key| figures.get(*key))
-                .filter_map(|figure| Some((figure.max?, figure)))
-                .min_by(|a, b| a.0.total_cmp(&b.0))?;
+            let (ohms, figure) = least_on_ohms(cx, part)?;
             (ohms, datasheet(figure))
         }
         _ => return None,

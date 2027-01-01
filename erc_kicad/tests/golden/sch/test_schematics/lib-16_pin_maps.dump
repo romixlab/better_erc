@@ -1,20 +1,20 @@
 board lib-16_pin_maps
 fp U1 gfx F.CrtYd width 0.05 rect 97.5,98 102.5,102
 fp U1 lib Fixture:DFN-6 value LDO_DFN side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab LDO_DFN at 100,100 size 1
-fp U1 text F.SilkS U1 at 100,100 size 1
+fp U1 text F.Fab LDO_DFN at 100,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,100 size 1 stroke 0.15
 fp U2 gfx F.CrtYd width 0.05 rect 112.5,98 117.5,102
 fp U2 lib Fixture:DFN-5 value LDO_DFN side front at 115,100 rot 0 mount smd
-fp U2 text F.Fab LDO_DFN at 115,100 size 1
-fp U2 text F.SilkS U2 at 115,100 size 1
+fp U2 text F.Fab LDO_DFN at 115,100 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,100 size 1 stroke 0.15
 fp U3 gfx F.CrtYd width 0.05 rect 127.5,98 132.5,102
 fp U3 lib Fixture:SOT-4 value LDO_SOT side front at 130,100 rot 0 mount smd
-fp U3 text F.Fab LDO_SOT at 130,100 size 1
-fp U3 text F.SilkS U3 at 130,100 size 1
+fp U3 text F.Fab LDO_SOT at 130,100 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 130,100 size 1 stroke 0.15
 fp U4 gfx F.CrtYd width 0.05 rect 142.5,98 147.5,102
 fp U4 lib Fixture:SOT-4 value LDO_SOT side front at 145,100 rot 0 mount smd
-fp U4 text F.Fab LDO_SOT at 145,100 size 1
-fp U4 text F.SilkS U4 at 145,100 size 1
+fp U4 text F.Fab LDO_SOT at 145,100 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 145,100 size 1 stroke 0.15
 label / local EN at 43.18,50.8 net /EN
 label / local EN at 93.98,50.8 net /EN
 label / local EN at 144.78,50.8 net /EN
@@ -31,7 +31,7 @@ label / local VOUT at 43.18,55.88 net /VOUT
 label / local VOUT at 93.98,55.88 net /VOUT
 label / local VOUT at 144.78,55.88 net /VOUT
 label / local VOUT at 195.58,55.88 net /VOUT
-layout file lib-16_pin_maps.kicad_pcb
+layout file lib-16_pin_maps.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /EN class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
 net /EN kind named
 net /GND class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"

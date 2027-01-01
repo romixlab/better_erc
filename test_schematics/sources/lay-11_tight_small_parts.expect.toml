@@ -17,6 +17,11 @@ check = "LAY-11"
 subjects = ["board lay-11_tight_small_parts"]
 
 [[finding]]
+check = "LAY-23"
+subjects = ["board lay-11_tight_small_parts"]
+confidence = "candidate"
+
+[[finding]]
 check = "LIB-12"
 subjects = ["part C1", "part C2"]
 

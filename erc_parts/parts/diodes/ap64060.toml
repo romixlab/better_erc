@@ -18,6 +18,8 @@ on_time_min = { typ = 60e-9, doc = "DS44123 p. 5" }
 inductance = { min = 4.7e-6, max = 33e-6, doc = "DS44123 p. 13" }
 uvlo_hysteresis = { typ = 0.44, doc = "DS44123 p. 5" }
 enable_hysteresis = { typ = 0.11, doc = "DS44123 p. 5, 1.21 V rising less 1.10 V falling" }
+switch_ohms_high = { typ = 0.6, doc = "DS44123 p. 6" }
+switch_ohms_low = { typ = 0.3, doc = "DS44123 p. 6" }
 
 [[part.pin]]
 names = ["EN"]

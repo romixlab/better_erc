@@ -95,6 +95,17 @@ impl Units {
         format!("{} {}", self.value(nm), self.name())
     }
 
+    /// A length to a tenth of a micrometre, for limits and widths that two decimals of a millimetre would round to
+    /// another figure: `0.1016 mm`, `4 mil`, `0.004 in`
+    pub fn fine_len(self, nm: i64) -> String {
+        let value = match self {
+            Units::Mm => (nm as f64 / 100.0).round() / 10_000.0,
+            Units::Mil => self.value(nm),
+            Units::Inch => (nm as f64 / NM_PER_INCH * 100_000.0).round() / 100_000.0,
+        };
+        format!("{value} {}", self.name())
+    }
+
     /// A length as a bare number, for a second length right after one written with [`Units::len`]
     /// (`1 mm apart, less than 2`)
     pub fn num(self, nm: i64) -> String {
@@ -162,6 +173,14 @@ mod tests {
         let u = Units::Inch;
         assert_eq!(u.len(150_000), "0.0059 in");
         assert_eq!(u.xy(12_700_000, 25_400_000), "x 0.5 y 1 in");
+    }
+
+    #[test]
+    fn a_fine_length_keeps_the_figure_of_a_limit() {
+        assert_eq!(Units::Mm.fine_len(101_600), "0.1016 mm");
+        assert_eq!(Units::Mm.fine_len(500_000), "0.5 mm");
+        assert_eq!(Units::Mil.fine_len(101_600), "4 mil");
+        assert_eq!(Units::Inch.fine_len(127_000), "0.005 in");
     }
 
     #[test]

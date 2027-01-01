@@ -43,6 +43,7 @@
 
 pub mod access;
 pub mod analog;
+pub mod board;
 pub mod bundle;
 pub mod buses;
 pub mod calc;
@@ -56,6 +57,7 @@ pub mod default_state;
 pub mod divider;
 pub mod drawing;
 pub mod fab_list;
+pub mod fast;
 pub mod feed;
 pub mod fixed_output;
 pub mod graph;

@@ -18,6 +18,7 @@ duty_max = { max = 0.96, doc = "SNVSA49B table 6.5 p. 5" }
 ripple_ratio = { max = 0.4, doc = "SNVSA49B p. 11" }
 supply_current = { typ = 2.8e-05, doc = "SNVSA49B table 6.5 p. 5, Eco-mode, no load, not switching, 12 V" }
 supply_current_sleep = { typ = 1e-06, max = 3e-06, doc = "SNVSA49B table 6.5 p. 5, disabled" }
+switch_ohms_high = { typ = 0.9, doc = "SNVSA49B table 6.5 p. 5" }
 
 [[part.pin]]
 names = ["SHDN"]

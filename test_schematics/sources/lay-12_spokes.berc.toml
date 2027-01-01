@@ -1,0 +1,7 @@
+[nets."/VMAIN"]
+voltage = 12
+current = "8 A"
+
+[nets."/VAUX"]
+voltage = 5
+current = "1 A"

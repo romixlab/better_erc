@@ -25,6 +25,14 @@ check = "CONN-4"
 subjects = ["part J8"]
 
 [[finding]]
+check = "CONN-5"
+subjects = ["net /HDMI1_CK_N", "net /HDMI1_CK_P", "net /HDMI1_D0_N", "net /HDMI1_D0_P", "net /HDMI1_D1_N", "net /HDMI1_D1_P", "net /HDMI1_D2_N", "net /HDMI1_D2_P", "part J7"]
+
+[[finding]]
+check = "CONN-5"
+subjects = ["net /HDMI2_CK_N", "net /HDMI2_CK_P", "net /HDMI2_D0_N", "net /HDMI2_D0_P", "net /HDMI2_D1_N", "net /HDMI2_D1_P", "net /HDMI2_D2_N", "net /HDMI2_D2_P", "part J8"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /+5V"]
 

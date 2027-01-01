@@ -4,27 +4,25 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on TOOL-3, CFG-2 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3, CFG-2 |
 
-**Missing:** tooling holes alone, when two opposite edges are free.
-
-**Data it needs:** graph, part classes, layout, project file: LAY-8.assembly.
+**Data it needs:** graph, part classes, layout, board pads, board outline, project file: LAY-8.assembly.
 
 <!-- berc:facts-end -->
 
 **Looks at.** The board's outline, the pads of its SMD parts, unplated holes, the assembly mode from the project (`assembly` of `LAY-8`) and its panel plan (`panel`).
 
-**What it catches.** A board for machine assembly that the line cannot hold by its edges: parts too close to both pairs of opposite edges, and nothing in the project saying that panel rails are planned.
+**What it catches.** A board for machine assembly that the line cannot hold by its edges: parts too close to both pairs of opposite edges, and nothing in the project saying that panel rails are planned. Also a board that it can hold, with fewer than two unplated holes to locate it by.
 
 **Why it matters.** The assembly line transports and clamps the board by its edges; a board with parts within a few millimetres of every edge needs rails added, otherwise it cannot go through the machine. Tooling holes locate the panel in fixtures for printing, testing and depaneling. Finding this when the assembler sends back the order delays the build.
 
 **Example.** A 40 x 25 mm board with connectors overhanging two edges and parts 1 mm from the others, ordered "assembled" without a panel: the assembler adds 5 mm rails with mouse bites, which the connectors' overhang does not allow on those edges, and the order waits for a new panel drawing.
 
-**How to check.** Only for boards the project file marks as machine assembled: `assembly = "machine"` under `[checks."LAY-8"]`; without that setting the check does not run. The box around the outline, also one drawn in a footprint, gives the four edges. Measure how far the copper pads of the machine-placed parts (SMD, fitted, in the position files) are from each edge. One pair of opposite edges with a strip of `strip` free of them is enough to hold the board. With neither pair free, the finding names the nearest part at each edge that is too close, and says when the board has fewer than two unplated round holes that could locate it in a fixture. `panel = "planned"` under `[checks."LAY-9"]` says that rails are planned. A board file with several copies of a part is a panel already, and one without an outline is a draft: neither is looked at. The 1.5 mm of `tooling_hole` is a chosen value.
+**How to check.** Only for boards the project file marks as machine assembled: `assembly = "machine"` under `[checks."LAY-8"]`; without that setting the check does not run. The box around the outline, also one drawn in a footprint, gives the four edges. Measure how far the copper pads of the machine-placed parts (SMD, fitted, in the position files) are from each edge. One pair of opposite edges with a strip of `strip` free of them is enough to hold the board. With neither pair free, the finding names the nearest part at each edge that is too close, and says when the board has fewer than two tooling holes. With a pair free, fewer than two tooling holes are a finding of their own. A tooling hole is a round hole without plating, at least `tooling_hole` wide, in a footprint without copper pads: the holes in a part's footprint are for its pegs. A circle drawn on the outline layer is such a hole too. Plated mounting holes do not count, because the plating changes their size, and the finding says so when the board has some. Whether two holes are far enough apart is not judged. A board file that does not state its holes gets no word on them. `panel = "planned"` under `[checks."LAY-9"]` says that rails are planned. A board file with several copies of a part is a panel already, and one without an outline is a draft: neither is looked at. The 1 mm of `tooling_hole` is the smallest of the common sizes of 1, 1.5 and 2 mm, and lets the 1.152 mm holes that JLCPCB asks for count.
 
 **Fix.** Plan the panel with the board: rails on the edges where parts allow it, tooling holes and fiducials on the rails, then set `panel = "planned"`. Or keep a clamping strip free on two opposite edges.
 
-**References.** JLCPCB capabilities ("use 5 mm tooling edges, 2 mm tooling holes, and 1 mm fiducials" for its SMT assembly).
+**References.** JLCPCB capabilities ("use 5 mm tooling edges, 2 mm tooling holes, and 1 mm fiducials" for its SMT assembly); JLCPCB, [*How to add tooling holes for PCB assembly order*](https://jlcpcb.com/help/article/47-How-to-add-tooling-holes-for-PCB-assembly-order) (two or three unplated round holes of 1.152 mm in opposite corners); Cadence, [*PCB Tooling Holes Design Tips*](https://resources.pcb.cadence.com/blog/2021-pcb-tooling-holes-design-tips) (1, 1.5 and 2 mm as common sizes).
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -36,7 +34,7 @@ Set them in the project file under `[checks."LAY-9"]`, or for one run with `--se
 |---|---|---|
 | `LAY-9.panel` | `open` | whether panel rails are planned for the board, by its own panel file, the fab or the assembler |
 | `LAY-9.strip` | 5 mm | how wide a strip along two opposite edges the assembly line needs free of parts |
-| `LAY-9.tooling_hole` | 1.5 mm | diameter from which an unplated hole can locate the board in a fixture |
+| `LAY-9.tooling_hole` | 1 mm | diameter from which an unplated hole can locate the board in a fixture |
 
 ## Test schematics
 
@@ -57,6 +55,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             assembly = machine (project lay-9_no_free_edges.berc.toml checks.LAY-8.assembly)
                             tooling holes = 0 (pcb lay-9_no_free_edges.kicad_pcb)
                             fix: plan a panel with rails, tooling holes and fiducials and set panel = "planned", or keep the strip along two opposite edges free
+```
+
+### `lay-9_one_tooling_hole`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-9_one_tooling_hole](../../assets/schematics/lay-9_one_tooling_hole.svg#only-light){ width="460" }
+![The test schematic lay-9_one_tooling_hole](../../assets/schematics/lay-9_one_tooling_hole-dark.svg#only-dark){ width="460" }
+</div>
+
+```text
+  suggestion LAY-9 #haj     only one unplated hole to locate the board by in a fixture, and no panel rails planned: two are needed; the plated mounting holes do not serve, as their size varies with the plating
+                            board lay-9_one_tooling_hole
+                            tooling holes = 1 (pcb lay-9_one_tooling_hole.kicad_pcb)
+                            smallest tooling hole = 1.2 mm (project lay-9_one_tooling_hole.berc.toml checks.LAY-9.tooling_hole)
+                            assembly = machine (project lay-9_one_tooling_hole.berc.toml checks.LAY-8.assembly)
+                            fix: add two unplated round holes in opposite corners, or plan a panel with rails and tooling holes and set panel = "planned"
 ```
 
 <!-- berc:generated-end -->

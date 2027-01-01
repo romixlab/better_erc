@@ -77,6 +77,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: ground, pair, ground, pair, ground; for a single fast line a ground on the next contact
 ```
 
-CONN-5 also fires on the test schematics of other checks: `hs-15_mipi_lane_parts`, `hs-9_choke_on_lanes`.
+CONN-5 also fires on the test schematics of other checks: `hs-15_mipi_lane_parts`, `hs-9_choke_on_lanes`, `lib-2_hdmi_and_rs232`.
 
 <!-- berc:generated-end -->

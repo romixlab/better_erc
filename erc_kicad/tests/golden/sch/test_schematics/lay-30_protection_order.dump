@@ -1,0 +1,964 @@
+board lay-30_protection_order
+fp D1 gfx F.CrtYd width 0.05 rect 115.4,106.9 116.6,109.1
+fp D1 gfx F.Fab width 0.1 rect 115.7,107.5 116.3,108.5
+fp D1 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 116,108 rot 270 path /1a300000-0000-4000-8000-000000000024 mount smd
+fp D1 text F.Fab ESD9B5.0ST5G at 114.4,108 size 1 hidden stroke 0.15
+fp D1 text F.SilkS D1 at 117.6,108 size 1 stroke 0.15
+fp D2 gfx F.CrtYd width 0.05 rect 134.4,121.9 135.6,124.1
+fp D2 gfx F.Fab width 0.1 rect 134.7,122.5 135.3,123.5
+fp D2 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 135,123 rot 270 path /1a300000-0000-4000-8000-000000000053 mount smd
+fp D2 text F.Fab ESD9B5.0ST5G at 133.4,123 size 1 hidden stroke 0.15
+fp D2 text F.SilkS D2 at 136.6,123 size 1 stroke 0.15
+fp D3 gfx F.CrtYd width 0.05 rect 116.4,134.5 117.6,136.7
+fp D3 gfx F.Fab width 0.1 rect 116.7,135.1 117.3,136.1
+fp D3 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 117,135.6 rot 270 path /1a300000-0000-4000-8000-000000000082 mount smd
+fp D3 text F.Fab ESD9B5.0ST5G at 115.4,135.6 size 1 hidden stroke 0.15
+fp D3 text F.SilkS D3 at 118.6,135.6 size 1 stroke 0.15
+fp D4 gfx F.CrtYd width 0.05 rect 145.4,143.5 146.6,145.7
+fp D4 gfx F.Fab width 0.1 rect 145.7,144.1 146.3,145.1
+fp D4 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 146,144.6 rot 270 path /1a300000-0000-4000-8000-000000000111 mount smd
+fp D4 text F.Fab ESD9B5.0ST5G at 144.4,144.6 size 1 hidden stroke 0.15
+fp D4 text F.SilkS D4 at 147.6,144.6 size 1 stroke 0.15
+fp D5 gfx F.CrtYd width 0.05 rect 129.4,155.5 130.6,157.7
+fp D5 gfx F.Fab width 0.1 rect 129.7,156.1 130.3,157.1
+fp D5 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 130,156.6 rot 270 path /1a300000-0000-4000-8000-000000000140 mount smd
+fp D5 text F.Fab ESD9B5.0ST5G at 128.4,156.6 size 1 hidden stroke 0.15
+fp D5 text F.SilkS D5 at 131.6,156.6 size 1 stroke 0.15
+fp D6 gfx F.CrtYd width 0.05 rect 115.4,167.5 116.6,169.7
+fp D6 gfx F.Fab width 0.1 rect 115.7,168.1 116.3,169.1
+fp D6 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 116,168.6 rot 270 path /1a300000-0000-4000-8000-000000000169 mount smd
+fp D6 text F.Fab ESD9B5.0ST5G at 114.4,168.6 size 1 hidden stroke 0.15
+fp D6 text F.SilkS D6 at 117.6,168.6 size 1 stroke 0.15
+fp D7 gfx F.CrtYd width 0.05 rect 119.4,179.5 120.6,181.7
+fp D7 gfx F.Fab width 0.1 rect 119.7,180.1 120.3,181.1
+fp D7 lib Diode_SMD:D_SOD-923 value ESD9B5.0ST5G side front at 120,180.6 rot 270 path /1a300000-0000-4000-8000-000000000205 mount smd
+fp D7 text F.Fab ESD9B5.0ST5G at 118.4,180.6 size 1 hidden stroke 0.15
+fp D7 text F.SilkS D7 at 121.6,180.6 size 1 stroke 0.15
+fp D8 gfx F.CrtYd width 0.05 rect 150.95,110.8 155.05,114.2
+fp D8 gfx F.Fab width 0.1 rect 152.2,111.05 153.8,113.95
+fp D8 lib Package_TO_SOT_SMD:SOT-23-6 value USBLC6-2SC6 side front at 153,112.5 rot 0 path /1a300000-0000-4000-8000-000000000237 mount smd
+fp D8 text F.Fab USBLC6-2SC6 at 153,115.2 size 1 hidden stroke 0.15
+fp D8 text F.SilkS D8 at 153,109.8 size 1 stroke 0.15
+fp FB7 gfx F.CrtYd width 0.05 rect 114.5,179.25 117.5,180.75
+fp FB7 gfx F.Fab width 0.1 rect 115.2,179.6 116.8,180.4
+fp FB7 lib Inductor_SMD:L_0603_1608Metric value BLM18PG121SN1D side front at 116,180 rot 0 path /1a300000-0000-4000-8000-000000000198 mount smd
+fp FB7 text F.Fab BLM18PG121SN1D at 116,181.75 size 1 hidden stroke 0.15
+fp FB7 text F.SilkS FB7 at 116,178.25 size 1 stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 100.45,102.3 111.63,113.1
+fp J1 gfx F.Fab width 0.1 rect 100.96,102.8 111.12,112.6
+fp J1 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value RIGHT side front at 103.5,108 rot 0 path /1a300000-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab RIGHT at 103.5,114.1 size 1 hidden stroke 0.15
+fp J1 text F.SilkS J1 at 103.5,101.3 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 100.45,114.3 111.63,125.1
+fp J2 gfx F.Fab width 0.1 rect 100.96,114.8 111.12,124.6
+fp J2 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value AFTER side front at 103.5,120 rot 0 path /1a300000-0000-4000-8000-000000000031 mount through_hole
+fp J2 text F.Fab AFTER at 103.5,126.1 size 1 hidden stroke 0.15
+fp J2 text F.SilkS J2 at 103.5,113.3 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 100.45,126.3 111.63,137.1
+fp J3 gfx F.Fab width 0.1 rect 100.96,126.8 111.12,136.6
+fp J3 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value BRANCH side front at 103.5,132 rot 0 path /1a300000-0000-4000-8000-000000000060 mount through_hole
+fp J3 text F.Fab BRANCH at 103.5,138.1 size 1 hidden stroke 0.15
+fp J3 text F.SilkS J3 at 103.5,125.3 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 100.45,138.3 111.63,149.1
+fp J4 gfx F.Fab width 0.1 rect 100.96,138.8 111.12,148.6
+fp J4 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value FAR side front at 103.5,144 rot 0 path /1a300000-0000-4000-8000-000000000089 mount through_hole
+fp J4 text F.Fab FAR at 103.5,150.1 size 1 hidden stroke 0.15
+fp J4 text F.SilkS J4 at 103.5,137.3 size 1 stroke 0.15
+fp J5 gfx F.CrtYd width 0.05 rect 100.45,150.3 111.63,161.1
+fp J5 gfx F.Fab width 0.1 rect 100.96,150.8 111.12,160.6
+fp J5 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value LISTED side front at 103.5,156 rot 0 path /1a300000-0000-4000-8000-000000000118 mount through_hole
+fp J5 text F.Fab LISTED at 103.5,162.1 size 1 hidden stroke 0.15
+fp J5 text F.SilkS J5 at 103.5,149.3 size 1 stroke 0.15
+fp J6 gfx F.CrtYd width 0.05 rect 100.45,162.3 111.63,173.1
+fp J6 gfx F.Fab width 0.1 rect 100.96,162.8 111.12,172.6
+fp J6 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value GROUND side front at 103.5,168 rot 0 path /1a300000-0000-4000-8000-000000000147 mount through_hole
+fp J6 text F.Fab GROUND at 103.5,174.1 size 1 hidden stroke 0.15
+fp J6 text F.SilkS J6 at 103.5,161.3 size 1 stroke 0.15
+fp J7 gfx F.CrtYd width 0.05 rect 100.45,174.3 111.63,185.1
+fp J7 gfx F.Fab width 0.1 rect 100.96,174.8 111.12,184.6
+fp J7 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value BEAD side front at 103.5,180 rot 0 path /1a300000-0000-4000-8000-000000000176 mount through_hole
+fp J7 text F.Fab BEAD at 103.5,186.1 size 1 hidden stroke 0.15
+fp J7 text F.SilkS J7 at 103.5,173.3 size 1 stroke 0.15
+fp J8 gfx F.CrtYd width 0.05 rect 130.95,102.3 147.21,113.1
+fp J8 gfx F.Fab width 0.1 rect 131.46,102.8 146.7,112.6
+fp J8 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal value PORT side front at 134,108 rot 0 path /1a300000-0000-4000-8000-000000000212 mount through_hole
+fp J8 text F.Fab PORT at 134,114.1 size 1 hidden stroke 0.15
+fp J8 text F.SilkS J8 at 134,101.3 size 1 stroke 0.15
+fp J9 gfx F.CrtYd width 0.05 rect 136.95,174.3 148.13,185.1
+fp J9 gfx F.Fab width 0.1 rect 137.46,174.8 147.62,184.6
+fp J9 lib TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal value SUPPLY side front at 140,180 rot 0 path /1a300000-0000-4000-8000-000000000256 mount through_hole
+fp J9 text F.Fab SUPPLY at 140,186.1 size 1 hidden stroke 0.15
+fp J9 text F.SilkS J9 at 140,173.3 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 124.35,106.7 127.55,109.3
+fp U1 gfx F.Fab width 0.1 rect 125.32,107 126.58,109
+fp U1 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 125.95,108 rot 0 path /1a300000-0000-4000-8000-000000000009 mount smd
+fp U1 text F.Fab 74LVC1G08GW at 125.95,110.3 size 1 hidden stroke 0.15
+fp U1 text F.SilkS U1 at 125.95,105.7 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 124.35,118.7 127.55,121.3
+fp U2 gfx F.Fab width 0.1 rect 125.32,119 126.58,121
+fp U2 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 125.95,120 rot 0 path /1a300000-0000-4000-8000-000000000038 mount smd
+fp U2 text F.Fab 74LVC1G08GW at 125.95,122.3 size 1 hidden stroke 0.15
+fp U2 text F.SilkS U2 at 125.95,117.7 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 124.35,130.7 127.55,133.3
+fp U3 gfx F.Fab width 0.1 rect 125.32,131 126.58,133
+fp U3 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 125.95,132 rot 0 path /1a300000-0000-4000-8000-000000000067 mount smd
+fp U3 text F.Fab 74LVC1G08GW at 125.95,134.3 size 1 hidden stroke 0.15
+fp U3 text F.SilkS U3 at 125.95,129.7 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 149.35,142.7 152.55,145.3
+fp U4 gfx F.Fab width 0.1 rect 150.32,143 151.58,145
+fp U4 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 150.95,144 rot 0 path /1a300000-0000-4000-8000-000000000096 mount smd
+fp U4 text F.Fab 74LVC1G08GW at 150.95,146.3 size 1 hidden stroke 0.15
+fp U4 text F.SilkS U4 at 150.95,141.7 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 159.35,154.7 162.55,157.3
+fp U5 gfx F.Fab width 0.1 rect 160.32,155 161.58,157
+fp U5 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 160.95,156 rot 0 path /1a300000-0000-4000-8000-000000000125 mount smd
+fp U5 text F.Fab 74LVC1G08GW at 160.95,158.3 size 1 hidden stroke 0.15
+fp U5 text F.SilkS U5 at 160.95,153.7 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 124.35,166.7 127.55,169.3
+fp U6 gfx F.Fab width 0.1 rect 125.32,167 126.58,169
+fp U6 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 125.95,168 rot 0 path /1a300000-0000-4000-8000-000000000154 mount smd
+fp U6 text F.Fab 74LVC1G08GW at 125.95,170.3 size 1 hidden stroke 0.15
+fp U6 text F.SilkS U6 at 125.95,165.7 size 1 stroke 0.15
+fp U7 gfx F.CrtYd width 0.05 rect 129.35,178.7 132.55,181.3
+fp U7 gfx F.Fab width 0.1 rect 130.32,179 131.58,181
+fp U7 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 130.95,180 rot 0 path /1a300000-0000-4000-8000-000000000183 mount smd
+fp U7 text F.Fab 74LVC1G08GW at 130.95,182.3 size 1 hidden stroke 0.15
+fp U7 text F.SilkS U7 at 130.95,177.7 size 1 stroke 0.15
+fp U8 gfx F.CrtYd width 0.05 rect 158.4,118.7 161.6,121.3
+fp U8 gfx F.Fab width 0.1 rect 159.37,119 160.63,121
+fp U8 lib Package_TO_SOT_SMD:SOT-353_SC-70-5 value 74LVC1G08GW side front at 160,120 rot 0 path /1a300000-0000-4000-8000-000000000222 mount smd
+fp U8 text F.Fab 74LVC1G08GW at 160,122.3 size 1 hidden stroke 0.15
+fp U8 text F.SilkS U8 at 160,117.7 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 170,196
+label / local +3V3 at 48.26,127 net /+3V3
+label / local +3V3 at 48.26,220.98 net /+3V3
+label / local +3V3 at 124.46,60.96 net /+3V3
+label / local +3V3 at 124.46,160.02 net /+3V3
+label / local +3V3 at 200.66,93.98 net /+3V3
+label / local +3V3 at 276.86,127 net /+3V3
+label / local +3V3 at 276.86,193.04 net /+3V3
+label / local +3V3 at 353.06,60.96 net /+3V3
+label / local +3V3 at 353.06,160.02 net /+3V3
+label / local +3V3 at 353.06,193.04 net /+3V3
+label / local AFTER at 48.26,83.82 net /AFTER
+label / local AFTER at 276.86,53.34 net /AFTER
+label / local AFTER at 353.06,53.34 net /AFTER
+label / local BEAD at 48.26,185.42 net /BEAD
+label / local BEAD at 124.46,182.88 net /BEAD
+label / local BEAD at 353.06,152.4 net /BEAD
+label / local BEAD_IN at 48.26,182.88 net /BEAD_IN
+label / local BEAD_IN at 276.86,152.4 net /BEAD_IN
+label / local BRANCH at 124.46,86.36 net /BRANCH
+label / local BRANCH at 200.66,86.36 net /BRANCH
+label / local BRANCH at 276.86,83.82 net /BRANCH
+label / local FAR at 48.26,119.38 net /FAR
+label / local FAR at 124.46,116.84 net /FAR
+label / local FAR at 353.06,86.36 net /FAR
+label / local GND at 48.26,50.8 net /GND
+label / local GND at 48.26,86.36 net /GND
+label / local GND at 48.26,116.84 net /GND
+label / local GND at 48.26,121.92 net /GND
+label / local GND at 48.26,149.86 net /GND
+label / local GND at 48.26,218.44 net /GND
+label / local GND at 124.46,50.8 net /GND
+label / local GND at 124.46,55.88 net /GND
+label / local GND at 124.46,83.82 net /GND
+label / local GND at 124.46,119.38 net /GND
+label / local GND at 124.46,149.86 net /GND
+label / local GND at 124.46,154.94 net /GND
+label / local GND at 124.46,185.42 net /GND
+label / local GND at 200.66,53.34 net /GND
+label / local GND at 200.66,83.82 net /GND
+label / local GND at 200.66,88.9 net /GND
+label / local GND at 200.66,116.84 net /GND
+label / local GND at 200.66,152.4 net /GND
+label / local GND at 200.66,187.96 net /GND
+label / local GND at 276.86,50.8 net /GND
+label / local GND at 276.86,86.36 net /GND
+label / local GND at 276.86,116.84 net /GND
+label / local GND at 276.86,121.92 net /GND
+label / local GND at 276.86,149.86 net /GND
+label / local GND at 276.86,187.96 net /GND
+label / local GND at 353.06,50.8 net /GND
+label / local GND at 353.06,55.88 net /GND
+label / local GND at 353.06,83.82 net /GND
+label / local GND at 353.06,119.38 net /GND
+label / local GND at 353.06,149.86 net /GND
+label / local GND at 353.06,154.94 net /GND
+label / local GND at 353.06,185.42 net /GND
+label / local GROUND at 48.26,152.4 net /GROUND
+label / local GROUND at 124.46,152.4 net /GROUND
+label / local GROUND at 200.66,149.86 net /GROUND
+label / local LINE_A at 200.66,182.88 net /LINE_A
+label / local LINE_A at 276.86,185.42 net /LINE_A
+label / local LINE_A at 353.06,182.88 net /LINE_A
+label / local LINE_A at 353.06,195.58 net /LINE_A
+label / local LINE_B at 200.66,185.42 net /LINE_B
+label / local LINE_B at 276.86,182.88 net /LINE_B
+label / local LINE_B at 353.06,187.96 net /LINE_B
+label / local LINE_B at 353.06,190.5 net /LINE_B
+label / local LISTED at 200.66,119.38 net /LISTED
+label / local LISTED at 276.86,119.38 net /LISTED
+label / local LISTED at 353.06,116.84 net /LISTED
+label / local RIGHT at 48.26,53.34 net /RIGHT
+label / local RIGHT at 124.46,53.34 net /RIGHT
+label / local RIGHT at 200.66,50.8 net /RIGHT
+layer 0 F.Cu signal
+layer 1 In1.Cu power
+layer 2 In2.Cu power
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 40 Dwgs.User user user User.Drawings
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-30_protection_order.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+nc / at 50.8,124.46 pin U4 4
+nc / at 127,58.42 pin U1 4
+nc / at 127,157.48 pin U6 4
+nc / at 203.2,91.44 pin U3 4
+nc / at 279.4,124.46 pin U5 4
+nc / at 279.4,190.5 pin U8 4
+nc / at 355.6,58.42 pin U2 4
+nc / at 355.6,157.48 pin U7 4
+net /+3V3 class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /AFTER class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /AFTER kind named
+net /BEAD class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /BEAD kind named
+net /BEAD_IN class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /BEAD_IN kind named
+net /BRANCH class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /BRANCH kind named
+net /FAR class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /FAR kind named
+net /GND class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /GND kind named
+net /GROUND class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /GROUND kind named
+net /LINE_A class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /LINE_A kind named
+net /LINE_B class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /LINE_B kind named
+net /LISTED class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /LISTED kind named
+net /RIGHT class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net /RIGHT kind named
+net unconnected-(U1-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U1-Pad4) kind unconnected
+net unconnected-(U2-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U2-Pad4) kind unconnected
+net unconnected-(U3-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U3-Pad4) kind unconnected
+net unconnected-(U4-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U4-Pad4) kind unconnected
+net unconnected-(U5-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U5-Pad4) kind unconnected
+net unconnected-(U6-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U6-Pad4) kind unconnected
+net unconnected-(U7-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U7-Pad4) kind unconnected
+net unconnected-(U8-Pad4) class = Default @ sch lay-30_protection_order.kicad_sch note "effective net class"
+net unconnected-(U8-Pad4) kind unconnected
+pad D1 1 kind smd shape rect at 116,107.4 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /RIGHT
+pad D1 2 kind smd shape rect at 116,108.6 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D2 1 kind smd shape rect at 135,122.4 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /AFTER
+pad D2 2 kind smd shape rect at 135,123.6 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D3 1 kind smd shape rect at 117,135 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /BRANCH
+pad D3 2 kind smd shape rect at 117,136.2 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D4 1 kind smd shape rect at 146,144 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /FAR
+pad D4 2 kind smd shape rect at 146,145.2 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D5 1 kind smd shape rect at 130,156 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /LISTED
+pad D5 2 kind smd shape rect at 130,157.2 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D6 1 kind smd shape rect at 116,168 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GROUND
+pad D6 2 kind smd shape rect at 116,169.2 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D7 1 kind smd shape rect at 120,180 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /BEAD
+pad D7 2 kind smd shape rect at 120,181.2 rot 270 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D8 1 kind smd shape rect at 151.86,111.55 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /LINE_A
+pad D8 2 kind smd shape rect at 151.86,112.5 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad D8 3 kind smd shape rect at 151.86,113.45 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /LINE_B
+pad D8 4 kind smd shape rect at 154.14,113.45 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /LINE_B
+pad D8 5 kind smd shape rect at 154.14,112.5 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad D8 6 kind smd shape rect at 154.14,111.55 rot 0 size 1.3,0.6 layers F.Cu,F.Paste,F.Mask net /LINE_A
+pad FB7 1 kind smd shape rect at 115.2,180 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /BEAD_IN
+pad FB7 2 kind smd shape rect at 116.8,180 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /BEAD
+pad J1 1 kind thru_hole shape circle at 103.5,108 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J1 2 kind thru_hole shape circle at 108.58,108 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /RIGHT
+pad J2 1 kind thru_hole shape circle at 103.5,120 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J2 2 kind thru_hole shape circle at 108.58,120 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /AFTER
+pad J3 1 kind thru_hole shape circle at 103.5,132 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J3 2 kind thru_hole shape circle at 108.58,132 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /BRANCH
+pad J4 1 kind thru_hole shape circle at 103.5,144 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J4 2 kind thru_hole shape circle at 108.58,144 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /FAR
+pad J5 1 kind thru_hole shape circle at 103.5,156 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J5 2 kind thru_hole shape circle at 108.58,156 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /LISTED
+pad J6 1 kind thru_hole shape circle at 103.5,168 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J6 2 kind thru_hole shape circle at 108.58,168 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GROUND
+pad J7 1 kind thru_hole shape circle at 103.5,180 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J7 2 kind thru_hole shape circle at 108.58,180 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /BEAD_IN
+pad J8 1 kind thru_hole shape circle at 134,108 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /LINE_A
+pad J8 2 kind thru_hole shape circle at 139.08,108 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /LINE_B
+pad J8 3 kind thru_hole shape circle at 144.16,108 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J9 1 kind thru_hole shape circle at 140,180 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /GND
+pad J9 2 kind thru_hole shape circle at 145.08,180 rot 0 size 2.6,2.6 drill 1.3,1.3 layers *.Cu,*.Mask net /+3V3
+pad U1 1 kind smd shape rect at 125,107.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 2 kind smd shape rect at 125,108 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /RIGHT
+pad U1 3 kind smd shape rect at 125,108.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 4 kind smd shape rect at 126.9,108.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U1-Pad4)
+pad U1 5 kind smd shape rect at 126.9,107.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 1 kind smd shape rect at 125,119.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 2 kind smd shape rect at 125,120 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /AFTER
+pad U2 3 kind smd shape rect at 125,120.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 4 kind smd shape rect at 126.9,120.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U2-Pad4)
+pad U2 5 kind smd shape rect at 126.9,119.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U3 1 kind smd shape rect at 125,131.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 2 kind smd shape rect at 125,132 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /BRANCH
+pad U3 3 kind smd shape rect at 125,132.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 4 kind smd shape rect at 126.9,132.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U3-Pad4)
+pad U3 5 kind smd shape rect at 126.9,131.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U4 1 kind smd shape rect at 150,143.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 2 kind smd shape rect at 150,144 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /FAR
+pad U4 3 kind smd shape rect at 150,144.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 4 kind smd shape rect at 151.9,144.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U4-Pad4)
+pad U4 5 kind smd shape rect at 151.9,143.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U5 1 kind smd shape rect at 160,155.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 2 kind smd shape rect at 160,156 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /LISTED
+pad U5 3 kind smd shape rect at 160,156.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 4 kind smd shape rect at 161.9,156.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U5-Pad4)
+pad U5 5 kind smd shape rect at 161.9,155.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U6 1 kind smd shape rect at 125,167.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U6 2 kind smd shape rect at 125,168 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GROUND
+pad U6 3 kind smd shape rect at 125,168.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U6 4 kind smd shape rect at 126.9,168.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U6-Pad4)
+pad U6 5 kind smd shape rect at 126.9,167.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U7 1 kind smd shape rect at 130,179.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U7 2 kind smd shape rect at 130,180 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /BEAD
+pad U7 3 kind smd shape rect at 130,180.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U7 4 kind smd shape rect at 131.9,180.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U7-Pad4)
+pad U7 5 kind smd shape rect at 131.9,179.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U8 1 kind smd shape rect at 159.05,119.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /LINE_B
+pad U8 2 kind smd shape rect at 159.05,120 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /LINE_A
+pad U8 3 kind smd shape rect at 159.05,120.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /GND
+pad U8 4 kind smd shape rect at 160.95,120.65 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net unconnected-(U8-Pad4)
+pad U8 5 kind smd shape rect at 160.95,119.35 rot 0 size 0.8,0.4 layers F.Cu,F.Paste,F.Mask net /+3V3
+part D1 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D1 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D1 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D1 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D1 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D1 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D1 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D1 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D1 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000024 line 271 at 215.9,50.8 rot 0
+part D1 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D2 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D2 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D2 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D2 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D2 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D2 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D2 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D2 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D2 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000053 line 298 at 63.5,83.82 rot 0
+part D2 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D3 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D3 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D3 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D3 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D3 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D3 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D3 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D3 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D3 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000082 line 325 at 292.1,83.82 rot 0
+part D3 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D4 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D4 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D4 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D4 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D4 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D4 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D4 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D4 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D4 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000111 line 352 at 139.7,116.84 rot 0
+part D4 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D5 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D5 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D5 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D5 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D5 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D5 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D5 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D5 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D5 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000140 line 379 at 368.3,116.84 rot 0
+part D5 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D6 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D6 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D6 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D6 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D6 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D6 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D6 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D6 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D6 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000169 line 406 at 215.9,149.86 rot 0
+part D6 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D7 field Description = "Bidirectional transient-voltage-suppression diode" @ sch lay-30_protection_order.kicad_sch
+part D7 field Footprint = Diode_SMD:D_SOD-923 @ sch lay-30_protection_order.kicad_sch
+part D7 field Value = ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch
+part D7 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D7 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D7 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D7 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D7 lib Device:D_TVS sheet / symbol Device:D_TVS
+part D7 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000205 line 441 at 139.7,182.88 rot 0
+part D7 value = text ESD9B5.0ST5G @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part D8 field Description = "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6" @ sch lay-30_protection_order.kicad_sch
+part D8 field Footprint = Package_TO_SOT_SMD:SOT-23-6 @ sch lay-30_protection_order.kicad_sch
+part D8 field Value = USBLC6-2SC6 @ sch lay-30_protection_order.kicad_sch
+part D8 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part D8 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part D8 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part D8 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part D8 lib Power_Protection:USBLC6-2SC6 sheet / symbol Power_Protection:USBLC6-2SC6
+part D8 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000237 line 469 at 368.3,182.88 rot 0
+part D8 value = text USBLC6-2SC6 @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part FB7 field Description = "Ferrite bead" @ sch lay-30_protection_order.kicad_sch
+part FB7 field Footprint = Inductor_SMD:L_0603_1608Metric @ sch lay-30_protection_order.kicad_sch
+part FB7 field Value = BLM18PG121SN1D @ sch lay-30_protection_order.kicad_sch
+part FB7 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part FB7 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part FB7 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part FB7 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part FB7 lib Device:FerriteBead sheet / symbol Device:FerriteBead
+part FB7 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000198 line 433 at 63.5,182.88 rot 0
+part FB7 value = text BLM18PG121SN1D @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J1 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J1 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J1 field Value = RIGHT @ sch lay-30_protection_order.kicad_sch
+part J1 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J1 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J1 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J1 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J1 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000002 line 252 at 63.5,50.8 rot 0
+part J1 value = text RIGHT @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J2 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J2 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J2 field Value = AFTER @ sch lay-30_protection_order.kicad_sch
+part J2 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J2 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J2 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J2 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J2 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000031 line 279 at 292.1,50.8 rot 0
+part J2 value = text AFTER @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J3 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J3 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J3 field Value = BRANCH @ sch lay-30_protection_order.kicad_sch
+part J3 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J3 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J3 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J3 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J3 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000060 line 306 at 139.7,83.82 rot 0
+part J3 value = text BRANCH @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J4 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J4 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J4 field Value = FAR @ sch lay-30_protection_order.kicad_sch
+part J4 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J4 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J4 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J4 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J4 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000089 line 333 at 368.3,83.82 rot 0
+part J4 value = text FAR @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J5 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J5 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J5 field Value = LISTED @ sch lay-30_protection_order.kicad_sch
+part J5 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J5 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J5 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J5 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J5 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000118 line 360 at 215.9,116.84 rot 0
+part J5 value = text LISTED @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J6 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J6 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J6 field Value = GROUND @ sch lay-30_protection_order.kicad_sch
+part J6 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J6 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J6 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J6 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J6 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000147 line 387 at 63.5,149.86 rot 0
+part J6 value = text GROUND @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J7 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J7 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J7 field Value = BEAD @ sch lay-30_protection_order.kicad_sch
+part J7 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J7 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J7 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J7 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J7 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J7 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000176 line 414 at 292.1,149.86 rot 0
+part J7 value = text BEAD @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J8 field Description = "Generic screw terminal, single row, 01x03" @ sch lay-30_protection_order.kicad_sch
+part J8 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J8 field Value = PORT @ sch lay-30_protection_order.kicad_sch
+part J8 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J8 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J8 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J8 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J8 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
+part J8 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000212 line 449 at 215.9,182.88 rot 0
+part J8 value = text PORT @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part J9 field Description = "Generic screw terminal, single row, 01x02" @ sch lay-30_protection_order.kicad_sch
+part J9 field Footprint = TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal @ sch lay-30_protection_order.kicad_sch
+part J9 field Value = SUPPLY @ sch lay-30_protection_order.kicad_sch
+part J9 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part J9 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part J9 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part J9 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part J9 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J9 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000256 line 481 at 63.5,218.44 rot 0
+part J9 value = text SUPPLY @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U1 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U1 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U1 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U1 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U1 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U1 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U1 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U1 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000009 line 260 at 139.7,50.8 rot 0
+part U1 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U2 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U2 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U2 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U2 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U2 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U2 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U2 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U2 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000038 line 287 at 368.3,50.8 rot 0
+part U2 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U3 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U3 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U3 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U3 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U3 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U3 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U3 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U3 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000067 line 314 at 215.9,83.82 rot 0
+part U3 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U4 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U4 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U4 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U4 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U4 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U4 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U4 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U4 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000096 line 341 at 63.5,116.84 rot 0
+part U4 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U5 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U5 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U5 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U5 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U5 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U5 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U5 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U5 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000125 line 368 at 292.1,116.84 rot 0
+part U5 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U6 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U6 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U6 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U6 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U6 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U6 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U6 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U6 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000154 line 395 at 139.7,149.86 rot 0
+part U6 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U7 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U7 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U7 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U7 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U7 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U7 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U7 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U7 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000183 line 422 at 368.3,149.86 rot 0
+part U7 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+part U8 field Description = "Single AND Gate, Low-Voltage CMOS" @ sch lay-30_protection_order.kicad_sch
+part U8 field Footprint = Package_TO_SOT_SMD:SOT-353_SC-70-5 @ sch lay-30_protection_order.kicad_sch
+part U8 field Value = 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch
+part U8 flag dnp = no @ sch lay-30_protection_order.kicad_sch
+part U8 flag exclude_from_sim = no @ sch lay-30_protection_order.kicad_sch
+part U8 flag in_bom = yes @ sch lay-30_protection_order.kicad_sch
+part U8 flag on_board = yes @ sch lay-30_protection_order.kicad_sch
+part U8 lib 74xGxx:74LVC1G08 sheet / symbol 74xGxx:74LVC1G08
+part U8 unit 1 sheet / uuid 1a300000-0000-4000-8000-000000000222 line 458 at 292.1,182.88 rot 0
+part U8 value = text 74LVC1G08GW @ sch lay-30_protection_order.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /AFTER
+pcbnet /BEAD
+pcbnet /BEAD_IN
+pcbnet /BRANCH
+pcbnet /FAR
+pcbnet /GND
+pcbnet /GROUND
+pcbnet /LINE_A
+pcbnet /LINE_B
+pcbnet /LISTED
+pcbnet /RIGHT
+pcbnet unconnected-(U1-Pad4)
+pcbnet unconnected-(U2-Pad4)
+pcbnet unconnected-(U3-Pad4)
+pcbnet unconnected-(U4-Pad4)
+pcbnet unconnected-(U5-Pad4)
+pcbnet unconnected-(U6-Pad4)
+pcbnet unconnected-(U7-Pad4)
+pcbnet unconnected-(U8-Pad4)
+pin D1 1 name A1 unit 1 net /RIGHT
+pin D1 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D1 2 name A2 unit 1 net /GND
+pin D1 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D2 1 name A1 unit 1 net /AFTER
+pin D2 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D2 2 name A2 unit 1 net /GND
+pin D2 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D3 1 name A1 unit 1 net /BRANCH
+pin D3 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D3 2 name A2 unit 1 net /GND
+pin D3 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D4 1 name A1 unit 1 net /FAR
+pin D4 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D4 2 name A2 unit 1 net /GND
+pin D4 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D5 1 name A1 unit 1 net /LISTED
+pin D5 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D5 2 name A2 unit 1 net /GND
+pin D5 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D6 1 name A1 unit 1 net /GROUND
+pin D6 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D6 2 name A2 unit 1 net /GND
+pin D6 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D7 1 name A1 unit 1 net /BEAD
+pin D7 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D7 2 name A2 unit 1 net /GND
+pin D7 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 1 name I/O1 unit 1 net /LINE_A
+pin D8 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 2 name GND unit 1 net /GND
+pin D8 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 3 name I/O2 unit 1 net /LINE_B
+pin D8 3 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 4 name I/O2 unit 1 net /LINE_B
+pin D8 4 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 5 name VBUS unit 1 net /+3V3
+pin D8 5 type = passive @ sch lay-30_protection_order.kicad_sch
+pin D8 6 name I/O1 unit 1 net /LINE_A
+pin D8 6 type = passive @ sch lay-30_protection_order.kicad_sch
+pin FB7 1 name "" unit 1 net /BEAD_IN
+pin FB7 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin FB7 2 name "" unit 1 net /BEAD
+pin FB7 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /GND
+pin J1 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /RIGHT
+pin J1 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /GND
+pin J2 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /AFTER
+pin J2 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /GND
+pin J3 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /BRANCH
+pin J3 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /GND
+pin J4 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /FAR
+pin J4 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /GND
+pin J5 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /LISTED
+pin J5 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /GND
+pin J6 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /GROUND
+pin J6 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /GND
+pin J7 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J7 2 name Pin_2 unit 1 net /BEAD_IN
+pin J7 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J8 1 name Pin_1 unit 1 net /LINE_A
+pin J8 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J8 2 name Pin_2 unit 1 net /LINE_B
+pin J8 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J8 3 name Pin_3 unit 1 net /GND
+pin J8 3 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J9 1 name Pin_1 unit 1 net /GND
+pin J9 1 type = passive @ sch lay-30_protection_order.kicad_sch
+pin J9 2 name Pin_2 unit 1 net /+3V3
+pin J9 2 type = passive @ sch lay-30_protection_order.kicad_sch
+pin U1 1 name "" unit 1 net /GND
+pin U1 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U1 2 name "" unit 1 net /RIGHT
+pin U1 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U1 3 name GND unit 1 net /GND
+pin U1 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U1 4 name "" unit 1 nc net unconnected-(U1-Pad4)
+pin U1 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U1 5 name VCC unit 1 net /+3V3
+pin U1 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U2 1 name "" unit 1 net /GND
+pin U2 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U2 2 name "" unit 1 net /AFTER
+pin U2 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U2 3 name GND unit 1 net /GND
+pin U2 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U2 4 name "" unit 1 nc net unconnected-(U2-Pad4)
+pin U2 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U2 5 name VCC unit 1 net /+3V3
+pin U2 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U3 1 name "" unit 1 net /GND
+pin U3 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U3 2 name "" unit 1 net /BRANCH
+pin U3 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U3 3 name GND unit 1 net /GND
+pin U3 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U3 4 name "" unit 1 nc net unconnected-(U3-Pad4)
+pin U3 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U3 5 name VCC unit 1 net /+3V3
+pin U3 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U4 1 name "" unit 1 net /GND
+pin U4 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U4 2 name "" unit 1 net /FAR
+pin U4 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U4 3 name GND unit 1 net /GND
+pin U4 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U4 4 name "" unit 1 nc net unconnected-(U4-Pad4)
+pin U4 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U4 5 name VCC unit 1 net /+3V3
+pin U4 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U5 1 name "" unit 1 net /GND
+pin U5 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U5 2 name "" unit 1 net /LISTED
+pin U5 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U5 3 name GND unit 1 net /GND
+pin U5 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U5 4 name "" unit 1 nc net unconnected-(U5-Pad4)
+pin U5 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U5 5 name VCC unit 1 net /+3V3
+pin U5 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U6 1 name "" unit 1 net /GND
+pin U6 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U6 2 name "" unit 1 net /GROUND
+pin U6 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U6 3 name GND unit 1 net /GND
+pin U6 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U6 4 name "" unit 1 nc net unconnected-(U6-Pad4)
+pin U6 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U6 5 name VCC unit 1 net /+3V3
+pin U6 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U7 1 name "" unit 1 net /GND
+pin U7 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U7 2 name "" unit 1 net /BEAD
+pin U7 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U7 3 name GND unit 1 net /GND
+pin U7 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U7 4 name "" unit 1 nc net unconnected-(U7-Pad4)
+pin U7 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U7 5 name VCC unit 1 net /+3V3
+pin U7 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U8 1 name "" unit 1 net /LINE_B
+pin U8 1 type = input @ sch lay-30_protection_order.kicad_sch
+pin U8 2 name "" unit 1 net /LINE_A
+pin U8 2 type = input @ sch lay-30_protection_order.kicad_sch
+pin U8 3 name GND unit 1 net /GND
+pin U8 3 type = power_in @ sch lay-30_protection_order.kicad_sch
+pin U8 4 name "" unit 1 nc net unconnected-(U8-Pad4)
+pin U8 4 type = output @ sch lay-30_protection_order.kicad_sch
+pin U8 5 name VCC unit 1 net /+3V3
+pin U8 5 type = power_in @ sch lay-30_protection_order.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-30_protection_order.kicad_sch uuid /
+source file lay-30_protection_order.kicad_pcb
+source file lay-30_protection_order.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.3
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol 74xGxx:74LVC1G08 description "Single AND Gate, Low-Voltage CMOS"
+symbol 74xGxx:74LVC1G08 field Description "Single AND Gate, Low-Voltage CMOS"
+symbol 74xGxx:74LVC1G08 field Reference U
+symbol 74xGxx:74LVC1G08 field Value 74LVC1G08
+symbol 74xGxx:74LVC1G08 hash 6167bd649cc394f3
+symbol 74xGxx:74LVC1G08 pin 1 unit 1 body 1 name "" type input style line
+symbol 74xGxx:74LVC1G08 pin 2 unit 1 body 1 name "" type input style line
+symbol 74xGxx:74LVC1G08 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G08 pin 4 unit 1 body 1 name "" type output style line
+symbol 74xGxx:74LVC1G08 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G08 units 1
+symbol Connector:Screw_Terminal_01x02 description "Generic screw terminal, single row, 01x02"
+symbol Connector:Screw_Terminal_01x02 field Description "Generic screw terminal, single row, 01x02"
+symbol Connector:Screw_Terminal_01x02 field Reference J
+symbol Connector:Screw_Terminal_01x02 field Value Screw_Terminal_01x02
+symbol Connector:Screw_Terminal_01x02 hash 1f4500975b58bbf3
+symbol Connector:Screw_Terminal_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Screw_Terminal_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Screw_Terminal_01x02 units 1
+symbol Connector:Screw_Terminal_01x03 description "Generic screw terminal, single row, 01x03"
+symbol Connector:Screw_Terminal_01x03 field Description "Generic screw terminal, single row, 01x03"
+symbol Connector:Screw_Terminal_01x03 field Reference J
+symbol Connector:Screw_Terminal_01x03 field Value Screw_Terminal_01x03
+symbol Connector:Screw_Terminal_01x03 hash 2f5d51127b076363
+symbol Connector:Screw_Terminal_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Screw_Terminal_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Screw_Terminal_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector:Screw_Terminal_01x03 units 1
+symbol Device:D_TVS description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Description "Bidirectional transient-voltage-suppression diode"
+symbol Device:D_TVS field Reference D
+symbol Device:D_TVS field Value D_TVS
+symbol Device:D_TVS hash 0b108811c47069ff
+symbol Device:D_TVS pin 1 unit 1 body 1 name A1 type passive style line
+symbol Device:D_TVS pin 2 unit 1 body 1 name A2 type passive style line
+symbol Device:D_TVS units 1
+symbol Device:FerriteBead description "Ferrite bead"
+symbol Device:FerriteBead field Description "Ferrite bead"
+symbol Device:FerriteBead field Reference FB
+symbol Device:FerriteBead field Value FerriteBead
+symbol Device:FerriteBead hash 42deaf3d3a9c6c9a
+symbol Device:FerriteBead pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead units 1
+symbol Power_Protection:USBLC6-2SC6 description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+symbol Power_Protection:USBLC6-2SC6 field Description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+symbol Power_Protection:USBLC6-2SC6 field Reference D
+symbol Power_Protection:USBLC6-2SC6 field Value USBLC6-2SC6
+symbol Power_Protection:USBLC6-2SC6 hash 6a3dd470eeacbfee
+symbol Power_Protection:USBLC6-2SC6 pin 1 unit 1 body 1 name I/O1 type passive style line
+symbol Power_Protection:USBLC6-2SC6 pin 2 unit 1 body 1 name GND type passive style line
+symbol Power_Protection:USBLC6-2SC6 pin 3 unit 1 body 1 name I/O2 type passive style line
+symbol Power_Protection:USBLC6-2SC6 pin 4 unit 1 body 1 name I/O2 type passive style line
+symbol Power_Protection:USBLC6-2SC6 pin 5 unit 1 body 1 name VBUS type passive style line
+symbol Power_Protection:USBLC6-2SC6 pin 6 unit 1 body 1 name I/O1 type passive style line
+symbol Power_Protection:USBLC6-2SC6 units 1
+track B.Cu 125.95,120 128.35,122.4 width 0.2 net /AFTER
+track B.Cu 128.35,122.4 133.5,122.4 width 0.2 net /AFTER
+track B.Cu 148.5,112.55 149.5,111.55 width 0.2 net /LINE_A
+track B.Cu 148.5,120 148.5,112.55 width 0.2 net /LINE_A
+track F.Cu 108.58,108 116,107.4 width 0.2 net /RIGHT
+track F.Cu 108.58,120 125,120 width 0.2 net /AFTER
+track F.Cu 108.58,132 125,132 width 0.2 net /BRANCH
+track F.Cu 108.58,144 146,144 width 0.2 net /FAR
+track F.Cu 108.58,156 130,156 width 0.2 net /LISTED
+track F.Cu 108.58,168 116,168 width 0.2 net /GROUND
+track F.Cu 108.58,180 115.2,180 width 0.2 net /BEAD_IN
+track F.Cu 116,107.4 125,108 width 0.2 net /RIGHT
+track F.Cu 116,108.6 116,109.5 width 0.3 net /GND
+track F.Cu 116,168 125,168 width 0.2 net /GROUND
+track F.Cu 116,169.2 116,176.2 width 0.3 net /GND
+track F.Cu 116.8,180 120,180 width 0.2 net /BEAD
+track F.Cu 117,132 117,135 width 0.2 net /BRANCH
+track F.Cu 117,136.2 117,137.1 width 0.3 net /GND
+track F.Cu 120,180 130,180 width 0.2 net /BEAD
+track F.Cu 120,181.2 120,182.1 width 0.3 net /GND
+track F.Cu 125,107.35 125,106.5 width 0.3 net /GND
+track F.Cu 125,108.65 125,109.5 width 0.3 net /GND
+track F.Cu 125,119.35 125,118.5 width 0.3 net /GND
+track F.Cu 125,120 125.95,120 width 0.2 net /AFTER
+track F.Cu 125,120.65 125,121.5 width 0.3 net /GND
+track F.Cu 125,131.35 125,130.5 width 0.3 net /GND
+track F.Cu 125,132.65 125,133.5 width 0.3 net /GND
+track F.Cu 125,167.35 125,166.5 width 0.3 net /GND
+track F.Cu 125,168.65 125,169.5 width 0.3 net /GND
+track F.Cu 126.9,107.35 127.9,107.35 width 0.3 net /+3V3
+track F.Cu 126.9,119.35 127.9,119.35 width 0.3 net /+3V3
+track F.Cu 126.9,131.35 127.9,131.35 width 0.3 net /+3V3
+track F.Cu 126.9,167.35 127.9,167.35 width 0.3 net /+3V3
+track F.Cu 130,156 160,156 width 0.2 net /LISTED
+track F.Cu 130,157.2 130,158.1 width 0.3 net /GND
+track F.Cu 130,179.35 130,178.5 width 0.3 net /GND
+track F.Cu 130,180.65 130,181.5 width 0.3 net /GND
+track F.Cu 131.9,179.35 132.9,179.35 width 0.3 net /+3V3
+track F.Cu 133.5,122.4 135,122.4 width 0.2 net /AFTER
+track F.Cu 134,108 134,120 width 0.2 net /LINE_A
+track F.Cu 134,120 159.05,120 width 0.2 net /LINE_A
+track F.Cu 135,123.6 135,124.5 width 0.3 net /GND
+track F.Cu 139.08,108 139.08,119.35 width 0.2 net /LINE_B
+track F.Cu 139.08,119.35 159.05,119.35 width 0.2 net /LINE_B
+track F.Cu 146,144 150,144 width 0.2 net /FAR
+track F.Cu 146,145.2 146,146.1 width 0.3 net /GND
+track F.Cu 149.5,111.55 151.86,111.55 width 0.2 net /LINE_A
+track F.Cu 150,143.35 150,142.5 width 0.3 net /GND
+track F.Cu 150,144.65 150,145.5 width 0.3 net /GND
+track F.Cu 151.9,143.35 152.9,143.35 width 0.3 net /+3V3
+track F.Cu 151.86,111.55 154.14,111.55 width 0.2 net /LINE_A
+track F.Cu 151.86,112.5 150.4,112.5 width 0.3 net /GND
+track F.Cu 151.86,113.45 151.86,119.35 width 0.2 net /LINE_B
+track F.Cu 151.86,113.45 154.14,113.45 width 0.2 net /LINE_B
+track F.Cu 154.14,112.5 155.6,112.5 width 0.3 net /+3V3
+track F.Cu 159.05,120.65 159.05,121.5 width 0.3 net /GND
+track F.Cu 160,155.35 160,154.5 width 0.3 net /GND
+track F.Cu 160,156.65 160,157.5 width 0.3 net /GND
+track F.Cu 160.95,119.35 161.95,119.35 width 0.3 net /+3V3
+track F.Cu 161.9,155.35 162.9,155.35 width 0.3 net /+3V3
+via at 116,109.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 116,176.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 117,137.1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 120,182.1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,106.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,109.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,118.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,121.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,130.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,133.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,166.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125,169.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 125.95,120 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AFTER
+via at 127.9,107.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 127.9,119.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 127.9,131.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 127.9,167.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 130,158.1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 130,178.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 130,181.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 132.9,179.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 133.5,122.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /AFTER
+via at 135,124.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 146,146.1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 148.5,120 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /LINE_A
+via at 149.5,111.55 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /LINE_A
+via at 150,142.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 150,145.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 150.4,112.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 152.9,143.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 155.6,112.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 159.05,121.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 160,154.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 160,157.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 161.95,119.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 162.9,155.35 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+zone net /+3V3 layers In2.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In2.Cu 2440 169.458691,100.519407 169.494655,100.568907 169.4995,100.5995 169.4995,195.4005 169.480593,195.458691 169.431093,195.494655 169.4005,195.4995 100.5995,195.4995 100.541309,195.480593 100.505345,195.431093 100.5005,195.4005 100.5005,182.034108 119.4995,182.034108 119.4995,182.165892 119.529579,182.278151 119.533609,182.29319 119.599496,182.407309 119.599498,182.407311 119.5995,182.407314 119.692686,182.5005 119.692688,182.500501 119.69269,182.500503 119.80681,182.56639 119.806808,182.56639 119.806812,182.566391 119.806814,182.566392 119.934108,182.6005 119.93411,182.6005 120.06589,182.6005 120.065892,182.6005 120.193186,182.566392 120.193188,182.56639 120.19319,182.56639 120.307309,182.500503 120.307309,182.500502 120.307314,182.5005 120.4005,182.407314 120.466392,182.293186 120.5005,182.165892 120.5005,182.034108 120.466392,181.906814 120.46639,181.906811 120.46639,181.906809 120.400503,181.79269 120.400501,181.792688 120.4005,181.792686 120.307314,181.6995 120.307311,181.699498 120.307309,181.699496 120.193189,181.633609 120.193191,181.633609 120.143799,181.620375 120.065892,181.5995 119.934108,181.5995 119.8562,181.620375 119.806809,181.633609 119.69269,181.699496 119.599496,181.79269 119.533609,181.906809 119.533608,181.906814 119.4995,182.034108 100.5005,182.034108 100.5005,179.881904 101.9995,179.881904 101.9995,180.118095 102.036445,180.351363 102.109432,180.575992 102.134413,180.625021 102.216657,180.786433 102.355483,180.97751 102.52249,181.144517 102.713567,181.283343 102.924008,181.390568 103.148632,181.463553 103.148633,181.463553 103.148636,181.463554 103.381905,181.5005 103.381908,181.5005 103.618095,181.5005 103.851363,181.463554 103.851364,181.463553 103.851368,181.463553 104.075992,181.390568 104.286433,181.283343 104.47751,181.144517 104.644517,180.97751 104.783343,180.786433 104.890568,180.575992 104.963553,180.351368 104.989175,180.189598 105.0005,180.118095 105.0005,179.881904 107.0795,179.881904 107.0795,180.118095 107.116445,180.351363 107.189432,180.575992 107.214413,180.625021 107.296657,180.786433 107.435483,180.97751 107.60249,181.144517 107.793567,181.283343 108.004008,181.390568 108.228632,181.463553 108.228633,181.463553 108.228636,181.463554 108.461905,181.5005 108.461908,181.5005 108.698095,181.5005 108.931363,181.463554 108.931364,181.463553 108.931368,181.463553 109.02199,181.434108 129.4995,181.434108 129.4995,181.565892 129.508639,181.6 129.533609,181.69319 129.599496,181.807309 129.599498,181.807311 129.5995,181.807314 129.692686,181.9005 129.692688,181.900501 129.69269,181.900503 129.80681,181.96639 129.806808,181.96639 129.806812,181.966391 129.806814,181.966392 129.934108,182.0005 129.93411,182.0005 130.06589,182.0005 130.065892,182.0005 130.193186,181.966392 130.193188,181.96639 130.19319,181.96639 130.307309,181.900503 130.307309,181.900502 130.307314,181.9005 130.4005,181.807314 130.466392,181.693186 130.5005,181.565892 130.5005,181.434108 130.466392,181.306814 130.46639,181.306811 130.46639,181.306809 130.400503,181.19269 130.400501,181.192688 130.4005,181.192686 130.307314,181.0995 130.307311,181.099498 130.307309,181.099496 130.193189,181.033609 130.193191,181.033609 130.143799,181.020375 130.065892,180.9995 129.934108,180.9995 129.8562,181.020375 129.806809,181.033609 129.69269,181.099496 129.599496,181.19269 129.533609,181.306809 129.533608,181.306814 129.4995,181.434108 109.02199,181.434108 109.155992,181.390568 109.366433,181.283343 109.55751,181.144517 109.724517,180.97751 109.863343,180.786433 109.970568,180.575992 110.043553,180.351368 110.069175,180.189598 110.0805,180.118095 110.0805,179.881904 138.4995,179.881904 138.4995,180.118095 138.536445,180.351363 138.609432,180.575992 138.634413,180.625021 138.716657,180.786433 138.855483,180.97751 139.02249,181.144517 139.213567,181.283343 139.424008,181.390568 139.648632,181.463553 139.648633,181.463553 139.648636,181.463554 139.881905,181.5005 139.881908,181.5005 140.118095,181.5005 140.351363,181.463554 140.351364,181.463553 140.351368,181.463553 140.575992,181.390568 140.786433,181.283343 140.97751,181.144517 141.144517,180.97751 141.283343,180.786433 141.390568,180.575992 141.463553,180.351368 141.489175,180.189598 141.5005,180.118095 141.5005,179.881904 141.49926,179.874073 143.48,179.874073 143.48,180.125926 143.519395,180.374663 143.597221,180.614187 143.711555,180.83858 143.845259,181.022606 144.526407,180.341457 144.575112,180.414351 144.665649,180.504888 144.738539,180.553591 144.057391,181.234739 144.241419,181.368444 144.465812,181.482778 144.705336,181.560604 144.954074,181.6 145.205926,181.6 145.454663,181.560604 145.694187,181.482778 145.918582,181.368443 145.918588,181.368439 146.102607,181.23474 146.102607,181.234739 145.421459,180.553591 145.494351,180.504888 145.584888,180.414351 145.633591,180.341459 146.314739,181.022607 146.31474,181.022607 146.448439,180.838588 146.448443,180.838582 146.562778,180.614187 146.640604,180.374663 146.68,180.125926 146.68,179.874073 146.640604,179.625336 146.562778,179.385812 146.448444,179.161419 146.314739,178.977391 145.633591,179.658539 145.584888,179.585649 145.494351,179.495112 145.421457,179.446407 146.102606,178.765259 145.91858,178.631555 145.694187,178.517221 145.454663,178.439395 145.205926,178.4 144.954074,178.4 144.705336,178.439395 144.465812,178.517221 144.241417,178.631556 144.241413,178.631558 144.057391,178.765258 144.73854,179.446407 144.665649,179.495112 144.575112,179.585649 144.526407,179.65854 143.845258,178.977391 143.711558,179.161413 143.711556,179.161417 143.597221,179.385812 143.519395,179.625336 143.48,179.874073 141.49926,179.874073 141.463554,179.648636 141.463553,179.648632 141.390568,179.424008 141.283343,179.213567 141.144517,179.02249 140.97751,178.855483 140.786433,178.716657 140.786432,178.716656 140.78643,178.716655 140.575992,178.609432 140.351363,178.536445 140.118095,178.4995 140.118092,178.4995 139.881908,178.4995 139.881905,178.4995 139.648636,178.536445 139.424007,178.609432 139.213569,178.716655 139.022491,178.855482 138.855482,179.022491 138.716655,179.213569 138.609432,179.424007 138.536445,179.648636 138.4995,179.881904 110.0805,179.881904 110.043554,179.648636 110.043553,179.648632 109.970568,179.424008 109.863343,179.213567 109.724517,179.02249 109.55751,178.855483 109.366433,178.716657 109.366432,178.716656 109.36643,178.716655 109.155992,178.609432 108.931363,178.536445 108.861623,178.5254 108.698095,178.4995 108.698092,178.4995 108.461908,178.4995 108.461905,178.4995 108.228636,178.536445 108.004007,178.609432 107.793569,178.716655 107.602491,178.855482 107.435482,179.022491 107.296655,179.213569 107.189432,179.424007 107.116445,179.648636 107.0795,179.881904 105.0005,179.881904 104.963554,179.648636 104.963553,179.648632 104.890568,179.424008 104.783343,179.213567 104.644517,179.02249 104.47751,178.855483 104.286433,178.716657 104.286432,178.716656 104.28643,178.716655 104.075992,178.609432 103.851363,178.536445 103.618095,178.4995 103.618092,178.4995 103.381908,178.4995 103.381905,178.4995 103.148636,178.536445 102.924007,178.609432 102.713569,178.716655 102.522491,178.855482 102.355482,179.022491 102.216655,179.213569 102.109432,179.424007 102.036445,179.648636 101.9995,179.881904 100.5005,179.881904 100.5005,178.434108 129.4995,178.434108 129.4995,178.565892 129.517095,178.631558 129.533609,178.69319 129.599496,178.807309 129.599498,178.807311 129.5995,178.807314 129.692686,178.9005 129.692688,178.900501 129.69269,178.900503 129.80681,178.96639 129.806808,178.96639 129.806812,178.966391 129.806814,178.966392 129.934108,179.0005 129.93411,179.0005 130.06589,179.0005 130.065892,179.0005 130.193186,178.966392 130.193188,178.96639 130.19319,178.96639 130.307309,178.900503 130.307309,178.900502 130.307314,178.9005 130.4005,178.807314 130.466392,178.693186 130.5005,178.565892 130.5005,178.434108 130.466392,178.306814 130.46639,178.306811 130.46639,178.306809 130.400503,178.19269 130.400501,178.192688 130.4005,178.192686 130.307314,178.0995 130.307311,178.099498 130.307309,178.099496 130.193189,178.033609 130.193191,178.033609 130.143799,178.020375 130.065892,177.9995 129.934108,177.9995 129.8562,178.020375 129.806809,178.033609 129.69269,178.099496 129.599496,178.19269 129.533609,178.306809 129.533608,178.306814 129.4995,178.434108 100.5005,178.434108 100.5005,176.134108 115.4995,176.134108 115.4995,176.265892 115.529579,176.378151 115.533609,176.39319 115.599496,176.507309 115.599498,176.507311 115.5995,176.507314 115.692686,176.6005 115.692688,176.600501 115.69269,176.600503 115.80681,176.66639 115.806808,176.66639 115.806812,176.666391 115.806814,176.666392 115.934108,176.7005 115.93411,176.7005 116.06589,176.7005 116.065892,176.7005 116.193186,176.666392 116.193188,176.66639 116.19319,176.66639 116.307309,176.600503 116.307309,176.600502 116.307314,176.6005 116.4005,176.507314 116.466392,176.393186 116.5005,176.265892 116.5005,176.134108 116.466392,176.006814 116.46639,176.006811 116.46639,176.006809 116.400503,175.89269 116.400501,175.892688 116.4005,175.892686 116.307314,175.7995 116.307311,175.799498 116.307309,175.799496 116.193189,175.733609 116.193191,175.733609 116.143799,175.720375 116.065892,175.6995 115.934108,175.6995 115.8562,175.720375 115.806809,175.733609 115.69269,175.799496 115.599496,175.89269 115.533609,176.006809 115.533608,176.006814 115.4995,176.134108 100.5005,176.134108 100.5005,167.881904 101.9995,167.881904 101.9995,168.118095 102.036445,168.351363 102.036447,168.351368 102.109432,168.575992 102.216657,168.786433 102.355483,168.97751 102.52249,169.144517 102.713567,169.283343 102.924008,169.390568 103.148632,169.463553 103.148633,169.463553 103.148636,169.463554 103.381905,169.5005 103.381908,169.5005 103.618095,169.5005 103.851363,169.463554 103.851364,169.463553 103.851368,169.463553 104.075992,169.390568 104.286433,169.283343 104.47751,169.144517 104.644517,168.97751 104.783343,168.786433 104.890568,168.575992 104.963553,168.351368 105.0005,168.118092 105.0005,167.881908 105.0005,167.881904 107.0795,167.881904 107.0795,168.118095 107.116445,168.351363 107.116447,168.351368 107.189432,168.575992 107.296657,168.786433 107.435483,168.97751 107.60249,169.144517 107.793567,169.283343 108.004008,169.390568 108.228632,169.463553 108.228633,169.463553 108.228636,169.463554 108.461905,169.5005 108.461908,169.5005 108.698095,169.5005 108.931363,169.463554 108.931364,169.463553 108.931368,169.463553 109.02199,169.434108 124.4995,169.434108 124.4995,169.565892 124.529579,169.678151 124.533609,169.69319 124.599496,169.807309 124.599498,169.807311 124.5995,169.807314 124.692686,169.9005 124.692688,169.900501 124.69269,169.900503 124.80681,169.96639 124.806808,169.96639 124.806812,169.966391 124.806814,169.966392 124.934108,170.0005 124.93411,170.0005 125.06589,170.0005 125.065892,170.0005 125.193186,169.966392 125.193188,169.96639 125.19319,169.96639 125.307309,169.900503 125.307309,169.900502 125.307314,169.9005 125.4005,169.807314 125.466392,169.693186 125.5005,169.565892 125.5005,169.434108 125.466392,169.306814 125.46639,169.306811 125.46639,169.306809 125.400503,169.19269 125.400501,169.192688 125.4005,169.192686 125.307314,169.0995 125.307311,169.099498 125.307309,169.099496 125.193189,169.033609 125.193191,169.033609 125.143799,169.020375 125.065892,168.9995 124.934108,168.9995 124.8562,169.020375 124.806809,169.033609 124.69269,169.099496 124.599496,169.19269 124.533609,169.306809 124.533608,169.306814 124.4995,169.434108 109.02199,169.434108 109.155992,169.390568 109.366433,169.283343 109.55751,169.144517 109.724517,168.97751 109.863343,168.786433 109.970568,168.575992 110.043553,168.351368 110.0805,168.118092 110.0805,167.881908 110.0805,167.881904 110.043554,167.648636 110.043553,167.648632 109.970568,167.424008 109.863343,167.213567 109.724517,167.02249 109.55751,166.855483 109.366433,166.716657 109.366432,166.716656 109.36643,166.716655 109.155992,166.609432 108.931363,166.536445 108.861623,166.5254 108.698095,166.4995 108.698092,166.4995 108.461908,166.4995 108.461905,166.4995 108.228636,166.536445 108.004007,166.609432 107.793569,166.716655 107.602491,166.855482 107.435482,167.022491 107.296655,167.213569 107.189432,167.424007 107.116445,167.648636 107.0795,167.881904 105.0005,167.881904 104.963554,167.648636 104.963553,167.648632 104.890568,167.424008 104.783343,167.213567 104.644517,167.02249 104.47751,166.855483 104.286433,166.716657 104.286432,166.716656 104.28643,166.716655 104.075992,166.609432 103.851363,166.536445 103.618095,166.4995 103.618092,166.4995 103.381908,166.4995 103.381905,166.4995 103.148636,166.536445 102.924007,166.609432 102.713569,166.716655 102.522491,166.855482 102.355482,167.022491 102.216655,167.213569 102.109432,167.424007 102.036445,167.648636 101.9995,167.881904 100.5005,167.881904 100.5005,166.434108 124.4995,166.434108 124.4995,166.565892 124.529579,166.678151 124.533609,166.69319 124.599496,166.807309 124.599498,166.807311 124.5995,166.807314 124.692686,166.9005 124.692688,166.900501 124.69269,166.900503 124.80681,166.96639 124.806808,166.96639 124.806812,166.966391 124.806814,166.966392 124.934108,167.0005 124.93411,167.0005 125.06589,167.0005 125.065892,167.0005 125.193186,166.966392 125.193188,166.96639 125.19319,166.96639 125.307309,166.900503 125.307309,166.900502 125.307314,166.9005 125.4005,166.807314 125.466392,166.693186 125.5005,166.565892 125.5005,166.434108 125.466392,166.306814 125.46639,166.306811 125.46639,166.306809 125.400503,166.19269 125.400501,166.192688 125.4005,166.192686 125.307314,166.0995 125.307311,166.099498 125.307309,166.099496 125.193189,166.033609 125.193191,166.033609 125.143799,166.020375 125.065892,165.9995 124.934108,165.9995 124.8562,166.020375 124.806809,166.033609 124.69269,166.099496 124.599496,166.19269 124.533609,166.306809 124.533608,166.306814 124.4995,166.434108 100.5005,166.434108 100.5005,158.034108 129.4995,158.034108 129.4995,158.165892 129.529579,158.278151 129.533609,158.29319 129.599496,158.407309 129.599498,158.407311 129.5995,158.407314 129.692686,158.5005 129.692688,158.500501 129.69269,158.500503 129.80681,158.56639 129.806808,158.56639 129.806812,158.566391 129.806814,158.566392 129.934108,158.6005 129.93411,158.6005 130.06589,158.6005 130.065892,158.6005 130.193186,158.566392 130.193188,158.56639 130.19319,158.56639 130.307309,158.500503 130.307309,158.500502 130.307314,158.5005 130.4005,158.407314 130.466392,158.293186 130.5005,158.165892 130.5005,158.034108 130.466392,157.906814 130.46639,157.906811 130.46639,157.906809 130.400503,157.79269 130.400501,157.792688 130.4005,157.792686 130.307314,157.6995 130.307311,157.699498 130.307309,157.699496 130.193189,157.633609 130.193191,157.633609 130.143799,157.620375 130.065892,157.5995 129.934108,157.5995 129.8562,157.620375 129.806809,157.633609 129.69269,157.699496 129.599496,157.79269 129.533609,157.906809 129.533608,157.906814 129.4995,158.034108 100.5005,158.034108 100.5005,155.881904 101.9995,155.881904 101.9995,156.118095 102.036445,156.351363 102.036447,156.351368 102.109432,156.575992 102.216657,156.786433 102.355483,156.97751 102.52249,157.144517 102.713567,157.283343 102.924008,157.390568 103.148632,157.463553 103.148633,157.463553 103.148636,157.463554 103.381905,157.5005 103.381908,157.5005 103.618095,157.5005 103.851363,157.463554 103.851364,157.463553 103.851368,157.463553 104.075992,157.390568 104.286433,157.283343 104.47751,157.144517 104.644517,156.97751 104.783343,156.786433 104.890568,156.575992 104.963553,156.351368 105.0005,156.118092 105.0005,155.881908 105.0005,155.881904 107.0795,155.881904 107.0795,156.118095 107.116445,156.351363 107.116447,156.351368 107.189432,156.575992 107.296657,156.786433 107.435483,156.97751 107.60249,157.144517 107.793567,157.283343 108.004008,157.390568 108.228632,157.463553 108.228633,157.463553 108.228636,157.463554 108.461905,157.5005 108.461908,157.5005 108.698095,157.5005 108.931363,157.463554 108.931364,157.463553 108.931368,157.463553 109.02199,157.434108 159.4995,157.434108 159.4995,157.565892 159.517644,157.633608 159.533609,157.69319 159.599496,157.807309 159.599498,157.807311 159.5995,157.807314 159.692686,157.9005 159.692688,157.900501 159.69269,157.900503 159.80681,157.96639 159.806808,157.96639 159.806812,157.966391 159.806814,157.966392 159.934108,158.0005 159.93411,158.0005 160.06589,158.0005 160.065892,158.0005 160.193186,157.966392 160.193188,157.96639 160.19319,157.96639 160.307309,157.900503 160.307309,157.900502 160.307314,157.9005 160.4005,157.807314 160.466392,157.693186 160.5005,157.565892 160.5005,157.434108 160.466392,157.306814 160.46639,157.306811 160.46639,157.306809 160.400503,157.19269 160.400501,157.192688 160.4005,157.192686 160.307314,157.0995 160.307311,157.099498 160.307309,157.099496 160.193189,157.033609 160.193191,157.033609 160.143799,157.020375 160.065892,156.9995 159.934108,156.9995 159.8562,157.020375 159.806809,157.033609 159.69269,157.099496 159.599496,157.19269 159.533609,157.306809 159.533608,157.306814 159.4995,157.434108 109.02199,157.434108 109.155992,157.390568 109.366433,157.283343 109.55751,157.144517 109.724517,156.97751 109.863343,156.786433 109.970568,156.575992 110.043553,156.351368 110.0805,156.118092 110.0805,155.881908 110.0805,155.881904 110.043554,155.648636 110.043553,155.648632 109.970568,155.424008 109.863343,155.213567 109.724517,155.02249 109.55751,154.855483 109.366433,154.716657 109.366432,154.716656 109.36643,154.716655 109.155992,154.609432 108.931363,154.536445 108.861623,154.5254 108.698095,154.4995 108.698092,154.4995 108.461908,154.4995 108.461905,154.4995 108.228636,154.536445 108.004007,154.609432 107.793569,154.716655 107.602491,154.855482 107.435482,155.022491 107.296655,155.213569 107.189432,155.424007 107.116445,155.648636 107.0795,155.881904 105.0005,155.881904 104.963554,155.648636 104.963553,155.648632 104.890568,155.424008 104.783343,155.213567 104.644517,155.02249 104.47751,154.855483 104.286433,154.716657 104.286432,154.716656 104.28643,154.716655 104.075992,154.609432 103.851363,154.536445 103.618095,154.4995 103.618092,154.4995 103.381908,154.4995 103.381905,154.4995 103.148636,154.536445 102.924007,154.609432 102.713569,154.716655 102.522491,154.855482 102.355482,155.022491 102.216655,155.213569 102.109432,155.424007 102.036445,155.648636 101.9995,155.881904 100.5005,155.881904 100.5005,154.434108 159.4995,154.434108 159.4995,154.565892 159.529579,154.678151 159.533609,154.69319 159.599496,154.807309 159.599498,154.807311 159.5995,154.807314 159.692686,154.9005 159.692688,154.900501 159.69269,154.900503 159.80681,154.96639 159.806808,154.96639 159.806812,154.966391 159.806814,154.966392 159.934108,155.0005 159.93411,155.0005 160.06589,155.0005 160.065892,155.0005 160.193186,154.966392 160.193188,154.96639 160.19319,154.96639 160.307309,154.900503 160.307309,154.900502 160.307314,154.9005 160.4005,154.807314 160.466392,154.693186 160.5005,154.565892 160.5005,154.434108 160.466392,154.306814 160.46639,154.306811 160.46639,154.306809 160.400503,154.19269 160.400501,154.192688 160.4005,154.192686 160.307314,154.0995 160.307311,154.099498 160.307309,154.099496 160.193189,154.033609 160.193191,154.033609 160.143799,154.020375 160.065892,153.9995 159.934108,153.9995 159.8562,154.020375 159.806809,154.033609 159.69269,154.099496 159.599496,154.19269 159.533609,154.306809 159.533608,154.306814 159.4995,154.434108 100.5005,154.434108 100.5005,146.034108 145.4995,146.034108 145.4995,146.165892 145.529579,146.278151 145.533609,146.29319 145.599496,146.407309 145.599498,146.407311 145.5995,146.407314 145.692686,146.5005 145.692688,146.500501 145.69269,146.500503 145.80681,146.56639 145.806808,146.56639 145.806812,146.566391 145.806814,146.566392 145.934108,146.6005 145.93411,146.6005 146.06589,146.6005 146.065892,146.6005 146.193186,146.566392 146.193188,146.56639 146.19319,146.56639 146.307309,146.500503 146.307309,146.500502 146.307314,146.5005 146.4005,146.407314 146.466392,146.293186 146.5005,146.165892 146.5005,146.034108 146.466392,145.906814 146.46639,145.906811 146.46639,145.906809 146.400503,145.79269 146.400501,145.792688 146.4005,145.792686 146.307314,145.6995 146.307311,145.699498 146.307309,145.699496 146.193189,145.633609 146.193191,145.633609 146.143799,145.620375 146.065892,145.5995 145.934108,145.5995 145.8562,145.620375 145.806809,145.633609 145.69269,145.699496 145.599496,145.79269 145.533609,145.906809 145.533608,145.906814 145.4995,146.034108 100.5005,146.034108 100.5005,143.881904 101.9995,143.881904 101.9995,144.118095 102.036445,144.351363 102.036447,144.351368 102.109432,144.575992 102.216657,144.786433 102.355483,144.97751 102.52249,145.144517 102.713567,145.283343 102.924008,145.390568 103.148632,145.463553 103.148633,145.463553 103.148636,145.463554 103.381905,145.5005 103.381908,145.5005 103.618095,145.5005 103.851363,145.463554 103.851364,145.463553 103.851368,145.463553 104.075992,145.390568 104.286433,145.283343 104.47751,145.144517 104.644517,144.97751 104.783343,144.786433 104.890568,144.575992 104.963553,144.351368 105.0005,144.118092 105.0005,143.881908 105.0005,143.881904 107.0795,143.881904 107.0795,144.118095 107.116445,144.351363 107.116447,144.351368 107.189432,144.575992 107.296657,144.786433 107.435483,144.97751 107.60249,145.144517 107.793567,145.283343 108.004008,145.390568 108.228632,145.463553 108.228633,145.463553 108.228636,145.463554 108.461905,145.5005 108.461908,145.5005 108.698095,145.5005 108.931363,145.463554 108.931364,145.463553 108.931368,145.463553 109.02199,145.434108 149.4995,145.434108 149.4995,145.565892 149.517644,145.633608 149.533609,145.69319 149.599496,145.807309 149.599498,145.807311 149.5995,145.807314 149.692686,145.9005 149.692688,145.900501 149.69269,145.900503 149.80681,145.96639 149.806808,145.96639 149.806812,145.966391 149.806814,145.966392 149.934108,146.0005 149.93411,146.0005 150.06589,146.0005 150.065892,146.0005 150.193186,145.966392 150.193188,145.96639 150.19319,145.96639 150.307309,145.900503 150.307309,145.900502 150.307314,145.9005 150.4005,145.807314 150.466392,145.693186 150.5005,145.565892 150.5005,145.434108 150.466392,145.306814 150.46639,145.306811 150.46639,145.306809 150.400503,145.19269 150.400501,145.192688 150.4005,145.192686 150.307314,145.0995 150.307311,145.099498 150.307309,145.099496 150.193189,145.033609 150.193191,145.033609 150.143799,145.020375 150.065892,144.9995 149.934108,144.9995 149.8562,145.020375 149.806809,145.033609 149.69269,145.099496 149.599496,145.19269 149.533609,145.306809 149.533608,145.306814 149.4995,145.434108 109.02199,145.434108 109.155992,145.390568 109.366433,145.283343 109.55751,145.144517 109.724517,144.97751 109.863343,144.786433 109.970568,144.575992 110.043553,144.351368 110.0805,144.118092 110.0805,143.881908 110.0805,143.881904 110.043554,143.648636 110.043553,143.648632 109.970568,143.424008 109.863343,143.213567 109.724517,143.02249 109.55751,142.855483 109.366433,142.716657 109.366432,142.716656 109.36643,142.716655 109.155992,142.609432 108.931363,142.536445 108.861623,142.5254 108.698095,142.4995 108.698092,142.4995 108.461908,142.4995 108.461905,142.4995 108.228636,142.536445 108.004007,142.609432 107.793569,142.716655 107.602491,142.855482 107.435482,143.022491 107.296655,143.213569 107.189432,143.424007 107.116445,143.648636 107.0795,143.881904 105.0005,143.881904 104.963554,143.648636 104.963553,143.648632 104.890568,143.424008 104.783343,143.213567 104.644517,143.02249 104.47751,142.855483 104.286433,142.716657 104.286432,142.716656 104.28643,142.716655 104.075992,142.609432 103.851363,142.536445 103.618095,142.4995 103.618092,142.4995 103.381908,142.4995 103.381905,142.4995 103.148636,142.536445 102.924007,142.609432 102.713569,142.716655 102.522491,142.855482 102.355482,143.022491 102.216655,143.213569 102.109432,143.424007 102.036445,143.648636 101.9995,143.881904 100.5005,143.881904 100.5005,142.434108 149.4995,142.434108 149.4995,142.565892 149.529579,142.678151 149.533609,142.69319 149.599496,142.807309 149.599498,142.807311 149.5995,142.807314 149.692686,142.9005 149.692688,142.900501 149.69269,142.900503 149.80681,142.96639 149.806808,142.96639 149.806812,142.966391 149.806814,142.966392 149.934108,143.0005 149.93411,143.0005 150.06589,143.0005 150.065892,143.0005 150.193186,142.966392 150.193188,142.96639 150.19319,142.96639 150.307309,142.900503 150.307309,142.900502 150.307314,142.9005 150.4005,142.807314 150.466392,142.693186 150.5005,142.565892 150.5005,142.434108 150.466392,142.306814 150.46639,142.306811 150.46639,142.306809 150.400503,142.19269 150.400501,142.192688 150.4005,142.192686 150.307314,142.0995 150.307311,142.099498 150.307309,142.099496 150.193189,142.033609 150.193191,142.033609 150.143799,142.020375 150.065892,141.9995 149.934108,141.9995 149.8562,142.020375 149.806809,142.033609 149.69269,142.099496 149.599496,142.19269 149.533609,142.306809 149.533608,142.306814 149.4995,142.434108 100.5005,142.434108 100.5005,137.034108 116.4995,137.034108 116.4995,137.165892 116.529579,137.278151 116.533609,137.29319 116.599496,137.407309 116.599498,137.407311 116.5995,137.407314 116.692686,137.5005 116.692688,137.500501 116.69269,137.500503 116.80681,137.56639 116.806808,137.56639 116.806812,137.566391 116.806814,137.566392 116.934108,137.6005 116.93411,137.6005 117.06589,137.6005 117.065892,137.6005 117.193186,137.566392 117.193188,137.56639 117.19319,137.56639 117.307309,137.500503 117.307309,137.500502 117.307314,137.5005 117.4005,137.407314 117.466392,137.293186 117.5005,137.165892 117.5005,137.034108 117.466392,136.906814 117.46639,136.906811 117.46639,136.906809 117.400503,136.79269 117.400501,136.792688 117.4005,136.792686 117.307314,136.6995 117.307311,136.699498 117.307309,136.699496 117.193189,136.633609 117.193191,136.633609 117.143799,136.620375 117.065892,136.5995 116.934108,136.5995 116.8562,136.620375 116.806809,136.633609 116.69269,136.699496 116.599496,136.79269 116.533609,136.906809 116.533608,136.906814 116.4995,137.034108 100.5005,137.034108 100.5005,131.881904 101.9995,131.881904 101.9995,132.118095 102.036445,132.351363 102.036447,132.351368 102.109432,132.575992 102.216657,132.786433 102.355483,132.97751 102.52249,133.144517 102.713567,133.283343 102.924008,133.390568 103.148632,133.463553 103.148633,133.463553 103.148636,133.463554 103.381905,133.5005 103.381908,133.5005 103.618095,133.5005 103.851363,133.463554 103.851364,133.463553 103.851368,133.463553 104.075992,133.390568 104.286433,133.283343 104.47751,133.144517 104.644517,132.97751 104.783343,132.786433 104.890568,132.575992 104.963553,132.351368 105.0005,132.118092 105.0005,131.881908 105.0005,131.881904 107.0795,131.881904 107.0795,132.118095 107.116445,132.351363 107.116447,132.351368 107.189432,132.575992 107.296657,132.786433 107.435483,132.97751 107.60249,133.144517 107.793567,133.283343 108.004008,133.390568 108.228632,133.463553 108.228633,133.463553 108.228636,133.463554 108.461905,133.5005 108.461908,133.5005 108.698095,133.5005 108.931363,133.463554 108.931364,133.463553 108.931368,133.463553 109.02199,133.434108 124.4995,133.434108 124.4995,133.565892 124.529579,133.678151 124.533609,133.69319 124.599496,133.807309 124.599498,133.807311 124.5995,133.807314 124.692686,133.9005 124.692688,133.900501 124.69269,133.900503 124.80681,133.96639 124.806808,133.96639 124.806812,133.966391 124.806814,133.966392 124.934108,134.0005 124.93411,134.0005 125.06589,134.0005 125.065892,134.0005 125.193186,133.966392 125.193188,133.96639 125.19319,133.96639 125.307309,133.900503 125.307309,133.900502 125.307314,133.9005 125.4005,133.807314 125.466392,133.693186 125.5005,133.565892 125.5005,133.434108 125.466392,133.306814 125.46639,133.306811 125.46639,133.306809 125.400503,133.19269 125.400501,133.192688 125.4005,133.192686 125.307314,133.0995 125.307311,133.099498 125.307309,133.099496 125.193189,133.033609 125.193191,133.033609 125.143799,133.020375 125.065892,132.9995 124.934108,132.9995 124.8562,133.020375 124.806809,133.033609 124.69269,133.099496 124.599496,133.19269 124.533609,133.306809 124.533608,133.306814 124.4995,133.434108 109.02199,133.434108 109.155992,133.390568 109.366433,133.283343 109.55751,133.144517 109.724517,132.97751 109.863343,132.786433 109.970568,132.575992 110.043553,132.351368 110.0805,132.118092 110.0805,131.881908 110.0805,131.881904 110.043554,131.648636 110.043553,131.648632 109.970568,131.424008 109.863343,131.213567 109.724517,131.02249 109.55751,130.855483 109.366433,130.716657 109.366432,130.716656 109.36643,130.716655 109.155992,130.609432 108.931363,130.536445 108.861623,130.5254 108.698095,130.4995 108.698092,130.4995 108.461908,130.4995 108.461905,130.4995 108.228636,130.536445 108.004007,130.609432 107.793569,130.716655 107.602491,130.855482 107.435482,131.022491 107.296655,131.213569 107.189432,131.424007 107.116445,131.648636 107.0795,131.881904 105.0005,131.881904 104.963554,131.648636 104.963553,131.648632 104.890568,131.424008 104.783343,131.213567 104.644517,131.02249 104.47751,130.855483 104.286433,130.716657 104.286432,130.716656 104.28643,130.716655 104.075992,130.609432 103.851363,130.536445 103.618095,130.4995 103.618092,130.4995 103.381908,130.4995 103.381905,130.4995 103.148636,130.536445 102.924007,130.609432 102.713569,130.716655 102.522491,130.855482 102.355482,131.022491 102.216655,131.213569 102.109432,131.424007 102.036445,131.648636 101.9995,131.881904 100.5005,131.881904 100.5005,130.434108 124.4995,130.434108 124.4995,130.565892 124.529579,130.678151 124.533609,130.69319 124.599496,130.807309 124.599498,130.807311 124.5995,130.807314 124.692686,130.9005 124.692688,130.900501 124.69269,130.900503 124.80681,130.96639 124.806808,130.96639 124.806812,130.966391 124.806814,130.966392 124.934108,131.0005 124.93411,131.0005 125.06589,131.0005 125.065892,131.0005 125.193186,130.966392 125.193188,130.96639 125.19319,130.96639 125.307309,130.900503 125.307309,130.900502 125.307314,130.9005 125.4005,130.807314 125.466392,130.693186 125.5005,130.565892 125.5005,130.434108 125.466392,130.306814 125.46639,130.306811 125.46639,130.306809 125.400503,130.19269 125.400501,130.192688 125.4005,130.192686 125.307314,130.0995 125.307311,130.099498 125.307309,130.099496 125.193189,130.033609 125.193191,130.033609 125.143799,130.020375 125.065892,129.9995 124.934108,129.9995 124.8562,130.020375 124.806809,130.033609 124.69269,130.099496 124.599496,130.19269 124.533609,130.306809 124.533608,130.306814 124.4995,130.434108 100.5005,130.434108 100.5005,124.434108 134.4995,124.434108 134.4995,124.565892 134.529579,124.678151 134.533609,124.69319 134.599496,124.807309 134.599498,124.807311 134.5995,124.807314 134.692686,124.9005 134.692688,124.900501 134.69269,124.900503 134.80681,124.96639 134.806808,124.96639 134.806812,124.966391 134.806814,124.966392 134.934108,125.0005 134.93411,125.0005 135.06589,125.0005 135.065892,125.0005 135.193186,124.966392 135.193188,124.96639 135.19319,124.96639 135.307309,124.900503 135.307309,124.900502 135.307314,124.9005 135.4005,124.807314 135.466392,124.693186 135.5005,124.565892 135.5005,124.434108 135.466392,124.306814 135.46639,124.306811 135.46639,124.306809 135.400503,124.19269 135.400501,124.192688 135.4005,124.192686 135.307314,124.0995 135.307311,124.099498 135.307309,124.099496 135.193189,124.033609 135.193191,124.033609 135.143799,124.020375 135.065892,123.9995 134.934108,123.9995 134.8562,124.020375 134.806809,124.033609 134.69269,124.099496 134.599496,124.19269 134.533609,124.306809 134.533608,124.306814 134.4995,124.434108 100.5005,124.434108 100.5005,122.334108 132.9995,122.334108 132.9995,122.465892 133.029579,122.578151 133.033609,122.59319 133.099496,122.707309 133.099498,122.707311 133.0995,122.707314 133.192686,122.8005 133.192688,122.800501 133.19269,122.800503 133.30681,122.86639 133.306808,122.86639 133.306812,122.866391 133.306814,122.866392 133.434108,122.9005 133.43411,122.9005 133.56589,122.9005 133.565892,122.9005 133.693186,122.866392 133.693188,122.86639 133.69319,122.86639 133.807309,122.800503 133.807309,122.800502 133.807314,122.8005 133.9005,122.707314 133.966392,122.593186 134.0005,122.465892 134.0005,122.334108 133.966392,122.206814 133.96639,122.206811 133.96639,122.206809 133.900503,122.09269 133.900501,122.092688 133.9005,122.092686 133.807314,121.9995 133.807311,121.999498 133.807309,121.999496 133.693189,121.933609 133.693191,121.933609 133.643799,121.920375 133.565892,121.8995 133.434108,121.8995 133.3562,121.920375 133.306809,121.933609 133.19269,121.999496 133.099496,122.09269 133.033609,122.206809 133.033608,122.206814 132.9995,122.334108 100.5005,122.334108 100.5005,119.881904 101.9995,119.881904 101.9995,120.118095 102.036445,120.351363 102.036447,120.351368 102.109432,120.575992 102.216657,120.786433 102.355483,120.97751 102.52249,121.144517 102.713567,121.283343 102.924008,121.390568 103.148632,121.463553 103.148633,121.463553 103.148636,121.463554 103.381905,121.5005 103.381908,121.5005 103.618095,121.5005 103.851363,121.463554 103.851364,121.463553 103.851368,121.463553 104.075992,121.390568 104.286433,121.283343 104.47751,121.144517 104.644517,120.97751 104.783343,120.786433 104.890568,120.575992 104.963553,120.351368 104.963554,120.351363 105.0005,120.118095 105.0005,119.881904 107.0795,119.881904 107.0795,120.118095 107.116445,120.351363 107.116447,120.351368 107.189432,120.575992 107.296657,120.786433 107.435483,120.97751 107.60249,121.144517 107.793567,121.283343 108.004008,121.390568 108.228632,121.463553 108.228633,121.463553 108.228636,121.463554 108.461905,121.5005 108.461908,121.5005 108.698095,121.5005 108.931363,121.463554 108.931364,121.463553 108.931368,121.463553 109.02199,121.434108 124.4995,121.434108 124.4995,121.565892 124.529579,121.678151 124.533609,121.69319 124.599496,121.807309 124.599498,121.807311 124.5995,121.807314 124.692686,121.9005 124.692688,121.900501 124.69269,121.900503 124.80681,121.96639 124.806808,121.96639 124.806812,121.966391 124.806814,121.966392 124.934108,122.0005 124.93411,122.0005 125.06589,122.0005 125.065892,122.0005 125.193186,121.966392 125.193188,121.96639 125.19319,121.96639 125.307309,121.900503 125.307309,121.900502 125.307314,121.9005 125.4005,121.807314 125.466392,121.693186 125.5005,121.565892 125.5005,121.434108 158.5495,121.434108 158.5495,121.565892 158.579579,121.678151 158.583609,121.69319 158.649496,121.807309 158.649498,121.807311 158.6495,121.807314 158.742686,121.9005 158.742688,121.900501 158.74269,121.900503 158.85681,121.96639 158.856808,121.96639 158.856812,121.966391 158.856814,121.966392 158.984108,122.0005 158.98411,122.0005 159.11589,122.0005 159.115892,122.0005 159.243186,121.966392 159.243188,121.96639 159.24319,121.96639 159.357309,121.900503 159.357309,121.900502 159.357314,121.9005 159.4505,121.807314 159.516392,121.693186 159.5505,121.565892 159.5505,121.434108 159.516392,121.306814 159.51639,121.306811 159.51639,121.306809 159.450503,121.19269 159.450501,121.192688 159.4505,121.192686 159.357314,121.0995 159.357311,121.099498 159.357309,121.099496 159.243189,121.033609 159.243191,121.033609 159.193799,121.020375 159.115892,120.9995 158.984108,120.9995 158.9062,121.020375 158.856809,121.033609 158.74269,121.099496 158.649496,121.19269 158.583609,121.306809 158.583608,121.306814 158.5495,121.434108 125.5005,121.434108 125.466392,121.306814 125.46639,121.306811 125.46639,121.306809 125.400503,121.19269 125.400501,121.192688 125.4005,121.192686 125.307314,121.0995 125.307311,121.099498 125.307309,121.099496 125.193189,121.033609 125.193191,121.033609 125.143799,121.020375 125.065892,120.9995 124.934108,120.9995 124.8562,121.020375 124.806809,121.033609 124.69269,121.099496 124.599496,121.19269 124.533609,121.306809 124.533608,121.306814 124.4995,121.434108 109.02199,121.434108 109.155992,121.390568 109.366433,121.283343 109.55751,121.144517 109.724517,120.97751 109.863343,120.786433 109.970568,120.575992 110.043553,120.351368 110.043554,120.351363 110.0805,120.118095 110.0805,119.934108 125.4495,119.934108 125.4495,120.065892 125.463487,120.118092 125.483609,120.19319 125.549496,120.307309 125.549498,120.307311 125.5495,120.307314 125.642686,120.4005 125.642688,120.400501 125.64269,120.400503 125.75681,120.46639 125.756808,120.46639 125.756812,120.466391 125.756814,120.466392 125.884108,120.5005 125.88411,120.5005 126.01589,120.5005 126.015892,120.5005 126.143186,120.466392 126.143188,120.46639 126.14319,120.46639 126.257309,120.400503 126.257309,120.400502 126.257314,120.4005 126.3505,120.307314 126.416392,120.193186 126.4505,120.065892 126.4505,119.934108 147.9995,119.934108 147.9995,120.065892 148.013487,120.118092 148.033609,120.19319 148.099496,120.307309 148.099498,120.307311 148.0995,120.307314 148.192686,120.4005 148.192688,120.400501 148.19269,120.400503 148.30681,120.46639 148.306808,120.46639 148.306812,120.466391 148.306814,120.466392 148.434108,120.5005 148.43411,120.5005 148.56589,120.5005 148.565892,120.5005 148.693186,120.466392 148.693188,120.46639 148.69319,120.46639 148.807309,120.400503 148.807309,120.400502 148.807314,120.4005 148.9005,120.307314 148.966392,120.193186 149.0005,120.065892 149.0005,119.934108 148.966392,119.806814 148.96639,119.806811 148.96639,119.806809 148.900503,119.69269 148.900501,119.692688 148.9005,119.692686 148.807314,119.5995 148.807311,119.599498 148.807309,119.599496 148.693189,119.533609 148.693191,119.533609 148.643799,119.520375 148.565892,119.4995 148.434108,119.4995 148.3562,119.520375 148.306809,119.533609 148.19269,119.599496 148.099496,119.69269 148.033609,119.806809 148.033608,119.806814 147.9995,119.934108 126.4505,119.934108 126.416392,119.806814 126.41639,119.806811 126.41639,119.806809 126.350503,119.69269 126.350501,119.692688 126.3505,119.692686 126.257314,119.5995 126.257311,119.599498 126.257309,119.599496 126.143189,119.533609 126.143191,119.533609 126.093799,119.520375 126.015892,119.4995 125.884108,119.4995 125.8062,119.520375 125.756809,119.533609 125.64269,119.599496 125.549496,119.69269 125.483609,119.806809 125.483608,119.806814 125.4495,119.934108 110.0805,119.934108 110.0805,119.881904 110.043554,119.648636 110.027589,119.5995 109.970568,119.424008 109.863343,119.213567 109.724517,119.02249 109.55751,118.855483 109.366433,118.716657 109.366432,118.716656 109.36643,118.716655 109.155992,118.609432 108.931363,118.536445 108.861623,118.5254 108.698095,118.4995 108.698092,118.4995 108.461908,118.4995 108.461905,118.4995 108.228636,118.536445 108.004007,118.609432 107.793569,118.716655 107.602491,118.855482 107.435482,119.022491 107.296655,119.213569 107.189432,119.424007 107.116445,119.648636 107.0795,119.881904 105.0005,119.881904 104.963554,119.648636 104.947589,119.5995 104.890568,119.424008 104.783343,119.213567 104.644517,119.02249 104.47751,118.855483 104.286433,118.716657 104.286432,118.716656 104.28643,118.716655 104.075992,118.609432 103.851363,118.536445 103.618095,118.4995 103.618092,118.4995 103.381908,118.4995 103.381905,118.4995 103.148636,118.536445 102.924007,118.609432 102.713569,118.716655 102.522491,118.855482 102.355482,119.022491 102.216655,119.213569 102.109432,119.424007 102.036445,119.648636 101.9995,119.881904 100.5005,119.881904 100.5005,118.434108 124.4995,118.434108 124.4995,118.565892 124.529579,118.678151 124.533609,118.69319 124.599496,118.807309 124.599498,118.807311 124.5995,118.807314 124.692686,118.9005 124.692688,118.900501 124.69269,118.900503 124.80681,118.96639 124.806808,118.96639 124.806812,118.966391 124.806814,118.966392 124.934108,119.0005 124.93411,119.0005 125.06589,119.0005 125.065892,119.0005 125.193186,118.966392 125.193188,118.96639 125.19319,118.96639 125.307309,118.900503 125.307309,118.900502 125.307314,118.9005 125.4005,118.807314 125.466392,118.693186 125.5005,118.565892 125.5005,118.434108 125.466392,118.306814 125.46639,118.306811 125.46639,118.306809 125.400503,118.19269 125.400501,118.192688 125.4005,118.192686 125.307314,118.0995 125.307311,118.099498 125.307309,118.099496 125.193189,118.033609 125.193191,118.033609 125.143799,118.020375 125.065892,117.9995 124.934108,117.9995 124.8562,118.020375 124.806809,118.033609 124.69269,118.099496 124.599496,118.19269 124.533609,118.306809 124.533608,118.306814 124.4995,118.434108 100.5005,118.434108 100.5005,112.434108 149.8995,112.434108 149.8995,112.565892 149.929579,112.678151 149.933609,112.69319 149.999496,112.807309 149.999498,112.807311 149.9995,112.807314 150.092686,112.9005 150.092688,112.900501 150.09269,112.900503 150.20681,112.96639 150.206808,112.96639 150.206812,112.966391 150.206814,112.966392 150.334108,113.0005 150.33411,113.0005 150.46589,113.0005 150.465892,113.0005 150.593186,112.966392 150.593188,112.96639 150.59319,112.96639 150.707309,112.900503 150.707309,112.900502 150.707314,112.9005 150.8005,112.807314 150.866392,112.693186 150.9005,112.565892 150.9005,112.434108 150.866392,112.306814 150.86639,112.306811 150.86639,112.306809 150.800503,112.19269 150.800501,112.192688 150.8005,112.192686 150.707314,112.0995 150.707311,112.099498 150.707309,112.099496 150.593189,112.033609 150.593191,112.033609 150.528927,112.01639 150.465892,111.9995 150.334108,111.9995 150.271073,112.01639 150.206809,112.033609 150.09269,112.099496 149.999496,112.19269 149.933609,112.306809 149.933608,112.306814 149.8995,112.434108 100.5005,112.434108 100.5005,111.484108 148.9995,111.484108 148.9995,111.615892 149.029579,111.728151 149.033609,111.74319 149.099496,111.857309 149.099498,111.857311 149.0995,111.857314 149.192686,111.9505 149.192688,111.950501 149.19269,111.950503 149.30681,112.01639 149.306808,112.01639 149.306812,112.016391 149.306814,112.016392 149.434108,112.0505 149.43411,112.0505 149.56589,112.0505 149.565892,112.0505 149.693186,112.016392 149.693188,112.01639 149.69319,112.01639 149.807309,111.950503 149.807309,111.950502 149.807314,111.9505 149.9005,111.857314 149.966392,111.743186 150.0005,111.615892 150.0005,111.484108 149.966392,111.356814 149.96639,111.356811 149.96639,111.356809 149.900503,111.24269 149.900501,111.242688 149.9005,111.242686 149.807314,111.1495 149.807311,111.149498 149.807309,111.149496 149.693189,111.083609 149.693191,111.083609 149.643799,111.070375 149.565892,111.0495 149.434108,111.0495 149.3562,111.070375 149.306809,111.083609 149.19269,111.149496 149.099496,111.24269 149.033609,111.356809 149.033608,111.356814 148.9995,111.484108 100.5005,111.484108 100.5005,107.881904 101.9995,107.881904 101.9995,108.118095 102.036445,108.351363 102.036447,108.351368 102.109432,108.575992 102.216657,108.786433 102.355483,108.97751 102.52249,109.144517 102.713567,109.283343 102.924008,109.390568 103.148632,109.463553 103.148633,109.463553 103.148636,109.463554 103.381905,109.5005 103.381908,109.5005 103.618095,109.5005 103.851363,109.463554 103.851364,109.463553 103.851368,109.463553 104.075992,109.390568 104.286433,109.283343 104.47751,109.144517 104.644517,108.97751 104.783343,108.786433 104.890568,108.575992 104.963553,108.351368 105.0005,108.118092 105.0005,107.881908 105.0005,107.881904 107.0795,107.881904 107.0795,108.118095 107.116445,108.351363 107.116447,108.351368 107.189432,108.575992 107.296657,108.786433 107.435483,108.97751 107.60249,109.144517 107.793567,109.283343 108.004008,109.390568 108.228632,109.463553 108.228633,109.463553 108.228636,109.463554 108.461905,109.5005 108.461908,109.5005 108.698095,109.5005 108.931363,109.463554 108.931364,109.463553 108.931368,109.463553 109.02199,109.434108 115.4995,109.434108 115.4995,109.565892 115.529579,109.678151 115.533609,109.69319 115.599496,109.807309 115.599498,109.807311 115.5995,109.807314 115.692686,109.9005 115.692688,109.900501 115.69269,109.900503 115.80681,109.96639 115.806808,109.96639 115.806812,109.966391 115.806814,109.966392 115.934108,110.0005 115.93411,110.0005 116.06589,110.0005 116.065892,110.0005 116.193186,109.966392 116.193188,109.96639 116.19319,109.96639 116.307309,109.900503 116.307309,109.900502 116.307314,109.9005 116.4005,109.807314 116.466392,109.693186 116.5005,109.565892 116.5005,109.434108 124.4995,109.434108 124.4995,109.565892 124.529579,109.678151 124.533609,109.69319 124.599496,109.807309 124.599498,109.807311 124.5995,109.807314 124.692686,109.9005 124.692688,109.900501 124.69269,109.900503 124.80681,109.96639 124.806808,109.96639 124.806812,109.966391 124.806814,109.966392 124.934108,110.0005 124.93411,110.0005 125.06589,110.0005 125.065892,110.0005 125.193186,109.966392 125.193188,109.96639 125.19319,109.96639 125.307309,109.900503 125.307309,109.900502 125.307314,109.9005 125.4005,109.807314 125.466392,109.693186 125.5005,109.565892 125.5005,109.434108 125.466392,109.306814 125.46639,109.306811 125.46639,109.306809 125.400503,109.19269 125.400501,109.192688 125.4005,109.192686 125.307314,109.0995 125.307311,109.099498 125.307309,109.099496 125.193189,109.033609 125.193191,109.033609 125.143799,109.020375 125.065892,108.9995 124.934108,108.9995 124.8562,109.020375 124.806809,109.033609 124.69269,109.099496 124.599496,109.19269 124.533609,109.306809 124.533608,109.306814 124.4995,109.434108 116.5005,109.434108 116.466392,109.306814 116.46639,109.306811 116.46639,109.306809 116.400503,109.19269 116.400501,109.192688 116.4005,109.192686 116.307314,109.0995 116.307311,109.099498 116.307309,109.099496 116.193189,109.033609 116.193191,109.033609 116.143799,109.020375 116.065892,108.9995 115.934108,108.9995 115.8562,109.020375 115.806809,109.033609 115.69269,109.099496 115.599496,109.19269 115.533609,109.306809 115.533608,109.306814 115.4995,109.434108 109.02199,109.434108 109.155992,109.390568 109.366433,109.283343 109.55751,109.144517 109.724517,108.97751 109.863343,108.786433 109.970568,108.575992 110.043553,108.351368 110.0805,108.118092 110.0805,107.881908 110.0805,107.881904 132.4995,107.881904 132.4995,108.118095 132.536445,108.351363 132.536447,108.351368 132.609432,108.575992 132.716657,108.786433 132.855483,108.97751 133.02249,109.144517 133.213567,109.283343 133.424008,109.390568 133.648632,109.463553 133.648633,109.463553 133.648636,109.463554 133.881905,109.5005 133.881908,109.5005 134.118095,109.5005 134.351363,109.463554 134.351364,109.463553 134.351368,109.463553 134.575992,109.390568 134.786433,109.283343 134.97751,109.144517 135.144517,108.97751 135.283343,108.786433 135.390568,108.575992 135.463553,108.351368 135.5005,108.118092 135.5005,107.881908 135.5005,107.881904 137.5795,107.881904 137.5795,108.118095 137.616445,108.351363 137.616447,108.351368 137.689432,108.575992 137.796657,108.786433 137.935483,108.97751 138.10249,109.144517 138.293567,109.283343 138.504008,109.390568 138.728632,109.463553 138.728633,109.463553 138.728636,109.463554 138.961905,109.5005 138.961908,109.5005 139.198095,109.5005 139.431363,109.463554 139.431364,109.463553 139.431368,109.463553 139.655992,109.390568 139.866433,109.283343 140.05751,109.144517 140.224517,108.97751 140.363343,108.786433 140.470568,108.575992 140.543553,108.351368 140.5805,108.118092 140.5805,107.881908 140.5805,107.881904 142.6595,107.881904 142.6595,108.118095 142.696445,108.351363 142.696447,108.351368 142.769432,108.575992 142.876657,108.786433 143.015483,108.97751 143.18249,109.144517 143.373567,109.283343 143.584008,109.390568 143.808632,109.463553 143.808633,109.463553 143.808636,109.463554 144.041905,109.5005 144.041908,109.5005 144.278095,109.5005 144.511363,109.463554 144.511364,109.463553 144.511368,109.463553 144.735992,109.390568 144.946433,109.283343 145.13751,109.144517 145.304517,108.97751 145.443343,108.786433 145.550568,108.575992 145.623553,108.351368 145.6605,108.118092 145.6605,107.881908 145.6605,107.881904 145.623554,107.648636 145.623553,107.648632 145.550568,107.424008 145.443343,107.213567 145.304517,107.02249 145.13751,106.855483 144.946433,106.716657 144.946432,106.716656 144.94643,106.716655 144.735992,106.609432 144.511363,106.536445 144.278095,106.4995 144.278092,106.4995 144.041908,106.4995 144.041905,106.4995 143.808636,106.536445 143.584007,106.609432 143.373569,106.716655 143.182491,106.855482 143.015482,107.022491 142.876655,107.213569 142.769432,107.424007 142.696445,107.648636 142.6595,107.881904 140.5805,107.881904 140.543554,107.648636 140.543553,107.648632 140.470568,107.424008 140.363343,107.213567 140.224517,107.02249 140.05751,106.855483 139.866433,106.716657 139.866432,106.716656 139.86643,106.716655 139.655992,106.609432 139.431363,106.536445 139.198095,106.4995 139.198092,106.4995 138.961908,106.4995 138.961905,106.4995 138.728636,106.536445 138.504007,106.609432 138.293569,106.716655 138.102491,106.855482 137.935482,107.022491 137.796655,107.213569 137.689432,107.424007 137.616445,107.648636 137.5795,107.881904 135.5005,107.881904 135.463554,107.648636 135.463553,107.648632 135.390568,107.424008 135.283343,107.213567 135.144517,107.02249 134.97751,106.855483 134.786433,106.716657 134.786432,106.716656 134.78643,106.716655 134.575992,106.609432 134.351363,106.536445 134.118095,106.4995 134.118092,106.4995 133.881908,106.4995 133.881905,106.4995 133.648636,106.536445 133.424007,106.609432 133.213569,106.716655 133.022491,106.855482 132.855482,107.022491 132.716655,107.213569 132.609432,107.424007 132.536445,107.648636 132.4995,107.881904 110.0805,107.881904 110.043554,107.648636 110.043553,107.648632 109.970568,107.424008 109.863343,107.213567 109.724517,107.02249 109.55751,106.855483 109.366433,106.716657 109.366432,106.716656 109.36643,106.716655 109.155992,106.609432 108.931363,106.536445 108.861623,106.5254 108.698095,106.4995 108.698092,106.4995 108.461908,106.4995 108.461905,106.4995 108.228636,106.536445 108.004007,106.609432 107.793569,106.716655 107.602491,106.855482 107.435482,107.022491 107.296655,107.213569 107.189432,107.424007 107.116445,107.648636 107.0795,107.881904 105.0005,107.881904 104.963554,107.648636 104.963553,107.648632 104.890568,107.424008 104.783343,107.213567 104.644517,107.02249 104.47751,106.855483 104.286433,106.716657 104.286432,106.716656 104.28643,106.716655 104.075992,106.609432 103.851363,106.536445 103.618095,106.4995 103.618092,106.4995 103.381908,106.4995 103.381905,106.4995 103.148636,106.536445 102.924007,106.609432 102.713569,106.716655 102.522491,106.855482 102.355482,107.022491 102.216655,107.213569 102.109432,107.424007 102.036445,107.648636 101.9995,107.881904 100.5005,107.881904 100.5005,106.434108 124.4995,106.434108 124.4995,106.565892 124.529579,106.678151 124.533609,106.69319 124.599496,106.807309 124.599498,106.807311 124.5995,106.807314 124.692686,106.9005 124.692688,106.900501 124.69269,106.900503 124.80681,106.96639 124.806808,106.96639 124.806812,106.966391 124.806814,106.966392 124.934108,107.0005 124.93411,107.0005 125.06589,107.0005 125.065892,107.0005 125.193186,106.966392 125.193188,106.96639 125.19319,106.96639 125.307309,106.900503 125.307309,106.900502 125.307314,106.9005 125.4005,106.807314 125.466392,106.693186 125.5005,106.565892 125.5005,106.434108 125.466392,106.306814 125.46639,106.306811 125.46639,106.306809 125.400503,106.19269 125.400501,106.192688 125.4005,106.192686 125.307314,106.0995 125.307311,106.099498 125.307309,106.099496 125.193189,106.033609 125.193191,106.033609 125.143799,106.020375 125.065892,105.9995 124.934108,105.9995 124.8562,106.020375 124.806809,106.033609 124.69269,106.099496 124.599496,106.19269 124.533609,106.306809 124.533608,106.306814 124.4995,106.434108 100.5005,106.434108 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 outline 100.5,100.5 169.5,100.5 169.5,195.5 100.5,195.5
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 1830 169.458691,100.519407 169.494655,100.568907 169.4995,100.5995 169.4995,195.4005 169.480593,195.458691 169.431093,195.494655 169.4005,195.4995 100.5995,195.4995 100.541309,195.480593 100.505345,195.431093 100.5005,195.4005 100.5005,179.874073 101.9,179.874073 101.9,180.125926 101.939395,180.374663 102.017221,180.614187 102.131555,180.83858 102.265259,181.022606 102.946407,180.341457 102.995112,180.414351 103.085649,180.504888 103.158539,180.553591 102.477391,181.234739 102.661419,181.368444 102.885812,181.482778 103.125336,181.560604 103.374074,181.6 103.625926,181.6 103.874663,181.560604 104.114187,181.482778 104.338582,181.368443 104.338588,181.368439 104.522607,181.23474 104.522607,181.234739 103.841459,180.553591 103.914351,180.504888 104.004888,180.414351 104.053591,180.341459 104.734739,181.022607 104.73474,181.022607 104.868439,180.838588 104.868443,180.838582 104.982778,180.614187 105.060604,180.374663 105.1,180.125926 105.1,179.881904 107.0795,179.881904 107.0795,180.118095 107.116445,180.351363 107.189432,180.575992 107.214413,180.625021 107.296657,180.786433 107.435483,180.97751 107.60249,181.144517 107.793567,181.283343 108.004008,181.390568 108.228632,181.463553 108.228633,181.463553 108.228636,181.463554 108.461905,181.5005 108.461908,181.5005 108.698095,181.5005 108.931363,181.463554 108.931364,181.463553 108.931368,181.463553 109.155992,181.390568 109.366433,181.283343 109.55751,181.144517 109.724517,180.97751 109.863343,180.786433 109.970568,180.575992 110.043553,180.351368 110.069175,180.189598 110.0805,180.118095 110.0805,179.881904 110.07926,179.874073 138.4,179.874073 138.4,180.125926 138.439395,180.374663 138.517221,180.614187 138.631555,180.83858 138.765259,181.022606 139.446407,180.341457 139.495112,180.414351 139.585649,180.504888 139.658539,180.553591 138.977391,181.234739 139.161419,181.368444 139.385812,181.482778 139.625336,181.560604 139.874074,181.6 140.125926,181.6 140.374663,181.560604 140.614187,181.482778 140.838582,181.368443 140.838588,181.368439 141.022607,181.23474 141.022607,181.234739 140.341459,180.553591 140.414351,180.504888 140.504888,180.414351 140.553591,180.341459 141.234739,181.022607 141.23474,181.022607 141.368439,180.838588 141.368443,180.838582 141.482778,180.614187 141.560604,180.374663 141.6,180.125926 141.6,179.881904 143.5795,179.881904 143.5795,180.118095 143.616445,180.351363 143.689432,180.575992 143.714413,180.625021 143.796657,180.786433 143.935483,180.97751 144.10249,181.144517 144.293567,181.283343 144.504008,181.390568 144.728632,181.463553 144.728633,181.463553 144.728636,181.463554 144.961905,181.5005 144.961908,181.5005 145.198095,181.5005 145.431363,181.463554 145.431364,181.463553 145.431368,181.463553 145.655992,181.390568 145.866433,181.283343 146.05751,181.144517 146.224517,180.97751 146.363343,180.786433 146.470568,180.575992 146.543553,180.351368 146.569175,180.189598 146.5805,180.118095 146.5805,179.881904 146.543554,179.648636 146.543553,179.648632 146.470568,179.424008 146.363343,179.213567 146.224517,179.02249 146.05751,178.855483 145.866433,178.716657 145.866432,178.716656 145.86643,178.716655 145.655992,178.609432 145.431363,178.536445 145.198095,178.4995 145.198092,178.4995 144.961908,178.4995 144.961905,178.4995 144.728636,178.536445 144.504007,178.609432 144.293569,178.716655 144.102491,178.855482 143.935482,179.022491 143.796655,179.213569 143.689432,179.424007 143.616445,179.648636 143.5795,179.881904 141.6,179.881904 141.6,179.874073 141.560604,179.625336 141.482778,179.385812 141.368444,179.161419 141.234739,178.977391 140.553591,179.658539 140.504888,179.585649 140.414351,179.495112 140.341457,179.446407 141.022606,178.765259 140.83858,178.631555 140.614187,178.517221 140.374663,178.439395 140.125926,178.4 139.874074,178.4 139.625336,178.439395 139.385812,178.517221 139.161417,178.631556 139.161413,178.631558 138.977391,178.765258 139.65854,179.446407 139.585649,179.495112 139.495112,179.585649 139.446407,179.65854 138.765258,178.977391 138.631558,179.161413 138.631556,179.161417 138.517221,179.385812 138.439395,179.625336 138.4,179.874073 110.07926,179.874073 110.043554,179.648636 110.043553,179.648632 109.970568,179.424008 109.899285,179.284108 132.3995,179.284108 132.3995,179.415892 132.401675,179.424008 132.433609,179.54319 132.499496,179.657309 132.499498,179.657311 132.4995,179.657314 132.592686,179.7505 132.592688,179.750501 132.59269,179.750503 132.70681,179.81639 132.706808,179.81639 132.706812,179.816391 132.706814,179.816392 132.834108,179.8505 132.83411,179.8505 132.96589,179.8505 132.965892,179.8505 133.093186,179.816392 133.148511,179.784449 133.148514,179.784449 133.207309,179.750503 133.207309,179.750502 133.207314,179.7505 133.3005,179.657314 133.366392,179.543186 133.4005,179.415892 133.4005,179.284108 133.366392,179.156814 133.36639,179.156811 133.36639,179.156809 133.300503,179.04269 133.300501,179.042688 133.3005,179.042686 133.207314,178.9495 133.207311,178.949498 133.207309,178.949496 133.102052,178.888726 133.093189,178.883609 133.093191,178.883609 133.043799,178.870375 132.965892,178.8495 132.834108,178.8495 132.7562,178.870375 132.706809,178.883609 132.59269,178.949496 132.499496,179.04269 132.433609,179.156809 132.432374,179.161419 132.3995,179.284108 109.899285,179.284108 109.863344,179.213569 109.825455,179.161419 109.724517,179.02249 109.55751,178.855483 109.366433,178.716657 109.366432,178.716656 109.36643,178.716655 109.155992,178.609432 108.931363,178.536445 108.698095,178.4995 108.698092,178.4995 108.461908,178.4995 108.461905,178.4995 108.228636,178.536445 108.004007,178.609432 107.793569,178.716655 107.602491,178.855482 107.435482,179.022491 107.296655,179.213569 107.189432,179.424007 107.116445,179.648636 107.0795,179.881904 105.1,179.881904 105.1,179.874073 105.060604,179.625336 104.982778,179.385812 104.868444,179.161419 104.734739,178.977391 104.053591,179.658539 104.004888,179.585649 103.914351,179.495112 103.841457,179.446407 104.522606,178.765259 104.33858,178.631555 104.114187,178.517221 103.874663,178.439395 103.625926,178.4 103.374074,178.4 103.125336,178.439395 102.885812,178.517221 102.661417,178.631556 102.661413,178.631558 102.477391,178.765258 103.15854,179.446407 103.085649,179.495112 102.995112,179.585649 102.946407,179.65854 102.265258,178.977391 102.131558,179.161413 102.131556,179.161417 102.017221,179.385812 101.939395,179.625336 101.9,179.874073 100.5005,179.874073 100.5005,167.874073 101.9,167.874073 101.9,168.125926 101.939395,168.374663 102.017221,168.614187 102.131555,168.83858 102.265259,169.022606 102.946407,168.341457 102.995112,168.414351 103.085649,168.504888 103.158539,168.553591 102.477391,169.234739 102.661419,169.368444 102.885812,169.482778 103.125336,169.560604 103.374074,169.6 103.625926,169.6 103.874663,169.560604 104.114187,169.482778 104.338582,169.368443 104.338588,169.368439 104.522607,169.23474 104.522607,169.234739 103.841459,168.553591 103.914351,168.504888 104.004888,168.414351 104.053591,168.341459 104.734739,169.022607 104.73474,169.022607 104.868439,168.838588 104.868443,168.838582 104.982778,168.614187 105.060604,168.374663 105.1,168.125926 105.1,167.881904 107.0795,167.881904 107.0795,168.118095 107.116445,168.351363 107.189432,168.575992 107.214413,168.625021 107.296657,168.786433 107.435483,168.97751 107.60249,169.144517 107.793567,169.283343 108.004008,169.390568 108.228632,169.463553 108.228633,169.463553 108.228636,169.463554 108.461905,169.5005 108.461908,169.5005 108.698095,169.5005 108.931363,169.463554 108.931364,169.463553 108.931368,169.463553 109.155992,169.390568 109.366433,169.283343 109.55751,169.144517 109.724517,168.97751 109.863343,168.786433 109.970568,168.575992 110.043553,168.351368 110.069175,168.189598 110.0805,168.118095 110.0805,167.881904 110.043554,167.648636 110.043553,167.648632 109.970568,167.424008 109.899285,167.284108 127.3995,167.284108 127.3995,167.415892 127.401675,167.424008 127.433609,167.54319 127.499496,167.657309 127.499498,167.657311 127.4995,167.657314 127.592686,167.7505 127.592688,167.750501 127.59269,167.750503 127.70681,167.81639 127.706808,167.81639 127.706812,167.816391 127.706814,167.816392 127.834108,167.8505 127.83411,167.8505 127.96589,167.8505 127.965892,167.8505 128.093186,167.816392 128.093188,167.81639 128.09319,167.81639 128.207309,167.750503 128.207309,167.750502 128.207314,167.7505 128.3005,167.657314 128.366392,167.543186 128.4005,167.415892 128.4005,167.284108 128.366392,167.156814 128.36639,167.156811 128.36639,167.156809 128.300503,167.04269 128.300501,167.042688 128.3005,167.042686 128.207314,166.9495 128.207311,166.949498 128.207309,166.949496 128.093189,166.883609 128.093191,166.883609 128.043799,166.870375 127.965892,166.8495 127.834108,166.8495 127.7562,166.870375 127.706809,166.883609 127.59269,166.949496 127.499496,167.04269 127.433609,167.156809 127.432374,167.161419 127.3995,167.284108 109.899285,167.284108 109.863344,167.213569 109.825455,167.161419 109.724517,167.02249 109.55751,166.855483 109.366433,166.716657 109.366432,166.716656 109.36643,166.716655 109.155992,166.609432 108.931363,166.536445 108.698095,166.4995 108.698092,166.4995 108.461908,166.4995 108.461905,166.4995 108.228636,166.536445 108.004007,166.609432 107.793569,166.716655 107.602491,166.855482 107.435482,167.022491 107.296655,167.213569 107.189432,167.424007 107.116445,167.648636 107.0795,167.881904 105.1,167.881904 105.1,167.874073 105.060604,167.625336 104.982778,167.385812 104.868444,167.161419 104.734739,166.977391 104.053591,167.658539 104.004888,167.585649 103.914351,167.495112 103.841457,167.446407 104.522606,166.765259 104.33858,166.631555 104.114187,166.517221 103.874663,166.439395 103.625926,166.4 103.374074,166.4 103.125336,166.439395 102.885812,166.517221 102.661417,166.631556 102.661413,166.631558 102.477391,166.765258 103.15854,167.446407 103.085649,167.495112 102.995112,167.585649 102.946407,167.65854 102.265258,166.977391 102.131558,167.161413 102.131556,167.161417 102.017221,167.385812 101.939395,167.625336 101.9,167.874073 100.5005,167.874073 100.5005,155.874073 101.9,155.874073 101.9,156.125926 101.939395,156.374663 102.017221,156.614187 102.131555,156.83858 102.265259,157.022606 102.946407,156.341457 102.995112,156.414351 103.085649,156.504888 103.158539,156.553591 102.477391,157.234739 102.661419,157.368444 102.885812,157.482778 103.125336,157.560604 103.374074,157.6 103.625926,157.6 103.874663,157.560604 104.114187,157.482778 104.338582,157.368443 104.338588,157.368439 104.522607,157.23474 104.522607,157.234739 103.841459,156.553591 103.914351,156.504888 104.004888,156.414351 104.053591,156.341459 104.734739,157.022607 104.73474,157.022607 104.868439,156.838588 104.868443,156.838582 104.982778,156.614187 105.060604,156.374663 105.1,156.125926 105.1,155.881904 107.0795,155.881904 107.0795,156.118095 107.116445,156.351363 107.189432,156.575992 107.214413,156.625021 107.296657,156.786433 107.435483,156.97751 107.60249,157.144517 107.793567,157.283343 108.004008,157.390568 108.228632,157.463553 108.228633,157.463553 108.228636,157.463554 108.461905,157.5005 108.461908,157.5005 108.698095,157.5005 108.931363,157.463554 108.931364,157.463553 108.931368,157.463553 109.155992,157.390568 109.366433,157.283343 109.55751,157.144517 109.724517,156.97751 109.863343,156.786433 109.970568,156.575992 110.043553,156.351368 110.069175,156.189598 110.0805,156.118095 110.0805,155.881904 110.043554,155.648636 110.043553,155.648632 109.970568,155.424008 109.899285,155.284108 162.3995,155.284108 162.3995,155.415892 162.401675,155.424008 162.433609,155.54319 162.499496,155.657309 162.499498,155.657311 162.4995,155.657314 162.592686,155.7505 162.592688,155.750501 162.59269,155.750503 162.70681,155.81639 162.706808,155.81639 162.706812,155.816391 162.706814,155.816392 162.834108,155.8505 162.83411,155.8505 162.96589,155.8505 162.965892,155.8505 163.093186,155.816392 163.093188,155.81639 163.09319,155.81639 163.207309,155.750503 163.207309,155.750502 163.207314,155.7505 163.3005,155.657314 163.366392,155.543186 163.4005,155.415892 163.4005,155.284108 163.366392,155.156814 163.36639,155.156811 163.36639,155.156809 163.300503,155.04269 163.300501,155.042688 163.3005,155.042686 163.207314,154.9495 163.207311,154.949498 163.207309,154.949496 163.093189,154.883609 163.093191,154.883609 163.043799,154.870375 162.965892,154.8495 162.834108,154.8495 162.7562,154.870375 162.706809,154.883609 162.59269,154.949496 162.499496,155.04269 162.433609,155.156809 162.432374,155.161419 162.3995,155.284108 109.899285,155.284108 109.863344,155.213569 109.825455,155.161419 109.724517,155.02249 109.55751,154.855483 109.366433,154.716657 109.366432,154.716656 109.36643,154.716655 109.155992,154.609432 108.931363,154.536445 108.698095,154.4995 108.698092,154.4995 108.461908,154.4995 108.461905,154.4995 108.228636,154.536445 108.004007,154.609432 107.793569,154.716655 107.602491,154.855482 107.435482,155.022491 107.296655,155.213569 107.189432,155.424007 107.116445,155.648636 107.0795,155.881904 105.1,155.881904 105.1,155.874073 105.060604,155.625336 104.982778,155.385812 104.868444,155.161419 104.734739,154.977391 104.053591,155.658539 104.004888,155.585649 103.914351,155.495112 103.841457,155.446407 104.522606,154.765259 104.33858,154.631555 104.114187,154.517221 103.874663,154.439395 103.625926,154.4 103.374074,154.4 103.125336,154.439395 102.885812,154.517221 102.661417,154.631556 102.661413,154.631558 102.477391,154.765258 103.15854,155.446407 103.085649,155.495112 102.995112,155.585649 102.946407,155.65854 102.265258,154.977391 102.131558,155.161413 102.131556,155.161417 102.017221,155.385812 101.939395,155.625336 101.9,155.874073 100.5005,155.874073 100.5005,143.874073 101.9,143.874073 101.9,144.125926 101.939395,144.374663 102.017221,144.614187 102.131555,144.83858 102.265259,145.022606 102.946407,144.341457 102.995112,144.414351 103.085649,144.504888 103.158539,144.553591 102.477391,145.234739 102.661419,145.368444 102.885812,145.482778 103.125336,145.560604 103.374074,145.6 103.625926,145.6 103.874663,145.560604 104.114187,145.482778 104.338582,145.368443 104.338588,145.368439 104.522607,145.23474 104.522607,145.234739 103.841459,144.553591 103.914351,144.504888 104.004888,144.414351 104.053591,144.341459 104.734739,145.022607 104.73474,145.022607 104.868439,144.838588 104.868443,144.838582 104.982778,144.614187 105.060604,144.374663 105.1,144.125926 105.1,143.881904 107.0795,143.881904 107.0795,144.118095 107.116445,144.351363 107.189432,144.575992 107.214413,144.625021 107.296657,144.786433 107.435483,144.97751 107.60249,145.144517 107.793567,145.283343 108.004008,145.390568 108.228632,145.463553 108.228633,145.463553 108.228636,145.463554 108.461905,145.5005 108.461908,145.5005 108.698095,145.5005 108.931363,145.463554 108.931364,145.463553 108.931368,145.463553 109.155992,145.390568 109.366433,145.283343 109.55751,145.144517 109.724517,144.97751 109.863343,144.786433 109.970568,144.575992 110.043553,144.351368 110.069175,144.189598 110.0805,144.118095 110.0805,143.881904 110.043554,143.648636 110.043553,143.648632 109.970568,143.424008 109.899285,143.284108 152.3995,143.284108 152.3995,143.415892 152.401675,143.424008 152.433609,143.54319 152.499496,143.657309 152.499498,143.657311 152.4995,143.657314 152.592686,143.7505 152.592688,143.750501 152.59269,143.750503 152.70681,143.81639 152.706808,143.81639 152.706812,143.816391 152.706814,143.816392 152.834108,143.8505 152.83411,143.8505 152.96589,143.8505 152.965892,143.8505 153.093186,143.816392 153.093188,143.81639 153.09319,143.81639 153.207309,143.750503 153.207309,143.750502 153.207314,143.7505 153.3005,143.657314 153.366392,143.543186 153.4005,143.415892 153.4005,143.284108 153.366392,143.156814 153.36639,143.156811 153.36639,143.156809 153.300503,143.04269 153.300501,143.042688 153.3005,143.042686 153.207314,142.9495 153.207311,142.949498 153.207309,142.949496 153.093189,142.883609 153.093191,142.883609 153.043799,142.870375 152.965892,142.8495 152.834108,142.8495 152.7562,142.870375 152.706809,142.883609 152.59269,142.949496 152.499496,143.04269 152.433609,143.156809 152.432374,143.161419 152.3995,143.284108 109.899285,143.284108 109.863344,143.213569 109.825455,143.161419 109.724517,143.02249 109.55751,142.855483 109.366433,142.716657 109.366432,142.716656 109.36643,142.716655 109.155992,142.609432 108.931363,142.536445 108.698095,142.4995 108.698092,142.4995 108.461908,142.4995 108.461905,142.4995 108.228636,142.536445 108.004007,142.609432 107.793569,142.716655 107.602491,142.855482 107.435482,143.022491 107.296655,143.213569 107.189432,143.424007 107.116445,143.648636 107.0795,143.881904 105.1,143.881904 105.1,143.874073 105.060604,143.625336 104.982778,143.385812 104.868444,143.161419 104.734739,142.977391 104.053591,143.658539 104.004888,143.585649 103.914351,143.495112 103.841457,143.446407 104.522606,142.765259 104.33858,142.631555 104.114187,142.517221 103.874663,142.439395 103.625926,142.4 103.374074,142.4 103.125336,142.439395 102.885812,142.517221 102.661417,142.631556 102.661413,142.631558 102.477391,142.765258 103.15854,143.446407 103.085649,143.495112 102.995112,143.585649 102.946407,143.65854 102.265258,142.977391 102.131558,143.161413 102.131556,143.161417 102.017221,143.385812 101.939395,143.625336 101.9,143.874073 100.5005,143.874073 100.5005,131.874073 101.9,131.874073 101.9,132.125926 101.939395,132.374663 102.017221,132.614187 102.131555,132.83858 102.265259,133.022606 102.946407,132.341457 102.995112,132.414351 103.085649,132.504888 103.158539,132.553591 102.477391,133.234739 102.661419,133.368444 102.885812,133.482778 103.125336,133.560604 103.374074,133.6 103.625926,133.6 103.874663,133.560604 104.114187,133.482778 104.338582,133.368443 104.338588,133.368439 104.522607,133.23474 104.522607,133.234739 103.841459,132.553591 103.914351,132.504888 104.004888,132.414351 104.053591,132.341459 104.734739,133.022607 104.73474,133.022607 104.868439,132.838588 104.868443,132.838582 104.982778,132.614187 105.060604,132.374663 105.1,132.125926 105.1,131.881904 107.0795,131.881904 107.0795,132.118095 107.116445,132.351363 107.189432,132.575992 107.214413,132.625021 107.296657,132.786433 107.435483,132.97751 107.60249,133.144517 107.793567,133.283343 108.004008,133.390568 108.228632,133.463553 108.228633,133.463553 108.228636,133.463554 108.461905,133.5005 108.461908,133.5005 108.698095,133.5005 108.931363,133.463554 108.931364,133.463553 108.931368,133.463553 109.155992,133.390568 109.366433,133.283343 109.55751,133.144517 109.724517,132.97751 109.863343,132.786433 109.970568,132.575992 110.043553,132.351368 110.069175,132.189598 110.0805,132.118095 110.0805,131.881904 110.043554,131.648636 110.043553,131.648632 109.970568,131.424008 109.899285,131.284108 127.3995,131.284108 127.3995,131.415892 127.401675,131.424008 127.433609,131.54319 127.499496,131.657309 127.499498,131.657311 127.4995,131.657314 127.592686,131.7505 127.592688,131.750501 127.59269,131.750503 127.70681,131.81639 127.706808,131.81639 127.706812,131.816391 127.706814,131.816392 127.834108,131.8505 127.83411,131.8505 127.96589,131.8505 127.965892,131.8505 128.093186,131.816392 128.093188,131.81639 128.09319,131.81639 128.207309,131.750503 128.207309,131.750502 128.207314,131.7505 128.3005,131.657314 128.366392,131.543186 128.4005,131.415892 128.4005,131.284108 128.366392,131.156814 128.36639,131.156811 128.36639,131.156809 128.300503,131.04269 128.300501,131.042688 128.3005,131.042686 128.207314,130.9495 128.207311,130.949498 128.207309,130.949496 128.093189,130.883609 128.093191,130.883609 128.043799,130.870375 127.965892,130.8495 127.834108,130.8495 127.7562,130.870375 127.706809,130.883609 127.59269,130.949496 127.499496,131.04269 127.433609,131.156809 127.432374,131.161419 127.3995,131.284108 109.899285,131.284108 109.863344,131.213569 109.825455,131.161419 109.724517,131.02249 109.55751,130.855483 109.366433,130.716657 109.366432,130.716656 109.36643,130.716655 109.155992,130.609432 108.931363,130.536445 108.698095,130.4995 108.698092,130.4995 108.461908,130.4995 108.461905,130.4995 108.228636,130.536445 108.004007,130.609432 107.793569,130.716655 107.602491,130.855482 107.435482,131.022491 107.296655,131.213569 107.189432,131.424007 107.116445,131.648636 107.0795,131.881904 105.1,131.881904 105.1,131.874073 105.060604,131.625336 104.982778,131.385812 104.868444,131.161419 104.734739,130.977391 104.053591,131.658539 104.004888,131.585649 103.914351,131.495112 103.841457,131.446407 104.522606,130.765259 104.33858,130.631555 104.114187,130.517221 103.874663,130.439395 103.625926,130.4 103.374074,130.4 103.125336,130.439395 102.885812,130.517221 102.661417,130.631556 102.661413,130.631558 102.477391,130.765258 103.15854,131.446407 103.085649,131.495112 102.995112,131.585649 102.946407,131.65854 102.265258,130.977391 102.131558,131.161413 102.131556,131.161417 102.017221,131.385812 101.939395,131.625336 101.9,131.874073 100.5005,131.874073 100.5005,122.334108 132.9995,122.334108 132.9995,122.465892 133.029579,122.578151 133.033609,122.59319 133.099496,122.707309 133.099498,122.707311 133.0995,122.707314 133.192686,122.8005 133.192688,122.800501 133.19269,122.800503 133.30681,122.86639 133.306808,122.86639 133.306812,122.866391 133.306814,122.866392 133.434108,122.9005 133.43411,122.9005 133.56589,122.9005 133.565892,122.9005 133.693186,122.866392 133.693188,122.86639 133.69319,122.86639 133.807309,122.800503 133.807309,122.800502 133.807314,122.8005 133.9005,122.707314 133.966392,122.593186 134.0005,122.465892 134.0005,122.334108 133.966392,122.206814 133.96639,122.206811 133.96639,122.206809 133.900503,122.09269 133.900501,122.092688 133.9005,122.092686 133.807314,121.9995 133.807311,121.999498 133.807309,121.999496 133.693189,121.933609 133.693191,121.933609 133.643799,121.920375 133.565892,121.8995 133.434108,121.8995 133.3562,121.920375 133.306809,121.933609 133.19269,121.999496 133.099496,122.09269 133.033609,122.206809 133.033608,122.206814 132.9995,122.334108 100.5005,122.334108 100.5005,119.874073 101.9,119.874073 101.9,120.125926 101.939395,120.374663 102.017221,120.614187 102.131555,120.83858 102.265259,121.022606 102.946407,120.341457 102.995112,120.414351 103.085649,120.504888 103.158539,120.553591 102.477391,121.234739 102.661419,121.368444 102.885812,121.482778 103.125336,121.560604 103.374074,121.6 103.625926,121.6 103.874663,121.560604 104.114187,121.482778 104.338582,121.368443 104.338588,121.368439 104.522607,121.23474 104.522607,121.234739 103.841459,120.553591 103.914351,120.504888 104.004888,120.414351 104.053591,120.341459 104.734739,121.022607 104.73474,121.022607 104.868439,120.838588 104.868443,120.838582 104.982778,120.614187 105.060604,120.374663 105.1,120.125926 105.1,119.881904 107.0795,119.881904 107.0795,120.118095 107.116445,120.351363 107.189432,120.575992 107.214413,120.625021 107.296657,120.786433 107.435483,120.97751 107.60249,121.144517 107.793567,121.283343 108.004008,121.390568 108.228632,121.463553 108.228633,121.463553 108.228636,121.463554 108.461905,121.5005 108.461908,121.5005 108.698095,121.5005 108.931363,121.463554 108.931364,121.463553 108.931368,121.463553 109.155992,121.390568 109.366433,121.283343 109.55751,121.144517 109.724517,120.97751 109.863343,120.786433 109.970568,120.575992 110.043553,120.351368 110.050439,120.30789 110.0805,120.118095 110.0805,119.934108 125.4495,119.934108 125.4495,120.065892 125.463487,120.118092 125.483609,120.19319 125.549496,120.307309 125.549498,120.307311 125.5495,120.307314 125.642686,120.4005 125.642688,120.400501 125.64269,120.400503 125.75681,120.46639 125.756808,120.46639 125.756812,120.466391 125.756814,120.466392 125.884108,120.5005 125.88411,120.5005 126.01589,120.5005 126.015892,120.5005 126.143186,120.466392 126.143188,120.46639 126.14319,120.46639 126.257309,120.400503 126.257309,120.400502 126.257314,120.4005 126.3505,120.307314 126.350503,120.307309 126.41639,120.19319 126.41639,120.193188 126.416392,120.193186 126.4505,120.065892 126.4505,119.934108 147.9995,119.934108 147.9995,120.065892 148.013487,120.118092 148.033609,120.19319 148.099496,120.307309 148.099498,120.307311 148.0995,120.307314 148.192686,120.4005 148.192688,120.400501 148.19269,120.400503 148.30681,120.46639 148.306808,120.46639 148.306812,120.466391 148.306814,120.466392 148.434108,120.5005 148.43411,120.5005 148.56589,120.5005 148.565892,120.5005 148.693186,120.466392 148.693188,120.46639 148.69319,120.46639 148.807309,120.400503 148.807309,120.400502 148.807314,120.4005 148.9005,120.307314 148.900503,120.307309 148.96639,120.19319 148.96639,120.193188 148.966392,120.193186 149.0005,120.065892 149.0005,119.934108 148.966392,119.806814 148.96639,119.806811 148.96639,119.806809 148.900503,119.69269 148.900501,119.692688 148.9005,119.692686 148.807314,119.5995 148.807311,119.599498 148.807309,119.599496 148.693189,119.533609 148.693191,119.533609 148.643799,119.520375 148.565892,119.4995 148.434108,119.4995 148.3562,119.520375 148.306809,119.533609 148.19269,119.599496 148.099496,119.69269 148.033609,119.806809 148.021902,119.8505 147.9995,119.934108 126.4505,119.934108 126.416392,119.806814 126.41639,119.806811 126.41639,119.806809 126.350503,119.69269 126.350501,119.692688 126.3505,119.692686 126.257314,119.5995 126.257311,119.599498 126.257309,119.599496 126.143189,119.533609 126.143191,119.533609 126.093799,119.520375 126.015892,119.4995 125.884108,119.4995 125.8062,119.520375 125.756809,119.533609 125.64269,119.599496 125.549496,119.69269 125.483609,119.806809 125.471902,119.8505 125.4495,119.934108 110.0805,119.934108 110.0805,119.881904 110.043554,119.648636 110.043553,119.648632 109.970568,119.424008 109.899285,119.284108 127.3995,119.284108 127.3995,119.415892 127.429579,119.528151 127.433609,119.54319 127.499496,119.657309 127.499498,119.657311 127.4995,119.657314 127.592686,119.7505 127.592688,119.750501 127.59269,119.750503 127.70681,119.81639 127.706808,119.81639 127.706812,119.816391 127.706814,119.816392 127.834108,119.8505 127.83411,119.8505 127.96589,119.8505 127.965892,119.8505 128.093186,119.816392 128.093188,119.81639 128.09319,119.81639 128.207309,119.750503 128.207309,119.750502 128.207314,119.7505 128.3005,119.657314 128.333879,119.5995 128.36639,119.54319 128.36639,119.543188 128.366392,119.543186 128.4005,119.415892 128.4005,119.284108 161.4495,119.284108 161.4495,119.415892 161.479579,119.528151 161.483609,119.54319 161.549496,119.657309 161.549498,119.657311 161.5495,119.657314 161.642686,119.7505 161.642688,119.750501 161.64269,119.750503 161.75681,119.81639 161.756808,119.81639 161.756812,119.816391 161.756814,119.816392 161.884108,119.8505 161.88411,119.8505 162.01589,119.8505 162.015892,119.8505 162.143186,119.816392 162.143188,119.81639 162.14319,119.81639 162.257309,119.750503 162.257309,119.750502 162.257314,119.7505 162.3505,119.657314 162.383879,119.5995 162.41639,119.54319 162.41639,119.543188 162.416392,119.543186 162.4505,119.415892 162.4505,119.284108 162.416392,119.156814 162.41639,119.156811 162.41639,119.156809 162.350503,119.04269 162.350501,119.042688 162.3505,119.042686 162.257314,118.9495 162.257311,118.949498 162.257309,118.949496 162.143189,118.883609 162.143191,118.883609 162.093799,118.870375 162.015892,118.8495 161.884108,118.8495 161.8062,118.870375 161.756809,118.883609 161.64269,118.949496 161.549496,119.04269 161.483609,119.156809 161.482374,119.161419 161.4495,119.284108 128.4005,119.284108 128.366392,119.156814 128.36639,119.156811 128.36639,119.156809 128.300503,119.04269 128.300501,119.042688 128.3005,119.042686 128.207314,118.9495 128.207311,118.949498 128.207309,118.949496 128.093189,118.883609 128.093191,118.883609 128.043799,118.870375 127.965892,118.8495 127.834108,118.8495 127.7562,118.870375 127.706809,118.883609 127.59269,118.949496 127.499496,119.04269 127.433609,119.156809 127.432374,119.161419 127.3995,119.284108 109.899285,119.284108 109.863344,119.213569 109.825455,119.161419 109.724517,119.02249 109.55751,118.855483 109.366433,118.716657 109.366432,118.716656 109.36643,118.716655 109.155992,118.609432 108.931363,118.536445 108.698095,118.4995 108.698092,118.4995 108.461908,118.4995 108.461905,118.4995 108.228636,118.536445 108.004007,118.609432 107.793569,118.716655 107.602491,118.855482 107.435482,119.022491 107.296655,119.213569 107.189432,119.424007 107.116445,119.648636 107.0795,119.881904 105.1,119.881904 105.1,119.874073 105.060604,119.625336 104.982778,119.385812 104.868444,119.161419 104.734739,118.977391 104.053591,119.658539 104.004888,119.585649 103.914351,119.495112 103.841457,119.446407 104.522606,118.765259 104.33858,118.631555 104.114187,118.517221 103.874663,118.439395 103.625926,118.4 103.374074,118.4 103.125336,118.439395 102.885812,118.517221 102.661417,118.631556 102.661413,118.631558 102.477391,118.765258 103.15854,119.446407 103.085649,119.495112 102.995112,119.585649 102.946407,119.65854 102.265258,118.977391 102.131558,119.161413 102.131556,119.161417 102.017221,119.385812 101.939395,119.625336 101.9,119.874073 100.5005,119.874073 100.5005,112.434108 155.0995,112.434108 155.0995,112.565892 155.129579,112.678151 155.133609,112.69319 155.199496,112.807309 155.199498,112.807311 155.1995,112.807314 155.292686,112.9005 155.292688,112.900501 155.29269,112.900503 155.40681,112.96639 155.406808,112.96639 155.406812,112.966391 155.406814,112.966392 155.534108,113.0005 155.53411,113.0005 155.66589,113.0005 155.665892,113.0005 155.793186,112.966392 155.793188,112.96639 155.79319,112.96639 155.907309,112.900503 155.907309,112.900502 155.907314,112.9005 156.0005,112.807314 156.066392,112.693186 156.1005,112.565892 156.1005,112.434108 156.066392,112.306814 156.06639,112.306811 156.06639,112.306809 156.000503,112.19269 156.000501,112.192688 156.0005,112.192686 155.907314,112.0995 155.907311,112.099498 155.907309,112.099496 155.793189,112.033609 155.793191,112.033609 155.728927,112.01639 155.665892,111.9995 155.534108,111.9995 155.471073,112.01639 155.406809,112.033609 155.29269,112.099496 155.199496,112.19269 155.133609,112.306809 155.133608,112.306814 155.0995,112.434108 100.5005,112.434108 100.5005,111.484108 148.9995,111.484108 148.9995,111.615892 149.029579,111.728151 149.033609,111.74319 149.099496,111.857309 149.099498,111.857311 149.0995,111.857314 149.192686,111.9505 149.192688,111.950501 149.19269,111.950503 149.30681,112.01639 149.306808,112.01639 149.306812,112.016391 149.306814,112.016392 149.434108,112.0505 149.43411,112.0505 149.56589,112.0505 149.565892,112.0505 149.693186,112.016392 149.693188,112.01639 149.69319,112.01639 149.807309,111.950503 149.807309,111.950502 149.807314,111.9505 149.9005,111.857314 149.966392,111.743186 150.0005,111.615892 150.0005,111.484108 149.966392,111.356814 149.96639,111.356811 149.96639,111.356809 149.900503,111.24269 149.900501,111.242688 149.9005,111.242686 149.807314,111.1495 149.807311,111.149498 149.807309,111.149496 149.693189,111.083609 149.693191,111.083609 149.643799,111.070375 149.565892,111.0495 149.434108,111.0495 149.3562,111.070375 149.306809,111.083609 149.19269,111.149496 149.099496,111.24269 149.033609,111.356809 149.033608,111.356814 148.9995,111.484108 100.5005,111.484108 100.5005,107.874073 101.9,107.874073 101.9,108.125926 101.939395,108.374663 102.017221,108.614187 102.131555,108.83858 102.265259,109.022606 102.946407,108.341457 102.995112,108.414351 103.085649,108.504888 103.158539,108.553591 102.477391,109.234739 102.661419,109.368444 102.885812,109.482778 103.125336,109.560604 103.374074,109.6 103.625926,109.6 103.874663,109.560604 104.114187,109.482778 104.338582,109.368443 104.338588,109.368439 104.522607,109.23474 104.522607,109.234739 103.841459,108.553591 103.914351,108.504888 104.004888,108.414351 104.053591,108.341459 104.734739,109.022607 104.73474,109.022607 104.868439,108.838588 104.868443,108.838582 104.982778,108.614187 105.060604,108.374663 105.1,108.125926 105.1,107.881904 107.0795,107.881904 107.0795,108.118095 107.116445,108.351363 107.189432,108.575992 107.214413,108.625021 107.296657,108.786433 107.435483,108.97751 107.60249,109.144517 107.793567,109.283343 108.004008,109.390568 108.228632,109.463553 108.228633,109.463553 108.228636,109.463554 108.461905,109.5005 108.461908,109.5005 108.698095,109.5005 108.931363,109.463554 108.931364,109.463553 108.931368,109.463553 109.155992,109.390568 109.366433,109.283343 109.55751,109.144517 109.724517,108.97751 109.863343,108.786433 109.970568,108.575992 110.043553,108.351368 110.069175,108.189598 110.0805,108.118095 110.0805,107.881904 132.4995,107.881904 132.4995,108.118095 132.536445,108.351363 132.609432,108.575992 132.634413,108.625021 132.716657,108.786433 132.855483,108.97751 133.02249,109.144517 133.213567,109.283343 133.424008,109.390568 133.648632,109.463553 133.648633,109.463553 133.648636,109.463554 133.881905,109.5005 133.881908,109.5005 134.118095,109.5005 134.351363,109.463554 134.351364,109.463553 134.351368,109.463553 134.575992,109.390568 134.786433,109.283343 134.97751,109.144517 135.144517,108.97751 135.283343,108.786433 135.390568,108.575992 135.463553,108.351368 135.489175,108.189598 135.5005,108.118095 135.5005,107.881904 137.5795,107.881904 137.5795,108.118095 137.616445,108.351363 137.689432,108.575992 137.714413,108.625021 137.796657,108.786433 137.935483,108.97751 138.10249,109.144517 138.293567,109.283343 138.504008,109.390568 138.728632,109.463553 138.728633,109.463553 138.728636,109.463554 138.961905,109.5005 138.961908,109.5005 139.198095,109.5005 139.431363,109.463554 139.431364,109.463553 139.431368,109.463553 139.655992,109.390568 139.866433,109.283343 140.05751,109.144517 140.224517,108.97751 140.363343,108.786433 140.470568,108.575992 140.543553,108.351368 140.569175,108.189598 140.5805,108.118095 140.5805,107.881904 140.57926,107.874073 142.56,107.874073 142.56,108.125926 142.599395,108.374663 142.677221,108.614187 142.791555,108.83858 142.925259,109.022606 143.606407,108.341457 143.655112,108.414351 143.745649,108.504888 143.818539,108.553591 143.137391,109.234739 143.321419,109.368444 143.545812,109.482778 143.785336,109.560604 144.034074,109.6 144.285926,109.6 144.534663,109.560604 144.774187,109.482778 144.998582,109.368443 144.998588,109.368439 145.182607,109.23474 145.182607,109.234739 144.501459,108.553591 144.574351,108.504888 144.664888,108.414351 144.713591,108.341459 145.394739,109.022607 145.39474,109.022607 145.528439,108.838588 145.528443,108.838582 145.642778,108.614187 145.720604,108.374663 145.76,108.125926 145.76,107.874073 145.720604,107.625336 145.642778,107.385812 145.528444,107.161419 145.394739,106.977391 144.713591,107.658539 144.664888,107.585649 144.574351,107.495112 144.501457,107.446407 145.182606,106.765259 144.99858,106.631555 144.774187,106.517221 144.534663,106.439395 144.285926,106.4 144.034074,106.4 143.785336,106.439395 143.545812,106.517221 143.321417,106.631556 143.321413,106.631558 143.137391,106.765258 143.81854,107.446407 143.745649,107.495112 143.655112,107.585649 143.606407,107.65854 142.925258,106.977391 142.791558,107.161413 142.791556,107.161417 142.677221,107.385812 142.599395,107.625336 142.56,107.874073 140.57926,107.874073 140.543554,107.648636 140.543553,107.648632 140.470568,107.424008 140.363343,107.213567 140.224517,107.02249 140.05751,106.855483 139.866433,106.716657 139.866432,106.716656 139.86643,106.716655 139.655992,106.609432 139.431363,106.536445 139.198095,106.4995 139.198092,106.4995 138.961908,106.4995 138.961905,106.4995 138.728636,106.536445 138.504007,106.609432 138.293569,106.716655 138.102491,106.855482 137.935482,107.022491 137.796655,107.213569 137.689432,107.424007 137.616445,107.648636 137.5795,107.881904 135.5005,107.881904 135.463554,107.648636 135.463553,107.648632 135.390568,107.424008 135.283343,107.213567 135.144517,107.02249 134.97751,106.855483 134.786433,106.716657 134.786432,106.716656 134.78643,106.716655 134.575992,106.609432 134.351363,106.536445 134.118095,106.4995 134.118092,106.4995 133.881908,106.4995 133.881905,106.4995 133.648636,106.536445 133.424007,106.609432 133.213569,106.716655 133.022491,106.855482 132.855482,107.022491 132.716655,107.213569 132.609432,107.424007 132.536445,107.648636 132.4995,107.881904 110.0805,107.881904 110.043554,107.648636 110.043553,107.648632 109.970568,107.424008 109.899285,107.284108 127.3995,107.284108 127.3995,107.415892 127.401675,107.424008 127.433609,107.54319 127.499496,107.657309 127.499498,107.657311 127.4995,107.657314 127.592686,107.7505 127.592688,107.750501 127.59269,107.750503 127.70681,107.81639 127.706808,107.81639 127.706812,107.816391 127.706814,107.816392 127.834108,107.8505 127.83411,107.8505 127.96589,107.8505 127.965892,107.8505 128.093186,107.816392 128.093188,107.81639 128.09319,107.81639 128.134947,107.792282 128.207309,107.750503 128.207309,107.750502 128.207314,107.7505 128.3005,107.657314 128.366392,107.543186 128.4005,107.415892 128.4005,107.284108 128.366392,107.156814 128.36639,107.156811 128.36639,107.156809 128.300503,107.04269 128.300501,107.042688 128.3005,107.042686 128.207314,106.9495 128.207311,106.949498 128.207309,106.949496 128.093189,106.883609 128.093191,106.883609 128.043799,106.870375 127.965892,106.8495 127.834108,106.8495 127.7562,106.870375 127.706809,106.883609 127.59269,106.949496 127.499496,107.04269 127.433609,107.156809 127.432374,107.161419 127.3995,107.284108 109.899285,107.284108 109.863344,107.213569 109.825455,107.161419 109.724517,107.02249 109.55751,106.855483 109.366433,106.716657 109.366432,106.716656 109.36643,106.716655 109.155992,106.609432 108.931363,106.536445 108.698095,106.4995 108.698092,106.4995 108.461908,106.4995 108.461905,106.4995 108.228636,106.536445 108.004007,106.609432 107.793569,106.716655 107.602491,106.855482 107.435482,107.022491 107.296655,107.213569 107.189432,107.424007 107.116445,107.648636 107.0795,107.881904 105.1,107.881904 105.1,107.874073 105.060604,107.625336 104.982778,107.385812 104.868444,107.161419 104.734739,106.977391 104.053591,107.658539 104.004888,107.585649 103.914351,107.495112 103.841457,107.446407 104.522606,106.765259 104.33858,106.631555 104.114187,106.517221 103.874663,106.439395 103.625926,106.4 103.374074,106.4 103.125336,106.439395 102.885812,106.517221 102.661417,106.631556 102.661413,106.631558 102.477391,106.765258 103.15854,107.446407 103.085649,107.495112 102.995112,107.585649 102.946407,107.65854 102.265258,106.977391 102.131558,107.161413 102.131556,107.161417 102.017221,107.385812 101.939395,107.625336 101.9,107.874073 100.5005,107.874073 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 outline 100.5,100.5 169.5,100.5 169.5,195.5 100.5,195.5

@@ -11,6 +11,84 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A check names the board data it needs; where the file lacks it, the check is not run and says why (NET-17).
+- A placement file alone runs the checks that need only positions, such as LAY-2 and LAY-8 (IMP-5).
+- Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
+- Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
+- LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
+- `USB_FS`, `USBFS` or `OTG_FS` in a net or pin name tells full speed where nothing states it (LAY-28, PAS-36).
+- LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
+- LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
+- LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
+- LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
+- LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
+- LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
+- LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
+- LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
+- The board model keeps the length from a pad to its die that a footprint states (LAY-29).
+- Nets and pins named `HDMI_D0_P` or `HDMI_CLK_N` count as HDMI pairs, as `TMDS_D0_P` did (NET-37).
+- A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
+- LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
+- LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
+- LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
+- TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).
+- LAY-33: an exposed pad without thermal vias, by the heat of its part where that is known (LAY-33).
+- LAY-34: an open via in a small solder pad, or beside one with no solder mask in between (LAY-34).
+- LAY-12: warns of spokes that are too wide on all layers together, by the limit of IPC-2222 (LAY-12).
+- LAY-12: lists through-hole pins whose spokes are rated for less than the stated current (LAY-12).
+- LAY-12: finds solid joints on boards whose file has only the fills of the zones (LAY-12).
+- LAY-30: a protection part after the protected part, on a branch or far from its connector (LAY-30).
+- LAY-42: a clock or another fast net close beside a line that leaves the board without a filter (LAY-42).
+- LAY-39: a connector whose opening points into the board or stands back from its edge (LAY-39).
+- Project file: `opening` under `[connectors]` states the side the plug goes in at (LAY-39).
+- Board copper: tracks that run over each other on neighbouring layers, and the distance to the board edge (NET-38).
+- LAY-37: tracks, gaps, holes, rings, mask webs and inner corners below the limits of the chosen fab (LAY-37).
+- LAY-23: silk lines over open vias, silk thinner than `line_width`, and designators nearer to another part (LAY-23).
+- LIB-9: a through-hole part that also goes in shifted, with a lead in a free hole beside it (LIB-9).
+- LAY-46: a lead of the 3D model that does not fit its hole, or ends inside the board (LAY-46).
+- The project file states where a flex board bends and its stiffeners, in `[bends]` and `[stiffeners]` (CFG-2).
+- LAY-40: parts, vias, stiffeners, slanted or stepped tracks in a flex bend, and a radius too small (LAY-40).
+- LAY-14: nets by the voltage between them (IPC-2221), barriers inside the board, and the way round cutouts (LAY-14).
+- LAY-9: fewer than two unplated tooling holes on a board with free edges; holes count from 1 mm (LAY-9).
+- LAY-43: series resistors away from the pin that drives the line, and filters away from their connector (LAY-43).
+- LAY-44: fast lines without termination that are longer than the edge of their driver or their interface allows (LAY-44).
+- LAY-45: branches of fast nets to test points, unfitted parts, second loads and nothing (LAY-45).
+- Project key `rise_time` on a net, and the figure `rise_time` in part data: how long an edge takes (LAY-44).
+- LAY-31: a converter's loop capacitor far away or on the other side, and an oversized switch node (LAY-31).
+- LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
+- ODB++ jobs of version 7 and 8 are read: layers, stackup, copper, drills, masks, nets and parts (IMP-24).
+- LAY-21 takes a silk rectangle drawn as four lines or as an area for a serial blank (LAY-21).
+- A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
+- `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).
+- KiCad's own placement format (`.pos`) and the columns `Mid X`, `Mid Y` and `TB` are read (IMP-5).
+- A part's body size comes from part data or its package name, and the finding names the source (IMP-5).
+- LAY-1 compares a placement file with the schematic: missing parts, strange parts, other values (LAY-1).
+- LAY-11 runs on a placement file (LAY-11).
+- The importers page lists which layout, library and test checks run on which board file (IMP-5).
+- IPC-2581 files of revision A, B and C are read as boards: layers, parts, pads, copper, holes and nets (IMP-23).
+
+### Changed
+
+- LAY-17 measures the track to the capacitor and to ground, and finds pins that the supply reaches before their capacitor (LAY-17).
+- LAY-18 finds vias of other signals at a crystal, crystals far from their pins, and vias in their lines (LAY-18).
+- LAY-25 also knows the heat of MOSFETs and switching regulators, and warns of aluminium electrolytic capacitors beside hot parts (LAY-25).
+- LAY-16 also reports too few or too small vias at a change of layers, and narrow places in a pour (LAY-16).
+- Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
+- The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).
+
+### Fixed
+
+- LAY-9: a circle drawn on the outline layer counts as an unplated tooling hole (LAY-9).
+- LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
+- A placement file's unit comes from its header first, then from a stated unit, never from a stray word (IMP-5).
+- LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
+- LAY-1 does not run on a board file without its schematic (LAY-1).
+- LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
+- LAY-7, LAY-19, LAY-21 and LAY-24 do not run on files that draw texts as lines (NET-17).
+- `berc probe-access` on a board alone counts test points and connectors by designator (IMP-25).
+
 ## [0.38.1] - 2027-01-01
 
 ### Added

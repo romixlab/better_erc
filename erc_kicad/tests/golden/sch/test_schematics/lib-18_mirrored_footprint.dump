@@ -1,45 +1,45 @@
 board lib-18_mirrored_footprint
 fp J1 gfx F.CrtYd width 0.05 rect 126,111 134,119
 fp J1 lib Fixture:Header_2x02_Clockwise value HDR4 side front at 130,115 rot 0 mount through_hole
-fp J1 text F.Fab HDR4 at 130,115 size 1
-fp J1 text F.SilkS J1 at 130,115 size 1
+fp J1 text F.Fab HDR4 at 130,115 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 130,115 size 1 stroke 0.15
 fp Q1 gfx F.CrtYd width 0.05 rect 126,96 134,104
 fp Q1 lib Fixture:SOT-23_FromBelow value NPN side front at 130,100 rot 0 mount smd
-fp Q1 text F.Fab NPN at 130,100 size 1
-fp Q1 text F.SilkS Q1 at 130,100 size 1
+fp Q1 text F.Fab NPN at 130,100 size 1 stroke 0.15
+fp Q1 text F.SilkS Q1 at 130,100 size 1 stroke 0.15
 fp Q2 gfx B.CrtYd width 0.05 rect 141,96 149,104
 fp Q2 lib Package_TO_SOT_SMD:SOT-23 value NPN side back at 145,100 rot 0 mount smd
-fp Q2 text B.Fab NPN at 145,100 size 1
-fp Q2 text B.SilkS Q2 at 145,100 size 1
+fp Q2 text B.Fab NPN at 145,100 size 1 stroke 0.15
+fp Q2 text B.SilkS Q2 at 145,100 size 1 stroke 0.15
 fp U1 gfx F.CrtYd width 0.05 rect 96,96 104,104
 fp U1 lib Fixture:SOIC-8_3.9x4.9mm_FromBelow value IC8 side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab IC8 at 100,100 size 1
-fp U1 text F.SilkS U1 at 100,100 size 1
+fp U1 text F.Fab IC8 at 100,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,100 size 1 stroke 0.15
 fp U2 gfx F.CrtYd width 0.05 rect 111,96 119,104
 fp U2 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 115,100 rot 0 mount smd
-fp U2 text F.Fab IC8 at 115,100 size 1
-fp U2 text F.SilkS U2 at 115,100 size 1
+fp U2 text F.Fab IC8 at 115,100 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,100 size 1 stroke 0.15
 fp U3 gfx F.CrtYd width 0.05 rect 96,111 104,119
 fp U3 lib Fixture:WLCSP-4_0.8x0.8mm_Layout2x2_P0.4mm_FromBelow value IC4 side front at 100,115 rot 0 mount smd
-fp U3 text F.Fab IC4 at 100,115 size 1
-fp U3 text F.SilkS U3 at 100,115 size 1
+fp U3 text F.Fab IC4 at 100,115 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 100,115 size 1 stroke 0.15
 fp U4 gfx F.CrtYd width 0.05 rect 111,111 119,119
 fp U4 lib Fixture:WLCSP-4_0.8x0.8mm_Layout2x2_P0.4mm value IC4 side front at 115,115 rot 0 mount smd
-fp U4 text F.Fab IC4 at 115,115 size 1
-fp U4 text F.SilkS U4 at 115,115 size 1
+fp U4 text F.Fab IC4 at 115,115 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 115,115 size 1 stroke 0.15
 fp U5 gfx F.CrtYd width 0.05 rect 141,111 149,119
 fp U5 lib Fixture:LFCSP-8_3x3mm_FromBelow value IC8 side front at 145,115 rot 0 mount smd
-fp U5 text F.Fab IC8 at 145,115 size 1
-fp U5 text F.SilkS U5 at 145,115 size 1
+fp U5 text F.Fab IC8 at 145,115 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 145,115 size 1 stroke 0.15
 fp U6 gfx F.CrtYd width 0.05 rect 156,96 164,104
 fp U6 lib Fixture:Texas_S-PX2QFN-8_FromBelow value IC8 side front at 160,100 rot 0 mount smd
-fp U6 text F.Fab IC8 at 160,100 size 1
-fp U6 text F.SilkS U6 at 160,100 size 1
+fp U6 text F.Fab IC8 at 160,100 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 160,100 size 1 stroke 0.15
 fp U7 gfx F.CrtYd width 0.05 rect 156,111 164,119
 fp U7 lib Fixture:Texas_S-PX2QFN-8 value IC8 side front at 160,115 rot 0 mount smd
-fp U7 text F.Fab IC8 at 160,115 size 1
-fp U7 text F.SilkS U7 at 160,115 size 1
-layout file lib-18_mirrored_footprint.kicad_pcb
+fp U7 text F.Fab IC8 at 160,115 size 1 stroke 0.15
+fp U7 text F.SilkS U7 at 160,115 size 1 stroke 0.15
+layout file lib-18_mirrored_footprint.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 nc / at 246.38,45.72 pin U6 1
 nc / at 246.38,48.26 pin U6 2
 nc / at 246.38,50.8 pin U6 3

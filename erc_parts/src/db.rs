@@ -37,7 +37,7 @@ pub enum Bound {
 #[derive(Clone, Copy, Debug)]
 pub struct FigureKey {
     pub key: &'static str,
-    /// SI base unit (`V`, `A`, `F`, `Ω`, `Hz`, `s`) or °C, empty for a ratio
+    /// SI base unit (`V`, `A`, `F`, `Ω`, `Hz`, `s`, `m`) or °C, empty for a ratio
     pub unit: &'static str,
     /// The field every figure of this key fills, so that a check reads it there
     pub bound: Bound,
@@ -108,6 +108,18 @@ pub const FIGURES: &[FigureKey] = &[
         "°C",
         Bound::Any,
         "the ambient temperatures a part is specified for",
+    ),
+    key(
+        "body_length",
+        "m",
+        Bound::Any,
+        "the longer side of a part's body seen from above, without its leads",
+    ),
+    key(
+        "body_width",
+        "m",
+        Bound::Any,
+        "the shorter side of a part's body seen from above, without its leads",
     ),
     key(
         "bus_short_current",
@@ -795,6 +807,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the recommended inductor ripple current as a fraction of the rated output current",
     ),
     key(
+        "rise_time",
+        "s",
+        Bound::Any,
+        "how long the edge of a clock part's output takes, by the datasheet's own thresholds",
+    ),
+    key(
         "soft_start_time",
         "s",
         Bound::Any,
@@ -841,6 +859,18 @@ pub const FIGURES: &[FigureKey] = &[
         "A",
         Bound::Any,
         "the current at which a converter turns its own switch off in each cycle, for one with the switch inside",
+    ),
+    key(
+        "switch_ohms_high",
+        "Ω",
+        Bound::Any,
+        "the on-resistance of the switch at the higher voltage that a converter has inside, at 25 °C",
+    ),
+    key(
+        "switch_ohms_low",
+        "Ω",
+        Bound::Any,
+        "the same of its switch to ground",
     ),
     key(
         "theta_ja",
@@ -1392,6 +1422,34 @@ mod tests {
             let why = own.circuit.script(scripted.id).unwrap_err();
             assert!(why.contains("a file of the project"), "{why}");
         }
+    }
+
+    // A number that two entries match equally well gets the data of neither, so a variant has to be as narrow as its
+    // entry: what pin 1 does (E, S or N) in both, and the standard drive strength (`-`) for the rise time
+    #[test]
+    fn a_variant_keeps_the_data_of_its_entry() {
+        let numbers = [
+            "SiT8008BC-12-33E-25.000000",
+            "SiT8008BC-12-33N-25.000000",
+            "SiT8008BCL12-33E-25.000000",
+        ];
+        let entries = entries_of(&BTreeMap::new(), &numbers);
+        let found: Vec<(&str, bool, bool)> = entries
+            .iter()
+            .map(|e| {
+                let e = e.as_ref().expect("one entry matches the number");
+                let has_rise_time = e.data.figures.contains_key("rise_time");
+                (e.entry.as_str(), has_rise_time, e.data.pins.is_empty())
+            })
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("SiT8008B", true, false),
+                ("SiT8008B-NC", true, false),
+                ("SiT8008B", false, false)
+            ]
+        );
     }
 
     #[test]

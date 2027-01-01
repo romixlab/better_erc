@@ -1,11 +1,13 @@
 //! `LIB-9` Footprint without a pin-1 or polarity mark
 
+mod free_hole;
+
 use super::model_entries::{board_file, groups};
 use crate::lay::lay_6_marks::{Turnable, has_orientation, mark_name};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::PartClass;
-use erc_model::layout::{Footprint, Layout};
+use erc_model::layout::{BoardData, Footprint, Layout};
 
 pub struct Lib9;
 
@@ -15,7 +17,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::PartSilk),
+        Need::Board(BoardData::Fab),
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -53,11 +63,12 @@ impl Check for Lib9 {
     /// Each library footprint of a diode, polarized capacitor, transistor, IC or connector that also fits its pads
     /// turned, whose silk beside the body or whose fab layer looks the same turned: one finding per footprint over
     /// all its parts. A footprint with nothing drawn at all is a stand-in, and one kept out of the BOM is no part.
+    /// A through-hole part that also goes into its holes and free ones beside them, shifted, is a candidate.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
-        groups(cx, |part, f| {
+        let marks = groups(cx, |part, f| {
             let class = cx.classes().get(part);
             if f.graphics.is_empty()
                 || f.attrs.board_only
@@ -67,26 +78,28 @@ impl Check for Lib9 {
                 return None;
             }
             lacks(layout, f, class)
-        })
-        .into_iter()
-        .map(|g| {
-            cx.finding(&META)
-                .parts(g.parts)
-                .message(format!(
-                    "{} ({}): {}, and its pads also take the part turned",
-                    g.lib_id, g.refs, g.what
-                ))
-                .fact("marks", &g.what, board_file(cx))
-                .input("footprint", &g.lib_id)
-                .input("marks", &g.what)
-                .fix(
-                    "draw the mark in the library footprint: on the silk outside the body (a chevron or dot at \
-                     pin 1, a bar at the cathode, a + at the positive pad), on the fab layer a bevel at pin 1; then \
-                     update the board from the library",
-                )
-                .build()
-        })
-        .collect()
+        });
+        marks
+            .into_iter()
+            .map(|g| {
+                cx.finding(&META)
+                    .parts(g.parts)
+                    .message(format!(
+                        "{} ({}): {}, and its pads also take the part turned",
+                        g.lib_id, g.refs, g.what
+                    ))
+                    .fact("marks", &g.what, board_file(cx))
+                    .input("footprint", &g.lib_id)
+                    .input("marks", &g.what)
+                    .fix(
+                        "draw the mark in the library footprint: on the silk outside the body (a chevron or dot at \
+                         pin 1, a bar at the cathode, a + at the positive pad), on the fab layer a bevel at pin 1; \
+                         then update the board from the library",
+                    )
+                    .build()
+            })
+            .chain(free_hole::candidates(cx, layout))
+            .collect()
     }
 }
 
@@ -111,5 +124,21 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    // J1: a free hole of the same size in line with its pins. Right: J2 (the hole in line is too small), J3 (the hole
+    // is off the grid of its pins), J4 (its own peg keeps it in place), J5 (a mounting hole, far wider than a pin).
+    #[test]
+    fn free_holes_beside_pins() {
+        let sheet = "lib-9_free_holes";
+        let report =
+            crate::testing::report_with(&super::Lib9, sheet, &crate::testing::with_project(sheet));
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["LIB-9:part J1"]);
     }
 }

@@ -1,0 +1,62 @@
+# What better_erc finds on lay-14_voltage_distance.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /HV"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /LOGIC"]
+
+[[finding]]
+check = "LAY-14"
+subjects = ["net /GND", "net /HV"]
+
+[[finding]]
+check = "LAY-14"
+subjects = ["net /HV", "net /LOGIC"]
+
+[[finding]]
+check = "LAY-14"
+subjects = ["part K1"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-14_voltage_distance"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part K1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part K1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /HV"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /LOGIC"]

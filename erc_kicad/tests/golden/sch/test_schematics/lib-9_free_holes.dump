@@ -1,0 +1,184 @@
+board lib-9_free_holes
+fp H1 lib Fixture:Hole_1mm value Hole side front at 105,110.08 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H1 text F.Fab Hole at 105,114.08 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 105,113.08 size 1 hidden stroke 0.15
+fp H2 lib Fixture:Hole_0.7mm value Hole side front at 113,110.08 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H2 text F.Fab Hole at 113,114.08 size 1 stroke 0.15
+fp H2 text F.SilkS H2 at 113,113.08 size 1 hidden stroke 0.15
+fp H3 lib Fixture:Hole_1mm value Hole side front at 121,111 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H3 text F.Fab Hole at 121,115 size 1 stroke 0.15
+fp H3 text F.SilkS H3 at 121,114 size 1 hidden stroke 0.15
+fp H4 lib Fixture:Hole_1mm value Hole side front at 129,110.08 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H4 text F.Fab Hole at 129,114.08 size 1 stroke 0.15
+fp H4 text F.SilkS H4 at 129,113.08 size 1 hidden stroke 0.15
+fp H5 lib Fixture:Hole_3.2mm value Hole side front at 137,110.9 rot 0 board_only exclude_from_pos_files exclude_from_bom
+fp H5 text F.Fab Hole at 137,114.9 size 1 stroke 0.15
+fp H5 text F.SilkS H5 at 137,113.9 size 1 hidden stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 103.2,103.2 106.8,109.35
+fp J1 gfx F.SilkS width 0.12 line 103.67,103.67 103.67,108.87
+fp J1 gfx F.SilkS width 0.12 line 103.67,108.87 106.33,108.87
+fp J1 lib Fixture:PinHeader_1x02 value IN side front at 105,105 rot 0 path /1b090001-0000-4000-8000-000000000002 mount through_hole
+fp J1 text F.Fab IN at 105,114 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 105,102.6 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 111.2,103.2 114.8,109.35
+fp J2 gfx F.SilkS width 0.12 line 111.67,103.67 111.67,108.87
+fp J2 gfx F.SilkS width 0.12 line 111.67,108.87 114.33,108.87
+fp J2 lib Fixture:PinHeader_1x02 value IN side front at 113,105 rot 0 path /1b090001-0000-4000-8000-000000000009 mount through_hole
+fp J2 text F.Fab IN at 113,114 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 113,102.6 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 119.2,103.2 122.8,109.35
+fp J3 gfx F.SilkS width 0.12 line 119.67,103.67 119.67,108.87
+fp J3 gfx F.SilkS width 0.12 line 119.67,108.87 122.33,108.87
+fp J3 lib Fixture:PinHeader_1x02 value IN side front at 121,105 rot 0 path /1b090001-0000-4000-8000-000000000016 mount through_hole
+fp J3 text F.Fab IN at 121,114 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 121,102.6 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 127.2,103.2 132.5,109.35
+fp J4 gfx F.SilkS width 0.12 line 127.67,103.67 127.67,108.87
+fp J4 gfx F.SilkS width 0.12 line 127.67,108.87 130.33,108.87
+fp J4 lib Fixture:PinHeader_1x02_Peg value IN side front at 129,105 rot 0 path /1b090001-0000-4000-8000-000000000023 mount through_hole
+fp J4 text F.Fab IN at 129,114 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 129,102.6 size 1 stroke 0.15
+fp J5 gfx F.CrtYd width 0.05 rect 135.2,103.2 138.8,109.35
+fp J5 gfx F.SilkS width 0.12 line 135.67,103.67 135.67,108.87
+fp J5 gfx F.SilkS width 0.12 line 135.67,108.87 138.33,108.87
+fp J5 lib Fixture:PinHeader_1x02 value IN side front at 137,105 rot 0 path /1b090001-0000-4000-8000-000000000030 mount through_hole
+fp J5 text F.Fab IN at 137,114 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 137,102.6 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 line 100,100 142,100
+gfx Edge.Cuts width 0.1 line 100,116 100,100
+gfx Edge.Cuts width 0.1 line 142,100 142,116
+gfx Edge.Cuts width 0.1 line 142,116 100,116
+label / local A at 48.26,50.8 net /A
+label / local A at 48.26,86.36 net /A
+label / local A at 99.06,50.8 net /A
+label / local A at 149.86,50.8 net /A
+label / local A at 200.66,50.8 net /A
+label / local B at 48.26,53.34 net /B
+label / local B at 48.26,88.9 net /B
+label / local B at 99.06,53.34 net /B
+label / local B at 149.86,53.34 net /B
+label / local B at 200.66,53.34 net /B
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lib-9_free_holes.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
+net /A class = Default @ sch lib-9_free_holes.kicad_sch note "effective net class"
+net /A kind named
+net /B class = Default @ sch lib-9_free_holes.kicad_sch note "effective net class"
+net /B kind named
+pad H1 "" kind np_thru_hole shape circle at 105,110.08 rot 0 size 1,1 drill 1,1 layers *.Cu,*.Mask
+pad H2 "" kind np_thru_hole shape circle at 113,110.08 rot 0 size 0.7,0.7 drill 0.7,0.7 layers *.Cu,*.Mask
+pad H3 "" kind np_thru_hole shape circle at 121,111 rot 0 size 1,1 drill 1,1 layers *.Cu,*.Mask
+pad H4 "" kind np_thru_hole shape circle at 129,110.08 rot 0 size 1,1 drill 1,1 layers *.Cu,*.Mask
+pad H5 "" kind np_thru_hole shape circle at 137,110.9 rot 0 size 3.2,3.2 drill 3.2,3.2 layers *.Cu,*.Mask
+pad J1 1 kind thru_hole shape rect at 105,105 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J1 2 kind thru_hole shape circle at 105,107.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+pad J2 1 kind thru_hole shape rect at 113,105 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J2 2 kind thru_hole shape circle at 113,107.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+pad J3 1 kind thru_hole shape rect at 121,105 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J3 2 kind thru_hole shape circle at 121,107.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+pad J4 "" kind np_thru_hole shape circle at 131.5,106.27 rot 0 size 1,1 drill 1,1 layers *.Cu,*.Mask
+pad J4 1 kind thru_hole shape rect at 129,105 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J4 2 kind thru_hole shape circle at 129,107.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+pad J5 1 kind thru_hole shape rect at 137,105 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /A
+pad J5 2 kind thru_hole shape circle at 137,107.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /B
+part J1 field Footprint = Fixture:PinHeader_1x02 @ sch lib-9_free_holes.kicad_sch
+part J1 field Value = IN @ sch lib-9_free_holes.kicad_sch
+part J1 flag dnp = no @ sch lib-9_free_holes.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lib-9_free_holes.kicad_sch
+part J1 flag in_bom = yes @ sch lib-9_free_holes.kicad_sch
+part J1 flag on_board = yes @ sch lib-9_free_holes.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1b090001-0000-4000-8000-000000000002 line 40 at 63.5,50.8 rot 0
+part J1 value = text IN @ sch lib-9_free_holes.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:PinHeader_1x02 @ sch lib-9_free_holes.kicad_sch
+part J2 field Value = IN @ sch lib-9_free_holes.kicad_sch
+part J2 flag dnp = no @ sch lib-9_free_holes.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lib-9_free_holes.kicad_sch
+part J2 flag in_bom = yes @ sch lib-9_free_holes.kicad_sch
+part J2 flag on_board = yes @ sch lib-9_free_holes.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1b090001-0000-4000-8000-000000000009 line 47 at 114.3,50.8 rot 0
+part J2 value = text IN @ sch lib-9_free_holes.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:PinHeader_1x02 @ sch lib-9_free_holes.kicad_sch
+part J3 field Value = IN @ sch lib-9_free_holes.kicad_sch
+part J3 flag dnp = no @ sch lib-9_free_holes.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lib-9_free_holes.kicad_sch
+part J3 flag in_bom = yes @ sch lib-9_free_holes.kicad_sch
+part J3 flag on_board = yes @ sch lib-9_free_holes.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1b090001-0000-4000-8000-000000000016 line 54 at 165.1,50.8 rot 0
+part J3 value = text IN @ sch lib-9_free_holes.kicad_sch note "from the Value field"
+part J4 field Footprint = Fixture:PinHeader_1x02_Peg @ sch lib-9_free_holes.kicad_sch
+part J4 field Value = IN @ sch lib-9_free_holes.kicad_sch
+part J4 flag dnp = no @ sch lib-9_free_holes.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lib-9_free_holes.kicad_sch
+part J4 flag in_bom = yes @ sch lib-9_free_holes.kicad_sch
+part J4 flag on_board = yes @ sch lib-9_free_holes.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 1b090001-0000-4000-8000-000000000023 line 61 at 215.9,50.8 rot 0
+part J4 value = text IN @ sch lib-9_free_holes.kicad_sch note "from the Value field"
+part J5 field Footprint = Fixture:PinHeader_1x02 @ sch lib-9_free_holes.kicad_sch
+part J5 field Value = IN @ sch lib-9_free_holes.kicad_sch
+part J5 flag dnp = no @ sch lib-9_free_holes.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lib-9_free_holes.kicad_sch
+part J5 flag in_bom = yes @ sch lib-9_free_holes.kicad_sch
+part J5 flag on_board = yes @ sch lib-9_free_holes.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 1b090001-0000-4000-8000-000000000030 line 68 at 63.5,86.36 rot 0
+part J5 value = text IN @ sch lib-9_free_holes.kicad_sch note "from the Value field"
+pcbnet /A
+pcbnet /B
+pin J1 1 name Pin_1 unit 1 net /A
+pin J1 1 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /B
+pin J1 2 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /A
+pin J2 1 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /B
+pin J2 2 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /A
+pin J3 1 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /B
+pin J3 2 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /A
+pin J4 1 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /B
+pin J4 2 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /A
+pin J5 1 type = passive @ sch lib-9_free_holes.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /B
+pin J5 2 type = passive @ sch lib-9_free_holes.kicad_sch
+setup pad_to_mask_clearance 0
+sheet / name "" file lib-9_free_holes.kicad_sch uuid /
+source file lib-9_free_holes.kicad_pcb
+source file lib-9_free_holes.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ca407a089d8d2bf6
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+track B.Cu 105,107.54 127,107.54 width 0.25 net /B
+track B.Cu 127,107.54 129,107.54 width 0.25 net /B
+track B.Cu 129,107.54 137,107.54 width 0.25 net /B
+track F.Cu 105,105 106.5,103.5 width 0.25 net /A
+track F.Cu 106.5,103.5 135.5,103.5 width 0.25 net /A
+track F.Cu 113,105 113,103.5 width 0.25 net /A
+track F.Cu 121,105 121,103.5 width 0.25 net /A
+track F.Cu 129,105 129,103.5 width 0.25 net /A
+track F.Cu 135.5,103.5 137,105 width 0.25 net /A

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="195.62mm" height="41.96mm" viewBox="2174 2046 19562 4196" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#211414;stroke:none}.b{fill:none;stroke:#F24C44;stroke-width:25.4}.c{fill:none;stroke:#E8C452;stroke-width:15.24}.d{fill:#ECECEC}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:#ECECEC;text-anchor:middle}.g{fill:#D0D0D0;text-anchor:middle}.h{fill:#ECECEC;text-anchor:end}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}.j{fill:#9A9A9A}</style>
+<g class="a">
+<path d="M19304 4826h2032v762h-2032z"/>
+<path d="M11430 4064h2540v1778h-2540z"/>
+<path d="M3810 4064h2540v1778h-2540z"/>
+</g>
+<path class="b" d="M19304 4826h2032v762h-2032zM11430 4064h2540v1778h-2540zm-7620 0h2540v1778h-2540z"/>
+<path class="c" d="M19304 5080h-254m254 254h-254M11430 4318h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254M13970 4318h254m-254 254h254M6350 4318h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254M3810 4318h-254m254 254h-254"/>
+<path class="i" d="M11176 5080h-254M3556 4572h-254m15748 762h-254m254-254h-254M14224 4572h254M11176 4318h-254m254 1270h-254m254-254h-254m254-508h-254m254-254h-254M6604 4826h254m-254 254h254M3556 4318h-254M6604 5334h254M14224 4318h254M6604 4572h254M6604 5588h254M6604 4318h254"/>
+<g transform="scale(1.15 1)">
+<text x="16830" y="5144" class="d">Pin_1</text>
+<text x="16676" y="5044" class="e">1</text>
+<text x="16830" y="5398" class="d">Pin_2</text>
+<text x="16676" y="5298" class="e">2</text>
+<text x="16890" y="4382" class="f">J1</text>
+<text x="17017" y="4636" class="g">3.3 V</text>
+<text x="9983" y="4382" class="d">CLK</text>
+<text x="9829" y="4282" class="e">1</text>
+<text x="9983" y="4636" class="d"><tspan text-decoration="overline">CS</tspan></text>
+<text x="9829" y="4536" class="e">2</text>
+<text x="9983" y="4890" textLength="570" lengthAdjust="spacingAndGlyphs" class="d">DI/IO0</text>
+<text x="9829" y="4790" class="e">3</text>
+<text x="9983" y="5144" class="d">DO/IO1</text>
+<text x="9829" y="5044" class="e">4</text>
+<text x="9983" y="5398" class="d"><tspan text-decoration="overline">WP</tspan>/IO2</text>
+<text x="9829" y="5298" class="e">5</text>
+<text x="9983" y="5652" class="d"><tspan text-decoration="overline">HOLD</tspan>/IO3</text>
+<text x="9829" y="5552" class="e">6</text>
+<text x="12103" y="4382" class="h">VDD</text>
+<text x="12258" y="4282" class="e">90</text>
+<text x="12103" y="4636" class="h">GND</text>
+<text x="12258" y="4536" class="e">91</text>
+<text x="10059" y="3747" class="f">U2</text>
+<text x="10433" y="4001" class="g">QSPI_FLASH</text>
+<text x="5477" y="4382" textLength="1117" lengthAdjust="spacingAndGlyphs" class="h">QUADSPI_CLK</text>
+<text x="5632" y="4282" class="e">1</text>
+<text x="5477" y="4636" textLength="1137" lengthAdjust="spacingAndGlyphs" class="h">QUADSPI_NCS</text>
+<text x="5632" y="4536" class="e">2</text>
+<text x="5477" y="4890" class="h">QUADSPI_IO0</text>
+<text x="5632" y="4790" class="e">3</text>
+<text x="5477" y="5144" class="h">QUADSPI_IO1</text>
+<text x="5632" y="5044" class="e">4</text>
+<text x="5477" y="5398" class="h">QUADSPI_IO2</text>
+<text x="5632" y="5298" class="e">5</text>
+<text x="5477" y="5652" class="h">QUADSPI_IO3</text>
+<text x="5632" y="5552" class="e">6</text>
+<text x="3357" y="4382" class="d">VDD</text>
+<text x="3203" y="4282" class="e">90</text>
+<text x="3357" y="4636" class="d">VSS</text>
+<text x="3203" y="4536" class="e">91</text>
+<text x="3433" y="3747" class="f">U1</text>
+<text x="3733" y="4001" class="g">MCU_QSPI</text>
+<text x="9497" y="4537" class="h">QSPI_NCS</text>
+<text x="16344" y="5299" class="h">GND</text>
+<text x="16344" y="5045" class="h">+3V3</text>
+<text x="12590" y="4537" class="d">GND</text>
+<text x="12590" y="4283" class="d">+3V3</text>
+<text x="9497" y="5553" class="h">QSPI_IO3</text>
+<text x="9497" y="5299" class="h">QSPI_IO2</text>
+<text x="9497" y="5045" class="h">QSPI_IO1</text>
+<text x="9497" y="4791" class="h">QSPI_IO0</text>
+<text x="9497" y="4283" class="h">QSPI_SCK</text>
+<text x="5963" y="4283" class="d">QSPI_SCK</text>
+<text x="2871" y="4283" class="h">+3V3</text>
+<text x="2871" y="4537" class="h">GND</text>
+<text x="5963" y="4537" class="d">QSPI_NCS</text>
+<text x="5963" y="4791" class="d">QSPI_IO0</text>
+<text x="5963" y="5553" class="d">QSPI_IO3</text>
+<text x="5963" y="5299" class="d">QSPI_IO2</text>
+<text x="5963" y="5045" class="d">QSPI_IO1</text>
+<text x="2209" y="2579" textLength="10635" lengthAdjust="spacingAndGlyphs" class="j">Quad SPI on the top over ground. Wrong: SCK, IO0 and IO1 run along the edge of the board. Right: IO2 and IO3, farther in.</text>
+</g>
+</svg>

@@ -4,6 +4,7 @@ use super::model_entries::{board_file, file_name, groups_by_index};
 use crate::libraries::{ModelFile, OVERHANG_MAX_MM, READ};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_model::layout::BoardData;
 
 pub struct Lib23;
 
@@ -21,7 +22,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Libraries],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Library),
+        Need::Board(BoardData::Courtyard),
+        Need::Libraries,
+    ],
     overlaps: &["LAY-3"],
     params: &[OVERHANG_MAX, READ],
 };

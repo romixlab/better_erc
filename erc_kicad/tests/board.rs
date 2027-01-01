@@ -94,6 +94,16 @@ fn boards_of_three_kicad_versions() {
         layouts.push(design.boards[0].layout.clone().expect("a layout"));
     }
     assert!(failed.is_empty(), "{failed:#?}");
+    // KiCad 10 writes of each via how its hole is closed, the older ones do not
+    assert!(
+        layouts[2]
+            .vias
+            .iter()
+            .all(|v| v.cover.filled == Some(false))
+    );
+    for via in layouts.iter_mut().flat_map(|l| &mut l.vias) {
+        via.cover = Default::default();
+    }
     let g8 = geometry(&layouts[0]);
     assert_eq!(g8, geometry(&layouts[1]), "KiCad 8 and 9");
     assert_eq!(g8, geometry(&layouts[2]), "KiCad 8 and 10");

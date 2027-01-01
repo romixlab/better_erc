@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board nets, board silk, board texts.
 
 <!-- berc:facts-end -->
 
@@ -18,7 +18,7 @@
 
 **Example.** The SWD test points of an MCU board carry no names, so the person with the probe has to look up which one is `SWCLK`. Silk text beside each point fixes it.
 
-**How to check.** For each test point placed on the board, look for a silk text on a side its copper is on that names the net: any shown text of its footprint, or a board text within `reach` of its pad. The net name counts without its sheet path, wherever it stands in the text; so does a short label, which is how the name starts or ends or one of its words (`TX` for `UART_TX`), a voltage written either way (`3.3V` for `+3V3`) and KiCad's text variable `${NET_NAME(1)}`. The test point's designator is no short label. Test points on nets nobody named (`Net-(R1-Pad1)`) are left out: there is no name to print. A board text that is the whole name of another, nearer test point's net is the label of that one. The 5 mm of `reach` is a chosen value. One finding lists all such test points of the board with their nets.
+**How to check.** For each test point placed on the board, look for a silk text on a side its copper is on that names the net: any shown text of its footprint, or a board text within `reach` of its pad. The net name counts without its sheet path, wherever it stands in the text; so does a short label, which is how the name starts or ends or one of its words (`TX` for `UART_TX`), a voltage written either way (`3.3V` for `+3V3`) and KiCad's text variable `${NET_NAME(1)}`. The test point's designator is no short label. Test points on nets nobody named (`Net-(R1-Pad1)`) are left out: there is no name to print. A board text that is the whole name of another, nearer test point's net is the label of that one. The 5 mm of `reach` is a chosen value. One finding lists all such test points of the board with their nets. On an IPC-2581 or ODB++ file the check runs when the file has the words of its texts, as those of KiCad do. An ODB++ job does not say which footprint a text belongs to, so there only `reach` counts.
 
 **Fix.** Show the net name as silk text next to each test point (a text variable such as `${NET_NAME(1)}` in the footprint keeps it in sync).
 
@@ -52,6 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
 ```
 
-LAY-7 also fires on the test schematics of other checks: `lay-2_areas`, `test-7_small_and_close_points`, `test-7_tall_parts`, `test-8_pogo_needles`.
+LAY-7 also fires on the test schematics of other checks: `lay-28_pair_lengths`, `lay-2_areas`, `lay-36_closed_pads`, `lay-45_stubs`, `test-7_bodies_and_vias`, `test-7_small_and_close_points`, `test-7_tall_parts`, `test-8_pogo_needles`.
 
 <!-- berc:generated-end -->

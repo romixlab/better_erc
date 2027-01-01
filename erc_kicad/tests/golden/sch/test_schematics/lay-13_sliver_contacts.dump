@@ -1,40 +1,40 @@
 board lay-13_sliver_contacts
 fp J1 lib Connector_PinHeader_2.54mm:Fixture_1x06_P5.00mm value Conn_01x06 side front at 100,100 rot 0 mount through_hole
-fp J1 text F.Fab Conn_01x06 at 100,102.5 size 1
-fp J1 text F.SilkS J1 at 100,97.5 size 1
+fp J1 text F.Fab Conn_01x06 at 100,102.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,97.5 size 1 stroke 0.15
 fp J2 lib Connector_PinHeader_2.54mm:Fixture_1x04_P5.00mm value Conn_01x04 side front at 100,130 rot 0 mount through_hole
-fp J2 text F.Fab Conn_01x04 at 100,132.5 size 1
-fp J2 text F.SilkS J2 at 100,127.5 size 1
+fp J2 text F.Fab Conn_01x04 at 100,132.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 100,127.5 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,100 rot 180 mount smd
-fp R1 text F.Fab 10k at 120,97.5 size 1
-fp R1 text F.SilkS R1 at 120,102.5 size 1
+fp R1 text F.Fab 10k at 120,97.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 120,102.5 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,105 rot 180 mount smd
-fp R2 text F.Fab 10k at 120,102.5 size 1
-fp R2 text F.SilkS R2 at 120,107.5 size 1
+fp R2 text F.Fab 10k at 120,102.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 120,107.5 size 1 stroke 0.15
 fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,110 rot 180 mount smd
-fp R3 text F.Fab 10k at 120,107.5 size 1
-fp R3 text F.SilkS R3 at 120,112.5 size 1
+fp R3 text F.Fab 10k at 120,107.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 120,112.5 size 1 stroke 0.15
 fp R4 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,115 rot 180 mount smd
-fp R4 text F.Fab 10k at 120,112.5 size 1
-fp R4 text F.SilkS R4 at 120,117.5 size 1
+fp R4 text F.Fab 10k at 120,112.5 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 120,117.5 size 1 stroke 0.15
 fp R5 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,120 rot 180 mount smd
-fp R5 text F.Fab 10k at 120,117.5 size 1
-fp R5 text F.SilkS R5 at 120,122.5 size 1
+fp R5 text F.Fab 10k at 120,117.5 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 120,122.5 size 1 stroke 0.15
 fp R6 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,125 rot 180 mount smd
-fp R6 text F.Fab 10k at 120,122.5 size 1
-fp R6 text F.SilkS R6 at 120,127.5 size 1
+fp R6 text F.Fab 10k at 120,122.5 size 1 stroke 0.15
+fp R6 text F.SilkS R6 at 120,127.5 size 1 stroke 0.15
 fp R7 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,130 rot 180 mount smd
-fp R7 text F.Fab 10k at 120,127.5 size 1
-fp R7 text F.SilkS R7 at 120,132.5 size 1
+fp R7 text F.Fab 10k at 120,127.5 size 1 stroke 0.15
+fp R7 text F.SilkS R7 at 120,132.5 size 1 stroke 0.15
 fp R8 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,135 rot 180 mount smd
-fp R8 text F.Fab 10k at 120,132.5 size 1
-fp R8 text F.SilkS R8 at 120,137.5 size 1
+fp R8 text F.Fab 10k at 120,132.5 size 1 stroke 0.15
+fp R8 text F.SilkS R8 at 120,137.5 size 1 stroke 0.15
 fp R9 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,140 rot 180 mount smd
-fp R9 text F.Fab 10k at 120,137.5 size 1
-fp R9 text F.SilkS R9 at 120,142.5 size 1
+fp R9 text F.Fab 10k at 120,137.5 size 1 stroke 0.15
+fp R9 text F.SilkS R9 at 120,142.5 size 1 stroke 0.15
 fp R10 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 120,145 rot 180 mount smd
-fp R10 text F.Fab 10k at 120,142.5 size 1
-fp R10 text F.SilkS R10 at 120,147.5 size 1
+fp R10 text F.Fab 10k at 120,142.5 size 1 stroke 0.15
+fp R10 text F.SilkS R10 at 120,147.5 size 1 stroke 0.15
 label / local A at 43.18,38.1 net /A
 label / local A at 76.2,54.61 net /A
 label / local B at 43.18,40.64 net /B
@@ -65,7 +65,7 @@ label / local I at 43.18,99.06 net /I
 label / local I at 127,105.41 net /I
 label / local J at 43.18,101.6 net /J
 label / local J at 152.4,105.41 net /J
-layout file lay-13_sliver_contacts.kicad_pcb
+layout file lay-13_sliver_contacts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /A class = Default @ sch lay-13_sliver_contacts.kicad_sch note "effective net class"
 net /A kind named
 net /B class = Default @ sch lay-13_sliver_contacts.kicad_sch note "effective net class"

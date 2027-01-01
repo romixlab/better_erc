@@ -158,7 +158,7 @@ berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/note
 ## Reference: berc check
 
 ```sh
-berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
+berc check [PROJECT] [--board FILE] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
                    [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
                    [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
                    [--no-merge] [--linked]
@@ -166,7 +166,8 @@ berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 
 | Option | What it does |
 |---|---|
-| `PROJECT` | the current directory by default; else a directory with one design in it (its `.kicad_pro`), or a design file: `.kicad_pro`, `.kicad_sch`, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file |
+| `PROJECT` | the current directory by default; else a directory with one design in it (its `.kicad_pro`), or a design file: `.kicad_pro`, `.kicad_sch`, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a board alone (`.kicad_pcb`, IPC-2581, ODB++), a PnP file |
+| `--board FILE` | the board of a schematic or netlist that comes without it, from a file of any tool: IPC-2581, ODB++, a placement file or a `.kicad_pcb`; in place of the design's own board |
 | `--variant V` | check this variant, with its DNP flags and field overrides, instead of the base design |
 | `--only CAT,ID` | only these categories and check IDs (`I2C,BOM-5`); a finding id (`#k3f`) keeps only that finding and what follows from it |
 | `--format` | `text`, `json`, `sarif` or `md` |

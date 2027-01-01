@@ -16,6 +16,8 @@
 //! report renders as JSON, text, SARIF 2.1 and Markdown ([`report`]).
 
 pub mod board_facts;
+#[cfg(feature = "import")]
+mod board_file;
 mod boot;
 pub mod catalogue;
 pub mod cause;
@@ -36,6 +38,8 @@ pub mod model3d;
 pub mod needles;
 mod package_pins;
 pub mod pin_functions;
+#[cfg(feature = "import")]
+mod pin_leads;
 pub mod pin_names;
 #[cfg(feature = "import")]
 pub mod project;

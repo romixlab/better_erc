@@ -1,9 +1,14 @@
 //! The board layout: footprints with their pads, courtyards, silk and fab graphics, tracks, vias, zones, the
 //! board outline and the stackup. Coordinates are integer nanometres (KiCad's internal unit), so geometry
 //! compares exactly and the dump is deterministic. The whole layout comes from one board file, named in
-//! [`Layout::file`]; attributes another source can contradict (a footprint's fields) are facts.
+//! [`Layout::file`]; attributes another source can contradict (a footprint's fields) are facts. Items name their
+//! [`Layer`] with its role, so nothing that reads a layout knows how the tool behind it names layers, and
+//! [`Layout::states`] says what the file holds at all.
 
 use crate::design::{Field, NetId, PartId};
+use crate::layer::{self, kicad};
+pub use crate::layer::{Covers, Depth, Layer, LayerKind, LayerRole, LayerSet, Side};
+pub use crate::stated::{BoardData, Stated};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -99,7 +104,7 @@ id!(
 /// A drawn shape on one layer
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Shape {
-    pub layer: String,
+    pub layer: Layer,
     pub geom: Geom,
     /// Stroke width; 0 for none
     pub width: i64,
@@ -125,20 +130,13 @@ pub enum Geom {
     Bezier([Pt; 4]),
 }
 
-/// Front or back of the board
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
-pub enum Side {
-    Front,
-    Back,
-}
-
 /// A board layer from the layer table
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LayerDef {
-    /// KiCad's layer number (changed between KiCad 8 and 9; kept as the file writes it)
+    /// The source's number of the layer (KiCad's changed between KiCad 8 and 9; kept as the file writes it)
     pub ordinal: i32,
-    /// Canonical name (`F.Cu`, `In1.Cu`, `F.SilkS`)
-    pub name: String,
+    /// What it is for, and the name its items use
+    pub layer: Layer,
     /// `signal`, `power`, `mixed`, `jumper`, `user`
     pub kind: String,
     /// User-given name, when set
@@ -151,9 +149,30 @@ pub struct StackupLayer {
     pub name: String,
     /// `copper`, `core`, `prepreg`, `Top Solder Mask`, ...
     pub kind: String,
+    /// What it is, whatever the source calls it
+    pub role: StackupRole,
     pub thickness: Option<i64>,
     pub material: Option<String>,
     pub epsilon_r: Option<f64>,
+}
+
+/// What a layer of the stackup is
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StackupRole {
+    /// Copper, mask, silk or paste
+    Layer(LayerRole),
+    /// Core or prepreg
+    Dielectric,
+}
+
+impl StackupRole {
+    /// How deep a copper layer of the stackup lies
+    pub fn depth(self) -> Option<Depth> {
+        match self {
+            StackupRole::Layer(role) => role.depth(),
+            StackupRole::Dielectric => None,
+        }
+    }
 }
 
 /// The footprint attributes KiCad writes in `(attr ...)` and as flags
@@ -268,13 +287,16 @@ pub struct FootprintSettings {
 /// A text on the board or in a footprint
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BoardText {
-    pub layer: String,
+    pub layer: Layer,
     pub text: String,
     pub at: Pt,
     /// Character height
     pub size: i64,
     pub hidden: bool,
     pub mirrored: bool,
+    /// The width of its lines, where the source states one
+    #[serde(default)]
+    pub stroke: Option<i64>,
 }
 
 /// A pad of a footprint
@@ -293,7 +315,7 @@ pub struct Pad {
     pub size: Pt,
     /// Drill diameter (x, y for an oval drill)
     pub drill: Option<Pt>,
-    pub layers: Vec<String>,
+    pub layers: Vec<LayerSet>,
     /// The board's net name for the pad
     pub net_name: Option<String>,
     /// The schematic net with that name, when the board belongs to a schematic
@@ -338,12 +360,15 @@ pub struct PadDetails {
     pub thermal_bridge_angle: Option<f64>,
     /// A KiCad 9+ padstack (shapes per copper layer), as canonical s-expression text without UUIDs
     pub padstack: Option<String>,
+    /// From the pad to the die inside the package, nm, as the footprint states it for length matching
+    #[serde(default)]
+    pub die_length: Option<i64>,
 }
 
 /// A track segment or arc
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Track {
-    pub layer: String,
+    pub layer: Layer,
     pub start: Pt,
     /// The middle point of an arc track
     pub mid: Option<Pt>,
@@ -359,10 +384,64 @@ pub struct Via {
     pub size: i64,
     pub drill: i64,
     /// The two copper layers it spans
-    pub layers: Vec<String>,
+    pub layers: Vec<Layer>,
     /// `through`, `blind`, `micro`
     pub kind: String,
     pub net_name: Option<String>,
+    /// How its hole is closed, where the via says so itself
+    #[serde(default)]
+    pub cover: ViaCover,
+}
+
+/// How the hole of a via is closed, each `None` where the source does not say
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ViaCover {
+    /// Solder mask over the via on the front
+    pub tented_front: Option<bool>,
+    /// Solder mask over the via on the back
+    pub tented_back: Option<bool>,
+    /// Plugged with something other than copper, on either side
+    pub plugged: Option<bool>,
+    /// Filled through
+    pub filled: Option<bool>,
+    /// Plated over, so that a pad may lie on it
+    pub capped: Option<bool>,
+}
+
+impl ViaCover {
+    /// Each statement with its word in a dump
+    pub fn stated(&self) -> [(&'static str, Option<bool>); 5] {
+        [
+            ("tented-front", self.tented_front),
+            ("tented-back", self.tented_back),
+            ("plugged", self.plugged),
+            ("filled", self.filled),
+            ("capped", self.capped),
+        ]
+    }
+
+    /// The statement a word of [`ViaCover::stated`] names
+    pub fn by_name(&mut self, name: &str) -> Option<&mut Option<bool>> {
+        Some(match name {
+            "tented-front" => &mut self.tented_front,
+            "tented-back" => &mut self.tented_back,
+            "plugged" => &mut self.plugged,
+            "filled" => &mut self.filled,
+            "capped" => &mut self.capped,
+            _ => return None,
+        })
+    }
+
+    /// What this leaves open, as `other` says it
+    pub fn or(self, other: ViaCover) -> ViaCover {
+        ViaCover {
+            tented_front: self.tented_front.or(other.tented_front),
+            tented_back: self.tented_back.or(other.tented_back),
+            plugged: self.plugged.or(other.plugged),
+            filled: self.filled.or(other.filled),
+            capped: self.capped.or(other.capped),
+        }
+    }
 }
 
 /// A copper zone or a rule area
@@ -370,7 +449,7 @@ pub struct Via {
 pub struct Zone {
     pub name: Option<String>,
     pub net_name: Option<String>,
-    pub layers: Vec<String>,
+    pub layers: Vec<LayerSet>,
     pub outline: Vec<Pt>,
     pub priority: u32,
     /// Pad connection: `thermal` (default), `solid`, `none`, `thru_hole_only`
@@ -391,21 +470,21 @@ pub struct Zone {
 /// One filled polygon of a zone. A hole in it is joined to its outer edge by a slit without width.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ZoneFill {
-    pub layer: String,
+    pub layer: Layer,
     /// In nm, 32 bits each as in KiCad itself: the fills of a large board have hundreds of thousands of corners
     corners: Vec<[i32; 2]>,
 }
 
 impl ZoneFill {
     /// `None` when a corner is farther out than the 2.1 m that 32 bits hold
-    pub fn new(layer: &str, corners: &[Pt]) -> Option<ZoneFill> {
+    pub fn new(layer: Layer, corners: &[Pt]) -> Option<ZoneFill> {
         let narrow = |v: i64| i32::try_from(v).ok();
         let mut kept = Vec::with_capacity(corners.len());
         for p in corners {
             kept.push([narrow(p.x)?, narrow(p.y)?]);
         }
         Some(ZoneFill {
-            layer: layer.to_owned(),
+            layer,
             corners: kept,
         })
     }
@@ -417,11 +496,14 @@ impl ZoneFill {
     }
 }
 
-/// The board as read from a `.kicad_pcb`
+/// The board as read from a board file, an exchange file or a placement file
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Layout {
     /// The board file, relative to the project directory
     pub file: String,
+    /// What the file states at all: where a kind of data is missing here, the rest of the layout says nothing on it
+    #[serde(default)]
+    pub states: Stated,
     /// Board thickness
     pub thickness: Option<i64>,
     pub layers: Vec<LayerDef>,
@@ -432,8 +514,11 @@ pub struct Layout {
     pub pads: Vec<Pad>,
     pub tracks: Vec<Track>,
     pub vias: Vec<Via>,
+    /// How the holes of the vias are closed that do not say it themselves ([`Layout::cover_of`])
+    #[serde(default)]
+    pub via_cover: ViaCover,
     pub zones: Vec<Zone>,
-    /// Board-level graphics: outline (`Edge.Cuts`), silk, fab, user layers
+    /// Board-level graphics: outline, silk, fab, other layers
     pub graphics: Vec<Shape>,
     pub texts: Vec<BoardText>,
     /// Design settings of the board file (`pad_to_mask_clearance`, ...), as text
@@ -449,12 +534,104 @@ impl Layout {
         &self.pads[id.index()]
     }
 
-    /// Board outline shapes and cutouts (`Edge.Cuts`), those that footprints bring included
+    /// Board outline shapes and cutouts, those that footprints bring included
     pub fn outline(&self) -> impl Iterator<Item = &Shape> {
         self.graphics
             .iter()
             .chain(self.footprints.iter().flat_map(|f| &f.graphics))
-            .filter(|s| s.layer == "Edge.Cuts")
+            .filter(|s| s.layer.role == LayerRole::Outline)
+    }
+
+    /// How the hole of a via is closed: by its own statement, else by the board's
+    pub fn cover_of(&self, via: &Via) -> ViaCover {
+        via.cover.or(self.via_cover)
+    }
+
+    /// The pads of a footprint
+    pub fn pads_of<'l>(&'l self, f: &'l Footprint) -> impl Iterator<Item = &'l Pad> {
+        f.pads.iter().map(|id| self.pad(*id))
+    }
+
+    /// The zones of the board and those that footprints bring, rule areas included
+    pub fn all_zones(&self) -> impl Iterator<Item = &Zone> {
+        let brought = self.footprints.iter().flat_map(|f| &f.zones);
+        self.zones.iter().chain(brought)
+    }
+
+    /// The copper layers from the top of the board to the bottom: those of the layer table and of the zones, the two
+    /// outer ones always
+    pub fn copper(&self) -> Vec<Layer> {
+        let named = self.all_zones().flat_map(|z| &z.layers);
+        let of_zones = named.filter_map(|l| match l.covers {
+            Covers::One(role) => Some(Layer {
+                role,
+                name: l.name.clone(),
+            }),
+            _ => None,
+        });
+        let mut out: Vec<Layer> = self.layers.iter().map(|l| l.layer.clone()).collect();
+        out.extend(of_zones);
+        out.extend([Depth::TOP, Depth::BOTTOM].map(|d| kicad::named(LayerRole::Copper(d))));
+        out.retain(Layer::is_copper);
+        // A stable sort: of one depth the table's name stays
+        out.sort_by_key(|l| l.role);
+        out.dedup_by_key(|l| l.role);
+        out
+    }
+
+    /// The layer of this role as the source names it, by the layer table
+    pub fn layer(&self, role: LayerRole) -> Option<&Layer> {
+        self.layers
+            .iter()
+            .map(|l| &l.layer)
+            .find(|l| l.role == role)
+    }
+}
+
+impl Pad {
+    /// Whether it is on the layer of this role, by itself or under a name for several
+    pub fn on(&self, role: LayerRole) -> bool {
+        layer::holds(&self.layers, role)
+    }
+
+    /// Whether it is on the layer of this kind on the outside of a side
+    pub fn on_side(&self, kind: LayerKind, side: Side) -> bool {
+        self.on(LayerRole::on(kind, side))
+    }
+
+    /// Whether it is on any layer of this kind
+    pub fn has(&self, kind: LayerKind) -> bool {
+        layer::has(&self.layers, kind)
+    }
+
+    /// Whether it has copper: a pad on a copper layer that is not a hole without plating
+    pub fn is_copper(&self) -> bool {
+        self.kind != "np_thru_hole" && self.has(LayerKind::Copper)
+    }
+}
+
+impl Via {
+    /// Whether it has copper on a layer: one of the two it joins or one between them
+    pub fn on(&self, role: LayerRole) -> bool {
+        let Some(depth) = role.depth() else {
+            return false;
+        };
+        let ends = || self.layers.iter().filter_map(|l| l.role.depth());
+        let (top, bottom) = (ends().min(), ends().max());
+        top.zip(bottom)
+            .is_some_and(|(t, b)| (t..=b).contains(&depth))
+    }
+}
+
+impl Zone {
+    /// Whether it lists the layer of this role, by itself or under a name for several
+    pub fn on(&self, role: LayerRole) -> bool {
+        layer::holds(&self.layers, role)
+    }
+
+    /// Whether it is a rule area: it pours no copper and keeps things out
+    pub fn is_rule_area(&self) -> bool {
+        !self.keepout.is_empty()
     }
 }
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3, IMP-1 |
 
-**Data it needs:** graph, layout, drawing geometry.
+**Data it needs:** graph, layout, board pads.
 
 <!-- berc:facts-end -->
 
@@ -19,6 +19,8 @@
 **Example.** A TLV702 LDO symbol for the 5-pin SOT-23 (1 IN, 2 GND, 3 EN, 4 NC, 5 OUT) placed on a 3-pad SOT-23 footprint: pins 4 and 5 have no pad, so the output net never reaches copper and the rail it feeds is unconnected on the board. "Update PCB from schematic" warns about the missing pads, but only in a dialog nobody re-reads.
 
 **How to check.** For each part with a footprint on the board, the pin numbers of the symbol against the pad numbers of the footprint, one finding per part. It is an error when a pin without a pad is wired to another pin, else a warning. A pin of type no-connect that is wired to nothing needs no pad. Pads that count are numbered and on copper; bare holes and fiducials do not. Shell, shield and mounting pads (`MP`, `SH` per KLC S3.7, or KiCad's mechanical property) may go without a pin, and so may a pad given a net on the board by hand. A pin number drawn twice in one unit on two nets is an error, unless the symbol says its repeated pins are jumpers. A unit that is not placed is `LIB-14`.
+
+A netlist can stand in for the schematic. A pin drawn twice is not seen in one then. Pads without a pin are looked for only where the netlist describes the symbols, as those of KiCad and OrCAD do, because others list the connected pins alone.
 
 KiCad after version 10 has pin maps: the symbol says which pad of each footprint a pin goes to, and a placed symbol may pick another map or move single pins. The pads of the map in use are compared then. Two pins on different nets that the map sends to one pad are an error, unless the symbol says that they are joined inside the part. An entry for a pin that the symbol does not have is named beside the pad left without a pin. Maps for other footprints are not looked at.
 

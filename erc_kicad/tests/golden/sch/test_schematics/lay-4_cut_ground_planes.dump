@@ -1,22 +1,22 @@
 board lay-4_cut_ground_planes
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 105,105 rot 0 mount through_hole
-fp J1 text F.Fab Conn_01x02 at 105,110 size 1
-fp J1 text F.SilkS J1 at 105,102.5 size 1
+fp J1 text F.Fab Conn_01x02 at 105,110 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 105,102.5 size 1 stroke 0.15
 fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 145,105 rot 0 mount through_hole
-fp J2 text F.Fab Conn_01x02 at 145,110 size 1
-fp J2 text F.SilkS J2 at 145,102.5 size 1
+fp J2 text F.Fab Conn_01x02 at 145,110 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 145,102.5 size 1 stroke 0.15
 fp J3 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 105,130 rot 0 mount through_hole
-fp J3 text F.Fab Conn_01x02 at 105,135 size 1
-fp J3 text F.SilkS J3 at 105,127.5 size 1
+fp J3 text F.Fab Conn_01x02 at 105,135 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 105,127.5 size 1 stroke 0.15
 fp J4 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 145,130 rot 0 mount through_hole
-fp J4 text F.Fab Conn_01x02 at 145,135 size 1
-fp J4 text F.SilkS J4 at 145,127.5 size 1
+fp J4 text F.Fab Conn_01x02 at 145,135 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 145,127.5 size 1 stroke 0.15
 fp J5 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 125,105 rot 0 mount through_hole
-fp J5 text F.Fab Conn_01x02 at 125,110 size 1
-fp J5 text F.SilkS J5 at 125,102.5 size 1
+fp J5 text F.Fab Conn_01x02 at 125,110 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 125,102.5 size 1 stroke 0.15
 fp J6 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 125,130 rot 0 mount through_hole
-fp J6 text F.Fab Conn_01x02 at 125,135 size 1
-fp J6 text F.SilkS J6 at 125,127.5 size 1
+fp J6 text F.Fab Conn_01x02 at 125,135 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 125,127.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 100,100 150,137
 label / local +3V3 at 43.18,50.8 net /+3V3
 label / local +5V at 93.98,50.8 net /+5V
@@ -37,7 +37,7 @@ layer 31 B.Cu signal
 layer 37 F.SilkS user user F.Silkscreen
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-4_cut_ground_planes.kicad_pcb
+layout file lay-4_cut_ground_planes.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3 class = Default @ sch lay-4_cut_ground_planes.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /+5V class = Default @ sch lay-4_cut_ground_planes.kicad_sch note "effective net class"

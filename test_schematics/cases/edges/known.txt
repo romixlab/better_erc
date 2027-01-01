@@ -677,6 +677,8 @@ edge U2 /B_N ~ /D_N PassGate
 edge U2 /B_P ~ /D_P PassGate
 # lay-14_barrier_distance
 edge U1 /LINK ~ /SIG_A Isolated
+# lay-14_barrier_inside
+edge U1 /LINK ~ /SIG_A Isolated
 # leak-1_rail_dividers
 edge U1 /ISENSE ~ GND Inner
 # lib-10_exposed_pads

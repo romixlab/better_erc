@@ -1,27 +1,27 @@
 board lib-16_pins_and_pads
 fp J1 gfx F.CrtYd width 0.05 rect 97.5,113 102.5,117
 fp J1 lib Fixture:Header_1x02_MountingPad value HDR2 side front at 100,115 rot 0 mount smd
-fp J1 text F.Fab HDR2 at 100,115 size 1
-fp J1 text F.SilkS J1 at 100,115 size 1
+fp J1 text F.Fab HDR2 at 100,115 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,115 size 1 stroke 0.15
 fp U1 gfx F.CrtYd width 0.05 rect 97.5,98 102.5,102
 fp U1 lib Package_TO_SOT_SMD:SOT-23 value LDO5 side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab LDO5 at 100,100 size 1
-fp U1 text F.SilkS U1 at 100,100 size 1
+fp U1 text F.Fab LDO5 at 100,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,100 size 1 stroke 0.15
 fp U2 gfx F.CrtYd width 0.05 rect 112.5,98 117.5,102
 fp U2 lib Package_TO_SOT_SMD:SOT-23-5 value LDO5 side front at 115,100 rot 0 mount smd
-fp U2 text F.Fab LDO5 at 115,100 size 1
-fp U2 text F.SilkS U2 at 115,100 size 1
+fp U2 text F.Fab LDO5 at 115,100 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,100 size 1 stroke 0.15
 fp U3 gfx F.CrtYd width 0.05 rect 127.5,98 132.5,102
 fp U3 lib Fixture:DFN-3-1EP value IC3 side front at 130,100 rot 0 mount smd
-fp U3 text F.Fab IC3 at 130,100 size 1
-fp U3 text F.SilkS U3 at 130,100 size 1
+fp U3 text F.Fab IC3 at 130,100 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 130,100 size 1 stroke 0.15
 fp U4 gfx F.CrtYd width 0.05 rect 142.5,98 147.5,102
 fp U4 lib Fixture:DFN-2-1EP value IC3 side front at 145,100 rot 0 mount smd
-fp U4 text F.Fab IC3 at 145,100 size 1
-fp U4 text F.SilkS U4 at 145,100 size 1
+fp U4 text F.Fab IC3 at 145,100 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 145,100 size 1 stroke 0.15
 label / local LDO_OUT at 43.18,55.88 net /LDO_OUT
 label / local LDO_OUT at 43.18,96.52 net /LDO_OUT
-layout file lib-16_pins_and_pads.kicad_pcb
+layout file lib-16_pins_and_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /LDO_OUT class = Default @ sch lib-16_pins_and_pads.kicad_sch note "effective net class"
 net /LDO_OUT kind named
 net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lib-16_pins_and_pads.kicad_sch note "effective net class"

@@ -1,49 +1,49 @@
 board lay-16_narrow_supply_tracks
 fp C1 lib Fixture:Pads value 100nF side front at 110,114 rot 0 mount smd
-fp C1 text F.Fab 100nF at 110,116.5 size 1
-fp C1 text F.SilkS C1 at 110,111.5 size 1
+fp C1 text F.Fab 100nF at 110,116.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 110,111.5 size 1 stroke 0.15
 fp J1 lib Fixture:Pads value Supply side front at 100,100 rot 0 mount smd
-fp J1 text F.Fab Supply at 100,102.5 size 1
-fp J1 text F.SilkS J1 at 100,97.5 size 1
+fp J1 text F.Fab Supply at 100,102.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,97.5 size 1 stroke 0.15
 fp J2 lib Fixture:Pads value Supply side front at 100,110 rot 0 mount smd
-fp J2 text F.Fab Supply at 100,112.5 size 1
-fp J2 text F.SilkS J2 at 100,107.5 size 1
+fp J2 text F.Fab Supply at 100,112.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 100,107.5 size 1 stroke 0.15
 fp J3 lib Fixture:Pads value Supply side front at 100,120 rot 0 mount smd
-fp J3 text F.Fab Supply at 100,122.5 size 1
-fp J3 text F.SilkS J3 at 100,117.5 size 1
+fp J3 text F.Fab Supply at 100,122.5 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 100,117.5 size 1 stroke 0.15
 fp J4 lib Fixture:Pads value Supply side front at 100,130 rot 0 mount smd
-fp J4 text F.Fab Supply at 100,132.5 size 1
-fp J4 text F.SilkS J4 at 100,127.5 size 1
+fp J4 text F.Fab Supply at 100,132.5 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 100,127.5 size 1 stroke 0.15
 fp J5 lib Fixture:Pads value Supply side front at 100,140 rot 0 mount smd
-fp J5 text F.Fab Supply at 100,142.5 size 1
-fp J5 text F.SilkS J5 at 100,137.5 size 1
+fp J5 text F.Fab Supply at 100,142.5 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 100,137.5 size 1 stroke 0.15
 fp J6 lib Fixture:Pads value Supply side front at 100,150 rot 0 mount smd
-fp J6 text F.Fab Supply at 100,152.5 size 1
-fp J6 text F.SilkS J6 at 100,147.5 size 1
+fp J6 text F.Fab Supply at 100,152.5 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 100,147.5 size 1 stroke 0.15
 fp J7 lib Fixture:Pads value Supply side front at 100,160 rot 0 mount smd
-fp J7 text F.Fab Supply at 100,162.5 size 1
-fp J7 text F.SilkS J7 at 100,157.5 size 1
+fp J7 text F.Fab Supply at 100,162.5 size 1 stroke 0.15
+fp J7 text F.SilkS J7 at 100,157.5 size 1 stroke 0.15
 fp U1 lib Fixture:Pads value Load side front at 120,100 rot 0 mount smd
-fp U1 text F.Fab Load at 120,102.5 size 1
-fp U1 text F.SilkS U1 at 120,97.5 size 1
+fp U1 text F.Fab Load at 120,102.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 120,97.5 size 1 stroke 0.15
 fp U2 lib Fixture:Pads value Load side front at 120,110 rot 0 mount smd
-fp U2 text F.Fab Load at 120,112.5 size 1
-fp U2 text F.SilkS U2 at 120,107.5 size 1
+fp U2 text F.Fab Load at 120,112.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 120,107.5 size 1 stroke 0.15
 fp U3 lib Fixture:Pads value Load side front at 120,120 rot 0 mount smd
-fp U3 text F.Fab Load at 120,122.5 size 1
-fp U3 text F.SilkS U3 at 120,117.5 size 1
+fp U3 text F.Fab Load at 120,122.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 120,117.5 size 1 stroke 0.15
 fp U4 lib Fixture:Pads value Load side front at 120,130 rot 0 mount smd
-fp U4 text F.Fab Load at 120,132.5 size 1
-fp U4 text F.SilkS U4 at 120,127.5 size 1
+fp U4 text F.Fab Load at 120,132.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 120,127.5 size 1 stroke 0.15
 fp U5 lib Fixture:Pads value Load side front at 120,140 rot 0 mount smd
-fp U5 text F.Fab Load at 120,142.5 size 1
-fp U5 text F.SilkS U5 at 120,137.5 size 1
+fp U5 text F.Fab Load at 120,142.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 120,137.5 size 1 stroke 0.15
 fp U6 lib Fixture:Pads value Load side front at 120,150 rot 0 mount smd
-fp U6 text F.Fab Load at 120,152.5 size 1
-fp U6 text F.SilkS U6 at 120,147.5 size 1
+fp U6 text F.Fab Load at 120,152.5 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 120,147.5 size 1 stroke 0.15
 fp U7 lib Fixture:Pads value Load side front at 120,160 rot 0 mount smd
-fp U7 text F.Fab Load at 120,162.5 size 1
-fp U7 text F.SilkS U7 at 120,157.5 size 1
+fp U7 text F.Fab Load at 120,162.5 size 1 stroke 0.15
+fp U7 text F.SilkS U7 at 120,157.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 90,90 130,170
 label / local +5V_A at 25.4,34.29 net /+5V_A
 label / local +5V_A at 55.88,35.56 net /+5V_A
@@ -83,7 +83,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-16_narrow_supply_tracks.kicad_pcb
+layout file lay-16_narrow_supply_tracks.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+5V_A class = Default @ sch lay-16_narrow_supply_tracks.kicad_sch note "effective net class"
 net /+5V_A kind named
 net /+5V_B class = Default @ sch lay-16_narrow_supply_tracks.kicad_sch note "effective net class"

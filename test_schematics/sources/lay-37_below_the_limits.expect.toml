@@ -1,0 +1,73 @@
+# What better_erc finds on lay-37_below_the_limits.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LAY-37"
+subjects = ["board lay-37_below_the_limits"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

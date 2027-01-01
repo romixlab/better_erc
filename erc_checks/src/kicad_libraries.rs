@@ -3,6 +3,7 @@
 
 use crate::libraries::{FootprintModels, Libraries, LibraryGap, Model, ModelFile};
 use crate::model3d::{self, ModelCache, ModelOptions, ModelReport, Resolved};
+use crate::pin_leads::pin_leads;
 use erc_kicad::libtable::{
     FootprintLibraries, KicadVars, LibError, SymbolLibraries, kicad_config_dir,
 };
@@ -86,6 +87,8 @@ impl Libraries for KicadLibraries {
         let vars = KicadVars::new(&self.dir, self.config.as_deref());
         let cache = ModelCache::default();
         let next = AtomicUsize::new(0);
+        let thickness = layout.thickness.filter(|t| *t > 0);
+        let thickness = thickness.map(|nm| nm as f64 / 1e6);
         let readers = std::thread::available_parallelism()
             .map_or(1, usize::from)
             .min(READERS_MAX)
@@ -99,7 +102,9 @@ impl Libraries for KicadLibraries {
                         let Some((footprint, slot)) = first.get(i).zip(results.get(i)) else {
                             break;
                         };
-                        slot.get_or_init(|| self.measure(footprint, &vars, &cache, &opts));
+                        slot.get_or_init(|| {
+                            self.measure(footprint, thickness, &vars, &cache, &opts)
+                        });
                     }
                 });
             }
@@ -116,6 +121,7 @@ impl KicadLibraries {
     fn measure(
         &self,
         f: &LocalFootprint,
+        thickness: Option<f64>,
         vars: &KicadVars,
         cache: &ModelCache,
         opts: &ModelOptions,
@@ -130,6 +136,7 @@ impl KicadLibraries {
             opts,
         );
         FootprintModels {
+            leads: pin_leads(f, &report.models, cache, opts, thickness),
             bare_pads: model3d::bare_pads(&report.models)
                 .unwrap_or_default()
                 .into_iter()

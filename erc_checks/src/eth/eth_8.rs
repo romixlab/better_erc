@@ -139,6 +139,36 @@ fn followed(cx: &Ctx, pin: PinId) -> Option<BTreeSet<NetId>> {
     )
 }
 
+/// The lines of the pairs between an Ethernet PHY and its jack, positive first, each with its nets on both sides of
+/// the chokes and small resistors in it: by the part data of the PHYs, then by that of the transformers
+pub(crate) fn mdi_lines(cx: &Ctx) -> Vec<[(PinId, BTreeSet<NetId>); 2]> {
+    let (mut at_phys, mut at_transformers) = (Vec::new(), Vec::new());
+    let b = cx.board();
+    for (part, entry) in cx.part_data().entries.iter().filter(|e| cx.fitted(*e.0)) {
+        let named = |name: &String| named_pins(cx.view(), *part, std::slice::from_ref(name));
+        let lines = entry.data.ethernet_phy.iter().map(|phy| &phy.lines);
+        for names in lines.flat_map(|lines| lines.as_chunks::<2>().0) {
+            if let [[p], [n]] = names.each_ref().map(named).each_ref().map(|p| &p[..]) {
+                at_phys.push([*p, *n]);
+            }
+        }
+        let pins = &b.part(*part).pins;
+        let pad = |number: &String| pins.iter().copied().find(|p| b.pin(*p).number == *number);
+        for winding in entry.data.magnetics.iter().flat_map(|m| &m.windings) {
+            // Of a jack with the transformer inside, the cable's side is contacts and not pads
+            let inside = cx.classes().get(*part).is_connector();
+            let sides = [Some(&winding.phy), (!inside).then_some(&winding.cable)];
+            let pads = |side: &[String; 2]| Some([pad(&side[0])?, pad(&side[1])?]);
+            at_transformers.extend(sides.into_iter().flatten().filter_map(pads));
+        }
+    }
+    let line = |pin: PinId| Some((pin, followed(cx, pin)?));
+    let lines = at_phys.into_iter().chain(at_transformers);
+    lines
+        .filter_map(|[p, n]| Some([line(p)?, line(n)?]))
+        .collect()
+}
+
 fn has_no_windings(cx: &Ctx, part: PartId) -> bool {
     let entry = cx.part_data().get(part);
     entry.is_none_or(|e| e.data.magnetics.is_none())

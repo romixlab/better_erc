@@ -69,7 +69,7 @@ Each `[[part]]` table is an entry. Only `name` is always required, and no two en
 
 A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](https://berc.vhrd.tech/checks/lib/lib-11/) compares it with the symbol.
 
-All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds. Ratings of P-channel MOSFETs are magnitudes, without a sign.
+All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds, metres. Ratings of P-channel MOSFETs are magnitudes, without a sign.
 
 ### The source of each value
 

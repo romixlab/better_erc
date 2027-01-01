@@ -1,0 +1,45 @@
+# What better_erc finds on lay-22_castellated_and_vents.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-22_castellated_and_vents"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-22_castellated_and_vents"]
+
+[[finding]]
+check = "LAY-22"
+subjects = ["board lay-22_castellated_and_vents"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-22_castellated_and_vents"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CLK", "pin R2.1"]

@@ -1,11 +1,15 @@
 //! `LAY-8` No fiducials on a machine-assembled board
 
-use super::{NM_PER_MM, SIDES, distance, on_layer, side_name};
+use super::bodies::body;
+use super::{NM_PER_MM, distance, side_name};
 use crate::meta::*;
+use crate::package_pins::PackagePins;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, Pt, Side};
-use erc_model::{PartClass, PartId, Provenance, Subject};
+use erc_analysis::board::body::file_source;
+use erc_analysis::package::{Mount, Package};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, Pt, Side};
+use erc_model::{PartClass, PartId, Subject};
 
 pub struct Lay8;
 
@@ -16,9 +20,9 @@ pub(super) static META: CheckMeta = CheckMeta {
     tier: Tier::Mid,
     scope: Scope::Board,
     needs: &[
-        Need::Graph,
         Need::PartClasses,
         Need::Layout,
+        Need::Board(BoardData::Positions),
         Need::Project("LAY-8.assembly"),
     ],
     overlaps: &[],
@@ -97,8 +101,13 @@ fn fiducials(cx: &Ctx, layout: &Layout) -> Vec<Fiducial> {
     {
         let local = pads(layout, f).any(|p| p.property.as_deref() == Some("pad_prop_fiducial_loc"))
             || f.lib_id.to_lowercase().contains("local");
-        for side in SIDES {
-            if pads(layout, f).any(|p| on_layer(p, side, "Cu")) {
+        for side in Side::BOTH {
+            let on_side = if layout.states.has(BoardData::Pads) {
+                pads(layout, f).any(|p| p.on_side(LayerKind::Copper, side))
+            } else {
+                f.side == side
+            };
+            if on_side {
                 out.push(Fiducial {
                     at: f.at,
                     side,
@@ -110,7 +119,13 @@ fn fiducials(cx: &Ctx, layout: &Layout) -> Vec<Fiducial> {
     out
 }
 
-/// The parts a machine places: fitted, with SMD pads, in the position files, and more than a copper feature
+/// How a part is soldered by its package, for a file that states no pads; `None` for a name that does not tell
+fn mount(cx: &Ctx, part: PartId) -> Option<Mount> {
+    Package::of(cx.board(), part)?.mount
+}
+
+/// The parts a machine places: fitted, with SMD pads, in the position files, and more than a copper feature. A file
+/// without pads is a placement file, which may list through-hole parts too: those known to be so are left out.
 pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footprint)> {
     let b = cx.board();
     layout
@@ -129,16 +144,22 @@ pub(super) fn placed<'l>(cx: &Ctx, layout: &'l Layout) -> Vec<(PartId, &'l Footp
                         | PartClass::Jumper
                         | PartClass::MountingHole
                 )
-                && pads(layout, f).any(|p| p.kind == "smd" && on_layer(p, f.side, "Cu"))
+                && if layout.states.has(BoardData::Pads) {
+                    pads(layout, f).any(|p| p.kind == "smd" && p.on_side(LayerKind::Copper, f.side))
+                } else {
+                    mount(cx, *p) != Some(Mount::Tht)
+                }
         })
         .collect()
 }
 
-/// The smallest distance between two differently numbered pads, nm, and whether the footprint is a BGA by name;
-/// `None` for a part with fewer than `count` SMD pads
-fn pitch(layout: &Layout, f: &Footprint, count: usize) -> Option<(f64, bool)> {
+/// The smallest distance between two differently numbered pads, and whether the footprint is a BGA by name; `None` for a part with fewer than `count` SMD pads
+fn pitch(layout: &Layout, f: &Footprint, count: usize) -> Option<Fine> {
+    if !layout.states.has(BoardData::Pads) {
+        return pitch_by_name(f, count);
+    }
     let pins: Vec<&Pad> = pads(layout, f)
-        .filter(|p| p.kind == "smd" && !p.number.is_empty() && on_layer(p, f.side, "Cu"))
+        .filter(|p| p.kind == "smd" && !p.number.is_empty() && p.on_side(LayerKind::Copper, f.side))
         .collect();
     if pins.len() < count {
         return None;
@@ -150,15 +171,65 @@ fn pitch(layout: &Layout, f: &Footprint, count: usize) -> Option<(f64, bool)> {
         .filter(|(a, b)| a.number != b.number)
         .map(|(a, b)| distance(a.at, b.at))
         .min_by(f64::total_cmp)?;
-    Some((smallest, f.lib_id.to_uppercase().contains("BGA")))
+    Some(Fine {
+        pitch: smallest,
+        bga: f.lib_id.to_uppercase().contains("BGA"),
+    })
 }
 
-/// The finding for sides with SMD parts and fewer than the wanted global fiducials
-fn too_few(cx: &Ctx, placed: &[(PartId, &Footprint)], marks: &[Fiducial]) -> Option<Finding> {
+/// What makes a part need a fiducial of its own
+struct Fine {
+    /// The distance between two neighbouring pads, nm
+    pitch: f64,
+    bga: bool,
+}
+
+/// The pitch that a package name states, for a file without pads: `QFN-56-1EP_7x7mm_P0.4mm`. `None` for a name that
+/// states no pitch or count, and for fewer than `count` leads
+fn pitch_by_name(f: &Footprint, count: usize) -> Option<Fine> {
+    let bga = f.lib_id.to_uppercase().contains("BGA");
+    let pitch = Package::from_footprint(&f.lib_id)?.pitch_mm()? * NM_PER_MM;
+    let enough = || {
+        let pins = PackagePins::of_footprint(&f.lib_id);
+        pins.is_some_and(|p| p.leads as usize >= count)
+    };
+    (bga || enough()).then_some(Fine { pitch, bga })
+}
+
+/// Whether a fiducial of its side is within `reach` nm of the part's pads; `None` where the file states no pads and
+/// the body is not known well enough to rule it out
+fn served(
+    cx: &Ctx,
+    layout: &Layout,
+    (part, f): (PartId, &Footprint),
+    marks: &[Fiducial],
+    reach: f64,
+) -> Option<bool> {
+    let mut near = marks.iter().filter(|m| m.side == f.side).peekable();
+    if layout.states.has(BoardData::Pads) {
+        return Some(near.any(|m| pads(layout, f).any(|p| distance(p.at, m.at) <= reach)));
+    }
+    if near.peek().is_none() {
+        return Some(false);
+    }
+    let body = body(cx, layout, part, f)?;
+    near.all(|m| body.clear_of(m.at) > reach).then_some(false)
+}
+
+/// The finding for sides with SMD parts and fewer than the wanted global fiducials. Without pads a side counts only for
+/// a part whose package is known to be SMD.
+fn too_few(
+    cx: &Ctx,
+    layout: &Layout,
+    placed: &[(PartId, &Footprint)],
+    marks: &[Fiducial],
+) -> Option<Finding> {
     let want = cx.param(&META, "global").max(0.0) as usize;
-    let short: Vec<String> = SIDES
+    let is_smd =
+        |part: PartId| layout.states.has(BoardData::Pads) || mount(cx, part) == Some(Mount::Smd);
+    let short: Vec<String> = Side::BOTH
         .into_iter()
-        .filter(|side| placed.iter().any(|(_, f)| f.side == *side))
+        .filter(|side| placed.iter().any(|(p, f)| f.side == *side && is_smd(*p)))
         .filter_map(|side| {
             let have = marks.iter().filter(|m| m.side == side && !m.local).count();
             (have < want).then(|| format!("{have} on the {}", side_name(side)))
@@ -190,7 +261,8 @@ impl Check for Lay8 {
 
     /// On a board the project marks as machine assembled: a side with SMD parts and fewer than `global` global
     /// fiducials, and, one level lower, each fine-pitch part (connectors left out) with no fiducial on its side
-    /// within `local_reach` of its pads
+    /// within `local_reach` of its pads. A placement file that lists no fiducial says nothing about them, as many
+    /// leave them out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -201,8 +273,16 @@ impl Check for Lay8 {
         }
         let u = cx.units();
         let marks = fiducials(cx, layout);
+        if !layout.states.has(BoardData::Pads) && marks.is_empty() {
+            cx.note(format!(
+                "LAY-8: {} lists no fiducials, and a placement file may leave them out: import the board itself to \
+                 check them",
+                layout.file
+            ));
+            return Vec::new();
+        }
         let placed = placed(cx, layout);
-        let mut out: Vec<Finding> = too_few(cx, &placed, &marks).into_iter().collect();
+        let mut out: Vec<Finding> = too_few(cx, layout, &placed, &marks).into_iter().collect();
         let fine = cx.param(&META, "fine_pitch") * NM_PER_MM + PITCH_ROUNDING_NM;
         let count = cx.param(&META, "fine_pitch_pads").max(2.0) as usize;
         let reach = cx.param(&META, "local_reach") * NM_PER_MM;
@@ -210,13 +290,11 @@ impl Check for Lay8 {
             if cx.classes().get(part).is_connector() {
                 continue;
             }
-            let Some((pitch, bga)) = pitch(layout, f, count) else {
+            let Some(Fine { pitch, bga }) = pitch(layout, f, count) else {
                 continue;
             };
-            let served = marks.iter().any(|m| {
-                m.side == f.side && pads(layout, f).any(|p| distance(p.at, m.at) <= reach)
-            });
-            if served || (pitch > fine && !bga) {
+            if (pitch > fine && !bga) || served(cx, layout, (part, f), &marks, reach) != Some(false)
+            {
                 continue;
             }
             let pitch = u.len(pitch.round() as i64);
@@ -229,13 +307,7 @@ impl Check for Lay8 {
                         b.part(part).designator,
                         u.len(reach.round() as i64)
                     ))
-                    .fact(
-                        "pitch",
-                        pitch,
-                        Provenance::Board {
-                            file: layout.file.clone(),
-                        },
-                    )
+                    .fact("pitch", pitch, file_source(layout))
                     .fix("two local fiducials at opposite corners of the part")
                     .build(),
             );

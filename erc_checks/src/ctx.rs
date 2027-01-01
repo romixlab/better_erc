@@ -2,10 +2,11 @@
 //! each built on first use and shared read-only by all checks running in parallel. And [`Availability`]: which
 //! data a board has, worked out before a run.
 
+use crate::clk::clk_parts;
+use crate::eth::eth_8;
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
 use crate::kicad_report::KicadReports;
-use crate::lay::copper::{Pour, Unfilled, pours_and_gaps};
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
@@ -17,11 +18,14 @@ use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::project_file::part_files;
 use crate::project_file::states::{self, StateDef};
 use crate::states::{LinkedBoards, Switchboard};
-use crate::text::and_list;
+use crate::text::{and_list, first_of};
 use crate::units::Units;
+use erc_analysis::board::copper::{Pour, Unfilled};
+use erc_analysis::board::graph::BoardCopper;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
 use erc_analysis::drawing::Drawing;
+use erc_analysis::fast::{FastNet, FastNets, Inputs as FastInputs, Why};
 use erc_analysis::passive_role::{Circuit, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
 use erc_analysis::pins::{PinUse, Pins};
@@ -30,8 +34,9 @@ use erc_analysis::power_tree::PowerTree;
 use erc_analysis::scene::Scene;
 use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions, Values};
 use erc_model::geometry::{Colour, Theme};
+use erc_model::layout::BoardData;
 use erc_model::part_data::McuPins;
-use erc_model::{Board, BoardId, Design, PartClass, PartId, Provenance, VariantId, View};
+use erc_model::{Board, BoardId, Design, NetId, PartClass, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
 use erc_parts::db::BoardParts;
 use serde::{Deserialize, Serialize};
@@ -110,6 +115,12 @@ pub struct Config {
     /// The intent of each linked board, by its name, in the settings of the boards joined into one (CFG-15)
     #[serde(skip)]
     pub linked_intents: BTreeMap<String, crate::board_facts::LinkedIntent>,
+    /// Where the board is bent, by the name of the bend (LAY-40)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub bends: BTreeMap<String, crate::project_file::bends::BendDef>,
+    /// The stiffeners glued to the board, by name (LAY-40)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub stiffeners: BTreeMap<String, crate::project_file::bends::StiffenerDef>,
 }
 
 /// Where a project file states something
@@ -164,6 +175,7 @@ impl Config {
             None => match key {
                 "nets" => !self.nets.is_empty(),
                 "links" => !self.positions.is_empty(),
+                "bends" => !self.bends.is_empty(),
                 "connectors" => !self.connectors.is_empty(),
                 "intent" => self.intent != Intent::default(),
                 _ => false,
@@ -235,6 +247,10 @@ impl Config {
             .extend(other.blocks.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.positions
             .extend(other.positions.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.bends
+            .extend(other.bends.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.stiffeners
+            .extend(other.stiffeners.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
 
     /// Sets a threshold by its key: a setting of `CHECK-ID.param`, or a shared one by its own name. A key no
@@ -389,6 +405,9 @@ pub enum Availability {
     },
 }
 
+/// How many unfilled zones a reason names
+const UNFILLED_NAMED_MAX: usize = 8;
+
 impl Availability {
     /// What the context's board has of `need`, from the analyses the checks will use (built here when first
     /// asked, then shared)
@@ -421,6 +440,10 @@ impl Availability {
             Need::Graph | Need::Conduction => {
                 if components.is_empty() {
                     missing("the design has no parts")
+                } else if board.source.tool == "pnp" {
+                    missing(
+                        "a placement file has no nets: open the schematic, a netlist or the board itself",
+                    )
                 } else {
                     Availability::Available
                 }
@@ -460,6 +483,44 @@ impl Availability {
                     lacks("no layout", "")
                 }
             }
+            Need::Board(data) => match &board.layout {
+                None => Availability::of(Need::Layout, cx),
+                Some(layout) if layout.states.has(data) => Availability::Available,
+                Some(layout) => lacks(
+                    &format!("{} does not state {}", layout.file, data.what()),
+                    "",
+                ),
+            },
+            Need::CurrentFills => match (
+                Availability::of(Need::Board(BoardData::Fills), cx),
+                cx.copper(),
+            ) {
+                (Availability::Available, Some(copper)) => {
+                    let why: Vec<String> = [
+                        (Unfilled::Missing, "not filled"),
+                        (
+                            Unfilled::Stale,
+                            "filled before the copper around them changed",
+                        ),
+                    ]
+                    .into_iter()
+                    .map(|(why, what)| (copper.unfilled(why), what))
+                    .filter(|(names, _)| !names.is_empty())
+                    .map(|(names, what)| {
+                        format!(
+                            "zones of {} are {what}",
+                            first_of(&names, UNFILLED_NAMED_MAX)
+                        )
+                    })
+                    .collect();
+                    if why.is_empty() {
+                        Availability::Available
+                    } else {
+                        lacks(&why.join("; "), "")
+                    }
+                }
+                (not_stated, _) => not_stated,
+            },
             Need::Drawing => {
                 if Drawing::available(board) {
                     Availability::Available
@@ -596,6 +657,18 @@ impl Availability {
                     "the reports of KiCad's ERC and DRC were not read: those of a linked board are not, check that board by itself",
                 ),
             },
+            Need::Schematic => match &board.layout {
+                Some(layout)
+                    if board
+                        .source
+                        .files
+                        .iter()
+                        .all(|f| *f == layout.file || f.ends_with(".kicad_pro")) =>
+                {
+                    lacks("the board file comes without its schematic", "")
+                }
+                _ => Availability::Available,
+            },
             // Derating factors have defaults in code: never missing
             Need::Project(key) if key == "derating" || key.starts_with("derating.") => {
                 Availability::Available
@@ -728,7 +801,9 @@ pub struct Ctx<'a> {
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
-    pours: OnceLock<Vec<Pour<'a>>>,
+    copper: OnceLock<Option<BoardCopper<'a>>>,
+    /// The note on zones that count by their outline, said once
+    unfilled_said: OnceLock<()>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
     power: OnceLock<Power>,
@@ -743,6 +818,7 @@ pub struct Ctx<'a> {
     passive_tech: OnceLock<PassiveTech>,
     i2c: OnceLock<I2cBuses>,
     interfaces: OnceLock<Interfaces>,
+    fast_nets: OnceLock<FastNets>,
     level_links: OnceLock<Vec<Link>>,
     drawing: OnceLock<Drawing>,
     scenes: OnceLock<Vec<Scene<'a>>>,
@@ -750,6 +826,8 @@ pub struct Ctx<'a> {
     host_connectors: OnceLock<BTreeSet<PartId>>,
     /// What checks noted about the run, apart from findings; checks run in parallel, so behind a lock
     check_notes: Mutex<Vec<String>>,
+    /// The checks that run on this board, by id; empty outside a run
+    running: OnceLock<BTreeSet<&'static str>>,
 }
 
 impl<'a> Ctx<'a> {
@@ -770,7 +848,8 @@ impl<'a> Ctx<'a> {
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
-            pours: OnceLock::new(),
+            copper: OnceLock::new(),
+            unfilled_said: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
             power: OnceLock::new(),
@@ -785,18 +864,31 @@ impl<'a> Ctx<'a> {
             passive_tech: OnceLock::new(),
             i2c: OnceLock::new(),
             interfaces: OnceLock::new(),
+            fast_nets: OnceLock::new(),
             level_links: OnceLock::new(),
             drawing: OnceLock::new(),
             scenes: OnceLock::new(),
             arranged: OnceLock::new(),
             host_connectors: OnceLock::new(),
             check_notes: Mutex::new(Vec::new()),
+            running: OnceLock::new(),
         }
     }
 
     /// The run's settings: the project file over the defaults
     pub fn config(&self) -> &'a Config {
         self.config
+    }
+
+    /// Notes the checks that run on this board, before the first of them does. A context is for one run.
+    pub(crate) fn set_running(&self, ids: BTreeSet<&'static str>) {
+        self.running.get_or_init(|| ids);
+    }
+
+    /// Whether the check `id` runs on this board too: selected, not turned off, and with all the data it needs. A
+    /// check that leaves something to another one asks this first.
+    pub fn runs(&self, id: &str) -> bool {
+        self.running.get().is_some_and(|ids| ids.contains(id))
     }
 
     /// The units messages write positions and lengths in (CFG-10)
@@ -866,14 +958,20 @@ impl<'a> Ctx<'a> {
             })
     }
 
+    /// The copper of the board, its zones ready to look at; `None` without a layout
+    pub(crate) fn copper(&self) -> Option<&BoardCopper<'a>> {
+        self.copper
+            .get_or_init(|| self.board().layout.as_ref().map(BoardCopper::of))
+            .as_ref()
+    }
+
     /// The copper of the board's zones, empty without a layout. A zone whose fill is missing or older than the copper
     /// around it is given by its outline, and a note says so once.
     pub(crate) fn pours(&self) -> &[Pour<'a>] {
-        self.pours.get_or_init(|| {
-            let Some(layout) = self.board().layout.as_ref() else {
-                return Vec::new();
-            };
-            let (pours, gaps) = pours_and_gaps(layout);
+        let Some(copper) = self.copper() else {
+            return &[];
+        };
+        self.unfilled_said.get_or_init(|| {
             for (why, what) in [
                 (Unfilled::Missing, "have no fill in the board file"),
                 (
@@ -881,11 +979,7 @@ impl<'a> Ctx<'a> {
                     "have a fill older than the copper around them: it lies over other nets",
                 ),
             ] {
-                let names: Vec<&str> = gaps
-                    .iter()
-                    .filter(|(of, _)| *of == why)
-                    .map(|(_, name)| *name)
-                    .collect();
+                let names = copper.unfilled(why);
                 if !names.is_empty() {
                     self.note(format!(
                         "zones of {} {what}. Checks go by their outlines; fill all zones and save the board to have \
@@ -894,8 +988,8 @@ impl<'a> Ctx<'a> {
                     ));
                 }
             }
-            pours
-        })
+        });
+        &copper.pours
     }
 
     /// A context of another board of the design, with that board's settings and parts snapshot: what a check of the
@@ -922,6 +1016,18 @@ impl<'a> Ctx<'a> {
     /// The board as the variant checked mounts it (Need::Variant)
     pub fn view(&self) -> View<'a> {
         self.board().view(self.variant)
+    }
+
+    /// The boards that an exported file may be of: the variant checked, or the base design and every variant when none
+    /// is asked for
+    pub fn exported_views(&self) -> Vec<View<'a>> {
+        let b = self.board();
+        let mut views = vec![self.view()];
+        if self.variant.is_none() {
+            let all = (0..b.variants.len()).map(VariantId::from_index);
+            views.extend(all.map(|v| b.view(Some(v))));
+        }
+        views
     }
 
     /// What the board has of `need`
@@ -1124,6 +1230,39 @@ impl<'a> Ctx<'a> {
                 conduction: self.conduction(),
             })
         })
+    }
+
+    /// The clocks, pairs and bus groups of the board, each with what told that it is fast (NET-37)
+    pub fn fast_nets(&self) -> &FastNets {
+        self.fast_nets.get_or_init(|| {
+            let board = self.board();
+            let is_clock = |p: &PartId| self.fitted(*p) && clk_parts::is_clock_part(self, *p);
+            let clock_parts: Vec<PartId> = self.components().filter(is_clock).collect();
+            let speed = |net| Some((net, self.project_net(net)?.speed?));
+            let stated = (0..board.nets.len()).filter_map(|i| speed(NetId::from_index(i)));
+            FastNets::of(FastInputs {
+                view: self.view(),
+                interfaces: self.interfaces(),
+                power: self.power(),
+                clock_parts: &clock_parts,
+                ethernet: &eth_8::mdi_lines(self),
+                stated: &stated.collect(),
+            })
+        })
+    }
+
+    /// Where the reason of a fast net is from, for the facts of a finding
+    pub fn fast_source(&self, fast: &FastNet) -> Provenance {
+        let rule = match &fast.why {
+            Why::Line { .. } => "the interfaces of the board (NET-28)",
+            Why::ClockPart(_) => "the outputs of the clock parts (NET-37)",
+            Why::Ethernet(_) => "the part data of the Ethernet PHYs and transformers (NET-37)",
+            Why::Stated(_) => {
+                let name = &self.board().net(fast.net).name;
+                return self.config.source(&format!("nets.{name}.speed"));
+            }
+        };
+        Provenance::Derived { rule: rule.into() }
     }
 
     /// Labels with their scopes, sheet pins, no-connect flags (Need::Drawing)

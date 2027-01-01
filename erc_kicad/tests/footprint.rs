@@ -63,10 +63,10 @@ fn library_footprint_reads_every_pad_detail() {
     assert_eq!(pad("").kind, "np_thru_hole");
     assert_eq!(fp.zones.len(), 1);
     let z = &fp.zones[0];
-    assert_eq!(z.layers, ["F.Cu"]);
+    assert_eq!(erc_model::layer::names(&z.layers), ["F.Cu"]);
     assert_eq!(z.outline[3], pt_mm(1.4, 1.2));
     assert!(z.keepout.contains(&("tracks".into(), "not_allowed".into())));
-    let layers: Vec<&str> = fp.graphics.iter().map(|g| g.layer.as_str()).collect();
+    let layers: Vec<&str> = fp.graphics.iter().map(|g| &*g.layer.name).collect();
     assert_eq!(
         layers,
         [
@@ -92,7 +92,7 @@ fn kicad_8_footprint_thermal_settings() {
     let text = r#"(footprint "T" (version 20240108) (layer "F.Cu") (thermal_width 0.3) (thermal_gap 0.4)
         (solder_paste_margin -0.04) (solder_paste_ratio -0.1)
         (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (thermal_bridge_width 0.2) (thermal_gap 0.25)
-          (clearance 0.15)))"#;
+          (clearance 0.15) (die_length 1.25)))"#;
     let (f, notes) = erc_kicad::footprint::read(text, "T.kicad_mod").unwrap();
     assert!(notes.is_empty(), "{notes:#?}");
     let s = &f.footprint.settings;
@@ -109,6 +109,7 @@ fn kicad_8_footprint_thermal_settings() {
         (d.thermal_bridge_width, d.thermal_gap, d.clearance),
         (Some(200_000), Some(250_000), Some(150_000))
     );
+    assert_eq!(d.die_length, Some(1_250_000));
 }
 
 #[test]
@@ -143,6 +144,8 @@ fn comparable(f: &LocalFootprint) -> Value {
                 a.iter_mut().for_each(snap);
                 if a.iter().all(Value::is_string) {
                     a.sort_by(|x, y| x.as_str().cmp(&y.as_str()));
+                } else if a.iter().all(|x| x.get("covers").is_some()) {
+                    a.sort_by(|x, y| x["name"].as_str().cmp(&y["name"].as_str()));
                 }
             }
             Value::Object(o) => o.values_mut().for_each(snap),

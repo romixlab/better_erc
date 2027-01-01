@@ -1,0 +1,5 @@
+[nets."/+3V3"]
+current = "30 mA"
+
+[nets."/+1V8"]
+current = "16 mA"

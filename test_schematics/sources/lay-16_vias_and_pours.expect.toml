@@ -1,0 +1,146 @@
+# What better_erc finds on lay-16_vias_and_pours.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part C6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V_F"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V_A"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V_C"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V_D"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+5V_E"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+5V_F", "part U6"]
+
+[[finding]]
+check = "LAY-16"
+subjects = ["net /+5V_A"]
+confidence = "estimate"
+
+[[finding]]
+check = "LAY-16"
+subjects = ["net /+5V_C"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-16_vias_and_pours"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part C6", "part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C6", "part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lay-16_vias_and_pours"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_D", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_E", "pin J5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+5V_F", "pin J6.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-16_vias_and_pours"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

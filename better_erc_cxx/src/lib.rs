@@ -164,6 +164,7 @@ fn check(
             font_dirs: Vec::new(),
             path_vars: BTreeMap::new(),
             boards: None,
+            board_file: None,
         };
         let project = Project::open_edited(Path::new(project), &edited, &open)?;
         let mut opts = CheckOptions::default();

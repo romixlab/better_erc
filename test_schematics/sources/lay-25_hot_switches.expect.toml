@@ -1,0 +1,189 @@
+# What better_erc finds on lay-25_hot_switches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-25_hot_switches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_SWA"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3_SWB"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3_SWA"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3_SWB"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+5V", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW", "part U1"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /GATE", "pin Q3.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE", "part Q3"]
+
+[[finding]]
+check = "LAY-16"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "LAY-16"
+subjects = ["net /LOAD"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-25_hot_switches"]
+
+[[finding]]
+check = "LAY-25"
+subjects = ["part Q1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LAY-25"
+subjects = ["part Q3"]
+confidence = "estimate"
+
+[[finding]]
+check = "LAY-25"
+subjects = ["part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LAY-4"
+subjects = ["board lay-25_hot_switches"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part C1", "part C2", "part C3", "part J1", "part J2", "part J3", "part J4", "part J5", "part L1", "part Q1", "part Q2", "part Q3", "part U1", "part U2", "part U3", "part U4", "part Y1", "part Y2", "part Y3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1", "part C2", "part C3", "part J1", "part J2", "part J3", "part J4", "part J5", "part L1", "part Q1", "part Q2", "part Q3", "part U1", "part U2", "part U3", "part U4", "part Y1", "part Y2", "part Y3"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+12V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3_A", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3_B", "pin J3.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+12V", "pin J4.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net /+12V", "part J1", "part J4", "part U1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-25_hot_switches"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_SWA"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3_SWB"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /XIN1", "net /XOUT1", "pin Y1.1", "pin Y1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /XIN2", "net /XOUT2", "pin Y2.1", "pin Y2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /XIN3", "net /XOUT3", "pin Y3.1", "pin Y3.2"]

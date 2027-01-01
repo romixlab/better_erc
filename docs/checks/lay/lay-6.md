@@ -8,7 +8,7 @@
 
 **Missing:** marks clipped by vias; marks in a cutout or past an edge that is not straight.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board silk, board part-silk, board fab.
 
 <!-- berc:facts-end -->
 
@@ -20,7 +20,7 @@
 
 **Example.** The cathode bar of a small diode lies under the edge of a connector placed later in the layout: the board file shows the bar, the assembled board does not.
 
-**How to check.** A part needs a mark when it also fits its pads turned by 90, 180 or 270 degrees and a pad would get another net. Its mark is what of the footprint's silk differs from the same silk turned: a dot, a bar, a longer line, a short text such as `1` or `+`. The mark is hidden when each place of it is under the part's own body, inside the fab outline of another fitted part on that side, over another footprint's open pad, or past the edge of the board: outside the box around its outline. A body over the middle of the part, such as a light pipe over an LED, is mounted on top of it and does not count. Silk the board itself draws beside the pads counts as a mark. TVS diodes that may be bidirectional are left out.
+**How to check.** A part needs a mark when it also fits its pads turned by 90, 180 or 270 degrees and a pad would get another net. Its mark is what of the footprint's silk differs from the same silk turned: a dot, a bar, a longer line, a short text such as `1` or `+`. The mark is hidden when each place of it is under the part's own body, inside the fab outline of another fitted part on that side, over another footprint's open pad, or past the edge of the board: outside the box around its outline. A body over the middle of the part, such as a light pipe over an LED, is mounted on top of it and does not count. Silk the board itself draws beside the pads counts as a mark. TVS diodes that may be bidirectional are left out. Where the file does not state the openings of the solder mask, pads hide nothing and only bodies and the edge of the board count. The check does not run on a file that does not say which part the silk belongs to, such as an ODB++ job.
 
 **Fix.** Move the parts apart, or draw the mark where it stays visible: outside the body, one style per board, with a `1` next to it on dense boards.
 

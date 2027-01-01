@@ -12,6 +12,8 @@ vin_abs_max = { max = 20.0, doc = "SLVSAG7F table 7.1 p. 4" }
 switch_limit = { min = 3.6, typ = 4.2, max = 4.9, doc = "SLVSAG7F table 7.5 p. 5, 25 °C" }
 uvlo = { min = 2.6, typ = 2.7, max = 2.8, doc = "SLVSAG7F table 7.5 p. 5, falling input voltage" }
 uvlo_hysteresis = { typ = 0.2, doc = "SLVSAG7F table 7.5 p. 5" }
+switch_ohms_high = { typ = 0.09, max = 0.17, doc = "SLVSAG7F p. 5, input of 6 V or more" }
+switch_ohms_low = { typ = 0.04, max = 0.07, doc = "SLVSAG7F p. 5, input of 6 V or more" }
 
 [[part.pin]]
 names = ["EN"]

@@ -17,7 +17,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IMP-2 Netlist through kicad-cli](features/imp/IMP-2-netlist-through-kicad-cli.md): KiCad schematic to netlist through kicad-cli, cached per file.
 - ✅ [IMP-3 OrCAD netlist](features/imp/IMP-3-orcad-netlist.md): OrCAD netlist (pstxnet, pstxprt, pstchip) into the board model.
 - ✅ [IMP-4 Altium EDIF and WireList](features/imp/IMP-4-altium-edif-and-wirelist.md): Altium EDIF netlist and WireList combined, the WireList's pin type winning.
-- ✅ [IMP-5 PnP files](features/imp/IMP-5-pnp-files.md): PnP CSV from KiCad, Altium and Allegro as a layout of footprints.
+- ✅ [IMP-5 PnP files](features/imp/IMP-5-pnp-files.md): Placement files from KiCad (CSV and .pos), Altium and Allegro as a layout of footprints and their parts.
 - ✅ [IMP-6 Passive values](features/imp/IMP-6-passive-values.md): Passive values: units, prefixes, tolerance and ratings, E-series E3 to E192.
 - ✅ [IMP-7 Open designs in the app](features/imp/IMP-7-import-tab.md): *File → Open* in the app: any design the importer registry reads, also one whose files are picked one by one.
 - 📋 [IMP-8 OrCAD BOM per variant](features/imp/IMP-8-orcad-bom-per-variant.md): OrCAD: one BOM per variant.
@@ -35,6 +35,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [IMP-20 STEP models](features/imp/IMP-20-step-models.md): STEP models (AP203, AP214, AP242) into parts, faces and edges in mm, with measurements.
 - ✅ [IMP-21 Footprint 3D model entries](features/imp/IMP-21-footprint-3d-model-entries.md): Footprint 3D model entries (`(model ...)`) and their path resolution.
 - ✅ [IMP-22 SPICE netlists](features/imp/IMP-22-spice-netlists.md): SPICE `.subckt` with `.model`, `.param`, includes and behavioural sources as circuits, ngspice syntax first.
+- 🚧 [IMP-23 IPC-2581](features/imp/IMP-23-ipc-2581.md): Boards of any tool from IPC-2581 files: layers, stackup, copper, drills, nets and parts.
+- 🚧 [IMP-24 ODB++](features/imp/IMP-24-odb.md): Boards of any tool from ODB++ jobs: layers, stackup, copper, drills, nets and parts.
+- ✅ [IMP-25 KiCad board without its schematic](features/imp/IMP-25-kicad-board-alone.md): A lone .kicad_pcb gives parts, pins and nets, so the checks that need them run.
+- ✅ [IMP-26 Schematic with a board file of another tool](features/imp/IMP-26-schematic-with-a-board-file.md): `berc check DESIGN --board FILE` joins a schematic or netlist with a board from an exchange or placement file.
 
 ## Netlist model and analysis (`NET`)
 
@@ -73,6 +77,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-34 Power states and voltages through circuits](features/net/NET-34-supplies-through-circuits.md): Whether a way inside a chip conducts in a state of the board, and the voltage that comes through it.
 - 🚧 [NET-35 Scripts of circuits](features/net/NET-35-scripts-of-circuits.md): A script says which pins of a chip are joined in each state, worked out once as a table under limits.
 - 🚧 [NET-36 Pulls from circuits](features/net/NET-36-pulls-from-circuits.md): The internal pulls of a pin from the circuit of its chip, with the condition they are there on.
+- ✅ [NET-37 Fast nets](features/net/NET-37-fast-nets.md): Clocks, differential pairs and bus groups of a board in one place, each with the reason it counts as fast and the limits of its interface.
+- ✅ [NET-38 Board geometry](features/net/NET-38-board-geometry.md): The copper of a net as a graph on the board: paths with their length and delay, branches, planes beside a track, neighbours, loops.
 - 📋 [NET-39 Parts with the same designator](features/net/NET-39-repeated-designators.md): Two parts with one designator, as a sheet used twice can give them, stay two parts with nets of their own.
 
 ## Checks and diagnostics (`DIAG`)
@@ -857,16 +863,16 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [LAY-2 Part or test point outside its area](features/lay/LAY-2-part-or-test-point-outside.md): Parts in rule areas that allow no footprints, and parts and test points outside the areas that the project file gives them.
 - 🚧 [LAY-3 Courtyard missing or uneven around its part](features/lay/LAY-3-courtyard-missing-or-uneven.md): Courtyards that leave out a pad, or leave much more room on one side of pads and 3D body than on another.
 - 🚧 [LAY-4 Signal layer without a ground plane beside it](features/lay/LAY-4-check-stackup.md): Signal layer without a ground plane beside it.
-- 🚧 [LAY-5 Ground pours joined by too few stitching vias](features/lay/LAY-5-stitching-vias.md): Ground pours joined by too few stitching vias.
+- ✅ [LAY-5 Ground pours joined by too few stitching vias](features/lay/LAY-5-stitching-vias.md): Ground pours joined by too few stitching vias.
 - 🚧 [LAY-6 Polarized part without a pin-1 mark on the silk](features/lay/LAY-6-polarized-part-without-a-pin.md): Polarized part without a pin-1 mark on the silk.
 - ✅ [LAY-7 Test point without its net name on the silk](features/lay/LAY-7-test-points-without-their-net.md): Test point without its net name on the silk.
 - ✅ [LAY-8 No fiducials on a machine-assembled board](features/lay/LAY-8-no-fiducials-on-a-machine.md): No fiducials on a machine-assembled board.
-- 🚧 [LAY-9 No tooling holes or panel rails](features/lay/LAY-9-no-tooling-holes-or-panel.md): No tooling holes or panel rails.
-- ✅ [LAY-10 Large pad with a full paste aperture](features/lay/LAY-10-large-pads-with-a-full.md): Large pad with a full paste aperture.
+- ✅ [LAY-9 No tooling holes or panel rails](features/lay/LAY-9-no-tooling-holes-or-panel.md): No tooling holes or panel rails.
+- ✅ [LAY-10 Large pad with a full paste aperture](features/lay/LAY-10-large-pads-with-a-full.md): Large pad with a full paste aperture, or paste openings too small for the stencil.
 - 🚧 [LAY-11 Small parts too close for hand assembly](features/lay/LAY-11-small-parts-too-close-for.md): Small parts too close for hand assembly.
-- ✅ [LAY-12 Big through-hole pad in a plane without thermal relief](features/lay/LAY-12-big-tht-pads-into-a.md): Big through-hole pad in a plane without thermal relief.
+- ✅ [LAY-12 Big through-hole pad in a plane without thermal relief](features/lay/LAY-12-big-tht-pads-into-a.md): Big through-hole pad in a plane without thermal relief, or with spokes too wide in total or too thin for the current.
 - 🚧 [LAY-13 Track barely touching a via or pad](features/lay/LAY-13-track-barely-touching-a-via.md): Track barely touching a via or pad.
-- 🚧 [LAY-14 Creepage or clearance too small across high voltage](features/lay/LAY-14-creepage-and-clearance-across-high.md): Creepage or clearance too small across high voltage.
+- ✅ [LAY-14 Creepage or clearance too small across high voltage](features/lay/LAY-14-creepage-and-clearance-across-high.md): Creepage or clearance too small across high voltage.
 - ✅ [LAY-15 Mounting hole without a ground or isolation decision](features/lay/LAY-15-mounting-holes-without-a-decision.md): Mounting holes without a decision, or without clearance for the screw head and washer.
 - 🚧 [LAY-16 Trace width below the current it carries](features/lay/LAY-16-trace-width-below-the-current.md): Trace width below the current it carries.
 - 🚧 [LAY-17 Decoupling capacitor far from its pin](features/lay/LAY-17-decoupling-capacitor-far-from-its.md): Decoupling capacitor far from its pin.
@@ -878,6 +884,28 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [LAY-23 Silk over pads, text too small, bottom text not mirrored](features/lay/LAY-23-silk-over-pads-text-too.md): Silk over pads, text too small, bottom text not mirrored.
 - 🚧 [LAY-24 Fab notes without stackup, impedance or IPC-356 netlist](features/lay/LAY-24-fab-notes-without-stackup-impedance-targets.md): Fab notes without stackup, impedance or IPC-356 netlist.
 - 🚧 [LAY-25 Hot part next to a sensitive one](features/lay/LAY-25-hot-parts-next-to-sensitive.md): Hot part next to a sensitive one.
+- 🚧 [LAY-26 Fast signal crosses a gap in its reference plane](features/lay/LAY-26-fast-signal-crosses-a-gap-in-its-reference-plane.md): Fast signal crosses a gap in its reference plane.
+- ✅ [LAY-27 Fast signal changes its reference plane without a return via](features/lay/LAY-27-fast-signal-changes-its-reference-plane-without-a-return-via.md): Fast signal changes its reference plane without a return via.
+- ✅ [LAY-28 Differential pair skewed, uncoupled or uneven](features/lay/LAY-28-differential-pair-skewed-uncoupled-or-uneven.md): Differential pair skewed, uncoupled or uneven.
+- 🚧 [LAY-29 Bus lines of unequal length](features/lay/LAY-29-bus-lines-of-unequal-length.md): Bus lines of unequal length.
+- 🚧 [LAY-30 Protection part far from its connector or after the branch](features/lay/LAY-30-protection-part-far-from-its-connector-or-after-the-branch.md): Protection part far from its connector or after the branch.
+- 🚧 [LAY-31 Hot loop of a converter too large](features/lay/LAY-31-hot-loop-of-a-converter-too-large.md): Hot loop of a converter too large.
+- 🚧 [LAY-32 Feedback track far from its pin or beside the switch node](features/lay/LAY-32-feedback-track-far-from-its-pin-or-beside-the-switch-node.md): Feedback track far from its pin or beside the switch node.
+- 🚧 [LAY-33 Exposed pad without enough thermal vias](features/lay/LAY-33-exposed-pad-without-enough-thermal-vias.md): Exposed pad without enough thermal vias.
+- ✅ [LAY-34 Open via in a solder pad](features/lay/LAY-34-open-via-in-a-solder-pad.md): Open via in a solder pad.
+- ✅ [LAY-35 Small part with uneven copper on its two pads](features/lay/LAY-35-small-part-with-uneven-copper-on-its-two-pads.md): Small part with uneven copper on its two pads.
+- ✅ [LAY-36 Pad without a mask opening or paste](features/lay/LAY-36-pad-without-a-mask-opening-or-paste.md): Pad without a mask opening or paste.
+- 🚧 [LAY-37 Board feature below the fab's limits](features/lay/LAY-37-board-feature-below-the-fabs-limits.md): Board feature below the fab's limits.
+- ✅ [LAY-38 Part bodies overlap or hang over a cutout](features/lay/LAY-38-part-bodies-overlap-or-hang-over-a-cutout.md): Part bodies overlap or hang over a cutout.
+- 🚧 [LAY-39 Connector faces into the board](features/lay/LAY-39-connector-faces-into-the-board.md): Connector faces into the board.
+- ✅ [LAY-40 Part, via or copper step in a flex bend](features/lay/LAY-40-part-via-or-copper-step-in-a-flex-bend.md): Part, via or copper step in a flex bend.
+- ✅ [LAY-41 Fast track along the edge of its plane](features/lay/LAY-41-fast-track-along-the-edge-of-its-plane.md): Fast track along the edge of its plane.
+- 🚧 [LAY-42 Clock beside a line that leaves the board](features/lay/LAY-42-clock-beside-a-line-that-leaves-the-board.md): Clock beside a line that leaves the board.
+- ✅ [LAY-43 Series or filter part at the wrong end of its line](features/lay/LAY-43-series-or-filter-part-at-the-wrong-end-of-its-line.md): Series or filter part at the wrong end of its line.
+- ✅ [LAY-44 Long fast line without termination](features/lay/LAY-44-long-fast-line-without-termination.md): Long fast line without termination.
+- ✅ [LAY-45 Stub on a fast net](features/lay/LAY-45-stub-on-a-fast-net.md): Stub on a fast net.
+- 🚧 [LAY-46 Hole does not fit the lead](features/lay/LAY-46-hole-does-not-fit-the-lead.md): Hole does not fit the lead.
+- ✅ [LAY-47 Part opposite a BGA](features/lay/LAY-47-part-opposite-a-bga.md): Part opposite a BGA.
 
 ## Configuration and waivers (`CFG`)
 

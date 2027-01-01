@@ -1,0 +1,255 @@
+# What better_erc finds on lay-28_pair_lengths.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net /VBUS", "part J2", "part J3", "part J4", "part J8"]
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J5"]
+confidence = "estimate"
+
+[[finding]]
+check = "BKF-9"
+subjects = ["part J7"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-28_pair_lengths"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part C1", "part C2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J7"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J8"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /USB_AUX_DM", "net /USB_AUX_DP", "part TP1"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /RT_TMDS_D0_N", "pin U6.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /RT_TMDS_D0_P", "pin U6.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SSRX_N", "pin U5.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SSRX_P", "pin U5.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LAY-20"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-28_pair_lengths"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-28_pair_lengths"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /RT_TMDS_D0_N", "net /RT_TMDS_D0_P", "net /RT_TMDS_D1_N", "net /RT_TMDS_D1_P"]
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /SSTX_C_N", "net /SSTX_C_P", "net /SSTX_N", "net /SSTX_P"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /TMDS_D0_N", "net /TMDS_D0_P", "net /TMDS_D1_N", "net /TMDS_D1_P", "net /TMDS_D2_N", "net /TMDS_D2_P"]
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /USB_AUX_DM", "net /USB_AUX_DP"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /USB_HOST_DM", "net /USB_HOST_DP"]
+
+[[finding]]
+check = "LAY-28"
+subjects = ["net /USB_LINK_DM", "net /USB_LINK_DP"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-7"
+subjects = ["part TP1", "part TP2", "part TP3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1", "part C2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J5", "part J7"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J6"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J8"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part TP1", "part TP2", "part TP3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U5", "part U6"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U7"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part J5", "part J7"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U1", "part U5", "part U6"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J6"]
+
+[[finding]]
+check = "NAME-2"
+subjects = ["net /USB_AUX_DM", "net /USB_AUX_DP", "net /USB_HOST_DM", "net /USB_HOST_DP", "net /USB_LINK_DM", "net /USB_LINK_DP", "net /USB_SLOW_DM", "net /USB_SLOW_DP"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS", "part J2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J6.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-28_pair_lengths"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS"]

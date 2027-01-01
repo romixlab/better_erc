@@ -1,25 +1,25 @@
 board lay-25_hot_neighbours
 fp J1 lib Fixture:Pads value Supply side front at 90,120 rot 0 mount smd
-fp J1 text F.Fab Supply at 90,122.5 size 1
-fp J1 text F.SilkS J1 at 90,117.5 size 1
+fp J1 text F.Fab Supply at 90,122.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 90,117.5 size 1 stroke 0.15
 fp U1 lib Package_TO_SOT_SMD:SOT-23-5 value AP2112K-3.3TRG1 side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab AP2112K-3.3TRG1 at 100,102.5 size 1
-fp U1 text F.SilkS U1 at 100,97.5 size 1
+fp U1 text F.Fab AP2112K-3.3TRG1 at 100,102.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,97.5 size 1 stroke 0.15
 fp U2 lib Fixture:Pads value Sensor side front at 106,100 rot 0 mount smd
-fp U2 text F.Fab Sensor at 106,102.5 size 1
-fp U2 text F.SilkS U2 at 106,97.5 size 1
+fp U2 text F.Fab Sensor at 106,102.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 106,97.5 size 1 stroke 0.15
 fp U3 lib Package_TO_SOT_SMD:SOT-23-5 value AP2112K-3.3TRG1 side front at 180,100 rot 0 mount smd
-fp U3 text F.Fab AP2112K-3.3TRG1 at 180,102.5 size 1
-fp U3 text F.SilkS U3 at 180,97.5 size 1
+fp U3 text F.Fab AP2112K-3.3TRG1 at 180,102.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 180,97.5 size 1 stroke 0.15
 fp U4 lib Fixture:Pads value Sensor side front at 186,100 rot 0 mount smd
-fp U4 text F.Fab Sensor at 186,102.5 size 1
-fp U4 text F.SilkS U4 at 186,97.5 size 1
+fp U4 text F.Fab Sensor at 186,102.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 186,97.5 size 1 stroke 0.15
 fp Y1 lib Fixture:Pads value 8MHz side front at 100,106 rot 0 mount smd
-fp Y1 text F.Fab 8MHz at 100,108.5 size 1
-fp Y1 text F.SilkS Y1 at 100,103.5 size 1
+fp Y1 text F.Fab 8MHz at 100,108.5 size 1 stroke 0.15
+fp Y1 text F.SilkS Y1 at 100,103.5 size 1 stroke 0.15
 fp Y2 lib Fixture:Pads value 8MHz side front at 160,100 rot 0 mount smd
-fp Y2 text F.Fab 8MHz at 160,102.5 size 1
-fp Y2 text F.SilkS Y2 at 160,97.5 size 1
+fp Y2 text F.Fab 8MHz at 160,102.5 size 1 stroke 0.15
+fp Y2 text F.SilkS Y2 at 160,97.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 80,80 200,140
 label / local +3V3_A at 55.88,38.1 net /+3V3_A
 label / local +3V3_A at 93.98,30.48 net /+3V3_A
@@ -49,7 +49,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-25_hot_neighbours.kicad_pcb
+layout file lay-25_hot_neighbours.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3_A class = Default @ sch lay-25_hot_neighbours.kicad_sch note "effective net class"
 net /+3V3_A kind named
 net /+3V3_B class = Default @ sch lay-25_hot_neighbours.kicad_sch note "effective net class"

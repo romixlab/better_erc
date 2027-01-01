@@ -1,26 +1,26 @@
 board lib-31_mount_attribute
 fp J1 lib Fixture:USB_C_Receptacle_ShellPegs value USB side front at 100,115 rot 0 mount through_hole
-fp J1 text F.Fab USB at 100,115 size 1
-fp J1 text F.SilkS J1 at 100,115 size 1
+fp J1 text F.Fab USB at 100,115 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,115 size 1 stroke 0.15
 fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value HDR2 side front at 115,115 rot 0 mount through_hole
-fp J2 text F.Fab HDR2 at 115,115 size 1
-fp J2 text F.SilkS J2 at 115,115 size 1
+fp J2 text F.Fab HDR2 at 115,115 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 115,115 size 1 stroke 0.15
 fp J3 lib Fixture:PinHeader_1x02_AttrSmd value HDR2 side front at 130,115 rot 0 mount smd
-fp J3 text F.Fab HDR2 at 130,115 size 1
-fp J3 text F.SilkS J3 at 130,115 size 1
+fp J3 text F.Fab HDR2 at 130,115 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 130,115 size 1 stroke 0.15
 fp U1 lib Fixture:QFN-2-1EP_ThermalVias value IC3 side front at 100,100 rot 0 mount through_hole
-fp U1 text F.Fab IC3 at 100,100 size 1
-fp U1 text F.SilkS U1 at 100,100 size 1
+fp U1 text F.Fab IC3 at 100,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,100 size 1 stroke 0.15
 fp U2 lib Package_SO:SOIC-3 value IC3 side front at 115,100 rot 0 mount smd
-fp U2 text F.Fab IC3 at 115,100 size 1
-fp U2 text F.SilkS U2 at 115,100 size 1
+fp U2 text F.Fab IC3 at 115,100 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,100 size 1 stroke 0.15
 fp U3 lib Fixture:QFN-2-1EP_UnmarkedVia value IC3 side front at 130,100 rot 0 mount smd
-fp U3 text F.Fab IC3 at 130,100 size 1
-fp U3 text F.SilkS U3 at 130,100 size 1
+fp U3 text F.Fab IC3 at 130,100 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 130,100 size 1 stroke 0.15
 fp U4 lib Fixture:QFN-2-1EP_HeatsinkVia value IC3 side front at 145,100 rot 0 mount smd
-fp U4 text F.Fab IC3 at 145,100 size 1
-fp U4 text F.SilkS U4 at 145,100 size 1
-layout file lib-31_mount_attribute.kicad_pcb
+fp U4 text F.Fab IC3 at 145,100 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 145,100 size 1 stroke 0.15
+layout file lib-31_mount_attribute.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(J1-GND-PadA1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
 net unconnected-(J1-GND-PadA1) kind unconnected
 net unconnected-(J1-SHIELD-PadSH) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"

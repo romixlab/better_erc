@@ -413,23 +413,23 @@ fn no_board_is_an_error() {
 }
 
 #[test]
-fn a_board_alone_counts_marked_pads_only() {
+fn a_board_alone_knows_its_parts_by_their_designators() {
     let dir = project("alone");
     std::fs::remove_file(dir.join("probe.kicad_sch")).unwrap();
     std::fs::remove_file(dir.join("probe.kicad_pro")).unwrap();
     let p = probe_access(&dir.join("probe.kicad_pcb"), &ProbeOptions::default()).unwrap();
     std::fs::remove_dir_all(&dir).unwrap();
-    assert!(!p.schematic);
+    assert!(p.schematic);
     assert_eq!(
         (net(&p, "SIG_E").top, net(&p, "SIG_E").bottom),
         (Reach::None, Reach::Direct)
     );
     assert_eq!(
         net(&p, "SIG_A").top,
-        Reach::None,
-        "TP1 has no class without a schematic"
+        Reach::Direct,
+        "TP1 is a test point by its designator"
     );
-    assert!(render(&p).contains("only pads marked as test points count"));
+    assert!(!render(&p).contains("only pads marked as test points count"));
 }
 
 #[test]

@@ -85,6 +85,22 @@ check = "LAY-21"
 subjects = ["board pas-32_stray_fields"]
 
 [[finding]]
+check = "LAY-31"
+subjects = ["net /+12V", "part U1"]
+
+[[finding]]
+check = "LAY-31"
+subjects = ["net /+12V", "part U2"]
+
+[[finding]]
+check = "LAY-31"
+subjects = ["net /+12V", "part U3"]
+
+[[finding]]
+check = "LAY-31"
+subjects = ["net /+12V", "part U4"]
+
+[[finding]]
 check = "LIB-12"
 subjects = ["part C1", "part J1", "part L1", "part L2", "part L3", "part L4", "part U1", "part U2", "part U3", "part U4", "part U5", "part Y1", "part Y2", "part Y3"]
 

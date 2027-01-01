@@ -8,11 +8,11 @@
 
 **Missing:** larger parts beside a small one.
 
-**Data it needs:** graph, part classes, layout, project file: LAY-8.assembly.
+**Data it needs:** part classes, layout, board positions, project file: LAY-8.assembly.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pads of the fitted chip parts of 0402 and under on each side of the board, by their footprint names, and the assembly mode from the project (`assembly` of `LAY-8`).
+**Looks at.** The pads of the fitted chip parts of 0402 and under on each side of the board, by their footprint names, or their positions where the file states no pads, and the assembly mode from the project (`assembly` of `LAY-8`).
 
 **What it catches.** Clusters of 0402 and smaller parts placed closer together than a soldering iron or tweezers can work, on a board that is assembled by hand (prototypes, small series, rework).
 
@@ -20,7 +20,11 @@
 
 **Example.** A prototype meant for hand assembly has its 0402 resistors and capacitors in a tight cluster around an IC, although there is free board area beside them. Spreading them out makes room for the iron and the tweezers.
 
-**How to check.** Only for boards the project file marks as hand assembled: `assembly = "hand"` under `[checks."LAY-8"]`; without that setting the check does not run. Measure the gap between the pads of neighbouring small parts on one side. Parts closer than `gap` form a cluster, and clusters of at least `cluster` parts are reported in one finding for the board, the largest first. Copper between the parts does not matter here, so the fill of the zones changes nothing. Larger parts beside a small one are not judged. The 0.4 mm of `gap` and the four parts of `cluster` are chosen values.
+**How to check.** Only for boards the project file marks as hand assembled: `assembly = "hand"` under `[checks."LAY-8"]`; without that setting the check does not run. Measure the gap between the pads of neighbouring small parts on one side. Parts closer than `gap` form a cluster, and clusters of at least `cluster` parts are reported in one finding for the board, the largest first. Copper between the parts does not matter here, so the fill of the zones changes nothing. Larger parts beside a small one are not judged.
+
+A placement file states no pads. The gap then counts between the bodies, whose size comes from the part data or the package name. The file does not say how a package lies at rotation 0, so the gap is the largest it can be for the two positions: half the width of each body is taken off the distance between their middles. Two parts end to end can be closer than that and are missed.
+
+The 0.4 mm of `gap` and the four parts of `cluster` are chosen values.
 
 **Fix.** Spread the parts where the layout allows; use 0603 where density is not the constraint.
 

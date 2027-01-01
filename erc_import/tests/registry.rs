@@ -12,7 +12,17 @@ fn picks_by_contents_and_name() {
     let names: Vec<&str> = reg.importers().map(|i| i.name()).collect();
     assert_eq!(
         names,
-        ["kicad", "kicad-netlist", "altium", "orcad", "pnp", "pdf"]
+        [
+            "kicad-board",
+            "kicad",
+            "kicad-netlist",
+            "altium",
+            "orcad",
+            "pnp",
+            "pdf",
+            "ipc2581",
+            "odb"
+        ]
     );
 
     let kicad_net = std::fs::read(
@@ -73,4 +83,51 @@ fn scan_a_directory() {
         )
         .unwrap();
     assert_eq!(imported.design.boards[0].source.files.len(), 2);
+}
+
+#[test]
+fn board_files_of_any_tool_are_recognised() {
+    let reg = Registry::default();
+    let wanted = [
+        ("board.xml", "ipc2581"),
+        ("board_xml.zip", "ipc2581"),
+        ("job.zip", "odb"),
+        ("job.tgz", "odb"),
+    ];
+    for ((main, bytes), (name, importer)) in common::board_files().into_iter().zip(wanted) {
+        assert_eq!(main, name);
+        let files = MemFiles::default().with(main, bytes);
+        let src = Source::new(main, &files);
+        let (picked, confidence) = reg.pick(&src).unwrap();
+        assert_eq!((picked.name(), confidence), (importer, Confidence::Yes));
+        let read = reg.import(&src, &ImportOptions::default());
+        if importer == "ipc2581" {
+            let design = read.unwrap().design;
+            let layout = design.boards[0].layout.as_ref().unwrap();
+            assert_eq!(
+                (layout.vias.len(), layout.footprints.len()),
+                (1, 1),
+                "{main}"
+            );
+        } else {
+            // Its matrix has a step and nothing else
+            let error = read.unwrap_err().to_string();
+            assert!(
+                error.contains(main) && error.contains("the matrix lists no layers"),
+                "{error}"
+            );
+        }
+    }
+}
+
+/// Gerber files and drawings come in archives too, and other tools write XML
+#[test]
+fn other_archives_and_documents_are_no_boards() {
+    let reg = Registry::default();
+    let files = MemFiles::default()
+        .with("gerbers.zip", common::zipped(&[("top.gbr", b"G04*")]))
+        .with("bom.xml", "<?xml version=\"1.0\"?><bom/>")
+        .with("cut.zip", "PK\u{3}\u{4}")
+        .with("plain.zip", "no archive");
+    assert_eq!(reg.scan(&files), []);
 }
