@@ -187,8 +187,8 @@ fn finding(cx: &Ctx, layout: &Layout, net: NetId, side: Side, parts: &[Uneven]) 
                 cx.param_source(&META, "ratio"),
             )
             .fix(
-                "join the pad to the pour with thermal spokes, fewer or narrower ones where it has them, or lead tracks \
-                 of like width to both pads",
+                "join the pad to the pour with thermal spokes, fewer or narrower ones where it has them, or lead \
+                 tracks of like width to both pads",
             )
             .candidate()
             .build(),

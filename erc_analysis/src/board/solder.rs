@@ -245,8 +245,8 @@ impl BoardCopper<'_> {
     }
 }
 
-/// Whether the copper of a pad may touch a place, by its middle and size alone. Of a pad with drawn shapes or a shape per
-/// layer the size does not say how far it reaches.
+/// Whether the copper of a pad may touch a place, by its middle and size alone. Of a pad with drawn shapes or a shape
+/// per layer the size does not say how far it reaches.
 fn may_reach(pad: &Pad, place: Rect) -> bool {
     let offset = pad.details.drill_offset.unwrap_or_default();
     let reach = pad.size.x + pad.size.y + offset.x.abs() + offset.y.abs();
