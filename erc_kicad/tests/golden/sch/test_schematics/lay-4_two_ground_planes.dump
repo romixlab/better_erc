@@ -37,7 +37,7 @@ layer 31 B.Cu signal
 layer 37 F.SilkS user user F.Silkscreen
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-4_two_ground_planes.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-4_two_ground_planes.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /+3V3 class = Default @ sch lay-4_two_ground_planes.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /+5V class = Default @ sch lay-4_two_ground_planes.kicad_sch note "effective net class"

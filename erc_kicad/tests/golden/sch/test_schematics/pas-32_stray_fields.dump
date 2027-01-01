@@ -91,7 +91,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file pas-32_stray_fields.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file pas-32_stray_fields.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /+5V_1 class = Default @ sch pas-32_stray_fields.kicad_sch note "effective net class"
 net /+5V_1 kind named
 net /+5V_2 class = Default @ sch pas-32_stray_fields.kicad_sch note "effective net class"

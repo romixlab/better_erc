@@ -81,6 +81,9 @@ board_data! {
     /// A footprint as its library keeps it: name, attributes, fields, settings, 3D models
     Library "library" "the footprints' library names, attributes and 3D models"
         "import the board from its own tool: exchange files do not carry library data",
+    /// Texts as characters, not as the strokes they are drawn with
+    Texts "texts" "the texts of the board as characters"
+        "import the board from its own tool: exchange files draw their texts as lines",
 }
 
 impl BoardData {

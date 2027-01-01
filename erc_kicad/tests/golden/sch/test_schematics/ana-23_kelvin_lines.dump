@@ -133,7 +133,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file ana-23_kelvin_lines.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file ana-23_kelvin_lines.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /+3V3 class = Default @ sch ana-23_kelvin_lines.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /AFTER_3 class = Default @ sch ana-23_kelvin_lines.kicad_sch note "effective net class"

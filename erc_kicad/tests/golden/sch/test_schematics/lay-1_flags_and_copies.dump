@@ -84,7 +84,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file lay-1_flags_and_copies.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-1_flags_and_copies.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /GND class = Default @ sch lay-1_flags_and_copies.kicad_sch note "effective net class"
 net /GND kind named
 net /SIG class = Default @ sch lay-1_flags_and_copies.kicad_sch note "effective net class"

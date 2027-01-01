@@ -41,7 +41,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file test-8_pogo_needles.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file test-8_pogo_needles.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /N1 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
 net /N1 kind named
 net /N2 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"

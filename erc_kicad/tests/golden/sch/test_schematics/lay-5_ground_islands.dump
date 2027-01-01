@@ -15,7 +15,7 @@ label / local GND at 50.8,54.61 net /GND
 label / local GND at 101.6,46.99 net /GND
 label / local VOUT at 50.8,46.99 net /VOUT
 label / local VOUT at 76.2,46.99 net /VOUT
-layout file lay-5_ground_islands.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-5_ground_islands.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /AGND class = Default @ sch lay-5_ground_islands.kicad_sch note "effective net class"
 net /AGND kind named
 net /GND class = Default @ sch lay-5_ground_islands.kicad_sch note "effective net class"

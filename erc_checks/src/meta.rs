@@ -225,6 +225,7 @@ impl Need {
         Need::Board(BoardData::Drills),
         Need::Board(BoardData::ViaFill),
         Need::Board(BoardData::Library),
+        Need::Board(BoardData::Texts),
         Need::CurrentFills,
         Need::Drawing,
         Need::Geometry,
