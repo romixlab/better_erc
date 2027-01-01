@@ -16,6 +16,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The website has an atlas: every check on one page with circuits, findings and a search (TOOL-34).
 - Nine pages of the website change a part and show what better_erc says; the check pages link to them (TOOL-35).
 
+## [0.38.1] - 2027-01-01
+
 ### Added
 
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.

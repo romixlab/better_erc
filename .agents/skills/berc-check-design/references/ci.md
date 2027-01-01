@@ -140,7 +140,7 @@ $ berc check sensor_node --only PIN-3 --format md
 
 </details>
 
-<sub>better_erc 0.38.0 · checks: 1 ran, 0 not run, 1 planned · `berc explain ID` for any check</sub>
+<sub>better_erc 1.2.3 · checks: 1 ran, 0 not run, 1 planned · `berc explain ID` for any check</sub>
 ```
 
 ## Settings for one run
