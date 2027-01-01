@@ -12,7 +12,7 @@
 
 **Example.** A low-cost variant replaces an LDO in SOT-23-5 by one with IN and EN exchanged. The base build works. In the variant the input current comes from the enable net, and the output stays low.
 
-**How to check.** For each part that a variant fits with a symbol or pin map of its own, the pin names at each pad are compared with those of the base symbol. Case, separators, active-low marks and the many names of ground do not count. A pad is reported when the two names have no function in common and one symbol has that function at another pad. Names that the other symbol has nowhere (`VIN` for `IN`, `SHDN` for `EN`) are not reported. A pad that is open in the variant's part is fine, since the net on it does no harm.
+**How to check.** For each part that a variant fits with a symbol or pin map of its own, the pin names at each pad are compared with those of the base symbol. Case, separators, active-low marks and the many names of ground do not count. A pad is reported when the two names have no function in common and one symbol has that function at another pad on another net. IN and EN exchanged are no finding where the board ties them together. Names that the other symbol has nowhere (`VIN` for `IN`, `SHDN` for `EN`) are not reported. A pad that is open in the variant's part is fine, since the net on it does no harm.
 
 - It is an error when a function is at another pad, or when the variant's part has a pin without a net. It is a warning when the variant's symbol only lacks a pin that is wired.
 - All variants are looked at, or with `--variant` that one. A variant that does not fit the part, or gives it another footprint, is left out.

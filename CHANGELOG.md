@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `LIB-32` is silent on functions that moved to a pad on the same net.
 - `RAIL-15` and `IO-3` count the level of an enable from the own ground pin of the part.
 - CONN-17 reports all connectors of a type that clash as one finding.
 - `LVL-14` leaves translators with a direction pin to `LVL-12`.
