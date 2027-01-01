@@ -19,6 +19,7 @@ duty_max = { max = 0.9, doc = "SNVSAZ1A table 7.6 p. 6, at 200 kHz" }
 ripple_ratio = { min = 0.2, max = 0.4, doc = "SNVSAZ1A p. 18" }
 supply_current = { typ = 0.0003, doc = "SNVSAZ1A table 7.5 p. 5, not switching, 25 °C" }
 supply_current_sleep = { typ = 1e-06, max = 3e-06, doc = "SNVSAZ1A table 7.5 p. 5, disabled, 25 °C" }
+switch_ohms_high = { typ = 0.155, max = 0.32, doc = "SNVSAZ1A table 7.5 p. 6" }
 
 [[part.pin]]
 names = ["EN"]

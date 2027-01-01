@@ -843,6 +843,18 @@ pub const FIGURES: &[FigureKey] = &[
         "the current at which a converter turns its own switch off in each cycle, for one with the switch inside",
     ),
     key(
+        "switch_ohms_high",
+        "Ω",
+        Bound::Any,
+        "the on-resistance of the switch at the higher voltage that a converter has inside, at 25 °C",
+    ),
+    key(
+        "switch_ohms_low",
+        "Ω",
+        Bound::Any,
+        "the same of its switch to ground",
+    ),
+    key(
         "theta_ja",
         "°C/W",
         Bound::Max,

@@ -16,6 +16,8 @@ output_cap_effective = { min = 4e-6, typ = 10e-6, max = 1000e-6, doc = "SLVSF14B
 uvlo = { typ = 0.4, max = 0.5, doc = "SLVSF14B table 6.5 p. 5, VIN falling" }
 uvlo_hysteresis = { typ = 1.3, doc = "SLVSF14B table 6.5 p. 5, 1.7 V rising less 0.4 V falling" }
 vfb = { min = 0.58, typ = 0.595, max = 0.61, doc = "SLVSF14B table 6.5 p. 5, PWM mode" }
+switch_ohms_high = { typ = 0.068, doc = "SLVSF14B table 6.5 p. 5, 5 V out" }
+switch_ohms_low = { typ = 0.047, doc = "SLVSF14B table 6.5 p. 5, 5 V out" }
 
 [[part.pin]]
 names = ["EN"]
