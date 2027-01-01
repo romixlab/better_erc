@@ -1,5 +1,8 @@
 # `LVL-16` Isolator whose default output is unsafe
 
+<!-- berc:facts (written by `just book`) -->
+<!-- berc:facts-end -->
+
 **Looks at.** Outputs of digital isolators whose default level is in the [part data](../../part-database.md), and what that level does on their net and behind series resistors.
 
 **What it catches.** An output that goes to the level that switches something on while the input side has no supply: at the input of a gate driver, at the transistor of a relay, motor or solenoid, or at the driver enable of a transceiver.
@@ -13,3 +16,6 @@
 **Fix.** The variant with the other default level. For the ISO77xx family the suffix F is the variant with a default of low.
 
 **References.** TI ISO7720, ISO7721 datasheet SLLSEP3G table 8-2; TI ISO7740, ISO7741, ISO7742 datasheet, device functional modes.
+
+<!-- berc:generated (written by `just book`) -->
+<!-- berc:generated-end -->

@@ -1,5 +1,8 @@
 # `ANA-27` Two-way current read in one direction only
 
+<!-- berc:facts (written by `just book`) -->
+<!-- berc:facts-end -->
+
 **Looks at.** The shunts whose current flows both ways, and what reads each of them: a current-sense amplifier, an op-amp with its resistors, or an ADC input of a controller.
 
 **What it catches.** A reading that is referred to ground, so that it is right in one direction and zero in the other. Examples are an INA180 on the shunt of a battery that the board also charges, an INA181 with its REF pin on ground in a motor phase, and an ADC input straight on a shunt to ground.
@@ -17,3 +20,6 @@ The defaults of `max_shunt` and `max_filter` are chosen values, not datasheet fi
 **Fix.** Use a part with a reference input and put the reference at half the supply, from a source of low resistance. Or add a second amplifier with its inputs swapped. For an ADC input or an op-amp, add a bias that lifts the signal at no current.
 
 **References.** INA180 SBOS741H §9.2.3 (the output of a unidirectional configuration cannot fall below ground); INA181 SBOS793H (reference input for bidirectional currents).
+
+<!-- berc:generated (written by `just book`) -->
+<!-- berc:generated-end -->
