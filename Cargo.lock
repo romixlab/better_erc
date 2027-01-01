@@ -658,6 +658,7 @@ dependencies = [
  "egui_kittest",
  "egui_plot",
  "env_logger",
+ "erc_cases",
  "erc_diagram",
  "erc_puck",
  "getrandom 0.3.4",
