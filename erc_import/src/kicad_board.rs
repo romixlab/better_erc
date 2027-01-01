@@ -73,7 +73,7 @@ impl Importer for KicadBoardImporter {
             let (project, said) = pro::read(&project_text, &project_file)?;
             notes.extend(said);
             project.apply(&mut out);
-            out.source.files.insert(0, project_file.clone());
+            out.source.files.push(project_file.clone());
             netclass::resolve(&mut out, &Provenance::KicadProject { file: project_file });
         }
         if opts.no_layout {
@@ -194,11 +194,7 @@ mod tests {
             let gnd = b.nets.iter().find(|n| n.name == "GND").unwrap();
             let class = gnd.class.get().map_or("", String::as_str);
             assert!(class.starts_with("Power"), "{main}: {class}");
-            // The file that was opened comes first
-            let mut files = b.source.files.clone();
-            assert_eq!(files[0], main);
-            files.sort();
-            assert_eq!(files, ["b.kicad_pcb", "b.kicad_pro"]);
+            assert_eq!(b.source.files, ["b.kicad_pcb", "b.kicad_pro"]);
         }
     }
 
