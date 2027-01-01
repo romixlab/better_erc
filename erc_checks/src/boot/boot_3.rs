@@ -86,7 +86,11 @@ impl Check for Boot3 {
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let high = with_role(cx, ResetRole::Boot0).filter_map(|pin| {
             let held = held(cx, pin)?;
-            if held.share()? < cx.param(&META, "high_share") {
+            // Without a resistor an LED may still work against the pull inside the chip
+            if held
+                .share()
+                .is_none_or(|share| share < cx.param(&META, "high_share"))
+            {
                 return by_led(cx, pin, &held, &BOOT0_HIGH, role_source());
             }
             finding(
@@ -340,6 +344,54 @@ mod tests {
             .expect("a choice of the check");
         let found = crate::testing::fingerprints_with(&super::Boot3, schematic, &opts);
         assert_eq!(found, [boot], "{found:?}");
+    }
+
+    #[test]
+    fn led_on_boot0_without_a_resistor() {
+        // A red LED and 1 kΩ from the rail lift BOOT0 to about 1.3 V, against a pull-down of 40 kΩ inside the chip
+        let names: Vec<String> = (1..=44).map(|number| format!("X{number}")).collect();
+        let nets: Vec<String> = (1..=44)
+            .map(|number| format!("unconnected-(U1-X{number}-Pad{number})"))
+            .collect();
+        let mut pins: Vec<(&str, &str, &str)> = names
+            .iter()
+            .zip(&nets)
+            .map(|(name, net)| (name.as_str(), "passive", net.as_str()))
+            .collect();
+        pins[22] = ("VSS", "power_in", "GND");
+        pins[23] = ("VDD", "power_in", "+3V3");
+        pins[43] = ("BOOT0", "input", "BOOT0");
+        let design = crate::testing::netlist(&[
+            ("U1", "MCU_ST_STM32F1:STM32F103C8Tx", "STM32F103C8T6", &pins),
+            (
+                "D1",
+                "Device:LED",
+                "red",
+                &[("K", "passive", "BOOT0"), ("A", "passive", "LED_A")],
+            ),
+            (
+                "R1",
+                "Device:R",
+                "1k",
+                &[("1", "passive", "LED_A"), ("2", "passive", "+3V3")],
+            ),
+        ]);
+        let data = "[docs]\nX = \"Example\"\n[[part]]\nname = \"STM32F103x8/xB\"\n\
+                    match = [\"STM32F103?[8B]*\"]\n[[part.pin]]\nnames = [\"BOOT0\"]\n\
+                    supply = \"VDD\"\n\
+                    pull = { side = \"down\", ohms = { typ = 40e3, doc = \"X p. 1\" }, doc = \"X p. 1\" }\n\
+                    doc = \"X p. 1\"\n";
+        let mut opts = crate::RunOptions::default();
+        opts.config
+            .part_files
+            .insert("own.toml".to_owned(), data.to_owned());
+        let report = crate::run_with(&[&super::Boot3], &design, &opts).unwrap();
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(found, ["BOOT-3:net BOOT0|pin U1.44"], "{found:?}");
     }
 
     #[test]
