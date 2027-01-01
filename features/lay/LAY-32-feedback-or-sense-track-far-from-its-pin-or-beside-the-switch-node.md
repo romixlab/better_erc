@@ -1,8 +1,8 @@
 ---
 id: LAY-32
-title: Feedback or sense track far from its pin or beside the switch node
+title: Feedback track far from its pin or beside the switch node
 status: wip
-summary: Feedback or sense track far from its pin or beside the switch node.
+summary: Feedback track far from its pin or beside the switch node.
 code:
   - erc_checks/src/lay/lay_32.rs
 related:

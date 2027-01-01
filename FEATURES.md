@@ -890,7 +890,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 📋 [LAY-29 Bus lines of unequal length](features/lay/LAY-29-bus-lines-of-unequal-length.md): Bus lines of unequal length.
 - 📋 [LAY-30 Protection part far from its connector or after the branch](features/lay/LAY-30-protection-part-far-from-its-connector-or-after-the-branch.md): Protection part far from its connector or after the branch.
 - 📋 [LAY-31 Hot loop of a converter too large](features/lay/LAY-31-hot-loop-of-a-converter-too-large.md): Hot loop of a converter too large.
-- 📋 [LAY-32 Feedback or sense track far from its pin or beside the switch node](features/lay/LAY-32-feedback-or-sense-track-far-from-its-pin-or-beside-the-switch-node.md): Feedback or sense track far from its pin or beside the switch node.
+- 📋 [LAY-32 Feedback track far from its pin or beside the switch node](features/lay/LAY-32-feedback-or-sense-track-far-from-its-pin-or-beside-the-switch-node.md): Feedback or sense track far from its pin or beside the switch node.
 - 📋 [LAY-33 Exposed pad without enough thermal vias](features/lay/LAY-33-exposed-pad-without-enough-thermal-vias.md): Exposed pad without enough thermal vias.
 - 📋 [LAY-34 Open via in a solder pad](features/lay/LAY-34-open-via-in-a-solder-pad.md): Open via in a solder pad.
 - 📋 [LAY-35 Small part with uneven copper on its two pads](features/lay/LAY-35-small-part-with-uneven-copper-on-its-two-pads.md): Small part with uneven copper on its two pads.

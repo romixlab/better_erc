@@ -1,4 +1,4 @@
-# `LAY-32` Feedback or sense track far from its pin or beside the switch node
+# `LAY-32` Feedback track far from its pin or beside the switch node
 
 <!-- berc:facts (written by `just book`) -->
 

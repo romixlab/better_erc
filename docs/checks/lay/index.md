@@ -51,7 +51,7 @@ References used throughout:
 | [`LAY-29` Bus lines of unequal length](lay-29.md) | error | <span class="berc-dot berc-planned">○</span> planned |
 | [`LAY-30` Protection part far from its connector or after the branch](lay-30.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 | [`LAY-31` Hot loop of a converter too large](lay-31.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
-| [`LAY-32` Feedback or sense track far from its pin or beside the switch node](lay-32.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`LAY-32` Feedback track far from its pin or beside the switch node](lay-32.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 | [`LAY-33` Exposed pad without enough thermal vias](lay-33.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 | [`LAY-34` Open via in a solder pad](lay-34.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 | [`LAY-35` Small part with uneven copper on its two pads](lay-35.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
