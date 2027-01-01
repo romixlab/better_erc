@@ -106,8 +106,9 @@ fn board_files_of_any_tool_are_recognised() {
             let layout = design.boards[0].layout.as_ref().unwrap();
             assert_eq!((layout.vias.len(), layout.footprints.len()), (1, 1), "{main}");
         } else {
-            let text = format!("{main}: a ODB++ file; its importer is not built yet (IMP-24)");
-            assert_eq!(read.unwrap_err().to_string(), text);
+            // Its matrix has a step and nothing else
+            let error = read.unwrap_err().to_string();
+            assert!(error.contains(main) && error.contains("the matrix lists no layers"), "{error}");
         }
     }
 }

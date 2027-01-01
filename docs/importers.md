@@ -1,7 +1,6 @@
 # The importers
 
-better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, KiCad boards without their schematic, pick-and-place files, IPC-2581 and ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
-better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, IPC-2581 board files, ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
+better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, KiCad boards without their schematic, pick-and-place files, IPC-2581 and ODB++ board files, and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
 
 ## Picking the importer for a file
 
@@ -66,7 +65,7 @@ The header row is the first row that names five of the known columns, and the se
 
 Altium, Allegro, Xpedition and KiCad all write both formats, and both state the copper, the layers and their order, the drills and the nets of a board. IPC-2581 is one XML file, alone or in a zip archive. An ODB++ job is a directory of text files in a zip, tar or gzipped tar archive.
 
-The two importers recognise their files by contents. Reading ODB++ is planned (IMP-24), and until then an import ends with an error that names the format and the feature.
+The two importers recognise their files by contents.
 
 An IPC-2581 file of revision A, B or C, or of the drafts before A, becomes a board with its layout:
 
@@ -84,6 +83,38 @@ Coordinates have y upwards in the file and downwards in the layout. Lengths are 
 The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison with ODB++ starts by itself once its importer returns a board.
 
 Archives are unpacked in memory by `erc_import::archive`, never on disk. The limits on the archive, on each file and on all files together count the bytes that come out, not the sizes the archive states. Links and names that point out of the archive are left out.
+
+#### What an ODB++ job gives
+
+Versions 7 and 8 are read, after the published descriptions of [version 8.1](https://odbplusplus.com/wp-content/uploads/sites/2/2024/08/odb_spec_user.pdf) and [version 7](https://odbplusplus.com/wp-content/uploads/sites/2/2020/03/ODB_Format_Description_v7.pdf). `berc check` takes the archive or the directory of the job. Files that are packed with `compress` (`features.Z`) are unpacked too. An archive with two jobs gives the first one.
+
+| In the job | In the board |
+|---|---|
+| `matrix/matrix` | the layers and what each is for: by type and order, never by name |
+| `steps/<step>/profile` | the edge of the board and its cutouts |
+| `eda/data` | the nets, and which copper belongs to which net and pin |
+| `components` of each side | the parts: place, angle, side, value and other properties, `.no_pop` as not placed |
+| `features` of copper layers | pads, tracks, arcs, and filled areas with their holes |
+| `features` of drill layers | vias with the layers they join, holes of pads, slots, holes of the board itself |
+| `features` of masks and stencils | the openings of each pad, and whether a via is covered |
+| `attrlist` of each layer | the stackup: thickness, dielectric constant, material |
+
+- **Steps.** A job can hold the board and panels of it. The board is the step that repeats no other, and it is read once. A note tells how often a panel repeats it.
+- **Units.** A file states its own unit. One that does not has the unit of `misc/info`, else inches. Y goes up in the format and down in the model, and angles go clockwise in the format.
+- **Pads and pins.** `eda/data` says which feature belongs to which pin. Where a job has no such links, a pad belongs to the pin at the same place.
+- **Negative layers.** The copper is the board inside its outline less the features of the layer. A piece of it has the net of the pins and vias whose middle it has. When these are of several nets, the layer is not read and a note names them.
+- **Features that take copper away** are taken from the areas drawn before them, in the order of the file.
+- **Vias.** A hole is a via where the job says so. Without a word on it, it is the hole of the pin at its place, or a via where it has copper around it.
+
+What the job leaves open stays unstated, so a check that needs it says "not run":
+
+- **Zones** as they were drawn, **courtyards**, the **fabrication drawing**, the **silkscreen of each part** and **library data** are not in the format. Silkscreen and drawings are read as shapes of the board, because a job does not say which part a shape belongs to.
+- **Pads and tracks that a later feature cuts** are read as they were drawn. The board then does not state its copper.
+- **Negative masks and stencils** are not read, so the mask or paste is not stated.
+- **Symbols without a known shape** leave the pads or the copper unstated, and a note names them. These are the standard symbols whose shape the specification leaves open, such as thermals with open corners, and plates with rounded corners.
+- **Backdrills and panels** have no place in the board model. A note tells that they are there.
+
+`erc_import/tests/odb.rs` compares the pads, parts, vias and masks of a job with those of the KiCad board it was exported from.
 
 ### How unknown input is handled
 

@@ -19,7 +19,7 @@ pnp = ["dep:csv", "text"]
 pdf = ["dep:hayro-syntax"]
 # Board files of any tool, on their own or in an archive
 ipc2581 = ["archive", "text", "dep:quick-xml"]
-odb = ["archive"]
+odb = ["archive", "text", "dep:i_overlay"]
 # zip, tar and gzip unpacked in memory, in pure Rust
 archive = ["dep:zip", "dep:tar", "dep:flate2"]
 # Files in an unknown 8-bit encoding (Altium and OrCAD write the Windows code page)
@@ -38,6 +38,8 @@ hayro-syntax = { version = "0.8", default-features = false, features = ["std"], 
 quick-xml = { version = "0.41", optional = true }
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2"], optional = true }
 tar = { version = "0.4.47", default-features = false, optional = true }
+# Copper less what an ODB++ job takes away from it
+i_overlay = { version = "9", default-features = false, optional = true }
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"], optional = true }
 
 [dev-dependencies]
