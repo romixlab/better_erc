@@ -8,6 +8,8 @@
 //! | `{{root}}` | the way from the page to the root of the site (`../../`, empty on the front page) |
 //! | `{{version}}`, `{{checks}}`, `{{done}}`, `{{progress}}`, `{{planned}}` | the version and the counts of the catalogue |
 //! | `{{title}}`, `{{summary}}`, `{{name}}`, `{{settings}}`, `{{content}}` | of the demo whose page it is |
+//! | `{{nav}}` | the links of the header, with a mark on the page itself |
+//! | `{{ids}}` | the checks of the demo, each a link to its page in the book |
 //! | `{{cards}}` | a card for each demo with a page |
 //! | `{{book ID}}` | the address of a check's page in the book |
 //! | `{{said CHECK CONTROL=OPTION ...: TEXT}}` | TEXT, which the finding of CHECK must say in that setting |
@@ -126,6 +128,25 @@ fn missing_pages(docs: &Path, out: &Path) -> Result<(), Error> {
         }
     }
     Ok(())
+}
+
+/// The links of the header; the book has the same in `docs-overrides/partials/header.html`
+fn nav(address: &str, root: &str) -> String {
+    let links = [
+        ("atlas/", "Atlas"),
+        ("try/", "Try a check"),
+        ("book/", "Book"),
+    ];
+    let mut out = String::new();
+    for (to, name) in links {
+        let here = if address.starts_with(to) {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        write!(out, "<a href=\"{root}{to}\"{here}>{name}</a>").expect("a String takes all");
+    }
+    out + "<a href=\"https://github.com/romixlab/better_erc\">Source</a>"
 }
 
 /// Adds the pages to the sitemap of the book, when it has one
@@ -290,18 +311,22 @@ impl Site {
             "progress" => self.atlas.count(Status::InProgress).to_string(),
             "planned" => self.atlas.count(Status::Planned).to_string(),
             "cards" => self.cards(page)?,
-            "book" => {
-                let entry = self.atlas.catalogue.entry(rest);
-                let e = entry.ok_or_else(|| self.wrong(page, format!("no check {rest}")))?;
-                let root = self.slot("root", page, depth)?;
-                format!("{root}checks/{}/{}/", e.page, e.anchor)
-            }
+            "nav" => nav(page.address, &self.slot("root", page, depth)?),
+            "book" => self.book(rest, page)?,
             "include" if depth < INCLUDE_DEPTH_MAX => {
                 let path = self.website.join("partials").join(format!("{rest}.html"));
                 self.fill(read(&path)?.trim_end(), page, depth + 1)?
             }
             _ => self.slot_of_demo(name, rest, page, depth)?,
         })
+    }
+
+    /// The way from the page to the page of a check in the book
+    fn book(&self, id: &str, page: &Page) -> Result<String, Error> {
+        let entry = self.atlas.catalogue.entry(id);
+        let e = entry.ok_or_else(|| self.wrong(page, format!("no check {id}")))?;
+        let root = self.slot("root", page, 0)?;
+        Ok(format!("{root}checks/{}/{}/", e.page, e.anchor))
     }
 
     /// The slots that only a page with a demo has
@@ -320,6 +345,14 @@ impl Site {
             "title" => escape(&demo()?.demo.title),
             "summary" => escape(&demo()?.demo.summary),
             "name" => demo()?.demo.name.clone(),
+            "ids" => {
+                let link = |id: &String| {
+                    let to = self.book(id, page)?;
+                    Ok(format!("<a href=\"{to}\">{id}</a>"))
+                };
+                let links: Result<Vec<_>, Error> = demo()?.demo.checks.iter().map(link).collect();
+                links?.join(", ")
+            }
             "settings" => demo()?.demo.settings().len().to_string(),
             "content" => self.fill(page.content, page, depth + 1)?,
             "said" | "only" => self.held(name, rest, page, demo()?)?,

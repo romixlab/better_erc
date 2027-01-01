@@ -1,10 +1,8 @@
-/* Fonts of the site, all under the SIL Open Font License 1.1: Archivo (OFL-Archivo.txt) and IBM Plex (OFL-IBMPlex.txt).
+/* Fonts of the site and the book: IBM Plex, under the SIL Open Font License 1.1 (OFL-IBMPlex.txt).
    A browser loads a file only when the page shows a character of its range. */
-@font-face{font-family:"Archivo";src:url("archivo-latin-standard-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("IBMPlexMono-Regular-Core.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00B0-00B2,U+00B5,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("IBMPlexMono-Regular-Latin1.woff2") format("woff2");unicode-range:U+00A1-00A8,U+00AA-00AF,U+00B3-00B4,U+00B6,U+00B8-00D6,U+00D8-00FF}
-@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("IBMPlexMono-Regular-Greek.woff2") format("woff2");unicode-range:U+03A9,U+03BC}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("IBMPlexMono-Regular-Pi.woff2") format("woff2");unicode-range:U+2080-2089,U+2126,U+2190-2199,U+2260,U+2264-2265,U+2248}
 
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("IBMPlexMono-Medium-Core.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00B0-00B2,U+00B5,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212}

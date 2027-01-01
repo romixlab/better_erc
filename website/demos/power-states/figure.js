@@ -39,6 +39,7 @@ function draw(st,say){
     s.IC('U6','flash',230,280,90,78,{l:['CS|3','CLK|4','DI|5'],r:['VCC|1'],c:look(c),in:1,iy:12});s.IC('U7','LVC1G125',230,380,90,42,{l:['A|3'],r:['VCC|1'],c:look(a),in:1,iy:2});
     s.t(175,288,'47k','val','middle');nm(304,52,'+3V3_A',a);nm(304,500,'+3V3_C',c);
   }
+  Site.track?.('+3V3_A',a==='on'?'on':a?'back':'off',a==='on'?'on':a?'back-fed':'off');
   const state=[['+3V3_A',a],['+3V3_C',c]].map(([n,k])=>`${n} is ${k==='on'?'on':k?'off, and current flows back into it':'off'}`).join(', ');
   return s.svg(`role="img" aria-label="A microcontroller that switches two rails and drives the parts on them: ${state}"`);
 }

@@ -2,6 +2,7 @@
 
 use erc_site::atlas::Atlas;
 use erc_site::demo::Demo;
+use erc_site::pages::Site;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -71,4 +72,41 @@ fn the_pictures_from_the_book_are_there() {
         let file = website().join("../docs/assets").join(picture);
         assert!(file.is_file(), "the book has no picture {picture}");
     }
+}
+
+/// The book and the site have one header in two templates, with the same links in the same order
+#[test]
+fn the_book_has_the_links_of_the_site() {
+    let site = Site::read(&website().join("..")).unwrap();
+    let pages = site.pages().unwrap();
+    let nav = between(&pages[Path::new("index.html")], "<nav", "</nav>");
+    let header = website().join("../docs-overrides/partials/header.html");
+    let header = std::fs::read_to_string(header).unwrap();
+    let book = between(&header, "{% macro links() %}", "{% endmacro %}")
+        .replace(
+            "{{ config.repo_url }}",
+            "https://github.com/romixlab/better_erc",
+        )
+        .replace("{{ '", "")
+        .replace("' | url }}", "");
+    assert_eq!(links(&nav), links(&book));
+    assert_eq!(links(&nav).len(), 4);
+}
+
+fn between(text: &str, open: &str, close: &str) -> String {
+    let (_, rest) = text.split_once(open).unwrap();
+    rest.split_once(close).unwrap().0.to_owned()
+}
+
+/// The address and the words of each link
+fn links(html: &str) -> Vec<(String, String)> {
+    html.split("<a href=\"")
+        .skip(1)
+        .map(|a| {
+            let (to, rest) = a.split_once('"').unwrap();
+            let (_, rest) = rest.split_once('>').unwrap();
+            let (words, _) = rest.split_once("</a>").unwrap();
+            (to.to_owned(), words.to_owned())
+        })
+        .collect()
 }

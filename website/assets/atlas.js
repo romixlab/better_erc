@@ -7,8 +7,10 @@ const root='../',file=location.protocol==='file:'?'index.html':'',page=id=>`${ro
 
 const plates={};for(const id in SPECIMENS)if(by[id])(plates[by[id].cat]??=[]).push(id);
 const draw=id=>{const p=SPECIMENS[id],s=p.d();s.raw(`<circle class="ring" pathLength="100" cx="${p.m[0]}" cy="${p.m[1]}" r="${p.m[2]}"/>`);return s.svg('aria-hidden="true"')};
-const plate=id=>`<button type="button" class="plate" data-id="${id}">${draw(id)}<span class="cap"><b>${id}</b>${esc(by[id].title)}</span></button>`;
+const plate=id=>`<button type="button" class="plate" data-id="${id}">${draw(id)}<span class="note"><b>${id}</b>${esc(by[id].title)}</span></button>`;
 const cell=(c,i)=>`<button type="button" class="c ${c.severity} s${c.status}" data-id="${c.id}" aria-label="${c.id}, ${c.severity}, ${STATUS[c.status]}: ${esc(c.title)}" tabindex="${i?-1:0}">${c.id.split('-')[1]}</button>`;
+/* The zones at the edge of the drawing */
+all('.zone').forEach(z=>{z.innerHTML=(z.matches('.n')?[...'12345678']:[...'ABCDEFGHJKLMNPRT']).map(s=>`<span>${s}</span>`).join('')});
 $('#atlas').innerHTML=CATALOGUE.cats.map(([id,name])=>{
   const own=C.filter(c=>c.cat===id);if(!own.length)return '';
   return `<section class="grp" aria-label="${esc(name)}"><header><h2>${id}</h2><a href="${root}checks/${id.toLowerCase()}/${file}">${esc(name)}</a></header>${(plates[id]||[]).map(plate).join('')}<div class="cells" role="group" aria-label="${esc(name)}">${own.map(cell).join('')}</div></section>`}).join('');

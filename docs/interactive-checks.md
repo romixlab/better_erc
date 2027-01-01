@@ -96,6 +96,8 @@ figure('led-resistor', {
 
 `st` holds the option of each control, and `say` holds the findings for this setting. Use `say` to choose the colours, so that the picture and the checker never disagree. `Sch` draws the symbols and wires; its functions are in `website/assets/schem.js`.
 
+The colours are variables in `website/assets/base.css`, one set for the light theme and one for the dark theme. Two of them are red and mean different things. `--accent` is the colour of the brand, and a figure never uses it. `--red` marks a fault, always together with a mark or the number of the check, because some readers do not see the colour.
+
 Everything else belongs to the framework in `website/assets/try.js`. It makes the controls, shows the findings, and keeps the setting in the address of the page. It also measures every text that the page can show and keeps room for the longest one, so nothing moves when a finding changes. Give every setting a picture of the same size for the same reason.
 
 ## Writing the page
@@ -127,4 +129,6 @@ Look at the new page on a desktop and at the width of a phone, in the light and 
 
 The atlas at `/atlas/` lists every check of the [catalogue](checks.md), with a finding from its page in the book. It needs no change when a check is added. A check can also have a small circuit there, in `website/assets/specimens.js`. Where the book's first finding of this check is not the one that the circuit shows, `website/specimens.toml` picks another by a few of its words.
 
-The front page is a demo like the others, in `website/demos/pump-controller`, with the whole report instead of a few checks.
+The front page is a demo like the others, in `website/demos/pump-controller`, with the whole report instead of a few checks. The lines between its sections are nets of the demo boards. `website/assets/tracks.js` draws them, and the two figures of the page set their state: a net with a finding on it is dashed and names the check.
+
+The header is the same on the website and in the book. It has one source for each: `website/partials/top.html`, and `docs-overrides/partials/header.html` for the book. A test compares their links.

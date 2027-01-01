@@ -1,7 +1,20 @@
-/* The book's colours from the logo (assets/README.md): the signal cyan as the accent, darkened on white for text
-   contrast (5.4:1); the header in the page's colour, so the logo carries the cyan. */
+/* The look of the site (website/assets/base.css): its colours, IBM Plex, and its header, so that the way from the site
+   to the book is not a jump. The links stay in the cyan of the logo; the red of the brand marks the place in the
+   header, as it does there. */
+:root {
+  --md-text-font: "IBM Plex Sans";
+  --md-code-font: "IBM Plex Mono";
+}
 
 [data-md-color-scheme="default"] {
+  --berc-raise: #ffffff;
+  --berc-hair: #dedede;
+  --berc-line: #b9b9b9;
+  --berc-ink: #1a1a1a;
+  --berc-mut: #636363;
+  --berc-accent: #c8141c;
+  --md-default-bg-color: #f6f6f6;
+  --md-code-bg-color: #ececec;
   --md-primary-fg-color: #0e7490;
   --md-primary-fg-color--light: #0891b2;
   --md-primary-fg-color--dark: #155e75;
@@ -14,6 +27,14 @@
 }
 
 [data-md-color-scheme="slate"] {
+  --berc-raise: #161617;
+  --berc-hair: #2a2a2b;
+  --berc-line: #4a4a4a;
+  --berc-ink: #ececec;
+  --berc-mut: #a0a0a0;
+  --berc-accent: #f24c44;
+  --md-default-bg-color: #0f0f10;
+  --md-code-bg-color: #1c1c1d;
   --md-primary-fg-color: #22d3ee;
   --md-primary-fg-color--light: #67e8f9;
   --md-primary-fg-color--dark: #0891b2;
@@ -26,24 +47,93 @@
 }
 
 .md-header {
-  background-color: var(--md-default-bg-color);
-  color: var(--md-default-fg-color);
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 90%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--berc-ink);
+  border-bottom: 1px solid var(--berc-hair);
+  box-shadow: none;
+}
+.md-header__inner {
+  height: 2.4rem;
+  max-width: 67.2rem;
+  padding-inline: 1.6rem;
+}
+.md-header__button.md-logo {
+  margin: 0 1.6rem 0 0;
+  padding: 0;
+}
+.md-header__button.md-logo img {
+  width: auto;
+  height: 1.2rem;
+}
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../assets/logo/better_erc-dark.svg");
+}
+.berc-links {
+  display: flex;
+  flex: 1;
+  gap: 1.28rem;
+}
+.berc-links a {
+  display: flex;
+  align-items: center;
+  height: 2.4rem;
+  border-block: 2px solid transparent;
+  color: var(--berc-mut);
+  font: 500 0.6rem/1 var(--md-code-font), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.berc-links a:hover {
+  color: var(--berc-ink);
+}
+.berc-links a[aria-current] {
+  border-bottom-color: var(--berc-accent);
+  color: var(--berc-ink);
+}
+.berc-links--row {
+  display: none;
+}
+@media screen and (max-width: 59.9844em) {
+  .md-header .berc-links {
+    display: none;
+  }
+  .md-header__button.md-logo {
+    display: block;
+    order: -1;
+    margin: 0 auto 0 0.4rem;
+  }
+  .berc-links--row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-inline: 0.8rem;
+    border-bottom: 1px solid var(--berc-hair);
+  }
+  .berc-links--row a {
+    height: 2.08rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+  }
+  .md-header__inner {
+    padding-inline: 0.4rem;
+  }
 }
 .md-search__form {
-  background-color: var(--md-default-fg-color--lightest);
+  background-color: var(--berc-raise);
 }
 .md-header .md-search__input::placeholder,
 .md-header .md-search__icon {
-  color: var(--md-default-fg-color--light);
+  color: var(--berc-mut);
 }
-
-/* The mark for each scheme: zensical.toml's theme.logo is the light one */
-[data-md-color-scheme="slate"] .md-logo img {
-  content: url("../assets/logo/mark-dark.svg");
-}
-.md-header__button.md-logo img {
-  height: 1.6rem;
+/* The headings of a page as on the site */
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--berc-ink);
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 /* The home page: the logo is the title, the h1 stays for screen readers and search */
@@ -120,6 +210,7 @@
   height: 0.7rem;
   border: 0.12rem solid var(--berc-status);
   border-radius: 50%;
+  overflow: hidden;
   vertical-align: -0.05rem;
   font-size: 0;
 }

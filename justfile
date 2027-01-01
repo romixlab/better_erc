@@ -192,12 +192,14 @@ docs-build: book docs-assets
 site-preview OUT:
     cargo run -q -p erc_site -- preview site {{ quote(OUT) }}
 
-# What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the book kit's
-# assets (the code colours) and the footer's build stamp with the script that shows its age
+# What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the fonts in
+# docs/assets/fonts, the book kit's assets (the code colours) and the footer's build stamp with the script that shows
+# its age
 docs-assets:
     uv run vz assets
     uv run vz stamp --name better_erc
-    mkdir -p docs/assets/logo
+    mkdir -p docs/assets/logo docs/assets/fonts
+    cp website/assets/fonts/* docs/assets/fonts/
     cp assets/logo/mark-light.svg assets/logo/mark-dark.svg assets/logo/better_erc-light.svg assets/logo/better_erc-dark.svg assets/logo/icon-small.svg assets/logo/favicon.ico assets/logo/png/icon-180.png docs/assets/logo/
 
 # Export the logo from assets/logo/logo.typ: SVG of each variant, the PNG files, favicon.ico. Needs typst 0.13 or

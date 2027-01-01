@@ -3,38 +3,44 @@
 <title>better_erc: find the eight mistakes on this board</title>
 <meta name="description" content="{{summary}}">
 {{include head}}
-<link rel="stylesheet" href="{{root}}web/front.css">
+<link rel="stylesheet" href="{{root}}web/site.css"><link rel="stylesheet" href="{{root}}web/front.css">
 <script>/* Links to the book's old start page keep their place */if(/^#(?!board$|report$|power$)./.test(location.hash))location.replace('book/'+(location.protocol==='file:'?'index.html':'')+location.hash)</script>
 </head><body>
 <a class="skip" href="#board">Skip to the board</a>
-<div class="sun">
 {{include top}}
-<div class="hero"><h1>This board has eight&nbsp;mistakes. <span>Find them.</span></h1>
+<div class="hero"><h1>This board has eight&nbsp;mistakes. <em>Find them.</em></h1>
 <p>It plugs into USB-C and switches a pump. Select a part that looks wrong to you, or let <b>better_erc</b> go first. It is a program that checks electronics designs for the mistakes a design review catches.</p></div>
-</div>
 <main>
-<section id="board" aria-label="The board: six parts of one schematic"></section>
+<section class="board" aria-label="The board"><div class="brk"><div id="board" role="group" aria-label="Six parts of one schematic"></div>
+<dl class="tb"><div><dt>Sheet</dt><dd>pump-controller</dd></div><div><dt>Checked with</dt><dd>better_erc {{version}}</dd></div><div><dt>Settings checked</dt><dd>{{settings}}</dd></div></dl></div>
+<p class="cap"><b>Fig. 1</b> Pump controller, six parts of one sheet</p></section>
 <noscript><p>The board needs JavaScript. The <a href="{{root}}book/">book</a> works without it.</p></noscript>
 <div id="dock"><div class="pips" id="pips" role="img"></div><div class="say" id="say" aria-live="polite"></div><div class="act" id="act"></div></div>
 
+<div class="track" data-net="+3V3" data-k="power" data-from="78" data-to="22"></div>
 <section class="rep" id="report">
-  <div class="rh"><h2>The report</h2><p>This is what better_erc {{version}} reports for the board as it stands above. Each mistake has a row, and a row opens when you find the mistake. Every combination of mistakes and fixes was checked with the real program, {{settings}} in all, and the page shows the recorded answers.</p>
+  <div class="rh"><p class="sec"><b>01</b>Report</p><h2>The report</h2><p>This is what better_erc {{version}} reports for the board as it stands above. Each mistake has a row, and a row opens when you find the mistake. Every combination of mistakes and fixes was checked with the real program, {{settings}} in all, and the page shows the recorded answers.</p>
   <pre tabindex="0" aria-label="Command"><b>berc check pump-controller.kicad_sch</b></pre>
   <p>Findings about the drawing style of the sheet are left out here. The pictures above leave out the debug header, the reset parts, the input protection, and some capacitors. All of them are on the checked sheet.</p></div>
-  <div><ol class="rows" id="rows"></ol>
+  <div class="rt"><div class="th" aria-hidden="true"><span>Check</span><span>Finding and fix</span></div><ol class="rows" id="rows"></ol>
   <div class="rest"><h3 id="restname"></h3><ul class="rows" id="rest" tabindex="0" aria-labelledby="restname"></ul></div></div>
 </section>
 
+<div class="track" data-net="SCL" data-k="bus" data-from="22" data-to="70"></div>
 <section class="why">
+  <p class="sec"><b>02</b>Comparison</p>
   <h2>Why the usual check lets these through</h2>
   <div class="two"><div><h3>KiCad 10 on the same sheet</h3><p>The Electrical Rules Checker (ERC) of KiCad compares the types of pins: input, output, power, passive. It reports an output that drives an output, or an input that nothing drives. None of the eight mistakes joins two pins of types that must not meet, so KiCad reports no error on this sheet.</p></div>
   <div><h3>better_erc on the same sheet</h3><p>better_erc works out what the parts are. It knows that U1 is a regulator and that pin 3 is its enable, that K1 has a coil, and that U3 and U4 take their address from a pin. Then it asks what an experienced reviewer asks: does this regulator ever start, and where does the current of this coil go?</p></div></div>
 </section>
 
+<div class="track" data-net="CC1" data-k="usb" data-from="70" data-to="14"></div>
 <section class="power" id="power">
+  <p class="sec"><b>03</b>Power states</p>
   <h2>Switch a rail off. It may still have power.</h2>
   <p>A schematic shows a board with everything on. Real boards sleep, lose a cable, and turn off some of their rails. better_erc reads the switches from the circuit, works out which rails go down with each of them, and runs its checks in every state. Here it found them without being told: U3 is a regulator and its enable comes from a pin of U2, so there is a state in which +3V3_A is off. Switch it off.</p>
-  <div class="play wide" data-demo="power-states"><div class="fig"></div><div class="ctl"></div><div class="words"></div></div>
+  <div class="brk"><div class="play wide" data-demo="power-states"><div class="fig"></div><div class="ctl"></div><div class="words"></div></div></div>
+  <p class="cap"><b>Fig. 2</b> Two switched rails, and the parts on them</p>
   <ol class="ways">
    <li><h3>Straight in</h3><div data-way="straight"></div><p><b>BKF-1, an error.</b> The pins of U5 have clamp diodes to its supply. Each high line feeds the rail through them, with no resistor in the way.</p></li>
    <li><h3>Through 47 kΩ</h3><div data-way="resistor"></div><p><b>LEAK-2, a suggestion.</b> The resistors keep the current small. It can still drain a battery, so the finding asks for the level of each pin while the rail is off.</p></li>
@@ -42,21 +48,27 @@
   </ol>
 </section>
 
+<div class="track" data-net="+3V3_A" data-k="can" data-from="86" data-to="30"></div>
 <section class="next">
+  <p class="sec"><b>04</b>More checks</p>
+  <div class="pair">
   <a href="{{root}}atlas/"><b>The atlas: all {{checks}} checks on one page</b>Every check with its number, what it catches, and a finding of it. Search it for what went wrong on your last board.</a>
   <a href="{{root}}try/"><b>One check, up close</b>Turn a pull-up resistor, pick the resistor of an LED, or raise the input of a regulator, and watch the finding change with it.</a>
+  </div>
 </section>
 
-<section class="shots"><div><h2>On your board, it looks like this</h2><p>The desktop app lists the findings worst first. An open finding shows the fix and the findings it leads to. The app is a first prototype. The same checks also run in the <code>berc</code> command, in a continuous integration (CI) job, and in a build of KiCad that runs them beside its own.</p></div>
+<div class="track" data-net="COIL" data-k="ctrl" data-from="30" data-to="74"></div>
+<section class="shots"><div><p class="sec"><b>05</b>Application</p><h2>On your board, it looks like this</h2><p>The desktop app lists the findings worst first. An open finding shows the fix and the findings it leads to. The app is a first prototype. The same checks also run in the <code>berc</code> command, in a continuous integration (CI) job, and in a build of KiCad that runs them beside its own.</p></div>
 <div><img class="lt" src="{{root}}assets/app/findings-light.png" width="2400" height="1440" loading="lazy" alt="The Findings page of the better_erc app with a demo board open and one finding expanded"><img class="dk" src="{{root}}assets/app/findings-dark.png" width="2400" height="1440" loading="lazy" alt="The Findings page of the better_erc app with a demo board open and one finding expanded"></div></section>
 
-<section class="get"><h2>Try it on a board you think is finished</h2>
+<div class="track" data-net="LED_A" data-k="bus" data-from="74" data-to="24"></div>
+<section class="get"><p class="sec"><b>06</b>Installation</p><h2>Try it on a board you think is finished</h2>
 <pre tabindex="0" aria-label="Commands"><b>cargo install --locked --git https://github.com/romixlab/better_erc berc</b>
 <b>berc check hw/board</b></pre>
 <ul><li><b>Reads</b> KiCad 8, 9, and 10 projects, and Altium, OrCAD, Smart PDF, and pick-and-place exports through its importers</li><li><b>{{checks}} checks</b> in the catalogue, each with a number, a page, and a fix: {{done}} done, {{progress}} in progress</li><li><b>Never guesses.</b> A check that lacks data is listed as not run, with what would enable it</li><li><b>Free</b> under MIT or Apache-2.0, and still early. The <a href="{{root}}book/">book</a> starts with your first check</li></ul></section>
 </main>
 {{include foot}}
-<script src="{{root}}web/schem.js"></script><script src="{{root}}web/site.js"></script><script src="{{root}}web/try.js"></script><script src="{{root}}web/ways.js"></script>
+<script src="{{root}}web/schem.js"></script><script src="{{root}}web/site.js"></script><script src="{{root}}web/try.js"></script><script src="{{root}}web/ways.js"></script><script src="{{root}}web/tracks.js"></script>
 <script src="{{root}}web/demos/pump-controller/demo.js"></script><script src="{{root}}web/demos/pump-controller/figure.js"></script>
 <script src="{{root}}web/demos/power-states/demo.js"></script><script src="{{root}}web/demos/power-states/figure.js"></script>
 </body></html>

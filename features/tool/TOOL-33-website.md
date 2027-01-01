@@ -14,4 +14,5 @@ related: [TOOL-34, TOOL-35]
 
 `just docs-build` runs it after Zensical. Counts, severities and findings come from the catalogue and from runs of the
 checker. The build refuses to write over a page of the book, and checks that every page of the book is there.
+The book has the header, the colours and the fonts of the website; a test compares the links of the two headers.
 `just site-preview OUT` makes a copy that opens without a server.

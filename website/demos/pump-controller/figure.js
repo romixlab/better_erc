@@ -78,10 +78,12 @@ const START=demo.at(demo.start()),pins=fs=>fs.length>1?` The same for ${fs.slice
 const row=fs=>`<b>${fs[0].check}</b><span>${esc(fs[0].message)}<small>${pins(fs)} Fix: ${esc(fs[0].fix)}</small></span>`;
 const GONE=k=>`<b>Fixed</b><span>better_erc no longer reports ${of(k,START)[0].check}.</span>`,CLOSED='<b>?</b><span>Not found yet</span>';
 $('#rows').innerHTML=K.map(k=>`<li data-k="${k}"></li>`).join('');
+/* The report also sets the nets under the board (tracks.js), each from the mistake on it */
 const rowOf=k=>$(`#rows [data-k="${k}"]`);
 function report(){
   for(const k of K){const e=rowOf(k),fs=of(k);e.className=!found.has(k)?'closed':fs.length?fs[0].severity:'gone';e.innerHTML=!found.has(k)?CLOSED:fs.length?row(fs):GONE(k)}
   const own=new Set(K.flatMap(k=>M[k].checks)),rest=F.filter(f=>!own.has(f.check)||f.severity==='suggestion'),n=s=>rest.filter(f=>f.severity===s).length;
+  Object.entries({en:'+3V3',pu:'SCL',rd:'CC1',fly:'COIL',led:'LED_A'}).forEach(([k,net])=>{const fs=of(k);Site.track(net,!found.has(k)?'':fs.length?'open':'clear',!found.has(k)?'':fs.length?fs[0].check:'clear')});
   const order=['error','warning','suggestion','info'];rest.sort((a,b)=>order.indexOf(a.severity)-order.indexOf(b.severity));
   $('#restname').textContent=`${n('warning')} warnings and ${n('suggestion')} suggestions beside the eight`;
   const like={};for(const f of rest)(like[f.check+f.fix]??=[]).push(f);

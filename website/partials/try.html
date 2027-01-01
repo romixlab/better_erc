@@ -3,15 +3,15 @@
 <title>{{title}} · better_erc</title>
 <meta name="description" content="{{summary}}">
 {{include head}}
-<link rel="stylesheet" href="{{root}}web/read.css">
+<link rel="stylesheet" href="{{root}}web/site.css"><link rel="stylesheet" href="{{root}}web/read.css">
 </head><body>
 <a class="skip" href="#play">Skip to the figure</a>
-<div class="sun">
 {{include top}}
 <div class="hero"><h1>{{title}}</h1><p>{{summary}}</p></div>
-</div>
 <main>
-<section class="play" id="play" aria-label="The circuit and its controls" data-demo="{{name}}" data-address><div class="fig"></div><div class="ctl"></div><div class="words"><noscript><p>This figure needs JavaScript. The pages of the checks in the book work without it.</p></noscript></div></section>
+<section class="drawing" aria-label="The figure"><div class="brk"><div class="play" id="play" role="group" aria-label="The circuit and its controls" data-demo="{{name}}" data-address><div class="fig"></div><div class="ctl"></div><div class="words"><noscript><p>This figure needs JavaScript. The pages of the checks in the book work without it.</p></noscript></div></div>
+<dl class="tb"><div><dt>Circuit</dt><dd>{{name}}</dd></div><div><dt>Checks</dt><dd>{{ids}}</dd></div><div><dt>Settings checked</dt><dd>{{settings}}</dd></div><div><dt>Checked with</dt><dd>better_erc {{version}}</dd></div></dl></div>
+<p class="cap"><b>Fig. 1</b> The circuit, its controls, and the answer</p></section>
 <section class="read">
 {{content}}
 </section>
