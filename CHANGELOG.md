@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
 - LAY-27 and LAY-41 report the lines of a bus once; LAY-27 lists missing capacitors as candidates (LAY-27, LAY-41).
 - LAY-27 counts short fan-outs at a pin and measures the way over two capacitors or vias (LAY-27).
+- LAY-41 names the edges of all planes a track runs along, and the closest of them (LAY-41).
 - LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
 - LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
 - LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
