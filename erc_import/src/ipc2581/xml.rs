@@ -36,7 +36,9 @@ pub(super) enum XmlError {
 impl fmt::Display for XmlError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            XmlError::Syntax { at, source } => write!(f, "not well-formed XML at byte {at}: {source}"),
+            XmlError::Syntax { at, source } => {
+                write!(f, "not well-formed XML at byte {at}: {source}")
+            }
             XmlError::DocumentType => write!(f, "XML with a document type is not read"),
             XmlError::Cut => write!(f, "the XML document is cut off"),
             XmlError::Trailing => write!(f, "the XML document has a second root element"),
@@ -273,7 +275,10 @@ mod tests {
         let names: Vec<&str> = root.children().map(Node::name).collect();
         assert_eq!(names, ["b", "c", "b"]);
         let c = root.child("c").unwrap();
-        assert_eq!((c.attr("d"), c.attr("e"), c.attr("f")), (Some("3"), None, None));
+        assert_eq!(
+            (c.attr("d"), c.attr("e"), c.attr("f")),
+            (Some("3"), None, None)
+        );
         assert_eq!(root.all("b").filter_map(|b| b.attr("n")).count(), 1);
         assert_eq!(c.children().count(), 0);
     }

@@ -164,7 +164,10 @@ mod tests {
         let x1 = read.all[0].as_ref().unwrap();
         assert_eq!(x1.at, Pt::new(110_000_000, 114_850_000));
         assert_eq!((x1.package, x1.clockwise), (Some(3), 90.0));
-        assert_eq!((x1.reference.as_str(), x1.part.as_str()), ("X1", "ASE-25.000MHZ"));
+        assert_eq!(
+            (x1.reference.as_str(), x1.part.as_str()),
+            ("X1", "ASE-25.000MHZ")
+        );
         assert!(x1.is_left_out && x1.mounting == Mounting::Surface);
         assert_eq!(x1.properties[0].1, "25 MHz, it's");
         assert_eq!(x1.pins[0].net, Some(2));

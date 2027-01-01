@@ -211,7 +211,10 @@ mod tests {
         let matrix = [layer(1, "SIGNAL", "TOP"), layer(2, "SIGNAL", "BOT")].concat();
         let matrix = Matrix::parse(&matrix).unwrap();
         let files = files(&[
-            ("top", ".copper_weight=1\n.layer_dielectric=0.06\n.dielectric_constant=4.2\n"),
+            (
+                "top",
+                ".copper_weight=1\n.layer_dielectric=0.06\n.dielectric_constant=4.2\n",
+            ),
             ("bot", ".copper_weight=0.5\n.layer_dielectric=0.0001\n"),
         ]);
         let job = Job::new(&files, "");
@@ -241,7 +244,10 @@ mod tests {
         let files = files(&[
             ("smt", "UNITS=MM\n.layer_dielectric=0.01\n"),
             ("top", "UNITS=MM\n.copper_weight=35\n"),
-            ("d1", "UNITS=MM\n.layer_dielectric=1.5\n.material=not_specified\n"),
+            (
+                "d1",
+                "UNITS=MM\n.layer_dielectric=1.5\n.material=not_specified\n",
+            ),
             ("bot", "UNITS=MM\n.copper_weight=1\n"),
         ])
         .with("misc/attrlist", "UNITS=MM\n.board_thickness=1.6\n");

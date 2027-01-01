@@ -2,8 +2,8 @@
 //! role comes from its type and its row, never from its name: a mask above all copper is the front one.
 
 use super::text::{Fields, Structured};
-use erc_model::layout::{Depth, Layer, LayerRole, Side};
 use erc_model::layer::kicad;
+use erc_model::layout::{Depth, Layer, LayerRole, Side};
 use std::fmt;
 
 /// The most layers, and the most steps, a job may have
@@ -141,7 +141,15 @@ fn shown(name: &str) -> String {
             place => inner(place)?,
         };
         let whats = [
-            "Cu", "Mask", "Paste", "SilkS", "Silkscreen", "CrtYd", "Courtyard", "Fab", "Adhesive",
+            "Cu",
+            "Mask",
+            "Paste",
+            "SilkS",
+            "Silkscreen",
+            "CrtYd",
+            "Courtyard",
+            "Fab",
+            "Adhesive",
         ];
         let what = whats.iter().find(|w| w.eq_ignore_ascii_case(what))?;
         Some(format!("{place}.{what}"))
@@ -212,9 +220,16 @@ impl Matrix {
         };
         let spans: Vec<Option<[usize; 2]>> = rows
             .iter()
-            .map(|r| Some([find(&r.span_names[0], first)?, find(&r.span_names[1], last)?]))
+            .map(|r| {
+                Some([
+                    find(&r.span_names[0], first)?,
+                    find(&r.span_names[1], last)?,
+                ])
+            })
             // From mask to mask is from the first copper layer to the last one
-            .map(|span| span.map(|[a, b]| [a.min(b).clamp(first, last), a.max(b).clamp(first, last)]))
+            .map(|span| {
+                span.map(|[a, b]| [a.min(b).clamp(first, last), a.max(b).clamp(first, last)])
+            })
             .collect();
         for (row, span) in rows.iter_mut().zip(spans) {
             row.span = span;
@@ -324,8 +339,7 @@ mod tests {
         let matrix = Matrix::parse(&six_layers()).unwrap();
         let span = |name: &str| {
             let row = matrix.rows.iter().find(|r| r.is_named(name)).unwrap();
-            row.span
-                .map(|s| s.map(|i| matrix.rows[i].name.as_str()))
+            row.span.map(|s| s.map(|i| matrix.rows[i].name.as_str()))
         };
         assert_eq!(span("D_1_3"), Some(["TOP", "SIG3"]));
         assert_eq!(span("D_1_4"), Some(["TOP", "BOTTOM"]));

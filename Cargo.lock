@@ -2226,9 +2226,11 @@ dependencies = [
  "erc_model",
  "flate2",
  "hayro-syntax 0.8.0",
+ "i_overlay",
  "pdf-writer",
  "pest",
  "pest_derive",
+ "quick-xml 0.41.0",
  "tar",
  "zip",
 ]

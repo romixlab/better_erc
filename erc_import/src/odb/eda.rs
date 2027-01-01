@@ -218,7 +218,10 @@ mod tests {
     fn nets_and_what_belongs_to_them() {
         let eda = read(DATA);
         assert_eq!((eda.unread, eda.is_cut), (0, false));
-        assert_eq!((eda.net(0), eda.net(1), eda.net(2)), (None, Some("/GND"), None));
+        assert_eq!(
+            (eda.net(0), eda.net(1), eda.net(2)),
+            (None, Some("/GND"), None)
+        );
         let top = eda.links("Top");
         let part = |feature| top.of(feature).map(|s| (s.net, s.part));
         assert_eq!(part(2), Some((1, Part::Via)));
@@ -241,7 +244,9 @@ mod tests {
     // Nets are known by their number, so one that cannot be read must not shift the others
     #[test]
     fn broken_records() {
-        let eda = read("LYR top\nFID C 0 1\nSNT VIA\nNET\nNET B\nSNT TOP X 0 0\nFID C 0 3\nFID C 8 3\nFID C 0\n");
+        let eda = read(
+            "LYR top\nFID C 0 1\nSNT VIA\nNET\nNET B\nSNT TOP X 0 0\nFID C 0 3\nFID C 8 3\nFID C 0\n",
+        );
         assert_eq!(eda.net(1), Some("B"));
         assert_eq!(eda.unread, 6);
         assert_eq!(eda.first_unread, Some(2));

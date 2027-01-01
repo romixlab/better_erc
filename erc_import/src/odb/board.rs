@@ -21,7 +21,8 @@ use erc_model::footprint::deg360;
 use erc_model::layer::kicad;
 use erc_model::layout::{
     BoardData, BoardText, Footprint, FootprintAttrs, Geom, Layer, LayerDef, LayerRole, LayerSet,
-    Layout, PadId, Pt, Shape, Side, StackupLayer, StackupRole, Track, Via, ViaCover, Zone, ZoneFill,
+    Layout, PadId, Pt, Shape, Side, StackupLayer, StackupRole, Track, Via, ViaCover, Zone,
+    ZoneFill,
 };
 use erc_model::{Design, Fact, Field, Files, ImportError, Imported, NoteKind, Provenance};
 use std::collections::BTreeMap;
@@ -300,10 +301,7 @@ impl Reader<'_, '_> {
             }
             if let Some(line) = read.first_unread {
                 is_whole = false;
-                let message = format!(
-                    "{} records not read, the first on line {line}",
-                    read.unread
-                );
+                let message = format!("{} records not read, the first on line {line}", read.unread);
                 self.note(row, NoteKind::Invalid, message);
             }
             if read.has_bom {
@@ -460,7 +458,11 @@ impl Reader<'_, '_> {
             let subtype = subtype.unwrap_or_default().to_ascii_uppercase();
             // Both are drilled again around a hole that another layer has
             if matches!(subtype.as_str(), "BACKDRILL" | "DUAL_DIAMETER") {
-                self.note(row, NoteKind::Ignored, "the board model has no second drills");
+                self.note(
+                    row,
+                    NoteKind::Ignored,
+                    "the board model has no second drills",
+                );
                 continue;
             }
             let Some(sheet) = self.sheet(row)? else {
@@ -543,7 +545,11 @@ impl Reader<'_, '_> {
         for row in self.matrix.copper.clone() {
             let Some(sheet) = self.sheet(row)? else {
                 (is_whole, has_fills) = (false, false);
-                self.note(row, NoteKind::Missing, "the step has no file of its features");
+                self.note(
+                    row,
+                    NoteKind::Missing,
+                    "the step has no file of its features",
+                );
                 continue;
             };
             if self.matrix.rows[row].is_negative {
@@ -733,8 +739,7 @@ impl Reader<'_, '_> {
             self.matches = self.matches.checked_sub(cost)?;
             let mut near = self.places.within(low, high);
             near.find(|t| {
-                self.toes[*t].reaches(role)
-                    && super::geometry::is_inside(self.toes[*t].at, area)
+                self.toes[*t].reaches(role) && super::geometry::is_inside(self.toes[*t].at, area)
             })
         })
     }
@@ -1000,7 +1005,11 @@ impl Reader<'_, '_> {
                     _ => Look::drawn(row, self.toes[pin].at, &pieces),
                 };
                 let toe = &mut self.toes[pin];
-                let openings = if is_mask { &mut toe.mask } else { &mut toe.paste };
+                let openings = if is_mask {
+                    &mut toe.mask
+                } else {
+                    &mut toe.paste
+                };
                 openings.push(look);
             }
             // An opening may reach over more than one pad, and a stencil has several for a large pad
@@ -1029,9 +1038,7 @@ impl Reader<'_, '_> {
                 symbol,
                 resize,
                 turn,
-            } => self
-                .look(0, sheet, *at, (*symbol, *resize), *turn)
-                .pieces(),
+            } => self.look(0, sheet, *at, (*symbol, *resize), *turn).pieces(),
             Drawn::Line { .. } | Drawn::Arc { .. } => {
                 let (chain, width) = stroke(&feature.drawn, sheet)?;
                 let start = chain.ends[0];
@@ -1142,7 +1149,8 @@ impl Reader<'_, '_> {
             }
             let left = self.drawing(&layer, &sheet);
             if left > 0 {
-                let told = format!("{left} features of a shape that is not known, or that take away");
+                let told =
+                    format!("{left} features of a shape that is not known, or that take away");
                 self.note(row, NoteKind::Ignored, told);
             }
         }
@@ -1179,7 +1187,10 @@ impl Reader<'_, '_> {
     fn via_layer(&mut self, row: usize, sheet: &Sheet) -> bool {
         let name = self.matrix.rows[row].name.to_ascii_lowercase();
         let what = name.split('_').next().unwrap_or_default();
-        if !matches!(what, "filling" | "capping" | "plugging" | "tenting" | "covering") {
+        if !matches!(
+            what,
+            "filling" | "capping" | "plugging" | "tenting" | "covering"
+        ) {
             return false;
         }
         let vias = Places::of(self.layout.vias.iter().map(|v| v.at));
@@ -1253,7 +1264,8 @@ impl Reader<'_, '_> {
             &mut self.notes,
         );
         self.layout.thickness = thickness.map_err(|e| self.invalid(&["attrlist"], e))?;
-        let is_stated = |l: &StackupLayer| l.role == StackupRole::Dielectric && l.thickness.is_some();
+        let is_stated =
+            |l: &StackupLayer| l.role == StackupRole::Dielectric && l.thickness.is_some();
         if stackup.iter().any(is_stated) {
             self.state(BoardData::Stackup);
         }
@@ -1275,8 +1287,7 @@ impl Reader<'_, '_> {
         if unclear > 0 {
             self.layout.states.remove(BoardData::Pads);
             let told = format!("{unclear} pads with a symbol that is not known, without a shape");
-            self.notes
-                .add(self.file, "pads", NoteKind::Unknown, told);
+            self.notes.add(self.file, "pads", NoteKind::Unknown, told);
         }
         for (name, why) in &self.symbols.unknown {
             let at = format!("symbol {name}");
@@ -1337,7 +1348,11 @@ impl Chain {
             return vec![(start, None, end)];
         };
         let chords = arc.chords();
-        let at = |share: usize| chords.get((chords.len() * share / 4).saturating_sub(1)).copied();
+        let at = |share: usize| {
+            chords
+                .get((chords.len() * share / 4).saturating_sub(1))
+                .copied()
+        };
         match start == end {
             true => vec![
                 (start, at(1), at(2).unwrap_or(end)),

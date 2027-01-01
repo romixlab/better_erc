@@ -114,12 +114,20 @@ impl<'d> Reader<'_, 'd> {
                 continue;
             };
             if out.by_id.contains_key(id) {
-                notes.invalid(self.file, id, "a second part of this designator is not read");
+                notes.invalid(
+                    self.file,
+                    id,
+                    "a second part of this designator is not read",
+                );
                 continue;
             }
             let entry = entries.remove(id);
             let Some(part) = self.part(node, id, entry, notes) else {
-                notes.invalid(self.file, id, "a part without a place or a side is not read");
+                notes.invalid(
+                    self.file,
+                    id,
+                    "a part without a place or a side is not read",
+                );
                 continue;
             };
             out.by_id.insert(id, out.all.len());
@@ -156,8 +164,11 @@ impl<'d> Reader<'_, 'd> {
         });
         let own = || {
             let all = node.all("NonstandardAttribute");
-            all.filter(|a| a.attr("name").is_some_and(|n| n.eq_ignore_ascii_case("VALUE")))
-                .find_map(|a| a.attr("value"))
+            all.filter(|a| {
+                a.attr("name")
+                    .is_some_and(|n| n.eq_ignore_ascii_case("VALUE"))
+            })
+            .find_map(|a| a.attr("value"))
         };
         let mut fields = entry.fields;
         // KiCad makes the name of a component from the footprint and the value
@@ -244,7 +255,8 @@ impl<'d> Reader<'_, 'd> {
             let choices = number.and_then(|n| vendors.get(n));
             // A tool that writes the part number as a characteristic too has said it already
             let is_said = |c: &&Vec<(String, String)>| {
-                c.iter().any(|(_, text)| stated.iter().any(|(_, s)| s == text))
+                c.iter()
+                    .any(|(_, text)| stated.iter().any(|(_, s)| s == text))
             };
             for (name, text) in choices.filter(|c| !is_said(c)).into_iter().flatten() {
                 add_field(&mut fields, name, text);

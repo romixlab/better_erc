@@ -165,7 +165,9 @@ mod tests {
     #[test]
     fn a_broken_file_is_an_error() {
         let files = MemFiles::default().with("matrix/matrix.Z", "no such thing");
-        let error = Job::new(&files, "").text(&["matrix", "matrix"]).unwrap_err();
+        let error = Job::new(&files, "")
+            .text(&["matrix", "matrix"])
+            .unwrap_err();
         assert!(matches!(
             error,
             JobError::Compressed(lzw::LzwError::NotCompressed)

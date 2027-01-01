@@ -233,9 +233,8 @@ mod tests {
         let text = "UNITS=MM\n# a comment\nSTEP {\n  COL=1\n  NAME=PCB\n}\nLAYER\n{\n NAME = TOP\n ROW=\n}\nLAYER {\nNAME=cut";
         let read = Structured::parse(text);
         assert_eq!(read.fields.units(), Some(Units::Mm));
-        let names = |array| -> Vec<Option<&str>> {
-            read.arrays(array).map(|f| f.get("name")).collect()
-        };
+        let names =
+            |array| -> Vec<Option<&str>> { read.arrays(array).map(|f| f.get("name")).collect() };
         assert_eq!(names("step"), [Some("PCB")]);
         assert_eq!(names("LAYER"), [Some("TOP"), Some("cut")]);
         assert_eq!(read.arrays("LAYER").next().unwrap().get("ROW"), None);
@@ -244,14 +243,24 @@ mod tests {
     #[test]
     fn attributes_by_their_numbers() {
         let mut table = Attributes::default();
-        for line in ["@0 .pad_usage", "#@1 .smd", "@2 .string", "&0 X1 or so", "&1 "] {
+        for line in [
+            "@0 .pad_usage",
+            "#@1 .smd",
+            "@2 .string",
+            "&0 X1 or so",
+            "&1 ",
+        ] {
             assert!(table.take(line), "{line}");
         }
         assert!(!table.take("# a comment") && !table.take("P 0 0 0 P 0 0"));
         let list: Vec<_> = table.of("0=1,1,2=0,9=3;ID=12").collect();
         assert_eq!(
             list,
-            [(".pad_usage", Some("1")), (".smd", None), (".string", Some("0"))]
+            [
+                (".pad_usage", Some("1")),
+                (".smd", None),
+                (".string", Some("0"))
+            ]
         );
         assert_eq!(table.text(Some("0")), Some("X1 or so"));
         assert_eq!((table.text(Some("1")), table.text(Some("7"))), (None, None));

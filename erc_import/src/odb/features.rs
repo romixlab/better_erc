@@ -522,7 +522,10 @@ mod tests {
             ref other => panic!("{other:?}"),
         };
         let inch = Pt::new(25_400_000, -50_800_000);
-        assert_eq!(at("UNITS=MM\nP 1 2 0 P 0 0"), Pt::new(1_000_000, -2_000_000));
+        assert_eq!(
+            at("UNITS=MM\nP 1 2 0 P 0 0"),
+            Pt::new(1_000_000, -2_000_000)
+        );
         assert_eq!(at("U MM\nP 1 2 0 P 0 0"), Pt::new(1_000_000, -2_000_000));
         assert_eq!(at("UNITS=INCH\nP 1 2 0 P 0 0"), inch);
         assert_eq!(at("P 1 2 0 P 0 0"), inch);
@@ -561,7 +564,10 @@ mod tests {
         let text = "@0 .pad_usage\n@1 .drill\n@2 .ipc_via_type_bottom\n&0 7\nP 0 0 0 P 0 0;0=1,1=2,2=0;ID=3\nL 0 0 1 1 0 N 0\n";
         let features = read(text).features;
         let marks = features[0].marks;
-        assert_eq!((marks.usage, marks.hole), (Some(Usage::Via), Some(Hole::Via)));
+        assert_eq!(
+            (marks.usage, marks.hole),
+            (Some(Usage::Via), Some(Hole::Via))
+        );
         assert_eq!(marks.protection(Side::Back), Some(7));
         assert_eq!(marks.protection(Side::Front), None);
         assert!(!features[0].is_negative && features[1].is_negative);
@@ -596,8 +602,14 @@ mod tests {
         assert_eq!(middle, Pt::new(15_000_000, -5_000_000));
         let filled = islands(&read.rings, &mut Work::new()).unwrap();
         assert_eq!(filled.len(), 1);
-        assert!(!geometry::is_inside(Pt::new(3_000_000, -3_000_000), &filled[0]));
-        assert!(geometry::is_inside(Pt::new(14_000_000, -5_000_000), &filled[0]));
+        assert!(!geometry::is_inside(
+            Pt::new(3_000_000, -3_000_000),
+            &filled[0]
+        ));
+        assert!(geometry::is_inside(
+            Pt::new(14_000_000, -5_000_000),
+            &filled[0]
+        ));
     }
 
     #[test]

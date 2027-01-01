@@ -40,11 +40,17 @@ fn parts(layout: &Layout) -> BTreeSet<String> {
         // The format has no `:` in a name
         let library = f.lib_id.replace(':', "_");
         let (of, turn) = (&f.reference, f.rotation);
-        out.insert(format!("{of}: {library}, {}, {:?} at {:?} turned {turn}", f.value, f.side, f.at));
+        out.insert(format!(
+            "{of}: {library}, {}, {:?} at {:?} turned {turn}",
+            f.value, f.side, f.at
+        ));
         for pad in layout.pads_of(f) {
             let name = format!("{of}.{}", pad.number);
             let (shape, size, turn) = (&pad.shape, pad.size, pad.rotation);
-            out.insert(format!("{name}: {} {shape} {size:?} turned {turn}", pad.kind));
+            out.insert(format!(
+                "{name}: {} {shape} {size:?} turned {turn}",
+                pad.kind
+            ));
             out.insert(format!("{name}: net {:?}", pad.net_name));
             let layers = layout.layers.iter().map(|l| &l.layer);
             for layer in layers.filter(|l| pad.on(l.role)) {
@@ -125,7 +131,10 @@ fn a_job_in_a_directory() {
         .collect();
     assert_eq!(found, [("matrix/matrix", "odb", Confidence::Yes, true)]);
     assert_eq!(unnamed(&import(&top, "matrix/matrix")), wanted);
-    assert_eq!(unnamed(&import(&DirFiles(dir.join("matrix")), "matrix")), wanted);
+    assert_eq!(
+        unnamed(&import(&DirFiles(dir.join("matrix")), "matrix")),
+        wanted
+    );
 }
 
 /// Most tools pack the directory of the job, not what is in it

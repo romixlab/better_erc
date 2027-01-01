@@ -88,7 +88,11 @@ pub(super) fn size_along(flash: &Flash<'_>, rotation: f64) -> Option<Size> {
 
 /// How much larger an opening is than its pad on each side, nm, negative where it is smaller; with two different
 /// amounts the lesser one. The second value says whether it is the same all around.
-pub(super) fn margin(copper: &Flash<'_>, opening: &Flash<'_>, rotation: f64) -> Option<(i64, bool)> {
+pub(super) fn margin(
+    copper: &Flash<'_>,
+    opening: &Flash<'_>,
+    rotation: f64,
+) -> Option<(i64, bool)> {
     let (c, o) = (
         size_along(copper, rotation)?,
         size_along(opening, rotation)?,
@@ -398,21 +402,33 @@ mod tests {
 
     fn area(corners: &[(f64, f64)]) -> Form {
         Form::Drawn(vec![Piece::Area {
-            outer: corners.iter().map(|(x, y)| P::new(x * 1e6, y * 1e6)).collect(),
+            outer: corners
+                .iter()
+                .map(|(x, y)| P::new(x * 1e6, y * 1e6))
+                .collect(),
             holes: Vec::new(),
         }])
     }
 
     #[test]
     fn a_turned_pad_keeps_its_size() {
-        let pad = read(&flash(Form::Rect([1e6, 2e6]), Place::turned(90.0, false)), None);
-        assert_eq!((pad.shape, pad.size), ("rect", Pt::new(1_000_000, 2_000_000)));
+        let pad = read(
+            &flash(Form::Rect([1e6, 2e6]), Place::turned(90.0, false)),
+            None,
+        );
+        assert_eq!(
+            (pad.shape, pad.size),
+            ("rect", Pt::new(1_000_000, 2_000_000))
+        );
         assert_eq!(pad.rotation, 90.0);
         // Mirrored, the cut corner on the left is on the right
         let corners = [true, false, false, false];
         let cham = Form::Cham([2e6, 1e6], 0.25e6, corners);
         let pad = read(&flash(cham, Place::turned(0.0, true)), None);
-        assert_eq!((pad.shape, pad.details.chamfer_ratio), ("chamfered_rect", Some(0.25)));
+        assert_eq!(
+            (pad.shape, pad.details.chamfer_ratio),
+            ("chamfered_rect", Some(0.25))
+        );
         assert_eq!(pad.details.chamfer, ["top_right"]);
     }
 
@@ -421,12 +437,31 @@ mod tests {
     fn drawn_pads() {
         let corners = [(-1.5, -0.5), (1.5, -0.5), (1.5, 0.5), (-1.5, 0.5)];
         let pad = read(&flash(area(&corners), Place::turned(30.0, false)), None);
-        assert_eq!((pad.shape, pad.size), ("rect", Pt::new(3_000_000, 1_000_000)));
+        assert_eq!(
+            (pad.shape, pad.size),
+            ("rect", Pt::new(3_000_000, 1_000_000))
+        );
         assert!((pad.rotation - 30.0).abs() < 1e-3);
-        let corner = [(0.0, 0.0), (3.0, 0.0), (3.0, 1.0), (1.0, 1.0), (1.0, 3.0), (0.0, 3.0)];
+        let corner = [
+            (0.0, 0.0),
+            (3.0, 0.0),
+            (3.0, 1.0),
+            (1.0, 1.0),
+            (1.0, 3.0),
+            (0.0, 3.0),
+        ];
         let pad = read(&flash(area(&corner), Place::moved(P::new(5e6, 5e6))), None);
-        assert_eq!((pad.shape, pad.details.anchor.as_deref()), ("custom", Some("circle")));
-        let [Shape { geom: Geom::Poly(points), .. }] = pad.primitives.as_slice() else {
+        assert_eq!(
+            (pad.shape, pad.details.anchor.as_deref()),
+            ("custom", Some("circle"))
+        );
+        let [
+            Shape {
+                geom: Geom::Poly(points),
+                ..
+            },
+        ] = pad.primitives.as_slice()
+        else {
             panic!("one polygon, not {}", pad.primitives.len());
         };
         let far = Pt::new(8_000_000 - pad.at.x, -5_000_000 - pad.at.y);
@@ -452,7 +487,10 @@ mod tests {
         let of = |size: Size| flash(Form::Rect(size), Place::SAME);
         let pad = of([1e6, 3e6]);
         assert_eq!(margin(&pad, &of([1.1e6, 3.1e6]), 0.0), Some((50_000, true)));
-        assert_eq!(margin(&pad, &of([1.1e6, 3.4e6]), 0.0), Some((50_000, false)));
+        assert_eq!(
+            margin(&pad, &of([1.1e6, 3.4e6]), 0.0),
+            Some((50_000, false))
+        );
         // -0.1 mm and -0.5 mm on a side
         let (even, share) = paste(&pad, &of([0.8e6, 2e6]), 0.0).unwrap();
         assert_eq!(even, 100_000);

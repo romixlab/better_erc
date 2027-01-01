@@ -26,7 +26,10 @@ pub(super) fn unit(name: &str) -> Option<f64> {
 
 /// A number of an attribute
 pub(super) fn number(node: Node<'_>, name: &str) -> Option<f64> {
-    node.attr(name)?.parse().ok().filter(|v: &f64| v.is_finite())
+    node.attr(name)?
+        .parse()
+        .ok()
+        .filter(|v: &f64| v.is_finite())
 }
 
 /// A length of an attribute, nm; `None` too for one that no board has
@@ -184,7 +187,11 @@ impl Place {
     /// The angle, degrees counter-clockwise, of a shape that is the same mirrored left to right
     pub fn angle(self) -> f64 {
         let along = self.x.y.atan2(self.x.x).to_degrees();
-        deg360(if self.is_mirrored() { along - 180.0 } else { along })
+        deg360(if self.is_mirrored() {
+            along - 180.0
+        } else {
+            along
+        })
     }
 
     /// The rotation of a part in the layout, in degrees from -180 (left out) to 180. On the back it is that of the part
@@ -223,13 +230,17 @@ mod tests {
     fn y_points_down_on_the_board() {
         let up = Place::turned(90.0, false).to(P::new(1e6, 0.0));
         assert_eq!(up.on_board(), pt_mm(0.0, -1.0));
-        assert_eq!(erc_model::footprint::rotate(pt_mm(1.0, 0.0), 90.0), pt_mm(0.0, -1.0));
+        assert_eq!(
+            erc_model::footprint::rotate(pt_mm(1.0, 0.0), 90.0),
+            pt_mm(0.0, -1.0)
+        );
     }
 
     /// An `Xform` turns first and mirrors then
     #[test]
     fn turned_then_mirrored() {
-        let text = r#"<a><Xform rotation="90" mirror="TRUE" xOffset="1"/><Location x="10" y="20"/></a>"#;
+        let text =
+            r#"<a><Xform rotation="90" mirror="TRUE" xOffset="1"/><Location x="10" y="20"/></a>"#;
         let doc = Document::parse(text).unwrap();
         let place = Place::read(doc.root(), NM_PER_MM);
         assert_eq!(place.at.on_board(), pt_mm(10.0, -21.0));

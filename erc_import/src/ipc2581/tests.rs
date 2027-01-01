@@ -26,7 +26,9 @@ fn layout(text: &str) -> Layout {
 }
 
 fn layer(name: &str, function: &str, side: &str) -> String {
-    format!(r#"<Layer name="{name}" layerFunction="{function}" side="{side}" polarity="POSITIVE"/>"#)
+    format!(
+        r#"<Layer name="{name}" layerFunction="{function}" side="{side}" polarity="POSITIVE"/>"#
+    )
 }
 
 /// Two copper layers with a mask, a stencil and a drawing on each side, and a layer for the holes
@@ -57,7 +59,8 @@ fn board(layers: &str, step: &str) -> String {
 fn small(units: &str, unit: f64) -> String {
     let n = |mm: f64| (mm / unit).to_string();
     let at = |tag: &str, x: f64, y: f64| format!(r#"<{tag} x="{}" y="{}"/>"#, n(x), n(y));
-    let entry = |id: &str, shape: String| format!(r#"<EntryStandard id="{id}">{shape}</EntryStandard>"#);
+    let entry =
+        |id: &str, shape: String| format!(r#"<EntryStandard id="{id}">{shape}</EntryStandard>"#);
     let round = |id: &str, d: f64| entry(id, format!(r#"<Circle diameter="{}"/>"#, n(d)));
     let rect = |id: &str, w: f64, h: f64| {
         let shape = format!(r#"<RectCenter width="{}" height="{}"/>"#, n(w), n(h));
@@ -94,19 +97,43 @@ fn small(units: &str, unit: f64) -> String {
     let (ends, width) = line([11.0, 20.0, 20.0, 20.0], 0.25);
     let track = format!("<Features><Line {ends}>{width}</Line></Features>");
     let (ends, width) = line([20.0, 20.0, 22.0, 22.0], 0.25);
-    let center = format!(r#"centerX="{}" centerY="{}" clockwise="false""#, n(20.0), n(22.0));
+    let center = format!(
+        r#"centerX="{}" centerY="{}" clockwise="false""#,
+        n(20.0),
+        n(22.0)
+    );
     let arc = format!("<Features><Arc {ends} {center}>{width}</Arc></Features>");
     let (ends, width) = line([9.0, 23.0, 10.0, 24.0], 0.15);
     let letters = format!(
         r#"<NonstandardAttribute name="TEXT" value="R1" type="STRING"/><Features><Line {ends}>{width}</Line></Features>"#
     );
     let outline = |corners: &[(f64, f64)]| {
-        let steps = corners[1..].iter().map(|(x, y)| at("PolyStepSegment", *x, *y));
+        let steps = corners[1..]
+            .iter()
+            .map(|(x, y)| at("PolyStepSegment", *x, *y));
         at("PolyBegin", corners[0].0, corners[0].1) + &steps.collect::<String>()
     };
-    let edge = outline(&[(0.0, 0.0), (50.0, 0.0), (50.0, 40.0), (0.0, 40.0), (0.0, 0.0)]);
-    let pour = outline(&[(15.0, 5.0), (25.0, 5.0), (25.0, 15.0), (15.0, 15.0), (15.0, 5.0)]);
-    let hole = outline(&[(18.0, 8.0), (20.0, 8.0), (20.0, 10.0), (18.0, 10.0), (18.0, 8.0)]);
+    let edge = outline(&[
+        (0.0, 0.0),
+        (50.0, 0.0),
+        (50.0, 40.0),
+        (0.0, 40.0),
+        (0.0, 0.0),
+    ]);
+    let pour = outline(&[
+        (15.0, 5.0),
+        (25.0, 5.0),
+        (25.0, 15.0),
+        (15.0, 15.0),
+        (15.0, 5.0),
+    ]);
+    let hole = outline(&[
+        (18.0, 8.0),
+        (20.0, 8.0),
+        (20.0, 10.0),
+        (18.0, 10.0),
+        (18.0, 8.0),
+    ]);
     let pour = format!(
         "<Features><Contour><Polygon>{pour}</Polygon><Cutout>{hole}</Cutout></Contour></Features>"
     );
@@ -125,7 +152,10 @@ fn small(units: &str, unit: f64) -> String {
             "TOP",
             &[
                 set(r#"net="VCC""#, pad(9.0, 20.0, "PAD", &pin(1))),
-                set(r#"net="GND""#, pad(11.0, 20.0, "PAD", &pin(2)) + &track + &arc),
+                set(
+                    r#"net="GND""#,
+                    pad(11.0, 20.0, "PAD", &pin(2)) + &track + &arc,
+                ),
                 via.clone(),
             ]
             .concat(),
@@ -140,7 +170,10 @@ fn small(units: &str, unit: f64) -> String {
             .concat(),
         ),
         feature("MT", &set("", both(10.0, "OPEN"))),
-        feature("MB", &set("", both(30.0, "OPEN") + &pad(20.0, 20.0, "C9", ""))),
+        feature(
+            "MB",
+            &set("", both(30.0, "OPEN") + &pad(20.0, 20.0, "C9", "")),
+        ),
         feature("PT", &set("", both(10.0, "PASTE"))),
         feature("PB", &set("", both(30.0, "PASTE"))),
         feature("ST", &set(r#"componentRef="R1""#, letters)),
@@ -155,7 +188,9 @@ fn small(units: &str, unit: f64) -> String {
     ];
     let of_package = |number: u32, x: f64| {
         let place = at("Location", x, 0.0);
-        format!(r#"<Pin number="{number}" type="SURFACE" electricalType="ELECTRICAL">{place}</Pin>"#)
+        format!(
+            r#"<Pin number="{number}" type="SURFACE" electricalType="ELECTRICAL">{place}</Pin>"#
+        )
     };
     let component = |name: &str, layer: &str, x: f64, turn: &str| {
         let place = at("Location", x, 20.0);
@@ -217,7 +252,10 @@ fn parts_and_pads() {
     let layout = layout(&small("MILLIMETER", 1.0));
     // y goes down in the layout and up in the file
     let r1 = &layout.footprints[0];
-    assert_eq!((r1.at, r1.side, r1.rotation), (Pt::new(10 * MM, -20 * MM), Side::Front, 0.0));
+    assert_eq!(
+        (r1.at, r1.side, r1.rotation),
+        (Pt::new(10 * MM, -20 * MM), Side::Front, 0.0)
+    );
     assert_eq!((r1.value.as_str(), r1.lib_id.as_str()), ("10k", "R_0603"));
     assert!(!r1.attrs.dnp);
     assert_eq!(r1.texts[0].text, "R1");
@@ -225,10 +263,16 @@ fn parts_and_pads() {
     let mpn = field("Mpn1").and_then(|f| f.value.get());
     assert_eq!(mpn.map(|t| t.to_string()).as_deref(), Some("RES-10K"));
     let one = pad(&layout, "R1", "1");
-    assert_eq!((one.at, one.size), (Pt::new(9 * MM, -20 * MM), Pt::new(MM, 2 * MM)));
+    assert_eq!(
+        (one.at, one.size),
+        (Pt::new(9 * MM, -20 * MM), Pt::new(MM, 2 * MM))
+    );
     assert_eq!((one.kind.as_str(), one.shape.as_str()), ("smd", "rect"));
     assert_eq!(one.net_name.as_deref(), Some("VCC"));
-    assert_eq!((one.solder_mask_margin, one.solder_paste_margin), (Some(50_000), Some(-50_000)));
+    assert_eq!(
+        (one.solder_mask_margin, one.solder_paste_margin),
+        (Some(50_000), Some(-50_000))
+    );
     for kind in [LayerKind::Copper, LayerKind::Mask, LayerKind::Paste] {
         assert!(one.on_side(kind, Side::Front), "{kind:?}");
         assert!(!one.on_side(kind, Side::Back), "{kind:?}");
@@ -240,11 +284,20 @@ fn parts_and_pads() {
 fn a_part_on_the_back_is_mirrored() {
     let layout = layout(&small("MILLIMETER", 1.0));
     let r2 = &layout.footprints[1];
-    assert_eq!((r2.at, r2.side, r2.rotation), (Pt::new(30 * MM, -20 * MM), Side::Back, 180.0));
+    assert_eq!(
+        (r2.at, r2.side, r2.rotation),
+        (Pt::new(30 * MM, -20 * MM), Side::Back, 180.0)
+    );
     assert!(r2.attrs.dnp);
     let (one, two) = (pad(&layout, "R2", "1"), pad(&layout, "R2", "2"));
-    assert_eq!((one.at, one.net_name.as_deref()), (Pt::new(31 * MM, -20 * MM), Some("GND")));
-    assert_eq!((two.at, two.net_name.as_deref()), (Pt::new(29 * MM, -20 * MM), Some("VCC")));
+    assert_eq!(
+        (one.at, one.net_name.as_deref()),
+        (Pt::new(31 * MM, -20 * MM), Some("GND"))
+    );
+    assert_eq!(
+        (two.at, two.net_name.as_deref()),
+        (Pt::new(29 * MM, -20 * MM), Some("VCC"))
+    );
     assert!(one.on_side(LayerKind::Mask, Side::Back));
 }
 
@@ -254,19 +307,44 @@ fn tracks_vias_holes_and_pours() {
     let [line, arc] = layout.tracks.as_slice() else {
         panic!("two tracks, not {}", layout.tracks.len());
     };
-    assert_eq!((line.start, line.end), (Pt::new(11 * MM, -20 * MM), Pt::new(20 * MM, -20 * MM)));
-    assert_eq!((line.width, line.net_name.as_deref()), (250_000, Some("GND")));
+    assert_eq!(
+        (line.start, line.end),
+        (Pt::new(11 * MM, -20 * MM), Pt::new(20 * MM, -20 * MM))
+    );
+    assert_eq!(
+        (line.width, line.net_name.as_deref()),
+        (250_000, Some("GND"))
+    );
     assert_eq!(arc.mid, Some(Pt::new(21_414_214, -20_585_786)));
     let [via] = layout.vias.as_slice() else {
         panic!("one via, not {}", layout.vias.len());
     };
-    assert_eq!((via.at, via.size, via.drill), (Pt::new(20 * MM, -20 * MM), 800_000, 400_000));
-    assert_eq!((via.kind.as_str(), via.net_name.as_deref()), ("through", Some("GND")));
+    assert_eq!(
+        (via.at, via.size, via.drill),
+        (Pt::new(20 * MM, -20 * MM), 800_000, 400_000)
+    );
+    assert_eq!(
+        (via.kind.as_str(), via.net_name.as_deref()),
+        ("through", Some("GND"))
+    );
     let cover = via.cover;
-    assert_eq!((cover.tented_front, cover.tented_back), (Some(true), Some(false)));
-    assert_eq!((cover.filled, cover.plugged, cover.capped), (None, None, None));
-    let hole = layout.pads.iter().find(|p| p.kind == "np_thru_hole").unwrap();
-    assert_eq!((hole.at, hole.drill), (Pt::new(5 * MM, -5 * MM), Some(Pt::new(3 * MM, 3 * MM))));
+    assert_eq!(
+        (cover.tented_front, cover.tented_back),
+        (Some(true), Some(false))
+    );
+    assert_eq!(
+        (cover.filled, cover.plugged, cover.capped),
+        (None, None, None)
+    );
+    let hole = layout
+        .pads
+        .iter()
+        .find(|p| p.kind == "np_thru_hole")
+        .unwrap();
+    assert_eq!(
+        (hole.at, hole.drill),
+        (Pt::new(5 * MM, -5 * MM), Some(Pt::new(3 * MM, 3 * MM)))
+    );
     assert!(layout.footprint(hole.footprint).reference.is_empty());
     let [zone] = layout.zones.as_slice() else {
         panic!("one pour, not {}", layout.zones.len());
@@ -294,6 +372,7 @@ fn edge_stackup_and_what_is_stated() {
         BoardData::Mask,
         BoardData::Paste,
         BoardData::Silk,
+        BoardData::Texts,
         BoardData::Outline,
         BoardData::Stackup,
         BoardData::Drills,
@@ -321,7 +400,10 @@ fn units() {
 fn pins_and_nets() {
     let design = import(&small("MILLIMETER", 1.0)).unwrap().design;
     let board = &design.boards[0];
-    assert_eq!((board.name.as_str(), board.source.tool.as_str()), ("board", "ipc2581"));
+    assert_eq!(
+        (board.name.as_str(), board.source.tool.as_str()),
+        ("board", "ipc2581")
+    );
     let mut found: Vec<String> = Vec::new();
     for net in &board.nets {
         for pin in &net.pins {
@@ -351,7 +433,10 @@ fn a_layer_that_is_left_out_is_not_stated() {
         assert!(!layout.states.has(data), "{data:?}");
         assert!(imported.notes.iter().any(|n| n.at == "GONE"));
     }
-    let text = small.replace(r#"<Set net="GND">"#, r#"<Set net="GND" polarity="NEGATIVE">"#);
+    let text = small.replace(
+        r#"<Set net="GND">"#,
+        r#"<Set net="GND" polarity="NEGATIVE">"#,
+    );
     let states = layout(&text).states;
     assert!(!states.has(BoardData::Fills));
 }
@@ -376,21 +461,27 @@ fn vias_of_every_kind() {
         let set = format!(r#"<Set net="A" padUsage="VIA">{VIA_PAD}</Set>"#);
         names.iter().map(|n| feature(n, &set)).collect::<String>()
     };
-    let hole = r#"<Set net="A"><Hole name="H" diameter="0.3" platingStatus="VIA" x="5" y="5"/></Set>"#;
+    let hole =
+        r#"<Set net="A"><Hole name="H" diameter="0.3" platingStatus="VIA" x="5" y="5"/></Set>"#;
     for (from, to, on, kind) in [
         ("L2", "L1", ["L1", "L2"], "blind"),
         ("L2", "L3", ["L2", "L3"], "buried"),
         ("L1", "L4", ["L1", "L4"], "through"),
     ] {
-        let layers = layers.concat() + &span("DR", "DRILL", from, to) + &span("FI", "HOLEFILL", from, to);
-        let step = pads(&on) + &feature("DR", hole) + &feature("FI", &format!("<Set>{VIA_PAD}</Set>"));
+        let layers =
+            layers.concat() + &span("DR", "DRILL", from, to) + &span("FI", "HOLEFILL", from, to);
+        let step =
+            pads(&on) + &feature("DR", hole) + &feature("FI", &format!("<Set>{VIA_PAD}</Set>"));
         let layout = layout(&board(&layers, &step));
         let [via] = layout.vias.as_slice() else {
             panic!("one via, not {}", layout.vias.len());
         };
         let names: Vec<&str> = via.layers.iter().map(|l| l.name.as_str()).collect();
         assert_eq!((via.kind.as_str(), names), (kind, on.to_vec()));
-        assert_eq!((via.cover.filled, via.cover.tented_front), (Some(true), None));
+        assert_eq!(
+            (via.cover.filled, via.cover.tented_front),
+            (Some(true), None)
+        );
         assert!(layout.states.has(BoardData::ViaFill));
     }
 }
@@ -411,7 +502,9 @@ fn slots() {
         <PinRef componentRef="J1" pin="1"/></Pad></Set>"#;
     let part = r#"<Component refDes="J1" packageRef="J" layerRef="TOP"><Location x="5" y="5"/></Component>"#;
     let read = |slot: &str| {
-        let slot = format!(r#"<Set net="A"><SlotCavity name="S" platingStatus="PLATED">{slot}</SlotCavity></Set>"#);
+        let slot = format!(
+            r#"<Set net="A"><SlotCavity name="S" platingStatus="PLATED">{slot}</SlotCavity></Set>"#
+        );
         let step = [
             part.to_owned(),
             feature("TOP", pad),
@@ -423,8 +516,15 @@ fn slots() {
     for slot in [outline.as_str(), turned, placed.as_str()] {
         let layout = read(slot);
         let found = super::tests::pad(&layout, "J1", "1");
-        assert_eq!((found.kind.as_str(), found.at), ("thru_hole", Pt::new(5 * MM, -5 * MM)));
-        assert_eq!((found.size, found.drill), (Pt::new(3 * MM, 2 * MM), Some(Pt::new(2 * MM, MM))), "{slot}");
+        assert_eq!(
+            (found.kind.as_str(), found.at),
+            ("thru_hole", Pt::new(5 * MM, -5 * MM))
+        );
+        assert_eq!(
+            (found.size, found.drill),
+            (Pt::new(3 * MM, 2 * MM), Some(Pt::new(2 * MM, MM))),
+            "{slot}"
+        );
         assert!(layout.states.has(BoardData::Drills));
     }
     // Without a place the slot could be anywhere
@@ -436,7 +536,9 @@ fn slots() {
 #[test]
 fn the_first_revision() {
     let pad = |layer: &str| {
-        format!(r#"<LayerPad layerRef="{layer}"><Location x="5" y="5"/><Circle diameter="0.8"/></LayerPad>"#)
+        format!(
+            r#"<LayerPad layerRef="{layer}"><Location x="5" y="5"/><Circle diameter="0.8"/></LayerPad>"#
+        )
     };
     let hole = r#"<LayerHole name="H" diameter="0.3" platingStatus="PLATED" x="5" y="5"><Span fromLayer="TOP" toLayer="BOT"/></LayerHole>"#;
     let cad = format!(
@@ -449,7 +551,10 @@ fn the_first_revision() {
     let [via] = layout.vias.as_slice() else {
         panic!("one via, not {}", layout.vias.len());
     };
-    assert_eq!((via.size, via.drill, via.net_name.as_deref()), (800_000, 300_000, Some("GND")));
+    assert_eq!(
+        (via.size, via.drill, via.net_name.as_deref()),
+        (800_000, 300_000, Some("GND"))
+    );
 }
 
 /// A name that the list of nets lacks stands for a pin without a connection
@@ -463,7 +568,11 @@ fn nets_that_the_list_lacks_are_none() {
     let list = r#"<LogicalNet name="GND"/>"#;
     let top = feature("TOP", &(set("GND", 1) + &set("Unused_1", 2)));
     let layout = layout(&board(&layers(), &(list.to_owned() + &top)));
-    let nets: Vec<Option<&str>> = layout.tracks.iter().map(|t| t.net_name.as_deref()).collect();
+    let nets: Vec<Option<&str>> = layout
+        .tracks
+        .iter()
+        .map(|t| t.net_name.as_deref())
+        .collect();
     assert_eq!(nets, [Some("GND"), None]);
     assert_eq!(layout.net_names, ["GND"]);
 }
@@ -472,14 +581,18 @@ fn nets_that_the_list_lacks_are_none() {
 #[test]
 fn a_pad_without_its_part() {
     let pad = r#"<Set net="A"><Pad><Location x="5" y="5"/><Circle diameter="2"/><PinRef componentRef="J1" pin="1"/></Pad></Set>"#;
-    let hole = r#"<Set net="A"><Hole name="H" diameter="1" platingStatus="PLATED" x="5" y="5"/></Set>"#;
+    let hole =
+        r#"<Set net="A"><Hole name="H" diameter="1" platingStatus="PLATED" x="5" y="5"/></Set>"#;
     let step = feature("TOP", pad) + &feature("BOT", pad) + &feature("DR", hole);
     let layout = layout(&board(&layers(), &step));
     assert!(layout.vias.is_empty());
     let [pad] = layout.pads.as_slice() else {
         panic!("one pad, not {}", layout.pads.len());
     };
-    assert_eq!((pad.kind.as_str(), pad.net_name.as_deref()), ("thru_hole", Some("A")));
+    assert_eq!(
+        (pad.kind.as_str(), pad.net_name.as_deref()),
+        ("thru_hole", Some("A"))
+    );
     assert!(!layout.states.has(BoardData::Pads) && !layout.states.has(BoardData::Positions));
 }
 
@@ -491,10 +604,18 @@ fn the_step_of_the_board() {
         r#"{}<Step name="panel">{edge}<StepRepeat stepRef="one" x="0" y="0" nx="2" ny="1"/></Step><Step name="other">{edge}</Step><Step name="one">{edge}</Step>"#,
         layers()
     );
-    for (content, wanted) in [(r#"<StepRef name="one"/>"#, "one"), (r#"<StepRef name="panel"/>"#, "other")] {
+    for (content, wanted) in [
+        (r#"<StepRef name="one"/>"#, "one"),
+        (r#"<StepRef name="panel"/>"#, "other"),
+    ] {
         let imported = import(&document("MILLIMETER", content, &cad, "")).unwrap();
         assert_eq!(imported.design.boards[0].name, wanted);
-        assert!(imported.notes.iter().any(|n| n.message.contains("several steps")));
+        assert!(
+            imported
+                .notes
+                .iter()
+                .any(|n| n.message.contains("several steps"))
+        );
     }
 }
 
@@ -508,7 +629,10 @@ fn a_stackup_alone_and_no_board() {
         let layers = layers() + &layer("D1", "DIELCORE", "INTERNAL");
         layout(&document("MILLIMETER", "", &(layers + &stackup), ""))
     };
-    assert_eq!(stackup(r#"thickness="1.5""#).states, Stated::of(&[BoardData::Stackup]));
+    assert_eq!(
+        stackup(r#"thickness="1.5""#).states,
+        Stated::of(&[BoardData::Stackup])
+    );
     assert_eq!(stackup("").states, Stated::default());
     for text in [
         r#"<IPC-2581 revision="C"/>"#.to_owned(),
@@ -518,7 +642,10 @@ fn a_stackup_alone_and_no_board() {
         assert!(error.contains("IPC-2581 without a board"), "{error}");
     }
     for text in ["<IPC-2581><Content>", "<IPC-2581></Content>", "<svg/>"] {
-        assert!(matches!(import(text), Err(ImportError::Invalid { .. })), "{text}");
+        assert!(
+            matches!(import(text), Err(ImportError::Invalid { .. })),
+            "{text}"
+        );
     }
     let none = MemFiles::default();
     let missing = Ipc2581Importer.import(&Source::new("x.xml", &none), &ImportOptions::default());

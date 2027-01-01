@@ -248,8 +248,8 @@ impl Gaps {
 
 /// What is left of a piece; `None` when that is nothing
 fn cut(from: Piece, taken: Vec<Piece>) -> Option<Symbol> {
-    let strokes = [(vec![from], false), (taken, true)]
-        .map(|(pieces, is_taken)| Stroke { pieces, is_taken });
+    let strokes =
+        [(vec![from], false), (taken, true)].map(|(pieces, is_taken)| Stroke { pieces, is_taken });
     let islands = painted(&strokes, &mut Work::new()).ok()?;
     (!islands.is_empty()).then(|| Symbol::Drawn(islands.into_iter().map(filled).collect()))
 }
@@ -334,7 +334,12 @@ mod tests {
         let ring = PI / 4.0 * (200.0_f64.powi(2) - 100.0_f64.powi(2));
         let cases: [(&str, &[f64], usize, f64); 9] = [
             ("donut_sr", &[200.0, 100.0], 1, 40_000.0 - PI * 2_500.0),
-            ("donut_o", &[300.0, 100.0, 20.0], 1, 8_000.0 + PI / 4.0 * 6_400.0),
+            (
+                "donut_o",
+                &[300.0, 100.0, 20.0],
+                1,
+                8_000.0 + PI / 4.0 * 6_400.0,
+            ),
             ("bfr", &[200.0], 2, PI * 5_000.0),
             ("bfs", &[200.0], 2, 20_000.0),
             ("oval_h", &[300.0, 100.0], 1, 25_000.0 + PI * 1_250.0),
@@ -347,7 +352,10 @@ mod tests {
         for (prefix, numbers, count, wanted) in cases {
             let (pieces, got) = area(&of(prefix, numbers));
             assert_eq!(pieces, count, "{prefix}");
-            assert!((got - wanted).abs() < wanted * 0.02, "{prefix}: {got} {wanted}");
+            assert!(
+                (got - wanted).abs() < wanted * 0.02,
+                "{prefix}: {got} {wanted}"
+            );
         }
     }
 
@@ -372,7 +380,11 @@ mod tests {
             let three = of(name, &[200.0, 150.0, 30.0, 3.0, 10.0]);
             let at = |degrees: f64| {
                 let (sin, cos) = degrees.to_radians().sin_cos();
-                has(&three, (88.0 * cos).round() as i64, (-88.0 * sin).round() as i64)
+                has(
+                    &three,
+                    (88.0 * cos).round() as i64,
+                    (-88.0 * sin).round() as i64,
+                )
             };
             assert!(!at(30.0) && !at(150.0) && !at(270.0), "{name}");
             assert!(at(90.0) && at(210.0) && at(330.0), "{name}");
@@ -385,7 +397,10 @@ mod tests {
         assert_eq!(area(&level), (4, 60_000.0 - 260.0 * 160.0 - 800.0));
         assert!(!has(&level, 140, 0) && has(&level, 140, 20));
         // Through the corner or at 45 degrees: the specification does not say
-        assert_eq!(of("rc_ths", &[300.0, 200.0, 45.0, 4.0, 10.0, 20.0]), Symbol::Unknown);
+        assert_eq!(
+            of("rc_ths", &[300.0, 200.0, 45.0, 4.0, 10.0, 20.0]),
+            Symbol::Unknown
+        );
         let oval = of("o_ths", &[300.0, 200.0, 90.0, 2.0, 10.0, 20.0]);
         assert!(!has(&oval, 0, 90) && !has(&oval, 0, -90) && has(&oval, 140, 0));
     }
@@ -394,7 +409,9 @@ mod tests {
     fn a_pack_of_pads() {
         let pack = of("dpack", &[100.0, 100.0, 20.0, 10.0, 3.0, 2.0]);
         assert_eq!(area(&pack), (6, 6.0 * 20.0 * 45.0));
-        assert!(has(&pack, -45, 45) && has(&pack, 0, 45) && !has(&pack, 20, 45) && !has(&pack, 0, 0));
+        assert!(
+            has(&pack, -45, 45) && has(&pack, 0, 45) && !has(&pack, 20, 45) && !has(&pack, 0, 0)
+        );
     }
 
     #[test]

@@ -181,7 +181,8 @@ impl Joined {
         let first = self.corners.len();
         let count = corners.len();
         self.corners.extend(corners);
-        self.next.extend((0..count).map(|i| first + (i + 1) % count));
+        self.next
+            .extend((0..count).map(|i| first + (i + 1) % count));
         for corner in first..first + count {
             self.edge(corner);
         }
@@ -302,7 +303,8 @@ mod tests {
         let mut corners = Vec::new();
         quarter(true).corners(&mut corners);
         assert_eq!(corners.last(), Some(&P::new(0.0, 1e6)));
-        let sag = |a: P, b: P| 1e6 - P::new((a.x + b.x) / 2.0, (a.y + b.y) / 2.0).distance(P::default());
+        let sag =
+            |a: P, b: P| 1e6 - P::new((a.x + b.x) / 2.0, (a.y + b.y) / 2.0).distance(P::default());
         assert!(corners.windows(2).all(|p| sag(p[0], p[1]) <= SAG_NM * 1.01));
     }
 

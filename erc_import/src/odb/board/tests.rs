@@ -61,12 +61,24 @@ impl Sample {
             "$0 rect40x60\n$1 r24\n$2 r10\nP 1 1 0 P 0 0\nP 1.1 1 0 P 0 0\nP 1.5 1.5 1 P 0 0\nL 1.1 1 1.5 1.5 2 P 0\n",
         );
         out.layer("gnd/features", "$0 r24\nP 1.5 1.5 0 P 0 0\n");
-        out.layer("bot/features", "$0 r24\n$1 rect40x60\nP 1.5 1.5 0 P 0 0\nP 2 1 1 P 0 1\n");
-        out.layer("smt/features", "$0 rect44x64\nP 1 1 0 P 0 0\nP 1.1 1 0 P 0 0\n");
+        out.layer(
+            "bot/features",
+            "$0 r24\n$1 rect40x60\nP 1.5 1.5 0 P 0 0\nP 2 1 1 P 0 1\n",
+        );
+        out.layer(
+            "smt/features",
+            "$0 rect44x64\nP 1 1 0 P 0 0\nP 1.1 1 0 P 0 0\n",
+        );
         out.layer("smb/features", "$0 rect44x64\nP 2 1 0 P 0 1\n");
-        out.layer("spt/features", "$0 rect40x60\nP 1 1 0 P 0 0\nP 1.1 1 0 P 0 0\n");
+        out.layer(
+            "spt/features",
+            "$0 rect40x60\nP 1 1 0 P 0 0\nP 1.1 1 0 P 0 0\n",
+        );
         out.layer("spb/features", "$0 rect40x60\nP 2 1 0 P 0 1\n");
-        out.layer("d_1_3/features", "@0 .drill\n$0 r12\nP 1.5 1.5 0 P 0 0;0=2\n");
+        out.layer(
+            "d_1_3/features",
+            "@0 .drill\n$0 r12\nP 1.5 1.5 0 P 0 0;0=2\n",
+        );
         out
     }
 
@@ -164,9 +176,22 @@ fn parts_with_their_side_and_angle() {
 
     // At another angle the two sides differ: the top turns against the sign, the bottom with it and half a turn
     let mut turned = Sample::new();
-    turned.change(&format!("{LAYERS}/comp_+_top/components"), "1 90 N", "1 30 N");
-    turned.change(&format!("{LAYERS}/comp_+_bot/components"), "1 90 M", "1 30 M");
-    let angles: Vec<f64> = turned.layout().footprints.iter().map(|f| f.rotation).collect();
+    turned.change(
+        &format!("{LAYERS}/comp_+_top/components"),
+        "1 90 N",
+        "1 30 N",
+    );
+    turned.change(
+        &format!("{LAYERS}/comp_+_bot/components"),
+        "1 90 M",
+        "1 30 M",
+    );
+    let angles: Vec<f64> = turned
+        .layout()
+        .footprints
+        .iter()
+        .map(|f| f.rotation)
+        .collect();
     assert_eq!(angles, [330.0, 210.0]);
 }
 
@@ -176,17 +201,26 @@ fn pads_by_their_place() {
     let board = Sample::new().layout();
     assert_eq!(board.pads.len(), 3);
     let pad = &board.pads[0];
-    assert_eq!((pad.number.as_str(), pad.net_name.as_deref()), ("1", Some("GND")));
+    assert_eq!(
+        (pad.number.as_str(), pad.net_name.as_deref()),
+        ("1", Some("GND"))
+    );
     assert_eq!((pad.shape.as_str(), pad.kind.as_str()), ("rect", "smd"));
     assert_eq!((pad.at, pad.rotation), (Pt::new(INCH, -INCH), 0.0));
     assert_eq!(pad.size, Pt::new(40 * MIL, 60 * MIL));
     assert_eq!(pad.solder_mask_margin, Some(2 * MIL));
     assert_eq!(pad.solder_paste_margin, Some(0));
-    assert_eq!(roles(&pad.layers), ["paste:front", "mask:front", "copper:front"]);
+    assert_eq!(
+        roles(&pad.layers),
+        ["paste:front", "mask:front", "copper:front"]
+    );
     // A quarter clockwise, on the bottom
     let pad = &board.pads[2];
     assert_eq!((pad.number.as_str(), pad.rotation), ("A", 270.0));
-    assert_eq!(roles(&pad.layers), ["copper:back", "mask:back", "paste:back"]);
+    assert_eq!(
+        roles(&pad.layers),
+        ["copper:back", "mask:back", "paste:back"]
+    );
 }
 
 #[test]
@@ -235,9 +269,17 @@ fn vias_with_their_span() {
     };
     assert_eq!((through.drill, through.size), (12 * MIL, 24 * MIL));
     assert_eq!(through.at, Pt::new(INCH * 3 / 2, -INCH * 3 / 2));
-    let ends = |via: &Via| via.layers.iter().map(|l| l.role.dumped()).collect::<Vec<_>>();
+    let ends = |via: &Via| {
+        via.layers
+            .iter()
+            .map(|l| l.role.dumped())
+            .collect::<Vec<_>>()
+    };
     assert_eq!(ends(through), ["copper:front", "copper:back"]);
-    assert_eq!((through.kind.as_str(), blind.kind.as_str()), ("through", "blind"));
+    assert_eq!(
+        (through.kind.as_str(), blind.kind.as_str()),
+        ("through", "blind")
+    );
     assert_eq!(ends(blind), ["copper:front", "copper:1"]);
     assert_eq!((blind.drill, blind.size), (8 * MIL, 20 * MIL));
     let tented = |via: &Via| (via.cover.tented_front, via.cover.tented_back);
@@ -292,14 +334,21 @@ fn a_hole_at_a_pin_is_that_of_its_pad() {
     job.add("d_1_3/features", "P 2 1 0 P 0 0;0=0\n");
     let board = job.layout();
     let pad = &board.pads[2];
-    assert_eq!((pad.kind.as_str(), pad.drill), ("thru_hole", Some(Pt::new(12 * MIL, 12 * MIL))));
+    assert_eq!(
+        (pad.kind.as_str(), pad.drill),
+        ("thru_hole", Some(Pt::new(12 * MIL, 12 * MIL)))
+    );
     assert_eq!(board.vias.len(), 1);
 }
 
 #[test]
 fn a_drill_from_a_layer_that_is_not_there() {
     let mut job = Sample::new();
-    job.change("matrix/matrix", "START_NAME=TOP\n END_NAME=GND", "START_NAME=LOST\n END_NAME=GND");
+    job.change(
+        "matrix/matrix",
+        "START_NAME=TOP\n END_NAME=GND",
+        "START_NAME=LOST\n END_NAME=GND",
+    );
     job.add("d_1_2/features", "$0 r8\nP 0.5 0.5 0 P 0 0\n");
     let board = job.layout();
     assert_eq!(board.vias.len(), 1);
@@ -369,10 +418,19 @@ fn a_pad_that_is_cut_leaves_the_copper_unstated() {
     let board = job.layout();
     assert!(!board.states.has(BoardData::Fills) && !board.states.has(BoardData::Copper));
     let notes = job.notes();
-    assert!(notes.iter().any(|n| n.starts_with("layer GND: 1 pads or tracks")), "{notes:?}");
+    assert!(
+        notes
+            .iter()
+            .any(|n| n.starts_with("layer GND: 1 pads or tracks")),
+        "{notes:?}"
+    );
 }
 
-const NEGATIVE: [&str; 3] = ["matrix/matrix", "NAME=GND\n}", "NAME=GND\n POLARITY=NEGATIVE\n}"];
+const NEGATIVE: [&str; 3] = [
+    "matrix/matrix",
+    "NAME=GND\n}",
+    "NAME=GND\n POLARITY=NEGATIVE\n}",
+];
 
 /// The plane is the board less the clearance of the via and the thermal of the pin, whose net it has
 #[test]
@@ -404,14 +462,23 @@ fn a_negative_layer_that_is_not_known() {
         let notes = job.notes();
         let told = "layer GND: a negative layer whose copper is not known: ";
         let mut told = notes.iter().filter_map(|n| n.strip_prefix(told));
-        told.next().unwrap_or_else(|| panic!("{notes:?}")).to_owned()
+        told.next()
+            .unwrap_or_else(|| panic!("{notes:?}"))
+            .to_owned()
     };
     // Both pins of R1 go through the plane without a clearance
     let mut job = Sample::new();
     job.change(path, from, to);
-    job.change("steps/pcb/eda/data", "PIN 1 S 0 0 0 E S\nPIN 2 S", "PIN 1 T 0 0 0 E S\nPIN 2 T");
+    job.change(
+        "steps/pcb/eda/data",
+        "PIN 1 S 0 0 0 E S\nPIN 2 S",
+        "PIN 1 T 0 0 0 E S\nPIN 2 T",
+    );
     job.add("d_1_3/features", "P 1 1 0 P 0 0;0=0\nP 1.1 1 0 P 0 0;0=0\n");
-    assert_eq!(why(&job), "one piece of its copper joins several nets (GND, SIG)");
+    assert_eq!(
+        why(&job),
+        "one piece of its copper joins several nets (GND, SIG)"
+    );
 
     let mut job = Sample::new();
     job.change(path, from, to);
@@ -421,18 +488,28 @@ fn a_negative_layer_that_is_not_known() {
     let mut job = Sample::new();
     job.change(path, from, to);
     job.set("steps/pcb/profile", "");
-    assert_eq!(why(&job), "the step has no outline to take its features from");
+    assert_eq!(
+        why(&job),
+        "the step has no outline to take its features from"
+    );
 }
 
 /// A symbol that is not known is never taken for a pad without copper
 #[test]
 fn a_symbol_that_is_not_known() {
     let mut job = Sample::new();
-    job.change(&format!("{LAYERS}/top/features"), "$0 rect40x60", "$0 odd_shape");
+    job.change(
+        &format!("{LAYERS}/top/features"),
+        "$0 rect40x60",
+        "$0 odd_shape",
+    );
     let board = job.layout();
     assert!(!board.states.has(BoardData::Pads) && board.states.has(BoardData::Positions));
     let notes = job.notes();
-    assert!(notes.iter().any(|n| n.starts_with("symbol odd_shape")), "{notes:?}");
+    assert!(
+        notes.iter().any(|n| n.starts_with("symbol odd_shape")),
+        "{notes:?}"
+    );
 
     let mut job = Sample::new();
     job.change(&format!("{LAYERS}/top/features"), "$2 r10", "$2 odd_shape");
@@ -464,10 +541,20 @@ fn layers_that_are_not_in_the_job() {
     }
     job.0.remove("steps/pcb/profile");
     let states = job.layout().states;
-    for data in [BoardData::Mask, BoardData::Paste, BoardData::Outline, BoardData::Stackup] {
+    for data in [
+        BoardData::Mask,
+        BoardData::Paste,
+        BoardData::Outline,
+        BoardData::Stackup,
+    ] {
         assert!(!states.has(data), "{data:?}");
     }
-    for data in [BoardData::Positions, BoardData::Pads, BoardData::Copper, BoardData::Nets] {
+    for data in [
+        BoardData::Positions,
+        BoardData::Pads,
+        BoardData::Copper,
+        BoardData::Nets,
+    ] {
         assert!(states.has(data), "{data:?}");
     }
 
@@ -493,7 +580,10 @@ fn arcs_of_tracks_and_of_the_edge() {
         (p.x as f64 - x).hypot(p.y as f64 - y) < 2_000.0
     };
     let eighth = 0.5_f64.sqrt();
-    assert!(near(arc.mid.unwrap(), 1.0 - eighth, -1.0 - eighth), "{arc:?}");
+    assert!(
+        near(arc.mid.unwrap(), 1.0 - eighth, -1.0 - eighth),
+        "{arc:?}"
+    );
     let arcs: Vec<[Pt; 3]> = board
         .outline()
         .filter_map(|s| match s.geom {
@@ -504,7 +594,10 @@ fn arcs_of_tracks_and_of_the_edge() {
     // The top edge, and the round cutout in two halves
     assert_eq!(arcs.len(), 3);
     assert!(near(arcs[0][1], 1.0, -3.0), "{arcs:?}");
-    assert!(near(arcs[1][1], 1.0, -0.5) && near(arcs[2][1], 1.0, -1.5), "{arcs:?}");
+    assert!(
+        near(arcs[1][1], 1.0, -0.5) && near(arcs[2][1], 1.0, -1.5),
+        "{arcs:?}"
+    );
     assert_eq!(board.outline().count(), 6);
     assert!(board.states.has(BoardData::Outline));
 }
@@ -512,7 +605,11 @@ fn arcs_of_tracks_and_of_the_edge() {
 #[test]
 fn a_panel_gives_its_board_once() {
     let mut job = Sample::new();
-    job.change("matrix/matrix", "STEP {", "STEP {\n COL=2\n NAME=PANEL\n}\nSTEP {");
+    job.change(
+        "matrix/matrix",
+        "STEP {",
+        "STEP {\n COL=2\n NAME=PANEL\n}\nSTEP {",
+    );
     job.set(
         "steps/panel/stephdr",
         "STEP-REPEAT {\n NAME=PCB\n X=0\n Y=0\n DX=4\n DY=3\n NX=3\n NY=2\n}\n",
@@ -533,7 +630,9 @@ fn members_packed_with_compress() {
     let packed = super::read(&files, "", "job.zip").unwrap();
     assert_eq!(layout(packed), job.layout());
 
-    files.0.insert(format!("{path}.Z"), b"no such file".to_vec());
+    files
+        .0
+        .insert(format!("{path}.Z"), b"no such file".to_vec());
     let error = super::read(&files, "", "job.zip").unwrap_err().to_string();
     assert!(error.contains("layers/TOP/features"), "{error}");
 }
@@ -546,7 +645,11 @@ fn what_is_no_job() {
     };
     let mut job = Sample::new();
     job.set("matrix/matrix", "STEP {\n NAME=PCB\n}\n");
-    assert!(error(&job).contains("the matrix lists no layers"), "{}", error(&job));
+    assert!(
+        error(&job).contains("the matrix lists no layers"),
+        "{}",
+        error(&job)
+    );
     let matrix = row(1, "SIGNAL", "TOP", "");
     job.set("matrix/matrix", &matrix);
     assert!(error(&job).contains("the matrix lists no step"));
@@ -559,9 +662,27 @@ fn what_is_no_job() {
 fn broken_files_never_panic() {
     let mut whole = Sample::new();
     whole.add("gnd/features", SQUARE_WITH_HOLE);
-    whole.add("top/features", "A 0 1 1 2 1 1 2 P 0 Y\nA 0 1 0 1 1 1 2 P 0 N\n");
-    whole.change("steps/pcb/eda/data", "NET SIG\n", "SNT TOP T 0 0\nFID C 0 0\nNET SIG\n");
-    let words = ["-1", "99999999999999999999", "1e300", "NaN", "é", ";", "'", "{", "N", ""];
+    whole.add(
+        "top/features",
+        "A 0 1 1 2 1 1 2 P 0 Y\nA 0 1 0 1 1 1 2 P 0 N\n",
+    );
+    whole.change(
+        "steps/pcb/eda/data",
+        "NET SIG\n",
+        "SNT TOP T 0 0\nFID C 0 0\nNET SIG\n",
+    );
+    let words = [
+        "-1",
+        "99999999999999999999",
+        "1e300",
+        "NaN",
+        "é",
+        ";",
+        "'",
+        "{",
+        "N",
+        "",
+    ];
     for (path, text) in whole.0.clone() {
         let lines: Vec<&str> = text.lines().collect();
         let mut broken = Vec::new();

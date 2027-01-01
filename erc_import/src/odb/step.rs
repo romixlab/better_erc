@@ -44,8 +44,7 @@ pub(super) fn board(
         steps.push(Step {
             name,
             repeats: header.arrays("STEP-REPEAT").filter_map(repeat).collect(),
-            has_parts: layers
-                .any(|r| job.has(&["steps", name, "layers", &r.name, "components"])),
+            has_parts: layers.any(|r| job.has(&["steps", name, "layers", &r.name, "components"])),
             has_nets: job.has(&["steps", name, "eda", "data"]),
         });
     }
@@ -86,8 +85,7 @@ mod tests {
 
     #[test]
     fn a_panel_is_not_the_board() {
-        let panel =
-            "UNITS=MM\nSTEP-REPEAT {\nNAME=PCB\nX=1\nY=1\nDX=50\nDY=40\nNX=3\nNY=2\nANGLE=0\nFLIP=NO\nMIRROR=NO\n}\n";
+        let panel = "UNITS=MM\nSTEP-REPEAT {\nNAME=PCB\nX=1\nY=1\nDX=50\nDY=40\nNX=3\nNY=2\nANGLE=0\nFLIP=NO\nMIRROR=NO\n}\n";
         let files = MemFiles::default()
             .with("steps/panel/stephdr", panel)
             .with("steps/orig/eda/data", "")

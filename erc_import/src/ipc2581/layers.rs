@@ -104,7 +104,10 @@ impl<'d> Layers<'d> {
         notes: &mut Notes,
     ) -> Layers<'d> {
         let old = cad.child("LayerDesc");
-        let under = |name: &'static str| cad.all(name).chain(old.into_iter().flat_map(move |o| o.all(name)));
+        let under = |name: &'static str| {
+            cad.all(name)
+                .chain(old.into_iter().flat_map(move |o| o.all(name)))
+        };
         let mut nodes: Vec<Node<'d>> = Vec::new();
         let mut by_name = BTreeMap::new();
         for node in under("Layer") {
@@ -113,7 +116,11 @@ impl<'d> Layers<'d> {
                 continue;
             };
             if nodes.len() >= LAYERS_MAX {
-                notes.invalid(file, "Layer", format!("more than {LAYERS_MAX} layers; the rest is not read"));
+                notes.invalid(
+                    file,
+                    "Layer",
+                    format!("more than {LAYERS_MAX} layers; the rest is not read"),
+                );
                 break;
             }
             if by_name.contains_key(name) {
@@ -143,7 +150,10 @@ impl<'d> Layers<'d> {
                 l.layer.kind(),
                 LayerKind::Copper | LayerKind::Outline | LayerKind::Other
             );
-            if kind(&function(l.node)) != LayerKind::Other && !is_sided && l.layer.role == LayerRole::Other {
+            if kind(&function(l.node)) != LayerKind::Other
+                && !is_sided
+                && l.layer.role == LayerRole::Other
+            {
                 let text = "a layer of this function needs a side; it is read as a drawing";
                 notes.invalid(file, &l.layer.name, text);
             }
@@ -196,10 +206,7 @@ impl<'d> Layers<'d> {
 
     /// Whether a layer is for holes
     pub fn is_drilled(&self, layer: usize) -> bool {
-        matches!(
-            function(self.all[layer].node).as_str(),
-            "DRILL" | "ROUT"
-        )
+        matches!(function(self.all[layer].node).as_str(), "DRILL" | "ROUT")
     }
 
     /// The layers of this role
@@ -368,11 +375,7 @@ fn stacked(lines: &[Node<'_>], nodes: &[Node<'_>], by_name: &BTreeMap<&str, usiz
 }
 
 /// Whether the stackup begins at the bottom of the board
-fn is_upside_down(
-    lines: &[Node<'_>],
-    nodes: &[Node<'_>],
-    by_name: &BTreeMap<&str, usize>,
-) -> bool {
+fn is_upside_down(lines: &[Node<'_>], nodes: &[Node<'_>], by_name: &BTreeMap<&str, usize>) -> bool {
     let copper = stacked(lines, nodes, by_name);
     let side_of = |i: Option<&usize>| i.and_then(|i| side(nodes[*i]));
     copper.len() > 1
@@ -457,7 +460,9 @@ mod tests {
     }
 
     fn layer(name: &str, function: &str, side: &str) -> String {
-        format!(r#"<Layer name="{name}" layerFunction="{function}" side="{side}" polarity="POSITIVE"/>"#)
+        format!(
+            r#"<Layer name="{name}" layerFunction="{function}" side="{side}" polarity="POSITIVE"/>"#
+        )
     }
 
     fn stack(lines: &[(&str, f64)]) -> String {
@@ -484,7 +489,13 @@ mod tests {
             layer("NOTE", "DOCUMENT", "TOP"),
             layer("SM", "SOLDERMASK", "NONE"),
         ];
-        let down = [("TOP", 0.035), ("SIG", 0.0), ("D1", 1.0), ("PWR", 0.035), ("BOT", 0.035)];
+        let down = [
+            ("TOP", 0.035),
+            ("SIG", 0.0),
+            ("D1", 1.0),
+            ("PWR", 0.035),
+            ("BOT", 0.035),
+        ];
         let mut up = down;
         up.reverse();
         for order in [down, up] {
@@ -505,7 +516,10 @@ mod tests {
             assert_eq!(roles, wanted);
             let names: Vec<&str> = stackup.iter().map(|l| l.name.as_str()).collect();
             assert_eq!(names, ["TOP", "SIG", "D1", "PWR", "BOT"]);
-            assert_eq!((stackup[1].thickness, stackup[2].thickness), (None, Some(1_000_000)));
+            assert_eq!(
+                (stackup[1].thickness, stackup[2].thickness),
+                (None, Some(1_000_000))
+            );
             assert_eq!(thickness, None, "one layer has no thickness");
         }
     }
@@ -519,18 +533,28 @@ mod tests {
             <StackupLayer layerOrGroupRef="A" materialType="COPPER" thickness="0.04"/>
             <StackupLayer layerOrGroupRef="X" materialType="FR-4" thickness="1.5"/>
             <StackupLayer layerOrGroupRef="B" materialType="COPPER" thickness="0.04"/></StackupGroup></Stackup>"#;
-        let (roles, stackup, thickness) = read(&format!("<LayerDesc>{layers}{stackup}</LayerDesc>"), "");
+        let (roles, stackup, thickness) =
+            read(&format!("<LayerDesc>{layers}{stackup}</LayerDesc>"), "");
         assert_eq!(roles, ["A copper:front", "B copper:back"]);
         let roles: Vec<StackupRole> = stackup.iter().map(|l| l.role).collect();
         let copper = |side| StackupRole::Layer(LayerRole::on(LayerKind::Copper, side));
-        assert_eq!(roles, [copper(Side::Front), StackupRole::Dielectric, copper(Side::Back)]);
+        assert_eq!(
+            roles,
+            [
+                copper(Side::Front),
+                StackupRole::Dielectric,
+                copper(Side::Back)
+            ]
+        );
         assert_eq!(stackup[1].material.as_deref(), Some("FR-4"));
         assert_eq!(thickness, Some(1_580_000));
     }
 
     #[test]
     fn material_from_the_specifications_and_groups_in_groups() {
-        let layers = layer("A", "SIGNAL", "TOP") + &layer("D", "DIELPREG", "INTERNAL") + &layer("B", "SIGNAL", "BOTTOM");
+        let layers = layer("A", "SIGNAL", "TOP")
+            + &layer("D", "DIELPREG", "INTERNAL")
+            + &layer("B", "SIGNAL", "BOTTOM");
         let stackup = r#"<Stackup overallThickness="0.3"><StackupGroup name="ALL">
             <StackupLayer layerOrGroupRef="B" sequence="3"/><StackupLayer layerOrGroupRef="G" sequence="2"/>
             <StackupLayer layerOrGroupRef="A" sequence="1"/></StackupGroup>
@@ -540,15 +564,26 @@ mod tests {
         let (_, stackup, thickness) = read(&(layers + stackup), specs);
         let names: Vec<&str> = stackup.iter().map(|l| l.name.as_str()).collect();
         assert_eq!(names, ["A", "D", "B"]);
-        assert_eq!((stackup[1].material.as_deref(), stackup[1].epsilon_r), (Some("1080"), Some(4.1)));
-        assert_eq!((stackup[1].kind.as_str(), thickness), ("prepreg", Some(300_000)));
+        assert_eq!(
+            (stackup[1].material.as_deref(), stackup[1].epsilon_r),
+            (Some("1080"), Some(4.1))
+        );
+        assert_eq!(
+            (stackup[1].kind.as_str(), thickness),
+            ("prepreg", Some(300_000))
+        );
     }
 
     /// Without a stackup the sides give the outer layers; a single layer on the back stays there
     #[test]
     fn copper_without_a_stackup() {
-        let layers = layer("B", "SIGNAL", "BOTTOM") + &layer("I", "SIGNAL", "INTERNAL") + &layer("A", "SIGNAL", "TOP");
-        assert_eq!(read(&layers, "").0, ["B copper:back", "I copper:1", "A copper:front"]);
+        let layers = layer("B", "SIGNAL", "BOTTOM")
+            + &layer("I", "SIGNAL", "INTERNAL")
+            + &layer("A", "SIGNAL", "TOP");
+        assert_eq!(
+            read(&layers, "").0,
+            ["B copper:back", "I copper:1", "A copper:front"]
+        );
         let one = layer("B", "SIGNAL", "BOTTOM");
         assert_eq!(read(&one, "").0, ["B copper:back"]);
     }

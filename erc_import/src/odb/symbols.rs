@@ -422,10 +422,12 @@ fn standard(name: &str, units: Units) -> Option<Symbol> {
         ) => {
             let numbers = of.parts.iter().take(sizes.len());
             let written = numbers.map_while(|(_, number)| number.parse().ok());
-            let last = more.iter().map(|(letters, number)| match letters.is_empty() {
-                true => *number,
-                false => *letters,
-            });
+            let last = more
+                .iter()
+                .map(|(letters, number)| match letters.is_empty() {
+                    true => *number,
+                    false => *letters,
+                });
             let (written, last): (Vec<f64>, Vec<&str>) = (written.collect(), last.collect());
             gapped::standard(of.prefix, &sizes, &written, &last)
         }
@@ -670,8 +672,15 @@ mod tests {
         );
         assert_eq!(mm("null10"), Some(Symbol::Nothing));
         assert!(matches!(mm("thr100x80x45x4x10"), Some(Symbol::Drawn(_))));
-        assert!(matches!(mm("oblong_ths120x80x0x4x10x5xs"), Some(Symbol::Drawn(_))));
-        for name in ["oblong_ths120x80x0x4x10x5xr", "donut_s100x80xr5", "dshape100x50x20"] {
+        assert!(matches!(
+            mm("oblong_ths120x80x0x4x10x5xs"),
+            Some(Symbol::Drawn(_))
+        ));
+        for name in [
+            "oblong_ths120x80x0x4x10x5xr",
+            "donut_s100x80xr5",
+            "dshape100x50x20",
+        ] {
             assert_eq!(mm(name), Some(Symbol::Unknown), "{name}");
         }
     }
@@ -680,7 +689,16 @@ mod tests {
     #[test]
     fn names_of_other_symbols() {
         for name in [
-            "rect", "r", "rabbit2", "rect10", "r10x20", "s5xq3", "rect10x20xr5x9", "", "r-5", "é1",
+            "rect",
+            "r",
+            "rabbit2",
+            "rect10",
+            "r10x20",
+            "s5xq3",
+            "rect10x20xr5x9",
+            "",
+            "r-5",
+            "é1",
         ] {
             assert_eq!(mm(name), None, "{name}");
         }
@@ -722,7 +740,10 @@ mod tests {
             ("donut_rc200x100x20", 20_000.0 - 160.0 * 60.0),
         ] {
             let got = area(&mm(name).unwrap());
-            assert!((got - wanted).abs() < wanted * 0.01, "{name}: {got} {wanted}");
+            assert!(
+                (got - wanted).abs() < wanted * 0.01,
+                "{name}: {got} {wanted}"
+            );
         }
     }
 
@@ -767,7 +788,10 @@ mod tests {
         assert!(pieces[1].depth_of(Pt::new(1_090 * UM, -2_000 * UM)) < 0.0);
         assert!(matches!(get("area"), Symbol::Drawn(p) if p.len() == 1));
         let taken = get("taken");
-        assert!((area(&taken) - 17_500.0).abs() < 1.0, "a hole in the middle");
+        assert!(
+            (area(&taken) - 17_500.0).abs() < 1.0,
+            "a hole in the middle"
+        );
         for name in ["own", "nowhere", "../dot"] {
             assert_eq!(get(name), Symbol::Unknown, "{name}");
         }

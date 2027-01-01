@@ -144,11 +144,12 @@ fn rounded([w, h]: Size, radius: f64, corners: [bool; 4]) -> Vec<P> {
             continue;
         }
         let center = P::new(sx * (x - radius), sy * (y - radius));
-        let (down, up) = (
-            P::new(center.x, corner.y),
-            P::new(corner.x, center.y),
-        );
-        let (from, to) = if sx * sy < 0.0 { (down, up) } else { (up, down) };
+        let (down, up) = (P::new(center.x, corner.y), P::new(corner.x, center.y));
+        let (from, to) = if sx * sy < 0.0 {
+            (down, up)
+        } else {
+            (up, down)
+        };
         out.push(from);
         Arc {
             from,
@@ -193,9 +194,7 @@ fn chamfered([w, h]: Size, chamfer: f64, corners: [bool; 4]) -> Vec<P> {
 impl Piece {
     fn corners(&self) -> usize {
         match self {
-            Piece::Area { outer, holes } => {
-                outer.len() + holes.iter().map(Vec::len).sum::<usize>()
-            }
+            Piece::Area { outer, holes } => outer.len() + holes.iter().map(Vec::len).sum::<usize>(),
             _ => CORNERS_PER_LINE,
         }
     }
@@ -232,7 +231,10 @@ impl Piece {
     /// Whether it covers a place
     pub fn holds(&self, at: P) -> bool {
         match self {
-            Piece::Line { ends: [a, b], width } => {
+            Piece::Line {
+                ends: [a, b],
+                width,
+            } => {
                 let along = b.minus(*a);
                 let length = along.x * along.x + along.y * along.y;
                 let share = if length > 0.0 {
@@ -391,7 +393,9 @@ impl<'d> Shapes<'d> {
 
     fn take(&self, corners: usize) -> Result<(), ReadError> {
         let left = self.corners_left.get();
-        let left = left.checked_sub(corners).ok_or(ReadError::Corners(CORNERS_MAX))?;
+        let left = left
+            .checked_sub(corners)
+            .ok_or(ReadError::Corners(CORNERS_MAX))?;
         self.corners_left.set(left);
         Ok(())
     }
@@ -765,7 +769,10 @@ mod tests {
     fn standard_shapes() {
         assert_eq!(form(r#"<Circle diameter="1"/>"#), Form::Circle(1e6));
         let size = [2e6, 1e6];
-        assert_eq!(form(r#"<RectCenter width="2" height="1"/>"#), Form::Rect(size));
+        assert_eq!(
+            form(r#"<RectCenter width="2" height="1"/>"#),
+            Form::Rect(size)
+        );
         assert_eq!(form(r#"<Oval width="2" height="1"/>"#), Form::Oval(size));
         let round = r#"<RectRound width="2" height="1" radius="0.25"/>"#;
         assert_eq!(form(round), Form::Round(size, 0.25e6));
@@ -802,7 +809,10 @@ mod tests {
         };
         assert_eq!(pieces.len(), 2);
         assert!(matches!(pieces[1], Piece::Line { width, .. } if width == 150e3));
-        assert_eq!(drawn(dictionaries, r#"<UserPrimitiveRef id="X"/>"#).unwrap(), None);
+        assert_eq!(
+            drawn(dictionaries, r#"<UserPrimitiveRef id="X"/>"#).unwrap(),
+            None
+        );
     }
 
     #[test]
@@ -823,13 +833,23 @@ mod tests {
 
     #[test]
     fn hollow_shapes_are_lines() {
-        let line = r#"<LineDesc lineWidth="0.1" lineEnd="ROUND"/><FillDesc fillProperty="HOLLOW"/>"#;
+        let line =
+            r#"<LineDesc lineWidth="0.1" lineEnd="ROUND"/><FillDesc fillProperty="HOLLOW"/>"#;
         let ring = form(&format!(r#"<Circle diameter="2">{line}</Circle>"#));
         let radius = 1e6;
         let center = P::default();
         let width = 0.1 * MM;
-        assert_eq!(ring, Form::Drawn(vec![Piece::Ring { center, radius, width }]));
-        let rect = form(&format!(r#"<RectCenter width="2" height="1">{line}</RectCenter>"#));
+        assert_eq!(
+            ring,
+            Form::Drawn(vec![Piece::Ring {
+                center,
+                radius,
+                width
+            }])
+        );
+        let rect = form(&format!(
+            r#"<RectCenter width="2" height="1">{line}</RectCenter>"#
+        ));
         assert!(matches!(rect, Form::Drawn(p) if p.len() == 4));
     }
 
@@ -842,7 +862,10 @@ mod tests {
         let of = |id: &str| format!(r#"<UserPrimitiveRef id="{id}"/>"#);
         let dictionary = |entries: String| format!("<DictionaryUser>{entries}</DictionaryUser>");
         let own = dictionary(entry("A", &of("A")));
-        assert!(matches!(drawn(&own, &of("A")), Err(ReadError::ShapeDepth(_))));
+        assert!(matches!(
+            drawn(&own, &of("A")),
+            Err(ReadError::ShapeDepth(_))
+        ));
         let line = r#"<Line startX="0" startY="0" endX="1" endY="0"/>"#;
         let mut entries = entry("0", &line.repeat(50));
         for i in 1..5 {

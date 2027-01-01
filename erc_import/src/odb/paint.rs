@@ -76,7 +76,8 @@ pub(super) fn painted(strokes: &[Stroke], work: &mut Work) -> Result<Vec<Vec<Pt>
         let edges = before().chain(&own).map(Vec::len).sum();
         let mut overlay = Overlay::<i32>::new(edges);
         before().for_each(|c| overlay.add_contour(c, ShapeType::Subject));
-        own.iter().for_each(|c| overlay.add_contour(c, ShapeType::Clip));
+        own.iter()
+            .for_each(|c| overlay.add_contour(c, ShapeType::Clip));
         let rule = match is_taken {
             true => OverlayRule::Difference,
             false => OverlayRule::Union,
@@ -197,7 +198,11 @@ mod tests {
     fn square(x: i64, y: i64, side: i64) -> Piece {
         let corners = [(0, 0), (side, 0), (side, side), (0, side)];
         Piece {
-            geom: Geom::Poly(corners.map(|(a, b)| Pt::new((x + a) * MM, (y + b) * MM)).into()),
+            geom: Geom::Poly(
+                corners
+                    .map(|(a, b)| Pt::new((x + a) * MM, (y + b) * MM))
+                    .into(),
+            ),
             width: 0,
         }
     }
@@ -233,10 +238,18 @@ mod tests {
     fn the_order_decides() {
         let plane = || drawn(square(0, 0, 10));
         assert_result(&[plane(), taken(square(2, 2, 4))], 1, 84.0);
-        assert_result(&[plane(), taken(square(2, 2, 4)), drawn(square(3, 3, 1))], 2, 85.0);
+        assert_result(
+            &[plane(), taken(square(2, 2, 4)), drawn(square(3, 3, 1))],
+            2,
+            85.0,
+        );
         assert_result(&[taken(square(2, 2, 4)), plane()], 1, 100.0);
         // Two that overlap count once
-        assert_result(&[plane(), taken(square(2, 2, 4)), taken(square(4, 4, 4))], 1, 72.0);
+        assert_result(
+            &[plane(), taken(square(2, 2, 4)), taken(square(4, 4, 4))],
+            1,
+            72.0,
+        );
         assert_result(&[plane(), taken(square(-1, -1, 12))], 0, 0.0);
     }
 
@@ -270,7 +283,10 @@ mod tests {
     /// An area whose hole is joined by a slit keeps the hole
     #[test]
     fn a_hole_behind_a_slit() {
-        let once = painted(&[drawn(square(0, 0, 10)), taken(square(2, 2, 4))], &mut Work::new());
+        let once = painted(
+            &[drawn(square(0, 0, 10)), taken(square(2, 2, 4))],
+            &mut Work::new(),
+        );
         let joined = Piece {
             geom: Geom::Poly(once.unwrap().remove(0)),
             width: 0,
@@ -299,6 +315,9 @@ mod tests {
         };
         let combs = painted(&[comb(false), comb(true)], &mut Work::new());
         let error = combs.unwrap_err();
-        assert!(matches!(error, PaintError::TooMany | PaintError::Join(JoinError::TooMany)));
+        assert!(matches!(
+            error,
+            PaintError::TooMany | PaintError::Join(JoinError::TooMany)
+        ));
     }
 }

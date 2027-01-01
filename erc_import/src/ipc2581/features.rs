@@ -295,8 +295,7 @@ impl<'d> Reader<'_, 'd> {
         let mut pieces = Vec::new();
         for place in places {
             if let Some(text) = node.child("Text") {
-                out.letterings
-                    .extend(self.text(text, place, group));
+                out.letterings.extend(self.text(text, place, group));
             } else if let Some(drawing) = self.shapes.of(node, self.unit)? {
                 pieces.extend(drawing.pieces(place));
             }
@@ -421,9 +420,8 @@ impl<'d> Reader<'_, 'd> {
     /// The pads and holes of the first revision's `PadStack`, which stand beside the layers. A tool that gives both
     /// means the same pads.
     fn pad_stacks(&self, step: Node<'d>, out: &mut Features<'d>) -> Result<(), ReadError> {
-        let is_drawn = |kind: LayerKind, flash: &Flash<'d>| {
-            self.layers.all[flash.layer].layer.kind() == kind
-        };
+        let is_drawn =
+            |kind: LayerKind, flash: &Flash<'d>| self.layers.all[flash.layer].layer.kind() == kind;
         let has_pads = out.flashes.iter().any(|f| is_drawn(LayerKind::Copper, f));
         let round = |at: P| (at.x.round() as i64, at.y.round() as i64);
         let mut holes: BTreeSet<(i64, i64)> = out.holes.iter().map(|h| round(h.at)).collect();
@@ -504,9 +502,10 @@ fn pads_of_stacks<'d>(step: Node<'d>) -> StackPads<'d> {
 /// What a set says it writes, where its lines are the letters of a text
 fn text_of(set: Node<'_>) -> Option<String> {
     let value = |node: Node<'_>| node.attr("value").map(str::to_owned);
-    let stated = set
-        .all("NonstandardAttribute")
-        .find(|a| a.attr("name").is_some_and(|n| n.eq_ignore_ascii_case("TEXT")));
+    let stated = set.all("NonstandardAttribute").find(|a| {
+        a.attr("name")
+            .is_some_and(|n| n.eq_ignore_ascii_case("TEXT"))
+    });
     let first_revision = || {
         set.all("TextAttribute")
             .find(|a| a.attr("name") == Some("string"))

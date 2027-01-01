@@ -261,7 +261,10 @@ impl Form {
                 let mut form = Form::plain("chamfered_rect", *size, rotation);
                 form.details.roundrect_rratio = Some(0.0);
                 form.details.chamfer_ratio = Some(ratio(*cut, *size).min(0.5));
-                let cut = CORNER_NAMES.iter().zip(corners).filter(|(_, is_cut)| **is_cut);
+                let cut = CORNER_NAMES
+                    .iter()
+                    .zip(corners)
+                    .filter(|(_, is_cut)| **is_cut);
                 form.details.chamfer = cut.map(|(name, _)| (*name).to_owned()).collect();
                 form
             }
@@ -432,7 +435,10 @@ mod tests {
         }
     }
 
-    const SIZE: Pt = Pt { x: 800_000, y: 400_000 };
+    const SIZE: Pt = Pt {
+        x: 800_000,
+        y: 400_000,
+    };
 
     #[test]
     fn a_pad_with_its_mask() {

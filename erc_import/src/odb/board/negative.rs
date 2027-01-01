@@ -131,7 +131,10 @@ impl Reader<'_, '_> {
         let layer = self.matrix.rows[row].layer.clone();
         // The layer does not say its net. What is joined to it has copper around its middle, and what passes through
         // it has none.
-        let plated = self.toes.iter().filter(|t| t.bore.is_some_and(|b| b.is_plated));
+        let plated = self
+            .toes
+            .iter()
+            .filter(|t| t.bore.is_some_and(|b| b.is_plated));
         let pins = plated.map(|t| (t.at, t.net.as_deref()));
         let vias = self.layout.vias.iter().filter(|v| v.on(layer.role));
         let joined: Vec<(Pt, &str)> = pins
@@ -151,7 +154,9 @@ impl Reader<'_, '_> {
             if nets.len() > 1 {
                 let nets: Vec<&str> = nets.into_iter().collect();
                 let nets = nets.join(", ");
-                return Err(format!("one piece of its copper joins several nets ({nets})"));
+                return Err(format!(
+                    "one piece of its copper joins several nets ({nets})"
+                ));
             }
             areas.push((island, nets.first().map(|n| (*n).to_owned())));
         }

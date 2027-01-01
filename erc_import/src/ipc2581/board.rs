@@ -14,8 +14,8 @@ use crate::notes::Notes;
 use erc_model::footprint::deg360;
 use erc_model::layout::{
     BoardData, BoardText, Depth, Footprint, FootprintAttrs, FootprintId, Geom, Layer, LayerKind,
-    LayerRole, LayerSet, Layout, Pad, PadDetails, Pt, Shape, Side, Stated, Track, Via,
-    ViaCover, Zone, ZoneFill,
+    LayerRole, LayerSet, Layout, Pad, PadDetails, Pt, Shape, Side, Stated, Track, Via, ViaCover,
+    Zone, ZoneFill,
 };
 use erc_model::{Fact, Field, NoteKind, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -184,7 +184,11 @@ impl<'a, 'd> Builder<'a, 'd> {
         self.clusters[cluster].flashes.iter().any(|i| {
             let flash = self.flash(*i);
             self.layer(flash.layer).is_copper()
-                && flash.drawing.pieces(flash.place).iter().any(|p| p.holds(at))
+                && flash
+                    .drawing
+                    .pieces(flash.place)
+                    .iter()
+                    .any(|p| p.holds(at))
         })
     }
 
@@ -344,7 +348,10 @@ impl<'a, 'd> Builder<'a, 'd> {
                     // A via may lie in the pad of a pin: what has a hole is the pin only for one that goes through
                     let rank = |c: usize| {
                         let c = &self.clusters[c];
-                        (holes.contains(&spot(c.at)) != pin.is_through, c.at.distance(at))
+                        (
+                            holes.contains(&spot(c.at)) != pin.is_through,
+                            c.at.distance(at),
+                        )
                     };
                     let (a, b) = (rank(*a), rank(*b));
                     a.0.cmp(&b.0).then(a.1.total_cmp(&b.1))
@@ -392,7 +399,9 @@ impl<'a, 'd> Builder<'a, 'd> {
             }
         }
         let clusters = self.clusters.iter();
-        let bare = clusters.filter(|c| c.is_via && !c.is_used && c.hole.is_none()).count();
+        let bare = clusters
+            .filter(|c| c.is_via && !c.is_used && c.hole.is_none())
+            .count();
         if bare > 0 {
             self.gaps.vias = true;
             let text = format!("pads of vias without a hole, not read: {bare}");
@@ -405,8 +414,7 @@ impl<'a, 'd> Builder<'a, 'd> {
         self.gaps.vias |= hole.owner.net.is_some();
         let text = "plated holes without a pad are not read";
         let net = hole.owner.net.unwrap_or("Hole");
-        self.notes
-            .once(self.src.file, net, NoteKind::Missing, text);
+        self.notes.once(self.src.file, net, NoteKind::Missing, text);
     }
 
     /// The outer copper layers of the board
@@ -663,9 +671,7 @@ impl<'a, 'd> Builder<'a, 'd> {
         let features = self.src.features;
         let side = self.layout.footprints[part].side;
         let copper = [side, side.other()].map(|s| LayerRole::on(LayerKind::Copper, s));
-        let hole = self.clusters[cluster]
-            .hole
-            .map(|i| &features.holes[i]);
+        let hole = self.clusters[cluster].hole.map(|i| &features.holes[i]);
         let main = copper
             .iter()
             .find_map(|role| self.on(cluster, *role))
@@ -918,7 +924,11 @@ impl<'a, 'd> Builder<'a, 'd> {
 
     fn edge(&mut self) {
         let layer = self.edge_layer();
-        let shapes = self.src.profile.iter().filter_map(|p| pads::shape(p, &layer));
+        let shapes = self
+            .src
+            .profile
+            .iter()
+            .filter_map(|p| pads::shape(p, &layer));
         self.layout.graphics.extend(shapes);
     }
 
@@ -967,13 +977,14 @@ impl<'a, 'd> Builder<'a, 'd> {
         let copper = self.src.layers.copper();
         let has_copper =
             !copper.is_empty() && copper.iter().all(|l| self.is_told(*l)) && !self.gaps.vias;
-        let is_carved = copper
-            .iter()
-            .any(|l| self.src.features.carved.contains(l));
+        let is_carved = copper.iter().any(|l| self.src.features.carved.contains(l));
         // A teardrop is no pour: with nothing else the zones may be without their fills
-        let is_poured = self.src.features.pours.iter().any(|p| {
-            self.layer(p.layer).is_copper() && !p.is_graphic && !p.is_teardrop
-        });
+        let is_poured = self
+            .src
+            .features
+            .pours
+            .iter()
+            .any(|p| self.layer(p.layer).is_copper() && !p.is_graphic && !p.is_teardrop);
         [has_copper, has_copper && is_poured && !is_carved]
     }
 
@@ -996,6 +1007,13 @@ impl<'a, 'd> Builder<'a, 'd> {
     fn tells_texts(&self, kind: LayerKind) -> bool {
         let mut texts = self.src.features.letterings.iter();
         texts.any(|t| self.layer(t.layer).kind() == kind)
+    }
+
+    /// Whether the silkscreen is in the file, on each side that has parts
+    fn tells_silk(&self) -> bool {
+        let is_used = |side: Side| self.layout.footprints.iter().any(|f| f.side == side);
+        let has = |side: Side| self.tells(LayerKind::Silk, side);
+        Side::BOTH.iter().any(|s| has(*s)) && Side::BOTH.iter().all(|s| has(*s) || !is_used(*s))
     }
 
     fn tells_holes(&self) -> bool {
@@ -1022,7 +1040,8 @@ impl<'a, 'd> Builder<'a, 'd> {
             (BoardData::Fills, has_fills),
             (BoardData::Mask, has_mask),
             (BoardData::Paste, self.tells_paste()),
-            (BoardData::Silk, self.tells_texts(LayerKind::Silk)),
+            (BoardData::Silk, self.tells_silk()),
+            (BoardData::Texts, self.tells_texts(LayerKind::Silk)),
             (BoardData::Fab, self.tells_texts(LayerKind::Fab)),
             (
                 BoardData::Courtyard,

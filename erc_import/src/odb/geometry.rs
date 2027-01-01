@@ -74,9 +74,8 @@ pub(super) struct Ring {
 /// Twice the area, positive where the corners go clockwise to the eye
 pub(super) fn twice_area(corners: &[Pt]) -> i128 {
     let next = corners.iter().cycle().skip(1);
-    let crossed = |(a, b): (&Pt, &Pt)| {
-        i128::from(a.x) * i128::from(b.y) - i128::from(b.x) * i128::from(a.y)
-    };
+    let crossed =
+        |(a, b): (&Pt, &Pt)| i128::from(a.x) * i128::from(b.y) - i128::from(b.x) * i128::from(a.y);
     corners.iter().zip(next).map(crossed).sum()
 }
 
@@ -168,10 +167,7 @@ impl Work {
     }
 
     pub fn take(&mut self, steps: usize) -> Result<(), JoinError> {
-        self.0 = self
-            .0
-            .checked_sub(steps as u64)
-            .ok_or(JoinError::TooMany)?;
+        self.0 = self.0.checked_sub(steps as u64).ok_or(JoinError::TooMany)?;
         Ok(())
     }
 }
@@ -196,7 +192,11 @@ struct Slit {
 /// One closed line around an island with its holes, as a fill of the model is: each hole is joined by a slit without
 /// width that runs level from its leftmost corner to the nearest edge on its left. The island goes clockwise and the
 /// holes the other way.
-pub(super) fn joined(island: &[Pt], holes: &[&[Pt]], work: &mut Work) -> Result<Vec<Pt>, JoinError> {
+pub(super) fn joined(
+    island: &[Pt],
+    holes: &[&[Pt]],
+    work: &mut Work,
+) -> Result<Vec<Pt>, JoinError> {
     let mut island = island.to_vec();
     if twice_area(&island) < 0 {
         island.reverse();
@@ -336,7 +336,9 @@ mod tests {
     fn many_points_in_a_ring() {
         let corners = [(0, 0), (40, 0), (40, 30), (20, 10), (0, 30)];
         let ring = corners.map(|(x, y)| Pt::new(x, y));
-        let grid = (-1..=31).rev().flat_map(|y| (-1..=41).map(move |x| Pt::new(x, y)));
+        let grid = (-1..=31)
+            .rev()
+            .flat_map(|y| (-1..=41).map(move |x| Pt::new(x, y)));
         let points: Vec<Pt> = grid.collect();
         let wanted: Vec<bool> = points.iter().map(|p| is_inside(*p, &ring)).collect();
         assert!(wanted.contains(&true) && wanted.contains(&false));

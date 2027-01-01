@@ -23,8 +23,8 @@ use crate::notes::Notes;
 use crate::{board_parts, file_name, text};
 use erc_model::layout::{BoardData, Layout};
 use erc_model::{
-    Confidence, Design, ImportError, ImportOptions, Imported, Importer, Provenance, ReadError as FileError,
-    Source,
+    Confidence, Design, ImportError, ImportOptions, Imported, Importer, Provenance,
+    ReadError as FileError, Source,
 };
 use layers::Layers;
 use plane::unit;
@@ -73,13 +73,19 @@ impl fmt::Display for ReadError {
                 "IPC-2581 with lengths in `{unit}`, not in MILLIMETER, MICRON or INCH"
             ),
             ReadError::ShapeDepth(max) => {
-                write!(f, "IPC-2581 with shapes inside each other deeper than {max}")
+                write!(
+                    f,
+                    "IPC-2581 with shapes inside each other deeper than {max}"
+                )
             }
             ReadError::Corners(max) => {
                 write!(f, "IPC-2581 whose shapes have more than {max} corners")
             }
             ReadError::NoBoard => {
-                write!(f, "IPC-2581 without a board: it has no features, no parts and no stackup")
+                write!(
+                    f,
+                    "IPC-2581 without a board: it has no features, no parts and no stackup"
+                )
             }
         }
     }
@@ -184,9 +190,8 @@ fn step<'d>(root: Node<'d>, data: Node<'d>, file: &str, notes: &mut Notes) -> Op
         .chain(nested)
         .filter(|s| BOARD_PARTS.iter().any(|n| s.child(n).is_some()))
         .collect();
-    let (panels, boards): (Vec<Node<'d>>, Vec<Node<'d>>) = steps
-        .iter()
-        .partition(|s| s.child("StepRepeat").is_some());
+    let (panels, boards): (Vec<Node<'d>>, Vec<Node<'d>>) =
+        steps.iter().partition(|s| s.child("StepRepeat").is_some());
     let wanted = root
         .child("Content")
         .and_then(|c| c.child("StepRef")?.attr("name"));
