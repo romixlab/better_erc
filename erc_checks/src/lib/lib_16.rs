@@ -286,7 +286,8 @@ impl Check for Lib16 {
                 out.push(
                     cx.finding(&META)
                         .part(*part)
-                        .pins(pins)
+                        // All have the number of the pad, so one of them names them all
+                        .pins(pins.first().copied())
                         .nets(nets)
                         .message(format!(
                             "The pin map of {} sends {} to one pad, on nets {}: the pad can carry only one of them",
@@ -364,7 +365,7 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Lib16, "lib-16_pin_maps"),
             [
-                "LIB-16:net /EN|net /VIN|part U3|pin U3.1|pin U3.1",
+                "LIB-16:net /EN|net /VIN|part U3|pin U3.1",
                 "LIB-16:pad U2.4|part U2|pin U2.9",
             ]
         );
