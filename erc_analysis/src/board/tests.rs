@@ -544,6 +544,15 @@ fn detour(b: &mut Layout) {
     track(b, OTHER, 0, &corners);
 }
 
+#[test]
+fn a_place_beside_leaves_out_the_detour_before_it() {
+    let (straight, longer) = beside(detour, |_| {});
+    // Both are at (26, y): the longer one went 4 mm more up to there
+    let at = longer.beside(25.0 * NM_PER_MM, &straight);
+    let off = at.map(|at| (at - 21.0 * NM_PER_MM).abs());
+    assert!(off.is_some_and(|off| off < 0.2 * NM_PER_MM), "{at:?}");
+}
+
 /// On the bottom for 20 of the 30 mm
 fn below(b: &mut Layout) {
     track(b, OTHER, 0, &[(5.0, 10.0), (10.0, 10.0)]);
