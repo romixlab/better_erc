@@ -364,6 +364,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="boot-9" class="berc-in-progress"></a>⚠️ `BOOT-9` Strapping pin shared with a signal, no series resistor · impl: mid (NET-12, IMP-1) · [📖](checks/boot/boot-9.md) <!-- 21 Oct 2026 -->
 - <a id="boot-10" class="berc-in-progress"></a>🛑 `BOOT-10` FPGA configuration pin floating or without its pull · impl: mid (NET-7, IMP-10) · [📖](checks/boot/boot-10.md) <!-- 21 Oct 2026 -->
 - <a id="boot-11" class="berc-in-progress"></a>⚠️ `BOOT-11` Strapping pin settles only after the reset releases · impl: mid (NET-7, NET-12, CFG-5) · [📖](checks/boot/boot-11.md) <!-- 23 Dec 2026 -->
+- <a id="boot-12" class="berc-in-progress"></a>⚠️ `BOOT-12` Boot flash keeps its mode through a processor reset · impl: hard (`NET-7`, `NET-8`, `CFG-5`) · [📖](checks/boot/boot-12.md) <!-- 1 Jan 2027 -->
+- <a id="boot-13" class="berc-in-progress"></a>⚠️ `BOOT-13` Reset button or watchdog resets only the processor · impl: mid (`NET-7`, `CFG-5`) · [📖](checks/boot/boot-13.md) <!-- 1 Jan 2027 -->
 
 ### ⏱️ CLK - Clocks and reset
 - <a id="clk-1" class="berc-done"></a>🛑 `CLK-1` MCU with CAN or USB and no crystal · impl: mid (NET-12) · [📖](checks/clk/clk-1.md) <!-- CHK-100 -->
@@ -468,6 +470,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="mem-10" class="berc-done"></a>⚠️ `MEM-10` DDR RESET_n or CKE without a defined level at power-up · impl: easy (netlist, NET-5) · [📖](checks/mem/mem-10.md) <!-- 21 Oct 2026 -->
 - <a id="mem-11" class="berc-done"></a>⚠️ `MEM-11` EEPROM or flash write-protect pin floating · impl: mid (NET-7) · [📖](checks/mem/mem-11.md) <!-- 21 Oct 2026 -->
 - <a id="mem-12" class="berc-in-progress"></a>💡 `MEM-12` SD card power not switchable ≈ SEQ-3 · impl: hard (NET-5, NET-10) · [📖](checks/mem/mem-12.md) <!-- 21 Oct 2026 -->
+- <a id="mem-13" class="berc-in-progress"></a>⚠️ `MEM-13` Strobe or loopback line of an octal flash not wired · impl: mid (`NET-7`, `NET-12`, `CFG-5`) · [📖](checks/mem/mem-13.md) <!-- 1 Jan 2027 -->
 
 ### ⚡ HS - High speed
 - <a id="hs-1" class="berc-in-progress"></a>🛑 `HS-1` PCIe, USB 3 or DP lane with wrong AC coupling capacitors · impl: mid (NET-7, NET-10) · [📖](checks/hs/hs-1.md) <!-- CHK-104 -->

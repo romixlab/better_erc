@@ -19,6 +19,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - New check for a JTAG enable pin at the wrong level: MAX 10, SAM E70 (DBG-27).
 - BOOT-10 knows nCONFIG, nSTATUS and CONF_DONE of the Intel MAX 10 (BOOT-10).
 - DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
+- New check for a boot flash that a reset of the processor does not reset (BOOT-12).
+- New check for a reset button or watchdog that resets only the processor: i.MX 93 (BOOT-13).
+- BOOT-7 knows the boot chip select of the RP2040 (BOOT-7).
+- New check for the data strobe and the loopback clock of octal flash ports (MEM-13).
+- Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
 
 ## [0.37.0] - 2026-12-31
 

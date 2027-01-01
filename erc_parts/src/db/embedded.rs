@@ -245,6 +245,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/intel/max10.toml"),
     ),
     (
+        "issi/is25lx.toml",
+        include_str!("../../parts/issi/is25lx.toml"),
+    ),
+    (
         "kemet/ec2-ee2.toml",
         include_str!("../../parts/kemet/ec2-ee2.toml"),
     ),
@@ -419,6 +423,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "nordic/nrf51822.toml",
         include_str!("../../parts/nordic/nrf51822.toml"),
+    ),
+    (
+        "nxp/imx93.toml",
+        include_str!("../../parts/nxp/imx93.toml"),
+    ),
+    (
+        "nxp/pca9451a.toml",
+        include_str!("../../parts/nxp/pca9451a.toml"),
     ),
     (
         "nxp/pca9685.toml",
@@ -1223,6 +1235,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "winbond/w25q128jv.toml",
         include_str!("../../parts/winbond/w25q128jv.toml"),
+    ),
+    (
+        "winbond/w25q256jv.toml",
+        include_str!("../../parts/winbond/w25q256jv.toml"),
     ),
     (
         "wurth/750315125.toml",

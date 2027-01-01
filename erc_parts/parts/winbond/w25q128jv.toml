@@ -7,6 +7,7 @@ match = ["W25Q128JV*"]
 
 [part.figures]
 vin = { min = 2.7, max = 3.6, doc = "W25Q128JV-I section 9.2 p. 61" }
+memory_size = { typ = 16777216.0, doc = "W25Q128JV-I section 2 p. 4" }
 vin_abs_max = { max = 4.6, doc = "W25Q128JV-I section 9.1 p. 61" }
 
 [[part.pin]]

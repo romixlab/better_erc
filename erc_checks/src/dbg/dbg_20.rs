@@ -151,7 +151,7 @@ fn stuck(cx: &Ctx, part: PartId) -> Option<Stuck> {
 }
 
 /// Whether a pin of another part may set the net of `pin`: anything but resistors, capacitors, diodes and test points
-fn driven(cx: &Ctx, pin: PinId) -> bool {
+pub(crate) fn driven(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let Some(net) = b.pin(pin).net else {
         return false;
@@ -173,7 +173,7 @@ fn driven(cx: &Ctx, pin: PinId) -> bool {
 
 /// Whether a supply comes from a known source and no pin on the board takes it off. A switch that a person operates
 /// takes the whole board off as a rule.
-fn never_switched(cx: &Ctx, net: NetId) -> bool {
+pub(crate) fn never_switched(cx: &Ctx, net: NetId) -> bool {
     let states = cx.power_states();
     let by_hand = |driver: PinId| cx.classes().get(cx.board().pin(driver).part).is_switch();
     states.has_origin(net)

@@ -249,7 +249,7 @@ fn selects(cx: &Ctx, header: PartId) -> bool {
 }
 
 /// Whether a part is a push button that is open until somebody presses it
-fn is_button(cx: &Ctx, part: PartId) -> bool {
+pub(crate) fn is_button(cx: &Ctx, part: PartId) -> bool {
     let momentary = PartClass::Switch {
         kind: Some(SwitchKind::Momentary),
     };
