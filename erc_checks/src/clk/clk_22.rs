@@ -103,6 +103,7 @@ fn judge(cx: &Ctx, input: PinId, entry: &PartEntry, data: &PinData) -> Vec<Findi
                 .finding(&META)
                 .pin(input)
                 .related_pins([output])
+                .related_pins(setting_pins(cx, b.pin(output).part, spread))
                 .message(format!(
                     "{} takes its clock from {}, {}, but its maker allows no spread spectrum on this input",
                     pin_list(cx, &[input]),
@@ -147,6 +148,17 @@ fn source<'c>(cx: &'c Ctx<'_>, output: PinId) -> Option<(&'c PartEntry, &'c Spre
         .iter()
         .any(|name| named_pins(cx.view(), part, std::slice::from_ref(name)).contains(&output))
         .then_some((entry, spread))
+}
+
+/// The pins that turn the spread spectrum on and off
+fn setting_pins(cx: &Ctx, part: PartId, spread: &SpreadSpectrum) -> Vec<PinId> {
+    let SpreadSetting::Pins { names, .. } = &spread.setting else {
+        return Vec::new();
+    };
+    names
+        .iter()
+        .flat_map(|name| named_pins(cx.view(), part, std::slice::from_ref(name)))
+        .collect()
 }
 
 fn spread_of(cx: &Ctx, part: PartId, spread: &SpreadSpectrum) -> Spread {

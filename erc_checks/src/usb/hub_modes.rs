@@ -113,9 +113,10 @@ fn self_powered_from_vbus(cx: &Ctx, hub: &Hub, upstream: PartId, pin: PinId) -> 
             .related_parts(own.iter().copied())
             .related_nets([rail])
             .message(format!(
-                "{} makes {name} report itself as self-powered, but the hub and the VBUS of {} have no supply other \
-                 than the host's VBUS at {}: the host allows 500 mA at each port, more than it gives to the hub",
+                "{} makes {name} report itself as self-powered, but the hub and {} {} have no supply other than the \
+                 host's at {}: the host allows 500 mA at each port, more than it gives to the hub",
                 pin_list(cx, &[pin]),
+                if ports.len() == 1 { "its port" } else { "its ports" },
                 designators(cx, ports.iter().copied()),
                 b.part(upstream).designator
             ))
@@ -344,7 +345,7 @@ pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
             .related_pins(outputs.iter().chain(&pins).copied())
             .message(format!(
                 "{name} drives {} high to turn a port on, but {} turns its switch on with a low level: the port has \
-                 VBUS only while the hub wants it off",
+                 power only while the hub wants it off",
                 pin_list(cx, &outputs),
                 pin_list(cx, &pins)
             ))

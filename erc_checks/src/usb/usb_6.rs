@@ -243,9 +243,9 @@ impl Check for Usb6 {
             };
             let names = designators(cx, group.ports.iter().map(|p| p.part));
             let who = if group.ports.len() == 1 {
-                format!("USB host port {names} has {has} on VBUS")
+                format!("USB host port {names} has {has} on its supply")
             } else {
-                format!("USB host ports {names} share a supply and have {has} on VBUS together")
+                format!("USB host ports {names} share a supply and have {has} on it together")
             };
             let mut f = cx
                 .finding(&META)
@@ -254,7 +254,7 @@ impl Check for Usb6 {
                 .related_parts(caps.iter().copied())
                 .related_parts(pd)
                 .message(format!(
-                    "{who}, less than {}: a device's own 10 µF charges from it at attach and VBUS droops",
+                    "{who}, less than {}: a device's own 10 µF charges from it at attach and the voltage droops",
                     format_si(min, Unit::Farad)
                 ));
             for (cap, value) in caps.iter().zip(&values) {
