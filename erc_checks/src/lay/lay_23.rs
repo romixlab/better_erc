@@ -270,7 +270,11 @@ fn on_pads<'l>(cx: &Ctx, layout: &'l Layout) -> BTreeMap<Owner<'l>, Group> {
         }
         let mut found = OnPads::default();
         found.look(side, &openings, &layout.graphics, &layout.texts, overlap);
-        let owner = if is_owned { Owner::Board } else { Owner::Unknown };
+        let owner = if is_owned {
+            Owner::Board
+        } else {
+            Owner::Unknown
+        };
         add(owner, None, found);
     }
     out

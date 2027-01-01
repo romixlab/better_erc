@@ -702,8 +702,15 @@ mod tests {
     // U5 has room for an array of 4 in its pad of 1.7 mm, and the box around the pad turned by 45° would hold 9
     #[test]
     fn a_turned_pad_has_the_same_room() {
-        let layout = design("lay-33_exposed_pads").boards.remove(0).layout.unwrap();
-        let pad = layout.pads.iter().find(|p| p.number == "9" && p.kind == "smd");
+        let layout = design("lay-33_exposed_pads")
+            .boards
+            .remove(0)
+            .layout
+            .unwrap();
+        let pad = layout
+            .pads
+            .iter()
+            .find(|p| p.number == "9" && p.kind == "smd");
         let mut pad = pad.unwrap().clone();
         assert_eq!(places(size_of(&pad)), 4);
         pad.rotation = 45.0;

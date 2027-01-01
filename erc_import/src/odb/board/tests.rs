@@ -536,7 +536,11 @@ fn texts_drawn_as_lines() {
 fn silk_is_stated_without_its_parts() {
     let states = |bottom: Option<&str>| {
         let mut job = Sample::new();
-        job.change("matrix/matrix", "SOLDER_PASTE\n NAME=SPB", "SILK_SCREEN\n NAME=SSB");
+        job.change(
+            "matrix/matrix",
+            "SOLDER_PASTE\n NAME=SPB",
+            "SILK_SCREEN\n NAME=SSB",
+        );
         if let Some(text) = bottom {
             job.layer("ssb/features", text);
         }
@@ -544,7 +548,11 @@ fn silk_is_stated_without_its_parts() {
     };
     let whole = states(Some("$0 r5\nL 0 0 1 0 0 P 0\n"));
     assert!(whole.has(BoardData::Silk) && !whole.has(BoardData::PartSilk));
-    for bottom in [None, Some("$0 r5\nL 0 0 1 0 0 N 0\n"), Some("$0 odd_shape\nP 1 1 0 P 0 0\n")] {
+    for bottom in [
+        None,
+        Some("$0 r5\nL 0 0 1 0 0 N 0\n"),
+        Some("$0 odd_shape\nP 1 1 0 P 0 0\n"),
+    ] {
         assert!(!states(bottom).has(BoardData::Silk), "{bottom:?}");
     }
     // The sample has a part on the bottom and no silkscreen there

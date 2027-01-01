@@ -239,7 +239,9 @@ fn finding(cx: &Ctx, layout: &Layout, of: &Group, parts: &[PartId]) -> Finding {
              check the margins where they have it",
         ),
         Lack::PasteSpare => (
-            format!("{who}: another pad of the same number has solder paste, but not each of {pads}"),
+            format!(
+                "{who}: another pad of the same number has solder paste, but not each of {pads}"
+            ),
             "paste on one of two",
             "add the paste layer to these pads too, or waive the finding where the footprint takes one of two packages",
         ),

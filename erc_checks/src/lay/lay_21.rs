@@ -4,7 +4,9 @@ use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardData, BoardText, Footprint, Geom, LayerKind, Layout, Pt, Shape, Side};
+use erc_model::layout::{
+    BoardData, BoardText, Footprint, Geom, LayerKind, Layout, Pt, Shape, Side,
+};
 use erc_model::{Board, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
 

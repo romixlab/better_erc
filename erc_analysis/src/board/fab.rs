@@ -279,8 +279,7 @@ fn is_same(a: &Opening, b: &Opening) -> bool {
 /// Whether the footprint that both belong to says that its pads may share an opening in the mask
 fn may_bridge(layout: &Layout, a: &Opening, b: &Opening) -> bool {
     a.pad.zip(b.pad).is_some_and(|(a, b)| {
-        a.footprint == b.footprint
-            && layout.footprint(a.footprint).attrs.allow_soldermask_bridges
+        a.footprint == b.footprint && layout.footprint(a.footprint).attrs.allow_soldermask_bridges
     })
 }
 
