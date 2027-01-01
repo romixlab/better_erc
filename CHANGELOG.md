@@ -13,161 +13,134 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
-- `SEQ-14` judges the soft start of a converter on a board without a connector or battery, too.
-- `PIN-7` compares a fuse with the limit of its source without a stated current, too.
-- `ANA-27` runs on boards without part data.
-- `LVL-5` adds up pulls to one side only: a pull-up and a pull-down do not load the output together.
-- `IO-3` no longer lists an inverting regulator, whose ground pin is on its negative output, as held off.
-- `BAT-8` no longer follows a supply backwards through a diode to a backup cell.
-- Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
-- DRV-26 finds changeover contacts that switch a load between a supply and ground.
-- DRV-25 holds the load of a relay contact against its ratings and its smallest current.
-- DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
+- `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
+- Need `adc-inputs`: `ANA-15` and `ANA-17` run on a board whose only ADC is a separate IC.
+- `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
+- Part entries state the hysteresis of lockouts and enables, and the injection current of inputs (BAT-6, PIN-16, BKF-9).
+- Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
+- Controllers on a fixed battery that nothing can restart are listed (BAT-8).
+- A connector finding gives the total clamp current of a part, and says when it is above its limit (BKF-9).
+- BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
+- Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
+- Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
+- Part data gives the ROM bootloader pins of 44 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
+- BOOT-7 knows the boot chip select of the RP2040 (BOOT-7).
+- BOOT-10 knows nCONFIG, nSTATUS and CONF_DONE of the Intel MAX 10 (BOOT-10).
+- New check for a boot flash that a reset of the processor does not reset (BOOT-12).
+- New check for a reset button or watchdog that resets only the processor: i.MX 93 (BOOT-13).
 - The project file states the `braking_energy` and the `load` of a net (CFG-2).
+- The project file states the resistance of what feeds a net with `source_resistance` (CFG-2).
+- Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - Part data describes the contacts of a relay, and states them for G5LE and EC2/EE2 (CFG-5).
-- DRV-23 finds parallel MOSFETs whose joined gates a fast driver switches without a resistor at each gate.
-- DRV-22 finds parallel LEDs or LED strings behind one resistor or one current output.
-
-### Changed
-
-- `IO-19` takes the edge limit at the supply voltage of the input, not the highest one.
-- `LIB-11` does not read `N and P-Channel` as a P-channel part.
-- `LIB-32` is silent on functions that moved to a pad on the same net.
-- `RAIL-15` and `IO-3` count the level of an enable from the own ground pin of the part.
-- CONN-17 reports all connectors of a type that clash as one finding.
-- `LVL-14` leaves translators with a direction pin to `LVL-12`.
-- `IO-3` is silent on held-off parts that `RAIL-15`, `CLK-5` or `MEM-6` report, and on spare parts.
-- `RAIL-15`, `IO-3` and others take the polarity of enables and resets from the part data before the pin name.
-- CONN-18 has the setting `keyed`, which also covers keyed connectors and those with only power.
-- CONN-17 compares upright and lying connectors of one series, which take the same plug.
-- CONN-11 suggests more margin for contacts above 70 % of their rating.
+- The part database has SMBJ diodes, Bourns 2035 and 2038 gas tubes and 14 mm varistors (CFG-5).
+- Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
+- A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
+- Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
+- `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).
+- A crystal that USB, a USB bootloader or the radio of a chip cannot work with is reported (CLK-10).
+- A crystal whose lines also lead to a connector is reported (CLK-20).
+- An FPGA clock on a pin that is no clock input, or on the N side alone, is reported (CLK-21).
+- A spread-spectrum clock into an input whose maker forbids one is reported (CLK-22).
 - CONN-10 suggests more ground contacts on a power connector with fewer of them than supply contacts.
-- DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
-- DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.
+- CONN-11 suggests more margin for contacts above 70 % of their rating.
+- CONN-17 compares upright and lying connectors of one series, which take the same plug.
+- CONN-18 has the setting `keyed`, which also covers keyed connectors and those with only power.
+- DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
+- New check for a USB bridge and a connector that drive the same debug or serial line (DBG-25).
+- New check for broken JTAG chains, missing bypass links and unlike IO voltages in them (DBG-26).
+- New check for a JTAG enable pin at the wrong level: MAX 10, SAM E70 (DBG-27).
+- New check for capacitors on programming and debug lines and straight on MCLR (DBG-28).
+- Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
+- Capacitors whose common net has no ground are reported (DEC-14).
 - DRV-10 compares a negative gate drive with the smaller rating for that direction.
+- DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.
+- DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
+- DRV-22 finds parallel LEDs or LED strings behind one resistor or one current output.
+- DRV-23 finds parallel MOSFETs whose joined gates a fast driver switches without a resistor at each gate.
+- DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
+- DRV-25 holds the load of a relay contact against its ratings and its smallest current.
+- DRV-26 finds changeover contacts that switch a load between a supply and ground.
+- ETH-12 knows clock outputs of processors and generators that wait for software, and lists other ICs as candidates.
+- Optocouplers with both sides on one ground are candidates where the project states an isolation voltage (GND-5).
+- HS-1 checks capacitor values of USB 3, DisplayPort, AUX, SATA and 8 GT/s PCIe, and missing capacitors on AUX.
+- HS-4 reports a bus line labelled into two pairs, and one whose other half is open or named otherwise.
+- HS-16 reports AC-coupled clock inputs without a bias of their own and without one on the board.
+- An ESD array whose supply pin is on a rail below its lines is reported (HS-17).
+- KiCad's pin maps are read: a part's pins have the numbers of their pads (IMP-13, LIB-16).
+- `IO-3` lists parts whose enables are held at the off level for good, or whose reset is held.
+- `IO-4` and `IO-5` find half bridges and bus switches that pulls turn on, and random shift register outputs.
+- `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
+- `IO-17` uses the leakage above 85 °C (`leakage_hot`) where the project states such an ambient.
+- `IO-19` takes the edge limit at the supply voltage of the input, not the highest one.
+- Check `IO-19` finds RC filters and weak pull-ups whose edge is slower than the datasheet of the input allows.
+- Check `IO-20` finds pulls too weak to change the level that a bus-hold input keeps on an open line.
+- Check `IO-21` finds push buttons whose two nets sit on legs that are one contact inside the part.
+- LIB-11 reports an N-channel or NPN symbol for a P-channel or PNP part, and the reverse (LIB-11).
+- LIB-16 reports two nets that a pin map sends to one pad, and map entries without a pin (LIB-16).
+- LIB-32 reports a variant whose symbol has its functions on other pads than the base symbol (LIB-32).
+- `LOGIC-2` suggests a series resistor where a button or interrupt reaches ports of two controllers.
+- `LOGIC-8` reads active levels from part data, such as a hub port enable on an active-low switch.
+- `LVL-5` and `LVL-11` count a pull inside the listening part with its value from the part data.
+- Check `LVL-16` finds isolators whose default output switches a load on while the input side has no supply.
+- New check for the data strobe and the loopback clock of octal flash ports (MEM-13).
+- Signals on a module's own flash or PSRAM pins, and input-only pins that must drive, are reported (MUX-9).
+- Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
+- An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
+- A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
+- A fuse that its current-limited source cannot open is reported (PIN-7).
+- A supply below what USB needs is reported on boards that use the USB of the part (PIN-18).
+- Pins of one power terminal on different nets are reported, and those partly left open listed (PIN-19).
+- An enable held off for good is reported when parts depend on the supply (RAIL-15).
+- A rail that only an open jumper or a selector header without a stated position supplies is reported (RAIL-27).
+- Switching regulators are checked against their rated current, and converters on a rail count in its load (RATE-6).
+- Supply voltage checks subtract the drop of a bead, MOSFET or load switch at the stated current (RATE-11).
+- Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
+- A gas tube or varistor straight beside a TVS that clamps first is reported (RATE-32).
+- Supplies that have to rise together and come from separate sources are reported (SEQ-7).
+- The supplies of the AM62x are checked for a discharge below 300 mV (SEQ-9).
 - Part entries state supervisors, limits between supplies, supply ramps, and supplies that a function needs (SEQ-11, SEQ-13, SEQ-14, PIN-18).
 - Nine entries for voltage supervisors, load switches, EFM32 Series 1 and SAM D5x/E5x (SEQ-11, SEQ-13, SEQ-14).
 - A supervisor whose threshold lies inside its rail's tolerance or below what a part needs is reported (SEQ-11).
 - Supervisors and watchdogs whose outputs reset nothing are reported, and watchdogs that nothing kicks listed (SEQ-12).
 - Supplies of one part whose levels break a relation of its datasheet are reported (SEQ-13).
 - Supplies that rise faster or slower than a part on them allows are reported (SEQ-14).
-- Supplies that have to rise together and come from separate sources are reported (SEQ-7).
-- A rail that only an open jumper or a selector header without a stated position supplies is reported (RAIL-27).
-- A supply below what USB needs is reported on boards that use the USB of the part (PIN-18).
-- Pins of one power terminal on different nets are reported, and those partly left open listed (PIN-19).
-- Controllers on a fixed battery that nothing can restart are listed (BAT-8).
-- Part entries state the hysteresis of lockouts and enables, and the injection current of inputs (BAT-6, PIN-16, BKF-9).
-- The project file states the resistance of what feeds a net with `source_resistance` (CFG-2).
-- The supplies of the AM62x are checked for a discharge below 300 mV (SEQ-9).
-- A connector finding gives the total clamp current of a part, and says when it is above its limit (BKF-9).
-- A fuse that its current-limited source cannot open is reported (PIN-7).
-- Converters that restart in a loop on a sagging battery or a long cable are reported (BAT-6, PIN-16).
-- An enable held off for good is reported when parts depend on the supply (RAIL-15).
+- A switch with all its contacts on one net is reported (SHORT-1).
+- USB-14 reports a hub port disabled by one data line only, and a port switch with the wrong enable level.
+- WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
+- WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
+- `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
+- Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
+- Part data states the active level of a control or status signal whose name does not show it (`active`).
+- Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.
+
+### Changed
+
+- CONN-17 reports all connectors of a type that clash as one finding.
+- NAME-12 reports the copies of a reused sheet as one finding, and designators without the sheet's suffix (NAME-12).
+- A flagged supply pin that must be connected is one finding of WIRE-9, no longer one of RAIL-1 too (WIRE-9).
+- The app uses egui 0.38.1 and the vhrd_egui of 1 Jan 2027: a button that is on is light.
 
 ### Fixed
 
-- A line into a bus transceiver with a direction pin no longer counts as an output that reaches no input (WIRE-13).
-- A pin drawn twice on two nets is reported on its pad, also with a pin map (LIB-16).
-- RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
-- Capacitors whose common net has no ground are reported (DEC-14).
-- A gas tube or varistor straight beside a TVS that clamps first is reported (RATE-32).
-- The part database has SMBJ diodes, Bourns 2035 and 2038 gas tubes and 14 mm varistors (CFG-5).
-- A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
-- An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
-- Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
-- A switch with all its contacts on one net is reported (SHORT-1).
-- Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
-- Switching regulators are checked against their rated current, and converters on a rail count in its load (RATE-6).
-- Supply voltage checks subtract the drop of a bead, MOSFET or load switch at the stated current (RATE-11).
-- Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
-- Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
-- Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
-- Optocouplers with both sides on one ground are candidates where the project states an isolation voltage (GND-5).
-- An 0603 resistor above 1 kΩ is taken as rated for 0.1 W, not 0.125 W (SHORT-4).
-- New check for a USB bridge and a connector that drive the same debug or serial line (DBG-25).
-- New check for capacitors on programming and debug lines and straight on MCLR (DBG-28).
-- New check for broken JTAG chains, missing bypass links and unlike IO voltages in them (DBG-26).
-- New check for a JTAG enable pin at the wrong level: MAX 10, SAM E70 (DBG-27).
-- BOOT-10 knows nCONFIG, nSTATUS and CONF_DONE of the Intel MAX 10 (BOOT-10).
-- DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
-- New check for a boot flash that a reset of the processor does not reset (BOOT-12).
-- New check for a reset button or watchdog that resets only the processor: i.MX 93 (BOOT-13).
-- The watchdog output belongs on the power manager's watchdog input, no longer on its reset input (BOOT-13).
-- JTAGEN of a MAX 10 on ground is a candidate: it counts only with JTAG pin sharing (DBG-27).
-- An LED on BOOT0 is judged against the pull inside the chip without a resistor too (BOOT-3).
-- A flash on a flash port is a suggestion: the processor may start from another memory (BOOT-12).
-- BOOT-7 knows the boot chip select of the RP2040 (BOOT-7).
-- New check for the data strobe and the loopback clock of octal flash ports (MEM-13).
-- Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
-- Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
-- Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
-- A reset pin that only other inputs share counts as not driven (DBG-20, BOOT-12).
-- WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
-- BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
-- `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
-- LIB-32 reports a variant whose symbol has its functions on other pads than the base symbol (LIB-32).
-- KiCad's pin maps are read: a part's pins have the numbers of their pads (IMP-13, LIB-16).
-- LIB-16 reports two nets that a pin map sends to one pad, and map entries without a pin (LIB-16).
-- LIB-11 reports an N-channel or NPN symbol for a P-channel or PNP part, and the reverse (LIB-11).
-- A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
-- NAME-12 reports the copies of a reused sheet as one finding, and designators without the sheet's suffix (NAME-12).
-- WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
-- A flagged supply pin that must be connected is one finding of WIRE-9, no longer one of RAIL-1 too (WIRE-9).
 - BOM-17 no longer compares the values of connectors, test points, switches and jumpers: they name a use (BOM-17).
-- DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
-- `IO-3` lists parts whose enables are held at the off level for good, or whose reset is held.
-- `LVL-5` and `LVL-11` count a pull inside the listening part with its value from the part data.
-- `LOGIC-8` reads active levels from part data, such as a hub port enable on an active-low switch.
-- Part data states the active level of a control or status signal whose name does not show it (`active`).
-- Part data gives the ROM bootloader pins of 44 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
-- `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
-- Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.
-- `IO-4` and `IO-5` find half bridges and bus switches that pulls turn on, and random shift register outputs.
-- `LOGIC-2` suggests a series resistor where a button or interrupt reaches ports of two controllers.
-- `IO-17` uses the leakage above 85 °C (`leakage_hot`) where the project states such an ambient.
-- `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
-- Check `LVL-16` finds isolators whose default output switches a load on while the input side has no supply.
-- Check `IO-21` finds push buttons whose two nets sit on legs that are one contact inside the part.
-- Check `IO-20` finds pulls too weak to change the level that a bus-hold input keeps on an open line.
-- Check `IO-19` finds RC filters and weak pull-ups whose edge is slower than the datasheet of the input allows.
-- Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
-- `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).
-- `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
-- Need `adc-inputs`: `ANA-15` and `ANA-17` run on a board whose only ADC is a separate IC.
-- Signals on a module's own flash or PSRAM pins, and input-only pins that must drive, are reported (MUX-9).
-- A crystal whose lines also lead to a connector is reported (CLK-20).
-- An FPGA clock on a pin that is no clock input, or on the N side alone, is reported (CLK-21).
-- A spread-spectrum clock into an input whose maker forbids one is reported (CLK-22).
-- An ESD array whose supply pin is on a rail below its lines is reported (HS-17).
-- USB-14 reports a hub port disabled by one data line only, and a port switch with the wrong enable level.
-- A crystal that USB, a USB bootloader or the radio of a chip cannot work with is reported (CLK-10).
-- HS-4 reports a bus line labelled into two pairs, and one whose other half is open or named otherwise
-- HS-1 checks capacitor values of USB 3, DisplayPort, AUX, SATA and 8 GT/s PCIe, and missing capacitors on AUX
-- HS-16 reports AC-coupled clock inputs without a bias of their own and without one on the board
-- ETH-12 knows clock outputs of processors and generators that wait for software, and lists other ICs as candidates
-- HS-4 no longer reports the equal pull-ups on D+ and D- that disable a hub port
-- High-voltage chip capacitors are compared with high-voltage series, and not judged above their highest rating (PAS-43).
-- Motor energy and relay contacts are judged on boards without known rail voltages too (DRV-24, DRV-25).
-- A changeover switch for a MOSFET gate or a filtered input is no arc risk (DRV-26).
-- The bootstrap capacitor is judged on boards without part data too (DRV-16).
-- The gate rating of one direction is no longer shown as valid for both (DRV-10).
-- The fix for a keyed connector no longer asks for a keyed connector (CONN-18).
-- An audio power amplifier no longer counts as a sensitive input near an unshielded inductor (PAS-32).
-- A relay above its recommended coil voltage is no longer said to exceed what the coil may see (RATE-18).
-- The bridge of a converter or a class-D amplifier is not taken for a motor bridge (DRV-24).
-- A changeover switch with only a debounce capacitor and resistors on it is not reported (DRV-26).
-- A relay contact below its smallest current is a candidate above the voltage the datasheet gives it at (DRV-25).
-- A lone pull-up of a hub port, or a power switch of the wrong polarity, is one finding (USB-14).
-- An FPGA clock that also reaches a clock input is not reported at a plain pin (CLK-21).
-- DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
-- A chain that shares a probe connector or a capacitor gives one finding, not one per part (DBG-25, DBG-28).
-- An unfitted part with a fitted one in its place no longer breaks a JTAG chain (DBG-26).
-- Capacitors on PIC programming pins count only where the connector carries MCLR too (DBG-28).
-- The TDO to TDI link inside a JTAG chain no longer counts as a debug port not brought out (DBG-1).
-- A pin of the module's own flash tied to a rail or ground is one finding (MUX-9, SHORT-6).
 - Oscillator pins named `XIN/PB9` and `XTAL_P`, `XTAL_N` are read as crystal pins (CLK-10).
+- The fix for a keyed connector no longer asks for a keyed connector (CONN-18).
+- The TDO to TDI link inside a JTAG chain no longer counts as a debug port not brought out (DBG-1).
+- A reset pin that only other inputs share counts as not driven (DBG-20, BOOT-12).
+- DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
+- The gate rating of one direction is no longer shown as valid for both (DRV-10).
+- DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
+- The bootstrap capacitor is judged on boards without part data too (DRV-16).
 - USB 3 Type-A and Type-B connectors of the KiCad library are read as USB connectors (HS-1, HS-12).
-- The app uses egui 0.38.1 and the vhrd_egui of 1 Jan 2027: a button that is on is light.
+- HS-4 no longer reports the equal pull-ups on D+ and D- that disable a hub port.
+- A pin drawn twice on two nets is reported on its pad, also with a pin map (LIB-16).
+- `LVL-14` leaves translators with a direction pin to `LVL-12`.
+- RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
+- `RAIL-15` and `IO-3` count the level of an enable from the own ground pin of the part.
+- `RAIL-15`, `IO-3` and others take the polarity of enables and resets from the part data before the pin name.
+- An 0603 resistor above 1 kΩ is taken as rated for 0.1 W, not 0.125 W (SHORT-4).
+- Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
+- A line into a bus transceiver with a direction pin no longer counts as an output that reaches no input (WIRE-13).
 
 ## [0.37.0] - 2026-12-31
 
