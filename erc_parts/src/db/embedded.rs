@@ -88,12 +88,24 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/bosch/bno055.toml"),
     ),
     (
+        "bourns/2035.toml",
+        include_str!("../../parts/bourns/2035.toml"),
+    ),
+    (
+        "bourns/2038.toml",
+        include_str!("../../parts/bourns/2038.toml"),
+    ),
+    (
         "bourns/mf-msmf.toml",
         include_str!("../../parts/bourns/mf-msmf.toml"),
     ),
     (
         "bourns/mh1608.toml",
         include_str!("../../parts/bourns/mh1608.toml"),
+    ),
+    (
+        "bourns/mov-14d.toml",
+        include_str!("../../parts/bourns/mov-14d.toml"),
     ),
     (
         "bourns/rlb0914.toml",
@@ -1206,6 +1218,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "vishay/si7461dp.toml",
         include_str!("../../parts/vishay/si7461dp.toml"),
+    ),
+    (
+        "vishay/smbj.toml",
+        include_str!("../../parts/vishay/smbj.toml"),
     ),
     (
         "vishay/vo1400aef.toml",

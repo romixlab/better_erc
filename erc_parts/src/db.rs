@@ -734,6 +734,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the time a regulator takes to raise its output at start-up, where nothing on the board sets it",
     ),
     key(
+        "sparkover",
+        "V",
+        Bound::Min,
+        "the voltage at which a gas discharge tube fires when it rises slowly (100 V/s)",
+    ),
+    key(
         "standoff",
         "V",
         Bound::Max,
@@ -816,6 +822,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Max,
         "the falling input voltage at which a converter's undervoltage lockout turns it off",
+    ),
+    key(
+        "varistor_voltage",
+        "V",
+        Bound::Min,
+        "a varistor's voltage at 1 mA",
     ),
     key(
         "vds_max",

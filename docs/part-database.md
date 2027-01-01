@@ -180,6 +180,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reverse_voltage_max` | V | `max` | The reverse voltage that a diode or an LED is rated for: the DC rating if the datasheet also gives a higher peak rating |
 | `ripple_ratio` | | | The recommended peak-to-peak ripple current of the inductor, as a fraction of `iout_max` |
 | `soft_start_time` | s | | The time that a regulator takes to raise its output at start-up: 1e-3 for 1 ms. Leave it out if a capacitor on the board sets it |
+| `sparkover` | V | `min` | The voltage at which a gas discharge tube fires when the voltage rises slowly (100 V/s): the DC sparkover voltage with its tolerance |
 | `standoff` | V | `max` | The reverse stand-off voltage of a TVS |
 | `stray_inductance` | H | | The stray (leakage) inductance of a common-mode choke, which is in series with the differential signal |
 | `supply_current` | A |  | The current that an IC takes while it runs, through all its supply pins together and without what its outputs drive. For a converter, its own current without a load. The typical value is `typ`, the guaranteed highest one `max`. Name the supply voltage, the clock and the temperature in `doc` |
@@ -194,6 +195,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `usb_rate` | bit/s | `max` | The highest bit rate that a USB 2.0 transceiver signals at: 480e6 for one with high speed, 12e6 for one with full speed only |
 | `usb_series_resistor` | Ω | | The resistor that a USB 2.0 transceiver needs in series with D+ and with D-, as `typ`: 0 if the datasheet says that none is needed |
 | `uvlo` | V | `max` | The falling input voltage at which the undervoltage lockout (UVLO) of a converter turns it off |
+| `varistor_voltage` | V | `min` | A varistor's voltage at 1 mA, with its tolerance |
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |
