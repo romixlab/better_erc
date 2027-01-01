@@ -188,8 +188,8 @@ mod tests {
     #[test]
     fn changeover_contacts() {
         // Wrong: K1 (part data) and K2 (EN 50005 numbers) at 24 V, K3 behind a fuse, SW1 a switch, K4 at 5 V with
-        // 0.5 A stated. Right: K5 between two supplies, K6 at 5 V, K7 with a resistor in the ground contact, SW2 for a
-        // logic input, K8 with an open contact
+        // 0.5 A stated, K9 reverses a motor. Right: K5 between two supplies, K6 at 5 V, K7 with a resistor in
+        // the ground contact, SW2 for a logic input, K8 with an open contact
         let found = crate::testing::fingerprints(&super::Drv26, "drv-26_changeover_contacts");
         assert_eq!(
             found,
@@ -199,6 +199,7 @@ mod tests {
                 "DRV-26:net /M3|part K3",
                 "DRV-26:net /M4|part K4",
                 "DRV-26:net /M5|part SW1",
+                "DRV-26:net /M9A|net /M9B|part K9",
             ]
         );
     }
