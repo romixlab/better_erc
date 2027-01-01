@@ -1,11 +1,14 @@
 [docs]
 SiT9005 = "SiTime SiT9005 1 to 141 MHz EMI reduction oscillator, Rev. 1.01, 11 March 2021"
 
+# Behind the part family stand the revision, the temperature range, the drive strength, two digits, the spread type and
+# the two digits of the supply voltage, then the feature of pin 1. Drive strength and spread type are a `-` or a letter.
+
 # Pin 1 is an output enable (E), a standby input (S) or has no function (N): the spread spectrum is always on
 [[part]]
 name = "SiT9005"
 class = "oscillator"
-match = ["SIT9005*-??-??[ENS]*"]
+match = ["SIT9005????????[ENS]*"]
 
 [part.spread_spectrum]
 setting = "always"
@@ -16,7 +19,7 @@ doc = "SiT9005 table 2 p. 2, ordering information p. 9"
 [[part]]
 name = "SiT9005 with spread disable"
 class = "oscillator"
-match = ["SIT9005*-??-??D*"]
+match = ["SIT9005????????D*"]
 
 [part.spread_spectrum]
 setting = { pins = { names = ["SD"], on = [["high"]] } }
