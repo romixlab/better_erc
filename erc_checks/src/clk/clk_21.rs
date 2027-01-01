@@ -359,7 +359,7 @@ mod tests {
             ]);
             let options = crate::RunOptions::default();
             let report = crate::run_with(&[&super::Clk21], &design, &options).unwrap();
-            assert!(report.not_run.is_empty(), "{:?}", report.not_run);
+            assert_eq!(report.not_run().count(), 0);
             let findings = report.findings.into_iter();
             findings.map(|f| f.message).collect::<Vec<_>>()
         };
