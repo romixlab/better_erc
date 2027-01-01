@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
 use erc_analysis::board::copper::{Area, Copper, Groups, Pour, is_teardrop, pad_copper};
-use erc_analysis::board::graph::BoardCopper;
+use erc_analysis::board::graph::{BoardCopper, NetCopper};
 use erc_analysis::board::holds;
 use erc_analysis::board::strips::{Reach, Squares};
 use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Pt, StackupRole};
@@ -274,17 +274,29 @@ enum Hanging {
     Nowhere,
     /// A piece that is joined to them at one place
     OnePlace,
-    /// A strip of a pour that reaches away from its last via
+    /// A strip of a pour with copper far from any via in it and from wider copper
     Strip,
+    /// A wide piece with copper far from its nearest via
+    Far,
 }
 
-/// The copper of a ground net that reaches farther than `allowed` nm from where it is tied to other layers: pieces of
-/// its pours tied at one place at most, and strips no wider than `strip`. Only fills are looked at.
-fn loose(board: &BoardCopper, id: NetId, name: &str, allowed: f64, strip: f64) -> Vec<Loose> {
+/// How far copper may reach, nm
+struct Allowed {
+    /// The widest copper that counts as a strip
+    strip: f64,
+    /// From the place where copper is held that hangs at one end
+    hanging: f64,
+    /// From the nearest via in wide copper: to the middle of a square of them
+    wide: f64,
+}
+
+/// The copper of a ground net that reaches farther than `allowed` from where it is tied to other layers. Only fills are
+/// looked at. The largest piece of the net is what the others hang on: of it only the strips count.
+fn loose(board: &BoardCopper, id: NetId, name: &str, allowed: &Allowed) -> Vec<Loose> {
     let Some(net) = board.net(id).filter(|n| n.filled) else {
         return Vec::new();
     };
-    let mut out = Vec::new();
+    let mut pieces: Vec<(&Layer, BTreeSet<usize>)> = Vec::new();
     for layer in &board.layers {
         let on: Vec<usize> = (0..board.pours.len())
             .filter(|i| {
@@ -295,48 +307,88 @@ fn loose(board: &BoardCopper, id: NetId, name: &str, allowed: f64, strip: f64) -
             })
             .collect();
         let pours: Vec<&Pour> = on.iter().map(|i| &board.pours[*i]).collect();
-        let mut pieces: BTreeMap<usize, BTreeSet<usize>> = BTreeMap::new();
+        let mut of_layer: BTreeMap<usize, BTreeSet<usize>> = BTreeMap::new();
         for (i, piece) in on.iter().zip(joined(&pours)) {
-            pieces.entry(piece).or_default().insert(*i);
+            of_layer.entry(piece).or_default().insert(*i);
         }
-        for piece in pieces.values() {
-            let areas: Vec<&Area> = piece.iter().map(|i| &board.pours[*i].area).collect();
-            let Some(bbox) = areas.iter().map(|a| a.bbox()).reduce(Rect::union) else {
-                continue;
-            };
-            // No way in it is longer than this, unless it winds
-            let longer = bbox.width().max(bbox.height()) as f64;
-            if longer < allowed {
-                continue;
-            }
-            let hangs = |kind: Hanging, reach: Reach| Loose {
-                layer: layer.clone(),
+        pieces.extend(of_layer.into_values().map(|piece| (layer, piece)));
+    }
+    let size = |piece: &BTreeSet<usize>| -> f64 {
+        piece
+            .iter()
+            .map(|i| board.pours[*i].area.covers_mm2())
+            .sum()
+    };
+    let largest = pieces
+        .iter()
+        .enumerate()
+        .max_by(|(_, a), (_, b)| size(&a.1).total_cmp(&size(&b.1)))
+        .map(|(i, _)| i);
+    let mut out: Vec<Loose> = pieces
+        .iter()
+        .enumerate()
+        .flat_map(|(i, (layer, piece))| {
+            let found = of_piece(board, net, piece, allowed, largest == Some(i));
+            found.into_iter().map(move |(kind, reach)| Loose {
+                layer: (*layer).clone(),
                 kind,
                 reach,
-            };
-            let ties = board.ties(net, piece);
-            let Some(tied) = Rect::around(ties.iter().copied()) else {
-                let reach = Reach {
-                    at: bbox.center(),
-                    length: longer,
-                };
-                out.push(hangs(Hanging::Nowhere, reach));
-                continue;
-            };
-            let Some(squares) = Squares::of(&areas) else {
-                continue;
-            };
-            if (tied.width().max(tied.height()) as f64) <= strip {
-                let far = squares.farthest(&ties).filter(|r| r.length > allowed);
-                out.extend(far.map(|r| hangs(Hanging::OnePlace, r)));
-                continue;
-            }
-            let strips = squares.strips(&ties, strip).unwrap_or_default();
-            let long = strips.into_iter().filter(|r| r.length > allowed);
-            out.extend(long.map(|r| hangs(Hanging::Strip, r)));
-        }
-    }
+            })
+        })
+        .collect();
     out.sort_by(|a, b| b.reach.length.total_cmp(&a.reach.length));
+    out
+}
+
+/// What of a piece of pours on one layer reaches too far from where it is tied; of the largest one only its strips
+fn of_piece(
+    board: &BoardCopper,
+    net: &NetCopper,
+    piece: &BTreeSet<usize>,
+    allowed: &Allowed,
+    is_largest: bool,
+) -> Vec<(Hanging, Reach)> {
+    let areas: Vec<&Area> = piece.iter().map(|i| &board.pours[*i].area).collect();
+    let Some(bbox) = areas.iter().map(|a| a.bbox()).reduce(Rect::union) else {
+        return Vec::new();
+    };
+    // No way in it is longer than this, unless it winds
+    let longer = bbox.width().max(bbox.height()) as f64;
+    if longer < allowed.hanging {
+        return Vec::new();
+    }
+    let ties = board.ties(net, piece);
+    let tied = Rect::around(ties.iter().copied());
+    if tied.is_none() && !is_largest {
+        let reach = Reach {
+            at: bbox.center(),
+            length: longer,
+        };
+        return vec![(Hanging::Nowhere, reach)];
+    }
+    let Some(squares) = Squares::of(&areas) else {
+        return Vec::new();
+    };
+    let is_one_place =
+        tied.is_some_and(|t| (t.width().max(t.height()) as f64) <= allowed.strip);
+    if is_one_place && !is_largest {
+        let far = squares.farthest(&ties);
+        let far = far.filter(|r| r.length > allowed.hanging);
+        return far.map(|r| (Hanging::OnePlace, r)).into_iter().collect();
+    }
+    let strips = squares.strips(&ties, allowed.strip).unwrap_or_default();
+    let mut out: Vec<(Hanging, Reach)> = strips
+        .into_iter()
+        .filter(|r| r.length > allowed.hanging)
+        .map(|r| (Hanging::Strip, r))
+        .collect();
+    if !is_largest
+        && let Some(far) = squares.farthest(&ties).filter(|r| r.length > allowed.wide)
+        // The end of a strip is said already
+        && out.iter().all(|(_, r)| distance(r.at, far.at) > r.length)
+    {
+        out.push((Hanging::Far, far));
+    }
     out
 }
 
@@ -373,8 +425,8 @@ impl Check for Lay5 {
     /// vias `per_wavelength` to the wavelength would be. In a piece of a fill
     /// as long as the via spacing only its own vias count. A zone without a current fill counts by its outline, less
     /// the zones of other nets and rule areas. Then, in the fills of these nets, the copper that reaches farther than
-    /// half the via spacing from its last via: pieces held at one place at most, and narrow strips. One finding for a
-    /// net.
+    /// half the via spacing from where it is held: pieces held at one place at most, and narrow strips; and wide pieces
+    /// with copper as far from a via as the two pours may have. One finding for a net.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -402,19 +454,23 @@ impl Check for Lay5 {
             }
         }
         // Copper that hangs at one end resonates at half the length of copper held at both
-        let hanging = spacing / 2.0;
-        let strip = cx.param(&META, "strip") * NM_PER_MM;
+        let reach = Allowed {
+            strip: cx.param(&META, "strip") * NM_PER_MM,
+            hanging: spacing / 2.0,
+            wide: allowed,
+        };
         if let Some(board) = cx.copper() {
             for (net, of_net) in &mut found {
                 let Some(name) = board.net_name(*net) else {
                     continue;
                 };
-                of_net.loose = loose(board, *net, name, hanging, strip);
+                of_net.loose = loose(board, *net, name, &reach);
                 // The widest gap between the layers says the same of the copper around it
                 if let Some(gap) = &of_net.gap {
                     let is_other = |l: &Loose| {
                         gap.layers.iter().all(|g| g.role != l.layer.role)
-                            || distance(gap.at, l.reach.at) > l.reach.length.max(spacing)
+                            || (l.kind != Hanging::Far
+                                && distance(gap.at, l.reach.at) > l.reach.length.max(spacing))
                     };
                     of_net.loose.retain(is_other);
                 }
@@ -485,7 +541,11 @@ fn finding(cx: &Ctx, net: NetId, found: &Found, rule: &Rule) -> Option<Finding> 
                  {length} from there, to {place}"
             ),
             Hanging::Strip => format!(
-                "a strip of the {name} pour on {layer} reaches {length} past its last via, to {place}"
+                "a strip of the {name} pour on {layer} has copper {length} from its nearest via and from wider \
+                 copper, at {place}"
+            ),
+            Hanging::Far => format!(
+                "a piece of the {name} pour on {layer} reaches {length} from its nearest via, to {place}"
             ),
         };
         let more = match found.loose.len() - 1 {
@@ -493,10 +553,15 @@ fn finding(cx: &Ctx, net: NetId, found: &Found, rule: &Rule) -> Option<Finding> 
             1 => ", and 1 more like it".to_owned(),
             n => format!(", and {n} more like it"),
         };
-        format!(
-            "{what}{more}; at {megahertz} MHz copper held at one end may be {} long",
-            mm(rule.spacing / 2.0)
-        )
+        let half = mm(rule.spacing / 2.0);
+        let limit = match kind {
+            Hanging::Nowhere | Hanging::OnePlace => {
+                format!("copper held at one end may be {half} long")
+            }
+            Hanging::Strip => format!("that may be {half} at most"),
+            Hanging::Far => format!("it needs a via at least every {}", mm(rule.spacing)),
+        };
+        format!("{what}{more}; at {megahertz} MHz {limit}")
     });
     let fix = if between.is_some() {
         "ground vias on a grid of this spacing over the pours, along the board edge and beside each via of a fast \
@@ -539,6 +604,8 @@ inventory::submit!(Registered(&Lay5));
 mod tests {
     use crate::RunOptions;
     use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
+    use erc_model::layout::{Layout, Pt, Zone, ZoneFill};
+    use erc_model::pt_mm;
 
     // 1 GHz: a via every 24 mm. /GND pours on both sides, 80 by 30 mm, with vias at the left end only. Right: the
     // pours of /AGND, with vias on a 20 mm grid; /VOUT, no ground, with no via at all.
@@ -592,7 +659,7 @@ mod tests {
         let wanted = [
             ("LAY-5:net /AGND", "at one place"),
             ("LAY-5:net /DGND", "joined to no other layer"),
-            ("LAY-5:net /GND", "past its last via"),
+            ("LAY-5:net /GND", "and from wider copper"),
         ];
         assert_eq!(found.len(), wanted.len(), "{found:?}");
         for ((name, message), (net, what)) in found.iter().zip(wanted) {
@@ -600,6 +667,68 @@ mod tests {
             assert!(message.contains(what), "{message}");
             assert!(!message.contains(". Also "), "{message}");
         }
+    }
+
+    /// The message on a ground net of the board with the fingers, after a change of its layout
+    fn message(net: &str, change: impl Fn(&mut Layout)) -> String {
+        const FINGERS: &str = "lay-5_ground_fingers";
+        let mut design = crate::testing::design(FINGERS);
+        change(design.boards[0].layout.as_mut().unwrap());
+        let report = crate::run_with(&[&super::Lay5], &design, &with_project(FINGERS)).unwrap();
+        let name = format!("LAY-5:net {net}");
+        let own = report
+            .findings
+            .iter()
+            .find(|f| f.fingerprint_names() == name);
+        own.unwrap_or_else(|| panic!("{:?}", report.findings))
+            .message
+            .clone()
+    }
+
+    fn is_on(zone: &Zone, net: &str, layer: &str) -> bool {
+        zone.net_name.as_deref() == Some(net) && zone.fills.iter().any(|f| *f.layer.name == *layer)
+    }
+
+    // Without its large pour on the top the only via of /AGND is the one of the small piece there. The plane on the
+    // bottom is what that piece hangs on, and hangs nowhere itself.
+    #[test]
+    fn the_largest_piece_hangs_on_nothing() {
+        let found = message("/AGND", |layout| {
+            let is_right = |z: &Zone| z.outline.iter().all(|p| p.x > 120_000_000);
+            layout
+                .zones
+                .retain(|z| !(is_on(z, "/AGND", "F.Cu") && is_right(z)));
+        });
+        assert!(found.contains("on F.Cu is joined"), "{found}");
+        assert!(!found.contains("more like it"), "{found}");
+    }
+
+    // /GND on the top, 30 by 20 mm, with two vias at its left end, where alone the larger pour on the bottom is below
+    #[test]
+    fn a_wide_piece_with_all_vias_at_one_end() {
+        let found = message("/GND", |layout| {
+            let top: &[(f64, f64)] = &[(101.0, 101.0), (131.0, 101.0), (131.0, 121.0), (101.0, 121.0)];
+            let bottom: &[(f64, f64)] = &[
+                (101.0, 60.0),
+                (190.0, 60.0),
+                (190.0, 99.0),
+                (106.0, 99.0),
+                (106.0, 121.0),
+                (101.0, 121.0),
+            ];
+            for (layer, corners) in [("F.Cu", top), ("B.Cu", bottom)] {
+                let corners: Vec<Pt> = corners.iter().map(|(x, y)| pt_mm(*x, *y)).collect();
+                for zone in layout.zones.iter_mut().filter(|z| is_on(z, "/GND", layer)) {
+                    let on = zone.fills[0].layer.clone();
+                    zone.fills = vec![ZoneFill::new(on, &corners).unwrap()];
+                }
+            }
+            let is_left = |at: Pt| at.x < 110_000_000;
+            layout
+                .vias
+                .retain(|v| v.net_name.as_deref() != Some("/GND") || is_left(v.at));
+        });
+        assert!(found.contains("from its nearest via, to"), "{found}");
     }
 
     // Zones that were filled and hold no polygon came out empty: there are no pours to join
