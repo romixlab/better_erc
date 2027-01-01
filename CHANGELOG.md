@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
+
 ## [0.38.0] - 2027-01-01
 
 ### Added
