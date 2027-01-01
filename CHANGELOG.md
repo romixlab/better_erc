@@ -18,6 +18,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The part database has SMBJ diodes, Bourns 2035 and 2038 gas tubes and 14 mm varistors (CFG-5).
 - A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
 - An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
+- Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
 
 ## [0.37.0] - 2026-12-31
 

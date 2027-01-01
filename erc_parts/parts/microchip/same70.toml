@@ -14,3 +14,10 @@ doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
 names = ["PB7", "SWCLK", "TCK"]
 reset = "high_z"
 doc = "DS60001527 table 6-1 p. 30, section 59.2.2 p. 1951"
+
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDUTMII", "VDDUTMIC"]
+signals = ["HSDM", "HSDP"]
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1945 and p. 1946"

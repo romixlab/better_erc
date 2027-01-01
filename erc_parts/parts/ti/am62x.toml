@@ -1,5 +1,6 @@
 [docs]
 SPRAD21J = "Texas Instruments AM62x, AM62Ax, AM62D-Q1 and AM62Px hardware design considerations, SPRAD21J, October 2026"
+SPRSP58D = "Texas Instruments AM625, AM625-Q1, AM623, AM620-Q1 data sheet, SPRSP58D, December 2026"
 
 [[part]]
 name = "AM62x, AM62Ax, AM62D-Q1, AM62Px"
@@ -9,3 +10,27 @@ match = ["AM620*", "AM623*", "AM625*", "AM62A*", "AM62D*", "AM62P*"]
 names = ["MCU_PORz", "MCU_RESETz", "RESET_REQz"]
 reset_capacitor = "none"
 doc = "SPRAD21J section 6.1.4.1 p. 33, slow edges not allowed"
+
+[[part.unused_supply]]
+match = ["AM620*", "AM623*", "AM625*"]
+function = "DDR"
+pins = ["VDDS_DDR", "VDDS_DDR_C"]
+signals = ["DDR0_CK0", "DDR0_DQ0", "DDR0_DQ8"]
+to = "ground"
+doc = "SPRSP58D table 5-74 p. 84"
+
+[[part.unused_supply]]
+match = ["AM620*", "AM623*", "AM625*"]
+function = "USB"
+pins = ["VDDA_CORE_USB", "VDDA_1P8_USB", "VDDA_3P3_USB"]
+signals = ["USB0_DM", "USB0_DP", "USB1_DM", "USB1_DP"]
+to = "ground"
+doc = "SPRSP58D table 5-74 p. 85"
+
+[[part.unused_supply]]
+match = ["AM620*", "AM623*", "AM625*"]
+function = "CSI"
+pins = ["VDDA_CORE_CSIRX0", "VDDA_1P8_CSIRX0"]
+signals = ["CSI0_RXCLKN", "CSI0_RXCLKP", "CSI0_RXN0", "CSI0_RXP0"]
+to = "supply_or_ground"
+doc = "SPRSP58D table 5-74 p. 86"

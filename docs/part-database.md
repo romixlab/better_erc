@@ -806,6 +806,27 @@ Only a capacitor or a resistor can have a selection.
 
 The ESR of a regulator's output capacitor belongs in the figure `output_esr`, not here.
 
+## Supplies of unused functions
+
+Each `[[part.unused_supply]]` table says where the supply pins of a function go when the board does not use the function. [SHORT-5](checks/short/short-5.md) reads it.
+
+```toml
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDA_USB"]
+signals = ["USB_DP", "USB_DM"]
+to = "ground"
+doc = "DS1234 table 5-3 p. 40"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name of the function in a message |
+| `pins` | The names of its supply pins |
+| `signals` | The names of the pins that are connected only when the function is used |
+| `to` | `"supply"` if the pins must be powered all the same, `"ground"`, or `"supply_or_ground"` |
+| `match` | The part numbers of the entry that it applies to. Without it, all |
+
 ## The output capacitors of a switching regulator
 
 A switching regulator has its output capacitors behind the inductor, at none of its pins. If its loop is made for one kind of capacitor, each `[[part.output_select]]` table states that with the keys of [`[[part.required.select]]`](#what-kind-of-part). Write one only if the datasheet says that the other kinds make the loop unstable or do not work.

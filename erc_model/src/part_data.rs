@@ -1401,6 +1401,38 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// Where the supply pins of a function go when the board does not use it
+    #[serde(default, rename = "unused_supply", skip_serializing_if = "Vec::is_empty")]
+    pub unused_supplies: Vec<UnusedSupply>,
+}
+
+/// Where the datasheet wants the supply pins of a function that the board does not use
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UnusedTo {
+    /// On their supply, as if the function were used
+    Supply,
+    Ground,
+    /// On either
+    SupplyOrGround,
+}
+
+/// What the supply pins of one function of a part want when the board does not use the function
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct UnusedSupply {
+    /// The part numbers of the entry that it applies to, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// Its name in a message: `USB`
+    pub function: String,
+    /// The supply pins, by name
+    pub pins: Vec<String>,
+    /// The pins that are connected only when the function is used, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub signals: Vec<String>,
+    pub to: UnusedTo,
+    pub doc: String,
 }
 
 /// The transformer or coupled inductor of a switching converter

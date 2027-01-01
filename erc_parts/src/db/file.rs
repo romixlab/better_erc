@@ -116,6 +116,8 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default, rename = "unused_supply")]
+    unused_supplies: Vec<erc_model::part_data::UnusedSupply>,
 }
 
 /// One `[[part.variant]]` table
@@ -256,6 +258,7 @@ impl Entry {
         data.errata.retain(|e| applies(&e.patterns));
         data.precision = data.precision.filter(|p| applies(&p.patterns));
         data.markings.retain(|m| applies(&m.patterns));
+        data.unused_supplies.retain(|s| applies(&s.patterns));
         data
     }
 }
@@ -429,6 +432,9 @@ impl Problems<'_> {
         });
         for (i, required) in part.required.iter().enumerate() {
             self.required(&format!("required[{i}]"), required);
+        }
+        for (i, supply) in part.unused_supplies.iter().enumerate() {
+            self.unused_supply(&format!("unused_supply[{i}]"), supply);
         }
         for (i, selection) in part.output_select.iter().enumerate() {
             self.selection(&format!("output_select[{i}]"), selection);
@@ -611,6 +617,7 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                unused_supplies: part.unused_supplies,
             },
             variants,
         }
@@ -1243,6 +1250,17 @@ impl Problems<'_> {
             self.add(format!("{key}.delays"), "no delay given");
         }
         self.doc(key, &skew.doc);
+    }
+
+    fn unused_supply(&mut self, key: &str, supply: &erc_model::part_data::UnusedSupply) {
+        self.names(&format!("{key}.pins"), &supply.pins);
+        if !supply.signals.is_empty() {
+            self.names(&format!("{key}.signals"), &supply.signals);
+        }
+        if supply.function.trim().is_empty() {
+            self.add(format!("{key}.function"), "no name");
+        }
+        self.doc(key, &supply.doc);
     }
 
     fn required(&mut self, key: &str, required: &Required) {
