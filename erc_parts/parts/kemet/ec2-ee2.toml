@@ -5,14 +5,44 @@ R7002 = "KEMET Miniature Signal Relay EC2/EE2, R7002_EC2_EE2, 15 July 2026"
 name = "EC2/EE2 3 V, non-latching"
 match = ["EC2-3N*", "EE2-3N*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-3NQ*", "EE2-3NQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 3 V, two latching coils"
 match = ["EC2-3TN*", "EE2-3TN*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
@@ -20,19 +50,65 @@ ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 double coil latch ty
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-3TNQ*", "EE2-3TNQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 4.5 V, non-latching"
 match = ["EC2-4.5N*", "EE2-4.5N*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-4.5NQ*", "EE2-4.5NQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 4.5 V, two latching coils"
 match = ["EC2-4.5TN*", "EE2-4.5TN*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
@@ -40,19 +116,65 @@ ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 double coil latch t
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-4.5TNQ*", "EE2-4.5TNQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 5 V, non-latching"
 match = ["EC2-5N*", "EE2-5N*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-5NQ*", "EE2-5NQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 5 V, two latching coils"
 match = ["EC2-5TN*", "EE2-5TN*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
@@ -60,19 +182,65 @@ ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 double coil latch t
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-5TNQ*", "EE2-5TNQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 9 V, non-latching"
 match = ["EC2-9N*", "EE2-9N*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-9NQ*", "EE2-9NQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 9 V, two latching coils"
 match = ["EC2-9TN*", "EE2-9TN*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
@@ -80,18 +248,64 @@ ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 double coil latch t
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-9TNQ*", "EE2-9TNQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
 
 [[part]]
 name = "EC2/EE2 12 V, non-latching"
 match = ["EC2-12N*", "EE2-12N*"]
 
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
 
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-12NQ*", "EE2-12NQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
+
 [[part]]
 name = "EC2/EE2 12 V, two latching coils"
 match = ["EC2-12TN*", "EE2-12TN*"]
+
+[part.figures]
+contact_switch_current = { max = 2.0, doc = "R7002 contact specifications p. 8" }
+contact_switch_voltage = { max = 220.0, doc = "R7002 contact specifications p. 8, 220 VDC" }
+contact_switch_power = { max = 30.0, doc = "R7002 contact specifications p. 8, 30 W" }
+contact_current_min = { min = 10e-6, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
+contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 10 mVDC 10 µA, reference value" }
 
 [[part.coil]]
 pads = ["1", "12"]
@@ -100,3 +314,19 @@ ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 double coil latch
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+
+[[part.contact]]
+common = "4"
+normally_open = "5"
+normally_closed = "3"
+doc = "R7002 pin configurations p. 3"
+
+[[part.contact]]
+common = "9"
+normally_open = "8"
+normally_closed = "10"
+doc = "R7002 pin configurations p. 3"
+
+[[part.variant]]
+match = ["EC2-12TNQ*", "EE2-12TNQ*"]
+figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }

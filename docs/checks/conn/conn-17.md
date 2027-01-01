@@ -18,7 +18,7 @@
 
 **Example.** A controller with two 4-pin JST-PH: `J5` sensor (1 GND, 2 3V3, 3 SDA, 4 SCL) and `J6` GPS (1 5V, 2 TX, 3 RX, 4 GND). The sensor plugged into J6 gets 5 V on its ground pin.
 
-**How to check.** Group connectors by footprint or MPN; within a group compare where the power and ground nets sit (`NET-5`); flag groups where a power pin of one sits on a ground or a signal of another.
+**How to check.** Group connectors by footprint or MPN; for common series (JST, Molex, pin headers) the series, rows, columns and pitch in the footprint name make the group, so an upright and a lying version are compared; within a group compare where the power and ground nets sit (`NET-5`); flag groups where a power pin of one sits on a ground or a signal of another.
 
 **Fix.** The same power and ground positions on every connector of a type, or different connector types (or keyings, or colours) for different functions.
 

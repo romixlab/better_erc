@@ -188,6 +188,36 @@ pub const FIGURES: &[FigureKey] = &[
         "the current one contact of a connector is rated for",
     ),
     key(
+        "contact_current_min",
+        "A",
+        Bound::Min,
+        "the smallest current a relay contact switches reliably",
+    ),
+    key(
+        "contact_switch_current",
+        "A",
+        Bound::Max,
+        "the largest current a relay contact may switch",
+    ),
+    key(
+        "contact_switch_power",
+        "W",
+        Bound::Max,
+        "the largest power a relay contact may switch at DC with a resistive load",
+    ),
+    key(
+        "contact_switch_voltage",
+        "V",
+        Bound::Max,
+        "the largest DC voltage a relay contact may switch",
+    ),
+    key(
+        "contact_voltage_min",
+        "V",
+        Bound::Min,
+        "the smallest voltage a relay contact switches reliably",
+    ),
+    key(
         "core_flux_per_amp",
         "T/A",
         Bound::Any,
@@ -378,6 +408,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Any,
         "the gate-source voltage that a driver with a charge pump holds a MOSFET on with",
+    ),
+    key(
+        "gate_uvlo",
+        "V",
+        Bound::Min,
+        "the supply voltage of a gate driver below which it may hold its outputs off",
     ),
     key(
         "hold_current",
@@ -829,6 +865,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Max,
         "a MOSFET's gate-source rating, as a magnitude",
+    ),
+    key(
+        "vgs_reverse_max",
+        "V",
+        Bound::Max,
+        "a MOSFET's gate-source rating against the direction that turns it on, as a magnitude, where it is the smaller one",
     ),
     key(
         "vgs_th",

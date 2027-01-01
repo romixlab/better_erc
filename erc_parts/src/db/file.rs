@@ -9,7 +9,7 @@ use circuit_script::Origin;
 use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
-    ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
+    ConfigPins, ContactData, ContactLoad, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
     Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames,
     PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
     RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
@@ -116,6 +116,10 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default, rename = "contact")]
+    contacts: Vec<ContactData>,
+    #[serde(default, rename = "contact_load")]
+    contact_loads: Vec<ContactLoad>,
 }
 
 /// One `[[part.variant]]` table
@@ -511,6 +515,7 @@ impl Problems<'_> {
             self.pads(&format!("{key}.pads"), &coil.pads);
             self.figure(&format!("{key}.ohms"), &coil.ohms);
         }
+        self.contacts(&part.contacts, &part.contact_loads);
         for (i, channel) in part.optocouplers.iter().enumerate() {
             let key = format!("optocoupler[{i}]");
             self.pads(&format!("{key}.led"), &channel.led);
@@ -611,6 +616,8 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                contacts: part.contacts,
+                contact_loads: part.contact_loads,
             },
             variants,
         }
@@ -715,6 +722,33 @@ impl Problems<'_> {
             self.add(key, "a pad number is empty");
         } else if pads[0] == pads[1] {
             self.add(key, "one pad for both ends");
+        }
+    }
+
+    /// The poles of a relay, each with a throw of its own pad, and the loads they are rated for
+    fn contacts(&mut self, contacts: &[ContactData], loads: &[ContactLoad]) {
+        for (i, contact) in contacts.iter().enumerate() {
+            let key = format!("contact[{i}]");
+            let throws = [&contact.normally_open, &contact.normally_closed];
+            let pads: Vec<&str> = std::iter::once(&contact.common)
+                .chain(throws.into_iter().flatten())
+                .map(String::as_str)
+                .collect();
+            if pads.iter().any(|p| p.trim().is_empty()) {
+                self.add(key.as_str(), "a pad number is empty");
+            } else if pads.len() < 2 {
+                self.add(key.as_str(), "neither `normally_open` nor `normally_closed`");
+            } else if (1..pads.len()).any(|n| pads[n..].contains(&pads[n - 1])) {
+                self.add(key.as_str(), "one pad for two contacts");
+            }
+            self.doc(&key, &contact.doc);
+        }
+        for (i, load) in loads.iter().enumerate() {
+            let key = format!("contact_load[{i}]");
+            if ![load.volts, load.amperes].iter().all(|v| v.is_finite() && *v > 0.0) {
+                self.add(key.as_str(), "`volts` and `amperes` are above 0");
+            }
+            self.doc(&key, &load.doc);
         }
     }
 
@@ -2209,6 +2243,44 @@ doc = "DS1 p. 5"
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
             "{errors:?}"
         );
+    }
+
+    #[test]
+    fn contacts_of_a_relay() {
+        let data = r#"[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "DS1 p. 5"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert_eq!(
+            entries[0].data.contacts[0].normally_closed.as_deref(),
+            Some("4")
+        );
+        assert_eq!(entries[0].data.contact_loads[0].amperes, 4.0);
+        for (from, to, key) in [
+            (r#"normally_closed = "4""#, r#"normally_closed = "3""#, "contact[0]"),
+            (r#"common = "1""#, r#"common = "" "#, "contact[0]"),
+            ("amperes = 4.0", "amperes = 0.0", "contact_load[0]"),
+        ] {
+            let (entries, errors) = errors_of(&text.replacen(from, to, 1));
+            assert_eq!(entries, 0);
+            assert!(
+                errors[0].starts_with(&format!("ex.toml: part.EX100.{key}: ")),
+                "{errors:?}"
+            );
+        }
     }
 
     #[test]

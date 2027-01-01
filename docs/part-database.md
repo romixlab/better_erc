@@ -88,6 +88,11 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `clock_error_usb` | | `max` | The same for USB. Left out for an MCU that trims an internal clock by the USB frames, unless its datasheet states the trimmed error |
 | `clock_tolerance_max` | | `max` | The same for the crystal at 25 °C alone, for a datasheet that limits only that |
 | `contact_current` | A | `max` | The current that one contact of a connector is rated for. Where the datasheet gives several ratings by the number of loaded contacts, the one for all contacts of the part |
+| `contact_current_min` | A | `min` | The smallest current that a relay contact switches reliably. A maker who states one pair of a voltage and a current means both, see `contact_voltage_min` |
+| `contact_switch_current` | A | `max` | The largest current that a relay contact may switch, at any voltage |
+| `contact_switch_power` | W | `max` | The largest power that a relay contact may switch at DC, with a resistive load |
+| `contact_switch_voltage` | V | `max` | The largest DC voltage that a relay contact may switch |
+| `contact_voltage_min` | V | `min` | The smallest voltage that a relay contact switches reliably |
 | `core_flux_per_amp` | T/A | | The flux swing in the core of a power inductor for each ampere of ripple, both from peak to peak. A data sheet that gives a K-factor in gauss has it as K · L · 10⁻⁴ |
 | `core_loss` | W | | The core loss of a power inductor at 1 MHz and a flux swing of 0.1 T from peak to peak |
 | `core_loss_b_exp` | | | The power of the flux swing that the core loss grows with: the slope of the lines in a graph of loss over flux |
@@ -120,6 +125,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
 | `gate_current` | A | | The current that the charge pump of a driver gives the gate of a MOSFET to turn it on, for a controller whose datasheet states it: an ideal-diode or hot-swap controller |
 | `gate_drive` | V | | The gate-source voltage that such a driver holds the MOSFET on with |
+| `gate_uvlo` | V | `min` | The supply voltage of a gate driver below which it may hold its outputs off: the lowest falling threshold of its undervoltage lockout, of the driver's supply or the bootstrap supply, whichever is lower |
 | `hold_current` | A | `max` | The current that a resettable fuse (PTC) carries without tripping at 20 to 25 °C |
 | `hold_current_85` | A | `max` | The same at 85 °C, from the derating table |
 | `i2c_timeout` | s | | How long SCL may stay low before an SMBus or I2C part resets its bus interface: 25e-3 as `min` and 35e-3 as `max` for an SMBus device. Leave it out for a part that waits without a limit |
@@ -197,6 +203,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |
+| `vgs_reverse_max` | V | `max` | A MOSFET's gate-source rating against the direction that turns it on, as a magnitude. State it only where it is smaller than `vgs_max`, as on many SiC and GaN transistors |
 | `vgs_th` | V | | A MOSFET's gate threshold |
 | `vin` | V | | The recommended supply range |
 | `vin_abs_max` | V | `max` | The absolute maximum of the supply input |
@@ -726,6 +733,34 @@ ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "DS4567 coil data p. 9, 20
 ```
 
 `pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil.
+
+## Relay contacts
+
+Each `[[part.contact]]` table describes one pole of a relay, and each `[[part.contact_load]]` table one load at DC that the contacts are rated to switch.
+
+```toml
+[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "DS4567 terminal arrangement p. 3"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "DS4567 ratings p. 1, 4 A at 30 VDC"
+```
+
+| Key | Meaning |
+|---|---|
+| `common` | The pad of the moving contact |
+| `normally_open` | The pad that it reaches with the coil on. For a latching relay, after the set pulse |
+| `normally_closed` | The pad that it rests on with the coil off. For a latching relay, after the reset pulse. Leave out the one of the two that the relay does not have |
+| `kind` | `resistive`, `inductive`, `motor` or `lamp` |
+| `volts`, `amperes` | The DC voltage and the current of the rating |
+
+State only ratings at DC: a rating at AC says nothing about DC, where the arc does not go out by itself. The figures `contact_switch_current`, `contact_switch_voltage`, `contact_switch_power`, `contact_current_min` and `contact_voltage_min` of the entry hold for all its contacts. [DRV-25](checks/drv/drv-25.md) compares the loads with them, and [DRV-26](checks/drv/drv-26.md) reads which pads belong to one pole.
 
 ## Optocouplers
 

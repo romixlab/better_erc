@@ -55,6 +55,16 @@ pub(super) fn metres(r: &Reader, path: &str, v: &Value) -> Result<f64, ProjectFi
     read(r, path, v, takes, text, |n| n >= 0.0)
 }
 
+/// An energy above 0, joules
+pub(super) fn joules(r: &Reader, path: &str, v: &Value) -> Result<f64, ProjectFileError> {
+    let text = |t: &str| {
+        let t = t.trim();
+        t.strip_suffix('J').unwrap_or(t).trim().parse::<f64>().ok()
+    };
+    let takes = "joules above 0, a number or a text like \"2.5 J\"";
+    read(r, path, v, takes, text, |n| n > 0.0)
+}
+
 /// A number as it is, a text through `text`, both held to `allowed`; `takes` says what is allowed
 fn read(
     r: &Reader,

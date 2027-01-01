@@ -18,13 +18,13 @@
 
 **Example.** An IRF540N, RDS(on) specified only at VGS = 10 V, as the load switch for 3 A from a 5 V gate drive: on the typical curve it carries the current, on a part at the edge of VGS(th) it dissipates watts.
 
-**How to check.** The lowest VGS at which the part data specifies RDS(on) against the gate drive, with `drive_tolerance` (10 %) allowed. Only a FET that switches a load is reported: its drain is a rail, or is on a relay, motor, solenoid, inductor, ferrite, fuse or supply pin, or on a resistor below `load_ohms` (100 Ω) to a rail or ground. In front of a pull-up or a gate, a few ohms do not matter. A FET that does not clear its threshold is reported by `DRV-1` instead. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. The check reports nothing when something on the gate net has a level that is not known, such as a connector or an analog output, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
+**How to check.** The lowest VGS at which the part data specifies RDS(on) against the gate drive, with `drive_tolerance` (10 %) allowed. Only a FET that switches a load is reported: its drain is a rail, or is on a relay, motor, solenoid, inductor, ferrite, fuse or supply pin, or on a resistor below `load_ohms` (100 Ω) to a rail or ground. In front of a pull-up or a gate, a few ohms do not matter. A FET that does not clear its threshold is reported by `DRV-1` instead. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. The check reports nothing when something on the gate net has a level that is not known, such as a connector or an analog output, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`. A gate driver works until its supply falls below its undervoltage lockout. Where the part data has the lowest lockout voltage (`gate_uvlo`) and the driver drives a MOSFET whose RDS(on) is specified only at a higher gate voltage, the driver is listed as a candidate. Whether the supply can stay that low is not in the schematic.
 
 The defaults of `drive_tolerance` and `load_ohms` are chosen values, not datasheet figures.
 
 **Fix.** A logic-level part specified at the drive voltage (RDS(on) at 2.5 V or 4.5 V), or more gate drive.
 
-**References.** AN11158 §2.6.1 (Fig. 8, RDS(on) as a function of VGS); SLVA716 §2.3; catalogue `DRV-1`.
+**References.** AN11158 §2.6.1 (Fig. 8, RDS(on) as a function of VGS); SLVA716 §2.3; catalogue `DRV-1`; UCC27517A datasheet (SLUSBQ0C), electrical characteristics, VOFF.
 
 <!-- berc:generated (written by `just book`) -->
 

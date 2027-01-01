@@ -89,8 +89,8 @@ struct Volts {
 }
 
 /// An LED's forward voltage with where it is from
-struct Forward {
-    volts: f64,
+pub(super) struct Forward {
+    pub volts: f64,
     shown: String,
     source: Provenance,
 }
@@ -124,7 +124,7 @@ impl Check for Drv18 {
 }
 
 /// An LED's edge, from its anode to its cathode
-fn is_led(cx: &Ctx, edge: &Edge) -> bool {
+pub(super) fn is_led(cx: &Ctx, edge: &Edge) -> bool {
     edge.element == Element::Diode && cx.classes().get(edge.part).is_led()
 }
 
@@ -319,7 +319,7 @@ fn lowest(cx: &Ctx, bottom: &End) -> Option<Option<Volts>> {
 }
 
 /// The diodes of a part
-fn diodes(cx: &Ctx, part: PartId) -> usize {
+pub(super) fn diodes(cx: &Ctx, part: PartId) -> usize {
     let edges = &cx.conduction().edges;
     edges
         .iter()
@@ -328,7 +328,7 @@ fn diodes(cx: &Ctx, part: PartId) -> usize {
 }
 
 /// An LED's typical forward voltage from the part database, else the lowest usual one of its colour, an estimate
-fn forward(cx: &Ctx, led: &Edge) -> Option<Forward> {
+pub(super) fn forward(cx: &Ctx, led: &Edge) -> Option<Forward> {
     let single = diodes(cx, led.part) == 1;
     if single
         && let Some(entry) = cx.part_data().get(led.part)

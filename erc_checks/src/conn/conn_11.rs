@@ -1,13 +1,17 @@
 //! `CONN-11` Connector pin current rating below the current on that pin
 
 use super::conn_12_rating::{ContactRating, contact_rating};
+use super::conn_18_rows::own_pinout;
 use super::contacts;
 use crate::component::{SAME_REL, fitted_sorted};
+use crate::losses::assumed;
 use crate::meta::*;
 use crate::project_file::nets::toml_key;
 use crate::text::and_list;
+use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
+use erc_analysis::connector::is_shell_pin;
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
 use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
@@ -31,7 +35,13 @@ static META: CheckMeta = CheckMeta {
         Need::Project("nets.current"),
     ],
     overlaps: &[],
-    params: &[],
+    params: &[Param {
+        name: "max_share",
+        default: 0.7,
+        unit: "",
+        doc: "the part of its rating that a contact may carry with no margin missing",
+        choices: &[],
+    }],
 };
 
 impl Check for Conn11 {
@@ -41,7 +51,8 @@ impl Check for Conn11 {
 
     /// Each fitted connector with a contact rating in the project file or the part data: the stated current of each of
     /// its nets whose whole current goes through it, shared by the contacts on that net, against the rating. The
-    /// current of the supplies it brings in comes back through its ground contacts.
+    /// current of the supplies it brings in comes back through its ground contacts. A contact above `max_share` of the
+    /// rating is a suggestion, except for a supply or ground on a connector with spare contacts, which is `CONN-6`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         fitted_sorted(cx)
             .into_iter()
@@ -76,10 +87,19 @@ impl Load {
 fn judge(cx: &Ctx, part: PartId, rating: ContactRating) -> Option<Finding> {
     let rated = rating.amperes;
     let b = cx.board();
-    let over: Vec<Load> = loads(cx, part)
+    let max_share = cx.param(&META, "max_share");
+    let (mut over, rest): (Vec<Load>, Vec<Load>) = loads(cx, part)
         .into_iter()
-        .filter(|l| l.share() > rated * (1.0 + SAME_REL))
-        .collect();
+        .partition(|l| l.share() > rated * (1.0 + SAME_REL));
+    let is_over = !over.is_empty();
+    if !is_over {
+        let spare = own_pinout(cx, part) && has_spare(cx, part);
+        let high = |l: &Load| {
+            l.share() > rated * max_share * (1.0 + SAME_REL)
+                && !(spare && cx.power().is_power_net(l.net))
+        };
+        over = rest.into_iter().filter(high).collect();
+    }
     if over.is_empty() {
         return None;
     }
@@ -102,9 +122,14 @@ fn judge(cx: &Ctx, part: PartId, rating: ContactRating) -> Option<Finding> {
         .nets(over.iter().map(|l| l.net))
         .related_nets(over.iter().flat_map(|l| l.supplies.iter().copied()))
         .message(format!(
-            "{reference} is rated {} per contact: {}",
+            "{reference} is rated {} per contact: {}{}",
             amperes(rated),
-            and_list(&list)
+            and_list(&list),
+            if is_over {
+                ""
+            } else {
+                ", which leaves little margin for a warm box and worn contacts"
+            }
         ))
         .fact(
             format!("{reference} contact rating"),
@@ -123,12 +148,26 @@ fn judge(cx: &Ctx, part: PartId, rating: ContactRating) -> Option<Finding> {
             .input(format!("{name} current"), load.amperes)
             .input(format!("{name} contacts"), load.contacts);
     }
+    if !is_over {
+        f = f.severity(Severity::Suggestion).fact(
+            "share without a finding",
+            max_share,
+            assumed(cx, &META, "max_share"),
+        );
+    }
     Some(
         f.fix(
             "more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own",
         )
         .build(),
     )
+}
+
+/// Whether a connector has a contact that is not connected
+fn has_spare(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let mut pins = b.part(part).pins.iter();
+    pins.any(|p| !is_shell_pin(b.pin(*p)) && connected(cx, *p).is_none())
 }
 
 /// The nets of a connector with a known current, the ground last
@@ -323,5 +362,28 @@ mod tests {
         // J3 (XT30PW-M, 15 A) brings in 20 A
         let found = crate::testing::fingerprints(&super::Conn11, "conn-6_rated_types");
         assert_eq!(found, ["CONN-11:net +24V_C|net GND|part J3"], "{found:?}");
+    }
+
+    #[test]
+    fn contacts_close_to_their_rating() {
+        // J1 800 mA in and back over one contact each at 1 A. Right: J2 600 mA, J3 (two spare contacts: CONN-6)
+        let sheet = "conn-11_contact_margin";
+        let report = crate::testing::report_with(
+            &super::Conn11,
+            sheet,
+            &crate::testing::with_project(sheet),
+        );
+        let found: Vec<_> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint.as_str(), f.severity))
+            .collect();
+        assert_eq!(
+            found,
+            [(
+                "CONN-11:net +12V_A|net GND|part J1",
+                crate::meta::Severity::Suggestion
+            )]
+        );
     }
 }

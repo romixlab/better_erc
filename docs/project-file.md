@@ -19,7 +19,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 
 | Table | What it holds |
 |---|---|
-| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
+| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, trickle charge, braking energy, and load of a net |
 | `[states]` | the [states of the product](#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[blocks]` | the [blocks of the block diagram](#name-the-blocks-of-the-diagram) |
 | `[intent]` | [what kind of board it is](#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
@@ -81,8 +81,10 @@ impedance = "90 Ω"
 | `sleep` | `low` or `high`: the level the net is held at while the design sleeps |
 | `impedance` | the controlled impedance of the trace: a number in ohms, or a text such as `"50 Ω"`. For a line of a differential pair, the impedance of the pair |
 | `trickle_charge` | `true` on the net of a battery that another supply charges on purpose with no charger, such as through a diode and a resistor |
+| `braking_energy` | the energy that a motor or a coil gives back into this supply when it stops: a number in joules, or a text such as `"2.5 J"` |
+| `load` | what takes its current from this net: `resistive`, `inductive`, `motor`, or `lamp` (a filament). [DRV-25](checks/drv/drv-25.md) chooses the rating of a relay contact by it |
 
-A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, or the kind `analog` does not make a net a rail.
+A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, a braking energy, a load, or the kind `analog` does not make a net a rail.
 
 In a text, `M` is mega and `m` is milli. A speed below 1 Hz is refused, so `"5m"` written for `"5M"` does not pass unnoticed.
 

@@ -401,6 +401,10 @@ fn read_nets(
                     facts.impedance = Some(measure::positive(r, &path, v, Unit::Ohm)?);
                 }
                 "trickle_charge" => facts.trickle_charge = Some(r.boolean(&path, v)?),
+                "braking_energy" => {
+                    facts.braking_energy = Some(measure::joules(r, &path, v)?);
+                }
+                "load" => facts.load = Some(stated_facts::word(r, &path, v)?),
                 _ => r.unknown(&path),
             }
         }

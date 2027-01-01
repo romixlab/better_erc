@@ -1,8 +1,12 @@
 //! `CONN-10` Many pins and few grounds on a connector
 
+use super::conn_18_rows::own_pinout;
 use super::{connectors, contacts, position};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_analysis::power::RailKind;
+use erc_model::{NetId, PartId, PinId};
+use std::collections::BTreeMap;
 
 pub struct Conn10;
 
@@ -47,7 +51,8 @@ impl Check for Conn10 {
     /// A connector with at least `min_signals` signal pins (on a net that is no rail or ground) and some ground
     /// pins (none is `CONN-4`): more than `max_signals_per_ground` signals per ground, or, where pins are numbered,
     /// a signal pin more than `max_distance` pins from the nearest ground. A jack with its magnetics inside (part data)
-    /// is left out: the windings isolate its pairs, which return in each other and not in a ground
+    /// is left out: the windings isolate its pairs, which return in each other and not in a ground.
+    /// Then the power connectors with more contacts for a supply than for its return.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -61,6 +66,7 @@ impl Check for Conn10 {
                 continue;
             }
             let pins = contacts(cx, part);
+            out.extend(few_returns(cx, part, &pins));
             let grounds: Vec<_> = pins
                 .iter()
                 .filter(|(_, n)| power.is_ground(*n))
@@ -125,6 +131,51 @@ impl Check for Conn10 {
     }
 }
 
+/// A connector that carries one supply and its ground and nothing else, with fewer contacts for the ground. With a
+/// signal or a second supply on it, the current may come back another way, such as through switched outputs. Nothing
+/// for a connector whose kind fixes its pins.
+fn few_returns(cx: &Ctx, part: PartId, pins: &[(PinId, NetId)]) -> Option<Finding> {
+    if !own_pinout(cx, part) {
+        return None;
+    }
+    let b = cx.board();
+    let power = cx.power();
+    let mut contacts_on: BTreeMap<NetId, usize> = BTreeMap::new();
+    for (_, net) in pins {
+        *contacts_on.entry(*net).or_default() += 1;
+    }
+    let (grounds, others): (Vec<_>, Vec<_>) = contacts_on
+        .into_iter()
+        .partition(|(net, _)| power.is_ground(*net));
+    let [(supply, supplies)] = others[..] else {
+        return None;
+    };
+    let returns: usize = grounds.iter().map(|(_, count)| count).sum();
+    let is_supply = power
+        .rails
+        .get(&supply)
+        .is_some_and(|rail| rail.kind != RailKind::Reference);
+    if !is_supply || returns == 0 || returns >= supplies {
+        return None;
+    }
+    let name = &b.net(supply).name;
+    Some(
+        cx.finding(&META)
+            .part(part)
+            .net(supply)
+            .related_nets(grounds.iter().map(|(net, _)| *net))
+            .severity(Severity::Suggestion)
+            .message(format!(
+                "connector {} carries {name} on {supplies} contacts and its return on {returns}: each ground contact takes more current than one of the supply",
+                b.part(part).designator
+            ))
+            .input(format!("{name} contacts"), supplies)
+            .input("ground contacts", returns)
+            .fix("as many contacts for the ground as for the supply")
+            .build(),
+    )
+}
+
 inventory::submit!(Registered(&Conn10));
 
 #[cfg(test)]
@@ -144,5 +195,13 @@ mod tests {
     fn few_grounds() {
         let found = crate::testing::fingerprints(&super::Conn10, "conn-10_few_grounds");
         assert_eq!(found, ["CONN-10:part J1", "CONN-10:part J2",], "{found:?}");
+    }
+
+    #[test]
+    fn supplies_with_few_returns() {
+        // J1 +24V on three contacts and ground on one. Right: J2 two of each, J3 switched outputs beside three contacts
+        // of +24V, which the current comes back through
+        let found = crate::testing::fingerprints(&super::Conn10, "conn-10_few_returns");
+        assert_eq!(found, ["CONN-10:net +24V|part J1"], "{found:?}");
     }
 }

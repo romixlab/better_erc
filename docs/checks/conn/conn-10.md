@@ -18,7 +18,7 @@
 
 **Example.** A 40-pin 0.5 mm FPC to an RGB parallel display with one ground pin, the pixel clock at 30 MHz on the far end: the display shows sparkles on fast transitions. A 30-pin ribbon header with 9 grounds spread across the ribbon is a sound pinout.
 
-**How to check.** Count ground pins against the signal pins per connector (`NET-5`), and the largest distance from a signal pin to the nearest ground in pin order; report ratios below about 1 ground per 4-6 signals for fast interfaces.
+**How to check.** Count ground pins against the signal pins per connector (`NET-5`), and the largest distance from a signal pin to the nearest ground in pin order; report ratios below about 1 ground per 4-6 signals for fast interfaces. A connector with one supply, its ground and nothing else is a suggestion when the supply has more contacts than the ground, because all of the supply's current comes back through the ground contacts. With a signal or a second supply on the connector, or with a pinout fixed by its kind, this rule reports nothing.
 
 **Fix.** More grounds, spread between the signal groups; for fast interfaces one per pair or per two to three single-ended lines (`CONN-5`).
 

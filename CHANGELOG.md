@@ -11,6 +11,27 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
+- DRV-26 finds changeover contacts that switch a load between a supply and ground.
+- DRV-25 holds the load of a relay contact against its ratings and its smallest current.
+- DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
+- The project file states the `braking_energy` and the `load` of a net (CFG-2).
+- Part data describes the contacts of a relay, and states them for G5LE and EC2/EE2 (CFG-5).
+- DRV-23 finds parallel MOSFETs whose joined gates a fast driver switches without a resistor at each gate.
+- DRV-22 finds parallel LEDs or LED strings behind one resistor or one current output.
+
+### Changed
+
+- CONN-18 has the setting `keyed`, which also covers keyed connectors and those with only power.
+- CONN-17 compares upright and lying connectors of one series, which take the same plug.
+- CONN-11 suggests more margin for contacts above 70 % of their rating.
+- CONN-10 suggests more ground contacts on a power connector with fewer of them than supply contacts.
+- DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
+- DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.
+- DRV-10 compares a negative gate drive with the smaller rating for that direction.
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
