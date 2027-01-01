@@ -1,0 +1,58 @@
+# What better_erc finds on lay-38_bodies_by_shape.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-38_bodies_by_shape"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-38_bodies_by_shape"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-38_bodies_by_shape"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-38_bodies_by_shape"]
+
+[[finding]]
+check = "LAY-38"
+subjects = ["part C1", "part C2"]
+
+[[finding]]
+check = "LAY-38"
+subjects = ["part C3", "part J1"]
+
+[[finding]]
+check = "LAY-38"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part R1", "part R2", "part R3", "part R4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C2", "part C3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2", "part R3", "part R4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

@@ -67,6 +67,18 @@ fp C83 gfx F.CrtYd width 0.05 rect 193.85,116 195.75,120
 fp C83 lib Fixture:Pads value 47uF side front at 194.8,118 rot 0 path /1a310000-0000-4000-8000-000000000170 mount smd
 fp C83 text F.Fab 47uF at 194.8,118 size 1 stroke 0.15
 fp C83 text F.SilkS C83 at 194.8,115.23 size 1 stroke 0.15
+fp C91 gfx F.CrtYd width 0.05 rect 133.85,137 135.75,141
+fp C91 lib Fixture:Pads value 100nF side front at 134.8,139 rot 0 path /1a310000-0000-4000-8000-000000000175 mount smd
+fp C91 text F.Fab 100nF at 134.8,139 size 1 stroke 0.15
+fp C91 text F.SilkS C91 at 134.8,136.23 size 1 stroke 0.15
+fp C92 gfx F.CrtYd width 0.05 rect 156.75,137 158.65,141
+fp C92 lib Fixture:Pads value 10uF side front at 157.7,139 rot 0 path /1a310000-0000-4000-8000-000000000176 mount smd
+fp C92 text F.Fab 10uF at 157.7,139 size 1 stroke 0.15
+fp C92 text F.SilkS C92 at 157.7,136.23 size 1 stroke 0.15
+fp C93 gfx F.CrtYd width 0.05 rect 151.05,131.27 152.95,135.27
+fp C93 lib Fixture:Pads value 22uF side front at 152,133.27 rot 0 path /1a310000-0000-4000-8000-000000000178 mount smd
+fp C93 text F.Fab 22uF at 152,133.27 size 1 stroke 0.15
+fp C93 text F.SilkS C93 at 152,130.5 size 1 stroke 0.15
 fp D5 gfx F.CrtYd width 0.05 rect 143.95,89.5 150.45,92.5
 fp D5 lib Fixture:Pads value "Schottky 40V 2A" side front at 147.2,91 rot 0 path /1a310000-0000-4000-8000-000000000084 mount smd
 fp D5 text F.Fab "Schottky 40V 2A" at 147.2,91 size 1 stroke 0.15
@@ -107,6 +119,10 @@ fp J8 gfx F.CrtYd width 0.05 rect 166.05,116 167.95,120
 fp J8 lib Fixture:Pads value Supply side front at 167,118 rot 0 path /1a310000-0000-4000-8000-000000000151 mount smd
 fp J8 text F.Fab Supply at 167,118 size 1 stroke 0.15
 fp J8 text F.SilkS J8 at 167,115.23 size 1 stroke 0.15
+fp J9 gfx F.CrtYd width 0.05 rect 106.05,137 107.95,141
+fp J9 lib Fixture:Pads value Supply side front at 107,139 rot 0 path /1a310000-0000-4000-8000-000000000173 mount smd
+fp J9 text F.Fab Supply at 107,139 size 1 stroke 0.15
+fp J9 text F.SilkS J9 at 107,136.23 size 1 stroke 0.15
 fp L1 gfx F.CrtYd width 0.05 rect 145.25,55.98 152.75,61.48
 fp L1 lib Fixture:Pads value 4.7uH side front at 149,58.73 rot 0 path /1a310000-0000-4000-8000-000000000005 mount smd
 fp L1 text F.Fab 4.7uH at 149,58.73 size 1 stroke 0.15
@@ -139,6 +155,10 @@ fp L8 gfx F.CrtYd width 0.05 rect 205.25,113.98 212.75,119.48
 fp L8 lib Fixture:Pads value 4.7uH side front at 209,116.73 rot 0 path /1a310000-0000-4000-8000-000000000154 mount smd
 fp L8 text F.Fab 4.7uH at 209,116.73 size 1 stroke 0.15
 fp L8 text F.SilkS L8 at 209,114.23 size 1 stroke 0.15
+fp L9 gfx F.CrtYd width 0.05 rect 141.25,129.25 148.75,134.75
+fp L9 lib Fixture:Pads value 4.7uH side front at 145,132 rot 0 path /1a310000-0000-4000-8000-000000000177 mount smd
+fp L9 text F.Fab 4.7uH at 145,132 size 1 stroke 0.15
+fp L9 text F.SilkS L9 at 145,129.5 size 1 stroke 0.15
 fp U1 gfx F.CrtYd width 0.05 rect 136.3,57.4 143.7,62.6
 fp U1 lib Fixture:Pads value "Buck 2A" side front at 140,60 rot 0 path /1a310000-0000-4000-8000-000000000003 mount smd
 fp U1 text F.Fab "Buck 2A" at 140,60 size 1 stroke 0.15
@@ -171,7 +191,11 @@ fp U8 gfx F.CrtYd width 0.05 rect 196.3,115.4 203.7,120.6
 fp U8 lib Fixture:Pads value "Buck 2A" side front at 200,118 rot 0 path /1a310000-0000-4000-8000-000000000152 mount smd
 fp U8 text F.Fab "Buck 2A" at 200,118 size 1 stroke 0.15
 fp U8 text F.SilkS U8 at 200,115.43 size 1 stroke 0.15
-gfx Edge.Cuts width 0.1 rect 104,48 226,126
+fp U9 gfx F.CrtYd width 0.05 rect 136.3,134.8 143.7,143.2
+fp U9 lib Fixture:Pads value "Buck 2A" side front at 140,139 rot 0 path /1a310000-0000-4000-8000-000000000174 mount smd
+fp U9 text F.Fab "Buck 2A" at 140,139 size 1 stroke 0.15
+fp U9 text F.SilkS U9 at 140,134.05 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 104,48 226,148
 label / local +5V_1 at 48.26,30.48 net /+5V_1
 label / local +5V_1 at 116.84,29.21 net /+5V_1
 label / local +5V_1 at 147.32,21.59 net /+5V_1
@@ -198,6 +222,9 @@ label / local +5V_7 at 543.56,64.77 net /+5V_7
 label / local +5V_8 at 78.74,101.6 net /+5V_8
 label / local +5V_8 at 147.32,100.33 net /+5V_8
 label / local +5V_8 at 177.8,92.71 net /+5V_8
+label / local +5V_9 at 261.62,101.6 net /+5V_9
+label / local +5V_9 at 360.68,100.33 net /+5V_9
+label / local +5V_9 at 391.16,92.71 net /+5V_9
 label / local +12V_1 at 25.4,21.59 net /+12V_1
 label / local +12V_1 at 48.26,22.86 net /+12V_1
 label / local +12V_1 at 86.36,21.59 net /+12V_1
@@ -223,6 +250,11 @@ label / local +12V_8 at 55.88,92.71 net /+12V_8
 label / local +12V_8 at 78.74,93.98 net /+12V_8
 label / local +12V_8 at 116.84,92.71 net /+12V_8
 label / local +12V_8 at 208.28,92.71 net /+12V_8
+label / local +12V_9 at 238.76,92.71 net /+12V_9
+label / local +12V_9 at 261.62,93.98 net /+12V_9
+label / local +12V_9 at 261.62,104.14 net /+12V_9
+label / local +12V_9 at 299.72,92.71 net /+12V_9
+label / local +12V_9 at 330.2,92.71 net /+12V_9
 label / local GND at 25.4,29.21 net /GND
 label / local GND at 25.4,100.33 net /GND
 label / local GND at 48.26,25.4 net /GND
@@ -241,13 +273,20 @@ label / local GND at 200.66,25.4 net /GND
 label / local GND at 208.28,100.33 net /GND
 label / local GND at 238.76,29.21 net /GND
 label / local GND at 238.76,64.77 net /GND
+label / local GND at 238.76,100.33 net /GND
+label / local GND at 261.62,96.52 net /GND
+label / local GND at 261.62,106.68 net /GND
+label / local GND at 261.62,109.22 net /GND
 label / local GND at 269.24,64.77 net /GND
 label / local GND at 292.1,60.96 net /GND
 label / local GND at 299.72,29.21 net /GND
+label / local GND at 299.72,100.33 net /GND
 label / local GND at 330.2,29.21 net /GND
 label / local GND at 330.2,64.77 net /GND
+label / local GND at 330.2,100.33 net /GND
 label / local GND at 353.06,25.4 net /GND
 label / local GND at 391.16,29.21 net /GND
+label / local GND at 391.16,100.33 net /GND
 label / local GND at 421.64,64.77 net /GND
 label / local GND at 452.12,29.21 net /GND
 label / local GND at 452.12,64.77 net /GND
@@ -274,6 +313,8 @@ label / local SW7 at 474.98,63.5 net /SW7
 label / local SW7 at 543.56,57.15 net /SW7
 label / local SW8 at 78.74,99.06 net /SW8
 label / local SW8 at 147.32,92.71 net /SW8
+label / local SW9 at 261.62,99.06 net /SW9
+label / local SW9 at 360.68,92.71 net /SW9
 layer 0 F.Cu signal
 layer 1 In1.Cu power
 layer 2 In2.Cu power
@@ -306,6 +347,8 @@ net /+5V_7 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net 
 net /+5V_7 kind named
 net /+5V_8 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /+5V_8 kind named
+net /+5V_9 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
+net /+5V_9 kind named
 net /+12V_1 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /+12V_1 kind named
 net /+12V_2 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
@@ -322,6 +365,8 @@ net /+12V_7 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net
 net /+12V_7 kind named
 net /+12V_8 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /+12V_8 kind named
+net /+12V_9 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
+net /+12V_9 kind named
 net /GND class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /GND kind named
 net /SW1 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
@@ -340,6 +385,8 @@ net /SW7 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net cl
 net /SW7 kind named
 net /SW8 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
 net /SW8 kind named
+net /SW9 class = Default @ sch lay-31_hot_loops.kicad_sch note "effective net class"
+net /SW9 kind named
 pad C11 1 kind smd shape rect at 134.8,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_1
 pad C11 2 kind smd shape rect at 134.8,61.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
 pad C12 1 kind smd shape rect at 155,58.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_1
@@ -374,6 +421,12 @@ pad C82 1 kind smd shape rect at 215,116.73 rot 0 size 1.4,1 layers F.Cu,F.Paste
 pad C82 2 kind smd shape rect at 215,119.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
 pad C83 1 kind smd shape rect at 194.8,116.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_8
 pad C83 2 kind smd shape rect at 194.8,119.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C91 1 kind smd shape rect at 134.8,137.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_9
+pad C91 2 kind smd shape rect at 134.8,140.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C92 1 kind smd shape rect at 157.7,137.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_9
+pad C92 2 kind smd shape rect at 157.7,140.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad C93 1 kind smd shape rect at 152,132 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+5V_9
+pad C93 2 kind smd shape rect at 152,134.54 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
 pad D5 1 kind smd shape rect at 149.2,91 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask net /+12V_5
 pad D5 2 kind smd shape rect at 145.2,91 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask net /SW5
 pad D6 1 kind smd shape rect at 209.2,91 rot 0 size 2,1.5 layers F.Cu,F.Paste,F.Mask net /+12V_6
@@ -394,6 +447,8 @@ pad J7 1 kind smd shape rect at 107,116.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,
 pad J7 2 kind smd shape rect at 107,119.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
 pad J8 1 kind smd shape rect at 167,116.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_8
 pad J8 2 kind smd shape rect at 167,119.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
+pad J9 1 kind smd shape rect at 107,137.73 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /+12V_9
+pad J9 2 kind smd shape rect at 107,140.27 rot 0 size 1.4,1 layers F.Cu,F.Paste,F.Mask net /GND
 pad L1 1 kind smd shape rect at 146.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW1
 pad L1 2 kind smd shape rect at 151.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_1
 pad L2 1 kind smd shape rect at 206.5,58.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW2
@@ -410,6 +465,8 @@ pad L7 1 kind smd shape rect at 146.5,116.73 rot 0 size 2,3 layers F.Cu,F.Paste,
 pad L7 2 kind smd shape rect at 151.5,116.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_7
 pad L8 1 kind smd shape rect at 206.5,116.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW8
 pad L8 2 kind smd shape rect at 211.5,116.73 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_8
+pad L9 1 kind smd shape rect at 142.5,132 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /SW9
+pad L9 2 kind smd shape rect at 147.5,132 rot 0 size 2,3 layers F.Cu,F.Paste,F.Mask net /+5V_9
 pad U1 1 kind smd shape rect at 137.3,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_1
 pad U1 2 kind smd shape rect at 137.3,61.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
 pad U1 3 kind smd shape rect at 142.7,58.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW1
@@ -442,6 +499,13 @@ pad U8 1 kind smd shape rect at 197.3,116.73 rot 0 size 1.5,0.6 layers F.Cu,F.Pa
 pad U8 2 kind smd shape rect at 197.3,119.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
 pad U8 3 kind smd shape rect at 202.7,116.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /SW8
 pad U8 4 kind smd shape rect at 202.7,119.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+5V_8
+pad U9 1 kind smd shape rect at 137.3,137.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_9
+pad U9 2 kind smd shape rect at 137.3,140.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U9 3 kind smd shape rect at 140,135.8 rot 0 size 0.6,1.5 layers F.Cu,F.Paste,F.Mask net /SW9
+pad U9 4 kind smd shape rect at 140,142.2 rot 0 size 0.6,1.5 layers F.Cu,F.Paste,F.Mask net /+5V_9
+pad U9 5 kind smd shape rect at 142.7,137.73 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /+12V_9
+pad U9 6 kind smd shape rect at 138.7,142.2 rot 0 size 0.6,1.5 layers F.Cu,F.Paste,F.Mask net /GND
+pad U9 7 kind smd shape rect at 142.7,140.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask net /GND
 part C11 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C11 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
 part C11 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
@@ -449,7 +513,7 @@ part C11 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C11 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C11 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C11 lib Device:C sheet / symbol Device:C
-part C11 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000004 line 109 at 86.36,25.4 rot 0
+part C11 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000004 line 125 at 86.36,25.4 rot 0
 part C11 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C12 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C12 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -458,7 +522,7 @@ part C12 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C12 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C12 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C12 lib Device:C sheet / symbol Device:C
-part C12 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000006 line 127 at 147.32,25.4 rot 0
+part C12 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000006 line 143 at 147.32,25.4 rot 0
 part C12 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C21 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C21 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -467,7 +531,7 @@ part C21 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C21 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C21 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C21 lib Device:C sheet / symbol Device:C
-part C21 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000023 line 158 at 238.76,25.4 rot 0
+part C21 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000023 line 174 at 238.76,25.4 rot 0
 part C21 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C22 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C22 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -476,7 +540,7 @@ part C22 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C22 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C22 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C22 lib Device:C sheet / symbol Device:C
-part C22 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000025 line 176 at 299.72,25.4 rot 0
+part C22 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000025 line 192 at 299.72,25.4 rot 0
 part C22 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C31 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C31 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -485,7 +549,7 @@ part C31 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C31 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C31 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C31 lib Device:C sheet / symbol Device:C
-part C31 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000042 line 207 at 391.16,25.4 rot 0
+part C31 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000042 line 223 at 391.16,25.4 rot 0
 part C31 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C32 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C32 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -494,7 +558,7 @@ part C32 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C32 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C32 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C32 lib Device:C sheet / symbol Device:C
-part C32 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000044 line 225 at 452.12,25.4 rot 0
+part C32 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000044 line 241 at 452.12,25.4 rot 0
 part C32 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C41 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C41 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -503,7 +567,7 @@ part C41 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C41 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C41 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C41 lib Device:C sheet / symbol Device:C
-part C41 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000063 line 256 at 543.56,25.4 rot 0
+part C41 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000063 line 272 at 543.56,25.4 rot 0
 part C41 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C42 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C42 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -512,7 +576,7 @@ part C42 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C42 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C42 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C42 lib Device:C sheet / symbol Device:C
-part C42 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000065 line 274 at 55.88,60.96 rot 0
+part C42 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000065 line 290 at 55.88,60.96 rot 0
 part C42 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C51 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C51 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -521,7 +585,7 @@ part C51 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C51 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C51 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C51 lib Device:C sheet / symbol Device:C
-part C51 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000082 line 305 at 147.32,60.96 rot 0
+part C51 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000082 line 321 at 147.32,60.96 rot 0
 part C51 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C52 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C52 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -530,7 +594,7 @@ part C52 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C52 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C52 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C52 lib Device:C sheet / symbol Device:C
-part C52 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000085 line 332 at 238.76,60.96 rot 0
+part C52 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000085 line 348 at 238.76,60.96 rot 0
 part C52 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C61 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C61 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -539,7 +603,7 @@ part C61 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C61 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C61 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C61 lib Device:C sheet / symbol Device:C
-part C61 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000106 line 363 at 330.2,60.96 rot 0
+part C61 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000106 line 379 at 330.2,60.96 rot 0
 part C61 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C62 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C62 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -548,7 +612,7 @@ part C62 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C62 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C62 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C62 lib Device:C sheet / symbol Device:C
-part C62 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000109 line 390 at 421.64,60.96 rot 0
+part C62 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000109 line 406 at 421.64,60.96 rot 0
 part C62 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C71 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C71 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -557,7 +621,7 @@ part C71 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C71 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C71 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C71 lib Device:C sheet / symbol Device:C
-part C71 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000130 line 421 at 513.08,60.96 rot 0
+part C71 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000130 line 437 at 513.08,60.96 rot 0
 part C71 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C72 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C72 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -566,7 +630,7 @@ part C72 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C72 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C72 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C72 lib Device:C sheet / symbol Device:C
-part C72 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000132 line 439 at 25.4,96.52 rot 0
+part C72 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000132 line 455 at 25.4,96.52 rot 0
 part C72 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C81 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C81 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
@@ -575,7 +639,7 @@ part C81 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C81 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C81 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C81 lib Device:C sheet / symbol Device:C
-part C81 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000153 line 470 at 116.84,96.52 rot 0
+part C81 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000153 line 486 at 116.84,96.52 rot 0
 part C81 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C82 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C82 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
@@ -584,7 +648,7 @@ part C82 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C82 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C82 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C82 lib Device:C sheet / symbol Device:C
-part C82 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000155 line 488 at 177.8,96.52 rot 0
+part C82 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000155 line 504 at 177.8,96.52 rot 0
 part C82 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part C83 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part C83 field Value = 47uF @ sch lay-31_hot_loops.kicad_sch
@@ -593,8 +657,35 @@ part C83 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part C83 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part C83 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part C83 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C83 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000170 line 497 at 208.28,96.52 rot 0
+part C83 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000170 line 513 at 208.28,96.52 rot 0
 part C83 value = qty 0.000047 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part C91 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part C91 field Value = 100nF @ sch lay-31_hot_loops.kicad_sch
+part C91 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part C91 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part C91 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part C91 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part C91 lib Device:C sheet / symbol Device:C
+part C91 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000175 line 550 at 299.72,96.52 rot 0
+part C91 value = qty 0.0000001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part C92 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part C92 field Value = 10uF @ sch lay-31_hot_loops.kicad_sch
+part C92 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part C92 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part C92 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part C92 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part C92 lib Device:C sheet / symbol Device:C
+part C92 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000176 line 559 at 330.2,96.52 rot 0
+part C92 value = qty 0.00001 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part C93 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part C93 field Value = 22uF @ sch lay-31_hot_loops.kicad_sch
+part C93 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part C93 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part C93 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part C93 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part C93 lib Device:C sheet / symbol Device:C
+part C93 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000178 line 577 at 391.16,96.52 rot 0
+part C93 value = qty 0.000022 F @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part D5 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part D5 field Value = "Schottky 40V 2A" @ sch lay-31_hot_loops.kicad_sch
 part D5 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
@@ -602,7 +693,7 @@ part D5 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part D5 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part D5 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part D5 lib Device:D_Schottky sheet / symbol Device:D_Schottky
-part D5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000084 line 323 at 208.28,60.96 rot 0
+part D5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000084 line 339 at 208.28,60.96 rot 0
 part D5 value = text "Schottky 40V 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part D6 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part D6 field Value = "Schottky 40V 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -611,7 +702,7 @@ part D6 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part D6 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part D6 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part D6 lib Device:D_Schottky sheet / symbol Device:D_Schottky
-part D6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000108 line 381 at 391.16,60.96 rot 0
+part D6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000108 line 397 at 391.16,60.96 rot 0
 part D6 value = text "Schottky 40V 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J1 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J1 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -620,7 +711,7 @@ part J1 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J1 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J1 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000002 line 87 at 25.4,25.4 rot 0
+part J1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000002 line 103 at 25.4,25.4 rot 0
 part J1 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J2 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J2 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -629,7 +720,7 @@ part J2 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J2 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J2 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000021 line 136 at 177.8,25.4 rot 0
+part J2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000021 line 152 at 177.8,25.4 rot 0
 part J2 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J3 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J3 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -638,7 +729,7 @@ part J3 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J3 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J3 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000040 line 185 at 330.2,25.4 rot 0
+part J3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000040 line 201 at 330.2,25.4 rot 0
 part J3 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J4 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J4 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -647,7 +738,7 @@ part J4 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J4 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J4 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000061 line 234 at 482.6,25.4 rot 0
+part J4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000061 line 250 at 482.6,25.4 rot 0
 part J4 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J5 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J5 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -656,7 +747,7 @@ part J5 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J5 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J5 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000080 line 283 at 86.36,60.96 rot 0
+part J5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000080 line 299 at 86.36,60.96 rot 0
 part J5 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J6 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J6 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -665,7 +756,7 @@ part J6 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J6 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J6 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000104 line 341 at 269.24,60.96 rot 0
+part J6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000104 line 357 at 269.24,60.96 rot 0
 part J6 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J7 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J7 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -674,7 +765,7 @@ part J7 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J7 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J7 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000128 line 399 at 452.12,60.96 rot 0
+part J7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000128 line 415 at 452.12,60.96 rot 0
 part J7 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part J8 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part J8 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
@@ -683,8 +774,17 @@ part J8 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part J8 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part J8 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000151 line 448 at 55.88,96.52 rot 0
+part J8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000151 line 464 at 55.88,96.52 rot 0
 part J8 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part J9 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part J9 field Value = Supply @ sch lay-31_hot_loops.kicad_sch
+part J9 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part J9 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part J9 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part J9 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part J9 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J9 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000173 line 522 at 238.76,96.52 rot 0
+part J9 value = text Supply @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L1 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L1 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
 part L1 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
@@ -692,7 +792,7 @@ part L1 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L1 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L1 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000005 line 118 at 116.84,25.4 rot 0
+part L1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000005 line 134 at 116.84,25.4 rot 0
 part L1 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L2 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L2 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -701,7 +801,7 @@ part L2 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L2 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L2 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L2 lib Device:L sheet / symbol Device:L
-part L2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000024 line 167 at 269.24,25.4 rot 0
+part L2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000024 line 183 at 269.24,25.4 rot 0
 part L2 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L3 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L3 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -710,7 +810,7 @@ part L3 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L3 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L3 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L3 lib Device:L sheet / symbol Device:L
-part L3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000043 line 216 at 421.64,25.4 rot 0
+part L3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000043 line 232 at 421.64,25.4 rot 0
 part L3 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L4 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L4 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -719,7 +819,7 @@ part L4 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L4 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L4 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L4 lib Device:L sheet / symbol Device:L
-part L4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000064 line 265 at 25.4,60.96 rot 0
+part L4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000064 line 281 at 25.4,60.96 rot 0
 part L4 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L5 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L5 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -728,7 +828,7 @@ part L5 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L5 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L5 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L5 lib Device:L sheet / symbol Device:L
-part L5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000083 line 314 at 177.8,60.96 rot 0
+part L5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000083 line 330 at 177.8,60.96 rot 0
 part L5 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L6 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L6 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -737,7 +837,7 @@ part L6 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L6 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L6 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L6 lib Device:L sheet / symbol Device:L
-part L6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000107 line 372 at 360.68,60.96 rot 0
+part L6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000107 line 388 at 360.68,60.96 rot 0
 part L6 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L7 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L7 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -746,7 +846,7 @@ part L7 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L7 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L7 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L7 lib Device:L sheet / symbol Device:L
-part L7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000131 line 430 at 543.56,60.96 rot 0
+part L7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000131 line 446 at 543.56,60.96 rot 0
 part L7 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part L8 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part L8 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
@@ -755,8 +855,17 @@ part L8 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part L8 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part L8 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part L8 lib Device:L sheet / symbol Device:L
-part L8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000154 line 479 at 147.32,96.52 rot 0
+part L8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000154 line 495 at 147.32,96.52 rot 0
 part L8 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part L9 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part L9 field Value = 4.7uH @ sch lay-31_hot_loops.kicad_sch
+part L9 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part L9 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part L9 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part L9 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part L9 lib Device:L sheet / symbol Device:L
+part L9 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000177 line 568 at 360.68,96.52 rot 0
+part L9 value = qty 0.0000047 H @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U1 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U1 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
 part U1 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
@@ -764,7 +873,7 @@ part U1 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U1 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U1 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000003 line 96 at 55.88,25.4 rot 0
+part U1 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000003 line 112 at 55.88,25.4 rot 0
 part U1 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U2 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U2 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -773,7 +882,7 @@ part U2 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U2 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U2 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U2 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000022 line 145 at 208.28,25.4 rot 0
+part U2 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000022 line 161 at 208.28,25.4 rot 0
 part U2 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U3 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U3 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -782,7 +891,7 @@ part U3 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U3 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U3 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000041 line 194 at 360.68,25.4 rot 0
+part U3 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000041 line 210 at 360.68,25.4 rot 0
 part U3 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U4 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U4 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -791,7 +900,7 @@ part U4 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U4 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U4 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000062 line 243 at 513.08,25.4 rot 0
+part U4 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000062 line 259 at 513.08,25.4 rot 0
 part U4 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U5 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U5 field Value = "Boost 1A" @ sch lay-31_hot_loops.kicad_sch
@@ -800,7 +909,7 @@ part U5 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U5 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U5 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U5 lib Regulator_Switching:Boost_Test sheet / symbol Regulator_Switching:Boost_Test
-part U5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000081 line 292 at 116.84,60.96 rot 0
+part U5 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000081 line 308 at 116.84,60.96 rot 0
 part U5 value = text "Boost 1A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U6 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U6 field Value = "Boost 1A" @ sch lay-31_hot_loops.kicad_sch
@@ -809,7 +918,7 @@ part U6 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U6 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U6 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U6 lib Regulator_Switching:Boost_Test sheet / symbol Regulator_Switching:Boost_Test
-part U6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000105 line 350 at 299.72,60.96 rot 0
+part U6 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000105 line 366 at 299.72,60.96 rot 0
 part U6 value = text "Boost 1A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U7 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U7 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -818,7 +927,7 @@ part U7 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U7 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U7 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U7 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000129 line 408 at 482.6,60.96 rot 0
+part U7 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000129 line 424 at 482.6,60.96 rot 0
 part U7 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 part U8 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
 part U8 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
@@ -827,8 +936,17 @@ part U8 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
 part U8 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
 part U8 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
 part U8 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000152 line 457 at 86.36,96.52 rot 0
+part U8 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000152 line 473 at 86.36,96.52 rot 0
 part U8 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
+part U9 field Footprint = Fixture:Pads @ sch lay-31_hot_loops.kicad_sch
+part U9 field Value = "Buck 2A" @ sch lay-31_hot_loops.kicad_sch
+part U9 flag dnp = no @ sch lay-31_hot_loops.kicad_sch
+part U9 flag exclude_from_sim = no @ sch lay-31_hot_loops.kicad_sch
+part U9 flag in_bom = yes @ sch lay-31_hot_loops.kicad_sch
+part U9 flag on_board = yes @ sch lay-31_hot_loops.kicad_sch
+part U9 lib Regulator_Switching:Buck_Split_Test sheet / symbol Regulator_Switching:Buck_Split_Test
+part U9 unit 1 sheet / uuid 1a310000-0000-4000-8000-000000000174 line 531 at 269.24,96.52 rot 0
+part U9 value = text "Buck 2A" @ sch lay-31_hot_loops.kicad_sch note "from the Value field"
 pcbnet /+5V_1
 pcbnet /+5V_2
 pcbnet /+5V_3
@@ -837,6 +955,7 @@ pcbnet /+5V_5
 pcbnet /+5V_6
 pcbnet /+5V_7
 pcbnet /+5V_8
+pcbnet /+5V_9
 pcbnet /+12V_1
 pcbnet /+12V_2
 pcbnet /+12V_3
@@ -845,6 +964,7 @@ pcbnet /+12V_5
 pcbnet /+12V_6
 pcbnet /+12V_7
 pcbnet /+12V_8
+pcbnet /+12V_9
 pcbnet /GND
 pcbnet /SW1
 pcbnet /SW2
@@ -854,6 +974,7 @@ pcbnet /SW5
 pcbnet /SW6
 pcbnet /SW7
 pcbnet /SW8
+pcbnet /SW9
 pin C11 1 name "" unit 1 net /+12V_1
 pin C11 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin C11 2 name "" unit 1 net /GND
@@ -922,6 +1043,18 @@ pin C83 1 name "" unit 1 net /+12V_8
 pin C83 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin C83 2 name "" unit 1 net /GND
 pin C83 2 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C91 1 name "" unit 1 net /+12V_9
+pin C91 1 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C91 2 name "" unit 1 net /GND
+pin C91 2 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C92 1 name "" unit 1 net /+12V_9
+pin C92 1 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C92 2 name "" unit 1 net /GND
+pin C92 2 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C93 1 name "" unit 1 net /+5V_9
+pin C93 1 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin C93 2 name "" unit 1 net /GND
+pin C93 2 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin D5 1 name K unit 1 net /+12V_5
 pin D5 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin D5 2 name A unit 1 net /SW5
@@ -962,6 +1095,10 @@ pin J8 1 name Pin_1 unit 1 net /+12V_8
 pin J8 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin J8 2 name Pin_2 unit 1 net /GND
 pin J8 2 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin J9 1 name Pin_1 unit 1 net /+12V_9
+pin J9 1 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin J9 2 name Pin_2 unit 1 net /GND
+pin J9 2 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin L1 1 name "" unit 1 net /SW1
 pin L1 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin L1 2 name "" unit 1 net /+5V_1
@@ -994,6 +1131,10 @@ pin L8 1 name "" unit 1 net /SW8
 pin L8 1 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin L8 2 name "" unit 1 net /+5V_8
 pin L8 2 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin L9 1 name "" unit 1 net /SW9
+pin L9 1 type = passive @ sch lay-31_hot_loops.kicad_sch
+pin L9 2 name "" unit 1 net /+5V_9
+pin L9 2 type = passive @ sch lay-31_hot_loops.kicad_sch
 pin U1 1 name VIN unit 1 net /+12V_1
 pin U1 1 type = power_in @ sch lay-31_hot_loops.kicad_sch
 pin U1 2 name GND unit 1 net /GND
@@ -1058,6 +1199,20 @@ pin U8 3 name SW unit 1 net /SW8
 pin U8 3 type = output @ sch lay-31_hot_loops.kicad_sch
 pin U8 4 name FB unit 1 net /+5V_8
 pin U8 4 type = input @ sch lay-31_hot_loops.kicad_sch
+pin U9 1 name AVIN unit 1 net /+12V_9
+pin U9 1 type = power_in @ sch lay-31_hot_loops.kicad_sch
+pin U9 2 name AGND unit 1 net /GND
+pin U9 2 type = power_in @ sch lay-31_hot_loops.kicad_sch
+pin U9 3 name SW unit 1 net /SW9
+pin U9 3 type = output @ sch lay-31_hot_loops.kicad_sch
+pin U9 4 name FB unit 1 net /+5V_9
+pin U9 4 type = input @ sch lay-31_hot_loops.kicad_sch
+pin U9 5 name PVIN unit 1 net /+12V_9
+pin U9 5 type = power_in @ sch lay-31_hot_loops.kicad_sch
+pin U9 6 name PGND1 unit 1 net /GND
+pin U9 6 type = power_in @ sch lay-31_hot_loops.kicad_sch
+pin U9 7 name PGND2 unit 1 net /GND
+pin U9 7 type = power_in @ sch lay-31_hot_loops.kicad_sch
 setup pad_to_mask_clearance 0
 setup stackup.copper_finish ENIG
 setup stackup.dielectric_constraints no
@@ -1125,6 +1280,19 @@ symbol Regulator_Switching:Boost_Test pin 2 unit 1 body 1 name GND type power_in
 symbol Regulator_Switching:Boost_Test pin 3 unit 1 body 1 name SW type output style line
 symbol Regulator_Switching:Boost_Test pin 4 unit 1 body 1 name FB type input style line
 symbol Regulator_Switching:Boost_Test units 1
+symbol Regulator_Switching:Buck_Split_Test description "Step-down DC-DC converter with separate power pins"
+symbol Regulator_Switching:Buck_Split_Test field Description "Step-down DC-DC converter with separate power pins"
+symbol Regulator_Switching:Buck_Split_Test field Reference U
+symbol Regulator_Switching:Buck_Split_Test field Value Buck_Split_Test
+symbol Regulator_Switching:Buck_Split_Test hash b8e55303ea8b82dc
+symbol Regulator_Switching:Buck_Split_Test pin 1 unit 1 body 1 name AVIN type power_in style line
+symbol Regulator_Switching:Buck_Split_Test pin 2 unit 1 body 1 name AGND type power_in style line
+symbol Regulator_Switching:Buck_Split_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Split_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Split_Test pin 5 unit 1 body 1 name PVIN type power_in style line
+symbol Regulator_Switching:Buck_Split_Test pin 6 unit 1 body 1 name PGND1 type power_in style line
+symbol Regulator_Switching:Buck_Split_Test pin 7 unit 1 body 1 name PGND2 type power_in style line
+symbol Regulator_Switching:Buck_Split_Test units 1
 symbol Regulator_Switching:Buck_Test description "Step-down DC-DC converter"
 symbol Regulator_Switching:Buck_Test field Description "Step-down DC-DC converter"
 symbol Regulator_Switching:Buck_Test field Reference U
@@ -1136,6 +1304,7 @@ symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output sty
 symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
 symbol Regulator_Switching:Buck_Test units 1
 track B.Cu 131.3,74.73 133,74.73 width 0.6 net /+12V_3
+track B.Cu 132,137.73 148,137.73 width 1 net /+12V_9
 track B.Cu 133,77.27 133,78.6 width 0.6 net /GND
 track F.Cu 107,58.73 137.3,58.73 width 1 net /+12V_1
 track F.Cu 107,61.27 107,62.6 width 0.6 net /GND
@@ -1145,15 +1314,25 @@ track F.Cu 107,94.73 137.3,94.73 width 1 net /+5V_5
 track F.Cu 107,97.27 107,98.6 width 0.6 net /GND
 track F.Cu 107,116.73 137.3,116.73 width 1 net /+12V_7
 track F.Cu 107,119.27 107,120.6 width 0.6 net /GND
+track F.Cu 107,137.73 134.8,137.73 width 1 net /+12V_9
+track F.Cu 107,140.27 107,141.67 width 0.5 net /GND
 track F.Cu 134,97.27 134,98.6 width 0.6 net /GND
 track F.Cu 134.8,61.27 134.8,62.6 width 0.6 net /GND
 track F.Cu 134.8,119.27 134.8,120.6 width 0.6 net /GND
+track F.Cu 134.8,137.73 137.3,137.73 width 0.6 net /+12V_9
+track F.Cu 134.8,140.27 134.8,141.67 width 0.5 net /GND
 track F.Cu 137.3,61.27 137.3,62.4 width 0.5 net /GND
 track F.Cu 137.3,77.27 137.3,78.4 width 0.5 net /GND
 track F.Cu 137.3,94.73 137.3,90 width 1 net /+5V_5
 track F.Cu 137.3,97.27 137.3,100 width 0.25 net /+12V_5
 track F.Cu 137.3,100 161.2,100 width 0.25 net /+12V_5
 track F.Cu 137.3,119.27 137.3,120.4 width 0.5 net /GND
+track F.Cu 137.3,140.27 137.3,141.67 width 0.5 net /GND
+track F.Cu 138.7,142.2 138.7,143.6 width 0.5 net /GND
+track F.Cu 140,132 142.5,132 width 0.6 net /SW9
+track F.Cu 140,135.8 140,132 width 0.6 net /SW9
+track F.Cu 140,142.2 140,145 width 0.25 net /+5V_9
+track F.Cu 140,145 161,145 width 0.25 net /+5V_9
 track F.Cu 142.7,58.73 146.5,58.73 width 0.6 net /SW1
 track F.Cu 142.7,61.27 142.7,63.5 width 0.25 net /+5V_1
 track F.Cu 142.7,63.5 151.5,63.5 width 0.25 net /+5V_1
@@ -1166,6 +1345,9 @@ track F.Cu 142.7,97.27 142.7,98.4 width 0.5 net /GND
 track F.Cu 142.7,116.73 146.5,116.73 width 0.6 net /SW7
 track F.Cu 142.7,119.27 142.7,121.5 width 0.25 net /+5V_7
 track F.Cu 142.7,121.5 151.5,121.5 width 0.25 net /+5V_7
+track F.Cu 142.7,137.73 157.7,137.73 width 0.6 net /+12V_9
+track F.Cu 142.7,140.27 142.7,141.67 width 0.5 net /GND
+track F.Cu 147.5,132 152,132 width 1 net /+5V_9
 track F.Cu 149.2,91 149.2,94.73 width 1 net /+12V_5
 track F.Cu 149.2,94.73 159,94.73 width 1 net /+12V_5
 track F.Cu 151.5,58.73 155,58.73 width 1 net /+5V_1
@@ -1174,10 +1356,14 @@ track F.Cu 151.5,74.73 155,74.73 width 1 net /+5V_3
 track F.Cu 151.5,79.5 151.5,74.73 width 0.25 net /+5V_3
 track F.Cu 151.5,116.73 155,116.73 width 1 net /+5V_7
 track F.Cu 151.5,121.5 151.5,116.73 width 0.25 net /+5V_7
+track F.Cu 152,134.54 152,135.94 width 0.5 net /GND
 track F.Cu 155,61.27 155,62.6 width 0.6 net /GND
 track F.Cu 155,77.27 155,78.6 width 0.6 net /GND
 track F.Cu 155,119.27 155,120.6 width 0.6 net /GND
+track F.Cu 157.7,140.27 157.7,141.67 width 0.5 net /GND
 track F.Cu 159,97.27 159,98.6 width 0.6 net /GND
+track F.Cu 161,132 152,132 width 0.25 net /+5V_9
+track F.Cu 161,145 161,132 width 0.25 net /+5V_9
 track F.Cu 161.2,94.73 159,94.73 width 0.25 net /+12V_5
 track F.Cu 161.2,100 161.2,94.73 width 0.25 net /+12V_5
 track F.Cu 167,58.73 197.3,58.73 width 1 net /+12V_2
@@ -1229,22 +1415,31 @@ via at 107,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 107,78.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 107,98.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 107,120.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 107,141.67 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 131.3,74.73 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+12V_3
+via at 132,137.73 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+12V_9
 via at 133,78.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 134,98.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 134.8,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 134.8,120.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 134.8,141.67 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 137.3,62.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 137.3,78.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 137.3,120.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 137.3,141.67 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 138.7,143.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 142.7,98.4 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 142.7,141.67 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 143.1,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /SW7
 via at 144.8,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /SW7
 via at 146.5,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /SW7
+via at 148,137.73 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+12V_9
 via at 148.2,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /SW7
+via at 152,135.94 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 155,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 155,78.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 155,120.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 157.7,141.67 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 159,98.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 167,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 167,78.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
@@ -1263,6 +1458,6 @@ via at 207.6,98.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 215,62.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 215,78.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
 via at 215,120.6 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
-zone net /GND layers In1.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill In1.Cu 44 105,49 131.3,49 131.3,74.13 130.7,74.13 130.7,75.33 131.9,75.33 131.9,74.13 131.3,74.13 131.3,49 143.1,49 143.1,112.4 142.5,112.4 142.5,113.6 143.7,113.6 143.7,112.4 143.1,112.4 143.1,49 144.8,49 144.8,112.4 144.2,112.4 144.2,113.6 145.4,113.6 145.4,112.4 144.8,112.4 144.8,49 146.5,49 146.5,112.4 145.9,112.4 145.9,113.6 147.1,113.6 147.1,112.4 146.5,112.4 146.5,49 148.2,49 148.2,112.4 147.6,112.4 147.6,113.6 148.8,113.6 148.8,112.4 148.2,112.4 148.2,49 225,49 225,125 105,125 outline 105,49 225,49 225,125 105,125
+zone net /GND layers In1.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill In1.Cu 60 105,49 131.3,49 131.3,74.13 130.7,74.13 130.7,75.33 131.9,75.33 131.9,74.13 131.3,74.13 131.3,49 132,49 132,137.13 131.4,137.13 131.4,138.33 132.6,138.33 132.6,137.13 132,137.13 132,49 143.1,49 143.1,112.4 142.5,112.4 142.5,113.6 143.7,113.6 143.7,112.4 143.1,112.4 143.1,49 144.8,49 144.8,112.4 144.2,112.4 144.2,113.6 145.4,113.6 145.4,112.4 144.8,112.4 144.8,49 146.5,49 146.5,112.4 145.9,112.4 145.9,113.6 147.1,113.6 147.1,112.4 146.5,112.4 146.5,49 148,49 148,137.13 147.4,137.13 147.4,138.33 148.6,138.33 148.6,137.13 148,137.13 148,49 148.2,49 148.2,112.4 147.6,112.4 147.6,113.6 148.8,113.6 148.8,112.4 148.2,112.4 148.2,49 225,49 225,147 105,147 outline 105,49 225,49 225,147 105,147
 zone net /SW7 layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill B.Cu 4 142,105 149.5,105 149.5,117 142,117 outline 142,105 149.5,105 149.5,117 142,117
 zone net /SW7 layers F.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 4 142,105 149.5,105 149.5,117 142,117 outline 142,105 149.5,105 149.5,117 142,117

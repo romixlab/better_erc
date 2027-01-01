@@ -71,6 +71,9 @@ struct Side {
     name: String,
 }
 
+/// The planes a line comes from and goes to, with their nets
+type Planes = [(LayerRole, String); 2];
+
 /// A change of planes with nothing near that carries the return current over
 struct Found {
     net: NetId,
@@ -246,8 +249,7 @@ impl Check for Lay27 {
         };
         let fast = cx.fast_nets();
         let slow = slow_usb(cx);
-        let mut found: BTreeMap<(Bundle<'_>, [(LayerRole, String); 2]), Vec<Found>> =
-            BTreeMap::new();
+        let mut found: BTreeMap<(Bundle<'_>, Planes), Vec<Found>> = BTreeMap::new();
         for net in fast.iter().map(|f| f.net).filter(|net| !slow.contains(net)) {
             let turns = match changes(board, net, board.pads_of(net), &limits) {
                 Ok(turns) => turns,

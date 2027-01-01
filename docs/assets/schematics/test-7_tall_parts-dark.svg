@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="118.07mm" height="72.56mm" viewBox="1717 3589 11807 7256" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<svg xmlns="http://www.w3.org/2000/svg" width="143.47mm" height="72.56mm" viewBox="1717 3589 14347 7256" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
 <style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC;text-anchor:middle}.c{fill:#D0D0D0;text-anchor:middle}.d{fill:#ECECEC;text-anchor:end}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:#ECECEC}.g{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
 <defs>
 <g id="a">
@@ -9,56 +9,66 @@
 </g>
 </g>
 </defs>
-<path class="a" d="M2540 10287v-127m2540 127v-127M2667 4826h-127m2667 0h-127m7620 5461v-127M7747 4572h-127m127 254h-127m2667 0h-127M7620 10287v-127m2540 127v-127"/>
-<path class="g" d="M5019 4765l122 122m0-122-122 122M7559 4765l122 122m0-122-122 122m0-376 122 122m0-122-122 122M2479 4765l122 122m0-122-122 122m7620-376 122 122m0-122-122 122m0 132 122 122m0-122-122 122M5019 4511l122 122m0-122-122 122M2479 4511l122 122m0-122-122 122"/>
-<use href="#a" x="2667" y="4572"/>
+<path class="a" d="M5080 10287v-127M7747 4572h-127m127 254h-127m-2413 0h-127m10160 5461v-127m-2540 127v-127m-2540 127v-127m-2540 127v-127m-5080 127v-127M12827 4826h-127m-2413 0h-127m-7493 0h-127"/>
+<path class="g" d="M2479 4511l122 122m0-122-122 122M12639 4511l122 122m0-122-122 122M7559 4511l122 122m0-122-122 122M2479 4765l122 122m0-122-122 122M7559 4765l122 122m0-122-122 122M5019 4511l122 122m0-122-122 122m7620 132 122 122m0-122-122 122M10099 4511l122 122m0-122-122 122m0 132 122 122m0-122-122 122M5019 4765l122 122m0-122-122 122"/>
 <use href="#a" x="5207" y="4572"/>
+<use href="#a" x="12827" y="4572"/>
 <use href="#a" x="10287" y="4572"/>
+<use href="#a" x="2667" y="4572"/>
 <g transform="scale(1.15 1)">
-<text x="2209" y="9208" class="b">TP1</text>
-<text x="2209" y="9462" class="c">TestPoint</text>
 <text x="4417" y="9208" class="b">TP2</text>
 <text x="4417" y="9462" class="c">TestPoint</text>
-<text x="2363" y="4890" class="f">Pin_2</text>
-<text x="2264" y="4790" class="e">2</text>
-<text x="2871" y="4128" class="b">J1</text>
-<text x="2871" y="4382" class="c">HDR2</text>
-<text x="4572" y="4890" class="f">Pin_2</text>
-<text x="4473" y="4790" class="e">2</text>
-<text x="5080" y="4128" class="b">J2</text>
-<text x="5080" y="4382" class="c">HDR2</text>
-<text x="11043" y="9208" class="b">TP5</text>
-<text x="11043" y="9462" class="c">TestPoint</text>
 <text x="6781" y="4636" class="f">Pin_1</text>
 <text x="6681" y="4536" class="e">1</text>
 <text x="6781" y="4890" class="f">Pin_2</text>
 <text x="6681" y="4790" class="e">2</text>
 <text x="7289" y="4128" class="b">J3</text>
 <text x="7289" y="4382" class="c">HDR2</text>
+<text x="4572" y="4890" class="f">Pin_2</text>
+<text x="4473" y="4790" class="e">2</text>
+<text x="5080" y="4128" class="b">J2</text>
+<text x="5080" y="4382" class="c">HDR2</text>
+<text x="13252" y="9208" class="b">TP6</text>
+<text x="13252" y="9462" class="c">TestPoint</text>
+<text x="11043" y="9208" class="b">TP5</text>
+<text x="11043" y="9462" class="c">TestPoint</text>
+<text x="8835" y="9208" class="b">TP4</text>
+<text x="8835" y="9462" class="c">TestPoint</text>
+<text x="6626" y="9208" class="b">TP3</text>
+<text x="6626" y="9462" class="c">TestPoint</text>
+<text x="2209" y="9208" class="b">TP1</text>
+<text x="2209" y="9462" class="c">TestPoint</text>
+<text x="11198" y="4890" class="f">Pin_2</text>
+<text x="11099" y="4790" class="e">2</text>
+<text x="11706" y="4128" class="b">J5</text>
+<text x="11706" y="4382" class="c">HDR2</text>
 <text x="8990" y="4890" class="f">Pin_2</text>
 <text x="8890" y="4790" class="e">2</text>
 <text x="9497" y="4128" class="b">J4</text>
 <text x="9497" y="4382" class="c">HDR2</text>
-<text x="6626" y="9208" class="b">TP3</text>
-<text x="6626" y="9462" class="c">TestPoint</text>
-<text x="8835" y="9208" class="b">TP4</text>
-<text x="8835" y="9462" class="c">TestPoint</text>
-<text x="6626" y="10189" class="b">SIG3</text>
-<text x="2209" y="10189" class="b">SIG1</text>
+<text x="2363" y="4890" class="f">Pin_2</text>
+<text x="2264" y="4790" class="e">2</text>
+<text x="2871" y="4128" class="b">J1</text>
+<text x="2871" y="4382" class="c">HDR2</text>
 <text x="4417" y="10189" class="b">SIG2</text>
-<text x="11043" y="10189" class="b">SIG5</text>
+<text x="2209" y="10189" class="b">SIG1</text>
+<text x="6626" y="10189" class="b">SIG3</text>
 <text x="8835" y="10189" class="b">SIG4</text>
+<text x="11043" y="10189" class="b">SIG5</text>
+<text x="13252" y="10189" class="b">SIG6</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-8990" y="2603" class="d">1</text>
-<text x="-8890" y="2504" class="e">1</text>
 <text x="-8990" y="5143" class="d">1</text>
 <text x="-8890" y="5044" class="e">1</text>
+<text x="-8990" y="15303" class="d">1</text>
+<text x="-8890" y="15204" class="e">1</text>
 <text x="-8990" y="12763" class="d">1</text>
 <text x="-8890" y="12664" class="e">1</text>
-<text x="-8990" y="7683" class="d">1</text>
-<text x="-8890" y="7584" class="e">1</text>
 <text x="-8990" y="10223" class="d">1</text>
 <text x="-8890" y="10124" class="e">1</text>
+<text x="-8990" y="7683" class="d">1</text>
+<text x="-8890" y="7584" class="e">1</text>
+<text x="-8990" y="2603" class="d">1</text>
+<text x="-8890" y="2504" class="e">1</text>
 </g>
 </svg>

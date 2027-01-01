@@ -58,9 +58,6 @@ fp D13 gfx F.SilkS width 0.12 arc 146.074121,128.76 149.46,130 146.074121,131.24
 fp D13 lib Fixture:D_Vertical_Arc value SCHOTTKY side front at 145,130 rot 0 mount through_hole
 fp D13 text F.Fab SCHOTTKY at 145,130 size 1 stroke 0.15
 fp D13 text F.SilkS D13 at 145,130 size 1 stroke 0.15
-layout file lib-11_diode_polarity.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
-fp D13 text F.Fab SCHOTTKY at 145,130 size 1
-fp D13 text F.SilkS D13 at 145,130 size 1
 layout file lib-11_diode_polarity.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(D1-A-Pad2) class = Default @ sch lib-11_diode_polarity.kicad_sch note "effective net class"
 net unconnected-(D1-A-Pad2) kind unconnected

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="341.51mm" height="59.49mm" viewBox="3757 3595 34151 5949" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:25.4}.b{fill:none;stroke:#E8C452;stroke-width:15.24}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}.f{fill:#ECECEC;text-anchor:end}</style>
+<defs>
+<g id="a">
+<path class="b" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M4826 8763h508v254h-508zM23114 4572h508v1016h-508zm9144 381h508v254h-508zm-4572 0h508v254h-508zM13970 8636h508v508h-508zM36830 4953h508v254h-508zm-22860 0h508v254h-508zm4572 0h508v254h-508zM9398 8636h508v508h-508zm0-3810h508v508h-508zM4826 4953h508v254h-508z"/>
+<path class="b" d="M4826 8890h-254M23114 4826h-254m254 254h-254m254 254h-254m9398-254h-254m-4318 0h-254M13970 8890h-254M36830 5080h-254m-22606 0h-254m4826 0h-254M9398 8890h-254M9398 5080h-254m-4318 0h-254"/>
+<use href="#a" x="23114" y="4572"/>
+<use href="#a" x="13970" y="8636"/>
+<use href="#a" x="9398" y="8636"/>
+<use href="#a" x="9398" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="4086" y="8854" class="c">1</text>
+<text x="4417" y="8319" class="d">TP4</text>
+<text x="4417" y="8573" class="e">TestPoint</text>
+<text x="19989" y="4790" class="c">2</text>
+<text x="19989" y="5044" class="c">3</text>
+<text x="19989" y="5298" class="c">4</text>
+<text x="20320" y="4128" class="d">U1</text>
+<text x="20320" y="4382" class="e">Fixture</text>
+<text x="27940" y="5044" class="c">1</text>
+<text x="28271" y="4509" class="d">TP5</text>
+<text x="28271" y="4763" class="e">TestPoint</text>
+<text x="23964" y="5044" class="c">1</text>
+<text x="24296" y="4509" class="d">TP3</text>
+<text x="24296" y="4763" class="e">TestPoint</text>
+<text x="12037" y="8854" class="c">2</text>
+<text x="12369" y="8192" class="d">R3</text>
+<text x="12369" y="8446" class="e">10k</text>
+<text x="31916" y="5044" class="c">1</text>
+<text x="32247" y="4509" class="d">TP6</text>
+<text x="32247" y="4763" class="e">TestPoint</text>
+<text x="12037" y="5044" class="c">1</text>
+<text x="12369" y="4509" class="d">TP7</text>
+<text x="12369" y="4763" class="e">TestPoint</text>
+<text x="16013" y="5044" class="c">1</text>
+<text x="16344" y="4509" class="d">TP2</text>
+<text x="16344" y="4763" class="e">TestPoint</text>
+<text x="8062" y="8854" class="c">2</text>
+<text x="8393" y="8192" class="d">R2</text>
+<text x="8393" y="8446" class="e">10k</text>
+<text x="8062" y="5044" class="c">2</text>
+<text x="8393" y="4382" class="d">R1</text>
+<text x="8393" y="4636" class="e">10k</text>
+<text x="4086" y="5044" class="c">1</text>
+<text x="4417" y="4509" class="d">TP1</text>
+<text x="4417" y="4763" class="e">TestPoint</text>
+<text x="7951" y="8665" class="f">SIG2</text>
+<text x="3976" y="8919" class="f">SIG2</text>
+<text x="3976" y="5109" class="f">SIG</text>
+<text x="27830" y="5109" class="f">DAT2</text>
+<text x="23854" y="5109" class="f">DAT</text>
+<text x="19878" y="4855" class="f">GND</text>
+<text x="31805" y="5109" class="f">DAT3</text>
+<text x="19878" y="5109" class="f">CLK</text>
+<text x="7951" y="8919" class="f">GND</text>
+<text x="19878" y="4601" class="f">SIG</text>
+<text x="19878" y="5363" class="f">DAT</text>
+<text x="11927" y="8665" class="f">DAT2</text>
+<text x="15903" y="5109" class="f">CLK</text>
+<text x="11927" y="5109" class="f">GND</text>
+<text x="11927" y="8919" class="f">DAT3</text>
+<text x="7951" y="5109" class="f">GND</text>
+<text x="7951" y="4855" class="f">SIG</text>
+</g>
+</svg>

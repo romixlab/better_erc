@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104.29mm" height="23.93mm" viewBox="4876 4865 10429 2393" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A}.d{fill:#6E6E6E;text-anchor:middle}.e{fill:#1A1A1A;text-anchor:middle}.f{fill:#4A4A4A;text-anchor:middle}.g{fill:#1A1A1A;text-anchor:end}</style>
+<defs>
+<g id="a">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_1</text>
+<text x="-55" y="-36" class="d">1</text>
+</g>
+</g>
+<g id="b">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_2</text>
+<text x="-55" y="-36" class="d">2</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M13589 5842h635v1016h-635zm-3937 0h1016v1016h-1016zm-3683 0h635v1016h-635z"/>
+<path class="b" d="M13589 6604h-127M9652 6096h-254m254 254h-254m254 254h-254m1270 0h254m-254-254h254m-254-254h254M5969 6604h-127"/>
+<use href="#a" x="13589" y="6096"/>
+<use href="#b" x="13589" y="6350"/>
+<use href="#a" x="5969" y="6096"/>
+<use href="#b" x="5969" y="6350"/>
+<g transform="scale(1.15 1)">
+<text x="11861" y="6668" class="c">Pin_3</text>
+<text x="11762" y="6568" class="d">3</text>
+<text x="12479" y="5652" class="e">J2</text>
+<text x="12479" y="5398" class="f">Conn_01x03</text>
+<text x="8437" y="6160" class="c">VDD1</text>
+<text x="8283" y="6060" class="d">1</text>
+<text x="8437" y="6414" class="c">IN</text>
+<text x="8283" y="6314" class="d">2</text>
+<text x="8437" y="6668" class="c">GND1</text>
+<text x="8283" y="6568" class="d">3</text>
+<text x="9232" y="6668" class="g">GND2</text>
+<text x="9387" y="6568" class="d">4</text>
+<text x="9232" y="6414" class="g">OUT</text>
+<text x="9387" y="6314" class="d">5</text>
+<text x="9232" y="6160" class="g">VDD2</text>
+<text x="9387" y="6060" class="d">6</text>
+<text x="9166" y="5652" class="e">U1</text>
+<text x="9166" y="5398" class="f">ISO_1CH_Test</text>
+<text x="5235" y="6668" class="c">Pin_3</text>
+<text x="5136" y="6568" class="d">3</text>
+<text x="5853" y="5652" class="e">J1</text>
+<text x="5853" y="5398" class="f">Conn_01x03</text>
+<text x="9497" y="6061" class="c">VDD_B</text>
+<text x="9497" y="6569" class="c">GND_ISO</text>
+<text x="11706" y="6569" class="g">GND_ISO</text>
+<text x="11706" y="6061" class="g">VDD_B</text>
+<text x="11706" y="6315" class="g">LINK</text>
+<text x="9497" y="6315" class="c">LINK</text>
+<text x="8172" y="6061" class="g">VDD_A</text>
+<text x="8172" y="6315" class="g">SIG_A</text>
+<text x="8172" y="6569" class="g">GND</text>
+<text x="5080" y="6569" class="g">GND</text>
+<text x="5080" y="6061" class="g">VDD_A</text>
+<text x="5080" y="6315" class="g">SIG_A</text>
+</g>
+</svg>

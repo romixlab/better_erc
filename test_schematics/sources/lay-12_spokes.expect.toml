@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1", "part J2", "part J3", "part J4"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "BOM-14"
@@ -14,7 +14,7 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "CONN-17"
-subjects = ["part J1", "part J2", "part J3", "part J4"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "DBG-4"
@@ -42,6 +42,10 @@ subjects = ["part J4"]
 confidence = "candidate"
 
 [[finding]]
+check = "LAY-12"
+subjects = ["part J5"]
+
+[[finding]]
 check = "LAY-21"
 subjects = ["board lay-12_spokes"]
 
@@ -51,7 +55,7 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part J1", "part J2", "part J3", "part J4"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "LIB-28"
@@ -59,7 +63,7 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "LIB-9"
-subjects = ["part J1", "part J2", "part J3", "part J4"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "LVL-7"

@@ -26,6 +26,11 @@ subjects = ["board lay-35_uneven_copper"]
 confidence = "candidate"
 
 [[finding]]
+check = "LAY-34"
+subjects = ["part C7"]
+confidence = "candidate"
+
+[[finding]]
 check = "LAY-35"
 subjects = ["part C1", "part C2", "part C8"]
 confidence = "candidate"

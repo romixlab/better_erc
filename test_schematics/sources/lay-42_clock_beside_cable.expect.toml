@@ -130,10 +130,12 @@ subjects = ["board lay-42_clock_beside_cable"]
 [[finding]]
 check = "LAY-27"
 subjects = ["net /CLK_BACK"]
+confidence = "candidate"
 
 [[finding]]
 check = "LAY-27"
 subjects = ["net /CLK_UNDER"]
+confidence = "candidate"
 
 [[finding]]
 check = "LAY-42"

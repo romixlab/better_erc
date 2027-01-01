@@ -36,9 +36,6 @@ fp J7 model ${KIPRJMOD}/Fixture.3dshapes/body_and_left.step
 fp J7 model ${KIPRJMOD}/Fixture.3dshapes/right_renamed.step
 fp J7 text F.Fab HDR2 at 130,115 size 1 stroke 0.15
 fp J7 text F.SilkS J7 at 130,115 size 1 stroke 0.15
-layout file lib-24_bare_pad.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
-fp J7 text F.Fab HDR2 at 130,115 size 1
-fp J7 text F.SilkS J7 at 130,115 size 1
 layout file lib-24_bare_pad.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lib-24_bare_pad.kicad_sch note "effective net class"
 net unconnected-(J1-Pin_1-Pad1) kind unconnected

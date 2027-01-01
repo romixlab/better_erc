@@ -17,6 +17,11 @@ check = "LAY-21"
 subjects = ["board lay-34_filling_not_stated"]
 
 [[finding]]
+check = "LAY-34"
+subjects = ["part C1"]
+confidence = "candidate"
+
+[[finding]]
 check = "LIB-28"
 subjects = ["part C1", "part C2"]
 

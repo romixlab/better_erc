@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R2"]
+subjects = ["board lay-45_stubs"]
 
 [[finding]]
 check = "BOM-14"
@@ -10,7 +10,7 @@ subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+subjects = ["part U10", "part U11", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "BOM-14"
@@ -18,7 +18,7 @@ subjects = ["part X1", "part X2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+subjects = ["part X10", "part X3", "part X4", "part X5", "part X6", "part X7", "part X8", "part X9"]
 
 [[finding]]
 check = "CLK-18"
@@ -35,6 +35,10 @@ subjects = ["net /+3V3"]
 [[finding]]
 check = "DBG-7"
 subjects = ["net /+3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X10.1"]
 
 [[finding]]
 check = "DBG-7"
@@ -65,6 +69,10 @@ check = "DBG-7"
 subjects = ["net /+3V3", "pin X8.1"]
 
 [[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X9.1"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net /+3V3"]
 
@@ -92,6 +100,14 @@ subjects = ["net /CLK_NEAR"]
 
 [[finding]]
 check = "LAY-44"
+subjects = ["net /CLK_PULL"]
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /CLK_RING"]
+
+[[finding]]
+check = "LAY-44"
 subjects = ["net /CLK_TWO"]
 
 [[finding]]
@@ -102,6 +118,10 @@ confidence = "candidate"
 [[finding]]
 check = "LAY-45"
 subjects = ["net /CLK_DNP"]
+
+[[finding]]
+check = "LAY-45"
+subjects = ["net /CLK_PULL"]
 
 [[finding]]
 check = "LAY-45"
@@ -118,11 +138,11 @@ subjects = ["net /REF_N", "net /REF_P"]
 
 [[finding]]
 check = "LAY-7"
-subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5", "part TP6", "part TP7"]
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5", "part TP6", "part TP7", "part TP8"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part R1", "part R2"]
+subjects = ["part R1", "part R2", "part R3"]
 
 [[finding]]
 check = "LIB-28"
@@ -130,7 +150,7 @@ subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+subjects = ["part U10", "part U11", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "LIB-28"
@@ -138,7 +158,7 @@ subjects = ["part X1", "part X2"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+subjects = ["part X10", "part X3", "part X4", "part X5", "part X6", "part X7", "part X8", "part X9"]
 
 [[finding]]
 check = "LIB-9"
@@ -150,7 +170,7 @@ subjects = ["part X1", "part X2"]
 
 [[finding]]
 check = "LIB-9"
-subjects = ["part X3", "part X4", "part X5", "part X6", "part X7", "part X8"]
+subjects = ["part X10", "part X3", "part X4", "part X5", "part X6", "part X7", "part X8", "part X9"]
 
 [[finding]]
 check = "RAIL-5"
@@ -172,6 +192,10 @@ subjects = ["net /CLK_DEAD"]
 [[finding]]
 check = "TEST-6"
 subjects = ["net /CLK_DNP"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_RING"]
 
 [[finding]]
 check = "TEST-6"

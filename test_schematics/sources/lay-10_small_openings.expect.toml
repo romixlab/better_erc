@@ -10,11 +10,7 @@ subjects = ["net /VDD"]
 
 [[finding]]
 check = "LAY-10"
-subjects = ["part U1"]
-
-[[finding]]
-check = "LAY-10"
-subjects = ["part U2"]
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "LAY-21"

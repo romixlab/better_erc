@@ -1,0 +1,43 @@
+# What better_erc finds on lay-39_narrow_slots.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J4"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-39_narrow_slots"]
+
+[[finding]]
+check = "LAY-39"
+subjects = ["part J1"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-39"
+subjects = ["part J2"]
+confidence = "candidate"
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part J4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J3", "part J4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

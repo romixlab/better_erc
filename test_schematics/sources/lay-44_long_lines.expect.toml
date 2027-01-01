@@ -6,7 +6,7 @@ subjects = ["board lay-44_long_lines"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "BOM-14"
@@ -61,6 +61,14 @@ check = "DEC-1"
 subjects = ["net /+3V3"]
 
 [[finding]]
+check = "IO-1"
+subjects = ["net /SIG_A", "pin U9.3"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /SIG_B", "pin U10.3"]
+
+[[finding]]
 check = "LAY-21"
 subjects = ["board lay-44_long_lines"]
 
@@ -77,19 +85,22 @@ confidence = "candidate"
 [[finding]]
 check = "LAY-44"
 subjects = ["net /CLK_LONG"]
-confidence = "candidate"
 
 [[finding]]
 check = "LAY-44"
 subjects = ["net /CLK_STATED"]
 
 [[finding]]
-check = "LIB-28"
-subjects = ["part R1", "part R2", "part R3"]
+check = "LAY-44"
+subjects = ["net /SIG_A"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
+subjects = ["part R1", "part R2", "part R3", "part R4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "LIB-28"

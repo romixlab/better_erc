@@ -158,6 +158,9 @@ struct Stencil {
     aspect_ratio: f64,
 }
 
+/// What makes footprints one line of the finding: the library name, the pads, and the part where there is no name
+type Alike<'a> = (&'a str, Vec<String>, Option<PartId>);
+
 /// The paste openings of a footprint that are too small for the stencil
 struct Small {
     /// The pads they are over, each once
@@ -232,8 +235,7 @@ impl Stencil {
 
     /// One finding per board with openings that are too small, over the library footprints of all fitted parts
     fn finding(&self, cx: &Ctx, layout: &Layout) -> Option<Finding> {
-        let mut groups: BTreeMap<(&str, Vec<String>, Option<PartId>), (Small, Vec<PartId>)> =
-            BTreeMap::new();
+        let mut groups: BTreeMap<Alike<'_>, (Small, Vec<PartId>)> = BTreeMap::new();
         for f in &layout.footprints {
             let Some(part) = f.part.filter(|p| cx.fitted(*p)) else {
                 continue;

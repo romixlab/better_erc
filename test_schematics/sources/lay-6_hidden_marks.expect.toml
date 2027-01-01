@@ -25,6 +25,10 @@ check = "LAY-23"
 subjects = ["part U1"]
 
 [[finding]]
+check = "LAY-38"
+subjects = ["part D4", "part J3"]
+
+[[finding]]
 check = "LAY-6"
 subjects = ["part D1"]
 

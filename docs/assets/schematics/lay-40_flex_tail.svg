@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103.80mm" height="30.74mm" viewBox="4924 4611 10380 3074" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A}.d{fill:#6E6E6E;text-anchor:middle}.e{fill:#1A1A1A;text-anchor:middle}.f{fill:#4A4A4A;text-anchor:middle}.g{fill:#1A1A1A;text-anchor:end}</style>
+<defs>
+<g id="a">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_1</text>
+<text x="-55" y="-36" class="d">1</text>
+</g>
+</g>
+<g id="b">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_2</text>
+<text x="-55" y="-36" class="d">2</text>
+</g>
+</g>
+<g id="c">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_3</text>
+<text x="-55" y="-36" class="d">3</text>
+</g>
+</g>
+<g id="d">
+<path class="b" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="c">Pin_4</text>
+<text x="-55" y="-36" class="d">4</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M13589 5588h635v1524h-635zm-7620 0h635v1524h-635zm4089 508h203v508h-203z"/>
+<path class="b" d="M13589 6858h-127m-7493 0h-127m4318-762v-127m0 635v127"/>
+<use href="#a" x="13589" y="5842"/>
+<use href="#b" x="13589" y="6096"/>
+<use href="#c" x="13589" y="6350"/>
+<use href="#d" x="13589" y="6604"/>
+<use href="#a" x="5969" y="5842"/>
+<use href="#b" x="5969" y="6096"/>
+<use href="#c" x="5969" y="6350"/>
+<use href="#d" x="5969" y="6604"/>
+<g transform="scale(1.15 1)">
+<text x="11861" y="6922" class="c">Pin_5</text>
+<text x="11762" y="6822" class="d">5</text>
+<text x="12479" y="5398" class="e">J2</text>
+<text x="12479" y="5144" class="f">Conn_01x05</text>
+<text x="5235" y="6922" class="c">Pin_5</text>
+<text x="5136" y="6822" class="d">5</text>
+<text x="5853" y="5398" class="e">J1</text>
+<text x="5853" y="5144" class="f">Conn_01x05</text>
+<text x="9166" y="5525" class="e">R1</text>
+<text x="9166" y="5271" class="f">33R</text>
+<text x="5080" y="5807" class="g">SIG_A</text>
+<text x="5080" y="6061" class="g">GND</text>
+<text x="5080" y="6315" class="g">SIG_B</text>
+<text x="5080" y="6569" class="g">SIG_C</text>
+<text x="5080" y="6823" class="g">SIG_D</text>
+<text x="11706" y="6823" class="g">SIG_D</text>
+<text x="11706" y="5807" class="g">OUT_A</text>
+<text x="11706" y="6061" class="g">GND</text>
+<text x="11706" y="6315" class="g">SIG_B</text>
+<text x="11706" y="6569" class="g">SIG_C</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-5246" y="10124" class="d">1</text>
+<text x="-5798" y="10124" class="d">2</text>
+<text x="-5853" y="10125" class="g">OUT_A</text>
+<text x="-5190" y="10125" class="c">SIG_A</text>
+</g>
+</svg>

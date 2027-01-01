@@ -1,0 +1,155 @@
+# What better_erc finds on lay-30_line_resistors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-30_line_resistors"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J4", "part J5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /A", "pin J1.2", "pin U1.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /B", "pin J1.3", "pin U1.1"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LINE", "pin J2.3", "pin U2.2"]
+
+[[finding]]
+check = "CONN-9"
+subjects = ["part D1", "part D2", "part U1"]
+
+[[finding]]
+check = "CONN-9"
+subjects = ["part D3", "part U2"]
+
+[[finding]]
+check = "CONN-9"
+subjects = ["part D4", "part D5", "part U3"]
+
+[[finding]]
+check = "CONN-9"
+subjects = ["part D6", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /A", "pin U1.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B", "pin U1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CANH", "pin U3.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CANL", "pin U3.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SER", "pin U4.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-30_line_resistors"]
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-30_line_resistors"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-30"
+subjects = ["part D6", "part J4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J4", "part J5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J4", "part J5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J5.2"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-30_line_resistors"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

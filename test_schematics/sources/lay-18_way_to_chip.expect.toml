@@ -6,11 +6,15 @@ subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U1", "part U2", "part U3", "part U4"]
+subjects = ["part R1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4", "part Y5"]
 
 [[finding]]
 check = "BOM-3"
@@ -41,6 +45,11 @@ check = "LAY-21"
 subjects = ["board lay-18_way_to_chip"]
 
 [[finding]]
+check = "LAY-27"
+subjects = ["net /XTAL2_OUT"]
+confidence = "candidate"
+
+[[finding]]
 check = "LAY-4"
 subjects = ["board lay-18_way_to_chip"]
 
@@ -50,11 +59,15 @@ subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part U1", "part U2", "part U3", "part U4"]
+subjects = ["part R1"]
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4", "part Y5"]
 
 [[finding]]
 check = "LIB-9"
@@ -62,7 +75,7 @@ subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "LIB-9"
-subjects = ["part U1", "part U2", "part U3", "part U4"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "RAIL-5"

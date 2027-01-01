@@ -14,6 +14,14 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part U2"]
 
 [[finding]]
@@ -82,7 +90,7 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+subjects = ["part U1", "part U10", "part U3", "part U5", "part U7", "part U9"]
 
 [[finding]]
 check = "DBG-4"
@@ -131,7 +139,6 @@ subjects = ["board lay-29_bus_lengths"]
 [[finding]]
 check = "LAY-29"
 subjects = ["net /CSI_CLK_P", "net /CSI_D0_P"]
-confidence = "candidate"
 
 [[finding]]
 check = "LAY-29"
@@ -150,13 +157,22 @@ check = "LAY-29"
 subjects = ["net /RGMII_TXD0", "net /RGMII_TXD1", "net /RGMII_TXD2", "net /RGMII_TXD3", "net /RGMII_TX_CLK", "net /RGMII_TX_CTL"]
 
 [[finding]]
+check = "LAY-29"
+subjects = ["net /SDRAM_A0", "net /SDRAM_A1", "net /SDRAM_A2", "net /SDRAM_CLK", "net /SDRAM_DQ0", "net /SDRAM_DQ1", "net /SDRAM_DQ2", "net /SDRAM_DQ3", "net /SDRAM_DQ4", "net /SDRAM_DQ5", "net /SDRAM_DQ6", "net /SDRAM_DQ7", "net /SDRAM_DQM"]
+
+[[finding]]
+check = "LAY-44"
+subjects = ["net /RGMII_TXD3"]
+confidence = "candidate"
+
+[[finding]]
 check = "LAY-44"
 subjects = ["net /RMII_REF_CLK"]
 confidence = "candidate"
 
 [[finding]]
 check = "LIB-28"
-subjects = ["part J1", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+subjects = ["part J1", "part U1", "part U10", "part U11", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "LIB-28"
@@ -168,7 +184,7 @@ subjects = ["part X1"]
 
 [[finding]]
 check = "LIB-31"
-subjects = ["part J1", "part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+subjects = ["part J1", "part U1", "part U10", "part U11", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "LIB-31"
@@ -225,3 +241,7 @@ subjects = ["net /QSPI_SCK"]
 [[finding]]
 check = "TEST-6"
 subjects = ["net /RMII_REF_CLK"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /SDRAM_CLK"]

@@ -81,6 +81,7 @@ confidence = "candidate"
 [[finding]]
 check = "LAY-43"
 subjects = ["part R1"]
+confidence = "candidate"
 
 [[finding]]
 check = "LAY-43"

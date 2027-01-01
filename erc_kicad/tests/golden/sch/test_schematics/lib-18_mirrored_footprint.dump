@@ -39,9 +39,6 @@ fp U7 gfx F.CrtYd width 0.05 rect 156,111 164,119
 fp U7 lib Fixture:Texas_S-PX2QFN-8 value IC8 side front at 160,115 rot 0 mount smd
 fp U7 text F.Fab IC8 at 160,115 size 1 stroke 0.15
 fp U7 text F.SilkS U7 at 160,115 size 1 stroke 0.15
-layout file lib-18_mirrored_footprint.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
-fp U7 text F.Fab IC8 at 160,115 size 1
-fp U7 text F.SilkS U7 at 160,115 size 1
 layout file lib-18_mirrored_footprint.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 nc / at 246.38,45.72 pin U6 1
 nc / at 246.38,48.26 pin U6 2

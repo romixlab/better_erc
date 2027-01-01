@@ -72,6 +72,7 @@ subjects = ["net /CLK_GROUNDS"]
 [[finding]]
 check = "LAY-27"
 subjects = ["net /CLK_SUPPLY"]
+confidence = "candidate"
 
 [[finding]]
 check = "LAY-27"

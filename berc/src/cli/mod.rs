@@ -135,7 +135,8 @@ enum Command {
     /// Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity
     ///
     /// PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design
-    /// file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
+    /// file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a board
+    /// alone (.kicad_pcb, IPC-2581, ODB++), a PnP file.
     #[command(after_help = CHECK_AFTER_HELP)]
     Check(CheckArgs),
     /// Accept a finding for this project: append a [[waiver]] to its project file

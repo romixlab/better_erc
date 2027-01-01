@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="235.47mm" height="228.40mm" viewBox="4700 2960 23547 22840" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#FCF3F4;stroke:none}.b{fill:none;stroke:#C8141C;stroke-width:25.4}.c{fill:none;stroke:#966C00;stroke-width:15.24}.d{fill:#1A1A1A;text-anchor:end}.e{fill:#6E6E6E;text-anchor:middle}.f{fill:#1A1A1A}.g{fill:#1A1A1A;text-anchor:middle}.h{fill:#4A4A4A;text-anchor:middle}.i{fill:none;stroke:#5A5A5A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">VDD</text>
+<text x="-110" y="-36" class="e">20</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h2540v762h-2540z"/>
+</g>
+<g id="c">
+<path class="b" d="M0 0h2540v762h-2540z"/>
+</g>
+<g id="d">
+<path class="c" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="d">VBUS</text>
+<text x="110" y="-36" class="e">1</text>
+</g>
+</g>
+<g id="e">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">D-</text>
+<text x="-110" y="-36" class="e">2</text>
+</g>
+</g>
+<g id="f">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">D+</text>
+<text x="-110" y="-36" class="e">3</text>
+</g>
+</g>
+<g id="g">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_1</text>
+<text x="-110" y="-36" class="e">1</text>
+</g>
+</g>
+<g id="h">
+<path class="c" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="d">DP</text>
+<text x="110" y="-36" class="e">1</text>
+</g>
+</g>
+<g id="i">
+<path class="c" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="d">DM</text>
+<text x="110" y="-36" class="e">2</text>
+</g>
+</g>
+<g id="j">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="-110" y="-36" class="e">1</text>
+</g>
+</g>
+</defs>
+<g class="a">
+<path d="M6350 16510h2540v1270h-2540z"/>
+<path d="M6350 19558h2540v1270h-2540z"/>
+<path d="M16510 22098h2540v1270h-2540z"/>
+<path d="M23876 8636h2540v508h-2540z"/>
+<path d="M6350 3810h2540v2286h-2540z"/>
+<path d="M23876 10160h2540v508h-2540z"/>
+<path d="M23876 14224h2540v508h-2540z"/>
+<path d="M16510 16510h2540v1270h-2540z"/>
+<path d="M23876 16256h2540v508h-2540z"/>
+<path d="M16510 3810h2540v2286h-2540z"/>
+<path d="M23876 18288h2540v508h-2540z"/>
+</g>
+<path class="b" d="M6350 16510h2540v1270h-2540zm0 3048h2540v1270h-2540zm10160 2540h2540v1270h-2540zM23876 8636h2540v508h-2540zM6350 3810h2540v2286h-2540zm17526 6350h2540v508h-2540zm0 4064h2540v508h-2540zm-7366 2286h2540v1270h-2540zm7366-254h2540v508h-2540zM16510 3810h2540v2286h-2540zm7366 14478h2540v508h-2540z"/>
+<path class="c" d="M8890 16764h254m-254 254h254m-254 254h254m-254 254h254M6350 17018h-254m2794 2794h254m-254 254h254m-254 254h254m-254 254h254M6350 20066h-254M19050 9652h254M16510 20320h-254M6350 14478h-254M19050 11938h254M16510 22352h-254m254 254h-254m254 254h-254m254 254h-254m2794-762h254M6350 22860h-254m12954 2032h254M6350 12192h-254M23876 8890h-254M8890 9652h254m-254 254h254m-2794 0h-254M8890 4064h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254m-254 254h254M6350 4318h-254m17780 6096h-254m-4572 3810h254m4572 254h-254m-7112 2540h-254m254 254h-254m254 254h-254m2794-762h254m7112-254h254M16510 5588h-254m254 254h-254m254-762h-254m254 254h-254m254-762h-254m254 254h-254m254-762h-254m254 254h-254m2794-254h254m7112 14478h254"/>
+<path class="i" d="M6096 19812h-508M23622 18542h-508m-6858 4318h-508M6096 20066h-508m508 2540h-508M9144 20320h508M6096 22860h-508m13716-508h508m-3556 762h-508m508-6350h-508m508 5842h-508M26670 18542h508M23622 14478h-508M9144 16764h508m6604 5588h-508m7874-5842h-508M9144 17526h508m-508 2540h508m6604-2794h-508m508 254h-508M9144 22860h508M23622 8890h-508M6096 16764h-508m508 254h-508m3556 0h508m-508 254h508M23622 10414h-508M9144 19812h508m6604-2794h-508M9144 22606h508m9652 2540h508m6858-8636h508m-7874 8382h508M9144 20574h508m6604-254h-508M9144 12192h508m9652 2286h508m-508-254h508m-508-2032h508m-508-254h508M19304 9906h508m-508-254h508M9144 14224h508m-3556 254h-508m508-254h-508m508-2032h-508m508-254h-508m13716 4826h508M9144 11938h508M9144 9906h508M9144 9652h508M9144 5842h508M9144 5588h508M9144 4572h508M9144 4318h508m-3556 0h-508m508-254h-508m508 5842h-508m508-254h-508M16256 5588h-508m508 19558h-508m508-254h-508M9144 14478h508m6604 0h-508M9144 4064h508m6604 10160h-508m508-2032h-508m508-254h-508m508-2032h-508m508-254h-508m508-3810h-508m508 14224h-508M16256 5334h-508m508-254h-508m508-254h-508m-6604 0h508m9652-762h508m-3556 508h-508m508-254h-508m508-254h-508M9144 5080h508m-508 254h508"/>
+<use href="#a" x="6350" y="16764"/>
+<use href="#a" x="6350" y="19812"/>
+<use href="#b" x="16510" y="9398"/>
+<use href="#c" x="16510" y="9398"/>
+<use href="#d" x="19050" y="9906"/>
+<use href="#e" x="16510" y="9906"/>
+<use href="#f" x="16510" y="9652"/>
+<use href="#b" x="16510" y="19812"/>
+<use href="#c" x="16510" y="19812"/>
+<use href="#g" x="16510" y="20066"/>
+<use href="#b" x="6350" y="13970"/>
+<use href="#c" x="6350" y="13970"/>
+<use href="#h" x="8890" y="14224"/>
+<use href="#i" x="8890" y="14478"/>
+<use href="#a" x="6350" y="14224"/>
+<use href="#b" x="16510" y="11684"/>
+<use href="#c" x="16510" y="11684"/>
+<use href="#d" x="19050" y="12192"/>
+<use href="#e" x="16510" y="12192"/>
+<use href="#f" x="16510" y="11938"/>
+<use href="#b" x="6350" y="22352"/>
+<use href="#c" x="6350" y="22352"/>
+<use href="#h" x="8890" y="22606"/>
+<use href="#i" x="8890" y="22860"/>
+<use href="#a" x="6350" y="22606"/>
+<use href="#b" x="16510" y="24638"/>
+<use href="#c" x="16510" y="24638"/>
+<use href="#d" x="19050" y="25146"/>
+<use href="#e" x="16510" y="25146"/>
+<use href="#f" x="16510" y="24892"/>
+<use href="#b" x="6350" y="11684"/>
+<use href="#c" x="6350" y="11684"/>
+<use href="#h" x="8890" y="11938"/>
+<use href="#i" x="8890" y="12192"/>
+<use href="#a" x="6350" y="11938"/>
+<use href="#b" x="6350" y="9398"/>
+<use href="#c" x="6350" y="9398"/>
+<use href="#a" x="6350" y="9652"/>
+<use href="#a" x="6350" y="4064"/>
+<use href="#b" x="16510" y="13970"/>
+<use href="#c" x="16510" y="13970"/>
+<use href="#d" x="19050" y="14478"/>
+<use href="#e" x="16510" y="14478"/>
+<use href="#f" x="16510" y="14224"/>
+<use href="#g" x="16510" y="16764"/>
+<use href="#j" x="23876" y="16510"/>
+<use href="#j" x="23876" y="18542"/>
+<g transform="scale(1.15 1)">
+<text x="7686" y="16828" class="d">SSTXP</text>
+<text x="7841" y="16728" class="e">1</text>
+<text x="7686" y="17082" class="d">SSTXN</text>
+<text x="7841" y="16982" class="e">2</text>
+<text x="7686" y="17336" class="d">SSRXP</text>
+<text x="7841" y="17236" class="e">3</text>
+<text x="7686" y="17590" class="d">SSRXN</text>
+<text x="7841" y="17490" class="e">4</text>
+<text x="5566" y="17082" class="f">GND</text>
+<text x="5411" y="16982" class="e">21</text>
+<text x="5642" y="16193" class="g">U5</text>
+<text x="6312" y="16447" textLength="1579" lengthAdjust="spacingAndGlyphs" class="h">USB3_CONTROLLER</text>
+<text x="7686" y="19876" class="d">TMDS_D0_P</text>
+<text x="7841" y="19776" class="e">1</text>
+<text x="7686" y="20130" class="d">TMDS_D0_N</text>
+<text x="7841" y="20030" class="e">2</text>
+<text x="7686" y="20384" class="d">TMDS_D1_P</text>
+<text x="7841" y="20284" class="e">3</text>
+<text x="7686" y="20638" class="d">TMDS_D1_N</text>
+<text x="7841" y="20538" class="e">4</text>
+<text x="5566" y="20130" class="f">GND</text>
+<text x="5411" y="20030" class="e">21</text>
+<text x="5642" y="19241" class="g">U6</text>
+<text x="6117" y="19495" textLength="1190" lengthAdjust="spacingAndGlyphs" class="h">HDMI_RETIMER</text>
+<text x="16521" y="9716" class="d">GND</text>
+<text x="16676" y="9616" class="e">5</text>
+<text x="14461" y="9081" class="g">J2</text>
+<text x="14892" y="9335" class="h">USB_B_Micro</text>
+<text x="14401" y="20384" class="f">Pin_2</text>
+<text x="14246" y="20284" class="e">2</text>
+<text x="14461" y="19495" class="g">J6</text>
+<text x="14540" y="19749" class="h">PWR</text>
+<text x="5566" y="14542" class="f">GND</text>
+<text x="5411" y="14442" class="e">21</text>
+<text x="5642" y="13653" class="g">U4</text>
+<text x="5899" y="13907" class="h">USB_PHY</text>
+<text x="16521" y="12002" class="d">GND</text>
+<text x="16676" y="11902" class="e">5</text>
+<text x="14461" y="11367" class="g">J3</text>
+<text x="14892" y="11621" class="h">USB_B_Micro</text>
+<text x="14401" y="22416" class="f">D0+</text>
+<text x="14246" y="22316" class="e">1</text>
+<text x="14401" y="22670" textLength="370" lengthAdjust="spacingAndGlyphs" class="f">D0-</text>
+<text x="14246" y="22570" class="e">2</text>
+<text x="14401" y="22924" class="f">D1+</text>
+<text x="14246" y="22824" class="e">3</text>
+<text x="14401" y="23178" textLength="370" lengthAdjust="spacingAndGlyphs" class="f">D1-</text>
+<text x="14246" y="23078" class="e">4</text>
+<text x="16521" y="22416" class="d">GND</text>
+<text x="16676" y="22316" class="e">5</text>
+<text x="14461" y="21781" class="g">J7</text>
+<text x="14777" y="22035" class="h">HDMI_2CH</text>
+<text x="5566" y="22924" class="f">GND</text>
+<text x="5411" y="22824" class="e">21</text>
+<text x="5642" y="22035" class="g">U7</text>
+<text x="5899" y="22289" class="h">USB_PHY</text>
+<text x="16521" y="24956" class="d">GND</text>
+<text x="16676" y="24856" class="e">5</text>
+<text x="14461" y="24321" class="g">J8</text>
+<text x="14892" y="24575" class="h">USB_B_Micro</text>
+<text x="5566" y="12256" class="f">GND</text>
+<text x="5411" y="12156" class="e">21</text>
+<text x="5642" y="11367" class="g">U3</text>
+<text x="5899" y="11621" class="h">USB_PHY</text>
+<text x="20806" y="8954" class="f">1</text>
+<text x="20651" y="8854" class="e">1</text>
+<text x="20921" y="8319" class="g">TP2</text>
+<text x="21150" y="8573" class="h">TestPoint</text>
+<text x="7686" y="9716" class="d">DP</text>
+<text x="7841" y="9616" class="e">18</text>
+<text x="7686" y="9970" class="d">DM</text>
+<text x="7841" y="9870" class="e">19</text>
+<text x="5566" y="9970" class="f">GND</text>
+<text x="5411" y="9870" class="e">21</text>
+<text x="5642" y="9081" class="g">U2</text>
+<text x="6228" y="9335" class="h">TUSB1210BRHBR</text>
+<text x="7686" y="4128" textLength="1033" lengthAdjust="spacingAndGlyphs" class="d">TMDS_CLK_P</text>
+<text x="7841" y="4028" class="e">1</text>
+<text x="7686" y="4382" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">TMDS_CLK_N</text>
+<text x="7841" y="4282" class="e">2</text>
+<text x="7686" y="4636" class="d">TMDS_D0_P</text>
+<text x="7841" y="4536" class="e">3</text>
+<text x="7686" y="4890" class="d">TMDS_D0_N</text>
+<text x="7841" y="4790" class="e">4</text>
+<text x="7686" y="5144" class="d">TMDS_D1_P</text>
+<text x="7841" y="5044" class="e">5</text>
+<text x="7686" y="5398" class="d">TMDS_D1_N</text>
+<text x="7841" y="5298" class="e">6</text>
+<text x="7686" y="5652" class="d">TMDS_D2_P</text>
+<text x="7841" y="5552" class="e">7</text>
+<text x="7686" y="5906" class="d">TMDS_D2_N</text>
+<text x="7841" y="5806" class="e">8</text>
+<text x="5566" y="4382" class="f">GND</text>
+<text x="5411" y="4282" class="e">21</text>
+<text x="5642" y="3492" class="g">U1</text>
+<text x="5870" y="3747" class="h">HDMI_TX</text>
+<text x="20806" y="10478" class="f">1</text>
+<text x="20651" y="10378" class="e">1</text>
+<text x="20921" y="9843" class="g">TP3</text>
+<text x="21150" y="10097" class="h">TestPoint</text>
+<text x="16521" y="14288" class="d">GND</text>
+<text x="16676" y="14188" class="e">5</text>
+<text x="14461" y="13653" class="g">J4</text>
+<text x="14892" y="13907" class="h">USB_B_Micro</text>
+<text x="20806" y="14542" class="f">1</text>
+<text x="20651" y="14442" class="e">1</text>
+<text x="20921" y="13907" class="g">TP1</text>
+<text x="21150" y="14160" class="h">TestPoint</text>
+<text x="14401" y="17082" class="f">Pin_2</text>
+<text x="14246" y="16982" class="e">2</text>
+<text x="14401" y="17336" class="f">Pin_3</text>
+<text x="14246" y="17236" class="e">3</text>
+<text x="14401" y="17590" class="f">Pin_4</text>
+<text x="14246" y="17490" class="e">4</text>
+<text x="16521" y="16828" class="d">Pin_5</text>
+<text x="16676" y="16728" class="e">5</text>
+<text x="14461" y="16193" class="g">J5</text>
+<text x="14584" y="16447" class="h">USB3</text>
+<text x="23081" y="16474" class="e">2</text>
+<text x="20879" y="15939" class="g">C1</text>
+<text x="20979" y="16193" class="h">100n</text>
+<text x="14401" y="5652" class="f">D2+</text>
+<text x="14246" y="5552" class="e">1</text>
+<text x="14401" y="5906" textLength="370" lengthAdjust="spacingAndGlyphs" class="f">D2-</text>
+<text x="14246" y="5806" class="e">3</text>
+<text x="14401" y="5144" class="f">D1+</text>
+<text x="14246" y="5044" class="e">4</text>
+<text x="14401" y="5398" textLength="370" lengthAdjust="spacingAndGlyphs" class="f">D1-</text>
+<text x="14246" y="5298" class="e">6</text>
+<text x="14401" y="4636" class="f">D0+</text>
+<text x="14246" y="4536" class="e">7</text>
+<text x="14401" y="4890" textLength="370" lengthAdjust="spacingAndGlyphs" class="f">D0-</text>
+<text x="14246" y="4790" class="e">9</text>
+<text x="14401" y="4128" class="f">CK+</text>
+<text x="14246" y="4028" class="e">10</text>
+<text x="14401" y="4382" textLength="376" lengthAdjust="spacingAndGlyphs" class="f">CK-</text>
+<text x="14246" y="4282" class="e">12</text>
+<text x="16521" y="4128" class="d">GND</text>
+<text x="16676" y="4028" class="e">17</text>
+<text x="14461" y="3492" class="g">J1</text>
+<text x="14569" y="3747" class="h">HDMI</text>
+<text x="23081" y="18506" class="e">2</text>
+<text x="20879" y="17971" class="g">C2</text>
+<text x="20979" y="18225" class="h">100n</text>
+<text x="13694" y="14189" class="d">USB_AUX_DP</text>
+<text x="17228" y="14189" class="f">GND</text>
+<text x="17228" y="14443" class="f">VBUS</text>
+<text x="17228" y="16729" class="f">GND</text>
+<text x="17228" y="4029" class="f">GND</text>
+<text x="13694" y="11903" textLength="1175" lengthAdjust="spacingAndGlyphs" class="d">USB_SLOW_DP</text>
+<text x="17228" y="11903" class="f">GND</text>
+<text x="17228" y="12157" class="f">VBUS</text>
+<text x="8393" y="22825" class="f">USB_LINK_DM</text>
+<text x="4859" y="14189" class="d">+3V3</text>
+<text x="4859" y="12157" class="d">GND</text>
+<text x="4859" y="11903" class="d">+3V3</text>
+<text x="4859" y="4029" class="d">+3V3</text>
+<text x="4859" y="4283" class="d">GND</text>
+<text x="4859" y="9617" class="d">+3V3</text>
+<text x="4859" y="9871" class="d">GND</text>
+<text x="13694" y="12157" textLength="1190" lengthAdjust="spacingAndGlyphs" class="d">USB_SLOW_DM</text>
+<text x="4859" y="14443" class="d">GND</text>
+<text x="13694" y="20031" class="d">+3V3</text>
+<text x="20099" y="18507" class="d">SSTX_C_N</text>
+<text x="23633" y="16475" class="f">SSTX_P</text>
+<text x="23633" y="18507" class="f">SSTX_N</text>
+<text x="20099" y="14443" class="d">USB_AUX_DP</text>
+<text x="20099" y="16475" class="d">SSTX_C_P</text>
+<text x="20099" y="8855" textLength="1159" lengthAdjust="spacingAndGlyphs" class="d">USB_HOST_DP</text>
+<text x="17228" y="9871" class="f">VBUS</text>
+<text x="17228" y="9617" class="f">GND</text>
+<text x="20099" y="10379" textLength="1175" lengthAdjust="spacingAndGlyphs" class="d">USB_HOST_DM</text>
+<text x="17228" y="25111" class="f">VBUS</text>
+<text x="17228" y="24857" class="f">GND</text>
+<text x="13694" y="20285" class="d">GND</text>
+<text x="13694" y="14443" textLength="1070" lengthAdjust="spacingAndGlyphs" class="d">USB_AUX_DM</text>
+<text x="13694" y="23079" textLength="1222" lengthAdjust="spacingAndGlyphs" class="d">RT_TMDS_D1_N</text>
+<text x="13694" y="22825" textLength="1217" lengthAdjust="spacingAndGlyphs" class="d">RT_TMDS_D1_P</text>
+<text x="13694" y="22571" textLength="1222" lengthAdjust="spacingAndGlyphs" class="d">RT_TMDS_D0_N</text>
+<text x="13694" y="22317" textLength="1217" lengthAdjust="spacingAndGlyphs" class="d">RT_TMDS_D0_P</text>
+<text x="17228" y="22317" class="f">GND</text>
+<text x="13694" y="24857" class="d">USB_LINK_DP</text>
+<text x="13694" y="25111" class="d">USB_LINK_DM</text>
+<text x="13694" y="17237" class="d">SSRX_P</text>
+<text x="13694" y="16983" class="d">SSTX_N</text>
+<text x="13694" y="16729" class="d">SSTX_P</text>
+<text x="13694" y="17491" class="d">SSRX_N</text>
+<text x="8393" y="20285" textLength="1217" lengthAdjust="spacingAndGlyphs" class="f">RT_TMDS_D1_P</text>
+<text x="8393" y="4537" class="f">TMDS_D0_P</text>
+<text x="8393" y="4283" textLength="1038" lengthAdjust="spacingAndGlyphs" class="f">TMDS_CLK_N</text>
+<text x="8393" y="4029" textLength="1033" lengthAdjust="spacingAndGlyphs" class="f">TMDS_CLK_P</text>
+<text x="8393" y="9871" textLength="1175" lengthAdjust="spacingAndGlyphs" class="f">USB_HOST_DM</text>
+<text x="8393" y="9617" textLength="1159" lengthAdjust="spacingAndGlyphs" class="f">USB_HOST_DP</text>
+<text x="4859" y="16729" class="d">+3V3</text>
+<text x="8393" y="5553" class="f">TMDS_D2_P</text>
+<text x="8393" y="5299" class="f">TMDS_D1_N</text>
+<text x="8393" y="5045" class="f">TMDS_D1_P</text>
+<text x="8393" y="4791" class="f">TMDS_D0_N</text>
+<text x="8393" y="19777" textLength="1217" lengthAdjust="spacingAndGlyphs" class="f">RT_TMDS_D0_P</text>
+<text x="8393" y="20031" textLength="1222" lengthAdjust="spacingAndGlyphs" class="f">RT_TMDS_D0_N</text>
+<text x="8393" y="5807" class="f">TMDS_D2_N</text>
+<text x="8393" y="20539" textLength="1222" lengthAdjust="spacingAndGlyphs" class="f">RT_TMDS_D1_N</text>
+<text x="4859" y="20031" class="d">GND</text>
+<text x="4859" y="19777" class="d">+3V3</text>
+<text x="4859" y="22571" class="d">+3V3</text>
+<text x="8393" y="14189" class="f">USB_AUX_DP</text>
+<text x="8393" y="17491" class="f">SSRX_N</text>
+<text x="8393" y="17237" class="f">SSRX_P</text>
+<text x="8393" y="16983" class="f">SSTX_C_N</text>
+<text x="8393" y="16729" class="f">SSTX_C_P</text>
+<text x="8393" y="14443" textLength="1070" lengthAdjust="spacingAndGlyphs" class="f">USB_AUX_DM</text>
+<text x="4859" y="22825" class="d">GND</text>
+<text x="4859" y="16983" class="d">GND</text>
+<text x="8393" y="11903" textLength="1175" lengthAdjust="spacingAndGlyphs" class="f">USB_SLOW_DP</text>
+<text x="13694" y="9871" textLength="1175" lengthAdjust="spacingAndGlyphs" class="d">USB_HOST_DM</text>
+<text x="13694" y="9617" textLength="1159" lengthAdjust="spacingAndGlyphs" class="d">USB_HOST_DP</text>
+<text x="8393" y="12157" textLength="1190" lengthAdjust="spacingAndGlyphs" class="f">USB_SLOW_DM</text>
+<text x="13694" y="5807" class="d">TMDS_D2_N</text>
+<text x="13694" y="5553" class="d">TMDS_D2_P</text>
+<text x="13694" y="5299" class="d">TMDS_D1_N</text>
+<text x="8393" y="22571" class="f">USB_LINK_DP</text>
+<text x="13694" y="5045" class="d">TMDS_D1_P</text>
+<text x="13694" y="4791" class="d">TMDS_D0_N</text>
+<text x="13694" y="4029" textLength="1033" lengthAdjust="spacingAndGlyphs" class="d">TMDS_CLK_P</text>
+<text x="13694" y="4537" class="d">TMDS_D0_P</text>
+<text x="13694" y="4283" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">TMDS_CLK_N</text>
+</g>
+</svg>

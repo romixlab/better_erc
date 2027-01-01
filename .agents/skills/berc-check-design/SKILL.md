@@ -144,6 +144,8 @@ berc check hw/board --format sarif --no-related
 
 <!-- berc:from-end -->
 
+A board file without its schematic (`.kicad_pcb`, IPC-2581, ODB++) runs the checks that its data allows; the others are listed as not run. `--board FILE` adds a board file of any of these tools to a schematic or netlist.
+
 ## Read the report
 
 <!-- berc:from section start.md#check-a-design -->
@@ -464,4 +466,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 CFG-15 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 IMP-25 IMP-26 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 CFG-15 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->
