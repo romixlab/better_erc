@@ -2,7 +2,7 @@
 
 use super::lib_1::functions;
 use crate::meta::*;
-use crate::text::{and_list, pin_list};
+use crate::text::{and_list, first_of, pin_list};
 use crate::{Ctx, Finding};
 use erc_model::{
     Board, EcadPinType, PartId, PartVariant, PinDef, PinId, PinMapChoice, Provenance, SymbolDef,
@@ -135,14 +135,6 @@ impl Differences {
     }
 }
 
-/// `a, b and 3 more`
-fn listed(items: Vec<String>) -> String {
-    match items.len().saturating_sub(NAMED_MAX) {
-        0 => and_list(&items),
-        more => format!("{} and {more} more", items[..NAMED_MAX].join(", ")),
-    }
-}
-
 /// The names of the pins at a pad
 fn name(pads: &Pads, pad: &str) -> String {
     let names: BTreeSet<&str> = pads[pad].iter().map(|p| p.name.as_str()).collect();
@@ -210,18 +202,18 @@ fn finding(cx: &Ctx, part: PartId, variants: &[&PartVariant]) -> Option<Finding>
     if !found.moved.is_empty() {
         let moved = found.moved.iter();
         let each = moved.map(|pad| format!("{} is {}", pin(pad), name(&other, pad)));
-        said.push(listed(each.collect()));
+        said.push(first_of(&each.collect::<Vec<_>>(), NAMED_MAX));
     }
     if !found.missing.is_empty() {
-        let missing = found.missing.iter().map(pin).collect();
-        said.push(format!("it has no pin for {}", listed(missing)));
+        let missing: Vec<String> = found.missing.iter().map(pin).collect();
+        said.push(format!("it has no pin for {}", first_of(&missing, NAMED_MAX)));
     }
     if !found.extra.is_empty() {
         let extra = found.extra.iter();
         let each = extra.map(|pad| format!("{pad} ({})", name(&other, pad)));
         said.push(format!(
             "the schematic gives no net to its pin {}",
-            listed(each.collect())
+            first_of(&each.collect::<Vec<_>>(), NAMED_MAX)
         ));
     }
     let names: Vec<String> = variants
