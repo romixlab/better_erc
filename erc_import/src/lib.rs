@@ -1,7 +1,7 @@
 //! Every importer of better_erc behind one [`Registry`]: KiCad (through [`erc_kicad`]), Altium (EDIF plus
 //! WireList), OrCAD Capture (pstxnet, pstxprt, pstchip), pick-and-place CSV files from KiCad, Altium and Allegro,
-//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: ODB++, and IPC-2581, recognised and
-//! not read yet.
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: ODB++, and IPC-2581,
+//! recognised and not read yet.
 //!
 //! Each importer implements [`erc_model::Importer`] and fills the same [`erc_model::Design`]: every attribute a
 //! [`erc_model::Fact`] with the file it came from, everything read past an [`erc_model::ImportNote`], no panic on
@@ -133,14 +133,15 @@ impl Registry {
     /// when it is given a directory
     pub fn scan(&self, files: &dyn Files) -> Vec<Candidate> {
         let mut out = Vec::new();
-        #[allow(unused_mut)]
-        let mut names = files.list();
-        // A job in a directory has nothing but directories at its top
+        let listed = files.list();
+        // An ODB++ job in a directory has nothing but directories at its top
         #[cfg(feature = "odb")]
-        if !names.iter().any(|n| n == odb::MATRIX) && files.head(odb::MATRIX, 1).is_some() {
-            names.push(odb::MATRIX.to_owned());
-        }
-        for f in names {
+        let job = (!listed.iter().any(|n| n == odb::MATRIX)
+            && files.head(odb::MATRIX, 1).is_some())
+        .then(|| odb::MATRIX.to_owned());
+        #[cfg(not(feature = "odb"))]
+        let job: Option<String> = None;
+        for f in listed.into_iter().chain(job) {
             let src = Source::new(f.clone(), files);
             if let Some((i, c)) = self.pick(&src) {
                 out.push(Candidate {

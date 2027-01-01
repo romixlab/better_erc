@@ -7,7 +7,7 @@ use std::fmt;
 
 /// How far a chord may lie inside its arc, nm
 const CHORD_OFF_MAX: f64 = 1_000.0;
-/// The fewest and the most chords of an arc. An even number, so that one corner is the middle.
+/// The fewest and the most chords of an arc. A multiple of four, so that the middle and the quarters are corners.
 const CHORDS_MIN: usize = 4;
 const CHORDS_MAX: usize = 720;
 
@@ -25,7 +25,7 @@ pub(super) struct Arc {
 }
 
 impl Arc {
-    /// Its corners as a chain of chords, the start left out, the end included; an even number of them
+    /// Its corners as a chain of chords, the start left out, the end included; a multiple of four of them
     pub fn chords(self) -> Vec<Pt> {
         let from = |p: Pt| ((p.x - self.center.x) as f64, (p.y - self.center.y) as f64);
         let ((ax, ay), (bx, by)) = (from(self.start), from(self.end));
@@ -41,7 +41,7 @@ impl Arc {
             false => TAU,
         };
         let count = ((sweep / step).ceil() as usize)
-            .next_multiple_of(2)
+            .next_multiple_of(4)
             .clamp(CHORDS_MIN, CHORDS_MAX);
         let sign = if self.is_clockwise { 1.0 } else { -1.0 };
         let mut out: Vec<Pt> = (1..count)
@@ -313,7 +313,7 @@ mod tests {
         };
         let middle = |is_clockwise| {
             let chords = arc(is_clockwise).chords();
-            assert_eq!(chords.len() % 2, 0);
+            assert_eq!(chords.len() % 4, 0);
             assert_eq!(chords.last(), Some(&Pt::new(0, 1_000_000)));
             chords[chords.len() / 2 - 1]
         };

@@ -768,8 +768,8 @@ impl Reader<'_, '_> {
                 Some(hole) => hole != Hole::NonPlated,
                 None => width > drill,
             };
-            let nets = around.iter().filter_map(|s| self.spots[*s].net.clone());
-            let net = bore.net.clone().or(nets.into_iter().next());
+            let of_pads = around.iter().find_map(|s| self.spots[*s].net.clone());
+            let net = bore.net.clone().or(of_pads);
             around.iter().for_each(|s| self.spots[*s].is_used = true);
             if !is_plated || !round {
                 self.loose_hole(&bore, is_plated, net, &around);
@@ -1508,14 +1508,20 @@ fn edges(ring: &super::geometry::Ring, layer: &Layer) -> Vec<Shape> {
             at += 1;
             continue;
         };
-        // In two halves, as a full circle has no points between its ends that are apart
         let half = first + (last - first) / 2;
-        for [a, b] in [[*first, half], [half, *last]] {
-            out.push(shape(Geom::Arc {
+        let arc = |a: usize, mid: usize, b: usize| {
+            shape(Geom::Arc {
                 start: corner(a),
-                mid: corner(a + (b - a) / 2),
+                mid: corner(mid),
                 end: corner(b),
-            }));
+            })
+        };
+        if corner(*first) == corner(*last) {
+            // A full circle is two halves, as three points that are not apart give no arc
+            out.push(arc(*first, (first + half) / 2, half));
+            out.push(arc(half, (half + last) / 2, *last));
+        } else {
+            out.push(arc(*first, half, *last));
         }
         at = *last;
     }

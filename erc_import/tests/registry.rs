@@ -87,13 +87,16 @@ fn scan_a_directory() {
 #[test]
 fn board_files_of_any_tool_are_recognised() {
     let reg = Registry::default();
+    let not_built = "a IPC-2581 file; its importer is not built yet (IMP-23)";
+    // Its matrix has a step and nothing else
+    let no_layers = "the matrix lists no layers";
     let wanted = [
-        ("board.xml", "ipc2581", "IPC-2581", "IMP-23"),
-        ("board_xml.zip", "ipc2581", "IPC-2581", "IMP-23"),
-        ("job.zip", "odb", "ODB++", "IMP-24"),
-        ("job.tgz", "odb", "ODB++", "IMP-24"),
+        ("board.xml", "ipc2581", not_built),
+        ("board_xml.zip", "ipc2581", not_built),
+        ("job.zip", "odb", no_layers),
+        ("job.tgz", "odb", no_layers),
     ];
-    for ((main, bytes), (name, importer, format, feature)) in
+    for ((main, bytes), (name, importer, message)) in
         common::board_files().into_iter().zip(wanted)
     {
         assert_eq!(main, name);
@@ -102,8 +105,8 @@ fn board_files_of_any_tool_are_recognised() {
         let (picked, confidence) = reg.pick(&src).unwrap();
         assert_eq!((picked.name(), confidence), (importer, Confidence::Yes));
         let error = reg.import(&src, &ImportOptions::default()).unwrap_err();
-        let text = format!("{main}: a {format} file; its importer is not built yet ({feature})");
-        assert_eq!(error.to_string(), text);
+        let error = error.to_string();
+        assert!(error.contains(main) && error.contains(message), "{error}");
     }
 }
 
