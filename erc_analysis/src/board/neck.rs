@@ -5,8 +5,8 @@
 //! that make a cut of the grid as long as the line it follows; Boykov and Kolmogorov 2003).
 
 use super::copper::{Copper, Groups, pad_copper};
-use super::graph::{BoardCopper, Link, NetCopper, Node};
 use super::distance;
+use super::graph::{BoardCopper, Link, NetCopper, Node};
 use draw_check::Rect;
 use erc_model::layout::{LayerRole, Pt};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
