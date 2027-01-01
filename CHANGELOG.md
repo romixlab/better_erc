@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
 - The board model keeps the length from a pad to its die that a footprint states (LAY-29).
+- Nets and pins named `HDMI_D0_P` or `HDMI_CLK_N` count as HDMI pairs, as `TMDS_D0_P` did (NET-37).
 - A signal is measured through the parts in series with it, with its vias, packages and delay by layer (NET-38).
 - LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
 - LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
