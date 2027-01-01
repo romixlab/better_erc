@@ -197,12 +197,47 @@ fn stated(
     })
 }
 
-/// A pad that is drawn as a rectangle
+/// The corners from which an outline can stand for a circle: a hexagon and an octagon are shapes of their own
+const ROUND_CORNERS_MIN: usize = 12;
+
+/// The middle and the diameter of an outline that stands for a circle
+fn round(outer: &[P]) -> Option<(P, f64)> {
+    let [low, high] = extent(&[Piece::Area {
+        outer: outer.to_vec(),
+        holes: Vec::new(),
+        width: 0.0,
+    }])?;
+    let middle = P::new((low.x + high.x) / 2.0, (low.y + high.y) / 2.0);
+    let radius = (high.x - low.x).max(high.y - low.y) / 2.0;
+    let is_round = |p: &P| (p.distance(middle) - radius).abs() <= SAME_NM;
+    (outer.len() >= ROUND_CORNERS_MIN && outer.iter().all(is_round))
+        .then_some((middle, radius * 2.0))
+}
+
+/// A pad that is drawn as a rectangle, or as a ring around its drill
 fn rectangle(flash: &Flash<'_>, bore: Option<Bore>) -> Option<Shaped> {
     let pieces = flash.drawing.pieces(flash.place);
-    let [Piece::Area { outer, holes }] = pieces.as_slice() else {
+    let [
+        Piece::Area {
+            outer,
+            holes,
+            width,
+        },
+    ] = pieces.as_slice()
+    else {
         return None;
     };
+    // An opening around the drill is no gap in the copper: the drill takes it away
+    let is_drilled = |h: &Vec<P>| bore.is_some_and(|b| ring::holds(h, b.at));
+    if !holes.iter().all(is_drilled) {
+        return None;
+    }
+    if !holes.is_empty()
+        && let Some((middle, diameter)) = round(outer)
+    {
+        let (size, turn) = ([diameter + width; 2], bore.map_or(0.0, |b| b.angle));
+        return stated("circle", middle, size, turn, bore, PadDetails::default());
+    }
     let mut corners = outer.clone();
     corners.dedup_by(|a, b| a.distance(*b) < 1.0);
     if corners.len() == 5 && corners[0].distance(corners[4]) < 1.0 {
@@ -215,7 +250,7 @@ fn rectangle(flash: &Flash<'_>, bore: Option<Bore>) -> Option<Shaped> {
     let (w, h) = (along.x.hypot(along.y), across.x.hypot(across.y));
     let is_square = (along.x * across.x + along.y * across.y).abs() <= w.min(h) * SAME_NM
         && b.plus(across).distance(*c) <= SAME_NM;
-    if !holes.is_empty() || !is_square || w <= 0.0 || h <= 0.0 {
+    if !is_square || w <= 0.0 || h <= 0.0 {
         return None;
     }
     let angle = deg360(along.y.atan2(along.x).to_degrees());
@@ -229,26 +264,21 @@ fn rectangle(flash: &Flash<'_>, bore: Option<Bore>) -> Option<Shaped> {
     let size = if turns % 2.0 == 0.0 { [w, h] } else { [h, w] };
     let middle = P::new((a.x + c.x) / 2.0, (a.y + c.y) / 2.0);
     let rotation = angle - turns * 90.0;
-    stated("rect", middle, size, rotation, bore, PadDetails::default())
+    if *width <= 0.0 {
+        return stated("rect", middle, size, rotation, bore, PadDetails::default());
+    }
+    let size = size.map(|s| s + width);
+    let details = PadDetails {
+        roundrect_rratio: Some(ratio(width / 2.0, size)),
+        ..PadDetails::default()
+    };
+    stated("roundrect", middle, size, rotation, bore, details)
 }
 
 /// A place inside an outline, and how far it is from the edge at least
 fn inside(ring: &[P], wanted: P) -> Option<(P, f64)> {
     let edges = || ring.iter().zip(ring.iter().cycle().skip(1));
-    let to_edge = |at: P| {
-        let line = |(a, b): (&P, &P)| {
-            let along = b.minus(*a);
-            let length = along.x * along.x + along.y * along.y;
-            let of = at.minus(*a);
-            let share = if length > 0.0 {
-                ((of.x * along.x + of.y * along.y) / length).clamp(0.0, 1.0)
-            } else {
-                0.0
-            };
-            at.distance(a.plus(P::new(along.x * share, along.y * share)))
-        };
-        edges().map(line).fold(f64::INFINITY, f64::min)
-    };
+    let to_edge = |at: P| ring::off_edge(ring, at);
     let room = to_edge(wanted);
     // On the edge itself there is no room for an anchor
     if ring::holds(ring, wanted) && room >= ANCHOR_NM_MIN {
@@ -279,7 +309,7 @@ fn drawn(flash: &Flash<'_>, bore: Option<Bore>, layer: &Layer) -> Option<Shaped>
     let (anchor, radius) = pieces
         .iter()
         .filter_map(|p| match p {
-            Piece::Area { outer, holes } => {
+            Piece::Area { outer, holes, .. } => {
                 let joined: Vec<P> = ring::join(outer, holes)?
                     .iter()
                     .map(|p| P::new(p.x as f64, -p.y as f64))
@@ -351,7 +381,11 @@ pub(super) fn shape(piece: &Piece, layer: &Layer) -> Option<Shape> {
             let (center, radius) = (center.on_board(), radius.round() as i64);
             (Geom::Circle { center, radius }, *width, false)
         }
-        Piece::Area { outer, holes } => (Geom::Poly(ring::join(outer, holes)?), 0.0, true),
+        Piece::Area {
+            outer,
+            holes,
+            width,
+        } => (Geom::Poly(ring::join(outer, holes)?), *width, true),
     };
     Some(Shape {
         layer: layer.clone(),
@@ -411,6 +445,7 @@ mod tests {
                 .map(|(x, y)| P::new(x * 1e6, y * 1e6))
                 .collect(),
             holes: Vec::new(),
+            width: 0.0,
         }])
     }
 

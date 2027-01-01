@@ -146,6 +146,26 @@ pub(super) fn holds(ring: &[P], at: P) -> bool {
     ring.iter().zip(next).filter(right).count() % 2 == 1
 }
 
+/// How far a place is from a straight line between two others, nm
+pub(super) fn off_line(a: P, b: P, at: P) -> f64 {
+    let along = b.minus(a);
+    let length = along.x * along.x + along.y * along.y;
+    let of = at.minus(a);
+    let share = if length > 0.0 {
+        ((of.x * along.x + of.y * along.y) / length).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    at.distance(a.plus(P::new(along.x * share, along.y * share)))
+}
+
+/// How far a place is from the edge of an outline, nm
+pub(super) fn off_edge(ring: &[P], at: P) -> f64 {
+    let next = ring.iter().cycle().skip(1);
+    let edges = ring.iter().zip(next).map(|(a, b)| off_line(*a, *b, at));
+    edges.fold(f64::INFINITY, f64::min)
+}
+
 /// An outline whose holes are joined to it one after another, each by a slit without width
 struct Joined {
     corners: Vec<Pt>,

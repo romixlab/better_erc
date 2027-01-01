@@ -675,3 +675,183 @@ fn a_stackup_alone_and_no_board() {
     let missing = Ipc2581Importer.import(&Source::new("x.xml", &none), &ImportOptions::default());
     assert!(matches!(missing, Err(ImportError::Missing(_))));
 }
+
+/// A set of `net` with what is in it, on the layer
+fn on(layer: &str, net: &str, inner: &str) -> String {
+    feature(layer, &format!(r#"<Set net="{net}">{inner}</Set>"#))
+}
+
+const SQUARE: &str = r#"<PolyBegin x="1" y="1"/><PolyStepSegment x="9" y="1"/><PolyStepSegment x="9" y="9"/><PolyStepSegment x="1" y="9"/><PolyStepSegment x="1" y="1"/>"#;
+
+/// The line around a filled area is no track. It makes the copper larger than its outline, so the fills are not stated.
+#[test]
+fn the_line_around_a_pour_is_no_track() {
+    for (width, is_stated) in [("0.1", false), ("0", true)] {
+        let pour = format!(
+            r#"<Features><Contour><Polygon>{SQUARE}<LineDesc lineWidth="{width}"/><FillDesc fillProperty="FILL"/></Polygon></Contour></Features>"#
+        );
+        let step = on("TOP", "GND", &pour) + &feature("BOT", "");
+        let layout = layout(&board(&layers(), &step));
+        assert!(layout.tracks.is_empty(), "{:?}", layout.tracks);
+        assert_eq!(layout.zones.len(), 1);
+        assert!(layout.states.has(BoardData::Copper));
+        assert_eq!(layout.states.has(BoardData::Fills), is_stated, "{width}");
+    }
+}
+
+/// A hole that takes the plating out of a part of a via or of a pin is no hole of its own, wherever its layer stands
+#[test]
+fn backdrills_are_noted_and_left_out() {
+    let inner = layer("IN", "CONDUCTOR", "INTERNAL");
+    let back = r#"<Layer name="BD" layerFunction="DRILL" side="ALL" polarity="POSITIVE"><Span fromLayer="IN" toLayer="BOT"/></Layer>"#;
+    let layers = layers() + &inner + back;
+    let part = r#"<Component refDes="J1" packageRef="J" layerRef="TOP"><Location x="15" y="5"/></Component>"#;
+    let pin = r#"<Pad><Location x="15" y="5"/><Circle diameter="1.8"/><PinRef componentRef="J1" pin="1"/></Pad>"#;
+    let pads = [
+        on("TOP", "A", &format!("{VIA_PAD}{pin}")),
+        on("BOT", "A", &format!("{VIA_PAD}{pin}")),
+    ];
+    let hole = |x: u32, diameter: f64, plating: &str| {
+        format!(r#"<Hole name="H" diameter="{diameter}" platingStatus="{plating}" x="{x}" y="5"/>"#)
+    };
+    let second = on(
+        "BD",
+        "A",
+        &(hole(5, 0.5, "NONPLATED") + &hole(15, 1.2, "NONPLATED")),
+    );
+    let first = on("DR", "A", &(hole(5, 0.3, "VIA") + &hole(15, 1.0, "PLATED")));
+    for holes in [second.clone() + &first, first + &second] {
+        let text = board(&layers, &(part.to_owned() + &pads.concat() + &holes));
+        let notes = import(&text).unwrap().notes;
+        assert!(
+            notes.iter().any(|n| n.message.contains("second drills")),
+            "{notes:?}"
+        );
+        let layout = layout(&text);
+        assert_eq!(layout.vias.len(), 1);
+        let [pad] = layout.pads.as_slice() else {
+            panic!("one pad, not {}", layout.pads.len());
+        };
+        assert_eq!(
+            (pad.kind.as_str(), pad.drill),
+            ("thru_hole", Some(Pt::new(MM, MM)))
+        );
+        assert!(layout.states.has(BoardData::Drills));
+    }
+    // One that ends inside the board where no other hole is
+    let alone = on("BD", "A", &hole(25, 1.0, "NONPLATED"));
+    let layout = layout(&board(&layers, &alone));
+    assert!(layout.pads.is_empty() && !layout.states.has(BoardData::Drills));
+}
+
+/// A pad with an opening for its drill, its pin named by the file or found by the package
+#[test]
+fn a_ring_around_its_drill_is_a_pad() {
+    let hole = on(
+        "DR",
+        "A",
+        r#"<Hole name="H" diameter="1" platingStatus="PLATED" x="5" y="5"/>"#,
+    );
+    let part = r#"<Package name="J"><Pin number="1" type="THRU"><Location x="0" y="0"/></Pin></Package><Component refDes="J1" packageRef="J" layerRef="TOP"><Location x="5" y="5"/></Component>"#;
+    for pin in [r#"<PinRef componentRef="J1" pin="1"/>"#, ""] {
+        let ring = format!(
+            r#"<Pad><Location x="5" y="5"/><Donut shape="ROUND" outerDiameter="1.8" innerDiameter="1"/>{pin}</Pad>"#
+        );
+        let step = part.to_owned() + &on("TOP", "A", &ring) + &on("BOT", "A", &ring) + &hole;
+        let layout = layout(&board(&layers(), &step));
+        assert!(layout.vias.is_empty());
+        let found = super::tests::pad(&layout, "J1", "1");
+        assert_eq!(
+            (found.kind.as_str(), found.shape.as_str(), found.drill),
+            ("thru_hole", "circle", Some(Pt::new(MM, MM)))
+        );
+        assert!((found.size.x - 1_800_000).abs() < 5_000, "{:?}", found.size);
+    }
+}
+
+/// The line around a filled land counts for its size
+#[test]
+fn a_line_makes_a_land_larger() {
+    let land = |line: &str| {
+        format!(
+            r#"<Pad><Location x="5" y="5"/><RectCenter width="0.5" height="0.5">{line}<FillDesc fillProperty="FILL"/></RectCenter></Pad>"#
+        )
+    };
+    let land = land(r#"<LineDesc lineWidth="0.1" lineEnd="ROUND"/>"#);
+    let hole = r#"<Hole name="H" diameter="0.3" platingStatus="VIA" x="5" y="5"/>"#;
+    let step = on("TOP", "A", &land) + &on("BOT", "A", &land) + &on("DR", "A", hole);
+    let layout = layout(&board(&layers(), &step));
+    assert_eq!(layout.vias[0].size, 600_000);
+}
+
+/// The box around a text gives the height of its letters only where a letter is as high as the font, and where the
+/// box is surely wider than high
+#[test]
+fn the_height_of_letters() {
+    let height = |text: &str, w: f64, h: f64| {
+        let inner = format!(
+            r#"<Features><Location x="5" y="5"/><Text textString="{text}"><BoundingBox lowerLeftX="0" lowerLeftY="0" upperRightX="{w}" upperRightY="{h}"/></Text></Features>"#
+        );
+        let layout = layout(&board(
+            &layers(),
+            &feature("ST", &format!("<Set>{inner}</Set>")),
+        ));
+        layout.texts[0].size
+    };
+    for (text, w, h, wanted) in [
+        ("R1", 1.6, 1.0, MM),
+        ("R1", 1.0, 1.6, MM),
+        ("1", 0.4, 1.0, MM),
+        ("com", 2.4, 0.67, 0),
+        ("--", 2.0, 0.0, 0),
+        ("I.", 0.4, 1.0, 0),
+        ("R1&#10;C2", 1.6, 2.6, 0),
+    ] {
+        assert_eq!(height(text, w, h), wanted, "{text}");
+    }
+}
+
+/// A part number that is a characteristic too is not said twice, and the others of the list stay
+#[test]
+fn part_numbers_that_the_bill_has_already() {
+    let fields = |characteristic: &str| -> Vec<(String, String)> {
+        let rest = format!(
+            r#"<LogisticHeader><Enterprise id="Y" name="Yageo"/></LogisticHeader>
+            <Bom name="B"><BomItem OEMDesignNumberRef="P1" quantity="1"><RefDes name="R1" packageRef="R" populate="true"/>
+            <Characteristics category="ELECTRICAL">{characteristic}</Characteristics></BomItem></Bom>
+            <Avl name="A"><AvlItem OEMDesignNumber="P1">
+            <AvlVmpn><AvlMpn name="RES-A"/><AvlVendor enterpriseRef="Y"/></AvlVmpn><AvlVmpn><AvlMpn name="RES-B"/></AvlVmpn>
+            </AvlItem></Avl>"#
+        );
+        let part = r#"<Component refDes="R1" packageRef="R" layerRef="TOP"><Location x="5" y="5"/></Component>"#;
+        let cad = format!(r#"{}<Step name="board">{part}</Step>"#, layers());
+        let layout = layout(&document("MILLIMETER", "", &cad, &rest));
+        let fields = footprint(&layout, "R1").fields.iter();
+        let text = |f: &erc_model::Field| f.value.get().map(|t| t.to_string());
+        fields
+            .filter_map(|f| Some((f.name.clone(), text(f)?)))
+            .collect()
+    };
+    let textual = |name: &str, value: &str| {
+        format!(
+            r#"<Textual textualCharacteristicName="{name}" textualCharacteristicValue="{value}"/>"#
+        )
+    };
+    let pairs = |all: &[(&str, &str)]| -> Vec<(String, String)> {
+        let owned = |(a, b): &(&str, &str)| ((*a).to_owned(), (*b).to_owned());
+        all.iter().map(owned).collect()
+    };
+    assert_eq!(
+        fields(&textual("Manufacturer", "Yageo")),
+        pairs(&[
+            ("Manufacturer", "Yageo"),
+            ("Mfg1", "Yageo"),
+            ("Mpn1", "RES-A"),
+            ("Mpn2", "RES-B")
+        ])
+    );
+    assert_eq!(
+        fields(&textual("Part number", "RES-A")),
+        pairs(&[("Mpn2", "RES-B"), ("Part number", "RES-A")])
+    );
+}

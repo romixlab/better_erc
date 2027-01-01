@@ -74,11 +74,13 @@ An IPC-2581 file of revision A, B or C, or of the drafts before A, becomes a boa
 - **Pads.** The file draws each layer on its own. What lies at one place on copper, mask and paste is one pad, with the hole there. Its number comes from the file, or from the pin of the package that lies on it. A shape that is no rectangle, oval or circle is kept as a pad of its own shape.
 - **Vias.** A plated hole without a pin is a via, with the copper layers it joins. Tenting comes from the openings in the mask, and plugging, filling and capping from the layers that the file has for them.
 - **Tracks, arcs and pours.** Lines and arcs on copper are tracks, filled areas are zones that are poured already. The settings of the zones are not in the file.
+- **Second drills.** A backdrill has no place in the board model. A hole without plating at the place of a plated one, or one that ends inside the board, is left out with a note.
+- **Texts.** The file gives the box around a text and not the height of its letters. The height is kept where the text has a letter as high as the font and its box is surely wider than high, else it is unknown.
 - **Edge.** The profile of the board with its cutouts.
 
 Coordinates have y upwards in the file and downwards in the layout. Lengths are in millimetres, microns or inches, and each dictionary of shapes names its own unit. A file in another unit, or in none, is refused.
 
-`Layout::states` names only what the file gives: a copper layer, a mask or a stencil that is not exported is unknown, not empty. KiCad is the one exception, as it lists the layers it exports and leaves out the drawing of an empty one. Copper that is drawn as what is taken away is not read, and the fills then count as unknown. Each thing that is left out has an import note.
+`Layout::states` names only what the file gives: a copper layer, a mask or a stencil that is not exported is unknown, not empty. KiCad is the one exception, as it lists the layers it exports and leaves out the drawing of an empty one. Copper that is drawn as what is taken away is not read, and the fills then count as unknown. They do so too where a line around a filled area makes the copper larger than its outline. Each thing that is left out has an import note.
 
 The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison with ODB++ starts by itself once its importer returns a board.
 

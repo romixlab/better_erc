@@ -72,11 +72,15 @@ pub(super) struct Source<'a, 'd> {
     pub is_kicad: bool,
 }
 
+/// The widest line along the edge of poured copper that changes nothing, nm: what an arc loses as straight edges
+const EDGE_NM_MAX: f64 = 2_000.0;
+
 /// What did not fit together, so that the layout does not state it
 #[derive(Default)]
 struct Gaps {
     vias: bool,
     holes: bool,
+    fills: bool,
 }
 
 struct Builder<'a, 'd> {
@@ -179,17 +183,17 @@ impl<'a, 'd> Builder<'a, 'd> {
             .collect()
     }
 
-    /// Whether the copper of a cluster lies over a place
-    fn holds(&self, cluster: usize, at: P) -> bool {
+    /// Whether a piece of the copper of a cluster is as asked
+    fn has_copper(&self, cluster: usize, is: impl Fn(&Piece) -> bool) -> bool {
         self.clusters[cluster].flashes.iter().any(|i| {
             let flash = self.flash(*i);
-            self.layer(flash.layer).is_copper()
-                && flash
-                    .drawing
-                    .pieces(flash.place)
-                    .iter()
-                    .any(|p| p.holds(at))
+            self.layer(flash.layer).is_copper() && flash.drawing.pieces(flash.place).iter().any(&is)
         })
+    }
+
+    /// Whether the copper of a cluster lies over a place or around it: a pad may have an opening for its drill
+    fn surrounds(&self, cluster: usize, at: P) -> bool {
+        self.has_copper(cluster, |p| p.surrounds(at))
     }
 
     fn footprints(&mut self) {
@@ -308,8 +312,12 @@ impl<'a, 'd> Builder<'a, 'd> {
         }
         for pour in &features.pours {
             if let Some(side) = side(pour.layer) {
-                let (outer, holes) = (pour.outer.clone(), pour.holes.clone());
-                found.push((side, Piece::Area { outer, holes }));
+                let piece = Piece::Area {
+                    outer: pour.outer.clone(),
+                    holes: pour.holes.clone(),
+                    width: pour.width,
+                };
+                found.push((side, piece));
             }
         }
         for (side, piece) in found {
@@ -342,19 +350,19 @@ impl<'a, 'd> Builder<'a, 'd> {
                 let under = near.filter(|c| {
                     let is_bored = holes.contains(&spot(self.clusters[*c].at));
                     (pin.is_through && is_bored || self.on(*c, outer).is_some())
-                        && self.holds(*c, at)
+                        && self.surrounds(*c, at)
                 });
                 let found = under.min_by(|a, b| {
                     // A via may lie in the pad of a pin: what has a hole is the pin only for one that goes through
-                    let rank = |c: usize| {
-                        let c = &self.clusters[c];
-                        (
-                            holes.contains(&spot(c.at)) != pin.is_through,
-                            c.at.distance(at),
-                        )
-                    };
-                    let (a, b) = (rank(*a), rank(*b));
-                    a.0.cmp(&b.0).then(a.1.total_cmp(&b.1))
+                    let is_other =
+                        |c: usize| holes.contains(&spot(self.clusters[c].at)) != pin.is_through;
+                    // A ring around a pad is not that pad
+                    let is_open = |c: usize| !self.has_copper(c, |p| p.holds(at));
+                    let off = |c: usize| self.clusters[c].at.distance(at);
+                    let by_kind = is_other(*a).cmp(&is_other(*b));
+                    by_kind
+                        .then_with(|| is_open(*a).cmp(&is_open(*b)))
+                        .then_with(|| off(*a).total_cmp(&off(*b)))
                 });
                 if let Some(found) = found {
                     let cluster = &mut self.clusters[found];
@@ -378,7 +386,15 @@ impl<'a, 'd> Builder<'a, 'd> {
         let features = self.src.features;
         let held = self.pins_that_hold();
         let covers = self.covers();
+        let plated = features.holes.iter().filter(|h| h.plating != Plating::None);
+        let plated: BTreeSet<Spot> = plated.map(|h| spot(h.at)).collect();
         for (i, hole) in features.holes.iter().enumerate() {
+            let is_again = plated.contains(&spot(hole.at));
+            let is_partial = hole.span.is_some_and(|s| s != self.outer());
+            if hole.plating == Plating::None && (is_again || is_partial) {
+                self.second_drill(hole, is_again);
+                continue;
+            }
             if let Some(outline) = &hole.outline
                 && hole.plating == Plating::None
             {
@@ -407,6 +423,18 @@ impl<'a, 'd> Builder<'a, 'd> {
             let text = format!("pads of vias without a hole, not read: {bare}");
             self.notes.missing(self.src.file, "LayerFeature", text);
         }
+    }
+
+    /// A hole that takes the plating out of a part of another, or one that ends inside the board
+    fn second_drill(&mut self, hole: &Hole<'d>, is_again: bool) {
+        let text = if is_again {
+            "the board model has no second drills: a hole at the place of a plated one is not read"
+        } else {
+            self.gaps.holes = true;
+            "a hole without plating that does not go through the board is not read"
+        };
+        let net = hole.owner.net.unwrap_or("Hole");
+        self.notes.once(self.src.file, net, NoteKind::Ignored, text);
     }
 
     fn lost(&mut self, hole: &Hole<'d>) {
@@ -469,8 +497,8 @@ impl<'a, 'd> Builder<'a, 'd> {
                 Plating::Via | Plating::Capped => is_through && is_here(c) && !has_via_pad,
                 // A via in the pad of a part has pads of its own
                 Plating::Plated if has_via_pad => is_here(c) && (is_through || is_owner),
-                Plating::Plated => self.holds(*c, hole.at) && (is_through || is_here(c)),
-                Plating::None => is_here(c) || is_through && self.holds(*c, hole.at),
+                Plating::Plated => self.surrounds(*c, hole.at) && (is_through || is_here(c)),
+                Plating::None => is_here(c) || is_through && self.surrounds(*c, hole.at),
             }
         };
         near.iter()
@@ -778,7 +806,15 @@ impl<'a, 'd> Builder<'a, 'd> {
             let layer = self.layer(flash.layer);
             for piece in flash.drawing.pieces(flash.place) {
                 match (piece, flash.owner.net) {
-                    (Piece::Area { outer, holes }, Some(net)) if layer.is_copper() => {
+                    (
+                        Piece::Area {
+                            outer,
+                            holes,
+                            width,
+                        },
+                        Some(net),
+                    ) if layer.is_copper() => {
+                        self.widened(width, Some(net));
                         if let Some(corners) = ring::join(&outer, &holes) {
                             self.zone(corners, layer, Some(net), None);
                         }
@@ -786,6 +822,17 @@ impl<'a, 'd> Builder<'a, 'd> {
                     (piece, _) => self.layout.graphics.extend(pads::shape(&piece, layer)),
                 }
             }
+        }
+    }
+
+    /// Notes a line along the edge of poured copper: the fill of a zone has no width of its own, so how far the copper
+    /// reaches is then not stated
+    fn widened(&mut self, width: f64, net: Option<&str>) {
+        if width > EDGE_NM_MAX {
+            self.gaps.fills = true;
+            let text = "the line around a filled area makes its copper larger and is not read";
+            let net = net.unwrap_or("Contour");
+            self.notes.once(self.src.file, net, NoteKind::Ignored, text);
         }
     }
 
@@ -886,6 +933,7 @@ impl<'a, 'd> Builder<'a, 'd> {
                 continue;
             };
             if layer.is_copper() && !pour.is_graphic {
+                self.widened(pour.width, pour.owner.net);
                 let name = pour.is_teardrop.then_some(TEARDROP);
                 self.zone(corners, layer, pour.owner.net, name);
                 continue;
@@ -893,7 +941,7 @@ impl<'a, 'd> Builder<'a, 'd> {
             let shape = Shape {
                 layer: layer.clone(),
                 geom: Geom::Poly(corners),
-                width: 0,
+                width: pour.width.round() as i64,
                 filled: true,
             };
             self.canvas(pour.owner.part).push(shape);
@@ -995,7 +1043,10 @@ impl<'a, 'd> Builder<'a, 'd> {
             .pours
             .iter()
             .any(|p| self.layer(p.layer).is_copper() && !p.is_graphic && !p.is_teardrop);
-        [has_copper, has_copper && is_poured && !is_carved]
+        [
+            has_copper,
+            has_copper && is_poured && !is_carved && !self.gaps.fills,
+        ]
     }
 
     /// Whether the openings for the paste are in the file. A stencil is made only for a side with parts to solder.
@@ -1078,17 +1129,30 @@ impl<'a, 'd> Builder<'a, 'd> {
     }
 }
 
-/// The height of the letters of a text: the short side of its box, the long one for a single letter
+/// Letters and digits much narrower than they are high
+const NARROW: &str = "1IJfijlrt";
+
+/// Whether a letter or digit is as high as its font
+fn is_tall(c: char) -> bool {
+    c.is_ascii_uppercase() || c.is_ascii_digit() || "bdfhkl".contains(c)
+}
+
+/// The height of the letters of a text, which the file gives by the box around them alone: the short side of the box,
+/// the long one for a single letter. Zero, which is not known, for a text of low letters or signs, for one of a few
+/// narrow letters, whose box may be higher than wide, and for several lines.
 fn letter_height(lettering: &Lettering<'_>) -> i64 {
     let [low, high] = lettering.extent;
     let (w, h) = (high.x - low.x, high.y - low.y);
-    let lines = lettering.text.lines().count().max(1);
-    let longest = lettering.text.lines().map(|l| l.chars().count()).max();
-    let height = match longest {
-        Some(1) | None => w.max(h),
-        _ => w.min(h),
+    let text = lettering.text.trim();
+    let letters = || text.chars().filter(char::is_ascii_alphanumeric);
+    let is_wide = letters().any(|c| !NARROW.contains(c));
+    let height = match (text.chars().count(), letters().count()) {
+        _ if text.lines().count() != 1 || !letters().any(is_tall) => 0.0,
+        (1, _) => w.max(h),
+        (_, 2..) if is_wide => w.min(h),
+        _ => 0.0,
     };
-    (height / lines as f64).round() as i64
+    height.round() as i64
 }
 
 fn bore(hole: &Hole<'_>) -> Bore {

@@ -5,7 +5,7 @@ use super::ReadError;
 use super::layers::Layers;
 use super::plane::{P, Place, length};
 use super::ring;
-use super::shape::{Drawing, Form, Piece, Shapes, Size, extent};
+use super::shape::{Drawing, Form, Piece, Shapes, Size, extent, spine};
 use super::xml::Node;
 use crate::notes::Notes;
 use erc_model::NoteKind;
@@ -48,6 +48,8 @@ pub(super) struct Pour<'d> {
     pub layer: usize,
     pub outer: Vec<P>,
     pub holes: Vec<Vec<P>>,
+    /// Of the line along its edges, which makes it larger
+    pub width: f64,
     pub owner: Owner<'d>,
     pub is_teardrop: bool,
     pub is_graphic: bool,
@@ -264,7 +266,7 @@ impl<'d> Reader<'_, 'd> {
             }
         }
         if let Some(text) = text
-            && let Some(extent) = extent(&letters)
+            && let Some(extent) = spine(&letters)
         {
             out.letterings.push(Lettering {
                 layer: group.layer,
@@ -463,10 +465,15 @@ impl<'d> Reader<'_, 'd> {
 fn draw<'d>(pieces: Vec<Piece>, group: Group<'d>, out: &mut Features<'d>) {
     for piece in pieces {
         match piece {
-            Piece::Area { outer, holes } => out.pours.push(Pour {
+            Piece::Area {
+                outer,
+                holes,
+                width,
+            } => out.pours.push(Pour {
                 layer: group.layer,
                 outer,
                 holes,
+                width,
                 owner: group.owner,
                 is_teardrop: group.is_teardrop,
                 is_graphic: group.is_graphic,
@@ -568,6 +575,7 @@ impl Slot {
         let turned = Piece::Area {
             outer: outer.iter().map(|p| back.along(*p)).collect(),
             holes: Vec::new(),
+            width: 0.0,
         };
         let [low, high] = extent(&[turned])?;
         let middle = P::new((low.x + high.x) / 2.0, (low.y + high.y) / 2.0);
