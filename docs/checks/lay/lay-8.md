@@ -18,7 +18,11 @@
 
 **Example.** A 0.4 mm pitch QFN-56 MCU on a board with no fiducials, panelised by the fab with rail fiducials only: the panel's stretch over 200 mm is enough to move the MCU's pads a fraction of the pitch.
 
-**How to check.** Only for boards the project file marks as machine assembled: `assembly = "machine"` under `[checks."LAY-8"]`; without that setting the check does not run. A fiducial is known by its symbol, its footprint name or KiCad's fabrication property, which also tells a local one from a global one. Count the global ones on each side with fitted SMD parts. For each fine-pitch part, look for any fiducial on its side within `local_reach` of its pads; a missing one is a suggestion, one level below a missing global fiducial. Connectors are left out of the fine-pitch parts. Where the fiducials are spread on the board is not judged: they belong far apart, in a pattern that differs from its own rotation. The limits are chosen values: ask the assembler for theirs.
+**How to check.** Only for boards the project file marks as machine assembled: `assembly = "machine"` under `[checks."LAY-8"]`; without that setting the check does not run. A fiducial is known by its symbol, its footprint name or KiCad's fabrication property, which also tells a local one from a global one. Count the global ones on each side with fitted SMD parts. For each fine-pitch part, look for any fiducial on its side within `local_reach` of its pads; a missing one is a suggestion, one level below a missing global fiducial. Connectors are left out of the fine-pitch parts. Where the fiducials are spread on the board is not judged: they belong far apart, in a pattern that differs from its own rotation.
+
+A placement file states no pads. The pitch and the number of leads come from the package name then, such as `QFN-56-1EP_7x7mm_P0.4mm`, and the distance to a fiducial counts from the edge of the land pattern at the nearest it can be. A placement file without any fiducial is not judged, because many tools leave them out: a note says so.
+
+The limits are chosen values: ask the assembler for theirs.
 
 **Fix.** Three global fiducials in an asymmetric pattern, 1 mm copper with a mask opening around them, and local ones at fine-pitch parts. Where the assembler puts global fiducials on the panel rails, set `global = 0`.
 

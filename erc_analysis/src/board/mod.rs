@@ -15,12 +15,14 @@
 //! ([`reach`]).
 //! track ([`planes`]), copper side by side ([`beside`]), what disturbs a track with no plane between ([`near`]), and
 //! narrow places in a pour ([`neck`]).
+//! track ([`planes`]), and copper side by side ([`beside`]). [`body`] has the size of a part where no pads are stated.
 //!
 //! [`graph::BoardCopper`] is the entry: it keeps what was worked out, net by net, when it is first asked for. A zone
 //! that is not filled, or was filled before the copper around it changed, counts by its outline; what went through one
 //! says so, and the planes of a track are not given at all then.
 
 pub mod beside;
+pub mod body;
 pub mod copper;
 pub mod fab;
 pub mod graph;

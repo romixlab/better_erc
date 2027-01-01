@@ -2,6 +2,7 @@
 //! the importer registry ([`erc_import`]), run the engine, compare with a baseline report, and decide the exit code
 //! as data ([`Verdict`]). Nothing here prints; every failure is a [`CheckError`].
 
+use crate::board_file;
 use crate::ctx::{Availability, Config, Ctx};
 use crate::engine::{Analysed, RunError, RunOptions, run_analysed};
 use crate::finding::{BaselineState, Finding};
@@ -59,6 +60,9 @@ pub struct OpenOptions {
     pub path_vars: BTreeMap<String, String>,
     /// Where the design's and its linked boards' imports come from; `None`: each open imports them itself
     pub boards: Option<Arc<dyn BoardSource>>,
+    /// The board file of the design where it is not beside it, or of another tool: an exchange file, a placement file or
+    /// a KiCad board, in place of the design's own
+    pub board_file: Option<PathBuf>,
 }
 
 /// Gives an open its imports: a session with several projects keeps them, so a board opened alone and linked to
@@ -521,9 +525,13 @@ impl Project {
             importer,
             options: &import,
         };
-        let imported = request
+        let mut imported = request
             .from(opts.boards.as_deref())
             .map_err(|error| CheckError::Import { file, error })?;
+        if let Some(path) = &opts.board_file {
+            progress(Stage::Importing(path.display().to_string()));
+            board_file::join(&mut imported, path, registry, &import, opts)?;
+        }
         let file = project_file;
         if let Some(pf) = &file
             && let Some(misfit) = pin_functions::misfits(&imported.design, &pf.config)

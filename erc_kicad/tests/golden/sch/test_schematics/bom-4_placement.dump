@@ -93,7 +93,7 @@ label / local C3 at 22.38,95.24 net /C3
 label / local C3 at 210,26.19 net /C3
 label / local GND at 22.38,24.92 net /GND
 label / local GND at 22.38,74.92 net /GND
-layout file bom-4_placement.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file bom-4_placement.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /+3V3 class = Default @ sch bom-4_placement.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /A0 class = Default @ sch bom-4_placement.kicad_sch note "effective net class"

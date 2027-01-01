@@ -657,6 +657,18 @@ impl Availability {
                     "the reports of KiCad's ERC and DRC were not read: those of a linked board are not, check that board by itself",
                 ),
             },
+            Need::Schematic => match &board.layout {
+                Some(layout)
+                    if board
+                        .source
+                        .files
+                        .iter()
+                        .all(|f| *f == layout.file || f.ends_with(".kicad_pro")) =>
+                {
+                    lacks("the board file comes without its schematic", "")
+                }
+                _ => Availability::Available,
+            },
             // Derating factors have defaults in code: never missing
             Need::Project(key) if key == "derating" || key.starts_with("derating.") => {
                 Availability::Available

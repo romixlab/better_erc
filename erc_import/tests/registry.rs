@@ -13,6 +13,7 @@ fn picks_by_contents_and_name() {
     assert_eq!(
         names,
         [
+            "kicad-board",
             "kicad",
             "kicad-netlist",
             "altium",

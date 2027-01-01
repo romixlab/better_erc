@@ -32,7 +32,7 @@ label / local VDD_A at 43.18,45.72 net /VDD_A
 label / local VDD_A at 93.98,48.26 net /VDD_A
 label / local VDD_B at 109.22,48.26 net /VDD_B
 label / local VDD_B at 195.58,45.72 net /VDD_B
-layout file lay-14_barrier_distance.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-14_barrier_distance.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /GND class = Default @ sch lay-14_barrier_distance.kicad_sch note "effective net class"
 net /GND kind named
 net /GND_ISO class = Default @ sch lay-14_barrier_distance.kicad_sch note "effective net class"

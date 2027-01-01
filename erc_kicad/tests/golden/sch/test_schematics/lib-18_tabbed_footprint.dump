@@ -34,7 +34,7 @@ label / local VIN at 195.58,50.8 net /VIN
 label / local VIN at 246.38,50.8 net /VIN
 label / local VOUT1 at 195.58,48.26 net /VOUT1
 label / local VOUT2 at 246.38,48.26 net /VOUT2
-layout file lib-18_tabbed_footprint.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lib-18_tabbed_footprint.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /D1 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"
 net /D1 kind named
 net /D2 class = Default @ sch lib-18_tabbed_footprint.kicad_sch note "effective net class"

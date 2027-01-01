@@ -17,17 +17,27 @@
 pub mod altium;
 #[cfg(feature = "archive")]
 pub mod archive;
-#[cfg(feature = "pnp")]
+#[cfg(any(
+    feature = "kicad",
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
+))]
 mod board_parts;
 #[cfg(any(
     feature = "altium",
+    feature = "kicad",
     feature = "orcad",
     feature = "pdf",
-    feature = "pnp"
+    feature = "pnp",
+    feature = "ipc2581",
+    feature = "odb"
 ))]
 mod build;
 #[cfg(feature = "ipc2581")]
 pub mod ipc2581;
+#[cfg(feature = "kicad")]
+pub mod kicad_board;
 mod notes;
 #[cfg(feature = "odb")]
 pub mod odb;
@@ -65,6 +75,9 @@ impl Default for Registry {
         // Without any importer feature nothing is registered
         #[allow(unused_mut)]
         let mut r = Registry::empty();
+        // Before the project's importer, which takes a board file as well
+        #[cfg(feature = "kicad")]
+        r.register(Box::new(kicad_board::KicadBoardImporter));
         #[cfg(feature = "kicad")]
         for i in erc_kicad::importers() {
             r.register(i);
@@ -160,9 +173,12 @@ fn dir_of(path: &str) -> &str {
 #[cfg_attr(
     not(any(
         feature = "altium",
+        feature = "kicad",
         feature = "orcad",
         feature = "pnp",
-        feature = "pdf"
+        feature = "pdf",
+        feature = "ipc2581",
+        feature = "odb"
     )),
     allow(dead_code)
 )]

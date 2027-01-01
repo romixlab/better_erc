@@ -54,7 +54,7 @@ Each `[[part]]` table is an entry. Only `name` is always required, and no two en
 
 A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](checks/lib/lib-11.md) compares it with the symbol.
 
-All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds. Ratings of P-channel MOSFETs are magnitudes, without a sign.
+All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds, metres. Ratings of P-channel MOSFETs are magnitudes, without a sign.
 
 ### The source of each value
 
@@ -77,6 +77,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `adc_sample_cap` | F | | The sampling capacitance of an MCU's ADC |
 | `adc_source_ohms` | Ω | `max` | The highest source resistance that an MCU's ADC converts at 12 bits, with its longest sampling time. Where silicon revisions differ, the lowest, with the revision in `doc` |
 | `ambient_range` | °C | | The ambient temperatures that a part is specified for, as `min` and `max`. Leave it out if the datasheet limits only the junction |
+| `body_length` | m | | The longer side of the body seen from above, without leads, from the mechanical drawing: `min` and `max` in metres, 2.8e-3 for 2.8 mm. Needed where the package name does not state the size, as for SOT-23 |
+| `body_width` | m | | The shorter side of the same body |
 | `bus_short_current` | A | `max` | The highest steady current that a CAN or RS-485 transceiver drives into a bus line shorted to a supply (IOS), as a magnitude. For CAN, the figure of the dominant state |
 | `cap_load` | F | | A crystal's specified load capacitance |
 | `cap_load_max` | F | `max` | The load capacitance that an amplifier's output is stable with |

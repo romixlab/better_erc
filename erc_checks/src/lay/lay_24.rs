@@ -20,7 +20,7 @@ static META: CheckMeta = CheckMeta {
     needs: &[
         Need::Graph,
         Need::Layout,
-        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Texts),
         Need::Project("nets.impedance"),
     ],
     overlaps: &[],

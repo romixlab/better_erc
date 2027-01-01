@@ -155,6 +155,9 @@ pub enum Need {
     KicadReport,
     /// Inputs of an ADC: of an MCU from the vendor pin data (NET-12), of another IC by pin name or part data (NET-7, CFG-5)
     AdcInputs,
+    /// A schematic or netlist of its own, beside the board file: the parts and nets of a board that comes alone are
+    /// those of the board
+    Schematic,
 }
 
 impl Need {
@@ -189,6 +192,7 @@ impl Need {
             Need::Project(key) => format!("project file: {key}"),
             Need::MultiBoard => "multi-board".into(),
             Need::KicadReport => "KiCad report".into(),
+            Need::Schematic => "schematic".into(),
         }
     }
 }
@@ -225,6 +229,7 @@ impl Need {
         Need::Board(BoardData::Drills),
         Need::Board(BoardData::ViaFill),
         Need::Board(BoardData::Library),
+        Need::Board(BoardData::Texts),
         Need::CurrentFills,
         Need::Drawing,
         Need::Geometry,
@@ -238,6 +243,7 @@ impl Need {
         Need::BootPins,
         Need::KicadReport,
         Need::AdcInputs,
+        Need::Schematic,
     ];
 
     /// The name on a command line (`pin-roles`, `project:nets.voltage`)
@@ -271,6 +277,7 @@ impl Need {
             Need::Project(key) => format!("project:{key}"),
             Need::MultiBoard => "multi-board".into(),
             Need::KicadReport => "kicad-report".into(),
+            Need::Schematic => "schematic".into(),
         }
     }
 
@@ -320,6 +327,7 @@ impl Need {
             Need::KicadReport => {
                 "write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes"
             }
+            Need::Schematic => "`berc check SCHEMATIC --board FILE` joins the two",
             Need::Graph
             | Need::PartClasses
             | Need::Values
@@ -370,6 +378,7 @@ impl Need {
             }
             Need::MultiBoard => "several boards joined through connectors (NET-13)",
             Need::KicadReport => "a JSON report of KiCad's own ERC or DRC on the design",
+            Need::Schematic => "the schematic or a netlist, not the board file alone",
         }
     }
 }

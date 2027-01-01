@@ -213,7 +213,8 @@ pub struct ProbeAccess {
     pub schema: u32,
     /// The board file, relative to the project directory
     pub board: String,
-    /// Whether part classes came from a schematic; without one only `pad_prop_testpoint` pads count
+    /// Whether the kinds of the parts are known, from a schematic or from the board file's own parts; without them only
+    /// `pad_prop_testpoint` pads count
     pub schematic: bool,
     /// Sorted by name
     pub nets: Vec<NetAccess>,

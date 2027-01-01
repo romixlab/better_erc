@@ -48,7 +48,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file test-7_small_and_close_points.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file test-7_small_and_close_points.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net /SIG1 class = Default @ sch test-7_small_and_close_points.kicad_sch note "effective net class"
 net /SIG1 kind named
 net /SIG2 class = Default @ sch test-7_small_and_close_points.kicad_sch note "effective net class"

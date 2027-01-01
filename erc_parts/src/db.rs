@@ -37,7 +37,7 @@ pub enum Bound {
 #[derive(Clone, Copy, Debug)]
 pub struct FigureKey {
     pub key: &'static str,
-    /// SI base unit (`V`, `A`, `F`, `Ω`, `Hz`, `s`) or °C, empty for a ratio
+    /// SI base unit (`V`, `A`, `F`, `Ω`, `Hz`, `s`, `m`) or °C, empty for a ratio
     pub unit: &'static str,
     /// The field every figure of this key fills, so that a check reads it there
     pub bound: Bound,
@@ -108,6 +108,18 @@ pub const FIGURES: &[FigureKey] = &[
         "°C",
         Bound::Any,
         "the ambient temperatures a part is specified for",
+    ),
+    key(
+        "body_length",
+        "m",
+        Bound::Any,
+        "the longer side of a part's body seen from above, without its leads",
+    ),
+    key(
+        "body_width",
+        "m",
+        Bound::Any,
+        "the shorter side of a part's body seen from above, without its leads",
     ),
     key(
         "bus_short_current",

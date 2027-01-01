@@ -16,7 +16,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Silk)],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Texts),
+        Need::Board(BoardData::Outline),
+    ],
     overlaps: &[],
     params: &[
         Param {

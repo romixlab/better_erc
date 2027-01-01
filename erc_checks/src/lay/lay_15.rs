@@ -3,7 +3,7 @@
 use super::lay_6_marks::{fab_box, is_under, polyline};
 use super::{NM_PER_MM, side_name};
 use crate::meta::*;
-use crate::text::first_of;
+use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Segment;
 use erc_analysis::board::copper::{Pour, pads, poured, tracks, vias};
@@ -28,9 +28,6 @@ static META: CheckMeta = CheckMeta {
         Need::Layout,
         Need::Board(BoardData::Pads),
         Need::Board(BoardData::Nets),
-        Need::Board(BoardData::Copper),
-        Need::Board(BoardData::Fills),
-        Need::Board(BoardData::Fab),
         Need::Board(BoardData::Drills),
     ],
     overlaps: &[],
@@ -385,6 +382,19 @@ impl Check for Lay15 {
         let holes = holes(cx, layout);
         if holes.is_empty() {
             return Vec::new();
+        }
+        let under_screws = [BoardData::Copper, BoardData::Fills, BoardData::Fab];
+        let unstated: Vec<&str> = under_screws
+            .into_iter()
+            .filter(|d| !layout.states.has(*d))
+            .map(BoardData::what)
+            .collect();
+        if !unstated.is_empty() {
+            cx.note(format!(
+                "LAY-15: {} does not state {}, so what of it lies under the screws is not looked at",
+                layout.file,
+                and_list(&unstated)
+            ));
         }
         holes
             .iter()

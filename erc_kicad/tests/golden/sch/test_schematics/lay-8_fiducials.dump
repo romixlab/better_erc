@@ -29,7 +29,7 @@ fp U2 text F.SilkS U2 at 160,127.5 size 1
 fp U3 lib Package_SO:SOIC-8_3.9x4.9mm_P1.27mm value IC8 side front at 130,150 rot 0 mount smd
 fp U3 text F.Fab IC8 at 130,152.5 size 1
 fp U3 text F.SilkS U3 at 130,147.5 size 1
-layout file lay-8_fiducials.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-8_fiducials.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(R1-Pad1) class = Default @ sch lay-8_fiducials.kicad_sch note "effective net class"
 net unconnected-(R1-Pad1) kind unconnected
 net unconnected-(R1-Pad2) class = Default @ sch lay-8_fiducials.kicad_sch note "effective net class"

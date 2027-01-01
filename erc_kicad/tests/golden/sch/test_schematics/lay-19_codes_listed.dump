@@ -25,7 +25,7 @@ fp Q4 gfx F.CrtYd width 0.05 rect 128.3,98.7 131.7,101.3
 fp Q4 lib Package_TO_SOT_SMD:SOT-323_SC-70 value BSS138W-7-F side front at 130,100 rot 0 mount smd
 fp Q4 text F.Fab BSS138W-7-F at 130,102.5 size 1
 fp Q4 text F.SilkS Q4 at 130,97.5 size 1
-layout file lay-19_codes_listed.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
+layout file lay-19_codes_listed.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
 net unconnected-(D1-A-Pad2) class = Default @ sch lay-19_codes_listed.kicad_sch note "effective net class"
 net unconnected-(D1-A-Pad2) kind unconnected
 net unconnected-(D1-K-Pad1) class = Default @ sch lay-19_codes_listed.kicad_sch note "effective net class"

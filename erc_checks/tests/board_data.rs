@@ -12,7 +12,11 @@ U1,Sensor,QFN-16,30.0,-10.0,0.0,bottom
 ";
 
 fn placement() -> Design {
-    let files = MemFiles::default().with("pos.csv", PLACEMENT);
+    placement_of(PLACEMENT)
+}
+
+fn placement_of(text: &str) -> Design {
+    let files = MemFiles::default().with("pos.csv", text);
     let registry = erc_import::Registry::default();
     let source = Source::new("pos.csv", &files);
     registry
@@ -55,7 +59,7 @@ fn a_placement_file_alone_runs_the_checks_that_need_positions() {
         .filter(|c| matches!(c.status, Status::Ran { .. }))
         .map(|c| c.id.as_str())
         .collect();
-    assert_eq!(ran, ["LAY-2", "LAY-8"]);
+    assert_eq!(ran, ["LAY-2", "LAY-8", "LAY-11"]);
     let found: Vec<(&str, &str)> = report
         .findings
         .iter()
@@ -68,11 +72,105 @@ fn a_placement_file_alone_runs_the_checks_that_need_positions() {
         "{found:?}"
     );
     assert!(
-        found
-            .iter()
-            .any(|(c, m)| *c == "LAY-8" && m.contains("0 on the top and 0 on the bottom")),
-        "{found:?}"
+        found.iter().all(|(c, _)| *c != "LAY-8"),
+        "a file without fiducials may leave them out: {found:?}"
     );
+    assert!(
+        report
+            .notes
+            .iter()
+            .any(|n| n.message.contains("pos.csv lists no fiducials")),
+        "{:?}",
+        report.notes
+    );
+}
+
+fn messages(check: &str, text: &str, settings: &[(&str, &str)]) -> Vec<String> {
+    let mut options = RunOptions::default();
+    for (key, value) in settings {
+        options.config.set_text(key, value).unwrap();
+    }
+    let checks: Vec<_> = registered()
+        .into_iter()
+        .filter(|c| c.meta().id == check)
+        .collect();
+    let report = run_with(&checks, &placement_of(text), &options).unwrap();
+    let found = report.findings.iter().map(|f| f.message.clone());
+    found.collect()
+}
+
+const HEAD: &str = "Ref,Val,Package,PosX,PosY,Rot,Side\n";
+
+// U1: 0.4 mm pitch and a fiducial of its side 30 mm away. U2: the same with one at 5 mm (right). U3: one at 14.5 mm,
+// which is less than 10 mm from a pad at the worst (right). U4: 1.27 mm pitch (right).
+#[test]
+fn fiducials_of_a_placement_file_count_from_the_body() {
+    let qfn = "QFN-56-1EP_7x7mm_P0.4mm_EP5.6x5.6mm";
+    let text = format!(
+        "{HEAD}FID1,,Fiducial_1mm,0,0,0,top\nU1,MCU,{qfn},30,0,0,top\nU2,MCU,{qfn},5,0,0,top\n\
+         U3,MCU,{qfn},0,14.5,45,top\nU4,Driver,SOIC-8_3.9x4.9mm_P1.27mm,60,0,0,top\n"
+    );
+    let settings = [("LAY-8.assembly", "machine"), ("LAY-8.global", "0")];
+    assert_eq!(
+        messages("LAY-8", &text, &settings),
+        ["U1 has a pad pitch of 0.4 mm and no fiducial within 10 mm on its side"]
+    );
+}
+
+// R1 to R4: 0402 parts side by side, 0.8 mm between their middles, so at most 0.3 mm between the bodies. R5 to R8: the
+// same with 1 mm (right, as they can be 0.5 mm apart).
+#[test]
+fn small_parts_of_a_placement_file_count_from_the_body() {
+    let mut text = HEAD.to_owned();
+    for (i, x) in [0.0, 0.8, 1.6, 2.4, 20.0, 21.0, 22.0, 23.0].iter().enumerate() {
+        text += &format!("R{},10k,R_0402_1005Metric,{x},5,90,top\n", i + 1);
+    }
+    let found = messages("LAY-11", &text, &[("LAY-8.assembly", "hand")]);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.starts_with("4 parts of 0402"), "{message}");
+    assert!(message.ends_with("R1, R2, R3 and R4"), "{message}");
+}
+
+// U1: its middle 1 mm beside the area and its body 3.9 mm wide. U2: 3 mm beside it (right).
+#[test]
+fn a_body_reaches_into_an_area() {
+    let text = format!(
+        "{HEAD}U1,Driver,SOIC-8_3.9x4.9mm_P1.27mm,11,5,0,top\nU2,Driver,SOIC-8_3.9x4.9mm_P1.27mm,13,5,0,top\n"
+    );
+    let found = messages("LAY-2", &text, &[("LAY-2.outside", "U* in 0,0 to 10,10")]);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.starts_with("U1 in the area"), "{message}");
+}
+
+#[test]
+fn a_kicad_board_alone_runs_the_checks_on_nets() {
+    let board = r#"(kicad_pcb (version 20260206) (generator "pcbnew")
+ (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10)
+  (property "Reference" "R1") (property "Value" "10k")
+  (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "GND") (pintype "passive"))
+  (pad "2" smd rect (at 2 0) (size 1 1) (layers "F.Cu") (net "OUT") (pintype "passive"))))"#;
+    let files = MemFiles::default().with("b.kicad_pcb", board);
+    let source = Source::new("b.kicad_pcb", &files);
+    let read = erc_import::Registry::default().import(&source, &ImportOptions::default());
+    let design = read.unwrap().design;
+    for need in [Need::Graph, Need::Conduction, Need::Values, Need::Layout] {
+        let found = availability(&design, need);
+        assert_eq!(found, Availability::Available, "{need:?}");
+    }
+    for need in [Need::Drawing, Need::Schematic, Need::Libraries] {
+        assert!(!why(&design, need).is_empty(), "{need:?}");
+    }
+}
+
+#[test]
+fn a_board_file_alone_has_no_schematic() {
+    let why = why(&placement(), Need::Schematic);
+    assert!(why.contains("--board FILE"), "{why}");
 }
 
 #[test]
@@ -99,4 +197,88 @@ fn every_kind_of_board_data_is_a_need() {
         assert!(Need::FIXED.contains(&need), "{need:?}");
     }
     assert!(Stated::all().has(BoardData::Library));
+}
+
+/// The row of `docs/importers.md` for a check, from what it needs
+fn importers_row(check: &erc_checks::CheckMeta) -> String {
+    let id = check.id;
+    let has = |need: Need| check.needs.contains(&need);
+    let data: Vec<BoardData> = check
+        .needs
+        .iter()
+        .filter_map(|n| match n {
+            Need::Board(data) => Some(*data),
+            _ => None,
+        })
+        .collect();
+    let not_exchanged: Vec<&str> = [
+        (BoardData::Zones, "zone settings"),
+        (BoardData::ViaFill, "via filling"),
+        (BoardData::Library, "library data"),
+        (BoardData::Texts, "texts"),
+    ]
+    .into_iter()
+    .filter_map(|(d, what)| data.contains(&d).then_some(what))
+    .collect();
+    let positions_do = [
+        Need::Layout,
+        Need::PartClasses,
+        Need::Values,
+        Need::Board(BoardData::Positions),
+    ];
+    let of_the_sheet = [
+        Need::Schematic,
+        Need::Drawing,
+        Need::Geometry,
+        Need::Variant,
+        Need::Libraries,
+    ];
+    let setting = |n: &Need| matches!(n, Need::Project(_));
+    let placement = if data.iter().any(|d| *d != BoardData::Positions) || has(Need::CurrentFills) {
+        "no"
+    } else if check.needs.iter().all(|n| positions_do.contains(n) || setting(n)) {
+        "yes"
+    } else {
+        "with the schematic"
+    };
+    let exchange = if !not_exchanged.is_empty() {
+        "no"
+    } else if of_the_sheet.iter().any(|n| has(*n)) {
+        "with the schematic"
+    } else {
+        "yes"
+    };
+    let mut besides: Vec<String> = not_exchanged.into_iter().map(str::to_owned).collect();
+    if has(Need::Libraries) {
+        besides.push("KiCad libraries".to_owned());
+    }
+    if has(Need::Drawing) || has(Need::Geometry) {
+        besides.push("the drawing of the sheet".to_owned());
+    }
+    besides.extend(check.needs.iter().filter_map(|n| match n {
+        Need::Project(key) => Some(format!("`{key}`")),
+        _ => None,
+    }));
+    let (category, file) = (check.category.to_lowercase(), id.to_lowercase());
+    format!(
+        "| [`{id}`](checks/{category}/{file}.md) | {placement} | {exchange} | {} |",
+        besides.join(", ")
+    )
+}
+
+#[test]
+fn the_docs_say_which_checks_run_on_which_file() {
+    let docs = include_str!("../../docs/importers.md");
+    let wrong: Vec<String> = registered()
+        .iter()
+        .map(|c| c.meta())
+        .filter(|m| ["LAY", "LIB", "TEST"].contains(&m.category))
+        .map(importers_row)
+        .filter(|row| !docs.lines().any(|l| l == row))
+        .collect();
+    assert!(
+        wrong.is_empty(),
+        "docs/importers.md needs these rows:\n{}",
+        wrong.join("\n")
+    );
 }

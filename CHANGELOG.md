@@ -62,6 +62,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
 - The book's page of commands is written from the definitions in `berc`.
+- A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
+- `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).
+- KiCad's own placement format (`.pos`) and the columns `Mid X`, `Mid Y` and `TB` are read (IMP-5).
+- A part's body size comes from part data or its package name, and the finding names the source (IMP-5).
+- LAY-1 compares a placement file with the schematic: missing parts, strange parts, other values (LAY-1).
+- LAY-11 runs on a placement file (LAY-11).
+- The importers page lists which layout, library and test checks run on which board file (IMP-5).
 
 ### Changed
 
@@ -80,6 +87,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.
 - The reason why a check did not run has no Markdown links any more.
 - The Buses page rounds a computed rail voltage: 3.307 V instead of 3.3066666666666666 V.
+- LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
+- LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
+- LAY-1 does not run on a board file without its schematic (LAY-1).
+- LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
+- LAY-7, LAY-19, LAY-21 and LAY-24 do not run on files that draw texts as lines (NET-17).
+- `berc probe-access` on a board alone counts test points and connectors by designator (IMP-25).
 
 ## [0.38.0] - 2027-01-01
 

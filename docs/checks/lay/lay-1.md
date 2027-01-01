@@ -30,7 +30,12 @@
 - **Fitted or not.** One warning for the parts whose "Do not populate" flag differs, without any variant: the BOM leaves the part out and the placement file places it, or the other way round. A part that the schematic does not fit and the position files leave out is no fault. KiCad 7 wrote the flag into the board as an empty property `dnp`, which the placement file does not go by. Where the board has only that, the finding is a suggestion.
 - **Copies.** One warning for the parts with more than one footprint on the board. A board on which at least half of the parts have several is a panel and is left out.
 
-A board file with none of the schematic's parts yet is not looked at, and one without a net on any pad has no nets to compare. A pick-and-place file read as the layout is no board.
+A board file with none of the schematic's parts yet is not looked at, and one without a net on any pad has no nets to compare. A board file that comes without its schematic has nothing to be compared with: the check does not run. `berc check SCHEMATIC --board FILE` joins the two.
+
+A file of another tool says less, and only what it says is compared:
+
+- **IPC-2581 and ODB++.** Parts, pins and copies as above. Values only where both sides are quantities, because tools may write a part number there. The names of nets, the DNP flags and footprints without a symbol are in the tool's own way: names and flags are left out, and such footprints are a warning.
+- **Placement files.** One warning lists the fitted surface-mount parts that the file does not list. Where the file has one side of the board only, a note names them instead. One warning lists the rows of parts that the schematic does not have, for the kinds of part it does have. Values and copies as above. A file that `BOM-24.files` names is left to [`BOM-24`](../bom/bom-24.md). One that shares less than half of its parts with the schematic is not compared.
 
 **Fix.** Run "Update PCB from Schematic" and review its list; make all changes in the schematic first; plot fabrication files only from a board with a clean update.
 

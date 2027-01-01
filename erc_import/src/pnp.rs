@@ -1,12 +1,13 @@
-//! Pick-and-place (component position) CSV files as KiCad, Altium and Allegro write them, read into a board with
+//! Pick-and-place (component position) files as KiCad, Altium and Allegro write them, read into a board with
 //! a layout and its parts, without nets: one footprint and part per row with reference, position, rotation, side, value
 //! and package, and the other columns as fields. It has no schematic and no pads; it is the placement source of the PnP compare
 //! ([`erc_model::placecmp`]) and of the test-point checks.
 //!
 //! The header row is the first row naming at least five of the known columns (`Ref`/`RefDes`/`Designator`,
-//! `PosX`/`Center-X`/`Center-X(mm)`, the Y twins, `Rot`/`Rotation`, `Side`/`Layer`); the separator is the one of
-//! `,`, tab and `;` the file uses most. Lines before the header (Altium's and Allegro's file information) are not
-//! kept. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the
+//! `PosX`/`Center-X`/`Center-X(mm)`/`Mid X`, the Y twins, `Rot`/`Rotation`, `Side`/`Layer`/`TB`); the separator is the
+//! one of `,`, tab and `;` the file uses most. KiCad's own format (`.pos`) has columns of text instead: its header is a
+//! comment (`# Ref Val Package PosX PosY Rot Side`), and blanks separate the cells. Lines before the header (Altium's and
+//! Allegro's file information) are not kept. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the
 //! file writes them (most PnP files count y upwards, a board file downwards).
 
 use crate::notes::Notes;
@@ -14,14 +15,26 @@ use crate::{file_name, text};
 use erc_model::layout::{Footprint, FootprintAttrs, Nm, Pt, Side};
 use erc_model::*;
 
-/// The pick-and-place CSV importer
+/// The pick-and-place importer
 pub struct PnpImporter;
 
 const DESIGNATOR: &[&str] = &["Ref", "RefDes", "Designator"];
-const X: &[&str] = &["PosX", "Center-X", "Center-X(mm)", "Center-X(mil)"];
-const Y: &[&str] = &["PosY", "Center-Y", "Center-Y(mm)", "Center-Y(mil)"];
+const X: &[&str] = &[
+    "PosX",
+    "Center-X",
+    "Center-X(mm)",
+    "Center-X(mil)",
+    "Mid X",
+];
+const Y: &[&str] = &[
+    "PosY",
+    "Center-Y",
+    "Center-Y(mm)",
+    "Center-Y(mil)",
+    "Mid Y",
+];
 const ROTATION: &[&str] = &["Rot", "Rotation"];
-const SIDE: &[&str] = &["Side", "Layer"];
+const SIDE: &[&str] = &["Side", "Layer", "TB"];
 const VALUE: &[&str] = &["Val", "Value", "Comment"];
 const PACKAGE: &[&str] = &["Package", "Footprint"];
 
@@ -42,7 +55,52 @@ fn separator(text: &str) -> u8 {
     counts[2].1
 }
 
+/// The columns of KiCad's own format, which it always writes in this order
+const KICAD_COLUMNS: [&str; 7] = ["Ref", "Val", "Package", "PosX", "PosY", "Rot", "Side"];
+
+/// The rows of a file in KiCad's own format, its header without the comment sign, or `None` for another format. An empty
+/// reference, value or package leaves its column blank, so a row of fewer cells is cut where the header's columns start.
+fn kicad_rows(text: &str) -> Option<Vec<Vec<String>>> {
+    let is_header = |line: &&str| {
+        line.strip_prefix('#')
+            .is_some_and(|l| l.split_whitespace().eq(KICAD_COLUMNS))
+    };
+    let header = text.lines().find(is_header)?;
+    // KiCad pads the cells by characters, and the header is ASCII
+    let (value, package) = (header.find("Val")?, header.find("Package")?);
+    let row = |line: &str| -> Vec<String> {
+        if is_header(&line) {
+            return KICAD_COLUMNS.map(String::from).to_vec();
+        }
+        let cells = |part: &str| -> Vec<String> {
+            part.split_whitespace().map(String::from).collect()
+        };
+        let all = cells(line);
+        if line.starts_with('#') || all.len() == KICAD_COLUMNS.len() {
+            return all;
+        }
+        let part = |from: usize, to: usize| -> String {
+            line.chars().skip(from).take(to - from).collect()
+        };
+        let mut row = vec![
+            part(0, value).trim().to_owned(),
+            part(value, package).trim().to_owned(),
+        ];
+        let mut rest = cells(&line.chars().skip(package).collect::<String>());
+        if row.len() + rest.len() < KICAD_COLUMNS.len() {
+            rest.insert(0, String::new());
+        }
+        row.extend(rest);
+        row
+    };
+    let ends = |line: &&str| line.trim() != "## End";
+    Some(text.lines().take_while(ends).map(row).collect())
+}
+
 fn rows(text: &str) -> Vec<Vec<String>> {
+    if let Some(rows) = kicad_rows(text) {
+        return rows;
+    }
     csv::ReaderBuilder::new()
         .delimiter(separator(text))
         .has_headers(false)
@@ -67,7 +125,7 @@ impl Importer for PnpImporter {
 
     fn sniff(&self, src: &Source) -> Confidence {
         let lower = src.main.to_ascii_lowercase();
-        if !(lower.ends_with(".csv") || lower.ends_with(".txt")) {
+        if ![".csv", ".txt", ".pos"].iter().any(|e| lower.ends_with(e)) {
             return Confidence::No;
         }
         match src.files.read(&src.main) {
@@ -232,4 +290,92 @@ fn length(text: &str, nm_per_unit: f64) -> Option<i64> {
         .then(|| (v * per).round())
         .filter(|n| n.abs() < 9.0e15)
         .map(|n| n as i64)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use erc_model::MemFiles;
+
+    fn read(name: &str, text: &str) -> Imported {
+        let files = MemFiles::default().with(name, text);
+        let source = Source::new(name, &files);
+        assert_eq!(PnpImporter.sniff(&source), Confidence::Yes);
+        PnpImporter
+            .import(&source, &ImportOptions::default())
+            .unwrap()
+    }
+
+    fn placed(read: &Imported) -> Vec<(&str, &str, &str, Pt, f64, Side)> {
+        let layout = read.design.boards[0].layout.as_ref().unwrap();
+        layout
+            .footprints
+            .iter()
+            .map(|f| {
+                let texts = (f.reference.as_str(), f.value.as_str(), f.lib_id.as_str());
+                (texts.0, texts.1, texts.2, f.at, f.rotation, f.side)
+            })
+            .collect()
+    }
+
+    const fn at(x: i64, y: i64) -> Pt {
+        Pt { x, y }
+    }
+
+    /// As kicad-cli 10 writes it: an empty package and an empty value leave their columns blank, a part without a
+    /// reference is not read
+    #[test]
+    fn kicad_own_format() {
+        let text = "### Footprint positions - created on 2027-01-01T13:06:50 ###
+### Printed by KiCad version 10.0.9
+## Unit = mm, Angle = deg.
+## Side : All
+# Ref     Val         Package                PosX       PosY       Rot  Side
+          x           A                   30.0000   -10.0000   90.0000  bottom
+R1        10k         R_0603              40.0000   -10.0000   90.0000  bottom
+U1                    SOT_23              10.0000   -10.0000    0.0000  top
+U2        4.7_uF_16V                      20.0000   -10.0000    0.0000  top
+## End
+";
+        let found = read("b.pos", text);
+        assert_eq!(
+            placed(&found),
+            [
+                ("R1", "10k", "R_0603", at(40_000_000, -10_000_000), 90.0, Side::Back),
+                ("U1", "", "SOT_23", at(10_000_000, -10_000_000), 0.0, Side::Front),
+                ("U2", "4.7_uF_16V", "", at(20_000_000, -10_000_000), 0.0, Side::Front),
+            ]
+        );
+        assert!(
+            found.notes.iter().any(|n| n.message.contains("no designator")),
+            "{:?}",
+            found.notes
+        );
+    }
+
+    #[test]
+    fn kicad_own_format_in_inches() {
+        let text = "## Unit = inches, Angle = deg.
+## Side : top
+# Ref     Val       Package             PosX       PosY       Rot  Side
+U1        IC8       SOIC-8            5.0000    -1.0000    0.0000  top
+## End
+";
+        let found = read("b.pos", text);
+        assert_eq!(placed(&found)[0].3, at(127_000_000, -25_400_000));
+    }
+
+    #[test]
+    fn middle_and_side_columns_of_other_files() {
+        let text = "Designator,Mid X,Mid Y,Layer,Rotation\nR1,1.5mm,2mm,T,90\n";
+        assert_eq!(
+            placed(&read("a.csv", text))[0],
+            ("R1", "", "", at(1_500_000, 2_000_000), 90.0, Side::Front)
+        );
+        let text = "Designator\tMid X\tMid Y\tTB\tRotation\nR1\t100mil\t0mil\tB\t0\n";
+        assert_eq!(
+            placed(&read("a.txt", text))[0],
+            ("R1", "", "", at(2_540_000, 0), 0.0, Side::Back)
+        );
+    }
 }
