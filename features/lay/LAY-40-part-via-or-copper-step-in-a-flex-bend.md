@@ -1,11 +1,12 @@
 ---
 id: LAY-40
 title: Part, via or copper step in a flex bend
-status: planned
+status: done
 summary: Part, via or copper step in a flex bend.
+code:
+  - erc_checks/src/lay/lay_40.rs
+  - erc_checks/src/project_file/bends.rs
 related:
   - NET-38
   - CFG-2
 ---
-
-Missing: the whole check. What it can build on: `BoardCopper` gives tracks and holes; the bend zones of the project file are not built.
