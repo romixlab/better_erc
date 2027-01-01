@@ -253,13 +253,14 @@ impl<'d> Reader<'_, 'd> {
             }
             let number = item.attr("OEMDesignNumberRef");
             let choices = number.and_then(|n| vendors.get(n));
-            // A tool that writes the part number as a characteristic too has said it already
-            let is_said = |c: &&Vec<(String, String)>| {
-                c.iter()
-                    .any(|(_, text)| stated.iter().any(|(_, s)| s == text))
-            };
-            for (name, text) in choices.filter(|c| !is_said(c)).into_iter().flatten() {
-                add_field(&mut fields, name, text);
+            // A tool that writes a part number as a characteristic too has said it already
+            let is_said = |c: &Choice<'d>| stated.iter().any(|(_, s)| *s == c.mpn);
+            let choices = choices.into_iter().flatten().enumerate();
+            for (i, choice) in choices.filter(|(_, c)| !is_said(c)) {
+                add_field(&mut fields, &format!("Mpn{}", i + 1), choice.mpn);
+                if let Some(firm) = choice.firm {
+                    add_field(&mut fields, &format!("Mfg{}", i + 1), firm);
+                }
             }
             for part in item.all("RefDes") {
                 let Some(id) = part.attr("name").map(|n| self.names.clean(n)) else {
@@ -277,8 +278,8 @@ impl<'d> Reader<'_, 'd> {
         out
     }
 
-    /// The maker and the number of each choice for a part of the design, as fields
-    fn vendors(&self) -> BTreeMap<&'d str, Vec<(String, String)>> {
+    /// The choices for each part of the design
+    fn vendors(&self) -> BTreeMap<&'d str, Vec<Choice<'d>>> {
         let firms: BTreeMap<&'d str, &'d str> = self
             .root
             .all("LogisticHeader")
@@ -293,25 +294,23 @@ impl<'d> Reader<'_, 'd> {
             let mut choices: Vec<Node<'d>> = item.all("AvlVmpn").collect();
             // The chosen one first, the others as the file has them
             choices.sort_by_key(|c| !plane::is_true(*c, "chosen"));
-            let mut fields = Vec::new();
-            let mut count = 0;
-            for choice in choices {
-                let Some(mpn) = choice.all("AvlMpn").find_map(|m| m.attr("name")) else {
-                    continue;
-                };
-                count += 1;
-                fields.push((format!("Mpn{count}"), mpn.to_owned()));
-                let firm = choice
-                    .all("AvlVendor")
-                    .find_map(|v| firms.get(v.attr("enterpriseRef")?));
-                if let Some(firm) = firm {
-                    fields.push((format!("Mfg{count}"), (*firm).to_owned()));
-                }
-            }
-            out.insert(number, fields);
+            let read = choices.iter().filter_map(|choice| {
+                let mut vendors = choice.all("AvlVendor");
+                Some(Choice {
+                    mpn: choice.all("AvlMpn").find_map(|m| m.attr("name"))?,
+                    firm: vendors.find_map(|v| firms.get(v.attr("enterpriseRef")?).copied()),
+                })
+            });
+            out.insert(number, read.collect());
         }
         out
     }
+}
+
+/// An approved part: its number and who makes it
+struct Choice<'d> {
+    mpn: &'d str,
+    firm: Option<&'d str>,
 }
 
 /// Adds a field unless there is one of that name

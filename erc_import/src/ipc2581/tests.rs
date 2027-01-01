@@ -659,3 +659,48 @@ fn a_stackup_alone_and_no_board() {
     let missing = Ipc2581Importer.import(&Source::new("x.xml", &none), &ImportOptions::default());
     assert!(matches!(missing, Err(ImportError::Missing(_))));
 }
+
+/// A part number that is a characteristic too is not said twice, and the others of the list stay
+#[test]
+fn part_numbers_that_the_bill_has_already() {
+    let fields = |characteristic: &str| -> Vec<(String, String)> {
+        let rest = format!(
+            r#"<LogisticHeader><Enterprise id="Y" name="Yageo"/></LogisticHeader>
+            <Bom name="B"><BomItem OEMDesignNumberRef="P1" quantity="1"><RefDes name="R1" packageRef="R" populate="true"/>
+            <Characteristics category="ELECTRICAL">{characteristic}</Characteristics></BomItem></Bom>
+            <Avl name="A"><AvlItem OEMDesignNumber="P1">
+            <AvlVmpn><AvlMpn name="RES-A"/><AvlVendor enterpriseRef="Y"/></AvlVmpn><AvlVmpn><AvlMpn name="RES-B"/></AvlVmpn>
+            </AvlItem></Avl>"#
+        );
+        let part = r#"<Component refDes="R1" packageRef="R" layerRef="TOP"><Location x="5" y="5"/></Component>"#;
+        let cad = format!(r#"{}<Step name="board">{part}</Step>"#, layers());
+        let layout = layout(&document("MILLIMETER", "", &cad, &rest));
+        let fields = footprint(&layout, "R1").fields.iter();
+        let text = |f: &erc_model::Field| f.value.get().map(|t| t.to_string());
+        fields
+            .filter_map(|f| Some((f.name.clone(), text(f)?)))
+            .collect()
+    };
+    let textual = |name: &str, value: &str| {
+        format!(
+            r#"<Textual textualCharacteristicName="{name}" textualCharacteristicValue="{value}"/>"#
+        )
+    };
+    let pairs = |all: &[(&str, &str)]| -> Vec<(String, String)> {
+        let owned = |(a, b): &(&str, &str)| ((*a).to_owned(), (*b).to_owned());
+        all.iter().map(owned).collect()
+    };
+    assert_eq!(
+        fields(&textual("Manufacturer", "Yageo")),
+        pairs(&[
+            ("Manufacturer", "Yageo"),
+            ("Mfg1", "Yageo"),
+            ("Mpn1", "RES-A"),
+            ("Mpn2", "RES-B")
+        ])
+    );
+    assert_eq!(
+        fields(&textual("Part number", "RES-A")),
+        pairs(&[("Mpn2", "RES-B"), ("Part number", "RES-A")])
+    );
+}
