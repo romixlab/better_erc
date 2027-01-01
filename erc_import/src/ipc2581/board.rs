@@ -14,8 +14,8 @@ use crate::notes::Notes;
 use erc_model::footprint::deg360;
 use erc_model::layout::{
     BoardData, BoardText, Depth, Footprint, FootprintAttrs, FootprintId, Geom, Layer, LayerKind,
-    LayerRole, LayerSet, Layout, Pad, PadDetails, Pt, Shape, Side, Stated, Track, Via, ViaCover,
-    Zone, ZoneFill,
+    LayerRole, LayerSet, Layout, Pad, PadDetails, PadId, Pt, Shape, Side, Stated, Track, Via,
+    ViaCover, Zone, ZoneFill,
 };
 use erc_model::{Fact, Field, NoteKind, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -541,6 +541,13 @@ impl<'a, 'd> Builder<'a, 'd> {
             layers: layers.map(|l| l.layer.clone().into()).collect(),
             ..bare_pad(footprint)
         };
+        self.add(pad);
+    }
+
+    /// Adds a pad, and names it in its footprint
+    fn add(&mut self, pad: Pad) {
+        let id = PadId::from_index(self.layout.pads.len());
+        self.layout.footprints[pad.footprint.index()].pads.push(id);
         self.layout.pads.push(pad);
     }
 
@@ -711,7 +718,7 @@ impl<'a, 'd> Builder<'a, 'd> {
             details,
             primitives,
         } = shaped;
-        self.layout.pads.push(Pad {
+        let pad = Pad {
             number: parts::pad_number(c.pin.unwrap_or_default(), self.src.is_kicad).to_owned(),
             kind: match hole.map(|h| h.plating) {
                 None => "smd",
@@ -733,7 +740,8 @@ impl<'a, 'd> Builder<'a, 'd> {
             primitives,
             details,
             ..bare_pad(part)
-        });
+        };
+        self.add(pad);
     }
 
     /// How much larger the openings of a pad in the mask and in the stencil are than its copper

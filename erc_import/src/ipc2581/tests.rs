@@ -2,7 +2,7 @@
 
 use super::*;
 use erc_model::MemFiles;
-use erc_model::layout::{Geom, LayerKind, Pad, Pt, Side, Stated};
+use erc_model::layout::{Footprint, Geom, LayerKind, Pad, Pt, Side, Stated};
 
 /// A document of these parts; the lengths in them are in `units`
 fn document(units: &str, content: &str, cad: &str, rest: &str) -> String {
@@ -41,6 +41,7 @@ fn layers() -> String {
         layer("PT", "PASTEMASK", "TOP"),
         layer("PB", "PASTEMASK", "BOTTOM"),
         layer("ST", "SILKSCREEN", "TOP"),
+        layer("SB", "SILKSCREEN", "BOTTOM"),
         layer("DR", "DRILL", "ALL"),
     ];
     all.concat()
@@ -177,6 +178,7 @@ fn small(units: &str, unit: f64) -> String {
         feature("PT", &set("", both(10.0, "PASTE"))),
         feature("PB", &set("", both(30.0, "PASTE"))),
         feature("ST", &set(r#"componentRef="R1""#, letters)),
+        feature("SB", ""),
         feature(
             "DR",
             &[
@@ -238,9 +240,14 @@ fn small(units: &str, unit: f64) -> String {
     document(units, &content, &cad, bill)
 }
 
+/// The footprint of a part: a board puts its footprints in an order of its own
+fn footprint<'l>(layout: &'l Layout, reference: &str) -> &'l Footprint {
+    let found = layout.footprints.iter().find(|f| f.reference == reference);
+    found.unwrap_or_else(|| panic!("no footprint {reference}"))
+}
+
 fn pad<'l>(layout: &'l Layout, reference: &str, number: &str) -> &'l Pad {
-    let footprint = layout.footprints.iter().find(|f| f.reference == reference);
-    let mut pads = layout.pads_of(footprint.unwrap());
+    let mut pads = layout.pads_of(footprint(layout, reference));
     pads.find(|p| p.number == number)
         .unwrap_or_else(|| panic!("{reference} has no pad {number}"))
 }
@@ -251,7 +258,7 @@ const MM: i64 = 1_000_000;
 fn parts_and_pads() {
     let layout = layout(&small("MILLIMETER", 1.0));
     // y goes down in the layout and up in the file
-    let r1 = &layout.footprints[0];
+    let r1 = footprint(&layout, "R1");
     assert_eq!(
         (r1.at, r1.side, r1.rotation),
         (Pt::new(10 * MM, -20 * MM), Side::Front, 0.0)
@@ -283,7 +290,7 @@ fn parts_and_pads() {
 #[test]
 fn a_part_on_the_back_is_mirrored() {
     let layout = layout(&small("MILLIMETER", 1.0));
-    let r2 = &layout.footprints[1];
+    let r2 = footprint(&layout, "R2");
     assert_eq!(
         (r2.at, r2.side, r2.rotation),
         (Pt::new(30 * MM, -20 * MM), Side::Back, 180.0)
@@ -423,6 +430,7 @@ fn a_layer_that_is_left_out_is_not_stated() {
         ("MB", BoardData::Mask),
         ("BOT", BoardData::Copper),
         ("ST", BoardData::Silk),
+        ("SB", BoardData::Silk),
     ] {
         let text = small.replace(
             &format!(r#"<LayerFeature layerRef="{layer}">"#),
