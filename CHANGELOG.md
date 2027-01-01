@@ -44,6 +44,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-39: a connector whose opening points into the board or stands back from its edge (LAY-39).
 - Project file: `opening` under `[connectors]` states the side the plug goes in at (LAY-39).
 - Board copper: tracks that run over each other on neighbouring layers, and the distance to the board edge (NET-38).
+- LAY-37: tracks, gaps, holes, rings, mask webs and inner corners below the limits of the chosen fab (LAY-37).
+- LAY-23: silk lines over open vias, silk thinner than `line_width`, and designators nearer to another part (LAY-23).
+- LIB-9: a through-hole part that also goes in shifted, with a lead in a free hole beside it (LIB-9).
+- LAY-46: a lead of the 3D model that does not fit its hole, or ends inside the board (LAY-46).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.

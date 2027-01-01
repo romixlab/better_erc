@@ -12,15 +12,43 @@
 
 **What it catches.** A feature of the board below what the fab can make. The design rule check of the layout tool compares only with the limits typed into the project.
 
+The features are the track widths, the gaps between copper of two nets, the finished diameter of round holes, the width of slots, the copper ring around plated holes, the depth of through holes, the solder mask between two openings, and the inner corners of the edge and of openings in the board.
+
 **Why it matters.** The fab asks back, changes the data, or builds boards with a low yield. Holes that are too deep for their width are plated thin and crack after some heating cycles.
 
 **Example.** 0.2 mm drills in a board of 2.4 mm (12:1) at a fab that plates 10:1.
 
-**How to check.** Take the limits from a fab profile in the project file and compare each kind of feature with them. Report each kind once with its worst place and the count.
+**How to check.** Name the fab in the project file:
+
+```toml
+[checks."LAY-37"]
+fab = "pcbway"
+```
+
+The limits are then those of the fab's page for the number of copper layers and the weight of the copper, as read on 1 Jan 2027. A number set beside `fab` takes the place of the fab's limit, and `fab = "own"` uses such numbers alone. Without `fab` the check is not run. Each kind is one finding, with the count and the place farthest below the limit. A limit that the page does not state is not compared.
+
+| `fab` | Track / gap | Via: hole, ring | Pin: hole, ring | Slot: plated, bare | Depth | Mask web | Tool radius: edge, opening |
+|---|---|---|---|---|---|---|---|
+| [`jlcpcb`](https://jlcpcb.com/capabilities/pcb-capabilities), 1 or 2 layers, 1 oz | 0.10 / 0.10 mm | 0.15, 0.05 mm | 0.15, 0.18 mm | 0.5, 1.0 mm | | 0.10 mm | |
+| `jlcpcb`, more layers, 1 oz | 0.09 / 0.09 mm | 0.15, 0.05 mm | 0.15, 0.15 mm | 0.35, 1.0 mm | | 0.10 mm | |
+| [`pcbway`](https://www.pcbway.com/capabilities.html), standard service, 18 µm outside | 0.1016 / 0.127 mm | 0.2, 0.127 mm | 0.2, 0.254 mm | 0.5, 0.8 mm | 8 | 0.1016 mm | |
+| [`oshpark`](https://docs.oshpark.com/services/two-layer/), 2 layers | 0.1524 / 0.1524 mm | 0.254, 0.127 mm | 0.254, 0.127 mm | 0.508, 0.508 mm | | 0.1016 mm | 0.86, 0.505 mm |
+| [`oshpark`](https://docs.oshpark.com/services/four-layer/), 4 layers | 0.127 / 0.127 mm | 0.254, 0.1016 mm | 0.254, 0.1016 mm | 0.508, 0.508 mm | | 0.1016 mm | 0.86, 0.505 mm |
+| `oshpark`, 6 layers | 0.127 / 0.127 mm | 0.2032, 0.1016 mm | 0.2032, 0.1016 mm | 0.508, 0.508 mm | | 0.1016 mm | 0.86, 0.505 mm |
+| `eurocircuits`, class 9E | 0.09 / 0.09 mm | 0.10, 0.10 mm | 0.10, 0.10 mm | | 8 | | |
+| `eurocircuits-pool`, class 6C | 0.15 / 0.15 mm | 0.25, 0.125 mm | 0.25, 0.125 mm | | 8 | | |
+| [`aisler`](https://community.aisler.net/t/2-layer-1-6mm-35-m-enig-design-rules/3732), 2 or 4 layers, 35 µm, ENIG | 0.125 / 0.125 mm | 0.25, 0.1 mm | 0.5, 0.2 mm | 0.7, 0.8 mm | | 0.1 mm | |
+| [`aisler-hasl`](https://community.aisler.net/t/2-layer-1-6-mm-35-m-hasl-design-rules/3735), 2 layers, 35 µm | 0.2 / 0.15 mm | 0.3, 0.2 mm | 0.45, 0.175 mm | 0.7, 0.8 mm | | 0.1 mm | |
+
+Thicker copper has coarser limits at JLCPCB and PCBWay. The thickness comes from the stackup of the board file; where it states none, the limits of the thinnest copper hold, which ask the least. Copper thicker than the page has is not compared. Eurocircuits counts the ring and the depth from the drill, which is 0.1 mm wider than the finished hole. JLCPCB drills 0.1 mm in boards up to 1 mm and makes 0.0762 mm tracks and gaps between the balls of a BGA.
+
+Left out: copper that touches, pads of a net tie, copper without a net, the holes of microvias, the depth of blind and buried vias, pads with a shape per layer, and the ring of a castellated pad or of a pad as small as its hole. A web counts between openings of different nets, and a via has an opening only where the file says that it is not tented. Openings that run into each other have no web. Zones count by their fill.
+
+A corner drawn sharper than the tool is a warning: the board is made, and the corner comes out rounder than drawn.
 
 **Fix.** Widen the feature, or choose a fab or a service class that makes it.
 
-**References.** IPC-2221, *Generic Standard on Printed Board Design*; IPC-6012, *Qualification and Performance Specification for Rigid Printed Boards*.
+**References.** IPC-2221, *Generic Standard on Printed Board Design*; IPC-6012, *Qualification and Performance Specification for Rigid Printed Boards*; the pages of the fabs in the table; Eurocircuits, *PCB classification*, table of 7 May 2024.
 
 <!-- berc:generated (written by `just book`) -->
 <!-- berc:generated-end -->

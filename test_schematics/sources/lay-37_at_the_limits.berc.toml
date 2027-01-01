@@ -1,0 +1,4 @@
+# The fab, and the radius of the tool it mills the edge with
+[checks."LAY-37"]
+fab = "pcbway"
+corner = 0.5

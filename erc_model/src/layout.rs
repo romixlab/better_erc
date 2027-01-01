@@ -294,6 +294,9 @@ pub struct BoardText {
     pub size: i64,
     pub hidden: bool,
     pub mirrored: bool,
+    /// The width of its lines, where the source states one
+    #[serde(default)]
+    pub stroke: Option<i64>,
 }
 
 /// A pad of a footprint

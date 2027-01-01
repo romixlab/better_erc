@@ -357,6 +357,7 @@ fn sample() -> Design {
             size: 1_000_000,
             hidden: false,
             mirrored: true,
+            stroke: Some(150_000),
         }],
         net_tie_pad_groups: vec![],
         models: vec![ModelEntry {

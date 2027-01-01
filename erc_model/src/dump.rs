@@ -741,6 +741,9 @@ pub fn text_tokens(t: &BoardText) -> Vec<String> {
     if t.mirrored {
         v.push("mirrored".into());
     }
+    if let Some(width) = t.stroke {
+        v.extend(["stroke".into(), Nm(width).to_string()]);
+    }
     v
 }
 
@@ -2528,6 +2531,11 @@ fn read_text(c: &mut Cur, roles: &Roles) -> R<BoardText> {
     let size = c.nm()?;
     let hidden = c.opt("hidden");
     let mirrored = c.opt("mirrored");
+    let stroke = if c.opt("stroke") {
+        Some(c.nm()?)
+    } else {
+        None
+    };
     Ok(BoardText {
         layer,
         text,
@@ -2535,6 +2543,7 @@ fn read_text(c: &mut Cur, roles: &Roles) -> R<BoardText> {
         size,
         hidden,
         mirrored,
+        stroke,
     })
 }
 
