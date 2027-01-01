@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.
 - DRV-10 compares a negative gate drive with the smaller rating for that direction.
 
 ## [0.37.0] - 2026-12-31

@@ -18,7 +18,7 @@
 
 **Example.** An IR2104 half-bridge driver with C between VB and VS but no external diode from VCC to VB: the high side switches for a few cycles from the initial charge and then stays off.
 
-**How to check.** Gate drivers come from the part data, or else from the symbol's description and pin names. The check reports a high side that has no capacitor between its bootstrap pin and its switch pin. Where the part data says that the diode belongs on the board, it also reports a missing or reversed diode into the bootstrap pin. Without part data it judges only the capacitor. It reports nothing for a high side that drives no transistor, or when a connector, a converter, or a transistor on the bootstrap net could supply it another way.
+**How to check.** Gate drivers come from the part data, or else from the symbol's description and pin names. The check reports a high side that has no capacitor between its bootstrap pin and its switch pin. Where the part data says that the diode belongs on the board, it also reports a missing or reversed diode into the bootstrap pin. Without part data it judges only the capacitor. It reports nothing for a high side that drives no transistor, or when a connector, a converter, or a transistor on the bootstrap net could supply it another way. The check also judges a diode that is present, where the part data has its figures. While the high side is on, the diode blocks the supply voltage of the bridge, so a smaller reverse voltage rating is an error. A reverse recovery time above `max_recovery` (100 ns, a chosen value) is a warning, because a slow diode discharges the capacitor into the driver's supply at each edge.
 
 **Fix.** Add both; size the capacitor for the high-side gate charge and the longest on time (SLUA887).
 
