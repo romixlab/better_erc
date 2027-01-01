@@ -98,6 +98,9 @@ const DICTIONARIES: [(&str, &str); 2] = [
     ("DictionaryUser", "EntryUser"),
 ];
 
+/// Where an edge goes to, and the arc it takes
+type Step = (P, Option<Arc>);
+
 impl Form {
     fn corners(&self) -> usize {
         match self {
@@ -623,7 +626,7 @@ impl<'d> Shapes<'d> {
     }
 
     /// The steps of a polyline or a polygon after its beginning, as straight lines and arcs
-    fn steps(&self, node: Node<'d>, unit: f64) -> Option<(P, Vec<(P, Option<Arc>)>)> {
+    fn steps(&self, node: Node<'d>, unit: f64) -> Option<(P, Vec<Step>)> {
         let begin = P::read(node.child("PolyBegin")?, ["x", "y"], unit)?;
         let mut from = begin;
         let mut steps = Vec::new();

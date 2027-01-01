@@ -2,8 +2,8 @@
 
 use crate::Ctx;
 use crate::libraries::ModelFile;
-use erc_model::layout::{Footprint, LayerKind, Layout};
 use erc_model::PartId;
+use erc_model::layout::{Footprint, LayerKind, Layout};
 
 /// What a part may have under its body
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -177,11 +177,7 @@ mod tests {
         for text in ["RF_Shielding:Generic_Shield-Can", "Heatsink 20x20 mm"] {
             assert_eq!(by_name(text), Some(Over::Any), "{text}");
         }
-        for text in [
-            "Inductor, shielded",
-            "USB-C socket, shield tabs",
-            "Red LED",
-        ] {
+        for text in ["Inductor, shielded", "USB-C socket, shield tabs", "Red LED"] {
             assert_eq!(by_name(text), None, "{text}");
         }
         let mosfet = by_texts(&["MOSFET with heatsink tab"], true, Pads::Holes);

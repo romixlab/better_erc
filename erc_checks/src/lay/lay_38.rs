@@ -194,9 +194,8 @@ fn share_space(a: &Space, b: &Space) -> Option<Deep> {
 /// stand over the other still has to have its pads free.
 fn share_body(cx: &Ctx, layout: &Layout, a: &Placed, b: &Placed, side: Side) -> Option<Deep> {
     let (of_a, of_b) = (a.body_on(side), b.body_on(side));
-    let onto = |body: Option<&Region>, other: &Placed| {
-        on_pads(body?, &solder_pads(layout, other.f, side))
-    };
+    let onto =
+        |body: Option<&Region>, other: &Placed| on_pads(body?, &solder_pads(layout, other.f, side));
     let found = if may_share(cx, a, b) {
         // The lower one is the one that is not made to stand over others
         match (a.over.is_some(), b.over.is_some()) {
@@ -694,7 +693,10 @@ mod tests {
         let mut opts = with_project(MEANT);
         opts.config.set("LAY-38.spacing", 0.15).unwrap();
         let report = report_with(&super::Lay38, MEANT, &opts);
-        let warned = report.findings.iter().any(|f| f.severity == Severity::Warning);
+        let warned = report
+            .findings
+            .iter()
+            .any(|f| f.severity == Severity::Warning);
         assert!(!warned, "0.16 mm is enough then");
     }
 
