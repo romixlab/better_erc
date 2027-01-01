@@ -1,6 +1,7 @@
 //! Every importer of better_erc behind one [`Registry`]: KiCad (through [`erc_kicad`]), Altium (EDIF plus
 //! WireList), OrCAD Capture (pstxnet, pstxprt, pstchip), pick-and-place CSV files from KiCad, Altium and Allegro,
-//! and schematic PDFs (Altium Smart PDF).
+//! schematic PDFs (Altium Smart PDF), and the board files that every tool writes: IPC-2581 and ODB++, recognised and
+//! not read yet.
 //!
 //! Each importer implements [`erc_model::Importer`] and fills the same [`erc_model::Design`]: every attribute a
 //! [`erc_model::Fact`] with the file it came from, everything read past an [`erc_model::ImportNote`], no panic on
@@ -9,11 +10,13 @@
 //!
 //! The dependency points this way: `erc_import` → `erc_kicad` → `erc_model`. The trait lives in `erc_model`, so
 //! `erc_kicad` stands alone (a KiCad-only tool needs nothing else) and registers here through its public
-//! [`erc_kicad::importers`]. Each importer is a cargo feature (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, all on by
-//! default), so a build that only reads KiCad, or a wasm GUI, leaves the rest out.
+//! [`erc_kicad::importers`]. Each importer is a cargo feature (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, `ipc2581`,
+//! `odb`, all on by default), so a build that only reads KiCad, or a wasm GUI, leaves the rest out.
 
 #[cfg(feature = "altium")]
 pub mod altium;
+#[cfg(feature = "archive")]
+pub mod archive;
 #[cfg(feature = "pnp")]
 mod board_parts;
 #[cfg(any(
@@ -23,7 +26,11 @@ mod board_parts;
     feature = "pnp"
 ))]
 mod build;
+#[cfg(feature = "ipc2581")]
+pub mod ipc2581;
 mod notes;
+#[cfg(feature = "odb")]
+pub mod odb;
 #[cfg(feature = "orcad")]
 pub mod orcad;
 #[cfg(feature = "pdf")]
@@ -48,6 +55,8 @@ pub struct Candidate {
     /// The importer's [`Importer::name`]
     pub importer: &'static str,
     pub confidence: Confidence,
+    /// It is a board without a schematic ([`Importer::is_board_only`])
+    pub is_board_only: bool,
 }
 
 impl Default for Registry {
@@ -68,6 +77,10 @@ impl Default for Registry {
         r.register(Box::new(pnp::PnpImporter));
         #[cfg(feature = "pdf")]
         r.register(Box::new(pdf::PdfImporter));
+        #[cfg(feature = "ipc2581")]
+        r.register(Box::new(ipc2581::Ipc2581Importer));
+        #[cfg(feature = "odb")]
+        r.register(Box::new(odb::OdbImporter));
         r
     }
 }
@@ -125,6 +138,7 @@ impl Registry {
                     main: f,
                     importer: i.name(),
                     confidence: c,
+                    is_board_only: i.is_board_only(),
                 });
             }
         }

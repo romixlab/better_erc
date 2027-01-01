@@ -5,6 +5,7 @@
 pub mod smart_pdf;
 
 use erc_model::MemFiles;
+use std::io::{Cursor, Write};
 use std::path::Path;
 
 /// A golden name, the importer the registry must pick, the main file and the files beside it
@@ -71,4 +72,37 @@ pub fn files(main: &str, others: &[&str]) -> MemFiles {
         f = f.with(*o, fixture(o));
     }
     f
+}
+
+/// The document element of an IPC-2581 file, with what stands before it
+const IPC2581: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
+<IPC-2581 revision="C" xmlns="http://webstds.ipc.org/2581"><Content/></IPC-2581>
+"#;
+
+pub fn zipped(members: &[(&str, &[u8])]) -> Vec<u8> {
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for (name, contents) in members {
+        let options = zip::write::SimpleFileOptions::default();
+        zip.start_file(*name, options).unwrap();
+        zip.write_all(contents).unwrap();
+    }
+    zip.finish().unwrap().into_inner()
+}
+
+/// Files that are recognised as boards of any tool, by name
+pub fn board_files() -> Vec<(&'static str, Vec<u8>)> {
+    let matrix: &[u8] = b"STEP {\n  COL=1\n  NAME=PCB\n}\n";
+    let mut tar = tar::Builder::new(Vec::new());
+    let mut header = tar::Header::new_ustar();
+    header.set_size(matrix.len() as u64);
+    tar.append_data(&mut header, "job/matrix/matrix", matrix)
+        .unwrap();
+    let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+    gz.write_all(&tar.into_inner().unwrap()).unwrap();
+    vec![
+        ("board.xml", IPC2581.to_vec()),
+        ("board_xml.zip", zipped(&[("board.xml", IPC2581)])),
+        ("job.zip", zipped(&[("matrix/matrix", matrix)])),
+        ("job.tgz", gz.finish().unwrap()),
+    ]
 }

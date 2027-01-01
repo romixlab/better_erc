@@ -281,3 +281,28 @@ fn a_check_gives_the_analyses_of_its_run() {
     let count = erc_checks::engine::analyse(design, &unknown.run, |a| a.boards.len());
     assert_eq!(count, 1, "the link is a setting of the project file");
 }
+
+/// A directory with a netlist and the board files exported from the same design opens as the netlist
+#[test]
+fn an_exported_board_file_is_not_the_design_of_a_directory() {
+    use erc_checks::project::pick_main;
+    use erc_import::Registry;
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("exported_board_file");
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+    std::fs::create_dir_all(&dir).unwrap();
+    let xml = r#"<?xml version="1.0"?><IPC-2581 revision="C"/>"#;
+    std::fs::write(dir.join("board.xml"), xml).unwrap();
+    let registry = Registry::default();
+    assert_eq!(pick_main(&registry, &dir).unwrap(), "board.xml");
+    // Until its importer is built the file is named with what will read it
+    let refused = Project::open(&dir).err().unwrap().to_string();
+    assert!(
+        refused.contains("IPC-2581") && refused.contains("IMP-23"),
+        "{refused}"
+    );
+    let sheet = sources().join("i2c-1_no_pull_ups.kicad_sch");
+    std::fs::copy(sheet, dir.join("design.kicad_sch")).unwrap();
+    assert_eq!(pick_main(&registry, &dir).unwrap(), "design.kicad_sch");
+}

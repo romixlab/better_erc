@@ -77,6 +77,10 @@ impl Importer for PnpImporter {
         }
     }
 
+    fn is_board_only(&self) -> bool {
+        true
+    }
+
     fn import(&self, src: &Source, _opts: &ImportOptions) -> Result<Imported, ImportError> {
         let file = src.main.as_str();
         let text = text::read(src, file)?;

@@ -17,6 +17,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A placement file alone runs the checks that need only positions, such as LAY-2 and LAY-8 (IMP-5).
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
+- IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed
 

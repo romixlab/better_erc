@@ -110,3 +110,16 @@ fn deep_nesting_is_refused() {
     let src = Source::new("deep.edf", &files);
     assert!(reg.import(&src, &ImportOptions::default()).is_err());
 }
+
+/// Archives are met by every importer's `sniff`, and the two board formats unpack them
+#[test]
+fn broken_board_files_do_not_panic() {
+    let reg = Registry::default();
+    let mut rng = Rng(0x5851_f42d_4c95_7f2d);
+    for (main, original) in common::board_files() {
+        for (k, v) in variants(&original, &mut rng).into_iter().enumerate() {
+            let files = MemFiles::default().with(main, v);
+            check(&reg, &files, main, &format!("{main} variant {k}"));
+        }
+    }
+}
