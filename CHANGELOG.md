@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `BAT-8` no longer follows a supply backwards through a diode to a backup cell.
 - Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - DRV-26 finds changeover contacts that switch a load between a supply and ground.
 - DRV-25 holds the load of a relay contact against its ratings and its smallest current.
