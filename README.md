@@ -22,7 +22,8 @@ It also checks how a sheet is drawn (orientation, alignment, overlapping text, n
 
 ```sh
 cargo install --locked --git https://github.com/romixlab/better_erc berc
-berc check examples/sensor_node   # a demo board with mistakes on purpose; findings worst first, and the checks that could not run and why
+git clone https://github.com/romixlab/better_erc && cd better_erc   # for the demo boards
+berc check examples/sensor_node   # mistakes on purpose; findings worst first, and the checks that could not run and why
 berc explain I2C-3         # what a check catches, why it matters, how to fix it
 berc check hw/board --format sarif > berc.sarif   # for GitHub code scanning; also json, md
 ```
