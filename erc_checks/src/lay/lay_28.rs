@@ -270,6 +270,8 @@ struct Pair<'a> {
 struct Faults {
     texts: Vec<String>,
     fixes: Vec<&'static str>,
+    /// The test points that the texts name
+    points: Vec<PartId>,
     /// One of them breaks a limit that a document or the project states
     broken: bool,
 }
@@ -379,15 +381,17 @@ impl Pair<'_> {
                 let mut theirs = points[other].iter();
                 !theirs.any(|(_, there)| (there - at).abs() <= most)
             };
-            let lone: Vec<String> = points[own].iter().filter(lone).map(|p| name(p.0)).collect();
+            let lone: Vec<PartId> = points[own].iter().filter(lone).map(|p| p.0).collect();
             if !lone.is_empty() {
+                let names: Vec<String> = lone.iter().map(|p| name(*p)).collect();
                 out.texts.push(format!(
                     "have {} on {} alone at its place",
-                    lone.join(" and "),
+                    names.join(" and "),
                     self.name(cx, own)
                 ));
                 out.fixes
                     .push("take the test points off, or place one on each line side by side");
+                out.points.extend(lone);
             }
         }
         out.fixes.dedup();
@@ -408,6 +412,7 @@ impl Pair<'_> {
             .nets(nets)
             .related_parts(self.ends)
             .related_parts(joints)
+            .related_parts(faults.points.iter().copied())
             .message(format!(
                 "{p} and {n} {} ({from} to {to})",
                 faults.texts.join("; they ")
@@ -632,6 +637,21 @@ mod tests {
             "LAY-28:net /USB_HOST_DM|net /USB_HOST_DP",
         ];
         assert_eq!(sure, wanted);
+    }
+
+    // An editor points at the test point that the message names
+    #[test]
+    fn a_lone_test_point_is_related() {
+        let report = report_with(&Lay28, SHEET, &with_project(SHEET));
+        let aux = "LAY-28:net /USB_AUX_DM|net /USB_AUX_DP";
+        let finding = report
+            .candidates
+            .iter()
+            .find(|f| f.fingerprint_names() == aux)
+            .expect("the pair with the test point is a candidate");
+        assert!(finding.message.contains("TP1"), "{}", finding.message);
+        let related: Vec<String> = finding.related.iter().map(|s| s.to_string()).collect();
+        assert!(related.contains(&"part TP1".to_owned()), "{related:?}");
     }
 
     // The defaults are the limits that the analysis knows with their documents
