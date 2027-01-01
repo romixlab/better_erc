@@ -230,10 +230,32 @@ fn has_signal(cx: &Ctx, net: NetId, start: &[&str]) -> bool {
     })
 }
 
-/// The bus groups of the board, and for each MIPI link its lanes with their clock
+/// The clock of the bus with this net; of a differential one its positive line
+fn bus_clock(cx: &Ctx, net: NetId) -> Option<NetId> {
+    let mut all = cx.interfaces().interfaces.iter();
+    let own = all.find(|i| i.lines.iter().any(|l| l.net == net))?;
+    let clock = own.lines.iter().find(|l| {
+        let name = l.signal.trim_end_matches('+');
+        let name = name.trim_end_matches(|c: char| c.is_ascii_digit());
+        matches!(name, "CK" | "CLK")
+    });
+    clock.map(|l| l.net)
+}
+
+/// The bus groups of the board, and for each MIPI link its lanes with their clock. The clock of an SDRAM samples its
+/// data too, where it has no strobes.
 fn groups(cx: &Ctx) -> Vec<Group> {
     let fast = cx.fast_nets();
     let mut out = fast.groups.clone();
+    for group in &mut out {
+        let first = group.lines.first().copied();
+        let has_strobe = |net: NetId| has_signal(cx, net, &["DQS", "LDQS", "UDQS"]);
+        if group.link == Link::Ddr && group.clock.is_none() {
+            group.clock = first
+                .filter(|net| !has_strobe(*net))
+                .and_then(|net| bus_clock(cx, net));
+        }
+    }
     let links = cx.interfaces().interfaces.iter();
     for link in links.filter(|i| i.kind == InterfaceKind::Mipi) {
         let on = |net: NetId| link.lines.iter().any(|l| l.net == net);
@@ -515,7 +537,8 @@ fn wires<'a>(
 
 /// The lines of a group with the nets on both sides of the parts in series, each with whether it is the clock. A clock
 /// that also goes to a part without any of the data is not sent along with it, such as the one that an oscillator
-/// gives both ends of RMII, and is left out.
+/// gives both ends of RMII, and is left out. The clock of a DDR bus stays, also where it goes on to a
+/// memory with other bytes.
 fn lines_of(cx: &Ctx, group: &Group) -> Vec<(Line, bool)> {
     let fast = cx.fast_nets();
     let clocks = fast
@@ -539,7 +562,9 @@ fn lines_of(cx: &Ctx, group: &Group) -> Vec<(Line, bool)> {
         .flat_map(|(line, _)| ends(cx, &[line]))
         .collect();
     out.retain(|(line, is_clock)| {
-        !is_clock || ends(cx, &[line]).iter().all(|part| data.contains(part))
+        !is_clock
+            || group.link == Link::Ddr
+            || ends(cx, &[line]).iter().all(|part| data.contains(part))
     });
     out
 }
@@ -684,7 +709,15 @@ impl Check for Lay29 {
         let mut found: BTreeMap<(Option<usize>, &str, Level), Vec<Broken>> = BTreeMap::new();
         for bus in &buses {
             if let Some(broken) = broken(cx, board, bus) {
-                let key = (interface(bus), broken.rule.setting, broken.worst.level);
+                let setting = broken.rule.setting;
+                // Where the clock decides, the limit of all groups is the same part of a bit
+                let by_clock = matches!(broken.rule.bound, Bound::Clock { .. });
+                let limit = if by_clock && !is_set(cx, &META, setting) {
+                    BIT_PART
+                } else {
+                    setting
+                };
+                let key = (interface(bus), limit, broken.worst.level);
                 found.entry(key).or_default().push(broken);
             }
         }
@@ -711,6 +744,9 @@ mod tests {
                         net /M_DQ7|net /M_DQS_P";
     const QSPI: &str =
         "LAY-29:net /QSPI_IO0|net /QSPI_IO1|net /QSPI_IO2|net /QSPI_IO3|net /QSPI_SCK";
+    const SDRAM: &str = "LAY-29:net /SDRAM_A0|net /SDRAM_A1|net /SDRAM_A2|net /SDRAM_CLK|net /SDRAM_DQ0|\
+                         net /SDRAM_DQ1|net /SDRAM_DQ2|net /SDRAM_DQ3|net /SDRAM_DQ4|net /SDRAM_DQ5|net /SDRAM_DQ6|\
+                         net /SDRAM_DQ7|net /SDRAM_DQM";
     const TRANSMIT: &str = "LAY-29:net /RGMII_TXD0|net /RGMII_TXD1|net /RGMII_TXD2|net /RGMII_TXD3|net /RGMII_TX_CLK|\
                             net /RGMII_TX_CTL";
 
@@ -739,7 +775,8 @@ mod tests {
     // RGMII TXD3 is 40 mm longer, 235 ps, which breaks the timing of the bus. IO3 of the flash is 56 mm longer, the
     // address line A0 20 mm, DQ7 3 mm, and a MIPI lane 10 mm longer than its clock: past a guide, or past a tenth of a
     // bit at a top rate that the bus may not run at. The receive side of RGMII is right, and so is RMII: its clock
-    // comes from an oscillator, so its length does not matter.
+    // comes from an oscillator, so its length does not matter. The clock of the SDRAM is 100 mm longer than its other
+    // lines.
     #[test]
     fn the_timing_is_a_limit_and_a_guide_suggests() {
         let suggestion = Some(Severity::Suggestion);
@@ -749,6 +786,7 @@ mod tests {
             (BYTE, suggestion),
             (QSPI, suggestion),
             (TRANSMIT, Some(Severity::Error)),
+            (SDRAM, suggestion),
         ];
         let wanted = wanted.map(|(names, severity)| (names.to_owned(), severity));
         assert_eq!(levels(""), wanted);
@@ -764,6 +802,14 @@ mod tests {
         // 10 mm are 59 ps, and the clock of a MIPI link has two bits in each period
         assert_eq!(at("/CSI_CLK_P", "400M", CSI), None);
         assert_eq!(at("/CSI_CLK_P", "1000M", CSI), Some(Severity::Warning));
+    }
+
+    // 100 mm are 587 ps: a tenth of a bit at 170 Mbit/s. Without strobes the clock samples the data too, and both
+    // groups are one finding.
+    #[test]
+    fn the_clock_of_an_sdram_samples_its_data() {
+        assert_eq!(at("/SDRAM_CLK", "133M", SDRAM), None);
+        assert_eq!(at("/SDRAM_CLK", "200M", SDRAM), Some(Severity::Error));
     }
 
     // No tenth of a bit makes up for the guide of a DDR memory, whose inputs need far more of it

@@ -22,13 +22,13 @@ related:
 
 Versions 7 and 8 are read, from a directory, a zip, tar or gzipped tar archive, with members packed by `compress` too. Layers get their roles from the type and the order in the matrix. A step that repeats another one is a panel; the board is read once and a note tells the count.
 
-The reader states only what a job gives. Zones as drawn, courtyards, the fabrication drawing, the silkscreen of each part and library data are never stated, because the format does not have them or does not say which part a shape belongs to.
+The reader states only what a job gives. Zones as drawn, courtyards, the fabrication drawing and library data are never stated, because the format does not have them. The silkscreen is stated as a drawing of the board.
 
 A negative copper layer is the board inside its outline less the features, and its net is that of the pins and vias joined to it. Features that take copper away are taken from the areas drawn before them.
 
 Texts are read from lines that name the text they are a part of.
 
-Missing: the silkscreen as stated data. A job does not say which part a shape belongs to, and checks of the marks of a part would find none and say nothing.
+Missing: which part a shape of the silkscreen belongs to (`PartSilk`). The format does not say it, so LAY-6 and LIB-9 do not run on a job.
 
 Missing: pads and tracks that a later feature cuts. The board model has them only as a whole, so such a board does not state its copper.
 

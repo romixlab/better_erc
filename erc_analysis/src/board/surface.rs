@@ -11,6 +11,9 @@ use std::collections::BTreeSet;
 /// The rounding of a place on a slanted edge, nm
 const ROUNDING_NM: f64 = 1_500.0;
 
+/// A line closer to the direction of an edge than this cosine from its normal runs along the edge
+const ALONG_COSINE_MAX: f64 = 1e-3;
+
 /// How many corners a way is looked for among, at most
 const CORNERS_MAX: usize = 400;
 
@@ -41,6 +44,17 @@ pub struct Way {
     pub length: f64,
     /// The corners it turns at
     pub corners: Vec<Pt>,
+}
+
+/// What the search for a way round the cutouts comes to
+#[derive(Clone, Debug, PartialEq)]
+pub enum Round {
+    /// This way is short enough
+    Way(Way),
+    /// No way is
+    Far,
+    /// No short way was found, and not all corners were looked at
+    Unknown,
 }
 
 /// A corner that a way may turn at
@@ -147,8 +161,35 @@ impl Surface {
         right.count() % 2 == 1 && !self.holes.iter().any(|h| holds(h, at))
     }
 
-    /// Whether the straight line between two places on the board stays on it. An opening that the line crosses in
-    /// less than `slot` nm counts as closed.
+    /// Whether an opening is narrower than `slot` nm where a line along the unit vector `way` enters it: measured
+    /// straight across from the edge there, whatever the angle of the line
+    fn is_narrow(&self, at: Pt, way: (f64, f64), slot: f64) -> bool {
+        let here = self
+            .edges
+            .iter()
+            .filter(|e| e.distance_to(at) <= ROUNDING_NM);
+        here.filter_map(|e| {
+            let (x, y) = ((e.b.x - e.a.x) as f64, (e.b.y - e.a.y) as f64);
+            let length = x.hypot(y);
+            let normal = (y / length, -x / length);
+            let towards = normal.0 * way.0 + normal.1 * way.1;
+            let far = slot * towards.signum();
+            let end = |from: i64, share: f64| from + (share * far).round() as i64;
+            (length > 0.0 && towards.abs() > ALONG_COSINE_MAX)
+                .then(|| Segment::new(at, Pt::new(end(at.x, normal.0), end(at.y, normal.1))))
+        })
+        .any(|across| {
+            let around = across.bbox().grown(ROUNDING_NM as i64);
+            let near = self.edges.iter().filter(|e| e.bbox().touches(around));
+            near.flat_map(|e| meets(across, *e)).any(|share| {
+                let width = share * slot;
+                width > ROUNDING_NM && width < slot - ROUNDING_NM
+            })
+        })
+    }
+
+    /// Whether the straight line between two places on the board stays on it. An opening narrower than `slot` nm
+    /// counts as closed, and so does a wider one that the line crosses in less than that.
     pub fn open(&self, from: Pt, to: Pt, slot: f64) -> bool {
         let line = Segment::new(from, to);
         let length = distance(from, to);
@@ -168,32 +209,45 @@ impl Surface {
             let along = |a: i64, b: i64| a + ((b - a) as f64 * share).round() as i64;
             Pt::new(along(from.x, to.x), along(from.y, to.y))
         };
-        let mut off = 0.0;
+        // The stretches off the board, as shares of the line
+        let mut off: Vec<[f64; 2]> = Vec::new();
+        let mut is_off = false;
         for two in stops.windows(2) {
-            let piece = (two[1] - two[0]) * length;
-            if piece <= ROUNDING_NM {
+            if (two[1] - two[0]) * length <= ROUNDING_NM {
                 continue;
             }
             if self.has(at(two[0].midpoint(two[1]))) {
-                off = 0.0;
-            } else {
-                off += piece;
-                if off > ROUNDING_NM && off + ROUNDING_NM >= slot {
-                    return false;
-                }
+                is_off = false;
+                continue;
             }
+            match off.last_mut().filter(|_| is_off) {
+                Some(stretch) => stretch[1] = two[1],
+                None => off.push([two[0], two[1]]),
+            }
+            is_off = true;
         }
-        true
+        let way = (
+            (to.x - from.x) as f64 / length,
+            (to.y - from.y) as f64 / length,
+        );
+        !off.into_iter().any(|[start, end]| {
+            (end - start) * length + ROUNDING_NM >= slot
+                && !self.is_narrow(at(start), way, slot)
+                && !self.is_narrow(at(end), (-way.0, -way.1), slot)
+        })
     }
 
     /// The shortest way from one piece of copper to another that turns at a corner of a cutout, when it is shorter
-    /// than `within` nm. Openings that are crossed in less than `slot` nm count as closed. `None` also where there
-    /// are too many corners to look at. The way is one that is there: a still shorter one may be missed where the
-    /// nearest point of the copper cannot be reached straight from a corner.
-    pub fn way(&self, ends: [&End; 2], slot: f64, within: f64) -> Option<Way> {
+    /// than `within` nm. Openings count as closed as [`Surface::open`] says. Of very many corners only those nearest
+    /// to both ends are looked at. The way is one that is there: a still shorter one may be missed where the nearest
+    /// point of the copper cannot be reached straight from a corner.
+    pub fn way(&self, ends: [&End; 2], slot: f64, within: f64) -> Round {
         let mut corners = self.corners(ends, within);
-        if corners.len() > CORNERS_MAX {
-            return None;
+        let is_cut = corners.len() > CORNERS_MAX;
+        if is_cut {
+            let least = |c: &Corner| c.ends[0].0 + c.ends[1].0;
+            corners.sort_by(|a, b| least(a).total_cmp(&least(b)));
+            corners.truncate(CORNERS_MAX);
         }
         for c in &mut corners {
             let (gap, from) = c.ends[0];
@@ -224,14 +278,17 @@ impl Surface {
                 }
             }
         }
+        if last.is_none() {
+            return if is_cut { Round::Unknown } else { Round::Far };
+        }
         let mut turns = Vec::new();
-        let mut step = Some(last?);
+        let mut step = last;
         while let Some(i) = step {
             turns.push(corners[i].at);
             step = corners[i].before;
         }
         turns.reverse();
-        Some(Way {
+        Round::Way(Way {
             length: best,
             corners: turns,
         })
@@ -292,8 +349,8 @@ mod tests {
         Geom::Rect(pt_mm(from.0, from.1), pt_mm(to.0, to.1))
     }
 
-    /// The way between two places, mm
-    fn way(s: &Surface, from: (f64, f64), to: (f64, f64), slot: f64, within: f64) -> Option<f64> {
+    /// The way between two places
+    fn round(s: &Surface, from: (f64, f64), to: (f64, f64), slot: f64, within: f64) -> Round {
         let [a, b] = [from, to].map(|(x, y)| pt_mm(x, y));
         let from_a = |p: Pt| Some((distance(a, p), a));
         let from_b = |p: Pt| Some((distance(b, p), b));
@@ -307,8 +364,15 @@ mod tests {
                 nearest: &from_b,
             },
         ];
-        let found = s.way([&ends[0], &ends[1]], slot * NM_PER_MM, within * NM_PER_MM)?;
-        Some(found.length / NM_PER_MM)
+        s.way([&ends[0], &ends[1]], slot * NM_PER_MM, within * NM_PER_MM)
+    }
+
+    /// The length of the way between two places, mm
+    fn way(s: &Surface, from: (f64, f64), to: (f64, f64), slot: f64, within: f64) -> Option<f64> {
+        match round(s, from, to, slot, within) {
+            Round::Way(found) => Some(found.length / NM_PER_MM),
+            Round::Far | Round::Unknown => None,
+        }
     }
 
     #[test]
@@ -329,6 +393,42 @@ mod tests {
         // Over a notch in the edge
         let notched = board(vec![slot((18.0, -1.0), (22.0, 5.0))]);
         assert!(!notched.open(pt_mm(10.0, 2.0), pt_mm(30.0, 2.0), 1.0));
+    }
+
+    #[test]
+    fn a_slot_has_one_width_at_every_angle() {
+        // 0.8 mm wide, crossed at 45 degrees in 1.13 mm
+        let s = board(vec![slot((18.0, 10.0), (18.8, 30.0))]);
+        let open = |slot: f64| s.open(pt_mm(16.0, 18.0), pt_mm(20.8, 22.8), slot * NM_PER_MM);
+        assert!(open(1.0));
+        assert!(!open(0.7));
+        // A round hole of 3 mm stays as wide as it is where the line crosses it
+        let circle = Geom::Circle {
+            center: pt_mm(20.0, 20.0),
+            radius: 1_500_000,
+        };
+        let s = board(vec![circle]);
+        assert!(!s.open(pt_mm(15.0, 20.0), pt_mm(25.0, 20.0), 1_000_000.0));
+        assert!(!s.open(pt_mm(15.0, 21.0), pt_mm(25.0, 21.0), 1_000_000.0));
+    }
+
+    #[test]
+    fn many_holes_in_a_row() {
+        let row = |x: f64| {
+            (-8..=8).map(move |i| Geom::Circle {
+                center: pt_mm(x, 20.0 + 1.5 * f64::from(i)),
+                radius: 600_000,
+            })
+        };
+        // Through the gap beside the middle hole
+        let s = board(row(20.0).collect());
+        let found = way(&s, (18.0, 20.0), (22.0, 20.0), 1.0, 20.0);
+        assert!(found.is_some_and(|mm| mm < 4.6), "{found:?}");
+        // The ends of the long slot behind the holes are not among the corners that are looked at
+        let long = slot((19.0, 2.0), (21.0, 38.0));
+        let s = board(row(17.5).chain([long]).collect());
+        let found = round(&s, (15.0, 20.0), (25.0, 20.0), 1.0, 50.0);
+        assert_eq!(found, Round::Unknown);
     }
 
     #[test]

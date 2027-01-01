@@ -65,7 +65,7 @@ label / local I at 43.18,99.06 net /I
 label / local I at 127,105.41 net /I
 label / local J at 43.18,101.6 net /J
 label / local J at 152.4,105.41 net /J
-layout file lay-13_sliver_contacts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-13_sliver_contacts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /A class = Default @ sch lay-13_sliver_contacts.kicad_sch note "effective net class"
 net /A kind named
 net /B class = Default @ sch lay-13_sliver_contacts.kicad_sch note "effective net class"

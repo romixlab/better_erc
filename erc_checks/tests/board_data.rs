@@ -3,7 +3,7 @@
 
 use erc_checks::{Availability, Config, Ctx, Need, RunOptions, Status, registered, run_with};
 use erc_model::layout::{BoardData, Stated};
-use erc_model::{BoardId, Design, ImportOptions, MemFiles, Source};
+use erc_model::{BoardId, Design, DirFiles, ImportOptions, MemFiles, Source};
 
 const PLACEMENT: &str = "Ref,Val,Package,PosX,PosY,Rot,Side
 C1,100n,C_0402,10.0,-10.0,0.0,top
@@ -117,6 +117,25 @@ fn fiducials_of_a_placement_file_count_from_the_body() {
     );
 }
 
+// Three fiducials and R1 on top. On the bottom a through-hole header and a part whose package tells nothing (right);
+// with R2 there too, the bottom has an SMD part and no fiducial.
+#[test]
+fn only_smd_parts_of_a_placement_file_want_fiducials() {
+    let text = format!(
+        "{HEAD}FID1,,Fiducial_1mm,0,0,0,top\nFID2,,Fiducial_1mm,50,0,0,top\nFID3,,Fiducial_1mm,0,40,0,top\n\
+         R1,10k,R_0402_1005Metric,10,10,0,top\nJ1,IO,PinHeader_1x04_P2.54mm_Vertical,20,10,0,bottom\n\
+         U1,Module,MODULE-A,30,10,0,bottom\n"
+    );
+    let settings = [("LAY-8.assembly", "machine")];
+    assert!(messages("LAY-8", &text, &settings).is_empty());
+    let text = text + "R2,10k,R_0402_1005Metric,40,10,0,bottom\n";
+    let found = messages("LAY-8", &text, &settings);
+    let [message] = found.as_slice() else {
+        panic!("{found:?}");
+    };
+    assert!(message.contains("0 on the bottom"), "{message}");
+}
+
 // R1 to R4: 0402 parts side by side, 0.8 mm between their middles, so at most 0.3 mm between the bodies. R5 to R8: the
 // same with 1 mm (right, as they can be 0.5 mm apart).
 #[test]
@@ -202,6 +221,58 @@ fn every_kind_of_board_data_is_a_need() {
     assert!(Stated::all().has(BoardData::Library));
 }
 
+/// A job has the silkscreen and its texts, and does not say which part a shape belongs to
+#[test]
+fn an_odb_job_runs_the_checks_on_silk_but_not_those_on_the_silk_of_a_part() {
+    let fixtures = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../erc_import/tests/fixtures/exchange"
+    );
+    let files = DirFiles(fixtures.into());
+    let source = Source::new("split_planes.odb.zip", &files);
+    let registry = erc_import::Registry::default();
+    let read = registry.import(&source, &ImportOptions::default());
+    let ids = ["LAY-6", "LAY-7", "LAY-21", "LAY-23", "LIB-9"];
+    let checks: Vec<_> = registered()
+        .into_iter()
+        .filter(|c| ids.contains(&c.meta().id))
+        .collect();
+    let report = run_with(&checks, &read.unwrap().design, &RunOptions::default()).unwrap();
+    let ran: Vec<&str> = report
+        .checks
+        .iter()
+        .filter(|c| matches!(c.status, Status::Ran { .. }))
+        .map(|c| c.id.as_str())
+        .collect();
+    assert_eq!(ran, ["LAY-7", "LAY-21", "LAY-23"]);
+    let found: Vec<(&str, &str)> = report
+        .findings
+        .iter()
+        .chain(&report.candidates)
+        .map(|f| (f.check.as_str(), f.message.as_str()))
+        .collect();
+    // As on the KiCad board, but for whose silk it is. The lines of the text `X1` are on a pad of X5, and its middle,
+    // which is all that the KiCad board tells, is not.
+    assert_eq!(
+        found,
+        [
+            (
+                "LAY-21",
+                "the board's texts on silk, copper and mask have no revision and no date code"
+            ),
+            (
+                "LAY-23",
+                "designators nearer to another part than to their own: J2 (beside J1) and X1 (beside X5)"
+            ),
+            (
+                "LAY-23",
+                "silk on pads of J5 and X5: the fab clips it there, or it is printed where solder goes"
+            ),
+        ]
+    );
+    assert_eq!(report.findings.len(), 1, "the silk is a candidate");
+}
+
 /// The row of `docs/importers.md` for a check, from what it needs
 fn importers_row(check: &erc_checks::CheckMeta) -> String {
     let id = check.id;
@@ -214,15 +285,19 @@ fn importers_row(check: &erc_checks::CheckMeta) -> String {
             _ => None,
         })
         .collect();
-    let not_exchanged: Vec<&str> = [
+    let lacking = |kinds: &[(BoardData, &'static str)]| -> Vec<&'static str> {
+        let needed = kinds.iter().filter(|(d, _)| data.contains(d));
+        needed.map(|(_, what)| *what).collect()
+    };
+    let not_exchanged = lacking(&[
         (BoardData::Zones, "zone settings"),
-        (BoardData::ViaFill, "via filling"),
         (BoardData::Library, "library data"),
-        (BoardData::Texts, "texts"),
-    ]
-    .into_iter()
-    .filter_map(|(d, what)| data.contains(&d).then_some(what))
-    .collect();
+    ]);
+    let not_in_odb = lacking(&[
+        (BoardData::Fab, "fabrication drawing"),
+        (BoardData::Courtyard, "courtyards"),
+        (BoardData::PartSilk, "silkscreen of each part"),
+    ]);
     let positions_do = [
         Need::Layout,
         Need::PartClasses,
@@ -248,14 +323,19 @@ fn importers_row(check: &erc_checks::CheckMeta) -> String {
     } else {
         "with the schematic"
     };
-    let exchange = if !not_exchanged.is_empty() {
-        "no"
-    } else if of_the_sheet.iter().any(|n| has(*n)) {
-        "with the schematic"
-    } else {
-        "yes"
+    let exchange = |can_state: bool| {
+        if !can_state {
+            "no"
+        } else if of_the_sheet.iter().any(|n| has(*n)) {
+            "with the schematic"
+        } else {
+            "yes"
+        }
     };
-    let mut besides: Vec<String> = not_exchanged.into_iter().map(str::to_owned).collect();
+    let ipc2581 = exchange(not_exchanged.is_empty());
+    let odb = exchange(not_exchanged.is_empty() && not_in_odb.is_empty());
+    let lacks = not_exchanged.into_iter().chain(not_in_odb);
+    let mut besides: Vec<String> = lacks.map(str::to_owned).collect();
     if has(Need::Libraries) {
         besides.push("KiCad libraries".to_owned());
     }
@@ -268,7 +348,7 @@ fn importers_row(check: &erc_checks::CheckMeta) -> String {
     }));
     let (category, file) = (check.category.to_lowercase(), id.to_lowercase());
     format!(
-        "| [`{id}`](checks/{category}/{file}.md) | {placement} | {exchange} | {} |",
+        "| [`{id}`](checks/{category}/{file}.md) | {placement} | {ipc2581} | {odb} | {} |",
         besides.join(", ")
     )
 }

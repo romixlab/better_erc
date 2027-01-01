@@ -141,7 +141,11 @@ fn own_pins(
         })
         .collect();
     let named = |p: PinId, names: &[&str]| is_named(b.pin(p).function_text(), names);
-    let Some(names) = power.iter().copied().find(|n| all.iter().any(|p| named(*p, n))) else {
+    let Some(names) = power
+        .iter()
+        .copied()
+        .find(|n| all.iter().any(|p| named(*p, n)))
+    else {
         return all;
     };
     let is_pad = |p: PinId| cx.pins().what(p) == Some(PinUse::ExposedPad);
@@ -586,7 +590,9 @@ mod tests {
     fn names_of_the_power_stage() {
         let supply = |name: &str| {
             let tiers = super::POWER_SUPPLIES.iter();
-            tiers.copied().position(|names| super::is_named(name, names))
+            tiers
+                .copied()
+                .position(|names| super::is_named(name, names))
         };
         assert_eq!(supply("PVIN1"), Some(0));
         assert_eq!(supply("VIN"), Some(1));

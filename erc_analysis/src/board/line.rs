@@ -365,24 +365,38 @@ impl Way {
         self.paths.iter().map(begins).collect()
     }
 
-    /// The places along its tracks, each with its distance from another way
-    pub fn apart(&self, other: &Way) -> Vec<Apart> {
-        let tracks = |way: &Way| -> Vec<(LayerRole, f64, Pt)> {
-            let mut out = Vec::new();
-            for (path, start) in way.paths.iter().zip(way.starts()) {
-                for leg in &path.legs {
-                    if let Leg::Track { layer, places, .. } = leg {
-                        out.extend(
-                            places
-                                .iter()
-                                .map(|(along, at)| (*layer, start + along, *at)),
-                        );
-                    }
+    /// The places along its tracks, each with its layer and its distance from the start, nm
+    fn places(&self) -> Vec<(LayerRole, f64, Pt)> {
+        let mut out = Vec::new();
+        for (path, start) in self.paths.iter().zip(self.starts()) {
+            for leg in &path.legs {
+                if let Leg::Track { layer, places, .. } = leg {
+                    out.extend(
+                        places
+                            .iter()
+                            .map(|(along, at)| (*layer, start + along, *at)),
+                    );
                 }
             }
-            out
-        };
-        let theirs = tracks(other);
+        }
+        out
+    }
+
+    /// How far along another way its place is that lies beside the place `along` this one, nm: what one of the two is
+    /// longer by up to there is not in the way. `None` where one has no tracks.
+    pub fn beside(&self, along: f64, other: &Way) -> Option<f64> {
+        let own = self.places();
+        let off = |place: &(LayerRole, f64, Pt)| (place.1 - along).abs();
+        let (_, _, at) = own.iter().min_by(|a, b| off(a).total_cmp(&off(b)))?;
+        let theirs = other.places();
+        let gap = |place: &(LayerRole, f64, Pt)| distance(place.2, *at);
+        let nearest = theirs.iter().min_by(|a, b| gap(a).total_cmp(&gap(b)))?;
+        Some(nearest.1)
+    }
+
+    /// The places along its tracks, each with its distance from another way
+    pub fn apart(&self, other: &Way) -> Vec<Apart> {
+        let theirs = other.places();
         let nearest = |(layer, along, at): (LayerRole, f64, Pt)| Apart {
             along,
             at,
@@ -392,7 +406,7 @@ impl Way {
                 .map(|t| distance(t.2, at))
                 .fold(f64::INFINITY, f64::min),
         };
-        tracks(self).into_iter().map(nearest).collect()
+        self.places().into_iter().map(nearest).collect()
     }
 
     /// The layers between which its vias lead, the upper one first, sorted

@@ -47,7 +47,7 @@ layer 29 B.CrtYd user user B.Courtyard
 layer 31 F.CrtYd user user F.Courtyard
 layer 33 B.Fab user
 layer 35 F.Fab user
-layout file board_kicad9.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts tented-front yes tented-back yes
+layout file board_kicad9.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk tented-front yes tented-back yes
 pad J1 1 kind thru_hole shape rect at 140,100 rot 270 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /DATA2 func Pin_1 ptype passive
 pad J1 2 kind thru_hole shape oval at 137.46,100 rot 270 size 1.7,2.2 drill 1,1.5 layers *.Cu,*.Mask net GND func Pin_2 ptype passive mask 0.1 zone-connect 2
 pad NT1 1 kind smd shape circle at 149.646447,100.353553 rot 45 size 0.5,0.5 layers F.Cu net GND

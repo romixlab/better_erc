@@ -1018,6 +1018,18 @@ impl<'a> Ctx<'a> {
         self.board().view(self.variant)
     }
 
+    /// The boards that an exported file may be of: the variant checked, or the base design and every variant when none
+    /// is asked for
+    pub fn exported_views(&self) -> Vec<View<'a>> {
+        let b = self.board();
+        let mut views = vec![self.view()];
+        if self.variant.is_none() {
+            let all = (0..b.variants.len()).map(VariantId::from_index);
+            views.extend(all.map(|v| b.view(Some(v))));
+        }
+        views
+    }
+
     /// What the board has of `need`
     pub fn availability(&self, need: Need) -> Availability {
         Availability::of(need, self)

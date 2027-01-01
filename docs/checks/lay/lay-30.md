@@ -8,7 +8,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The connectors that a cable or a plug goes into, and the first protection part on each of their lines: a TVS or zener diode or an ESD array with a path to ground, a varistor, a gas tube or a spark gap. A line goes on behind a fuse, a ferrite bead, an inductor, a link or a resistor below 1 kΩ. The tracks between the contact, the protection part and the chips behind it.
+**Looks at.** The connectors that a cable or a plug goes into, and the first protection part on each of their lines: a TVS or zener diode or an ESD array with a path to ground, a varistor, a gas tube or a spark gap. A line goes on behind a fuse, a ferrite bead, an inductor, a link or a resistor below 1 kΩ, on the way with the least resistance from the contacts. A terminating resistor between two lines of the connector and a resistor that biases a line from a rail lead nowhere. The tracks between the contact, the protection part and the chips behind it.
 
 **What it catches.** A protection part that the track reaches after the protected part, that hangs on a branch of the line, or that is nearer to the protected part than to the connector. A long track from the connector to the protection part, or from that part to ground, is listed as a candidate.
 

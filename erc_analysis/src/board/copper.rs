@@ -75,7 +75,7 @@ impl Near {
 }
 
 impl Copper {
-    fn line(points: Vec<Pt>, radius: i64) -> Copper {
+    pub(super) fn line(points: Vec<Pt>, radius: i64) -> Copper {
         Copper {
             points,
             radius,

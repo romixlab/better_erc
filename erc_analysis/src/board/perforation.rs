@@ -21,7 +21,7 @@ const UNEVEN: f64 = 0.1;
 /// How much two holes of a row may differ in diameter, nm
 const ALIKE_NM: i64 = 10_000;
 
-/// How far the ends of a row may be from the cut edge of the board, as a multiple of the pitch
+/// How far past its last hole a row may run before it meets the cut edge of the board, as a multiple of the pitch
 const TO_EDGE: f64 = 2.0;
 
 /// Holes of one row, in order
@@ -118,8 +118,9 @@ fn rows(holes: &[Hole]) -> Vec<Vec<usize>> {
     out
 }
 
-/// The perforations of a board: rows of at least three small holes of one diameter, close together, whose two ends lie
-/// at a cut edge. Holes in a grid, such as those over a buzzer or a fan, are none.
+/// The perforations of a board: rows of at least three small holes of one diameter, close together, that lie along a
+/// cut edge, no farther from it than from each other, or run into one at both ends. A row farther inside is none.
+/// Holes in a grid, such as those over a buzzer or a fan, are none.
 pub fn perforations(layout: &Layout) -> Vec<Perforation> {
     let holes = holes(layout);
     let rows = rows(&holes);
@@ -143,19 +144,26 @@ pub fn perforations(layout: &Layout) -> Vec<Perforation> {
             }
         })
         .collect();
-    let is_at_edge = |at: Pt, reach: f64| {
-        let place = Copper::point(at);
-        edges
-            .iter()
-            .filter_map(|e| e.nearest(&place))
-            .any(|n| n.gap <= reach)
+    let meets = |line: &Copper, reach: f64| {
+        let mut near = edges.iter().filter_map(|e| e.nearest(line));
+        near.any(|n| n.gap <= reach)
+    };
+    // From the last hole on, away from the one at the other end
+    let runs_into = |end: Pt, from: Pt, pitch: f64| {
+        let share = TO_EDGE * pitch / distance(from, end);
+        let on = |from: i64, end: i64| end + ((end - from) as f64 * share).round() as i64;
+        let way = vec![end, Pt::new(on(from.x, end.x), on(from.y, end.y))];
+        meets(&Copper::line(way, 0), 0.0)
     };
     rows.iter()
         .filter(|row| !is_in_grid(row))
         .filter(|row| {
             let (first, last) = (holes[row[0]].at, holes[row[row.len() - 1]].at);
             let pitch = distance(first, last) / (row.len() - 1) as f64;
-            is_at_edge(first, TO_EDGE * pitch) && is_at_edge(last, TO_EDGE * pitch)
+            let is_at_edge = |end: Pt, from: Pt| {
+                meets(&Copper::point(end), pitch) || runs_into(end, from, pitch)
+            };
+            is_at_edge(first, last) && is_at_edge(last, first)
         })
         .map(|row| Perforation {
             holes: row.iter().map(|i| holes[*i].at).collect(),
@@ -211,12 +219,25 @@ mod tests {
         assert_eq!(perforations(&board(&holes)).len(), 1);
     }
 
+    // A tab between two slots, its holes 1 mm inside the edge of the board: the row runs into the slots
+    #[test]
+    fn a_row_between_two_slots() {
+        let mut layout = board(&[(10.0, 1.0), (10.8, 1.0), (11.6, 1.0)]);
+        for (from, to) in [(4.0, 9.2), (12.4, 18.0)] {
+            let slot = Geom::Rect(pt_mm(from, 0.5), pt_mm(to, 2.5));
+            layout.graphics.push(outline(slot));
+        }
+        assert_eq!(perforations(&layout).len(), 1);
+    }
+
     #[test]
     fn other_holes() {
         let none = |holes: &[(f64, f64)]| perforations(&board(holes)).is_empty();
         assert!(none(&[(10.0, 0.0), (10.8, 0.0)]), "two holes");
         assert!(none(&[(10.0, 10.0), (10.8, 10.0), (11.6, 10.0)]), "inside");
         assert!(none(&[(10.0, 0.5), (12.0, 0.5), (14.0, 0.5)]), "far apart");
+        let vents = [(10.0, 1.2), (10.8, 1.2), (11.6, 1.2)];
+        assert!(none(&vents), "along an edge and inside it");
         let grid: Vec<(f64, f64)> = (0..9)
             .map(|i| (10.0 + 0.8 * f64::from(i % 3), 0.8 * f64::from(i / 3)))
             .collect();
