@@ -60,7 +60,7 @@ const GIGABIT: &str =
     "TI SPRAAR7J, tables A-1 to A-7: no stubs on a pair; 3.6: a via stub below 15 mils";
 const USB2: &str = "TI SWCA124, 2.13";
 
-/// The largest resistor to a supply that ends a line and does not only hold its level, Ω
+/// The largest resistor that ends a line or stands in series with it; a larger one only holds its level, Ω
 const TERMINATION_OHMS_MAX: f64 = 330.0;
 
 /// How many pads may end the ways of a net for all of them to be compared
@@ -71,9 +71,10 @@ const ENDS_MAX: usize = 16;
 enum Stop {
     /// A chip, a connector or a part in series: the signal goes there
     End,
-    /// A test point, a part that is not fitted or a pull resistor: the signal has no business there
+    /// A test point, a part that is not fitted, or a large resistor to anywhere: the signal has no business there
     Hanging,
-    /// A protection or a capacitor to ground, which other checks place, or a part nothing is known of
+    /// A protection or a capacitor to ground, which other checks place, a resistor whose value does not read, or a part
+    /// nothing is known of
     Other,
 }
 
@@ -93,10 +94,10 @@ fn stop(cx: &Ctx, board: &BoardCopper, net: NetId, pad: PadId) -> Stop {
     for edge in cx.conduction().edges_at(net).filter(|e| e.part == part) {
         let to_power = cx.power().is_power_net(edge.far(net));
         match edge.element {
-            Element::Resistor(Some(ohms)) if to_power && ohms > TERMINATION_OHMS_MAX => {
+            Element::Resistor(Some(ohms)) if ohms > TERMINATION_OHMS_MAX => {
                 out = Stop::Hanging;
             }
-            Element::Resistor(_) => return Stop::End,
+            Element::Resistor(Some(_)) => return Stop::End,
             Element::Capacitor(_) | Element::Inductor | Element::Ferrite | Element::Short
                 if !to_power =>
             {
@@ -237,8 +238,8 @@ fn limit(cx: &Ctx, board: &BoardCopper, line: &FastLine, path: &Path) -> (f64, L
 }
 
 /// What a branch is for a fast net: the parts it leads to for nothing, or the second load at its end. `None` for one
-/// that says nothing: it reaches a pour or a part that other checks place, or it starts at the end of the way, where
-/// two lines share a pin.
+/// that says nothing: it reaches a pour or a part that other checks place, it comes back to the way, or it starts at
+/// the end of the way, where two lines share a pin.
 fn branch(
     cx: &Ctx,
     board: &BoardCopper,
@@ -252,7 +253,7 @@ fn branch(
         size.x.max(size.y) as f64 / 2.0
     };
     let at_end = branch.along <= half(path.from) || branch.along >= path.length - half(path.to);
-    if branch.poured || at_end {
+    if branch.poured || branch.meets_again || at_end {
         return None;
     }
     let mut parts = BTreeSet::new();
@@ -383,7 +384,7 @@ impl Check for Lay45 {
     }
 
     /// For each fast net the way from its driver to the farthest end, or the longest between two ends, and the longest
-    /// branch off it that is above the limit. A branch to a test point, a part that is not fitted, a pull resistor or
+    /// branch off it that is above the limit. A branch to a test point, a part that is not fitted, a large resistor or
     /// nothing is a finding; one to a second load of a clock or a pair is a candidate, and so is one that only the
     /// assumed rise time makes too long. The two lines of a pair are one finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -409,13 +410,14 @@ inventory::submit!(Registered(&Lay45));
 
 #[cfg(test)]
 mod tests {
-    use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
 
     const SCHEMATIC: &str = "lay-45_stubs";
 
     // A test point at the end of a branch of a pair and of a clock behind its series resistor, a part that is not fitted
-    // on a clock with a fast edge, a clock with a second load on a long branch, and a track to nothing. Right: a pair through the pad of its test point, a short branch to one, and
-    // a branch of the same length on a clock with a slow edge.
+    // on a clock with a fast edge, a clock with a second load on a long branch, one with a large resistor to another
+    // signal there, and a track to nothing. Right: a pair through the pad of its test point, a short branch to one, a
+    // branch of the same length on a clock with a slow edge, and /CLK_RING with a second way beside its line.
     #[test]
     fn branches_of_fast_nets() {
         let found = fingerprints(&super::Lay45, SCHEMATIC);
@@ -424,12 +426,21 @@ mod tests {
             [
                 "LAY-45:net /CLK_DEAD",
                 "LAY-45:net /CLK_DNP",
+                "LAY-45:net /CLK_PULL",
                 "LAY-45:net /CLK_SER_R",
                 "LAY-45:net /CLK_TWO",
                 "LAY-45:net /REF_N|net /REF_P"
             ],
             "{found:?}"
         );
+    }
+
+    // The resistor is no second load, which would be a candidate
+    #[test]
+    fn a_large_resistor_is_no_load() {
+        let report = report_with(&super::Lay45, SCHEMATIC, &with_project(SCHEMATIC));
+        let mut found = report.findings.iter().map(|f| f.fingerprint_names());
+        assert!(found.any(|f| f == "LAY-45:net /CLK_PULL"));
     }
 
     #[test]
