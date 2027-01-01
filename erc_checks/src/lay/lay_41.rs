@@ -67,27 +67,26 @@ impl Found {
         self.pieces.iter().map(|(_, p)| p.length).sum()
     }
 
-    /// The plane at whose edge the most of it runs: layer, and net or name
-    fn plane<'l>(&self, board: &BoardCopper<'l>) -> Option<(LayerRole, &'l str)> {
-        let mut lengths: BTreeMap<(LayerRole, &'l str), f64> = BTreeMap::new();
+    /// How much of it runs at the edge of each plane, by layer and net or name, nm
+    fn planes<'l>(&self, board: &BoardCopper<'l>) -> BTreeMap<(LayerRole, &'l str), f64> {
+        let mut out: BTreeMap<(LayerRole, &'l str), f64> = BTreeMap::new();
         for (_, piece) in &self.pieces {
-            *lengths.entry(plane_of(board, piece)).or_default() += piece.length;
+            *out.entry(plane_of(board, piece)).or_default() += piece.length;
         }
-        let longest = lengths.into_iter().max_by(|a, b| a.1.total_cmp(&b.1));
+        out
+    }
+
+    /// The plane at whose edge the most of it runs
+    fn plane<'l>(&self, board: &BoardCopper<'l>) -> Option<(LayerRole, &'l str)> {
+        let lengths = self.planes(board).into_iter();
+        let longest = lengths.max_by(|a, b| a.1.total_cmp(&b.1));
         longest.map(|(plane, _)| plane)
     }
 
-    /// The piece closest to the edge of a plane, with the layer of the track
-    fn closest(
-        &self,
-        board: &BoardCopper,
-        plane: (LayerRole, &str),
-    ) -> Option<&(LayerRole, AtEdge)> {
-        let at = self
-            .pieces
-            .iter()
-            .filter(|(_, p)| plane_of(board, p) == plane);
-        at.min_by(|a, b| a.1.off.total_cmp(&b.1.off))
+    /// The piece closest to the edge of its plane, with the layer of the track
+    fn closest(&self) -> Option<&(LayerRole, AtEdge)> {
+        let all = self.pieces.iter();
+        all.min_by(|a, b| a.1.off.total_cmp(&b.1.off))
     }
 }
 
@@ -163,29 +162,27 @@ impl Check for Lay41 {
             }
         }
         found
-            .into_iter()
-            .filter_map(|((_, plane), lines)| finding(cx, board, plane, lines))
+            .into_values()
+            .filter_map(|lines| finding(cx, board, lines))
             .collect()
     }
 }
 
-/// The finding on a net or on the lines of a pair or a bus at the edge of a plane
-fn finding(
-    cx: &Ctx,
-    board: &BoardCopper,
-    plane: (LayerRole, &str),
-    mut lines: Vec<Found>,
-) -> Option<Finding> {
+/// The finding on a net or on the lines of a pair or a bus that run most at the edge of one plane
+fn finding(cx: &Ctx, board: &BoardCopper, mut lines: Vec<Found>) -> Option<Finding> {
     let name = |line: &Found| cx.board().net(line.net).name.as_str();
     let names: Vec<&str> = lines.iter().map(name).collect();
     lines.sort_by(|a, b| b.length().total_cmp(&a.length()));
     let longest = lines.first()?;
-    let closest_of = |line: &Found| line.closest(board, plane).cloned();
     let (role, closest) = lines
         .iter()
-        .filter_map(closest_of)
+        .filter_map(Found::closest)
         .min_by(|a, b| a.1.off.total_cmp(&b.1.off))?;
-    let track = board.layers.iter().find(|l| l.role == role)?;
+    let track = board.layers.iter().find(|l| l.role == *role)?;
+    let mut planes: BTreeMap<(LayerRole, &str), f64> = BTreeMap::new();
+    for (plane, length) in lines.iter().flat_map(|l| l.planes(board)) {
+        *planes.entry(plane).or_default() += length;
+    }
     let u = cx.units();
     let mm = |nm: f64| u.len((nm / NM_PER_MM * 10.0).round() as i64 * 100_000);
     let limit = |name: &str| mm(cx.param(&META, name) * NM_PER_MM);
@@ -193,6 +190,11 @@ fn finding(
         ("run", "up to ")
     } else {
         ("runs", "")
+    };
+    let edge = if planes.len() > 1 {
+        "edges of the planes"
+    } else {
+        "edge of the plane"
     };
     let fast = cx.fast_nets().get(longest.net)?;
     let source = Provenance::Board {
@@ -211,20 +213,30 @@ fn finding(
         each.collect::<Vec<String>>().join(", ")
     };
     let lengths = listed(&|l| Some(l.length()));
-    let offs = listed(&|l| closest_of(l).map(|(_, piece)| piece.off));
+    let offs = listed(&|l| l.closest().map(|(_, piece)| piece.off));
+    let by_plane: Vec<String> = planes
+        .iter()
+        .filter_map(|((role, name), length)| {
+            let layer = board.layers.iter().find(|l| l.role == *role)?;
+            Some(format!("{name} on {layer} {}", mm(*length)))
+        })
+        .collect();
+    let mut out = cx.finding(&META);
+    if planes.len() > 1 {
+        out = out.fact("at each plane, all lines", by_plane.join(", "), source.clone());
+    }
     Some(
-        cx.finding(&META)
-            .nets(lines.iter().map(|l| l.net))
-            .related_nets(cx.board().net_by_name(plane.1))
+        out.nets(lines.iter().map(|l| l.net))
+            .related_nets(planes.keys().filter_map(|(_, name)| cx.board().net_by_name(name)))
             .message(format!(
-                "{} {verb} along the edge of the plane beside the track for {most}{}, closer than {}: the closest \
+                "{} {verb} along the {edge} beside the track for {most}{}, closer than {}: the closest \
                  place is on {track} at {}, {} from the edge of {} on {}",
                 and_list(&names),
                 mm(longest.length()),
                 limit("distance"),
                 u.xy(closest.at.x, closest.at.y),
                 mm(closest.off),
-                plane.1,
+                plane_of(board, closest).1,
                 closest.plane,
             ))
             .fact("fast", fast.reason(cx.board()), cx.fast_source(fast))
@@ -247,6 +259,8 @@ inventory::submit!(Registered(&Lay41));
 mod tests {
     use super::*;
     use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
+    use erc_model::layout::ZoneFill;
+    use erc_model::pt_mm;
 
     const SHEET: &str = "lay-41_plane_edge";
 
@@ -274,6 +288,31 @@ mod tests {
         let off = edge.facts.iter().find(|f| f.name == "from the edge");
         let off = off.unwrap().value.as_str();
         assert!(["0.9 mm", "1 mm", "1.1 mm"].contains(&off), "{off}");
+    }
+
+    // A strip of 3.3 V in the ground plane under 18 mm of the clock, which ends 0.8 mm beside it: the edge of the board
+    // is 1 mm away
+    #[test]
+    fn the_edges_of_two_planes() {
+        let mut design = crate::testing::design(SHEET);
+        let layout = design.boards[0].layout.as_mut().unwrap();
+        let ground = layout
+            .zones
+            .iter()
+            .find(|z| z.fills.iter().any(|f| &*f.layer.name == "In1.Cu"));
+        let mut strip = ground.unwrap().clone();
+        let corners = [(112.0, 100.5), (130.0, 100.5), (130.0, 102.3), (112.0, 102.3)];
+        strip.net_name = Some("/+3V3".to_owned());
+        strip.outline = corners.map(|(x, y)| pt_mm(x, y)).to_vec();
+        let on = strip.fills[0].layer.clone();
+        strip.fills = vec![ZoneFill::new(on, &strip.outline).unwrap()];
+        // The first pour over a place is the one that counts there
+        layout.zones.insert(0, strip);
+        let report = crate::run_with(&[&Lay41], &design, &with_project(SHEET)).unwrap();
+        let clock = |f: &&Finding| f.fingerprint_names() == "LAY-41:net /CLK_EDGE";
+        let message = &report.findings.iter().find(clock).unwrap().message;
+        assert!(message.contains("along the edges of the planes"), "{message}");
+        assert!(message.contains("from the edge of /+3V3"), "{message}");
     }
 
     // The clock and two data lines of a bus run 0.7 to 1.9 mm from the edge, the other two 5 mm and more

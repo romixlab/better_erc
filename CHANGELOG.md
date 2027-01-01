@@ -25,8 +25,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
 - LAY-27: a fast signal changes its reference plane with no via or capacitor near for the return current (LAY-27).
 - LAY-27 and LAY-41 report the lines of a bus once; LAY-27 lists missing capacitors as candidates (LAY-27, LAY-41).
+- LAY-27 counts short fan-outs at a pin and measures the way over two capacitors or vias (LAY-27).
+- LAY-41 names the edges of all planes a track runs along, and the closest of them (LAY-41).
 - LAY-41: a fast track that runs along the edge of its plane or beside a large opening (LAY-41).
 - LAY-5 also finds ground islands held by one via or none, and long narrow strips without one (LAY-5).
+- LAY-5 finds wide ground copper with all vias at one end, and never calls the largest piece hanging (LAY-5).
 - LAY-28: a differential pair whose lines differ in length or vias, run apart or have parts out of step (LAY-28).
 - LAY-29: bus lines that differ in length by more than RGMII, RMII, DDR, SD, QSPI or MIPI allows (LAY-29).
 - LAY-28 warns past the limit of the standard, only suggests past a layout guide, and groups the pairs of a port (LAY-28).

@@ -372,15 +372,59 @@ fn the_return_current_changes_planes() {
     assert_eq!(turn.holes, [(Hole::Via(0), pt_mm(30.0, 20.0))]);
     assert_eq!(copper.net_of_pour(0), Some(net(GND)));
     let places = [pt_mm(30.0, 20.0)];
-    let off = copper.nearest_joint(net(GND), [0, 1], &places).unwrap();
+    let off = copper.joined_within(net(GND), [0, 1], &places).unwrap();
     assert!(near(off, 3.041 * NM_PER_MM), "{off}");
-    assert!(copper.is_joined_near(net(GND), [0, 1], &places, reach));
-    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, 2.0 * NM_PER_MM));
     // No via of the net at all
     let (b, _, _) = through_two_grounds(|_| ());
     let copper = BoardCopper::of(&b);
-    assert_eq!(copper.nearest_joint(net(GND), [0, 1], &places), None);
-    assert!(!copper.is_joined_near(net(GND), [0, 1], &places, reach));
+    assert_eq!(copper.joined_within(net(GND), [0, 1], &places), None);
+}
+
+#[test]
+fn two_pours_joined_over_a_third() {
+    let mut b = board();
+    pad(&mut b, GND, 0, (5.0, 35.0));
+    for on in [0, 1, 3] {
+        plane(&mut b, GND, on, (0.0, 0.0), (60.0, 40.0));
+    }
+    // From the top to the inner plane 4 mm away, from there to the bottom 7 mm away
+    for (x, ends) in [(34.0, [0, 1]), (37.0, [1, 3])] {
+        via(&mut b, GND, (x, 20.0));
+        b.vias.last_mut().unwrap().layers = ends.map(layer).to_vec();
+    }
+    let copper = BoardCopper::of(&b);
+    let places = [pt_mm(30.0, 20.0)];
+    let off = copper.joined_within(net(GND), [0, 2], &places).unwrap();
+    assert!(near(off, 7.0 * NM_PER_MM), "{off}");
+}
+
+// From a pin over ground 2.5 mm to a via, along the bottom over 3.3 V, and back to the top at the other pin
+#[test]
+fn a_short_way_out_of_a_pin_counts() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 20.0));
+    let to = pad(&mut b, SIG, 0, (55.0, 20.0));
+    for (on, ends) in [(0, [5.0, 7.5]), (3, [7.5, 52.5]), (0, [52.5, 55.0])] {
+        track(&mut b, SIG, on, &ends.map(|x| (x, 20.0)));
+    }
+    via(&mut b, SIG, (7.5, 20.0));
+    via(&mut b, SIG, (52.5, 20.0));
+    for (own, on) in [(GND, 1), (3, 2)] {
+        plane(&mut b, own, on, (0.0, 0.0), (60.0, 19.0));
+        for (left, right) in [(0.0, 7.0), (8.0, 52.0), (53.0, 60.0)] {
+            plane(&mut b, own, on, (left, 19.0), (right, 40.0));
+        }
+    }
+    let copper = BoardCopper::of(&b);
+    let (shortest, reach) = (3.0 * NM_PER_MM, 5.0 * NM_PER_MM);
+    let turns = copper
+        .turns(&path(&copper, from, to), shortest, reach)
+        .unwrap();
+    let holes: Vec<Hole> = turns
+        .iter()
+        .flat_map(|t| t.holes.iter().map(|(hole, _)| *hole))
+        .collect();
+    assert_eq!(holes, [Hole::Via(0), Hole::Via(1)], "{turns:?}");
 }
 
 #[test]
