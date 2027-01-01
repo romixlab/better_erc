@@ -170,7 +170,7 @@ fn parts_with_their_side_and_angle() {
     assert_eq!((r1.lib_id.as_str(), r1.value.as_str()), ("R0402", "10k"));
     assert_eq!(r1.attrs.mount.as_deref(), Some("smd"));
     let fields: Vec<&str> = r1.fields.iter().map(|f| f.name.as_str()).collect();
-    assert_eq!(fields, ["Rating", "Part Name"]);
+    assert_eq!(fields, ["Part Name", "Rating"]);
     assert_eq!((u1.reference.as_str(), u1.side), ("U1", Side::Back));
     assert_eq!((u1.at, u1.rotation), (Pt::new(2 * INCH, -INCH), 270.0));
 
@@ -264,7 +264,8 @@ fn vias_with_their_span() {
     // An opening of the top mask over the first via
     job.add("smt/features", "$9 r24\nP 1.5 1.5 9 P 0 0\n");
     let board = job.layout();
-    let [through, blind] = &board.vias[..] else {
+    // In the order of their places
+    let [blind, through] = &board.vias[..] else {
         panic!("{:?}", board.vias);
     };
     assert_eq!((through.drill, through.size), (12 * MIL, 24 * MIL));
@@ -313,7 +314,8 @@ fn holes_of_the_board_and_slots() {
     );
     let board = job.layout();
     assert_eq!(board.vias.len(), 1);
-    let [plain, slot, oval] = &board.pads[3..] else {
+    // The holes of the board come before the parts, in the order of their places
+    let [plain, oval, slot, ..] = &board.pads[..] else {
         panic!("{:?}", board.pads);
     };
     assert_eq!(plain.kind, "np_thru_hole");
@@ -595,7 +597,7 @@ fn arcs_of_tracks_and_of_the_edge() {
     assert_eq!(arcs.len(), 3);
     assert!(near(arcs[0][1], 1.0, -3.0), "{arcs:?}");
     assert!(
-        near(arcs[1][1], 1.0, -0.5) && near(arcs[2][1], 1.0, -1.5),
+        near(arcs[1][1], 1.0, -1.5) && near(arcs[2][1], 1.0, -0.5),
         "{arcs:?}"
     );
     assert_eq!(board.outline().count(), 6);

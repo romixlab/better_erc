@@ -37,8 +37,8 @@ fn layout(imported: &Imported) -> &Layout {
 fn parts(layout: &Layout) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     for f in &layout.footprints {
-        // The format has no `:` in a name
-        let library = f.lib_id.replace(':', "_");
+        // A job has the name of the package without its library
+        let library = f.lib_id.rsplit(':').next().unwrap_or_default();
         let (of, turn) = (&f.reference, f.rotation);
         out.insert(format!(
             "{of}: {library}, {}, {:?} at {:?} turned {turn}",
@@ -51,7 +51,9 @@ fn parts(layout: &Layout) -> BTreeSet<String> {
                 "{name}: {} {shape} {size:?} turned {turn}",
                 pad.kind
             ));
-            out.insert(format!("{name}: net {:?}", pad.net_name));
+            let net = pad.net_name.as_deref();
+            let net = net.filter(|n| !n.starts_with("unconnected-("));
+            out.insert(format!("{name}: net {net:?}"));
             let layers = layout.layers.iter().map(|l| &l.layer);
             for layer in layers.filter(|l| pad.on(l.role)) {
                 out.insert(format!("{name}: on {}", layer.role.dumped()));
@@ -65,7 +67,8 @@ fn parts(layout: &Layout) -> BTreeSet<String> {
     out
 }
 
-/// The list of what is not the same. It is empty: the library's `:` is the only thing that the job has another way.
+/// The list of what is not the same. It is empty: the job leaves out the library of a footprint, and the net that
+/// KiCad makes up for a pin on none.
 #[test]
 fn parts_pads_and_vias_are_those_of_the_board() {
     let (board, job) = (kicad(), job());
