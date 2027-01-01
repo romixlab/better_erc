@@ -18,7 +18,7 @@
 
 **Example.** A 74LVC2G08 using one gate, the other gate's inputs flagged no-connect: they float, the unused gate toggles with noise and adds milliamps of supply current. A DRV8833 with its exposed pad flagged: it is the ground and thermal pad, the part overheats at a fraction of its rating. A SAM E70 on a board without USB, its VDDUTMII and VDDUTMIC flagged: the datasheet wants both connected even then.
 
-**How to check.** A flagged pin is a finding when the part data ties it to a net (ground pins, exposed pads), names it as the supply of other pins, or forbids to leave it open and the part has no pull inside. One finding per part and reason. A flagged pin that is connected all the same is `WIRE-7`; an open control input that another check reports (a mode pin, a chip select, a strap) is left to that check.
+**How to check.** A flagged pin is a finding when the part data ties it to a net (ground pins, exposed pads), names it as the supply of other pins, or forbids to leave it open and the part has no pull inside. One finding per part and reason. A flagged pin that is connected all the same is `WIRE-7`; an open control input that another check reports (a mode pin, a chip select, a strap) is left to that check. An open supply pin is also a part without power, `RAIL-1`: it is one finding here.
 
 **Fix.** Tie unused inputs to GND or VCC (the datasheet's recommendation), tie mode pins as specified, solder the pad to ground.
 

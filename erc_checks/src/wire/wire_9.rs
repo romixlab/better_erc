@@ -25,7 +25,7 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["RAIL-1"],
     params: &[],
 };
 
@@ -190,6 +190,13 @@ impl Check for Wire9 {
                     ))
                     .pins(ids);
                 for (pin, must) in pins {
+                    // `RAIL-1` says of an open supply pin that the part is not powered
+                    if let Some(net) = b.pin(pin).net {
+                        f = f.covers([
+                            Subject::Net(cx.board_id, net),
+                            Subject::Part(cx.board_id, part),
+                        ]);
+                    }
                     f = f.fact(
                         b.pin_name(pin),
                         format!("must be connected ({})", must.doc),
@@ -231,5 +238,21 @@ mod tests {
             crate::testing::fingerprints(&super::Wire9, "wire-9_unused_usb_supplies"),
             ["WIRE-9:part U1|pin U1.3|pin U1.4"]
         );
+    }
+
+    /// A flagged supply pin is open too: one finding, not one of `RAIL-1` beside it
+    #[test]
+    fn an_open_supply_is_one_finding() {
+        let rail_1 = crate::meta::check("RAIL-1").unwrap();
+        let design = crate::testing::design("wire-9_unused_usb_supplies");
+        let report =
+            crate::run_with(&[&super::Wire9, rail_1], &design, &Default::default()).unwrap();
+        let on_u1: Vec<(&str, &[String])> = report
+            .findings
+            .iter()
+            .filter(|f| f.fingerprint_names().contains("part U1"))
+            .map(|f| (f.check.as_str(), &f.also[..]))
+            .collect();
+        assert_eq!(on_u1, [("WIRE-9", &["RAIL-1".to_owned()][..])]);
     }
 }
