@@ -334,12 +334,14 @@ impl Judge<'_, '_> {
             if !seen.insert(magnet.part) {
                 continue;
             }
-            let found = self.or_note(q, self.copper.under(q.net, &cover, f.side));
+            let noisy: Vec<NetId> = stage.nodes.iter().copied().collect();
+            let found = self.or_note(q, self.copper.under(q.net, &cover, f.side, &noisy));
             let length: f64 = found.iter().map(|c| c.length).sum();
             let Some(first) = found.first().filter(|_| length > self.limit("under")) else {
                 continue;
             };
             let name = &b.part(magnet.part).designator;
+            let layers: Vec<String> = found.iter().map(|c| self.layer(c.layer)).collect();
             out.push(
                 cx.finding(&META)
                     .part(magnet.part)
@@ -351,7 +353,7 @@ impl Judge<'_, '_> {
                         b.net(q.net).name,
                         b.part(stage.part).designator,
                         self.len(length),
-                        self.layer(first.layer),
+                        and_list(&layers),
                         cx.units().xy(first.at.x, first.at.y)
                     ))
                     .fact(

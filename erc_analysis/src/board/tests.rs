@@ -816,7 +816,7 @@ fn under_a_part() {
         closed: false,
     };
     let copper = BoardCopper::of(&b);
-    let found = copper.under(net(SIG), &cover, Side::Back).unwrap();
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]).unwrap();
     let [close] = &found[..] else {
         panic!("{found:?}")
     };
@@ -824,8 +824,33 @@ fn under_a_part() {
     assert!((close.length / NM_PER_MM - 3.0).abs() < 0.5, "{close:?}");
     plane(&mut b, GND, 1, (0.0, 0.0), (60.0, 40.0));
     let copper = BoardCopper::of(&b);
-    let found = copper.under(net(SIG), &cover, Side::Back);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]);
     assert_eq!(found, Ok(Vec::new()));
+}
+
+#[test]
+fn under_a_part_with_a_pour_on_its_own_layer() {
+    // The part on the bottom over a pour there, the track on the top
+    let (mut b, _, _) = over(|_| ());
+    let cover = Copper {
+        points: vec![pt_mm(30.0, 15.0), pt_mm(30.0, 25.0)],
+        radius: mm(1.5),
+        closed: false,
+    };
+    pad(&mut b, GND, 3, (22.0, 28.0));
+    plane(&mut b, GND, 3, (20.0, 10.0), (40.0, 30.0));
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]);
+    assert_eq!(found, Ok(Vec::new()));
+    // A pour of the noisy net is no shield
+    let found = copper.under(net(SIG), &cover, Side::Back, &[net(GND)]);
+    assert_eq!(found.unwrap().len(), 1);
+    // Nor is the pour between the part and a track on its own layer
+    track(&mut b, SIG, 3, &[(5.0, 20.0), (55.0, 20.0)]);
+    let copper = BoardCopper::of(&b);
+    let found = copper.under(net(SIG), &cover, Side::Back, &[]).unwrap();
+    let on: Vec<LayerRole> = found.iter().map(|c| c.layer).collect();
+    assert_eq!(on, [layer(3).role], "{found:?}");
 }
 
 #[test]
