@@ -169,7 +169,9 @@ fn lone_line(cx: &Ctx, meta: &'static CheckMeta, net: NetId) -> Option<Finding> 
     let other_name = b.net(other).name.as_str();
     // Two halves in two styles are `NAME-2`, a shorted pair is `SHORT-12`, a rail is no line of the pair
     let named_apart = diff_half(other_name).is_some_and(|half| half.key() == own.key());
-    if other == net || cx.power().is_power_net(other) || named_apart {
+    // With a label as this partner on a half of another pair, it is a line that two pairs share
+    let shared = diff_half(other_name).is_some() && labelled_as_partner(cx, net, other);
+    if other == net || cx.power().is_power_net(other) || named_apart || shared {
         return None;
     }
     Some(
@@ -183,6 +185,16 @@ fn lone_line(cx: &Ctx, meta: &'static CheckMeta, net: NetId) -> Option<Finding> 
             .fix(format!("name {other_name} as the other half of {name}"))
             .build(),
     )
+}
+
+/// Whether a label on `other` states the other half of a pair that a label on `net` states, on the same sheet
+fn labelled_as_partner(cx: &Ctx, net: NetId, other: NetId) -> bool {
+    let halves = labelled_halves(cx, other);
+    labelled_halves(cx, net).iter().any(|(sheet, own)| {
+        halves
+            .iter()
+            .any(|(s, half)| s == sheet && half.base == own.base && half.half != own.half)
+    })
 }
 
 /// The pins of a part that are the other half of its bus pins on `net`; those have to be the half `own`
