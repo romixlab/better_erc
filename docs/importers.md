@@ -1,6 +1,6 @@
 # The importers
 
-better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, IPC-2581 and ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
+better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, IPC-2581 board files, ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
 
 ## Picking the importer for a file
 
@@ -57,9 +57,22 @@ The header row is the first row that names five of the known columns, and the se
 
 Altium, Allegro, Xpedition and KiCad all write both formats, and both state the copper, the layers and their order, the drills and the nets of a board. IPC-2581 is one XML file, alone or in a zip archive. An ODB++ job is a directory of text files in a zip, tar or gzipped tar archive.
 
-The two importers recognise their files by contents. Reading them is planned (IMP-23, IMP-24), and until then an import ends with an error that names the format and the feature.
+The two importers recognise their files by contents. Reading ODB++ is planned (IMP-24), and until then an import ends with an error that names the format and the feature.
 
-The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison starts by itself once an importer returns a board.
+An IPC-2581 file of revision A, B or C, or of the drafts before A, becomes a board with its layout:
+
+- **Layers.** The role of a layer comes from its function and its side, never from its name. The order of the copper comes from the stackup, else from the list of layers. Thickness, material and dielectric constant are kept where the file states them.
+- **Parts.** Position, rotation, side, package, mounting type and pins, and from the bill of material the value, the other characteristics as fields, "do not populate", and the approved part numbers as `Mpn1`, `Mfg1` and so on.
+- **Pads.** The file draws each layer on its own. What lies at one place on copper, mask and paste is one pad, with the hole there. Its number comes from the file, or from the pin of the package that lies on it. A shape that is no rectangle, oval or circle is kept as a pad of its own shape.
+- **Vias.** A plated hole without a pin is a via, with the copper layers it joins. Tenting comes from the openings in the mask, and plugging, filling and capping from the layers that the file has for them.
+- **Tracks, arcs and pours.** Lines and arcs on copper are tracks, filled areas are zones that are poured already. The settings of the zones are not in the file.
+- **Edge.** The profile of the board with its cutouts.
+
+Coordinates have y upwards in the file and downwards in the layout. Lengths are in millimetres, microns or inches, and each dictionary of shapes names its own unit. A file in another unit, or in none, is refused.
+
+`Layout::states` names only what the file gives: a copper layer, a mask or a stencil that is not exported is unknown, not empty. KiCad is the one exception, as it lists the layers it exports and leaves out the drawing of an empty one. Copper that is drawn as what is taken away is not read, and the fills then count as unknown. Each thing that is left out has an import note.
+
+The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison with ODB++ starts by itself once its importer returns a board.
 
 Archives are unpacked in memory by `erc_import::archive`, never on disk. The limits on the archive, on each file and on all files together count the bytes that come out, not the sizes the archive states. Links and names that point out of the archive are left out.
 

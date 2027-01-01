@@ -229,6 +229,34 @@ impl Piece {
         }
     }
 
+    /// Whether it covers a place
+    pub fn holds(&self, at: P) -> bool {
+        match self {
+            Piece::Line { ends: [a, b], width } => {
+                let along = b.minus(*a);
+                let length = along.x * along.x + along.y * along.y;
+                let share = if length > 0.0 {
+                    ((at.x - a.x) * along.x + (at.y - a.y) * along.y) / length
+                } else {
+                    0.0
+                };
+                let share = share.clamp(0.0, 1.0);
+                let foot = a.plus(P::new(along.x * share, along.y * share));
+                foot.distance(at) <= width / 2.0
+            }
+            // Pads and openings are areas; a curved line in one decides nothing
+            Piece::Arc { .. } => false,
+            Piece::Ring {
+                center,
+                radius,
+                width,
+            } => (center.distance(at) - radius).abs() <= width / 2.0,
+            Piece::Area { outer, holes } => {
+                ring::holds(outer, at) && !holes.iter().any(|h| ring::holds(h, at))
+            }
+        }
+    }
+
     /// The places that decide how far it reaches, its line width left out
     fn extent(&self) -> Vec<P> {
         match self {
@@ -263,6 +291,15 @@ impl Drawing {
         let place = place.of(self.place);
         let own = self.form.pieces();
         own.iter().map(|p| p.placed(place)).collect()
+    }
+
+    /// The middle of the drawing as `place` puts it: of a standard shape its own, else that of the box around it
+    pub fn middle(&self, place: Place) -> Option<P> {
+        if !matches!(self.form, Form::Drawn(_)) {
+            return Some(place.of(self.place).at);
+        }
+        let [low, high] = extent(&self.pieces(place))?;
+        Some(P::new((low.x + high.x) / 2.0, (low.y + high.y) / 2.0))
     }
 }
 

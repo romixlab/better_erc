@@ -113,6 +113,29 @@ fn twice_area(ring: &[Pt]) -> f64 {
     ring.iter().zip(next).map(turn).sum::<f64>().abs()
 }
 
+/// The area inside an outline, nm²
+pub(super) fn area(ring: &[P]) -> f64 {
+    // From a corner of its own, so that the products keep their digits
+    let Some(from) = ring.first() else {
+        return 0.0;
+    };
+    let next = ring.iter().cycle().skip(1);
+    let turn = |(a, b): (&P, &P)| {
+        let (a, b) = (a.minus(*from), b.minus(*from));
+        a.x * b.y - b.x * a.y
+    };
+    ring.iter().zip(next).map(turn).sum::<f64>().abs() / 2.0
+}
+
+/// Whether a place is inside an outline
+pub(super) fn holds(ring: &[P], at: P) -> bool {
+    let next = ring.iter().cycle().skip(1);
+    let right = |(a, b): &(&P, &P)| {
+        (a.y > at.y) != (b.y > at.y) && at.x < a.x + (at.y - a.y) / (b.y - a.y) * (b.x - a.x)
+    };
+    ring.iter().zip(next).filter(right).count() % 2 == 1
+}
+
 /// An outline whose holes are joined to it one after another, each by a slit without width
 struct Joined {
     corners: Vec<Pt>,
@@ -319,5 +342,16 @@ mod tests {
     fn outlines_without_an_inside_are_none() {
         assert_eq!(join(&[], &[]), None);
         assert_eq!(join(&[P::default(), P::new(1e6, 0.0)], &[]), None);
+    }
+
+    #[test]
+    fn inside_an_outline() {
+        let ring = square(5e6, 5e6, 1e6);
+        assert!((area(&ring) - 4e12).abs() < 1.0);
+        assert!(holds(&ring, P::new(5.9e6, 4.1e6)));
+        for outside in [P::new(6.1e6, 5e6), P::new(5e6, 3.9e6), P::new(3.9e6, 5e6)] {
+            assert!(!holds(&ring, outside), "{outside:?}");
+        }
+        assert_eq!(area(&[]), 0.0);
     }
 }

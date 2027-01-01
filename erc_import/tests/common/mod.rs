@@ -74,9 +74,35 @@ pub fn files(main: &str, others: &[&str]) -> MemFiles {
     f
 }
 
-/// The document element of an IPC-2581 file, with what stands before it
+/// A small IPC-2581 board: a part, a via and a pour
 const IPC2581: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
-<IPC-2581 revision="C" xmlns="http://webstds.ipc.org/2581"><Content/></IPC-2581>
+<IPC-2581 revision="C" xmlns="http://webstds.ipc.org/2581">
+<Content><StepRef name="small"/><DictionaryStandard units="MILLIMETER">
+<EntryStandard id="C1"><Circle diameter="0.8"/></EntryStandard>
+</DictionaryStandard></Content>
+<Ecad name="Design"><CadHeader units="MILLIMETER"/><CadData>
+<Layer name="TOP" layerFunction="CONDUCTOR" side="TOP" polarity="POSITIVE"/>
+<Layer name="BOT" layerFunction="CONDUCTOR" side="BOTTOM" polarity="POSITIVE"/>
+<Layer name="DR" layerFunction="DRILL" side="ALL" polarity="POSITIVE"><Span fromLayer="TOP" toLayer="BOT"/></Layer>
+<Step name="small">
+<Profile><Polygon><PolyBegin x="0" y="0"/><PolyStepSegment x="20" y="0"/><PolyStepSegment x="20" y="10"/>
+<PolyStepCurve x="0" y="0" centerX="10" centerY="5" clockwise="false"/></Polygon></Profile>
+<Package name="TP" type="OTHER"><Pin number="1" type="SURFACE"><Location x="0" y="0"/></Pin></Package>
+<Component refDes="TP1" packageRef="TP" layerRef="BOT" mountType="SMT"><Xform rotation="90" mirror="true"/><Location x="5" y="5"/></Component>
+<LayerFeature layerRef="TOP">
+<Set net="GND" padUsage="VIA"><Pad><Location x="8" y="5"/><StandardPrimitiveRef id="C1"/></Pad></Set>
+<Set net="GND"><Features><Contour><Polygon><PolyBegin x="6" y="3"/><PolyStepSegment x="10" y="3"/><PolyStepSegment x="10" y="7"/></Polygon>
+<Cutout><PolyBegin x="9" y="4"/><PolyStepSegment x="9.5" y="4"/><PolyStepSegment x="9.5" y="5"/></Cutout></Contour></Features></Set>
+</LayerFeature>
+<LayerFeature layerRef="BOT">
+<Set net="GND" padUsage="VIA"><Pad><Location x="8" y="5"/><StandardPrimitiveRef id="C1"/></Pad></Set>
+<Set net="GND"><Pad><Location x="5" y="5"/><RectCenter width="1" height="2"/><PinRef componentRef="TP1" pin="1"/></Pad>
+<Features><Line startX="5" startY="5" endX="8" endY="5"><LineDesc lineWidth="0.2" lineEnd="ROUND"/></Line></Features></Set>
+</LayerFeature>
+<LayerFeature layerRef="DR">
+<Set net="GND"><Hole name="H1" diameter="0.3" platingStatus="VIA" x="8" y="5"/></Set>
+</LayerFeature>
+</Step></CadData></Ecad></IPC-2581>
 "#;
 
 pub fn zipped(members: &[(&str, &[u8])]) -> Vec<u8> {

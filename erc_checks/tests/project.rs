@@ -296,10 +296,10 @@ fn an_exported_board_file_is_not_the_design_of_a_directory() {
     std::fs::write(dir.join("board.xml"), xml).unwrap();
     let registry = Registry::default();
     assert_eq!(pick_main(&registry, &dir).unwrap(), "board.xml");
-    // Until its importer is built the file is named with what will read it
+    // A file without a board in it is named with what is missing
     let refused = Project::open(&dir).err().unwrap().to_string();
     assert!(
-        refused.contains("IPC-2581") && refused.contains("IMP-23"),
+        refused.contains("board.xml") && refused.contains("IPC-2581 without a board"),
         "{refused}"
     );
     let sheet = sources().join("i2c-1_no_pull_ups.kicad_sch");

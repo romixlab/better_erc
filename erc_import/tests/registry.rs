@@ -88,22 +88,26 @@ fn scan_a_directory() {
 fn board_files_of_any_tool_are_recognised() {
     let reg = Registry::default();
     let wanted = [
-        ("board.xml", "ipc2581", "IPC-2581", "IMP-23"),
-        ("board_xml.zip", "ipc2581", "IPC-2581", "IMP-23"),
-        ("job.zip", "odb", "ODB++", "IMP-24"),
-        ("job.tgz", "odb", "ODB++", "IMP-24"),
+        ("board.xml", "ipc2581"),
+        ("board_xml.zip", "ipc2581"),
+        ("job.zip", "odb"),
+        ("job.tgz", "odb"),
     ];
-    for ((main, bytes), (name, importer, format, feature)) in
-        common::board_files().into_iter().zip(wanted)
-    {
+    for ((main, bytes), (name, importer)) in common::board_files().into_iter().zip(wanted) {
         assert_eq!(main, name);
         let files = MemFiles::default().with(main, bytes);
         let src = Source::new(main, &files);
         let (picked, confidence) = reg.pick(&src).unwrap();
         assert_eq!((picked.name(), confidence), (importer, Confidence::Yes));
-        let error = reg.import(&src, &ImportOptions::default()).unwrap_err();
-        let text = format!("{main}: a {format} file; its importer is not built yet ({feature})");
-        assert_eq!(error.to_string(), text);
+        let read = reg.import(&src, &ImportOptions::default());
+        if importer == "ipc2581" {
+            let design = read.unwrap().design;
+            let layout = design.boards[0].layout.as_ref().unwrap();
+            assert_eq!((layout.vias.len(), layout.footprints.len()), (1, 1), "{main}");
+        } else {
+            let text = format!("{main}: a ODB++ file; its importer is not built yet (IMP-24)");
+            assert_eq!(read.unwrap_err().to_string(), text);
+        }
     }
 }
 

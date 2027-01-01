@@ -31,6 +31,8 @@ pub(super) enum Treatment {
 pub(super) struct FileLayer<'d> {
     pub node: Node<'d>,
     pub layer: Layer,
+    /// The side it is on, for the layers without a role too
+    pub side: Option<Side>,
     /// What is drawn is taken away
     pub is_negative: bool,
     pub treatment: Option<Treatment>,
@@ -166,6 +168,12 @@ impl<'d> Layers<'d> {
         self.by_name.get(name).copied()
     }
 
+    /// Whether the stackup says how thick the sheets between the copper are
+    pub fn has_sheets(&self) -> bool {
+        let mut sheets = self.stackup.iter();
+        sheets.any(|l| l.role == StackupRole::Dielectric && l.thickness.is_some())
+    }
+
     /// The copper layers, from the top of the board down
     pub fn copper(&self) -> Vec<usize> {
         let mut out: Vec<usize> = (0..self.all.len())
@@ -173,6 +181,25 @@ impl<'d> Layers<'d> {
             .collect();
         out.sort_by_key(|i| self.all[*i].layer.role);
         out
+    }
+
+    /// The copper layers that a `Span` joins, the upper one first; `None` for one that names no copper, or for all
+    pub fn span(&self, node: Option<Node<'d>>) -> Option<[Depth; 2]> {
+        let span = node?;
+        let depth = |name: &str| {
+            let layer = self.find(span.attr(name)?)?;
+            self.all[layer].layer.role.depth()
+        };
+        let (from, to) = (depth("fromLayer")?, depth("toLayer")?);
+        Some([from.min(to), from.max(to)])
+    }
+
+    /// Whether a layer is for holes
+    pub fn is_drilled(&self, layer: usize) -> bool {
+        matches!(
+            function(self.all[layer].node).as_str(),
+            "DRILL" | "ROUT"
+        )
     }
 
     /// The layers of this role
@@ -272,6 +299,7 @@ fn file_layer(node: Node<'_>, depth: Option<Depth>) -> FileLayer<'_> {
     FileLayer {
         node,
         layer: Layer::new(node.attr("name").unwrap_or_default(), role),
+        side: side(node),
         is_negative: node
             .attr("polarity")
             .is_some_and(|p| p.eq_ignore_ascii_case("NEGATIVE")),
