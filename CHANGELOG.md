@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
 - An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
 - Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
+- A switch with all its contacts on one net is reported (SHORT-1).
 
 ### Changed
 
