@@ -43,8 +43,8 @@ impl Check for Dbg28 {
     }
 
     /// The clock and data lines that a programmer uses on a connector or test points, with the capacitors straight on
-    /// them, on either side of a series resistor; and the reset inputs that the part data wants without a capacitor
-    /// straight on the pin
+    /// them, on either side of a series resistor; and the reset inputs whose capacitor the part data wants behind a
+    /// resistor
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for part in programmable(cx) {
@@ -192,7 +192,7 @@ fn slow_line(cx: &Ctx, pin: PinId) -> Option<Finding> {
     )
 }
 
-/// The reset inputs with a capacitor straight on the pin that the part data wants elsewhere or nowhere
+/// The reset inputs with a capacitor straight on the pin that the part data wants behind a resistor
 fn slow_resets(cx: &Ctx) -> Vec<Finding> {
     let b = cx.board();
     let mut out = Vec::new();
@@ -201,9 +201,9 @@ fn slow_resets(cx: &Ctx) -> Vec<Finding> {
             continue;
         }
         for data in &entry.data.pins {
-            let Some(rule) = data.reset_capacitor else {
+            if data.reset_capacitor != Some(ResetCapacitor::BehindResistor) {
                 continue;
-            };
+            }
             for pin in named_pins(cx.view(), *part, &data.names) {
                 let Some(net) = b.pin(pin).net.filter(|n| !cx.power().is_power_net(*n)) else {
                     continue;
@@ -212,42 +212,28 @@ fn slow_resets(cx: &Ctx) -> Vec<Finding> {
                 if farads <= cx.param(&META, "capacitance_max") {
                     continue;
                 }
-                let (severity, wanted, effect, fix) = match rule {
-                    ResetCapacitor::BehindResistor => (
-                        Severity::Error,
-                        "behind a series resistor",
-                        "the programmer cannot move the pin fast enough to connect",
-                        "470 Ω to 1 kΩ between the pin, with the programming header on its side, and the capacitor with the button or supervisor",
-                    ),
-                    ResetCapacitor::None => (
-                        Severity::Warning,
-                        "none",
-                        "the edge of the reset becomes slower than the input takes",
-                        "no capacitor on the pin: a supervisor or a Schmitt trigger gives a clean edge",
-                    ),
-                };
                 out.push(
                     cx.finding(&META)
                         .pin(pin)
                         .related_parts(parts.iter().copied())
                         .related_nets([net])
-                        .severity(severity)
+                        .severity(Severity::Error)
                         .message(format!(
-                            "{} ({}) straight on {}: {effect}",
+                            "{} ({}) straight on {}: the programmer cannot move the pin fast enough to connect",
                             designators(cx, parts.iter().copied()),
                             format_si(farads, Unit::Farad),
                             pin_list(cx, &[pin]),
                         ))
                         .fact(
                             "capacitor on the reset pin",
-                            format!("{wanted} ({})", data.doc),
+                            format!("behind a series resistor ({})", data.doc),
                             Provenance::PartDb {
                                 file: entry.file.clone(),
                                 entry: entry.entry.clone(),
                             },
                         )
                         .input("capacitance", farads)
-                        .fix(fix)
+                        .fix("470 Ω to 1 kΩ between the pin, with the programming header on its side, and the capacitor with the button or supervisor")
                         .build(),
                 );
             }

@@ -11,7 +11,7 @@
 
 **Example.** A filter capacitor of 100 nF on MCLR copied from a reset circuit, without the series resistor. The programmer does not find the part on any board.
 
-**How to check.** Add up the capacitors from the line to any supply or ground, and report more than the setting `capacitance_max` (100 pF, a limit of this check and not of a maker). Capacitors without a readable value are left out. TDI and TDO count only where one connector carries the whole JTAG port. Lines that no connector and no test point takes out are not programming lines on this board. A reset pin is judged only where the part data says that the capacitor belongs behind a resistor (an error) or that none is allowed (a warning); `CLK-6` and `CLK-7` report a missing one.
+**How to check.** Add up the capacitors from the line to any supply or ground, and report more than the setting `capacitance_max` (100 pF, a limit of this check and not of a maker). Capacitors without a readable value are left out. TDI and TDO count only where one connector carries the whole JTAG port. Lines that no connector and no test point takes out are not programming lines on this board. A reset pin is judged only where the part data says that the capacitor belongs behind a resistor, and is then an error. `IO-19` judges a reset input that is too slow for its datasheet, and `CLK-6` and `CLK-7` report a missing capacitor.
 
 **Fix.** Remove the capacitor. Against ringing use 22 to 100 Ω in series (`DBG-2`), against discharges an ESD array of a few pF. Put 470 Ω to 1 kΩ between MCLR and its capacitor, with the programming header on the side of the pin.
 
