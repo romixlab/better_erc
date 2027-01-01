@@ -24,7 +24,8 @@ const RGMII: &str = "RGMII timing, 1.2 ns of setup and hold at the sender and 1 
 const SD: &str = "SD Physical Layer Specification 9.10, SDR104 at 208 MHz";
 const EMMC: &str = "JEDEC JESD84-B51, HS400 at 200 MHz with two bits for each clock";
 const XSPI: &str = "JEDEC JESD251, 200 MHz with two bits for each clock";
-const SDRAM: &str = "the fastest SDRAM with a single data rate, 200 MHz, such as ISSI IS42S16400J-5";
+const SDRAM: &str =
+    "the fastest SDRAM with a single data rate, 200 MHz, such as ISSI IS42S16400J-5";
 const RMII: &str = "RMII specification, a reference clock of 50 MHz";
 const GMII: &str = "IEEE 802.3, clause 35, a GMII clock of 125 MHz";
 const DPHY: &str = "MIPI D-PHY 1.2, 2.5 Gbit/s for each lane";
@@ -203,13 +204,14 @@ fn stated_rate(cx: &Ctx, group: &Group) -> Option<Stated> {
         fast.is_some_and(|f| f.role == Role::Clock)
     };
     let others = own.iter().flat_map(|i| &i.lines).map(|l| l.net);
-    let clocks = group.clock.into_iter().chain(others.filter(|n| is_clock(*n)));
+    let clocks = group
+        .clock
+        .into_iter()
+        .chain(others.filter(|n| is_clock(*n)));
     let clock = clocks.filter_map(speed).reduce(faster)?;
     let is_double = match group.link {
         Link::Mipi => true,
-        Link::Ddr => {
-            is_byte(&signal(cx, first)) && has_signal(cx, first, &["DQS", "LDQS", "UDQS"])
-        }
+        Link::Ddr => is_byte(&signal(cx, first)) && has_signal(cx, first, &["DQS", "LDQS", "UDQS"]),
         _ => false,
     };
     Some(Stated {
@@ -336,7 +338,13 @@ fn rules(cx: &Ctx, group: &Group, wires: &[Wire]) -> Vec<Rule> {
         }
         Link::Qspi => vec![rule("qspi", source, clocked(400e6, XSPI), all(), warning)],
         Link::Rmii => vec![rule("rmii", source, fixed(50e6, RMII), all(), warning)],
-        Link::Mipi => vec![rule("mipi", Some(MIPI), clocked(2.5e9, DPHY), all(), warning)],
+        Link::Mipi => vec![rule(
+            "mipi",
+            Some(MIPI),
+            clocked(2.5e9, DPHY),
+            all(),
+            warning,
+        )],
         _ => Vec::new(),
     }
 }
@@ -451,7 +459,10 @@ impl Rule {
             (Bound::Timing(limit), _) if level == Level::Limit => {
                 let text = format!("{:.0} ps", limit.value);
                 let fact = ("limit", text.clone(), sheet(limit.source));
-                (format!("the {text} that its timing leaves the board"), vec![fact])
+                (
+                    format!("the {text} that its timing leaves the board"),
+                    vec![fact],
+                )
             }
             (Bound::Clock { .. }, Some(stated)) => (of_bit(stated.rate), vec![by_project(stated)]),
             (Bound::Guide, Some(stated)) if level == Level::Limit => {
@@ -460,7 +471,11 @@ impl Rule {
             (Bound::Clock { fixed, top }, None) => {
                 let name = if fixed { "rate" } else { "top rate" };
                 let fact = (name, mbit(top.value), sheet(top.source));
-                let at = if fixed { "" } else { " at the top rate of the bus" };
+                let at = if fixed {
+                    ""
+                } else {
+                    " at the top rate of the bus"
+                };
                 (format!("{}{at}", of_bit(top.value)), vec![fact])
             }
             _ if self.source.is_some() => {
@@ -694,7 +709,8 @@ mod tests {
     const ADDRESS: &str = "LAY-29:net /M_A0|net /M_A1|net /M_A2|net /M_CK_P";
     const BYTE: &str = "LAY-29:net /M_DM|net /M_DQ0|net /M_DQ1|net /M_DQ2|net /M_DQ3|net /M_DQ4|net /M_DQ5|net /M_DQ6|\
                         net /M_DQ7|net /M_DQS_P";
-    const QSPI: &str = "LAY-29:net /QSPI_IO0|net /QSPI_IO1|net /QSPI_IO2|net /QSPI_IO3|net /QSPI_SCK";
+    const QSPI: &str =
+        "LAY-29:net /QSPI_IO0|net /QSPI_IO1|net /QSPI_IO2|net /QSPI_IO3|net /QSPI_SCK";
     const TRANSMIT: &str = "LAY-29:net /RGMII_TXD0|net /RGMII_TXD1|net /RGMII_TXD2|net /RGMII_TXD3|net /RGMII_TX_CLK|\
                             net /RGMII_TX_CTL";
 

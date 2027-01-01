@@ -28,7 +28,8 @@ const USB20: &str = "USB 2.0 specification, 7.1.3 Cable Skew and table 7-12, TSK
 const SATA30: &str = "Serial ATA Revision 3.0, table 31, TX Differential Skew";
 const HDMI: &str = "HDMI limit for a source, 0.15 bit times, as in TI TMDS181, switching characteristics, tSK_INTRA";
 const HDMI_IN: &str = "TI TMDS181, switching characteristics, tRX_INTRA, for an HDMI input";
-const DP: &str = "DisplayPort limit, as in the TI DisplayPort Design Guide, April 2009, on intra-pair skew";
+const DP: &str =
+    "DisplayPort limit, as in the TI DisplayPort Design Guide, April 2009, on intra-pair skew";
 const SGMII: &str = "TI SNLS663A, DP83TC814R-Q1, layout guidelines, SGMII";
 
 /// The most that an HDMI source may put between the two lines of a pair, in bit times
@@ -329,7 +330,10 @@ impl Port {
         }
         let mut all = cx.interfaces().interfaces.iter();
         all.position(|i| i.lines.iter().any(|l| lines[0].nets.contains(&l.net)))
-            .map_or_else(|| Port::Ends(ends.iter().copied().collect()), Port::Interface)
+            .map_or_else(
+                || Port::Ends(ends.iter().copied().collect()),
+                Port::Interface,
+            )
     }
 }
 
@@ -405,13 +409,25 @@ impl Pair<'_> {
             .filter(|s| !set && more.least_ps().is_some_and(|ps| ps > s.value));
         let link = self.link.name();
         let (level, allowed) = if set {
-            (Level::Limit, format!("more than the {} for {link}", length(cx, limit)))
+            (
+                Level::Limit,
+                format!("more than the {} for {link}", length(cx, limit)),
+            )
         } else if let Some(standard) = past {
-            (Level::Limit, format!("more than the {:.0} ps for {link}", standard.value))
+            (
+                Level::Limit,
+                format!("more than the {:.0} ps for {link}", standard.value),
+            )
         } else if name == OTHER {
-            (Level::Candidate, "without a known limit for this link".to_owned())
+            (
+                Level::Candidate,
+                "without a known limit for this link".to_owned(),
+            )
         } else {
-            let text = format!("more than the {} of the layout guide for {link}", length(cx, limit));
+            let text = format!(
+                "more than the {} of the layout guide for {link}",
+                length(cx, limit)
+            );
             (Level::Guide, text)
         };
         self.raise(out, level);
@@ -704,9 +720,7 @@ impl Check for Lay28 {
                 .collect();
             found.sort_by(|(a, x), (b, y)| {
                 let nm = |pair: &Pair| pair.difference().least_nm().unwrap_or(0.0);
-                y.level
-                    .cmp(&x.level)
-                    .then(nm(b).total_cmp(&nm(a)))
+                y.level.cmp(&x.level).then(nm(b).total_cmp(&nm(a)))
             });
             out.extend(finding(cx, &found));
         }
@@ -848,7 +862,9 @@ mod tests {
             Link::DisplayPort,
             Link::Sgmii,
         ] {
-            let limit = standard(link, None, false).expect("the link has a limit").value;
+            let limit = standard(link, None, false)
+                .expect("the link has a limit")
+                .value;
             let guide = META.param(setting(link)).expect("a setting").default;
             assert!(limit > guide * SLOWEST, "{link:?}: {limit} ps");
         }
