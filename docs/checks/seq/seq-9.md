@@ -24,7 +24,7 @@
 
 **Fix.** A load switch with quick output discharge, a discharge FET driven by the inverted enable, or a resistor sized for the needed time; a long enough off time in firmware.
 
-**References.** SD Physical Layer Simplified Specification 9.10 §6.4.1.3 and §6.4.1.5 (below 0.5 V for at least 1 ms); SCPS201F table 7-2 (TCA9535); SLVA883 §3.3 (quick output discharge); TPS22918 §8.3.2 (QOD).
+**References.** SD Physical Layer Simplified Specification 9.10 §6.4.1.3 and §6.4.1.5 (below 0.5 V for at least 1 ms); SCPS201F table 7-2 (TCA9535); SPRAD21J §6.1.1 (every AM62x supply below 300 mV before one rises again); SLVA883 §3.3 (quick output discharge); TPS22918 §8.3.2 (QOD).
 
 <!-- berc:generated (written by `just book`) -->
 

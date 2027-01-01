@@ -26,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Controllers on a fixed battery that nothing can restart are listed (BAT-8).
 - Part entries state the hysteresis of lockouts and enables, and the injection current of inputs (BAT-6, PIN-16, BKF-9).
 - The project file states the resistance of what feeds a net with `source_resistance` (CFG-2).
+- The supplies of the AM62x are checked for a discharge below 300 mV (SEQ-9).
 
 ### Fixed
 

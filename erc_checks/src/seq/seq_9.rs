@@ -519,4 +519,12 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn supplies_of_a_processor() {
+        // The AM62x asks for less than 300 mV on every supply: Q1 leaves the charge on the 3.3 V of U1. Right: Q2 with
+        // 1 kΩ to ground, 24 ms for U2
+        let found = crate::testing::fingerprints(&super::Seq9, "seq-9_processor_supplies");
+        assert_eq!(found, ["SEQ-9:net +3V3_A|part Q1"], "{found:?}");
+    }
 }
