@@ -4,6 +4,7 @@ mod diode_source;
 mod rate_1;
 mod rate_10;
 mod rate_11;
+mod rate_11_drop;
 pub(crate) mod rate_11_supply;
 mod rate_12;
 mod rate_13;

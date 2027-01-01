@@ -10,6 +10,7 @@ class = "load switch"
 vin = { min = 3.0, max = 5.5, doc = "DS41186 p. 4" }
 vin_abs_max = { max = 6.0, doc = "DS41186 p. 4" }
 iout_max = { max = 2.1, doc = "DS41186 p. 4" }
+on_resistance = { max = 0.135, typ = 0.065, doc = "DS41186 p. 5, -40 °C to 85 °C" }
 ambient_range = { min = -40.0, max = 85.0, doc = "DS41186 p. 4" }
 
 [part.current_limit]

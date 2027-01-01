@@ -240,6 +240,9 @@ pub struct PinData {
     /// The highest voltage of the recommended operating range
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub operating_max: Option<Level>,
+    /// The lowest voltage of the recommended operating range, for a supply pin
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operating_min: Option<Level>,
     /// Lowest input voltage guaranteed to read high
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vih: Option<Level>,

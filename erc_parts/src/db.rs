@@ -542,6 +542,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the largest input offset voltage of an op-amp, as a magnitude",
     ),
     key(
+        "on_resistance",
+        "Ω",
+        Bound::Max,
+        "the highest resistance of a load switch between its input and its output, over temperature",
+    ),
+    key(
         "on_time_min",
         "s",
         Bound::Any,

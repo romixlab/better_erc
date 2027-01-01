@@ -1,6 +1,9 @@
 [docs]
 SPRAD21J = "Texas Instruments AM62x, AM62Ax, AM62D-Q1 and AM62Px hardware design considerations, SPRAD21J, October 2026"
 SPRSP58D = "Texas Instruments AM625, AM625-Q1, AM623, AM620-Q1 data sheet, SPRSP58D, December 2026"
+SPRSP77F = "Texas Instruments AM62A7, AM62A7-Q1, AM62A3, AM62A3-Q1, AM62A1-Q1 data sheet, SPRSP77F, November 2026"
+SPRSP89F = "Texas Instruments AM62P, AM62P-Q1 data sheet, SPRSP89F, November 2026"
+SPRSPB5A = "Texas Instruments AM62D-Q1 data sheet, SPRSPB5A, May 2025"
 
 [[part]]
 name = "AM62x, AM62Ax, AM62D-Q1, AM62Px"
@@ -34,3 +37,10 @@ pins = ["VDDA_CORE_CSIRX0", "VDDA_1P8_CSIRX0"]
 signals = ["CSI0_RXCLKN", "CSI0_RXCLKP", "CSI0_RXN0", "CSI0_RXP0"]
 to = "supply_or_ground"
 doc = "SPRSP58D table 5-74 p. 86"
+
+[[part.pin]]
+names = ["VPP"]
+abs_max = { volts = 1.98 }
+operating_max = { volts = 1.89 }
+operating_min = { volts = 1.71 }
+doc = "SPRSP58D, SPRSP77F, SPRSP89F and SPRSPB5A sections 6.1 and 6.9.1, while the eFuses are programmed"

@@ -1,0 +1,18 @@
+[nets."+1V8"]
+voltage = { nominal = 1.8, min = 1.75, max = 1.85 }
+
+[nets."+5V"]
+voltage = { nominal = 5.0, min = 4.75, max = 5.25 }
+
+[nets."/VPP_1"]
+current = "400 mA"
+
+[nets."/VPP_2"]
+current = "400 mA"
+
+[nets."/VPP_5"]
+voltage = 1.8
+current = "400 mA"
+
+[nets."/VDD_LOGIC"]
+current = "2 A"

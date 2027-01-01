@@ -2,6 +2,7 @@
 //! limits the part database states for the supply pins on it. `RATE-12` takes the regulators ([`is_regulator`]),
 //! `RATE-11` every other part, so no part is reported by both. `PIN-9` reads the absolute maximums here.
 
+use super::rate_11_drop::Drop;
 use crate::component::SAME_REL;
 use crate::meta::{CheckMeta, Severity};
 use crate::{Ctx, Finding};
@@ -79,7 +80,7 @@ pub(crate) fn pin_limits(cx: &Ctx, pin: PinId) -> Limits {
     let Some(model) = cx.pins().get(pin) else {
         return Limits::default();
     };
-    if model.operating_max.is_none() && model.abs_max.is_none() {
+    if model.operating_max.is_none() && model.operating_min.is_none() && model.abs_max.is_none() {
         return part_limits(cx, pin);
     }
     let supply = model
@@ -96,7 +97,7 @@ pub(crate) fn pin_limits(cx: &Ctx, pin: PinId) -> Limits {
         })
     };
     Limits {
-        min: None,
+        min: limit(model.operating_min.as_ref()),
         operating_max: limit(model.operating_max.as_ref()),
         abs_max: limit(model.abs_max.as_ref()),
     }
@@ -166,8 +167,10 @@ pub(crate) struct Supply {
     net: NetId,
     /// The net of the part's ground when it is a rail
     ground: Option<NetId>,
-    /// The voltage across the part
+    /// The voltage across the part, the lowest one behind what is lost on the way
     volts: Span,
+    /// What a part in series with the supply takes off it
+    drop: Option<Drop>,
     limits: Limits,
 }
 
@@ -202,12 +205,15 @@ pub(crate) fn supplies(cx: &Ctx, part: PartId) -> Vec<Supply> {
         .into_iter()
         .filter_map(|(net, limits)| {
             let rail = cx.power_tree().voltage(net)?.value.0;
+            let drop = Drop::in_front_of(cx, net);
+            let lost = drop.as_ref().map_or(0.0, Drop::volts);
             (rail.min >= 0.0).then_some(Supply {
                 part,
                 net,
                 ground: ground_net,
+                drop,
                 volts: Span {
-                    min: rail.min - ground.max,
+                    min: rail.min - lost - ground.max,
                     nominal: rail.nominal - ground.nominal,
                     max: rail.max - ground.min,
                 },
@@ -276,6 +282,8 @@ impl Supply {
         } else {
             "above"
         };
+        let drop = self.drop.as_ref().filter(|_| miss.broken == Broken::Minimum);
+        let lost = drop.map(|d| d.describe(cx)).unwrap_or_default();
         let against = self
             .ground
             .map(|g| format!(" against its ground on {}", b.net(g).name))
@@ -287,7 +295,7 @@ impl Supply {
             .related_nets(self.ground)
             .severity(miss.severity)
             .message(format!(
-                "{reference} ({}) {pin} {gets} from {net}{against}, {side} its {limit} of {}",
+                "{reference} ({}) {pin} {gets} from {net}{against}{lost}, {side} its {limit} of {}",
                 part_number(cx, self.part),
                 volts(miss.limit.volts)
             ));
@@ -304,6 +312,9 @@ impl Supply {
                     .fact(format!("{name} voltage"), &text, voltage.source.clone())
                     .input(format!("net {name}"), &text);
             }
+        }
+        if let Some(drop) = drop {
+            f = drop.state(cx, f);
         }
         if let Some(what) = cx
             .pins()

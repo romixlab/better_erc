@@ -39,6 +39,7 @@ pub fn from_data(pin: &mut Pin, entry: &PartEntry, data: &PinData) {
     pin.vil = fact(data.vil);
     pin.abs_max = fact(data.abs_max);
     pin.operating_max = fact(data.operating_max);
+    pin.operating_min = fact(data.operating_min);
     pin.when_open = data
         .when_open
         .map(|open| Fact::new(open, source()).with_note(data.doc.clone()));

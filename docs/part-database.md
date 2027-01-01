@@ -148,6 +148,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `noise_low_frequency` | V | | The input noise of an amplifier from 0.1 Hz to 10 Hz, from peak to peak: 4.7e-6 for 4.7 µVpp. Most datasheets give only `typ` |
 | `offset_drift` | V/K | | How far the input offset voltage of an amplifier or an ADC moves per kelvin, as a magnitude: 1e-6 for 1 µV/°C |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, a current-sense amplifier or an ADC, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `on_resistance` | Ω | `max` | The highest resistance of a load switch between its input and its output, over temperature |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
 | `osc_gm_crit` | S | `max` | The highest critical gain, in A/V, of a crystal that the main oscillator of an MCU starts (Gm_crit_max; some datasheets call it Gm, "maximum critical crystal transconductance") |
@@ -217,6 +218,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `supply` | The part's supply pin that relative levels refer to |
 | `abs_max` | The absolute maximum voltage against ground |
 | `operating_max` | The highest voltage of the recommended operating range |
+| `operating_min` | The lowest voltage of the recommended operating range, for a supply pin |
 | `vih`, `vil` | The lowest voltage that is guaranteed to read high, and the highest that is guaranteed to read low |
 | `when_open` | What the datasheet says of the pin left open: `"allowed"`, `"forbidden"`, or `"required"` for a pin that must not be connected |
 | `pull` | An internal pull: `side` is `"up"` or `"down"`, and `ohms` is a figure |
