@@ -78,6 +78,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - DBG-21 reports an open TCK of an Intel MAX 10 (DBG-21).
 - New check for a boot flash that a reset of the processor does not reset (BOOT-12).
 - New check for a reset button or watchdog that resets only the processor: i.MX 93 (BOOT-13).
+- JTAGEN of a MAX 10 on ground is a candidate: it counts only with JTAG pin sharing (DBG-27).
 - An LED on BOOT0 is judged against the pull inside the chip without a resistor too (BOOT-3).
 - A flash on a flash port is a suggestion: the processor may start from another memory (BOOT-12).
 - BOOT-7 knows the boot chip select of the RP2040 (BOOT-7).

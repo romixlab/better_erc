@@ -9,6 +9,7 @@ class = "FPGA"
 [[part.pin]]
 names = ["JTAGEN"]
 jtag_level = "high"
+jtag_level_if = "JTAG pin sharing is on in the design"
 pull = { side = "up", ohms = { typ = 25e3, doc = "PCG01018 table 2 p. 6" }, doc = "PCG01018 table 2 p. 6" }
 doc = "PCG01018 table 2 p. 6: with JTAG pin sharing on, the JTAG pins are I/O pins while the pin is low"
 

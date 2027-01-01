@@ -16,7 +16,7 @@
 
 **Example.** A MAX 10 with JTAGEN on ground as an unused I/O pin. The first design with JTAG pin sharing on is also the last one that the JTAG header loads.
 
-**How to check.** Look up the pin in the connection guidelines; the `COMPLIANCE_PATTERNS` of the part's BSDL file name these pins and levels too. A resistor to the other level is a deliberate choice that can be overridden: nothing is reported. An open pin is right where the part pulls it to its level, and is reported only where the part data says that it floats or is pulled the other way.
+**How to check.** Look up the pin in the connection guidelines; the `COMPLIANCE_PATTERNS` of the part's BSDL file name these pins and levels too. A resistor to the other level is a deliberate choice that can be overridden: nothing is reported. `JTAGEN` of a MAX 10 on ground is a candidate only: it is right while JTAG pin sharing is off in the design, which the drawing does not show. An open pin is right where the part pulls it to its level, and is reported only where the part data says that it floats or is pulled the other way.
 
 **Fix.** A resistor to the level that the debug port needs, and a test point if the other level has a use.
 
