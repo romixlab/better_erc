@@ -108,6 +108,7 @@ impl Table {
         };
         let name = Column::initial(220.0).at_least(100.0).clip(true);
         let mut table = TableBuilder::new(ui)
+            .edge_margin(crate::draw::TABLE_EDGE)
             .striped(true)
             .auto_shrink(false)
             .cell_layout(Layout::left_to_right(Align::Center))

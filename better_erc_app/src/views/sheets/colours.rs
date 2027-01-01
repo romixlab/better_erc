@@ -24,7 +24,7 @@ pub(super) enum SheetColours {
 impl SheetColours {
     /// What the person chose
     pub(super) fn of(ctx: &Context) -> SheetColours {
-        let kept = ctx.data_mut(|d| d.get_persisted(Id::new(SETTING)));
+        let kept = ctx.data_mut(|d| d.get_persisted(Id::unique(SETTING)));
         kept.unwrap_or_default()
     }
 
@@ -75,7 +75,7 @@ pub(super) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
                 .show(ui)
         });
         if chosen != was {
-            ctx.data_mut(|d| d.insert_persisted(Id::new(SETTING), chosen));
+            ctx.data_mut(|d| d.insert_persisted(Id::unique(SETTING), chosen));
         }
     });
 }

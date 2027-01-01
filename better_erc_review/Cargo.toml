@@ -19,9 +19,10 @@ path = "src/main.rs"
 test-support = []
 
 [dependencies]
-egui = "0.36"
-eframe = { version = "0.36", default-features = false, features = ["default_fonts", "persistence", "wgpu", "wayland"] }
-egui-phosphor = { version = "0.14", features = ["fill"] }
+# The emoji and symbol fonts behind the brand fonts
+egui = { version = "0.38.1", features = ["monochrome_emoji_fonts"] }
+eframe = { version = "0.38.1", default-features = false, features = ["clipboard", "default_fonts", "persistence", "wgpu", "wayland"] }
+egui-phosphor = { version = "0.15", features = ["fill"] }
 rfd = "0.15"
 
 clap = { version = "4.5", features = ["derive"] }
@@ -59,7 +60,7 @@ jiff = { version = "0.2", default-features = false, features = ["std", "tz-syste
 
 [dev-dependencies]
 tempfile = "3"
-egui_kittest = { version = "0.36", features = ["eframe", "snapshot", "wgpu"] }
+egui_kittest = { version = "0.38.1", features = ["eframe", "snapshot", "wgpu"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 erc_fake_mx3 = { path = "../erc_fake_mx3" }
 erc_puck = { path = "../erc_puck", features = ["test-support"] }

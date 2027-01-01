@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- The app uses egui 0.38.1 and the vhrd_egui of 1 Jan 2027: a button that is on is light.
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

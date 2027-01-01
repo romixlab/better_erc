@@ -343,6 +343,7 @@ fn wheel(h: &mut App, at: Pos2, by: f32) {
         delta: vec2(0.0, by),
         phase: egui::TouchPhase::Move,
         modifiers: egui::Modifiers::NONE,
+        source: egui::MouseWheelSource::Unknown,
     });
     settle(h);
 }

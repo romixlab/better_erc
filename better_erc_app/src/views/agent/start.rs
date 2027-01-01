@@ -69,7 +69,7 @@ impl StartPage {
                 let start = ActionButton::new("Start command", Preset::Command.summary());
                 let is_clicked = ui.add(start.disabled_because(why_not)).clicked();
                 let edit = TextEdit::singleline(&mut self.typed)
-                    .id(Id::new("agent-command").with(ui.id()))
+                    .id(Id::unique("agent-command").with(ui.scope_id()))
                     .desired_width(COMMAND_WIDTH)
                     .char_limit(COMMAND_CHARS_MAX)
                     .hint_text("program argument \"argument with spaces\"");

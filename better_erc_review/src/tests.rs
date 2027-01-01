@@ -9,6 +9,18 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use std::sync::Mutex;
 
+/// The fonts of the program, which the first frame needs already
+pub(super) fn app_fonts(ctx: &egui::Context) {
+    crate::add_icon_fonts(ctx);
+    ve_theme::install_fonts(ctx);
+}
+
+/// The fonts and the style of the program
+pub(super) fn app_look(ctx: &egui::Context) {
+    crate::add_icon_fonts(ctx);
+    ve_theme::setup(ctx);
+}
+
 pub(super) fn footprint() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../erc_kicad/tests/fixtures/footprints/Test.pretty/Mixed_Pads.kicad_mod")
@@ -150,9 +162,10 @@ fn review_a_symbol_from_its_library() {
         ..Default::default()
     };
     let mut h = Harness::builder()
-        .with_size(vec2(1200.0, 1400.0))
+        .with_size(vec2(1200.0, 2000.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp test")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp test")),
             FootprintReview::with(settings, usage),
         );
     h.run();
@@ -340,8 +353,9 @@ fn a_footprint_alone_is_a_preview() {
     };
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp preview")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp preview")),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         );
     h.run();
@@ -396,10 +410,12 @@ fn real_board() {
         FootprintReview::with(FootprintReviewSettings::default(), Arc::new(|_: &str| {}));
     // The real board's libraries: this PC's global tables too
     review.rt.config = better_erc::fp::kicad_config_dir();
-    let mut h = b.build_ui_state(
-        move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp real")),
-        review,
-    );
+    let mut h = b
+        .with_context_setup(crate::tests::app_fonts)
+        .build_ui_state(
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp real")),
+            review,
+        );
     if let Some(rs) = &rs {
         blend::register(&h.ctx, rs, 1, None);
     }
@@ -533,8 +549,9 @@ fn blend_modes_mix_with_the_page() {
         .renderer(egui_kittest::wgpu::WgpuTestRenderer::from_render_state(
             rs.clone(),
         ))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp blend")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp blend")),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         );
     blend::register(&h.ctx, &rs, 1, None);
@@ -710,8 +727,9 @@ fn accept_records_in_the_part_source() {
     };
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp write")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp write")),
             FootprintReview::with(settings, usage),
         );
     h.run();
@@ -849,8 +867,9 @@ fn one_row_per_footprint() {
     };
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp group")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp group")),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         );
     h.run();
@@ -1061,8 +1080,9 @@ pub(super) fn harness(name: &'static str) -> Harness<'static, FootprintReview> {
     };
     Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new(name)),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique(name)),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         )
 }
@@ -2114,8 +2134,9 @@ fn the_review_records_where_it_was_made() {
     };
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 1400.0))
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp record")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp record")),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         );
     let root = dir.join("lib");

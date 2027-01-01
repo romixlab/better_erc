@@ -21,12 +21,11 @@ fn review_under_way(dir: &Path, theme: egui::Theme) -> Harness<'static, Footprin
     let mut h = Harness::builder()
         .with_size(vec2(1300.0, 2000.0))
         .with_theme(theme)
+        .with_context_setup(crate::tests::app_look)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp panel")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp panel")),
             FootprintReview::with(settings, Arc::new(|_: &str| {})),
         );
-    crate::add_icon_fonts(&h.ctx);
-    ve_theme::setup(&h.ctx);
     h.run();
     let ctx = h.ctx.clone();
     h.state_mut().open_path(&ctx, &lib);

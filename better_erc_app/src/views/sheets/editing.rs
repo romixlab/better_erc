@@ -48,7 +48,7 @@ const KEYS: [(KeyboardShortcut, Turn); 3] = [
 
 /// Whether the person lets the app change sheet files; off until the setting is turned on
 fn is_on(ctx: &Context) -> bool {
-    let kept = ctx.data_mut(|d| d.get_persisted::<bool>(Id::new(SETTING)));
+    let kept = ctx.data_mut(|d| d.get_persisted::<bool>(Id::unique(SETTING)));
     kept.unwrap_or(false)
 }
 
@@ -69,7 +69,7 @@ pub(super) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
             ui.switch(on, "Write into .kicad_sch files")
         });
         if on != was {
-            ctx.data_mut(|d| d.insert_persisted(Id::new(SETTING), on));
+            ctx.data_mut(|d| d.insert_persisted(Id::unique(SETTING), on));
         }
     });
 }

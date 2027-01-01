@@ -385,6 +385,7 @@ fn scroll_away(h: &mut App) {
         delta: egui::vec2(0.0, -900.0),
         phase: egui::TouchPhase::Move,
         modifiers: egui::Modifiers::NONE,
+        source: egui::MouseWheelSource::Unknown,
     });
     // A tooltip would be among the labels
     h.remove_cursor();

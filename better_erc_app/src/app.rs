@@ -167,7 +167,7 @@ impl BetterErcApp {
             // The options hold no texture handle, so the icon stays for the life of the app
             let source = egui::load::SizedTexture::from_handle(&icon);
             cc.egui_ctx
-                .data_mut(|d| d.insert_temp(egui::Id::new("app-icon"), icon));
+                .data_mut(|d| d.insert_temp(egui::Id::unique("app-icon"), icon));
             shell_options = shell_options.logo(Logo::Image(source.into()));
         }
 
