@@ -418,7 +418,7 @@ pub const FIGURES: &[FigureKey] = &[
     key(
         "gate_uvlo",
         "V",
-        Bound::Min,
+        Bound::Any,
         "the supply voltage of a gate driver below which it may hold its outputs off",
     ),
     key(

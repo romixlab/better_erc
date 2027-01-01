@@ -398,7 +398,8 @@ fn resistive_rating<'d>(
 }
 
 /// Below the smallest current that the contact switches reliably: by the stated current, or by the resistors that alone
-/// are on the net
+/// are on the net. The datasheet's smallest load is a current at a voltage. Above that voltage a smaller current may do,
+/// so there, and at an unknown voltage, the contact is a candidate.
 fn below_minimum(
     cx: &Ctx,
     switched: &Switched,
@@ -410,7 +411,7 @@ fn below_minimum(
         Some(stated) => stated.amperes,
         None => {
             let itself = BTreeSet::from([switched.relay]);
-            resistor_current(cx, switched.load, switched.volts?, &itself)?
+            resistor_current(cx, switched.load, switched.volts?, &itself, false)?
         }
     };
     // A net where nothing takes current tells nothing about the load
@@ -418,12 +419,22 @@ fn below_minimum(
         return None;
     }
     let least = format_si(least, Unit::Ampere);
-    Some(Fault {
-        severity: Some(Severity::Warning),
-        message: format!(
+    let lowest = figures.get("contact_voltage_min").and_then(|f| f.min);
+    let above = lowest.filter(|lowest| switched.volts.is_none_or(|volts| volts > *lowest));
+    let message = match above {
+        Some(lowest) => format!(
+            "switches {}, below the {least} that its datasheet gives at {}: with too little current the resistance of the contacts rises with time, unless a higher voltage makes up for it",
+            about(amperes, Unit::Ampere),
+            format_si(lowest, Unit::Volt)
+        ),
+        None => format!(
             "switches {}, below the {least} that its contacts need: too little to clean them, so their resistance rises with time",
             about(amperes, Unit::Ampere)
         ),
+    };
+    Some(Fault {
+        severity: above.is_none().then_some(Severity::Warning),
+        message,
         limit: Some((
             "smallest contact current",
             format!("{least} ({})", figure.doc),
@@ -541,6 +552,40 @@ mod tests {
             candidates,
             ["DRV-25:net /HEAT6|part K6", "DRV-25:net /M5|part K5"]
         );
+    }
+
+    #[test]
+    fn a_small_current_at_a_higher_voltage_is_a_candidate() {
+        // 100 mA at 5 V is the smallest load of a G5LE. R1 takes less at both supplies
+        const P: &str = "passive";
+        let counts = |supply: &str, ohms: &str| {
+            let design = netlist(&[
+                (
+                    "K1",
+                    "Relay:OWN",
+                    "G5LE-14 DC5",
+                    &[
+                        ("~", P, supply),
+                        ("~", P, "/COIL_A"),
+                        ("~", P, "/LOAD"),
+                        ("~", P, "/SPARE"),
+                        ("~", P, "/COIL_B"),
+                    ],
+                ),
+                ("R1", "Device:R", ohms, &[("~", P, "/LOAD"), ("~", P, "GND")]),
+                (
+                    "J1",
+                    "Connector_Generic:Conn_01x02",
+                    "Supply",
+                    &[("Pin_1", P, supply), ("Pin_2", P, "GND")],
+                ),
+            ]);
+            let report = run_with(&[&Drv25], &design, &RunOptions::default()).unwrap();
+            (report.findings.len(), report.candidates.len())
+        };
+        assert_eq!(counts("+5V", "1k"), (1, 0));
+        assert_eq!(counts("+24V", "1k"), (0, 1));
+        assert_eq!(counts("+24V", "100"), (0, 0));
     }
 
     #[test]

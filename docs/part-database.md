@@ -128,7 +128,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
 | `gate_current` | A | | The current that the charge pump of a driver gives the gate of a MOSFET to turn it on, for a controller whose datasheet states it: an ideal-diode or hot-swap controller |
 | `gate_drive` | V | | The gate-source voltage that such a driver holds the MOSFET on with |
-| `gate_uvlo` | V | `min` | The supply voltage of a gate driver below which it may hold its outputs off: the lowest falling threshold of its undervoltage lockout, of the driver's supply or the bootstrap supply, whichever is lower |
+| `gate_uvlo` | V | | The supply voltage of a gate driver below which it may hold its outputs off: the falling threshold of its undervoltage lockout, of the driver's supply or the bootstrap supply, whichever is lower. `min` only where the datasheet gives the lowest falling threshold. Else `typ`, the typical rising threshold less the typical hysteresis |
 | `hold_current` | A | `max` | The current that a resettable fuse (PTC) carries without tripping at 20 to 25 °C |
 | `hold_current_85` | A | `max` | The same at 85 °C, from the derating table |
 | `i2c_timeout` | s | | How long SCL may stay low before an SMBus or I2C part resets its bus interface: 25e-3 as `min` and 35e-3 as `max` for an SMBus device. Leave it out for a part that waits without a limit |

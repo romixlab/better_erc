@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `IO-3` no longer lists an inverting regulator, whose ground pin is on its negative output, as held off.
 - `BAT-8` no longer follows a supply backwards through a diode to a backup cell.
 - Part data: EPC2001C, and the lowest undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
+- Part data: EPC2001C, and the undervoltage lockout of LM5109B, UCC27211A and UCC27517A (CFG-5).
 - DRV-26 finds changeover contacts that switch a load between a supply and ground.
 - DRV-25 holds the load of a relay contact against its ratings and its smallest current.
 - DRV-24 finds bridge supplies that take no motor energy back, and weighs a stated `braking_energy` against the ratings.
@@ -145,6 +146,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- The bridge of a converter or a class-D amplifier is not taken for a motor bridge (DRV-24).
+- A changeover switch with only a debounce capacitor and resistors on it is not reported (DRV-26).
+- A relay contact below its smallest current is a candidate above the voltage the datasheet gives it at (DRV-25).
+- A lone pull-up of a hub port, or a power switch of the wrong polarity, is one finding (USB-14).
+- An FPGA clock that also reaches a clock input is not reported at a plain pin (CLK-21).
 - DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
 
 ### Fixed

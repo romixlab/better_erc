@@ -142,7 +142,8 @@ fn arcing(cx: &Ctx, part: PartId, pole: Pole) -> Option<Arcing> {
     let stated = net_current(cx, common);
     let drawn = match &stated {
         Some(stated) => Some(stated.amperes),
-        None => resistor_current(cx, common, throws.volts, &BTreeSet::from([part])),
+        // The arc is of the steady current that the contact opens. A capacitor only takes a pulse when it closes
+        None => resistor_current(cx, common, throws.volts, &BTreeSet::from([part]), true),
     };
     let is_high = throws.volts >= cx.param(&META, "arc_volts");
     // Below the voltage only a stated current counts, as the resistors give no more than the largest one; above it only
@@ -276,5 +277,15 @@ mod tests {
             &[("~", "passive", "/IN"), ("~", "passive", "GND")],
         );
         assert_eq!(switched("+5V", &[series, capacitor]), 0);
+        assert_eq!(switched("+12V", &[series, capacitor]), 0);
+        // The same capacitor straight on the contact, as it debounces a level switch, and beside a motor
+        let debounce: Row = (
+            "C2",
+            "Device:C",
+            "100n",
+            &[("~", "passive", "/OUT"), ("~", "passive", "GND")],
+        );
+        assert_eq!(switched("+12V", &[debounce, pull_down]), 0);
+        assert_eq!(switched("+12V", &[debounce, motor]), 1);
     }
 }

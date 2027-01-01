@@ -113,18 +113,23 @@ fn by_edges(cx: &Ctx, part: PartId) -> Vec<Pole> {
 
 /// The most current that the parts on a net can draw at `volts`, amperes, when resistors alone set it: every other pin
 /// there is one of a resistor with a known value, a logic pin of an IC, the gate of a MOSFET, a TVS or a test point.
-/// `None` when anything else is on the net, such as a capacitor, whose charge passes the contact in a pulse.
+/// `None` when anything else is on the net. A capacitor takes no steady current, but its charge passes the contact in a
+/// pulse: with `steady` it counts as nothing, otherwise as anything else.
 pub(super) fn resistor_current(
     cx: &Ctx,
     net: NetId,
     volts: f64,
     except: &BTreeSet<PartId>,
+    steady: bool,
 ) -> Option<f64> {
     let b = cx.board();
+    let is_idle = |pin: PinId| {
+        draws_nothing(cx, pin) || (steady && cx.classes().get(b.pin(pin).part).is_capacitor())
+    };
     let mut amperes = 0.0;
     for pin in net_pins(b, net) {
         let part = b.pin(pin).part;
-        if except.contains(&part) || draws_nothing(cx, pin) {
+        if except.contains(&part) || is_idle(pin) {
             continue;
         }
         if !cx.classes().get(part).is_resistor() {
@@ -135,7 +140,7 @@ pub(super) fn resistor_current(
         // A series resistor of an input takes no current
         let feeds_input = far.is_some_and(|far| {
             !cx.power().is_power_net(far)
-                && net_pins(b, far).all(|p| b.pin(p).part == part || draws_nothing(cx, p))
+                && net_pins(b, far).all(|p| b.pin(p).part == part || is_idle(p))
         });
         if !feeds_input {
             let ohms = cx.values().get(part).value.filter(|ohms| *ohms > 0.0)?;

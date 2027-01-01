@@ -23,7 +23,7 @@ It then reads the pin name:
 - **Lattice ECP5:** `PCLKT` and `PCLKC`. The PLL inputs and the `GR_PCLK` pins take a clock too.
 - **Lattice iCE40:** `G0` to `G7` or `GBIN0` to `GBIN7`. **Efinix Trion T8:** `CLK0` to `CLK7`. These FPGAs can also route a clock from other pins, so a clock on such a pin is only a candidate.
 
-A clock on both lines of a pair is differential, and its N side is right. `EMCCLK` takes the configuration clock. If the symbol names no clock pin at all, the FPGA is not judged. The clock of an SPI bus or of a microcontroller is not followed, because the FPGA can sample a slow one.
+A clock on both lines of a pair is differential, and its N side is right. An output that reaches a clock input may also go to an ordinary pin, where the FPGA only samples it. `EMCCLK` takes the configuration clock. If the symbol names no clock pin at all, the FPGA is not judged. The clock of an SPI bus or of a microcontroller is not followed, because the FPGA can sample a slow one.
 
 **Fix.** Move the clock to a clock input of a bank with the right supply voltage.
 

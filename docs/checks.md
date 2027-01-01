@@ -541,7 +541,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="usb-11" class="berc-done"></a>🛑 `USB-11` Type-C USB 2.0 wired to one orientation only · impl: easy (netlist) · [📖](checks/usb/usb-11.md) <!-- 21 Oct 2026 -->
 - <a id="usb-12" class="berc-done"></a>⚠️ `USB-12` Self-powered USB device without VBUS detection · impl: hard (NET-8, NET-12) · [📖](checks/usb/usb-12.md) <!-- 21 Oct 2026 -->
 - <a id="usb-13" class="berc-done"></a>🛑 `USB-13` VBUS straight into a sense pin above its rating · impl: mid (NET-7, CFG-2, RPT-6) · [📖](checks/usb/usb-13.md) <!-- 21 Oct 2026 -->
-- <a id="usb-14" class="berc-in-progress"></a>🛑 `USB-14` USB hub straps or VBUS detect not per the datasheet · impl: hard (NET-7, CFG-2, CFG-5) · [📖](checks/usb/usb-14.md) <!-- 21 Oct 2026 -->
+- <a id="usb-14" class="berc-in-progress"></a>🛑 `USB-14` USB hub straps or VBUS detect not per the datasheet ≈ HS-4, LOGIC-8 · impl: hard (NET-7, CFG-2, CFG-5) · [📖](checks/usb/usb-14.md) <!-- 21 Oct 2026 -->
 - <a id="usb-15" class="berc-done"></a>🛑 `USB-15` Type-C SuperSpeed pairs without an orientation mux · impl: mid (NET-7, NET-10) · [📖](checks/usb/usb-15.md) <!-- 21 Oct 2026 -->
 - <a id="usb-16" class="berc-done"></a>🛑 `USB-16` Type-C receptacle with VBUS or GND pins unconnected · impl: easy (netlist) · [📖](checks/usb/usb-16.md) <!-- 21 Oct 2026 -->
 - <a id="usb-17" class="berc-done"></a>💡 `USB-17` Micro-B or Mini-B ID pin wrong for the port's role · impl: mid (CFG-2, NET-12) · [📖](checks/usb/usb-17.md) <!-- 21 Oct 2026 -->

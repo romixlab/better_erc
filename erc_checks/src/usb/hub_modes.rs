@@ -12,7 +12,7 @@ use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;
 use erc_model::class::ConnectorKind;
 use erc_model::part_data::PartEntry;
-use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Subject};
 use std::collections::BTreeSet;
 
 /// Most converters followed from a supply back to its source
@@ -256,6 +256,8 @@ pub(super) fn half_disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     }
     let b = cx.board();
     let (mut pulled, mut open) = (Vec::new(), Vec::new());
+    // What `HS-4` says of each of these pairs: the lines with the parts of the pull-up
+    let mut unequal: Vec<Vec<Subject>> = Vec::new();
     for names in &hub.data.ports {
         let [one, other] = named_pins(cx.view(), hub.part, names)[..] else {
             continue;
@@ -265,25 +267,32 @@ pub(super) fn half_disabled_ports(cx: &Ctx, hub: &Hub) -> Option<Finding> {
         }
         let held = |pin: PinId| b.pin(pin).net.map(|net| level(cx, net)).unwrap_or_default();
         let (first, second) = (held(one), held(other));
-        match (first.up.is_empty(), second.up.is_empty()) {
-            (false, true) if first.down.is_empty() => {
-                pulled.push(one);
-                open.push(other);
-            }
-            (true, false) if second.down.is_empty() => {
-                pulled.push(other);
-                open.push(one);
-            }
-            _ => {}
-        }
+        let (high, bare, held) = match (first.up.is_empty(), second.up.is_empty()) {
+            (false, true) if first.down.is_empty() => (one, other, first),
+            (true, false) if second.down.is_empty() => (other, one, second),
+            _ => continue,
+        };
+        pulled.push(high);
+        open.push(bare);
+        let lines = [high, bare].into_iter().filter_map(|pin| b.pin(pin).net);
+        let pull_ups: BTreeSet<PartId> = held.up.into_iter().flat_map(|tie| tie.parts).collect();
+        unequal.push(
+            lines
+                .map(|net| Subject::Net(cx.board_id, net))
+                .chain(pull_ups.into_iter().map(|part| Subject::Part(cx.board_id, part)))
+                .collect(),
+        );
     }
     if pulled.is_empty() {
         return None;
     }
     let name = &b.part(hub.part).designator;
+    let mut f = hub.finding(cx, "half disabled");
+    for subjects in unequal {
+        f = f.covers(subjects);
+    }
     Some(
-        hub.finding(cx, "half disabled")
-            .severity(Severity::Warning)
+        f.severity(Severity::Warning)
             .related_pins(pulled.iter().chain(&open).copied())
             .message(format!(
                 "{} of {name} has a pull-up on an unused port, but {} has none: {name} turns a port off only when \
@@ -317,6 +326,8 @@ pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     let b = cx.board();
     let mut outputs = Vec::new();
     let mut enables = BTreeSet::new();
+    // What `LOGIC-8` says of each of these nets: the net with the hub and its switches
+    let mut clashes: Vec<Vec<Subject>> = Vec::new();
     for output in hub
         .data
         .power_when_high
@@ -332,6 +343,18 @@ pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
             .filter(|pin| cx.fitted(b.pin(*pin).part) && turns_on_when_low(cx, *pin))
             .collect();
         if !low.is_empty() {
+            let switches: BTreeSet<PartId> = low
+                .iter()
+                .filter(|pin| b.pin(**pin).net == Some(net))
+                .map(|pin| b.pin(*pin).part)
+                .collect();
+            let parts = switches.into_iter().chain([hub.part]);
+            clashes.push(
+                [Subject::Net(cx.board_id, net)]
+                    .into_iter()
+                    .chain(parts.map(|part| Subject::Part(cx.board_id, part)))
+                    .collect(),
+            );
             outputs.push(output);
             enables.extend(low);
         }
@@ -340,9 +363,12 @@ pub(super) fn inverted_switches(cx: &Ctx, hub: &Hub) -> Option<Finding> {
     let name = &b.part(hub.part).designator;
     let pins: Vec<PinId> = enables.into_iter().collect();
     let entry = cx.part_data().get(b.pin(first).part)?;
+    let mut f = hub.finding(cx, "switch polarity");
+    for subjects in clashes {
+        f = f.covers(subjects);
+    }
     Some(
-        hub.finding(cx, "switch polarity")
-            .related_pins(outputs.iter().chain(&pins).copied())
+        f.related_pins(outputs.iter().chain(&pins).copied())
             .message(format!(
                 "{name} drives {} high to turn a port on, but {} turns its switch on with a low level: the port has \
                  power only while the hub wants it off",
