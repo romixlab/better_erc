@@ -275,6 +275,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="wire-16" class="berc-done"></a>🛑 `WIRE-16` Bus member, width or index mismatch · impl: mid (TOOL-3) · [📖](checks/wire/wire-16.md) <!-- 21 Oct 2026 -->
 - <a id="wire-17" class="berc-done"></a>💡 `WIRE-17` ERC or DRC rule silenced in the project file · impl: mid (TOOL-3) · [📖](checks/wire/wire-17.md) <!-- 21 Oct 2026 -->
 - <a id="wire-18" class="berc-done"></a>⚠️ `WIRE-18` Wire joining two different net names · impl: mid (NET-26) · [📖](checks/wire/wire-18.md) <!-- 30 Nov 2026 -->
+- <a id="wire-19" class="berc-done"></a>🛑 `WIRE-19` KiCad's own ERC or DRC has open errors · impl: mid (TOOL-3) · [📖](checks/wire/wire-19.md) <!-- 1 Jan 2027 -->
 
 ### ↩️ BKF - Backfeed between power domains
 - <a id="bkf-1" class="berc-in-progress"></a>🛑 `BKF-1` Rail back-powered through an IO pin · impl: hard (NET-8, NET-7) · [📖](checks/bkf/bkf-1.md) <!-- CHK-2 -->
@@ -734,7 +735,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="bom-10" class="berc-done"></a>⚠️ `BOM-10` Value that does not parse or is not a standard one · impl: easy (IMP-6) · [📖](checks/bom/bom-10.md) <!-- new 5 Oct 2026, found in code -->
 - <a id="bom-11" class="berc-done"></a>💡 `BOM-11` Same value in two packages · impl: easy (netlist) · [📖](checks/bom/bom-11.md) <!-- from BOM-1 -->
 - <a id="bom-12" class="berc-done"></a>🛑 `BOM-12` Value field disagrees with the MPN · impl: mid (CFG-9, IMP-6) · [📖](checks/bom/bom-12.md) <!-- 21 Oct 2026 -->
-- <a id="bom-13" class="berc-in-progress"></a>⚠️ `BOM-13` DNP flag disagrees with the per-variant fields · impl: mid (`IMP-1` (variant data from the schematic), `IMP-8`) · [📖](checks/bom/bom-13.md) <!-- 21 Oct 2026 -->
+- <a id="bom-13" class="berc-done"></a>⚠️ `BOM-13` DNP flag disagrees with the per-variant fields · impl: mid (`IMP-1` (variant data from the schematic), `IMP-8`) · [📖](checks/bom/bom-13.md) <!-- 21 Oct 2026 -->
 - <a id="bom-14" class="berc-done"></a>⚠️ `BOM-14` Mounted part without an MPN · impl: easy (netlist) · [📖](checks/bom/bom-14.md) <!-- 21 Oct 2026 -->
 - <a id="bom-15" class="berc-in-progress"></a>💡 `BOM-15` MPN obsolete, not for new designs, or single-source · impl: mid (a part lifecycle source (no FEATURES id yet)) · [📖](checks/bom/bom-15.md) <!-- 21 Oct 2026 -->
 - <a id="bom-16" class="berc-in-progress"></a>💡 `BOM-16` Tolerance missing or loose on a part in a precision role · impl: mid (`NET-7`, `RPT-6`, MPN decoding) · [📖](checks/bom/bom-16.md) <!-- 21 Oct 2026 -->
@@ -745,6 +746,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="bom-21" class="berc-done"></a>⚠️ `BOM-21` MPN whose maker is not settled · impl: easy (CFG-9) · [📖](checks/bom/bom-21.md) <!-- 26 Nov 2026 -->
 - <a id="bom-22" class="berc-done"></a>⚠️ `BOM-22` Maker field without its MPN field · impl: easy (netlist) · [📖](checks/bom/bom-22.md) <!-- 26 Nov 2026 -->
 - <a id="bom-23" class="berc-in-progress"></a>⚠️ `BOM-23` Order codes of one part that name different parts · impl: mid (CFG-5, CFG-9) · [📖](checks/bom/bom-23.md) <!-- 23 Dec 2026 -->
+- <a id="bom-24" class="berc-done"></a>🛑 `BOM-24` BOM or placement file does not match the board · impl: mid (IMP-1, IMP-8) · [📖](checks/bom/bom-24.md) <!-- 1 Jan 2027 -->
 
 ### 🏷️ NAME - Naming and conventions
 - <a id="name-1" class="berc-done"></a>💡 `NAME-1` Inverted signals named in several notations · impl: easy (netlist) · [📖](checks/name/name-1.md) <!-- CHK-63 -->
@@ -853,6 +855,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="lib-29" class="berc-done"></a>⚠️ `LIB-29` Placed symbol carrying a `ki_` field · impl: easy · [📖](checks/lib/lib-29.md) <!-- 26 Nov 2026 -->
 - <a id="lib-30" class="berc-planned"></a>⚠️ `LIB-30` Dropped: `mx3:` Datasheet link check · impl: easy · [📖](checks/lib/lib-30.md)
 - <a id="lib-31" class="berc-done"></a>⚠️ `LIB-31` Footprint attribute disagrees with its pads ≈ BOM-3 · impl: easy (TOOL-3) · [📖](checks/lib/lib-31.md) <!-- 29 Nov 2026 -->
+- <a id="lib-32" class="berc-done"></a>🛑 `LIB-32` Variant's symbol has other pins than the base symbol · impl: mid (IMP-13) · [📖](checks/lib/lib-32.md) <!-- 1 Jan 2027 -->
 
 ## Layout
 

@@ -34,6 +34,7 @@
 //! - [`fixed_output`]: the output voltage a regulator's part number states.
 //! - [`i2c_address`]: the addresses a part answers at, from its straps and the part data.
 //! - [`i2c_capacitance`]: the estimated capacitance of an I2C bus segment.
+//! - [`fab_list`]: an exported BOM or placement file: its designators, sides, values and marks.
 //! - [`drawing`]: labels with their scopes, sheet pins, no-connect flags.
 //! - [`surge`]: gas discharge tubes, spark gaps and varistors.
 //!
@@ -54,6 +55,7 @@ pub mod controller;
 pub mod default_state;
 pub mod divider;
 pub mod drawing;
+pub mod fab_list;
 pub mod feed;
 pub mod fixed_output;
 pub mod graph;

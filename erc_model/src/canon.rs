@@ -240,6 +240,7 @@ impl Board {
             &mut s.drc_severities,
             &mut s.drc_exclusions,
             &mut s.rules,
+            &mut s.annotation,
         ] {
             list.sort_by(|a, b| natural_cmp(&a.key, &b.key));
         }
@@ -280,6 +281,7 @@ impl Board {
             &mut s.drc_severities,
             &mut s.drc_exclusions,
             &mut s.rules,
+            &mut s.annotation,
         ] {
             list.iter_mut().for_each(|p| p.value.canonicalize());
         }

@@ -4,6 +4,7 @@ DS30062 = "Diodes Incorporated MMBTA42, DS30062 Rev. 16, November 2026"
 [[part]]
 name = "MMBTA42 (Diodes)"
 match = ["MMBTA42-*"]
+class = "NPN BJT"
 
 [part.figures]
 switch_current_max = { max = 0.5, doc = "DS30062 absolute maximum ratings p. 2" }

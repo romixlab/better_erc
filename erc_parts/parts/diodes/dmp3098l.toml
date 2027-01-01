@@ -4,6 +4,7 @@ DS31447 = "Diodes Incorporated DMP3098L, DS31447 Rev. 8"
 [[part]]
 name = "DMP3098L"
 match = ["DMP3098L-*"]
+class = "P-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 30.0, doc = "DS31447 p. 2" }

@@ -4,6 +4,7 @@ DS30058 = "Diodes Incorporated MMBT4403, DS30058 Rev. 15, May 2025"
 [[part]]
 name = "MMBT4403 (Diodes)"
 match = ["MMBT4403-*"]
+class = "PNP BJT"
 
 [part.figures]
 switch_current_max = { max = 0.6, doc = "DS30058 absolute maximum ratings p. 2" }

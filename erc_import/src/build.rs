@@ -36,6 +36,7 @@ impl Builder {
             uuid_path: String::new(),
             page: None,
             rev: None,
+            ref_suffix: String::new(),
         });
         Builder {
             b,
@@ -65,6 +66,7 @@ impl Builder {
             uuid_path: String::new(),
             page,
             rev: None,
+            ref_suffix: String::new(),
         });
         self.sheets.insert(name.to_string(), id);
         id

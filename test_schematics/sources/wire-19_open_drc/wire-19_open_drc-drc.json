@@ -1,0 +1,472 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2027-01-01T08:54:04",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "wire-19_open_drc.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/VOUT] of R2 on F.Cu",
+                    "pos": {
+                        "x": 139.175,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000021"
+                },
+                {
+                    "description": "Pad 1 [/VOUT] of R1 on F.Cu",
+                    "pos": {
+                        "x": 149.175,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000011"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/GND] of R1 on F.Cu",
+                    "pos": {
+                        "x": 150.825,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000012"
+                },
+                {
+                    "description": "Via [/GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000057"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/GND] of R1 on F.Cu",
+                    "pos": {
+                        "x": 150.825,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000012"
+                },
+                {
+                    "description": "Pad 1 [/GND] of R3 on F.Cu",
+                    "pos": {
+                        "x": 169.175,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000031"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000040"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000042"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000040"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000041"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000043"
+                },
+                {
+                    "description": "Pad 2 [/AGND] of R2 on F.Cu",
+                    "pos": {
+                        "x": 140.825,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000022"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/AGND] of R2 on F.Cu",
+                    "pos": {
+                        "x": 140.825,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000022"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000045"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/AGND] of R2 on F.Cu",
+                    "pos": {
+                        "x": 140.825,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000022"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000044"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/AGND] of R2 on F.Cu",
+                    "pos": {
+                        "x": 140.825,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000022"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000042"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/AGND] of R3 on F.Cu",
+                    "pos": {
+                        "x": 170.825,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000032"
+                },
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000044"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Clearance violation (zone clearance 0.3000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/VOUT] of R1 on F.Cu",
+                    "pos": {
+                        "x": 149.175,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000011"
+                },
+                {
+                    "description": "Zone [/GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000033"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000008"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 140.0,
+                        "y": 155.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000018"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 115.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000028"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000040"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000041"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000042"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000043"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 145.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000044"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/AGND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 165.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000045"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [/GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000033"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [/GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 102.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000061"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [/GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "1a050000-0000-4000-8000-000000000034"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        }
+    ]
+}

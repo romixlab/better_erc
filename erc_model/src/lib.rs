@@ -34,6 +34,7 @@ pub mod part_data;
 pub mod passive;
 pub mod paste;
 pub mod pin_function;
+pub mod pin_map;
 pub mod placecmp;
 pub mod system;
 pub mod theme;
@@ -55,5 +56,6 @@ pub use import::{
 pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
 pub use layout::{Layout, MmPt, Nm, Pt, pt_mm};
 pub use pin_function::{FunctionKind, StatedFunction};
+pub use pin_map::{FootprintMap, PinMap, PinMapChoice, PinMapMode};
 pub use value::{ESeries, Quantity, Reading, Unit, Value, ValueWarning, Written};
 pub use view::View;

@@ -114,7 +114,11 @@ A kind the source does not tell is `None`, never a guess. `PartClass::value_unit
 
 ## Variants: what is fitted
 
-A `View` is a board as one variant mounts it. `Board::view(variant)` makes one, and `View::base` is the design without a variant. Its `fitted`, `in_bom`, `field` and `value_text` apply the variant's DNP flags and field overrides (KiCad 10 variants, OrCAD per-variant BOMs). Analyses and checks that care about what is placed read the view, not the board.
+A `View` is a board as one variant mounts it. `Board::view(variant)` makes one, and `View::base` is the design without a variant. Its `fitted`, `in_bom`, `field` and `value_text` apply the variant's DNP flags and field overrides (KiCad 10 variants, OrCAD per-variant BOMs). Analyses and checks that care about what is placed read the view, not the board. The symbol that a variant draws a part with (KiCad after 10) is in `PartVariant::symbol`; the board's pins and nets stay those of the base symbol.
+
+## Pin maps: pins and pads with other numbers
+
+A KiCad symbol made after version 10 can say which pad of each footprint a pin goes to, and a placed symbol can pick another map or move single pins. The importer applies the map: a part's pins have the numbers of their pads, as in KiCad's netlist, and a pin on two pads is two pins. `SymbolDef` keeps the numbers as drawn, with the maps, and `SymbolDef::pads_of` leads from one to the other. Two pins that a map sends to one pad stay two pins of that number, each with its net ([LIB-16](checks/lib/lib-16.md)).
 
 ## The canonical dump
 

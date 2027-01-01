@@ -10,9 +10,9 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Reference designators.
+**Looks at.** Reference designators. For sheets that are used several times: the `Reference Suffix` of each (KiCad after version 10), and the project's setting to number the copies by suffix.
 
-**What it catches.** Parts still carrying `R?`, `U?` (never annotated), or two parts with the same designator.
+**What it catches.** Parts still carrying `R?`, `U?` (never annotated), or two parts with the same designator. The copies of a reused sheet with one set of designators are one finding. And a part on a reused sheet whose designator lacks the sheet's suffix, or has another number than the same part on the first copy.
 
 **Why it matters.** The designator is the key that joins schematic, layout, BOM and placement file. An unannotated part may not reach the layout at all, and duplicates merge two parts into one in the netlist or the BOM: one of them is never bought, or both pads get the same net.
 
@@ -20,7 +20,9 @@
 
 **How to check.** Designators ending in `?`, and designators used more than once across the hierarchy (units of one multi-unit part excepted).
 
-**Fix.** Annotate the whole schematic (KiCad's annotation tool), keeping existing numbers on later revisions.
+Where the project numbers reused sheets by suffix, `R2_A` and `R2_B` are the same resistor of two channels. A designator that does not follow that is a warning: the board is right, but a reader or a copied layout takes the wrong part for the channel's other one. Without that setting the numbers of the copies may differ. Symbols with several units are left out of this, and so are suffixes written with a text variable.
+
+**Fix.** Give each copy of a sheet a suffix of its own, or annotate the whole schematic (KiCad's annotation tool), keeping existing numbers on later revisions.
 
 **References.** KiCad Eeschema "Annotation tool"; Wikipedia, Reference designator.
 

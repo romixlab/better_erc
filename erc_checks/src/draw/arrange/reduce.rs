@@ -282,7 +282,8 @@ fn keys(cx: &Ctx, scene: &Scene) -> Vec<NetKey> {
     let of_pin = |r: &PinRef| {
         let s = &g.symbols[r.symbol];
         let part = b.part_by_designator(&s.reference)?;
-        let pin = b.pins_by_number(part, &s.pins[r.pin].number).next()?;
+        let numbers = s.pins[r.pin].numbers();
+        let pin = b.pins_by_number(part, numbers.first()?).next()?;
         b.pin(pin).net
     };
     let of_sheet_pin = |r: &SheetPinRef| {

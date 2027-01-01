@@ -80,6 +80,18 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
 - Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
 - SPI devices whose chip select is always low are candidates after an MCU reset (DBG-20).
+- WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
+- BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
+- `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
+- LIB-32 reports a variant whose symbol has its functions on other pads than the base symbol (LIB-32).
+- KiCad's pin maps are read: a part's pins have the numbers of their pads (IMP-13, LIB-16).
+- LIB-16 reports two nets that a pin map sends to one pad, and map entries without a pin (LIB-16).
+- LIB-11 reports an N-channel or NPN symbol for a P-channel or PNP part, and the reverse (LIB-11).
+- A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
+- NAME-12 reports the copies of a reused sheet as one finding, and designators without the sheet's suffix (NAME-12).
+- WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
+- BOM-17 no longer compares the values of connectors, test points, switches and jumpers: they name a use (BOM-17).
+- DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
 
 ## [0.37.0] - 2026-12-31
 

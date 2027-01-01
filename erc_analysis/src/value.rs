@@ -349,6 +349,8 @@ mod tests {
                 "Value",
                 Fact::new("5k1".into(), Provenance::Manual { who: "t".into() }),
             )],
+            symbol: None,
+            pin_map: Default::default(),
         });
         let board = Board {
             parts: vec![

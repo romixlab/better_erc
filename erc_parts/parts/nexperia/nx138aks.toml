@@ -4,6 +4,7 @@ NX138AKS = "Nexperia NX138AKS, v.3, 25 September 2026"
 [[part]]
 name = "NX138AKS"
 match = ["NX138AKS*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 60.0, doc = "NX138AKS p. 3" }

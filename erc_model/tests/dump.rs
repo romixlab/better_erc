@@ -26,6 +26,7 @@ fn sample() -> Design {
         uuid_path: "/aaaa".into(),
         page: Some("1".into()),
         rev: Some("A".into()),
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Power supply".into(),
@@ -34,6 +35,7 @@ fn sample() -> Design {
         uuid_path: "/aaaa/bbbb".into(),
         page: Some("2".into()),
         rev: None,
+        ref_suffix: "_A".into(),
     });
     b.symbols.push(SymbolDef {
         name: "Device:R".into(),
@@ -71,6 +73,23 @@ fn sample() -> Design {
         hash: Some("1a2b".into()),
         jumper_pin_groups: vec![vec!["1".into(), "2".into()]],
         unit_names: vec![(1, "A".into())],
+        pin_maps: vec![PinMap {
+            name: "two pads".into(),
+            entries: vec![
+                ("1".into(), "2".into()),
+                ("2".into(), "[1,3]".into()),
+            ],
+        }],
+        footprint_maps: vec![
+            FootprintMap {
+                footprint: "Resistor_SMD:R_0603".into(),
+                map: Some("two pads".into()),
+            },
+            FootprintMap {
+                footprint: "Resistor_SMD:R_0402".into(),
+                map: None,
+            },
+        ],
         ..SymbolDef::default()
     });
     b.variants.push(Variant {
@@ -91,6 +110,15 @@ fn sample() -> Design {
         patterns: vec!["+*".into()],
         assigned: vec!["/VBUS_IN".into()],
     });
+    b.settings.annotation.push(Param::new(
+        "reused_sheet_suffixes",
+        Fact::new(
+            "true".into(),
+            Provenance::KicadProject {
+                file: "s.kicad_pro".into(),
+            },
+        ),
+    ));
     b.settings.text_vars.push(Param::new(
         "REV",
         Fact::new(
@@ -163,6 +191,10 @@ fn sample() -> Design {
                     rotation: 90.0,
                     mirror: Some('x'),
                 }),
+                pin_map: PinMapChoice {
+                    mode: PinMapMode::Named("two pads".into()),
+                    edits: vec![("1".into(), "4".into())],
+                },
             }],
             fields: fields.clone(),
             value: value.clone(),
@@ -180,6 +212,11 @@ fn sample() -> Design {
                     "Mpn1",
                     Fact::new("other".into(), sch("power.kicad_sch")),
                 )],
+                symbol: Some(SymbolId(0)),
+                pin_map: PinMapChoice {
+                    mode: PinMapMode::Identity,
+                    edits: Vec::new(),
+                },
             }],
             pins: vec![],
             ties: vec![],
@@ -469,6 +506,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa".into(),
         page: Some("1".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Raspberry Pi".into(),
@@ -477,6 +515,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa/bbbb".into(),
         page: Some("2".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.sheets.push(Sheet {
         name: "Pi I/O".into(),
@@ -485,6 +524,7 @@ fn sheet_name_with_slash_round_trips() {
         uuid_path: "/aaaa/bbbb/cccc".into(),
         page: Some("3".into()),
         rev: None,
+        ref_suffix: String::new(),
     });
     b.finish();
     assert_eq!(b.sheet_path(SheetId(2)), "/Raspberry Pi/Pi I{slash}O/");

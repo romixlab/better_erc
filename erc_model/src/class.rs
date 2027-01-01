@@ -388,7 +388,7 @@ impl PartClass {
     }
 
     /// The class that [`PartClass::describe`] writes as `text`, among those a part file may state: the kinds of IC,
-    /// whose symbols often say nothing of what they are
+    /// whose symbols often say nothing of what they are, and the transistors by their polarity
     pub fn stated(text: &str) -> Option<PartClass> {
         PartClass::stated_classes().find(|c| c.describe() == text)
     }
@@ -450,6 +450,8 @@ impl PartClass {
             .chain(translators.map(|class| PartClass::Translator { class }))
             .chain(memories.map(|kind| PartClass::Memory { kind }))
             .chain(transceivers.map(|kind| PartClass::Transceiver { kind }))
+            .chain([Channel::N, Channel::P].map(|c| PartClass::Mosfet { channel: Some(c) }))
+            .chain([BjtPolarity::Npn, BjtPolarity::Pnp].map(|p| PartClass::Bjt { polarity: Some(p) }))
     }
 
     /// The unit a bare number in the Value field is read in (`10k` on a resistor is 10 kΩ, `100n` on a
