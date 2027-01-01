@@ -1,5 +1,4 @@
 [docs]
-ESP32-S3 = "Espressif ESP32-S3 Series Datasheet, version 2.2"
 ESP32-S3 = "Espressif ESP32-S3 Series, version 2.2, 2026"
 
 [[part]]

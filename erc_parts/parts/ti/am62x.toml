@@ -1,18 +1,16 @@
 [docs]
-SPRSP58D = "Texas Instruments AM625, AM623, AM620-Q1, SPRSP58D, December 2026"
-SPRAD21J = "Texas Instruments AM62x, AM62Ax, AM62D-Q1 and AM62Px hardware design considerations, SPRAD21J, October 2026"
 SPRSP58D = "Texas Instruments AM625, AM625-Q1, AM623, AM620-Q1 data sheet, SPRSP58D, December 2026"
+SPRAD21J = "Texas Instruments AM62x, AM62Ax, AM62D-Q1 and AM62Px hardware design considerations, SPRAD21J, October 2026"
 SPRSP77F = "Texas Instruments AM62A7, AM62A7-Q1, AM62A3, AM62A3-Q1, AM62A1-Q1 data sheet, SPRSP77F, November 2026"
 SPRSP89F = "Texas Instruments AM62P, AM62P-Q1 data sheet, SPRSP89F, November 2026"
 SPRSPB5A = "Texas Instruments AM62D-Q1 data sheet, SPRSPB5A, May 2025"
-AM625 = "Texas Instruments AM62x Sitara Processors datasheet, SPRSP58D, December 2026"
 
 [[part]]
 name = "AM62x, AM62Ax, AM62D-Q1, AM62Px"
 match = ["AM620*", "AM623*", "AM625*", "AM62A*", "AM62D*", "AM62P*"]
-figures.power_off_volts = { max = 0.3, doc = "SPRAD21J section 6.1.1 p. 23, every supply before one of them rises again" }
 
 [part.figures]
+power_off_volts = { max = 0.3, doc = "SPRAD21J section 6.1.1 p. 23, every supply before one of them rises again" }
 frequency_in = { min = 25e6, max = 25e6, doc = "SPRAD21J section 6.1.3.1.1 p. 31" }
 
 [[part.pin]]
@@ -63,7 +61,7 @@ doc = "SPRSP58D, SPRSP77F, SPRSP89F and SPRSPB5A sections 6.1 and 6.9.1, while t
 [[part.pin]]
 names = ["OSPI0_CLK"]
 flash_port = { port = "OSPI0", line = "clock" }
-doc = "AM625 table 5-48 p. 73; SPRAD21J section 7.3.3 p. 51"
+doc = "SPRSP58D table 5-48 p. 73; SPRAD21J section 7.3.3 p. 51"
 
 [[part.pin]]
 names = ["OSPI0_DQS"]
