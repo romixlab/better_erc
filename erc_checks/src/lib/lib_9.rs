@@ -92,8 +92,8 @@ impl Check for Lib9 {
                     .input("marks", &g.what)
                     .fix(
                         "draw the mark in the library footprint: on the silk outside the body (a chevron or dot at \
-                         pin 1, a bar at the cathode, a + at the positive pad), on the fab layer a bevel at pin 1; then \
-                         update the board from the library",
+                         pin 1, a bar at the cathode, a + at the positive pad), on the fab layer a bevel at pin 1; \
+                         then update the board from the library",
                     )
                     .build()
             })
