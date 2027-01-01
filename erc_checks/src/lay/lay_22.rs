@@ -445,8 +445,8 @@ fn long_side(layout: &Layout, f: &Footprint) -> Option<(Pt, Pt)> {
     (first != last).then_some((first, last))
 }
 
-/// Whether a part lies along a straight cut, its long side less than 45 degrees from it. `None` for a part with one pad
-/// and a cut that is not straight.
+/// Whether a part lies along a straight cut, its long side less than 45 degrees from it. `None` for a part with one
+/// pad and a cut that is not straight.
 fn lies_along(layout: &Layout, f: &Footprint, cut: &Copper) -> Option<bool> {
     let (a, b) = long_side(layout, f)?;
     let [from, to] = cut.points[..] else {
@@ -713,9 +713,9 @@ impl Check for Lay22 {
     }
 
     /// Tracks, vias, zone fills and the pads of parts closer than `copper` to the board outline or a V-score line, in
-    /// one finding, and the parts closer than `parts` to a V-score line in another. So are ceramic capacitors across such
-    /// a line, and what is near the holes of a break-off tab. A board file without an outline is a draft and is left
-    /// alone.
+    /// one finding, and the parts closer than `parts` to a V-score line in another. So are ceramic capacitors across
+    /// such a line, and what is near the holes of a break-off tab. A board file without an outline is a draft and is
+    /// left alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -744,10 +744,10 @@ mod tests {
 
     const SCHEMATIC: &str = "lay-22_board_edge";
 
-    // A 60 by 40 mm board with a V-score line labelled V-CUT across it. A track of /SIG and a via of /GND 0.3 mm
-    // from the edge, R1 0.3 mm from it, C1 1 mm from the line. Right: a track of /SDA at 0.5 mm, J1 (a connector)
-    // at the edge, C2 1 mm from the edge and far from the line, C3 beside a line without a label and with a slot of its
-    // own footprint 0.4 mm from its pads.
+    // A 60 by 40 mm board with a V-score line labelled V-CUT across it. A track of /SIG and a via of /GND 0.3 mm from
+    // the edge, R1 0.3 mm from it, C1 1 mm from the line. Right: a track of /SDA at 0.5 mm, J1 (a connector) at the
+    // edge, C2 1 mm from the edge and far from the line, C3 beside a line without a label and with a slot of its own
+    // footprint 0.4 mm from its pads.
     #[test]
     fn copper_and_parts() {
         let found = fingerprints(&super::Lay22, SCHEMATIC);
@@ -842,7 +842,8 @@ mod tests {
         assert_eq!(listed, ["LAY-22:part C2|part R1"]);
     }
 
-    // L1 is 8 mm high and 4 mm from the V-score line, L2 2 mm high at the same distance, L3 8 mm high and 10 mm from it
+    // L1 is 8 mm high and 4 mm from the V-score line, L2 2 mm high at the same distance, L3 8 mm high and 10 mm from
+    // it
     #[test]
     fn tall_parts_by_their_models() {
         const TALL: &str = "lay-22_tall_parts";

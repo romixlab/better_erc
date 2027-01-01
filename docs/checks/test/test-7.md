@@ -10,19 +10,21 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pads of the test points on the board (width, spacing, mask layers), the height of the parts by their 3D models, and what probes them, from the project file.
+**Looks at.** The pads of the test points on the board (width, spacing, mask layers), the vias in them, the bodies of the parts around them, the height of the parts by their 3D models, and what probes them, from the project file.
 
-**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, test pads under solder mask, and, for a fixture, test points beside a tall part.
+**What it catches.** Test pads narrower than the probe needs, test points of different nets closer to each other than the probe allows, test pads under solder mask, and, for a fixture, test points beside a tall part, too close to the body of any part, or with an open via hole in the pad.
 
 **Why it matters.** A test point the fixture cannot hit reliably is worse than none: it gives intermittent failures on good boards. Spring probes on a bed of nails need pad size and pitch matched to the probe type; flying probes allow less but still have limits. Hand probing at the bench needs a pad large enough not to slip onto the neighbour.
 
 **Example.** 0.6 mm test pads at 1.27 mm pitch next to a 6 mm tall electrolytic on a board meant for a bed-of-nails fixture with standard 2.54 mm probes: half the pads need the expensive fine-pitch probes and two cannot be reached.
 
-**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. For a `fixture`, a test point whose centre is closer than `tall_gap` (2.54 mm, a chosen value) to a part higher than `tall_part` on its side is a finding too, one for each tall part. The limit of 5 mm is PCBCart's. Heights come from the 3D models of the footprints, so this part runs only with `read = "yes"` under `[libraries]`; a part without a readable STEP model is not judged.
+**How to check.** `probe` says what the test points are for. For a probe held by `hand`, the default, a pad narrower than `hand_pad` (0.5 mm) and a gap between two pads smaller than `hand_gap` (0.3 mm) are findings; both are chosen values. For a `fixture`, the limits are `fixture_pad` for the width and `fixture_spacing` between centres; the defaults are PCBCart's guideline (1.0 mm pads preferred, 0.9 mm acceptable, 2.54 mm spacing). Test points on one net, or on opposite sides, may be close. Test points too close to each other are one finding for each group. A test point with no mask opening is a finding with any probe. For a `fixture`, a test point whose centre is closer than `tall_gap` (2.54 mm, a chosen value) to a part higher than `tall_part` on its side is a finding too, one for each tall part. The limit of 5 mm is PCBCart's. Heights come from the 3D models of the footprints, so this part runs only with `read = "yes"` under `[libraries]`; a part without a readable STEP model is not held to these two limits.
 
-**Fix.** Bigger pads, more spacing, test points away from tall parts, mask open; agree the fixture type with the assembler before layout.
+For a `fixture`, the gap between a test pad and the body of any other part on its side has to be `body_gap` (1.0 mm), and `raised_gap` (2.0 mm) for a part higher than `raised_part` (2.6 mm) by its 3D model. The body is the box around the fab drawing, without one that of the 3D model. Of a part with neither, only a test point inside its courtyard is a finding. A surface-mount test pad with an open via hole wider than `via_hole` (0.36 mm) in it is a finding as well: the tip of the needle goes into the hole, and a vacuum fixture leaks there. A via that is filled, capped or plugged is right. Where the board file does not say how the hole is closed, which KiCad writes from version 10 on, a note names the test points. These limits are those of the in-circuit test guide below.
 
-**References.** PCBCart TP (pad diameter, spacing, tall-part clearance); Altium testpoint rules; Wikipedia, In-circuit testing (bed of nails and flying probe).
+**Fix.** Bigger pads, more spacing, test points away from tall parts and bodies, no open vias in them, mask open; agree the fixture type with the assembler before layout.
+
+**References.** PCBCart TP (pad diameter, spacing, tall-part clearance, via holes of 0.36 mm or less); Altium, *Circuit Board Design for In-Circuit Testing* (gaps to bodies by their height, via holes; [resources.altium.com](https://resources.altium.com/p/circuit-board-design-circuit-testability)); Altium testpoint rules; Wikipedia, In-circuit testing (bed of nails and flying probe).
 
 <!-- berc:generated (written by `just book`) -->
 

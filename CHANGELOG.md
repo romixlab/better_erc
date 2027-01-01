@@ -18,6 +18,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
+- LAY-38: parts in one place, pads over a cutout or past the edge, and bodies that hang over it (LAY-38).
+- LAY-47: a BGA with another BGA or a larger part straight under it, as a candidate (LAY-47).
+- LAY-22: parts, tracks and vias near break-off tabs, and ceramic capacitors across a V-score line (LAY-22).
+- TEST-7: fixture test points too close to a body, or with an open via hole in the pad (TEST-7).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed

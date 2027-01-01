@@ -319,8 +319,8 @@ fn pads_over(layout: &Layout, board: &Region, f: &Footprint) -> Option<f64> {
         .filter(|depth| *depth > TOUCH_NM)
 }
 
-/// The box between the outermost pads of a part, in its own frame. Along an axis on which the pads are in line it has no
-/// end: where the body stands on two pads, its width is carried by them.
+/// The box between the outermost pads of a part, in its own frame. Along an axis on which the pads are in line it has
+/// no end: where the body stands on two pads, its width is carried by them.
 fn carried(layout: &Layout, f: &Footprint) -> Option<Rect> {
     const IN_LINE_NM: i64 = 100_000;
     const FAR_NM: i64 = 1_000_000_000;
@@ -504,8 +504,8 @@ mod tests {
 
     const SCHEMATIC: &str = "lay-38_bodies_in_one_place";
 
-    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies do not. C2 on the bottom lies
-    // on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5, whose
+    // C1 lies under the body of J1. R1 and R2: their courtyards share 0.3 mm, their bodies do not. C2 on the bottom
+    // lies on a lead of J2. R3 has a pad over the slot, and R8 hangs 2 mm over the edge. Right: R4 and R5, whose
     // courtyards touch; R6, which is not fitted, on R4; C3 on the bottom under C4; J3, a connector over the edge; R7,
     // which spans the slot between its pads.
     #[test]

@@ -1,10 +1,11 @@
 ---
 id: LAY-38
 title: Part bodies overlap or hang over a cutout
-status: planned
+status: done
 summary: Part bodies overlap or hang over a cutout.
+code:
+  - erc_checks/src/lay/lay_38.rs
+  - erc_analysis/src/board/region.rs
 related:
   - NET-38
 ---
-
-Missing: the whole check. What it can build on: `LayerRole::Courtyard` and `LayerRole::Outline`.

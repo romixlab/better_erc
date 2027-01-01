@@ -920,7 +920,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-35" class="berc-planned"></a>💡 `LAY-35` Small part with uneven copper on its two pads · impl: hard (TOOL-3) · [📖](checks/lay/lay-35.md)
 - <a id="lay-36" class="berc-planned"></a>🛑 `LAY-36` Pad without a mask opening or paste · impl: mid (TOOL-3) · [📖](checks/lay/lay-36.md)
 - <a id="lay-37" class="berc-planned"></a>🛑 `LAY-37` Board feature below the fab's limits · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-37.md)
-- <a id="lay-38" class="berc-planned"></a>🛑 `LAY-38` Part bodies overlap or hang over a cutout · impl: hard (TOOL-3) · [📖](checks/lay/lay-38.md)
+- <a id="lay-38" class="berc-done"></a>🛑 `LAY-38` Part bodies overlap or hang over a cutout · impl: hard (TOOL-3) · [📖](checks/lay/lay-38.md) <!-- 1 Jan 2027 -->
 - <a id="lay-39" class="berc-planned"></a>🛑 `LAY-39` Connector faces into the board · impl: hard (TOOL-3) · [📖](checks/lay/lay-39.md)
 - <a id="lay-40" class="berc-planned"></a>🛑 `LAY-40` Part, via or copper step in a flex bend · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-40.md)
 - <a id="lay-41" class="berc-planned"></a>💡 `LAY-41` Fast track along the edge of its plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-41.md)
@@ -929,4 +929,4 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-44" class="berc-planned"></a>💡 `LAY-44` Long fast line without termination · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-44.md)
 - <a id="lay-45" class="berc-planned"></a>💡 `LAY-45` Stub on a fast net · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-45.md)
 - <a id="lay-46" class="berc-planned"></a>🛑 `LAY-46` Hole does not fit the lead · impl: hard (TOOL-3, IMP-20) · [📖](checks/lay/lay-46.md)
-- <a id="lay-47" class="berc-planned"></a>💡 `LAY-47` Part opposite a BGA · impl: mid (TOOL-3) · [📖](checks/lay/lay-47.md)
+- <a id="lay-47" class="berc-done"></a>💡 `LAY-47` Part opposite a BGA · impl: mid (TOOL-3) · [📖](checks/lay/lay-47.md) <!-- 1 Jan 2027 -->

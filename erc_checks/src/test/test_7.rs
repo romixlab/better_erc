@@ -486,8 +486,8 @@ fn beside_body(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
     out
 }
 
-/// The test pads for a needle with the open hole of a via in them, wider than `via_hole`. Where the board file does not
-/// say whether the hole is closed, a note names them.
+/// The test pads for a needle with the open hole of a via in them, wider than `via_hole`. Where the board file does
+/// not say whether the hole is closed, a note names them.
 fn on_vias(cx: &Ctx, layout: &Layout, points: &[Point]) -> Vec<Fault> {
     let u = cx.units();
     let max = nm(cx, "via_hole");
@@ -566,11 +566,11 @@ impl Check for Test7 {
         &META
     }
 
-    /// On the test points of the board file: pads under solder mask, pads narrower than the probe needs, and points
-    /// of different nets too close together on one side. `probe` picks the limits: `hand_pad` and `hand_gap`, or
+    /// On the test points of the board file: pads under solder mask, pads narrower than the probe needs, and points of
+    /// different nets too close together on one side. `probe` picks the limits: `hand_pad` and `hand_gap`, or
     /// `fixture_pad` and `fixture_spacing`. For a fixture, also points closer than `tall_gap` to a part higher than
-    /// `tall_part` by its 3D model, where the model files are read, points closer than `body_gap` to the body of any other
-    /// part, and pads with an open via hole wider than `via_hole` in them.
+    /// `tall_part` by its 3D model, where the model files are read, points closer than `body_gap` to the body of any
+    /// other part, and pads with an open via hole wider than `via_hole` in them.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
@@ -646,9 +646,9 @@ mod tests {
         );
     }
 
-    // R1 beside TP1, 0.4 mm from its pad; TP2 in the courtyard of U1, which has no fab drawing. TP3 has an open via hole of
-    // 0.5 mm in its pad. Right: TP4, 1.2 mm from R2; TP5 with a hole of 0.3 mm; TP6, whose via is filled and capped; TP7,
-    // on the other side than R1.
+    // R1 beside TP1, 0.4 mm from its pad; TP2 in the courtyard of U1, which has no fab drawing. TP3 has an open via
+    // hole of 0.5 mm in its pad. Right: TP4, 1.2 mm from R2; TP5 with a hole of 0.3 mm; TP6, whose via is filled and
+    // capped; TP7, on the other side than R1.
     #[test]
     fn bodies_and_via_holes() {
         const SCHEMATIC: &str = "test-7_bodies_and_vias";
