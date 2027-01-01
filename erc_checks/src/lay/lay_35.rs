@@ -186,7 +186,10 @@ fn finding(cx: &Ctx, layout: &Layout, net: NetId, side: Side, parts: &[Uneven]) 
                 format!("{:.1}, looked at from {}", worst.ratio(), cx.param(&META, "ratio")),
                 cx.param_source(&META, "ratio"),
             )
-            .fix("join the pad to the pour with thermal spokes, or lead tracks of like width to both pads")
+            .fix(
+                "join the pad to the pour with thermal spokes, fewer or narrower ones where it has them, or lead tracks \
+                 of like width to both pads",
+            )
             .candidate()
             .build(),
     )
