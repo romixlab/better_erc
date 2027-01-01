@@ -1067,17 +1067,30 @@ impl<'a, 'd> Builder<'a, 'd> {
     }
 }
 
-/// The height of the letters of a text: the short side of its box, the long one for a single letter
+/// Letters and digits much narrower than they are high
+const NARROW: &str = "1IJfijlrt";
+
+/// Whether a letter or digit is as high as its font
+fn is_tall(c: char) -> bool {
+    c.is_ascii_uppercase() || c.is_ascii_digit() || "bdfhkl".contains(c)
+}
+
+/// The height of the letters of a text, which the file gives by the box around them alone: the short side of the box,
+/// the long one for a single letter. Zero, which is not known, for a text of low letters or signs, for one of a few
+/// narrow letters, whose box may be higher than wide, and for several lines.
 fn letter_height(lettering: &Lettering<'_>) -> i64 {
     let [low, high] = lettering.extent;
     let (w, h) = (high.x - low.x, high.y - low.y);
-    let lines = lettering.text.lines().count().max(1);
-    let longest = lettering.text.lines().map(|l| l.chars().count()).max();
-    let height = match longest {
-        Some(1) | None => w.max(h),
-        _ => w.min(h),
+    let text = lettering.text.trim();
+    let letters = || text.chars().filter(char::is_ascii_alphanumeric);
+    let is_wide = letters().any(|c| !NARROW.contains(c));
+    let height = match (text.chars().count(), letters().count()) {
+        _ if text.lines().count() != 1 || !letters().any(is_tall) => 0.0,
+        (1, _) => w.max(h),
+        (_, 2..) if is_wide => w.min(h),
+        _ => 0.0,
     };
-    (height / lines as f64).round() as i64
+    height.round() as i64
 }
 
 fn bore(hole: &Hole<'_>) -> Bore {

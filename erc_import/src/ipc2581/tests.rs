@@ -704,3 +704,30 @@ fn part_numbers_that_the_bill_has_already() {
         pairs(&[("Mpn2", "RES-B"), ("Part number", "RES-A")])
     );
 }
+
+/// The box around a text gives the height of its letters only where a letter is as high as the font, and where the
+/// box is surely wider than high
+#[test]
+fn the_height_of_letters() {
+    let height = |text: &str, w: f64, h: f64| {
+        let inner = format!(
+            r#"<Features><Location x="5" y="5"/><Text textString="{text}"><BoundingBox lowerLeftX="0" lowerLeftY="0" upperRightX="{w}" upperRightY="{h}"/></Text></Features>"#
+        );
+        let layout = layout(&board(
+            &layers(),
+            &feature("ST", &format!("<Set>{inner}</Set>")),
+        ));
+        layout.texts[0].size
+    };
+    for (text, w, h, wanted) in [
+        ("R1", 1.6, 1.0, MM),
+        ("R1", 1.0, 1.6, MM),
+        ("1", 0.4, 1.0, MM),
+        ("com", 2.4, 0.67, 0),
+        ("--", 2.0, 0.0, 0),
+        ("I.", 0.4, 1.0, 0),
+        ("R1&#10;C2", 1.6, 2.6, 0),
+    ] {
+        assert_eq!(height(text, w, h), wanted, "{text}");
+    }
+}
