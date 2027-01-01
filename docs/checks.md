@@ -911,7 +911,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-26" class="berc-in-progress"></a>⚠️ `LAY-26` Fast signal crosses a gap in its reference plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-26.md) <!-- 1 Jan 2027 -->
 - <a id="lay-27" class="berc-planned"></a>⚠️ `LAY-27` Fast signal changes its reference plane without a return via · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-27.md)
 - <a id="lay-28" class="berc-done"></a>⚠️ `LAY-28` Differential pair skewed, uncoupled or uneven · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-28.md) <!-- 1 Jan 2027 -->
-- <a id="lay-29" class="berc-planned"></a>🛑 `LAY-29` Bus lines of unequal length · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-29.md)
+- <a id="lay-29" class="berc-in-progress"></a>🛑 `LAY-29` Bus lines of unequal length · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-29.md) <!-- 1 Jan 2027 -->
 - <a id="lay-30" class="berc-planned"></a>⚠️ `LAY-30` Protection part far from its connector or after the branch · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-30.md)
 - <a id="lay-31" class="berc-planned"></a>⚠️ `LAY-31` Hot loop of a converter too large · impl: hard (TOOL-3) · [📖](checks/lay/lay-31.md)
 - <a id="lay-32" class="berc-planned"></a>⚠️ `LAY-32` Feedback or sense track far from its pin or beside the switch node · impl: hard (TOOL-3) · [📖](checks/lay/lay-32.md)
