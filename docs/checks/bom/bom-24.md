@@ -25,7 +25,7 @@ The files are CSV, or separated by tabs or semicolons. The header row tells what
 - **Not fitted.** A mark is a text in a `DNP` column, a no in a `Fitted` column, or a cell such as `DNP` in any column.
 - **Placement files.** A file of one side, or of the SMD parts only, is not expected to have the others. Parts that KiCad keeps out of position files are not expected either. Without a board file, only the parts that are not fitted are looked for.
 - **BOM.** Parts left out of the BOM in the schematic, test points, fiducials, mounting holes and net ties are not expected. A line for a kind of part the design has none of, such as `PCB1`, is there on purpose.
-- **Values.** Only quantities are compared, so `4k7` and `4.7 kΩ` are the same. A text, such as a part number, is not.
+- **Values.** Only quantities are compared, so `4k7` and `4.7 kΩ` are the same. A value without a unit has the one of its kind of part. A text, such as a part number, is not.
 - **Other designs.** When fewer than half of the designators in the files are in the schematic, or fewer than half of the expected parts are in the files, a note says so and nothing is compared.
 
 Positions are not compared, since exports count them from different origins and some give the middle of the body: `berc diff --pnp` does that for two files or boards. Whether the schematic and the board match each other is [`LAY-1`](../lay/lay-1.md).

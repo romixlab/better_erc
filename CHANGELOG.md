@@ -94,6 +94,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A part file states the polarity of a transistor as its `class`; 33 entries have it (CFG-5, LIB-11).
 - NAME-12 reports the copies of a reused sheet as one finding, and designators without the sheet's suffix (NAME-12).
 - WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
+- A flagged supply pin that must be connected is one finding of WIRE-9, no longer one of RAIL-1 too (WIRE-9).
 - BOM-17 no longer compares the values of connectors, test points, switches and jumpers: they name a use (BOM-17).
 - DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
 - `IO-3` lists parts whose enables are held at the off level for good, or whose reset is held.

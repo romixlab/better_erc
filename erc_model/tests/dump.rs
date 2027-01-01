@@ -535,3 +535,28 @@ fn sheet_name_with_slash_round_trips() {
     assert_eq!(dump::write(&back), text);
     assert!(back == d, "read gives back the dumped design");
 }
+
+/// The symbol that a variant uses stays the same one when the symbols are put in order
+#[test]
+fn a_variant_keeps_its_symbol() {
+    let mut b = sample().boards.remove(0);
+    b.symbols.insert(
+        0,
+        SymbolDef {
+            name: "Device:Z".into(),
+            ..SymbolDef::default()
+        },
+    );
+    for p in &mut b.parts {
+        p.symbol = Some(SymbolId(1));
+        for v in &mut p.variants {
+            v.symbol = Some(SymbolId(0));
+        }
+    }
+    b.canonicalize();
+    for p in &b.parts {
+        let name = |s: Option<SymbolId>| b.symbols[s.unwrap().index()].name.as_str();
+        assert_eq!(name(p.symbol), "Device:R");
+        assert!(p.variants.iter().all(|v| name(v.symbol) == "Device:Z"));
+    }
+}

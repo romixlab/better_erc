@@ -265,7 +265,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="wire-6" class="berc-done"></a>⚠️ `WIRE-6` Global label used on one sheet only · impl: mid (TOOL-3) · [📖](checks/wire/wire-6.md) <!-- 21 Oct 2026 -->
 - <a id="wire-7" class="berc-done"></a>🛑 `WIRE-7` No-connect flag on a pin that also has a wire · impl: mid (TOOL-3) · [📖](checks/wire/wire-7.md) <!-- 21 Oct 2026 -->
 - <a id="wire-8" class="berc-done"></a>⚠️ `WIRE-8` Unconnected pin without a no-connect flag ≈ TEST-1 · impl: mid (TOOL-3) · [📖](checks/wire/wire-8.md) <!-- 21 Oct 2026 -->
-- <a id="wire-9" class="berc-done"></a>🛑 `WIRE-9` No-connect flag on a pin that must be tied · impl: mid (NET-7, TOOL-3) · [📖](checks/wire/wire-9.md) <!-- 21 Oct 2026 -->
+- <a id="wire-9" class="berc-done"></a>🛑 `WIRE-9` No-connect flag on a pin that must be tied ≈ RAIL-1 · impl: mid (NET-7, TOOL-3) · [📖](checks/wire/wire-9.md) <!-- 21 Oct 2026 -->
 - <a id="wire-10" class="berc-done"></a>⚠️ `WIRE-10` Hidden power pin connected by name · impl: mid (TOOL-3) · [📖](checks/wire/wire-10.md) <!-- 21 Oct 2026 -->
 - <a id="wire-11" class="berc-done"></a>💡 `WIRE-11` Unnamed net with many pins or crossing sheets · impl: easy (netlist) · [📖](checks/wire/wire-11.md) <!-- 21 Oct 2026 -->
 - <a id="wire-12" class="berc-done"></a>🛑 `WIRE-12` Same label text in different scopes · impl: mid (TOOL-3) · [📖](checks/wire/wire-12.md) <!-- 21 Oct 2026; KiCad sameLocalGlobalLabel -->
@@ -756,7 +756,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="bom-21" class="berc-done"></a>⚠️ `BOM-21` MPN whose maker is not settled · impl: easy (CFG-9) · [📖](checks/bom/bom-21.md) <!-- 26 Nov 2026 -->
 - <a id="bom-22" class="berc-done"></a>⚠️ `BOM-22` Maker field without its MPN field · impl: easy (netlist) · [📖](checks/bom/bom-22.md) <!-- 26 Nov 2026 -->
 - <a id="bom-23" class="berc-in-progress"></a>⚠️ `BOM-23` Order codes of one part that name different parts · impl: mid (CFG-5, CFG-9) · [📖](checks/bom/bom-23.md) <!-- 23 Dec 2026 -->
-- <a id="bom-24" class="berc-done"></a>🛑 `BOM-24` BOM or placement file does not match the board · impl: mid (IMP-1, IMP-8) · [📖](checks/bom/bom-24.md) <!-- 1 Jan 2027 -->
+- <a id="bom-24" class="berc-done"></a>🛑 `BOM-24` BOM or placement file does not match the board · impl: mid (IMP-1, IMP-13) · [📖](checks/bom/bom-24.md) <!-- 1 Jan 2027 -->
 
 ### 🏷️ NAME - Naming and conventions
 - <a id="name-1" class="berc-done"></a>💡 `NAME-1` Inverted signals named in several notations · impl: easy (netlist) · [📖](checks/name/name-1.md) <!-- CHK-63 -->

@@ -368,6 +368,9 @@ impl Builder<'_> {
             }
             for v in &mut p.variants {
                 v.variant = variants[v.variant.index()];
+                v.symbol = v
+                    .symbol
+                    .map(|s| SymbolId::from_index(o.symbols + s.index()));
             }
             p.pins = p.pins.iter().map(|q| pin(*q)).collect();
             self.flat.parts.push(p);
