@@ -891,15 +891,15 @@ fn under_a_part_with_a_pour_on_its_own_layer() {
         closed: false,
     };
     pad(&mut b, GND, 3, (22.0, 28.0));
-    plane(&mut b, GND, 3, (20.0, 10.0), (40.0, 30.0));
+    plane(&mut b, GND, 3, (20.0, 18.0), (40.0, 30.0));
     let copper = BoardCopper::of(&b);
     let found = copper.under(net(SIG), &cover, Side::Back, &[]);
     assert_eq!(found, Ok(Vec::new()));
     // A pour of the noisy net is no shield
     let found = copper.under(net(SIG), &cover, Side::Back, &[net(GND)]);
     assert_eq!(found.unwrap().len(), 1);
-    // Nor is the pour between the part and a track on its own layer
-    track(&mut b, SIG, 3, &[(5.0, 20.0), (55.0, 20.0)]);
+    // Nor does the pour hide a track on the part's own layer, which runs beside it
+    track(&mut b, SIG, 3, &[(5.0, 17.0), (55.0, 17.0)]);
     let copper = BoardCopper::of(&b);
     let found = copper.under(net(SIG), &cover, Side::Back, &[]).unwrap();
     let on: Vec<LayerRole> = found.iter().map(|c| c.layer).collect();
