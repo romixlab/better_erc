@@ -582,7 +582,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-3" class="berc-in-progress"></a>⚠️ `RATE-3` Shunt power above its rating · impl: mid (CFG-2, CFG-5) · [📖](checks/rate/rate-3.md) <!-- CHK-7 -->
 - <a id="rate-4" class="berc-done"></a>⚠️ `RATE-4` MOSFET Vds above its rating · impl: mid (NET-5, CFG-5, LIB-3) · [📖](checks/rate/rate-4.md) <!-- CHK-217 -->
 - <a id="rate-5" class="berc-in-progress"></a>⚠️ `RATE-5` MOSFET dissipation too high · impl: hard (CFG-2, CFG-5, RPT-4) · [📖](checks/rate/rate-5.md) <!-- CHK-8 -->
-- <a id="rate-6" class="berc-in-progress"></a>⚠️ `RATE-6` LDO current above its rating · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-6.md) <!-- CHK-16 -->
+- <a id="rate-6" class="berc-in-progress"></a>⚠️ `RATE-6` Regulator current above its rating · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-6.md) <!-- CHK-16 -->
 - <a id="rate-7" class="berc-in-progress"></a>⚠️ `RATE-7` LED too bright · impl: mid (NET-5, CFG-5) · [📖](checks/rate/rate-7.md) <!-- CHK-185; split 21 Oct 2026: RATE-10 -->
 - <a id="rate-8" class="berc-in-progress"></a>⚠️ `RATE-8` Temperature ranges that do not fit together · impl: mid (CFG-5, CFG-2) · [📖](checks/rate/rate-8.md) <!-- CHK-47 -->
 - <a id="rate-9" class="berc-done"></a>⚠️ `RATE-9` Resistor voltage above its rating · impl: mid (NET-5, CFG-2, CFG-9) · [📖](checks/rate/rate-9.md) <!-- from RATE-2 -->

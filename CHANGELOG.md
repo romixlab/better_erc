@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
+- Switching regulators are checked against their rated current, and converters on a rail count in its load (RATE-6).
 
 ### Fixed
 

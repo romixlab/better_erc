@@ -1,0 +1,11 @@
+[nets."+1V8_A"]
+current = "700 mA"
+
+[nets."+1V2_B"]
+current = "1 A"
+
+[nets."+1V2_C"]
+current = "500 mA"
+
+[nets."+3V3_D"]
+current = "1.5 A"

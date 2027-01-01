@@ -1,12 +1,11 @@
 ---
 id: RATE-6
-title: LDO current above its rating
+title: Regulator current above its rating
 status: wip
-summary: Load of a linear regulator above its rated output current.
+summary: Load of a linear or switching regulator above its rated output current.
 code:
   - erc_checks/src/rate/rate_6.rs
   - erc_checks/src/rate/rate_6_load.rs
 ---
 
-Missing: in the sum of the loads from part data, switching converters on the rail and parts with several supplies. Few parts
-have a supply current in the part data yet.
+Missing: the sum of the loads at the board's input. Few parts have a supply current in the part data yet.

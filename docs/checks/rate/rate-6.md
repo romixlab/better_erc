@@ -1,4 +1,4 @@
-# `RATE-6` LDO current above its rating
+# `RATE-6` Regulator current above its rating
 
 <!-- berc:facts (written by `just book`) -->
 
@@ -12,9 +12,9 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The current the project states for a linear regulator's output rail, else the supply currents of the parts on it, and the regulator's rated output current. The last two come from the [part database](../../part-database.md).
+**Looks at.** The current the project states for the output rail of a linear or switching regulator, else the supply currents of the parts on it, and the regulator's rated output current. The last two come from the [part database](../../part-database.md).
 
-**What it catches.** A linear regulator whose output rail draws more than its rated output current, when the loads' consumption is known.
+**What it catches.** A regulator whose output rail draws more than its rated output current, when the loads' consumption is known.
 
 **Why it matters.** Beyond its rating the regulator current-limits: the rail sags, parts brown out at the worst moment (radio transmit bursts, LED flashes, motor start). Even below the limit, current sets dissipation (`RATE-21`). Consumption grows during a design as features are added to an "auxiliary" rail.
 
@@ -22,9 +22,9 @@
 
 **How to check.** The load is the largest `current` stated under `[nets.NET]` for the regulator's output or a net behind beads and small resistors on the same rail; state the peak, not the average. It must not exceed the rated output current. A rail with a second supply is left out, because the two may share the load.
 
-Without a stated current the check adds up the `supply_current` of the parts on the rail: the typical value, or the highest one where the datasheet gives no typical one. A linear regulator or load switch on the rail adds the current stated for its own output, or the sum of the parts there. All parts count as running at the same time, so the finding is an estimate; a stated current replaces it.
+Without a stated current the check adds up the `supply_current` of the parts on the rail: the typical value, or the highest one where the datasheet gives no typical one. A linear regulator or load switch on the rail adds the current stated for its own output, or the sum of the parts there. A switching converter on the rail adds the power of its own output divided by the highest voltage of the rail, without its losses. All parts count as running at the same time, so the finding is an estimate; a stated current replaces it.
 
-The sum leaves out what it cannot know: a part without this figure, a part that also runs from another supply, what the outputs of a part drive, and the input current of a switching converter. The real load is higher by these, so a rail that passes is not proven right.
+The sum leaves out what it cannot know: a part without this figure, a part that also runs from a supply the regulator does not feed, what the outputs of a part drive, and a switching converter whose own load is not known. The real load is higher by these, so a rail that passes is not proven right.
 
 **Fix.** A regulator with a higher rating (or a buck converter), splitting the loads over two rails, or bulk capacitance sized for short peaks.
 
