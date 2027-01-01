@@ -11,6 +11,8 @@ isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 56.7, typ = 63.0, max = 69.3, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 3.75, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 8.5, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
 
 [[part]]
 name = "G5LE 12 V"
@@ -22,6 +24,8 @@ isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 324.0, typ = 360.0, max = 396.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 9.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 20.4, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
 
 [[part]]
 name = "G5LE 24 V"
@@ -33,3 +37,5 @@ isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 1296.0, typ = 1440.0, max = 1584.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 18.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 40.8, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }

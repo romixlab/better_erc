@@ -821,6 +821,12 @@ pub struct CoilData {
     pub pads: [String; 2],
     /// Its DC resistance, ohms
     pub ohms: Figure,
+    /// Volts: at `max` every relay has pulled in, or has set or reset
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pick_up: Option<Figure>,
+    /// Volts: `max` is the highest voltage across the coil
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub voltage: Option<Figure>,
 }
 
 /// A channel of an optocoupler, photorelay or photo-MOS, by pad numbers: symbols seldom name them

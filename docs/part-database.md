@@ -727,9 +727,11 @@ Each `[[part.coil]]` table describes one coil of a relay. A relay with a set and
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "DS4567 coil data p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "DS4567 coil data p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "DS4567 recommended drive p. 10" }
 ```
 
-`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil.
+`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil. `pick_up` is optional: its `max` is the voltage at which every relay has pulled in, also called the operating or set voltage. `voltage` is optional too: its `max` is the highest voltage that the datasheet allows or recommends across the coil.
 
 ## Optocouplers
 
