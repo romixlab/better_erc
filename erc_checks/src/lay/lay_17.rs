@@ -120,8 +120,7 @@ fn copper<'c, 'a>(cx: &'c Ctx<'a>, layout: &Layout) -> Option<&'c BoardCopper<'a
         .flatten()
 }
 
-/// The capacitor with the least track to a pin, pours and vias as no track, and for one on the other side of the
-/// board the way through it. `None` where no copper joins them.
+/// The capacitor with the least track to a pin, pours and vias as no track. `None` where no copper joins them.
 fn by_track(
     board: &BoardCopper,
     layout: &Layout,
@@ -129,11 +128,6 @@ fn by_track(
     own: &[PadId],
     caps: &[(PartId, &Pad)],
 ) -> Option<Far> {
-    let side = |pad: &Pad| layout.footprint(pad.footprint).side;
-    let through = || {
-        let layers = layout.copper();
-        board.height(layers.first()?.role, layers.last()?.role)
-    };
     own.iter()
         .filter_map(|from| {
             let net = board.net(layout.pad(*from).net?)?;
@@ -146,13 +140,11 @@ fn by_track(
                 _ => None,
             };
             let reach = board.track_to(*from, |node| of(node).is_some())?;
-            let (cap, pad) = *of(net.nodes[reach.node])?;
-            let is_across = side(pad) != side(layout.pad(*from)) && !reach.poured;
-            let height = if is_across { through() } else { None };
+            let (cap, _) = *of(net.nodes[reach.node])?;
             Some(Far {
                 pin,
                 cap,
-                gap: reach.track + height.unwrap_or(0.0),
+                gap: reach.track,
                 by_track: true,
             })
         })
@@ -501,6 +493,22 @@ mod tests {
                 "LAY-17:net /+3V3|part U1",
                 "LAY-17:net /+3V3|pin U3.1",
                 "LAY-17:part C4"
+            ],
+            "{found:?}"
+        );
+    }
+
+    // U2, U4 and U8 have their input capacitor 10 mm away or more. Right: U3 with it on the bottom, 5.7 mm of track from
+    // the pin: the thickness of the board is no track.
+    #[test]
+    fn a_capacitor_on_the_other_side() {
+        let found = fingerprints(&super::Lay17, "lay-31_hot_loops");
+        assert_eq!(
+            found,
+            [
+                "LAY-17:net /+12V_2|part U2",
+                "LAY-17:net /+12V_4|part U4",
+                "LAY-17:net /+12V_8|part U8"
             ],
             "{found:?}"
         );
