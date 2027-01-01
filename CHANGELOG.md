@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `SEQ-14` judges the soft start of a converter on a board without a connector or battery, too.
 - `PIN-7` compares a fuse with the limit of its source without a stated current, too.
 - `ANA-27` runs on boards without part data.
 - `LVL-5` adds up pulls to one side only: a pull-up and a pull-down do not load the output together.
