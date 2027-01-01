@@ -47,8 +47,8 @@
   <a href="{{root}}try/"><b>One check, up close</b>Turn a pull-up resistor, pick the resistor of an LED, or raise the input of a regulator, and watch the finding change with it.</a>
 </section>
 
-<section class="shots"><div><h2>On your board, it looks like this</h2><p>The desktop app lists the findings worst first. An open finding shows the fix, the figures it was worked out from, and where each figure came from. The app is a first prototype. The same checks also run in the <code>berc</code> command, in a continuous integration (CI) job, and in a build of KiCad that runs them beside its own.</p></div>
-<img src="{{root}}web/app/findings.webp" width="1300" height="800" loading="lazy" alt="The Findings page of the better_erc app with a test schematic open and one finding expanded"></section>
+<section class="shots"><div><h2>On your board, it looks like this</h2><p>The desktop app lists the findings worst first. An open finding shows the fix and the findings it leads to. The app is a first prototype. The same checks also run in the <code>berc</code> command, in a continuous integration (CI) job, and in a build of KiCad that runs them beside its own.</p></div>
+<div><img class="lt" src="{{root}}assets/app/findings-light.png" width="2400" height="1440" loading="lazy" alt="The Findings page of the better_erc app with a demo board open and one finding expanded"><img class="dk" src="{{root}}assets/app/findings-dark.png" width="2400" height="1440" loading="lazy" alt="The Findings page of the better_erc app with a demo board open and one finding expanded"></div></section>
 
 <section class="get"><h2>Try it on a board you think is finished</h2>
 <pre tabindex="0" aria-label="Commands"><b>cargo install --locked --git https://github.com/romixlab/better_erc berc</b>

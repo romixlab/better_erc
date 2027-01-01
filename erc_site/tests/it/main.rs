@@ -54,3 +54,21 @@ fn the_atlas_has_every_fix_whole() {
         assert!(!fix.ends_with('…'), "the fix of {id} is cut: {fix}");
     }
 }
+
+/// The pictures of the app are those of the book, so that they are drawn again with it
+#[test]
+fn the_pictures_from_the_book_are_there() {
+    let pictures = ["index", "atlas"].map(|page| {
+        let page = website().join("pages").join(format!("{page}.html"));
+        let html = std::fs::read_to_string(page).unwrap();
+        let sources = html.split("src=\"{{root}}assets/").skip(1);
+        sources
+            .map(|s| s.split('"').next().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    });
+    assert!(pictures.iter().all(|p| !p.is_empty()));
+    for picture in pictures.iter().flatten() {
+        let file = website().join("../docs/assets").join(picture);
+        assert!(file.is_file(), "the book has no picture {picture}");
+    }
+}
