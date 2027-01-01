@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, rail voltages, pin thresholds, signal following.
 
+**Try it:** [5 V into a 3.3 V pin](https://berc.vhrd.tech/try/level-mismatch/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The rail of each output and open-drain pull-up, the resistors on the line, and the high threshold and supply of each input it reaches.

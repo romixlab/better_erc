@@ -2140,6 +2140,7 @@ dependencies = [
  "clap",
  "erc_cases",
  "erc_checks",
+ "erc_site",
 ]
 
 [[package]]

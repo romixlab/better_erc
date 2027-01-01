@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, part data.
 
+**Try it:** [What a regulator can take](https://berc.vhrd.tech/try/regulator-input/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The highest voltage of each regulator's input rail, from the project file, the regulator that makes it or its name, and the regulator's maximum input voltage from the part database.

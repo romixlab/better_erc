@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, rails, signal following.
 
+**Try it:** [Where does the current go?](https://berc.vhrd.tech/try/relay-flyback/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Relay coils (part class), the switch driving them.

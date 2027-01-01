@@ -14,3 +14,4 @@ berc = { path = "../berc" }
 clap = "4.5"
 erc_cases = { path = "../test_schematics/cases" }
 erc_checks = { path = "../erc_checks" }
+erc_site = { path = "../erc_site" }

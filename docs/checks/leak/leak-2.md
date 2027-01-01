@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, power states, signal following.
 
+**Try it:** [A rail that is off and still has power](https://berc.vhrd.tech/try/power-states/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Which rails can be off while others are on (`NET-8`), the pins of each part that can drive a line high, and the pins with clamp diodes at the other end.

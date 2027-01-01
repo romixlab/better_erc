@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, rails.
 
+**Try it:** [How bright is too bright?](https://berc.vhrd.tech/try/led-resistor/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** LEDs (part class), the path to a rail or pin.
