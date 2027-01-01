@@ -909,7 +909,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-24" class="berc-in-progress"></a>💡 `LAY-24` Fab notes without stackup, impedance or IPC-356 netlist · impl: judgement (CFG-2) · [📖](checks/lay/lay-24.md) <!-- 21 Oct 2026 -->
 - <a id="lay-25" class="berc-in-progress"></a>💡 `LAY-25` Hot part next to a sensitive one · impl: hard (TOOL-3, RPT-2, NET-7) · [📖](checks/lay/lay-25.md) <!-- 21 Oct 2026 -->
 - <a id="lay-26" class="berc-in-progress"></a>⚠️ `LAY-26` Fast signal crosses a gap in its reference plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-26.md) <!-- 1 Jan 2027 -->
-- <a id="lay-27" class="berc-planned"></a>⚠️ `LAY-27` Fast signal changes its reference plane without a return via · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-27.md)
+- <a id="lay-27" class="berc-done"></a>⚠️ `LAY-27` Fast signal changes its reference plane without a return via · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-27.md) <!-- 1 Jan 2027 -->
 - <a id="lay-28" class="berc-planned"></a>⚠️ `LAY-28` Differential pair skewed, uncoupled or uneven · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-28.md)
 - <a id="lay-29" class="berc-planned"></a>🛑 `LAY-29` Bus lines of unequal length · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-29.md)
 - <a id="lay-30" class="berc-planned"></a>⚠️ `LAY-30` Protection part far from its connector or after the branch · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-30.md)
