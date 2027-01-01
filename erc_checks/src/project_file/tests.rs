@@ -829,6 +829,18 @@ fn source_resistances() {
 }
 
 #[test]
+fn currents_both_ways() {
+    let c = config("[nets.PACK]\nbidirectional = true\n[nets.VIN]\nbidirectional = false\n");
+    assert_eq!(c.nets["PACK"].bidirectional, Some(true));
+    assert_eq!(c.nets["VIN"].bidirectional, Some(false));
+    assert!(c.sets("nets.PACK.bidirectional"));
+    assert_eq!(
+        err("[nets.X]\nbidirectional = \"yes\"\n"),
+        "b.berc.toml: nets.X.bidirectional: true or false, not a string"
+    );
+}
+
+#[test]
 fn rgmii_delays() {
     let c = config(
         "[parts.U1]\nrgmii_delay = \"phy\"\n[parts.U2]\nrgmii_delay = { tx = \"mac\", rx = \"trace\" }\n[parts.U3]\nvalue = \"X\"\n",

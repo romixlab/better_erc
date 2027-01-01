@@ -324,6 +324,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/littelfuse/468.toml"),
     ),
     (
+        "littelfuse/pts815.toml",
+        include_str!("../../parts/littelfuse/pts815.toml"),
+    ),
+    (
         "littelfuse/smaj.toml",
         include_str!("../../parts/littelfuse/smaj.toml"),
     ),
@@ -356,6 +360,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/microchip/lan8740a.toml"),
     ),
     (
+        "microchip/mcp3208.toml",
+        include_str!("../../parts/microchip/mcp3208.toml"),
+    ),
+    (
         "microchip/pic32.toml",
         include_str!("../../parts/microchip/pic32.toml"),
     ),
@@ -386,6 +394,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "mps/mie1w0505bglvh.toml",
         include_str!("../../parts/mps/mie1w0505bglvh.toml"),
+    ),
+    (
+        "nexperia/74lvch2t45.toml",
+        include_str!("../../parts/nexperia/74lvch2t45.toml"),
     ),
     (
         "nexperia/bas16vy.toml",
@@ -487,6 +499,7 @@ pub const FILES: &[(&str, &str)] = &[
         "nxp/tja1051.toml",
         include_str!("../../parts/nxp/tja1051.toml"),
     ),
+    ("omron/b3f.toml", include_str!("../../parts/omron/b3f.toml")),
     (
         "omron/g5le.toml",
         include_str!("../../parts/omron/g5le.toml"),
@@ -929,6 +942,7 @@ pub const FILES: &[(&str, &str)] = &[
         "ti/ds90lv012a.toml",
         include_str!("../../parts/ti/ds90lv012a.toml"),
     ),
+    ("ti/ina180.toml", include_str!("../../parts/ti/ina180.toml")),
     (
         "ti/ina181-q1.toml",
         include_str!("../../parts/ti/ina181-q1.toml"),
@@ -939,6 +953,14 @@ pub const FILES: &[(&str, &str)] = &[
     ("ti/ina229.toml", include_str!("../../parts/ti/ina229.toml")),
     ("ti/ina240.toml", include_str!("../../parts/ti/ina240.toml")),
     ("ti/ina826.toml", include_str!("../../parts/ti/ina826.toml")),
+    (
+        "ti/iso7721.toml",
+        include_str!("../../parts/ti/iso7721.toml"),
+    ),
+    (
+        "ti/iso7741.toml",
+        include_str!("../../parts/ti/iso7741.toml"),
+    ),
     (
         "ti/isom8610.toml",
         include_str!("../../parts/ti/isom8610.toml"),
@@ -1043,6 +1065,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "ti/sn74lvc595a.toml",
         include_str!("../../parts/ti/sn74lvc595a.toml"),
+    ),
+    (
+        "ti/sn74lvch16t245.toml",
+        include_str!("../../parts/ti/sn74lvch16t245.toml"),
     ),
     (
         "ti/sn74lxc1t45.toml",

@@ -20,7 +20,9 @@
 
 **How to check.** For each net with an enable or shutdown pin, collect what can set its level. A pull in either direction, an internal pull from the part data, a rail, or an output that always drives is enough. Where a transistor, diode, switch or connector is on the net, the check stays quiet. The property `default_gpio_state` on the driving part states the level of its pins in reset: `low`, `high`, `pull_down`, `pull_up`, `high_z` or `analog`. Output enables belong to `IO-12`, MOSFET gates to `IO-11`, CAN transceivers to `SER-15`, and regulator enables with nothing on them to `RAIL-24`. The enable of an oscillator usually has an internal pull, so it is reported only if the part data forbids leaving it open.
 
-**Fix.** A pull to the off level.
+The opposite is listed as a candidate: a part whose enables all stand at the off level for good, or whose reset is held. The pin is on ground or a rail, or only a resistor holds it, and nothing but resistors, capacitors and inputs is on its net. A test point, connector, transistor, switch or a resistor that is not fitted keeps it quiet, and so does a part whose outputs are all open. A part may be off on purpose, so this is never an error.
+
+**Fix.** A pull to the off level. For a part held off for good: the on level, or a waiver that says why it is off.
 
 **References.** SCBA004E §5; RP2350 §9.3 (GPIOs pulled low at reset); AN4899 §6.1.
 

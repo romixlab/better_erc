@@ -74,6 +74,7 @@ mod mux;
 mod name;
 mod pas;
 mod pin;
+mod pin_data;
 mod placeholder;
 mod rail;
 mod rate;

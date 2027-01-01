@@ -71,3 +71,13 @@ doc = "SPRAD21J section 7.3.3.4 p. 52: takes the data strobe of the memory, or t
 names = ["OSPI0_LBCLKO"]
 flash_port = { port = "OSPI0", line = "loopback_clock" }
 doc = "SPRAD21J section 7.3.3.4 p. 52: to OSPI0_DQS for a memory without a data strobe, else open"
+
+[[part.pin]]
+names = ["MCU_PORz"]
+edge_time_max = 100e-9
+doc = "SPRAD21J section 6.1.4.1 p. 33"
+
+[[part.pin]]
+names = ["MCU_RESETz", "RESET_REQz"]
+edge_time_max = 1000e-9
+doc = "SPRAD21J p. 22 and p. 71, LVCMOS inputs"

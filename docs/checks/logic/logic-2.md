@@ -14,13 +14,13 @@
 
 **Looks at.** The ports and reset inputs of MCUs, SoCs and FPGAs, the buttons and interrupt outputs on their nets, and the resistance between them.
 
-**What it catches.** A button or an interrupt output that one controller reads and that also resets another one. And lines that other ICs listen to and that ports of two or more controllers can each drive, with less than 100 Ω between them.
+**What it catches.** A button or an interrupt output that one controller reads and that also resets another one. A button or an interrupt output that ports of two controllers read. And lines that other ICs listen to and that ports of two or more controllers can each drive, with less than 100 Ω between them.
 
 **Why it matters.** Two controllers on one line need an agreement: who drives, when, and what each does while the other is in reset or unpowered (backfeed through the unpowered one's clamp diodes). IRQs and buttons shared by two MCUs are the classic trap: one MCU sets its pin as an output by mistake, or a button that should wake both also reaches a reset input of one.
 
 **Example.** A button on a line that goes both to the application MCU's wake-up pin and, via a forgotten net tie, to the supervisor's `NRST`: pressing it to wake the board resets the supervisor.
 
-**How to check.** Nets joined by ferrites, 0 Ω links and resistors under `series_min` (a chosen value) count as one line. A line with a button or an interrupt output, a port of one controller and the reset input of another is one finding, unless the net is named as a reset or an enable. The lines that two or more controllers can drive and only inputs of other ICs hang on are one finding for each set of controllers. It also stands for the `SHORT-7` findings on those lines. A line between the controllers alone is a link and stays quiet; so do I2C lines, which have `I2C-22`. A button on ports of two controllers is not reported, nor is backfeed between controllers on different rails.
+**How to check.** Nets joined by ferrites, 0 Ω links and resistors under `series_min` (a chosen value) count as one line. A line with a button or an interrupt output, a port of one controller and the reset input of another is one finding, unless the net is named as a reset or an enable. The lines that two or more controllers can drive and only inputs of other ICs hang on are one finding for each set of controllers. It also stands for the `SHORT-7` findings on those lines. A button or an interrupt output on ports of two controllers is a suggestion, one for each line, because the circuit works as long as both ports stay inputs. It stands for the `SHORT-7` finding on that line too. A line between the controllers alone is a link and stays quiet; so do I2C lines, which have `I2C-22`. Controllers on different rails that feed each other over a shared line are [`BKF-2`](../bkf/bkf-2.md), and [`BKF-1`](../bkf/bkf-1.md) where one side only drives.
 
 **Fix.** A series resistor (limits the fight and the backfeed), an open-drain arrangement with a pull-up, or a buffer owned by one side; document which controller owns the line.
 

@@ -1,6 +1,6 @@
 //! `LVL-5` Bidirectional level shifter on unidirectional signals
 
-use super::auto_direction::{Channel, Hold, channels, pulls};
+use super::auto_direction::{Channel, Hold, ListenerPull, channels, listener_pulls, pulls};
 use super::lvl_11;
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
@@ -49,6 +49,8 @@ struct Misused<'c> {
     channel: &'c Channel,
     /// The resistors its weak output works against, with their ohms
     pulls: Vec<(PartId, f64)>,
+    /// The pulls inside the parts that listen, where they make the load too heavy
+    inner: Vec<ListenerPull<'c>>,
 }
 
 impl Check for Lvl5 {
@@ -65,12 +67,13 @@ impl Check for Lvl5 {
             if lvl_11::reports(cx, channel) {
                 continue;
             }
-            let pulls = strong_pulls(cx, channel);
-            if channel.output().is_some() || !pulls.is_empty() {
-                by_part
-                    .entry(channel.part)
-                    .or_default()
-                    .push(Misused { channel, pulls });
+            let (pulls, inner) = strong_pulls(cx, channel);
+            if channel.output().is_some() || !pulls.is_empty() || !inner.is_empty() {
+                by_part.entry(channel.part).or_default().push(Misused {
+                    channel,
+                    pulls,
+                    inner,
+                });
             }
         }
         by_part
@@ -80,19 +83,35 @@ impl Check for Lvl5 {
     }
 }
 
-/// The resistors on either end of a channel that its weak output cannot hold a level against
-fn strong_pulls(cx: &Ctx, channel: &Channel) -> Vec<(PartId, f64)> {
+/// The resistors on either end of a channel that its weak output cannot hold a level against, and the pulls inside the
+/// listening parts where these, alone or together with the resistors, are as strong
+fn strong_pulls<'c>(cx: &'c Ctx, channel: &Channel) -> (Vec<(PartId, f64)>, Vec<ListenerPull<'c>>) {
+    let (mut strong, mut strong_inner) = (Vec::new(), Vec::new());
     if channel.hold != Hold::Output {
-        return Vec::new();
+        return (strong, strong_inner);
     }
     let least = cx.param(&META, "pull_min");
-    channel
-        .sides
-        .iter()
-        .flat_map(|side| pulls(cx, &side.signal.nets))
-        .filter(|(_, ohms, _)| *ohms < least)
-        .map(|(part, ohms, _)| (part, ohms))
-        .collect()
+    for side in &channel.sides {
+        let outer = pulls(cx, &side.signal.nets);
+        let inner = listener_pulls(cx, &side.signal);
+        let siemens: f64 = outer
+            .iter()
+            .map(|(_, ohms, _)| ohms)
+            .chain(inner.iter().map(|pull| &pull.ohms))
+            .map(|ohms| 1.0 / ohms)
+            .sum();
+        let together = !inner.is_empty() && siemens > 1.0 / least;
+        strong.extend(
+            outer
+                .into_iter()
+                .filter(|(_, ohms, _)| together || *ohms < least)
+                .map(|(part, ohms, _)| (part, ohms)),
+        );
+        if together {
+            strong_inner.extend(inner);
+        }
+    }
+    (strong, strong_inner)
 }
 
 impl Misused<'_> {
@@ -103,7 +122,7 @@ impl Misused<'_> {
         if let Some(side) = self.channel.output() {
             out.push(format!("{} is always an output", pin_list(cx, &[side.pin])));
         }
-        if !self.pulls.is_empty() {
+        if !self.pulls.is_empty() || !self.inner.is_empty() {
             let who: Vec<String> = self
                 .pulls
                 .iter()
@@ -114,6 +133,7 @@ impl Misused<'_> {
                         format_si(*ohms, Unit::Ohm)
                     )
                 })
+                .chain(self.inner.iter().map(|pull| pull.text(cx)))
                 .collect();
             let pins = self.channel.sides.each_ref().map(|side| side.pin);
             out.push(format!(
@@ -152,6 +172,7 @@ fn finding(cx: &Ctx, part: PartId, misused: &[Misused]) -> Finding {
         if let Some(side) = m.channel.output() {
             f = f.input(b.pin_name(side.pin), "output");
         }
+        f = m.inner.iter().fold(f, |f, pull| pull.state(cx, f));
         for (part, ohms) in &m.pulls {
             f = f.input(format!("{}.ohms", b.part(*part).designator), ohms);
         }
@@ -171,5 +192,17 @@ mod tests {
         // U7 (I2C)
         let found = crate::testing::fingerprints(&super::Lvl5, "lvl-5_one_way_signals");
         assert_eq!(found, ["LVL-5:part U2", "LVL-5:part U3"], "{found:?}");
+    }
+
+    #[test]
+    fn a_pull_inside_the_listener_counts() {
+        // B1 of U4 has R2 (100 kΩ) and the 68 kΩ inside LI of U5 to ground, 40 kΩ together. B2 has the 68 kΩ inside HI
+        // alone. LVL-11 has the line of U2 with R1, so LVL-5 names B2 of U2 only
+        let report = crate::testing::report_of(&super::Lvl5, "lvl-11_receiver_pulls");
+        let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(found.len(), 2, "{found:?}");
+        let inner = "the pull-down inside U5.6";
+        assert!(found.iter().any(|m| m.contains(inner)), "{found:?}");
+        assert!(!found.iter().any(|m| m.contains("inside U5.5")), "{found:?}");
     }
 }

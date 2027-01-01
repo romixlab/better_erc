@@ -92,6 +92,25 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - WIRE-9 knows the USB supplies of the SAM E70 family, which must be connected with USB unused too (WIRE-9).
 - BOM-17 no longer compares the values of connectors, test points, switches and jumpers: they name a use (BOM-17).
 - DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
+- `IO-3` lists parts whose enables are held at the off level for good, or whose reset is held.
+- `LVL-5` and `LVL-11` count a pull inside the listening part with its value from the part data.
+- `LOGIC-8` reads active levels from part data, such as a hub port enable on an active-low switch.
+- Part data states the active level of a control or status signal whose name does not show it (`active`).
+- Part data gives the ROM bootloader pins of 44 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
+- `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
+- Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.
+- `IO-4` and `IO-5` find half bridges and bus switches that pulls turn on, and random shift register outputs.
+- `LOGIC-2` suggests a series resistor where a button or interrupt reaches ports of two controllers.
+- `IO-17` uses the leakage above 85 °C (`leakage_hot`) where the project states such an ambient.
+- `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.
+- Check `LVL-16` finds isolators whose default output switches a load on while the input side has no supply.
+- Check `IO-21` finds push buttons whose two nets sit on legs that are one contact inside the part.
+- Check `IO-20` finds pulls too weak to change the level that a bus-hold input keeps on an open line.
+- Check `IO-19` finds RC filters and weak pull-ups whose edge is slower than the datasheet of the input allows.
+- Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
+- `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).
+- `ANA-27`: find shunts with current both ways, read one way only; `bidirectional` on a net states the direction.
+- Need `adc-inputs`: `ANA-15` and `ANA-17` run on a board whose only ADC is a separate IC.
 
 ## [0.37.0] - 2026-12-31
 

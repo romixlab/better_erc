@@ -27,3 +27,13 @@ doc = "ESP32-C3 table 3-1 p. 30"
 names = ["IO8", "GPIO8"]
 strap = {}
 doc = "ESP32-C3 table 3-1 p. 30"
+
+[[part.pin]]
+names = ["GPIO18", "IO18"]
+power_up_glitch = { high = true, seconds = 50e-6 }
+doc = "ESP32-C3-HDG table 6 p. 14"
+
+[[part.pin]]
+names = ["MTCK", "GPIO6", "IO6", "MTDO", "GPIO7", "IO7", "GPIO10", "IO10", "U0RXD"]
+power_up_glitch = { high = false, seconds = 5e-9 }
+doc = "ESP32-C3-HDG table 6 p. 14"

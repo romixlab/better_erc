@@ -18,6 +18,8 @@
 
 - Two supplies that the pulls switch onto one rail, where at least one of the switches passes current back into its own supply.
 - Two tri-state outputs of different parts that the pulls on their output enables both turn on, on one line. Outputs that share one enable line, such as buffers in parallel, are left out.
+- Two transistors of a half bridge that the pulls turn on together, a short from the rail to ground.
+- A bus switch or analog switch that the pull on its enable closes, between two outputs that both drive all the time, or between two supplies of different voltage.
 
 **Why it matters.** A board where each enable has a pull can still combine them badly: two pulls that each choose "on" for a different source of the same rail join those sources from power-up until firmware runs, and again at every reset. Looking at all lines in their default state finds this before the first power-up does.
 
@@ -25,7 +27,9 @@
 
 **How to check.** better_erc gives every port its default state (`NET-9`): the property `default_gpio_state` of the part, else the part data, else high-Z. A high-Z port leaves its line to the pulls. From the lines follows which switches are on, and from those which rails have power, in the state with everything on and in each state that the project lists. This check reports a fault where the state of at least one port is taken as high-Z because nothing states it. If all of them are stated, the fault belongs to [`IO-5`](io-5.md).
 
-Whether a switch passes current back is known for a MOSFET that is on, and for a load switch whose part data says `reverse_blocked = { is = false }`. Supplies that differ by less than 5 % count as equal, and two equal supplies are fine when one is never on without the other. A line without a pull, with two pulls against each other, or with a connector or another chip on it has no known level and gives no finding: `IO-3`, `IO-11` and `IO-12` ask for the missing pull. Supplies are judged only on a board where a connector or battery brings a rail in. An output of a part with a chip select counts as on only if the select is active too. Not covered: an analog switch that joins two levels, a half bridge with both transistors on, and shift registers, whose outputs are random at power-up.
+Whether a switch passes current back is known for a MOSFET that is on, and for a load switch whose part data says `reverse_blocked = { is = false }`. Supplies that differ by less than 5 % count as equal, and two equal supplies are fine when one is never on without the other. A line without a pull, with two pulls against each other, or with a connector or another chip on it has no known level and gives no finding: `IO-3`, `IO-11` and `IO-12` ask for the missing pull. Supplies are judged only on a board where a connector or battery brings a rail in. An output of a part with a chip select counts as on only if the select is active too. A half bridge is a transistor to a rail and one to ground on one node. A switch is judged when it has one enable pin; which throw of a multiplexer is closed depends on its select inputs, so a multiplexer is left out.
+
+A shift register without a reset of its output register starts with random outputs. Where the part data says so (`random_at_power_up`) and the output enable is on by default, each output may be high or low, and a fault that needs a certain level on two different outputs counts as possible.
 
 **Fix.** Pulls and logic chosen so that the "nothing is driven" state is a known safe state.
 

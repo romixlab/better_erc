@@ -408,6 +408,7 @@ fn read_nets(
                 "source_resistance" => {
                     facts.source_resistance = Some(measure::positive(r, &path, v, Unit::Ohm)?);
                 }
+                "bidirectional" => facts.bidirectional = Some(r.boolean(&path, v)?),
                 _ => r.unknown(&path),
             }
         }

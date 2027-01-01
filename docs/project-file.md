@@ -84,8 +84,9 @@ impedance = "90 Ω"
 | `braking_energy` | the energy that a motor or a coil gives back into this supply when it stops: a number in joules, or a text such as `"2.5 J"` |
 | `load` | what takes its current from this net: `resistive`, `inductive`, `motor`, or `lamp` (a filament). [DRV-25](checks/drv/drv-25.md) chooses the rating of a relay contact by it |
 | `source_resistance` | the resistance of what feeds the net, such as a battery with its contacts or a supply with its cable, there and back: a number in ohms, or a text such as `"150 mΩ"` |
+| `bidirectional` | `true` when the current through the net flows both ways, as on a battery that the board charges; `false` when it flows one way only, whatever the circuit allows |
 
-A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, a source resistance, a braking energy, a load, or the kind `analog` does not make a net a rail.
+A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, a direction of the current, a source resistance, a braking energy, a load, or the kind `analog` does not make a net a rail.
 
 In a text, `M` is mega and `m` is milli. A speed below 1 Hz is refused, so `"5m"` written for `"5M"` does not pass unnoticed.
 

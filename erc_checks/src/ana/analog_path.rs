@@ -1,13 +1,14 @@
-//! Paths that `ANA-9`, `ANA-14`, `ANA-15` and `ANA-17` share: the nets that small series parts join, the channels of
+//! Paths that `ANA-9`, `ANA-14`, `ANA-15`, `ANA-17` and `ANA-27` share: the nets that small series parts join, the channels of
 //! current-sense amplifiers, and the ADC inputs a signal reaches with the reference each measures against
 
 use super::connected;
 use crate::Ctx;
+use crate::pin_data::pin_data;
 use erc_analysis::analog::{AmpPin, amp_pin, sense_pin};
 use erc_analysis::conduction::{Edge, Element, Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{PinUse, named_pins};
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// The most parts between a signal and the ADC input that reads it
@@ -55,6 +56,54 @@ pub(crate) fn joined(
         }
     }
     found
+}
+
+/// The shunt between two sense inputs
+pub(super) struct Across {
+    /// Several in parallel as one
+    pub parts: Vec<PartId>,
+    /// The two nets of the shunt, the lower id first
+    pub nets: (NetId, NetId),
+    /// The one of `nets` at the positive input
+    pub positive: NetId,
+}
+
+/// The shunt between the inputs (`pos`, `neg`) of an amplifier, of the shunts `all`. Filter resistors before the inputs
+/// are passed; two shunts on different nets between them are no clear case.
+pub(super) fn shunt_of(
+    cx: &Ctx,
+    (pos, neg): (PinId, PinId),
+    all: &[(PartId, NetId, NetId)],
+    max_shunt: f64,
+    max_filter: f64,
+) -> Option<Across> {
+    let filter = |edge: &Edge| match edge.element {
+        Element::Resistor(Some(ohms)) if ohms > 0.0 && ohms < max_shunt => None,
+        _ => series_ohms(edge),
+    };
+    let side = |pin: PinId| {
+        let net = connected(cx, Some(pin))?;
+        Some(joined(cx, net, max_filter, false, &filter))
+    };
+    let (pos, neg) = (side(pos)?, side(neg)?);
+    let mut parts = Vec::new();
+    let mut found = BTreeSet::new();
+    for (part, a, b) in all {
+        let straight = pos.contains_key(a) && neg.contains_key(b);
+        if straight || (pos.contains_key(b) && neg.contains_key(a)) {
+            parts.push(*part);
+            found.insert(((*a.min(b), *a.max(b)), if straight { *a } else { *b }));
+        }
+    }
+    let mut found = found.into_iter();
+    match (found.next(), found.next()) {
+        (Some((nets, positive)), None) => Some(Across {
+            parts,
+            nets,
+            positive,
+        }),
+        _ => None,
+    }
 }
 
 /// The nominal voltage of a net, or of the nearest rail over at most `ohms_max`
@@ -186,12 +235,29 @@ pub(crate) fn adc_inputs(cx: &Ctx, net: NetId) -> Vec<AdcInput> {
         .collect()
 }
 
-/// The pin as an ADC input: an MCU's by the vendor's pin data, another IC's by its use beside one reference
+/// The pin whose voltage is the full scale of an ADC input, by the part data
+pub(super) fn stated_reference(cx: &Ctx, pin: PinId) -> Option<(PinId, Provenance)> {
+    let (data, source) = pin_data(cx, pin, |d| d.adc_reference.is_some())?;
+    let name = data.adc_reference.as_ref()?;
+    let part = cx.board().pin(pin).part;
+    let found = named_pins(cx.view(), part, std::slice::from_ref(name));
+    Some((*found.first()?, source))
+}
+
+/// The pin as an ADC input: by the part data, an MCU's by the vendor's pin data, another IC's by its use beside one
+/// reference
 pub(super) fn adc_input(cx: &Ctx, pin: PinId) -> Option<AdcInput> {
     let b = cx.board();
     let part = b.pin(pin).part;
     if !cx.fitted(part) {
         return None;
+    }
+    if let Some((reference, _)) = stated_reference(cx, pin) {
+        return Some(AdcInput {
+            pin,
+            reference,
+            reference_net: connected(cx, Some(reference))?,
+        });
     }
     let (reference, reference_net) = match cx.classes().get(part) {
         PartClass::Mcu | PartClass::Soc => {

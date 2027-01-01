@@ -25,3 +25,13 @@ doc = "SCLSA24 tables 5.1 and 5.3 p. 4, levels from 1.8 V up, unused inputs p. 1
 names = ["SER", "SRCLK", "RCLK", "SRCLR", "OE"]
 leakage = 1e-6
 doc = "SCLSA24 p. 6"
+
+[[part.pin]]
+names = ["SER", "SRCLK", "RCLK", "SRCLR", "OE"]
+edge_rate_max = 50e-9
+doc = "SCLSA24 recommended operating conditions p. 5, 20 ns/V from 3.6 V"
+
+[[part.pin]]
+names = ["QA", "QB", "QC", "QD", "QE", "QF", "QG", "QH"]
+random_at_power_up = true
+doc = "SCLSA24 section 8.1 p. 14"

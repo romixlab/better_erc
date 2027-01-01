@@ -1,8 +1,9 @@
 //! `IO-3` Enable driven by a GPIO without a pull
 
 use super::io_levels::{
-    control, control_pins, level_name, on_level, phase, reset_level, when_open,
+    control, control_pins, level_name, on_fact, on_level, phase, reset_level, when_open,
 };
+use super::io_off::held_off;
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
@@ -44,7 +45,7 @@ fn is_wanted(cx: &Ctx, pin: PinId, what: PinUse) -> bool {
 }
 
 /// What the parts switch on: the rails they make, else the parts themselves
-fn turned_on(cx: &Ctx, parts: &BTreeSet<PartId>) -> (String, BTreeSet<NetId>) {
+pub(super) fn turned_on(cx: &Ctx, parts: &BTreeSet<PartId>) -> (String, BTreeSet<NetId>) {
     let b = cx.board();
     let pins = parts.iter().flat_map(|part| {
         cx.pins()
@@ -73,7 +74,8 @@ impl Check for Io3 {
     }
 
     /// The nets of enable and shutdown pins that only ports or switched outputs drive, with no pull: a finding
-    /// unless the ports hold the off level from reset, by the part data or the `default_gpio_state` property
+    /// unless the ports hold the off level from reset, by the part data or the `default_gpio_state` property.
+    /// Also, as candidates, the parts that the board holds off for good
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -115,11 +117,9 @@ impl Check for Io3 {
                 .message(format!("{names} on {}: {what}", b.net(net).name))
                 .fix("a pull resistor to the off level; if the driver holds that level in reset, state it in its `default_gpio_state` property");
             for pin in &pins {
-                if let Some(what) = cx.pins().get(*pin).and_then(|p| p.what.as_ref())
-                    && let Some(on) = what.value.runs_high()
-                {
-                    let text = format!("enable, on when {}", level_name(on));
-                    f = f.fact(b.pin_name(*pin), text, what.source.clone());
+                if let Some(on) = on_fact(cx, *pin) {
+                    let text = format!("enable, on when {}", level_name(on.value));
+                    f = f.fact(b.pin_name(*pin), text, on.source);
                 }
             }
             if let Some(l) = level {
@@ -127,6 +127,7 @@ impl Check for Io3 {
             }
             out.push(f.build());
         }
+        out.extend(held_off(cx, &META));
         out
     }
 }
@@ -147,5 +148,24 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn parts_held_off_for_good() {
+        // EN of U1 is on ground, R1 alone holds EN of U2 low, and R2 RESET of U3. Right: U4 with a test point and U5
+        // with a header on EN, U6 with a second resistor that is not fitted, the spare U7, U8 that is on with EN low by
+        // the part data, and U9 on its supply
+        let report = crate::testing::report_of(&super::Io3, "io-3_held_off");
+        let found: Vec<&str> = report
+            .candidates
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(
+            found,
+            ["IO-3:part U1", "IO-3:part U2", "IO-3:part U3"],
+            "{found:?}"
+        );
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 }

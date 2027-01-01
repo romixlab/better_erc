@@ -11,4 +11,6 @@ gate_uvlo = { min = 3.45, doc = "SLUSBQ0C electrical characteristics p. 6, VOFF"
 
 [part.gate_driver]
 outputs = ["OUT"]
+on_high = ["IN+"]
+on_low = ["IN-"]
 doc = "SLUSBQ0C p. 4"

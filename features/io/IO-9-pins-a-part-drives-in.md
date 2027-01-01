@@ -7,4 +7,4 @@ code:
   - erc_checks/src/io/io_9.rs
 ---
 
-Missing: factory-test and fault states, MCUs other than STM32G0B1, G0C1, G474, H725 and H743.
+Missing: factory-test and fault states, MCUs without the ROM interfaces as part data (STM32F030, F070, F078, F101, F102, F105, F107 and other makers).

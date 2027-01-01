@@ -3,12 +3,13 @@
 
 use super::net_pulls;
 use crate::Ctx;
+use crate::pin_data::pin_data;
 use erc_analysis::access::series_neighbours;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::default_state::{Ports, level};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_model::part_data::WhenOpen;
+use erc_model::part_data::{ActiveMeaning, StrapLevel, WhenOpen};
 use erc_model::{EcadPinType, Fact, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeMap;
 
@@ -235,7 +236,20 @@ pub(crate) fn phase(cx: &Ctx, drivers: &[PinId]) -> String {
 
 /// The level that turns the part of an enable on, `true` for high
 pub(crate) fn on_level(cx: &Ctx, pin: PinId) -> Option<bool> {
-    cx.pins().what(pin)?.runs_high()
+    on_fact(cx, pin).map(|on| on.value)
+}
+
+/// [`on_level`] with where it is known from: the active level in the part data, else the use of the pin
+pub(crate) fn on_fact(cx: &Ctx, pin: PinId) -> Option<Fact<bool>> {
+    if let Some((data, source)) = pin_data(cx, pin, |data| data.active.is_some())
+        && let Some(active) = data.active.as_ref().filter(|active| !active.drives)
+    {
+        let high = active.level == StrapLevel::High;
+        return Some(Fact::new(high == (active.means == ActiveMeaning::Go), source));
+    }
+    let what = cx.pins().get(pin)?.what.as_ref()?;
+    let high = what.value.runs_high()?;
+    Some(what.clone().map(|_| high))
 }
 
 /// `high` or `low`

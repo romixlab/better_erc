@@ -12,6 +12,7 @@ gate_uvlo = { min = 4.5, doc = "SLUSBL4D electrical characteristics p. 5, lowest
 
 [part.gate_driver]
 outputs = ["HO", "LO"]
+on_high = ["HI", "LI"]
 doc = "SLUSBL4D table 4-1 p. 3"
 
 [[part.gate_driver.bootstrap]]
@@ -19,3 +20,8 @@ pin = "HB"
 switch = "HS"
 diode = "internal"
 doc = "SLUSBL4D table 4-1 p. 3, section 6.3.4 p. 13"
+
+[[part.pin]]
+names = ["HI", "LI"]
+pull = { side = "down", ohms = { typ = 68e3, doc = "SLUSBL4D section 5.5 p. 5" }, doc = "SLUSBL4D section 6.3.1 p. 12" }
+doc = "SLUSBL4D section 5.5 p. 5"

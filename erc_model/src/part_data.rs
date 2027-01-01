@@ -340,6 +340,35 @@ pub struct PinData {
     /// The line of a flash controller's port that the pin is
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub flash_port: Option<FlashPortPin>,
+    /// The longest rise or fall time that the datasheet allows at the input, s. An input with hysteresis that takes any
+    /// edge has none
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub edge_time_max: Option<f64>,
+    /// The slowest edge that the datasheet allows at the input, in seconds per volt: the highest figure over the supply
+    /// range of the part
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub edge_rate_max: Option<f64>,
+    /// What it takes to change the level that a bus-hold circuit keeps on the input, lowest supply first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bus_hold: Vec<BusHold>,
+    /// The level that an output takes while the side of its input has no supply or its input is open
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_lost: Option<StrapLevel>,
+    /// The highest leakage current above 85 °C, up to the temperature that `doc` names, A
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub leakage_hot: Option<f64>,
+    /// The pin whose voltage is the full scale of this ADC input, by name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adc_reference: Option<String>,
+    /// From power-up until firmware loads the part the output is high or low by chance
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub random_at_power_up: Option<bool>,
+    /// A pulse that the pin drives while the part powers up
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub power_up_glitch: Option<Glitch>,
+    /// The active level of a control or status signal, where the name of the pin does not show it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub active: Option<ActiveLevel>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }
@@ -374,6 +403,25 @@ pub enum FlashPortLine {
     Strobe,
     /// Gives the clock that goes back to the strobe pin over the board
     LoopbackClock,
+}
+
+/// The overdrive of a bus-hold circuit at one supply voltage
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BusHold {
+    /// The highest supply voltage of the input that the current holds for, V
+    pub supply: f64,
+    /// The current that certainly changes the level, sunk or sourced, A
+    pub amps: f64,
+}
+
+/// The pads of a switch that are one contact inside it, whether it is pressed or not
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JoinedPads {
+    /// The pad numbers of each contact
+    pub groups: Vec<Vec<String>>,
+    pub doc: String,
 }
 
 /// Where the capacitor of a reset input goes that takes none straight on the pin
@@ -775,6 +823,12 @@ pub struct BootstrapSupply {
 pub struct GateDriver {
     /// The output pins that drive a gate, by name
     pub outputs: Vec<String>,
+    /// The input pins that turn an output on while high, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_high: Vec<String>,
+    /// The input pins that turn an output on while low, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_low: Vec<String>,
     /// One for each high side that needs a bootstrap capacitor
     #[serde(default, rename = "bootstrap", skip_serializing_if = "Vec::is_empty")]
     pub bootstraps: Vec<BootstrapSupply>,
@@ -1249,6 +1303,37 @@ pub struct PadNames {
     pub doc: String,
 }
 
+/// The active level of a control or status signal
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ActiveLevel {
+    pub level: StrapLevel,
+    pub means: ActiveMeaning,
+    /// Whether the part drives the signal; an input otherwise
+    #[serde(default)]
+    pub drives: bool,
+}
+
+/// What a signal says at its active level
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ActiveMeaning {
+    /// Something runs or is good: enable, power good
+    Go,
+    /// Something stops or fails: shutdown, reset, fault
+    Stop,
+}
+
+/// A pulse that a pin drives while its part powers up
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Glitch {
+    /// Whether the pulse is high
+    pub high: bool,
+    /// Its typical length, s
+    pub seconds: f64,
+}
+
 /// An interface that the ROM bootloader of an MCU sets up and listens on, with no firmware running
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1539,6 +1624,13 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// The pads of a switch or button that are joined inside it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub joined_pads: Option<JoinedPads>,
+    /// Whether a current-sense amplifier reads a current in one direction only, with no way to raise its output at no
+    /// current
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub one_way_sense: Option<Behaviour>,
     /// Whether the boot ROM brings a flash memory back from continuous read and quad command modes before it reads it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub boot_ends_continuous_read: Option<Behaviour>,

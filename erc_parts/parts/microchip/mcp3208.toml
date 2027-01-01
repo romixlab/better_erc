@@ -1,0 +1,18 @@
+[docs]
+DS21298E = "Microchip MCP3204/3208, DS21298E, 2008"
+
+[[part]]
+name = "MCP3204, MCP3208"
+match = ["MCP3204*", "MCP3208*"]
+
+[part.figures]
+adc_bits = { typ = 12.0, doc = "DS21298E section 1.0 p. 2" }
+vin = { min = 2.7, max = 5.5, doc = "DS21298E section 1.0 p. 3" }
+vin_abs_max = { max = 7.0, doc = "DS21298E section 1.0 p. 2" }
+
+[[part.pin]]
+names = ["CH0", "CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7"]
+supply = "VDD"
+abs_max = { above_supply = 0.6 }
+adc_reference = "VREF"
+doc = "DS21298E section 1.0 p. 2, input range in single-ended mode VSS to VREF"

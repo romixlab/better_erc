@@ -12,6 +12,7 @@ gate_uvlo = { min = 5.3, doc = "SNVS477C table 6.5 p. 5, lowest HB rising thresh
 
 [part.gate_driver]
 outputs = ["LO", "HO"]
+on_high = ["LI", "HI"]
 doc = "SNVS477C p. 3"
 
 [[part.gate_driver.bootstrap]]

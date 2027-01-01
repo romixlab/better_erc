@@ -44,6 +44,9 @@ pub struct NetFacts {
     /// The resistance of what feeds the net, ohms: a cell with its contacts, or a supply with its cable
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_resistance: Option<f64>,
+    /// Whether the current of the net flows both ways
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bidirectional: Option<bool>,
 }
 
 impl NetFacts {
@@ -59,6 +62,7 @@ impl NetFacts {
         "braking_energy",
         "load",
         "source_resistance",
+        "bidirectional",
     ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
@@ -74,6 +78,7 @@ impl NetFacts {
             "braking_energy" => self.braking_energy.is_some(),
             "load" => self.load.is_some(),
             "source_resistance" => self.source_resistance.is_some(),
+            "bidirectional" => self.bidirectional.is_some(),
             _ => false,
         }
     }
@@ -90,6 +95,7 @@ impl NetFacts {
         self.braking_energy = other.braking_energy.or(self.braking_energy);
         self.load = other.load.or(self.load);
         self.source_resistance = other.source_resistance.or(self.source_resistance);
+        self.bidirectional = other.bidirectional.or(self.bidirectional);
     }
 }
 

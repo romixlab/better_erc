@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The ADC pins of the MCUs, the highest voltage that the rails, the resistors and the op-amp followers on their nets give, and the voltage on the ADC's reference pin.
+**Looks at.** The ADC pins of the MCUs, the inputs of a separate ADC whose [part data](../../part-database.md) names its reference as the full scale, the highest voltage that the rails, the resistors and the op-amp followers on their nets give, and the voltage on the ADC's reference pin.
 
 **What it catches.** A signal whose maximum is above the ADC's full scale (its reference, or VDDA) reaching an ADC pin directly or through a divider that does not bring it under.
 
@@ -18,7 +18,7 @@
 
 **Example.** A 0-5 V sensor output with a 10 kΩ / 33 kΩ divider into an STM32: 3.84 V at the pin, which it survives, but everything above 4.3 V at the sensor reads as the 3.3 V full scale. A USB PD VBUS sense with a 10 kΩ / 1.62 kΩ divider is sized right: × 0.139 gives 2.79 V at 20 V and reaches the 3.3 V full scale only above 23.7 V.
 
-**How to check.** For each ADC pin, the maximum voltage of the net it is on: rail voltages from the power structure (`NET-5`), divider ratios (`RPT-6`), and the ranges of nets from the project file (`CFG-2`). Compare it with the voltage on the ADC's reference pin (VREF+, else VDDA or AVDD), with 5 % to spare (`margin`).
+**How to check.** For each ADC pin, the maximum voltage of the net it is on: rail voltages from the power structure (`NET-5`), divider ratios (`RPT-6`), and the ranges of nets from the project file (`CFG-2`). Compare it with the voltage on the ADC's reference pin (VREF+, else VDDA or AVDD), with 5 % to spare (`margin`). A separate ADC without `adc_reference` in its part data is not judged, because it may have a gain or take twice its reference.
 
 State the range of a signal that comes from a connector under `[nets]`, as its highest voltage is not in the schematic:
 

@@ -58,6 +58,22 @@ mod tests {
     }
 
     #[test]
+    fn half_bridges_and_bus_switches() {
+        // The pulls of Q1 and Q2 turn both on, and the pull-down of U2 closes it between the outputs of U3 and U4.
+        // Right: Q3 and Q4 (both pulled off), Q5 and Q6 (one is pulled off), U5 (pulled open)
+        let found =
+            crate::testing::fingerprints(&super::Io4, "io-4_bridges_and_switches");
+        assert_eq!(
+            found,
+            [
+                "IO-4:net /FAR_A|net /NEAR_A|part U2",
+                "IO-4:net /OUT_A|part Q1|part Q2",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
     fn buffers_in_parallel() {
         // U2 and U3 drive /DOUT together, both on by the pull-down of their one enable line
         let found = crate::testing::fingerprints(&super::Io4, "io-4_shared_enable");

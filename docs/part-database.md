@@ -255,6 +255,15 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `ramp_end` | The voltage that a ramp on such a pin has to reach, in volts |
 | `backup_current` | The current that a backup supply pin (VBAT) draws, as a figure, while it alone keeps the part's clock or memory alive. `doc` names the voltage and what stays on |
 | `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign. Where the datasheet gives one per temperature range, it is the figure up to 85 °C, and `doc` names the range |
+| `leakage_hot` | The same above 85 °C. `doc` names the temperature that it holds up to, such as 125 °C |
+| `edge_time_max` | The longest rise or fall time that the datasheet allows at the input, in seconds. Leave it out for an input with hysteresis that takes any edge |
+| `edge_rate_max` | The same for a datasheet that gives the input transition rate in ns/V: 20e-9 for 20 ns/V. Where the figure depends on the supply voltage, use the highest one |
+| `bus_hold` | The overdrive current of a bus-hold circuit at the input, one row per supply voltage with the lowest first: `[{ supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }]`. Use the current that certainly changes the level (IBHLO and IBHHO), the higher of the two, without a sign |
+| `adc_reference` | For an input of an ADC IC that measures from ground to its reference: the name of the pin whose voltage is the full scale. Leave it out for an input with a gain, a differential input, and a range other than the reference |
+| `random_at_power_up` | `true` for an output whose level after power-up is unknown until firmware loads the part, such as the outputs of a shift register without a reset of its output register |
+| `power_up_glitch` | A pulse that the pin drives while the part powers up, with its typical length in seconds: `{ high = true, seconds = 50e-6 }` |
+| `active` | The active level of a control or status signal whose name does not show it: `{ level = "low", means = "stop" }`. `means` is `"go"` (enable, power good) or `"stop"` (shutdown, reset, fault). `drives = true` for an output. `LOGIC-8` reads it |
+| `input_lost` | `"low"` or `"high"`: the level that an output of an isolator takes while the side of its input has no supply, or while the input is open |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |
@@ -328,6 +337,18 @@ Each `[[part.i2c.strap]]` table describes one address pin. `pin` is its name, an
 - `resistors`: a list such as `[{ ohms = 14300.0, adds = 1 }]` for a pin that is read by its resistor to ground
 
 Leave out a connection that the datasheet does not list. The address is the sum of `address` and what each pin adds. If the datasheet's table is not such a sum, leave out `[part.i2c]`.
+
+## Joined pads of a switch
+
+`[part.joined_pads]` names the pads of a switch or button that are one contact inside it, whether it is pressed or not. A tactile switch with four legs has two such pairs.
+
+```toml
+[part.joined_pads]
+groups = [["1", "2"], ["3", "4"]]
+doc = "DS2345 p. 4, internal connections"
+```
+
+Pads are numbered as in the datasheet's drawing. Leave out a pad that is joined to no other.
 
 ## Card detect switch
 
@@ -630,6 +651,7 @@ doc = "ER1234 section 2.3 p. 7"
 ```toml
 [part.gate_driver]
 outputs = ["HO", "LO"]
+on_high = ["HI", "LI"]
 doc = "DS7890 table 1 p. 3"
 
 [[part.gate_driver.bootstrap]]
@@ -638,6 +660,8 @@ switch = "HS"
 diode = "external"
 doc = "DS7890 section 8.2 p. 13"
 ```
+
+`on_high` and `on_low` name the inputs that turn an output on while high, and while low. A driver with one of each for the same output, as the UCC27517A with IN+ and IN-, lists both.
 
 Each `[[part.gate_driver.bootstrap]]` table describes one high side that runs from a bootstrap capacitor:
 
@@ -935,6 +959,12 @@ Each `[[part.supply_order]]` table describes an order in which the supplies of a
 first = ["VDDA"]
 then = ["VDDIO"]
 doc = "DS1234 section 5.5 p. 26"
+```
+
+`one_way_sense` marks a current-sense amplifier that reads a current in one direction only and has no reference pin to raise its output at no current, so that [ANA-27](checks/ana/ana-27.md) finds it at a shunt that carries current both ways.
+
+```toml
+one_way_sense = { is = true, doc = "DS1234 section 8.1 p. 16" }
 ```
 
 `any_supply_order` marks a part whose datasheet lets its supplies come up in any order, so that [SEQ-1](checks/seq/seq-1.md) does not list it. Leave the key out if the datasheet does not say. It cannot stand beside a `supply_order`.
