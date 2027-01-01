@@ -18,7 +18,7 @@
 
 It is quiet where the net can be meant: a string of capacitors in series, which ends on a ground or on a negative rail, and the star of a three-phase filter, whose lines have no known voltage. It is quiet too when any other part is on the net, also an unfitted one: an unfitted link to ground is an option somebody drew on purpose.
 
-**Fix.** Put the missing ground symbol on the common net. `DEC-1` on the same rail goes away with it.
+**Fix.** Put the missing ground symbol on the common net. `DEC-1` on the same rail goes away with it, and `SHORT-2` on two capacitors of one rail.
 
 **References.** Siemens, *How can I catch schematic errors more easily?* (22 June 2020), third example ([blogs.sw.siemens.com](https://blogs.sw.siemens.com/electronic-systems-design/2020/06/22/how-can-i-catch-schematic-errors-more-easily/)); catalogue `DEC-1` (rail without a capacitor), `WIRE-1` (net with a single pin), `RATE-31` (capacitors in series).
 

@@ -1,7 +1,7 @@
 //! `PAS-43` Resistor, capacitor or inductor that no maker offers
 
 use super::pas_43_highest::{
-    CAPACITOR_DOC, Ceiling, Ceramic, INDUCTOR_DOC, RESISTOR_DOC, capacitor, inductor, resistor,
+    CAPACITOR_DOC, Ceramic, INDUCTOR_DOC, RESISTOR_DOC, capacitor, inductor, resistor,
 };
 use crate::component::SAME_REL;
 use crate::meta::*;
@@ -42,9 +42,6 @@ static META: CheckMeta = CheckMeta {
 /// or two ahead of them. The resistor table holds the high-power series, which nobody is far ahead of.
 const AHEAD: f64 = 3.0;
 
-/// How many times the highest rated voltage of the catalogues a capacitor may have: high-voltage series are not in them
-const AHEAD_VOLTS: f64 = 2.0;
-
 /// What a part asks of its case, and what there is
 struct Excess {
     /// What it asks for (`100 µF at 50 V, X7R`)
@@ -58,7 +55,7 @@ struct Excess {
     doc: &'static str,
     /// The statements it rests on, each with its name
     facts: Vec<(&'static str, String, Provenance)>,
-    /// Whether a guess decides: what the part is made of, or how far high-voltage series go
+    /// Whether a guess decides what the part is made of
     guessed: bool,
 }
 
@@ -104,16 +101,9 @@ fn too_much_capacitance(
     let code = dielectric.and_then(|s| s.value().word());
     let rating = passive.best(PassiveParam::RatedVoltage);
     let volts = rating.and_then(|s| s.value().number()).filter(|v| *v > 0.0);
-    let (limit, is_voltage) = match capacitor(case, ceramic(code), volts)? {
-        Ceiling::Capacitance(farads) => (farads, false),
-        Ceiling::Voltage(volts) => (volts, true),
-    };
-    let (times, ahead) = if is_voltage {
-        (volts? / limit, AHEAD_VOLTS)
-    } else {
-        (farads / limit, AHEAD)
-    };
-    if times <= ahead * (1.0 + SAME_REL) {
+    let limit = capacitor(case, ceramic(code), volts)?;
+    let times = farads / limit;
+    if times <= AHEAD * (1.0 + SAME_REL) {
         return None;
     }
     let mut asked = format_si(farads, Unit::Farad);
@@ -128,18 +118,16 @@ fn too_much_capacitance(
         code.and_then(|c| fact("dielectric", dielectric, c.to_owned())),
         technology.and_then(|t| fact("technology", technology, t.value().word()?.to_owned())),
     ];
-    let unit = if is_voltage { Unit::Volt } else { Unit::Farad };
     Some(Excess {
         asked,
-        most: format_si(limit, unit),
+        most: format_si(limit, Unit::Farad),
         times,
-        what: if is_voltage { "rated voltage" } else { "capacitance" },
+        what: "capacitance",
         doc: CAPACITOR_DOC,
         facts: facts.into_iter().flatten().collect(),
-        // A rating above every one listed may be in a high-voltage series. A dielectric code is a ceramic's.
-        guessed: is_voltage
-            || (code.and_then(DielectricClass::of).is_none()
-                && technology.is_none_or(|t| t.fact.source.is_estimate())),
+        // A dielectric code is a ceramic's
+        guessed: code.and_then(DielectricClass::of).is_none()
+            && technology.is_none_or(|t| t.fact.source.is_estimate()),
     })
 }
 
@@ -297,7 +285,7 @@ mod tests {
     #[test]
     fn near_the_limit_is_a_candidate() {
         let report = report_with(&Pas43, SCH, &Default::default());
-        for f in &report.findings {
+        for f in report.findings.iter().chain(&report.candidates) {
             let near = f.fingerprint.ends_with("C4") || f.fingerprint.ends_with("R2");
             assert_eq!(f.confidence == crate::Confidence::Candidate, near, "{}", f.message);
         }

@@ -96,6 +96,8 @@ pub static CONSEQUENCES: &[Consequence] = &[
     follows("TEST-5", "DBG-18", &["net"], &[]),
     // The capacitors of the rail are there and lack their ground
     follows("DEC-1", "DEC-14", &["net"], &[]),
+    // Two of them on one rail are also a chain from the rail back to itself
+    follows("SHORT-2", "DEC-14", &["net", "part"], &[]),
 ];
 
 impl Consequence {

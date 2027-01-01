@@ -8,4 +8,4 @@ code:
   - erc_checks/src/pas/pas_43_highest.rs
 ---
 
-Missing: a resistance that a case does not come in, the saturation current of an inductor in its case, tantalum and film capacitors.
+Missing: a rated voltage that no part of the case has, a resistance that a case does not come in, the saturation current of an inductor in its case, tantalum and film capacitors.

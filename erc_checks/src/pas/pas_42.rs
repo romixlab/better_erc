@@ -380,7 +380,7 @@ mod tests {
     #[test]
     fn without_a_resistance_it_is_a_candidate() {
         let report = report_with(&Pas42, SCH, &with_project(SCH));
-        for f in &report.findings {
+        for f in report.findings.iter().chain(&report.candidates) {
             assert_eq!(f.confidence == crate::Confidence::Candidate, f.fingerprint.ends_with("L3"), "{}", f.message);
         }
     }

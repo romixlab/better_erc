@@ -356,16 +356,15 @@ mod tests {
         // goes to a connector only
         const SCH: &str = "gnd-5_optocoupler_one_ground";
         let mut opts = crate::testing::with_project(SCH);
-        let report = crate::testing::report_with(&super::Gnd5, SCH, &opts);
-        let found: Vec<(&str, bool)> = report
-            .findings
-            .iter()
-            .map(|f| (f.fingerprint.as_str(), f.confidence == crate::Confidence::Candidate))
-            .collect();
-        assert_eq!(found, [("GND-5:net GND|part U1", true)]);
+        let run = |opts: &crate::RunOptions| {
+            let report = crate::testing::report_with(&super::Gnd5, SCH, opts);
+            assert!(report.findings.is_empty(), "never more than a candidate");
+            let candidates = report.candidates.iter();
+            candidates.map(|f| f.fingerprint.clone()).collect::<Vec<_>>()
+        };
+        assert_eq!(run(&opts), ["GND-5:net GND|part U1"]);
         // Without a stated barrier it may be a level shifter
         opts.config.intent.isolation_voltage = None;
-        let report = crate::testing::report_with(&super::Gnd5, SCH, &opts);
-        assert!(report.findings.is_empty());
+        assert!(run(&opts).is_empty());
     }
 }

@@ -5,7 +5,7 @@ use erc_analysis::package::CaseSize;
 
 /// The documents the capacitor tables are read from
 pub(super) const CAPACITOR_DOC: &str =
-    "Murata GRM catalogue C02E (2020) and TDK C series catalogue (31 Aug 2026)";
+    "Murata GRM catalogue C02E (2020), TDK C series catalogue (31 Aug 2026), KEMET high voltage C0G and X7R (C1025 in CC101, 7 Jul 2016, tables 1A and 1B)";
 
 /// The documents the inductor table is read from
 pub(super) const INDUCTOR_DOC: &str = "Murata chip coil catalogue O05E-20, Taiyo Yuden LB, LBMF and LK series (2019), TDK MLG series";
@@ -54,6 +54,7 @@ const CLASS_1: &[Row] = &[
     (
         "0805",
         &[
+            (1000.0, 2.7e-10),
             (630.0, 2.2e-9),
             (250.0, 1e-8),
             (100.0, 2.2e-8),
@@ -64,7 +65,8 @@ const CLASS_1: &[Row] = &[
     (
         "1206",
         &[
-            (2000.0, 6.8e-11),
+            (2000.0, 2.7e-10),
+            (1500.0, 5.6e-10),
             (1000.0, 1e-9),
             (630.0, 1e-8),
             (250.0, 2.2e-8),
@@ -75,8 +77,9 @@ const CLASS_1: &[Row] = &[
     (
         "1210",
         &[
-            (2000.0, 2.2e-10),
-            (1000.0, 2.2e-9),
+            (2000.0, 6.8e-10),
+            (1500.0, 1.2e-9),
+            (1000.0, 2.7e-9),
             (630.0, 3.3e-8),
             (50.0, 1e-7),
         ],
@@ -84,7 +87,11 @@ const CLASS_1: &[Row] = &[
     (
         "1812",
         &[
-            (1000.0, 4.7e-9),
+            (3000.0, 3.9e-10),
+            (2500.0, 6.8e-10),
+            (2000.0, 1.5e-9),
+            (1500.0, 2.7e-9),
+            (1000.0, 5.6e-9),
             (630.0, 2.2e-8),
             (50.0, 2.2e-7),
         ],
@@ -92,7 +99,11 @@ const CLASS_1: &[Row] = &[
     (
         "2220",
         &[
-            (1000.0, 1e-8),
+            (3000.0, 1e-9),
+            (2500.0, 1.8e-9),
+            (2000.0, 3.9e-9),
+            (1500.0, 6.8e-9),
+            (1000.0, 1.2e-8),
             (630.0, 4.7e-8),
         ],
     ),
@@ -130,6 +141,9 @@ const TO_125_C: &[Row] = &[
     (
         "0603",
         &[
+            (1000.0, 1e-9),
+            (630.0, 1.5e-9),
+            (500.0, 3.9e-9),
             (100.0, 1e-7),
             (75.0, 1e-6),
             (25.0, 2.2e-6),
@@ -140,7 +154,9 @@ const TO_125_C: &[Row] = &[
     (
         "0805",
         &[
-            (250.0, 2.2e-8),
+            (1000.0, 5.6e-9),
+            (630.0, 1.2e-8),
+            (500.0, 2.2e-8),
             (100.0, 1e-6),
             (50.0, 4.7e-6),
             (25.0, 1e-5),
@@ -150,9 +166,11 @@ const TO_125_C: &[Row] = &[
     (
         "1206",
         &[
-            (630.0, 1.5e-8),
-            (450.0, 4.7e-8),
-            (250.0, 6.8e-8),
+            (2000.0, 2.2e-9),
+            (1500.0, 1e-8),
+            (1000.0, 2.2e-8),
+            (630.0, 3.3e-8),
+            (500.0, 6.8e-8),
             (100.0, 4.7e-6),
             (50.0, 1e-5),
             (25.0, 2.2e-5),
@@ -163,9 +181,11 @@ const TO_125_C: &[Row] = &[
     (
         "1210",
         &[
-            (630.0, 4.7e-8),
-            (450.0, 1e-7),
-            (250.0, 1.5e-7),
+            (2000.0, 6.8e-9),
+            (1500.0, 3.9e-8),
+            (1000.0, 6.8e-8),
+            (630.0, 1e-7),
+            (500.0, 1.5e-7),
             (100.0, 1e-5),
             (50.0, 2.2e-5),
             (25.0, 4.7e-5),
@@ -176,10 +196,13 @@ const TO_125_C: &[Row] = &[
     (
         "1812",
         &[
-            (2000.0, 4.7e-9),
-            (1000.0, 4.7e-8),
-            (630.0, 1e-7),
-            (500.0, 2.2e-7),
+            (3000.0, 1.2e-9),
+            (2500.0, 4.7e-9),
+            (2000.0, 1e-8),
+            (1500.0, 3.3e-8),
+            (1000.0, 1e-7),
+            (630.0, 1.5e-7),
+            (500.0, 3.3e-7),
             (250.0, 4.7e-7),
             (50.0, 6.8e-6),
             (25.0, 2.2e-5),
@@ -189,9 +212,11 @@ const TO_125_C: &[Row] = &[
     (
         "2220",
         &[
-            (2000.0, 1e-8),
-            (1000.0, 1e-7),
-            (630.0, 2.2e-7),
+            (3000.0, 1.5e-8),
+            (2000.0, 2.2e-8),
+            (1500.0, 8.2e-8),
+            (1000.0, 1.2e-7),
+            (630.0, 3.3e-7),
             (500.0, 4.7e-7),
             (250.0, 1e-6),
             (50.0, 2.2e-5),
@@ -237,7 +262,9 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "0603",
         &[
-            (250.0, 1e-10),
+            (1000.0, 1e-9),
+            (630.0, 1.5e-9),
+            (500.0, 3.9e-9),
             (100.0, 1e-7),
             (75.0, 1e-6),
             (50.0, 2.2e-6),
@@ -249,8 +276,9 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "0805",
         &[
-            (630.0, 2.2e-9),
-            (250.0, 2.2e-8),
+            (1000.0, 5.6e-9),
+            (630.0, 1.2e-8),
+            (500.0, 2.2e-8),
             (100.0, 1e-6),
             (50.0, 1e-5),
             (35.0, 2.2e-5),
@@ -261,11 +289,11 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "1206",
         &[
-            (2000.0, 6.8e-11),
-            (1000.0, 1e-9),
-            (630.0, 1.5e-8),
-            (450.0, 4.7e-8),
-            (250.0, 6.8e-8),
+            (2000.0, 2.2e-9),
+            (1500.0, 1e-8),
+            (1000.0, 2.2e-8),
+            (630.0, 3.3e-8),
+            (500.0, 6.8e-8),
             (100.0, 4.7e-6),
             (50.0, 1e-5),
             (35.0, 2.2e-5),
@@ -277,11 +305,11 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "1210",
         &[
-            (2000.0, 2.2e-10),
-            (1000.0, 2.2e-9),
-            (630.0, 4.7e-8),
-            (450.0, 1e-7),
-            (250.0, 1.5e-7),
+            (2000.0, 6.8e-9),
+            (1500.0, 3.9e-8),
+            (1000.0, 6.8e-8),
+            (630.0, 1e-7),
+            (500.0, 1.5e-7),
             (100.0, 1e-5),
             (50.0, 2.2e-5),
             (25.0, 4.7e-5),
@@ -293,10 +321,13 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "1812",
         &[
-            (2000.0, 4.7e-9),
-            (1000.0, 4.7e-8),
-            (630.0, 1e-7),
-            (500.0, 2.2e-7),
+            (3000.0, 1.2e-9),
+            (2500.0, 4.7e-9),
+            (2000.0, 1e-8),
+            (1500.0, 3.3e-8),
+            (1000.0, 1e-7),
+            (630.0, 1.5e-7),
+            (500.0, 3.3e-7),
             (250.0, 4.7e-7),
             (50.0, 6.8e-6),
             (25.0, 2.2e-5),
@@ -307,9 +338,11 @@ const ANY_CERAMIC: &[Row] = &[
     (
         "2220",
         &[
-            (2000.0, 1e-8),
-            (1000.0, 1e-7),
-            (630.0, 2.2e-7),
+            (3000.0, 1.5e-8),
+            (2000.0, 2.2e-8),
+            (1500.0, 8.2e-8),
+            (1000.0, 1.2e-7),
+            (630.0, 3.3e-7),
             (500.0, 4.7e-7),
             (250.0, 1e-6),
             (50.0, 2.2e-5),
@@ -359,41 +392,27 @@ pub(super) enum Ceramic {
     Any,
 }
 
-/// What a ceramic capacitor can have in a case
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub(super) enum Ceiling {
-    /// The largest capacitance at the rated voltage, farads
-    Capacitance(f64),
-    /// None is rated so high: the highest rated voltage of the case, volts
-    Voltage(f64),
-}
-
 /// Whether a table's row is for the case or a smaller one: what a small case holds, a larger one can too
 fn fits(row: &str, case: CaseSize) -> bool {
     CaseSize::parse(row).is_some_and(|size| size <= case)
 }
 
-/// The most a ceramic capacitor has in a case, at a rated voltage where it states one. `None` for a case that is smaller
-/// than each in the table.
-pub(super) fn capacitor(case: CaseSize, ceramic: Ceramic, volts: Option<f64>) -> Option<Ceiling> {
+/// The largest capacitance of a ceramic capacitor in a case, in farads, at a rated voltage where it states one. `None`
+/// for a case smaller than each in the table, and for a voltage above each: a series for higher voltages may exist.
+pub(super) fn capacitor(case: CaseSize, ceramic: Ceramic, volts: Option<f64>) -> Option<f64> {
     let table = match ceramic {
         Ceramic::Class1 => CLASS_1,
         Ceramic::To125C => TO_125_C,
         Ceramic::Any => ANY_CERAMIC,
     };
-    let steps = || {
-        table
-            .iter()
-            .filter(|(size, _)| fits(size, case))
-            .flat_map(|(_, steps)| *steps)
-    };
-    let highest = steps().map(|(volts, _)| *volts).reduce(f64::max)?;
     let wanted = volts.unwrap_or(0.0);
-    let farads = steps()
+    table
+        .iter()
+        .filter(|(size, _)| fits(size, case))
+        .flat_map(|(_, steps)| *steps)
         .filter(|(volts, _)| *volts >= wanted)
         .map(|(_, farads)| *farads)
-        .reduce(f64::max);
-    Some(farads.map_or(Ceiling::Voltage(highest), Ceiling::Capacitance))
+        .reduce(f64::max)
 }
 
 /// The largest inductance in a case, henries
@@ -440,14 +459,16 @@ mod tests {
     #[test]
     fn capacitors_by_voltage() {
         let most = |size, ceramic, volts| capacitor(case(size), ceramic, volts);
-        use Ceiling::{Capacitance, Voltage};
-        assert_eq!(most("0402", Ceramic::To125C, Some(50.0)), Some(Capacitance(4.7e-7)));
+        assert_eq!(most("0402", Ceramic::To125C, Some(50.0)), Some(4.7e-7));
         // The next voltage above the one asked for
-        assert_eq!(most("0402", Ceramic::To125C, Some(60.0)), Some(Capacitance(2.2e-7)));
-        assert_eq!(most("0402", Ceramic::Any, None), Some(Capacitance(2.2e-5)));
-        assert_eq!(most("0402", Ceramic::Class1, Some(500.0)), Some(Voltage(200.0)));
+        assert_eq!(most("0402", Ceramic::To125C, Some(60.0)), Some(2.2e-7));
+        assert_eq!(most("0402", Ceramic::Any, None), Some(2.2e-5));
+        // High-voltage series: 1 nF at 2 kV in 1206 exists
+        assert_eq!(most("1206", Ceramic::To125C, Some(2000.0)), Some(2.2e-9));
+        // No statement above the highest voltage of the table
+        assert_eq!(most("0402", Ceramic::Class1, Some(500.0)), None);
         // A case without a row of its own has what the next smaller one has
-        assert_eq!(most("1008", Ceramic::Any, None), Some(Capacitance(1e-4)));
+        assert_eq!(most("1008", Ceramic::Any, None), Some(1e-4));
     }
 
     #[test]
