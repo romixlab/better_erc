@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- CONN-11 suggests more margin for contacts above 70 % of their rating.
 - CONN-10 suggests more ground contacts on a power connector with fewer of them than supply contacts.
 - DRV-20 lists gate drivers that still work on a supply too low for their MOSFETs.
 - DRV-16 reports bootstrap diodes rated below the bridge supply, and slow ones.

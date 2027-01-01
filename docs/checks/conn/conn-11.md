@@ -18,7 +18,7 @@
 
 **Example.** A 1.0 mm-pitch wire-to-board connector whose series datasheet rates 1 A per contact, carrying a 2 A motor supply on one pin and its return on one more: both pins run at twice their rating.
 
-**How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts.
+**How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts. Above `max_share` (70 %, a chosen value) of the rating, but not above the rating, the finding is a suggestion. A supply or ground on a connector with spare contacts is left to `CONN-6`.
 
 The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The currents of all supplies that the connector brings in also come back through its ground contacts, when it has one ground net: they are added up. A negative supply's current goes the other way in the ground, so positive and negative supplies are summed apart and the larger sum counts. Of supplies that meet behind diodes, transistors or switches, one feeds the load at a time: only the one with the largest current counts.
 
