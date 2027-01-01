@@ -18,7 +18,7 @@ pub struct Lay28;
 pub(super) const SLACK_NM: f64 = 20_000.0;
 
 /// The bit rate from which a USB 2.0 port has limits, bit/s
-const HIGH_SPEED: f64 = 480e6;
+pub(super) const HIGH_SPEED: f64 = 480e6;
 
 /// The setting of the links that no document sets a limit for
 const OTHER: &str = "other";
@@ -283,7 +283,7 @@ pub(super) fn ends(cx: &Ctx, lines: &[&Line]) -> Vec<PartId> {
 
 /// The bit rate of a USB 2.0 pair: the speed that the project states for one of its nets, else what the ICs at its
 /// ends can do. `None` when one of them does not state it.
-fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Option<f64> {
+pub(super) fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Option<f64> {
     let stated = nets.iter().filter_map(|n| cx.project_net(*n)?.speed);
     if let Some(speed) = stated.reduce(f64::max) {
         return Some(speed);
