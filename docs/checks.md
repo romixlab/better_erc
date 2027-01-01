@@ -386,6 +386,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="clk-17" class="berc-done"></a>💡 `CLK-17` External watchdog that debugging cannot disable · impl: mid (NET-7) · [📖](checks/clk/clk-17.md) <!-- 21 Oct 2026 -->
 - <a id="clk-18" class="berc-done"></a>💡 `CLK-18` Clock fanned out without a buffer or series termination · impl: easy (IMP-1, NET-12) · [📖](checks/clk/clk-18.md) <!-- 21 Oct 2026 -->
 - <a id="clk-19" class="berc-in-progress"></a>⚠️ `CLK-19` Crystal tolerance too loose for its interface · impl: mid (NET-12, CFG-2) · [📖](checks/clk/clk-19.md) <!-- 21 Oct 2026 -->
+- <a id="clk-20" class="berc-done"></a>⚠️ `CLK-20` Crystal line led to a connector · impl: easy (IMP-1, NET-7) · [📖](checks/clk/clk-20.md) <!-- 1 Jan 2027 -->
 
 ## Interfaces
 

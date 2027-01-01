@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Signals on a module's own flash or PSRAM pins, and input-only pins that must drive, are reported (MUX-9).
+- A crystal whose lines also lead to a connector is reported (CLK-20).
 
 ## [0.37.0] - 2026-12-31
 
