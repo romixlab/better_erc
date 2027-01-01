@@ -47,6 +47,9 @@ pub struct NetFacts {
     /// Whether the current of the net flows both ways
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bidirectional: Option<bool>,
+    /// How long the edges of the signal take where its driver drives it, seconds
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rise_time: Option<f64>,
 }
 
 impl NetFacts {
@@ -63,6 +66,7 @@ impl NetFacts {
         "load",
         "source_resistance",
         "bidirectional",
+        "rise_time",
     ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
@@ -79,6 +83,7 @@ impl NetFacts {
             "load" => self.load.is_some(),
             "source_resistance" => self.source_resistance.is_some(),
             "bidirectional" => self.bidirectional.is_some(),
+            "rise_time" => self.rise_time.is_some(),
             _ => false,
         }
     }
@@ -96,6 +101,7 @@ impl NetFacts {
         self.load = other.load.or(self.load);
         self.source_resistance = other.source_resistance.or(self.source_resistance);
         self.bidirectional = other.bidirectional.or(self.bidirectional);
+        self.rise_time = other.rise_time.or(self.rise_time);
     }
 }
 

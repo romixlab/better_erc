@@ -52,6 +52,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-40: parts, vias, stiffeners, slanted or stepped tracks in a flex bend, and a radius too small (LAY-40).
 - LAY-14: nets by the voltage between them (IPC-2221), barriers inside the board, and the way round cutouts (LAY-14).
 - LAY-9: fewer than two unplated tooling holes on a board with free edges; holes count from 1 mm (LAY-9).
+- LAY-43: series resistors away from the pin that drives the line, and filters away from their connector (LAY-43).
+- LAY-44: fast lines without termination that are longer than the edge of their driver or their interface allows (LAY-44).
+- LAY-45: branches of fast nets to test points, unfitted parts, second loads and nothing (LAY-45).
+- Project key `rise_time` on a net, and the figure `rise_time` in part data: how long an edge takes (LAY-44).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
@@ -59,6 +63,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- LAY-17 measures the track to the capacitor and to ground, and finds pins that the supply reaches before their capacitor (LAY-17).
+- LAY-18 finds vias of other signals at a crystal, crystals far from their pins, and vias in their lines (LAY-18).
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
 - The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).
 - The book leads from the installation to answered findings first; guides and reference are apart, internals last.

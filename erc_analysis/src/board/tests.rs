@@ -660,3 +660,65 @@ fn tracks_over_each_other() {
     let b = crossing(true);
     assert!(BoardCopper::of(&b).stacked(net(SIG), wide).is_empty());
 }
+
+#[test]
+fn the_least_track_to_a_pour_or_a_pad() {
+    let mut b = board();
+    let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+    let to = pad(&mut b, SIG, 0, (20.0, 5.0));
+    let alone = pad(&mut b, SIG, 0, (50.0, 30.0));
+    // 15 mm of track straight to the other pad, and 2 mm at each pad to a via into a plane
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (20.0, 5.0)]);
+    track(&mut b, SIG, 0, &[(5.0, 5.0), (5.0, 7.0)]);
+    track(&mut b, SIG, 0, &[(20.0, 5.0), (20.0, 7.0)]);
+    via(&mut b, SIG, (5.0, 7.0));
+    via(&mut b, SIG, (20.0, 7.0));
+    plane(&mut b, SIG, 1, (1.0, 1.0), (40.0, 20.0));
+    let copper = BoardCopper::of(&b);
+    let to_via = copper.track_to(from, |n| matches!(n, Node::Via(_)));
+    let to_via = to_via.expect("a via joins the pad");
+    // From the edge of the pad to that of the via
+    let is_about = |nm: f64, mm: f64| (nm / NM_PER_MM - mm).abs() < 0.25;
+    assert!(is_about(to_via.track, 1.2) && !to_via.poured, "{to_via:?}");
+    let to_pad = copper.track_to(from, |n| n == Node::Pad(to));
+    let to_pad = to_pad.expect("the plane joins the pads");
+    assert!(is_about(to_pad.track, 2.4) && to_pad.poured, "{to_pad:?}");
+    assert_eq!(copper.track_to(alone, |n| n == Node::Pad(to)), None);
+}
+
+#[test]
+fn a_delay_without_a_stackup() {
+    let way = |stackup: bool| {
+        let mut b = board();
+        if !stackup {
+            b.stackup.clear();
+        }
+        let from = pad(&mut b, SIG, 0, (5.0, 5.0));
+        let to = pad(&mut b, SIG, 0, (55.0, 5.0));
+        track(&mut b, SIG, 0, &[(5.0, 5.0), (55.0, 5.0)]);
+        let copper = BoardCopper::of(&b);
+        copper.delay_or_typical(&path(&copper, from, to))
+    };
+    let (known, guessed) = (way(true), way(false));
+    assert!(!known.typical && guessed.typical);
+    assert!((guessed.ps - 290.0).abs() < 1.0, "{guessed:?}");
+    assert!((known.ps - guessed.ps).abs() < 0.1 * known.ps, "{known:?}");
+}
+
+#[test]
+fn what_is_left_without_a_pad() {
+    let mut b = board();
+    let pin = pad(&mut b, SIG, 0, (10.0, 5.0));
+    let behind = pad(&mut b, SIG, 0, (15.0, 5.0));
+    let feed = pad(&mut b, SIG, 0, (2.0, 5.0));
+    track(&mut b, SIG, 0, &[(2.0, 5.0), (10.0, 5.0), (15.0, 5.0)]);
+    let copper = BoardCopper::of(&b);
+    let sig = copper.net(net(SIG)).expect("the net has pads");
+    let node = |pad| sig.of_pad(pad).expect("the pad is on the net");
+    let hanging = copper.reached_without(behind, pin);
+    let hanging = hanging.expect("both pads are on one net");
+    assert!(hanging.contains(&node(behind)) && !hanging.contains(&node(feed)));
+    let fed = copper.reached_without(feed, behind);
+    let fed = fed.expect("both pads are on one net");
+    assert!(fed.contains(&node(pin)) && !fed.contains(&node(behind)));
+}

@@ -1,11 +1,11 @@
 ---
 id: LAY-43
 title: Series or filter part at the wrong end of its line
-status: planned
+status: done
 summary: Series or filter part at the wrong end of its line.
+code:
+  - erc_checks/src/lay/lay_43.rs
 related:
   - NET-38
   - NET-37
 ---
-
-Missing: the whole check. What it can build on: `BoardCopper::path` and `order`, `FastNets`.

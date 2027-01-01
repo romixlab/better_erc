@@ -1,0 +1,5 @@
+# CLK_STATED is short enough for the usual edge, not for the one of its driver. CLK_SLOW is as long as CLK_GUESSED,
+# with a driver that is set to a slow edge.
+[nets]
+"/CLK_STATED" = { rise_time = "0.5 ns" }
+"/CLK_SLOW" = { rise_time = "5 ns" }

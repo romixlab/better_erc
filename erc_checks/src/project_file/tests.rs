@@ -1209,3 +1209,19 @@ fn bend_mistakes() {
         "b.berc.toml: stiffeners.a.outline: at least three corners"
     );
 }
+
+#[test]
+fn rise_times() {
+    let c = config("[nets.CLK]\nrise_time = \"1.5 ns\"\n[nets.SCK]\nrise_time = 2e-9\n");
+    let seconds = |net: &str| c.nets[net].rise_time.expect("it is stated");
+    assert!((seconds("CLK") - 1.5e-9).abs() < 1e-15);
+    assert!((seconds("SCK") - 2e-9).abs() < 1e-15);
+    assert!(c.sets("nets.CLK.rise_time") && !c.sets("nets.CLK.speed"));
+    for wrong in ["1", "0", "\"1.5 mm\""] {
+        assert!(
+            err(&format!("[nets.X]\nrise_time = {wrong}\n"))
+                .starts_with("b.berc.toml: nets.X.rise_time: seconds above 0 and up to 1 ms"),
+            "{wrong}"
+        );
+    }
+}
