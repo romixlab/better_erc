@@ -6,6 +6,7 @@ use erc_analysis::power::{
     DeclaredRole, GroundKind, NameRole, NetDecl, NetSource, RailKind, read_name,
 };
 use erc_analysis::power_tree::Span;
+use erc_model::part_data::LoadKind;
 use erc_model::{Board, Fact, NetId};
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -34,6 +35,18 @@ pub struct NetFacts {
     /// Whether another supply charges the battery on this net on purpose, with no charger
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trickle_charge: Option<bool>,
+    /// The energy that a motor or a coil gives back into this supply when it stops, joules
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub braking_energy: Option<f64>,
+    /// What kind of load takes its current from this net
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub load: Option<LoadKind>,
+    /// The resistance of what feeds the net, ohms: a cell with its contacts, or a supply with its cable
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_resistance: Option<f64>,
+    /// Whether the current of the net flows both ways
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bidirectional: Option<bool>,
 }
 
 impl NetFacts {
@@ -46,6 +59,10 @@ impl NetFacts {
         "sleep",
         "impedance",
         "trickle_charge",
+        "braking_energy",
+        "load",
+        "source_resistance",
+        "bidirectional",
     ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
@@ -58,6 +75,10 @@ impl NetFacts {
             "sleep" => self.sleep.is_some(),
             "impedance" => self.impedance.is_some(),
             "trickle_charge" => self.trickle_charge.is_some(),
+            "braking_energy" => self.braking_energy.is_some(),
+            "load" => self.load.is_some(),
+            "source_resistance" => self.source_resistance.is_some(),
+            "bidirectional" => self.bidirectional.is_some(),
             _ => false,
         }
     }
@@ -71,6 +92,10 @@ impl NetFacts {
         self.sleep = other.sleep.or(self.sleep);
         self.impedance = other.impedance.or(self.impedance);
         self.trickle_charge = other.trickle_charge.or(self.trickle_charge);
+        self.braking_energy = other.braking_energy.or(self.braking_energy);
+        self.load = other.load.or(self.load);
+        self.source_resistance = other.source_resistance.or(self.source_resistance);
+        self.bidirectional = other.bidirectional.or(self.bidirectional);
     }
 }
 

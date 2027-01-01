@@ -1,0 +1,210 @@
+# What better_erc finds on pin-16_restart_loop.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C10", "part C16", "part C17", "part C2", "part C23", "part C24", "part C3", "part C9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-16_restart_loop"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R11", "part R12", "part R18", "part R19", "part R25", "part R26", "part R4", "part R5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_D"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_A", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_B", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_C", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_D", "part U4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C10", "part C16", "part C17", "part C23", "part C3", "part C9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L1", "part L15", "part L22", "part L8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R11", "part R14", "part R18", "part R21", "part R25", "part R7"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board pin-16_restart_loop"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_D", "pin J4.1"]
+
+[[finding]]
+check = "PIN-16"
+subjects = ["net +12V_A", "part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_D", "pin J4.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_D", "pin J4.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V_A", "part J1", "part U1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V_B", "part J2", "part U2"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V_C", "part J3", "part U3"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V_D", "part J4", "part U4"]
+
+[[finding]]
+check = "RAIL-22"
+subjects = ["part L1"]
+
+[[finding]]
+check = "RAIL-22"
+subjects = ["part L15"]
+
+[[finding]]
+check = "RAIL-22"
+subjects = ["part L22"]
+
+[[finding]]
+check = "RAIL-22"
+subjects = ["part L8"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pin-16_restart_loop"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

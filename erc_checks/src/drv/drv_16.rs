@@ -1,7 +1,9 @@
 //! `DRV-16` Gate driver bootstrap diode or capacitor missing
 
-use super::designators;
 use super::drv_driver::{Bootstrap, GateDriver, gate_drivers};
+use super::drv_gate::volts;
+use super::{designators, main_terminals};
+use crate::losses::{assumed, datasheet};
 use crate::meta::*;
 use crate::required::joined;
 use crate::text::pin_list;
@@ -9,8 +11,9 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
+use erc_analysis::value::format_si;
 use erc_model::part_data::BootstrapDiode;
-use erc_model::{NetId, PartClass, PartId};
+use erc_model::{NetId, PartClass, PartId, Unit};
 use std::collections::BTreeSet;
 
 pub struct Drv16;
@@ -28,10 +31,15 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &[],
-    params: &[],
+    params: &[Param {
+        name: "max_recovery",
+        default: 100.0,
+        unit: "ns",
+        doc: "the longest reverse recovery time of a bootstrap diode on the board",
+        choices: &[],
+    }],
 };
 
 impl Check for Drv16 {
@@ -40,7 +48,8 @@ impl Check for Drv16 {
     }
 
     /// Each high side of a gate driver that drives a transistor: a capacitor from its bootstrap pin to its switch
-    /// pin, and a diode into the bootstrap pin where the datasheet asks for one on the board
+    /// pin, and a diode into the bootstrap pin where the datasheet asks for one on the board. A diode
+    /// that is there stands the voltage of the bridge and recovers fast.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         gate_drivers(cx)
             .iter()
@@ -92,7 +101,12 @@ fn judge(cx: &Ctx, driver: &GateDriver, bootstrap: &Bootstrap) -> Option<Finding
     let needs_diode = bootstrap.diode == Some(BootstrapDiode::External);
     let has_diode = feeds || !needs_diode;
     if has_capacitor && has_diode {
-        return None;
+        return edges
+            .iter()
+            .filter(|e| {
+                diode(e) && own.contains(&e.b) && !own.contains(&e.a) && !switch.contains(&e.a)
+            })
+            .find_map(|e| unfit_diode(cx, driver, bootstrap, e.part, &switch));
     }
     let reversed: BTreeSet<PartId> = edges
         .iter()
@@ -151,6 +165,92 @@ fn judge(cx: &Ctx, driver: &GateDriver, bootstrap: &Bootstrap) -> Option<Finding
     Some(f.fix(fix).build())
 }
 
+/// A bootstrap diode that does not fit. While the high side is on, the bootstrap pin is above the supply of the bridge
+/// by the driver's own supply, so the diode blocks the voltage of the bridge. A slow one lets the capacitor discharge
+/// into the driver's supply at each edge.
+fn unfit_diode(
+    cx: &Ctx,
+    driver: &GateDriver,
+    bootstrap: &Bootstrap,
+    diode: PartId,
+    switch: &BTreeSet<NetId>,
+) -> Option<Finding> {
+    let figures = &cx.part_data().get(diode)?.data.figures;
+    let name = &cx.board().part(diode).designator;
+    let pin = pin_list(cx, &[bootstrap.supply]);
+    let start = || {
+        let finding = cx
+            .finding(&META)
+            .pin(bootstrap.supply)
+            .related_pins([bootstrap.switch])
+            .related_parts([diode]);
+        driver.fact(cx, finding)
+    };
+    let bridge = bridge_supply(cx, switch);
+    if let (Some(figure), Some((rail, volts))) = (figures.get("reverse_voltage_max"), bridge)
+        && let Some(rated) = figure.max.filter(|rated| volts > *rated)
+    {
+        let rail_name = &cx.board().net(rail).name;
+        let (blocks, rated) = (format_si(volts, Unit::Volt), format_si(rated, Unit::Volt));
+        return Some(
+            start()
+                .related_nets([rail])
+                .message(format!(
+                    "the bootstrap diode {name} at {pin} blocks the {blocks} of {rail_name} while the high side is on, above its rating of {rated}"
+                ))
+                .fact(
+                    format!("{name} reverse voltage"),
+                    format!("{rated} ({})", figure.doc),
+                    datasheet(figure),
+                )
+                .input(format!("{rail_name} voltage"), blocks)
+                .input(format!("{name} reverse voltage"), rated)
+                .fix("a fast diode rated well above the supply of the bridge")
+                .build(),
+        );
+    }
+    let figure = figures.get("reverse_recovery")?;
+    let nanoseconds = figure.max.or(figure.typ)? * 1e9;
+    let most = cx.param(&META, "max_recovery");
+    (nanoseconds > most).then(|| {
+        let recovery = format!("{} ns", nanoseconds.round());
+        start()
+            .severity(Severity::Warning)
+            .message(format!(
+                "the bootstrap diode {name} at {pin} takes {recovery} to recover: at each edge it discharges the bootstrap capacitor into the driver's supply"
+            ))
+            .fact(
+                format!("{name} reverse recovery time"),
+                format!("{recovery} ({})", figure.doc),
+                datasheet(figure),
+            )
+            .fact(
+                "longest recovery time",
+                format!("{most} ns"),
+                assumed(cx, &META, "max_recovery"),
+            )
+            .input(format!("{name} reverse recovery time"), recovery)
+            .fix("a fast or Schottky diode")
+            .build()
+    })
+}
+
+/// The highest supply with a known voltage that a transistor joins to the switch pin's nets
+fn bridge_supply(cx: &Ctx, switch: &BTreeSet<NetId>) -> Option<(NetId, f64)> {
+    let b = cx.board();
+    switch
+        .iter()
+        .flat_map(|n| net_pins(b, *n))
+        .map(|p| b.pin(p).part)
+        .filter(|part| cx.fitted(*part) && cx.classes().get(*part).is_transistor())
+        .filter_map(|part| {
+            let (drain, source) = main_terminals(cx, part)?;
+            (switch.contains(&source) && cx.power().is_rail(drain)).then_some(drain)
+        })
+        .filter_map(|rail| Some((rail, volts(cx, rail)?.max)))
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+}
+
 /// Whether the source of a transistor is on the switch pin's nets; a high side left unused needs no supply
 fn drives_high_side(cx: &Ctx, switch: &BTreeSet<NetId>) -> bool {
     let b = cx.board();
@@ -203,6 +303,34 @@ mod tests {
                 "DRV-16:pin U12.8",
                 "DRV-16:pin U2.8",
                 "DRV-16:pin U3.8",
+                "DRV-16:pin U4.8",
+                "DRV-16:pin U7.8",
+                "DRV-16:pin U9.8"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn diodes_that_do_not_fit() {
+        // At 48 V: U1 a diode for 30 V, U2 one that takes 1.8 µs to recover. Right: U3 a fast one for 200 V
+        let found = crate::testing::fingerprints(&super::Drv16, "drv-16_bootstrap_diodes");
+        assert_eq!(found, ["DRV-16:pin U1.8", "DRV-16:pin U2.8"], "{found:?}");
+    }
+
+    #[test]
+    fn capacitors_without_part_data() {
+        // The sheet with drivers that no part data covers: the capacitor is judged by their pin names, the diode not
+        let sheet = include_str!("../../../test_schematics/sources/drv-16_bootstrap.kicad_sch")
+            .replace("LM5109B", "HALF_BRIDGE_A")
+            .replace("UCC27211A", "HALF_BRIDGE_B");
+        let found = crate::testing::fingerprints_of(&super::Drv16, &sheet);
+        assert_eq!(
+            found,
+            [
+                "DRV-16:pin U1.8",
+                "DRV-16:pin U10.8",
+                "DRV-16:pin U12.8",
                 "DRV-16:pin U4.8",
                 "DRV-16:pin U7.8",
                 "DRV-16:pin U9.8"

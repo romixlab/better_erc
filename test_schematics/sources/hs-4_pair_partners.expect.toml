@@ -1,0 +1,172 @@
+# What better_erc finds on hs-4_pair_partners.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net VBUS", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R10", "part R11", "part R12", "part R13", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board hs-4_pair_partners"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J6"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /A_N"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /U3_DP", "pin J3.2", "pin U3.5"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /U4_DATA", "net /U4_DP"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /S1+", "pin U7.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /S1-", "pin U7.2", "pin U7.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /S2+", "pin U7.3"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-2"
+subjects = ["net /A_N", "net /A_P", "net /S1+", "net /S1-"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net VBUS", "part J3"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +3V3", "pin J7.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J7.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +3V3", "pin J7.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board hs-4_pair_partners"]
+
+[[finding]]
+check = "SHORT-11"
+subjects = ["net /A_N", "part U1", "pin U1.2", "pin U1.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label A_N", "item label B_N", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label A_N", "item label B_N", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label S1-", "item label S2-", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label S1-", "item label S2-", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label U6_DM", "item label X6_DM", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label U6_DM", "item label X6_DM", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label U6_DP", "item label X6_DP", "sheet /"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label U6_DP", "item label X6_DP", "sheet /"]

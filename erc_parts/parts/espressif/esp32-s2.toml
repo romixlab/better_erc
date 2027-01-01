@@ -1,0 +1,56 @@
+[docs]
+ESP32-S2 = "Espressif ESP32-S2 Series, version 1.9"
+
+[[part]]
+name = "ESP32-S2"
+match = ["ESP32-S2", "ESP32-S2F*", "ESP32-S2R2*"]
+
+# An input without an output driver
+[[part.gpio_limit]]
+names = ["GPIO46", "IO46"]
+limit = "input_only"
+doc = "ESP32-S2 GPIO section p. 39"
+
+# The flash in the package
+[[part.gpio_limit]]
+names = ["SPIHD", "GPIO27"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+[[part.gpio_limit]]
+names = ["SPIWP", "GPIO28"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+[[part.gpio_limit]]
+names = ["SPICS0", "GPIO29"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+[[part.gpio_limit]]
+names = ["SPICLK", "GPIO30"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+[[part.gpio_limit]]
+names = ["SPIQ", "GPIO31"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+[[part.gpio_limit]]
+names = ["SPID", "GPIO32"]
+limit = "own_memory"
+match = ["ESP32-S2F*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"
+
+# The select of the PSRAM in the package
+[[part.gpio_limit]]
+names = ["SPICS1", "GPIO26"]
+limit = "own_memory"
+match = ["ESP32-S2FN4R2*", "ESP32-S2R2*"]
+doc = "ESP32-S2 table 2-14 p. 28, table 1-1 p. 11"

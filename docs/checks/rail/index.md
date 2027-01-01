@@ -53,5 +53,6 @@ References used throughout:
 | [`RAIL-24` Regulator EN pin floating without an internal pull](rail-24.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RAIL-25` Input range below the regulator's minimum Vin or UVLO](rail-25.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RAIL-26` Asynchronous converter without a Schottky rectifier](rail-26.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`RAIL-27` Power selector without a default state](rail-27.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

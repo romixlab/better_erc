@@ -1,0 +1,151 @@
+# What better_erc finds on ana-27_motor_phase.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "ANA-27"
+subjects = ["part R1", "part U1"]
+
+[[finding]]
+check = "ANA-3"
+subjects = ["part R1", "part U1"]
+
+[[finding]]
+check = "ANA-3"
+subjects = ["part R2", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-27_motor_phase"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1", "part M2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R1", "part R2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /PHA", "part Q1", "part Q2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /PHB", "part Q3", "part Q4"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /PHC", "part Q5", "part Q6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G1", "pin Q1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G2", "pin Q2.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G3", "pin Q3.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G4", "pin Q4.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G5", "pin Q5.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G6", "pin Q6.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G1", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G2", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G3", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G4", "part Q4"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G5", "part Q5"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G6", "part Q6"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board ana-27_motor_phase"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

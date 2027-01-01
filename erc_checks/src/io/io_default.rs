@@ -1,22 +1,28 @@
 //! What goes wrong while every port is in its default state, for `IO-4` and `IO-5`: two supplies switched onto one
-//! rail, and two tri-state outputs that both drive one line.
+//! rail, and two tri-state outputs that both drive one line. [`super::io_joined`] adds half bridges and bus switches.
+//!
+//! The outputs of a shift register are random from power-up until firmware loads it, by its part data. Such an output
+//! may be at either level, so it can switch on whatever it controls.
 //!
 //! A fault that rests on the state of a port that nothing states is `IO-4`'s, one where the project or the part data
 //! states all of them is `IO-5`'s, so no fault is in both. A line whose level is not known gives no finding: `IO-3`,
 //! `IO-11` and `IO-12` ask for the pull that is missing there.
 
+use super::io_joined;
 use super::io_levels::{control, level_name, on_level, ports};
 use crate::conn::circuit_protect::graph;
 use crate::finding::FindingBuilder;
 use crate::meta::CheckMeta;
+use crate::pin_data::pin_data;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
+use erc_analysis::access::series_neighbours;
 use erc_analysis::conduction::Element;
 use erc_analysis::default_state::{DefaultPower, Settled, line_level};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_analysis::power_states::{ALL_ON, Cause, Feed, OFF};
+use erc_analysis::power_states::{ALL_ON, Cause, Control, Feed, OFF};
 use erc_analysis::power_tree::ConverterKind;
 use erc_analysis::value::format_si;
 use erc_model::part_data::{PullSide, ResetState};
@@ -26,8 +32,28 @@ use std::collections::{BTreeMap, BTreeSet};
 /// Supplies whose voltages differ by less than this share count as equal: either may feed the other
 const EQUAL_VOLTS: f64 = 0.05;
 
-/// The ports that decide a fault, each with its default state
-type Deciding = BTreeMap<PinId, Fact<ResetState>>;
+/// What a pin that decides a fault does until firmware sets it
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Start {
+    Port(ResetState),
+    /// High or low by chance; the fault needs this level, `true` for high
+    Random(bool),
+}
+
+/// The pins that decide a fault, each with what it does by default
+pub(super) type Deciding = BTreeMap<PinId, Fact<Start>>;
+
+/// All pins that decide a fault together; `None` when one output would have to be high and low at once
+pub(super) fn together<'d>(sets: impl IntoIterator<Item = &'d Deciding>) -> Option<Deciding> {
+    let mut out = Deciding::new();
+    for (pin, start) in sets.into_iter().flatten() {
+        let known = out.entry(*pin).or_insert_with(|| start.clone());
+        if known.value != start.value {
+            return None;
+        }
+    }
+    Some(out)
+}
 
 /// Which faults a check takes
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -39,7 +65,7 @@ pub(super) enum Rests {
 }
 
 impl Rests {
-    fn of(ports: &Deciding, is_estimate: bool) -> Rests {
+    pub(super) fn of(ports: &Deciding, is_estimate: bool) -> Rests {
         if is_estimate || ports.values().any(|state| state.source.is_estimate()) {
             Rests::Assumed
         } else {
@@ -52,6 +78,8 @@ impl Rests {
 pub(super) fn faults(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Finding> {
     let mut out = joined_supplies(cx, meta, wanted);
     out.extend(opposed_outputs(cx, meta, wanted));
+    out.extend(io_joined::bridges(cx, meta, wanted));
+    out.extend(io_joined::closed_switches(cx, meta, wanted));
     out
 }
 
@@ -76,18 +104,48 @@ pub(crate) struct Live {
 }
 
 impl Live {
-    fn by_default(cx: &Ctx, power: &DefaultPower) -> Live {
-        let settled = power.feeds.iter().enumerate();
-        let on = settled.filter_map(|(i, s)| Some((i, s.as_ref().filter(|s| s.is_on)?)));
-        let on: Vec<(usize, &Settled)> = on.collect();
-        let switched = on.iter().filter(|(_, s)| !s.ports.is_empty());
+    /// With `on`, the feeds that pass power by default and the pins that decide it
+    fn by_default(cx: &Ctx, power: &DefaultPower, on: &BTreeMap<usize, Deciding>) -> Live {
+        let switched = on.iter().filter(|(_, pins)| !pins.is_empty());
         let nets = (0..cx.board().nets.len()).map(NetId::from_index);
         Live {
-            feeds: on.iter().map(|(i, _)| *i).collect(),
+            feeds: on.keys().copied().collect(),
             switched: switched.map(|(i, _)| *i).collect(),
             nets: nets.filter(|net| power.is_on(*net)).collect(),
         }
     }
+}
+
+/// The feeds that pass power by default, and those that a random output may switch on, with the pins that decide it
+fn feeds_on(cx: &Ctx, power: &DefaultPower) -> BTreeMap<usize, Deciding> {
+    let feeds = &cx.power_states().feeds;
+    let pins = |settled: &Settled| -> Deciding {
+        let ports = settled.ports.iter().cloned();
+        ports
+            .map(|(pin, state)| (pin, state.map(Start::Port)))
+            .collect()
+    };
+    let on = |(i, settled): (usize, &Option<Settled>)| match settled {
+        Some(settled) => settled.is_on.then(|| (i, pins(settled))),
+        None => Some((i, by_chance(cx, &feeds[i])?)),
+    };
+    power.feeds.iter().enumerate().filter_map(on).collect()
+}
+
+/// The random output that may switch a feed on, when it alone drives the control of the feed
+fn by_chance(cx: &Ctx, feed: &Feed) -> Option<Deciding> {
+    let Control::Driven {
+        driver,
+        high,
+        others,
+        ..
+    } = &feed.control.value
+    else {
+        return None;
+    };
+    (feed.terms.is_none() && others.is_empty())
+        .then(|| random_output(cx, *driver, *high))
+        .flatten()
 }
 
 /// The rails that two supplies are switched onto, in the first of the listed states that has it
@@ -111,7 +169,8 @@ fn joined_supplies(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
         let Some(power) = DefaultPower::of(ports(cx), states, tree, graph(cx), &causes) else {
             continue;
         };
-        let live = Live::by_default(cx, &power);
+        let on = feeds_on(cx, &power);
+        let live = Live::by_default(cx, &power, &on);
         for feed in live.switched.iter().map(|i| &states.feeds[*i]) {
             if reported.contains(&feed.to) {
                 continue;
@@ -121,12 +180,10 @@ fn joined_supplies(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
             if supplies.is_empty() {
                 continue;
             }
-            let deciding: Deciding = supplies
-                .iter()
-                .flat_map(|s| &s.way)
-                .filter_map(|i| power.feeds[*i].as_ref())
-                .flat_map(|settled| settled.ports.iter().cloned())
-                .collect();
+            let ways = supplies.iter().flat_map(|s| &s.way);
+            let Some(deciding) = together(ways.filter_map(|i| on.get(i))) else {
+                continue;
+            };
             let on_way = |i: &usize| states.feeds[*i].control.source.is_estimate();
             let is_estimate = supplies.iter().flat_map(|s| &s.way).any(on_way);
             if deciding.is_empty() {
@@ -290,11 +347,11 @@ fn clash(cx: &Ctx, one: &Supply, other: &Supply) -> bool {
 }
 
 /// `U1.3 (PA0) and U1.4 (PA1) are high-Z`: the ports by what they do
-fn ports_text(cx: &Ctx, deciding: &Deciding) -> String {
+pub(super) fn ports_text(cx: &Ctx, deciding: &Deciding) -> String {
     let mut by_state: BTreeMap<&str, Vec<PinId>> = BTreeMap::new();
     for (pin, state) in deciding {
         by_state
-            .entry(state_name(state.value))
+            .entry(start_name(state.value))
             .or_default()
             .push(*pin);
     }
@@ -306,6 +363,28 @@ fn ports_text(cx: &Ctx, deciding: &Deciding) -> String {
         })
         .collect();
     and_list(&texts)
+}
+
+/// Whether a random output takes part in a fault, which then only may happen
+fn may_differ(deciding: &Deciding) -> bool {
+    let is_random = |start: &Fact<Start>| matches!(start.value, Start::Random(_));
+    deciding.values().any(is_random)
+}
+
+/// `which leaves`, or `which can leave` where chance decides
+pub(super) fn leaves(deciding: &Deciding) -> &'static str {
+    if may_differ(deciding) {
+        "which can leave"
+    } else {
+        "which leaves"
+    }
+}
+
+fn start_name(start: Start) -> &'static str {
+    match start {
+        Start::Port(state) => state_name(state),
+        Start::Random(_) => "high or low by chance",
+    }
 }
 
 fn state_name(state: ResetState) -> &'static str {
@@ -355,9 +434,10 @@ fn joined(
         .related_nets(supplies.iter().map(|s| s.origin))
         .related_pins(deciding.keys().copied())
         .message(format!(
-            "{}: before firmware runs, {}, which switches {} onto it{when}: one supply drives current into the other",
+            "{}: before firmware runs, {}, which {} {} onto it{when}: one supply drives current into the other",
             b.net(rail).name,
             ports_text(cx, deciding),
+            if may_differ(deciding) { "can switch" } else { "switches" },
             and_list(&names),
         ))
         .fix("pulls that leave at most one of the switches on while nothing drives the lines, or switches that block reverse current");
@@ -365,7 +445,7 @@ fn joined(
 }
 
 /// The default state of each port as a fact
-fn with_states<'c, 'a>(
+pub(super) fn with_states<'c, 'a>(
     cx: &Ctx,
     f: FindingBuilder<'c, 'a>,
     deciding: &Deciding,
@@ -373,7 +453,7 @@ fn with_states<'c, 'a>(
     deciding.iter().fold(f, |f, (pin, state)| {
         f.fact(
             format!("{} until firmware runs", cx.board().pin_name(*pin)),
-            state_name(state.value),
+            start_name(state.value),
             state.source.clone(),
         )
     })
@@ -418,8 +498,7 @@ fn opposed_outputs(cx: &Ctx, meta: &'static CheckMeta, wanted: Rests) -> Vec<Fin
         outputs.extend(on);
     }
     let found = by_enables.into_iter().filter_map(|(enables, (nets, on))| {
-        let ports = on.iter().flat_map(|o| o.ports.clone());
-        let deciding: Deciding = ports.collect();
+        let deciding = together(on.iter().map(|o| &o.ports))?;
         (Rests::of(&deciding, false) == wanted)
             .then(|| opposed(cx, meta, (&nets[..], &on[..]), &enables, &deciding))
     });
@@ -443,10 +522,58 @@ fn is_output(cx: &Ctx, pin: PinId) -> bool {
 /// An output that its enable, and the chip selects of its part, surely have on in the default state
 fn driving(cx: &Ctx, pin: PinId) -> Option<Output> {
     let enable = enable_of(cx, pin)?;
-    let on_high = on_level(cx, enable)?;
-    let (high, mut ports) = enable_level(cx, enable)?;
-    ports.extend(selecting(cx, cx.board().pin(pin).part)?);
-    (high == on_high).then_some(Output { pin, enable, ports })
+    let enabling = at_level(cx, enable, on_level(cx, enable)?)?;
+    let ports = together([&enabling, &selecting(cx, cx.board().pin(pin).part)?])?;
+    Some(Output { pin, enable, ports })
+}
+
+/// The ports that leave a tri-state output on in the default state
+pub(super) fn drives_by_default(cx: &Ctx, pin: PinId) -> Option<Deciding> {
+    is_output(cx, pin)
+        .then(|| driving(cx, pin))?
+        .map(|o| o.ports)
+}
+
+/// The pins that have a control input at a level, `true` for high, in the default state: for sure, or by chance where
+/// a random output drives it
+pub(super) fn at_level(cx: &Ctx, input: PinId, high: bool) -> Option<Deciding> {
+    match enable_level(cx, input) {
+        Some((level, ports)) => (level == high).then_some(ports),
+        None => driven_by_chance(cx, input, high),
+    }
+}
+
+/// The random output that alone drives the line of a control input
+fn driven_by_chance(cx: &Ctx, input: PinId, high: bool) -> Option<Deciding> {
+    let b = cx.board();
+    let net = b.pin(input).net?;
+    if cx.power().is_power_net(net) {
+        return None;
+    }
+    let far = series_neighbours(cx.view(), cx.classes(), cx.power(), net);
+    let nets: BTreeSet<NetId> = far.into_iter().map(|(_, far)| far).chain([net]).collect();
+    let outputs: Vec<(PinId, Deciding)> = nets
+        .iter()
+        .flat_map(|net| net_pins(b, *net))
+        .filter_map(|pin| Some((pin, random_output(cx, pin, high)?)))
+        .collect();
+    let [(output, deciding)] = &outputs[..] else {
+        return None;
+    };
+    let line = control(cx, net, &[input, *output]);
+    (!line.held && line.loose.is_empty()).then(|| deciding.clone())
+}
+
+/// An output that is random from power-up on and surely drives its line, with what has its output enable on
+fn random_output(cx: &Ctx, pin: PinId, high: bool) -> Option<Deciding> {
+    if !cx.fitted(cx.board().pin(pin).part) {
+        return None;
+    }
+    let (_, source) = pin_data(cx, pin, |data| data.random_at_power_up == Some(true))?;
+    let enable = enable_of(cx, pin)?;
+    let (level, mut ports) = enable_level(cx, enable)?;
+    ports.insert(pin, Fact::new(Start::Random(high), source));
+    (level == on_level(cx, enable)?).then_some(ports)
 }
 
 /// The ports that leave each chip select of a part active in the default state; `None` when one is not surely active
@@ -457,11 +584,7 @@ fn selecting(cx: &Ctx, part: PartId) -> Option<Deciding> {
         let Some(PinUse::ChipSelect { active_low }) = cx.pins().what(pin) else {
             return None;
         };
-        let (high, ports) = enable_level(cx, pin)?;
-        if high == active_low {
-            return None;
-        }
-        out.extend(ports);
+        out = together([&out, &at_level(cx, pin, !active_low)?])?;
     }
     Some(out)
 }
@@ -507,14 +630,17 @@ fn enable_level(cx: &Ctx, enable: PinId) -> Option<(bool, Deciding)> {
     let ports: Deciding = line
         .loose
         .iter()
-        .map(|pin| Some((*pin, ports(cx).default_state(*pin)?)))
+        .map(|pin| Some((*pin, ports(cx).default_state(*pin)?.map(Start::Port))))
         .collect::<Option<_>>()?;
     let inner = cx.pins().get(enable).and_then(|p| p.pull.as_ref());
     let inner = inner.map(|pull| pull.value.side == PullSide::Up);
     let up = line.up.then_some(true);
     let down = line.down.then_some(false);
     let pulls: BTreeSet<bool> = [up, down, inner].into_iter().flatten().collect();
-    let states = ports.values().map(|state| state.value);
+    let states = ports.values().filter_map(|start| match start.value {
+        Start::Port(state) => Some(state),
+        Start::Random(_) => None,
+    });
     let level = line_level(states, Some(pulls))?;
     Some((level, ports))
 }
@@ -544,9 +670,10 @@ fn opposed(
         .related_pins(outputs.iter().copied())
         .related_pins(deciding.keys().copied())
         .message(format!(
-            "{}: before firmware runs, {}, which leaves {}: {} may drive against each other",
+            "{}: before firmware runs, {}, {} {}: {} may drive against each other",
             and_list(&names),
             ports_text(cx, deciding),
+            leaves(deciding),
             and_list(&levels),
             pin_list(cx, &outputs),
         ))

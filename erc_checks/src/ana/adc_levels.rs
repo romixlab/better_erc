@@ -4,6 +4,7 @@
 //! The voltage comes from the rails through the resistors on the net, or from the op-amp that drives it. A net that
 //! anything else may drive has no known voltage.
 
+use super::analog_path::stated_reference;
 use super::units;
 use crate::Ctx;
 use crate::finding::FindingBuilder;
@@ -46,8 +47,11 @@ pub(super) fn has_adc(cx: &Ctx, pin: PinId) -> bool {
     })
 }
 
-/// What says that a pin is an analog input: its name, or the function chosen in the schematic
+/// What says that a pin is an analog input: the part data, its name, or the function chosen in the schematic
 pub(crate) fn stated_analog(cx: &Ctx, pin: PinId) -> Option<Provenance> {
+    if let Some((_, source)) = stated_reference(cx, pin) {
+        return Some(source);
+    }
     let what = cx.pins().get(pin)?.what.as_ref()?;
     (what.value == PinUse::AnalogInput).then(|| what.source.clone())
 }
@@ -56,8 +60,8 @@ pub(crate) fn stated_analog(cx: &Ctx, pin: PinId) -> Option<Provenance> {
 pub(crate) fn may_be_analog(cx: &Ctx, pin: PinId) -> bool {
     match cx.pins().what(pin) {
         Some(PinUse::AnalogInput) => true,
-        None | Some(PinUse::Gpio) => has_adc(cx, pin),
-        Some(_) => false,
+        None | Some(PinUse::Gpio) => has_adc(cx, pin) || stated_reference(cx, pin).is_some(),
+        Some(_) => stated_reference(cx, pin).is_some(),
     }
 }
 

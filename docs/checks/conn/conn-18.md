@@ -18,17 +18,43 @@
 
 **Example.** A 1×12 header has +3V3 on pin 5 right next to GND on pin 6. A jumper wire one pin off, or a probe slipping while measuring 3.3 V, shorts the board's only logic rail. On a 2×15 header, a 5 V output on pin 29 faces GND on pin 30; a polyfuse limits the short, but only after the rail has dipped.
 
-**How to check.** From the rows and columns, take the neighbours of each supply pin in its row and straight across the rows; report a ground among them. The check is quiet where no other order is possible or chosen: a header that carries only supply and ground, a connector whose kind or named symbol pins fix the pinout (USB, HDMI, SD, card edges), one whose `Internals` say what it mates with, and a standard debug header (`CONN-15`). Shrouded and keyed connectors are not reported, nor are two different rails next to each other.
+**How to check.** From the rows and columns, take the neighbours of each supply pin in its row and straight across the rows; report a ground among them. The check is quiet where no other order is possible or chosen: a header that carries only supply and ground, a connector whose kind or named symbol pins fix the pinout (USB, HDMI, SD, card edges), one whose `Internals` say what it mates with, and a standard debug header (`CONN-15`). Shrouded and keyed connectors are not reported, nor are two different rails next to each other. With `keyed = "yes"` the check covers shrouded and keyed connectors and those that carry only supply and ground too, as ECSS-Q-ST-30-11C §6.11.3 asks for spacecraft. It is off by default, because supply next to ground is normal on a keyed connector.
 
 **Fix.** A signal or a spare pin between supply and ground, or a shrouded or keyed connector. A fuse or a current limit on the supply keeps the damage small, but the rail still dips; waive the finding where that is enough.
 
-**References.** Catalogue `CONN-7`; Ott §2.16 (pin assignment in ribbon cables).
+**References.** Catalogue `CONN-7`; Ott §2.16 (pin assignment in ribbon cables); ECSS-Q-ST-30-11C §6.11.3.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."CONN-18"]`, or for one run with `--set CONN-18.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `CONN-18.keyed` | `no` | whether shrouded and keyed connectors, and those with only supply and ground, need an open contact between the two as well (yes), as ECSS asks for spacecraft |
 
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-18` reports on it.
+
+### `conn-18_keyed_power`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-18_keyed_power](../../assets/schematics/conn-18_keyed_power.svg#only-light){ width="723" }
+![The test schematic conn-18_keyed_power](../../assets/schematics/conn-18_keyed_power-dark.svg#only-dark){ width="723" }
+</div>
+
+```text
+  suggestion CONN-18 #beq   connector J1 has +24V on pin 1 next to GND on pin 2: a loose strand or a bent contact shorts the supply
+                            part J1
+                            related: net +24V, net GND, pin J1.1, pin J1.2
+                            fix: a signal or a spare pin between supply and ground
+  suggestion CONN-18 #xx7   connector J3 has +24V on pin 2 next to GND on pin 3: a loose strand or a bent contact shorts the supply
+                            part J3
+                            related: net +24V, net GND, pin J3.2, pin J3.3
+                            fix: a signal or a spare pin between supply and ground
+```
 
 ### `conn-18_supply_next_to_ground`
 

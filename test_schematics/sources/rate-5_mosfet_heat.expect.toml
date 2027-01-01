@@ -73,6 +73,10 @@ check = "DRV-2"
 subjects = ["net /GATE2", "part Q2"]
 
 [[finding]]
+check = "DRV-23"
+subjects = ["net /GATE3", "part Q7", "part Q8"]
+
+[[finding]]
 check = "IO-11"
 subjects = ["net /GATE1", "part Q1"]
 

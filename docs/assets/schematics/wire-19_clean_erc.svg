@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="69.77mm" height="21.80mm" viewBox="3739 3739 6977 2180" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:#1A1A1A}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="e">Pin_1</text>
+<text x="-55" y="-36" class="b">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M9652 5334v127M4445 4572h-127m5334 762v127M4445 4572h-127"/>
+<use href="#a" x="9652" y="4826"/>
+<use href="#b" x="4445" y="4318"/>
+<use href="#a" x="9652" y="4826"/>
+<use href="#b" x="4445" y="4318"/>
+<g transform="scale(1.15 1)">
+<text x="8731" y="5044" class="c">R1</text>
+<text x="8808" y="5244" class="d">49.9</text>
+<text x="3910" y="4636" class="e">Pin_2</text>
+<text x="3810" y="4536" class="b">2</text>
+<text x="4743" y="5044" class="c">J1</text>
+<text x="5008" y="5244" textLength="738" lengthAdjust="spacingAndGlyphs" class="d">ANTENNA</text>
+<text x="3755" y="4636" class="d">GND</text>
+<text x="8393" y="5525" class="d">GND</text>
+<text x="3755" y="4347" class="c">RF</text>
+<text x="8393" y="4728" class="c">RF</text>
+<text x="8731" y="5044" class="c">R1</text>
+<text x="8808" y="5244" class="d">49.9</text>
+<text x="4743" y="5044" class="c">J1</text>
+<text x="5008" y="5244" textLength="738" lengthAdjust="spacingAndGlyphs" class="d">ANTENNA</text>
+<text x="3910" y="4636" class="e">Pin_2</text>
+<text x="3810" y="4536" class="b">2</text>
+<text x="3755" y="4636" class="d">GND</text>
+<text x="8393" y="5525" class="d">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4694" y="9616" class="b">2</text>
+<text x="-3931" y="4382" class="e">GND</text>
+<text x="-3976" y="4282" class="b">1</text>
+<text x="-4704" y="9716" class="e">GND</text>
+<text x="-4749" y="9616" class="b">1</text>
+<text x="-4694" y="9616" class="b">2</text>
+<text x="-3931" y="4382" class="e">GND</text>
+<text x="-3976" y="4282" class="b">1</text>
+<text x="-4704" y="9716" class="e">GND</text>
+<text x="-4749" y="9616" class="b">1</text>
+</g>
+</svg>

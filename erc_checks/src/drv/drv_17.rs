@@ -21,7 +21,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// An IC that sets an LED's current: an LED driver, a constant-current sink or regulator, by its description
-fn current_limit(cx: &Ctx, part: PartId) -> bool {
+pub(super) fn current_limit(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
     let desc = b
         .part(part)

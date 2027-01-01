@@ -1,0 +1,531 @@
+board clk-22_spread_spectrum
+label / local CLK_X1 at 30.48,27.94 net /CLK_X1
+label / local CLK_X1 at 43.18,53.34 net /CLK_X1
+label / local OSC1 at 30.48,35.56 net /OSC1
+label / local OSC1 at 40.64,116.84 net /OSC1
+label / local OSC2 at 83.82,116.84 net /OSC2
+label / local OSC2 at 86.36,53.34 net /OSC2
+label / local OSC3 at 127,116.84 net /OSC3
+label / local OSC3 at 129.54,53.34 net /OSC3
+label / local OSC4 at 40.64,83.82 net /OSC4
+label / local OSC4 at 213.36,116.84 net /OSC4
+label / local OSC5 at 127,88.9 net /OSC5
+label / local OSC5 at 170.18,116.84 net /OSC5
+label / local OSC6 at 83.82,83.82 net /OSC6
+label / local OSC6 at 256.54,116.84 net /OSC6
+label / local SCL at 43.18,154.94 net /SCL
+label / local SCL at 127,91.44 net /SCL
+label / local SD2 at 43.18,35.56 net /SD2
+label / local SD2 at 86.36,48.26 net /SD2
+label / local SD6 at 83.82,78.74 net /SD6
+label / local SD6 at 172.72,86.36 net /SD6
+label / local SDA at 43.18,157.48 net /SDA
+label / local SDA at 127,93.98 net /SDA
+label / local SSC_EN at 43.18,160.02 net /SSC_EN
+label / local SSC_EN at 172.72,81.28 net /SSC_EN
+label / power +1V8 at 40.64,78.74 net +1V8
+label / power +1V8 at 40.64,86.36 net +1V8
+label / power +1V8 at 40.64,121.92 net +1V8
+label / power +1V8 at 43.18,27.94 net +1V8
+label / power +1V8 at 43.18,48.26 net +1V8
+label / power +1V8 at 43.18,55.88 net +1V8
+label / power +1V8 at 43.18,147.32 net +1V8
+label / power +1V8 at 55.88,27.94 net +1V8
+label / power +1V8 at 81.28,27.94 net +1V8
+label / power +1V8 at 83.82,86.36 net +1V8
+label / power +1V8 at 83.82,121.92 net +1V8
+label / power +1V8 at 86.36,55.88 net +1V8
+label / power +1V8 at 127,81.28 net +1V8
+label / power +1V8 at 127,86.36 net +1V8
+label / power +1V8 at 127,121.92 net +1V8
+label / power +1V8 at 129.54,55.88 net +1V8
+label / power +1V8 at 170.18,121.92 net +1V8
+label / power +1V8 at 172.72,88.9 net +1V8
+label / power +1V8 at 213.36,121.92 net +1V8
+label / power +1V8 at 256.54,121.92 net +1V8
+label / power +3V3 at 43.18,149.86 net +3V3
+label / power +3V3 at 68.58,27.94 net +3V3
+label / power GND at 40.64,81.28 net GND
+label / power GND at 40.64,124.46 net GND
+label / power GND at 43.18,50.8 net GND
+label / power GND at 43.18,152.4 net GND
+label / power GND at 55.88,35.56 net GND
+label / power GND at 68.58,35.56 net GND
+label / power GND at 81.28,35.56 net GND
+label / power GND at 83.82,81.28 net GND
+label / power GND at 83.82,124.46 net GND
+label / power GND at 86.36,50.8 net GND
+label / power GND at 127,83.82 net GND
+label / power GND at 127,124.46 net GND
+label / power GND at 129.54,48.26 net GND
+label / power GND at 129.54,50.8 net GND
+label / power GND at 170.18,124.46 net GND
+label / power GND at 172.72,83.82 net GND
+label / power GND at 213.36,124.46 net GND
+label / power GND at 256.54,124.46 net GND
+nc / at 40.64,119.38 pin U1 2
+nc / at 83.82,119.38 pin U2 2
+nc / at 127,78.74 pin U4 1
+nc / at 127,119.38 pin U3 2
+nc / at 170.18,119.38 pin U5 2
+nc / at 213.36,119.38 pin U6 2
+nc / at 256.54,119.38 pin U8 2
+net +1V8 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CLK_X1 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /CLK_X1 kind named
+net /OSC1 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC1 kind named
+net /OSC2 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC2 kind named
+net /OSC3 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC3 kind named
+net /OSC4 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC4 kind named
+net /OSC5 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC5 kind named
+net /OSC6 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /OSC6 kind named
+net /SCL class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /SCL kind named
+net /SD2 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /SD2 kind named
+net /SD6 class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /SD6 kind named
+net /SDA class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /SDA kind named
+net /SSC_EN class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net /SSC_EN kind named
+net GND class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U1-MCU_OSC0_XO-Pad2) kind unconnected
+net unconnected-(U2-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U2-MCU_OSC0_XO-Pad2) kind unconnected
+net unconnected-(U3-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U3-MCU_OSC0_XO-Pad2) kind unconnected
+net unconnected-(U4-Xin{slash}CLK-Pad1) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U4-Xin{slash}CLK-Pad1) kind unconnected
+net unconnected-(U5-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U5-MCU_OSC0_XO-Pad2) kind unconnected
+net unconnected-(U6-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U6-MCU_OSC0_XO-Pad2) kind unconnected
+net unconnected-(U7-NC-Pad1) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U7-NC-Pad1) kind unconnected
+net unconnected-(U8-MCU_OSC0_XO-Pad2) class = Default @ sch clk-22_spread_spectrum.kicad_sch note "effective net class"
+net unconnected-(U8-MCU_OSC0_XO-Pad2) kind unconnected
+part C1 field Value = 100n @ sch clk-22_spread_spectrum.kicad_sch
+part C1 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part C1 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part C1 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C1 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000012 line 208 at 55.88,31.75 rot 0
+part C1 value = text 100n @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch clk-22_spread_spectrum.kicad_sch
+part C2 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part C2 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part C2 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C2 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000019 line 230 at 68.58,31.75 rot 0
+part C2 value = text 100n @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch clk-22_spread_spectrum.kicad_sch
+part C3 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part C3 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part C3 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C3 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000026 line 252 at 81.28,31.75 rot 0
+part C3 value = text 1u @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x06 @ sch clk-22_spread_spectrum.kicad_sch
+part J1 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part J1 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part J1 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part J1 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000187 line 643 at 53.34,152.4 rot 0
+part J1 value = text Conn_01x06 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part R1 field Value = 22 @ sch clk-22_spread_spectrum.kicad_sch
+part R1 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part R1 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part R1 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part R1 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000001 line 182 at 30.48,31.75 rot 0
+part R1 value = text 22 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch clk-22_spread_spectrum.kicad_sch
+part R2 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part R2 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part R2 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part R2 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000006 line 192 at 43.18,31.75 rot 0
+part R2 value = text 10k @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U1 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U1 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U1 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U1 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U1 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U1 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U1 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000121 line 487 at 50.8,119.38 rot 0
+part U1 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U2 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U2 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U2 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U2 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U2 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U2 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U2 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000132 line 513 at 93.98,119.38 rot 0
+part U2 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U3 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U3 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U3 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U3 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U3 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U3 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U3 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000143 line 539 at 137.16,119.38 rot 0
+part U3 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U4 field Value = CDCE913PWR @ sch clk-22_spread_spectrum.kicad_sch
+part U4 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U4 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U4 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U4 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U4 lib Clock_Generator:CDCE913PW sheet / symbol Clock_Generator:CDCE913PW
+part U4 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000091 line 422 at 137.16,86.36 rot 0
+part U4 value = text CDCE913PWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U5 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U5 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U5 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U5 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U5 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U5 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U5 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000154 line 565 at 180.34,119.38 rot 0
+part U5 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U6 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U6 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U6 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U6 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U6 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U6 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U6 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000165 line 591 at 223.52,119.38 rot 0
+part U6 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U7 field Value = 74LVC1G34 @ sch clk-22_spread_spectrum.kicad_sch
+part U7 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U7 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U7 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U7 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U7 lib 74xGxx:74LVC1G34 sheet / symbol 74xGxx:74LVC1G34
+part U7 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000109 line 460 at 182.88,83.82 rot 0
+part U7 value = text 74LVC1G34 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part U8 field Value = AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch
+part U8 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part U8 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part U8 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U8 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part U8 lib Processor:AM6254 sheet / symbol Processor:AM6254
+part U8 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000176 line 617 at 266.7,119.38 rot 0
+part U8 value = text AM6254ATCGGAALWR @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part X1 field Value = SiT9005AI-71-18EA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch
+part X1 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part X1 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part X1 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X1 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X1 lib Oscillator:SiT9005-OE sheet / symbol Oscillator:SiT9005-OE
+part X1 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000033 line 274 at 53.34,50.8 rot 0
+part X1 value = text SiT9005AI-71-18EA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part X2 field Value = SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch
+part X2 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part X2 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part X2 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X2 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X2 lib Oscillator:SiT9005-SD sheet / symbol Oscillator:SiT9005-SD
+part X2 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000045 line 306 at 96.52,50.8 rot 0
+part X2 value = text SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part X3 field Value = SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch
+part X3 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part X3 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part X3 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X3 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X3 lib Oscillator:SiT9005-SD sheet / symbol Oscillator:SiT9005-SD
+part X3 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000056 line 332 at 139.7,50.8 rot 0
+part X3 value = text SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part X5 field Value = SiT8008BI-71-18E-25.000000 @ sch clk-22_spread_spectrum.kicad_sch
+part X5 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part X5 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part X5 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X5 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X5 lib Oscillator:SiT8008B-OE sheet / symbol Oscillator:SiT8008B-OE
+part X5 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000068 line 364 at 50.8,81.28 rot 0
+part X5 value = text SiT8008BI-71-18E-25.000000 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+part X6 field Value = SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch
+part X6 flag dnp = no @ sch clk-22_spread_spectrum.kicad_sch
+part X6 flag exclude_from_sim = no @ sch clk-22_spread_spectrum.kicad_sch
+part X6 flag in_bom = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X6 flag on_board = yes @ sch clk-22_spread_spectrum.kicad_sch
+part X6 lib Oscillator:SiT9005-SD sheet / symbol Oscillator:SiT9005-SD
+part X6 unit 1 sheet / uuid 038272c8-0000-4000-8000-000000000080 line 396 at 93.98,81.28 rot 0
+part X6 value = text SiT9005AI-71-18DA-25.000000 @ sch clk-22_spread_spectrum.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +1V8
+pin C1 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin C2 1 name "" unit 1 net +3V3
+pin C2 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin C3 1 name "" unit 1 net +1V8
+pin C3 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +1V8
+pin J1 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +3V3
+pin J1 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 3 name Pin_3 unit 1 net GND
+pin J1 3 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /SCL
+pin J1 4 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /SDA
+pin J1 5 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin J1 6 name Pin_6 unit 1 net /SSC_EN
+pin J1 6 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin R1 1 name "" unit 1 net /CLK_X1
+pin R1 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin R1 2 name "" unit 1 net /OSC1
+pin R1 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin R2 1 name "" unit 1 net +1V8
+pin R2 1 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin R2 2 name "" unit 1 net /SD2
+pin R2 2 type = passive @ sch clk-22_spread_spectrum.kicad_sch
+pin U1 1 name MCU_OSC0_XI unit 1 net /OSC1
+pin U1 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U1 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U1-MCU_OSC0_XO-Pad2)
+pin U1 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U1 3 name VDDS_OSC0 unit 1 net +1V8
+pin U1 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U1 4 name VSS unit 1 net GND
+pin U1 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U2 1 name MCU_OSC0_XI unit 1 net /OSC2
+pin U2 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U2 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U2-MCU_OSC0_XO-Pad2)
+pin U2 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U2 3 name VDDS_OSC0 unit 1 net +1V8
+pin U2 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U2 4 name VSS unit 1 net GND
+pin U2 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U3 1 name MCU_OSC0_XI unit 1 net /OSC3
+pin U3 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U3 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U3-MCU_OSC0_XO-Pad2)
+pin U3 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U3 3 name VDDS_OSC0 unit 1 net +1V8
+pin U3 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U3 4 name VSS unit 1 net GND
+pin U3 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 1 name Xin/CLK unit 1 nc net unconnected-(U4-Xin{slash}CLK-Pad1)
+pin U4 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 3 name VDD unit 1 net +1V8
+pin U4 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 5 name GND unit 1 net GND
+pin U4 5 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 6 name VDDOUT unit 1 net +1V8
+pin U4 6 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 11 name Y1 unit 1 net /OSC5
+pin U4 11 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 12 name S2/SCL unit 1 net /SCL
+pin U4 12 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U4 13 name S1/SDA unit 1 net /SDA
+pin U4 13 type = bidirectional @ sch clk-22_spread_spectrum.kicad_sch
+pin U5 1 name MCU_OSC0_XI unit 1 net /OSC5
+pin U5 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U5 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U5-MCU_OSC0_XO-Pad2)
+pin U5 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U5 3 name VDDS_OSC0 unit 1 net +1V8
+pin U5 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U5 4 name VSS unit 1 net GND
+pin U5 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U6 1 name MCU_OSC0_XI unit 1 net /OSC4
+pin U6 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U6 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U6-MCU_OSC0_XO-Pad2)
+pin U6 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U6 3 name VDDS_OSC0 unit 1 net +1V8
+pin U6 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U6 4 name VSS unit 1 net GND
+pin U6 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U7 1 name NC unit 1 nc net unconnected-(U7-NC-Pad1)
+pin U7 1 type = no_connect @ sch clk-22_spread_spectrum.kicad_sch
+pin U7 2 name A unit 1 net /SSC_EN
+pin U7 2 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U7 3 name GND unit 1 net GND
+pin U7 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U7 4 name Y unit 1 net /SD6
+pin U7 4 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U7 5 name VCC unit 1 net +1V8
+pin U7 5 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U8 1 name MCU_OSC0_XI unit 1 net /OSC6
+pin U8 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin U8 2 name MCU_OSC0_XO unit 1 nc net unconnected-(U8-MCU_OSC0_XO-Pad2)
+pin U8 2 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin U8 3 name VDDS_OSC0 unit 1 net +1V8
+pin U8 3 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin U8 4 name VSS unit 1 net GND
+pin U8 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X1 1 name OE unit 1 net +1V8
+pin X1 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin X1 2 name GND unit 1 net GND
+pin X1 2 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X1 3 name OUT unit 1 net /CLK_X1
+pin X1 3 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin X1 4 name VDD unit 1 net +1V8
+pin X1 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X2 1 name SD unit 1 net /SD2
+pin X2 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin X2 2 name GND unit 1 net GND
+pin X2 2 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X2 3 name OUT unit 1 net /OSC2
+pin X2 3 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin X2 4 name VDD unit 1 net +1V8
+pin X2 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X3 1 name SD unit 1 net GND
+pin X3 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin X3 2 name GND unit 1 net GND
+pin X3 2 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X3 3 name OUT unit 1 net /OSC3
+pin X3 3 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin X3 4 name VDD unit 1 net +1V8
+pin X3 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X5 1 name OE unit 1 net +1V8
+pin X5 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin X5 2 name GND unit 1 net GND
+pin X5 2 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X5 3 name OUT unit 1 net /OSC4
+pin X5 3 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin X5 4 name VDD unit 1 net +1V8
+pin X5 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X6 1 name SD unit 1 net /SD6
+pin X6 1 type = input @ sch clk-22_spread_spectrum.kicad_sch
+pin X6 2 name GND unit 1 net GND
+pin X6 2 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+pin X6 3 name OUT unit 1 net /OSC6
+pin X6 3 type = output @ sch clk-22_spread_spectrum.kicad_sch
+pin X6 4 name VDD unit 1 net +1V8
+pin X6 4 type = power_in @ sch clk-22_spread_spectrum.kicad_sch
+sheet / name "" file clk-22_spread_spectrum.kicad_sch uuid /
+source file clk-22_spread_spectrum.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G34 description "Single buffer gate"
+symbol 74xGxx:74LVC1G34 field Description "Single buffer gate"
+symbol 74xGxx:74LVC1G34 field Reference U
+symbol 74xGxx:74LVC1G34 field Value 74LVC1G34
+symbol 74xGxx:74LVC1G34 hash 2c272ba9f9814f92
+symbol 74xGxx:74LVC1G34 pin 1 unit 1 body 1 name NC type no_connect style line
+symbol 74xGxx:74LVC1G34 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G34 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G34 pin 4 unit 1 body 1 name Y type output style line
+symbol 74xGxx:74LVC1G34 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G34 units 1
+symbol Clock_Generator:CDCE913PW description "Programmable clock generator with one PLL"
+symbol Clock_Generator:CDCE913PW field Description "Programmable clock generator with one PLL"
+symbol Clock_Generator:CDCE913PW field Reference U
+symbol Clock_Generator:CDCE913PW field Value CDCE913PW
+symbol Clock_Generator:CDCE913PW hash 267df1148e89adfd
+symbol Clock_Generator:CDCE913PW pin 1 unit 1 body 1 name Xin/CLK type input style line
+symbol Clock_Generator:CDCE913PW pin 3 unit 1 body 1 name VDD type power_in style line
+symbol Clock_Generator:CDCE913PW pin 5 unit 1 body 1 name GND type power_in style line
+symbol Clock_Generator:CDCE913PW pin 6 unit 1 body 1 name VDDOUT type power_in style line
+symbol Clock_Generator:CDCE913PW pin 11 unit 1 body 1 name Y1 type output style line
+symbol Clock_Generator:CDCE913PW pin 12 unit 1 body 1 name S2/SCL type input style line
+symbol Clock_Generator:CDCE913PW pin 13 unit 1 body 1 name S1/SDA type bidirectional style line
+symbol Clock_Generator:CDCE913PW units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 82f335c535b9ebdf
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 89e1c0d8337611e2
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Oscillator:SiT8008B-OE description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT8008B-OE field Description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT8008B-OE field Reference X
+symbol Oscillator:SiT8008B-OE field Value SiT8008B-OE
+symbol Oscillator:SiT8008B-OE hash 44209af9723bd3d0
+symbol Oscillator:SiT8008B-OE pin 1 unit 1 body 1 name OE type input style line
+symbol Oscillator:SiT8008B-OE pin 2 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:SiT8008B-OE pin 3 unit 1 body 1 name OUT type output style line
+symbol Oscillator:SiT8008B-OE pin 4 unit 1 body 1 name VDD type power_in style line
+symbol Oscillator:SiT8008B-OE units 1
+symbol Oscillator:SiT9005-OE description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT9005-OE field Description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT9005-OE field Reference X
+symbol Oscillator:SiT9005-OE field Value SiT9005-OE
+symbol Oscillator:SiT9005-OE hash 7891cbd7d93191d6
+symbol Oscillator:SiT9005-OE pin 1 unit 1 body 1 name OE type input style line
+symbol Oscillator:SiT9005-OE pin 2 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:SiT9005-OE pin 3 unit 1 body 1 name OUT type output style line
+symbol Oscillator:SiT9005-OE pin 4 unit 1 body 1 name VDD type power_in style line
+symbol Oscillator:SiT9005-OE units 1
+symbol Oscillator:SiT9005-SD description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT9005-SD field Description "Oscillator, 2.5 x 2.0 mm"
+symbol Oscillator:SiT9005-SD field Reference X
+symbol Oscillator:SiT9005-SD field Value SiT9005-SD
+symbol Oscillator:SiT9005-SD hash aab5cf3444a70edd
+symbol Oscillator:SiT9005-SD pin 1 unit 1 body 1 name SD type input style line
+symbol Oscillator:SiT9005-SD pin 2 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:SiT9005-SD pin 3 unit 1 body 1 name OUT type output style line
+symbol Oscillator:SiT9005-SD pin 4 unit 1 body 1 name VDD type power_in style line
+symbol Oscillator:SiT9005-SD units 1
+symbol Processor:AM6254 description "Arm application processor, some of its pins"
+symbol Processor:AM6254 field Description "Arm application processor, some of its pins"
+symbol Processor:AM6254 field Reference U
+symbol Processor:AM6254 field Value AM6254
+symbol Processor:AM6254 hash c32238d5416b875b
+symbol Processor:AM6254 pin 1 unit 1 body 1 name MCU_OSC0_XI type input style line
+symbol Processor:AM6254 pin 2 unit 1 body 1 name MCU_OSC0_XO type output style line
+symbol Processor:AM6254 pin 3 unit 1 body 1 name VDDS_OSC0 type power_in style line
+symbol Processor:AM6254 pin 4 unit 1 body 1 name VSS type power_in style line
+symbol Processor:AM6254 units 1
+symbol power:+1V8 description "Power symbol"
+symbol power:+1V8 field Description "Power symbol"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash 41fb11882015466a
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

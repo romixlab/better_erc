@@ -1,0 +1,64 @@
+# What better_erc finds on conn-10_few_returns.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "CONN-10"
+subjects = ["net +24V", "part J1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G1", "pin Q1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G2", "pin Q2.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /G3", "pin Q3.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G1", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G2", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /G3", "part Q3"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board conn-10_few_returns"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

@@ -1,0 +1,10 @@
+[docs]
+SPRSP92F = "Texas Instruments AM69x processors, SPRSP92F, August 2026"
+
+[[part]]
+name = "AM69, AM69A"
+match = ["AM69", "AM6958*", "AM69A*"]
+
+[part.pcie_lanes]
+rate_max = 8e9
+doc = "SPRSP92F features p. 2"

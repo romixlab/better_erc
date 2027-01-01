@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, NET-9 |
-
-**Missing:** a button or interrupt on ports of two controllers; backfeed between rails.
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, NET-9 |
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following. **Folds in:** [`SHORT-7`](../short/short-7.md).
 
@@ -14,13 +12,13 @@
 
 **Looks at.** The ports and reset inputs of MCUs, SoCs and FPGAs, the buttons and interrupt outputs on their nets, and the resistance between them.
 
-**What it catches.** A button or an interrupt output that one controller reads and that also resets another one. And lines that other ICs listen to and that ports of two or more controllers can each drive, with less than 100 Ω between them.
+**What it catches.** A button or an interrupt output that one controller reads and that also resets another one. A button or an interrupt output that ports of two controllers read. And lines that other ICs listen to and that ports of two or more controllers can each drive, with less than 100 Ω between them.
 
 **Why it matters.** Two controllers on one line need an agreement: who drives, when, and what each does while the other is in reset or unpowered (backfeed through the unpowered one's clamp diodes). IRQs and buttons shared by two MCUs are the classic trap: one MCU sets its pin as an output by mistake, or a button that should wake both also reaches a reset input of one.
 
 **Example.** A button on a line that goes both to the application MCU's wake-up pin and, via a forgotten net tie, to the supervisor's `NRST`: pressing it to wake the board resets the supervisor.
 
-**How to check.** Nets joined by ferrites, 0 Ω links and resistors under `series_min` (a chosen value) count as one line. A line with a button or an interrupt output, a port of one controller and the reset input of another is one finding, unless the net is named as a reset or an enable. The lines that two or more controllers can drive and only inputs of other ICs hang on are one finding for each set of controllers. It also stands for the `SHORT-7` findings on those lines. A line between the controllers alone is a link and stays quiet; so do I2C lines, which have `I2C-22`. A button on ports of two controllers is not reported, nor is backfeed between controllers on different rails.
+**How to check.** Nets joined by ferrites, 0 Ω links and resistors under `series_min` (a chosen value) count as one line. A line with a button or an interrupt output, a port of one controller and the reset input of another is one finding, unless the net is named as a reset or an enable. The lines that two or more controllers can drive and only inputs of other ICs hang on are one finding for each set of controllers. It also stands for the `SHORT-7` findings on those lines. A button or an interrupt output on ports of two controllers is a suggestion, one for each line, because the circuit works as long as both ports stay inputs. It stands for the `SHORT-7` finding on that line too. A line between the controllers alone is a link and stays quiet; so do I2C lines, which have `I2C-22`. Controllers on different rails that feed each other over a shared line are [`BKF-2`](../bkf/bkf-2.md), and [`BKF-1`](../bkf/bkf-1.md) where one side only drives.
 
 **Fix.** A series resistor (limits the fight and the backfeed), an open-drain arrangement with a pull-up, or a buffer owned by one side; document which controller owns the line.
 
@@ -39,6 +37,19 @@ Set them in the project file under `[checks."LOGIC-2"]`, or for one run with `--
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-2` reports on it.
+
+### `logic-2_shared_events`
+
+```text
+  suggestion LOGIC-2 #4xs   U3.3 (~{INT}) signals U1.3 (PA0) and U2.3 (PA0) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port
+                            net /IRQ1, pin U1.3, pin U2.3
+                            related: pin U3.3
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
+  suggestion LOGIC-2 #hgf   SW1 signals U1.4 (PA1) and U2.4 (PA1) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port (also SHORT-7)
+                            net /KEY1, pin U1.4, pin U2.4
+                            related: part SW1
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
+```
 
 ### `logic-2_two_controllers`
 
@@ -61,6 +72,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net /SR_CLK, net /SR_DATA
                             fix: one controller that owns the lines, a series resistor in front of each other one, or a buffer whose output enable decides who drives
                             input in1:bd3e791de079ebc4
+  suggestion LOGIC-2 #yvq   SW2 signals U1.8 (PA4) and U2.6 (PA2) with less than 100 Ω between them: a port of U1 and U2 that is an output by mistake fights the signal and the other port (also SHORT-7)
+                            net /LAMP_KEY, pin U1.8, pin U2.6
+                            related: part SW2
+                            fix: a series resistor of 1 kΩ or so in front of each port, or one controller that reads the signal and tells the other
 ```
 
 LOGIC-2 also fires on the test schematics of other checks: `boot-10_mode_pins`.

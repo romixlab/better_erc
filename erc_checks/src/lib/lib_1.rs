@@ -37,7 +37,7 @@ fn more(count: usize) -> String {
 
 /// The functions a pin name states, without case, separators and active-low marks: `EN/UVLO` has two, `PC14-OSC32_IN`
 /// also the port. A name that only repeats a number (`1`, `Pin_1`) states none.
-fn functions(name: &str) -> BTreeSet<String> {
+pub(super) fn functions(name: &str) -> BTreeSet<String> {
     name.split(['/', '(', '[', ','])
         .flat_map(|f| [Some(f), f.split_once('-').map(|(port, _)| port)])
         .flatten()

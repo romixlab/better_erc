@@ -1,0 +1,118 @@
+# What better_erc finds on dbg-28_debug_line_capacitors.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dbg-28_debug_line_capacitors"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-7"
+subjects = ["part J1"]
+confidence = "candidate"
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /MCLR_3", "pin J2.1", "pin U3.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /MCLR_4", "pin J3.1", "pin U4.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PGEC_3", "pin J2.5", "pin U3.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PGEC_4", "pin J3.5", "pin U4.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PGED_4", "pin J3.4", "pin U4.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SWCLK_1", "pin J1.3", "pin U1.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SWDIO_1", "pin J1.2", "pin U1.3"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J1", "part U1", "pin U1.3", "pin U1.4"]
+
+[[finding]]
+check = "DBG-28"
+subjects = ["pin U1.4"]
+
+[[finding]]
+check = "DBG-28"
+subjects = ["pin U3.3"]
+
+[[finding]]
+check = "DBG-28"
+subjects = ["pin U3.5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /MCLR_3", "pin U3.5"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /MCLR_4", "pin U4.5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C3", "part C5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J2.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J3.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J4.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

@@ -263,6 +263,7 @@ fn sheets(outline: &Outline, b: &mut Builder, file: &str, notes: &mut Notes) -> 
                 uuid_path: String::new(),
                 page: item.action.page.map(|p| (p + 1).to_string()),
                 rev: None,
+                ref_suffix: String::new(),
             });
             out.push(SheetNode { item: i, id });
             here = id;
@@ -381,6 +382,7 @@ impl Reader<'_> {
                         uuid: String::new(),
                         line: None,
                         at: None,
+                        pin_map: Default::default(),
                     });
                 }
                 self.units.insert(title.clone(), (part, unit_no));

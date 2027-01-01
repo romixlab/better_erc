@@ -1,0 +1,127 @@
+[docs]
+ESP32-PICO = "Espressif ESP32-PICO Series, version 1.5, 2026"
+
+[[part]]
+name = "ESP32-PICO-D4"
+match = ["ESP32-PICO-D4*"]
+
+# The flash of the package
+[[part.gpio_limit]]
+names = ["CLK", "IO6", "GPIO6"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+[[part.gpio_limit]]
+names = ["IO16", "GPIO16"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+[[part.gpio_limit]]
+names = ["SD1", "IO8", "GPIO8"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+[[part.gpio_limit]]
+names = ["IO17", "GPIO17"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+[[part.gpio_limit]]
+names = ["SD0", "IO7", "GPIO7"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+[[part.gpio_limit]]
+names = ["CMD", "IO11", "GPIO11"]
+limit = "own_memory"
+doc = "ESP32-PICO table 3 p. 16"
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPP", "GPIO37", "IO37", "I37"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPN", "GPIO38", "IO38", "I38"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part.gpio_limit]]
+names = ["IO34", "GPIO34", "I34"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35", "I35"]
+limit = "input_only"
+doc = "ESP32-PICO table 2 p. 13, type I"
+
+[[part]]
+name = "ESP32-PICO-V3"
+match = ["ESP32-PICO-V3*"]
+
+# The flash of the package
+[[part.gpio_limit]]
+names = ["CLK", "IO6", "GPIO6"]
+limit = "own_memory"
+doc = "ESP32-PICO table 5 p. 21"
+
+[[part.gpio_limit]]
+names = ["CMD", "IO11", "GPIO11"]
+limit = "own_memory"
+doc = "ESP32-PICO table 5 p. 21"
+
+# Its PSRAM, in the variant with one
+[[part.gpio_limit]]
+names = ["SD2", "IO9", "GPIO9"]
+limit = "own_memory"
+match = ["ESP32-PICO-V3-02*"]
+doc = "ESP32-PICO table 5 p. 21"
+
+[[part.gpio_limit]]
+names = ["SD3", "IO10", "GPIO10"]
+limit = "own_memory"
+match = ["ESP32-PICO-V3-02*"]
+doc = "ESP32-PICO table 5 p. 21"
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPP", "GPIO37", "IO37", "I37"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPN", "GPIO38", "IO38", "I38"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"
+
+[[part.gpio_limit]]
+names = ["VDET_1", "GPIO34", "IO34", "I34"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"
+
+[[part.gpio_limit]]
+names = ["VDET_2", "GPIO35", "IO35", "I35"]
+limit = "input_only"
+doc = "ESP32-PICO table 4 p. 18, type I"

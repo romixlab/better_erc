@@ -68,4 +68,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:8bdf6e838f2803c8
 ```
 
+CONN-19 also fires on the test schematics of other checks: `ana-27_stated_direction`.
+
 <!-- berc:generated-end -->

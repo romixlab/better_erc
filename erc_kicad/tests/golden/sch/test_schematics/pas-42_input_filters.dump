@@ -1,0 +1,1152 @@
+board pas-42_input_filters
+label / local IN_1 at 45,43.81 net /IN_1
+label / local IN_1 at 57,36.19 net /IN_1
+label / local IN_1 at 82.84,34.92 net /IN_1
+label / local IN_2 at 140,43.81 net /IN_2
+label / local IN_2 at 152,36.19 net /IN_2
+label / local IN_2 at 177.84,34.92 net /IN_2
+label / local IN_3 at 235,43.81 net /IN_3
+label / local IN_3 at 247,36.19 net /IN_3
+label / local IN_3 at 272.84,34.92 net /IN_3
+label / local IN_3 at 313,36.19 net /IN_3
+label / local IN_4 at 325,43.81 net /IN_4
+label / local IN_4 at 337,36.19 net /IN_4
+label / local IN_4 at 362.84,34.92 net /IN_4
+label / local IN_4 at 397,28.19 net /IN_4
+label / local IN_5 at 45,118.81 net /IN_5
+label / local IN_5 at 57,111.19 net /IN_5
+label / local IN_5 at 82.84,109.92 net /IN_5
+label / local IN_5 at 123,118.81 net /IN_5
+label / local IN_6 at 140,118.81 net /IN_6
+label / local IN_6 at 152,111.19 net /IN_6
+label / local IN_6 at 177.84,109.92 net /IN_6
+label / local IN_7 at 235,118.81 net /IN_7
+label / local IN_7 at 247,111.19 net /IN_7
+label / local IN_7 at 272.84,109.92 net /IN_7
+label / local IN_8 at 45,198.81 net /IN_8
+label / local IN_8 at 57,191.19 net /IN_8
+label / local IN_8 at 82.84,189.92 net /IN_8
+label / local IN_9 at 140,198.81 net /IN_9
+label / local IN_9 at 152,191.19 net /IN_9
+label / local IN_9 at 177.84,189.92 net /IN_9
+label / local IN_9 at 214.19,195 net /IN_9
+label / local OUT_1 at 63,68.81 net /OUT_1
+label / local OUT_1 at 81,61.19 net /OUT_1
+label / local OUT_1 at 82.84,42.54 net /OUT_1
+label / local OUT_2 at 158,68.81 net /OUT_2
+label / local OUT_2 at 176,61.19 net /OUT_2
+label / local OUT_2 at 177.84,42.54 net /OUT_2
+label / local OUT_3 at 253,68.81 net /OUT_3
+label / local OUT_3 at 271,61.19 net /OUT_3
+label / local OUT_3 at 272.84,42.54 net /OUT_3
+label / local OUT_4 at 343,68.81 net /OUT_4
+label / local OUT_4 at 361,61.19 net /OUT_4
+label / local OUT_4 at 362.84,42.54 net /OUT_4
+label / local OUT_5 at 63,143.81 net /OUT_5
+label / local OUT_5 at 81,136.19 net /OUT_5
+label / local OUT_5 at 82.84,117.54 net /OUT_5
+label / local OUT_6 at 158,143.81 net /OUT_6
+label / local OUT_6 at 176,136.19 net /OUT_6
+label / local OUT_6 at 177.84,117.54 net /OUT_6
+label / local OUT_7 at 253,143.81 net /OUT_7
+label / local OUT_7 at 271,136.19 net /OUT_7
+label / local OUT_7 at 272.84,117.54 net /OUT_7
+label / local OUT_8 at 63,223.81 net /OUT_8
+label / local OUT_8 at 81,216.19 net /OUT_8
+label / local OUT_8 at 82.84,197.54 net /OUT_8
+label / local OUT_9 at 158,223.81 net /OUT_9
+label / local OUT_9 at 176,216.19 net /OUT_9
+label / local OUT_9 at 177.84,197.54 net /OUT_9
+label / local SW_1 at 41.19,65 net /SW_1
+label / local SW_1 at 63,61.19 net /SW_1
+label / local SW_1 at 82.84,40 net /SW_1
+label / local SW_2 at 136.19,65 net /SW_2
+label / local SW_2 at 158,61.19 net /SW_2
+label / local SW_2 at 177.84,40 net /SW_2
+label / local SW_3 at 231.19,65 net /SW_3
+label / local SW_3 at 253,61.19 net /SW_3
+label / local SW_3 at 272.84,40 net /SW_3
+label / local SW_4 at 321.19,65 net /SW_4
+label / local SW_4 at 343,61.19 net /SW_4
+label / local SW_4 at 362.84,40 net /SW_4
+label / local SW_5 at 41.19,140 net /SW_5
+label / local SW_5 at 63,136.19 net /SW_5
+label / local SW_5 at 82.84,115 net /SW_5
+label / local SW_6 at 136.19,140 net /SW_6
+label / local SW_6 at 158,136.19 net /SW_6
+label / local SW_6 at 177.84,115 net /SW_6
+label / local SW_7 at 231.19,140 net /SW_7
+label / local SW_7 at 253,136.19 net /SW_7
+label / local SW_7 at 272.84,115 net /SW_7
+label / local SW_8 at 41.19,220 net /SW_8
+label / local SW_8 at 63,216.19 net /SW_8
+label / local SW_8 at 82.84,195 net /SW_8
+label / local SW_9 at 136.19,220 net /SW_9
+label / local SW_9 at 158,216.19 net /SW_9
+label / local SW_9 at 177.84,195 net /SW_9
+label / power +12V at 19.92,35 net +12V
+label / power +12V at 45,36.19 net +12V
+label / power +12V at 45,111.19 net +12V
+label / power +12V at 45,191.19 net +12V
+label / power +12V at 123,111.19 net +12V
+label / power +12V at 140,36.19 net +12V
+label / power +12V at 140,111.19 net +12V
+label / power +12V at 140,191.19 net +12V
+label / power +12V at 235,36.19 net +12V
+label / power +12V at 235,111.19 net +12V
+label / power +12V at 325,36.19 net +12V
+label / power +24V at 19.92,60 net +24V
+label / power +24V at 221.81,195 net +24V
+label / power GND at 19.92,37.54 net GND
+label / power GND at 19.92,62.54 net GND
+label / power GND at 48.81,65 net GND
+label / power GND at 48.81,140 net GND
+label / power GND at 48.81,220 net GND
+label / power GND at 57,43.81 net GND
+label / power GND at 57,118.81 net GND
+label / power GND at 57,198.81 net GND
+label / power GND at 70.14,37.46 net GND
+label / power GND at 70.14,112.46 net GND
+label / power GND at 70.14,192.46 net GND
+label / power GND at 81,68.81 net GND
+label / power GND at 81,143.81 net GND
+label / power GND at 81,223.81 net GND
+label / power GND at 143.81,65 net GND
+label / power GND at 143.81,140 net GND
+label / power GND at 143.81,220 net GND
+label / power GND at 152,43.81 net GND
+label / power GND at 152,118.81 net GND
+label / power GND at 152,198.81 net GND
+label / power GND at 165.14,37.46 net GND
+label / power GND at 165.14,112.46 net GND
+label / power GND at 165.14,192.46 net GND
+label / power GND at 176,68.81 net GND
+label / power GND at 176,143.81 net GND
+label / power GND at 176,223.81 net GND
+label / power GND at 238.81,65 net GND
+label / power GND at 238.81,140 net GND
+label / power GND at 247,43.81 net GND
+label / power GND at 247,118.81 net GND
+label / power GND at 260.14,37.46 net GND
+label / power GND at 260.14,112.46 net GND
+label / power GND at 271,68.81 net GND
+label / power GND at 271,143.81 net GND
+label / power GND at 313,43.81 net GND
+label / power GND at 328.81,65 net GND
+label / power GND at 337,43.81 net GND
+label / power GND at 350.14,37.46 net GND
+label / power GND at 361,68.81 net GND
+label / power GND at 397,51.81 net GND
+net +12V class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net +12V kind power
+net +24V class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net +24V kind power
+net /IN_1 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_1 kind named
+net /IN_2 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_2 kind named
+net /IN_3 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_3 kind named
+net /IN_4 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_4 kind named
+net /IN_5 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_5 kind named
+net /IN_6 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_6 kind named
+net /IN_7 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_7 kind named
+net /IN_8 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_8 kind named
+net /IN_9 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /IN_9 kind named
+net /OUT_1 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_1 kind named
+net /OUT_2 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_2 kind named
+net /OUT_3 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_3 kind named
+net /OUT_4 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_4 kind named
+net /OUT_5 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_5 kind named
+net /OUT_6 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_6 kind named
+net /OUT_7 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_7 kind named
+net /OUT_8 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_8 kind named
+net /OUT_9 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /OUT_9 kind named
+net /SW_1 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_1 kind named
+net /SW_2 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_2 kind named
+net /SW_3 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_3 kind named
+net /SW_4 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_4 kind named
+net /SW_5 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_5 kind named
+net /SW_6 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_6 kind named
+net /SW_7 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_7 kind named
+net /SW_8 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_8 kind named
+net /SW_9 class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net /SW_9 kind named
+net GND class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net GND kind power
+net Net-(C22-Pad1) class = Default @ sch pas-42_input_filters.kicad_sch note "effective net class"
+net Net-(C22-Pad1) kind auto
+part C1 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C1 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C1 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000022 line 1124 at 57,40 rot 0
+part C1 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C2 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C2 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C2 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000050 line 1194 at 81,65 rot 0
+part C2 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C3 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C3 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C3 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C3 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C3 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C3 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C3 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000062 line 1230 at 152,40 rot 0
+part C3 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C4 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C4 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C4 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C4 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C4 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C4 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C4 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C4 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000090 line 1300 at 176,65 rot 0
+part C4 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C5 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C5 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C5 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C5 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C5 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C5 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C5 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000103 line 1337 at 247,40 rot 0
+part C5 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C6 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C6 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C6 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C6 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C6 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C6 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C6 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C6 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000131 line 1407 at 271,65 rot 0
+part C6 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C7 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C7 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C7 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C7 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C7 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C7 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C7 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000149 line 1461 at 337,40 rot 0
+part C7 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C8 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C8 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C8 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C8 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C8 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C8 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C8 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C8 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000177 line 1531 at 361,65 rot 0
+part C8 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C9 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C9 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C9 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C9 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C9 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C9 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C9 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000199 line 1595 at 57,115 rot 0
+part C9 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C10 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C10 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C10 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C10 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C10 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C10 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C10 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C10 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000227 line 1665 at 81,140 rot 0
+part C10 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C11 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C11 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C11 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C11 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C11 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C11 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C11 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000245 line 1719 at 152,115 rot 0
+part C11 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C12 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C12 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C12 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C12 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C12 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C12 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C12 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C12 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000273 line 1789 at 176,140 rot 0
+part C12 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C13 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C13 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C13 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part C13 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C13 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C13 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C13 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C13 lib Device:C sheet / symbol Device:C
+part C13 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000285 line 1825 at 247,115 rot 0
+part C13 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C14 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C14 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C14 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C14 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C14 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C14 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C14 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C14 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000313 line 1895 at 271,140 rot 0
+part C14 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C15 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C15 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C15 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C15 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C15 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C15 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C15 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C15 lib Device:C sheet / symbol Device:C
+part C15 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000326 line 1932 at 57,195 rot 0
+part C15 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C16 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C16 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C16 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C16 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C16 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C16 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C16 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C16 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000354 line 2002 at 81,220 rot 0
+part C16 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C17 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C17 field Footprint = Capacitor_SMD:C_0805_2012Metric @ sch pas-42_input_filters.kicad_sch
+part C17 field Value = 4u7 @ sch pas-42_input_filters.kicad_sch
+part C17 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C17 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C17 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C17 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C17 lib Device:C sheet / symbol Device:C
+part C17 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000366 line 2038 at 152,195 rot 0
+part C17 value = text 4u7 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C18 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C18 field Value = 220u @ sch pas-42_input_filters.kicad_sch
+part C18 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C18 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C18 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C18 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C18 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C18 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000394 line 2108 at 176,220 rot 0
+part C18 value = text 220u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C21 field Description = "Polarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C21 field Value = 100u @ sch pas-42_input_filters.kicad_sch
+part C21 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C21 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C21 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C21 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C21 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C21 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000137 line 1425 at 313,40 rot 0
+part C21 value = text 100u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part C22 field Description = "Unpolarized capacitor" @ sch pas-42_input_filters.kicad_sch
+part C22 field Footprint = Capacitor_SMD:C_1210_3225Metric @ sch pas-42_input_filters.kicad_sch
+part C22 field Value = 22u @ sch pas-42_input_filters.kicad_sch
+part C22 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part C22 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part C22 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part C22 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part C22 lib Device:C sheet / symbol Device:C
+part C22 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000187 line 1559 at 397,48 rot 0
+part C22 value = text 22u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D1 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D1 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000044 line 1176 at 45,65 rot 0
+part D1 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D2 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D2 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000084 line 1282 at 140,65 rot 0
+part D2 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D3 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D3 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D3 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D3 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D3 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D3 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000125 line 1389 at 235,65 rot 0
+part D3 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D4 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D4 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D4 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D4 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D4 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D4 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D4 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D4 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000171 line 1513 at 325,65 rot 0
+part D4 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D5 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D5 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D5 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D5 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D5 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D5 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D5 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D5 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000221 line 1647 at 45,140 rot 0
+part D5 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D6 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D6 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D6 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D6 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D6 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D6 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D6 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D6 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000267 line 1771 at 140,140 rot 0
+part D6 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D7 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D7 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D7 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D7 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D7 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D7 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D7 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D7 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000307 line 1877 at 235,140 rot 0
+part D7 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D8 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D8 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D8 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D8 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D8 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D8 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D8 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D8 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000348 line 1984 at 45,220 rot 0
+part D8 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D9 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D9 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D9 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D9 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D9 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D9 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D9 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D9 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000388 line 2090 at 140,220 rot 0
+part D9 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part D10 field Description = "Schottky diode" @ sch pas-42_input_filters.kicad_sch
+part D10 field Value = SS34 @ sch pas-42_input_filters.kicad_sch
+part D10 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part D10 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part D10 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part D10 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part D10 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D10 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000400 line 2126 at 218,195 rot 0
+part D10 value = text SS34 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part FB1 field Description = "Ferrite bead" @ sch pas-42_input_filters.kicad_sch
+part FB1 field Value = 600R@100MHz @ sch pas-42_input_filters.kicad_sch
+part FB1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part FB1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part FB1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part FB1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part FB1 lib Device:FerriteBead sheet / symbol Device:FerriteBead
+part FB1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000279 line 1807 at 235,115 rot 0
+part FB1 value = qty 600 ohm @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch pas-42_input_filters.kicad_sch
+part J1 field Value = PWR @ sch pas-42_input_filters.kicad_sch
+part J1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part J1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part J1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000001 line 1054 at 25,35 rot 0
+part J1 value = text PWR @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch pas-42_input_filters.kicad_sch
+part J2 field Value = PWR @ sch pas-42_input_filters.kicad_sch
+part J2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part J2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part J2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000008 line 1079 at 25,60 rot 0
+part J2 value = text PWR @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L1 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L1 field MPN = NRS5030T100MMGJ @ sch pas-42_input_filters.kicad_sch
+part L1 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000016 line 1105 at 45,40 rot 0
+part L1 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L2 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L2 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000039 line 1165 at 63,65 rot 0
+part L2 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L3 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L3 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L3 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L3 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L3 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L3 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000056 line 1212 at 140,40 rot 0
+part L3 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L4 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L4 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L4 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L4 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L4 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L4 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L4 lib Device:L sheet / symbol Device:L
+part L4 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000079 line 1271 at 158,65 rot 0
+part L4 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L5 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L5 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L5 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L5 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L5 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L5 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L5 lib Device:L sheet / symbol Device:L
+part L5 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000097 line 1319 at 235,40 rot 0
+part L5 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L6 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L6 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L6 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L6 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L6 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L6 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000120 line 1378 at 253,65 rot 0
+part L6 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L7 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L7 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L7 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L7 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L7 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L7 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L7 lib Device:L sheet / symbol Device:L
+part L7 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000143 line 1443 at 325,40 rot 0
+part L7 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L8 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L8 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L8 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L8 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L8 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L8 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L8 lib Device:L sheet / symbol Device:L
+part L8 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000166 line 1502 at 343,65 rot 0
+part L8 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L9 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L9 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L9 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L9 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L9 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L9 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L9 lib Device:L sheet / symbol Device:L
+part L9 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000193 line 1577 at 45,115 rot 0
+part L9 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L10 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L10 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L10 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L10 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L10 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L10 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L10 lib Device:L sheet / symbol Device:L
+part L10 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000216 line 1636 at 63,140 rot 0
+part L10 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L11 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L11 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L11 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L11 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L11 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L11 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L11 lib Device:L sheet / symbol Device:L
+part L11 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000239 line 1701 at 140,115 rot 0
+part L11 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L12 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L12 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L12 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L12 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L12 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L12 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L12 lib Device:L sheet / symbol Device:L
+part L12 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000262 line 1760 at 158,140 rot 0
+part L12 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L14 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L14 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L14 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L14 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L14 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L14 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L14 lib Device:L sheet / symbol Device:L
+part L14 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000302 line 1866 at 253,140 rot 0
+part L14 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L15 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L15 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L15 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L15 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L15 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L15 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L15 lib Device:L sheet / symbol Device:L
+part L15 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000320 line 1914 at 45,195 rot 0
+part L15 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L16 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L16 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L16 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L16 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L16 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L16 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L16 lib Device:L sheet / symbol Device:L
+part L16 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000343 line 1973 at 63,220 rot 0
+part L16 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L17 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L17 field Value = 10u @ sch pas-42_input_filters.kicad_sch
+part L17 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L17 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L17 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L17 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L17 lib Device:L sheet / symbol Device:L
+part L17 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000360 line 2020 at 140,195 rot 0
+part L17 value = text 10u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part L18 field Description = Inductor @ sch pas-42_input_filters.kicad_sch
+part L18 field Value = 33u @ sch pas-42_input_filters.kicad_sch
+part L18 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part L18 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part L18 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part L18 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part L18 lib Device:L sheet / symbol Device:L
+part L18 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000383 line 2079 at 158,220 rot 0
+part L18 value = text 33u @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch pas-42_input_filters.kicad_sch
+part R1 field Value = 1R @ sch pas-42_input_filters.kicad_sch
+part R1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part R1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part R1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part R1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000183 line 1549 at 397,32 rot 0
+part R1 value = qty 1 ohm @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch pas-42_input_filters.kicad_sch
+part R2 field Value = 4R7 @ sch pas-42_input_filters.kicad_sch
+part R2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part R2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part R2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part R2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000233 line 1683 at 123,115 rot 0
+part R2 value = qty 4.7 ohm @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U1 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U1 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U1 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U1 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U1 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U1 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000028 line 1142 at 93,40 rot 0
+part U1 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U2 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U2 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U2 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U2 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U2 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U2 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U2 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000068 line 1248 at 188,40 rot 0
+part U2 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U3 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U3 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U3 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U3 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U3 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U3 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000109 line 1355 at 283,40 rot 0
+part U3 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U4 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U4 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U4 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U4 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U4 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U4 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000155 line 1479 at 373,40 rot 0
+part U4 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U5 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U5 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U5 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U5 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U5 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U5 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U5 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U5 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000205 line 1613 at 93,115 rot 0
+part U5 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U6 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U6 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U6 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U6 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U6 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U6 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U6 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U6 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000251 line 1737 at 188,115 rot 0
+part U6 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U7 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U7 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U7 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U7 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U7 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U7 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U7 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U7 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000291 line 1843 at 283,115 rot 0
+part U7 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U8 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U8 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U8 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U8 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U8 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U8 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U8 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U8 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000332 line 1950 at 93,195 rot 0
+part U8 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+part U9 field Description = "Step-down converter, test symbol" @ sch pas-42_input_filters.kicad_sch
+part U9 field Value = LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch
+part U9 flag dnp = no @ sch pas-42_input_filters.kicad_sch
+part U9 flag exclude_from_sim = no @ sch pas-42_input_filters.kicad_sch
+part U9 flag in_bom = yes @ sch pas-42_input_filters.kicad_sch
+part U9 flag on_board = yes @ sch pas-42_input_filters.kicad_sch
+part U9 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U9 unit 1 sheet / uuid 5731967f-0000-4000-8000-000000000372 line 2056 at 188,195 rot 0
+part U9 value = text LM2596S-5.0 @ sch pas-42_input_filters.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /IN_1
+pin C1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C2 1 name "" unit 1 net /OUT_1
+pin C2 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C3 1 name "" unit 1 net /IN_2
+pin C3 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C4 1 name "" unit 1 net /OUT_2
+pin C4 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C5 1 name "" unit 1 net /IN_3
+pin C5 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C6 1 name "" unit 1 net /OUT_3
+pin C6 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C7 1 name "" unit 1 net /IN_4
+pin C7 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C8 1 name "" unit 1 net /OUT_4
+pin C8 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C9 1 name "" unit 1 net /IN_5
+pin C9 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C10 1 name "" unit 1 net /OUT_5
+pin C10 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C10 2 name "" unit 1 net GND
+pin C10 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C11 1 name "" unit 1 net /IN_6
+pin C11 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C11 2 name "" unit 1 net GND
+pin C11 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C12 1 name "" unit 1 net /OUT_6
+pin C12 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C12 2 name "" unit 1 net GND
+pin C12 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C13 1 name "" unit 1 net /IN_7
+pin C13 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C13 2 name "" unit 1 net GND
+pin C13 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C14 1 name "" unit 1 net /OUT_7
+pin C14 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C14 2 name "" unit 1 net GND
+pin C14 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C15 1 name "" unit 1 net /IN_8
+pin C15 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C15 2 name "" unit 1 net GND
+pin C15 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C16 1 name "" unit 1 net /OUT_8
+pin C16 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C16 2 name "" unit 1 net GND
+pin C16 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C17 1 name "" unit 1 net /IN_9
+pin C17 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C17 2 name "" unit 1 net GND
+pin C17 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C18 1 name "" unit 1 net /OUT_9
+pin C18 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C18 2 name "" unit 1 net GND
+pin C18 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C21 1 name "" unit 1 net /IN_3
+pin C21 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C21 2 name "" unit 1 net GND
+pin C21 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C22 1 name "" unit 1 net Net-(C22-Pad1)
+pin C22 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin C22 2 name "" unit 1 net GND
+pin C22 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D1 1 name K unit 1 net /SW_1
+pin D1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D1 2 name A unit 1 net GND
+pin D1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D2 1 name K unit 1 net /SW_2
+pin D2 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D2 2 name A unit 1 net GND
+pin D2 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D3 1 name K unit 1 net /SW_3
+pin D3 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D3 2 name A unit 1 net GND
+pin D3 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D4 1 name K unit 1 net /SW_4
+pin D4 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D4 2 name A unit 1 net GND
+pin D4 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D5 1 name K unit 1 net /SW_5
+pin D5 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D5 2 name A unit 1 net GND
+pin D5 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D6 1 name K unit 1 net /SW_6
+pin D6 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D6 2 name A unit 1 net GND
+pin D6 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D7 1 name K unit 1 net /SW_7
+pin D7 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D7 2 name A unit 1 net GND
+pin D7 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D8 1 name K unit 1 net /SW_8
+pin D8 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D8 2 name A unit 1 net GND
+pin D8 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D9 1 name K unit 1 net /SW_9
+pin D9 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D9 2 name A unit 1 net GND
+pin D9 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D10 1 name K unit 1 net /IN_9
+pin D10 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin D10 2 name A unit 1 net +24V
+pin D10 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin FB1 1 name "" unit 1 net +12V
+pin FB1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin FB1 2 name "" unit 1 net /IN_7
+pin FB1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +24V
+pin J2 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L1 1 name 1 unit 1 net +12V
+pin L1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L1 2 name 2 unit 1 net /IN_1
+pin L1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L2 1 name 1 unit 1 net /SW_1
+pin L2 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L2 2 name 2 unit 1 net /OUT_1
+pin L2 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L3 1 name 1 unit 1 net +12V
+pin L3 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L3 2 name 2 unit 1 net /IN_2
+pin L3 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L4 1 name 1 unit 1 net /SW_2
+pin L4 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L4 2 name 2 unit 1 net /OUT_2
+pin L4 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L5 1 name 1 unit 1 net +12V
+pin L5 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L5 2 name 2 unit 1 net /IN_3
+pin L5 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L6 1 name 1 unit 1 net /SW_3
+pin L6 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L6 2 name 2 unit 1 net /OUT_3
+pin L6 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L7 1 name 1 unit 1 net +12V
+pin L7 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L7 2 name 2 unit 1 net /IN_4
+pin L7 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L8 1 name 1 unit 1 net /SW_4
+pin L8 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L8 2 name 2 unit 1 net /OUT_4
+pin L8 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L9 1 name 1 unit 1 net +12V
+pin L9 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L9 2 name 2 unit 1 net /IN_5
+pin L9 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L10 1 name 1 unit 1 net /SW_5
+pin L10 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L10 2 name 2 unit 1 net /OUT_5
+pin L10 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L11 1 name 1 unit 1 net +12V
+pin L11 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L11 2 name 2 unit 1 net /IN_6
+pin L11 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L12 1 name 1 unit 1 net /SW_6
+pin L12 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L12 2 name 2 unit 1 net /OUT_6
+pin L12 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L14 1 name 1 unit 1 net /SW_7
+pin L14 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L14 2 name 2 unit 1 net /OUT_7
+pin L14 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L15 1 name 1 unit 1 net +12V
+pin L15 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L15 2 name 2 unit 1 net /IN_8
+pin L15 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L16 1 name 1 unit 1 net /SW_8
+pin L16 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L16 2 name 2 unit 1 net /OUT_8
+pin L16 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L17 1 name 1 unit 1 net +12V
+pin L17 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L17 2 name 2 unit 1 net /IN_9
+pin L17 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L18 1 name 1 unit 1 net /SW_9
+pin L18 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin L18 2 name 2 unit 1 net /OUT_9
+pin L18 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin R1 1 name "" unit 1 net /IN_4
+pin R1 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin R1 2 name "" unit 1 net Net-(C22-Pad1)
+pin R1 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin R2 1 name "" unit 1 net +12V
+pin R2 1 type = passive @ sch pas-42_input_filters.kicad_sch
+pin R2 2 name "" unit 1 net /IN_5
+pin R2 2 type = passive @ sch pas-42_input_filters.kicad_sch
+pin U1 1 name VIN unit 1 net /IN_1
+pin U1 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U1 3 name SW unit 1 net /SW_1
+pin U1 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U1 4 name FB unit 1 net /OUT_1
+pin U1 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U2 1 name VIN unit 1 net /IN_2
+pin U2 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U2 3 name SW unit 1 net /SW_2
+pin U2 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U2 4 name FB unit 1 net /OUT_2
+pin U2 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U3 1 name VIN unit 1 net /IN_3
+pin U3 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U3 3 name SW unit 1 net /SW_3
+pin U3 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U3 4 name FB unit 1 net /OUT_3
+pin U3 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U4 1 name VIN unit 1 net /IN_4
+pin U4 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U4 3 name SW unit 1 net /SW_4
+pin U4 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U4 4 name FB unit 1 net /OUT_4
+pin U4 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U5 1 name VIN unit 1 net /IN_5
+pin U5 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U5 3 name SW unit 1 net /SW_5
+pin U5 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U5 4 name FB unit 1 net /OUT_5
+pin U5 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U6 1 name VIN unit 1 net /IN_6
+pin U6 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U6 3 name SW unit 1 net /SW_6
+pin U6 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U6 4 name FB unit 1 net /OUT_6
+pin U6 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U7 1 name VIN unit 1 net /IN_7
+pin U7 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U7 3 name SW unit 1 net /SW_7
+pin U7 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U7 4 name FB unit 1 net /OUT_7
+pin U7 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U8 1 name VIN unit 1 net /IN_8
+pin U8 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U8 3 name SW unit 1 net /SW_8
+pin U8 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U8 4 name FB unit 1 net /OUT_8
+pin U8 4 type = input @ sch pas-42_input_filters.kicad_sch
+pin U9 1 name VIN unit 1 net /IN_9
+pin U9 1 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch pas-42_input_filters.kicad_sch
+pin U9 3 name SW unit 1 net /SW_9
+pin U9 3 type = output @ sch pas-42_input_filters.kicad_sch
+pin U9 4 name FB unit 1 net /OUT_9
+pin U9 4 type = input @ sch pas-42_input_filters.kicad_sch
+sheet / name "" file pas-42_input_filters.kicad_sch uuid /
+source file pas-42_input_filters.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C fp-filter C_*
+symbol Device:C hash 4b1dacf09c7db8f7
+symbol Device:C keywords "cap capacitor"
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:C_Polarized description "Polarized capacitor"
+symbol Device:C_Polarized field Description "Polarized capacitor"
+symbol Device:C_Polarized field Reference C
+symbol Device:C_Polarized field Value C_Polarized
+symbol Device:C_Polarized fp-filter CP_*
+symbol Device:C_Polarized hash f2b9f4f16eb92145
+symbol Device:C_Polarized keywords "cap capacitor"
+symbol Device:C_Polarized pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C_Polarized units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky fp-filter *SingleDiode*
+symbol Device:D_Schottky fp-filter *_Diode_*
+symbol Device:D_Schottky fp-filter D_*
+symbol Device:D_Schottky fp-filter TO-???*
+symbol Device:D_Schottky hash 7ae40a9035c981ec
+symbol Device:D_Schottky keywords "diode Schottky"
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:FerriteBead description "Ferrite bead"
+symbol Device:FerriteBead field Description "Ferrite bead"
+symbol Device:FerriteBead field Reference FB
+symbol Device:FerriteBead field Value FerriteBead
+symbol Device:FerriteBead fp-filter *Ferrite*
+symbol Device:FerriteBead fp-filter Inductor_*
+symbol Device:FerriteBead fp-filter L_*
+symbol Device:FerriteBead hash 723a63a4cdba73ba
+symbol Device:FerriteBead keywords "L ferrite bead inductor filter"
+symbol Device:FerriteBead pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L fp-filter *Coil*
+symbol Device:L fp-filter Choke_*
+symbol Device:L fp-filter Inductor_*
+symbol Device:L fp-filter L_*
+symbol Device:L hash 98e8e1fd5f1e4d8a
+symbol Device:L keywords "inductor choke coil reactor magnetic"
+symbol Device:L pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:L pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:L units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R fp-filter R_*
+symbol Device:R hash 940ebb30c6258aac
+symbol Device:R keywords "R res resistor"
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Regulator_Switching:Buck_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash 33a0a7d5b33c953d
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash 5b39a6165db8c114
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 10b446be1a26a1b4
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

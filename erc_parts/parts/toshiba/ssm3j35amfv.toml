@@ -4,6 +4,7 @@ SSM3J35AMFV = "Toshiba SSM3J35AMFV, Rev. 3.0.A"
 [[part]]
 name = "SSM3J35AMFV"
 match = ["SSM3J35AMFV*"]
+class = "P-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 20.0, doc = "SSM3J35AMFV p. 2" }

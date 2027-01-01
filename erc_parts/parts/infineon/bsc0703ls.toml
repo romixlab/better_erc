@@ -4,6 +4,7 @@ BSC0703LS = "Infineon BSC0703LS, Rev. 2.2, 2020-05-15"
 [[part]]
 name = "BSC0703LS"
 match = ["BSC0703LS*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 60.0, doc = "BSC0703LS p. 4" }

@@ -1,0 +1,20 @@
+[nets."+BATT_A"]
+voltage = { min = 3.0, max = 4.2, nominal = 3.7 }
+current = "2 A"
+source_resistance = "150 mΩ"
+
+[nets."+BATT_B"]
+voltage = { min = 3.0, max = 4.2, nominal = 3.7 }
+current = "2 A"
+source_resistance = "50 mΩ"
+
+[nets."+BATT_C"]
+voltage = { min = 3.3, max = 4.2, nominal = 3.7 }
+current = "2 A"
+source_resistance = "150 mΩ"
+
+[nets."+BATT_D"]
+voltage = { min = 3.0, max = 4.2, nominal = 3.7 }
+current = "2 A"
+source_resistance = "150 mΩ"
+kind = "battery"

@@ -1,0 +1,42 @@
+# What better_erc finds on short-4_rating_by_value.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board short-4_rating_by_value"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +11V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board short-4_rating_by_value"]
+
+[[finding]]
+check = "SHORT-4"
+subjects = ["net +12V", "net GND", "part R1"]
+confidence = "estimate"
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +11V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

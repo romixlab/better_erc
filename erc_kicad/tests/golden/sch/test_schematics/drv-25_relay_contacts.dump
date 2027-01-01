@@ -1,0 +1,782 @@
+board drv-25_relay_contacts
+label / local COIL1 at 40.64,40.64 net /COIL1
+label / local COIL1 at 157.48,426.72 net /COIL1
+label / local COIL2 at 43.18,96.52 net /COIL2
+label / local COIL2 at 157.48,429.26 net /COIL2
+label / local COIL3 at 40.64,144.78 net /COIL3
+label / local COIL3 at 157.48,431.8 net /COIL3
+label / local COIL4 at 43.18,193.04 net /COIL4
+label / local COIL4 at 157.48,434.34 net /COIL4
+label / local COIL5 at 40.64,243.84 net /COIL5
+label / local COIL5 at 187.96,426.72 net /COIL5
+label / local COIL6 at 40.64,292.1 net /COIL6
+label / local COIL6 at 187.96,429.26 net /COIL6
+label / local COIL7 at 43.18,340.36 net /COIL7
+label / local COIL7 at 187.96,431.8 net /COIL7
+label / local COIL8 at 43.18,381 net /COIL8
+label / local COIL8 at 187.96,434.34 net /COIL8
+label / local COIL9 at 40.64,436.88 net /COIL9
+label / local COIL9 at 220.98,422.91 net /COIL9
+label / local HEAT6 at 40.64,287.02 net /HEAT6
+label / local HEAT6 at 73.66,275.59 net /HEAT6
+label / local M1 at 40.64,48.26 net /M1
+label / local M1 at 93.98,31.75 net /M1
+label / local M1 at 121.92,31.75 net /M1
+label / local M3 at 40.64,139.7 net /M3
+label / local M3 at 73.66,128.27 net /M3
+label / local M3 at 101.6,128.27 net /M3
+label / local M5 at 40.64,238.76 net /M5
+label / local M5 at 73.66,229.87 net /M5
+label / local M9 at 40.64,431.8 net /M9
+label / local M9 at 73.66,422.91 net /M9
+label / local M9 at 101.6,422.91 net /M9
+label / local S4 at 101.6,187.96 net /S4
+label / local S4 at 134.62,196.85 net /S4
+label / local S8 at 101.6,190.5 net /S8
+label / local S8 at 124.46,389.89 net /S8
+label / local SENSE4 at 43.18,187.96 net /SENSE4
+label / local SENSE4 at 76.2,196.85 net /SENSE4
+label / local SENSE4 at 134.62,179.07 net /SENSE4
+label / local SENSE8 at 43.18,388.62 net /SENSE8
+label / local SENSE8 at 96.52,389.89 net /SENSE8
+label / local SENSE8 at 124.46,372.11 net /SENSE8
+label / local VALVE2 at 43.18,91.44 net /VALVE2
+label / local VALVE2 at 76.2,82.55 net /VALVE2
+label / local VALVE2 at 104.14,82.55 net /VALVE2
+label / local VALVE7 at 43.18,335.28 net /VALVE7
+label / local VALVE7 at 76.2,326.39 net /VALVE7
+label / local VALVE7 at 104.14,326.39 net /VALVE7
+label / power +3V3 at 76.2,179.07 net +3V3
+label / power +3V3 at 96.52,372.11 net +3V3
+label / power +3V3 at 101.6,182.88 net +3V3
+label / power +3V3 at 127,434.34 net +3V3
+label / power +5V at 40.64,38.1 net +5V
+label / power +5V at 40.64,137.16 net +5V
+label / power +5V at 40.64,236.22 net +5V
+label / power +5V at 40.64,284.48 net +5V
+label / power +5V at 40.64,429.26 net +5V
+label / power +5V at 43.18,88.9 net +5V
+label / power +5V at 43.18,185.42 net +5V
+label / power +5V at 43.18,332.74 net +5V
+label / power +5V at 43.18,378.46 net +5V
+label / power +5V at 127,431.8 net +5V
+label / power +24V at 40.64,45.72 net +24V
+label / power +24V at 40.64,134.62 net +24V
+label / power +24V at 40.64,233.68 net +24V
+label / power +24V at 40.64,281.94 net +24V
+label / power +24V at 40.64,426.72 net +24V
+label / power +24V at 43.18,330.2 net +24V
+label / power +24V at 127,426.72 net +24V
+label / power +30V at 43.18,86.36 net +30V
+label / power +30V at 127,429.26 net +30V
+label / power GND at 43.18,182.88 net GND
+label / power GND at 43.18,386.08 net GND
+label / power GND at 73.66,146.05 net GND
+label / power GND at 73.66,247.65 net GND
+label / power GND at 73.66,293.37 net GND
+label / power GND at 73.66,440.69 net GND
+label / power GND at 76.2,100.33 net GND
+label / power GND at 76.2,344.17 net GND
+label / power GND at 93.98,49.53 net GND
+label / power GND at 101.6,146.05 net GND
+label / power GND at 101.6,185.42 net GND
+label / power GND at 101.6,440.69 net GND
+label / power GND at 104.14,100.33 net GND
+label / power GND at 104.14,344.17 net GND
+label / power GND at 121.92,49.53 net GND
+label / power GND at 127,436.88 net GND
+label / power GND at 220.98,440.69 net GND
+nc / at 45.72,43.18 pin K1 3
+nc / at 45.72,142.24 pin K3 4
+nc / at 45.72,241.3 pin K5 4
+nc / at 45.72,289.56 pin K6 4
+nc / at 45.72,434.34 pin K9 4
+nc / at 48.26,93.98 pin K2 4
+nc / at 48.26,190.5 pin K4 4
+nc / at 48.26,337.82 pin K7 4
+nc / at 48.26,383.54 pin K8 3
+nc / at 66.04,38.1 pin K1 10
+nc / at 66.04,40.64 pin K1 9
+nc / at 66.04,43.18 pin K1 8
+nc / at 68.58,378.46 pin K8 10
+nc / at 68.58,381 pin K8 9
+nc / at 68.58,383.54 pin K8 8
+nc / at 106.68,193.04 pin U1 5
+nc / at 106.68,195.58 pin U1 6
+net +3V3 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net +5V kind power
+net +24V class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net +24V kind power
+net +30V class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net +30V kind power
+net /COIL1 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL1 kind named
+net /COIL2 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL2 kind named
+net /COIL3 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL3 kind named
+net /COIL4 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL4 kind named
+net /COIL5 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL5 kind named
+net /COIL6 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL6 kind named
+net /COIL7 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL7 kind named
+net /COIL8 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL8 kind named
+net /COIL9 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /COIL9 kind named
+net /HEAT6 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /HEAT6 kind named
+net /M1 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /M1 kind named
+net /M3 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /M3 kind named
+net /M5 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /M5 kind named
+net /M9 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /M9 kind named
+net /S4 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /S4 kind named
+net /S8 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /S8 kind named
+net /SENSE4 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /SENSE4 kind named
+net /SENSE8 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /SENSE8 kind named
+net /VALVE2 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /VALVE2 kind named
+net /VALVE7 class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net /VALVE7 kind named
+net GND class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(K1-Pad3) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K1-Pad3) kind unconnected
+net unconnected-(K1-Pad8) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K1-Pad8) kind unconnected
+net unconnected-(K1-Pad9) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K1-Pad9) kind unconnected
+net unconnected-(K1-Pad10) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K1-Pad10) kind unconnected
+net unconnected-(K2-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K2-Pad4) kind unconnected
+net unconnected-(K3-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K3-Pad4) kind unconnected
+net unconnected-(K4-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K4-Pad4) kind unconnected
+net unconnected-(K5-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K5-Pad4) kind unconnected
+net unconnected-(K6-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K6-Pad4) kind unconnected
+net unconnected-(K7-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K7-Pad4) kind unconnected
+net unconnected-(K8-Pad3) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K8-Pad3) kind unconnected
+net unconnected-(K8-Pad8) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K8-Pad8) kind unconnected
+net unconnected-(K8-Pad9) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K8-Pad9) kind unconnected
+net unconnected-(K8-Pad10) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K8-Pad10) kind unconnected
+net unconnected-(K9-Pad4) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(K9-Pad4) kind unconnected
+net unconnected-(U1-PA2-Pad5) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(U1-PA2-Pad5) kind unconnected
+net unconnected-(U1-PA3-Pad6) class = Default @ sch drv-25_relay_contacts.kicad_sch note "effective net class"
+net unconnected-(U1-PA3-Pad6) kind unconnected
+part D1 field Value = SS54 @ sch drv-25_relay_contacts.kicad_sch
+part D1 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part D1 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part D1 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid d2500022-0000-4000-8000-000000000000 line 262 at 121.92,40.64 rot 0
+part D1 value = text SS54 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part D2 field Value = SS54 @ sch drv-25_relay_contacts.kicad_sch
+part D2 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part D2 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part D2 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part D2 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid d2500044-0000-4000-8000-000000000000 line 338 at 104.14,91.44 rot 0
+part D2 value = text SS54 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part D3 field Value = SS54 @ sch drv-25_relay_contacts.kicad_sch
+part D3 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part D3 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part D3 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid d2500066-0000-4000-8000-000000000000 line 414 at 101.6,137.16 rot 0
+part D3 value = text SS54 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part D7 field Value = SS54 @ sch drv-25_relay_contacts.kicad_sch
+part D7 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part D7 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part D7 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part D7 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part D7 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D7 unit 1 sheet / uuid d25000f0-0000-4000-8000-000000000000 line 708 at 104.14,335.28 rot 0
+part D7 value = text SS54 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part D9 field Value = SS54 @ sch drv-25_relay_contacts.kicad_sch
+part D9 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part D9 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part D9 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part D9 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part D9 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D9 unit 1 sheet / uuid d2500139-0000-4000-8000-000000000000 line 859 at 101.6,431.8 rot 0
+part D9 value = text SS54 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part J1 field Value = Supply @ sch drv-25_relay_contacts.kicad_sch
+part J1 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part J1 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part J1 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid d2500141-0000-4000-8000-000000000000 line 879 at 139.7,429.26 rot 0
+part J1 value = text Supply @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part J2 field Value = Coils @ sch drv-25_relay_contacts.kicad_sch
+part J2 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part J2 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part J2 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid d2500156-0000-4000-8000-000000000000 line 936 at 172.72,431.8 rot 0
+part J2 value = text Coils @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part J3 field Value = Coils @ sch drv-25_relay_contacts.kicad_sch
+part J3 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part J3 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part J3 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part J3 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J3 unit 1 sheet / uuid d2500163-0000-4000-8000-000000000000 line 955 at 203.2,431.8 rot 0
+part J3 value = text Coils @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part J4 field Value = Coils @ sch drv-25_relay_contacts.kicad_sch
+part J4 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part J4 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part J4 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part J4 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid d2500170-0000-4000-8000-000000000000 line 974 at 220.98,431.8 rot 0
+part J4 value = text Coils @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part J6 field Value = Heater @ sch drv-25_relay_contacts.kicad_sch
+part J6 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part J6 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part J6 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part J6 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part J6 lib Connector:Screw_Terminal_01x02 sheet / symbol Connector:Screw_Terminal_01x02
+part J6 unit 1 sheet / uuid d25000ce-0000-4000-8000-000000000000 line 632 at 73.66,284.48 rot 0
+part J6 value = text Heater @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K1 field Value = EC2-5NU @ sch drv-25_relay_contacts.kicad_sch
+part K1 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K1 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K1 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K1 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K1 lib Relay:EC2_Test sheet / symbol Relay:EC2_Test
+part K1 unit 1 sheet / uuid d2500003-0000-4000-8000-000000000000 line 201 at 55.88,43.18 rot 0
+part K1 value = text EC2-5NU @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K2 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K2 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K2 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K2 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K2 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K2 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K2 unit 1 sheet / uuid d250002b-0000-4000-8000-000000000000 line 283 at 55.88,91.44 rot 0
+part K2 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K3 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K3 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K3 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K3 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K3 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K3 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K3 unit 1 sheet / uuid d250004d-0000-4000-8000-000000000000 line 359 at 53.34,139.7 rot 0
+part K3 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K4 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K4 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K4 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K4 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K4 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K4 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K4 unit 1 sheet / uuid d250006f-0000-4000-8000-000000000000 line 435 at 55.88,187.96 rot 0
+part K4 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K5 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K5 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K5 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K5 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K5 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K5 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K5 unit 1 sheet / uuid d25000a3-0000-4000-8000-000000000000 line 541 at 53.34,238.76 rot 0
+part K5 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K6 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K6 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K6 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K6 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K6 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K6 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K6 unit 1 sheet / uuid d25000bd-0000-4000-8000-000000000000 line 597 at 53.34,287.02 rot 0
+part K6 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K7 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K7 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K7 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K7 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K7 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K7 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K7 unit 1 sheet / uuid d25000d7-0000-4000-8000-000000000000 line 653 at 55.88,335.28 rot 0
+part K7 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K8 field Value = EC2-5NU @ sch drv-25_relay_contacts.kicad_sch
+part K8 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K8 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K8 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K8 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K8 lib Relay:EC2_Test sheet / symbol Relay:EC2_Test
+part K8 unit 1 sheet / uuid d25000f9-0000-4000-8000-000000000000 line 729 at 58.42,383.54 rot 0
+part K8 value = text EC2-5NU @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part K9 field Value = "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch
+part K9 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part K9 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part K9 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part K9 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part K9 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K9 unit 1 sheet / uuid d2500120-0000-4000-8000-000000000000 line 804 at 53.34,431.8 rot 0
+part K9 value = text "G5LE-14 DC5" @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part M1 field Value = "24V DC" @ sch drv-25_relay_contacts.kicad_sch
+part M1 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part M1 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part M1 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part M1 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part M1 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M1 unit 1 sheet / uuid d250001a-0000-4000-8000-000000000000 line 242 at 93.98,40.64 rot 0
+part M1 value = qty 24 V @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part M3 field Value = "24V DC" @ sch drv-25_relay_contacts.kicad_sch
+part M3 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part M3 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part M3 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part M3 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part M3 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M3 unit 1 sheet / uuid d250005e-0000-4000-8000-000000000000 line 394 at 73.66,137.16 rot 0
+part M3 value = qty 24 V @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part M5 field Value = "24V DC" @ sch drv-25_relay_contacts.kicad_sch
+part M5 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part M5 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part M5 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part M5 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part M5 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M5 unit 1 sheet / uuid d25000b4-0000-4000-8000-000000000000 line 576 at 73.66,238.76 rot 0
+part M5 value = qty 24 V @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part M9 field Value = "24V DC" @ sch drv-25_relay_contacts.kicad_sch
+part M9 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part M9 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part M9 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part M9 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part M9 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M9 unit 1 sheet / uuid d2500131-0000-4000-8000-000000000000 line 839 at 73.66,431.8 rot 0
+part M9 value = qty 24 V @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch drv-25_relay_contacts.kicad_sch
+part R4 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part R4 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part R4 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d2500080-0000-4000-8000-000000000000 line 470 at 76.2,187.96 rot 0
+part R4 value = text 10k @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch drv-25_relay_contacts.kicad_sch
+part R8 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part R8 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part R8 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part R8 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d2500110-0000-4000-8000-000000000000 line 770 at 96.52,381 rot 0
+part R8 value = text 10k @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part R14 field Value = 1k @ sch drv-25_relay_contacts.kicad_sch
+part R14 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part R14 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part R14 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part R14 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid d250009b-0000-4000-8000-000000000000 line 527 at 134.62,187.96 rot 0
+part R14 value = text 1k @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part R18 field Value = 1k @ sch drv-25_relay_contacts.kicad_sch
+part R18 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part R18 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part R18 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part R18 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part R18 lib Device:R sheet / symbol Device:R
+part R18 unit 1 sheet / uuid d2500118-0000-4000-8000-000000000000 line 790 at 124.46,381 rot 0
+part R18 value = text 1k @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part SOL2 field Value = Valve @ sch drv-25_relay_contacts.kicad_sch
+part SOL2 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part SOL2 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part SOL2 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part SOL2 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part SOL2 lib Device:Solenoid_Test sheet / symbol Device:Solenoid_Test
+part SOL2 unit 1 sheet / uuid d250003c-0000-4000-8000-000000000000 line 318 at 76.2,91.44 rot 0
+part SOL2 value = text Valve @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part SOL7 field Value = Valve @ sch drv-25_relay_contacts.kicad_sch
+part SOL7 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part SOL7 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part SOL7 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part SOL7 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part SOL7 lib Device:Solenoid_Test sheet / symbol Device:Solenoid_Test
+part SOL7 unit 1 sheet / uuid d25000e8-0000-4000-8000-000000000000 line 688 at 76.2,335.28 rot 0
+part SOL7 value = text Valve @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+part U1 field Value = STM32G031 @ sch drv-25_relay_contacts.kicad_sch
+part U1 flag dnp = no @ sch drv-25_relay_contacts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-25_relay_contacts.kicad_sch
+part U1 flag in_bom = yes @ sch drv-25_relay_contacts.kicad_sch
+part U1 flag on_board = yes @ sch drv-25_relay_contacts.kicad_sch
+part U1 lib MCU_ST_STM32G0:MCU_IO4_Test sheet / symbol MCU_ST_STM32G0:MCU_IO4_Test
+part U1 unit 1 sheet / uuid d2500088-0000-4000-8000-000000000000 line 490 at 114.3,185.42 rot 0
+part U1 value = text STM32G031 @ sch drv-25_relay_contacts.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net /M1
+pin D1 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D1 2 name A unit 1 net GND
+pin D1 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D2 1 name K unit 1 net /VALVE2
+pin D2 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D2 2 name A unit 1 net GND
+pin D2 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D3 1 name K unit 1 net /M3
+pin D3 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D3 2 name A unit 1 net GND
+pin D3 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D7 1 name K unit 1 net /VALVE7
+pin D7 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D7 2 name A unit 1 net GND
+pin D7 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D9 1 name K unit 1 net /M9
+pin D9 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin D9 2 name A unit 1 net GND
+pin D9 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +30V
+pin J1 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +5V
+pin J1 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J1 4 name Pin_4 unit 1 net +3V3
+pin J1 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /COIL1
+pin J2 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /COIL2
+pin J2 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /COIL3
+pin J2 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /COIL4
+pin J2 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /COIL5
+pin J3 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /COIL6
+pin J3 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /COIL7
+pin J3 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /COIL8
+pin J3 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /COIL9
+pin J4 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /HEAT6
+pin J6 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin J6 2 name Pin_2 unit 1 net GND
+pin J6 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 1 name "" unit 1 net +5V
+pin K1 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 3 name "" unit 1 nc net unconnected-(K1-Pad3)
+pin K1 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 4 name "" unit 1 net +24V
+pin K1 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 5 name "" unit 1 net /M1
+pin K1 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 8 name "" unit 1 nc net unconnected-(K1-Pad8)
+pin K1 8 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 9 name "" unit 1 nc net unconnected-(K1-Pad9)
+pin K1 9 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 10 name "" unit 1 nc net unconnected-(K1-Pad10)
+pin K1 10 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K1 12 name "" unit 1 net /COIL1
+pin K1 12 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K2 1 name "" unit 1 net +30V
+pin K2 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K2 2 name "" unit 1 net +5V
+pin K2 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K2 3 name "" unit 1 net /VALVE2
+pin K2 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K2 4 name "" unit 1 nc net unconnected-(K2-Pad4)
+pin K2 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K2 5 name "" unit 1 net /COIL2
+pin K2 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K3 1 name "" unit 1 net +24V
+pin K3 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K3 2 name "" unit 1 net +5V
+pin K3 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K3 3 name "" unit 1 net /M3
+pin K3 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K3 4 name "" unit 1 nc net unconnected-(K3-Pad4)
+pin K3 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K3 5 name "" unit 1 net /COIL3
+pin K3 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K4 1 name "" unit 1 net GND
+pin K4 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K4 2 name "" unit 1 net +5V
+pin K4 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K4 3 name "" unit 1 net /SENSE4
+pin K4 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K4 4 name "" unit 1 nc net unconnected-(K4-Pad4)
+pin K4 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K4 5 name "" unit 1 net /COIL4
+pin K4 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K5 1 name "" unit 1 net +24V
+pin K5 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K5 2 name "" unit 1 net +5V
+pin K5 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K5 3 name "" unit 1 net /M5
+pin K5 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K5 4 name "" unit 1 nc net unconnected-(K5-Pad4)
+pin K5 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K5 5 name "" unit 1 net /COIL5
+pin K5 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K6 1 name "" unit 1 net +24V
+pin K6 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K6 2 name "" unit 1 net +5V
+pin K6 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K6 3 name "" unit 1 net /HEAT6
+pin K6 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K6 4 name "" unit 1 nc net unconnected-(K6-Pad4)
+pin K6 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K6 5 name "" unit 1 net /COIL6
+pin K6 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K7 1 name "" unit 1 net +24V
+pin K7 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K7 2 name "" unit 1 net +5V
+pin K7 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K7 3 name "" unit 1 net /VALVE7
+pin K7 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K7 4 name "" unit 1 nc net unconnected-(K7-Pad4)
+pin K7 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K7 5 name "" unit 1 net /COIL7
+pin K7 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 1 name "" unit 1 net +5V
+pin K8 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 3 name "" unit 1 nc net unconnected-(K8-Pad3)
+pin K8 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 4 name "" unit 1 net GND
+pin K8 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 5 name "" unit 1 net /SENSE8
+pin K8 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 8 name "" unit 1 nc net unconnected-(K8-Pad8)
+pin K8 8 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 9 name "" unit 1 nc net unconnected-(K8-Pad9)
+pin K8 9 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 10 name "" unit 1 nc net unconnected-(K8-Pad10)
+pin K8 10 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K8 12 name "" unit 1 net /COIL8
+pin K8 12 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K9 1 name "" unit 1 net +24V
+pin K9 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K9 2 name "" unit 1 net +5V
+pin K9 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K9 3 name "" unit 1 net /M9
+pin K9 3 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K9 4 name "" unit 1 nc net unconnected-(K9-Pad4)
+pin K9 4 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin K9 5 name "" unit 1 net /COIL9
+pin K9 5 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M1 1 name + unit 1 net /M1
+pin M1 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M1 2 name - unit 1 net GND
+pin M1 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M3 1 name + unit 1 net /M3
+pin M3 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M3 2 name - unit 1 net GND
+pin M3 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M5 1 name + unit 1 net /M5
+pin M5 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M5 2 name - unit 1 net GND
+pin M5 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M9 1 name + unit 1 net /M9
+pin M9 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin M9 2 name - unit 1 net GND
+pin M9 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R4 2 name "" unit 1 net /SENSE4
+pin R4 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R8 1 name "" unit 1 net +3V3
+pin R8 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R8 2 name "" unit 1 net /SENSE8
+pin R8 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R14 1 name "" unit 1 net /SENSE4
+pin R14 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R14 2 name "" unit 1 net /S4
+pin R14 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R18 1 name "" unit 1 net /SENSE8
+pin R18 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin R18 2 name "" unit 1 net /S8
+pin R18 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin SOL2 1 name 1 unit 1 net /VALVE2
+pin SOL2 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin SOL2 2 name 2 unit 1 net GND
+pin SOL2 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin SOL7 1 name 1 unit 1 net /VALVE7
+pin SOL7 1 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin SOL7 2 name 2 unit 1 net GND
+pin SOL7 2 type = passive @ sch drv-25_relay_contacts.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch drv-25_relay_contacts.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch drv-25_relay_contacts.kicad_sch
+pin U1 3 name PA0 unit 1 net /S4
+pin U1 3 type = bidirectional @ sch drv-25_relay_contacts.kicad_sch
+pin U1 4 name PA1 unit 1 net /S8
+pin U1 4 type = bidirectional @ sch drv-25_relay_contacts.kicad_sch
+pin U1 5 name PA2 unit 1 nc net unconnected-(U1-PA2-Pad5)
+pin U1 5 type = bidirectional @ sch drv-25_relay_contacts.kicad_sch
+pin U1 6 name PA3 unit 1 nc net unconnected-(U1-PA3-Pad6)
+pin U1 6 type = bidirectional @ sch drv-25_relay_contacts.kicad_sch
+sheet / name "" file drv-25_relay_contacts.kicad_sch uuid /
+source file drv-25_relay_contacts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:Screw_Terminal_01x02 description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Description "Generic screw terminal, single row"
+symbol Connector:Screw_Terminal_01x02 field Reference J
+symbol Connector:Screw_Terminal_01x02 field Value Screw_Terminal_01x02
+symbol Connector:Screw_Terminal_01x02 hash 8d7f0f4e77ca8972
+symbol Connector:Screw_Terminal_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector:Screw_Terminal_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector:Screw_Terminal_01x02 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 3d4317adeefc598f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference U
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 4d4fbaabbea8394e
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Device:Solenoid_Test description "Solenoid valve, test symbol"
+symbol Device:Solenoid_Test field Description "Solenoid valve, test symbol"
+symbol Device:Solenoid_Test field Reference SOL
+symbol Device:Solenoid_Test field Value Solenoid_Test
+symbol Device:Solenoid_Test hash 78770336b71aef5e
+symbol Device:Solenoid_Test pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:Solenoid_Test pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:Solenoid_Test units 1
+symbol MCU_ST_STM32G0:MCU_IO4_Test description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Reference U
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Value MCU_IO4_Test
+symbol MCU_ST_STM32G0:MCU_IO4_Test hash 383289d54696f349
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test units 1
+symbol Motor:Motor_DC description "DC Motor"
+symbol Motor:Motor_DC field Description "DC Motor"
+symbol Motor:Motor_DC field Reference M
+symbol Motor:Motor_DC field Value Motor_DC
+symbol Motor:Motor_DC hash 202ed1e672fc89ef
+symbol Motor:Motor_DC pin 1 unit 1 body 1 name + type passive style line
+symbol Motor:Motor_DC pin 2 unit 1 body 1 name - type passive style line
+symbol Motor:Motor_DC units 1
+symbol Relay:EC2_Test description "Signal relay, DPDT, single coil"
+symbol Relay:EC2_Test field Description "Signal relay, DPDT, single coil"
+symbol Relay:EC2_Test field Reference K
+symbol Relay:EC2_Test field Value EC2_Test
+symbol Relay:EC2_Test hash 9cb55241eb9d4d06
+symbol Relay:EC2_Test pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 8 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 9 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 10 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 12 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test units 1
+symbol Relay:G5V-1 description "Miniature relay, SPDT, 1A"
+symbol Relay:G5V-1 field Description "Miniature relay, SPDT, 1A"
+symbol Relay:G5V-1 field Reference K
+symbol Relay:G5V-1 field Value G5V-1
+symbol Relay:G5V-1 hash 1d3c25baf73acb31
+symbol Relay:G5V-1 pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 2 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 62e37999fe76aae9
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:+30V description "Power symbol +30V"
+symbol power:+30V field Description "Power symbol +30V"
+symbol power:+30V field Reference "#PWR"
+symbol power:+30V field Value +30V
+symbol power:+30V hash db6e40fcb35de414
+symbol power:+30V pin 1 unit 1 body 1 name +30V type power_in style line
+symbol power:+30V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

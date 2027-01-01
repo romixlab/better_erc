@@ -32,3 +32,8 @@ doc = "SCAS290T table 5.5 p. 6, up to 85 °C; 20 µA up to 125 °C"
 names = ["1Y", "2Y", "3Y", "4Y"]
 leakage = 10e-6
 doc = "SCAS290T table 5.5 p. 6, output off, up to 85 °C; 20 µA up to 125 °C"
+
+[[part.pin]]
+names = ["1A", "2A", "3A", "4A", "1OE", "2OE", "3OE", "4OE", "1Y", "2Y", "3Y", "4Y"]
+leakage_hot = 20e-6
+doc = "SCAS290T table 5.5 p. 6, up to 125 °C"

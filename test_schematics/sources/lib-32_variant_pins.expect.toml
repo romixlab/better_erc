@@ -1,0 +1,70 @@
+# What better_erc finds on lib-32_variant_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VOUT"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN", "pin U4.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /EN", "pin U1.3", "pin U2.3", "pin U3.3", "pin U4.3"]
+
+[[finding]]
+check = "LIB-32"
+subjects = ["part U1", "pin U1.1", "pin U1.3"]
+
+[[finding]]
+check = "LIB-32"
+subjects = ["part U4", "pin U4.3"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board lib-32_variant_pins"]
+
+[[finding]]
+check = "RAIL-18"
+subjects = ["net /VOUT", "part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /VIN"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT"]

@@ -29,5 +29,6 @@ References used throughout:
 | [`BAT-5` Battery connector polarity against the usual convention](bat-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`BAT-6` Regulator on a battery without undervoltage lockout](bat-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BAT-7` Fuel gauge sense resistor in the wrong leg](bat-7.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BAT-8` No way to restart a device with a fixed battery](bat-8.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

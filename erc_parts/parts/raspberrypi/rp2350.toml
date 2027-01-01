@@ -6,6 +6,10 @@
 name = "RP2350"
 match = ["RP2350*", "RP2354*"]
 
+[part.boot_ends_continuous_read]
+is = true
+doc = "RP-008373-DS-4 section 5.4.8.7 p. 355, table 462 p. 340"
+
 [part.figures]
 frequency_in = { min = 1e6, max = 50e6, doc = "RP-008373-DS-4 section 8.2 p. 507" }
 io_sink_total = { max = 0.1, doc = "RP-008373-DS-4 table 1683 p. 1338" }

@@ -173,6 +173,8 @@ pub struct Pin {
     pub vil: Option<Fact<Level>>,
     pub abs_max: Option<Fact<Level>>,
     pub operating_max: Option<Fact<Level>>,
+    /// The lowest voltage a supply pin works at
+    pub operating_min: Option<Fact<Level>>,
     pub when_open: Option<Fact<WhenOpen>>,
     pub pull: Option<Fact<InnerPull>>,
     /// From power-up until firmware sets it (NET-9)

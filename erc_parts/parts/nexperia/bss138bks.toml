@@ -4,6 +4,7 @@ BSS138BKS = "Nexperia BSS138BKS, Rev. 1, 12 August 2011"
 [[part]]
 name = "BSS138BKS"
 match = ["BSS138BKS*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 60.0, doc = "BSS138BKS p. 3" }

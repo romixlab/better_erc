@@ -1,13 +1,15 @@
 //! `LVL-11` Auto-direction shifter drives push-pull signals into a load
 
-use super::auto_direction::{Channel, Hold, Side, channels, pulls};
+use super::auto_direction::{
+    Channel, Hold, ListenerPull, Side, channels, inner_ohms, listener_pulls, pulls,
+};
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::value::format_si;
-use erc_model::part_data::InnerPull;
+use erc_model::part_data::{InnerPull, PullSide};
 use erc_model::{Fact, NetId, PartId, PinId, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -55,9 +57,11 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// What loads an end of a channel
-enum Load {
+enum Load<'c> {
     PullDown {
         parts: Vec<PartId>,
+        /// The pull-downs inside the parts that listen
+        inner: Vec<ListenerPull<'c>>,
         /// The high level left, as a fraction of the supply
         share: f64,
     },
@@ -73,7 +77,7 @@ enum Load {
 struct Loaded<'c> {
     channel: &'c Channel,
     side: &'c Side,
-    loads: Vec<Load>,
+    loads: Vec<Load<'c>>,
 }
 
 impl Check for Lvl11 {
@@ -105,7 +109,7 @@ pub(super) fn reports(cx: &Ctx, channel: &Channel) -> bool {
     !loaded(cx, channel).is_empty()
 }
 
-fn loaded<'c>(cx: &Ctx, channel: &'c Channel) -> Vec<Loaded<'c>> {
+fn loaded<'c>(cx: &'c Ctx, channel: &'c Channel) -> Vec<Loaded<'c>> {
     if channel.hold != Hold::PullUp {
         return Vec::new();
     }
@@ -113,7 +117,7 @@ fn loaded<'c>(cx: &Ctx, channel: &'c Channel) -> Vec<Loaded<'c>> {
         .outputs()
         .into_iter()
         .filter_map(|side| {
-            let mut loads: Vec<Load> = pull_down(cx, side).into_iter().collect();
+            let mut loads: Vec<Load<'c>> = pull_down(cx, side).into_iter().collect();
             if channel.shown.is_some() {
                 loads.extend(connector(cx, side));
                 loads.extend(capacitance(cx, side));
@@ -131,13 +135,8 @@ fn inner_pull<'c>(cx: &'c Ctx, side: &Side) -> Option<&'c Fact<InnerPull>> {
     cx.pins().get(side.pin)?.pull.as_ref()
 }
 
-fn inner_ohms(pull: &InnerPull) -> Option<f64> {
-    let ohms = pull.ohms.as_ref()?;
-    ohms.typ.or(ohms.max).or(ohms.min)
-}
-
 /// The pull-downs of a line, when the pull-ups inside the part and on the line leave too low a high against them
-fn pull_down(cx: &Ctx, side: &Side) -> Option<Load> {
+fn pull_down<'c>(cx: &'c Ctx, side: &Side) -> Option<Load<'c>> {
     let mut up = 1.0 / inner_ohms(&inner_pull(cx, side)?.value)?;
     let mut down = 0.0;
     let mut parts = Vec::new();
@@ -149,11 +148,22 @@ fn pull_down(cx: &Ctx, side: &Side) -> Option<Load> {
             up += 1.0 / ohms;
         }
     }
+    let mut inner = listener_pulls(cx, &side.signal);
+    inner.retain(|pull| {
+        let is_down = pull.pull.side == PullSide::Down;
+        let held = if is_down { &mut down } else { &mut up };
+        *held += 1.0 / pull.ohms;
+        is_down
+    });
     let share = up / (up + down);
-    (share < cx.param(&META, "high_level_min")).then_some(Load::PullDown { parts, share })
+    (share < cx.param(&META, "high_level_min")).then_some(Load::PullDown {
+        parts,
+        inner,
+        share,
+    })
 }
 
-fn connector(cx: &Ctx, side: &Side) -> Option<Load> {
+fn connector<'c>(cx: &Ctx, side: &Side) -> Option<Load<'c>> {
     let b = cx.board();
     let pins: Vec<PinId> = side
         .signal
@@ -168,7 +178,7 @@ fn connector(cx: &Ctx, side: &Side) -> Option<Load> {
     (!pins.is_empty()).then_some(Load::Connector(pins))
 }
 
-fn capacitance(cx: &Ctx, side: &Side) -> Option<Load> {
+fn capacitance<'c>(cx: &Ctx, side: &Side) -> Option<Load<'c>> {
     let mut farads = 0.0;
     let mut parts = BTreeSet::new();
     for net in &side.signal.nets {
@@ -193,12 +203,21 @@ fn supply(cx: &Ctx, side: &Side) -> Option<(NetId, f64)> {
     Some((net, cx.power_tree().volts(net)?))
 }
 
-impl Load {
+impl Load<'_> {
     fn text(&self, cx: &Ctx, side: &Side) -> String {
         let pin = pin_list(cx, &[side.pin]);
         match self {
-            Load::PullDown { parts, share } => {
-                let who = designators(cx, parts.iter().copied());
+            Load::PullDown {
+                parts,
+                inner,
+                share,
+            } => {
+                let mut names = Vec::new();
+                if !parts.is_empty() {
+                    names.push(designators(cx, parts.iter().copied()));
+                }
+                names.extend(inner.iter().map(|pull| pull.text(cx)));
+                let who = and_list(&names);
                 match supply(cx, side) {
                     Some((net, volts)) => format!(
                         "the high of {pin} reaches only {} on {} against {who}",
@@ -273,6 +292,9 @@ fn finding(cx: &Ctx, part: PartId, loaded: &[Loaded]) -> Finding {
             if let Load::Connector(pins) = load {
                 f = f.related_pins(pins.iter().copied());
             }
+            if let Load::PullDown { inner, .. } = load {
+                f = inner.iter().fold(f, |f, pull| pull.state(cx, f));
+            }
             let (what, value) = load.input();
             f = f
                 .related_parts(load.parts().iter().copied())
@@ -298,5 +320,20 @@ mod tests {
             ["LVL-11:part U2", "LVL-11:part U3", "LVL-11:part U4"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_pull_inside_the_listener_counts() {
+        // B1 of U2 has R1 (30 kΩ) and the 68 kΩ inside LI of U3 to ground: 0.68 of the supply is left. R1 alone would
+        // leave 0.75. Right: B2 with the 68 kΩ inside HI alone
+        let report = crate::testing::report_with(
+            &super::Lvl11,
+            "lvl-11_receiver_pulls",
+            &crate::RunOptions::default(),
+        );
+        let found: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].contains("the pull-down inside U3.6"), "{found:?}");
+        assert!(!found[0].contains("U3.5"), "{found:?}");
     }
 }

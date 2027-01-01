@@ -1,0 +1,26 @@
+[connectors.J1]
+cable_length = 3
+
+[nets."+12V_A"]
+current = "500 mA"
+source_resistance = 3
+
+[connectors.J2]
+cable_length = 3
+
+[nets."+12V_B"]
+current = "500 mA"
+source_resistance = 1
+
+[connectors.J3]
+cable_length = 3
+
+[nets."+12V_C"]
+current = "500 mA"
+
+[connectors.J4]
+cable_length = 3
+
+[nets."+12V_D"]
+current = "500 mA"
+source_resistance = 3

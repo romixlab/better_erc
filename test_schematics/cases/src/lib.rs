@@ -156,12 +156,26 @@ impl Case {
                 .read_paths(&self.dir)
                 .map_err(CaseError::Setting)?;
         }
+        // The files that settings of the project file name
+        if !opts.config.paths.is_empty() {
+            opts.config
+                .read_paths(&self.dir)
+                .map_err(CaseError::Setting)?;
+        }
         if erc_checks::libraries::asked(&opts.config) {
             // The case's own library tables and models, never those of the PC
             opts.libraries = Some(std::sync::Arc::new(
                 erc_checks::kicad_libraries::KicadLibraries::with_config(&self.dir, None),
             ));
         }
+        // Without the design's files: when a checkout wrote them says nothing of a report's age
+        let place = erc_checks::kicad_report::find::Place {
+            dir: &self.dir,
+            main: &format!("{}.kicad_sch", self.name),
+            files: &[],
+        };
+        let reports = erc_checks::kicad_report::find::of_design(place, &opts.config);
+        opts.kicad_reports = Some(std::sync::Arc::new(reports));
         Ok(opts)
     }
 

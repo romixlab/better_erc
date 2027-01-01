@@ -30,6 +30,10 @@ check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
+check = "DRV-22"
+subjects = ["part D8", "part D9"]
+
+[[finding]]
 check = "IO-11"
 subjects = ["net /LED_ON", "part Q1"]
 

@@ -34,5 +34,7 @@ References used throughout:
 | [`BOOT-9` Strapping pin shared with a signal, no series resistor](boot-9.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOOT-10` FPGA configuration pin floating or without its pull](boot-10.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BOOT-11` Strapping pin settles only after the reset releases](boot-11.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BOOT-12` Boot flash keeps its mode through a processor reset](boot-12.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BOOT-13` Reset button or watchdog resets only the processor](boot-13.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

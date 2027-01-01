@@ -17,7 +17,7 @@ use connect::{Item, NameKind};
 use erc_model::drawing_sheet::SheetTemplate;
 use erc_model::geometry::stacked_numbers;
 use erc_model::*;
-use parse::{SchFile, SchLabelKind, VariantOverride};
+use parse::{PinMapOverride, SchFile, SchLabelKind, SchSheet, VariantOverride};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -38,6 +38,8 @@ pub(crate) struct Inst {
     pub name: String,
     /// The fields of its sheet symbol, which a field of a part in it may name (`${RS}`)
     pub fields: Vec<(String, String)>,
+    /// The `Reference Suffix` fields of the sheets down to this one, joined
+    pub ref_suffix: String,
     pub page: Option<String>,
     pub depth: usize,
     pub on_board: bool,
@@ -65,6 +67,14 @@ pub(crate) fn escape_netname(s: &str) -> String {
         }
     }
     out
+}
+
+/// What a sheet adds to the designators of the parts in it (KiCad after version 10)
+fn ref_suffix(sheet: &SchSheet) -> &str {
+    let mut fields = sheet.fields.iter();
+    fields
+        .find(|(name, _)| name == "Reference Suffix")
+        .map_or("", |(_, text)| text)
 }
 
 /// A part's field with each `${NAME}` that names a field of its sheet symbol replaced by that field's text. A name
@@ -323,6 +333,7 @@ pub fn read(
         path: "/".into(),
         name: String::new(),
         fields: Vec::new(),
+        ref_suffix: String::new(),
         page: None,
         depth: 0,
         on_board: true,
@@ -377,6 +388,7 @@ pub fn read(
                 path: format!("{}{}/", parent.path, escape_netname(&sh.name)),
                 name: sh.name.clone(),
                 fields: sh.fields.clone(),
+                ref_suffix: format!("{}{}", parent.ref_suffix, ref_suffix(sh)),
                 page,
                 depth: parent.depth + 1,
                 on_board: parent.on_board && sh.on_board.unwrap_or(true),
@@ -495,6 +507,7 @@ pub fn read(
         sheet.bus_aliases.clone_from(&sorted);
         sheet.template = Some(Arc::clone(&template));
     }
+    map_drawn_pins(&board, &mut drawn);
     board.geometry = Some(drawn);
     for family in fonts.missing() {
         notes.missing(
@@ -561,6 +574,74 @@ pub(crate) fn symbol_def(
         duplicate_pins_are_jumpers: l.duplicate_pins_are_jumpers,
         jumper_pin_groups: l.jumper_pin_groups.clone(),
         hash: Some(l.hash.clone()),
+        pin_maps: l.pin_maps.clone(),
+        footprint_maps: l.footprint_maps.clone(),
+    }
+}
+
+/// Gives the drawn pins of symbols with a pin map the pads they go to
+fn map_drawn_pins(b: &Board, drawn: &mut Geometry) {
+    for part in &b.parts {
+        let Some(def) = part.symbol.map(|s| &b.symbols[s.index()]) else {
+            continue;
+        };
+        let footprint = part.field("Footprint").unwrap_or("");
+        for unit in &part.units {
+            if !def.is_mapped(footprint, &unit.pin_map) {
+                continue;
+            }
+            let symbols = drawn.sheets.iter_mut().flat_map(|s| &mut s.symbols);
+            for symbol in symbols.filter(|s| s.uuid == unit.uuid) {
+                for pin in &mut symbol.pins {
+                    pin.pads = def.pads_of(footprint, &unit.pin_map, &pin.number);
+                }
+            }
+        }
+    }
+}
+
+/// The pin map each part's unit 1 asks for, and its variants by name, by designator. A unit 1 that asks for what
+/// unit 1 asks for says nothing.
+#[derive(Default)]
+struct FirstUnits<'a> {
+    base: HashMap<&'a str, &'a PinMapOverride>,
+    variants: HashMap<(&'a str, &'a str), &'a PinMapOverride>,
+}
+
+impl<'a> FirstUnits<'a> {
+    fn read(sch: &'a [SchFile], insts: &[Inst], syms: &'a [Vec<SymRes>]) -> FirstUnits<'a> {
+        let mut out = FirstUnits::default();
+        for (inst, resolved) in insts.iter().zip(syms) {
+            let placed = sch[inst.file].symbols.iter().zip(resolved);
+            for (s, res) in placed.filter(|(_, res)| res.unit == 1) {
+                out.base.entry(&res.reference).or_insert(&s.pin_map);
+                for v in &res.variants {
+                    let key = (res.reference.as_str(), v.name.as_str());
+                    out.variants.entry(key).or_insert(&v.pin_map);
+                }
+            }
+        }
+        out
+    }
+
+    /// What `asked` comes to on the part `reference`, in a variant or in the base design
+    fn choice(
+        &self,
+        asked: &PinMapOverride,
+        reference: &str,
+        variant: Option<&str>,
+    ) -> PinMapChoice {
+        let first = || match variant {
+            Some(v) => self.variants.get(&(reference, v)),
+            None => self.base.get(reference),
+        };
+        match asked {
+            PinMapOverride::Own(choice) => choice.clone(),
+            PinMapOverride::FirstUnit => match first() {
+                Some(PinMapOverride::Own(choice)) => choice.clone(),
+                _ => PinMapChoice::default(),
+            },
+        }
     }
 }
 
@@ -593,6 +674,7 @@ fn assemble(
             uuid_path: inst.uuid_path.clone(),
             page: inst.page.clone(),
             rev: sch[inst.file].rev.clone(),
+            ref_suffix: inst.ref_suffix.clone(),
         });
     }
     // Library symbols, the first copy of each name
@@ -607,13 +689,14 @@ fn assemble(
             let l = &f.lib_symbols[k];
             let mut pins = l.pins.clone();
             let mut unit_names = l.unit_names.clone();
+            let parent = l.extends.as_ref().and_then(|e| {
+                let lib = k.split_once(':').map_or("", |(lib, _)| lib);
+                f.lib_symbols
+                    .get(&format!("{lib}:{e}"))
+                    .or_else(|| f.lib_symbols.get(e))
+            });
             if pins.is_empty()
-                && let Some(parent) = l.extends.as_ref().and_then(|e| {
-                    let lib = k.split_once(':').map_or("", |(lib, _)| lib);
-                    f.lib_symbols
-                        .get(&format!("{lib}:{e}"))
-                        .or_else(|| f.lib_symbols.get(e))
-                })
+                && let Some(parent) = parent
             {
                 pins = parent.pins.clone();
                 if unit_names.is_empty() {
@@ -621,7 +704,14 @@ fn assemble(
                 }
             }
             symbol_ids.insert(k.clone(), SymbolId::from_index(b.symbols.len()));
-            b.symbols.push(symbol_def(k, l, &pins, unit_names));
+            let mut def = symbol_def(k, l, &pins, unit_names);
+            if let Some(parent) = parent.filter(|_| l.pin_maps.is_empty()) {
+                def.pin_maps.clone_from(&parent.pin_maps);
+            }
+            if let Some(parent) = parent.filter(|_| l.footprint_maps.is_empty()) {
+                def.footprint_maps.clone_from(&parent.footprint_maps);
+            }
+            b.symbols.push(def);
         }
     }
     for (name, kind) in &conn.nets {
@@ -641,8 +731,11 @@ fn assemble(
 
     let mut variants: HashMap<String, VariantId> = HashMap::new();
     let mut parts: HashMap<String, PartId> = HashMap::new();
-    // (part, pin number) → pin
-    let mut pins: HashMap<(PartId, String), PinId> = HashMap::new();
+    // (part, pin number) → the first of its pins, where a pin map is in use
+    let mut mapped: HashMap<(PartId, String), PinId> = HashMap::new();
+    let first_units = FirstUnits::read(sch, insts, syms);
+    // (part, pad number, pin number where a pin map may give two pins one pad) → pin
+    let mut pins: HashMap<(PartId, String, String), PinId> = HashMap::new();
     for (ii, inst) in insts.iter().enumerate() {
         let f = &sch[inst.file];
         let file = &names[inst.file];
@@ -685,6 +778,7 @@ fn assemble(
                 });
                 continue;
             }
+            let pin_map = first_units.choice(&s.pin_map, &res.reference, None);
             let placement = UnitPlacement {
                 unit: res.unit,
                 sheet,
@@ -695,6 +789,7 @@ fn assemble(
                     rotation: s.rotation as f64,
                     mirror: s.mirror,
                 }),
+                pin_map: pin_map.clone(),
             };
             let unannotated = res.reference.ends_with('?');
             let existing = if unannotated {
@@ -776,7 +871,19 @@ fn assemble(
                             variant: vid,
                             flags: PartFlags::default(),
                             fields: Vec::new(),
+                            symbol: None,
+                            pin_map: first_units.choice(&v.pin_map, &res.reference, Some(&v.name)),
                         };
+                        // A variant that names the symbol's own library symbol changes nothing
+                        if let Some(name) = v.symbol.as_ref().filter(|n| **n != s.lib_id) {
+                            pv.symbol = symbol_ids.get(name).copied();
+                            if pv.symbol.is_none() {
+                                notes.missing(
+                                    &format!("variant {} of {} in {file}", v.name, res.reference),
+                                    &format!("no library symbol `{name}` in lib_symbols"),
+                                );
+                            }
+                        }
                         for (k, on) in &v.flags {
                             let (slot, val) = match k.as_str() {
                                 "exclude_from_bom" => (&mut pv.flags.in_bom, !on),
@@ -793,6 +900,13 @@ fn assemble(
                         }
                         pvs.push(pv);
                     }
+                    let footprint = field_value(&fields, "Footprint").unwrap_or("");
+                    let def = symbol_ids.get(s.lib_key()).map(|d| &b.symbols[d.index()]);
+                    let ties = def.map_or_else(Vec::new, |d| {
+                        let groups = d.jumper_pin_groups.iter();
+                        let pads = |pin: &String| d.pads_of(footprint, &pin_map, pin);
+                        groups.map(|g| g.iter().flat_map(pads).collect()).collect()
+                    });
                     b.parts.push(Part {
                         designator: res.reference.clone(),
                         blank_fields,
@@ -808,13 +922,23 @@ fn assemble(
                         flags,
                         variants: pvs,
                         pins: Vec::new(),
-                        ties: lib.map(|l| l.jumper_pin_groups.clone()).unwrap_or_default(),
+                        ties,
                     });
                     id
                 }
             };
             let Some(lib) = lib else { continue };
-            for (pi, _) in &unit_pins {
+            let def = symbol_ids.get(s.lib_key()).map(|d| &b.symbols[d.index()]);
+            let footprint = b.parts[part.index()].field("Footprint").unwrap_or("");
+            let is_mapped = def.is_some_and(|d| d.is_mapped(footprint, &pin_map));
+            let numbers: Vec<Vec<String>> = unit_pins
+                .iter()
+                .map(|(pi, _)| match def {
+                    Some(d) => d.pads_of(footprint, &pin_map, &lib.pins[*pi].number),
+                    None => stacked_numbers(&lib.pins[*pi].number),
+                })
+                .collect();
+            for ((pi, _), numbers) in unit_pins.iter().zip(numbers) {
                 let lp = &lib.pins[*pi];
                 let item = Item::Pin(si, *pi);
                 let net = nets.item_net.get(&item).map(|&n| NetId::from_index(n));
@@ -823,8 +947,14 @@ fn assemble(
                     .as_ref()
                     .and_then(|a| lp.alternates.iter().find(|x| x.name == *a))
                     .map_or(lp.etype, |a| a.etype);
-                for number in stacked_numbers(&lp.number) {
-                    if let Some(&existing) = pins.get(&(part, number.clone())) {
+                for number in numbers {
+                    let drawn = if is_mapped {
+                        lp.number.clone()
+                    } else {
+                        String::new()
+                    };
+                    let key = (part, number.clone(), drawn);
+                    if let Some(&existing) = pins.get(&key) {
                         // A pin shared by units, or repeated: one pin, a named net wins over an auto one
                         let pin = &mut b.pins[existing.index()];
                         let auto = |n: Option<NetId>, b: &Board| {
@@ -841,7 +971,10 @@ fn assemble(
                         continue;
                     }
                     let id = PinId::from_index(b.pins.len());
-                    pins.insert((part, number.clone()), id);
+                    if is_mapped {
+                        mapped.entry((part, lp.number.clone())).or_insert(id);
+                    }
+                    pins.insert(key, id);
                     b.pins.push(PinInst {
                         part,
                         number,
@@ -916,7 +1049,10 @@ fn assemble(
                         let res = &syms[ii][*si];
                         let part = parts.get(&res.reference)?;
                         let lib = f.lib_symbols.get(f.symbols[*si].lib_key())?;
-                        pins.get(&(*part, lib.pins[*pi].number.clone())).copied()
+                        let number = &lib.pins[*pi].number;
+                        pins.get(&(*part, number.clone(), String::new()))
+                            .or_else(|| mapped.get(&(*part, number.clone())))
+                            .copied()
                     }
                     _ => None,
                 });

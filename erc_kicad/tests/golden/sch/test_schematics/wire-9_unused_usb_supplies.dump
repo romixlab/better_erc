@@ -1,0 +1,72 @@
+board wire-9_unused_usb_supplies
+label / local +3V3 at 55.88,45.72 net /+3V3
+label / local +3V3 at 119.38,45.72 net /+3V3
+label / local +3V3 at 119.38,50.8 net /+3V3
+label / local GND at 55.88,55.88 net /GND
+label / local GND at 119.38,55.88 net /GND
+label / local VDDCORE at 55.88,48.26 net /VDDCORE
+label / local VDDCORE at 119.38,48.26 net /VDDCORE
+label / local VDDCORE at 119.38,53.34 net /VDDCORE
+nc / at 55.88,50.8 pin U1 3
+nc / at 55.88,53.34 pin U1 4
+net /+3V3 class = Default @ sch wire-9_unused_usb_supplies.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch wire-9_unused_usb_supplies.kicad_sch note "effective net class"
+net /GND kind named
+net /VDDCORE class = Default @ sch wire-9_unused_usb_supplies.kicad_sch note "effective net class"
+net /VDDCORE kind named
+net unconnected-(U1-VDDUTMIC-Pad4) class = Default @ sch wire-9_unused_usb_supplies.kicad_sch note "effective net class"
+net unconnected-(U1-VDDUTMIC-Pad4) kind unconnected
+net unconnected-(U1-VDDUTMII-Pad3) class = Default @ sch wire-9_unused_usb_supplies.kicad_sch note "effective net class"
+net unconnected-(U1-VDDUTMII-Pad3) kind unconnected
+part U1 field Value = ATSAME70N21A-AN @ sch wire-9_unused_usb_supplies.kicad_sch
+part U1 flag dnp = no @ sch wire-9_unused_usb_supplies.kicad_sch
+part U1 flag exclude_from_sim = no @ sch wire-9_unused_usb_supplies.kicad_sch
+part U1 flag in_bom = yes @ sch wire-9_unused_usb_supplies.kicad_sch
+part U1 flag on_board = yes @ sch wire-9_unused_usb_supplies.kicad_sch
+part U1 lib Fixture:SAME70_Supplies sheet / symbol Fixture:SAME70_Supplies
+part U1 unit 1 sheet / uuid 5a091000-0000-4000-8000-000000000007 line 26 at 63.5,50.8 rot 0
+part U1 value = text ATSAME70N21A-AN @ sch wire-9_unused_usb_supplies.kicad_sch note "from the Value field"
+part U2 field Value = ATSAME70N21A-AN @ sch wire-9_unused_usb_supplies.kicad_sch
+part U2 flag dnp = no @ sch wire-9_unused_usb_supplies.kicad_sch
+part U2 flag exclude_from_sim = no @ sch wire-9_unused_usb_supplies.kicad_sch
+part U2 flag in_bom = yes @ sch wire-9_unused_usb_supplies.kicad_sch
+part U2 flag on_board = yes @ sch wire-9_unused_usb_supplies.kicad_sch
+part U2 lib Fixture:SAME70_Supplies sheet / symbol Fixture:SAME70_Supplies
+part U2 unit 1 sheet / uuid 5a091000-0000-4000-8000-000000000018 line 40 at 127,50.8 rot 0
+part U2 value = text ATSAME70N21A-AN @ sch wire-9_unused_usb_supplies.kicad_sch note "from the Value field"
+pin U1 1 name VDDIO unit 1 net /+3V3
+pin U1 1 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U1 2 name VDDCORE unit 1 net /VDDCORE
+pin U1 2 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U1 3 name VDDUTMII unit 1 nc net unconnected-(U1-VDDUTMII-Pad3)
+pin U1 3 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U1 4 name VDDUTMIC unit 1 nc net unconnected-(U1-VDDUTMIC-Pad4)
+pin U1 4 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U1 5 name GND unit 1 net /GND
+pin U1 5 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U2 1 name VDDIO unit 1 net /+3V3
+pin U2 1 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U2 2 name VDDCORE unit 1 net /VDDCORE
+pin U2 2 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U2 3 name VDDUTMII unit 1 net /+3V3
+pin U2 3 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U2 4 name VDDUTMIC unit 1 net /VDDCORE
+pin U2 4 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+pin U2 5 name GND unit 1 net /GND
+pin U2 5 type = power_in @ sch wire-9_unused_usb_supplies.kicad_sch
+sheet / name "" file wire-9_unused_usb_supplies.kicad_sch uuid /
+source file wire-9_unused_usb_supplies.kicad_sch
+source tool kicad
+source version 9.0
+symbol Fixture:SAME70_Supplies description "Microcontroller, supply pins only"
+symbol Fixture:SAME70_Supplies field Description "Microcontroller, supply pins only"
+symbol Fixture:SAME70_Supplies field Reference U
+symbol Fixture:SAME70_Supplies field Value SAME70_Supplies
+symbol Fixture:SAME70_Supplies hash 1a97bd270b93fea9
+symbol Fixture:SAME70_Supplies pin 1 unit 1 body 1 name VDDIO type power_in style line
+symbol Fixture:SAME70_Supplies pin 2 unit 1 body 1 name VDDCORE type power_in style line
+symbol Fixture:SAME70_Supplies pin 3 unit 1 body 1 name VDDUTMII type power_in style line
+symbol Fixture:SAME70_Supplies pin 4 unit 1 body 1 name VDDUTMIC type power_in style line
+symbol Fixture:SAME70_Supplies pin 5 unit 1 body 1 name GND type power_in style line
+symbol Fixture:SAME70_Supplies units 1

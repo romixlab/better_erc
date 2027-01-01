@@ -1,0 +1,1087 @@
+board hs-1_values_by_bus
+label / local A_RX_N at 43.18,35.56 net /A_RX_N
+label / local A_RX_N at 129.54,35.56 net /A_RX_N
+label / local A_RX_P at 43.18,33.02 net /A_RX_P
+label / local A_RX_P at 129.54,33.02 net /A_RX_P
+label / local A_TXC_N at 104.14,35.56 net /A_TXC_N
+label / local A_TXC_N at 129.54,30.48 net /A_TXC_N
+label / local A_TXC_P at 91.44,35.56 net /A_TXC_P
+label / local A_TXC_P at 129.54,27.94 net /A_TXC_P
+label / local A_TX_N at 43.18,30.48 net /A_TX_N
+label / local A_TX_N at 104.14,27.94 net /A_TX_N
+label / local A_TX_P at 43.18,27.94 net /A_TX_P
+label / local A_TX_P at 91.44,27.94 net /A_TX_P
+label / local B_RX_N at 43.18,68.58 net /B_RX_N
+label / local B_RX_N at 129.54,68.58 net /B_RX_N
+label / local B_RX_P at 43.18,66.04 net /B_RX_P
+label / local B_RX_P at 129.54,66.04 net /B_RX_P
+label / local B_TXC_N at 104.14,68.58 net /B_TXC_N
+label / local B_TXC_N at 129.54,63.5 net /B_TXC_N
+label / local B_TXC_P at 91.44,68.58 net /B_TXC_P
+label / local B_TXC_P at 129.54,60.96 net /B_TXC_P
+label / local B_TX_N at 43.18,63.5 net /B_TX_N
+label / local B_TX_N at 104.14,60.96 net /B_TX_N
+label / local B_TX_P at 43.18,60.96 net /B_TX_P
+label / local B_TX_P at 91.44,60.96 net /B_TX_P
+label / local C_RX_N at 43.18,101.6 net /C_RX_N
+label / local C_RX_N at 114.3,111.76 net /C_RX_N
+label / local C_RX_P at 43.18,99.06 net /C_RX_P
+label / local C_RX_P at 114.3,114.3 net /C_RX_P
+label / local C_TXC_N at 88.9,101.6 net /C_TXC_N
+label / local C_TXC_N at 114.3,104.14 net /C_TXC_N
+label / local C_TXC_P at 76.2,101.6 net /C_TXC_P
+label / local C_TXC_P at 114.3,106.68 net /C_TXC_P
+label / local C_TX_N at 43.18,96.52 net /C_TX_N
+label / local C_TX_N at 88.9,93.98 net /C_TX_N
+label / local C_TX_P at 43.18,93.98 net /C_TX_P
+label / local C_TX_P at 76.2,93.98 net /C_TX_P
+label / local DPP_EN at 147.32,220.98 net /DPP_EN
+label / local DPP_EN at 195.58,220.98 net /DPP_EN
+label / local DPP_EN at 228.6,220.98 net /DPP_EN
+label / local DPP_EN at 256.54,228.6 net /DPP_EN
+label / local D_RX_N at 43.18,147.32 net /D_RX_N
+label / local D_RX_N at 114.3,157.48 net /D_RX_N
+label / local D_RX_P at 43.18,144.78 net /D_RX_P
+label / local D_RX_P at 114.3,160.02 net /D_RX_P
+label / local D_TXC_N at 88.9,147.32 net /D_TXC_N
+label / local D_TXC_N at 114.3,149.86 net /D_TXC_N
+label / local D_TXC_P at 76.2,147.32 net /D_TXC_P
+label / local D_TXC_P at 114.3,152.4 net /D_TXC_P
+label / local D_TX_N at 43.18,142.24 net /D_TX_N
+label / local D_TX_N at 88.9,139.7 net /D_TX_N
+label / local D_TX_P at 43.18,139.7 net /D_TX_P
+label / local D_TX_P at 76.2,139.7 net /D_TX_P
+label / local E_AUX_N at 43.18,193.04 net /E_AUX_N
+label / local E_AUX_N at 114.3,198.12 net /E_AUX_N
+label / local E_AUX_N at 160.02,193.04 net /E_AUX_N
+label / local E_AUX_P at 43.18,190.5 net /E_AUX_P
+label / local E_AUX_P at 114.3,195.58 net /E_AUX_P
+label / local E_AUX_P at 147.32,185.42 net /E_AUX_P
+label / local E_MLC_N at 88.9,193.04 net /E_MLC_N
+label / local E_MLC_N at 114.3,190.5 net /E_MLC_N
+label / local E_MLC_P at 76.2,193.04 net /E_MLC_P
+label / local E_MLC_P at 114.3,185.42 net /E_MLC_P
+label / local E_ML_N at 43.18,187.96 net /E_ML_N
+label / local E_ML_N at 88.9,185.42 net /E_ML_N
+label / local E_ML_P at 43.18,185.42 net /E_ML_P
+label / local E_ML_P at 76.2,185.42 net /E_ML_P
+label / local F_AUXC_N at 116.84,228.6 net /F_AUXC_N
+label / local F_AUXC_N at 195.58,226.06 net /F_AUXC_N
+label / local F_AUXC_N at 256.54,233.68 net /F_AUXC_N
+label / local F_AUXC_N at 304.8,228.6 net /F_AUXC_N
+label / local F_AUXC_P at 101.6,228.6 net /F_AUXC_P
+label / local F_AUXC_P at 147.32,226.06 net /F_AUXC_P
+label / local F_AUXC_P at 256.54,231.14 net /F_AUXC_P
+label / local F_AUXC_P at 289.56,220.98 net /F_AUXC_P
+label / local F_AUX_N at 43.18,228.6 net /F_AUX_N
+label / local F_AUX_N at 116.84,220.98 net /F_AUX_N
+label / local F_AUX_N at 195.58,223.52 net /F_AUX_N
+label / local F_AUX_P at 43.18,226.06 net /F_AUX_P
+label / local F_AUX_P at 101.6,220.98 net /F_AUX_P
+label / local F_AUX_P at 147.32,223.52 net /F_AUX_P
+label / local F_MLC_N at 88.9,228.6 net /F_MLC_N
+label / local F_MLC_N at 256.54,226.06 net /F_MLC_N
+label / local F_MLC_P at 76.2,228.6 net /F_MLC_P
+label / local F_MLC_P at 256.54,220.98 net /F_MLC_P
+label / local F_ML_N at 43.18,223.52 net /F_ML_N
+label / local F_ML_N at 88.9,220.98 net /F_ML_N
+label / local F_ML_P at 43.18,220.98 net /F_ML_P
+label / local F_ML_P at 76.2,220.98 net /F_ML_P
+label / local GC_RX_N at 114.3,264.16 net /GC_RX_N
+label / local GC_RX_N at 139.7,264.16 net /GC_RX_N
+label / local GC_RX_P at 101.6,264.16 net /GC_RX_P
+label / local GC_RX_P at 139.7,266.7 net /GC_RX_P
+label / local GC_TX_N at 88.9,264.16 net /GC_TX_N
+label / local GC_TX_N at 139.7,261.62 net /GC_TX_N
+label / local GC_TX_P at 76.2,264.16 net /GC_TX_P
+label / local GC_TX_P at 139.7,259.08 net /GC_TX_P
+label / local G_RX_N at 43.18,264.16 net /G_RX_N
+label / local G_RX_N at 114.3,256.54 net /G_RX_N
+label / local G_RX_P at 43.18,261.62 net /G_RX_P
+label / local G_RX_P at 101.6,256.54 net /G_RX_P
+label / local G_TX_N at 43.18,259.08 net /G_TX_N
+label / local G_TX_N at 88.9,256.54 net /G_TX_N
+label / local G_TX_P at 43.18,256.54 net /G_TX_P
+label / local G_TX_P at 76.2,256.54 net /G_TX_P
+label / local HC_RX_N at 114.3,297.18 net /HC_RX_N
+label / local HC_RX_N at 139.7,297.18 net /HC_RX_N
+label / local HC_RX_P at 101.6,297.18 net /HC_RX_P
+label / local HC_RX_P at 139.7,299.72 net /HC_RX_P
+label / local HC_TX_N at 88.9,297.18 net /HC_TX_N
+label / local HC_TX_N at 139.7,294.64 net /HC_TX_N
+label / local HC_TX_P at 76.2,297.18 net /HC_TX_P
+label / local HC_TX_P at 139.7,292.1 net /HC_TX_P
+label / local H_RX_N at 43.18,297.18 net /H_RX_N
+label / local H_RX_N at 114.3,289.56 net /H_RX_N
+label / local H_RX_P at 43.18,294.64 net /H_RX_P
+label / local H_RX_P at 101.6,289.56 net /H_RX_P
+label / local H_TX_N at 43.18,292.1 net /H_TX_N
+label / local H_TX_N at 88.9,289.56 net /H_TX_N
+label / local H_TX_P at 43.18,289.56 net /H_TX_P
+label / local H_TX_P at 76.2,289.56 net /H_TX_P
+label / power +3V3 at 160.02,185.42 net +3V3
+label / power +3V3 at 304.8,220.98 net +3V3
+label / power GND at 43.18,38.1 net GND
+label / power GND at 43.18,71.12 net GND
+label / power GND at 43.18,104.14 net GND
+label / power GND at 43.18,149.86 net GND
+label / power GND at 43.18,195.58 net GND
+label / power GND at 43.18,231.14 net GND
+label / power GND at 43.18,266.7 net GND
+label / power GND at 43.18,299.72 net GND
+label / power GND at 114.3,101.6 net GND
+label / power GND at 114.3,109.22 net GND
+label / power GND at 114.3,116.84 net GND
+label / power GND at 114.3,147.32 net GND
+label / power GND at 114.3,154.94 net GND
+label / power GND at 114.3,162.56 net GND
+label / power GND at 114.3,187.96 net GND
+label / power GND at 129.54,38.1 net GND
+label / power GND at 129.54,71.12 net GND
+label / power GND at 139.7,256.54 net GND
+label / power GND at 139.7,289.56 net GND
+label / power GND at 147.32,193.04 net GND
+label / power GND at 228.6,228.6 net GND
+label / power GND at 256.54,223.52 net GND
+label / power GND at 289.56,228.6 net GND
+label / power VBUS at 114.3,93.98 net VBUS
+label / power VBUS at 114.3,139.7 net VBUS
+nc / at 114.3,96.52 pin J3 2
+nc / at 114.3,99.06 pin J3 3
+nc / at 114.3,142.24 pin J4 2
+nc / at 114.3,144.78 pin J4 3
+nc / at 114.3,193.04 pin J5 13
+net +3V3 class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net +3V3 kind power
+net /A_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_RX_N kind named
+net /A_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_RX_P kind named
+net /A_TXC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_TXC_N kind named
+net /A_TXC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_TXC_P kind named
+net /A_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_TX_N kind named
+net /A_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /A_TX_P kind named
+net /B_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_RX_N kind named
+net /B_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_RX_P kind named
+net /B_TXC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_TXC_N kind named
+net /B_TXC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_TXC_P kind named
+net /B_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_TX_N kind named
+net /B_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /B_TX_P kind named
+net /C_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_RX_N kind named
+net /C_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_RX_P kind named
+net /C_TXC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_TXC_N kind named
+net /C_TXC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_TXC_P kind named
+net /C_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_TX_N kind named
+net /C_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /C_TX_P kind named
+net /DPP_EN class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /DPP_EN kind named
+net /D_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_RX_N kind named
+net /D_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_RX_P kind named
+net /D_TXC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_TXC_N kind named
+net /D_TXC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_TXC_P kind named
+net /D_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_TX_N kind named
+net /D_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /D_TX_P kind named
+net /E_AUX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_AUX_N kind named
+net /E_AUX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_AUX_P kind named
+net /E_MLC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_MLC_N kind named
+net /E_MLC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_MLC_P kind named
+net /E_ML_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_ML_N kind named
+net /E_ML_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /E_ML_P kind named
+net /F_AUXC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_AUXC_N kind named
+net /F_AUXC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_AUXC_P kind named
+net /F_AUX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_AUX_N kind named
+net /F_AUX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_AUX_P kind named
+net /F_MLC_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_MLC_N kind named
+net /F_MLC_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_MLC_P kind named
+net /F_ML_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_ML_N kind named
+net /F_ML_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /F_ML_P kind named
+net /GC_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /GC_RX_N kind named
+net /GC_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /GC_RX_P kind named
+net /GC_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /GC_TX_N kind named
+net /GC_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /GC_TX_P kind named
+net /G_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /G_RX_N kind named
+net /G_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /G_RX_P kind named
+net /G_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /G_TX_N kind named
+net /G_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /G_TX_P kind named
+net /HC_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /HC_RX_N kind named
+net /HC_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /HC_RX_P kind named
+net /HC_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /HC_TX_N kind named
+net /HC_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /HC_TX_P kind named
+net /H_RX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /H_RX_N kind named
+net /H_RX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /H_RX_P kind named
+net /H_TX_N class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /H_TX_N kind named
+net /H_TX_P class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net /H_TX_P kind named
+net GND class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net GND kind power
+net VBUS class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net VBUS kind power
+net unconnected-(J3-D+-Pad3) class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net unconnected-(J3-D+-Pad3) kind unconnected
+net unconnected-(J3-D--Pad2) class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net unconnected-(J3-D--Pad2) kind unconnected
+net unconnected-(J4-D+-Pad3) class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net unconnected-(J4-D+-Pad3) kind unconnected
+net unconnected-(J4-D--Pad2) class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net unconnected-(J4-D--Pad2) kind unconnected
+net unconnected-(J5-CONFIG1-Pad13) class = Default @ sch hs-1_values_by_bus.kicad_sch note "effective net class"
+net unconnected-(J5-CONFIG1-Pad13) kind unconnected
+part C1 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C1 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C1 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C1 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C1 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000013 line 243 at 91.44,31.75 rot 0
+part C1 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C2 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C2 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C2 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C2 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000018 line 253 at 104.14,31.75 rot 0
+part C2 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C3 field Value = 220n @ sch hs-1_values_by_bus.kicad_sch
+part C3 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C3 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C3 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C3 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000047 line 307 at 91.44,64.77 rot 0
+part C3 value = text 220n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C4 field Value = 220n @ sch hs-1_values_by_bus.kicad_sch
+part C4 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C4 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C4 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C4 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000052 line 317 at 104.14,64.77 rot 0
+part C4 value = text 220n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C5 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C5 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C5 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C5 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C5 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000081 line 371 at 76.2,97.79 rot 0
+part C5 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C6 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C6 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C6 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C6 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C6 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000086 line 381 at 88.9,97.79 rot 0
+part C6 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C7 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C7 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C7 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C7 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C7 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000128 line 463 at 76.2,143.51 rot 0
+part C7 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C8 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C8 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C8 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C8 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C8 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000133 line 473 at 88.9,143.51 rot 0
+part C8 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C9 field Value = 1u @ sch hs-1_values_by_bus.kicad_sch
+part C9 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C9 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C9 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C9 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000175 line 555 at 76.2,189.23 rot 0
+part C9 value = text 1u @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C10 field Value = 1u @ sch hs-1_values_by_bus.kicad_sch
+part C10 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C10 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C10 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C10 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C10 lib Device:C sheet / symbol Device:C
+part C10 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000180 line 565 at 88.9,189.23 rot 0
+part C10 value = text 1u @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C11 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C11 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C11 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C11 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C11 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000223 line 653 at 76.2,224.79 rot 0
+part C11 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C12 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C12 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C12 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C12 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C12 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000228 line 663 at 88.9,224.79 rot 0
+part C12 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C13 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C13 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C13 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C13 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C13 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C13 lib Device:C sheet / symbol Device:C
+part C13 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000233 line 673 at 101.6,224.79 rot 0
+part C13 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C14 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C14 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C14 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C14 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C14 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C14 lib Device:C sheet / symbol Device:C
+part C14 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000238 line 683 at 116.84,224.79 rot 0
+part C14 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C15 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C15 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C15 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C15 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C15 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C15 lib Device:C sheet / symbol Device:C
+part C15 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000301 line 811 at 76.2,260.35 rot 0
+part C15 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C16 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C16 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C16 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C16 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C16 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C16 lib Device:C sheet / symbol Device:C
+part C16 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000306 line 821 at 88.9,260.35 rot 0
+part C16 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C17 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C17 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C17 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C17 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C17 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C17 lib Device:C sheet / symbol Device:C
+part C17 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000311 line 831 at 101.6,260.35 rot 0
+part C17 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C18 field Value = 100n @ sch hs-1_values_by_bus.kicad_sch
+part C18 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C18 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C18 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C18 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C18 lib Device:C sheet / symbol Device:C
+part C18 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000316 line 841 at 114.3,260.35 rot 0
+part C18 value = text 100n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C19 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C19 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C19 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C19 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C19 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C19 lib Device:C sheet / symbol Device:C
+part C19 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000345 line 895 at 76.2,293.37 rot 0
+part C19 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C20 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C20 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C20 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C20 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C20 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C20 lib Device:C sheet / symbol Device:C
+part C20 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000350 line 905 at 88.9,293.37 rot 0
+part C20 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C21 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C21 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C21 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C21 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C21 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C21 lib Device:C sheet / symbol Device:C
+part C21 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000355 line 915 at 101.6,293.37 rot 0
+part C21 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part C22 field Value = 10n @ sch hs-1_values_by_bus.kicad_sch
+part C22 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part C22 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part C22 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part C22 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part C22 lib Device:C sheet / symbol Device:C
+part C22 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000360 line 925 at 114.3,293.37 rot 0
+part C22 value = text 10n @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J1 field Value = PCIE_X1 @ sch hs-1_values_by_bus.kicad_sch
+part J1 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J1 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J1 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J1 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J1 lib Connector:PCIE_X1 sheet / symbol Connector:PCIE_X1
+part J1 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000023 line 263 at 139.7,33.02 rot 0
+part J1 value = text PCIE_X1 @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J2 field Value = PCIE_X1 @ sch hs-1_values_by_bus.kicad_sch
+part J2 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J2 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J2 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J2 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J2 lib Connector:PCIE_X1 sheet / symbol Connector:PCIE_X1
+part J2 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000057 line 327 at 139.7,66.04 rot 0
+part J2 value = text PCIE_X1 @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J3 field Value = USB3_B @ sch hs-1_values_by_bus.kicad_sch
+part J3 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J3 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J3 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J3 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J3 lib Connector:USB3_B sheet / symbol Connector:USB3_B
+part J3 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000091 line 391 at 124.46,104.14 rot 0
+part J3 value = text USB3_B @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J4 field Value = USB3_B @ sch hs-1_values_by_bus.kicad_sch
+part J4 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J4 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J4 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J4 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J4 lib Connector:USB3_B sheet / symbol Connector:USB3_B
+part J4 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000138 line 483 at 124.46,149.86 rot 0
+part J4 value = text USB3_B @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J5 field Value = DisplayPort @ sch hs-1_values_by_bus.kicad_sch
+part J5 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J5 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J5 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J5 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J5 lib Connector:DisplayPort sheet / symbol Connector:DisplayPort
+part J5 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000185 line 575 at 124.46,190.5 rot 0
+part J5 value = text DisplayPort @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J6 field Value = DisplayPort @ sch hs-1_values_by_bus.kicad_sch
+part J6 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J6 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J6 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J6 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J6 lib Connector:DisplayPort sheet / symbol Connector:DisplayPort
+part J6 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000263 line 733 at 266.7,226.06 rot 0
+part J6 value = text DisplayPort @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J7 field Value = SATA @ sch hs-1_values_by_bus.kicad_sch
+part J7 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J7 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J7 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J7 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J7 lib Connector_Fixture:SATA_SIGNAL sheet / symbol Connector_Fixture:SATA_SIGNAL
+part J7 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000321 line 851 at 149.86,261.62 rot 0
+part J7 value = text SATA @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part J8 field Value = SATA @ sch hs-1_values_by_bus.kicad_sch
+part J8 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part J8 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part J8 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part J8 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part J8 lib Connector_Fixture:SATA_SIGNAL sheet / symbol Connector_Fixture:SATA_SIGNAL
+part J8 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000365 line 935 at 149.86,294.64 rot 0
+part J8 value = text SATA @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part Q1 field Value = 2N7002 @ sch hs-1_values_by_bus.kicad_sch
+part Q1 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part Q1 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part Q1 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part Q1 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q1 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000243 line 693 at 157.48,223.52 rot 0
+part Q1 value = text 2N7002 @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part Q2 field Value = 2N7002 @ sch hs-1_values_by_bus.kicad_sch
+part Q2 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part Q2 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part Q2 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part Q2 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q2 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000250 line 705 at 205.74,223.52 rot 0
+part Q2 value = text 2N7002 @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part R9 field Value = 1M @ sch hs-1_values_by_bus.kicad_sch
+part R9 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part R9 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part R9 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part R9 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000257 line 717 at 228.6,224.79 rot 0
+part R9 value = text 1M @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part R10 field Value = 100k @ sch hs-1_values_by_bus.kicad_sch
+part R10 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part R10 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part R10 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part R10 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000199 line 599 at 147.32,189.23 rot 0
+part R10 value = text 100k @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part R11 field Value = 100k @ sch hs-1_values_by_bus.kicad_sch
+part R11 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part R11 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part R11 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part R11 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000205 line 615 at 160.02,189.23 rot 0
+part R11 value = text 100k @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part R12 field Value = 100k @ sch hs-1_values_by_bus.kicad_sch
+part R12 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part R12 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part R12 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part R12 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000277 line 757 at 289.56,224.79 rot 0
+part R12 value = text 100k @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part R14 field Value = 100k @ sch hs-1_values_by_bus.kicad_sch
+part R14 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part R14 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part R14 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part R14 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000283 line 773 at 304.8,224.79 rot 0
+part R14 value = text 100k @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U1 field Value = AM6958ATGGHAALYR @ sch hs-1_values_by_bus.kicad_sch
+part U1 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U1 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U1 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U1 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U1 lib Processor_TI:AM6958 sheet / symbol Processor_TI:AM6958
+part U1 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000001 line 221 at 60.96,33.02 rot 0
+part U1 value = text AM6958ATGGHAALYR @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U2 field Value = AM6958ATGGHAALYR @ sch hs-1_values_by_bus.kicad_sch
+part U2 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U2 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U2 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U2 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U2 lib Processor_TI:AM6958 sheet / symbol Processor_TI:AM6958
+part U2 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000035 line 285 at 60.96,66.04 rot 0
+part U2 value = text AM6958ATGGHAALYR @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U3 field Value = USB3_CONTROLLER @ sch hs-1_values_by_bus.kicad_sch
+part U3 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U3 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U3 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U3 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U3 lib Interface_USB:USB3_CONTROLLER sheet / symbol Interface_USB:USB3_CONTROLLER
+part U3 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000069 line 349 at 53.34,99.06 rot 0
+part U3 value = text USB3_CONTROLLER @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U4 field Value = USB3_CONTROLLER @ sch hs-1_values_by_bus.kicad_sch
+part U4 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U4 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U4 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U4 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U4 lib Interface_USB:USB3_CONTROLLER sheet / symbol Interface_USB:USB3_CONTROLLER
+part U4 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000116 line 441 at 53.34,144.78 rot 0
+part U4 value = text USB3_CONTROLLER @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U5 field Value = DP_TX_AUX @ sch hs-1_values_by_bus.kicad_sch
+part U5 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U5 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U5 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U5 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U5 lib Video_Fixture:DP_TX_AUX sheet / symbol Video_Fixture:DP_TX_AUX
+part U5 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000163 line 533 at 53.34,190.5 rot 0
+part U5 value = text DP_TX_AUX @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U6 field Value = DP_TX_AUX @ sch hs-1_values_by_bus.kicad_sch
+part U6 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U6 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U6 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U6 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U6 lib Video_Fixture:DP_TX_AUX sheet / symbol Video_Fixture:DP_TX_AUX
+part U6 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000211 line 631 at 53.34,226.06 rot 0
+part U6 value = text DP_TX_AUX @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U7 field Value = SATA_HOST @ sch hs-1_values_by_bus.kicad_sch
+part U7 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U7 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U7 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U7 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U7 lib Interface_Fixture:SATA_HOST sheet / symbol Interface_Fixture:SATA_HOST
+part U7 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000289 line 789 at 53.34,261.62 rot 0
+part U7 value = text SATA_HOST @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+part U8 field Value = SATA_HOST @ sch hs-1_values_by_bus.kicad_sch
+part U8 flag dnp = no @ sch hs-1_values_by_bus.kicad_sch
+part U8 flag exclude_from_sim = no @ sch hs-1_values_by_bus.kicad_sch
+part U8 flag in_bom = yes @ sch hs-1_values_by_bus.kicad_sch
+part U8 flag on_board = yes @ sch hs-1_values_by_bus.kicad_sch
+part U8 lib Interface_Fixture:SATA_HOST sheet / symbol Interface_Fixture:SATA_HOST
+part U8 unit 1 sheet / uuid 78896e6d-0000-4000-8000-000000000333 line 873 at 53.34,294.64 rot 0
+part U8 value = text SATA_HOST @ sch hs-1_values_by_bus.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /A_TX_P
+pin C1 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C1 2 name "" unit 1 net /A_TXC_P
+pin C1 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C2 1 name "" unit 1 net /A_TX_N
+pin C2 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C2 2 name "" unit 1 net /A_TXC_N
+pin C2 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C3 1 name "" unit 1 net /B_TX_P
+pin C3 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C3 2 name "" unit 1 net /B_TXC_P
+pin C3 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C4 1 name "" unit 1 net /B_TX_N
+pin C4 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C4 2 name "" unit 1 net /B_TXC_N
+pin C4 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C5 1 name "" unit 1 net /C_TX_P
+pin C5 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C5 2 name "" unit 1 net /C_TXC_P
+pin C5 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C6 1 name "" unit 1 net /C_TX_N
+pin C6 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C6 2 name "" unit 1 net /C_TXC_N
+pin C6 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C7 1 name "" unit 1 net /D_TX_P
+pin C7 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C7 2 name "" unit 1 net /D_TXC_P
+pin C7 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C8 1 name "" unit 1 net /D_TX_N
+pin C8 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C8 2 name "" unit 1 net /D_TXC_N
+pin C8 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C9 1 name "" unit 1 net /E_ML_P
+pin C9 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C9 2 name "" unit 1 net /E_MLC_P
+pin C9 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C10 1 name "" unit 1 net /E_ML_N
+pin C10 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C10 2 name "" unit 1 net /E_MLC_N
+pin C10 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C11 1 name "" unit 1 net /F_ML_P
+pin C11 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C11 2 name "" unit 1 net /F_MLC_P
+pin C11 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C12 1 name "" unit 1 net /F_ML_N
+pin C12 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C12 2 name "" unit 1 net /F_MLC_N
+pin C12 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C13 1 name "" unit 1 net /F_AUX_P
+pin C13 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C13 2 name "" unit 1 net /F_AUXC_P
+pin C13 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C14 1 name "" unit 1 net /F_AUX_N
+pin C14 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C14 2 name "" unit 1 net /F_AUXC_N
+pin C14 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C15 1 name "" unit 1 net /G_TX_P
+pin C15 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C15 2 name "" unit 1 net /GC_TX_P
+pin C15 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C16 1 name "" unit 1 net /G_TX_N
+pin C16 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C16 2 name "" unit 1 net /GC_TX_N
+pin C16 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C17 1 name "" unit 1 net /G_RX_P
+pin C17 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C17 2 name "" unit 1 net /GC_RX_P
+pin C17 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C18 1 name "" unit 1 net /G_RX_N
+pin C18 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C18 2 name "" unit 1 net /GC_RX_N
+pin C18 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C19 1 name "" unit 1 net /H_TX_P
+pin C19 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C19 2 name "" unit 1 net /HC_TX_P
+pin C19 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C20 1 name "" unit 1 net /H_TX_N
+pin C20 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C20 2 name "" unit 1 net /HC_TX_N
+pin C20 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C21 1 name "" unit 1 net /H_RX_P
+pin C21 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C21 2 name "" unit 1 net /HC_RX_P
+pin C21 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C22 1 name "" unit 1 net /H_RX_N
+pin C22 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin C22 2 name "" unit 1 net /HC_RX_N
+pin C22 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J1 1 name PETp0 unit 1 net /A_TXC_P
+pin J1 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J1 2 name PETn0 unit 1 net /A_TXC_N
+pin J1 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J1 3 name PERp0 unit 1 net /A_RX_P
+pin J1 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J1 4 name PERn0 unit 1 net /A_RX_N
+pin J1 4 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J1 5 name GND unit 1 net GND
+pin J1 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J2 1 name PETp0 unit 1 net /B_TXC_P
+pin J2 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J2 2 name PETn0 unit 1 net /B_TXC_N
+pin J2 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J2 3 name PERp0 unit 1 net /B_RX_P
+pin J2 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J2 4 name PERn0 unit 1 net /B_RX_N
+pin J2 4 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J2 5 name GND unit 1 net GND
+pin J2 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 1 name VBUS unit 1 net VBUS
+pin J3 1 type = power_out @ sch hs-1_values_by_bus.kicad_sch
+pin J3 2 name D- unit 1 nc net unconnected-(J3-D--Pad2)
+pin J3 2 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin J3 3 name D+ unit 1 nc net unconnected-(J3-D+-Pad3)
+pin J3 3 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin J3 4 name GND unit 1 net GND
+pin J3 4 type = power_out @ sch hs-1_values_by_bus.kicad_sch
+pin J3 5 name SSTX- unit 1 net /C_TXC_N
+pin J3 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 6 name SSTX+ unit 1 net /C_TXC_P
+pin J3 6 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 7 name DRAIN unit 1 net GND
+pin J3 7 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 8 name SSRX- unit 1 net /C_RX_N
+pin J3 8 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 9 name SSRX+ unit 1 net /C_RX_P
+pin J3 9 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J3 10 name SHIELD unit 1 net GND
+pin J3 10 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 1 name VBUS unit 1 net VBUS
+pin J4 1 type = power_out @ sch hs-1_values_by_bus.kicad_sch
+pin J4 2 name D- unit 1 nc net unconnected-(J4-D--Pad2)
+pin J4 2 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin J4 3 name D+ unit 1 nc net unconnected-(J4-D+-Pad3)
+pin J4 3 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin J4 4 name GND unit 1 net GND
+pin J4 4 type = power_out @ sch hs-1_values_by_bus.kicad_sch
+pin J4 5 name SSTX- unit 1 net /D_TXC_N
+pin J4 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 6 name SSTX+ unit 1 net /D_TXC_P
+pin J4 6 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 7 name DRAIN unit 1 net GND
+pin J4 7 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 8 name SSRX- unit 1 net /D_RX_N
+pin J4 8 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 9 name SSRX+ unit 1 net /D_RX_P
+pin J4 9 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J4 10 name SHIELD unit 1 net GND
+pin J4 10 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 1 name ML_LANE0+ unit 1 net /E_MLC_P
+pin J5 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 2 name GND unit 1 net GND
+pin J5 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 3 name ML_LANE0- unit 1 net /E_MLC_N
+pin J5 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 13 name CONFIG1 unit 1 nc net unconnected-(J5-CONFIG1-Pad13)
+pin J5 13 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 15 name AUX_CH+ unit 1 net /E_AUX_P
+pin J5 15 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J5 17 name AUX_CH- unit 1 net /E_AUX_N
+pin J5 17 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 1 name ML_LANE0+ unit 1 net /F_MLC_P
+pin J6 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 2 name GND unit 1 net GND
+pin J6 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 3 name ML_LANE0- unit 1 net /F_MLC_N
+pin J6 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 13 name CONFIG1 unit 1 net /DPP_EN
+pin J6 13 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 15 name AUX_CH+ unit 1 net /F_AUXC_P
+pin J6 15 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J6 17 name AUX_CH- unit 1 net /F_AUXC_N
+pin J6 17 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J7 1 name GND unit 1 net GND
+pin J7 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J7 2 name SATA_TX+ unit 1 net /GC_TX_P
+pin J7 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J7 3 name SATA_TX- unit 1 net /GC_TX_N
+pin J7 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J7 5 name SATA_RX- unit 1 net /GC_RX_N
+pin J7 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J7 6 name SATA_RX+ unit 1 net /GC_RX_P
+pin J7 6 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J8 1 name GND unit 1 net GND
+pin J8 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J8 2 name SATA_TX+ unit 1 net /HC_TX_P
+pin J8 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J8 3 name SATA_TX- unit 1 net /HC_TX_N
+pin J8 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J8 5 name SATA_RX- unit 1 net /HC_RX_N
+pin J8 5 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin J8 6 name SATA_RX+ unit 1 net /HC_RX_P
+pin J8 6 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin Q1 1 name G unit 1 net /DPP_EN
+pin Q1 1 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin Q1 2 name S unit 1 net /F_AUX_P
+pin Q1 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin Q1 3 name D unit 1 net /F_AUXC_P
+pin Q1 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin Q2 1 name G unit 1 net /DPP_EN
+pin Q2 1 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin Q2 2 name S unit 1 net /F_AUX_N
+pin Q2 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin Q2 3 name D unit 1 net /F_AUXC_N
+pin Q2 3 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R9 1 name "" unit 1 net /DPP_EN
+pin R9 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R9 2 name "" unit 1 net GND
+pin R9 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R10 1 name "" unit 1 net /E_AUX_P
+pin R10 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R10 2 name "" unit 1 net GND
+pin R10 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R11 1 name "" unit 1 net +3V3
+pin R11 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R11 2 name "" unit 1 net /E_AUX_N
+pin R11 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R12 1 name "" unit 1 net /F_AUXC_P
+pin R12 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R14 1 name "" unit 1 net +3V3
+pin R14 1 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin R14 2 name "" unit 1 net /F_AUXC_N
+pin R14 2 type = passive @ sch hs-1_values_by_bus.kicad_sch
+pin U1 A1 name VSS unit 1 net GND
+pin U1 A1 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U1 AP9 name SERDES0_RX0_P/PCIE1_RXP0 unit 1 net /A_RX_P
+pin U1 AP9 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U1 AR9 name SERDES0_RX0_N/PCIE1_RXN0 unit 1 net /A_RX_N
+pin U1 AR9 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U1 AT8 name SERDES0_TX0_P/PCIE1_TXP0 unit 1 net /A_TX_P
+pin U1 AT8 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U1 AU8 name SERDES0_TX0_N/PCIE1_TXN0 unit 1 net /A_TX_N
+pin U1 AU8 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U2 A1 name VSS unit 1 net GND
+pin U2 A1 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U2 AP9 name SERDES0_RX0_P/PCIE1_RXP0 unit 1 net /B_RX_P
+pin U2 AP9 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U2 AR9 name SERDES0_RX0_N/PCIE1_RXN0 unit 1 net /B_RX_N
+pin U2 AR9 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U2 AT8 name SERDES0_TX0_P/PCIE1_TXP0 unit 1 net /B_TX_P
+pin U2 AT8 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U2 AU8 name SERDES0_TX0_N/PCIE1_TXN0 unit 1 net /B_TX_N
+pin U2 AU8 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U3 1 name SSTXP unit 1 net /C_TX_P
+pin U3 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U3 2 name SSTXN unit 1 net /C_TX_N
+pin U3 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U3 3 name SSRXP unit 1 net /C_RX_P
+pin U3 3 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U3 4 name SSRXN unit 1 net /C_RX_N
+pin U3 4 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U3 5 name GND unit 1 net GND
+pin U3 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U4 1 name SSTXP unit 1 net /D_TX_P
+pin U4 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U4 2 name SSTXN unit 1 net /D_TX_N
+pin U4 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U4 3 name SSRXP unit 1 net /D_RX_P
+pin U4 3 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U4 4 name SSRXN unit 1 net /D_RX_N
+pin U4 4 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U4 5 name GND unit 1 net GND
+pin U4 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U5 1 name DP_ML0_P unit 1 net /E_ML_P
+pin U5 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U5 2 name DP_ML0_N unit 1 net /E_ML_N
+pin U5 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U5 3 name DP_AUX_P unit 1 net /E_AUX_P
+pin U5 3 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin U5 4 name DP_AUX_N unit 1 net /E_AUX_N
+pin U5 4 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin U5 5 name GND unit 1 net GND
+pin U5 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U6 1 name DP_ML0_P unit 1 net /F_ML_P
+pin U6 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U6 2 name DP_ML0_N unit 1 net /F_ML_N
+pin U6 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U6 3 name DP_AUX_P unit 1 net /F_AUX_P
+pin U6 3 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin U6 4 name DP_AUX_N unit 1 net /F_AUX_N
+pin U6 4 type = bidirectional @ sch hs-1_values_by_bus.kicad_sch
+pin U6 5 name GND unit 1 net GND
+pin U6 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U7 1 name SATA_TXP unit 1 net /G_TX_P
+pin U7 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U7 2 name SATA_TXN unit 1 net /G_TX_N
+pin U7 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U7 3 name SATA_RXP unit 1 net /G_RX_P
+pin U7 3 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U7 4 name SATA_RXN unit 1 net /G_RX_N
+pin U7 4 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U7 5 name GND unit 1 net GND
+pin U7 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+pin U8 1 name SATA_TXP unit 1 net /H_TX_P
+pin U8 1 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U8 2 name SATA_TXN unit 1 net /H_TX_N
+pin U8 2 type = output @ sch hs-1_values_by_bus.kicad_sch
+pin U8 3 name SATA_RXP unit 1 net /H_RX_P
+pin U8 3 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U8 4 name SATA_RXN unit 1 net /H_RX_N
+pin U8 4 type = input @ sch hs-1_values_by_bus.kicad_sch
+pin U8 5 name GND unit 1 net GND
+pin U8 5 type = power_in @ sch hs-1_values_by_bus.kicad_sch
+sheet / name "" file hs-1_values_by_bus.kicad_sch uuid /
+source file hs-1_values_by_bus.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:DisplayPort description "DisplayPort connector, some of its contacts"
+symbol Connector:DisplayPort field Description "DisplayPort connector, some of its contacts"
+symbol Connector:DisplayPort field Reference J
+symbol Connector:DisplayPort field Value DisplayPort
+symbol Connector:DisplayPort hash 2536dcd9c66a9d08
+symbol Connector:DisplayPort pin 1 unit 1 body 1 name ML_LANE0+ type passive style line
+symbol Connector:DisplayPort pin 2 unit 1 body 1 name GND type passive style line
+symbol Connector:DisplayPort pin 3 unit 1 body 1 name ML_LANE0- type passive style line
+symbol Connector:DisplayPort pin 13 unit 1 body 1 name CONFIG1 type passive style line
+symbol Connector:DisplayPort pin 15 unit 1 body 1 name AUX_CH+ type passive style line
+symbol Connector:DisplayPort pin 17 unit 1 body 1 name AUX_CH- type passive style line
+symbol Connector:DisplayPort units 1
+symbol Connector:PCIE_X1 description "PCI Express x1 slot, some of its contacts"
+symbol Connector:PCIE_X1 field Description "PCI Express x1 slot, some of its contacts"
+symbol Connector:PCIE_X1 field Reference J
+symbol Connector:PCIE_X1 field Value PCIE_X1
+symbol Connector:PCIE_X1 hash 38ed1a36e2faea9d
+symbol Connector:PCIE_X1 pin 1 unit 1 body 1 name PETp0 type passive style line
+symbol Connector:PCIE_X1 pin 2 unit 1 body 1 name PETn0 type passive style line
+symbol Connector:PCIE_X1 pin 3 unit 1 body 1 name PERp0 type passive style line
+symbol Connector:PCIE_X1 pin 4 unit 1 body 1 name PERn0 type passive style line
+symbol Connector:PCIE_X1 pin 5 unit 1 body 1 name GND type passive style line
+symbol Connector:PCIE_X1 units 1
+symbol Connector:USB3_B description "USB 3.0 B connector"
+symbol Connector:USB3_B field Description "USB 3.0 B connector"
+symbol Connector:USB3_B field Reference J
+symbol Connector:USB3_B field Value USB3_B
+symbol Connector:USB3_B hash 9542f4ea5d139242
+symbol Connector:USB3_B pin 1 unit 1 body 1 name VBUS type power_out style line
+symbol Connector:USB3_B pin 2 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB3_B pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB3_B pin 4 unit 1 body 1 name GND type power_out style line
+symbol Connector:USB3_B pin 5 unit 1 body 1 name SSTX- type passive style line
+symbol Connector:USB3_B pin 6 unit 1 body 1 name SSTX+ type passive style line
+symbol Connector:USB3_B pin 7 unit 1 body 1 name DRAIN type passive style line
+symbol Connector:USB3_B pin 8 unit 1 body 1 name SSRX- type passive style line
+symbol Connector:USB3_B pin 9 unit 1 body 1 name SSRX+ type passive style line
+symbol Connector:USB3_B pin 10 unit 1 body 1 name SHIELD type passive style line
+symbol Connector:USB3_B units 1
+symbol Connector_Fixture:SATA_SIGNAL description "SATA connector, signal segment"
+symbol Connector_Fixture:SATA_SIGNAL field Description "SATA connector, signal segment"
+symbol Connector_Fixture:SATA_SIGNAL field Reference J
+symbol Connector_Fixture:SATA_SIGNAL field Value SATA_SIGNAL
+symbol Connector_Fixture:SATA_SIGNAL hash 8fecf4fe8429c81f
+symbol Connector_Fixture:SATA_SIGNAL pin 1 unit 1 body 1 name GND type passive style line
+symbol Connector_Fixture:SATA_SIGNAL pin 2 unit 1 body 1 name SATA_TX+ type passive style line
+symbol Connector_Fixture:SATA_SIGNAL pin 3 unit 1 body 1 name SATA_TX- type passive style line
+symbol Connector_Fixture:SATA_SIGNAL pin 5 unit 1 body 1 name SATA_RX- type passive style line
+symbol Connector_Fixture:SATA_SIGNAL pin 6 unit 1 body 1 name SATA_RX+ type passive style line
+symbol Connector_Fixture:SATA_SIGNAL units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 89e1c0d8337611e2
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Fixture:SATA_HOST description "SATA host controller"
+symbol Interface_Fixture:SATA_HOST field Description "SATA host controller"
+symbol Interface_Fixture:SATA_HOST field Reference U
+symbol Interface_Fixture:SATA_HOST field Value SATA_HOST
+symbol Interface_Fixture:SATA_HOST hash 347b0ea8baf2502c
+symbol Interface_Fixture:SATA_HOST pin 1 unit 1 body 1 name SATA_TXP type output style line
+symbol Interface_Fixture:SATA_HOST pin 2 unit 1 body 1 name SATA_TXN type output style line
+symbol Interface_Fixture:SATA_HOST pin 3 unit 1 body 1 name SATA_RXP type input style line
+symbol Interface_Fixture:SATA_HOST pin 4 unit 1 body 1 name SATA_RXN type input style line
+symbol Interface_Fixture:SATA_HOST pin 5 unit 1 body 1 name GND type power_in style line
+symbol Interface_Fixture:SATA_HOST units 1
+symbol Interface_USB:USB3_CONTROLLER description "USB 3.0 device controller"
+symbol Interface_USB:USB3_CONTROLLER field Description "USB 3.0 device controller"
+symbol Interface_USB:USB3_CONTROLLER field Reference U
+symbol Interface_USB:USB3_CONTROLLER field Value USB3_CONTROLLER
+symbol Interface_USB:USB3_CONTROLLER hash 7d2afe9c69ebbfd1
+symbol Interface_USB:USB3_CONTROLLER pin 1 unit 1 body 1 name SSTXP type output style line
+symbol Interface_USB:USB3_CONTROLLER pin 2 unit 1 body 1 name SSTXN type output style line
+symbol Interface_USB:USB3_CONTROLLER pin 3 unit 1 body 1 name SSRXP type input style line
+symbol Interface_USB:USB3_CONTROLLER pin 4 unit 1 body 1 name SSRXN type input style line
+symbol Interface_USB:USB3_CONTROLLER pin 5 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB3_CONTROLLER units 1
+symbol Processor_TI:AM6958 description "Arm processor, one PCIe lane of it"
+symbol Processor_TI:AM6958 field Description "Arm processor, one PCIe lane of it"
+symbol Processor_TI:AM6958 field Reference U
+symbol Processor_TI:AM6958 field Value AM6958
+symbol Processor_TI:AM6958 hash 8994aa939eb2777b
+symbol Processor_TI:AM6958 pin A1 unit 1 body 1 name VSS type power_in style line
+symbol Processor_TI:AM6958 pin AP9 unit 1 body 1 name SERDES0_RX0_P/PCIE1_RXP0 type input style line
+symbol Processor_TI:AM6958 pin AR9 unit 1 body 1 name SERDES0_RX0_N/PCIE1_RXN0 type input style line
+symbol Processor_TI:AM6958 pin AT8 unit 1 body 1 name SERDES0_TX0_P/PCIE1_TXP0 type output style line
+symbol Processor_TI:AM6958 pin AU8 unit 1 body 1 name SERDES0_TX0_N/PCIE1_TXN0 type output style line
+symbol Processor_TI:AM6958 units 1
+symbol Transistor_FET:2N7002 description "N-Channel MOSFET, SOT-23"
+symbol Transistor_FET:2N7002 field Description "N-Channel MOSFET, SOT-23"
+symbol Transistor_FET:2N7002 field Reference Q
+symbol Transistor_FET:2N7002 field Value 2N7002
+symbol Transistor_FET:2N7002 hash 75bfc51c81fefddf
+symbol Transistor_FET:2N7002 pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:2N7002 pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:2N7002 pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:2N7002 units 1
+symbol Video_Fixture:DP_TX_AUX description "DisplayPort source"
+symbol Video_Fixture:DP_TX_AUX field Description "DisplayPort source"
+symbol Video_Fixture:DP_TX_AUX field Reference U
+symbol Video_Fixture:DP_TX_AUX field Value DP_TX_AUX
+symbol Video_Fixture:DP_TX_AUX hash a116eedaeaf455f1
+symbol Video_Fixture:DP_TX_AUX pin 1 unit 1 body 1 name DP_ML0_P type output style line
+symbol Video_Fixture:DP_TX_AUX pin 2 unit 1 body 1 name DP_ML0_N type output style line
+symbol Video_Fixture:DP_TX_AUX pin 3 unit 1 body 1 name DP_AUX_P type bidirectional style line
+symbol Video_Fixture:DP_TX_AUX pin 4 unit 1 body 1 name DP_AUX_N type bidirectional style line
+symbol Video_Fixture:DP_TX_AUX pin 5 unit 1 body 1 name GND type power_in style line
+symbol Video_Fixture:DP_TX_AUX units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+symbol power:VBUS description "Power symbol"
+symbol power:VBUS field Description "Power symbol"
+symbol power:VBUS field Reference "#PWR"
+symbol power:VBUS field Value VBUS
+symbol power:VBUS hash 1eb2fd76f8df490e
+symbol power:VBUS pin 1 unit 1 body 1 name VBUS type power_in style line
+symbol power:VBUS units 1 power global

@@ -10,7 +10,7 @@ use erc_analysis::passive_tech::Stated;
 use erc_model::layout::{Layout, Pad};
 use erc_model::passive::PassiveParam;
 use erc_model::{PartClass, PartId, Provenance};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Pas32;
 
@@ -37,7 +37,7 @@ static META: CheckMeta = CheckMeta {
             name: "unshielded",
             default: 10.0,
             unit: "mm",
-            doc: "how far an unshielded inductor stays from a sensitive part, from pad edge to pad edge",
+            doc: "how far an unshielded inductor stays from a sensitive part or another unshielded inductor, from pad edge to pad edge",
             choices: &[],
         },
         Param {
@@ -60,6 +60,15 @@ const MAGNETIC: &[&str] = &[
     "reed",
     "compass",
 ];
+
+/// The words that, next to `audio`, name a part with an audio input of low level
+const AUDIO_INPUTS: &[&str] = &["codec", "adc", "preamplifier", "preamp"];
+
+/// The words that make an `input` beside `audio` the one of a power amplifier (`class-D`), which has no low level
+const POWER_AMPLIFIER: &[&str] = &["power", "speaker", "loudspeaker", "class"];
+
+/// How far two axes may be from parallel, degrees: nearer to a right angle the fields hardly couple
+const PARALLEL: f64 = 45.0;
 
 /// How open an inductor's magnetic circuit is, by the words of its shielding
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -124,9 +133,12 @@ fn by_kind(cx: &Ctx, part: PartId) -> Option<&'static str> {
     if class == PartClass::Crystal {
         return Some("crystal");
     }
+    if class == PartClass::Opamp && cx.config().intent.audio == Some(true) {
+        return Some("audio amplifier");
+    }
     let judged = matches!(
         class,
-        PartClass::Ic | PartClass::Unknown | PartClass::Switch { .. }
+        PartClass::Ic | PartClass::Opamp | PartClass::Unknown | PartClass::Switch { .. }
     );
     if !judged {
         return None;
@@ -146,9 +158,18 @@ fn by_kind(cx: &Ctx, part: PartId) -> Option<&'static str> {
         Some("magnetic sensor")
     } else if words.contains("microphone") {
         Some("microphone")
+    } else if is_audio_input(&words) {
+        Some("audio input")
     } else {
         None
     }
+}
+
+/// Whether the words of a description, in lower case, name a part with an audio input of low level
+fn is_audio_input(words: &BTreeSet<String>) -> bool {
+    let any = |of: &[&str]| of.iter().any(|w| words.contains(*w));
+    words.contains("audio")
+        && (any(AUDIO_INPUTS) || (words.contains("input") && !any(POWER_AMPLIFIER)))
 }
 
 fn pads_of(layout: &Layout, part: PartId) -> Vec<&Pad> {
@@ -165,6 +186,78 @@ fn gap(layout: &Layout, a: PartId, b: PartId) -> f64 {
         .iter()
         .flat_map(|x| others.iter().map(|y| pads_gap(x, y)))
         .fold(f64::INFINITY, f64::min)
+}
+
+/// The direction of the line through the two pads of an inductor, degrees from 0 to 180; `None` for another number of
+/// pads
+fn axis(layout: &Layout, part: PartId) -> Option<f64> {
+    let pads = pads_of(layout, part);
+    let [a, b] = pads[..] else {
+        return None;
+    };
+    let (x, y) = ((b.at.x - a.at.x) as f64, (b.at.y - a.at.y) as f64);
+    (x != 0.0 || y != 0.0).then(|| y.atan2(x).to_degrees().rem_euclid(180.0))
+}
+
+fn parallel(a: f64, b: f64) -> bool {
+    let apart = (a - b).abs();
+    apart.min(180.0 - apart) < PARALLEL
+}
+
+/// The unshielded inductors of two converters, side by side with parallel axes: each couples its ripple into the other
+fn neighbours(
+    cx: &Ctx,
+    layout: &Layout,
+    inductors: &BTreeMap<PartId, Option<PartId>>,
+) -> Vec<Finding> {
+    let b = cx.board();
+    let u = cx.units();
+    let distance = cx.param(&META, "unshielded") * NM_PER_MM;
+    let open: Vec<(PartId, PartId, &Stated, f64)> = inductors
+        .iter()
+        .filter_map(|(part, converter)| {
+            let (shield, stated) = open_circuit(cx, *part)?;
+            let axis = axis(layout, *part)?;
+            (shield == Shield::None).then_some((*part, (*converter)?, stated, axis))
+        })
+        .collect();
+    let mut out = Vec::new();
+    for (i, one) in open.iter().enumerate() {
+        for two in &open[i + 1..] {
+            let apart = gap(layout, one.0, two.0);
+            if one.1 == two.1 || apart >= distance || !parallel(one.3, two.3) {
+                continue;
+            }
+            let [first, second] = [one.0, two.0].map(|p| &b.part(p).designator);
+            out.push(
+                cx.finding(&META)
+                    .parts([one.0, two.0])
+                    .related_parts([one.1, two.1])
+                    .message(format!(
+                        "the unshielded power inductors {first} and {second} of two converters are {} apart with parallel axes: each couples its ripple into the other",
+                        u.len((apart / 1e5).round() as i64 * 100_000)
+                    ))
+                    .fact(format!("{first} shielding"), Shield::None.name(), one.2.fact.source.clone())
+                    .fact(format!("{second} shielding"), Shield::None.name(), two.2.fact.source.clone())
+                    .fact(
+                        "positions",
+                        "pad edge to pad edge",
+                        Provenance::Board {
+                            file: layout.file.clone(),
+                        },
+                    )
+                    .fact(
+                        "distance",
+                        format!("at least {}", u.len(distance.round() as i64)),
+                        cx.param_source(&META, "unshielded"),
+                    )
+                    .fix("a shielded or moulded inductor, one of the two turned by 90 degrees, or more distance")
+                    .candidate()
+                    .build(),
+            );
+        }
+    }
+    out
 }
 
 fn judge(
@@ -237,21 +330,24 @@ impl Check for Pas32 {
     }
 
     /// The inductors of switching converters with an order code that is stated to be unshielded or semi-shielded, each
-    /// with the crystals, magnetic sensors, microphones and measured shunts nearer than the distance for its shielding
+    /// with the crystals, magnetic sensors, microphones, audio inputs and measured shunts nearer than the distance for
+    /// its shielding. Two unshielded ones side by side are a candidate.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
-        let inductors: BTreeSet<PartId> = cx
+        let inductors: BTreeMap<PartId, Option<PartId>> = cx
             .passive_roles()
             .with_role(PassiveRole::PowerInductor)
-            .map(|(part, _)| part)
+            .map(|(part, role)| (part, role.value.part))
             .collect();
         let sensitive = sensitive(cx);
-        inductors
-            .into_iter()
-            .filter_map(|part| judge(cx, layout, &sensitive, part))
-            .collect()
+        let mut out: Vec<Finding> = inductors
+            .keys()
+            .filter_map(|part| judge(cx, layout, &sensitive, *part))
+            .collect();
+        out.extend(neighbours(cx, layout, &inductors));
+        out
     }
 }
 
@@ -259,11 +355,36 @@ inventory::submit!(Registered(&Pas32));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn audio_inputs_of_low_level() {
+        let is_input = |text: &str| {
+            let words = text.split(' ').map(str::to_owned).collect();
+            super::is_audio_input(&words)
+        };
+        assert!(is_input("stereo audio codec with speaker driver"));
+        assert!(is_input("audio input selector"));
+        assert!(!is_input("class d audio amplifier with differential input"));
+        assert!(!is_input("audio power amplifier analog input"));
+        assert!(!is_input("audio dac"));
+    }
+
     // L1 (unshielded) 6 mm from the crystal Y1. L2 (semi-shielded) 3 mm from the Hall sensor U5. Right: L3 (shielded) 3 mm
     // from the crystal Y2, L4 (semi-shielded) 8 mm from the crystal Y3
     #[test]
     fn open_inductors_near_sensitive_parts() {
         let found = crate::testing::fingerprints(&super::Pas32, "pas-32_stray_fields");
         assert_eq!(found, ["PAS-32:part L1", "PAS-32:part L2"], "{found:?}");
+    }
+
+    // L1 and L2 (unshielded, of two converters) lie parallel 4 mm apart, and L1 is 6 mm from the audio codec U9. Right:
+    // L3 and L4 (at a right angle), L5 and L6 (L6 is shielded)
+    #[test]
+    fn open_inductors_side_by_side() {
+        let found = crate::testing::fingerprints(&super::Pas32, "pas-32_inductor_pairs");
+        assert_eq!(
+            found,
+            ["PAS-32:part L1", "PAS-32:part L1|part L2"],
+            "{found:?}"
+        );
     }
 }

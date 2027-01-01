@@ -47,27 +47,27 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    USB-6 #vzbk    USB host port J1 has only 10 µF (C1) on VBUS, less than 120 µF: a device's own 10 µF charges from it at attach and VBUS droops
+  warning    USB-6 #vzbk    USB host port J1 has only 10 µF (C1) on its supply, less than 120 µF: a device's own 10 µF charges from it at attach and the voltage droops
                             net /VBUS_1, part J1
                             related: part C1
                             C1 = 10 µF (sch usb-6_host_bulk.kicad_sch)
                             bulk_min = 120 µF (derived USB-6 default)
                             fix: 120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch
-  warning    USB-6 #q3n     USB host ports J2 and J3 share a supply and have only 57 µF (C2 and C3) on VBUS together, less than 120 µF: a device's own 10 µF charges from it at attach and VBUS droops
+  warning    USB-6 #q3n     USB host ports J2 and J3 share a supply and have only 57 µF (C2 and C3) on it together, less than 120 µF: a device's own 10 µF charges from it at attach and the voltage droops
                             net /VBUS_2, net /VBUS_3, part J2, part J3
                             related: part C2, part C3
                             C2 = 47 µF (sch usb-6_host_bulk.kicad_sch)
                             C3 = 10 µF (sch usb-6_host_bulk.kicad_sch)
                             bulk_min = 120 µF (derived USB-6 default)
                             fix: 120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch
-  warning    USB-6 #q6d     USB host port J7 has only 20 µF (C7 and C71) on VBUS, less than 120 µF: a device's own 10 µF charges from it at attach and VBUS droops
+  warning    USB-6 #q6d     USB host port J7 has only 20 µF (C7 and C71) on its supply, less than 120 µF: a device's own 10 µF charges from it at attach and the voltage droops
                             net /VBUS_7, part J7
                             related: part C7, part C71
                             C7 = 10 µF (sch usb-6_host_bulk.kicad_sch)
                             C71 = 10 µF (sch usb-6_host_bulk.kicad_sch)
                             bulk_min = 120 µF (derived USB-6 default)
                             fix: 120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch
-  warning    USB-6 #z2f     USB host port J9 has only 5.7 µF (C9 and C91) on VBUS, less than 10 µF: a device's own 10 µF charges from it at attach and VBUS droops
+  warning    USB-6 #z2f     USB host port J9 has only 5.7 µF (C9 and C91) on its supply, less than 10 µF: a device's own 10 µF charges from it at attach and the voltage droops
                             net /VBUS_9, part J9
                             related: part C9, part C91, part U91
                             C9 = 1 µF (sch usb-6_host_bulk.kicad_sch)
@@ -76,6 +76,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 µF or more on the supply of the port, in front of its VBUS switch
 ```
 
-USB-6 also fires on the test schematics of other checks: `usb-14_hub_power_modes`.
+USB-6 also fires on the test schematics of other checks: `usb-14_hub_port_power`, `usb-14_hub_power_modes`.
 
 <!-- berc:generated-end -->

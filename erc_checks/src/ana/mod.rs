@@ -23,6 +23,7 @@ pub(crate) mod ana_23_taps;
 mod ana_24;
 mod ana_25;
 mod ana_26;
+mod ana_27;
 mod ana_3;
 mod ana_4;
 mod ana_5;

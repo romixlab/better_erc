@@ -1,0 +1,29 @@
+[docs]
+IMX93CEC = "NXP i.MX 93 Applications Processors Data Sheet for Commercial Products, IMX93CEC, Rev. 8, 23 July 2026"
+IMX93HDG = "NXP i.MX 93 Hardware Design Guide, IMX93HDG, Rev. 1, 24 April 2023"
+
+[[part]]
+name = "i.MX 93"
+match = ["MIMX93*"]
+class = "SoC"
+
+[[part.pin]]
+names = ["POR_B"]
+restart = "processor_reset"
+reset = "high_z"
+doc = "IMX93CEC p. 93, no internal pull p. 12; IMX93HDG table 6 p. 7: a reset button belongs to PMIC_RST_B of the PMIC"
+
+[[part.pin]]
+names = ["WDOG_ANY"]
+restart = "watchdog_output"
+doc = "IMX93CEC p. 95; IMX93HDG table 6 p. 7: to the PMIC or a reset IC"
+
+[[part.pin]]
+names = ["SD3_CLK"]
+flash_port = { port = "FLEXSPI1_A", line = "clock" }
+doc = "IMX93CEC table 94 p. 82"
+
+[[part.pin]]
+names = ["SD1_STROBE"]
+flash_port = { port = "FLEXSPI1_A", line = "strobe" }
+doc = "IMX93CEC table 94 p. 81"

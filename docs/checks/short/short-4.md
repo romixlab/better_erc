@@ -18,7 +18,7 @@
 
 **Example.** A divider for an ADC drawn as 100k / 10k, entered as `100k` and `10` (the `k` lost): 33 mA through the lower resistor, still a working rail, and the ADC reads 0.
 
-**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above a resistor's rating. The rating is the lowest one of its order codes, its `Power` field or its value (`1/4W`). Without any, the check assumes what a usual thick-film resistor of the case size takes (0.125 W in an 0603, 0.25 W in a 1206) and marks the finding as an estimate. In a chain, the power is judged only where nothing else carries current between its resistors. The power of a resistor that [RATE-2](../rate/rate-2.md) reports by the parts snapshot is left to that check.
+**How to check.** Sum the resistance along chains from each rail to each ground (`NET-2`, `IMP-6`); report currents above a project threshold and dissipation above a resistor's rating. The rating is the lowest one of its order codes, its `Power` field or its value (`1/4W`). Without any, the check assumes what a usual thick-film resistor of the case size takes (0.125 W in an 0603 up to 1 kΩ and 0.1 W above, 0.25 W in a 1206) and marks the finding as an estimate. In a chain, the power is judged only where nothing else carries current between its resistors. The power of a resistor that [RATE-2](../rate/rate-2.md) reports by the parts snapshot is left to that check.
 
 **Fix.** Correct the value or the wiring; if a real load is meant, size it.
 
@@ -87,6 +87,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             path resistance = 2 kΩ (derived the Value fields along the path, in series)
                             rail voltage = 24 V (derived voltage from the net name)
                             R9 rated power = 250 mW (sch short-4_power_rating.kicad_sch)
+                            fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
+```
+
+### `short-4_rating_by_value`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-4_rating_by_value](../../assets/schematics/short-4_rating_by_value.svg#only-light){ width="1439" }
+![The test schematic short-4_rating_by_value](../../assets/schematics/short-4_rating_by_value-dark.svg#only-dark){ width="1439" }
+</div>
+
+```text
+  error      SHORT-4 #5dd   +12V to GND through R1 (1.2 kΩ): 10 mA from 12 V; R1 dissipates 120 mW and is rated for 100 mW (estimate)
+                            net +12V, net GND, part R1
+                            path resistance = 1.2 kΩ (derived the Value fields along the path, in series)
+                            rail voltage = 12 V (derived voltage from the net name)
+                            R1 rated power = 100 mW (assumed a usual thick-film resistor in 0603: KOA RK73B, applications and ratings p. 2)
                             fix: correct the value (10 for 10k?) or the wiring; size a real load for its current and power
 ```
 

@@ -154,6 +154,8 @@ mod tests {
                 ..PartFlags::default()
             },
             fields: vec![Field::new("Value", Fact::new("4k7".into(), sch()))],
+            symbol: None,
+            pin_map: Default::default(),
         });
         let mut r2 = part("R2", "1k");
         r2.flags.in_bom = Facts::one(Fact::new(false, sch()));

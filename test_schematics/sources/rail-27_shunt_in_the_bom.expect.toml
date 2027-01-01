@@ -1,0 +1,85 @@
+# What better_erc finds on rail-27_shunt_in_the_bom.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part H1", "part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VIN_A", "pin U2.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /OUT_A", "part U2"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-27_shunt_in_the_bom"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VIN_A", "pin J3.2"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +VIN_A", "pin J3.2"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board rail-27_shunt_in_the_bom"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_A", "pin U2.4"]

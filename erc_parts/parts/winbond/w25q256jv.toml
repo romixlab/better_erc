@@ -1,0 +1,23 @@
+[docs]
+W25Q256JV-G = "Winbond W25Q256JV, Revision G, 3 August 2017"
+
+[[part]]
+name = "W25Q256JV"
+match = ["W25Q256JV*"]
+
+[part.figures]
+memory_size = { typ = 33554432.0, doc = "W25Q256JV-G section 2 p. 5" }
+vin = { min = 2.7, max = 3.6, doc = "W25Q256JV-G section 2 p. 5" }
+vin_abs_max = { max = 4.6, doc = "W25Q256JV-G section 9.1 p. 78" }
+
+[[part.pin]]
+names = ["CS", "CLK", "DI", "DO", "WP", "HOLD", "IO0", "IO1", "IO2", "IO3"]
+supply = "VCC"
+abs_max = { above_supply = 0.4 }
+doc = "W25Q256JV-G section 9.1 p. 78"
+
+[[part.pin]]
+names = ["RESET"]
+pull = { side = "up", doc = "W25Q256JV-G section 6.1.5 p. 12, SOIC-16 package" }
+when_open = "allowed"
+doc = "W25Q256JV-G section 6.1.5 p. 12"

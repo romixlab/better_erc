@@ -46,6 +46,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: where a datasheet asks for an order, the enable of the later supply from the power-good output or the rail of the earlier one, or a sequencer
 ```
 
-SEQ-1 also fires on the test schematics of other checks: `dbg-4_joined_rails`, `short-3_branches`.
+SEQ-1 also fires on the test schematics of other checks: `dbg-4_joined_rails`, `seq-7_rise_together`, `short-3_branches`.
 
 <!-- berc:generated-end -->

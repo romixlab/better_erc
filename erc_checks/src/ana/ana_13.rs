@@ -2,12 +2,13 @@
 
 use super::adc_levels::{Seen, seen};
 use super::ana_20::overdriven;
+use super::analog_path::stated_reference;
 use crate::lvl::level_links::Limit;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::pins::named_pins;
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartId, PinId, Unit};
+use erc_model::{NetId, PinId, Unit};
 
 /// The pins an MCU's ADC takes its full scale from, the first with a known voltage. Without a voltage on its own
 /// reference pin an internal reference drives it, which is no higher than the analog supply.
@@ -27,7 +28,7 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::RailVoltages,
         Need::PinRoles,
-        Need::PinFunctions,
+        Need::AdcInputs,
         Need::Conduction,
     ],
     overlaps: &["LVL-10"],
@@ -54,12 +55,12 @@ impl Check for Ana13 {
         &META
     }
 
-    /// The ADC inputs of MCUs whose net rises above the ADC's reference. An input above its rating too is
-    /// `ANA-20`'s, and so is an op-amp that only an overload takes to its supply.
+    /// The ADC inputs whose net rises above the ADC's reference: those of MCUs, and of an ADC whose part data states
+    /// that its reference is the full scale. An input above its rating too is `ANA-20`'s, and so is an op-amp that only
+    /// an overload takes to its supply.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         seen(cx)
             .iter()
-            .filter(|input| cx.classes().get(input.part).is_programmable())
             .filter(|input| !input.amp.as_ref().is_some_and(|amp| amp.to_supply))
             .filter_map(|input| finding(cx, input))
             .collect()
@@ -68,7 +69,7 @@ impl Check for Ana13 {
 
 fn finding(cx: &Ctx, input: &Seen) -> Option<Finding> {
     let b = cx.board();
-    let (pin, net, full) = full_scale(cx, input.part)?;
+    let (pin, net, full) = full_scale(cx, input)?;
     let highest = full.volts * (1.0 + cx.param(&META, "margin"));
     if input.volts <= highest
         || overdriven(cx, input).is_some()
@@ -93,20 +94,30 @@ fn finding(cx: &Ctx, input: &Seen) -> Option<Finding> {
     )
 }
 
-/// The voltage that an MCU's ADC reads as full scale, with the pin and the net it comes from
-fn full_scale(cx: &Ctx, part: PartId) -> Option<(PinId, NetId, Limit)> {
+/// The voltage that the ADC reads as full scale, with the pin and the net it comes from. The range of an ADC without
+/// part data is not known: it may have a gain, or take twice its reference.
+fn full_scale(cx: &Ctx, input: &Seen) -> Option<(PinId, NetId, Limit)> {
+    let part = input.part;
+    let at = |pin: PinId| {
+        let net = cx.board().pin(pin).net?;
+        let voltage = cx.power_tree().voltage(net)?;
+        let limit = Limit {
+            volts: voltage.value.0.max,
+            source: voltage.source.clone(),
+        };
+        Some((pin, net, limit))
+    };
+    let first = input.pins.first()?;
+    if let Some((reference, _)) = stated_reference(cx, *first) {
+        return at(reference);
+    }
+    if !cx.classes().get(part).is_programmable() {
+        return None;
+    }
     FULL_SCALE_PINS.iter().find_map(|name| {
         named_pins(cx.view(), part, &[(*name).to_owned()])
             .into_iter()
-            .find_map(|pin| {
-                let net = cx.board().pin(pin).net?;
-                let voltage = cx.power_tree().voltage(net)?;
-                let limit = Limit {
-                    volts: voltage.value.0.max,
-                    source: voltage.source.clone(),
-                };
-                Some((pin, net, limit))
-            })
+            .find_map(at)
     })
 }
 
@@ -129,5 +140,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn separate_adc() {
+        // U1 (MCP3208) measures up to its reference of 2.5 V: R1 and R2 put 3.33 V on CH0. Right: 1.69 V on CH1
+        let found = crate::testing::fingerprints(&super::Ana13, "ana-13_separate_adc");
+        assert_eq!(found, ["ANA-13:net /OVER|part U1"], "{found:?}");
     }
 }

@@ -94,6 +94,12 @@ pub static CONSEQUENCES: &[Consequence] = &[
     follows("CONN-16", "USB-4", &["pin"], &[]),
     // A bus without test points
     follows("TEST-5", "DBG-18", &["net"], &[]),
+    // The capacitors of the rail are there and lack their ground
+    follows("DEC-1", "DEC-14", &["net"], &[]),
+    // Two of them on one rail are also a chain from the rail back to itself
+    follows("SHORT-2", "DEC-14", &["net", "part"], &[]),
+    // A pin of the module's own flash on a rail or ground: left open, it is no short either
+    follows("SHORT-6", "MUX-9", &["pin"], &[]),
 ];
 
 impl Consequence {
@@ -318,6 +324,24 @@ mod tests {
         let once = f.clone();
         fold(&mut f);
         assert_eq!(f, once, "folding again changes nothing");
+    }
+
+    #[test]
+    fn a_grounded_pin_of_the_modules_flash() {
+        let mut f = vec![
+            finding("MUX-9", Error, &["part U1", "pin U1.18"], &["net GND"]),
+            finding("SHORT-6", Error, &["net GND", "part U1", "pin U1.18"], &[]),
+            finding("SHORT-6", Error, &["net GND", "part U1", "pin U1.9"], &[]),
+        ];
+        fold(&mut f);
+        assert_eq!(
+            folded(&f),
+            [
+                ("MUX-9", Error, None),
+                ("SHORT-6", Error, Some("MUX-9")),
+                ("SHORT-6", Error, None)
+            ]
+        );
     }
 
     /// Three label crossings on one sheet, and one on another

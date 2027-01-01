@@ -55,19 +55,31 @@ impl Conflict {
     }
 }
 
+/// Whether the value of such a part says what it is for (`Display` on a connector, `BOOT` on a button), not what it is
+fn label(class: PartClass) -> bool {
+    class.is_connector()
+        || class.is_switch()
+        || class.is_mechanical()
+        || matches!(class, PartClass::TestPoint | PartClass::Jumper)
+}
+
 /// What a part's value is compared as: the quantity, else the text. A value that has the MPN as a word agrees with
 /// every other that has it (a part with an order code per variant). `None` for an expression and for a resistor,
 /// capacitor or inductor whose value is a name (`RID_BOM`): the order codes are the value then, and may be those of any
-/// other part. The name of another part says what it is (`LDO_3V3`), so it is compared.
+/// other part. The name of another part says what it is (`LDO_3V3`), so it is compared, but not that of a part whose
+/// value is a [`label`].
 fn value_key(cx: &Ctx, part: PartId, mpn: &str) -> Option<String> {
     let v = cx.values().get(part);
+    let class = cx.classes().get(part);
+    if label(class) {
+        return None;
+    }
     if let Some(q) = v.quantity() {
         return Some(format!("{:.6e} {}", q.value, q.unit.name()));
     }
     if names_code(&v.text, mpn) {
         return Some(mpn.to_uppercase());
     }
-    let class = cx.classes().get(part);
     let has_quantity = class.is_resistor() || class.is_capacitor() || class == PartClass::Inductor;
     let open = is_expression(&v.text) || (has_quantity && is_name(&v.text));
     (!open).then(|| {
@@ -178,6 +190,65 @@ inventory::submit!(Registered(&Bom17));
 
 #[cfg(test)]
 mod tests {
+    /// Two parts of one symbol with the same MPN, each with its reference and value
+    fn same_mpn(lib: &str, parts: [(&str, &str); 2]) -> String {
+        let property = |name: &str, value: &str| {
+            format!(
+                "(property \"{name}\" \"{value}\" (at 0 0 0) (effects (font (size 1.27 1.27))))"
+            )
+        };
+        let prefix = parts[0].0.trim_end_matches(|c: char| c.is_ascii_digit());
+        let placed: String = (1..)
+            .zip(parts)
+            .map(|(n, (reference, value))| {
+                let fields = property("Reference", reference)
+                    + &property("Value", value)
+                    + &property("Mpn1", "PH2-02-UA");
+                format!(
+                    "(symbol (lib_id \"{lib}\") (at {}.8 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) \
+                     (uuid \"b1700000-0000-4000-8000-00000000000{n}\") {fields} (instances (project \"t\" \
+                     (path \"/b1700000-0000-4000-8000-000000000000\" (reference \"{reference}\") (unit 1)))))",
+                    n * 50
+                )
+            })
+            .collect();
+        let name = lib.split_once(':').map_or(lib, |(_, name)| name);
+        format!(
+            "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
+             (uuid \"b1700000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols \
+             (symbol \"{lib}\" (in_bom yes) (on_board yes) {} {} (symbol \"{name}_1_1\" \
+             (pin passive line (at -5.08 0 0) (length 2.54) (name \"A\") (number \"1\")) \
+             (pin passive line (at -5.08 -2.54 0) (length 2.54) (name \"B\") (number \"2\"))))) \
+             {placed} (sheet_instances (path \"/\" (page \"1\"))))",
+            property("Reference", prefix),
+            property("Value", name),
+        )
+    }
+
+    /// Two headers of one MPN that name their use, two buttons and two test points; two drivers of one MPN say what
+    /// they are
+    #[test]
+    fn a_value_that_is_a_label() {
+        let found = |lib: &str, parts: [(&str, &str); 2]| {
+            crate::testing::fingerprints_of(&super::Bom17, &same_mpn(lib, parts))
+        };
+        for (lib, parts) in [
+            (
+                "Connector:Conn_01x02_Pin",
+                [("J2", "SWD"), ("J3", "Display")],
+            ),
+            ("Switch:SW_Push", [("SW1", "RESET"), ("SW2", "BOOT")]),
+            (
+                "Connector:TestPoint_2Pole",
+                [("TP1", "3V3"), ("TP2", "GND")],
+            ),
+        ] {
+            assert_eq!(found(lib, parts), Vec::<String>::new(), "{lib}");
+        }
+        let drivers = found("Driver:DRV", [("U1", "DRV_12V"), ("U2", "DRV_5V")]);
+        assert_eq!(drivers, ["BOM-17:part U1|part U2"]);
+    }
+
     #[test]
     fn one_mpn_two_values() {
         // R1 and R2 share RC0402FR-074K7L as 4k7 and 4.7k; R3 carries it as 100k; C1, C2 differ in MPN

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115.08mm" height="75.13mm" viewBox="3497 2198 11508 7513" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#211414;stroke:none}.b{fill:none;stroke:#F24C44;stroke-width:25.4}.c{fill:none;stroke:#E8C452;stroke-width:15.24}.d{fill:#ECECEC}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:#ECECEC;text-anchor:middle}.g{fill:#D0D0D0;text-anchor:middle}.h{fill:#ECECEC;text-anchor:end}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="d">VCCIO</text>
+<text x="-110" y="-36" class="e">1</text>
+</g>
+</g>
+<g id="b">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="d">GND</text>
+<text x="-110" y="-36" class="e">2</text>
+</g>
+</g>
+<g id="c">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="d">IO/nCONFIG</text>
+<text x="-110" y="-36" class="e">3</text>
+</g>
+</g>
+</defs>
+<g class="a">
+<path d="M13589 6604h1016v762h-1016z"/>
+<path d="M5461 6604h2032v1524h-2032z"/>
+<path d="M12446 3048h508v508h-508z"/>
+<path d="M5461 3048h2032v1524h-2032z"/>
+</g>
+<path class="b" d="M13589 6604h1016v762h-1016zm-2134 762h203v508h-203zm-2032 0h203v508h-203zM5461 6604h2032v1524h-2032zM9423 3810h203v508h-203zm3023-762h508v508h-508zm-6985 0h2032v1524h-2032z"/>
+<path class="c" d="M13589 6858h-254m254 254h-254m-1778 254v-127m0 635v127M9525 7366v-127m0 635v127M5461 7620h-254m254 254h-254M9525 3810v-127m0 635v127M12446 3302h-254M5461 4064h-254m254 254h-254"/>
+<path class="i" d="M5146 4003l122 122m0-122-122 122"/>
+<use href="#a" x="5461" y="6858"/>
+<use href="#b" x="5461" y="7112"/>
+<use href="#c" x="5461" y="7366"/>
+<use href="#a" x="5461" y="3302"/>
+<use href="#b" x="5461" y="3556"/>
+<use href="#c" x="5461" y="3810"/>
+<g transform="scale(1.15 1)">
+<text x="11861" y="6922" class="d">Pin_1</text>
+<text x="11706" y="6822" class="e">1</text>
+<text x="11861" y="7176" class="d">Pin_2</text>
+<text x="11706" y="7076" class="e">2</text>
+<text x="11921" y="6287" class="f">J1</text>
+<text x="12000" y="6541" class="g">PWR</text>
+<text x="10388" y="7557" class="f">R3</text>
+<text x="10430" y="7811" class="g">10k</text>
+<text x="8621" y="7557" class="f">R2</text>
+<text x="8663" y="7811" class="g">10k</text>
+<text x="4793" y="7683" class="d">IO/nSTATUS</text>
+<text x="4638" y="7584" class="e">4</text>
+<text x="4793" y="7938" class="d">IO/CONF_DONE</text>
+<text x="4638" y="7838" class="e">5</text>
+<text x="4869" y="6287" class="f">U2</text>
+<text x="5503" y="6541" class="g">10M08SAE144C8G</text>
+<text x="8621" y="4001" class="f">R1</text>
+<text x="8663" y="4255" class="g">10k</text>
+<text x="10867" y="3366" class="d">1</text>
+<text x="10712" y="3266" class="e">1</text>
+<text x="10982" y="2731" class="f">TP1</text>
+<text x="11053" y="2985" class="g">DONE</text>
+<text x="4793" y="4128" class="d">IO/nSTATUS</text>
+<text x="4638" y="4028" class="e">4</text>
+<text x="4793" y="4382" class="d">IO/CONF_DONE</text>
+<text x="4638" y="4282" class="e">5</text>
+<text x="4869" y="2731" class="f">U1</text>
+<text x="5503" y="2985" class="g">10M08SAE144C8G</text>
+<text x="4528" y="7331" class="h">+3V3</text>
+<text x="4528" y="3521" class="h">GND</text>
+<text x="4528" y="3775" class="h">nCONFIG_1</text>
+<text x="4528" y="7839" textLength="1170" lengthAdjust="spacingAndGlyphs" class="h">CONF_DONE_2</text>
+<text x="4528" y="7585" class="h">nSTATUS_2</text>
+<text x="4528" y="7077" class="h">GND</text>
+<text x="4528" y="6823" class="h">+3V3</text>
+<text x="4528" y="3267" class="h">+3V3</text>
+<text x="11596" y="7077" class="h">GND</text>
+<text x="11596" y="6823" class="h">+3V3</text>
+<text x="4528" y="4283" textLength="1170" lengthAdjust="spacingAndGlyphs" class="h">CONF_DONE_1</text>
+<text x="10602" y="3267" textLength="1170" lengthAdjust="spacingAndGlyphs" class="h">CONF_DONE_1</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-6957" y="9490" class="h">nSTATUS_2</text>
+<text x="-6295" y="9490" class="d">+3V3</text>
+<text x="-6295" y="11522" class="d">+3V3</text>
+<text x="-6957" y="11522" textLength="1170" lengthAdjust="spacingAndGlyphs" class="h">CONF_DONE_2</text>
+<text x="-3203" y="9490" class="d">+3V3</text>
+<text x="-3865" y="9490" class="h">nCONFIG_1</text>
+</g>
+</svg>

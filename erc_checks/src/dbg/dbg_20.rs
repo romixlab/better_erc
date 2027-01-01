@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::Mode;
 use erc_analysis::graph::net_pins;
 use erc_analysis::i2c::{BusIdx, Node};
-use erc_analysis::pins::PinUse;
+use erc_analysis::pins::{Drive, PinUse};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
 
@@ -150,8 +150,9 @@ fn stuck(cx: &Ctx, part: PartId) -> Option<Stuck> {
     })
 }
 
-/// Whether a pin of another part may set the net of `pin`: anything but resistors, capacitors, diodes and test points
-fn driven(cx: &Ctx, pin: PinId) -> bool {
+/// Whether a pin of another part may set the net of `pin`: anything but resistors, capacitors, diodes, test points and
+/// the inputs of parts that run no firmware
+pub(crate) fn driven(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let Some(net) = b.pin(pin).net else {
         return false;
@@ -160,11 +161,15 @@ fn driven(cx: &Ctx, pin: PinId) -> bool {
     reached(cx, net, Mode::Dc, SERIES_MAX)
         .into_iter()
         .flat_map(|n| net_pins(b, n))
-        .map(|p| b.pin(p).part)
-        .any(|other| {
+        .any(|p| {
+            let other = b.pin(p).part;
             let class = cx.classes().get(other);
+            let listens = class.is_ic()
+                && !class.is_programmable()
+                && cx.pins().drive(p) == Some(Drive::Input);
             other != part
                 && cx.fitted(other)
+                && !listens
                 && !(class.is_resistor()
                     || class.is_capacitor()
                     || matches!(class, PartClass::Diode { .. } | PartClass::TestPoint))
@@ -173,7 +178,7 @@ fn driven(cx: &Ctx, pin: PinId) -> bool {
 
 /// Whether a supply comes from a known source and no pin on the board takes it off. A switch that a person operates
 /// takes the whole board off as a rule.
-fn never_switched(cx: &Ctx, net: NetId) -> bool {
+pub(crate) fn never_switched(cx: &Ctx, net: NetId) -> bool {
     let states = cx.power_states();
     let by_hand = |driver: PinId| cx.classes().get(cx.board().pin(driver).part).is_switch();
     states.has_origin(net)

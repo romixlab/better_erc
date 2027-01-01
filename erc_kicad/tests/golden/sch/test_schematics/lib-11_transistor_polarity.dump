@@ -1,0 +1,155 @@
+board lib-11_transistor_polarity
+label / local CTRL at 43.18,45.72 net /CTRL
+label / local CTRL at 93.98,45.72 net /CTRL
+label / local CTRL at 144.78,45.72 net /CTRL
+label / local CTRL at 195.58,48.26 net /CTRL
+label / local CTRL at 195.58,55.88 net /CTRL
+label / local CTRL at 246.38,45.72 net /CTRL
+label / local LOAD at 43.18,50.8 net /LOAD
+label / local LOAD at 93.98,50.8 net /LOAD
+label / local LOAD at 144.78,50.8 net /LOAD
+label / local LOAD at 195.58,50.8 net /LOAD
+label / local LOAD at 195.58,58.42 net /LOAD
+label / local LOAD at 246.38,50.8 net /LOAD
+label / local VIN at 43.18,48.26 net /VIN
+label / local VIN at 93.98,48.26 net /VIN
+label / local VIN at 144.78,48.26 net /VIN
+label / local VIN at 195.58,45.72 net /VIN
+label / local VIN at 195.58,53.34 net /VIN
+label / local VIN at 246.38,48.26 net /VIN
+net /CTRL class = Default @ sch lib-11_transistor_polarity.kicad_sch note "effective net class"
+net /CTRL kind named
+net /LOAD class = Default @ sch lib-11_transistor_polarity.kicad_sch note "effective net class"
+net /LOAD kind named
+net /VIN class = Default @ sch lib-11_transistor_polarity.kicad_sch note "effective net class"
+net /VIN kind named
+part Q1 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 field Mfg1 = "Alpha & Omega Semiconductor" @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 field Mpn1 = AO3401A @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 field Value = AO3401A @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 flag dnp = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 flag in_bom = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 flag on_board = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q1 lib Fixture:NMOS_GSD sheet / symbol Fixture:NMOS_GSD
+part Q1 unit 1 sheet / uuid 1b114000-0000-4000-8000-000000000005 line 64 at 50.8,50.8 rot 0
+part Q1 value = text AO3401A @ sch lib-11_transistor_polarity.kicad_sch note "from the Value field"
+part Q2 field Description = "PNP transistor, 40 V, 200 mA" @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 field Value = EX3906 @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 flag dnp = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 flag in_bom = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 flag on_board = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q2 lib Fixture:NPN_BEC sheet / symbol Fixture:NPN_BEC
+part Q2 unit 1 sheet / uuid 1b114000-0000-4000-8000-000000000012 line 77 at 101.6,50.8 rot 0
+part Q2 value = text EX3906 @ sch lib-11_transistor_polarity.kicad_sch note "from the Value field"
+part Q3 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 field Mfg1 = "Alpha & Omega Semiconductor" @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 field Mpn1 = AO3401A @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 field Value = AO3401A @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 flag dnp = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 flag in_bom = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 flag on_board = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q3 lib Fixture:PMOS_GSD sheet / symbol Fixture:PMOS_GSD
+part Q3 unit 1 sheet / uuid 1b114000-0000-4000-8000-000000000019 line 89 at 152.4,50.8 rot 0
+part Q3 value = text AO3401A @ sch lib-11_transistor_polarity.kicad_sch note "from the Value field"
+part Q4 field Description = "30 V N-channel MOSFET" @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 field Footprint = Package_TO_SOT_SMD:SOT-363_SC-70-6 @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 field Value = EX4606 @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 flag dnp = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 flag in_bom = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 flag on_board = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q4 lib Fixture:Pair sheet / symbol Fixture:Pair
+part Q4 unit 1 sheet / uuid 1b114000-0000-4000-8000-000000000029 line 105 at 203.2,50.8 rot 0
+part Q4 value = text EX4606 @ sch lib-11_transistor_polarity.kicad_sch note "from the Value field"
+part Q5 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 field Value = EX2302 @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 flag dnp = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 flag in_bom = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 flag on_board = yes @ sch lib-11_transistor_polarity.kicad_sch
+part Q5 lib Fixture:NMOS_GSD sheet / symbol Fixture:NMOS_GSD
+part Q5 unit 1 sheet / uuid 1b114000-0000-4000-8000-000000000039 line 120 at 254,50.8 rot 0
+part Q5 value = text EX2302 @ sch lib-11_transistor_polarity.kicad_sch note "from the Value field"
+pin Q1 1 name G unit 1 net /CTRL
+pin Q1 1 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q1 2 name S unit 1 net /VIN
+pin Q1 2 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q1 3 name D unit 1 net /LOAD
+pin Q1 3 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q2 1 name B unit 1 net /CTRL
+pin Q2 1 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q2 2 name E unit 1 net /VIN
+pin Q2 2 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q2 3 name C unit 1 net /LOAD
+pin Q2 3 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q3 1 name G unit 1 net /CTRL
+pin Q3 1 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q3 2 name S unit 1 net /VIN
+pin Q3 2 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q3 3 name D unit 1 net /LOAD
+pin Q3 3 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 1 name S1 unit 1 net /VIN
+pin Q4 1 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 2 name G1 unit 1 net /CTRL
+pin Q4 2 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 3 name D2 unit 1 net /LOAD
+pin Q4 3 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 4 name S2 unit 1 net /VIN
+pin Q4 4 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 5 name G2 unit 1 net /CTRL
+pin Q4 5 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q4 6 name D1 unit 1 net /LOAD
+pin Q4 6 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q5 1 name G unit 1 net /CTRL
+pin Q5 1 type = input @ sch lib-11_transistor_polarity.kicad_sch
+pin Q5 2 name S unit 1 net /VIN
+pin Q5 2 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+pin Q5 3 name D unit 1 net /LOAD
+pin Q5 3 type = passive @ sch lib-11_transistor_polarity.kicad_sch
+sheet / name "" file lib-11_transistor_polarity.kicad_sch uuid /
+source file lib-11_transistor_polarity.kicad_sch
+source tool kicad
+source version 9.0
+symbol Fixture:NMOS_GSD description "N-channel MOSFET"
+symbol Fixture:NMOS_GSD field Description "N-channel MOSFET"
+symbol Fixture:NMOS_GSD field Reference Q
+symbol Fixture:NMOS_GSD field Value NMOS_GSD
+symbol Fixture:NMOS_GSD hash 294a0e3ad7f55ae3
+symbol Fixture:NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Fixture:NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Fixture:NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Fixture:NMOS_GSD units 1
+symbol Fixture:NPN_BEC description "NPN transistor"
+symbol Fixture:NPN_BEC field Description "NPN transistor"
+symbol Fixture:NPN_BEC field Reference Q
+symbol Fixture:NPN_BEC field Value NPN_BEC
+symbol Fixture:NPN_BEC hash 1e0136fd355354c5
+symbol Fixture:NPN_BEC pin 1 unit 1 body 1 name B type input style line
+symbol Fixture:NPN_BEC pin 2 unit 1 body 1 name E type passive style line
+symbol Fixture:NPN_BEC pin 3 unit 1 body 1 name C type passive style line
+symbol Fixture:NPN_BEC units 1
+symbol Fixture:PMOS_GSD description "P-channel MOSFET"
+symbol Fixture:PMOS_GSD field Description "P-channel MOSFET"
+symbol Fixture:PMOS_GSD field Reference Q
+symbol Fixture:PMOS_GSD field Value PMOS_GSD
+symbol Fixture:PMOS_GSD hash 139acebea0722467
+symbol Fixture:PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Fixture:PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Fixture:PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Fixture:PMOS_GSD units 1
+symbol Fixture:Pair description "N-channel and P-channel MOSFET pair"
+symbol Fixture:Pair field Description "N-channel and P-channel MOSFET pair"
+symbol Fixture:Pair field Reference Q
+symbol Fixture:Pair field Value Pair
+symbol Fixture:Pair hash 4f624fd09d8dc52c
+symbol Fixture:Pair pin 1 unit 1 body 1 name S1 type passive style line
+symbol Fixture:Pair pin 2 unit 1 body 1 name G1 type input style line
+symbol Fixture:Pair pin 3 unit 1 body 1 name D2 type passive style line
+symbol Fixture:Pair pin 4 unit 1 body 1 name S2 type passive style line
+symbol Fixture:Pair pin 5 unit 1 body 1 name G2 type input style line
+symbol Fixture:Pair pin 6 unit 1 body 1 name D1 type passive style line
+symbol Fixture:Pair units 1

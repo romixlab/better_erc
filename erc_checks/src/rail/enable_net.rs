@@ -6,14 +6,85 @@ use crate::Ctx;
 use erc_analysis::conduction::{Edge, Element, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
+use erc_analysis::power_tree::Span;
 use erc_model::part_data::WhenOpen;
 use erc_model::{Fact, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
+
+/// What the levels at a part's inputs count from: its own ground pin. That is 0 V but for a part whose ground sits on a
+/// rail, such as a buck converter that makes a negative voltage.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct OwnGround {
+    /// The rail the ground pin is on; `None` for 0 V
+    pub rail: Option<NetId>,
+}
+
+impl OwnGround {
+    /// By the ground pins of `part`. Several of them on different nets count as 0 V, and so does one on a net that is no
+    /// rail, such as that of a shunt.
+    pub fn of(cx: &Ctx, part: PartId) -> OwnGround {
+        let b = cx.board();
+        let nets: BTreeSet<NetId> = cx
+            .pins()
+            .of_part(cx.view(), part, |u| u == PinUse::Ground)
+            .filter_map(|p| b.pin(p).net)
+            .collect();
+        let rail = match nets.first() {
+            Some(net) if nets.len() == 1 && cx.power().is_rail(*net) => Some(*net),
+            _ => None,
+        };
+        OwnGround { rail }
+    }
+
+    /// Whether a net gives a low level: the part's ground itself, or a net that is never above it
+    pub fn is_low(self, cx: &Ctx, net: NetId) -> bool {
+        match self.rail {
+            Some(rail) if rail == net => true,
+            None if cx.power().is_ground(net) => true,
+            _ => self.above(cx, net).is_some_and(|v| v.max <= 0.0),
+        }
+    }
+
+    /// Whether a net gives a high level: a net above the part's ground, or a rail without a known voltage over 0 V
+    pub fn is_high(self, cx: &Ctx, net: NetId) -> bool {
+        match self.above(cx, net) {
+            Some(volts) => volts.min > 0.0,
+            None => self.rail.is_none() && cx.power().is_rail(net),
+        }
+    }
+
+    /// The voltage of a net against the part's ground; `None` when one of the two is not known
+    pub fn above(self, cx: &Ctx, net: NetId) -> Option<Span> {
+        let zero = Span {
+            min: 0.0,
+            nominal: 0.0,
+            max: 0.0,
+        };
+        if self.rail == Some(net) {
+            return Some(zero);
+        }
+        let of = |net: NetId| {
+            if cx.power().is_ground(net) {
+                return Some(zero);
+            }
+            cx.power_tree().voltage(net).map(|f| f.value.0)
+        };
+        let base = self.rail.map_or(Some(zero), of)?;
+        let volts = of(net)?;
+        Some(Span {
+            min: volts.min - base.max,
+            nominal: volts.nominal - base.nominal,
+            max: volts.max - base.min,
+        })
+    }
+}
 
 /// The network on the net of a control pin
 #[derive(Default)]
 pub(crate) struct ControlNet {
     start: Option<NetId>,
+    /// What the levels count from
+    pub ground: OwnGround,
     /// The rails and grounds the resistors end at, or the pin's own net when it is one
     pub ends: BTreeSet<NetId>,
     /// The nets that feed the network through a diode, a transistor or a switch
@@ -32,7 +103,7 @@ pub(crate) struct ControlNet {
     unsure: bool,
 }
 
-/// The network seen from a net: the voltage without load, volts, and the resistance, ohms
+/// The network seen from a net: the voltage against the part's own ground without load, volts, and the resistance, ohms
 #[derive(Clone, Copy)]
 pub(crate) struct Level {
     pub volts: f64,
@@ -48,6 +119,7 @@ impl ControlNet {
         let start = cx.board().pin(pin).net?;
         let mut out = ControlNet {
             start: Some(start),
+            ground: OwnGround::of(cx, cx.board().pin(pin).part),
             ..ControlNet::default()
         };
         if cx.power().is_ground(start) || has_voltage(cx, start) {
@@ -74,7 +146,7 @@ impl ControlNet {
     /// Takes in a channel at `net`; the net behind it when the network goes on there
     fn add_edge(&mut self, cx: &Ctx, net: NetId, edge: &Edge) -> Option<NetId> {
         let far = edge.far(net);
-        let ground = cx.power().is_ground(far);
+        let ground = self.ground.is_low(cx, far);
         match edge.element {
             Element::Resistor(_)
             | Element::Inductor
@@ -202,7 +274,9 @@ impl ControlNet {
         seen: &mut BTreeSet<NetId>,
     ) -> Result<Option<Level>, NotKnown> {
         if self.ends.contains(&net) {
-            return end_volts(cx, net).map(|volts| Some(Level { volts, ohms: 0.0 }));
+            return self
+                .end_volts(cx, net)
+                .map(|volts| Some(Level { volts, ohms: 0.0 }));
         }
         seen.insert(net);
         let mut branches: Vec<Level> = Vec::new();
@@ -210,7 +284,7 @@ impl ControlNet {
             for pin in &self.drivers {
                 if cx.board().pin(*pin).net == Some(net) {
                     let supply = driver_supply(cx, *pin).ok_or(NotKnown)?;
-                    let volts = end_volts(cx, supply)?;
+                    let volts = self.end_volts(cx, supply)?;
                     branches.push(Level { volts, ohms: 0.0 });
                 }
             }
@@ -237,6 +311,11 @@ impl ControlNet {
         Ok(parallel(&branches))
     }
 
+    /// The highest voltage of a net the network ends at, against the part's own ground
+    fn end_volts(&self, cx: &Ctx, net: NetId) -> Result<f64, NotKnown> {
+        self.ground.above(cx, net).map(|v| v.max).ok_or(NotKnown)
+    }
+
     /// The nets that can raise the level: rails behind resistors, what feeds it through a diode or a switch, and the
     /// supplies of the drivers. `None` when one of them is not known.
     pub fn raised_by(&self, cx: &Ctx) -> Option<BTreeSet<NetId>> {
@@ -248,7 +327,7 @@ impl ControlNet {
             .iter()
             .chain(&self.feeds)
             .copied()
-            .filter(|n| !cx.power().is_ground(*n))
+            .filter(|n| !cx.power().is_ground(*n) && !self.ground.is_low(cx, *n))
             .collect();
         for pin in &self.drivers {
             out.insert(driver_supply(cx, *pin)?);
@@ -286,14 +365,6 @@ fn has_voltage(cx: &Ctx, net: NetId) -> bool {
 /// Whether the resistor network ends at a net: a rail, a ground or a converter's output
 fn is_end(cx: &Ctx, net: NetId) -> bool {
     cx.power().is_power_net(net) || has_voltage(cx, net)
-}
-
-/// The highest voltage of a net the network ends at
-fn end_volts(cx: &Ctx, net: NetId) -> Result<f64, NotKnown> {
-    if cx.power().is_ground(net) {
-        return Ok(0.0);
-    }
-    cx.power_tree().volts_max(net).ok_or(NotKnown)
 }
 
 /// The DC resistance of a channel that a level passes without a drop but its own; `None` for any other channel and

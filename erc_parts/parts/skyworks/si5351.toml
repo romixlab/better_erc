@@ -1,0 +1,10 @@
+[docs]
+"Si5351-B-1.3" = "Skyworks Si5351A/B/C-B, rev. 1.3, 27 August 2021"
+
+[[part]]
+name = "Si5351A-B, Si5351B-B, Si5351C-B, blank"
+match = ["Si5351?-B-G*"]
+
+[[part.late_clock]]
+outputs = ["CLK0", "CLK1", "CLK2", "CLK3", "CLK4", "CLK5", "CLK6", "CLK7"]
+doc = "Si5351-B-1.3 table of part numbers p. 4 (blank), section 6 p. 20"

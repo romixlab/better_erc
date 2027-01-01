@@ -341,6 +341,10 @@ pub struct Sheet {
     /// The revision in the sheet's title block (`A`, `1.2`); NAME-5 asks whether a board is a first revision
     #[serde(default)]
     pub rev: Option<String>,
+    /// The text KiCad (after version 10) puts behind each designator on this sheet, made of the `Reference Suffix`
+    /// fields of the sheets down to it; empty without one. A text variable in it is not filled in (`${CH}`).
+    #[serde(default)]
+    pub ref_suffix: String,
 }
 
 /// A symbol as stored in the schematic's library copy (`lib_symbols`)
@@ -366,6 +370,12 @@ pub struct SymbolDef {
     pub jumper_pin_groups: Vec<Vec<String>>,
     /// Hash of the library copy, to compare with the library (LIB-17)
     pub hash: Option<String>,
+    /// The symbol's pin maps (KiCad after 10)
+    #[serde(default)]
+    pub pin_maps: Vec<crate::pin_map::PinMap>,
+    /// The footprints it is made for, with the pin map of each (KiCad after 10)
+    #[serde(default)]
+    pub footprint_maps: Vec<crate::pin_map::FootprintMap>,
 }
 
 /// Where a power symbol's net is visible
@@ -541,6 +551,9 @@ pub struct UnitPlacement {
     #[serde(default)]
     pub line: Option<u32>,
     pub at: Option<Placement>,
+    /// What the placed symbol says about its pin map. The part's pins already have the numbers of their pads.
+    #[serde(default)]
+    pub pin_map: crate::pin_map::PinMapChoice,
 }
 
 /// Position, rotation and mirroring of a placed symbol (schematic coordinates, nm, y down)
@@ -607,6 +620,12 @@ pub struct PartVariant {
     pub variant: VariantId,
     pub flags: PartFlags,
     pub fields: Vec<Field>,
+    /// The library symbol it draws the part with (KiCad after 10); `None` for the part's own
+    #[serde(default)]
+    pub symbol: Option<SymbolId>,
+    /// What it says about the pin map of the part's symbol
+    #[serde(default)]
+    pub pin_map: crate::pin_map::PinMapChoice,
 }
 
 /// A pin of a placed part
@@ -840,6 +859,10 @@ pub struct ProjectSettings {
     pub drc_exclusions: Vec<Param>,
     /// Board design rules (`min_clearance`, `min_track_width`, ...)
     pub rules: Vec<Param>,
+    /// How the schematic is annotated: `reused_sheet_suffixes` is `true` where the copies of a reused sheet share
+    /// their numbers and differ by a suffix (KiCad after version 10)
+    #[serde(default)]
+    pub annotation: Vec<Param>,
 }
 
 impl Board {
@@ -994,6 +1017,8 @@ mod tests {
                 ..PartFlags::default()
             },
             fields: vec![Field::new("Value", Fact::new("4k7".into(), sch()))],
+            symbol: None,
+            pin_map: Default::default(),
         });
         let mut r2 = part("R2", "1k");
         r2.flags.dnp = Facts::one(Fact::new(true, sch()));

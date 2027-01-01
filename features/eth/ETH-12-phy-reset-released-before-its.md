@@ -7,4 +7,4 @@ code:
   - erc_checks/src/eth/eth_12.rs
 ---
 
-Missing: clocks from a generator IC.
+Missing: clock generators whose output enable an MCU drives.

@@ -1,0 +1,150 @@
+# What better_erc finds on pin-18_usb_on_low_supply.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-18_usb_on_low_supply"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-7"
+subjects = ["part D1", "part D2"]
+confidence = "candidate"
+
+[[finding]]
+check = "BOM-8"
+subjects = ["net +2V5", "part D1"]
+
+[[finding]]
+check = "BOM-8"
+subjects = ["net +2V5", "part D2"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /A_DM", "net /A_DP", "part J4", "part U1"]
+
+[[finding]]
+check = "LEAK-3"
+subjects = ["part U6"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U2"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U3"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U4"]
+
+[[finding]]
+check = "LIB-1"
+subjects = ["part U6"]
+
+[[finding]]
+check = "NAME-2"
+subjects = ["net /B_DN", "net /B_DP"]
+
+[[finding]]
+check = "PIN-18"
+subjects = ["net +1V8", "part U4"]
+
+[[finding]]
+check = "PIN-18"
+subjects = ["net +2V5", "part U1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +2V5", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J3.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pin-18_usb_on_low_supply"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +2V5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

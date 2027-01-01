@@ -20,9 +20,11 @@
 
 **Example.** An I2C fuel gauge on an always-on rail with no reset pin: after a watchdog reset during a read it holds SDA low; the firmware's nine-clock recovery works only if SCL is a GPIO that firmware can toggle, and if not, the battery has to be removed.
 
-**How to check.** A device can stay stuck when its part data gives an I2C address but no clock timeout, nothing but resistors, capacitors and diodes is on its reset, enable and shutdown pins, and no pin on the board switches its supply. A device with a timeout frees the bus by itself.
+**How to check.** A device can stay stuck when its part data gives an I2C address but no clock timeout, nothing but resistors, capacitors, diodes and the inputs of other devices is on its reset, enable and shutdown pins, and no pin on the board switches its supply. A device with a timeout frees the bus by itself.
 
-A switch that a person operates does not count: it takes the whole board off. Devices without part data are not judged, and neither are those on a supply that is not followed back to a source. Other buses than I2C are not covered.
+A switch that a person operates does not count: it takes the whole board off. I2C devices without part data are not judged, and neither are those on a supply that is not followed back to a source.
+
+Buses other than I2C are not covered. A boot flash that keeps its mode is `BOOT-12`'s, the supply of an SD card `MEM-12`'s, and an SPI device whose chip select is always low `SER-2`'s.
 
 **Fix.** Wire peripheral resets to a GPIO, or put the peripherals on a load switch the MCU controls; make SCL a pin the firmware can bit-bang for the nine-clock recovery.
 

@@ -18,7 +18,7 @@
 
 **Example.** An STM32G030 board where PA13 (SWDIO) drives a status LED and PA14 (SWCLK/BOOT0) a button, with no header and no pads: the factory-blank part can only be programmed by soldering wires to the LED resistor and the button, and once the firmware turns the pins into GPIO even that stops working (`MUX-5`).
 
-**How to check.** Find each part's debug pins by name (`SWDIO`, `SWCLK`, `TCK`, `TMS`, `TDI`, `TDO`, or the port pin they share once `NET-12` maps alternate functions) and follow their nets through series resistors; at least SWDIO, SWCLK and GND (or the four JTAG signals) must reach a connector or test points.
+**How to check.** Find each part's debug pins by name (`SWDIO`, `SWCLK`, `TCK`, `TMS`, `TDI`, `TDO`, or the port pin they share once `NET-12` maps alternate functions) and follow their nets through series resistors; at least SWDIO, SWCLK and GND (or the four JTAG signals) must reach a connector or test points. In a JTAG chain the TDI or TDO of the next part counts as well; the chain itself is `DBG-26`.
 
 **Fix.** A debug header (ARM 10-pin 1.27 mm, a Tag-Connect footprint, or at least test points for SWDIO, SWCLK, NRST, VTref and GND); keep the pins free of other functions, or share them only through resistors (`DBG-2`).
 
@@ -43,6 +43,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a debug header (ARM 10-pin 1.27 mm, Tag-Connect) or test points for SWDIO, SWCLK, NRST, VTref and GND
 ```
 
-DBG-1 also fires on the test schematics of other checks: `conn-19_high_voltage_next_to_logic`, `dbg-15_builds`, `dbg-15_unfitted_memory`, `dbg-15_values`, `err-1_mcu_errata`, `lib-7_hidden_reset_function`, `logic-5_waiting_controllers`, `ser-21_modem_lines`, `test-5_bring_up_test_points`.
+DBG-1 also fires on the test schematics of other checks: `conn-19_high_voltage_next_to_logic`, `dbg-15_builds`, `dbg-15_unfitted_memory`, `dbg-15_values`, `dbg-26_jtag_chains`, `err-1_mcu_errata`, `lib-7_hidden_reset_function`, `logic-5_waiting_controllers`, `ser-21_modem_lines`, `test-5_bring_up_test_points`.
 
 <!-- berc:generated-end -->

@@ -1,0 +1,107 @@
+# What better_erc finds on io-19_slow_edges.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-19_slow_edges"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /OUT_A", "pin J3.1", "pin U2.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /OUT_B", "pin J3.2", "pin U4.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /OUT_C", "pin J4.1", "pin U7.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /OUT_D", "pin J4.2", "pin U8.4"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J4"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /FAST", "pin U7.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SLOW", "pin U6.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-19"
+subjects = ["net /PGOOD", "pin U4.1"]
+
+[[finding]]
+check = "IO-19"
+subjects = ["net /RC_A", "pin U2.1"]
+
+[[finding]]
+check = "IO-19"
+subjects = ["net /SHIFT", "pin U5.11"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

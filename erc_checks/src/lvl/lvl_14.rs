@@ -41,7 +41,8 @@ impl Check for Lvl14 {
 
     /// The signal pins of isolators, transceivers and fixed-direction translators against what is on their nets: an
     /// output on the net of another driver, or an input whose net has only a controller's own input. An isolator or
-    /// translator whose outputs are not on all the time may share its lines and is not compared.
+    /// translator whose outputs are not on all the time may share its lines and is not compared. Neither is a part with
+    /// a direction pin, whose channels are `LVL-12`'s: their type in the symbol says tri-state for both ways.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.view()
             .fitted_components()
@@ -49,13 +50,22 @@ impl Check for Lvl14 {
                 PartClass::Transceiver { .. } => true,
                 PartClass::Isolator => always_on(cx, *part),
                 PartClass::Translator { class } => {
-                    class != Some(TranslatorClass::Buffer) && always_on(cx, *part)
+                    class != Some(TranslatorClass::Buffer)
+                        && !has_direction_pin(cx, *part)
+                        && always_on(cx, *part)
                 }
                 _ => false,
             })
             .filter_map(|part| reversed(cx, part))
             .collect()
     }
+}
+
+fn has_direction_pin(cx: &Ctx, part: PartId) -> bool {
+    cx.pins()
+        .of_part(cx.view(), part, |u| u == PinUse::Direction)
+        .next()
+        .is_some()
 }
 
 /// The finding on a part with channels against their signals
@@ -121,5 +131,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// U1 passes LOCAL from A to B by its DIR pin, so its A side listens there, whatever the type in the symbol
+    #[test]
+    fn a_direction_pin_sets_the_channels() {
+        let found = crate::testing::fingerprints(&super::Lvl14, "io-20_bus_hold");
+        assert!(found.is_empty(), "{found:?}");
     }
 }

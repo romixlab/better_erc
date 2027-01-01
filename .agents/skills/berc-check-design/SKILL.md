@@ -267,6 +267,8 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `libraries` | the KiCad libraries and 3D model files of this PC, read with --set libraries.read=yes | --set libraries.read=yes, or `read = "yes"` under `[libraries]` in the project file |
 | `multi-board` | several boards joined through connectors (NET-13) | join boards through connectors in the project file |
 | `boot-pins` | pins that choose the boot memory at reset (NET-12, CFG-5) | give the MCU's full part number in its value or MPN field |
+| `kicad-report` | a JSON report of KiCad's own ERC or DRC on the design | write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes |
+| `adc-inputs` | inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5) | give the MCU's full part number in its value or MPN field, or name the inputs of an ADC as its datasheet does |
 | `project:KEY` | a key of the better_erc project file (CFG-2), or a setting given with --set | `--set KEY=VALUE`, or the key in the project file |
 
 <!-- berc:from-end -->
@@ -277,7 +279,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 
 | Table | What it holds |
 |---|---|
-| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
+| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, source resistance, trickle charge, braking energy, and load of a net |
 | `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/project-file/#name-the-blocks-of-the-diagram) |
 | `[intent]` | [what kind of board it is](https://berc.vhrd.tech/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |

@@ -1,0 +1,622 @@
+board io-19_slow_edges
+label / local CLEAN at 50.8,199.39 net /CLEAN
+label / local CLEAN at 177.8,162.56 net /CLEAN
+label / local CLEAN at 177.8,198.12 net /CLEAN
+label / local EN_RC at 96.52,207.01 net /EN_RC
+label / local EN_RC at 142.24,199.39 net /EN_RC
+label / local EN_RC at 177.8,200.66 net /EN_RC
+label / local FAST at 233.68,168.91 net /FAST
+label / local FAST at 279.4,161.29 net /FAST
+label / local FAST at 314.96,160.02 net /FAST
+label / local FAST_IN at 50.8,168.91 net /FAST_IN
+label / local FAST_IN at 233.68,161.29 net /FAST_IN
+label / local LATCH at 88.9,58.42 net /LATCH
+label / local LATCH at 132.08,129.54 net /LATCH
+label / local OUT_A at 50.8,237.49 net /OUT_A
+label / local OUT_A at 132.08,91.44 net /OUT_A
+label / local OUT_B at 50.8,245.11 net /OUT_B
+label / local OUT_B at 314.96,91.44 net /OUT_B
+label / local OUT_C at 96.52,237.49 net /OUT_C
+label / local OUT_C at 314.96,167.64 net /OUT_C
+label / local OUT_D at 96.52,245.11 net /OUT_D
+label / local OUT_D at 177.8,205.74 net /OUT_D
+label / local PGOOD at 180.34,90.17 net /PGOOD
+label / local PGOOD at 233.68,92.71 net /PGOOD
+label / local PGOOD at 279.4,85.09 net /PGOOD
+label / local PGOOD at 314.96,83.82 net /PGOOD
+label / local PG_IN at 88.9,50.8 net /PG_IN
+label / local PG_IN at 180.34,85.09 net /PG_IN
+label / local RC_A at 50.8,92.71 net /RC_A
+label / local RC_A at 96.52,85.09 net /RC_A
+label / local RC_A at 132.08,83.82 net /RC_A
+label / local RC_IN at 50.8,85.09 net /RC_IN
+label / local RC_IN at 88.9,48.26 net /RC_IN
+label / local SER at 88.9,55.88 net /SER
+label / local SER at 132.08,132.08 net /SER
+label / local SHIFT at 50.8,130.81 net /SHIFT
+label / local SHIFT at 96.52,123.19 net /SHIFT
+label / local SHIFT at 132.08,127 net /SHIFT
+label / local SHIFT_IN at 50.8,123.19 net /SHIFT_IN
+label / local SHIFT_IN at 88.9,53.34 net /SHIFT_IN
+label / local SLOW at 96.52,168.91 net /SLOW
+label / local SLOW at 142.24,161.29 net /SLOW
+label / local SLOW at 177.8,160.02 net /SLOW
+label / local SLOW_IN at 50.8,161.29 net /SLOW_IN
+label / local SLOW_IN at 96.52,161.29 net /SLOW_IN
+label / power +3V3 at 50.8,46.99 net +3V3
+label / power +3V3 at 88.9,43.18 net +3V3
+label / power +3V3 at 96.52,199.39 net +3V3
+label / power +3V3 at 132.08,86.36 net +3V3
+label / power +3V3 at 132.08,93.98 net +3V3
+label / power +3V3 at 132.08,116.84 net +3V3
+label / power +3V3 at 132.08,124.46 net +3V3
+label / power +3V3 at 177.8,165.1 net +3V3
+label / power +3V3 at 177.8,208.28 net +3V3
+label / power +3V3 at 180.34,92.71 net +3V3
+label / power +3V3 at 233.68,85.09 net +3V3
+label / power +3V3 at 314.96,86.36 net +3V3
+label / power +3V3 at 314.96,93.98 net +3V3
+label / power +3V3 at 314.96,162.56 net +3V3
+label / power +3V3 at 314.96,170.18 net +3V3
+label / power GND at 50.8,54.61 net GND
+label / power GND at 50.8,207.01 net GND
+label / power GND at 88.9,45.72 net GND
+label / power GND at 96.52,92.71 net GND
+label / power GND at 96.52,130.81 net GND
+label / power GND at 132.08,88.9 net GND
+label / power GND at 132.08,119.38 net GND
+label / power GND at 132.08,121.92 net GND
+label / power GND at 142.24,168.91 net GND
+label / power GND at 142.24,207.01 net GND
+label / power GND at 177.8,167.64 net GND
+label / power GND at 177.8,203.2 net GND
+label / power GND at 180.34,87.63 net GND
+label / power GND at 279.4,92.71 net GND
+label / power GND at 279.4,168.91 net GND
+label / power GND at 314.96,88.9 net GND
+label / power GND at 314.96,165.1 net GND
+nc / at 152.4,116.84 pin U5 9
+nc / at 152.4,119.38 pin U5 15
+nc / at 152.4,121.92 pin U5 1
+nc / at 152.4,124.46 pin U5 2
+nc / at 152.4,127 pin U5 3
+nc / at 152.4,129.54 pin U5 4
+nc / at 152.4,132.08 pin U5 5
+nc / at 152.4,134.62 pin U5 6
+nc / at 152.4,137.16 pin U5 7
+net +3V3 class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CLEAN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /CLEAN kind named
+net /EN_RC class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /EN_RC kind named
+net /FAST class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /FAST kind named
+net /FAST_IN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /FAST_IN kind named
+net /LATCH class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /LATCH kind named
+net /OUT_A class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /OUT_A kind named
+net /OUT_B class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /OUT_B kind named
+net /OUT_C class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /OUT_C kind named
+net /OUT_D class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /OUT_D kind named
+net /PGOOD class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /PGOOD kind named
+net /PG_IN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /PG_IN kind named
+net /RC_A class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /RC_A kind named
+net /RC_IN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /RC_IN kind named
+net /SER class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /SER kind named
+net /SHIFT class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /SHIFT kind named
+net /SHIFT_IN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /SHIFT_IN kind named
+net /SLOW class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /SLOW kind named
+net /SLOW_IN class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net /SLOW_IN kind named
+net GND class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U5-QA-Pad15) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QA-Pad15) kind unconnected
+net unconnected-(U5-QB-Pad1) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QB-Pad1) kind unconnected
+net unconnected-(U5-QC-Pad2) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QC-Pad2) kind unconnected
+net unconnected-(U5-QD-Pad3) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QD-Pad3) kind unconnected
+net unconnected-(U5-QE-Pad4) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QE-Pad4) kind unconnected
+net unconnected-(U5-QF-Pad5) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QF-Pad5) kind unconnected
+net unconnected-(U5-QG-Pad6) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QG-Pad6) kind unconnected
+net unconnected-(U5-QH'-Pad9) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QH'-Pad9) kind unconnected
+net unconnected-(U5-QH-Pad7) class = Default @ sch io-19_slow_edges.kicad_sch note "effective net class"
+net unconnected-(U5-QH-Pad7) kind unconnected
+part C1 field Value = 100n @ sch io-19_slow_edges.kicad_sch
+part C1 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C1 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C1 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C1 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000030 line 210 at 96.52,88.9 rot 0
+part C1 value = text 100n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C2 field Value = 10n @ sch io-19_slow_edges.kicad_sch
+part C2 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C2 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C2 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C2 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000067 line 302 at 279.4,88.9 rot 0
+part C2 value = text 10n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C3 field Value = 1n @ sch io-19_slow_edges.kicad_sch
+part C3 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C3 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C3 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C3 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000092 line 362 at 96.52,127 rot 0
+part C3 value = text 1n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C4 field Value = 100n @ sch io-19_slow_edges.kicad_sch
+part C4 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C4 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C4 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C4 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000145 line 460 at 142.24,165.1 rot 0
+part C4 value = text 100n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C5 field Value = 1n @ sch io-19_slow_edges.kicad_sch
+part C5 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C5 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C5 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C5 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000187 line 562 at 50.8,203.2 rot 0
+part C5 value = text 1n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C6 field Value = 100n @ sch io-19_slow_edges.kicad_sch
+part C6 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C6 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C6 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C6 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000199 line 594 at 142.24,203.2 rot 0
+part C6 value = text 100n @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part C7 field Value = 10p @ sch io-19_slow_edges.kicad_sch
+part C7 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part C7 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part C7 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part C7 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000167 line 512 at 279.4,165.1 rot 0
+part C7 value = text 10p @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part J1 field Value = "3.3 V in" @ sch io-19_slow_edges.kicad_sch
+part J1 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part J1 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part J1 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000001 line 146 at 50.8,50.8 rot 0
+part J1 value = qty 3.3 V @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part J2 field Value = "Signals in" @ sch io-19_slow_edges.kicad_sch
+part J2 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part J2 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part J2 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part J2 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000135 line 440 at 50.8,165.1 rot 0
+part J2 value = text "Signals in" @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part J3 field Value = "Out 1" @ sch io-19_slow_edges.kicad_sch
+part J3 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part J3 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part J3 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part J3 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000218 line 638 at 50.8,241.3 rot 0
+part J3 value = text "Out 1" @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part J4 field Value = "Out 2" @ sch io-19_slow_edges.kicad_sch
+part J4 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part J4 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part J4 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part J4 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000223 line 648 at 96.52,241.3 rot 0
+part J4 value = text "Out 2" @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch io-19_slow_edges.kicad_sch
+part R1 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R1 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R1 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000025 line 200 at 50.8,88.9 rot 0
+part R1 value = text 10k @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R2 field Value = 100k @ sch io-19_slow_edges.kicad_sch
+part R2 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R2 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R2 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000061 line 286 at 233.68,88.9 rot 0
+part R2 value = text 100k @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R3 field Value = 1k @ sch io-19_slow_edges.kicad_sch
+part R3 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R3 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R3 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000087 line 352 at 50.8,127 rot 0
+part R3 value = text 1k @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch io-19_slow_edges.kicad_sch
+part R4 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R4 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R4 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000140 line 450 at 96.52,165.1 rot 0
+part R4 value = text 10k @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R5 field Value = 33 @ sch io-19_slow_edges.kicad_sch
+part R5 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R5 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R5 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R5 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000162 line 502 at 233.68,165.1 rot 0
+part R5 value = text 33 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch io-19_slow_edges.kicad_sch
+part R6 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part R6 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part R6 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part R6 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000193 line 578 at 96.52,203.2 rot 0
+part R6 value = text 10k @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U1 field Value = MCU @ sch io-19_slow_edges.kicad_sch
+part U1 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U1 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U1 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U1 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U1 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000008 line 168 at 96.52,50.8 rot 0
+part U1 value = text MCU @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U2 field Value = SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch
+part U2 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U2 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U2 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U2 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U2 lib 74xGxx:SN74LVC1G08 sheet / symbol 74xGxx:SN74LVC1G08
+part U2 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000036 line 226 at 142.24,88.9 rot 0
+part U2 value = text SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U3 field Value = SN74LVC1G07 @ sch io-19_slow_edges.kicad_sch
+part U3 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U3 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U3 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U3 lib 74xGxx:74LVC1G07 sheet / symbol 74xGxx:74LVC1G07
+part U3 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000050 line 260 at 187.96,88.9 rot 0
+part U3 value = text SN74LVC1G07 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U4 field Value = SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch
+part U4 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U4 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U4 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U4 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U4 lib 74xGxx:SN74LVC1G08 sheet / symbol 74xGxx:SN74LVC1G08
+part U4 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000073 line 318 at 325.12,88.9 rot 0
+part U4 value = text SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U5 field Value = SN74LVC595A @ sch io-19_slow_edges.kicad_sch
+part U5 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U5 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U5 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U5 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U5 lib 74xx:SN74LVC595A_Test sheet / symbol 74xx:SN74LVC595A_Test
+part U5 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000098 line 378 at 142.24,127 rot 0
+part U5 value = text SN74LVC595A @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U6 field Value = SN74LVC1G17 @ sch io-19_slow_edges.kicad_sch
+part U6 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U6 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U6 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U6 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U6 lib 74xGxx:74LVC1G17 sheet / symbol 74xGxx:74LVC1G17
+part U6 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000151 line 476 at 187.96,165.1 rot 0
+part U6 value = text SN74LVC1G17 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U7 field Value = SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch
+part U7 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U7 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U7 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U7 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U7 lib 74xGxx:SN74LVC1G08 sheet / symbol 74xGxx:SN74LVC1G08
+part U7 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000173 line 528 at 325.12,165.1 rot 0
+part U7 value = text SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+part U8 field Value = SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch
+part U8 flag dnp = no @ sch io-19_slow_edges.kicad_sch
+part U8 flag exclude_from_sim = no @ sch io-19_slow_edges.kicad_sch
+part U8 flag in_bom = yes @ sch io-19_slow_edges.kicad_sch
+part U8 flag on_board = yes @ sch io-19_slow_edges.kicad_sch
+part U8 lib 74xGxx:SN74LVC1G08 sheet / symbol 74xGxx:SN74LVC1G08
+part U8 unit 1 sheet / uuid a0190000-0000-4000-8000-000000000205 line 610 at 187.96,203.2 rot 0
+part U8 value = text SN74LVC1G08 @ sch io-19_slow_edges.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /RC_A
+pin C1 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C2 1 name "" unit 1 net /PGOOD
+pin C2 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C3 1 name "" unit 1 net /SHIFT
+pin C3 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C4 1 name "" unit 1 net /SLOW
+pin C4 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C5 1 name "" unit 1 net /CLEAN
+pin C5 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C6 1 name "" unit 1 net /EN_RC
+pin C6 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C7 1 name "" unit 1 net /FAST
+pin C7 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /SLOW_IN
+pin J2 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /FAST_IN
+pin J2 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /OUT_A
+pin J3 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /OUT_B
+pin J3 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /OUT_C
+pin J4 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /OUT_D
+pin J4 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R1 1 name "" unit 1 net /RC_IN
+pin R1 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R1 2 name "" unit 1 net /RC_A
+pin R1 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R2 2 name "" unit 1 net /PGOOD
+pin R2 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R3 1 name "" unit 1 net /SHIFT_IN
+pin R3 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R3 2 name "" unit 1 net /SHIFT
+pin R3 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R4 1 name "" unit 1 net /SLOW_IN
+pin R4 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R4 2 name "" unit 1 net /SLOW
+pin R4 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R5 1 name "" unit 1 net /FAST_IN
+pin R5 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R5 2 name "" unit 1 net /FAST
+pin R5 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R6 1 name "" unit 1 net +3V3
+pin R6 1 type = passive @ sch io-19_slow_edges.kicad_sch
+pin R6 2 name "" unit 1 net /EN_RC
+pin R6 2 type = passive @ sch io-19_slow_edges.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U1 3 name PA0 unit 1 net /RC_IN
+pin U1 3 type = bidirectional @ sch io-19_slow_edges.kicad_sch
+pin U1 4 name PA1 unit 1 net /PG_IN
+pin U1 4 type = bidirectional @ sch io-19_slow_edges.kicad_sch
+pin U1 5 name PA2 unit 1 net /SHIFT_IN
+pin U1 5 type = bidirectional @ sch io-19_slow_edges.kicad_sch
+pin U1 6 name PA3 unit 1 net /SER
+pin U1 6 type = bidirectional @ sch io-19_slow_edges.kicad_sch
+pin U1 7 name PA4 unit 1 net /LATCH
+pin U1 7 type = bidirectional @ sch io-19_slow_edges.kicad_sch
+pin U2 1 name A unit 1 net /RC_A
+pin U2 1 type = input @ sch io-19_slow_edges.kicad_sch
+pin U2 2 name B unit 1 net +3V3
+pin U2 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U2 4 name Y unit 1 net /OUT_A
+pin U2 4 type = output @ sch io-19_slow_edges.kicad_sch
+pin U2 5 name VCC unit 1 net +3V3
+pin U2 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U3 2 name A unit 1 net /PG_IN
+pin U3 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U3 4 name Y unit 1 net /PGOOD
+pin U3 4 type = open_collector @ sch io-19_slow_edges.kicad_sch
+pin U3 5 name VCC unit 1 net +3V3
+pin U3 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U4 1 name A unit 1 net /PGOOD
+pin U4 1 type = input @ sch io-19_slow_edges.kicad_sch
+pin U4 2 name B unit 1 net +3V3
+pin U4 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U4 3 name GND unit 1 net GND
+pin U4 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U4 4 name Y unit 1 net /OUT_B
+pin U4 4 type = output @ sch io-19_slow_edges.kicad_sch
+pin U4 5 name VCC unit 1 net +3V3
+pin U4 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U5 1 name QB unit 1 nc net unconnected-(U5-QB-Pad1)
+pin U5 1 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 2 name QC unit 1 nc net unconnected-(U5-QC-Pad2)
+pin U5 2 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 3 name QD unit 1 nc net unconnected-(U5-QD-Pad3)
+pin U5 3 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 4 name QE unit 1 nc net unconnected-(U5-QE-Pad4)
+pin U5 4 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 5 name QF unit 1 nc net unconnected-(U5-QF-Pad5)
+pin U5 5 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 6 name QG unit 1 nc net unconnected-(U5-QG-Pad6)
+pin U5 6 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 7 name QH unit 1 nc net unconnected-(U5-QH-Pad7)
+pin U5 7 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 8 name GND unit 1 net GND
+pin U5 8 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U5 9 name QH' unit 1 nc net unconnected-(U5-QH'-Pad9)
+pin U5 9 type = output @ sch io-19_slow_edges.kicad_sch
+pin U5 10 name ~{SRCLR} unit 1 net +3V3
+pin U5 10 type = input @ sch io-19_slow_edges.kicad_sch
+pin U5 11 name SRCLK unit 1 net /SHIFT
+pin U5 11 type = input @ sch io-19_slow_edges.kicad_sch
+pin U5 12 name RCLK unit 1 net /LATCH
+pin U5 12 type = input @ sch io-19_slow_edges.kicad_sch
+pin U5 13 name ~{OE} unit 1 net GND
+pin U5 13 type = input @ sch io-19_slow_edges.kicad_sch
+pin U5 14 name SER unit 1 net /SER
+pin U5 14 type = input @ sch io-19_slow_edges.kicad_sch
+pin U5 15 name QA unit 1 nc net unconnected-(U5-QA-Pad15)
+pin U5 15 type = tri_state @ sch io-19_slow_edges.kicad_sch
+pin U5 16 name VCC unit 1 net +3V3
+pin U5 16 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U6 2 name A unit 1 net /SLOW
+pin U6 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U6 3 name GND unit 1 net GND
+pin U6 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U6 4 name Y unit 1 net /CLEAN
+pin U6 4 type = output @ sch io-19_slow_edges.kicad_sch
+pin U6 5 name VCC unit 1 net +3V3
+pin U6 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U7 1 name A unit 1 net /FAST
+pin U7 1 type = input @ sch io-19_slow_edges.kicad_sch
+pin U7 2 name B unit 1 net +3V3
+pin U7 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U7 3 name GND unit 1 net GND
+pin U7 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U7 4 name Y unit 1 net /OUT_C
+pin U7 4 type = output @ sch io-19_slow_edges.kicad_sch
+pin U7 5 name VCC unit 1 net +3V3
+pin U7 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U8 1 name A unit 1 net /CLEAN
+pin U8 1 type = input @ sch io-19_slow_edges.kicad_sch
+pin U8 2 name B unit 1 net /EN_RC
+pin U8 2 type = input @ sch io-19_slow_edges.kicad_sch
+pin U8 3 name GND unit 1 net GND
+pin U8 3 type = power_in @ sch io-19_slow_edges.kicad_sch
+pin U8 4 name Y unit 1 net /OUT_D
+pin U8 4 type = output @ sch io-19_slow_edges.kicad_sch
+pin U8 5 name VCC unit 1 net +3V3
+pin U8 5 type = power_in @ sch io-19_slow_edges.kicad_sch
+sheet / name "" file io-19_slow_edges.kicad_sch uuid /
+source file io-19_slow_edges.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G07 description "Single Buffer Gate, Open Drain"
+symbol 74xGxx:74LVC1G07 field Description "Single Buffer Gate, Open Drain"
+symbol 74xGxx:74LVC1G07 field Reference U
+symbol 74xGxx:74LVC1G07 field Value 74LVC1G07
+symbol 74xGxx:74LVC1G07 hash cebc073915dc91be
+symbol 74xGxx:74LVC1G07 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G07 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G07 pin 4 unit 1 body 1 name Y type open_collector style line
+symbol 74xGxx:74LVC1G07 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G07 units 1
+symbol 74xGxx:74LVC1G17 description "Single Schmitt-trigger buffer"
+symbol 74xGxx:74LVC1G17 field Description "Single Schmitt-trigger buffer"
+symbol 74xGxx:74LVC1G17 field Reference U
+symbol 74xGxx:74LVC1G17 field Value 74LVC1G17
+symbol 74xGxx:74LVC1G17 hash 74d621660bab1d68
+symbol 74xGxx:74LVC1G17 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G17 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G17 pin 4 unit 1 body 1 name Y type output style line
+symbol 74xGxx:74LVC1G17 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G17 units 1
+symbol 74xGxx:SN74LVC1G08 description "Single AND gate, low-voltage CMOS"
+symbol 74xGxx:SN74LVC1G08 field Description "Single AND gate, low-voltage CMOS"
+symbol 74xGxx:SN74LVC1G08 field Reference U
+symbol 74xGxx:SN74LVC1G08 field Value SN74LVC1G08
+symbol 74xGxx:SN74LVC1G08 hash 8ee0c721fa33c207
+symbol 74xGxx:SN74LVC1G08 pin 1 unit 1 body 1 name A type input style line
+symbol 74xGxx:SN74LVC1G08 pin 2 unit 1 body 1 name B type input style line
+symbol 74xGxx:SN74LVC1G08 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:SN74LVC1G08 pin 4 unit 1 body 1 name Y type output style line
+symbol 74xGxx:SN74LVC1G08 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:SN74LVC1G08 units 1
+symbol 74xx:SN74LVC595A_Test description "8-bit shift register with output register"
+symbol 74xx:SN74LVC595A_Test field Description "8-bit shift register with output register"
+symbol 74xx:SN74LVC595A_Test field Reference U
+symbol 74xx:SN74LVC595A_Test field Value SN74LVC595A_Test
+symbol 74xx:SN74LVC595A_Test hash 3c7c36bb024f6f58
+symbol 74xx:SN74LVC595A_Test pin 1 unit 1 body 1 name QB type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 2 unit 1 body 1 name QC type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 3 unit 1 body 1 name QD type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 4 unit 1 body 1 name QE type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 5 unit 1 body 1 name QF type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 6 unit 1 body 1 name QG type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 7 unit 1 body 1 name QH type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 8 unit 1 body 1 name GND type power_in style line
+symbol 74xx:SN74LVC595A_Test pin 9 unit 1 body 1 name QH' type output style line
+symbol 74xx:SN74LVC595A_Test pin 10 unit 1 body 1 name ~{SRCLR} type input style line
+symbol 74xx:SN74LVC595A_Test pin 11 unit 1 body 1 name SRCLK type input style line
+symbol 74xx:SN74LVC595A_Test pin 12 unit 1 body 1 name RCLK type input style line
+symbol 74xx:SN74LVC595A_Test pin 13 unit 1 body 1 name ~{OE} type input style line
+symbol 74xx:SN74LVC595A_Test pin 14 unit 1 body 1 name SER type input style line
+symbol 74xx:SN74LVC595A_Test pin 15 unit 1 body 1 name QA type tri_state style line
+symbol 74xx:SN74LVC595A_Test pin 16 unit 1 body 1 name VCC type power_in style line
+symbol 74xx:SN74LVC595A_Test units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -32,3 +32,8 @@ doc = "SCLS380L p. 5"
 names = ["Y"]
 leakage = 2.5e-6
 doc = "SCLS380L p. 5, output off"
+
+[[part.pin]]
+names = ["A", "OE"]
+edge_rate_max = 20e-9
+doc = "SCLS380L table 5.3 p. 4"

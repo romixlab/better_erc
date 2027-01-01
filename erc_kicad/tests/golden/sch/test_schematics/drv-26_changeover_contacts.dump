@@ -1,0 +1,829 @@
+board drv-26_changeover_contacts
+label / local BRAKE7 at 43.18,426.72 net /BRAKE7
+label / local BRAKE7 at 76.2,412.75 net /BRAKE7
+label / local COIL1 at 40.64,48.26 net /COIL1
+label / local COIL1 at 187.96,515.62 net /COIL1
+label / local COIL2 at 40.64,88.9 net /COIL2
+label / local COIL2 at 187.96,518.16 net /COIL2
+label / local COIL3 at 43.18,142.24 net /COIL3
+label / local COIL3 at 187.96,520.7 net /COIL3
+label / local COIL4 at 40.64,190.5 net /COIL4
+label / local COIL4 at 187.96,523.24 net /COIL4
+label / local COIL5 at 40.64,332.74 net /COIL5
+label / local COIL5 at 218.44,515.62 net /COIL5
+label / local COIL6 at 40.64,381 net /COIL6
+label / local COIL6 at 218.44,518.16 net /COIL6
+label / local COIL7 at 43.18,429.26 net /COIL7
+label / local COIL7 at 218.44,520.7 net /COIL7
+label / local COIL8 at 40.64,477.52 net /COIL8
+label / local COIL8 at 218.44,523.24 net /COIL8
+label / local COIL9 at 40.64,276.86 net /COIL9
+label / local COIL9 at 251.46,509.27 net /COIL9
+label / local DIV at 73.66,527.05 net /DIV
+label / local DIV at 101.6,509.27 net /DIV
+label / local DIV at 127,520.7 net /DIV
+label / local FUSED3 at 43.18,137.16 net /FUSED3
+label / local FUSED3 at 76.2,143.51 net /FUSED3
+label / local LEVEL at 40.64,515.62 net /LEVEL
+label / local LEVEL at 73.66,509.27 net /LEVEL
+label / local M1 at 40.64,38.1 net /M1
+label / local M1 at 73.66,31.75 net /M1
+label / local M2 at 71.12,86.36 net /M2
+label / local M2 at 96.52,82.55 net /M2
+label / local M3 at 43.18,132.08 net /M3
+label / local M3 at 104.14,125.73 net /M3
+label / local M4 at 40.64,180.34 net /M4
+label / local M4 at 73.66,173.99 net /M4
+label / local M5 at 40.64,228.6 net /M5
+label / local M5 at 73.66,224.79 net /M5
+label / local M9A at 40.64,281.94 net /M9A
+label / local M9A at 96.52,270.51 net /M9A
+label / local M9B at 71.12,276.86 net /M9B
+label / local M9B at 96.52,288.29 net /M9B
+label / local OUT5 at 40.64,322.58 net /OUT5
+label / local OUT5 at 73.66,318.77 net /OUT5
+label / local OUT5 at 101.6,318.77 net /OUT5
+label / local OUT6 at 40.64,370.84 net /OUT6
+label / local OUT6 at 73.66,367.03 net /OUT6
+label / local OUT6 at 101.6,367.03 net /OUT6
+label / local OUT7 at 43.18,419.1 net /OUT7
+label / local OUT7 at 104.14,412.75 net /OUT7
+label / local OUT7 at 132.08,412.75 net /OUT7
+label / local OUT8 at 40.64,467.36 net /OUT8
+label / local OUT8 at 73.66,463.55 net /OUT8
+label / local OUT8 at 101.6,463.55 net /OUT8
+label / power +3V3 at 127,515.62 net +3V3
+label / power +3V3 at 157.48,523.24 net +3V3
+label / power +5V at 40.64,40.64 net +5V
+label / power +5V at 40.64,86.36 net +5V
+label / power +5V at 40.64,182.88 net +5V
+label / power +5V at 40.64,185.42 net +5V
+label / power +5V at 40.64,274.32 net +5V
+label / power +5V at 40.64,325.12 net +5V
+label / power +5V at 40.64,373.38 net +5V
+label / power +5V at 40.64,375.92 net +5V
+label / power +5V at 40.64,469.9 net +5V
+label / power +5V at 43.18,134.62 net +5V
+label / power +5V at 43.18,421.64 net +5V
+label / power +5V at 157.48,520.7 net +5V
+label / power +12V at 40.64,330.2 net +12V
+label / power +12V at 157.48,518.16 net +12V
+label / power +24V at 40.64,43.18 net +24V
+label / power +24V at 40.64,231.14 net +24V
+label / power +24V at 40.64,284.48 net +24V
+label / power +24V at 40.64,327.66 net +24V
+label / power +24V at 40.64,472.44 net +24V
+label / power +24V at 40.64,518.16 net +24V
+label / power +24V at 43.18,424.18 net +24V
+label / power +24V at 71.12,91.44 net +24V
+label / power +24V at 71.12,279.4 net +24V
+label / power +24V at 76.2,125.73 net +24V
+label / power +24V at 157.48,515.62 net +24V
+label / power GND at 40.64,45.72 net GND
+label / power GND at 40.64,187.96 net GND
+label / power GND at 40.64,233.68 net GND
+label / power GND at 40.64,279.4 net GND
+label / power GND at 40.64,378.46 net GND
+label / power GND at 40.64,520.7 net GND
+label / power GND at 43.18,139.7 net GND
+label / power GND at 71.12,88.9 net GND
+label / power GND at 71.12,274.32 net GND
+label / power GND at 73.66,49.53 net GND
+label / power GND at 73.66,191.77 net GND
+label / power GND at 73.66,242.57 net GND
+label / power GND at 73.66,336.55 net GND
+label / power GND at 73.66,384.81 net GND
+label / power GND at 73.66,481.33 net GND
+label / power GND at 76.2,430.53 net GND
+label / power GND at 96.52,100.33 net GND
+label / power GND at 101.6,336.55 net GND
+label / power GND at 101.6,384.81 net GND
+label / power GND at 101.6,481.33 net GND
+label / power GND at 101.6,527.05 net GND
+label / power GND at 104.14,143.51 net GND
+label / power GND at 104.14,430.53 net GND
+label / power GND at 127,518.16 net GND
+label / power GND at 132.08,430.53 net GND
+label / power GND at 157.48,525.78 net GND
+label / power GND at 251.46,527.05 net GND
+nc / at 45.72,474.98 pin K8 4
+nc / at 132.08,523.24 pin U1 4
+nc / at 132.08,525.78 pin U1 5
+nc / at 132.08,528.32 pin U1 6
+net +3V3 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net +12V kind power
+net +24V class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net +24V kind power
+net /BRAKE7 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /BRAKE7 kind named
+net /COIL1 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL1 kind named
+net /COIL2 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL2 kind named
+net /COIL3 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL3 kind named
+net /COIL4 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL4 kind named
+net /COIL5 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL5 kind named
+net /COIL6 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL6 kind named
+net /COIL7 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL7 kind named
+net /COIL8 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL8 kind named
+net /COIL9 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /COIL9 kind named
+net /DIV class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /DIV kind named
+net /FUSED3 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /FUSED3 kind named
+net /LEVEL class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /LEVEL kind named
+net /M1 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M1 kind named
+net /M2 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M2 kind named
+net /M3 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M3 kind named
+net /M4 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M4 kind named
+net /M5 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M5 kind named
+net /M9A class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M9A kind named
+net /M9B class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /M9B kind named
+net /OUT5 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /OUT5 kind named
+net /OUT6 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /OUT6 kind named
+net /OUT7 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /OUT7 kind named
+net /OUT8 class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net /OUT8 kind named
+net GND class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(K8-Pad4) class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net unconnected-(K8-Pad4) kind unconnected
+net unconnected-(U1-PA1-Pad4) class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net unconnected-(U1-PA1-Pad4) kind unconnected
+net unconnected-(U1-PA2-Pad5) class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net unconnected-(U1-PA2-Pad5) kind unconnected
+net unconnected-(U1-PA3-Pad6) class = Default @ sch drv-26_changeover_contacts.kicad_sch note "effective net class"
+net unconnected-(U1-PA3-Pad6) kind unconnected
+part D5 field Value = SS54 @ sch drv-26_changeover_contacts.kicad_sch
+part D5 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part D5 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part D5 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D5 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D5 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D5 unit 1 sheet / uuid d26000d0-0000-4000-8000-000000000000 line 682 at 101.6,327.66 rot 0
+part D5 value = text SS54 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part D6 field Value = SS54 @ sch drv-26_changeover_contacts.kicad_sch
+part D6 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part D6 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part D6 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D6 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D6 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D6 unit 1 sheet / uuid d26000f4-0000-4000-8000-000000000000 line 766 at 101.6,375.92 rot 0
+part D6 value = text SS54 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part D7 field Value = SS54 @ sch drv-26_changeover_contacts.kicad_sch
+part D7 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part D7 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part D7 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D7 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D7 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D7 unit 1 sheet / uuid d260011f-0000-4000-8000-000000000000 line 863 at 132.08,421.64 rot 0
+part D7 value = text SS54 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part D8 field Value = SS54 @ sch drv-26_changeover_contacts.kicad_sch
+part D8 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part D8 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part D8 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D8 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part D8 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D8 unit 1 sheet / uuid d2600141-0000-4000-8000-000000000000 line 939 at 101.6,472.44 rot 0
+part D8 value = text SS54 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part F1 field Value = 5A @ sch drv-26_changeover_contacts.kicad_sch
+part F1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part F1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part F1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part F1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part F1 lib Device:Fuse sheet / symbol Device:Fuse
+part F1 unit 1 sheet / uuid d260004d-0000-4000-8000-000000000000 line 383 at 76.2,134.62 rot 0
+part F1 value = qty 5 A @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part J1 field Value = Supply @ sch drv-26_changeover_contacts.kicad_sch
+part J1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part J1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid d2600177-0000-4000-8000-000000000000 line 1059 at 170.18,518.16 rot 0
+part J1 value = text Supply @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part J2 field Value = Coils @ sch drv-26_changeover_contacts.kicad_sch
+part J2 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part J2 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J2 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid d260018c-0000-4000-8000-000000000000 line 1116 at 203.2,520.7 rot 0
+part J2 value = text Coils @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part J3 field Value = Coils @ sch drv-26_changeover_contacts.kicad_sch
+part J3 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part J3 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J3 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J3 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J3 unit 1 sheet / uuid d2600199-0000-4000-8000-000000000000 line 1135 at 233.68,520.7 rot 0
+part J3 value = text Coils @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part J4 field Value = Coils @ sch drv-26_changeover_contacts.kicad_sch
+part J4 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part J4 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part J4 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J4 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid d26001a6-0000-4000-8000-000000000000 line 1154 at 251.46,518.16 rot 0
+part J4 value = text Coils @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K1 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K1 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K1 unit 1 sheet / uuid d2600003-0000-4000-8000-000000000000 line 219 at 53.34,43.18 rot 0
+part K1 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K2 field Value = Relay @ sch drv-26_changeover_contacts.kicad_sch
+part K2 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K2 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K2 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K2 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K2 lib Relay:Relay_EN50005_Test sheet / symbol Relay:Relay_EN50005_Test
+part K2 unit 1 sheet / uuid d260001f-0000-4000-8000-000000000000 line 283 at 55.88,88.9 rot 0
+part K2 value = text Relay @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K3 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K3 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K3 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K3 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K3 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K3 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K3 unit 1 sheet / uuid d260003b-0000-4000-8000-000000000000 line 347 at 55.88,137.16 rot 0
+part K3 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K4 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K4 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K4 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K4 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K4 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K4 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K4 unit 1 sheet / uuid d260005e-0000-4000-8000-000000000000 line 424 at 53.34,185.42 rot 0
+part K4 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K5 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K5 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K5 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K5 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K5 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K5 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K5 unit 1 sheet / uuid d26000b5-0000-4000-8000-000000000000 line 619 at 53.34,327.66 rot 0
+part K5 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K6 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K6 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K6 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K6 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K6 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K6 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K6 unit 1 sheet / uuid d26000d9-0000-4000-8000-000000000000 line 703 at 53.34,375.92 rot 0
+part K6 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K7 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K7 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K7 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K7 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K7 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K7 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K7 unit 1 sheet / uuid d26000fd-0000-4000-8000-000000000000 line 787 at 55.88,424.18 rot 0
+part K7 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K8 field Value = "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch
+part K8 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K8 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K8 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K8 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K8 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
+part K8 unit 1 sheet / uuid d2600128-0000-4000-8000-000000000000 line 884 at 53.34,472.44 rot 0
+part K8 value = text "G5LE-14 DC5" @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part K9 field Value = EC2-5NU @ sch drv-26_changeover_contacts.kicad_sch
+part K9 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part K9 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part K9 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K9 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part K9 lib Relay:EC2_Test sheet / symbol Relay:EC2_Test
+part K9 unit 1 sheet / uuid d260008f-0000-4000-8000-000000000000 line 539 at 55.88,279.4 rot 0
+part K9 value = text EC2-5NU @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M1 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M1 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M1 unit 1 sheet / uuid d2600016-0000-4000-8000-000000000000 line 262 at 73.66,40.64 rot 0
+part M1 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M2 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M2 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M2 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M2 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M2 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M2 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M2 unit 1 sheet / uuid d2600032-0000-4000-8000-000000000000 line 326 at 96.52,91.44 rot 0
+part M2 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M3 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M3 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M3 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M3 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M3 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M3 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M3 unit 1 sheet / uuid d2600055-0000-4000-8000-000000000000 line 403 at 104.14,134.62 rot 0
+part M3 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M4 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M4 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M4 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M4 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M4 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M4 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M4 unit 1 sheet / uuid d2600071-0000-4000-8000-000000000000 line 467 at 73.66,182.88 rot 0
+part M4 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M5 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M5 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M5 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M5 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M5 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M5 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M5 unit 1 sheet / uuid d2600086-0000-4000-8000-000000000000 line 518 at 73.66,233.68 rot 0
+part M5 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M9 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M9 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M9 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M9 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M9 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M9 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M9 unit 1 sheet / uuid d26000ad-0000-4000-8000-000000000000 line 605 at 96.52,279.4 rot 0
+part M9 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M15 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M15 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M15 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M15 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M15 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M15 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M15 unit 1 sheet / uuid d26000c8-0000-4000-8000-000000000000 line 662 at 73.66,327.66 rot 0
+part M15 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M16 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M16 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M16 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M16 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M16 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M16 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M16 unit 1 sheet / uuid d26000ec-0000-4000-8000-000000000000 line 746 at 73.66,375.92 rot 0
+part M16 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M17 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M17 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M17 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M17 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M17 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M17 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M17 unit 1 sheet / uuid d2600117-0000-4000-8000-000000000000 line 843 at 104.14,421.64 rot 0
+part M17 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part M18 field Value = DC @ sch drv-26_changeover_contacts.kicad_sch
+part M18 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part M18 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part M18 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M18 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part M18 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M18 unit 1 sheet / uuid d2600139-0000-4000-8000-000000000000 line 919 at 73.66,472.44 rot 0
+part M18 value = text DC @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part R7 field Value = 10 @ sch drv-26_changeover_contacts.kicad_sch
+part R7 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part R7 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part R7 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R7 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d260010f-0000-4000-8000-000000000000 line 823 at 76.2,421.64 rot 0
+part R7 value = text 10 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part R8 field Value = 22k @ sch drv-26_changeover_contacts.kicad_sch
+part R8 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part R8 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part R8 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R8 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d2600156-0000-4000-8000-000000000000 line 990 at 73.66,518.16 rot 0
+part R8 value = text 22k @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part R9 field Value = 2.2k @ sch drv-26_changeover_contacts.kicad_sch
+part R9 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part R9 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part R9 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R9 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid d260015d-0000-4000-8000-000000000000 line 1003 at 101.6,518.16 rot 0
+part R9 value = text 2.2k @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part SW1 field Value = SW_Changeover @ sch drv-26_changeover_contacts.kicad_sch
+part SW1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part SW1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part SW1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part SW1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part SW1 lib Switch:SW_Changeover sheet / symbol Switch:SW_Changeover
+part SW1 unit 1 sheet / uuid d260007a-0000-4000-8000-000000000000 line 488 at 53.34,231.14 rot 0
+part SW1 value = text SW_Changeover @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part SW2 field Value = SW_Changeover @ sch drv-26_changeover_contacts.kicad_sch
+part SW2 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part SW2 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part SW2 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part SW2 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part SW2 lib Switch:SW_Changeover sheet / symbol Switch:SW_Changeover
+part SW2 unit 1 sheet / uuid d260014a-0000-4000-8000-000000000000 line 960 at 53.34,518.16 rot 0
+part SW2 value = text SW_Changeover @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+part U1 field Value = STM32G031 @ sch drv-26_changeover_contacts.kicad_sch
+part U1 flag dnp = no @ sch drv-26_changeover_contacts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-26_changeover_contacts.kicad_sch
+part U1 flag in_bom = yes @ sch drv-26_changeover_contacts.kicad_sch
+part U1 flag on_board = yes @ sch drv-26_changeover_contacts.kicad_sch
+part U1 lib MCU_ST_STM32G0:MCU_IO4_Test sheet / symbol MCU_ST_STM32G0:MCU_IO4_Test
+part U1 unit 1 sheet / uuid d2600165-0000-4000-8000-000000000000 line 1023 at 139.7,518.16 rot 0
+part U1 value = text STM32G031 @ sch drv-26_changeover_contacts.kicad_sch note "from the Value field"
+pin D5 1 name K unit 1 net /OUT5
+pin D5 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D5 2 name A unit 1 net GND
+pin D5 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D6 1 name K unit 1 net /OUT6
+pin D6 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D6 2 name A unit 1 net GND
+pin D6 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D7 1 name K unit 1 net /OUT7
+pin D7 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D7 2 name A unit 1 net GND
+pin D7 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D8 1 name K unit 1 net /OUT8
+pin D8 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin D8 2 name A unit 1 net GND
+pin D8 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin F1 1 name "" unit 1 net +24V
+pin F1 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin F1 2 name "" unit 1 net /FUSED3
+pin F1 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +12V
+pin J1 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +5V
+pin J1 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J1 4 name Pin_4 unit 1 net +3V3
+pin J1 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /COIL1
+pin J2 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /COIL2
+pin J2 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /COIL3
+pin J2 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /COIL4
+pin J2 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /COIL5
+pin J3 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /COIL6
+pin J3 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /COIL7
+pin J3 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /COIL8
+pin J3 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /COIL9
+pin J4 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin J4 2 name Pin_2 unit 1 net GND
+pin J4 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K1 1 name "" unit 1 net /M1
+pin K1 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K1 2 name "" unit 1 net +5V
+pin K1 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K1 3 name "" unit 1 net +24V
+pin K1 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K1 4 name "" unit 1 net GND
+pin K1 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K1 5 name "" unit 1 net /COIL1
+pin K1 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K2 11 name "" unit 1 net /M2
+pin K2 11 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K2 12 name "" unit 1 net GND
+pin K2 12 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K2 14 name "" unit 1 net +24V
+pin K2 14 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K2 A1 name "" unit 1 net +5V
+pin K2 A1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K2 A2 name "" unit 1 net /COIL2
+pin K2 A2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K3 1 name "" unit 1 net /M3
+pin K3 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K3 2 name "" unit 1 net +5V
+pin K3 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K3 3 name "" unit 1 net /FUSED3
+pin K3 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K3 4 name "" unit 1 net GND
+pin K3 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K3 5 name "" unit 1 net /COIL3
+pin K3 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K4 1 name "" unit 1 net /M4
+pin K4 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K4 2 name "" unit 1 net +5V
+pin K4 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K4 3 name "" unit 1 net +5V
+pin K4 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K4 4 name "" unit 1 net GND
+pin K4 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K4 5 name "" unit 1 net /COIL4
+pin K4 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K5 1 name "" unit 1 net /OUT5
+pin K5 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K5 2 name "" unit 1 net +5V
+pin K5 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K5 3 name "" unit 1 net +24V
+pin K5 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K5 4 name "" unit 1 net +12V
+pin K5 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K5 5 name "" unit 1 net /COIL5
+pin K5 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K6 1 name "" unit 1 net /OUT6
+pin K6 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K6 2 name "" unit 1 net +5V
+pin K6 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K6 3 name "" unit 1 net +5V
+pin K6 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K6 4 name "" unit 1 net GND
+pin K6 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K6 5 name "" unit 1 net /COIL6
+pin K6 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K7 1 name "" unit 1 net /OUT7
+pin K7 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K7 2 name "" unit 1 net +5V
+pin K7 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K7 3 name "" unit 1 net +24V
+pin K7 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K7 4 name "" unit 1 net /BRAKE7
+pin K7 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K7 5 name "" unit 1 net /COIL7
+pin K7 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K8 1 name "" unit 1 net /OUT8
+pin K8 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K8 2 name "" unit 1 net +5V
+pin K8 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K8 3 name "" unit 1 net +24V
+pin K8 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K8 4 name "" unit 1 nc net unconnected-(K8-Pad4)
+pin K8 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K8 5 name "" unit 1 net /COIL8
+pin K8 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 1 name "" unit 1 net +5V
+pin K9 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 3 name "" unit 1 net GND
+pin K9 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 4 name "" unit 1 net /M9A
+pin K9 4 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 5 name "" unit 1 net +24V
+pin K9 5 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 8 name "" unit 1 net +24V
+pin K9 8 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 9 name "" unit 1 net /M9B
+pin K9 9 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 10 name "" unit 1 net GND
+pin K9 10 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin K9 12 name "" unit 1 net /COIL9
+pin K9 12 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M1 1 name + unit 1 net /M1
+pin M1 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M1 2 name - unit 1 net GND
+pin M1 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M2 1 name + unit 1 net /M2
+pin M2 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M2 2 name - unit 1 net GND
+pin M2 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M3 1 name + unit 1 net /M3
+pin M3 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M3 2 name - unit 1 net GND
+pin M3 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M4 1 name + unit 1 net /M4
+pin M4 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M4 2 name - unit 1 net GND
+pin M4 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M5 1 name + unit 1 net /M5
+pin M5 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M5 2 name - unit 1 net GND
+pin M5 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M9 1 name + unit 1 net /M9A
+pin M9 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M9 2 name - unit 1 net /M9B
+pin M9 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M15 1 name + unit 1 net /OUT5
+pin M15 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M15 2 name - unit 1 net GND
+pin M15 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M16 1 name + unit 1 net /OUT6
+pin M16 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M16 2 name - unit 1 net GND
+pin M16 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M17 1 name + unit 1 net /OUT7
+pin M17 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M17 2 name - unit 1 net GND
+pin M17 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M18 1 name + unit 1 net /OUT8
+pin M18 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin M18 2 name - unit 1 net GND
+pin M18 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R7 1 name "" unit 1 net /BRAKE7
+pin R7 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R8 1 name "" unit 1 net /LEVEL
+pin R8 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R8 2 name "" unit 1 net /DIV
+pin R8 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R9 1 name "" unit 1 net /DIV
+pin R9 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin R9 2 name "" unit 1 net GND
+pin R9 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW1 1 name COM unit 1 net /M5
+pin SW1 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW1 2 name NO unit 1 net +24V
+pin SW1 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW1 3 name NC unit 1 net GND
+pin SW1 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW2 1 name COM unit 1 net /LEVEL
+pin SW2 1 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW2 2 name NO unit 1 net +24V
+pin SW2 2 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin SW2 3 name NC unit 1 net GND
+pin SW2 3 type = passive @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 3 name PA0 unit 1 net /DIV
+pin U1 3 type = bidirectional @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 4 name PA1 unit 1 nc net unconnected-(U1-PA1-Pad4)
+pin U1 4 type = bidirectional @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 5 name PA2 unit 1 nc net unconnected-(U1-PA2-Pad5)
+pin U1 5 type = bidirectional @ sch drv-26_changeover_contacts.kicad_sch
+pin U1 6 name PA3 unit 1 nc net unconnected-(U1-PA3-Pad6)
+pin U1 6 type = bidirectional @ sch drv-26_changeover_contacts.kicad_sch
+sheet / name "" file drv-26_changeover_contacts.kicad_sch uuid /
+source file drv-26_changeover_contacts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 3d4317adeefc598f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference U
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 4d4fbaabbea8394e
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:Fuse description Fuse
+symbol Device:Fuse field Description Fuse
+symbol Device:Fuse field Reference F
+symbol Device:Fuse field Value Fuse
+symbol Device:Fuse hash 4c2032b7121ecab6
+symbol Device:Fuse pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:Fuse units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32G0:MCU_IO4_Test description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Description "Microcontroller, test symbol"
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Reference U
+symbol MCU_ST_STM32G0:MCU_IO4_Test field Value MCU_IO4_Test
+symbol MCU_ST_STM32G0:MCU_IO4_Test hash 383289d54696f349
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32G0:MCU_IO4_Test units 1
+symbol Motor:Motor_DC description "DC Motor"
+symbol Motor:Motor_DC field Description "DC Motor"
+symbol Motor:Motor_DC field Reference M
+symbol Motor:Motor_DC field Value Motor_DC
+symbol Motor:Motor_DC hash 202ed1e672fc89ef
+symbol Motor:Motor_DC pin 1 unit 1 body 1 name + type passive style line
+symbol Motor:Motor_DC pin 2 unit 1 body 1 name - type passive style line
+symbol Motor:Motor_DC units 1
+symbol Relay:EC2_Test description "Signal relay, DPDT, single coil"
+symbol Relay:EC2_Test field Description "Signal relay, DPDT, single coil"
+symbol Relay:EC2_Test field Reference K
+symbol Relay:EC2_Test field Value EC2_Test
+symbol Relay:EC2_Test hash 9cb55241eb9d4d06
+symbol Relay:EC2_Test pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 8 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 9 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 10 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test pin 12 unit 1 body 1 name "" type passive style line
+symbol Relay:EC2_Test units 1
+symbol Relay:G5V-1 description "Miniature relay, SPDT, 1A"
+symbol Relay:G5V-1 field Description "Miniature relay, SPDT, 1A"
+symbol Relay:G5V-1 field Reference K
+symbol Relay:G5V-1 field Value G5V-1
+symbol Relay:G5V-1 hash 1d3c25baf73acb31
+symbol Relay:G5V-1 pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 2 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 units 1
+symbol Relay:Relay_EN50005_Test description "Relay, SPDT, terminals of EN 50005"
+symbol Relay:Relay_EN50005_Test field Description "Relay, SPDT, terminals of EN 50005"
+symbol Relay:Relay_EN50005_Test field Reference K
+symbol Relay:Relay_EN50005_Test field Value Relay_EN50005_Test
+symbol Relay:Relay_EN50005_Test hash f41be7139cc38215
+symbol Relay:Relay_EN50005_Test pin 11 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_EN50005_Test pin 12 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_EN50005_Test pin 14 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_EN50005_Test pin A1 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_EN50005_Test pin A2 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_EN50005_Test units 1
+symbol Switch:SW_Changeover description "Snap-action changeover switch"
+symbol Switch:SW_Changeover field Description "Snap-action changeover switch"
+symbol Switch:SW_Changeover field Reference SW
+symbol Switch:SW_Changeover field Value SW_Changeover
+symbol Switch:SW_Changeover hash 24b22ef77ae923ea
+symbol Switch:SW_Changeover pin 1 unit 1 body 1 name COM type passive style line
+symbol Switch:SW_Changeover pin 2 unit 1 body 1 name NO type passive style line
+symbol Switch:SW_Changeover pin 3 unit 1 body 1 name NC type passive style line
+symbol Switch:SW_Changeover units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 62e37999fe76aae9
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

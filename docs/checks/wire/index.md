@@ -36,5 +36,6 @@ References used throughout:
 | [`WIRE-16` Bus member, width or index mismatch](wire-16.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`WIRE-17` ERC or DRC rule silenced in the project file](wire-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`WIRE-18` Wire joining two different net names](wire-18.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-19` KiCad's own ERC or DRC has open errors](wire-19.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

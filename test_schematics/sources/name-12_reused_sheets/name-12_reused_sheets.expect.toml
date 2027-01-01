@@ -1,0 +1,17 @@
+# What better_erc finds on name-12_reused_sheets.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board name-12_reused_sheets"]
+
+[[finding]]
+check = "NAME-12"
+subjects = ["part C1", "part R5_B"]
+
+[[finding]]
+check = "NAME-12"
+subjects = ["part C1_C", "part R1_C", "part R2_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

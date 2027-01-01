@@ -16,6 +16,8 @@
 
 Two passives are loads themselves. An inductor or ferrite bead into a rail takes a converter's switch node, and a resistor or capacitor takes an output named as a setting pin (`REF`, `ISET`, `COMP`), whose value the part sets. A named net with only an output and a test point, or an output with only a resistor to a rail under any other name, is still reported. A test point on an output whose net has no name is a spare output brought out on purpose, and is not.
 
+A tri-state pin of a part with a direction pin, such as a '245 bus transceiver, may be the listening side. It counts as an input here, never as the driver.
+
 **Why it matters.** An output that drives nothing is a function that was designed and then lost on the way: the consumer was deleted, renamed (`WIRE-1`), or sits on another sheet behind a broken sheet pin (`WIRE-4`). Sometimes it is on purpose (a spare kept for rework), and then the review should say so.
 
 **Example.** The serial output of the last shift register in a 32-bit chain goes to a test point only: the MCU cannot read the chain back to verify that it loaded. It may be a deliberate choice, and it is exactly the kind of net this check lists for a decision.
@@ -69,6 +71,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: connect the consumer, or note why the output is spare (a test point if it should be measurable)
 ```
 
-WIRE-13 also fires on the test schematics of other checks: `ana-5_reference_divider`, `ana-7_output_swing`, `bkf-2_lines_across_domains`, `bom-4_placement`, `bom-4_two_groups`, `boot-10_fpga_configuration_pins`, `boot-3_wrong_boot_level`, `boot-7_flash_on_second_select`, `dbg-5_silent_flags`, `dec-6_set_frequency`, `draw-40_carried_cluster`, `draw-40_signal_branch`, `draw-56_wire_would_do`, `drv-14_fan_connector`, `eth-10_powered_device`, `eth-13_magnetics_ratings`, `eth-14_strap_dividers`, `eth-2_rgmii_delay`, `eth-6_ref_clk_direction`, `hs-12_lane_directions`, `hs-9_choke_on_lanes`, `io-15_internal_pull_ups`, `name-4_uart_names`, `pas-36_choke_for_a_slow_bus`, `pas-6_timing_capacitors`, `rf-1_tuning_network`, `ser-5_incomplete_buses`, `short-11_no_rails`, `short-11_released_outputs`, `wire-7_flag_on_wired_pin`.
+WIRE-13 also fires on the test schematics of other checks: `ana-5_reference_divider`, `ana-7_output_swing`, `bkf-2_lines_across_domains`, `bom-4_placement`, `bom-4_two_groups`, `boot-10_fpga_configuration_pins`, `boot-3_wrong_boot_level`, `boot-7_flash_on_second_select`, `dbg-5_silent_flags`, `dec-6_set_frequency`, `draw-40_carried_cluster`, `draw-40_signal_branch`, `draw-56_wire_would_do`, `drv-14_fan_connector`, `eth-10_powered_device`, `eth-13_magnetics_ratings`, `eth-14_strap_dividers`, `eth-2_rgmii_delay`, `eth-6_ref_clk_direction`, `hs-12_lane_directions`, `hs-9_choke_on_lanes`, `io-15_internal_pull_ups`, `name-4_uart_names`, `pas-36_choke_for_a_slow_bus`, `pas-6_timing_capacitors`, `rf-1_tuning_network`, `seq-12_reset_of_nothing`, `ser-5_incomplete_buses`, `short-11_no_rails`, `short-11_released_outputs`, `wire-7_flag_on_wired_pin`.
 
 <!-- berc:generated-end -->

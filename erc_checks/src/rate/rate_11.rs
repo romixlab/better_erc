@@ -20,6 +20,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::PinRoles,
+        Need::Conduction,
         Need::PartDb,
     ],
     overlaps: &[],
@@ -34,7 +35,7 @@ impl Check for Rate11 {
     }
 
     /// Each supply net of a fitted part that is no regulator (those are `RATE-12`'s), against the range and the
-    /// absolute maximum in the part database
+    /// absolute maximum in the part database. What a part in series with the supply loses at the stated current counts
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for part in fitted_sorted(cx) {
@@ -73,6 +74,22 @@ mod tests {
                 "RATE-11:net +5V|part U1",
                 "RATE-11:net +6V|part U5",
                 "RATE-11:net +VBAT|part U4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn voltage_lost_on_the_way() {
+        // VPP of an AM62x takes 400 mA at 1.71 V or more. U1 is behind a bead of 0.2 Ω on a rail of 1.75 V or more, U4
+        // behind a load switch of 0.135 Ω with 2 A on 4.75 V. Right or not judged: U2 (a bead of 0.01 Ω), U3 (no stated
+        // current), U5 (its own net has a stated voltage)
+        let found = fingerprints(&Rate11, "rate-11_voltage_drop");
+        assert_eq!(
+            found,
+            [
+                "RATE-11:net /VDD_LOGIC|part U4",
+                "RATE-11:net /VPP_1|part U1"
             ],
             "{found:?}"
         );

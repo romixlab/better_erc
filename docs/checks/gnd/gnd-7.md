@@ -82,6 +82,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: join the chassis net to GND at one point, with a net tie or 0 Ω near the connectors
 ```
 
-GND-7 also fires on the test schematics of other checks: `conn-20_floating_frames`, `eth-10_power_class`, `eth-5_termination_inside`, `pas-21_unrated_safety_capacitors`, `ser-23_bus_ground`, `usb-4_shield`, `wire-14_ground_pin_not_ground`.
+GND-7 also fires on the test schematics of other checks: `conn-20_floating_frames`, `eth-10_power_class`, `eth-5_termination_inside`, `pas-21_unrated_safety_capacitors`, `rate-32_surge_stages`, `ser-23_bus_ground`, `usb-4_shield`, `wire-14_ground_pin_not_ground`.
 
 <!-- berc:generated-end -->

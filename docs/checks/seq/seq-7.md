@@ -6,13 +6,13 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-7 |
 
-**Missing:** the power-down order, times and voltage limits.
+**Missing:** the power-down order, and the times that a datasheet gives between supplies.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states, part data.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The supply order in the [part data](../../part-database.md) (`supply_order`), and the converters and switches that bring up the rails of the part, with their enables.
+**Looks at.** The supply order in the [part data](../../part-database.md) (`supply_order`, and `supply_relation` with `ramp` for supplies that have to rise together), and the converters and switches that bring up the rails of the part, with their enables.
 
 **What it catches.** A SoC, FPGA, DDR memory or PMIC-fed processor whose datasheet specifies the order of its supply rails (or a maximum difference between them during ramps), on a board where those rails start independently: all ENs tied to the input, no PG chain, no sequencer.
 
@@ -26,7 +26,9 @@
 - the earlier rail can be off while the later one is on, because of an absent source or a switch.
 - two converters make the rails and both start by themselves, so their soft starts decide.
 
-Quiet when an MCU, a sequencer or another part drives an enable on the way, because it may do so in the right order; when a capacitor on an enable delays one of the converters; and when both rails come straight from connectors. The order at power-down and a limit on the time or the voltage between two supplies are not checked.
+For two supplies that have to be equal while they rise and fall too, such as VDD and VDDA of many controllers, the same three findings hold in both directions. Two rails further apart than the datasheet allows are [`SEQ-13`](seq-13.md).
+
+Quiet when an MCU, a sequencer or another part drives an enable on the way, because it may do so in the right order; when a capacitor on an enable delays one of the converters; and when both rails come straight from connectors. The order at power-down and the times that a datasheet gives between two supplies are not checked.
 
 **Fix.** A PMIC made for the part, or EN of each regulator from the previous one's PG (SLVA470 §2), or a sequencer; the power-down order too (AM335x §6.1.2).
 
@@ -37,6 +39,28 @@ Quiet when an MCU, a sequencer or another part drives an enable on the way, beca
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SEQ-7` reports on it.
+
+### `seq-7_rise_together`
+
+<div class="berc-sheet" markdown>
+![The test schematic seq-7_rise_together](../../assets/schematics/seq-7_rise_together.svg#only-light){ width="2719" }
+![The test schematic seq-7_rise_together](../../assets/schematics/seq-7_rise_together-dark.svg#only-dark){ width="2719" }
+</div>
+
+```text
+  warning    SEQ-7 #ph1     U1 needs VDDA (+3V3_AA) and VDD (+3V3_A) equal within 300 mV also while they rise and fall, but U11 and U10 start by themselves, each at its own time
+                            net +3V3_A, net +3V3_AA, part U1
+                            related: part U10, part U11, pin U1.1, pin U1.2
+                            supplies that rise together = VDDA with VDD (datasheet DS8626 table 14 note 5 p. 82)
+                            fix: both supplies from one rail, the analog one behind a ferrite bead if it needs a filter
+                            input in1:8ca5480575a061c0
+  warning    SEQ-7 #za4     U2 needs VDDA (+3V3_BA) and VDD (+3V3_B) equal within 300 mV also while they rise and fall, but +3V3_BA comes up only after +3V3_B
+                            net +3V3_B, net +3V3_BA, part U2
+                            related: pin U2.1, pin U2.2
+                            supplies that rise together = VDDA with VDD (datasheet DS8626 table 14 note 5 p. 82)
+                            fix: both supplies from one rail, the analog one behind a ferrite bead if it needs a filter
+                            input in1:e667302b9500273d
+```
 
 ### `seq-7_supply_order`
 

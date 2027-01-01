@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-10, NET-12, CFG-2 |
 
-**Missing:** factory-test and fault states, MCUs other than STM32G0B1, G0C1, G474, H725 and H743.
+**Missing:** factory-test and fault states, MCUs without the ROM interfaces as part data (STM32F030, F070, F078, F101, F102, F105, F107 and other makers).
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`IO-3`](io-3.md).
 
@@ -24,6 +24,8 @@
 
 An output of another part fights the bootloader if it is push-pull, less than `series_min` away, and nothing can turn it off: the part has no enable, output enable, reset or chip select, and its supply is known and not switched. The output of an amplifier is left out. An input without a pull is left to `IO-3` and `IO-11`. Not covered: the pins of a factory test or of a fault state, and controllers without this part data.
 
+Some controllers drive a pin for a moment while they power up. Where the part data gives the pulse (`power_up_glitch`), a high one of at least `glitch_min` (1 µs, a chosen value) on a control input that a resistor holds low is a warning. GPIO18 of an ESP32-C3 is high for about 50 µs (hardware design guidelines, table 6). Its other pulses are low and last 5 ns, too short for most loads.
+
 **Fix.** Move the control to a pin the ROM leaves alone, or make the bootloader's level the harmless one.
 
 **References.** AN2606 §4.3, Table 112; STM32G0B1 datasheet §3.5 (bootloader configures GPIOs out of high-Z) [st.com/stm32g0b1re.pdf](https://www.st.com/resource/en/datasheet/stm32g0b1re.pdf).
@@ -38,6 +40,7 @@ Set them in the project file under `[checks."IO-9"]`, or for one run with `--set
 |---|---|---|
 | `IO-9.high_min` | 0.7 | the share of the bootloader's high level that must be left at an input, behind series resistors, for it to read high |
 | `IO-9.series_min` | 330 Ω | the series resistance that keeps the current small enough when the bootloader and another output drive one line |
+| `IO-9.glitch_min` | 0.000001 s | the shortest pulse at power-up that is taken to switch a transistor or a part on |
 
 ## Test schematics
 
@@ -88,6 +91,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U1.13 in the ROM bootloader = driven high (datasheet AN2606 table 112 p. 270, TX push-pull with a pull-up)
                             U3.4 = push-pull output (sch io-9_fought_outputs.kicad_sch)
                             fix: a series resistor of at least 330 Ω, or the output on a pin that the ROM bootloader leaves alone
+```
+
+### `io-9_power_up_pulse`
+
+```text
+  warning    IO-9 #ecy      U1.18 (GPIO18) drives /HEATER high for about 50 µs while it powers up, against R1: Q1.1 (G) switches for that time
+                            net /HEATER, pin U1.18
+                            related: part R1, pin Q1.1
+                            U1.18 at power-up = high for 50 µs (datasheet ESP32-C3-HDG table 6 p. 14)
+                            fix: move the control to a pin without a pulse at power-up, or make its high level the harmless one
 ```
 
 IO-9 also fires on the test schematics of other checks: `test-6_bring_up_nets`.

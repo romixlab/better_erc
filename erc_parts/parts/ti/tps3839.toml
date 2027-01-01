@@ -1,0 +1,46 @@
+[docs]
+SBVS193D = "Texas Instruments TPS3831, TPS3839, SBVS193D, July 2015"
+
+[[part]]
+name = "TPS3831, TPS3839"
+match = ["TPS3831*", "TPS3839*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+doc = "SBVS193D pin functions p. 5"
+
+[[part.variant]]
+match = ["TPS383[19]A09*"]
+figures.reset_threshold = { min = 0.874, typ = 0.9, max = 0.914, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]G12*"]
+figures.reset_threshold = { min = 1.073, typ = 1.1, max = 1.117, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]E16*"]
+figures.reset_threshold = { min = 1.482, typ = 1.52, max = 1.543, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]G18*"]
+figures.reset_threshold = { min = 1.628, typ = 1.67, max = 1.695, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]G25*"]
+figures.reset_threshold = { min = 2.267, typ = 2.325, max = 2.36, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]L30*"]
+figures.reset_threshold = { min = 2.564, typ = 2.63, max = 2.669, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]K33*"]
+figures.reset_threshold = { min = 2.857, typ = 2.93, max = 2.974, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]G33*"]
+figures.reset_threshold = { min = 3.003, typ = 3.08, max = 3.126, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }
+
+[[part.variant]]
+match = ["TPS383[19]K50*"]
+figures.reset_threshold = { min = 4.271, typ = 4.38, max = 4.446, doc = "SBVS193D table 7.5 p. 7, -40 to 85 °C" }

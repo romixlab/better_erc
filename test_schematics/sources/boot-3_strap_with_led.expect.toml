@@ -1,0 +1,79 @@
+# What better_erc finds on boot-3_strap_with_led.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board boot-3_strap_with_led"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D3", "part D4", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOOT-3"
+subjects = ["net /STAT_1", "pin U1.27"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOOT-3"
+subjects = ["net /STAT_2", "pin U2.26"]
+confidence = "estimate"
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_1", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_2", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_3", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_4", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_5", "pin U5.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

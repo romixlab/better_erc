@@ -47,5 +47,9 @@ References used throughout:
 | [`DBG-22` SWDIO without a pull-up or SWCLK without a pull-down](dbg-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-23` Spare GPIOs not brought to pads or a header](dbg-23.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-24` No storage for reset cause and crash logs](dbg-24.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-25` Debug or serial line driven by two hosts](dbg-25.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-28` Capacitor on a programming or debug line](dbg-28.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-26` JTAG chain broken or across unlike IO voltages](dbg-26.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-27` JTAG enable pin at the wrong level](dbg-27.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

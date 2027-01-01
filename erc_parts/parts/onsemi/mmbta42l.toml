@@ -4,6 +4,7 @@ MMBTA42LT1D = "onsemi MMBTA42L, SMMBTA42L, MMBTA43L, MMBTA42LT1/D Rev. 15, Septe
 [[part]]
 name = "MMBTA42L"
 match = ["MMBTA42LT*", "SMMBTA42LT*"]
+class = "NPN BJT"
 
 [part.pads]
 names = { 1 = "B", 2 = "E", 3 = "C" }

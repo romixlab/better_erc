@@ -4,6 +4,7 @@ NX5020UNBKW = "Nexperia NX5020UNBKW, v.1, 10 April 2025"
 [[part]]
 name = "NX5020UNBKW"
 match = ["NX5020UNBKW*"]
+class = "N-channel MOSFET"
 
 [part.figures]
 vds_max = { max = 50.0, doc = "NX5020UNBKW p. 3" }

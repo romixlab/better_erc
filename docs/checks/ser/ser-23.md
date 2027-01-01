@@ -66,6 +66,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: GND_ISO1 on the ground contact of J5
 ```
 
-SER-23 also fires on the test schematics of other checks: `conn-4_no_ground`, `drv-7_filter_inductors`, `lvl-14_channel_directions`, `pas-15_capacitors_that_reverse`.
+SER-23 also fires on the test schematics of other checks: `conn-4_no_ground`, `drv-7_filter_inductors`, `lvl-14_channel_directions`, `lvl-16_default_output`, `pas-15_capacitors_that_reverse`.
 
 <!-- berc:generated-end -->

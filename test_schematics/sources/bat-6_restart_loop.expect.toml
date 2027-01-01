@@ -1,0 +1,251 @@
+# What better_erc finds on bat-6_restart_loop.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT2"]
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BAT-6"
+subjects = ["net +BATT_A", "part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "BAT-6"
+subjects = ["net +BATT_D", "part U4"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C12", "part C13", "part C17", "part C18", "part C2", "part C3", "part C7", "part C8"]
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part R14", "part R19", "part R4", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bat-6_restart_loop"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT2", "part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R10", "part R14", "part R15", "part R19", "part R20", "part R4", "part R5", "part R9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +BATT_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +BATT_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +BATT_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +BATT_D"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +BATT_A", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +BATT_B", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +BATT_C", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +BATT_D", "pin U4.3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_A", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_B", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_C", "part U3"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_D", "part U4"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +BATT_A"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +BATT_B"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +BATT_C"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +BATT_D"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C12", "part C13", "part C17", "part C3", "part C7", "part C8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L1", "part L11", "part L16", "part L6"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R10", "part R14", "part R15", "part R19", "part R5", "part R9"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +BATT_A", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +BATT_B", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +BATT_C", "pin BT3.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +BATT_D", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +BATT_A", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +BATT_B", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +BATT_C", "pin BT3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +BATT_D", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +BATT_D", "pin J1.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +BATT_A", "part BT1", "part U1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +BATT_B", "part BT2", "part U2"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +BATT_C", "part BT3", "part U3"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +BATT_D", "part J1", "part U4"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board bat-6_restart_loop"]
+
+[[finding]]
+check = "SHORT-8"
+subjects = ["net +BATT_A", "part BT1"]
+
+[[finding]]
+check = "SHORT-8"
+subjects = ["net +BATT_B", "part BT2"]
+
+[[finding]]
+check = "SHORT-8"
+subjects = ["net +BATT_C", "part BT3"]
+
+[[finding]]
+check = "SHORT-8"
+subjects = ["net +BATT_D", "part J1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +BATT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +BATT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +BATT_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +BATT_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

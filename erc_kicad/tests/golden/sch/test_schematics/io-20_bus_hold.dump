@@ -1,0 +1,801 @@
+board io-20_bus_hold
+label / local BUS1 at 43.18,200.66 net /BUS1
+label / local BUS1 at 58.42,124.46 net /BUS1
+label / local BUS2 at 43.18,203.2 net /BUS2
+label / local BUS2 at 58.42,127 net /BUS2
+label / local BUS3 at 43.18,205.74 net /BUS3
+label / local BUS3 at 58.42,129.54 net /BUS3
+label / local BUS4 at 43.18,208.28 net /BUS4
+label / local BUS4 at 58.42,132.08 net /BUS4
+label / local BUS5 at 43.18,210.82 net /BUS5
+label / local BUS5 at 58.42,134.62 net /BUS5
+label / local BUS6 at 96.52,199.39 net /BUS6
+label / local BUS6 at 195.58,124.46 net /BUS6
+label / local CABLE1 at 43.18,134.62 net /CABLE1
+label / local CABLE1 at 96.52,46.99 net /CABLE1
+label / local CABLE1 at 233.68,54.61 net /CABLE1
+label / local CABLE2 at 43.18,137.16 net /CABLE2
+label / local CABLE2 at 96.52,54.61 net /CABLE2
+label / local CABLE2 at 279.4,46.99 net /CABLE2
+label / local CABLE3 at 43.18,139.7 net /CABLE3
+label / local CABLE3 at 142.24,46.99 net /CABLE3
+label / local CABLE3 at 325.12,46.99 net /CABLE3
+label / local CABLE4 at 43.18,142.24 net /CABLE4
+label / local CABLE4 at 142.24,54.61 net /CABLE4
+label / local CABLE5 at 180.34,134.62 net /CABLE5
+label / local CABLE5 at 187.96,46.99 net /CABLE5
+label / local CABLE5 at 233.68,130.81 net /CABLE5
+label / local LOCAL at 43.18,144.78 net /LOCAL
+label / local LOCAL at 86.36,124.46 net /LOCAL
+label / local LOCAL at 142.24,130.81 net /LOCAL
+label / local RAW at 86.36,121.92 net /RAW
+label / local RAW at 187.96,54.61 net /RAW
+label / power +3V3 at 43.18,119.38 net +3V3
+label / power +3V3 at 43.18,124.46 net +3V3
+label / power +3V3 at 43.18,129.54 net +3V3
+label / power +3V3 at 43.18,132.08 net +3V3
+label / power +3V3 at 43.18,195.58 net +3V3
+label / power +3V3 at 50.8,46.99 net +3V3
+label / power +3V3 at 58.42,119.38 net +3V3
+label / power +3V3 at 58.42,121.92 net +3V3
+label / power +3V3 at 86.36,127 net +3V3
+label / power +3V3 at 142.24,123.19 net +3V3
+label / power +3V3 at 180.34,119.38 net +3V3
+label / power +3V3 at 180.34,124.46 net +3V3
+label / power +3V3 at 180.34,129.54 net +3V3
+label / power +3V3 at 180.34,132.08 net +3V3
+label / power +3V3 at 195.58,119.38 net +3V3
+label / power +3V3 at 195.58,121.92 net +3V3
+label / power +3V3 at 233.68,46.99 net +3V3
+label / power +3V3 at 233.68,123.19 net +3V3
+label / power GND at 43.18,121.92 net GND
+label / power GND at 43.18,127 net GND
+label / power GND at 43.18,198.12 net GND
+label / power GND at 50.8,54.61 net GND
+label / power GND at 58.42,165.1 net GND
+label / power GND at 58.42,167.64 net GND
+label / power GND at 58.42,170.18 net GND
+label / power GND at 58.42,172.72 net GND
+label / power GND at 58.42,175.26 net GND
+label / power GND at 58.42,177.8 net GND
+label / power GND at 58.42,180.34 net GND
+label / power GND at 58.42,182.88 net GND
+label / power GND at 86.36,129.54 net GND
+label / power GND at 96.52,207.01 net GND
+label / power GND at 180.34,121.92 net GND
+label / power GND at 180.34,127 net GND
+label / power GND at 195.58,165.1 net GND
+label / power GND at 195.58,167.64 net GND
+label / power GND at 195.58,170.18 net GND
+label / power GND at 195.58,172.72 net GND
+label / power GND at 195.58,175.26 net GND
+label / power GND at 195.58,177.8 net GND
+label / power GND at 195.58,180.34 net GND
+label / power GND at 195.58,182.88 net GND
+label / power GND at 279.4,54.61 net GND
+label / power GND at 325.12,54.61 net GND
+nc / at 43.18,147.32 pin U1 40
+nc / at 43.18,149.86 pin U1 38
+nc / at 43.18,152.4 pin U1 37
+nc / at 43.18,154.94 pin U1 36
+nc / at 43.18,157.48 pin U1 35
+nc / at 43.18,160.02 pin U1 33
+nc / at 43.18,162.56 pin U1 32
+nc / at 43.18,165.1 pin U1 30
+nc / at 43.18,167.64 pin U1 29
+nc / at 43.18,170.18 pin U1 27
+nc / at 43.18,172.72 pin U1 26
+nc / at 58.42,137.16 pin U1 9
+nc / at 58.42,139.7 pin U1 11
+nc / at 58.42,142.24 pin U1 12
+nc / at 58.42,144.78 pin U1 13
+nc / at 58.42,147.32 pin U1 14
+nc / at 58.42,149.86 pin U1 16
+nc / at 58.42,152.4 pin U1 17
+nc / at 58.42,154.94 pin U1 19
+nc / at 58.42,157.48 pin U1 20
+nc / at 58.42,160.02 pin U1 22
+nc / at 58.42,162.56 pin U1 23
+nc / at 180.34,137.16 pin U3 46
+nc / at 180.34,139.7 pin U3 44
+nc / at 180.34,142.24 pin U3 43
+nc / at 180.34,144.78 pin U3 41
+nc / at 180.34,147.32 pin U3 40
+nc / at 180.34,149.86 pin U3 38
+nc / at 180.34,152.4 pin U3 37
+nc / at 180.34,154.94 pin U3 36
+nc / at 180.34,157.48 pin U3 35
+nc / at 180.34,160.02 pin U3 33
+nc / at 180.34,162.56 pin U3 32
+nc / at 180.34,165.1 pin U3 30
+nc / at 180.34,167.64 pin U3 29
+nc / at 180.34,170.18 pin U3 27
+nc / at 180.34,172.72 pin U3 26
+nc / at 195.58,127 pin U3 3
+nc / at 195.58,129.54 pin U3 5
+nc / at 195.58,132.08 pin U3 6
+nc / at 195.58,134.62 pin U3 8
+nc / at 195.58,137.16 pin U3 9
+nc / at 195.58,139.7 pin U3 11
+nc / at 195.58,142.24 pin U3 12
+nc / at 195.58,144.78 pin U3 13
+nc / at 195.58,147.32 pin U3 14
+nc / at 195.58,149.86 pin U3 16
+nc / at 195.58,152.4 pin U3 17
+nc / at 195.58,154.94 pin U3 19
+nc / at 195.58,157.48 pin U3 20
+nc / at 195.58,160.02 pin U3 22
+nc / at 195.58,162.56 pin U3 23
+net +3V3 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net +3V3 kind power
+net /BUS1 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS1 kind named
+net /BUS2 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS2 kind named
+net /BUS3 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS3 kind named
+net /BUS4 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS4 kind named
+net /BUS5 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS5 kind named
+net /BUS6 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /BUS6 kind named
+net /CABLE1 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /CABLE1 kind named
+net /CABLE2 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /CABLE2 kind named
+net /CABLE3 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /CABLE3 kind named
+net /CABLE4 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /CABLE4 kind named
+net /CABLE5 class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /CABLE5 kind named
+net /LOCAL class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /LOCAL kind named
+net /RAW class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net /RAW kind named
+net GND class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-1A6-Pad40) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1A6-Pad40) kind unconnected
+net unconnected-(U1-1A7-Pad38) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1A7-Pad38) kind unconnected
+net unconnected-(U1-1A8-Pad37) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1A8-Pad37) kind unconnected
+net unconnected-(U1-1B6-Pad9) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1B6-Pad9) kind unconnected
+net unconnected-(U1-1B7-Pad11) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1B7-Pad11) kind unconnected
+net unconnected-(U1-1B8-Pad12) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-1B8-Pad12) kind unconnected
+net unconnected-(U1-2A1-Pad36) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A1-Pad36) kind unconnected
+net unconnected-(U1-2A2-Pad35) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A2-Pad35) kind unconnected
+net unconnected-(U1-2A3-Pad33) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A3-Pad33) kind unconnected
+net unconnected-(U1-2A4-Pad32) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A4-Pad32) kind unconnected
+net unconnected-(U1-2A5-Pad30) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A5-Pad30) kind unconnected
+net unconnected-(U1-2A6-Pad29) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A6-Pad29) kind unconnected
+net unconnected-(U1-2A7-Pad27) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A7-Pad27) kind unconnected
+net unconnected-(U1-2A8-Pad26) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2A8-Pad26) kind unconnected
+net unconnected-(U1-2B1-Pad13) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B1-Pad13) kind unconnected
+net unconnected-(U1-2B2-Pad14) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B2-Pad14) kind unconnected
+net unconnected-(U1-2B3-Pad16) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B3-Pad16) kind unconnected
+net unconnected-(U1-2B4-Pad17) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B4-Pad17) kind unconnected
+net unconnected-(U1-2B5-Pad19) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B5-Pad19) kind unconnected
+net unconnected-(U1-2B6-Pad20) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B6-Pad20) kind unconnected
+net unconnected-(U1-2B7-Pad22) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B7-Pad22) kind unconnected
+net unconnected-(U1-2B8-Pad23) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U1-2B8-Pad23) kind unconnected
+net unconnected-(U3-1A2-Pad46) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A2-Pad46) kind unconnected
+net unconnected-(U3-1A3-Pad44) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A3-Pad44) kind unconnected
+net unconnected-(U3-1A4-Pad43) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A4-Pad43) kind unconnected
+net unconnected-(U3-1A5-Pad41) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A5-Pad41) kind unconnected
+net unconnected-(U3-1A6-Pad40) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A6-Pad40) kind unconnected
+net unconnected-(U3-1A7-Pad38) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A7-Pad38) kind unconnected
+net unconnected-(U3-1A8-Pad37) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1A8-Pad37) kind unconnected
+net unconnected-(U3-1B2-Pad3) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B2-Pad3) kind unconnected
+net unconnected-(U3-1B3-Pad5) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B3-Pad5) kind unconnected
+net unconnected-(U3-1B4-Pad6) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B4-Pad6) kind unconnected
+net unconnected-(U3-1B5-Pad8) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B5-Pad8) kind unconnected
+net unconnected-(U3-1B6-Pad9) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B6-Pad9) kind unconnected
+net unconnected-(U3-1B7-Pad11) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B7-Pad11) kind unconnected
+net unconnected-(U3-1B8-Pad12) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-1B8-Pad12) kind unconnected
+net unconnected-(U3-2A1-Pad36) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A1-Pad36) kind unconnected
+net unconnected-(U3-2A2-Pad35) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A2-Pad35) kind unconnected
+net unconnected-(U3-2A3-Pad33) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A3-Pad33) kind unconnected
+net unconnected-(U3-2A4-Pad32) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A4-Pad32) kind unconnected
+net unconnected-(U3-2A5-Pad30) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A5-Pad30) kind unconnected
+net unconnected-(U3-2A6-Pad29) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A6-Pad29) kind unconnected
+net unconnected-(U3-2A7-Pad27) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A7-Pad27) kind unconnected
+net unconnected-(U3-2A8-Pad26) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2A8-Pad26) kind unconnected
+net unconnected-(U3-2B1-Pad13) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B1-Pad13) kind unconnected
+net unconnected-(U3-2B2-Pad14) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B2-Pad14) kind unconnected
+net unconnected-(U3-2B3-Pad16) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B3-Pad16) kind unconnected
+net unconnected-(U3-2B4-Pad17) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B4-Pad17) kind unconnected
+net unconnected-(U3-2B5-Pad19) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B5-Pad19) kind unconnected
+net unconnected-(U3-2B6-Pad20) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B6-Pad20) kind unconnected
+net unconnected-(U3-2B7-Pad22) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B7-Pad22) kind unconnected
+net unconnected-(U3-2B8-Pad23) class = Default @ sch io-20_bus_hold.kicad_sch note "effective net class"
+net unconnected-(U3-2B8-Pad23) kind unconnected
+part J1 field Value = "3.3 V in" @ sch io-20_bus_hold.kicad_sch
+part J1 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part J1 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part J1 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000001 line 205 at 50.8,50.8 rot 0
+part J1 value = qty 3.3 V @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part J2 field Value = "Cable A" @ sch io-20_bus_hold.kicad_sch
+part J2 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part J2 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part J2 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part J2 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000008 line 227 at 96.52,50.8 rot 0
+part J2 value = text "Cable A" @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part J3 field Value = "Cable B" @ sch io-20_bus_hold.kicad_sch
+part J3 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part J3 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part J3 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part J3 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000013 line 237 at 142.24,50.8 rot 0
+part J3 value = text "Cable B" @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part J4 field Value = "Cable C" @ sch io-20_bus_hold.kicad_sch
+part J4 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part J4 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part J4 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part J4 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000018 line 247 at 187.96,50.8 rot 0
+part J4 value = text "Cable C" @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part J5 field Value = "Bus 6" @ sch io-20_bus_hold.kicad_sch
+part J5 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part J5 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part J5 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part J5 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000307 line 791 at 96.52,203.2 rot 0
+part J5 value = text "Bus 6" @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch io-20_bus_hold.kicad_sch
+part R1 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part R1 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part R1 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000023 line 257 at 233.68,50.8 rot 0
+part R1 value = text 10k @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part R2 field Value = 47k @ sch io-20_bus_hold.kicad_sch
+part R2 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part R2 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part R2 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000029 line 273 at 279.4,50.8 rot 0
+part R2 value = text 47k @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part R3 field Value = 2.2k @ sch io-20_bus_hold.kicad_sch
+part R3 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part R3 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part R3 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000035 line 289 at 325.12,50.8 rot 0
+part R3 value = text 2.2k @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch io-20_bus_hold.kicad_sch
+part R4 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part R4 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part R4 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000165 line 529 at 142.24,127 rot 0
+part R4 value = text 10k @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch io-20_bus_hold.kicad_sch
+part R5 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part R5 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part R5 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part R5 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000284 line 743 at 233.68,127 rot 0
+part R5 value = text 10k @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part U1 field Value = SN74LVCH16T245 @ sch io-20_bus_hold.kicad_sch
+part U1 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part U1 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part U1 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part U1 lib Logic_LevelTranslator:SN74LVCH16T245 sheet / symbol Logic_LevelTranslator:SN74LVCH16T245
+part U1 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000041 line 305 at 50.8,127 rot 0
+part U1 value = text SN74LVCH16T245 @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part U2 field Value = SN74LVC1G17 @ sch io-20_bus_hold.kicad_sch
+part U2 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part U2 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part U2 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part U2 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part U2 lib 74xGxx:74LVC1G17 sheet / symbol 74xGxx:74LVC1G17
+part U2 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000154 line 503 at 96.52,127 rot 0
+part U2 value = text SN74LVC1G17 @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part U3 field Value = SN74LVC16T245 @ sch io-20_bus_hold.kicad_sch
+part U3 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part U3 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part U3 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part U3 lib Logic_LevelTranslator:SN74LVC16T245 sheet / symbol Logic_LevelTranslator:SN74LVC16T245
+part U3 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000171 line 545 at 187.96,127 rot 0
+part U3 value = text SN74LVC16T245 @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+part U4 field Value = MCU @ sch io-20_bus_hold.kicad_sch
+part U4 flag dnp = no @ sch io-20_bus_hold.kicad_sch
+part U4 flag exclude_from_sim = no @ sch io-20_bus_hold.kicad_sch
+part U4 flag in_bom = yes @ sch io-20_bus_hold.kicad_sch
+part U4 flag on_board = yes @ sch io-20_bus_hold.kicad_sch
+part U4 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U4 unit 1 sheet / uuid a0200000-0000-4000-8000-000000000290 line 759 at 50.8,203.2 rot 0
+part U4 value = text MCU @ sch io-20_bus_hold.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /CABLE1
+pin J2 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /CABLE2
+pin J2 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /CABLE3
+pin J3 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /CABLE4
+pin J3 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /CABLE5
+pin J4 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /RAW
+pin J4 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /BUS6
+pin J5 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R1 2 name "" unit 1 net /CABLE1
+pin R1 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R2 1 name "" unit 1 net /CABLE2
+pin R2 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R3 1 name "" unit 1 net /CABLE3
+pin R3 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R4 2 name "" unit 1 net /LOCAL
+pin R4 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch io-20_bus_hold.kicad_sch
+pin R5 2 name "" unit 1 net /CABLE5
+pin R5 2 type = passive @ sch io-20_bus_hold.kicad_sch
+pin U1 1 name 1DIR unit 1 net +3V3
+pin U1 1 type = input @ sch io-20_bus_hold.kicad_sch
+pin U1 2 name 1B1 unit 1 net /BUS1
+pin U1 2 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 3 name 1B2 unit 1 net /BUS2
+pin U1 3 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 4 name GND unit 1 net GND
+pin U1 4 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 5 name 1B3 unit 1 net /BUS3
+pin U1 5 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 6 name 1B4 unit 1 net /BUS4
+pin U1 6 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 7 name VCCB unit 1 net +3V3
+pin U1 7 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 8 name 1B5 unit 1 net /BUS5
+pin U1 8 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 9 name 1B6 unit 1 nc net unconnected-(U1-1B6-Pad9)
+pin U1 9 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 10 name GND unit 1 net GND
+pin U1 10 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 11 name 1B7 unit 1 nc net unconnected-(U1-1B7-Pad11)
+pin U1 11 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 12 name 1B8 unit 1 nc net unconnected-(U1-1B8-Pad12)
+pin U1 12 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 13 name 2B1 unit 1 nc net unconnected-(U1-2B1-Pad13)
+pin U1 13 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 14 name 2B2 unit 1 nc net unconnected-(U1-2B2-Pad14)
+pin U1 14 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 15 name GND unit 1 net GND
+pin U1 15 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 16 name 2B3 unit 1 nc net unconnected-(U1-2B3-Pad16)
+pin U1 16 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 17 name 2B4 unit 1 nc net unconnected-(U1-2B4-Pad17)
+pin U1 17 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 18 name VCCB unit 1 net +3V3
+pin U1 18 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 19 name 2B5 unit 1 nc net unconnected-(U1-2B5-Pad19)
+pin U1 19 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 20 name 2B6 unit 1 nc net unconnected-(U1-2B6-Pad20)
+pin U1 20 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 21 name GND unit 1 net GND
+pin U1 21 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 22 name 2B7 unit 1 nc net unconnected-(U1-2B7-Pad22)
+pin U1 22 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 23 name 2B8 unit 1 nc net unconnected-(U1-2B8-Pad23)
+pin U1 23 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 24 name 2DIR unit 1 net +3V3
+pin U1 24 type = input @ sch io-20_bus_hold.kicad_sch
+pin U1 25 name ~{2OE} unit 1 net GND
+pin U1 25 type = input @ sch io-20_bus_hold.kicad_sch
+pin U1 26 name 2A8 unit 1 nc net unconnected-(U1-2A8-Pad26)
+pin U1 26 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 27 name 2A7 unit 1 nc net unconnected-(U1-2A7-Pad27)
+pin U1 27 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 28 name GND unit 1 net GND
+pin U1 28 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 29 name 2A6 unit 1 nc net unconnected-(U1-2A6-Pad29)
+pin U1 29 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 30 name 2A5 unit 1 nc net unconnected-(U1-2A5-Pad30)
+pin U1 30 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 31 name VCCA unit 1 net +3V3
+pin U1 31 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 32 name 2A4 unit 1 nc net unconnected-(U1-2A4-Pad32)
+pin U1 32 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 33 name 2A3 unit 1 nc net unconnected-(U1-2A3-Pad33)
+pin U1 33 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 34 name GND unit 1 net GND
+pin U1 34 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 35 name 2A2 unit 1 nc net unconnected-(U1-2A2-Pad35)
+pin U1 35 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 36 name 2A1 unit 1 nc net unconnected-(U1-2A1-Pad36)
+pin U1 36 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 37 name 1A8 unit 1 nc net unconnected-(U1-1A8-Pad37)
+pin U1 37 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 38 name 1A7 unit 1 nc net unconnected-(U1-1A7-Pad38)
+pin U1 38 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 39 name GND unit 1 net GND
+pin U1 39 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 40 name 1A6 unit 1 nc net unconnected-(U1-1A6-Pad40)
+pin U1 40 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 41 name 1A5 unit 1 net /LOCAL
+pin U1 41 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 42 name VCCA unit 1 net +3V3
+pin U1 42 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 43 name 1A4 unit 1 net /CABLE4
+pin U1 43 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 44 name 1A3 unit 1 net /CABLE3
+pin U1 44 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 45 name GND unit 1 net GND
+pin U1 45 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U1 46 name 1A2 unit 1 net /CABLE2
+pin U1 46 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 47 name 1A1 unit 1 net /CABLE1
+pin U1 47 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U1 48 name ~{1OE} unit 1 net GND
+pin U1 48 type = input @ sch io-20_bus_hold.kicad_sch
+pin U2 2 name A unit 1 net /RAW
+pin U2 2 type = input @ sch io-20_bus_hold.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U2 4 name Y unit 1 net /LOCAL
+pin U2 4 type = output @ sch io-20_bus_hold.kicad_sch
+pin U2 5 name VCC unit 1 net +3V3
+pin U2 5 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 1 name 1DIR unit 1 net +3V3
+pin U3 1 type = input @ sch io-20_bus_hold.kicad_sch
+pin U3 2 name 1B1 unit 1 net /BUS6
+pin U3 2 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 3 name 1B2 unit 1 nc net unconnected-(U3-1B2-Pad3)
+pin U3 3 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 4 name GND unit 1 net GND
+pin U3 4 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 5 name 1B3 unit 1 nc net unconnected-(U3-1B3-Pad5)
+pin U3 5 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 6 name 1B4 unit 1 nc net unconnected-(U3-1B4-Pad6)
+pin U3 6 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 7 name VCCB unit 1 net +3V3
+pin U3 7 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 8 name 1B5 unit 1 nc net unconnected-(U3-1B5-Pad8)
+pin U3 8 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 9 name 1B6 unit 1 nc net unconnected-(U3-1B6-Pad9)
+pin U3 9 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 10 name GND unit 1 net GND
+pin U3 10 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 11 name 1B7 unit 1 nc net unconnected-(U3-1B7-Pad11)
+pin U3 11 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 12 name 1B8 unit 1 nc net unconnected-(U3-1B8-Pad12)
+pin U3 12 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 13 name 2B1 unit 1 nc net unconnected-(U3-2B1-Pad13)
+pin U3 13 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 14 name 2B2 unit 1 nc net unconnected-(U3-2B2-Pad14)
+pin U3 14 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 15 name GND unit 1 net GND
+pin U3 15 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 16 name 2B3 unit 1 nc net unconnected-(U3-2B3-Pad16)
+pin U3 16 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 17 name 2B4 unit 1 nc net unconnected-(U3-2B4-Pad17)
+pin U3 17 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 18 name VCCB unit 1 net +3V3
+pin U3 18 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 19 name 2B5 unit 1 nc net unconnected-(U3-2B5-Pad19)
+pin U3 19 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 20 name 2B6 unit 1 nc net unconnected-(U3-2B6-Pad20)
+pin U3 20 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 21 name GND unit 1 net GND
+pin U3 21 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 22 name 2B7 unit 1 nc net unconnected-(U3-2B7-Pad22)
+pin U3 22 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 23 name 2B8 unit 1 nc net unconnected-(U3-2B8-Pad23)
+pin U3 23 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 24 name 2DIR unit 1 net +3V3
+pin U3 24 type = input @ sch io-20_bus_hold.kicad_sch
+pin U3 25 name ~{2OE} unit 1 net GND
+pin U3 25 type = input @ sch io-20_bus_hold.kicad_sch
+pin U3 26 name 2A8 unit 1 nc net unconnected-(U3-2A8-Pad26)
+pin U3 26 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 27 name 2A7 unit 1 nc net unconnected-(U3-2A7-Pad27)
+pin U3 27 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 28 name GND unit 1 net GND
+pin U3 28 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 29 name 2A6 unit 1 nc net unconnected-(U3-2A6-Pad29)
+pin U3 29 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 30 name 2A5 unit 1 nc net unconnected-(U3-2A5-Pad30)
+pin U3 30 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 31 name VCCA unit 1 net +3V3
+pin U3 31 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 32 name 2A4 unit 1 nc net unconnected-(U3-2A4-Pad32)
+pin U3 32 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 33 name 2A3 unit 1 nc net unconnected-(U3-2A3-Pad33)
+pin U3 33 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 34 name GND unit 1 net GND
+pin U3 34 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 35 name 2A2 unit 1 nc net unconnected-(U3-2A2-Pad35)
+pin U3 35 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 36 name 2A1 unit 1 nc net unconnected-(U3-2A1-Pad36)
+pin U3 36 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 37 name 1A8 unit 1 nc net unconnected-(U3-1A8-Pad37)
+pin U3 37 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 38 name 1A7 unit 1 nc net unconnected-(U3-1A7-Pad38)
+pin U3 38 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 39 name GND unit 1 net GND
+pin U3 39 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 40 name 1A6 unit 1 nc net unconnected-(U3-1A6-Pad40)
+pin U3 40 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 41 name 1A5 unit 1 nc net unconnected-(U3-1A5-Pad41)
+pin U3 41 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 42 name VCCA unit 1 net +3V3
+pin U3 42 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 43 name 1A4 unit 1 nc net unconnected-(U3-1A4-Pad43)
+pin U3 43 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 44 name 1A3 unit 1 nc net unconnected-(U3-1A3-Pad44)
+pin U3 44 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 45 name GND unit 1 net GND
+pin U3 45 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U3 46 name 1A2 unit 1 nc net unconnected-(U3-1A2-Pad46)
+pin U3 46 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 47 name 1A1 unit 1 net /CABLE5
+pin U3 47 type = tri_state @ sch io-20_bus_hold.kicad_sch
+pin U3 48 name ~{1OE} unit 1 net GND
+pin U3 48 type = input @ sch io-20_bus_hold.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U4 2 name VSS unit 1 net GND
+pin U4 2 type = power_in @ sch io-20_bus_hold.kicad_sch
+pin U4 3 name PA0 unit 1 net /BUS1
+pin U4 3 type = bidirectional @ sch io-20_bus_hold.kicad_sch
+pin U4 4 name PA1 unit 1 net /BUS2
+pin U4 4 type = bidirectional @ sch io-20_bus_hold.kicad_sch
+pin U4 5 name PA2 unit 1 net /BUS3
+pin U4 5 type = bidirectional @ sch io-20_bus_hold.kicad_sch
+pin U4 6 name PA3 unit 1 net /BUS4
+pin U4 6 type = bidirectional @ sch io-20_bus_hold.kicad_sch
+pin U4 7 name PA4 unit 1 net /BUS5
+pin U4 7 type = bidirectional @ sch io-20_bus_hold.kicad_sch
+sheet / name "" file io-20_bus_hold.kicad_sch uuid /
+source file io-20_bus_hold.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G17 description "Single Schmitt-trigger buffer"
+symbol 74xGxx:74LVC1G17 field Description "Single Schmitt-trigger buffer"
+symbol 74xGxx:74LVC1G17 field Reference U
+symbol 74xGxx:74LVC1G17 field Value 74LVC1G17
+symbol 74xGxx:74LVC1G17 hash 74d621660bab1d68
+symbol 74xGxx:74LVC1G17 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G17 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G17 pin 4 unit 1 body 1 name Y type output style line
+symbol 74xGxx:74LVC1G17 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G17 units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Logic_LevelTranslator:SN74LVC16T245 description "16-bit dual-supply bus transceiver, configurable voltage translation, 3-state outputs"
+symbol Logic_LevelTranslator:SN74LVC16T245 field Description "16-bit dual-supply bus transceiver, configurable voltage translation, 3-state outputs"
+symbol Logic_LevelTranslator:SN74LVC16T245 field Reference U
+symbol Logic_LevelTranslator:SN74LVC16T245 field Value SN74LVC16T245
+symbol Logic_LevelTranslator:SN74LVC16T245 hash e0f4e55f2c1dc3e1
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 1 unit 1 body 1 name 1DIR type input style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 2 unit 1 body 1 name 1B1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 3 unit 1 body 1 name 1B2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 5 unit 1 body 1 name 1B3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 6 unit 1 body 1 name 1B4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 7 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 8 unit 1 body 1 name 1B5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 9 unit 1 body 1 name 1B6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 10 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 11 unit 1 body 1 name 1B7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 12 unit 1 body 1 name 1B8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 13 unit 1 body 1 name 2B1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 14 unit 1 body 1 name 2B2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 15 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 16 unit 1 body 1 name 2B3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 17 unit 1 body 1 name 2B4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 18 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 19 unit 1 body 1 name 2B5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 20 unit 1 body 1 name 2B6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 21 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 22 unit 1 body 1 name 2B7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 23 unit 1 body 1 name 2B8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 24 unit 1 body 1 name 2DIR type input style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 25 unit 1 body 1 name ~{2OE} type input style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 26 unit 1 body 1 name 2A8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 27 unit 1 body 1 name 2A7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 28 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 29 unit 1 body 1 name 2A6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 30 unit 1 body 1 name 2A5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 31 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 32 unit 1 body 1 name 2A4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 33 unit 1 body 1 name 2A3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 34 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 35 unit 1 body 1 name 2A2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 36 unit 1 body 1 name 2A1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 37 unit 1 body 1 name 1A8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 38 unit 1 body 1 name 1A7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 39 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 40 unit 1 body 1 name 1A6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 41 unit 1 body 1 name 1A5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 42 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 43 unit 1 body 1 name 1A4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 44 unit 1 body 1 name 1A3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 45 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 46 unit 1 body 1 name 1A2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 47 unit 1 body 1 name 1A1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVC16T245 pin 48 unit 1 body 1 name ~{1OE} type input style line
+symbol Logic_LevelTranslator:SN74LVC16T245 units 1
+symbol Logic_LevelTranslator:SN74LVCH16T245 description "16-bit dual-supply bus transceiver, configurable voltage translation, 3-state outputs, bus-hold inputs"
+symbol Logic_LevelTranslator:SN74LVCH16T245 field Description "16-bit dual-supply bus transceiver, configurable voltage translation, 3-state outputs, bus-hold inputs"
+symbol Logic_LevelTranslator:SN74LVCH16T245 field Reference U
+symbol Logic_LevelTranslator:SN74LVCH16T245 field Value SN74LVCH16T245
+symbol Logic_LevelTranslator:SN74LVCH16T245 hash b7729b8b0d2ab17c
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 1 unit 1 body 1 name 1DIR type input style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 2 unit 1 body 1 name 1B1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 3 unit 1 body 1 name 1B2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 5 unit 1 body 1 name 1B3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 6 unit 1 body 1 name 1B4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 7 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 8 unit 1 body 1 name 1B5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 9 unit 1 body 1 name 1B6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 10 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 11 unit 1 body 1 name 1B7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 12 unit 1 body 1 name 1B8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 13 unit 1 body 1 name 2B1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 14 unit 1 body 1 name 2B2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 15 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 16 unit 1 body 1 name 2B3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 17 unit 1 body 1 name 2B4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 18 unit 1 body 1 name VCCB type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 19 unit 1 body 1 name 2B5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 20 unit 1 body 1 name 2B6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 21 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 22 unit 1 body 1 name 2B7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 23 unit 1 body 1 name 2B8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 24 unit 1 body 1 name 2DIR type input style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 25 unit 1 body 1 name ~{2OE} type input style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 26 unit 1 body 1 name 2A8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 27 unit 1 body 1 name 2A7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 28 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 29 unit 1 body 1 name 2A6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 30 unit 1 body 1 name 2A5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 31 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 32 unit 1 body 1 name 2A4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 33 unit 1 body 1 name 2A3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 34 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 35 unit 1 body 1 name 2A2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 36 unit 1 body 1 name 2A1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 37 unit 1 body 1 name 1A8 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 38 unit 1 body 1 name 1A7 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 39 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 40 unit 1 body 1 name 1A6 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 41 unit 1 body 1 name 1A5 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 42 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 43 unit 1 body 1 name 1A4 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 44 unit 1 body 1 name 1A3 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 45 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 46 unit 1 body 1 name 1A2 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 47 unit 1 body 1 name 1A1 type tri_state style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 pin 48 unit 1 body 1 name ~{1OE} type input style line
+symbol Logic_LevelTranslator:SN74LVCH16T245 units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

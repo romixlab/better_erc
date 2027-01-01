@@ -80,7 +80,7 @@ enum Item {
 pub enum ShrinkError {
     /// A number that is not one, or far off any sheet
     Number(String),
-    /// A path command other than `M`, `L` and `Z`
+    /// A path command other than `M`, `L`, `A` and `Z`, or an arc of an ellipse
     Path(String),
     /// A transform other than a turn by quarters
     Transform(String),

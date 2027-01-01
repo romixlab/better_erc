@@ -1,0 +1,90 @@
+# What better_erc finds on rate-32_surge_stages.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part RV1"]
+
+[[finding]]
+check = "BOM-10"
+subjects = ["part RV2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rate-32_surge_stages"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D11", "part D3", "part D4", "part D5", "part D6", "part D7", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part GD1", "part GD4", "part GD5", "part GD6", "part GD7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part GD2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part GD3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part GD8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J10", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "GND-7"
+subjects = ["net Earth"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rate-32_surge_stages"]
+
+[[finding]]
+check = "RATE-32"
+subjects = ["part D1", "part GD1"]
+
+[[finding]]
+check = "RATE-32"
+subjects = ["part D2", "part RV1"]
+
+[[finding]]
+check = "RATE-32"
+subjects = ["part D3", "part GD2"]
+
+[[finding]]
+check = "RATE-32"
+subjects = ["part D4", "part GD2"]
+
+[[finding]]
+check = "RATE-32"
+subjects = ["part D5", "part GD3"]
+confidence = "candidate"
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net Earth"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

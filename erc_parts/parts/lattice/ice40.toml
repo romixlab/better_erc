@@ -1,4 +1,5 @@
 [docs]
+FPGA-TN-02052 = "Lattice iCE40 sysCLOCK PLL Design and User Guide, FPGA-TN-02052-1.4, April 2022"
 FPGA-DS-02008 = "Lattice iCE40 UltraPlus Family Data Sheet, FPGA-DS-02008-2.4, February 2025"
 FPGA-TN-02001 = "Lattice iCE40 Programming and Configuration, FPGA-TN-02001-3.5, August 2026"
 
@@ -26,6 +27,13 @@ flash_data = ["SPI_SI"]
 name = "SPI slave"
 low = ["SPI_SS"]
 
+# A plain pin reaches the global buffers over general routing
+[part.clock_inputs]
+marks = ["G#", "GBIN#"]
+io = ["IO"]
+required = false
+doc = "FPGA-TN-02052 global buffers p. 7"
+
 [[part]]
 name = "iCE40 UltraPlus"
 class = "FPGA"
@@ -50,3 +58,10 @@ flash_data = ["SPI_SI"]
 [[part.config_modes.mode]]
 name = "SPI slave"
 low = ["SPI_SS"]
+
+# A plain pin reaches the global buffers over general routing
+[part.clock_inputs]
+marks = ["G#", "GBIN#"]
+io = ["IO"]
+required = false
+doc = "FPGA-TN-02052 global buffers p. 7"

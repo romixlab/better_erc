@@ -1,0 +1,79 @@
+[docs]
+ESP32-S3-WROOM-1 = "Espressif ESP32-S3-WROOM-1 and ESP32-S3-WROOM-1U, version 1.8, 2026"
+
+[[part]]
+name = "ESP32-S3-WROOM-1/1U"
+match = ["ESP32-S3-WROOM-1*"]
+
+# The boot mode, with IO46
+[[part.pin]]
+names = ["IO0", "GPIO0"]
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = { wrong = { level = "low", effect = "the module starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-S3-WROOM-1 table 4-3 p. 14, table 4-1 p. 13"
+
+# The voltage of the flash supply, set by fuses instead on a module with PSRAM
+[[part.pin]]
+names = ["IO45", "GPIO45"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = {}
+doc = "ESP32-S3-WROOM-1 table 4-4 p. 15, table 4-1 p. 13"
+
+[[part.pin]]
+names = ["IO46", "GPIO46"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = {}
+doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
+
+[[part.pin]]
+names = ["IO3", "GPIO3"]
+strap = {}
+doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
+
+# The octal PSRAM of the R8 and R16V variants
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"
+
+[[part.gpio_limit]]
+names = ["IO36", "GPIO36"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"
+
+[[part.gpio_limit]]
+names = ["IO37", "GPIO37"]
+limit = "own_memory"
+match = ["ESP32-S3-WROOM-1-N*R8*", "ESP32-S3-WROOM-1-N*R16V*", "ESP32-S3-WROOM-1U-N*R8*", "ESP32-S3-WROOM-1U-N*R16V*"]
+doc = "ESP32-S3-WROOM-1 table 3-1 note b p. 12, table 1-1 p. 3"
+
+[[part]]
+name = "ESP32-S3-WROOM-1/1U without PSRAM"
+match = ["ESP32-S3-WROOM-1-N4", "ESP32-S3-WROOM-1-N8", "ESP32-S3-WROOM-1-N16", "ESP32-S3-WROOM-1-H4", "ESP32-S3-WROOM-1U-N4", "ESP32-S3-WROOM-1U-N8", "ESP32-S3-WROOM-1U-N16", "ESP32-S3-WROOM-1U-H4"]
+
+# The boot mode, with IO46
+[[part.pin]]
+names = ["IO0", "GPIO0"]
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = { wrong = { level = "low", effect = "the module starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-S3-WROOM-1 table 4-3 p. 14, table 4-1 p. 13"
+
+# The voltage of the flash supply
+[[part.pin]]
+names = ["IO45", "GPIO45"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = { wrong = { level = "high", effect = "the module runs its 3.3 V flash from the internal 1.8 V regulator", overridden_by = "EFUSE_VDD_SPI_FORCE" } }
+doc = "ESP32-S3-WROOM-1 table 4-4 p. 15, section 8 p. 39, table 4-1 p. 13"
+
+[[part.pin]]
+names = ["IO46", "GPIO46"]
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-S3-WROOM-1 table 6-3 p. 27" }, doc = "ESP32-S3-WROOM-1 table 4-1 p. 13" }
+strap = {}
+doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
+
+[[part.pin]]
+names = ["IO3", "GPIO3"]
+strap = {}
+doc = "ESP32-S3-WROOM-1 table 4-1 p. 13"
