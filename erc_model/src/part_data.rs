@@ -1385,6 +1385,20 @@ pub struct RailClamps {
     pub doc: String,
 }
 
+/// A function of a chip that works with some crystal frequencies only, fewer than its oscillator takes
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FunctionClock {
+    /// As the finding names it: `USB`
+    pub function: String,
+    /// The frequencies it works with, hertz
+    pub frequencies: Vec<f64>,
+    /// The pins of the function, by name: it is in use when one of them is connected. None: always in use.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pins: Vec<String>,
+    pub doc: String,
+}
+
 /// One entry of the part database, as matched to a part
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1503,6 +1517,8 @@ pub struct PartData {
     pub spread_spectrum: Option<SpreadSpectrum>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rail_clamps: Option<RailClamps>,
+    #[serde(default, rename = "function_clock", skip_serializing_if = "Vec::is_empty")]
+    pub function_clocks: Vec<FunctionClock>,
 }
 
 /// The transformer or coupled inductor of a switching converter

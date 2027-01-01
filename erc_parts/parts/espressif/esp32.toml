@@ -79,3 +79,8 @@ names = ["GPIO16", "IO16"]
 limit = "own_memory"
 match = ["ESP32-D0WDRH2*", "ESP32-D0WDR2*"]
 doc = "ESP32 table 2-5 p. 20"
+
+[[part.function_clock]]
+function = "Wi-Fi and Bluetooth"
+frequencies = [40e6]
+doc = "ESP32 features p. 4"

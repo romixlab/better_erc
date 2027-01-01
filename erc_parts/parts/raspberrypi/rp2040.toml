@@ -11,3 +11,9 @@ io_sink_total = { max = 0.05, doc = "RP-008371-DS-3 table 646 p. 593" }
 io_source_total = { max = 0.05, doc = "RP-008371-DS-3 table 646 p. 593" }
 usb_pull_up = { typ = 0.0, doc = "RP-008371-DS-3 table 1 p. 13, built in" }
 usb_series_resistor = { typ = 27.0, doc = "RP-008371-DS-3 table 1 p. 13" }
+
+[[part.function_clock]]
+function = "the USB bootloader"
+frequencies = [12e6]
+pins = ["USB_DM", "USB_DP"]
+doc = "RP-008371-DS-3 table 1 p. 13"

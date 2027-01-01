@@ -523,6 +523,24 @@ doc = "DS4568 functional diagram p. 1"
 
 A line above the supply pin feeds the rail there through the diode. Leave the table out for an array whose supply pin has no diode from the lines.
 
+## Crystals that a function needs
+
+Each `[[part.function_clock]]` table describes a function that works with some crystal frequencies only, fewer than the oscillator takes (`frequency_in`).
+
+```toml
+[[part.function_clock]]
+function = "USB"
+frequencies = [12e6, 16e6]
+pins = ["HSDM", "HSDP"]
+doc = "DS60001527 section 59 p. 1950"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name that a finding gives it |
+| `frequencies` | The crystal frequencies it works with, in Hz |
+| `pins` | Its pins. It counts as used if one of them is connected. Leave the key out for a function that is always in use |
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.

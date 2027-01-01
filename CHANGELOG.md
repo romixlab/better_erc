@@ -20,6 +20,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A spread-spectrum clock into an input whose maker forbids one is reported (CLK-22).
 - An ESD array whose supply pin is on a rail below its lines is reported (HS-17).
 - USB-14 reports a hub port disabled by one data line only, and a port switch with the wrong enable level.
+- A crystal that USB, a USB bootloader or the radio of a chip cannot work with is reported (CLK-10).
 
 ## [0.37.0] - 2026-12-31
 

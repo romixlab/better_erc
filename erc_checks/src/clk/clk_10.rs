@@ -1,12 +1,14 @@
 //! `CLK-10` Crystal frequency outside the oscillator's range
 
-use super::clk_parts::{Crystal, crystals, frequency};
+use super::clk_parts::{Crystal, Stated, crystals, frequency};
 use crate::meta::*;
+use crate::rate::rate_11_supply::database;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
-use erc_analysis::graph::net_pins;
-use erc_analysis::pins::PinUse;
+use erc_analysis::graph::{net_degree, net_pins};
+use erc_analysis::pins::{PinUse, named_pins};
 use erc_analysis::value::format_si;
+use erc_model::part_data::{FunctionClock, PartEntry};
 use erc_model::{PartId, PinId, Provenance, Unit};
 use std::collections::BTreeMap;
 
@@ -32,6 +34,9 @@ static META: CheckMeta = CheckMeta {
 /// A fraction of the limit that is rounding, not a frequency outside the range
 const ROUNDING: f64 = 1e-6;
 
+/// How far apart, as a fraction, two frequencies may be and still be the same nominal one
+const SAME: f64 = 1e-3;
+
 /// Marks of a second, 32 kHz oscillator's pins: the range in the part data is the main oscillator's
 const LOW_SPEED: &[&str] = &[
     "OSC32", "XTAL32", "XIN32", "XOUT32", "X32", "32K", "LFX", "LSE", "RTC", "XL1", "XL2",
@@ -44,6 +49,7 @@ impl Check for Clk10 {
 
     /// A crystal on the oscillator pins of a part whose data gives the crystal frequencies it takes, at a
     /// frequency outside them. The pins of a second, 32 kHz oscillator are left out.
+    /// Inside them, a function in use that works with fewer frequencies, such as USB, is a warning.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         crystals(cx)
             .iter()
@@ -72,11 +78,14 @@ fn judge(cx: &Ctx, crystal: &Crystal) -> Vec<Finding> {
         let Some(entry) = cx.part_data().get(part) else {
             continue;
         };
+        out.extend(missed_functions(cx, crystal.part, &frequency, &pins, entry));
         let Some(range) = entry.data.figures.get("frequency_in") else {
             continue;
         };
-        let hertz = |v: f64| format_si(v, Unit::Hertz);
         let limit = match (range.min, range.max) {
+            (Some(min), Some(max)) if min == max && !is_same(frequency.value, min) => {
+                format!("{} only", hertz(min))
+            }
             (Some(min), _) if frequency.value < min * (1.0 - ROUNDING) => {
                 format!("at least {}", hertz(min))
             }
@@ -116,6 +125,84 @@ fn judge(cx: &Ctx, crystal: &Crystal) -> Vec<Finding> {
         );
     }
     out
+}
+
+fn hertz(value: f64) -> String {
+    format_si(value, Unit::Hertz)
+}
+
+fn is_same(one: f64, other: f64) -> bool {
+    (one - other).abs() <= other * SAME
+}
+
+/// The functions in use on the oscillator's part that do not work at the crystal's frequency, one finding each. A
+/// frequency outside the oscillator's whole range is the other finding.
+fn missed_functions(
+    cx: &Ctx,
+    crystal: PartId,
+    frequency: &Stated,
+    pins: &[PinId],
+    entry: &PartEntry,
+) -> Vec<Finding> {
+    let b = cx.board();
+    let Some(part) = pins.first().map(|pin| b.pin(*pin).part) else {
+        return Vec::new();
+    };
+    let takes = entry.data.figures.get("frequency_in").is_none_or(|range| {
+        range
+            .min
+            .is_none_or(|min| frequency.value >= min * (1.0 - ROUNDING))
+            && range
+                .max
+                .is_none_or(|max| frequency.value <= max * (1.0 + ROUNDING))
+    });
+    if !takes {
+        return Vec::new();
+    }
+    let is_used = |clock: &FunctionClock| {
+        clock.pins.is_empty()
+            || named_pins(cx.view(), part, &clock.pins)
+                .into_iter()
+                .filter_map(|pin| b.pin(pin).net)
+                .any(|net| net_degree(b, net) > 1 && !cx.power().is_power_net(net))
+    };
+    let crystal_name = &b.part(crystal).designator;
+    let name = &b.part(part).designator;
+    entry
+        .data
+        .function_clocks
+        .iter()
+        .filter(|clock| !clock.frequencies.iter().any(|f| is_same(frequency.value, *f)))
+        .filter(|clock| is_used(clock))
+        .map(|clock| {
+            let wanted: Vec<String> = clock.frequencies.iter().map(|f| hertz(*f)).collect();
+            let wanted = wanted.join(" or ");
+            cx.finding(&META)
+                .parts([crystal, part])
+                .related_pins(pins.iter().copied())
+                .key(&clock.function)
+                .severity(Severity::Warning)
+                .message(format!(
+                    "crystal {crystal_name} is {}, but {name} needs {wanted} for {}",
+                    hertz(frequency.value),
+                    clock.function
+                ))
+                .fact(
+                    format!("{crystal_name} frequency"),
+                    hertz(frequency.value),
+                    frequency.source.clone(),
+                )
+                .fact(
+                    format!("{name} crystal for {}", clock.function),
+                    format!("{wanted} ({})", clock.doc),
+                    database(entry),
+                )
+                .input("frequency", frequency.value)
+                .input("wanted", &wanted)
+                .fix(format!("a crystal of {wanted}"))
+                .build()
+        })
+        .collect()
 }
 
 /// Whether a name has the mark of a 32 kHz oscillator. `XTAL32M` and `XOSC32M` are 32 MHz ones.
@@ -167,6 +254,23 @@ mod tests {
         assert_eq!(
             found,
             ["CLK-10:part U1|part Y1", "CLK-10:part U3|part Y3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn frequencies_that_a_function_needs() {
+        // Y1 20 MHz with USB in use, Y2 26 MHz for a radio that takes 40 MHz, Y3 24 MHz on an oscillator for 25 MHz
+        // alone, Y4 10 MHz with the USB bootloader's lines in use. Right: Y5 20 MHz with USB unused, Y6 16 MHz with USB
+        let found = crate::testing::fingerprints(&super::Clk10, "clk-10_function_clocks");
+        assert_eq!(
+            found,
+            [
+                "CLK-10:part U1|part Y1",
+                "CLK-10:part U2|part Y2",
+                "CLK-10:part U3|part Y3",
+                "CLK-10:part U4|part Y4",
+            ],
             "{found:?}"
         );
     }

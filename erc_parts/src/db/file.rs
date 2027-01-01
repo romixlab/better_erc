@@ -10,7 +10,7 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockInputs, ClockOutputs,
     CoilData, ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy,
-    Exclusive, Figure, FuelGauge, GateDriver, GpioLimit, I2cData, Magnetics, Marking, OneWire,
+    Exclusive, Figure, FuelGauge, FunctionClock, GateDriver, GpioLimit, I2cData, Magnetics, Marking, OneWire,
     OptoChannel, PadNames, PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade,
     PrimarySense, PulsePower, RadioData, RailClamps, Required, RequiredKind, RequiredTo, RgmiiSkew,
     RomInterface, Selection, SpreadSetting, SpreadSpectrum, StrapWindow, SupplyOrder, TapSupply,
@@ -125,6 +125,8 @@ struct PartTable {
     spread_spectrum: Option<SpreadSpectrum>,
     #[serde(default)]
     rail_clamps: Option<RailClamps>,
+    #[serde(default, rename = "function_clock")]
+    function_clocks: Vec<FunctionClock>,
 }
 
 /// One `[[part.variant]]` table
@@ -627,6 +629,7 @@ impl Problems<'_> {
                 clock_inputs: part.clock_inputs,
                 spread_spectrum: part.spread_spectrum,
                 rail_clamps: part.rail_clamps,
+                function_clocks: part.function_clocks,
             },
             variants,
         }
@@ -1007,8 +1010,9 @@ impl Problems<'_> {
         }
     }
 
-    /// The pins that are no plain GPIOs, the clock pins of an FPGA, the spread spectrum of a clock source and the diodes
-    /// of an ESD array: named pins, patterns that read, and as many levels as pins
+    /// The pins that are no plain GPIOs, the clock pins of an FPGA, the spread spectrum of a clock source, the
+    /// diodes of an ESD array and the crystals that a function needs: named pins, patterns that read, and as many levels
+    /// as pins
     fn clocks_and_lines(&mut self, part: &PartTable) {
         for (i, limit) in part.gpio_limits.iter().enumerate() {
             let key = format!("gpio_limit[{i}]");
@@ -1039,6 +1043,20 @@ impl Problems<'_> {
             self.names("rail_clamps.supply", std::slice::from_ref(&clamps.supply));
             self.names("rail_clamps.lines", &clamps.lines);
             self.doc("rail_clamps", &clamps.doc);
+        }
+        for (i, clock) in part.function_clocks.iter().enumerate() {
+            let key = format!("function_clock[{i}]");
+            if clock.function.trim().is_empty() {
+                self.add(format!("{key}.function"), "empty");
+            }
+            let is_frequency = |hertz: &f64| hertz.is_finite() && *hertz > 0.0;
+            if clock.frequencies.is_empty() || !clock.frequencies.iter().all(is_frequency) {
+                self.add(format!("{key}.frequencies"), "not frequencies above zero");
+            }
+            if !clock.pins.is_empty() {
+                self.names(&format!("{key}.pins"), &clock.pins);
+            }
+            self.doc(&key, &clock.doc);
         }
     }
 
@@ -1633,7 +1651,9 @@ doc = "DS1 p. 10"
              [part.clock_inputs]\nmarks = [\"MRCC\"]\nio = [\"IO_\"]\nrequired = true\ndoc = \"DS1 p. 1\"\n\n\
              [[part.gpio_limit]]\nnames = [\"IO16\"]\nlimit = \"own_memory\"\nmatch = [\"EX100-N?R2*\"]\n\
              doc = \"DS1 p. 3\"\n\n\
-             [[part.gpio_limit]]\nnames = [\"IO34\"]\nlimit = \"input_only\"\ndoc = \"DS1 p. 3\"\n"
+             [[part.gpio_limit]]\nnames = [\"IO34\"]\nlimit = \"input_only\"\ndoc = \"DS1 p. 3\"\n\n\
+             [[part.function_clock]]\nfunction = \"USB\"\nfrequencies = [12e6]\npins = [\"DP\"]\n\
+             doc = \"DS1 p. 4\"\n"
         );
         let mut errors = Vec::new();
         let entries = read("ex.toml", &text, &mut errors);
@@ -1645,6 +1665,14 @@ doc = "DS1 p. 10"
         assert!(plain.rail_clamps.is_some() && plain.clock_inputs.is_some());
         assert_eq!(entries[0].data_of("EX100-N8R2").gpio_limits.len(), 2);
         assert!(entries[0].data_of("EX100S-1").spread_spectrum.is_some());
+        assert_eq!(plain.function_clocks[0].frequencies, [12e6]);
+        let (_, errors) = errors_of(&text.replace("[12e6]", "[]"));
+        assert!(
+            errors
+                .iter()
+                .any(|e| e.contains("function_clock[0].frequencies")),
+            "{errors:?}"
+        );
         // One level for two pins
         let (_, errors) = errors_of(&text.replace("[\"low\", \"high\"]", "[\"low\"]"));
         assert!(
