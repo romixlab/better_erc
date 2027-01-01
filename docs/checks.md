@@ -681,6 +681,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="dbg-22" class="berc-done"></a>💡 `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down ≈ DBG-2 · impl: mid (`NET-7`) · [📖](checks/dbg/dbg-22.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-23" class="berc-done"></a>💡 `DBG-23` Spare GPIOs not brought to pads or a header · impl: mid (`NET-7`, `NET-12`) · [📖](checks/dbg/dbg-23.md) <!-- 21 Oct 2026 -->
 - <a id="dbg-24" class="berc-done"></a>💡 `DBG-24` No storage for reset cause and crash logs · impl: judgement (netlist (candidates: no FRAM/EEPROM, no backup supply)) · [📖](checks/dbg/dbg-24.md) <!-- 21 Oct 2026 -->
+- <a id="dbg-25" class="berc-in-progress"></a>⚠️ `DBG-25` Debug or serial line driven by two hosts · impl: mid (`NET-7`) · [📖](checks/dbg/dbg-25.md) <!-- 1 Jan 2027 -->
+- <a id="dbg-28" class="berc-in-progress"></a>⚠️ `DBG-28` Capacitor on a programming or debug line · impl: easy (`NET-7`) · [📖](checks/dbg/dbg-28.md) <!-- 1 Jan 2027 -->
 
 ### 🧪 TEST - Test points and testability
 - <a id="test-1" class="berc-done"></a>💡 `TEST-1` Unconnected pin without a test point · impl: easy (netlist) · [📖](checks/test/test-1.md) <!-- CHK-11 -->

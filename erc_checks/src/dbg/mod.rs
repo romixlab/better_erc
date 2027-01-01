@@ -18,6 +18,8 @@ mod dbg_21;
 mod dbg_22;
 mod dbg_23;
 mod dbg_24;
+mod dbg_25;
+mod dbg_28;
 mod dbg_3;
 mod dbg_4;
 mod dbg_5;
@@ -28,6 +30,7 @@ mod dbg_9;
 pub(crate) mod debug_pins;
 pub(crate) mod power_paths;
 pub(crate) mod probe_points;
+pub(crate) mod usb_bridges;
 
 use crate::Ctx;
 use erc_analysis::access::{Reach, reach};

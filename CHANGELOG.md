@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- New check for a USB bridge and a connector that drive the same debug or serial line (DBG-25).
+- New check for capacitors on programming and debug lines and straight on MCLR (DBG-28).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
