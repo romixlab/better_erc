@@ -16,6 +16,7 @@ mod drv_2;
 mod drv_20;
 mod drv_21;
 pub(crate) mod drv_21_rest;
+mod drv_22;
 mod drv_3;
 mod drv_4;
 mod drv_5;

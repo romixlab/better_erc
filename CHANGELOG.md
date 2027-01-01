@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- DRV-22 finds parallel LEDs or LED strings behind one resistor or one current output.
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
