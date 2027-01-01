@@ -325,7 +325,43 @@ pub struct PinData {
     /// What the maker says of a capacitor on a reset input, where the usual one straight on the pin is wrong
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reset_capacitor: Option<ResetCapacitor>,
+    /// The longest rise or fall time that the datasheet allows at the input, s. An input with hysteresis that takes any
+    /// edge has none
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub edge_time_max: Option<f64>,
+    /// The slowest edge that the datasheet allows at the input, in seconds per volt: the highest figure over the supply
+    /// range of the part
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub edge_rate_max: Option<f64>,
+    /// What it takes to change the level that a bus-hold circuit keeps on the input, lowest supply first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bus_hold: Vec<BusHold>,
+    /// The level that an output takes while the side of its input has no supply or its input is open
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_lost: Option<StrapLevel>,
+    /// The highest leakage current above 85 °C, up to the temperature that `doc` names, A
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub leakage_hot: Option<f64>,
     /// Document, table and page of everything above that names none
+    pub doc: String,
+}
+
+/// The overdrive of a bus-hold circuit at one supply voltage
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BusHold {
+    /// The highest supply voltage of the input that the current holds for, V
+    pub supply: f64,
+    /// The current that certainly changes the level, sunk or sourced, A
+    pub amps: f64,
+}
+
+/// The pads of a switch that are one contact inside it, whether it is pressed or not
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JoinedPads {
+    /// The pad numbers of each contact
+    pub groups: Vec<Vec<String>>,
     pub doc: String,
 }
 
@@ -1401,6 +1437,13 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// The pads of a switch or button that are joined inside it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub joined_pads: Option<JoinedPads>,
+    /// Whether a current-sense amplifier reads a current in one direction only, with no way to raise its output at no
+    /// current
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub one_way_sense: Option<Behaviour>,
 }
 
 /// The transformer or coupled inductor of a switching converter

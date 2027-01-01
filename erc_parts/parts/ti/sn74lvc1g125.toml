@@ -36,3 +36,8 @@ doc = "SCES223U p. 6"
 names = ["Y"]
 leakage = 10e-6
 doc = "SCES223U p. 6, output off"
+
+[[part.pin]]
+names = ["A", "OE"]
+edge_rate_max = 20e-9
+doc = "SCES223U recommended operating conditions p. 5, 10 ns/V at 3.3 V, 5 ns/V at 5 V"

@@ -22,3 +22,8 @@ doc = "SCASE93A table 5.1 p. 4, table 5.3 p. 5"
 names = ["SER", "SRCLK", "RCLK", "SRCLR", "OE"]
 leakage = 5e-6
 doc = "SCASE93A p. 6"
+
+[[part.pin]]
+names = ["SER", "SRCLK", "RCLK", "SRCLR", "OE"]
+edge_rate_max = 10e-9
+doc = "SCASE93A recommended operating conditions p. 5"

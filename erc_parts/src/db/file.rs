@@ -10,7 +10,7 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, CentreTaps, ChannelDirection, ClockOutputs, CoilData,
     ConfigPins, ConverterTransformer, CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive,
-    Figure, FuelGauge, GateDriver, I2cData, Magnetics, Marking, OneWire, OptoChannel, PadNames,
+    Figure, FuelGauge, GateDriver, I2cData, JoinedPads, Magnetics, Marking, OneWire, OptoChannel, PadNames,
     PartData, PinData, PoeClasses, PoweredDevice, PrecisionGrade, PrimarySense, PulsePower,
     RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
     SupplyOrder, TapSupply, UsbHub,
@@ -116,6 +116,10 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default)]
+    joined_pads: Option<JoinedPads>,
+    #[serde(default)]
+    one_way_sense: Option<Behaviour>,
 }
 
 /// One `[[part.variant]]` table
@@ -519,6 +523,12 @@ impl Problems<'_> {
             }
             self.doc(&key, &channel.doc);
         }
+        if let Some(joined) = &part.joined_pads {
+            self.joined_pads("joined_pads", joined);
+        }
+        if let Some(one_way) = &part.one_way_sense {
+            self.doc("one_way_sense", &one_way.doc);
+        }
         for (i, direction) in part.directions.iter().enumerate() {
             let key = format!("direction[{i}]");
             self.names(&format!("{key}.channels"), &direction.channels);
@@ -611,6 +621,8 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                joined_pads: part.joined_pads,
+                one_way_sense: part.one_way_sense,
             },
             variants,
         }
@@ -709,6 +721,20 @@ impl Problems<'_> {
         self.doc(key, &pads.doc);
     }
 
+    /// Two pads at least in each group, and no pad in two
+    fn joined_pads(&mut self, key: &str, joined: &JoinedPads) {
+        let few = |group: &Vec<String>| group.len() < 2 || group.iter().any(|p| p.trim().is_empty());
+        if joined.groups.is_empty() || joined.groups.iter().any(few) {
+            self.add(format!("{key}.groups"), "a group of fewer than two pads");
+        }
+        let mut pads: Vec<&String> = joined.groups.iter().flatten().collect();
+        pads.sort();
+        if pads.windows(2).any(|w| w[0] == w[1]) {
+            self.add(format!("{key}.groups"), "a pad is given twice");
+        }
+        self.doc(key, &joined.doc);
+    }
+
     /// Two different pad numbers
     fn pads(&mut self, key: &str, pads: &[String; 2]) {
         if pads.iter().any(|p| p.trim().is_empty()) {
@@ -734,11 +760,13 @@ impl Problems<'_> {
             ("leakage", pin.leakage),
             ("sink_current", pin.sink_current),
             ("current_max", pin.current_max),
+            ("leakage_hot", pin.leakage_hot),
         ] {
             if amps.is_some_and(|a| !a.is_finite() || a <= 0.0) {
                 self.add(format!("{key}.{name}"), "not a current above zero");
             }
         }
+        self.input_limits(key, pin);
         for (name, amps) in [
             ("source_current", &pin.source_current),
             ("backup_current", &pin.backup_current),
@@ -792,6 +820,32 @@ impl Problems<'_> {
             }
         }
         self.doc(key, &pin.doc);
+    }
+
+    /// Edges slower than no time at all, and the currents of a bus-hold circuit, which grow with the supply
+    fn input_limits(&mut self, key: &str, pin: &PinData) {
+        for (name, limit) in [
+            ("edge_time_max", pin.edge_time_max),
+            ("edge_rate_max", pin.edge_rate_max),
+        ] {
+            if limit.is_some_and(|t| !t.is_finite() || t <= 0.0) {
+                self.add(format!("{key}.{name}"), "not a time above zero");
+            }
+        }
+        let above_zero = |v: f64| v.is_finite() && v > 0.0;
+        if !pin
+            .bus_hold
+            .iter()
+            .all(|row| above_zero(row.supply) && above_zero(row.amps))
+        {
+            self.add(
+                format!("{key}.bus_hold"),
+                "not a voltage and a current above zero",
+            );
+        }
+        if pin.bus_hold.windows(2).any(|w| w[0].supply >= w[1].supply) {
+            self.add(format!("{key}.bus_hold"), "not lowest supply first");
+        }
     }
 
     /// Named pins, and a current and a voltage above zero
@@ -2209,6 +2263,56 @@ doc = "DS1 p. 5"
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
             "{errors:?}"
         );
+    }
+
+    #[test]
+    fn limits_of_an_input() {
+        let data = r#"[[part.pin]]
+names = ["A"]
+edge_rate_max = 20e-9
+bus_hold = [{ supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }]
+input_lost = "high"
+leakage_hot = 20e-6
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let pins = &entries[0].data.pins;
+        let pin = pins.iter().find(|p| !p.bus_hold.is_empty()).unwrap();
+        assert_eq!(pin.bus_hold[1].amps, 500e-6);
+        for (right, wrong, key) in [
+            ("edge_rate_max = 20e-9", "edge_rate_max = 0.0", ".edge_rate_max: "),
+            ("supply = 2.7", "supply = 5.5", ".bus_hold: "),
+            ("amps = 300e-6", "amps = 0.0", ".bus_hold: "),
+            ("leakage_hot = 20e-6", "leakage_hot = -1.0", ".leakage_hot: "),
+        ] {
+            let (entries, errors) = errors_of(&text.replacen(right, wrong, 1));
+            assert_eq!(entries, 0);
+            assert!(errors[0].contains(key), "{errors:?}");
+        }
+    }
+
+    #[test]
+    fn joined_pads_of_a_switch() {
+        let data = r#"[part.joined_pads]
+groups = [["1", "2"], ["3", "4"]]
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        assert_eq!(entries[0].data.joined_pads.as_ref().unwrap().groups.len(), 2);
+        for wrong in [r#"[["1"]]"#, r#"[["1", "2"], ["2", "3"]]"#] {
+            let (entries, errors) =
+                errors_of(&text.replacen(r#"[["1", "2"], ["3", "4"]]"#, wrong, 1));
+            assert_eq!(entries, 0);
+            assert!(errors[0].contains("joined_pads.groups: "), "{errors:?}");
+        }
     }
 
     #[test]

@@ -35,3 +35,8 @@ doc = "SCES217AA orderable parts p. 19"
 names = ["A", "B"]
 leakage = 5e-6
 doc = "SCES217AA p. 6"
+
+[[part.pin]]
+names = ["A", "B"]
+edge_rate_max = 20e-9
+doc = "SCES217AA table 5.3 p. 5, 10 ns/V at 3.3 V, 5 ns/V at 5 V"

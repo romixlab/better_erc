@@ -1,0 +1,12 @@
+[docs]
+SCES635B = "Texas Instruments SN74LVCH16T245, SCES635B, April 2015"
+
+[[part]]
+name = "SN74LVCH16T245"
+match = ["SN74LVCH16T245*", "74LVCH16T245*"]
+
+[[part.pin]]
+names = ["1A1", "1A2", "1A3", "1A4", "1A5", "1A6", "1A7", "1A8", "1B1", "1B2", "1B3", "1B4", "1B5", "1B6", "1B7", "1B8", "2A1", "2A2", "2A3", "2A4", "2A5", "2A6", "2A7", "2A8", "2B1", "2B2", "2B3", "2B4", "2B5", "2B6", "2B7", "2B8"]
+edge_rate_max = 20e-9
+bus_hold = [{ supply = 1.95, amps = 200e-6 }, { supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }, { supply = 5.5, amps = 900e-6 }]
+doc = "SCES635B transition rate p. 7, data inputs, IBHLO and IBHHO table 7.5 p. 8"

@@ -9,3 +9,13 @@ match = ["AM620*", "AM623*", "AM625*", "AM62A*", "AM62D*", "AM62P*"]
 names = ["MCU_PORz", "MCU_RESETz", "RESET_REQz"]
 reset_capacitor = "none"
 doc = "SPRAD21J section 6.1.4.1 p. 33, slow edges not allowed"
+
+[[part.pin]]
+names = ["MCU_PORz"]
+edge_time_max = 100e-9
+doc = "SPRAD21J section 6.1.4.1 p. 33"
+
+[[part.pin]]
+names = ["MCU_RESETz", "RESET_REQz"]
+edge_time_max = 1000e-9
+doc = "SPRAD21J p. 22 and p. 71, LVCMOS inputs"
