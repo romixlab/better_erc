@@ -539,7 +539,7 @@ fn filter_finding(cx: &Ctx, connector: PartId, found: &[Astray]) -> Option<Findi
             .candidate()
             .parts(found.iter().map(|f| f.part))
             .related_parts([connector])
-            .related_pins(found.iter().map(|f| f.chip))
+            .related_pins(found.iter().flat_map(|f| [f.connector, f.chip]))
             .related_nets(found.iter().map(|f| f.net))
             .message(format!(
                 "filters on the lines of {} stand away from it, by the track: {}",
