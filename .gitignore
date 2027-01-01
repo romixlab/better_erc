@@ -45,3 +45,6 @@ __pycache__/
 **/tests/snapshots/**/*.diff.png
 **/tests/snapshots/**/*.old.png
 **/tests/snapshots/**/*.new.png
+/docs/assets/app/*.diff.png
+/docs/assets/app/*.old.png
+/docs/assets/app/*.new.png

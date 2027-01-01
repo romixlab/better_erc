@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
+- The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
 
 ### Changed
 
