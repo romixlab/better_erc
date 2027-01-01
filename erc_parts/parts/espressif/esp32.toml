@@ -1,0 +1,81 @@
+[docs]
+ESP32 = "Espressif ESP32 Series, version 5.3"
+
+[[part]]
+name = "ESP32"
+match = ["ESP32", "ESP32-D0WD*", "ESP32-U4WDH*", "ESP32-S0WD*"]
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPP", "GPIO37", "IO37", "I37"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+[[part.gpio_limit]]
+names = ["SENSOR_CAPN", "GPIO38", "IO38", "I38"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+[[part.gpio_limit]]
+names = ["VDET_1", "GPIO34", "IO34", "I34"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+[[part.gpio_limit]]
+names = ["VDET_2", "GPIO35", "IO35", "I35"]
+limit = "input_only"
+doc = "ESP32 GPIO section p. 61"
+
+# The flash of the U4WDH
+[[part.gpio_limit]]
+names = ["SD_DATA_1", "GPIO8", "IO8"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+[[part.gpio_limit]]
+names = ["GPIO17", "IO17"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+[[part.gpio_limit]]
+names = ["SD_DATA_0", "GPIO7", "IO7"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+[[part.gpio_limit]]
+names = ["SD_CMD", "GPIO11", "IO11"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+[[part.gpio_limit]]
+names = ["SD_CLK", "GPIO6", "IO6"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+[[part.gpio_limit]]
+names = ["GPIO16", "IO16"]
+limit = "own_memory"
+match = ["ESP32-U4WDH*"]
+doc = "ESP32 table 2-5 p. 20"
+
+# The select of the PSRAM; its other lines also lead to the flash outside
+[[part.gpio_limit]]
+names = ["GPIO16", "IO16"]
+limit = "own_memory"
+match = ["ESP32-D0WDRH2*", "ESP32-D0WDR2*"]
+doc = "ESP32 table 2-5 p. 20"

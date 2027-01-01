@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+
+### Added
+
+- Signals on a module's own flash or PSRAM pins, and input-only pins that must drive, are reported (MUX-9).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

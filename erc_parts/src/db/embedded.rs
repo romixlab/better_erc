@@ -197,8 +197,40 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/espressif/esp32-c3.toml"),
     ),
     (
+        "espressif/esp32-pico.toml",
+        include_str!("../../parts/espressif/esp32-pico.toml"),
+    ),
+    (
+        "espressif/esp32-s2.toml",
+        include_str!("../../parts/espressif/esp32-s2.toml"),
+    ),
+    (
+        "espressif/esp32-s3-wroom-1.toml",
+        include_str!("../../parts/espressif/esp32-s3-wroom-1.toml"),
+    ),
+    (
+        "espressif/esp32-s3.toml",
+        include_str!("../../parts/espressif/esp32-s3.toml"),
+    ),
+    (
+        "espressif/esp32-wroom-32.toml",
+        include_str!("../../parts/espressif/esp32-wroom-32.toml"),
+    ),
+    (
+        "espressif/esp32-wroom-32d.toml",
+        include_str!("../../parts/espressif/esp32-wroom-32d.toml"),
+    ),
+    (
         "espressif/esp32-wroom-32e.toml",
         include_str!("../../parts/espressif/esp32-wroom-32e.toml"),
+    ),
+    (
+        "espressif/esp32-wrover.toml",
+        include_str!("../../parts/espressif/esp32-wrover.toml"),
+    ),
+    (
+        "espressif/esp32.toml",
+        include_str!("../../parts/espressif/esp32.toml"),
     ),
     (
         "ftdi/ft2232h.toml",
