@@ -927,6 +927,14 @@ impl Problems<'_> {
         {
             self.add(format!("{key}.flash_port.port"), "empty");
         }
+        if let Some(condition) = &pin.jtag_level_if {
+            if condition.trim().is_empty() {
+                self.add(format!("{key}.jtag_level_if"), "empty");
+            }
+            if pin.jtag_level.is_none() {
+                self.add(format!("{key}.jtag_level_if"), "without `jtag_level`");
+            }
+        }
         self.doc(key, &pin.doc);
     }
 
@@ -2674,6 +2682,7 @@ doc = "DS1 p. 6"
 [[part.pin]]
 names = ["JTAGEN"]
 jtag_level = "high"
+jtag_level_if = "pin sharing is on"
 restart = "power_cycle_input"
 flash_port = { port = "OSPI0", line = "strobe" }
 doc = "DS1 p. 5"
@@ -2687,12 +2696,16 @@ doc = "DS1 p. 5"
         assert!(data.boot_ends_continuous_read.as_ref().unwrap().is);
         let pin = data.pins.iter().find(|p| p.names == ["JTAGEN"]).unwrap();
         assert_eq!(pin.jtag_level, Some(StrapLevel::High));
+        assert_eq!(pin.jtag_level_if.as_deref(), Some("pin sharing is on"));
         assert_eq!(pin.restart, Some(RestartPin::PowerCycleInput));
         let port = pin.flash_port.as_ref().unwrap();
         assert_eq!(port.line, FlashPortLine::Strobe);
         let (entries, errors) = errors_of(&text.replacen("\"OSPI0\"", "\" \"", 1));
         assert_eq!(entries, 0);
         assert!(errors[0].contains("flash_port.port"), "{errors:?}");
+        let (entries, errors) = errors_of(&text.replacen("jtag_level = \"high\"\n", "", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("jtag_level_if"), "{errors:?}");
     }
 
     #[test]
