@@ -826,6 +826,8 @@ pub struct Ctx<'a> {
     host_connectors: OnceLock<BTreeSet<PartId>>,
     /// What checks noted about the run, apart from findings; checks run in parallel, so behind a lock
     check_notes: Mutex<Vec<String>>,
+    /// The checks that run on this board, by id; empty outside a run
+    running: OnceLock<BTreeSet<&'static str>>,
 }
 
 impl<'a> Ctx<'a> {
@@ -869,12 +871,24 @@ impl<'a> Ctx<'a> {
             arranged: OnceLock::new(),
             host_connectors: OnceLock::new(),
             check_notes: Mutex::new(Vec::new()),
+            running: OnceLock::new(),
         }
     }
 
     /// The run's settings: the project file over the defaults
     pub fn config(&self) -> &'a Config {
         self.config
+    }
+
+    /// Notes the checks that run on this board, before the first of them does. A context is for one run.
+    pub(crate) fn set_running(&self, ids: BTreeSet<&'static str>) {
+        self.running.get_or_init(|| ids);
+    }
+
+    /// Whether the check `id` runs on this board too: selected, not turned off, and with all the data it needs. A
+    /// check that leaves something to another one asks this first.
+    pub fn runs(&self, id: &str) -> bool {
+        self.running.get().is_some_and(|ids| ids.contains(id))
     }
 
     /// The units messages write positions and lengths in (CFG-10)
