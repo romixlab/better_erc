@@ -19,6 +19,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
 - LAY-43: series resistors away from the pin that drives the line, and filters away from their connector (LAY-43).
+- LAY-44: fast lines without termination that are longer than the edge of their driver or their interface allows (LAY-44).
+- Project key `rise_time` on a net, and the figure `rise_time` in part data: how long an edge takes (LAY-44).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 
 ### Changed
