@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Check `IO-20` finds pulls too weak to change the level that a bus-hold input keeps on an open line.
 - Check `IO-19` finds RC filters and weak pull-ups whose edge is slower than the datasheet of the input allows.
 - Part data states edge limits, bus-hold currents, isolator defaults, joined switch pads, leakage above 85 °C and one-way sense amplifiers (CFG-5).
 - `[part.gate_driver]` states which inputs turn an output on while high (`on_high`) and while low (`on_low`) (CFG-5).

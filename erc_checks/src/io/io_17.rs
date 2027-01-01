@@ -41,13 +41,13 @@ static META: CheckMeta = CheckMeta {
 const LOW_VOLTS: f64 = 0.4;
 
 /// The pulls of a net to one side, taken together
-struct Pulled {
-    parts: Vec<PartId>,
+pub(super) struct Pulled {
+    pub parts: Vec<PartId>,
     /// All of them in parallel
-    ohms: f64,
+    pub ohms: f64,
     /// The rail or ground they lead to; one of them where there are several of one voltage
-    to: NetId,
-    volts: f64,
+    pub to: NetId,
+    pub volts: f64,
     source: Option<Provenance>,
 }
 
@@ -60,7 +60,7 @@ struct Missed {
 
 /// The pulls taken together; `None` without any, when a value or voltage is not known, or for pulls to rails of
 /// different voltages
-fn together(cx: &Ctx, pulls: &[Pull]) -> Option<Pulled> {
+pub(super) fn together(cx: &Ctx, pulls: &[Pull]) -> Option<Pulled> {
     let first = pulls.first()?;
     let mut siemens = 0.0;
     let mut parts = Vec::new();
