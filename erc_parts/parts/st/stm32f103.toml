@@ -17,6 +17,8 @@ low_speed_cap_load = { max = 7e-12, doc = "DocID13587 table 23 p. 55" }
 low_speed_gm_crit = { max = 1.0e-6, doc = "AN2867 table 5 p. 25" }
 osc_gm = { min = 25e-3, doc = "DS5319 table 22 p. 52, at startup" }
 usb_pull_up = { typ = 1500.0, doc = "DocID13587 table 44 p. 74, to 3.0 V to 3.6 V" }
+injection_current = { max = 5e-3, doc = "DS5319 table 7 p. 37, a pin that is not five-volt tolerant" }
+injection_current_total = { max = 25e-3, doc = "DS5319 table 7 p. 37" }
 
 # Five-volt tolerant (FT). PD0 and PD1 are so in the 100-pin package only, and are left out.
 [[part.pin]]

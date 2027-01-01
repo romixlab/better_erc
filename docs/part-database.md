@@ -99,6 +99,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `data_rate_max` | bit/s | `max` | The highest bit rate that a bus transceiver is specified for: 5e6 for a CAN FD transceiver with timing for 5 Mbit/s in the data phase, 1e6 for a classic CAN one |
 | `dropout` | V | | A linear regulator's dropout voltage at full load |
 | `duty_max` | | `max` | The highest duty cycle that a converter reaches, as a fraction |
+| `enable_hysteresis` | V | | How far the enable of a converter has to fall below the level that turned it on before it turns off: the rising threshold less the falling one |
 | `esr` | Ω | `max` | A crystal's equivalent series resistance |
 | `feedback_bias` | A | | The current into a regulator's feedback pin, as a magnitude |
 | `feedback_bottom` | Ω | | The recommended resistor from the feedback pin to ground |
@@ -126,6 +127,8 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `in_footroom` | V | `max` | How far above its negative supply the input common-mode range of an op-amp begins, over temperature: 0 if the range includes that supply, -0.1 if it begins 100 mV below it |
 | `in_headroom` | V | `max` | How far below its positive supply the input common-mode range of an op-amp ends, over temperature: 2.0 for VCC - 2 V, -0.1 for a range that ends 100 mV above the supply |
 | `inductance` | H | | The recommended inductor of a converter |
+| `injection_current` | A | `max` | The current that may flow through the clamp diode of one input into the supply |
+| `injection_current_total` | A | `max` | The highest sum of the currents through the clamp diodes of all inputs of a part |
 | `input_cap_effective` | F | | The capacitance that a converter needs at its supply input after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value |
 | `io_sink_total` | A | `max` | The absolute maximum of the current that all pins of a part sink together, or that may flow out of its ground pins |
 | `io_source_total` | A | `max` | The absolute maximum of the current that all pins of a part source together, or that may flow into its supply pins |
@@ -195,6 +198,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `usb_rate` | bit/s | `max` | The highest bit rate that a USB 2.0 transceiver signals at: 480e6 for one with high speed, 12e6 for one with full speed only |
 | `usb_series_resistor` | Ω | | The resistor that a USB 2.0 transceiver needs in series with D+ and with D-, as `typ`: 0 if the datasheet says that none is needed |
 | `uvlo` | V | `max` | The falling input voltage at which the undervoltage lockout (UVLO) of a converter turns it off |
+| `uvlo_hysteresis` | V | | How far the input has to rise above `uvlo` before the lockout turns the converter on again |
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |

@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A supply below what USB needs is reported on boards that use the USB of the part (PIN-18).
 - Pins of one power terminal on different nets are reported, and those partly left open listed (PIN-19).
 - Controllers on a fixed battery that nothing can restart are listed (BAT-8).
+- Part entries state the hysteresis of lockouts and enables, and the injection current of inputs (BAT-6, PIN-16, BKF-9).
 
 ### Fixed
 

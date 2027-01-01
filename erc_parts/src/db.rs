@@ -254,6 +254,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the highest duty cycle a converter reaches, as a fraction",
     ),
     key(
+        "enable_hysteresis",
+        "V",
+        Bound::Any,
+        "how far a converter's enable has to fall below the level that turned it on before it turns off",
+    ),
+    key(
         "esr",
         "Ω",
         Bound::Max,
@@ -414,6 +420,18 @@ pub const FIGURES: &[FigureKey] = &[
         "H",
         Bound::Any,
         "the recommended inductor of a converter",
+    ),
+    key(
+        "injection_current",
+        "A",
+        Bound::Max,
+        "the current that may flow through the clamp diode of one input into the supply",
+    ),
+    key(
+        "injection_current_total",
+        "A",
+        Bound::Max,
+        "the highest sum of the currents through the clamp diodes of all inputs of a part",
     ),
     key(
         "input_cap_effective",
@@ -822,6 +840,12 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Max,
         "the falling input voltage at which a converter's undervoltage lockout turns it off",
+    ),
+    key(
+        "uvlo_hysteresis",
+        "V",
+        Bound::Any,
+        "how far the input has to rise above `uvlo` before a converter's undervoltage lockout turns it on again",
     ),
     key(
         "vds_max",

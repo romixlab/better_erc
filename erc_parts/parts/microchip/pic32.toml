@@ -14,6 +14,8 @@ doc = "DS70005439B section 9 p. 26, p. 31, 470 Ω to 1 kΩ in between"
 [[part]]
 name = "PIC32MZ EF"
 match = ["PIC32MZ????EF*"]
+figures.injection_current = { max = 5e-3, doc = "DS60001320H table 37-10 p. 632, parameter DI60b" }
+figures.injection_current_total = { max = 20e-3, doc = "DS60001320H table 37-10 p. 632, parameter DI60c" }
 
 [[part.pin]]
 names = ["MCLR"]
