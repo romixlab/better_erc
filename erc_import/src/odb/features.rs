@@ -69,6 +69,8 @@ pub(super) struct Marks {
     pub is_teardrop: bool,
     pub is_test_point: bool,
     pub is_laser: bool,
+    /// The number of the text that it is a part of, in [`Features::string`]
+    pub string: Option<u32>,
     /// The type of via after IPC-4761, 1 to 7, on the front and on the back
     pub protection: [Option<u8>; 2],
 }
@@ -100,6 +102,7 @@ impl Marks {
                     };
                 }
                 ".rout_plated" => out.hole = out.hole.or(Some(Hole::Plated)),
+                ".string" => out.string = value.and_then(|v| v.parse().ok()),
                 ".tear_drop" => out.is_teardrop = true,
                 ".test_point" => out.is_test_point = true,
                 ".via_type" => out.is_laser = option() == Some(1),
@@ -166,6 +169,7 @@ pub(super) struct Features {
     pub features: Vec<Feature>,
     pub rings: Vec<Ring>,
     symbols: BTreeMap<u32, (String, Units)>,
+    attributes: Attributes,
     /// How many features could not be read, and the line of the first one
     pub unread: usize,
     pub first_unread: Option<usize>,
@@ -174,6 +178,11 @@ pub(super) struct Features {
 }
 
 impl Features {
+    /// A text that features are parts of, by its number
+    pub fn string(&self, number: u32) -> Option<&str> {
+        self.attributes.numbered(number)
+    }
+
     /// The name of a symbol by its number, with the units of its sizes
     pub fn symbol(&self, number: u32) -> Option<(&str, Units)> {
         let (name, units) = self.symbols.get(&number)?;
@@ -196,19 +205,19 @@ pub(super) fn read(text: &str, units: Units, limits: &mut Limits) -> Features {
         features: Vec::new(),
         rings: Vec::new(),
         symbols: BTreeMap::new(),
+        attributes: Attributes::default(),
         unread: 0,
         first_unread: None,
         is_cut: false,
     };
     let mut units = units;
-    let mut attributes = Attributes::default();
     let mut lines = text.lines().map(str::trim).enumerate();
     while let Some((at, line)) = lines.next() {
         let letter = line.as_bytes().first().copied();
         match letter {
             None => continue,
             Some(b'#' | b'@' | b'&') => {
-                attributes.take(line);
+                out.attributes.take(line);
                 continue;
             }
             Some(b'$') => {
@@ -272,7 +281,7 @@ pub(super) fn read(text: &str, units: Units, limits: &mut Limits) -> Features {
         out.features.push(Feature {
             drawn,
             is_negative,
-            marks: Marks::of(list, &attributes),
+            marks: Marks::of(list, &out.attributes),
         });
     }
     out

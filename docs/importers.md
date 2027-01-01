@@ -97,6 +97,7 @@ Versions 7 and 8 are read, after the published descriptions of [version 8.1](htt
 | `features` of copper layers | pads, tracks, arcs, and filled areas with their holes |
 | `features` of drill layers | vias with the layers they join, holes of pads, slots, holes of the board itself |
 | `features` of masks and stencils | the openings of each pad, and whether a via is covered |
+| `features` of the silkscreen and other drawings | shapes of the board, and the texts where their lines name them (`.string`) |
 | `attrlist` of each layer | the stackup: thickness, dielectric constant, material |
 
 - **Steps.** A job can hold the board and panels of it. The board is the step that repeats no other, and it is read once. A note tells how often a panel repeats it.
@@ -108,7 +109,8 @@ Versions 7 and 8 are read, after the published descriptions of [version 8.1](htt
 
 What the job leaves open stays unstated, so a check that needs it says "not run":
 
-- **Zones** as they were drawn, **courtyards**, the **fabrication drawing**, the **silkscreen of each part** and **library data** are not in the format. Silkscreen and drawings are read as shapes of the board, because a job does not say which part a shape belongs to.
+- **Zones** as they were drawn, **courtyards**, the **fabrication drawing**, the **silkscreen of each part** and **library data** are not in the format. Silkscreen and drawings are read as shapes of the board, because a job does not say which part a shape belongs to. So the silkscreen is not stated either.
+- **Texts** are stated when the silkscreen has at least one as characters. KiCad draws them with lines and names the text on each line, in capitals. A text that is the designator of a part belongs to that part. The height is known only for a text with a digit.
 - **Pads and tracks that a later feature cuts** are read as they were drawn. The board then does not state its copper.
 - **Negative masks and stencils** are not read, so the mask or paste is not stated.
 - **Symbols without a known shape** leave the pads or the copper unstated, and a note names them. These are the standard symbols whose shape the specification leaves open, such as thermals with open corners, and plates with rounded corners.

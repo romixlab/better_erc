@@ -4,6 +4,7 @@
 //! not stated whole, so no check takes its silence for "none there".
 
 mod negative;
+mod texts;
 
 use super::components::{self, Component, Toeprint};
 use super::eda::{self, Eda, Mounting, Part, Subnet};
@@ -20,9 +21,9 @@ use crate::notes::Notes;
 use erc_model::footprint::deg360;
 use erc_model::layer::kicad;
 use erc_model::layout::{
-    BoardData, BoardText, Footprint, FootprintAttrs, Geom, Layer, LayerDef, LayerRole, LayerSet,
-    Layout, PadId, Pt, Shape, Side, StackupLayer, StackupRole, Track, Via, ViaCover, Zone,
-    ZoneFill,
+    BoardData, BoardText, Footprint, FootprintAttrs, Geom, Layer, LayerDef, LayerKind, LayerRole,
+    LayerSet, Layout, PadId, Pt, Shape, Side, StackupLayer, StackupRole, Track, Via, ViaCover,
+    Zone, ZoneFill,
 };
 use erc_model::{Design, Fact, Field, Files, ImportError, Imported, NoteKind, Provenance};
 use std::collections::BTreeMap;
@@ -108,6 +109,10 @@ struct Reader<'j, 'f> {
     bores: Vec<LooseBore>,
     /// The edge of the board and its cutouts
     profile: Vec<Ring>,
+    /// The number of a footprint by its designator in capitals
+    named: BTreeMap<String, usize>,
+    /// The silkscreen has texts as characters
+    has_silk_texts: bool,
     layout: Layout,
     matches: usize,
 }
@@ -159,12 +164,15 @@ pub(super) fn read(files: &dyn Files, root: &str, file: &str) -> Result<Imported
         spots: Vec::new(),
         bores: Vec::new(),
         profile: Vec::new(),
+        named: BTreeMap::new(),
+        has_silk_texts: false,
         layout,
         matches: MATCHES_MAX,
     };
     reader.layers();
     reader.nets()?;
     reader.parts()?;
+    reader.name_parts();
     reader.drills()?;
     reader.outline()?;
     reader.copper()?;
@@ -557,6 +565,7 @@ impl Reader<'_, '_> {
                 continue;
             }
             let left = self.copper_layer(row, &sheet);
+            self.texts(row, &sheet);
             if left.cut > 0 {
                 let told = format!(
                     "{} pads or tracks are partly taken away again; read as they were drawn",
@@ -931,6 +940,7 @@ impl Reader<'_, '_> {
                 continue;
             };
             let (is_read, open_vias) = self.opening_layer(row, &sheet, &vias);
+            self.texts(row, &sheet);
             if is_read && sheet.features.unread == 0 {
                 whole.push(role);
                 if let LayerRole::Mask(side) = role {
@@ -1148,6 +1158,13 @@ impl Reader<'_, '_> {
                 continue;
             }
             let left = self.drawing(&layer, &sheet);
+            self.texts(row, &sheet);
+            self.has_silk_texts |= layer.kind() == LayerKind::Silk
+                && sheet
+                    .features
+                    .features
+                    .iter()
+                    .any(|f| matches!(f.drawn, Drawn::Text(_)));
             if left > 0 {
                 let told =
                     format!("{left} features of a shape that is not known, or that take away");
@@ -1288,6 +1305,9 @@ impl Reader<'_, '_> {
             self.layout.states.remove(BoardData::Pads);
             let told = format!("{unclear} pads with a symbol that is not known, without a shape");
             self.notes.add(self.file, "pads", NoteKind::Unknown, told);
+        }
+        if self.has_silk_texts {
+            self.layout.states.insert(BoardData::Texts);
         }
         for (name, why) in &self.symbols.unknown {
             let at = format!("symbol {name}");

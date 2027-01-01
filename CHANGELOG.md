@@ -57,6 +57,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-31: a converter's loop capacitor far away or on the other side, and an oversized switch node (LAY-31).
 - LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - ODB++ jobs of version 7 and 8 are read: layers, stackup, copper, drills, masks, nets and parts (IMP-24).
+- The texts of the silkscreen are read from ODB++ jobs that draw them with lines (IMP-24).
 - ODB++ jobs with negative planes, cleared copper, thermals and butterflies give the copper that is left (IMP-24).
 - A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
 - `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).

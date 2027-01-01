@@ -3,7 +3,7 @@
 //! KiCad leave it.
 
 use erc_import::{Registry, archive};
-use erc_model::layout::{BoardData, Layout, Stated};
+use erc_model::layout::{BoardData, LayerKind, Layout, Stated};
 use erc_model::{Confidence, DirFiles, ImportOptions, Imported, MemFiles, Source, dump};
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -94,9 +94,36 @@ fn what_the_job_states() {
         BoardData::Outline,
         BoardData::Stackup,
         BoardData::Drills,
+        BoardData::Texts,
     ]);
     assert_eq!(layout(&job).states.to_string(), wanted.to_string());
     assert_eq!(layout(&job).outline().count(), 4);
+}
+
+/// The texts of the silkscreen, with the part each belongs to, as KiCad has them: where they are differs, as KiCad
+/// states the anchor and a job only the lines
+#[test]
+fn the_silkscreen_has_its_texts() {
+    let texts = |imported: &Imported| -> Vec<String> {
+        let layout = layout(imported);
+        let own = layout.footprints.iter().flat_map(|f| {
+            let own = f.texts.iter();
+            own.map(|t| (f.reference.as_str(), t))
+        });
+        let all = own.chain(layout.texts.iter().map(|t| ("", t)));
+        let on_silk = all.filter(|(_, t)| !t.hidden && t.layer.kind() == LayerKind::Silk);
+        let mut out: Vec<String> = on_silk
+            .map(|(of, t)| {
+                let text = t.text.replace("${REFERENCE}", of).to_uppercase();
+                format!("{of}: {text}")
+            })
+            .collect();
+        out.sort();
+        out
+    };
+    let (board, job) = (texts(&kicad()), texts(&job()));
+    assert!(board.len() >= 15, "{board:?}");
+    assert_eq!(job, board);
 }
 
 #[test]

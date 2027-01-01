@@ -180,10 +180,13 @@ impl Attributes {
 
     /// A value that is the number of a text
     pub fn text(&self, value: Option<&str>) -> Option<&str> {
-        self.texts
-            .get(&value?.parse().ok()?)
-            .map(String::as_str)
-            .filter(|t| !t.is_empty())
+        self.numbered(value?.parse().ok()?)
+    }
+
+    /// A text by its number; `None` for an empty one
+    pub fn numbered(&self, number: u32) -> Option<&str> {
+        let text = self.texts.get(&number).map(String::as_str);
+        text.filter(|t| !t.is_empty())
     }
 }
 

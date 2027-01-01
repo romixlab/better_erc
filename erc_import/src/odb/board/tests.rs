@@ -496,6 +496,41 @@ fn a_negative_layer_that_is_not_known() {
     );
 }
 
+/// A job that draws its texts with lines names the text each line is a part of
+#[test]
+fn texts_drawn_as_lines() {
+    let mut job = Sample::new();
+    // `R1` as an upright and a slanted line, `7` twice, far apart, and a text without a digit
+    job.layer(
+        "sst/features",
+        "$0 r5\n@0 .string\n&0 R1\n&1 7\n&2 on\nL 1 1.2 1 1.24 0 P 0;0=0\nL 1.03 1.2 1.05 1.24 0 P 0;0=0\n\
+         L 2 1.2 2 1.25 0 P 0;0=1\nL 2.5 1.2 2.5 1.25 0 P 0;0=1\nL 0.5 0.5 0.6 0.53 0 P 0;0=2\nL 0 0 1 0 0 P 0\n",
+    );
+    let board = job.layout();
+    assert!(board.states.has(BoardData::Texts));
+    let r1 = board.footprints.iter().find(|f| f.reference == "R1");
+    let [own] = &r1.unwrap().texts[..] else {
+        panic!("{:?}", r1.unwrap().texts);
+    };
+    assert_eq!((own.text.as_str(), own.mirrored), ("R1", false));
+    assert_eq!(own.at, Pt::new(1_025 * MIL, -1_220 * MIL));
+    let mut others: Vec<(&str, i64)> = board
+        .texts
+        .iter()
+        .map(|t| (t.text.as_str(), t.size))
+        .collect();
+    others.sort();
+    assert_eq!(others, [("7", 50 * MIL), ("7", 50 * MIL), ("on", 0)]);
+    let lines = board
+        .graphics
+        .iter()
+        .filter(|s| s.layer.kind() == LayerKind::Silk);
+    assert_eq!(lines.count(), 6, "the lines stay");
+
+    // Lines that name no text may be one
+    assert!(!Sample::new().layout().states.has(BoardData::Texts));
+}
+
 /// A symbol that is not known is never taken for a pad without copper
 #[test]
 fn a_symbol_that_is_not_known() {
@@ -660,8 +695,12 @@ fn what_is_no_job() {
 }
 
 /// Every file of a job cut and with words changed: an error, or a board that a dump writes and reads back
-#[test]
-fn broken_files_never_panic() {
+/// The parts that the broken files are tried in, side by side
+const BROKEN_PARTS: usize = 4;
+
+/// Every file of the sample cut off after each line, and with each word replaced; every fourth of them from `part` on
+fn broken_files_never_panic(part: usize) {
+    let mut number = 0;
     let mut whole = Sample::new();
     whole.add("gnd/features", SQUARE_WITH_HOLE);
     whole.add(
@@ -703,6 +742,10 @@ fn broken_files_never_panic() {
             }
         }
         for text in broken {
+            number += 1;
+            if number % BROKEN_PARTS != part {
+                continue;
+            }
             let mut job = Sample(whole.0.clone());
             job.set(&path, &text);
             let Ok(imported) = super::read(&job.files(), "", "job.zip") else {
@@ -713,4 +756,24 @@ fn broken_files_never_panic() {
             assert_eq!(dump::write(&back), written, "{path}\n{text}");
         }
     }
+}
+
+#[test]
+fn broken_files_first_part() {
+    broken_files_never_panic(0);
+}
+
+#[test]
+fn broken_files_second_part() {
+    broken_files_never_panic(1);
+}
+
+#[test]
+fn broken_files_third_part() {
+    broken_files_never_panic(2);
+}
+
+#[test]
+fn broken_files_fourth_part() {
+    broken_files_never_panic(3);
 }
