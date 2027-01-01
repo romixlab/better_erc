@@ -8,7 +8,7 @@
 
 **Missing:** the winding direction, designs without a board file; a board where shielding is the only passive fact known.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology, layout.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, passive technology, layout, board pads.
 
 <!-- berc:facts-end -->
 

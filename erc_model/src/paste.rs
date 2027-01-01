@@ -2,6 +2,7 @@
 //! plot it (`PAD::GetSolderPasteMargin`, `plot_board_layers.cpp`). Paste margins set by custom DRC rules (KiCad 10)
 //! are not read.
 
+use crate::layer::LayerKind;
 use crate::layout::{FootprintSettings, Pad, Pt};
 
 /// A board's paste settings, for pads that set none and whose footprint sets none; all zero when the setup has none
@@ -36,7 +37,7 @@ impl PasteDefaults {
 /// board. A pad without copper is its own opening and gets none; a trapezoid and a custom shape take the x margin all
 /// round. An opening never shrinks past nothing, but for a custom shape, whose size is only its anchor's.
 pub fn paste_margin(pad: &Pad, footprint: &FootprintSettings, board: PasteDefaults) -> [f64; 2] {
-    if !pad.layers.iter().any(|l| l.ends_with(".Cu")) {
+    if !pad.has(LayerKind::Copper) {
         return [0.0; 2];
     }
     let mm = |nm: i64| nm as f64 / 1e6;
@@ -74,7 +75,7 @@ mod tests {
             rotation: 0.0,
             size: pt_mm(2.0, 1.0),
             drill: None,
-            layers: layers.iter().map(|l| (*l).to_owned()).collect(),
+            layers: crate::layer::kicad::layer_sets(layers),
             net_name: None,
             net: None,
             property: None,

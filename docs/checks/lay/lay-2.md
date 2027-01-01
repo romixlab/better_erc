@@ -8,7 +8,7 @@
 
 **Missing:** KiCad's placement rule areas (by sheet, component class or group), limits on the height of parts in an area.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** part classes, layout, board positions.
 
 <!-- berc:facts-end -->
 

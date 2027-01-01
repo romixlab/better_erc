@@ -12,7 +12,16 @@ fn picks_by_contents_and_name() {
     let names: Vec<&str> = reg.importers().map(|i| i.name()).collect();
     assert_eq!(
         names,
-        ["kicad", "kicad-netlist", "altium", "orcad", "pnp", "pdf"]
+        [
+            "kicad",
+            "kicad-netlist",
+            "altium",
+            "orcad",
+            "pnp",
+            "pdf",
+            "ipc2581",
+            "odb"
+        ]
     );
 
     let kicad_net = std::fs::read(
@@ -73,4 +82,39 @@ fn scan_a_directory() {
         )
         .unwrap();
     assert_eq!(imported.design.boards[0].source.files.len(), 2);
+}
+
+#[test]
+fn board_files_of_any_tool_are_recognised() {
+    let reg = Registry::default();
+    let wanted = [
+        ("board.xml", "ipc2581", "IPC-2581", "IMP-23"),
+        ("board_xml.zip", "ipc2581", "IPC-2581", "IMP-23"),
+        ("job.zip", "odb", "ODB++", "IMP-24"),
+        ("job.tgz", "odb", "ODB++", "IMP-24"),
+    ];
+    for ((main, bytes), (name, importer, format, feature)) in
+        common::board_files().into_iter().zip(wanted)
+    {
+        assert_eq!(main, name);
+        let files = MemFiles::default().with(main, bytes);
+        let src = Source::new(main, &files);
+        let (picked, confidence) = reg.pick(&src).unwrap();
+        assert_eq!((picked.name(), confidence), (importer, Confidence::Yes));
+        let error = reg.import(&src, &ImportOptions::default()).unwrap_err();
+        let text = format!("{main}: a {format} file; its importer is not built yet ({feature})");
+        assert_eq!(error.to_string(), text);
+    }
+}
+
+/// Gerber files and drawings come in archives too, and other tools write XML
+#[test]
+fn other_archives_and_documents_are_no_boards() {
+    let reg = Registry::default();
+    let files = MemFiles::default()
+        .with("gerbers.zip", common::zipped(&[("top.gbr", b"G04*")]))
+        .with("bom.xml", "<?xml version=\"1.0\"?><bom/>")
+        .with("cut.zip", "PK\u{3}\u{4}")
+        .with("plain.zip", "no archive");
+    assert_eq!(reg.scan(&files), []);
 }

@@ -59,7 +59,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-17_far_capacitor.kicad_pcb
+layout file lay-17_far_capacitor.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 nc / at 43.18,35.56 pin U1 2
 nc / at 43.18,38.1 pin U1 3
 nc / at 43.18,45.72 pin U1 6

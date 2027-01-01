@@ -2,13 +2,12 @@
 
 use super::lay_6_marks::{Turnable, fab_box, has_orientation, is_under, mark_name};
 use super::lay_9::outline_box;
-use super::on_layer;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::package::inside;
 use erc_model::geometry::Rect;
-use erc_model::layout::{Footprint, FootprintId, Layout, Pad, Pt};
+use erc_model::layout::{BoardData, Footprint, FootprintId, LayerKind, Layout, Pad, Pt};
 use erc_model::{PartId, Provenance};
 use std::collections::BTreeSet;
 
@@ -20,7 +19,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Fab),
+        Need::Board(BoardData::Mask),
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -75,7 +82,9 @@ impl<'l> Covers<'l> {
                 .collect(),
             pads: others()
                 .flat_map(|(id, f)| f.pads.iter().map(move |p| (id, layout.pad(*p))))
-                .filter(|(_, p)| on_layer(p, own.side, "Cu") && on_layer(p, own.side, "Mask"))
+                .filter(|(_, p)| {
+                    p.on_side(LayerKind::Copper, own.side) && p.on_side(LayerKind::Mask, own.side)
+                })
                 .collect(),
             board: outline_box(layout),
         }

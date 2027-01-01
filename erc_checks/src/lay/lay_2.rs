@@ -1,14 +1,13 @@
 //! `LAY-2` Part or test point outside its area
 
-use super::copper::{all_zones, pad_outlines};
 use super::lay_6_marks::{places, polyline};
-use super::lay_12::lists;
-use super::{SIDES, on_layer, prefix, side_name};
+use super::side_name;
 use crate::meta::*;
 use crate::text::first_of;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
-use erc_model::layout::{Footprint, Layout, Nm, Pt, Side, Zone};
+use erc_analysis::board::copper::pad_outlines;
+use erc_model::layout::{BoardData, Footprint, LayerKind, LayerRole, Layout, Nm, Pt, Side, Zone};
 use erc_model::{PartClass, PartId, Provenance, natural_cmp};
 use std::collections::BTreeMap;
 
@@ -23,7 +22,11 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Positions),
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -124,12 +127,12 @@ struct Area {
 
 /// The sides whose copper a zone or rule area lists; both for one on inner or other layers only
 fn sides_of(zone: &Zone) -> Vec<Side> {
-    let listed: Vec<Side> = SIDES
+    let listed: Vec<Side> = Side::BOTH
         .into_iter()
-        .filter(|s| lists(&zone.layers, &format!("{}.Cu", prefix(*s))))
+        .filter(|s| zone.on(LayerRole::on(LayerKind::Copper, *s)))
         .collect();
     if listed.is_empty() {
-        SIDES.to_vec()
+        Side::BOTH.to_vec()
     } else {
         listed
     }
@@ -157,13 +160,14 @@ fn areas(layout: &Layout, name: &str) -> Vec<Area> {
         let region = Region::of_corners(corners);
         return region
             .map(|region| Area {
-                sides: SIDES.to_vec(),
+                sides: Side::BOTH.to_vec(),
                 region,
             })
             .into_iter()
             .collect();
     }
-    all_zones(layout)
+    layout
+        .all_zones()
         .filter(|z| z.name.as_deref() == Some(name))
         .filter_map(|z| {
             Some(Area {
@@ -246,18 +250,17 @@ fn placed<'l>(cx: &Ctx<'l>, layout: &'l Layout) -> Vec<Placed<'l>> {
 impl Placed<'_> {
     /// What the part covers on a side: its courtyard there, and on its own side its pads
     fn body(&self, layout: &Layout, side: Side) -> Vec<Region> {
-        let courtyard = format!("{}.CrtYd", prefix(side));
         let drawn = self
             .footprint
             .graphics
             .iter()
-            .filter(|s| s.layer == courtyard)
+            .filter(|s| s.layer.is(LayerKind::Courtyard, side))
             .map(|s| polyline(&s.geom));
         let mut out: Vec<Region> = Region::new(drawn).into_iter().collect();
         if side == self.footprint.side {
             let pads = self.footprint.pads.iter().map(|id| layout.pad(*id));
             out.extend(
-                pads.filter(|p| on_layer(p, side, "Cu"))
+                pads.filter(|p| p.on_side(LayerKind::Copper, side))
                     .flat_map(pad_outlines)
                     .filter_map(Region::of_corners),
             );
@@ -265,7 +268,16 @@ impl Placed<'_> {
         out
     }
 
+    /// Whether the part covers a piece of the area; where the file states no shapes (a placement file), whether its
+    /// anchor lies in it
     fn overlaps(&self, layout: &Layout, area: &Area) -> bool {
+        let shapes = [BoardData::Pads, BoardData::Courtyard];
+        if !shapes.iter().any(|d| layout.states.has(*d)) {
+            let at = self.footprint.at;
+            return area.sides.contains(&self.footprint.side)
+                && area.region.holds(at)
+                && area.region.off_edge(at) > EDGE_NM;
+        }
         area.sides
             .iter()
             .flat_map(|side| self.body(layout, *side))
@@ -274,9 +286,9 @@ impl Placed<'_> {
 
     /// Whether the part is on a side: a test point where it can be touched, any other part where its body is
     fn is_on(&self, layout: &Layout, side: Side) -> bool {
-        if self.is_test_point {
+        if self.is_test_point && layout.states.has(BoardData::Pads) {
             let mut pads = self.footprint.pads.iter().map(|id| layout.pad(*id));
-            return pads.any(|p| on_layer(p, side, "Cu"));
+            return pads.any(|p| p.on_side(LayerKind::Copper, side));
         }
         self.footprint.side == side
     }
@@ -353,11 +365,11 @@ fn in_rule_areas(cx: &Ctx, layout: &Layout, parts: &[Placed]) -> Vec<Finding> {
             .any(|(what, rule)| what == "footprints" && rule == "not_allowed")
     };
     let mut found: BTreeMap<String, Vec<&Placed>> = BTreeMap::new();
-    for zone in all_zones(layout).filter(|z| forbids(z)) {
+    for zone in layout.all_zones().filter(|z| forbids(z)) {
         // On no outer layer it forbids nothing that stands on the board
-        let sides: Vec<Side> = SIDES
+        let sides: Vec<Side> = Side::BOTH
             .into_iter()
-            .filter(|s| lists(&zone.layers, &format!("{}.Cu", prefix(*s))))
+            .filter(|s| zone.on(LayerRole::on(LayerKind::Copper, *s)))
             .collect();
         let Some(region) = Region::of_corners(zone.outline.clone()) else {
             continue;

@@ -194,9 +194,9 @@ pub fn compare_boards(a: &Board, b: &Board, opts: &PlaceOptions) -> Option<Place
     })
 }
 
-/// Whether a layout was read from a board file (`.kicad_pcb`), in the board's frame, rather than a PnP file
+/// Whether a layout is a whole board, in the board's frame, rather than a PnP file
 pub fn is_board_file(layout: &Layout) -> bool {
-    layout.file.ends_with(".kicad_pcb")
+    layout.states.has(crate::layout::BoardData::Pads)
 }
 
 /// The board's drill and place file origin (`aux_axis_origin` in its setup; the page corner when not set)

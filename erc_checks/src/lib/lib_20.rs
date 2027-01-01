@@ -2,6 +2,7 @@
 
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_model::layout::BoardData;
 use erc_model::{Board, PartId, Provenance, View};
 use std::collections::BTreeSet;
 
@@ -13,7 +14,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Info,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Library)],
     overlaps: &[],
     params: &[],
 };

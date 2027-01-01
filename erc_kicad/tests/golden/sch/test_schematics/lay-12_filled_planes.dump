@@ -39,7 +39,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-12_filled_planes.kicad_pcb
+layout file lay-12_filled_planes.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net /AUX class = Default @ sch lay-12_filled_planes.kicad_sch note "effective net class"
 net /AUX kind named
 net /GND class = Default @ sch lay-12_filled_planes.kicad_sch note "effective net class"

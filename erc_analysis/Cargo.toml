@@ -10,6 +10,7 @@ include.workspace = true
 
 [dependencies]
 circuit_model = { path = "../circuit_model" }
+draw_check = { path = "../draw_check" }
 erc_model = { path = "../erc_model" }
 erc_parts = { path = "../erc_parts" }
 serde = { version = "1.0", features = ["derive"] }

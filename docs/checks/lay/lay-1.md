@@ -8,7 +8,7 @@
 
 **Missing:** BOM flags.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board pads.
 
 <!-- berc:facts-end -->
 

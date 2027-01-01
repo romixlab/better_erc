@@ -1,15 +1,16 @@
 //! `LAY-14` Creepage or clearance too small across high voltage
 
-use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest, via_on};
-use super::lay_12::lists;
-use super::{NM_PER_MM, SIDES, prefix, side_name};
+use super::{NM_PER_MM, side_name};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::{Rect, Segment};
+use erc_analysis::board::copper::{Area, Copper, Near, bbox, measured_copper, nearest};
 use erc_analysis::conduction::Element;
-use erc_model::layout::{FootprintId, Geom, Layout, PadId, Pt, Side};
+use erc_model::layout::{
+    BoardData, FootprintId, Geom, LayerKind, LayerRole, Layout, PadId, Pt, Side,
+};
 use erc_model::{NetId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -27,6 +28,11 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Conduction,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Outline),
         Need::Project("LAY-14.distance"),
     ],
     overlaps: &[],
@@ -184,7 +190,7 @@ fn items<'c>(
     side: Side,
 ) -> Vec<Item<'c>> {
     let board = cx.board();
-    let layer = format!("{}.Cu", prefix(side));
+    let layer = LayerRole::on(LayerKind::Copper, side);
     let by_name: BTreeMap<&str, NetId> = domains
         .keys()
         .map(|n| (board.net(*n).name.as_str(), *n))
@@ -192,18 +198,18 @@ fn items<'c>(
     let tracks = layout
         .tracks
         .iter()
-        .filter(|t| t.layer == layer)
+        .filter(|t| t.layer.role == layer)
         .map(|t| (&t.net_name, Body::Track, vec![Copper::track(t)]));
     let vias = layout
         .vias
         .iter()
-        .filter(|v| via_on(v, &layer))
+        .filter(|v| v.on(layer))
         .map(|v| (&v.net_name, Body::Via, vec![Copper::via(v)]));
     let pads = layout
         .pads
         .iter()
         .enumerate()
-        .filter(|(_, p)| p.kind != "np_thru_hole" && lists(&p.layers, &layer))
+        .filter(|(_, p)| p.kind != "np_thru_hole" && p.on(layer))
         .filter_map(|(i, p)| {
             let body = Body::Pad(PadId::from_index(i));
             Some((&p.net_name, body, measured_copper(p)?))
@@ -212,10 +218,14 @@ fn items<'c>(
         .chain(vias)
         .chain(pads)
         .map(|(net, body, copper)| (net, body, Extent::Pieces(copper)));
-    let zones = cx.pours().iter().filter(|p| p.layer == layer).map(|p| {
-        let body = if p.filled { Body::Fill } else { Body::Outline };
-        (&p.zone.net_name, body, Extent::Area(&p.area))
-    });
+    let zones = cx
+        .pours()
+        .iter()
+        .filter(|p| p.layer.role == layer)
+        .map(|p| {
+            let body = if p.filled { Body::Fill } else { Body::Outline };
+            (&p.zone.net_name, body, Extent::Area(&p.area))
+        });
     let mut out: Vec<Item> = pieces
         .chain(zones)
         .filter_map(|(name, body, extent)| {
@@ -442,7 +452,7 @@ impl Check for Lay14 {
         let split = split(&isolation, &domains);
         domains.retain(|_, domain| split.contains(domain));
         let mut found = Found::default();
-        for side in SIDES {
+        for side in Side::BOTH {
             let items = items(cx, layout, &domains, side);
             search(layout, &isolation, side, &items, required, &mut found);
         }

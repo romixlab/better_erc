@@ -5,7 +5,7 @@ use crate::component;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::{CaseSize, Package};
-use erc_model::layout::{Footprint, FootprintId, Pad};
+use erc_model::layout::{BoardData, Footprint, FootprintId, LayerKind, Pad};
 use erc_model::{PartClass, PartId};
 
 pub struct Lib8;
@@ -16,7 +16,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -102,10 +107,7 @@ fn along_axes(pad: &Pad) -> Option<(i64, i64)> {
 impl Pair {
     /// The pads of a footprint in its own frame; `None` unless they are two plain surface pads on one axis
     fn of(pads: &[Pad]) -> Option<Pair> {
-        let copper: Vec<&Pad> = pads
-            .iter()
-            .filter(|p| p.layers.iter().any(|l| l.ends_with(".Cu")))
-            .collect();
+        let copper: Vec<&Pad> = pads.iter().filter(|p| p.has(LayerKind::Copper)).collect();
         let [a, b] = copper[..] else {
             return None;
         };

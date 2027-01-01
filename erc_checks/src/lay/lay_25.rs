@@ -7,7 +7,7 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::power_tree::ConverterKind;
 use erc_analysis::value::format_si;
-use erc_model::layout::{Layout, Pt};
+use erc_model::layout::{BoardData, Layout, Pt};
 use erc_model::{PartClass, PartId, Provenance, Unit};
 use std::collections::BTreeMap;
 use std::f64::consts::TAU;
@@ -27,6 +27,7 @@ static META: CheckMeta = CheckMeta {
         Need::RailVoltages,
         Need::PinRoles,
         Need::Layout,
+        Need::Board(BoardData::Positions),
         Need::Project("nets.current"),
     ],
     overlaps: &[],
@@ -244,9 +245,12 @@ fn described(text: &str) -> Option<Minds> {
     }
 }
 
-/// The middle of a part's pads
+/// The middle of a part's pads, or its anchor where the file states no pads
 fn middle(layout: &Layout, part: PartId) -> Option<Pt> {
     let footprint = layout.footprints.iter().find(|f| f.part == Some(part))?;
+    if !layout.states.has(BoardData::Pads) {
+        return Some(footprint.at);
+    }
     let pads = footprint.pads.iter().map(|id| layout.pad(*id).at);
     Some(draw_check::Rect::around(pads)?.center())
 }

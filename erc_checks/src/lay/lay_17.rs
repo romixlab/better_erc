@@ -1,12 +1,12 @@
 //! `LAY-17` Decoupling capacitor far from its pin
 
 use super::NM_PER_MM;
-use super::copper::pads_gap;
 use crate::dec::dec_7::{Decoupled, decoupled};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad};
+use erc_analysis::board::copper::pads_gap;
+use erc_model::layout::{BoardData, Footprint, Layout, Pad};
 use erc_model::{NetId, PartId, PinId, Provenance, natural_cmp};
 
 pub struct Lay17;
@@ -23,6 +23,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::Values,
         Need::Layout,
+        Need::Board(BoardData::Pads),
     ],
     overlaps: &[],
     params: &[Param {

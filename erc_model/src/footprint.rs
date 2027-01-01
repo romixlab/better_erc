@@ -8,6 +8,7 @@
 //! and `B.Cu`, inner copper layers in reverse) and its pad angles negated. Undoing that here gives back the
 //! library geometry: exactly at right angles, to within KiCad's own 1 nm rounding at other angles.
 
+use crate::layer::kicad;
 use crate::layout::*;
 use serde::{Deserialize, Serialize};
 
@@ -82,8 +83,8 @@ pub fn canonical_arc(start: Pt, mid: Pt, end: Pt) -> (Pt, Pt, Pt) {
     (a, m, b)
 }
 
-/// The layer on the other side: `F.Cu` and `B.Cu`, `F.SilkS` and `B.SilkS`, ..., `In1.Cu` and `In(n-2).Cu` of a
-/// board with `copper` copper layers; layers on both sides (`*.Cu`, `F&B.Cu`) and user layers stay
+/// The layer on the other side by KiCad's names: `F.Cu` and `B.Cu`, `F.Adhes` and `B.Adhes`, ..., `In1.Cu` and
+/// `In(n-2).Cu` of a board with `copper` copper layers; layers on both sides (`*.Cu`, `F&B.Cu`) and user layers stay
 pub fn flip_layer(name: &str, copper: usize) -> String {
     if let Some(rest) = name.strip_prefix("F.") {
         return format!("B.{rest}");
@@ -91,27 +92,35 @@ pub fn flip_layer(name: &str, copper: usize) -> String {
     if let Some(rest) = name.strip_prefix("B.") {
         return format!("F.{rest}");
     }
-    if let Some(n) = name
-        .strip_prefix("In")
-        .and_then(|r| r.strip_suffix(".Cu"))
-        .and_then(|n| n.parse::<usize>().ok())
-        && copper > 2
-        && (1..=copper - 2).contains(&n)
-    {
-        return format!("In{}.Cu", copper - 1 - n);
+    let inner = kicad::role(name).depth().and_then(Depth::inner_number);
+    match inner.map(usize::from) {
+        Some(n) if copper > 2 && n <= copper - 2 => format!("In{}.Cu", copper - 1 - n),
+        _ => name.to_string(),
     }
-    name.to_string()
+}
+
+/// What a layer of this role is on the other side of a board with `copper` copper layers
+fn flip_role(role: LayerRole, copper: usize) -> LayerRole {
+    if let Some(side) = role.side() {
+        return LayerRole::on(role.kind(), side.other());
+    }
+    let inner = role.depth().and_then(Depth::inner_number);
+    let flipped = inner
+        .and_then(|n| u16::try_from(copper).ok()?.checked_sub(1)?.checked_sub(n))
+        .and_then(Depth::inner);
+    flipped.map_or(role, LayerRole::Copper)
 }
 
 /// How one placed footprint maps back to its own frame
-struct Undo {
+struct Undo<'l> {
     at: Pt,
     rot: f64,
     back: bool,
     copper: usize,
+    layout: &'l Layout,
 }
 
-impl Undo {
+impl Undo<'_> {
     /// A board point to the footprint's frame
     fn pt(&self, p: Pt) -> Pt {
         let l = rotate(Pt::new(p.x - self.at.x, p.y - self.at.y), -self.rot);
@@ -127,21 +136,35 @@ impl Undo {
         (self.rot / 90.0).fract() == 0.0
     }
 
-    fn layer(&self, l: &str) -> String {
-        if self.back {
-            flip_layer(l, self.copper)
-        } else {
-            l.to_string()
+    /// The layer on the other side for a footprint on the back: the source's own where its layer table has it,
+    /// else by KiCad's name
+    fn layer(&self, l: &Layer) -> Layer {
+        if !self.back {
+            return l.clone();
+        }
+        let role = flip_role(l.role, self.copper);
+        match self.layout.layer(role) {
+            Some(own) if role != LayerRole::Other => own.clone(),
+            _ => Layer::new(&flip_layer(&l.name, self.copper), role),
+        }
+    }
+
+    fn layer_set(&self, l: &LayerSet) -> LayerSet {
+        match l.covers {
+            Covers::One(role) => self.layer(&Layer::new(&l.name, role)).into(),
+            _ => l.clone(),
         }
     }
 
     /// A pad's or zone's layers; KiCad writes a library pad's `*.Cu` as `F&B.Cu` on a two-layer board, and on
     /// any board for a pad without plating (`npth`)
-    fn layers(&self, ls: &[String], npth: bool) -> Vec<String> {
+    fn layers(&self, ls: &[LayerSet], npth: bool) -> Vec<LayerSet> {
         ls.iter()
-            .map(|l| match l.as_str() {
-                "F&B.Cu" if self.copper == 2 || npth => "*.Cu".to_string(),
-                _ => self.layer(l),
+            .map(|l| match l.covers {
+                Covers::Outer(LayerKind::Copper) if self.copper == 2 || npth => {
+                    kicad::layer_set("*.Cu")
+                }
+                _ => self.layer_set(l),
             })
             .collect()
     }
@@ -248,12 +271,7 @@ fn flip_quoted_layers(text: &str, copper: usize) -> String {
 impl Layout {
     /// The board's copper layers by its layer table; 2 when the table is empty
     pub fn copper_layers(&self) -> usize {
-        match self
-            .layers
-            .iter()
-            .filter(|l| l.name.ends_with(".Cu"))
-            .count()
-        {
+        match self.layers.iter().filter(|l| l.layer.is_copper()).count() {
             0 => 2,
             n => n,
         }
@@ -269,6 +287,7 @@ impl Layout {
             rot: f.rotation,
             back: f.side == Side::Back,
             copper: self.copper_layers(),
+            layout: self,
         };
         let pt = |p: Pt| u.pt(p);
         let pads: Vec<Pad> = f.pads.iter().map(|p| u.pad(self.pad(*p))).collect();

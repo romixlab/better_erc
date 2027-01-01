@@ -8,7 +8,7 @@
 
 **Missing:** a ground via beside each signal via that changes layers.
 
-**Data it needs:** graph, rails, layout, project file: LAY-5.frequency.
+**Data it needs:** graph, rails, layout, board copper, board fills, project file: LAY-5.frequency.
 
 <!-- berc:facts-end -->
 

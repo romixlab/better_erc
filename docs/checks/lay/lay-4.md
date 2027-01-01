@@ -8,7 +8,7 @@
 
 **Missing:** the distance between layers.
 
-**Data it needs:** graph, rails, layout.
+**Data it needs:** graph, rails, layout, board copper, board fills, board zones.
 
 <!-- berc:facts-end -->
 
@@ -76,6 +76,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:4c651eed787a22c1
 ```
 
-LAY-4 also fires on the test schematics of other checks: `lay-18_load_capacitors`.
+LAY-4 also fires on the test schematics of other checks: `lay-18_load_capacitors`, `lay-26_split_planes`.
 
 <!-- berc:generated-end -->

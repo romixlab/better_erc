@@ -1,12 +1,11 @@
 //! `LAY-13` Track barely touching a via or pad
 
-use super::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest, via_on};
-use super::lay_12::{copper_layers, lists};
 use crate::meta::*;
 use crate::text::{first_of, pin_list};
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_model::layout::{Layout, Pad, Pt, Track, Via};
+use erc_analysis::board::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest};
+use erc_model::layout::{BoardData, Layer, LayerKind, LayerRole, Layout, Pad, Pt, Track, Via};
 use erc_model::{PinId, Provenance, Subject, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -18,7 +17,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "overlap",
@@ -77,17 +83,17 @@ struct Sliver {
 struct Net<'a, 'l> {
     items: &'a [Item<'l>],
     pours: &'a [&'a Pour<'l>],
-    copper: &'a BTreeSet<&'l str>,
+    copper: &'a [Layer],
     /// Share of a track's width that must overlap
     share: f64,
 }
 
 impl Item<'_> {
-    fn on(&self, layer: &str) -> bool {
+    fn on(&self, layer: LayerRole) -> bool {
         match self.body {
-            Body::Track(t) => t.layer == layer,
-            Body::Via(v) => via_on(v, layer),
-            Body::Pad(p) => lists(&p.layers, layer),
+            Body::Track(t) => t.layer.role == layer,
+            Body::Via(v) => v.on(layer),
+            Body::Pad(p) => p.on(layer),
         }
     }
 }
@@ -119,7 +125,7 @@ fn by_net(layout: &Layout) -> BTreeMap<&str, Vec<Item<'_>>> {
     let pads = layout
         .pads
         .iter()
-        .filter(|p| p.kind != "np_thru_hole" && p.layers.iter().any(|l| l.ends_with(".Cu")))
+        .filter(|p| p.kind != "np_thru_hole" && p.has(LayerKind::Copper))
         .map(|p| (p.net_name.as_deref(), Body::Pad(p)));
     let mut out: BTreeMap<&str, Vec<Item>> = BTreeMap::new();
     let mut unmeasured: BTreeSet<&str> = BTreeSet::new();
@@ -159,7 +165,7 @@ fn reaches(overlap: f64, needed: f64, at: Pt) -> Contact {
 
 /// Whether two items that share a layer touch, and how far a track reaches into a pad or via
 fn contact(net: &Net, a: &Item, b: &Item) -> Contact {
-    if !net.copper.iter().any(|l| a.on(l) && b.on(l)) {
+    if !net.copper.iter().any(|l| a.on(l.role) && b.on(l.role)) {
         return Contact::None;
     }
     let (track, width, target) = match (a.body, b.body) {
@@ -185,7 +191,7 @@ fn contact(net: &Net, a: &Item, b: &Item) -> Contact {
 /// it, so a pad must share as wide a joint as the zone's narrowest copper. An outline that was never filled says
 /// nothing of the joint, and joins what it touches.
 fn contact_pour(net: &Net, item: &Item, pour: &Pour) -> Contact {
-    if !item.on(pour.layer) {
+    if !item.on(pour.layer.role) {
         return Contact::None;
     }
     let Some(near) = pour.area.nearest_of(&item.copper, TOUCHING_NM) else {
@@ -232,7 +238,7 @@ fn join_pours(net: &Net, groups: &mut Groups) -> Vec<Sliver> {
     for (p, pour) in net.pours.iter().enumerate() {
         for (q, other) in net.pours.iter().enumerate().skip(p + 1) {
             let touch = || pour.area.nearest_area(&other.area, TOUCHING_NM, &|_| true);
-            if pour.layer == other.layer
+            if pour.layer.role == other.layer.role
                 && groups.of(first + p) != groups.of(first + q)
                 && touch().is_some()
             {
@@ -350,7 +356,7 @@ fn joint<'l>(
     cx: &Ctx,
     layout: &Layout,
     name: &str,
-    net: &Net<'_, 'l>,
+    net: &Net<'l, 'l>,
     sliver: &Sliver,
 ) -> (String, &'l str) {
     let overlap = cx.units().len(sliver.overlap.round() as i64);
@@ -371,14 +377,14 @@ fn joint<'l>(
             Body::Pad(_) => format!("{who} touches the fill of {zone} over only {overlap}"),
             _ => format!("{who} reaches only {overlap} into the fill of {zone}"),
         };
-        return (text, pour.layer);
+        return (text, &pour.layer.name);
     }
     let onto = match net.items[sliver.onto].body {
         Body::Via(_) => "a via".to_owned(),
         _ => what(sliver.onto),
     };
     let layer = match from.body {
-        Body::Track(t) => t.layer.as_str(),
+        Body::Track(t) => &*t.layer.name,
         _ => "",
     };
     (format!("{who} reaches only {overlap} into {onto}"), layer)
@@ -456,7 +462,7 @@ impl Check for Lay13 {
             return Vec::new();
         };
         let share = (cx.param(&META, "overlap") / 100.0).min(0.5);
-        let copper = copper_layers(layout);
+        let copper = layout.copper();
         let mut by_name: BTreeMap<&str, Vec<&Pour>> = BTreeMap::new();
         for pour in cx.pours() {
             if let Some(name) = pour.zone.net_name.as_deref() {

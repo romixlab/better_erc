@@ -10,7 +10,9 @@ label "/Power supply/" hierarchical VIN at 1,2 shape input net "/Power supply/VI
 label / directive Netclass=Power at 3,5 dangling field Netclass Power
 label / sheet_pin VIN at 3,4 shape input child "/Power supply/" net "/Power supply/VIN"
 layer 0 F.Cu signal user Top
-layout file sample.kicad_pcb thickness 1.6
+layer 5 "sm top" SOLDER_MASK
+layer-role "sm top" mask:front
+layout file sample.kicad_pcb thickness 1.6 states positions,via-fill capped no
 nc "/Power supply/" at 5,5 pin R1 2
 net "/Power supply/VIN" class = Power @ sch root.kicad_sch
 net "/Power supply/VIN" kind named
@@ -102,5 +104,5 @@ symbol Device:R unit-name 1 A
 symbol Device:R units 1
 track F.Cu 1,1 2,1 width 0.25 net GND
 variant Plus description "with the extras"
-via at 2,1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net GND
+via at 2,1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net GND tented-front yes filled no
 zone net GND layers B.Cu priority 1 connect thermal clearance 0.2 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill B.Cu 3 0.000001,0.000001 0.000009,0.000001 0.000009,0.000009 outline 0,0 0.00001,0 0.00001,0.00001

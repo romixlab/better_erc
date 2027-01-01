@@ -5,6 +5,7 @@ use erc_analysis::buses::{
     Inputs, Interface, InterfaceKind, Line, Member, MemberRole, Termination, Terminator, Told,
 };
 use erc_analysis::conduction::Conduction;
+use erc_analysis::fast::{FastNets, Group, Inputs as FastInputs};
 use erc_analysis::pins::Pins;
 use erc_analysis::{Interfaces, PartClasses, Power, Values};
 use erc_model::part_data::McuPins;
@@ -936,4 +937,47 @@ fn usb_c_contacts_on_ports_of_a_microcontroller_are_no_lanes() {
     let mcu = [("PB13", "/IO5"), ("PB5", "/IO6")];
     let board = built(&[("U1", MCU, "STM32G071KBTx", &mcu), plug]);
     assert_eq!(summary(&board), Vec::<String>::new());
+}
+
+/// RGMII has one clock for each direction, RMII one for both
+#[test]
+fn groups_of_the_lines_to_an_ethernet_phy() {
+    const PHY: &str = "Interface_Ethernet:RTL8211F";
+    let groups = |nets: &[&str]| -> Vec<(String, usize, bool)> {
+        let pins: Vec<(&str, &str)> = nets
+            .iter()
+            .map(|net| (net.rsplit_once("ETH_").unwrap().1, *net))
+            .collect();
+        let board = built(&[("U1", MCU, "STM32", &pins), ("U2", PHY, "RTL8211F", &pins)]);
+        let view = board.view(None);
+        let classes = PartClasses::of(&board);
+        let values = Values::of(view, &classes);
+        let fast = FastNets::of(FastInputs {
+            view,
+            interfaces: &found(&board),
+            power: &Power::of(view, &classes, &values),
+            clock_parts: &[],
+            ethernet: &[],
+            stated: &BTreeMap::new(),
+        });
+        let group = |g: &Group| (g.name.clone(), g.lines.len(), g.clock.is_some());
+        fast.groups.iter().map(group).collect()
+    };
+    let data = |way: &str, count: usize| -> Vec<String> {
+        (0..count).map(|i| format!("/ETH_{way}D{i}")).collect()
+    };
+    let named = |names: &[Vec<String>]| -> Vec<(String, usize, bool)> {
+        let all: Vec<&str> = names.iter().flatten().map(String::as_str).collect();
+        groups(&all)
+    };
+    let gigabit = ["/ETH_TXC", "/ETH_TXCTL", "/ETH_RXC", "/ETH_RXCTL"].map(str::to_owned);
+    let found = named(&[data("TX", 4), data("RX", 4), gigabit.to_vec()]);
+    let wanted = [
+        ("ETH transmit".to_owned(), 5, true),
+        ("ETH receive".to_owned(), 5, true),
+    ];
+    assert_eq!(found, wanted);
+    let reduced = ["/ETH_TX_EN", "/ETH_CRS_DV", "/ETH_REF_CLK"].map(str::to_owned);
+    let found = named(&[data("TX", 2), data("RX", 2), reduced.to_vec()]);
+    assert_eq!(found, [("ETH".to_owned(), 6, true)]);
 }

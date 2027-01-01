@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on `NET-13`, layout |
 
-**Data it needs:** layout, project file: links.
+**Data it needs:** layout, board pads, project file: links.
 
 <!-- berc:facts-end -->
 

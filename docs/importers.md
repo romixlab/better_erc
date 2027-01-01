@@ -1,6 +1,6 @@
 # The importers
 
-better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
+better_erc checks designs from more tools than KiCad: Altium and OrCAD netlists, pick-and-place files, IPC-2581 and ODB++ board files (recognised, not read yet), and Altium Smart PDFs of vendor boards that come as nothing else. This page is for anyone who adds an importer or needs to know what an import of a given file keeps. Every importer fills the same [board model](model.md), so the checks never know which tool a design came from.
 
 ## Picking the importer for a file
 
@@ -17,14 +17,14 @@ for importer in registry.importers() {
 
 The registry's calls:
 
-- `Registry::default()` registers KiCad's importers (the project and the netlist), Altium, OrCAD, pick-and-place and PDF; `register` adds others.
+- `Registry::default()` registers KiCad's importers (the project and the netlist), Altium, OrCAD, pick-and-place, PDF, IPC-2581 and ODB++; `register` adds others.
 - `pick` asks each importer to sniff the main file and takes the surest one, the earlier one on a tie.
 - `import` imports with the picked importer.
 - `scan` lists every file of a directory or file set that some importer reads.
 
-`Importer` is the one trait every importer implements. `sniff` says how sure it is that it reads a `Source`: a main file among a set of `Files`, which can be a directory on disk, files in memory or a browser's dropped files. `import` returns `Imported { design, notes }`, where the notes record what the importer read past.
+`Importer` is the one trait every importer implements. `sniff` says how sure it is that it reads a `Source`: a main file among a set of `Files`, which can be a directory on disk, files in memory or a browser's dropped files. `is_board_only` says that its files hold a board without a schematic: in a directory such a file is taken only where no schematic or netlist is. `import` returns `Imported { design, notes }`, where the notes record what the importer read past.
 
-The trait lives in `erc_model`, so the KiCad reader stands alone. Each importer is a cargo feature of `erc_import` (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, all on by default), so a KiCad-only tool or a browser build leaves the rest out.
+The trait lives in `erc_model`, so the KiCad reader stands alone. Each importer is a cargo feature of `erc_import` (`kicad`, `altium`, `orcad`, `pnp`, `pdf`, `ipc2581`, `odb`, all on by default), so a KiCad-only tool or a browser build leaves the rest out.
 
 ## What each importer reads
 
@@ -52,6 +52,16 @@ Nets named `N` plus digits are Capture's automatic names.
 A pick-and-place CSV from KiCad, Altium or Allegro becomes a board with a layout only: one footprint per row with reference, position, rotation, side, value and package, and the other columns as its fields.
 
 The header row is the first row that names five of the known columns, and the separator is the one the file uses most. Positions are millimetres unless the header or the file information says mil or inch, and are kept as the file writes them.
+
+### IPC-2581 and ODB++
+
+Altium, Allegro, Xpedition and KiCad all write both formats, and both state the copper, the layers and their order, the drills and the nets of a board. IPC-2581 is one XML file, alone or in a zip archive. An ODB++ job is a directory of text files in a zip, tar or gzipped tar archive.
+
+The two importers recognise their files by contents. Reading them is planned (IMP-23, IMP-24), and until then an import ends with an error that names the format and the feature.
+
+The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison starts by itself once an importer returns a board.
+
+Archives are unpacked in memory by `erc_import::archive`, never on disk. The limits on the archive, on each file and on all files together count the bytes that come out, not the sizes the archive states. Links and names that point out of the archive are left out.
 
 ### How unknown input is handled
 

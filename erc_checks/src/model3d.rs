@@ -18,7 +18,7 @@ use crate::libraries::{OVERHANG_MAX_MM, in_millimetres};
 use erc_analysis::outline::{self, Item, Kind, P};
 use erc_kicad::model3d::{self, ModelPath};
 use erc_model::LocalFootprint;
-use erc_model::layout::{Footprint, ModelEntry, Pad, Side};
+use erc_model::layout::{Footprint, LayerKind, ModelEntry, Pad, Side};
 use erc_step::{Transform, Vec3};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
@@ -351,10 +351,7 @@ fn up(p: P) -> [f64; 2] {
 fn front_copper(pad: &Pad, pads: &[Pad]) -> bool {
     pad.kind != "np_thru_hole"
         && !outline::is_via(pad, pads)
-        && pad
-            .layers
-            .iter()
-            .any(|l| l == "F.Cu" || l == "*.Cu" || l == "F&B.Cu")
+        && pad.on_side(LayerKind::Copper, Side::Front)
 }
 
 /// Analyses every model entry of `f`, its paths resolved against `project_dir` with `var` answering each `${VAR}`

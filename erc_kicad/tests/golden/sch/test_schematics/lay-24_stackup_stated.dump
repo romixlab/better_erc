@@ -17,7 +17,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-24_stackup_stated.kicad_pcb
+layout file lay-24_stackup_stated.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library
 net /RF class = Default @ sch lay-24_stackup_stated.kicad_sch note "effective net class"
 net /RF kind named
 net GND class = Default @ sch lay-24_stackup_stated.kicad_sch note "effective net class"

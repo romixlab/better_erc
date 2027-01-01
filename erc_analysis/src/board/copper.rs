@@ -2,17 +2,19 @@
 //! and what lies near a place on the board. A place is an outline of corners, or one point. A zone without a fill, or
 //! with one older than the copper around it, counts by its outline.
 
-use super::lay_12::{TEARDROP, copper_layers, holds, lists};
+use super::{TEARDROP, holds};
+use crate::outline;
 use draw_check::{Rect, Segment};
-use erc_analysis::outline;
 use erc_model::footprint::rotate;
 use erc_model::layout::{
-    Footprint, FootprintId, Geom, Layout, Pad, Pt, Shape, Track, Via, Zone, ZoneFill,
+    Footprint, FootprintId, Geom, Layer, LayerRole, Layout, Pad, Pt, Shape, Track, Via, Zone,
+    ZoneFill,
 };
 use erc_model::pt_mm;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::TAU;
 use std::ops::RangeInclusive;
+use std::sync::OnceLock;
 
 /// How many straight pieces an arc track is measured with
 const ARC_PIECES: u32 = 16;
@@ -32,7 +34,7 @@ const PIECE_NM: f64 = 1_000_000.0;
 
 /// One piece of copper: everything within `radius` of a line through `points`, or of the area they enclose
 #[derive(Clone, Debug, PartialEq)]
-pub(crate) struct Copper {
+pub struct Copper {
     pub points: Vec<Pt>,
     pub radius: i64,
     /// The points enclose an area, which is copper too
@@ -41,7 +43,7 @@ pub(crate) struct Copper {
 
 /// The gap between two pieces of copper, nm, negative where they overlap, and a point on each where it is
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct Near {
+pub struct Near {
     pub gap: f64,
     pub from: Pt,
     pub to: Pt,
@@ -95,6 +97,11 @@ impl Copper {
     }
 
     /// The area inside an outline
+    /// One place, for a look at what is near it
+    pub fn point(at: Pt) -> Copper {
+        Copper::line(vec![at], 0)
+    }
+
     pub fn area(points: Vec<Pt>) -> Copper {
         Copper {
             points,
@@ -203,13 +210,15 @@ fn pieces(s: Segment, longest: f64) -> impl Iterator<Item = Segment> {
 
 /// An area with many corners, such as the fill of a zone. Its edges are kept by the rows across it that they run
 /// through, so that a look at one place reads few of them.
-pub(crate) struct Area {
+pub struct Area {
     edges: Vec<Segment>,
     /// By row from the top: which edges
     rows: Vec<Vec<usize>>,
     /// The height of a row, nm
     pitch: i64,
     bbox: Rect,
+    /// The outer edge, when it was asked for
+    rim: OnceLock<Vec<Segment>>,
 }
 
 impl Area {
@@ -223,6 +232,7 @@ impl Area {
             rows: vec![Vec::new(); rows],
             pitch: bbox.height() / rows as i64 + 1,
             bbox,
+            rim: OnceLock::new(),
         };
         for (i, edge) in edges.iter().enumerate() {
             let across = area.rows_across(edge.bbox());
@@ -348,6 +358,13 @@ impl Area {
         best
     }
 
+    /// From a place to the outer edge, nm, whichever side of it the place is on; openings inside the area are no edge
+    pub fn to_rim(&self, at: Pt) -> f64 {
+        let rim = self.rim.get_or_init(|| outer_edges(&self.edges));
+        let off = rim.iter().map(|e| e.distance_to(at));
+        off.fold(f64::INFINITY, f64::min)
+    }
+
     /// How far the part of an item that lies in the area reaches, nm, within two steps of `pitch`: the width of the
     /// joint where an item only touches the area
     pub fn span(&self, copper: &[Copper], pitch: f64) -> f64 {
@@ -359,9 +376,44 @@ impl Area {
     }
 }
 
+/// The edges of the outer ring of an outline whose holes are joined to it by slits: a slit is an edge that is there
+/// twice, once each way. The ring with the largest box is the outer one.
+fn outer_edges(edges: &[Segment]) -> Vec<Segment> {
+    type Place = (i64, i64);
+    let key = |p: Pt| -> Place { (p.x, p.y) };
+    let ways: BTreeSet<(Place, Place)> = edges.iter().map(|e| (key(e.a), key(e.b))).collect();
+    let slit = |e: &Segment| ways.contains(&(key(e.b), key(e.a)));
+    let solid: Vec<Segment> = edges.iter().copied().filter(|e| !slit(e)).collect();
+    let mut from: BTreeMap<(i64, i64), Vec<usize>> = BTreeMap::new();
+    for (i, e) in solid.iter().enumerate() {
+        from.entry(key(e.a)).or_default().push(i);
+    }
+    let mut used = vec![false; solid.len()];
+    let mut best: (i128, Vec<Segment>) = (-1, Vec::new());
+    for start in 0..solid.len() {
+        if used[start] {
+            continue;
+        }
+        let mut ring = Vec::new();
+        let mut next = Some(start);
+        while let Some(i) = next {
+            used[i] = true;
+            ring.push(solid[i]);
+            let on = from.get(&key(solid[i].b));
+            next = on.and_then(|on| on.iter().copied().find(|j| !used[*j]));
+        }
+        let size = Rect::around(ring.iter().flat_map(|e| [e.a, e.b]))
+            .map_or(0, |b| i128::from(b.width()) * i128::from(b.height()));
+        if size > best.0 {
+            best = (size, ring);
+        }
+    }
+    best.1
+}
+
 /// Why a zone counts by its outline
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) enum Unfilled {
+pub enum Unfilled {
     /// The zone was never filled
     Missing,
     /// The fill lies over copper of other nets: it is older than that copper
@@ -369,29 +421,29 @@ pub(crate) enum Unfilled {
 }
 
 /// Copper of a zone on one layer: one polygon of its fill, or its outline where that fill is missing or stale
-pub(crate) struct Pour<'l> {
+pub struct Pour<'l> {
     pub zone: &'l Zone,
-    pub layer: &'l str,
+    pub layer: Layer,
     /// The area is the fill, not the outline
     pub filled: bool,
     pub area: Area,
 }
 
 /// What the zones of a board pour on its copper layers, rule areas left out
-pub(super) fn pours(layout: &Layout) -> Vec<Pour<'_>> {
+pub fn pours(layout: &Layout) -> Vec<Pour<'_>> {
     pours_and_gaps(layout).0
 }
 
 /// The pours, and each zone that counts by its outline, by its net or name
-pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfilled, &str)>) {
-    let layers = stack(layout);
+pub fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfilled, &str)>) {
+    let layers = layout.copper();
     let mut out = Vec::new();
     let mut gaps = BTreeSet::new();
-    for zone in all_zones(layout).filter(|z| z.keepout.is_empty()) {
+    for zone in layout.all_zones().filter(|z| z.keepout.is_empty()) {
         let copper: Vec<(&ZoneFill, Area)> = zone
             .fills
             .iter()
-            .filter(|f| f.layer.ends_with(".Cu"))
+            .filter(|f| f.layer.is_copper())
             .filter_map(|f| Some((f, Area::new(f.corners().collect())?)))
             .collect();
         // One that was filled and has no polygon came out empty: there is no copper
@@ -400,13 +452,13 @@ pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfil
         } else if !is_teardrop(zone)
             && copper
                 .iter()
-                .any(|(f, a)| is_stale(layout, zone, &f.layer, a))
+                .any(|(f, a)| is_stale(layout, zone, f.layer.role, a))
         {
             Unfilled::Stale
         } else {
             out.extend(copper.into_iter().map(|(fill, area)| Pour {
                 zone,
-                layer: &fill.layer,
+                layer: fill.layer.clone(),
                 filled: true,
                 area,
             }));
@@ -416,11 +468,11 @@ pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfil
             let name = zone.net_name.as_deref().or(zone.name.as_deref());
             gaps.insert((why, name.filter(|n| !n.is_empty()).unwrap_or("no net")));
         }
-        let on = layers.iter().filter(|l| lists(&zone.layers, l));
+        let on = layers.iter().filter(|l| zone.on(l.role));
         out.extend(on.filter_map(|layer| {
             Some(Pour {
                 zone,
-                layer,
+                layer: layer.clone(),
                 filled: false,
                 area: Area::new(zone.outline.clone())?,
             })
@@ -431,7 +483,7 @@ pub(crate) fn pours_and_gaps(layout: &Layout) -> (Vec<Pour<'_>>, BTreeSet<(Unfil
 
 /// Whether the middle of a track, via or pad of another net lies inside a fill: KiCad would have kept the fill off
 /// it, so the copper came later. Items without a net and the pads of net ties say nothing.
-fn is_stale(layout: &Layout, zone: &Zone, layer: &str, fill: &Area) -> bool {
+fn is_stale(layout: &Layout, zone: &Zone, layer: LayerRole, fill: &Area) -> bool {
     let named = |net: &Option<String>| net.as_deref().is_some_and(|n| !n.is_empty());
     if !named(&zone.net_name) {
         return false;
@@ -445,35 +497,29 @@ fn is_stale(layout: &Layout, zone: &Zone, layer: &str, fill: &Area) -> bool {
     layout
         .tracks
         .iter()
-        .any(|t| t.layer == layer && foreign(&t.net_name) && fill.holds(middle(t)))
+        .any(|t| t.layer.role == layer && foreign(&t.net_name) && fill.holds(middle(t)))
         || layout
             .vias
             .iter()
-            .any(|v| foreign(&v.net_name) && via_on(v, layer) && fill.holds(v.at))
+            .any(|v| foreign(&v.net_name) && v.on(layer) && fill.holds(v.at))
         || layout.pads.iter().any(|p| {
             foreign(&p.net_name)
                 && p.kind != "np_thru_hole"
-                && lists(&p.layers, layer)
+                && p.on(layer)
                 && fill.holds(p.at)
                 && !ties(layout.footprint(p.footprint))
         })
 }
 
-/// The zones of the board and those that footprints bring
-pub(super) fn all_zones(layout: &Layout) -> impl Iterator<Item = &Zone> {
-    let brought = layout.footprints.iter().flat_map(|f| &f.zones);
-    layout.zones.iter().chain(brought)
-}
-
 /// Where the pieces of two items come closest
-pub(super) fn nearest(a: &[Copper], b: &[Copper]) -> Option<Near> {
+pub fn nearest(a: &[Copper], b: &[Copper]) -> Option<Near> {
     a.iter()
         .flat_map(|x| b.iter().filter_map(|y| x.nearest(y)))
         .min_by(|x, y| x.gap.total_cmp(&y.gap))
 }
 
 /// The box around the pieces of an item
-pub(super) fn bbox(copper: &[Copper]) -> Option<Rect> {
+pub fn bbox(copper: &[Copper]) -> Option<Rect> {
     copper
         .iter()
         .filter_map(Copper::bbox)
@@ -543,7 +589,7 @@ fn arc(start: Pt, mid: Pt, end: Pt) -> Vec<Pt> {
 }
 
 /// The outlines of a pad's copper: its shape, then the closed shapes of a custom pad, with straight edges for curves
-pub(super) fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
+pub fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
     let corner = |[x, y]: [f64; 2]| pt_mm(x, y);
     outline::pad_copper(pad)
         .into_iter()
@@ -553,7 +599,7 @@ pub(super) fn pad_outlines(pad: &Pad) -> Vec<Vec<Pt>> {
 
 /// The copper of a pad. Of a padstack it is the shape the pad states for all layers, and the arcs and curves of a
 /// custom pad are left out: [`measured_copper`] gives neither.
-pub(super) fn pad_copper(pad: &Pad) -> Vec<Copper> {
+pub fn pad_copper(pad: &Pad) -> Vec<Copper> {
     let offset = pad.details.drill_offset.unwrap_or_default();
     let place = |p: Pt| {
         let turned = rotate(Pt::new(p.x + offset.x, p.y + offset.y), pad.rotation);
@@ -595,7 +641,7 @@ pub(super) fn pad_copper(pad: &Pad) -> Vec<Copper> {
 }
 
 /// The copper of a pad where [`pad_copper`] is all of it; `None` for a pad with a shape per layer or drawn with arcs
-pub(super) fn measured_copper(pad: &Pad) -> Option<Vec<Copper>> {
+pub fn measured_copper(pad: &Pad) -> Option<Vec<Copper>> {
     let curved = |s: &Shape| matches!(s.geom, Geom::Arc { .. } | Geom::Bezier(_));
     let whole = pad.details.padstack.is_none() && !pad.primitives.iter().any(curved);
     whole.then(|| pad_copper(pad))
@@ -623,27 +669,8 @@ fn primitive(shape: &Shape, place: &dyn Fn(Pt) -> Pt) -> Option<Copper> {
     }
 }
 
-/// How deep a copper layer is in the stack: 0 at the top, the bottom last. `None` for another layer.
-pub(super) fn depth(layer: &str) -> Option<u32> {
-    match layer {
-        "F.Cu" => Some(0),
-        "B.Cu" => Some(u32::MAX),
-        _ => layer.strip_prefix("In")?.strip_suffix(".Cu")?.parse().ok(),
-    }
-}
-
-/// Whether a via has copper on a layer: one of the two it joins or one between them
-pub(super) fn via_on(via: &Via, layer: &str) -> bool {
-    let ends: Vec<u32> = via.layers.iter().filter_map(|l| depth(l)).collect();
-    let (Some(top), Some(bottom), Some(at)) = (ends.iter().min(), ends.iter().max(), depth(layer))
-    else {
-        return false;
-    };
-    (*top..=*bottom).contains(&at)
-}
-
 /// Which items hang together, by index
-pub(super) struct Groups(Vec<usize>);
+pub struct Groups(Vec<usize>);
 
 impl Groups {
     /// `count` items, each on its own
@@ -673,36 +700,25 @@ fn place_gap(place: &[Pt], copper: &[Copper]) -> f64 {
 }
 
 /// The distance between the copper of two pads
-pub(crate) fn pads_gap(a: &Pad, b: &Pad) -> f64 {
+pub fn pads_gap(a: &Pad, b: &Pad) -> f64 {
     nearest(&pad_copper(a), &pad_copper(b)).map_or(f64::INFINITY, |n| n.gap.max(0.0))
 }
 
-/// The copper layers from the top of the board to the bottom
-pub(super) fn stack(layout: &Layout) -> Vec<&str> {
-    let mut layers: Vec<&str> = copper_layers(layout).into_iter().collect();
-    layers.sort_by_key(|l| depth(l).unwrap_or(u32::MAX - 1));
-    layers
-}
-
 /// The tracks on a layer closer than `within` to a place
-pub(super) fn tracks<'l>(
+pub fn tracks<'l>(
     layout: &'l Layout,
-    layer: &str,
+    layer: LayerRole,
     place: &[Pt],
     within: f64,
 ) -> impl Iterator<Item = &'l Track> {
     layout
         .tracks
         .iter()
-        .filter(move |t| t.layer == layer && place_gap(place, &[Copper::track(t)]) < within)
+        .filter(move |t| t.layer.role == layer && place_gap(place, &[Copper::track(t)]) < within)
 }
 
 /// The vias closer than `within` to a place, on whatever layers
-pub(super) fn vias<'l>(
-    layout: &'l Layout,
-    place: &[Pt],
-    within: f64,
-) -> impl Iterator<Item = &'l Via> {
+pub fn vias<'l>(layout: &'l Layout, place: &[Pt], within: f64) -> impl Iterator<Item = &'l Via> {
     layout
         .vias
         .iter()
@@ -710,37 +726,38 @@ pub(super) fn vias<'l>(
 }
 
 /// The pads of the other footprints on a layer closer than `within` to a place
-pub(super) fn pads<'l, 'p>(
+pub fn pads<'l>(
     layout: &'l Layout,
     own: FootprintId,
-    layer: &'p str,
-    place: &'p [Pt],
+    layer: LayerRole,
+    place: &[Pt],
     within: f64,
 ) -> impl Iterator<Item = &'l Pad> {
     layout.pads.iter().filter(move |p| {
         p.footprint != own
             && p.kind != "np_thru_hole"
-            && lists(&p.layers, layer)
+            && p.on(layer)
             && place_gap(place, &pad_copper(p)) < within
     })
 }
 
 /// The pours on a layer closer than `within` to a place, teardrops left out. Of a zone that was never filled that is
 /// its outline, and none where a rule area keeps the pour out of all of the place.
-pub(super) fn poured<'p, 'l>(
+pub fn poured<'p, 'l>(
     layout: &Layout,
     pours: &'p [Pour<'l>],
-    layer: &str,
+    layer: LayerRole,
     place: &[Pt],
     within: f64,
 ) -> Vec<&'p Pour<'l>> {
-    let kept_out =
-        all_zones(layout).any(|z| lists(&z.layers, layer) && keeps_pour_out(z, place, within));
+    let kept_out = layout
+        .all_zones()
+        .any(|z| z.on(layer) && keeps_pour_out(z, place, within));
     let place = Copper::area(place.to_vec());
     pours
         .iter()
         .filter(|p| {
-            p.layer == layer
+            p.layer.role == layer
                 && (p.filled || !kept_out)
                 && !is_teardrop(p.zone)
                 && p.area
@@ -751,7 +768,7 @@ pub(super) fn poured<'p, 'l>(
 }
 
 /// Whether KiCad made the zone for a teardrop
-pub(super) fn is_teardrop(zone: &Zone) -> bool {
+pub fn is_teardrop(zone: &Zone) -> bool {
     zone.name
         .as_deref()
         .is_some_and(|n| n.starts_with(TEARDROP))
@@ -775,10 +792,11 @@ fn keeps_pour_out(zone: &Zone, place: &[Pt], within: f64) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use erc_model::layer::kicad;
 
     fn track(ends: [(f64, f64); 2], mid: Option<(f64, f64)>) -> Copper {
         Copper::track(&Track {
-            layer: "F.Cu".into(),
+            layer: kicad::layer("F.Cu"),
             start: pt_mm(ends[0].0, ends[0].1),
             mid: mid.map(|(x, y)| pt_mm(x, y)),
             end: pt_mm(ends[1].0, ends[1].1),
@@ -827,14 +845,15 @@ mod tests {
             at: pt_mm(0.0, 0.0),
             size: 600_000,
             drill: 300_000,
-            layers: layers.map(String::from).to_vec(),
+            layers: layers.map(kicad::layer).to_vec(),
             kind: "through".into(),
+            cover: Default::default(),
             net_name: None,
         };
-        assert!(via_on(&via(["F.Cu", "B.Cu"]), "In3.Cu"));
-        assert!(via_on(&via(["F.Cu", "In1.Cu"]), "In1.Cu"));
-        assert!(!via_on(&via(["F.Cu", "In1.Cu"]), "In2.Cu"));
-        assert!(!via_on(&via(["F.Cu", "B.Cu"]), "F.Mask"));
+        assert!(via(["F.Cu", "B.Cu"]).on(kicad::role("In3.Cu")));
+        assert!(via(["F.Cu", "In1.Cu"]).on(kicad::role("In1.Cu")));
+        assert!(!via(["F.Cu", "In1.Cu"]).on(kicad::role("In2.Cu")));
+        assert!(!via(["F.Cu", "B.Cu"]).on(kicad::role("F.Mask")));
     }
 
     #[test]
@@ -964,7 +983,7 @@ mod tests {
         let zone = |net: &str, at: f64| Zone {
             name: None,
             net_name: Some(net.into()),
-            layers: vec!["F.Cu".into()],
+            layers: kicad::layer_sets(&["F.Cu"]),
             outline: square(at, 0.0, 5.0),
             priority: 0,
             connect_pads: "thermal".into(),
@@ -974,14 +993,15 @@ mod tests {
             thermal_bridge_width: None,
             keepout: Vec::new(),
             filled: true,
-            fills: vec![ZoneFill::new("F.Cu", &square(at, 0.0, 4.0)).unwrap()],
+            fills: vec![ZoneFill::new(kicad::layer("F.Cu"), &square(at, 0.0, 4.0)).unwrap()],
         };
         let via = |net: &str, at: f64| Via {
             at: pt_mm(at, 0.0),
             size: 600_000,
             drill: 300_000,
-            layers: vec!["F.Cu".into(), "B.Cu".into()],
+            layers: ["F.Cu", "B.Cu"].map(kicad::layer).to_vec(),
             kind: "through".into(),
+            cover: Default::default(),
             net_name: Some(net.into()),
         };
         let empty = Zone {
@@ -1013,7 +1033,7 @@ mod tests {
         let zone = Zone {
             name: None,
             net_name: None,
-            layers: vec!["F.Cu".into()],
+            layers: kicad::layer_sets(&["F.Cu"]),
             outline: square(0.0, 0.0, 3.5),
             priority: 0,
             connect_pads: "thermal".into(),

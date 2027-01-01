@@ -3,7 +3,7 @@
 use super::model_entries::{board_file, groups, shown_models};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::layout::ModelEntry;
+use erc_model::layout::{BoardData, ModelEntry};
 
 pub struct Lib25;
 
@@ -13,7 +13,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Library)],
     overlaps: &[],
     params: &[Param {
         name: "unit_tolerance",

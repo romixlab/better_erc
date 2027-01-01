@@ -314,6 +314,23 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `pin-functions` | alternate and reset-time pin functions (NET-12) | give the MCU's full part number in its value or MPN field |
 | `passive-tech` | what each passive is made of, with its parameters (NET-24) | add MPN fields, or `Dielectric` fields on the capacitors |
 | `layout` | the board file | import the project with its .kicad_pcb |
+| `board-positions` | where the parts are | import a board file, an IPC-2581 or ODB++ export, or a placement file |
+| `board-pads` | the pads of the parts | import the board itself or its IPC-2581 or ODB++ export, not a placement file |
+| `board-nets` | the nets of the pads and the copper | export the board with its netlist, or import the board itself |
+| `board-copper` | the tracks and vias | import the board itself or its IPC-2581 or ODB++ export, not a placement file |
+| `board-fills` | the copper of the filled zones | fill all zones (B in KiCad's board editor), save the board and import it again |
+| `board-zones` | the settings of the zones and the rule areas | import the board from its own tool: exchange files carry only the finished copper |
+| `board-mask` | the openings in the solder mask | export the board with its solder mask layers, or import the board itself |
+| `board-paste` | the openings for the solder paste | export the board with its solder paste layers, or import the board itself |
+| `board-silk` | the silkscreen | export the board with its silkscreen layers, or import the board itself |
+| `board-fab` | the fabrication drawing of the parts | export the board with its assembly layers, or import the board itself |
+| `board-courtyard` | the courtyards of the parts | export the board with its courtyard layers, or import the board itself |
+| `board-outline` | the edge of the board | draw the board's edge on its own layer and export it with the board |
+| `board-stackup` | the thickness of each layer of the stackup | enter the stackup in the board setup (KiCad: Board Setup, Physical Stackup) and save the board |
+| `board-drills` | the drilled holes | import the board itself, or its IPC-2581 or ODB++ export with the drill layers |
+| `board-via-fill` | how the vias are covered and filled | set tenting, plugging, filling and capping in the board setup (KiCad 10), or state it in the fab notes |
+| `board-library` | the footprints' library names, attributes and 3D models | import the board from its own tool: exchange files do not carry library data |
+| `current-fills` | every zone filled, and no fill older than the copper around it | fill all zones (B in KiCad's board editor), save the board and import it again |
 | `drawing` | labels, no-connect flags, sheet pins | import the .kicad_sch, not a netlist |
 | `geometry` | the sheets as drawn: symbol boxes, wires, text extents (NET-26) | import the .kicad_sch, not a netlist or a PDF |
 | `colour-theme` | KiCad colour themes, given with --theme | pass KiCad's colors/*.json with --theme |

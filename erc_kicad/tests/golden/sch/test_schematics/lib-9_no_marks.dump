@@ -79,7 +79,7 @@ layer 39 F.Mask user
 layer 41 Cmts.User user user User.Comments
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lib-9_no_marks.kicad_pcb
+layout file lib-9_no_marks.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(D1-A-Pad2) class = Default @ sch lib-9_no_marks.kicad_sch note "effective net class"
 net unconnected-(D1-A-Pad2) kind unconnected
 net unconnected-(D1-K-Pad1) class = Default @ sch lib-9_no_marks.kicad_sch note "effective net class"

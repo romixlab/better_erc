@@ -8,7 +8,7 @@
 
 **Missing:** marks clipped by vias; marks in a cutout or past an edge that is not straight.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board silk, board fab, board mask.
 
 <!-- berc:facts-end -->
 

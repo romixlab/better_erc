@@ -8,7 +8,7 @@
 
 **Missing:** the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.
 
-**Data it needs:** graph, part classes, values, rail voltages, pin roles, layout, project file: nets.current.
+**Data it needs:** graph, part classes, values, rail voltages, pin roles, layout, board positions, project file: nets.current.
 
 <!-- berc:facts-end -->
 

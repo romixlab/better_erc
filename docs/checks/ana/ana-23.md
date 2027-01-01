@@ -8,7 +8,7 @@
 
 **Missing:** four-terminal shunts, copper as the shunt, net ties the current flows through.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, layout. **Folds in:** [`ANA-4`](ana-4.md).
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, passive roles, layout, board pads, board nets, board copper, board fills. **Folds in:** [`ANA-4`](ana-4.md).
 
 <!-- berc:facts-end -->
 

@@ -5,6 +5,7 @@ use super::model_files::{parts_by, refs};
 use crate::libraries::{Model, ModelFile, READ};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_model::layout::BoardData;
 
 pub struct Lib22;
 
@@ -14,7 +15,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Libraries],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Library),
+        Need::Libraries,
+    ],
     overlaps: &[],
     params: &[READ],
 };

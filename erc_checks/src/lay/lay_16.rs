@@ -1,18 +1,18 @@
 //! `LAY-16` Trace width below the current it carries
 
 use super::NM_PER_MM;
-use super::lay_16_copper::{BoardCopper, NetCopper, Run};
 use super::lay_16_flow::{Network, carry};
 use crate::losses::{Stated, about, assumed, net_current, series_current};
 use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
+use erc_analysis::board::graph::{BoardCopper, NetCopper, Run};
 use erc_analysis::feed::{MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::value::format_si;
 use erc_model::class::DiodeKind;
-use erc_model::layout::{Layout, Track};
+use erc_model::layout::{BoardData, LayerRole, Layout, Track};
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
@@ -32,6 +32,10 @@ static META: CheckMeta = CheckMeta {
         Need::PinRoles,
         Need::Conduction,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
         Need::Project("nets.current"),
     ],
     overlaps: &[],
@@ -81,8 +85,8 @@ struct Limits<'c, 'l> {
 }
 
 impl Limits<'_, '_> {
-    fn factor(&self, layer: &str) -> f64 {
-        let k = if matches!(layer, "F.Cu" | "B.Cu") {
+    fn factor(&self, layer: LayerRole) -> f64 {
+        let k = if layer.side().is_some() {
             OUTER_K
         } else {
             INNER_K
@@ -91,19 +95,20 @@ impl Limits<'_, '_> {
     }
 
     /// The thickness of a layer's copper, nm
-    fn thickness(&self, layer: &str) -> f64 {
+    fn thickness(&self, layer: LayerRole) -> f64 {
         let stated = self.copper.thickness(layer);
         stated.map_or(self.thickness, |nm| nm as f64)
     }
 
     /// The current at which a track is `rise` warmer than the board, A
     fn amperes(&self, track: &Track) -> f64 {
-        let area = track.width as f64 * self.thickness(&track.layer) / (NM_PER_MIL * NM_PER_MIL);
-        self.factor(&track.layer) * area.powf(AREA_EXPONENT)
+        let area =
+            track.width as f64 * self.thickness(track.layer.role) / (NM_PER_MIL * NM_PER_MIL);
+        self.factor(track.layer.role) * area.powf(AREA_EXPONENT)
     }
 
     /// The width that carries a current on a layer, nm
-    fn width(&self, layer: &str, amperes: f64) -> f64 {
+    fn width(&self, layer: LayerRole, amperes: f64) -> f64 {
         let area = (amperes / self.factor(layer)).powf(1.0 / AREA_EXPONENT);
         area * NM_PER_MIL * NM_PER_MIL / self.thickness(layer)
     }
@@ -205,7 +210,7 @@ fn sides(cx: &Ctx, net: NetId, copper: &NetCopper) -> Option<Sides> {
         if !cx.fitted(part) || takes_none(cx, pin) {
             continue;
         }
-        let nodes = copper.of_pin(cx, pin);
+        let nodes = copper.of_pin(cx.board(), pin);
         if nodes.is_empty() {
             return None;
         }
@@ -232,10 +237,10 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
         return None;
     }
     let of_net = limits.copper.net(net)?;
-    let sides = sides(cx, net, &of_net)?;
+    let sides = sides(cx, net, of_net)?;
     let sinks: BTreeSet<usize> = sides.loads.iter().flat_map(|(_, n)| n).copied().collect();
     let network = Network {
-        copper: &of_net,
+        copper: of_net,
         from: &sides.sources,
         to: &sinks,
         needed: stated.amperes,
@@ -260,7 +265,7 @@ fn judge(cx: &Ctx, layout: &Layout, limits: &Limits, net: NetId) -> Option<Findi
             from: sides.from,
             behind,
             carries: cut.amperes,
-            copper: &of_net,
+            copper: of_net,
             links: narrow,
         },
     ))
@@ -299,8 +304,10 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         })
         .collect();
     let names: Vec<&str> = runs.iter().map(|(_, text)| text.as_str()).collect();
-    let layer = runs.first().map_or("F.Cu", |(t, _)| t.layer.as_str());
-    let needed = limits.width(layer, narrow.stated.amperes);
+    let layer = runs
+        .first()
+        .map_or_else(|| layout.copper().swap_remove(0), |(t, _)| t.layer.clone());
+    let needed = limits.width(layer.role, narrow.stated.amperes);
     let source = Provenance::Board {
         file: layout.file.clone(),
     };
@@ -315,7 +322,7 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         .iter()
         .map(|p| designators(cx, [*p]))
         .collect();
-    let thickness = if limits.copper.thickness(layer).is_some() {
+    let thickness = if limits.copper.thickness(layer.role).is_some() {
         source.clone()
     } else {
         assumed(cx, &META, "copper")
@@ -337,7 +344,7 @@ fn finding(cx: &Ctx, layout: &Layout, limits: &Limits, narrow: &Narrow) -> Findi
         .fact("track widths", first_of(&names, NAMED_MAX), source)
         .fact(
             format!("{layer} copper thickness"),
-            format!("{} µm", limits.thickness(layer) / NM_PER_UM),
+            format!("{} µm", limits.thickness(layer.role) / NM_PER_UM),
             thickness,
         )
         .fact(
@@ -372,14 +379,13 @@ impl Check for Lay16 {
     /// of the supply and those of all loads together can carry. Zone fills, vias and pads limit nothing, nor does a
     /// narrow stretch shorter than `neck`. A net with a load that no copper reaches yet is not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let Some(layout) = cx.board().layout.as_ref() else {
+        let (Some(layout), Some(copper)) = (cx.board().layout.as_ref(), cx.copper()) else {
             return Vec::new();
         };
         // Notes the zones whose fill is missing or stale
         cx.pours();
-        let copper = BoardCopper::of(layout);
         let limits = Limits {
-            copper: &copper,
+            copper,
             rise: cx.param(&META, "rise"),
             thickness: cx.param(&META, "copper") * NM_PER_UM,
         };

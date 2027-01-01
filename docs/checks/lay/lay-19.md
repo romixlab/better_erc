@@ -8,7 +8,7 @@
 
 **Missing:** the cells of KiCad tables; marking codes of parts whose datasheet gives them only in a drawing.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board fab.
 
 <!-- berc:facts-end -->
 

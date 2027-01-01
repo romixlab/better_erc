@@ -411,15 +411,7 @@ fn land(
 /// Whether a pad has copper on the side that faces the needles (a hole without copper counts: a needle in it
 /// touches no net)
 fn faces(pad: &Pad, side: Side) -> bool {
-    let own = match side {
-        Side::Front => "F.Cu",
-        Side::Back => "B.Cu",
-    };
-    pad.kind == "np_thru_hole"
-        || pad
-            .layers
-            .iter()
-            .any(|l| l == own || l == "*.Cu" || l == "F&B.Cu")
+    pad.kind == "np_thru_hole" || pad.on_side(erc_model::LayerKind::Copper, side)
 }
 
 /// How the breakout's coordinates map to the board's

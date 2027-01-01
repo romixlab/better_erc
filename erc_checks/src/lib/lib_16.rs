@@ -4,7 +4,7 @@ use super::lib_13_nets::repeated_pins;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::peg_name;
-use erc_model::layout::{Footprint, Layout, Pad, PadId};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId};
 use erc_model::{
     Board, EcadPinType, NetId, PartId, PinId, PinMapChoice, Provenance, Subject, SymbolDef,
 };
@@ -18,7 +18,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Geometry],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Geometry,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -73,7 +78,7 @@ fn pins_without_pad(b: &Board, part: PartId, numbers: &BTreeSet<&str>) -> Vec<Pi
 fn electrical(pad: &Pad) -> bool {
     !pad.number.is_empty()
         && pad.kind != "np_thru_hole"
-        && pad.layers.iter().any(|l| l.ends_with(".Cu"))
+        && pad.has(LayerKind::Copper)
         && !pad
             .property
             .as_deref()

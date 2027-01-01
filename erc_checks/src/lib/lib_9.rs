@@ -5,7 +5,7 @@ use crate::lay::lay_6_marks::{Turnable, has_orientation, mark_name};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::PartClass;
-use erc_model::layout::{Footprint, Layout};
+use erc_model::layout::{BoardData, Footprint, Layout};
 
 pub struct Lib9;
 
@@ -15,7 +15,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Fab),
+    ],
     overlaps: &[],
     params: &[],
 };

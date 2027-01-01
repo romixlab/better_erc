@@ -13,7 +13,7 @@ use crate::project_file::waiver::{self, Accepted};
 use crate::project_file::{self, ProjectFile, ProjectFileError};
 use crate::report::Note;
 use crate::report::{Render, Report, SCHEMA_VERSION};
-use erc_import::Registry;
+use erc_import::{Candidate, Registry};
 use erc_model::{
     BoardId, Confidence, DirFiles, Files, ImportError, ImportOptions, Imported, Importer, MemFiles,
     ReadError, Source, Time,
@@ -131,6 +131,13 @@ impl Files for Overlay<'_> {
             Some(bytes) if bytes.len() > bytes_max => Err(ReadError::TooLarge(bytes_max)),
             Some(bytes) => Ok(bytes.clone()),
             None => self.dir.read_at_most(path, bytes_max),
+        }
+    }
+
+    fn head(&self, path: &str, bytes_max: usize) -> Option<Vec<u8>> {
+        match self.edited.get(path) {
+            Some(bytes) => Some(bytes[..bytes.len().min(bytes_max)].to_vec()),
+            None => self.dir.head(path, bytes_max),
         }
     }
 
@@ -289,7 +296,9 @@ impl fmt::Display for CheckError {
                 ImportError::Unsupported(_) => {
                     write!(f, "{}: not a design file ({DESIGN_FILES})", file.display())
                 }
-                ImportError::Invalid { .. } => write!(f, "{} ({})", error, file.display()),
+                ImportError::Invalid { .. } | ImportError::NotBuilt { .. } => {
+                    write!(f, "{} ({})", error, file.display())
+                }
             },
             CheckError::Run(e) => e.fmt(f),
             CheckError::Baseline { file, message } => {
@@ -994,13 +1003,22 @@ pub fn design_of(path: &Path) -> PathBuf {
     named.map_or_else(|| path.to_path_buf(), |d| dir.join(&d.main))
 }
 
+/// A file whose contents say that it is a schematic, a netlist or a project
+fn is_design(candidate: &Candidate) -> bool {
+    candidate.confidence == Confidence::Yes && !candidate.is_board_only
+}
+
 /// The design file of a directory
 ///
 /// # Errors
 ///
 /// The directory holds no design, or several that are equally likely.
 pub fn pick_main(registry: &Registry, dir: &Path) -> Result<String, CheckError> {
-    let candidates = registry.scan(&DirFiles(dir.to_path_buf()));
+    let mut candidates = registry.scan(&DirFiles(dir.to_path_buf()));
+    // A board file beside a schematic or a netlist is an export of it
+    if candidates.iter().any(is_design) {
+        candidates.retain(|c| !c.is_board_only);
+    }
     let projects: Vec<&str> = candidates
         .iter()
         .filter(|c| c.main.ends_with(".kicad_pro"))

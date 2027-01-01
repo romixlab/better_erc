@@ -20,7 +20,7 @@ fp J4 model ${KIPRJMOD}/Fixture.3dshapes/hdr.step
 fp J4 model ${KIPRJMOD}/Fixture.3dshapes/hdr_inch.step hide
 fp J4 text F.Fab HDR2 at 145,100 size 1
 fp J4 text F.SilkS J4 at 145,100 size 1
-layout file lib-26_inch_model.kicad_pcb
+layout file lib-26_inch_model.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lib-26_inch_model.kicad_sch note "effective net class"
 net unconnected-(J1-Pin_1-Pad1) kind unconnected
 net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lib-26_inch_model.kicad_sch note "effective net class"

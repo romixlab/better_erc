@@ -1,12 +1,12 @@
 //! `LAY-4` Signal layer without a ground plane beside it
 
-use super::copper::{Pour, is_teardrop, stack};
 use super::distance;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use draw_check::Rect;
-use erc_model::layout::{Layout, Pt};
+use erc_analysis::board::copper::{Pour, is_teardrop};
+use erc_model::layout::{BoardData, Layer, LayerRole, Layout, Pt};
 use erc_model::{NetId, Provenance, Subject};
 use std::collections::BTreeMap;
 
@@ -18,7 +18,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Zones),
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -49,7 +56,7 @@ const NAMED_SHARE: f64 = 0.05;
 
 /// What fills a copper layer and what runs on it
 struct Copper<'l> {
-    layer: &'l str,
+    layer: Layer,
     /// Share of the board under ground zones
     ground: f64,
     /// Share of the board under the zones of each other net
@@ -84,10 +91,10 @@ fn places(layout: &Layout) -> Vec<Pt> {
 
 /// The net poured at each place on a layer: that of the fill there, else that of the zone of the highest priority among
 /// those without a current fill, by their outlines
-fn filled<'l>(pours: &[Pour<'l>], layer: &str, places: &[Pt]) -> Vec<Option<&'l str>> {
+fn filled<'l>(pours: &[Pour<'l>], layer: LayerRole, places: &[Pt]) -> Vec<Option<&'l str>> {
     let on: Vec<&Pour<'l>> = pours
         .iter()
-        .filter(|p| p.layer == layer && !is_teardrop(p.zone))
+        .filter(|p| p.layer.role == layer && !is_teardrop(p.zone))
         .collect();
     places
         .iter()
@@ -108,26 +115,30 @@ fn filled_stack<'l>(cx: &Ctx<'l>, layout: &'l Layout) -> Vec<Copper<'l>> {
             .net_by_name(net)
             .is_some_and(|n| cx.power().is_ground(n))
     };
-    let mut lengths: BTreeMap<&str, f64> = BTreeMap::new();
+    let mut lengths: BTreeMap<LayerRole, f64> = BTreeMap::new();
     for track in &layout.tracks {
-        *lengths.entry(&track.layer).or_default() += distance(track.start, track.end);
+        *lengths.entry(track.layer.role).or_default() += distance(track.start, track.end);
     }
     let routed = lengths.values().sum::<f64>().max(1.0);
     let part = 1.0 / places.len().max(1) as f64;
-    stack(layout)
+    layout
+        .copper()
         .into_iter()
         .map(|layer| {
             let mut shares: BTreeMap<&str, f64> = BTreeMap::new();
-            for net in filled(cx.pours(), layer, &places).into_iter().flatten() {
+            for net in filled(cx.pours(), layer.role, &places)
+                .into_iter()
+                .flatten()
+            {
                 *shares.entry(net).or_default() += part;
             }
             let (grounds, others): (BTreeMap<&str, f64>, BTreeMap<&str, f64>) =
                 shares.into_iter().partition(|&(net, _)| ground(net));
             Copper {
-                layer,
                 ground: grounds.values().sum(),
                 others,
-                tracks: lengths.get(layer).copied().unwrap_or_default() / routed,
+                tracks: lengths.get(&layer.role).copied().unwrap_or_default() / routed,
+                layer,
             }
         })
         .collect()
@@ -197,7 +208,7 @@ impl Check for Lay4 {
             .flatten()
             .filter_map(|n| cx.board().net_by_name(n))
             .collect();
-        let layers: Vec<&str> = bare.iter().map(|at| stack[*at].layer).collect();
+        let layers: Vec<&str> = bare.iter().map(|at| &*stack[*at].layer.name).collect();
         let mut f = cx
             .finding(&META)
             .subject(Subject::Board(cx.board_id))
@@ -218,7 +229,7 @@ impl Check for Lay4 {
                     format!("{:.0} %", copper.tracks * 100.0),
                     board(),
                 )
-                .input("signal layer", copper.layer);
+                .input("signal layer", &copper.layer.name);
         }
         for copper in neighbours {
             f = f
@@ -227,7 +238,7 @@ impl Check for Lay4 {
                     format!("{:.0} %", copper.ground * 100.0),
                     board(),
                 )
-                .input("neighbour", copper.layer);
+                .input("neighbour", &copper.layer.name);
         }
         vec![f.build()]
     }

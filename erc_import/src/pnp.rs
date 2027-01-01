@@ -1,6 +1,6 @@
 //! Pick-and-place (component position) CSV files as KiCad, Altium and Allegro write them, read into a board with
-//! a layout only: one footprint per row with its reference, position, rotation, side, value and package, and the
-//! other columns as its fields. It has no schematic and no pads; it is the placement source of the PnP compare
+//! a layout and its parts, without nets: one footprint and part per row with reference, position, rotation, side, value
+//! and package, and the other columns as fields. It has no schematic and no pads; it is the placement source of the PnP compare
 //! ([`erc_model::placecmp`]) and of the test-point checks.
 //!
 //! The header row is the first row naming at least five of the known columns (`Ref`/`RefDes`/`Designator`,
@@ -77,6 +77,10 @@ impl Importer for PnpImporter {
         }
     }
 
+    fn is_board_only(&self) -> bool {
+        true
+    }
+
     fn import(&self, src: &Source, _opts: &ImportOptions) -> Result<Imported, ImportError> {
         let file = src.main.as_str();
         let text = text::read(src, file)?;
@@ -123,6 +127,7 @@ impl Importer for PnpImporter {
         let src_fact = Provenance::Placement { file: file.into() };
         let mut layout = Layout {
             file: file.to_string(),
+            states: Stated::of(&[BoardData::Positions]),
             ..Layout::default()
         };
         for (i, row) in rows.iter().enumerate().skip(h + 1) {
@@ -193,18 +198,13 @@ impl Importer for PnpImporter {
             });
         }
         let name = file_name(file);
-        let mut board = Board {
-            name: name.rsplit_once('.').map_or(name, |(s, _)| s).to_string(),
-            source: SourceInfo {
-                tool: "pnp".into(),
-                version: None,
-                files: vec![file.to_string()],
-                connectivity: None,
-            },
-            layout: Some(layout),
-            ..Board::default()
-        };
-        board.finish();
+        let board = crate::board_parts::board(
+            name.rsplit_once('.').map_or(name, |(s, _)| s),
+            "pnp",
+            layout,
+            &src_fact,
+            &mut notes,
+        );
         Ok(Imported {
             design: Design::single(board),
             notes: notes.into_vec(),

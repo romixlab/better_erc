@@ -8,7 +8,7 @@
 
 **Missing:** parts near a routed edge.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads, board copper, board fills, board outline.
 
 <!-- berc:facts-end -->
 

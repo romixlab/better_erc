@@ -54,7 +54,11 @@ The board also holds the project settings (text variables, ERC and DRC severitie
 
 ### The layout
 
-The `Layout` keeps geometry in integer nanometres, so it compares exactly. It holds the layer table, stackup and setup, the footprints with their pads, tracks and arcs, vias, zones and rule areas, the board graphics (the outline is the `Edge.Cuts` layer) and texts.
+The `Layout` keeps geometry in integer nanometres, so it compares exactly. It holds the layer table, stackup and setup, the footprints with their pads, tracks and arcs, vias, zones and rule areas, the board graphics (the outline is what is drawn on the outline layer) and texts.
+
+A layer has a `LayerRole` and the name its file gives it. The role says what it is for, whatever tool drew the board: copper with its `Depth` in the stack (`Depth::TOP`, the inner ones by number, `Depth::BOTTOM`), solder mask, paste, silk, courtyard and fabrication drawing of one `Side`, the outline, or other. Code compares roles and never names: `track.layer.role`, `pad.on(role)`, `pad.on_side(LayerKind::Mask, Side::Front)`, `via.on(role)`, `zone.on(role)`. Messages print the `Layer`, which gives the file's own name. `Layout::copper()` lists the copper layers from top to bottom. The entries of a pad's or zone's layer list are `LayerSet`s, because KiCad names several layers by one word (`*.Cu`). The names of KiCad's layers are known in one place, `erc_model::layer::kicad`.
+
+`Layout::states` says which kinds of data the file states, as a set of `BoardData`: a placement file states `Positions` alone, a KiCad board nearly all. What a file does not state is unknown, never "none there".
 
 Footprints link to parts by their schematic UUID path, KiCad's own link, so a re-annotation does not break it. A footprint without a path, or whose path names no symbol, links by designator. The KiCad reader adds a `Conflict` note where the path and the designator disagree.
 
@@ -111,6 +115,55 @@ What parses but is odd becomes a `ValueWarning`: trailing text, an unexpected un
 - `Transistor`, `Ic` or `Unknown` where the kind is not known.
 
 A kind the source does not tell is `None`, never a guess. `PartClass::value_unit` gives the unit a value is read in: Ω for a resistor or ferrite, F, H, Hz for a crystal, A for a fuse, V for a Zener or TVS. The analysis `erc_analysis::class` decides each part's class, as [the engine page](engine.md#how-part-classes-are-decided) describes.
+
+## Boards: layers, and what a file states
+
+`Board::layout` is the board file: footprints, pads, tracks, vias, zones with their fills, the stackup and the graphics, in nanometres (`erc_model/src/layout.rs`). A design without a board file has none.
+
+**Layers have a role, not a name.** A `Layer` is a `LayerRole` and the name that the source gives it. The role says what the layer is for and on which side: `Copper(Depth)`, `Mask(Side)`, `Paste(Side)`, `Silk(Side)`, `Courtyard(Side)`, `Fab(Side)`, `Outline` or `Other`. A `Depth` is the place of a copper layer in the board, from the top to the bottom. Checks compare roles and use the name in messages only, so a board from any tool is checked alike. The names `F.Cu` and `Edge.Cuts` are read in one place, `erc_model::layer::kicad`.
+
+**A file says what it states.** `Layout::states` lists the kinds of `BoardData` the source gives: pads, nets, copper, fills, mask, paste, stackup, drills, via covers, courtyards and the others. What is missing there is unknown, not absent: a placement file has no tracks because it never has them. A check names the data it needs in its `needs`:
+
+| Need | The check runs when |
+|---|---|
+| `Need::Layout` | there is a board, if only with positions |
+| `Need::Board(BoardData::Copper)` | the source states that kind of data |
+| `Need::CurrentFills` | every zone is filled, and as the board is now |
+
+A check whose need is not met is "not run", with the reason and what would give the data.
+
+## The copper of a board
+
+`Ctx::copper` gives one `BoardCopper` for each board, shared by all checks (`erc_analysis/src/board/`). It builds the graph of a net when a check first asks for it. Lengths are in nanometres as `f64`.
+
+| Call | Gives |
+|---|---|
+| `net(net)` | the copper of a net as a graph: pads, vias, pours and the places where tracks meet, joined by links |
+| `path(net, from, to)` | the shortest way between two pads: its length, its stretches by layer and the holes between them |
+| `delay(&path)` | its delay in ps, `None` without the stackup |
+| `branches(&path)`, `Branch::is_stub` | what leaves the way, and whether it ends at no pad |
+| `order(&path)` | the pads along the way, each with how far along it is and how far off the way |
+| `planes(&path)` | the plane above and below each stretch, with the gaps in it, or `NotFilled` |
+| `crossing(&gap)` | whether a gap is a slot, a split between two nets or the end of the plane |
+| `plane_changes(&path)` | the holes after which the way runs along other planes |
+| `vias_near(at, radius)`, `to_edge(pour, at)` | vias close by, and the distance to the edge of a pour |
+| `along(net, within)` | the tracks of other nets that run beside those of a net |
+| `joined(pad)` | the tracks, vias and pours at a pad |
+| `copper_around(net, layer, at, radius)` | the area of a net's copper near a place, mm² |
+| `loop_through(&pads)` | the area and the length of a current loop through pads |
+
+Where a zone has no fill, or an old one, the geometry never guesses. `planes` returns `NotFilled` with the names of the zones. A way or a loop that leads through the outline of such a zone says so in `by_outline`. A check reports neither, and writes a note.
+
+## Fast nets
+
+`Ctx::fast_nets` says which nets are fast (`erc_analysis/src/fast.rs`). They come from the recognised interfaces, the outputs of clock parts, the part data of Ethernet PHYs and transformers, and the `speed` of a net in the project file. No check looks for fast nets by name.
+
+- `iter` and `get` give a `FastNet`: its role (clock, pair or data), its link and the reason it counts. `FastNet::reason` is the text for a finding, `Ctx::fast_source` its source.
+- `pairs` and `pair_of` give the differential pairs. A pair with parts in series has one on each side of them.
+- `groups` are the lines that one clock or strobe samples, with that clock.
+- `Link::limits` gives the impedance, the skew and the length an interface allows, each with the document it is from. A limit that no document at hand sets is `None`.
+
+`LAY-26` (`erc_checks/src/lay/lay_26.rs`) uses all of this and is the example to copy.
 
 ## Variants: what is fitted
 

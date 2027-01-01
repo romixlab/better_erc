@@ -8,7 +8,7 @@
 
 **Missing:** connectors, in-line packages (TO-92, TO-220), 3-pad DFN, names that state no family.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board pads.
 
 <!-- berc:facts-end -->
 

@@ -4,6 +4,7 @@
 use crate::board_facts::FactRules;
 use crate::ctx::Ctx;
 use crate::finding::Finding;
+use erc_model::layout::BoardData;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -122,6 +123,11 @@ pub enum Need {
     PassiveTech,
     /// The board file
     Layout,
+    /// One kind of thing the board file states (NET-17): a placement file states positions only
+    Board(BoardData),
+    /// The copper of the filled zones as it is now: every zone that pours is filled, and no fill is older than the
+    /// copper around it
+    CurrentFills,
     /// The schematic drawing: labels, no-connect flags, sheet pins
     Drawing,
     /// The sheets as drawn: symbol boxes, wires, text extents (NET-26)
@@ -170,6 +176,8 @@ impl Need {
             Need::PassiveRoles => "passive roles".into(),
             Need::PassiveTech => "passive technology".into(),
             Need::Layout => "layout".into(),
+            Need::Board(data) => format!("board {}", data.slug()),
+            Need::CurrentFills => "current fills".into(),
             Need::Drawing => "schematic drawing".into(),
             Need::Geometry => "drawing geometry".into(),
             Need::ColourTheme => "colour theme".into(),
@@ -201,6 +209,23 @@ impl Need {
         Need::PassiveRoles,
         Need::PassiveTech,
         Need::Layout,
+        Need::Board(BoardData::Positions),
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+        Need::Board(BoardData::Zones),
+        Need::Board(BoardData::Mask),
+        Need::Board(BoardData::Paste),
+        Need::Board(BoardData::Silk),
+        Need::Board(BoardData::Fab),
+        Need::Board(BoardData::Courtyard),
+        Need::Board(BoardData::Outline),
+        Need::Board(BoardData::Stackup),
+        Need::Board(BoardData::Drills),
+        Need::Board(BoardData::ViaFill),
+        Need::Board(BoardData::Library),
+        Need::CurrentFills,
         Need::Drawing,
         Need::Geometry,
         Need::ColourTheme,
@@ -233,6 +258,8 @@ impl Need {
             Need::PassiveRoles => "passive-roles".into(),
             Need::PassiveTech => "passive-tech".into(),
             Need::Layout => "layout".into(),
+            Need::Board(data) => format!("board-{}", data.slug()),
+            Need::CurrentFills => "current-fills".into(),
             Need::Drawing => "drawing".into(),
             Need::Geometry => "geometry".into(),
             Need::ColourTheme => "colour-theme".into(),
@@ -278,6 +305,8 @@ impl Need {
             }
             Need::PassiveTech => "add MPN fields, or `Dielectric` fields on the capacitors",
             Need::Layout => "import the project with its .kicad_pcb",
+            Need::Board(data) => data.give(),
+            Need::CurrentFills => BoardData::Fills.give(),
             Need::Drawing => "import the .kicad_sch, not a netlist",
             Need::Geometry => "import the .kicad_sch, not a netlist or a PDF",
             Need::ColourTheme => "pass KiCad's colors/*.json with --theme",
@@ -322,6 +351,8 @@ impl Need {
             Need::PassiveRoles => "what each passive is for (NET-23)",
             Need::PassiveTech => "what each passive is made of, with its parameters (NET-24)",
             Need::Layout => "the board file",
+            Need::Board(data) => data.what(),
+            Need::CurrentFills => "every zone filled, and no fill older than the copper around it",
             Need::Drawing => "labels, no-connect flags, sheet pins",
             Need::Geometry => "the sheets as drawn: symbol boxes, wires, text extents (NET-26)",
             Need::ColourTheme => "KiCad colour themes, given with --theme",

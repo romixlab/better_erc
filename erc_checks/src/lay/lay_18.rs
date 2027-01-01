@@ -1,12 +1,12 @@
 //! `LAY-18` No keep-out under the antenna or around the crystal
 
-use super::copper::{Pour, pad_outlines, pads, poured, stack, tracks};
-use super::{NM_PER_MM, prefix};
+use super::NM_PER_MM;
 use crate::meta::*;
 use crate::rf::rf_ports::is_antenna;
 use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, FootprintId, Geom, Layout, Pt};
+use erc_analysis::board::copper::{Pour, pad_outlines, pads, poured, tracks};
+use erc_model::layout::{BoardData, Footprint, FootprintId, Geom, LayerKind, Layout, Pt, Side};
 use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -18,7 +18,16 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "crystal_clearance",
@@ -77,7 +86,7 @@ fn centre(outline: &[Pt]) -> Pt {
 fn drawn_copper(f: &Footprint) -> Vec<Pt> {
     f.graphics
         .iter()
-        .filter(|s| s.layer.ends_with(".Cu"))
+        .filter(|s| s.layer.kind() == LayerKind::Copper)
         .flat_map(|s| match &s.geom {
             Geom::Line(a, b) | Geom::Rect(a, b) => vec![*a, *b],
             Geom::Circle { center, .. } => vec![*center],
@@ -152,15 +161,15 @@ fn beside_crystal<'l>(
         net.and_then(|n| b.net_by_name(n))
             .is_some_and(|n| cx.power().is_ground(n))
     };
-    let mut layers = stack(layout);
-    if prefix(crystal.footprint.side) == "B" {
+    let mut layers = layout.copper();
+    if crystal.footprint.side == Side::Back {
         layers.reverse();
     }
     let middle = [centre(&crystal.outline)];
     let mut found = OnLayers::new();
     let mut nets = BTreeSet::new();
     for layer in layers {
-        let here: BTreeSet<&'l str> = tracks(layout, layer, &crystal.outline, within)
+        let here: BTreeSet<&'l str> = tracks(layout, layer.role, &crystal.outline, within)
             .filter_map(|t| t.net_name.as_deref())
             .filter(|net| !crystal.nets.contains(*net) && !ground(Some(*net)))
             .collect();
@@ -168,10 +177,10 @@ fn beside_crystal<'l>(
             found
                 .entry((*net).to_owned())
                 .or_default()
-                .push(layer.to_owned());
+                .push(layer.name.to_string());
         }
         nets.extend(here);
-        let pour = poured(layout, pours, layer, &middle, TOUCHING_NM)
+        let pour = poured(layout, pours, layer.role, &middle, TOUCHING_NM)
             .into_iter()
             .map(|p| p.zone)
             .max_by_key(|z| z.priority);
@@ -193,22 +202,28 @@ fn under_antenna<'l>(
     let mut found = OnLayers::new();
     let mut nets = BTreeSet::new();
     let mut parts = BTreeSet::new();
-    for layer in stack(layout) {
+    for layer in layout.copper() {
         let mut here: BTreeSet<String> = BTreeSet::new();
-        for pour in poured(layout, pours, layer, &middle, TOUCHING_NM) {
+        for pour in poured(layout, pours, layer.role, &middle, TOUCHING_NM) {
             if let Some(net) = pour.zone.net_name.as_deref() {
                 here.insert(format!("the zone of {net}"));
                 nets.insert(net);
             }
         }
-        for t in tracks(layout, layer, &antenna.outline, TOUCHING_NM) {
+        for t in tracks(layout, layer.role, &antenna.outline, TOUCHING_NM) {
             let net = t.net_name.as_deref();
             if let Some(net) = net.filter(|_| foreign(net)) {
                 here.insert(format!("a track of {net}"));
                 nets.insert(net);
             }
         }
-        for p in pads(layout, antenna.id, layer, &antenna.outline, TOUCHING_NM) {
+        for p in pads(
+            layout,
+            antenna.id,
+            layer.role,
+            &antenna.outline,
+            TOUCHING_NM,
+        ) {
             let owner = layout.footprint(p.footprint);
             if foreign(p.net_name.as_deref()) {
                 here.insert(format!("a pad of {}", owner.reference));
@@ -216,7 +231,7 @@ fn under_antenna<'l>(
             }
         }
         for what in here {
-            found.entry(what).or_default().push(layer.to_owned());
+            found.entry(what).or_default().push(layer.name.to_string());
         }
     }
     (found, nets, parts)

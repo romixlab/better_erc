@@ -1,10 +1,10 @@
 //! `LAY-7` Test point without its net name on the silk
 
-use super::{NM_PER_MM, SIDES, distance, on_layer, prefix};
+use super::{NM_PER_MM, distance};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardText, Footprint, Layout, Pad, Pt};
+use erc_model::layout::{BoardData, BoardText, Footprint, LayerKind, Layout, Pad, Pt, Side};
 use erc_model::system::primary_name;
 use erc_model::{NetId, NetKind, PartClass, PartId, natural_cmp};
 
@@ -16,7 +16,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Silk),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "reach",
@@ -110,9 +117,9 @@ fn labelled(
     let pads: Vec<&Pad> = f.pads.iter().map(|id| layout.pad(*id)).collect();
     let on_silk = |t: &BoardText| {
         !t.hidden
-            && SIDES.iter().any(|side| {
-                t.layer == format!("{}.SilkS", prefix(*side))
-                    && pads.iter().any(|p| on_layer(p, *side, "Cu"))
+            && Side::BOTH.iter().any(|side| {
+                t.layer.is(LayerKind::Silk, *side)
+                    && pads.iter().any(|p| p.on_side(LayerKind::Copper, *side))
             })
     };
     let own = f.texts.iter().any(|t| {

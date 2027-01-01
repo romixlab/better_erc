@@ -1,11 +1,11 @@
 //! `LAY-10` Large pad with a full paste aperture
 
-use super::{NM_PER_MM, SIDES, on_layer};
+use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::package::{inside, peg_name};
-use erc_model::layout::{Footprint, Layout, Pad, PadId, Side};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId, Side};
 use erc_model::paste::{PasteDefaults, paste_margin};
 use erc_model::{PartClass, PartId, Provenance, Subject};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,7 +19,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Paste),
+    ],
     overlaps: &[],
     params: &[
         Param {
@@ -58,7 +64,7 @@ fn area(shape: &str, w: f64, h: f64) -> f64 {
 /// leaves the area unknown.
 fn single_opening(layout: &Layout, f: &Footprint, pad: &Pad, side: Side) -> Option<f64> {
     let copper = area(&pad.shape, mm(pad.size.x), mm(pad.size.y));
-    if on_layer(pad, side, "Paste") {
+    if pad.on_side(LayerKind::Paste, side) {
         let board = PasteDefaults::of_setup(&layout.setup);
         let [x, y] = paste_margin(pad, &f.settings, board);
         let (w, h) = (mm(pad.size.x) + 2.0 * x, mm(pad.size.y) + 2.0 * y);
@@ -69,8 +75,8 @@ fn single_opening(layout: &Layout, f: &Footprint, pad: &Pad, side: Side) -> Opti
         .iter()
         .map(|id| layout.pad(*id))
         .filter(|p| {
-            on_layer(p, side, "Paste")
-                && !SIDES.iter().any(|s| on_layer(p, *s, "Cu"))
+            p.on_side(LayerKind::Paste, side)
+                && !Side::BOTH.iter().any(|s| p.on_side(LayerKind::Copper, *s))
                 && inside(pad, p.at)
         })
         .collect();
@@ -89,7 +95,7 @@ fn two_equal_terminals(layout: &Layout, f: &Footprint) -> bool {
         .pads
         .iter()
         .map(|id| layout.pad(*id))
-        .filter(|p| SIDES.iter().any(|s| on_layer(p, *s, "Cu")))
+        .filter(|p| Side::BOTH.iter().any(|s| p.on_side(LayerKind::Copper, *s)))
         .collect();
     matches!(copper.as_slice(), [a, b] if a.number != b.number && a.size == b.size)
 }
@@ -145,9 +151,9 @@ impl Check for Lay10 {
                 {
                     continue;
                 }
-                let share = SIDES
+                let share = Side::BOTH
                     .into_iter()
-                    .filter(|side| on_layer(pad, *side, "Cu"))
+                    .filter(|side| pad.on_side(LayerKind::Copper, *side))
                     .filter_map(|side| single_opening(layout, f, pad, side))
                     .fold(0.0, f64::max);
                 if share <= most {

@@ -30,7 +30,7 @@ layer 39 F.Mask user
 layer 41 Cmts.User user user User.Comments
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-23_silk_print.kicad_pcb
+layout file lay-23_silk_print.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library
 net unconnected-(C1-Pad1) class = Default @ sch lay-23_silk_print.kicad_sch note "effective net class"
 net unconnected-(C1-Pad1) kind unconnected
 net unconnected-(C1-Pad2) class = Default @ sch lay-23_silk_print.kicad_sch note "effective net class"

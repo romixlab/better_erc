@@ -3,8 +3,7 @@
 use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, PadId};
-use erc_model::placecmp::is_board_file;
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId};
 use erc_model::{Board, NetId, NetKind, PartId, PinId, Provenance, Subject, View, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -16,7 +15,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Pads)],
     overlaps: &[],
     params: &[],
 };
@@ -53,9 +52,7 @@ type Moved<'b> = BTreeMap<(Option<NetId>, Option<&'b str>), Vec<PinId>>;
 
 /// A numbered pad of copper
 fn electrical(pad: &Pad) -> bool {
-    !pad.number.is_empty()
-        && pad.kind != "np_thru_hole"
-        && pad.layers.iter().any(|l| l.ends_with(".Cu"))
+    !pad.number.is_empty() && pad.kind != "np_thru_hole" && pad.has(LayerKind::Copper)
 }
 
 /// Each pin of the placed parts with the net of its pad. Pins that repeat a number on several nets and pins
@@ -584,11 +581,11 @@ impl Check for Lay1 {
     }
 
     /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets with
-    /// an old name, values and DNP flags that differ, parts placed twice. A position file, and a board with no part
-    /// of the schematic yet, is not looked at; a board without a net on any pad has no nets to compare.
+    /// an old name, values and DNP flags that differ, parts placed twice. A board with no part of the schematic yet is not
+    /// looked at; a board without a net on any pad has no nets to compare.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let Some(layout) = b.layout.as_ref().filter(|l| is_board_file(l)) else {
+        let Some(layout) = b.layout.as_ref() else {
             return Vec::new();
         };
         let components: BTreeSet<PartId> = cx.components().collect();
