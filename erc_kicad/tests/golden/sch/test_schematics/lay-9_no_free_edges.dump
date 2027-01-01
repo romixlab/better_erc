@@ -24,7 +24,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-9_no_free_edges.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-9_no_free_edges.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lay-9_no_free_edges.kicad_sch note "effective net class"
 net unconnected-(J1-Pin_1-Pad1) kind unconnected
 net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lay-9_no_free_edges.kicad_sch note "effective net class"

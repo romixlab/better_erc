@@ -51,7 +51,7 @@ fp TP3 gfx F.CrtYd width 0.05 rect 141.5,126.5 148.5,133.5
 fp TP3 lib Fixture:TestPoint_LoopTht value TestPoint side front at 145,130 rot 0 mount through_hole
 fp TP3 text F.Fab TestPoint at 145,130 size 1
 fp TP3 text F.SilkS TP3 at 145,130 size 1
-layout file lib-28_no_model_shown.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lib-28_no_model_shown.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net unconnected-(H1-Pad1) class = Default @ sch lib-28_no_model_shown.kicad_sch note "effective net class"
 net unconnected-(H1-Pad1) kind unconnected
 net unconnected-(J1-Pin_1-Pad1) class = Default @ sch lib-28_no_model_shown.kicad_sch note "effective net class"

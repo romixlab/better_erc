@@ -41,7 +41,7 @@ layer 39 F.Mask user
 layer 41 Cmts.User user user User.Comments
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-22_board_edge.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-22_board_edge.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch lay-22_board_edge.kicad_sch note "effective net class"
 net /GND kind named
 net /SDA class = Default @ sch lay-22_board_edge.kicad_sch note "effective net class"

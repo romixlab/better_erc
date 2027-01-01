@@ -50,7 +50,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-1_board_out_of_step.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-1_board_out_of_step.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /EN class = Default @ sch lay-1_board_out_of_step.kicad_sch note "effective net class"
 net /EN kind named
 net /GND class = Default @ sch lay-1_board_out_of_step.kicad_sch note "effective net class"

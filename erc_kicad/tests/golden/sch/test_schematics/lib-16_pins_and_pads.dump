@@ -21,7 +21,7 @@ fp U4 text F.Fab IC3 at 145,100 size 1
 fp U4 text F.SilkS U4 at 145,100 size 1
 label / local LDO_OUT at 43.18,55.88 net /LDO_OUT
 label / local LDO_OUT at 43.18,96.52 net /LDO_OUT
-layout file lib-16_pins_and_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lib-16_pins_and_pads.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /LDO_OUT class = Default @ sch lib-16_pins_and_pads.kicad_sch note "effective net class"
 net /LDO_OUT kind named
 net unconnected-(J1-Pin_2-Pad2) class = Default @ sch lib-16_pins_and_pads.kicad_sch note "effective net class"

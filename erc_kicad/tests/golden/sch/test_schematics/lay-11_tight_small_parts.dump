@@ -74,7 +74,7 @@ label / local OUT at 177.8,92.71 net /OUT
 label / local OUT at 203.2,54.61 net /OUT
 label / local OUT at 203.2,92.71 net /OUT
 label / local OUT at 228.6,54.61 net /OUT
-layout file lay-11_tight_small_parts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-11_tight_small_parts.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /IN class = Default @ sch lay-11_tight_small_parts.kicad_sch note "effective net class"
 net /IN kind named
 net /OUT class = Default @ sch lay-11_tight_small_parts.kicad_sch note "effective net class"

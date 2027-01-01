@@ -95,6 +95,7 @@ fn what_the_job_states() {
         BoardData::Stackup,
         BoardData::Drills,
         BoardData::Texts,
+        BoardData::Silk,
     ]);
     assert_eq!(layout(&job).states.to_string(), wanted.to_string());
     assert_eq!(layout(&job).outline().count(), 4);

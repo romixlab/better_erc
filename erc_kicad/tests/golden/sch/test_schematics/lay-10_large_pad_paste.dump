@@ -44,7 +44,7 @@ label / local CELL_A at 142.24,149.86 net /CELL_A
 label / local CELL_B at 40.64,152.4 net /CELL_B
 label / local CELL_B at 101.6,158.75 net /CELL_B
 label / local CELL_B at 142.24,152.4 net /CELL_B
-layout file lay-10_large_pad_paste.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts
+layout file lay-10_large_pad_paste.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /CELL_A class = Default @ sch lay-10_large_pad_paste.kicad_sch note "effective net class"
 net /CELL_A kind named
 net /CELL_B class = Default @ sch lay-10_large_pad_paste.kicad_sch note "effective net class"
