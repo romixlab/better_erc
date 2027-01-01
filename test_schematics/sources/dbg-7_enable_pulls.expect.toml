@@ -89,6 +89,11 @@ check = "IO-3"
 subjects = ["net /EN_U3", "pin U3.4"]
 
 [[finding]]
+check = "IO-3"
+subjects = ["part U6"]
+confidence = "candidate"
+
+[[finding]]
 check = "PIN-1"
 subjects = ["net +5V", "pin J1.2"]
 
