@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The input capacitor, the switch and the rectifier of each switching converter, and the area of the loop through their pads.

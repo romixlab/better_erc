@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, NET-37 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The series resistors, beads and filters on fast lines and connector lines, and the parts at both ends of the line.

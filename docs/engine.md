@@ -235,6 +235,8 @@ The analyses a check author reaches for most:
 | `cx.passive_roles()` | what each resistor, capacitor, inductor and ferrite bead is for, with the pins it serves ([below](#how-passive-roles-are-found)) | `PassiveRoles` |
 | `cx.passive_tech()` | what each resistor, capacitor, inductor and ferrite bead is made of, and its ratings, each with its source ([below](#how-a-passives-technology-is-found)) | `PassiveTech` |
 | `cx.i2c()` | the I2C buses: pull-up pairs, devices, ties, translators, segments | `Graph`, `PartClasses` |
+| `cx.copper()` | the copper of the board: the way between two pads with its length, branches, planes beside a track ([the copper of a board](model.md#the-copper-of-a-board)) | `Layout`, `Board(Copper)` |
+| `cx.fast_nets()` | clocks, differential pairs and bus groups, each with why it is fast and what its interface allows ([fast nets](model.md#fast-nets)) | `Graph`, `PartClasses`, `Values` |
 | `cx.drawing()` | every label with its scope, sheet pins matched with hierarchical labels, no-connect flags | `Drawing` |
 | `cx.scenes()` | each sheet as drawn: every item with its box, and the wires, pins and labels that touch | `Geometry` |
 

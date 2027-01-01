@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, IMP-20 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The plated holes of through-hole parts, the leads of their 3D models or part data, and the thickness of the board.

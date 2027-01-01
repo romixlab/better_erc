@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3, CFG-2 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The bend zones of a flex or rigid-flex board as the project states them, and the parts, vias, tracks and stiffeners in them.

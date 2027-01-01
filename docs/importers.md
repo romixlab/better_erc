@@ -59,6 +59,8 @@ Altium, Allegro, Xpedition and KiCad all write both formats, and both state the 
 
 The two importers recognise their files by contents. Reading them is planned (IMP-23, IMP-24), and until then an import ends with an error that names the format and the feature.
 
+The test `erc_import/tests/exchange.rs` compares a board read from each format with the same board from its KiCad file: layers, stackup, parts, nets, drills, tracks and filled areas. Its fixtures are kicad-cli's exports of a test board, written again by `just exchange-fixtures`. The comparison starts by itself once an importer returns a board.
+
 Archives are unpacked in memory by `erc_import::archive`, never on disk. The limits on the archive, on each file and on all files together count the bytes that come out, not the sizes the archive states. Links and names that point out of the archive are left out.
 
 ### How unknown input is handled

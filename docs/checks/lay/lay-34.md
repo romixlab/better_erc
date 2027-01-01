@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The vias whose hole is in the solder pad of a surface-mount part, and what the board file states of their filling.

@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The courtyards and bodies of the parts, the board outline and its cutouts.

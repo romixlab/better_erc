@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| error | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3, CFG-2 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** Track widths, gaps, drills, annular rings, the depth of holes against their width, mask webs and milled inner corners, and the limits of the chosen fab.

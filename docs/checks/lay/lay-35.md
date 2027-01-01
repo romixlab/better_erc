@@ -2,6 +2,10 @@
 
 <!-- berc:facts (written by `just book`) -->
 
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on TOOL-3 |
+
 <!-- berc:facts-end -->
 
 **Looks at.** The chip parts of size 0603 and smaller, and the copper joined to each of their two pads.
