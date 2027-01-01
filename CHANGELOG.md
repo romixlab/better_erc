@@ -24,6 +24,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `RAIL-15` and `IO-3` count the level of an enable from the own ground pin of the part.
 - CONN-17 reports all connectors of a type that clash as one finding.
 - `LVL-14` leaves translators with a direction pin to `LVL-12`.
 - `IO-3` is silent on held-off parts that `RAIL-15`, `CLK-5` or `MEM-6` report, and on spare parts.
