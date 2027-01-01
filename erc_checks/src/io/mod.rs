@@ -24,6 +24,7 @@ mod io_7;
 mod io_8;
 mod io_9;
 pub(crate) mod io_default;
+mod io_joined;
 pub(crate) mod io_levels;
 
 use crate::Ctx;

@@ -312,8 +312,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="io-1" class="berc-done"></a>⚠️ `IO-1` Input pin without a drive source ≈ IO-2 · impl: easy (IMP-1, NET-10) · [📖](checks/io/io-1.md) <!-- CHK-14; split 21 Oct 2026: IO-10 -->
 - <a id="io-2" class="berc-done"></a>⚠️ `IO-2` IO drives an input without a pull-up or pull-down · impl: mid (NET-7, NET-9) · [📖](checks/io/io-2.md) <!-- CHK-201 -->
 - <a id="io-3" class="berc-done"></a>🛑 `IO-3` Enable driven by a GPIO without a pull · impl: mid (NET-7, NET-9) · [📖](checks/io/io-3.md) <!-- CHK-62; split 21 Oct 2026: IO-11 -->
-- <a id="io-4" class="berc-in-progress"></a>⚠️ `IO-4` Fault under an assumed default state of an IO pin ≈ IO-5 · impl: hard (NET-8, NET-9, NET-10) · [📖](checks/io/io-4.md) <!-- CHK-168 -->
-- <a id="io-5" class="berc-in-progress"></a>⚠️ `IO-5` Fault under the known default state of an IO pin · impl: hard (NET-9, NET-10, CFG-2) · [📖](checks/io/io-5.md) <!-- CHK-167 -->
+- <a id="io-4" class="berc-done"></a>⚠️ `IO-4` Fault under an assumed default state of an IO pin ≈ IO-5 · impl: hard (NET-8, NET-9, NET-10) · [📖](checks/io/io-4.md) <!-- CHK-168 -->
+- <a id="io-5" class="berc-done"></a>⚠️ `IO-5` Fault under the known default state of an IO pin · impl: hard (NET-9, NET-10, CFG-2) · [📖](checks/io/io-5.md) <!-- CHK-167 -->
 - <a id="io-6" class="berc-done"></a>⚠️ `IO-6` High-impedance net that acts as a touch button ≈ IO-1 · impl: easy (IMP-1, NET-10) · [📖](checks/io/io-6.md) <!-- CHK-130 -->
 - <a id="io-7" class="berc-done"></a>🛑 `IO-7` Button and pull resistor on the same side ≈ IO-8 · impl: easy (NET-5) · [📖](checks/io/io-7.md) <!-- CHK-175 -->
 - <a id="io-8" class="berc-done"></a>💡 `IO-8` Pull-up or pull-down missing where one is needed · impl: easy (NET-5, RPT-13) · [📖](checks/io/io-8.md) <!-- CHK-145 -->

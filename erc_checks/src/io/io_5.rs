@@ -50,6 +50,41 @@ mod tests {
     }
 
     #[test]
+    fn random_outputs_of_a_shift_register() {
+        // The outputs of U2 are random after power-up: Q1 and Q2 may both be on, and so may Q3 and Q4. Right: Q5 and
+        // Q6 share one output, and the outputs of U3 are held off while pulls keep Q7 and Q8 off
+        let found = crate::testing::fingerprints(&super::Io5, "io-5_random_outputs");
+        assert_eq!(
+            found,
+            [
+                "IO-5:net +VIO|part Q1|part Q2",
+                "IO-5:net /OUT_A|part Q3|part Q4",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn reset_states_of_the_part_data() {
+        // The part data of an STM32G071 says that its ports come out of reset in analog mode, so nothing is assumed
+        let sheet =
+            include_str!("../../../test_schematics/sources/io-4_bridges_and_switches.kicad_sch");
+        let sheet = sheet.replace(
+            r#"(property "Value" "MCU_A""#,
+            r#"(property "Value" "STM32G071RBT6""#,
+        );
+        let found = crate::testing::fingerprints_of(&super::Io5, &sheet);
+        assert_eq!(
+            found,
+            [
+                "IO-5:net /FAR_A|net /NEAR_A|part U2",
+                "IO-5:net /OUT_A|part Q1|part Q2",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
     fn outputs_on_a_board_without_a_source() {
         // J1 is moved off its wires, so nothing brings +5V in, and the ports of U1 are stated as high-Z
         let sheet = include_str!("../../../test_schematics/sources/io-4_default_states.kicad_sch");

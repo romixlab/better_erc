@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.
+- `IO-4` and `IO-5` find half bridges and bus switches that pulls turn on, and random shift register outputs.
 - `LOGIC-2` suggests a series resistor where a button or interrupt reaches ports of two controllers.
 - `IO-17` uses the leakage above 85 °C (`leakage_hot`) where the project states such an ambient.
 - `ANA-13` judges a separate ADC whose part data names its full-scale pin as `adc_reference`; MCP3204 and MCP3208 have it.

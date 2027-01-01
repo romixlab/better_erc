@@ -144,7 +144,7 @@ fn against_an_output(cx: &Ctx, port: &RomPort, pin: PinId) -> Option<Finding> {
 
 /// Whether a pin of a logic part or another IC drives its line whenever the board has power: a push-pull output of a
 /// part that nothing on the board releases, resets or switches off
-fn always_drives(cx: &Ctx, pin: PinId) -> bool {
+pub(super) fn always_drives(cx: &Ctx, pin: PinId) -> bool {
     let part = cx.board().pin(pin).part;
     let class = cx.classes().get(part);
     let is_released =
