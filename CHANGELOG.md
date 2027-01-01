@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Capacitors whose common net has no ground are reported (DEC-14).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed

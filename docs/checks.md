@@ -169,6 +169,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="dec-11" class="berc-done"></a>💡 `DEC-11` Parallel ceramic capacitors a decade apart · impl: easy (IMP-6, NET-5) · [📖](checks/dec/dec-11.md) <!-- 21 Oct 2026 -->
 - <a id="dec-12" class="berc-done"></a>🛑 `DEC-12` Polarized capacitor connected the wrong way round · impl: easy (NET-5) · [📖](checks/dec/dec-12.md) <!-- 21 Oct 2026 -->
 - <a id="dec-13" class="berc-done"></a>⚠️ `DEC-13` Datasheet bias or set resistor missing, off or too loose ≈ DEC-5 · impl: mid (NET-7) · [📖](checks/dec/dec-13.md) <!-- 21 Oct 2026 -->
+- <a id="dec-14" class="berc-done"></a>🛑 `DEC-14` Capacitor bank whose common node has no ground · impl: easy (NET-5) · [📖](checks/dec/dec-14.md) <!-- 1 Jan 2027 -->
 
 ### ⏯️ SEQ - Sequencing, enables, inrush, discharge
 - <a id="seq-1" class="berc-in-progress"></a>⚠️ `SEQ-1` Power sequence that causes faults at power on or off · impl: judgement (NET-8) · [📖](checks/seq/seq-1.md) <!-- CHK-135 -->
