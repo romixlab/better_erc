@@ -11,24 +11,24 @@ doc = "19-0344 pin description p. 5"
 
 [[part.variant]]
 match = ["MAX803L*", "MAX809L*", "MAX810L*"]
-figures.reset_threshold = { min = 4.44, typ = 4.63, max = 4.82, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 4.5, typ = 4.63, max = 4.75, doc = "19-0344 p. 2, -40 to 85 °C" }
 
 [[part.variant]]
 match = ["MAX803M*", "MAX809M*", "MAX810M*"]
-figures.reset_threshold = { min = 4.2, typ = 4.38, max = 4.56, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 4.25, typ = 4.38, max = 4.5, doc = "19-0344 p. 2, -40 to 85 °C" }
 
 [[part.variant]]
 match = ["MAX803T*", "MAX809T*", "MAX810T*"]
-figures.reset_threshold = { min = 2.95, typ = 3.08, max = 3.21, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 3.0, typ = 3.08, max = 3.15, doc = "19-0344 p. 2, -40 to 85 °C" }
 
 [[part.variant]]
 match = ["MAX803S*", "MAX809S*", "MAX810S*"]
-figures.reset_threshold = { min = 2.81, typ = 2.93, max = 3.05, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 2.85, typ = 2.93, max = 3.0, doc = "19-0344 p. 2, -40 to 85 °C" }
 
 [[part.variant]]
 match = ["MAX803R*", "MAX809R*", "MAX810R*"]
-figures.reset_threshold = { min = 2.52, typ = 2.63, max = 2.74, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 2.55, typ = 2.63, max = 2.7, doc = "19-0344 p. 2, -40 to 85 °C" }
 
 [[part.variant]]
 match = ["MAX803Z*", "MAX809Z*", "MAX810Z*"]
-figures.reset_threshold = { min = 2.22, typ = 2.32, max = 2.42, doc = "19-0344 p. 3, SC70, -40 to 125 °C" }
+figures.reset_threshold = { min = 2.25, typ = 2.32, max = 2.38, doc = "19-0344 p. 2, -40 to 85 °C" }
