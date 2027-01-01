@@ -4,7 +4,7 @@ use super::debug_pins::{DebugLine, DebugPort};
 use super::usb_bridges::{uarts, usb_bridges};
 use crate::meta::*;
 use crate::mux::mux_pins::reached;
-use crate::text::pin_list;
+use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Mode;
 use erc_analysis::graph::net_pins;
@@ -35,6 +35,9 @@ const SERIES_MAX: usize = 2;
 /// A USB bridge and a connector
 type Hosts = (PartId, PartId);
 
+/// The bridge's pins on the clock and the data line
+type Lines = [PinId; 2];
+
 impl Check for Dbg25 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -50,6 +53,8 @@ impl Check for Dbg25 {
         }
         let mut out = Vec::new();
         let mut debug_nets = BTreeSet::new();
+        // The parts of a JTAG chain share the hosts and the lines
+        let mut targets: BTreeMap<(Hosts, Lines), Vec<PartId>> = BTreeMap::new();
         for target in cx.view().fitted_components() {
             if !cx.classes().get(target).is_ic() || bridges.contains(&target) {
                 continue;
@@ -70,8 +75,11 @@ impl Check for Dbg25 {
                 };
                 let pins = [clock_pin, *data_pin];
                 debug_nets.extend(pins.iter().filter_map(|p| cx.board().pin(*p).net));
-                out.push(debug_finding(cx, target, pair, &pins));
+                targets.entry((pair, pins)).or_default().push(target);
             }
+        }
+        for ((pair, pins), targets) in targets {
+            out.push(debug_finding(cx, &targets, pair, &pins));
         }
         for bridge in &bridges {
             out.extend(serial(cx, *bridge, &debug_nets));
@@ -112,18 +120,23 @@ fn connectors_on(cx: &Ctx, net: NetId) -> BTreeSet<PartId> {
         .collect()
 }
 
-fn debug_finding(cx: &Ctx, target: PartId, (bridge, connector): Hosts, pins: &[PinId]) -> Finding {
+fn debug_finding(
+    cx: &Ctx,
+    targets: &[PartId],
+    (bridge, connector): Hosts,
+    pins: &Lines,
+) -> Finding {
     let b = cx.board();
     cx.finding(&META)
         .parts([bridge, connector])
         .pins(pins.iter().copied())
-        .related_parts([target])
+        .related_parts(targets.iter().copied())
         .related_nets(pins.iter().filter_map(|p| b.pin(*p).net))
         .message(format!(
             "{} and the connector {} are on the same debug lines of {}, with nothing to cut one of them off: a probe on the connector and the USB bridge drive against each other",
             pin_list(cx, pins),
             b.part(connector).designator,
-            b.part(target).designator,
+            designators(cx, targets.iter().copied()),
         ))
         .fix("a buffer or switch that the probe's presence selects, or a jumper or 0 Ω resistor in each line between the bridge and the connector")
         .build()
@@ -191,6 +204,17 @@ mod tests {
                 "DBG-25:part J1|part U2|pin U2.5|pin U2.8",
                 "DBG-25:part J2|part U4|pin U4.5"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_chain_between_the_hosts() {
+        // U1 and U2 are in one chain on the lines that U3 and J1 share
+        let found = crate::testing::fingerprints(&super::Dbg25, "dbg-28_shared_debug_lines");
+        assert_eq!(
+            found,
+            ["DBG-25:part J1|part U3|pin U3.5|pin U3.8"],
             "{found:?}"
         );
     }

@@ -133,6 +133,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - DRV-14 no longer reports a motor on a half-bridge, whose MOSFETs carry the freewheel current.
+- A chain that shares a probe connector or a capacitor gives one finding, not one per part (DBG-25, DBG-28).
+- Capacitors on PIC programming pins count only where the connector carries MCLR too (DBG-28).
 
 ### Fixed
 
