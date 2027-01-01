@@ -1030,7 +1030,10 @@ mod tests {
 
     /// Which of the USB pairs HOST, SLOW and AUX a check names, as findings or candidates, where the project file
     /// states a speed of 12 Mbit/s for SLOW and where it states none
-    fn usb_pairs(check: &'static dyn Check, change: impl Fn(&mut Layout)) -> [Vec<&'static str>; 2] {
+    fn usb_pairs(
+        check: &'static dyn Check,
+        change: impl Fn(&mut Layout),
+    ) -> [Vec<&'static str>; 2] {
         let mut design = crate::testing::design(SHEET);
         let layout = design.boards[0].layout.as_mut();
         change(layout.expect("the sheet has a board"));
@@ -1074,9 +1077,8 @@ mod tests {
                 ("/USB_SLOW_DP", 134.0),
                 ("/USB_AUX_DP", 142.0),
             ] {
-                let is_whole = |t: &Track| {
-                    t.net_name.as_deref() == Some(net) && t.start.y == t.end.y
-                };
+                let is_whole =
+                    |t: &Track| t.net_name.as_deref() == Some(net) && t.start.y == t.end.y;
                 let at = layout.tracks.iter().position(is_whole);
                 let whole = layout.tracks.remove(at.expect("the line has a track"));
                 for (layer, from, to) in [

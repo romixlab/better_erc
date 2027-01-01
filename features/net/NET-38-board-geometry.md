@@ -5,11 +5,28 @@ status: done
 summary: "The copper of a net as a graph on the board: paths with their length and delay, branches, planes beside a track, neighbours, loops."
 code:
   - erc_analysis/src/board/mod.rs
-  - erc_analysis/src/board/graph.rs
-  - erc_analysis/src/board/path.rs
-  - erc_analysis/src/board/planes.rs
   - erc_analysis/src/board/beside.rs
+  - erc_analysis/src/board/body.rs
   - erc_analysis/src/board/copper.rs
+  - erc_analysis/src/board/edge.rs
+  - erc_analysis/src/board/fab.rs
+  - erc_analysis/src/board/graph.rs
+  - erc_analysis/src/board/line.rs
+  - erc_analysis/src/board/near.rs
+  - erc_analysis/src/board/neck.rs
+  - erc_analysis/src/board/path.rs
+  - erc_analysis/src/board/perforation.rs
+  - erc_analysis/src/board/planes.rs
+  - erc_analysis/src/board/reach.rs
+  - erc_analysis/src/board/region.rs
+  - erc_analysis/src/board/relief.rs
+  - erc_analysis/src/board/returns.rs
+  - erc_analysis/src/board/rim.rs
+  - erc_analysis/src/board/solder.rs
+  - erc_analysis/src/board/spread.rs
+  - erc_analysis/src/board/stacked.rs
+  - erc_analysis/src/board/strips.rs
+  - erc_analysis/src/board/surface.rs
 related:
   - NET-17
 ---

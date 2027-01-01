@@ -18,7 +18,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
-- LAY-26, LAY-27 and LAY-41 leave out USB pairs known to run slower than high speed (LAY-26, LAY-27, LAY-41).
 - LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
 - LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
 - LAY-10 also reports paste openings too small for the stencil, as one finding per board, the worst first (LAY-10).
@@ -80,10 +79,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
-- LAY-25 adds up the heat of all outputs of a regulator in one finding (LAY-25).
-- LAY-17 leaves the capacitor of a converter's hot loop to LAY-31 when that check runs (LAY-17).
-- LAY-31 measures to the pins of the power stage, not to AVIN and AGND, and names the pins it measured to (LAY-31).
-- LAY-32 takes a pour on the layer of the inductor as a shield and names every layer of the track (LAY-32).
 - LAY-9: a circle drawn on the outline layer counts as an unplated tooling hole (LAY-9).
 - LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
 - A placement file's unit comes from its header first, then from a stated unit, never from a stray word (IMP-5).
