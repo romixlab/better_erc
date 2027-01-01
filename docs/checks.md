@@ -882,7 +882,7 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 
     SGGS for 4L recommend
 
-- <a id="lay-5" class="berc-in-progress"></a>⚠️ `LAY-5` Ground pours joined by too few stitching vias · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-5.md) <!-- CHK-233 -->
+- <a id="lay-5" class="berc-done"></a>⚠️ `LAY-5` Ground pours joined by too few stitching vias · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-5.md) <!-- CHK-233 -->
 
     6 vias in each wavelength of highest frequency signal to not excite the cavity
 
