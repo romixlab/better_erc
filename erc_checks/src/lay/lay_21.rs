@@ -4,9 +4,9 @@ use super::NM_PER_MM;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::layout::{BoardData, BoardText, Footprint, Geom, LayerKind, Layout, Shape};
+use erc_model::layout::{BoardData, BoardText, Footprint, Geom, LayerKind, Layout, Pt, Shape, Side};
 use erc_model::{Board, Provenance, Subject};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lay21;
 
@@ -232,6 +232,47 @@ fn text_marks(text: &str, revision: Option<&str>) -> Marks {
     }
 }
 
+/// The silk rectangles that are drawn as an area or as four lines, by two corners: an exchange file has no others
+fn drawn_boxes<'l>(shapes: impl Iterator<Item = &'l Shape>) -> Vec<[Pt; 2]> {
+    let mut out = Vec::new();
+    // The level lines by their side and ends, with their heights, and the upright ones
+    let mut level: BTreeMap<(bool, i64, i64), BTreeSet<i64>> = BTreeMap::new();
+    let mut upright: BTreeSet<(bool, i64, i64, i64)> = BTreeSet::new();
+    for shape in shapes.filter(|s| s.layer.kind() == LayerKind::Silk) {
+        let is_back = shape.layer.side() == Some(Side::Back);
+        match &shape.geom {
+            Geom::Line(a, b) if a.y == b.y && a.x != b.x => {
+                let ends = (is_back, a.x.min(b.x), a.x.max(b.x));
+                level.entry(ends).or_default().insert(a.y);
+            }
+            Geom::Line(a, b) if a.x == b.x => {
+                upright.insert((is_back, a.x, a.y.min(b.y), a.y.max(b.y)));
+            }
+            Geom::Poly(corners) => {
+                let corners: BTreeSet<(i64, i64)> = corners.iter().map(|p| (p.x, p.y)).collect();
+                let (Some(low), Some(high)) = (corners.first(), corners.last()) else {
+                    continue;
+                };
+                let all = [*low, (low.0, high.1), (high.0, low.1), *high];
+                if corners.len() == 4 && corners == BTreeSet::from(all) {
+                    out.push([Pt::new(low.0, low.1), Pt::new(high.0, high.1)]);
+                }
+            }
+            _ => {}
+        }
+    }
+    for ((is_back, left, right), heights) in &level {
+        for (i, top) in heights.iter().enumerate() {
+            let closed = heights.iter().skip(i + 1).filter(|bottom| {
+                let has = |x: i64| upright.contains(&(*is_back, x, *top, **bottom));
+                has(*left) && has(*right)
+            });
+            out.extend(closed.map(|bottom| [Pt::new(*left, *top), Pt::new(*right, *bottom)]));
+        }
+    }
+    out
+}
+
 /// The marks of the board's own texts and rectangles a person can read. A designator says nothing.
 fn board_marks(b: &Board, layout: &Layout, blank: f64) -> Marks {
     let mut values: BTreeMap<&str, &str> = b
@@ -265,12 +306,18 @@ fn board_marks(b: &Board, layout: &Layout, blank: f64) -> Marks {
             .map(|name| variable_marks(name))
             .fold(text_marks(&shown, revision), Marks::and)
     };
-    let boxed = |s: &Shape| {
-        let Geom::Rect(a, b) = &s.geom else {
-            return false;
-        };
+    let is_large = |a: Pt, b: Pt| {
         let (w, h) = ((a.x - b.x).abs() as f64, (a.y - b.y).abs() as f64);
-        s.layer.kind() == LayerKind::Silk && w * h / NM_PER_MM.powi(2) >= blank
+        w * h / NM_PER_MM.powi(2) >= blank
+    };
+    let boxed = |s: &Shape| match &s.geom {
+        Geom::Rect(a, b) => s.layer.kind() == LayerKind::Silk && is_large(*a, *b),
+        _ => false,
+    };
+    // The outline of a part stands around its pads, and nobody writes there
+    let is_free = |low: Pt, high: Pt| {
+        let inside = |p: Pt| low.x <= p.x && p.x <= high.x && low.y <= p.y && p.y <= high.y;
+        !layout.pads.iter().any(|p| inside(p.at))
     };
     // A footprint without pads is a label; the texts of a part name the part (`BC847B`), not the board
     let labels: Vec<&Footprint> = layout
@@ -278,12 +325,15 @@ fn board_marks(b: &Board, layout: &Layout, blank: f64) -> Marks {
         .iter()
         .filter(|f| f.pads.is_empty())
         .collect();
+    let shapes = || {
+        let of_labels = labels.iter().flat_map(|f| &f.graphics);
+        layout.graphics.iter().chain(of_labels)
+    };
     let drawn = Marks {
-        serial: layout
-            .graphics
-            .iter()
-            .chain(labels.iter().flat_map(|f| &f.graphics))
-            .any(boxed),
+        serial: shapes().any(boxed)
+            || drawn_boxes(shapes())
+                .iter()
+                .any(|[low, high]| is_large(*low, *high) && is_free(*low, *high)),
         ..Marks::default()
     };
     let own = layout.texts.iter().map(|t| read(t, None));
@@ -355,8 +405,10 @@ inventory::submit!(Registered(&Lay21));
 
 #[cfg(test)]
 mod tests {
-    use super::{Marks, expand, text_marks, variable_marks};
+    use super::{Marks, drawn_boxes, expand, text_marks, variable_marks};
     use crate::testing::{fingerprints, fingerprints_with, with_project};
+    use erc_model::layout::{Geom, Layer, LayerRole, Shape, Side};
+    use erc_model::pt_mm;
     use std::collections::BTreeMap;
 
     fn marks(revision: bool, date: bool, serial: bool) -> Marks {
@@ -385,6 +437,31 @@ mod tests {
         opts.config.set_text("LAY-21.blank", "500").unwrap();
         let found = fingerprints_with(&super::Lay21, SCHEMATIC, &opts);
         assert_eq!(found, ["LAY-21:board lay-21_revision_shown"], "{found:?}");
+    }
+
+    // An exchange file draws a rectangle as four lines, or as an area where it is filled
+    #[test]
+    fn rectangles_of_lines_and_areas() {
+        let on = |side: Side, geom: Geom| Shape {
+            layer: Layer::new("silk", LayerRole::Silk(side)),
+            geom,
+            width: 100_000,
+            filled: false,
+        };
+        let corners = [(0.0, 0.0), (10.0, 0.0), (10.0, 5.0), (0.0, 5.0)].map(|(x, y)| pt_mm(x, y));
+        let line = |i: usize| Geom::Line(corners[i], corners[(i + 1) % 4]);
+        let mut lines: Vec<Shape> = (0..4).map(|i| on(Side::Front, line(i))).collect();
+        let wanted = vec![[corners[0], corners[2]]];
+        assert_eq!(drawn_boxes(lines.iter()), wanted);
+        lines[3] = on(Side::Back, line(3));
+        assert!(drawn_boxes(lines.iter()).is_empty(), "a side is missing");
+
+        let area = on(Side::Front, Geom::Poly(corners.to_vec()));
+        assert_eq!(drawn_boxes([&area].into_iter()), wanted);
+        let mut slanted = corners.to_vec();
+        slanted[0] = pt_mm(1.0, 0.0);
+        let area = on(Side::Front, Geom::Poly(slanted));
+        assert!(drawn_boxes([&area].into_iter()).is_empty());
     }
 
     #[test]

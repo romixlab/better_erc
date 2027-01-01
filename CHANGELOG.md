@@ -58,6 +58,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - ODB++ jobs of version 7 and 8 are read: layers, stackup, copper, drills, masks, nets and parts (IMP-24).
 - LAY-7, LAY-21 and LAY-23 run on ODB++ jobs, which do not say whose the silk is (IMP-24, NET-17).
+- LAY-21 takes a silk rectangle drawn as four lines or as an area for a serial blank (LAY-21).
 - The texts of the silkscreen are read from ODB++ jobs that draw them with lines (IMP-24).
 - ODB++ jobs with negative planes, cleared copper, thermals and butterflies give the copper that is left (IMP-24).
 - A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
