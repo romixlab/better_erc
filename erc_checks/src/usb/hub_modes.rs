@@ -9,7 +9,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::inner::{Kind, When};
 use erc_analysis::feed::{Link, LinkKind};
 use erc_analysis::graph::net_pins;
-use erc_analysis::pins::{PinUse, named_pins};
+use erc_analysis::pins::named_pins;
 use erc_model::class::ConnectorKind;
 use erc_model::part_data::PartEntry;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
