@@ -9,7 +9,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::connector::is_shell_pin;
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartClass, PartId, Unit};
+use erc_model::{NetId, PartClass, PartId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Gnd5;
@@ -56,7 +56,8 @@ impl Check for Gnd5 {
 
     /// Resistors, capacitors, inductors, ferrites, fuses, ties, diodes and transistors with ends on two isolated
     /// domains ([`deliberate`] ones left out); a debug header of an MCU on one side with the ground of the other; and
-    /// a mounting hole on two isolated grounds
+    /// a mounting hole on two isolated grounds. As candidates, optocouplers on one ground of a board with a stated
+    /// isolation voltage ([`couplers`])
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let isolation = Isolation::of(cx);
         let mut spans: BTreeMap<PartId, Span> = BTreeMap::new();
@@ -86,8 +87,54 @@ impl Check for Gnd5 {
                 out.extend(hole(cx, &isolation, part));
             }
         }
+        out.extend(couplers(cx, &isolation));
         out
     }
+}
+
+/// The optocouplers with both sides in one domain, as candidates on a board whose project states a voltage that its
+/// barrier holds. On any other board they serve as switches and level shifters.
+fn couplers(cx: &Ctx, isolation: &Isolation) -> Vec<Finding> {
+    let intent = &cx.config().intent;
+    let stated = [
+        (intent.isolation_voltage, "intent.isolation_voltage"),
+        (
+            intent.isolation_working_voltage,
+            "intent.isolation_working_voltage",
+        ),
+    ];
+    let Some((volts, key)) = stated.into_iter().find_map(|(v, key)| Some((v?, key))) else {
+        return Vec::new();
+    };
+    let volts = format_si(volts, Unit::Volt);
+    let b = cx.board();
+    isolation
+        .one_sided()
+        .into_iter()
+        .map(|(part, domain)| {
+            let ground = isolation.ground(cx, domain);
+            cx.finding(&META)
+                .part(part)
+                .net(ground)
+                .message(format!(
+                    "{} has its input and its output on the side of {}: it isolates nothing, and the project states a barrier for {volts}",
+                    b.part(part).designator,
+                    b.net(ground).name
+                ))
+                .fact(
+                    "isolation voltage",
+                    &volts,
+                    Provenance::ProjectFile {
+                        file: cx.config().file.clone().unwrap_or_default(),
+                        key: key.to_owned(),
+                    },
+                )
+                .input(key, &volts)
+                .fix("the ground and supply of the other side at the output; waive it where the part is only a switch on one side")
+                .candidate()
+                .build()
+        })
+        .collect()
 }
 
 /// The first two of `nets` that barriers keep apart
@@ -301,5 +348,24 @@ mod tests {
                 "GND-5:net GND|net GND_ISO|part R4"
             ]
         );
+    }
+
+    #[test]
+    fn optocouplers_on_one_ground() {
+        // U1 has its output on the ground of its input. Right: U2 from GND to GND_ISO. Not judged: U3, whose output
+        // goes to a connector only
+        const SCH: &str = "gnd-5_optocoupler_one_ground";
+        let mut opts = crate::testing::with_project(SCH);
+        let report = crate::testing::report_with(&super::Gnd5, SCH, &opts);
+        let found: Vec<(&str, bool)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint.as_str(), f.candidate))
+            .collect();
+        assert_eq!(found, [("GND-5:net GND|part U1", true)]);
+        // Without a stated barrier it may be a level shifter
+        opts.config.intent.isolation_voltage = None;
+        let report = crate::testing::report_with(&super::Gnd5, SCH, &opts);
+        assert!(report.findings.is_empty());
     }
 }

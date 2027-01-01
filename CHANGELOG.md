@@ -51,6 +51,21 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An enable held off for good is reported when parts depend on the supply (RAIL-15).
 ### Fixed
 - RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
+- Capacitors whose common net has no ground are reported (DEC-14).
+- A gas tube or varistor straight beside a TVS that clamps first is reported (RATE-32).
+- The part database has SMBJ diodes, Bourns 2035 and 2038 gas tubes and 14 mm varistors (CFG-5).
+- A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
+- An input filter with nothing to damp it in front of a switching converter is reported (PAS-42).
+- Part data states where the supplies of unused functions go (`unused_supply`); filled for AM62x and SAM E70.
+- A switch with all its contacts on one net is reported (SHORT-1).
+- Grounded supplies of unused functions follow the datasheet: right on an AM62x, wrong on a SAM E70 (SHORT-5).
+- Switching regulators are checked against their rated current, and converters on a rail count in its load (RATE-6).
+- Supply voltage checks subtract the drop of a bead, MOSFET or load switch at the stated current (RATE-11).
+- Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
+- Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
+- Internal supply pins that are open, on a connector or loaded by another chip are candidates (DEC-5).
+- Optocouplers with both sides on one ground are candidates where the project states an isolation voltage (GND-5).
+- An 0603 resistor above 1 kΩ is taken as rated for 0.1 W, not 0.125 W (SHORT-4).
 
 ## [0.37.0] - 2026-12-31
 

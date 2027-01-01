@@ -15,6 +15,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+pick_up = { max = 2.25, doc = "R7002 non-latch coil specifications p. 9, 20 °C" }
+voltage = { max = 3.15, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -46,10 +48,14 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 2.25, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 3.15, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 57.87, typ = 64.3, max = 70.73, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 2.25, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 3.15, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -81,6 +87,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.38, doc = "R7002 non-latch coil specifications p. 9, 20 °C" }
+voltage = { max = 4.725, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -112,10 +120,14 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.38, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 4.725, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 130.5, typ = 145.0, max = 159.5, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.38, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 4.725, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -147,6 +159,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "R7002 non-latch coil specifications p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -178,10 +192,14 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -213,6 +231,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+pick_up = { max = 6.75, doc = "R7002 non-latch coil specifications p. 9, 20 °C" }
+voltage = { max = 9.45, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -244,10 +264,14 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 6.75, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 9.45, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.coil]]
 pads = ["6", "7"]
 ohms = { min = 521.1, typ = 579.0, max = 636.9, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 6.75, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 9.45, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -279,6 +303,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 non-latch coil specifications p. 9, 20 °C, ±10 %" }
+pick_up = { max = 9.0, doc = "R7002 non-latch coil specifications p. 9, 20 °C" }
+voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.contact]]
 common = "4"
@@ -310,6 +336,8 @@ contact_voltage_min = { min = 10e-3, doc = "R7002 contact specifications p. 8, 1
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 925.2, typ = 1028.0, max = 1130.8, doc = "R7002 double coil latch type p. 9, 20 °C, ±10 %" }
+pick_up = { max = 9.0, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }
 
 [[part.coil]]
 pads = ["6", "7"]
@@ -330,3 +358,5 @@ doc = "R7002 pin configurations p. 3"
 [[part.variant]]
 match = ["EC2-12TNQ*", "EE2-12TNQ*"]
 figures.contact_switch_power = { max = 60.0, doc = "R7002 contact specifications p. 8, types NQJ and NQX, 60 W" }
+pick_up = { max = 9.0, doc = "R7002 double coil latch type p. 9, 20 °C" }
+voltage = { max = 12.6, doc = "R7002 recommended relay drive conditions p. 10, nominal voltage +5 %" }

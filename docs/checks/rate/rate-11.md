@@ -27,9 +27,13 @@
 | Nominal voltage below the operating range | error |
 | Only the low end of its range below the operating range | warning |
 
+Where a bead, an inductor, a resistor, a transistor or a load switch is in series with the supply, its voltage drop at the current stated in the project file is taken off the lowest voltage. The part's highest resistance counts: `dcr` of a passive, `rds_on` of a MOSFET, `on_resistance` of a load switch. A net with a voltage of its own in the project file is taken as stated.
+
 A load switch counts as a part here, since it makes no voltage. A part without limits in the part database, without a ground pin or on a rail of unknown voltage is not judged.
 
-**Fix.** The right part variant or the right rail; fix the regulator (for example a TLV70218 for 1.8 V).
+**Fix.** The right part variant or the right rail; less resistance in series with the supply, or a regulator of its own for the part; fix the regulator (for example a TLV70218 for 1.8 V).
+
+**References.** Texas Instruments SPRAD21J, section 6.1.1.3: the drop of a load switch in front of VPP of an AM62x.
 
 <!-- berc:generated (written by `just book`) -->
 

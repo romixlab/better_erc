@@ -12,13 +12,13 @@
 
 **Looks at.** The netlist.
 
-**What it catches.** A two-terminal part (resistor, capacitor, inductor, ferrite, diode) or two terminals of a transistor that sit on the same net, so the part does nothing.
+**What it catches.** A two-terminal part (resistor, capacitor, inductor, ferrite, diode), two terminals of a transistor, or both contacts of a switch that sit on the same net, so the part does nothing.
 
 **Why it matters.** Nobody places a resistor to short it out. Both ends on one net nearly always means two labels that collided: a port and a net label with the same name, a label copied with its neighbour's text, or two sheets that both used a generic name like `OUT`. The part is harmless; what the collision joined elsewhere usually is not.
 
 **Example.** A current-sense shunt R12 between `VBAT` and `VBAT_SENSE`, where an ADC divider on another sheet also labelled its top `VBAT`: fine so far. A later edit renames the shunt's load side `VBAT` too, and R12 now has both pads on `VBAT`: the sense amplifier reads zero forever, and the load is joined to the battery through nothing.
 
-**How to check.** For every part, compare the nets of its terminals; two terminals of a passive, or gate-source, drain-source, base-emitter on one net, is a finding (FET G-S on one net can be deliberate in a diode-connected stage, which the waiver covers).
+**How to check.** For every part, compare the nets of its terminals; two terminals of a passive, or gate-source, drain-source, base-emitter on one net, is a finding (a switch counts with two contacts, or with four that are joined in pairs; FET G-S on one net can be deliberate in a diode-connected stage, which the waiver covers).
 
 **Fix.** Find the label that merged the two nets (`WIRE-2`, `WIRE-12`) and rename it.
 

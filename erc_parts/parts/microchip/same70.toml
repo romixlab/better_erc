@@ -54,3 +54,10 @@ function = "USB"
 pins = ["HSDP", "HSDM"]
 supplies = ["VDDUTMII", "VDDPLLUSB", "VDDIN", "VDDIO"]
 volts = { min = 3.0, doc = "DS60001527 section 7.2 p. 41" }
+
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDUTMII", "VDDUTMIC"]
+signals = ["HSDM", "HSDP"]
+to = "supply"
+doc = "DS60001527 section 59.1.1 p. 1945 and p. 1946"

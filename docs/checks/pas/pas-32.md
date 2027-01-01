@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The shielding of the inductors of switching converters, and the distance on the board from each to crystals, magnetic sensors, microphones and shunts that an IC measures across.
+**Looks at.** The shielding of the inductors of switching converters, and the distance on the board from each to crystals, magnetic sensors, microphones, audio inputs and shunts that an IC measures across. Also the distance between two unshielded inductors.
 
 **What it catches.** Unshielded (drum, bobbin) or semi-shielded power inductors on boards with circuits a stray magnetic field disturbs: Hall sensors and current sensors, audio and microphone inputs, crystals, reed switches, current-sense loops, other inductors.
 
@@ -20,13 +20,13 @@
 
 **Example.** A drum-core buck inductor 5 mm from a Hall current sensor: an offset that changes with the converter's load.
 
-**How to check.** The shielding comes from the order code, the description or a drum core footprint; an inductor whose shielding nothing states is not judged. An unshielded one nearer than `unshielded` to a sensitive part is reported, and a semi-shielded one nearer than `semi_shielded`, from pad edge to pad edge. Magnetic sensors (Hall, magnetometer, reed, compass) and microphones are known by the description of the part or its symbol. Audio inputs, other inductors and the direction of the winding need a look by eye. Without a board file the check does not run.
+**How to check.** The shielding comes from the order code, the description or a drum core footprint; an inductor whose shielding nothing states is not judged. An unshielded one nearer than `unshielded` to a sensitive part is reported, and a semi-shielded one nearer than `semi_shielded`, from pad edge to pad edge. Magnetic sensors (Hall, magnetometer, reed, compass) and microphones are known by the description of the part or its symbol. An audio input is a part whose description says `audio` with `codec`, `ADC`, `preamplifier` or `input`; if the project file says `audio = true`, every op-amp counts too. Two unshielded inductors of different converters nearer than `unshielded` to each other are a candidate if the lines through their pads are within 45° of parallel. The direction of the winding needs a look by eye. Without a board file the check does not run.
 
 The defaults of `unshielded` and `semi_shielded` are chosen values: no source states them.
 
-**Fix.** A shielded or moulded inductor, more distance, or orientation that keeps the winding start on the switching node.
+**Fix.** A shielded or moulded inductor, more distance, two neighbours at a right angle, or orientation that keeps the winding start on the switching node.
 
-**References.** WE047; WE118.
+**References.** WE047; WE118; Altair PollEx, rule Component Direction (two power inductors side by side).
 
 <!-- berc:generated (written by `just book`) -->
 

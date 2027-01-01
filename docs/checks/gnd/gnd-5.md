@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The side of the barrier each net is on, the two-ended parts and transistors with ends on both sides, connectors with the lines of an MCU, and mounting holes.
+**Looks at.** The side of the barrier each net is on, the two-ended parts and transistors with ends on both sides, connectors with the lines of an MCU, and mounting holes. On a board with `isolation_voltage` or `isolation_working_voltage` in the project file, also the optocouplers and photorelays.
 
 **What it catches.** A part that is not an isolator with pins on both sides of an isolation barrier: a pull-up, a resistor, a capacitor without a safety rating, a protection diode, a transistor driven from the other side, a debug header with the ground of the wrong side, a shield or mounting hole bonded to both grounds.
 
@@ -26,6 +26,8 @@ Left out as deliberate:
 - a capacitor that a field calls a safety part (`Y1`, `X1Y2`, `Y rated`, `class Y`, `safety`);
 - a capacitor between the two grounds, unless it states a voltage below `min_capacitor_voltage` (1 kV); [GND-6](gnd-6.md) and [PAS-21](../pas/pas-21.md) judge the rating;
 - a capacitor or clamp to the chassis or earth.
+
+An optocoupler or photorelay with its input and its output on one ground isolates nothing. It is listed as a candidate, and only if the project file states the voltage of a barrier: on other boards such parts serve as switches and level shifters, and on a board with a barrier one may do so too.
 
 A net that no IC and no barrier part places on a side is not judged: a relay contact on a connector, for example.
 

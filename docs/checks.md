@@ -172,6 +172,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="dec-11" class="berc-done"></a>💡 `DEC-11` Parallel ceramic capacitors a decade apart · impl: easy (IMP-6, NET-5) · [📖](checks/dec/dec-11.md) <!-- 21 Oct 2026 -->
 - <a id="dec-12" class="berc-done"></a>🛑 `DEC-12` Polarized capacitor connected the wrong way round · impl: easy (NET-5) · [📖](checks/dec/dec-12.md) <!-- 21 Oct 2026 -->
 - <a id="dec-13" class="berc-done"></a>⚠️ `DEC-13` Datasheet bias or set resistor missing, off or too loose ≈ DEC-5 · impl: mid (NET-7) · [📖](checks/dec/dec-13.md) <!-- 21 Oct 2026 -->
+- <a id="dec-14" class="berc-done"></a>🛑 `DEC-14` Capacitor bank whose common node has no ground · impl: easy (NET-5) · [📖](checks/dec/dec-14.md) <!-- 1 Jan 2027 -->
 
 ### ⏯️ SEQ - Sequencing, enables, inrush, discharge
 - <a id="seq-1" class="berc-in-progress"></a>⚠️ `SEQ-1` Power sequence that causes faults at power on or off · impl: judgement (NET-8) · [📖](checks/seq/seq-1.md) <!-- CHK-135 -->
@@ -246,7 +247,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="short-2" class="berc-done"></a>🛑 `SHORT-2` Accidental net name collision · impl: easy (netlist (NET-2 chains)) · [📖](checks/short/short-2.md) <!-- CHK-158 -->
 - <a id="short-3" class="berc-done"></a>🛑 `SHORT-3` Mounted part shorts out another mounted part · impl: easy (netlist (DNP flags per variant)) · [📖](checks/short/short-3.md) <!-- CHK-152 -->
 - <a id="short-4" class="berc-done"></a>🛑 `SHORT-4` Power to ground through low-value resistors · impl: easy (NET-5, IMP-6) · [📖](checks/short/short-4.md) <!-- CHK-5; split 21 Oct 2026: SHORT-9, SHORT-10 -->
-- <a id="short-5" class="berc-done"></a>🛑 `SHORT-5` Supply pin shorted to ground, or ground pin to a rail · impl: easy (NET-5) · [📖](checks/short/short-5.md) <!-- CHK-179 -->
+- <a id="short-5" class="berc-in-progress"></a>🛑 `SHORT-5` Supply pin shorted to ground, or ground pin to a rail · impl: easy (NET-5) · [📖](checks/short/short-5.md) <!-- CHK-179 -->
 - <a id="short-6" class="berc-in-progress"></a>🛑 `SHORT-6` Input shorted to ground or power without a resistor · impl: easy (netlist (NET-7 to tell configurable pins)) · [📖](checks/short/short-6.md) <!-- CHK-189 -->
 - <a id="short-7" class="berc-done"></a>⚠️ `SHORT-7` IO pins shorted together · impl: easy (netlist) · [📖](checks/short/short-7.md) <!-- CHK-160 -->
 - <a id="short-8" class="berc-in-progress"></a>⚠️ `SHORT-8` Direct connection to a battery or other high-energy net · impl: mid (NET-5, CFG-2) · [📖](checks/short/short-8.md) <!-- CHK-12 -->
@@ -594,7 +595,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-3" class="berc-in-progress"></a>⚠️ `RATE-3` Shunt power above its rating · impl: mid (CFG-2, CFG-5) · [📖](checks/rate/rate-3.md) <!-- CHK-7 -->
 - <a id="rate-4" class="berc-done"></a>⚠️ `RATE-4` MOSFET Vds above its rating · impl: mid (NET-5, CFG-5, LIB-3) · [📖](checks/rate/rate-4.md) <!-- CHK-217 -->
 - <a id="rate-5" class="berc-in-progress"></a>⚠️ `RATE-5` MOSFET dissipation too high · impl: hard (CFG-2, CFG-5, RPT-4) · [📖](checks/rate/rate-5.md) <!-- CHK-8 -->
-- <a id="rate-6" class="berc-in-progress"></a>⚠️ `RATE-6` LDO current above its rating · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-6.md) <!-- CHK-16 -->
+- <a id="rate-6" class="berc-in-progress"></a>⚠️ `RATE-6` Regulator current above its rating · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-6.md) <!-- CHK-16 -->
 - <a id="rate-7" class="berc-in-progress"></a>⚠️ `RATE-7` LED too bright · impl: mid (NET-5, CFG-5) · [📖](checks/rate/rate-7.md) <!-- CHK-185; split 21 Oct 2026: RATE-10 -->
 - <a id="rate-8" class="berc-in-progress"></a>⚠️ `RATE-8` Temperature ranges that do not fit together · impl: mid (CFG-5, CFG-2) · [📖](checks/rate/rate-8.md) <!-- CHK-47 -->
 - <a id="rate-9" class="berc-done"></a>⚠️ `RATE-9` Resistor voltage above its rating · impl: mid (NET-5, CFG-2, CFG-9) · [📖](checks/rate/rate-9.md) <!-- from RATE-2 -->
@@ -606,7 +607,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-15" class="berc-done"></a>🛑 `RATE-15` Inductor saturates below the converter's peak current · impl: mid (CFG-2, CFG-9, RPT-3) · [📖](checks/rate/rate-15.md) <!-- 21 Oct 2026 -->
 - <a id="rate-16" class="berc-in-progress"></a>⚠️ `RATE-16` Ceramic capacitor DC-bias derating ignored · impl: mid (CFG-5, RPT-1) · [📖](checks/rate/rate-16.md) <!-- 21 Oct 2026 -->
 - <a id="rate-17" class="berc-in-progress"></a>⚠️ `RATE-17` Electrolytic or tantalum without derating · impl: mid (NET-5, CFG-5) · [📖](checks/rate/rate-17.md) <!-- 21 Oct 2026 -->
-- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor current above its driver's rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
+- <a id="rate-18" class="berc-in-progress"></a>⚠️ `RATE-18` Relay, solenoid or motor outside its driver's or coil's rating · impl: mid (CFG-5, CFG-2, NET-10) · [📖](checks/rate/rate-18.md) <!-- 21 Oct 2026 -->
 - <a id="rate-19" class="berc-done"></a>⚠️ `RATE-19` Parts on a PD-capable VBUS rated below 22 V · impl: mid (NET-5, CFG-2, CFG-5) · [📖](checks/rate/rate-19.md) <!-- 21 Oct 2026 -->
 - <a id="rate-20" class="berc-in-progress"></a>⚠️ `RATE-20` Bus termination resistors not rated for a bus fault · impl: mid (CFG-2, CFG-5) · [📖](checks/rate/rate-20.md) <!-- 21 Oct 2026 -->
 - <a id="rate-21" class="berc-done"></a>⚠️ `RATE-21` Linear regulator dissipation too high for its package ≈ RATE-6 · impl: mid (RPT-2, CFG-2, CFG-5) · [📖](checks/rate/rate-21.md) <!-- 21 Oct 2026 -->
@@ -620,6 +621,7 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="rate-29" class="berc-in-progress"></a>⚠️ `RATE-29` Zero-ohm jumper above its current rating · impl: mid (NET-5, CFG-2, CFG-7, RPT-2) · [📖](checks/rate/rate-29.md) <!-- 23 Oct 2026 -->
 - <a id="rate-30" class="berc-in-progress"></a>⚠️ `RATE-30` Film capacitor dV/dt rating below the circuit's slew ≈ PAS-12 · impl: mid (NET-23, CFG-5, CFG-7, RPT-3) · [📖](checks/rate/rate-30.md) <!-- 23 Oct 2026 -->
 - <a id="rate-31" class="berc-done"></a>⚠️ `RATE-31` Capacitors in series without voltage balancing · impl: mid (NET-5, CFG-5, CFG-7) · [📖](checks/rate/rate-31.md) <!-- 23 Oct 2026 -->
+- <a id="rate-32" class="berc-done"></a>⚠️ `RATE-32` Surge stages without an impedance between them ≈ PIN-9, RATE-14 · impl: mid (NET-10, CFG-5) · [📖](checks/rate/rate-32.md) <!-- 1 Jan 2027 -->
 
 ### 🧲 PAS - Passive selection: technology vs where it sits
 - <a id="pas-1" class="berc-in-progress"></a>⚠️ `PAS-1` Passive does not meet the datasheet's selection for its pin ≈ DEC-5, ≈ RAIL-8 · impl: mid (CFG-5, CFG-6, NET-23) · [📖](checks/pas/pas-1.md) <!-- 23 Oct 2026 -->
@@ -663,6 +665,8 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="pas-39" class="berc-in-progress"></a>⚠️ `PAS-39` Iron-powder inductor run hot · impl: hard (NET-24, CFG-2, RPT-3) · [📖](checks/pas/pas-39.md) <!-- 23 Oct 2026 -->
 - <a id="pas-40" class="berc-in-progress"></a>⚠️ `PAS-40` Precision circuit with general-grade passives ≈ PAS-22, BOM-16, ≈ BOM-19, ANA-24 · impl: mid (NET-7, NET-23, NET-24, CFG-5, RPT-26) · [📖](checks/pas/pas-40.md) <!-- 23 Oct 2026; precision from the parts -->
 - <a id="pas-41" class="berc-in-progress"></a>💡 `PAS-41` Precision passives where the circuit does not need them ≈ BOM-19, ANA-25 · impl: mid (NET-7, NET-23, NET-24, CFG-5, RPT-26) · [📖](checks/pas/pas-41.md) <!-- 23 Oct 2026; precision from the parts -->
+- <a id="pas-42" class="berc-in-progress"></a>⚠️ `PAS-42` Converter behind an undamped input filter ≈ PAS-35, PAS-16, PIN-6 · impl: mid (NET-5, NET-23, NET-24) · [📖](checks/pas/pas-42.md) <!-- 1 Jan 2027 -->
+- <a id="pas-43" class="berc-in-progress"></a>⚠️ `PAS-43` Passive that no maker offers in its case size ≈ BOM-2, BOM-12 · impl: mid (NET-24, CFG-5) · [📖](checks/pas/pas-43.md) <!-- 1 Jan 2027 -->
 
 ### 📋 ERR - Known errata
 - <a id="err-1" class="berc-in-progress"></a>⚠️ `ERR-1` Known hardware erratum touches this circuit · impl: mid (CFG-5, NET-7) · [📖](checks/err/err-1.md) <!-- 21 Oct 2026 -->

@@ -240,6 +240,9 @@ pub struct PinData {
     /// The highest voltage of the recommended operating range
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub operating_max: Option<Level>,
+    /// The lowest voltage of the recommended operating range, for a supply pin
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operating_min: Option<Level>,
     /// Lowest input voltage guaranteed to read high
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub vih: Option<Level>,
@@ -818,6 +821,12 @@ pub struct CoilData {
     pub pads: [String; 2],
     /// Its DC resistance, ohms
     pub ohms: Figure,
+    /// Volts: at `max` every relay has pulled in, or has set or reset
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pick_up: Option<Figure>,
+    /// Volts: `max` is the highest voltage across the coil
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub voltage: Option<Figure>,
 }
 
 /// A channel of an optocoupler, photorelay or photo-MOS, by pad numbers: symbols seldom name them
@@ -1502,6 +1511,9 @@ pub struct PartData {
     /// The loads at DC that the contacts of a relay are rated to switch
     #[serde(default, rename = "contact_load", skip_serializing_if = "Vec::is_empty")]
     pub contact_loads: Vec<ContactLoad>,
+    /// Where the supply pins of a function go when the board does not use it
+    #[serde(default, rename = "unused_supply", skip_serializing_if = "Vec::is_empty")]
+    pub unused_supplies: Vec<UnusedSupply>,
 }
 
 /// One pole of a relay: its moving contact and the fixed ones
@@ -1538,6 +1550,35 @@ pub struct ContactLoad {
     pub kind: LoadKind,
     pub volts: f64,
     pub amperes: f64,
+    pub doc: String,
+}
+
+/// Where the datasheet wants the supply pins of a function that the board does not use
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UnusedTo {
+    /// On their supply, as if the function were used
+    Supply,
+    Ground,
+    /// On either
+    SupplyOrGround,
+}
+
+/// What the supply pins of one function of a part want when the board does not use the function
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct UnusedSupply {
+    /// The part numbers of the entry that it applies to, all when empty
+    #[serde(default, rename = "match", skip_serializing_if = "Vec::is_empty")]
+    pub patterns: Vec<String>,
+    /// Its name in a message: `USB`
+    pub function: String,
+    /// The supply pins, by name
+    pub pins: Vec<String>,
+    /// The pins that are connected only when the function is used, by name
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub signals: Vec<String>,
+    pub to: UnusedTo,
     pub doc: String,
 }
 

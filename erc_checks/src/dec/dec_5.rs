@@ -1,5 +1,6 @@
 //! `DEC-5` Datasheet filter or bypass capacitor missing or off value
 
+use super::dec_5_internal;
 use crate::meta::*;
 use crate::required::{Accepted, Found, Owner, cases, find, least, supplied};
 use crate::{Ctx, Finding};
@@ -18,6 +19,7 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Values,
         Need::Rails,
+        Need::RailVoltages,
         Need::PinRoles,
         Need::Conduction,
         Need::PartDb,
@@ -40,10 +42,11 @@ impl Check for Dec5 {
     /// Each pin the part data asks a capacitor at that no other check owns ([`Owner`]): none there, too little for
     /// the typical value or the minimum, or more than the maximum. A pin supplied from outside is part of that rail:
     /// it needs only the minimum, and a rail without any capacitor is `DEC-1`'s. A capacitor to the ground of the
-    /// other isolated side does not count.
+    /// other isolated side does not count. The pins of internal supplies that are open, on a connector or loaded
+    /// with another chip follow as candidates.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let share = cx.param(&META, "value_share_min");
-        cases(cx, Owner::Filter)
+        let mut out: Vec<Finding> = cases(cx, Owner::Filter)
             .iter()
             .filter_map(|case| {
                 let outside = supplied(cx, case);
@@ -67,7 +70,9 @@ impl Check for Dec5 {
                     "the capacitor the datasheet gives for this pin, next to it",
                 )
             })
-            .collect()
+            .collect();
+        out.extend(dec_5_internal::judge(cx, &META));
+        out
     }
 }
 
@@ -93,5 +98,31 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn internal_supplies() {
+        // Candidates: U1's pin is open, U2's goes to the connector J2, U3's supplies U4. Right: U5 with its capacitor
+        // alone and a test point, U6 whose regulator is bypassed from +1V8
+        let report = crate::testing::report_with(
+            &super::Dec5,
+            "dec-5_internal_supply",
+            &crate::testing::with_project("dec-5_internal_supply"),
+        );
+        let found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint.as_str())
+            .collect();
+        assert_eq!(
+            found,
+            [
+                "DEC-5:net /VCORE_2|pin U2.3",
+                "DEC-5:net /VCORE_3|pin U3.3",
+                "DEC-5:pin U1.3",
+            ],
+            "{found:?}"
+        );
+        assert!(report.findings.iter().all(|f| f.candidate));
     }
 }

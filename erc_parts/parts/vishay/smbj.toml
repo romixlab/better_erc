@@ -1,0 +1,239 @@
+# 600 W TVS diodes that several makers sell under one part number. The clamping voltage is at the rated
+# 10/1000 µs pulse current. Above 85 V the makers differ, so those parts are absent.
+
+[docs]
+VISHAY-SMBJ = "Vishay SMBJ5.0A thru SMBJ188A, document 88392, 9 Jan 2024"
+
+[[part]]
+name = "SMBJ"
+
+[part.figures]
+clamp_pulse = { max = 1e-3, doc = "VISHAY-SMBJ p. 2, fig. 3 p. 4, 10/1000 µs" }
+
+[[part.variant]]
+match = ["SMBJ5.0[AC]*"]
+figures.standoff = { max = 5.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 65.2, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 9.2, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ6.0[AC]*"]
+figures.standoff = { max = 6.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 58.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 10.3, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ6.5[AC]*"]
+figures.standoff = { max = 6.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 53.6, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 11.2, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ7.0[AC]*"]
+figures.standoff = { max = 7.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 50.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 12.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ7.5[AC]*"]
+figures.standoff = { max = 7.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 46.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 12.9, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ8.0[AC]*"]
+figures.standoff = { max = 8.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 44.1, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 13.6, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ8.5[AC]*"]
+figures.standoff = { max = 8.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 41.7, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 14.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ9.0[AC]*"]
+figures.standoff = { max = 9.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 39.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 15.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ10[AC]*"]
+figures.standoff = { max = 10.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 35.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 17.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ11[AC]*"]
+figures.standoff = { max = 11.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 33.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 18.2, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ12[AC]*"]
+figures.standoff = { max = 12.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 30.2, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 19.9, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ13[AC]*"]
+figures.standoff = { max = 13.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 27.9, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 21.5, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ14[AC]*"]
+figures.standoff = { max = 14.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 25.9, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 23.2, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ15[AC]*"]
+figures.standoff = { max = 15.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 24.6, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 24.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ16[AC]*"]
+figures.standoff = { max = 16.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 23.1, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 26.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ17[AC]*"]
+figures.standoff = { max = 17.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 21.7, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 27.6, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ18[AC]*"]
+figures.standoff = { max = 18.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 20.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 29.2, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ20[AC]*"]
+figures.standoff = { max = 20.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 18.5, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 32.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ22[AC]*"]
+figures.standoff = { max = 22.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 16.9, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 35.5, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ24[AC]*"]
+figures.standoff = { max = 24.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 15.4, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 38.9, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ26[AC]*"]
+figures.standoff = { max = 26.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 14.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 42.1, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ28[AC]*"]
+figures.standoff = { max = 28.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 13.2, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 45.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ30[AC]*"]
+figures.standoff = { max = 30.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 12.4, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 48.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ33[AC]*"]
+figures.standoff = { max = 33.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 11.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 53.3, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ36[AC]*"]
+figures.standoff = { max = 36.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 10.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 58.1, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ40[AC]*"]
+figures.standoff = { max = 40.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 9.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 64.5, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ43[AC]*"]
+figures.standoff = { max = 43.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 8.6, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 69.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ45[AC]*"]
+figures.standoff = { max = 45.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 8.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 72.7, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ48[AC]*"]
+figures.standoff = { max = 48.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 7.8, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 77.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ51[AC]*"]
+figures.standoff = { max = 51.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 7.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 82.4, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ54[AC]*"]
+figures.standoff = { max = 54.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 6.9, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 87.1, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ58[AC]*"]
+figures.standoff = { max = 58.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 6.4, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 93.6, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ60[AC]*"]
+figures.standoff = { max = 60.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 6.2, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 96.8, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ64[AC]*"]
+figures.standoff = { max = 64.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 5.8, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 103.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ70[AC]*"]
+figures.standoff = { max = 70.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 5.3, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 113.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ75[AC]*"]
+figures.standoff = { max = 75.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 5.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 121.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ78[AC]*"]
+figures.standoff = { max = 78.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 4.8, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 126.0, doc = "VISHAY-SMBJ p. 2" }
+
+[[part.variant]]
+match = ["SMBJ85[AC]*"]
+figures.standoff = { max = 85.0, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_current = { max = 4.4, doc = "VISHAY-SMBJ p. 2" }
+figures.clamp_voltage = { max = 137.0, doc = "VISHAY-SMBJ p. 2" }

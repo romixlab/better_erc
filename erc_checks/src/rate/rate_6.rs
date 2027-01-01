@@ -1,10 +1,11 @@
-//! `RATE-6` LDO current above its rating
+//! `RATE-6` Regulator current above its rating
 
-use super::rate_6_load::Summed;
+use super::rate_6_load::Load;
 use super::rate_11_supply::part_number;
 use crate::component::SAME_REL;
-use crate::losses::{Stated, datasheet, output_current};
+use crate::losses::datasheet;
 use crate::meta::*;
+use crate::pas::paspower_circuit::switches;
 use crate::{Ctx, Finding};
 use erc_analysis::power_tree::{Converter, ConverterKind};
 use erc_analysis::value::format_si;
@@ -28,36 +29,24 @@ impl Check for Rate6 {
         &META
     }
 
-    /// Each linear regulator with a rated output current in the part data: the current the project states for its
-    /// output rail, else the sum of what the part data say its loads take, against that rating
+    /// Each linear or switching regulator with a rated output current in the part data: the current the project states
+    /// for its output rail, else the sum of what the part data say its loads take, against that rating
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.power_tree()
             .converters
             .iter()
-            .filter(|c| c.kind == ConverterKind::Linear)
+            .filter(|c| c.kind == ConverterKind::Linear || switches(c))
             .filter_map(|c| overloaded(cx, c))
             .collect()
     }
-}
-
-/// What a regulator has to give
-enum Load<'a> {
-    Stated(Stated),
-    Summed(Summed<'a>),
 }
 
 fn overloaded(cx: &Ctx, c: &Converter) -> Option<Finding> {
     let output = c.output?;
     let figure = cx.part_data().get(c.part)?.data.figures.get("iout_max")?;
     let rated = figure.max?;
-    let load = match output_current(cx, c.part, output) {
-        Some(stated) => Load::Stated(stated),
-        None => Load::Summed(Summed::of(cx, c.part, output)?),
-    };
-    let (amperes, feeds) = match &load {
-        Load::Stated(stated) => (stated.amperes, format!("the {}", stated.describe(cx))),
-        Load::Summed(summed) => (summed.amperes(), summed.describe(cx)),
-    };
+    let load = Load::of(cx, c.part, output)?;
+    let (amperes, feeds) = (load.amperes(), load.describe(cx));
     if amperes <= rated * (1.0 + SAME_REL) {
         return None;
     }
@@ -79,15 +68,12 @@ fn overloaded(cx: &Ctx, c: &Converter) -> Option<Finding> {
             datasheet(figure),
         )
         .input("iout_max", rated);
-    let finding = match &load {
-        Load::Stated(stated) => stated.state(cx, finding),
-        Load::Summed(summed) => summed.state(cx, finding),
+    let fix = if switches(c) {
+        "a converter with a higher rated current, or the loads split over two rails"
+    } else {
+        "a regulator with a higher rated current, a switching regulator, or the loads split over two rails"
     };
-    Some(
-        finding
-            .fix("a regulator with a higher rated current, a switching regulator, or the loads split over two rails")
-            .build(),
-    )
+    Some(load.state(cx, finding).fix(fix).build())
 }
 
 inventory::submit!(Registered(&Rate6));
@@ -116,6 +102,24 @@ mod tests {
         assert_eq!(
             found,
             ["RATE-6:net +3V3_A|part U1", "RATE-6:net +3V3_C|part U3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn switching_converters() {
+        // U1, a 1 A converter, feeds three hubs and U2 (300 mA), whose rail has a stated 700 mA: 1.14 A. U2 is above its
+        // rating too. U3 (300 mA) feeds the converter U4, which takes 364 mA for a stated 1 A at 1.2 V, and U6 a
+        // converter of 1 A with a stated 1.5 A. Right: U4, and U5 (300 mA), whose converter U7 takes 182 mA for 500 mA
+        let found = crate::testing::fingerprints(&Rate6, "rate-6_switching_converters");
+        assert_eq!(
+            found,
+            [
+                "RATE-6:net +1V8_A|part U2",
+                "RATE-6:net +3V3_A|part U1",
+                "RATE-6:net +3V3_B|part U3",
+                "RATE-6:net +3V3_D|part U6",
+            ],
             "{found:?}"
         );
     }

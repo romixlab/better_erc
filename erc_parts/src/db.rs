@@ -596,6 +596,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the largest input offset voltage of an op-amp, as a magnitude",
     ),
     key(
+        "on_resistance",
+        "Ω",
+        Bound::Max,
+        "the highest resistance of a load switch between its input and its output, over temperature",
+    ),
+    key(
         "on_time_min",
         "s",
         Bound::Any,
@@ -794,6 +800,12 @@ pub const FIGURES: &[FigureKey] = &[
         "the time a regulator takes to raise its output at start-up, where nothing on the board sets it",
     ),
     key(
+        "sparkover",
+        "V",
+        Bound::Min,
+        "the voltage at which a gas discharge tube fires when it rises slowly (100 V/s)",
+    ),
+    key(
         "standoff",
         "V",
         Bound::Max,
@@ -882,6 +894,10 @@ pub const FIGURES: &[FigureKey] = &[
         "V",
         Bound::Any,
         "how far the input has to rise above `uvlo` before a converter's undervoltage lockout turns it on again",
+        "varistor_voltage",
+        "V",
+        Bound::Min,
+        "a varistor's voltage at 1 mA",
     ),
     key(
         "vds_max",

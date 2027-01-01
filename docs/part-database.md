@@ -157,6 +157,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `noise_low_frequency` | V | | The input noise of an amplifier from 0.1 Hz to 10 Hz, from peak to peak: 4.7e-6 for 4.7 µVpp. Most datasheets give only `typ` |
 | `offset_drift` | V/K | | How far the input offset voltage of an amplifier or an ADC moves per kelvin, as a magnitude: 1e-6 for 1 µV/°C |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, a current-sense amplifier or an ADC, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `on_resistance` | Ω | `max` | The highest resistance of a load switch between its input and its output, over temperature |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
 | `osc_gm_crit` | S | `max` | The highest critical gain, in A/V, of a crystal that the main oscillator of an MCU starts (Gm_crit_max; some datasheets call it Gm, "maximum critical crystal transconductance") |
@@ -190,6 +191,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reverse_voltage_max` | V | `max` | The reverse voltage that a diode or an LED is rated for: the DC rating if the datasheet also gives a higher peak rating |
 | `ripple_ratio` | | | The recommended peak-to-peak ripple current of the inductor, as a fraction of `iout_max` |
 | `soft_start_time` | s | | The time that a regulator takes to raise its output at start-up: 1e-3 for 1 ms. Leave it out if a capacitor on the board sets it |
+| `sparkover` | V | `min` | The voltage at which a gas discharge tube fires when the voltage rises slowly (100 V/s): the DC sparkover voltage with its tolerance |
 | `standoff` | V | `max` | The reverse stand-off voltage of a TVS |
 | `stray_inductance` | H | | The stray (leakage) inductance of a common-mode choke, which is in series with the differential signal |
 | `supply_current` | A |  | The current that an IC takes while it runs, through all its supply pins together and without what its outputs drive. For a converter, its own current without a load. The typical value is `typ`, the guaranteed highest one `max`. Name the supply voltage, the clock and the temperature in `doc` |
@@ -205,6 +207,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `usb_series_resistor` | Ω | | The resistor that a USB 2.0 transceiver needs in series with D+ and with D-, as `typ`: 0 if the datasheet says that none is needed |
 | `uvlo` | V | `max` | The falling input voltage at which the undervoltage lockout (UVLO) of a converter turns it off |
 | `uvlo_hysteresis` | V | | How far the input has to rise above `uvlo` before the lockout turns the converter on again |
+| `varistor_voltage` | V | `min` | A varistor's voltage at 1 mA, with its tolerance |
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |
@@ -227,6 +230,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `supply` | The part's supply pin that relative levels refer to |
 | `abs_max` | The absolute maximum voltage against ground |
 | `operating_max` | The highest voltage of the recommended operating range |
+| `operating_min` | The lowest voltage of the recommended operating range, for a supply pin |
 | `vih`, `vil` | The lowest voltage that is guaranteed to read high, and the highest that is guaranteed to read low |
 | `when_open` | What the datasheet says of the pin left open: `"allowed"`, `"forbidden"`, or `"required"` for a pin that must not be connected |
 | `pull` | An internal pull: `side` is `"up"` or `"down"`, and `ohms` is a figure |
@@ -735,9 +739,11 @@ Each `[[part.coil]]` table describes one coil of a relay. A relay with a set and
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "DS4567 coil data p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "DS4567 coil data p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "DS4567 recommended drive p. 10" }
 ```
 
-`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil.
+`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil. `pick_up` is optional: its `max` is the voltage at which every relay has pulled in, also called the operating or set voltage. `voltage` is optional too: its `max` is the highest voltage that the datasheet allows or recommends across the coil.
 
 ## Relay contacts
 
@@ -843,6 +849,27 @@ One table states one parameter. If the datasheet says "a ceramic capacitor, X5R 
 Only a capacitor or a resistor can have a selection.
 
 The ESR of a regulator's output capacitor belongs in the figure `output_esr`, not here.
+
+## Supplies of unused functions
+
+Each `[[part.unused_supply]]` table says where the supply pins of a function go when the board does not use the function. [SHORT-5](checks/short/short-5.md) reads it.
+
+```toml
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDA_USB"]
+signals = ["USB_DP", "USB_DM"]
+to = "ground"
+doc = "DS1234 table 5-3 p. 40"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name of the function in a message |
+| `pins` | The names of its supply pins |
+| `signals` | The names of the pins that are connected only when the function is used |
+| `to` | `"supply"` if the pins must be powered all the same, `"ground"`, or `"supply_or_ground"` |
+| `match` | The part numbers of the entry that it applies to. Without it, all |
 
 ## The output capacitors of a switching regulator
 
