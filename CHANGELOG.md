@@ -20,6 +20,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Board geometry shared by the checks: paths, lengths, delays, branches, planes beside a track, loops (NET-38).
 - Fast nets, clocks, pairs and bus groups in one place, each with its reason and the limits of its interface (NET-37).
 - LAY-26: a fast track over a slot or a split in its reference plane (LAY-26).
+- LAY-36: a pad of a fitted part without an opening in the solder mask, or without solder paste (LAY-36).
+- LAY-35: a small part with one pad solid in copper and a thin track at the other, as a candidate (LAY-35).
+- LAY-10 also reports paste openings too small for the stencil, by area ratio and aspect ratio (LAY-10).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
 - `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
 - The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.

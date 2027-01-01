@@ -12,17 +12,21 @@
 
 **Looks at.** Pad sizes, paste layer apertures and margins per pad.
 
-**What it catches.** Large pads (exposed pads, screw pads, big SMD tabs) whose solder paste aperture covers nearly the whole pad instead of being split into a window-pane pattern.
+**What it catches.** Large pads (exposed pads, screw pads, big SMD tabs) whose solder paste aperture covers nearly the whole pad instead of being split into a window-pane pattern. It also catches the opposite: paste openings too small for the stencil to release the paste.
 
 **Why it matters.** A full aperture on a large pad prints far more solder than the joint needs. In reflow the excess floats the part (opens on the small pins around an exposed pad), voids, and squeezes out to bridge neighbours. TI's guidance for QFN exposed pads is 50 to 70 % paste coverage; a 1:1 aperture "results in excessive metal volume that can float the part".
+
+Paste sticks to the walls of a small opening. When the walls are large against the pad below, part of the paste stays in the stencil and the joint gets too little solder. IPC-7525 therefore asks for an area ratio (the area of the opening over the area of its walls) above 0.66 and an aspect ratio (its width over the thickness of the stencil) above 1.5.
 
 **Example.** Screw pads printed with full paste wet up and almost short to their neighbours; less paste fixes it. The exposed pad of another part can need a little more paste instead: the paste on large pads is a choice to make per part, not a default.
 
 **How to check.** For copper pads of `area` or more, read the paste layer: the pad's own opening, sized by the paste margin and ratio of the pad, its footprint or the board, or a paste-only pad inside it. One opening over more than `coverage` of the pad (80 %, a chosen value above the 50 to 70 % of SLUA271, as is the 4 mm² of `area`) is a finding, one per library footprint over all its placements; two or more openings are a window pane. Left out: parts with two equal pads (chip parts, diodes, power inductors), where the solder pulls both ends alike, the equal contacts of a connector, button or switch, whose leads press into the solder, their mounting and shield tabs (`MP`, `MP1`, `SH1`), and parts that are not fitted.
 
-**Fix.** Window-pane apertures for 50 to 70 % coverage on exposed pads (per the part's datasheet when it gives one), reduced and split apertures on screw and shield pads; no paste over thermal vias of 0.3 mm or larger unless the datasheet says so.
+For small openings, take each paste opening of a fitted part with its margins and rounded corners, and compute both ratios for a stencil of `stencil` thickness. An opening below `area_ratio` or `aspect_ratio` is a finding, one per library footprint, with the thickest stencil that prints it well. The default of 0.1 mm is the thinnest of the usual stencils (0.1 to 0.15 mm, SLUA271 §4.2), so set `stencil` to the one that the assembler uses. Openings that touch each other print as one and are left out, and so are custom shapes, whose area is not known.
 
-**References.** SLUA271 §4.4 (exposed-pad stencil design); KLC F4.4 (no paste over thermal vias of 0.3 mm or larger).
+**Fix.** Window-pane apertures for 50 to 70 % coverage on exposed pads (per the part's datasheet when it gives one), reduced and split apertures on screw and shield pads; no paste over thermal vias of 0.3 mm or larger unless the datasheet says so. Make small openings larger where the neighbouring pads leave room, or agree on a thinner, a stepped or a coated stencil with the assembler. Nickel-formed stencils print down to an area ratio of 0.57 (SLUA271 §4.3).
+
+**References.** SLUA271 §4.4 (exposed-pad stencil design); KLC F4.4 (no paste over thermal vias of 0.3 mm or larger); SLUA271C §4.2 and §4.3 (stencil thickness, area and aspect ratio) ([ti.com](https://www.ti.com/lit/an/slua271/slua271.pdf)); IPC-7525, *Stencil Design Guidelines*, whose ratios are cited by Siemens, *Stencil design considerations during library cell design* ([siemens.com](https://blogs.sw.siemens.com/electronic-systems-design/2023/10/31/stencil-design-considerations-during-library-cell-design/)).
 
 <!-- berc:generated (written by `just book`) -->
 
