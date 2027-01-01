@@ -428,3 +428,21 @@ fn a_delay_without_a_stackup() {
     assert!((guessed.ps - 290.0).abs() < 1.0, "{guessed:?}");
     assert!((known.ps - guessed.ps).abs() < 0.1 * known.ps, "{known:?}");
 }
+
+#[test]
+fn what_is_left_without_a_pad() {
+    let mut b = board();
+    let pin = pad(&mut b, SIG, 0, (10.0, 5.0));
+    let behind = pad(&mut b, SIG, 0, (15.0, 5.0));
+    let feed = pad(&mut b, SIG, 0, (2.0, 5.0));
+    track(&mut b, SIG, 0, &[(2.0, 5.0), (10.0, 5.0), (15.0, 5.0)]);
+    let copper = BoardCopper::of(&b);
+    let sig = copper.net(net(SIG)).expect("the net has pads");
+    let node = |pad| sig.of_pad(pad).expect("the pad is on the net");
+    let hanging = copper.reached_without(behind, pin);
+    let hanging = hanging.expect("both pads are on one net");
+    assert!(hanging.contains(&node(behind)) && !hanging.contains(&node(feed)));
+    let fed = copper.reached_without(feed, behind);
+    let fed = fed.expect("both pads are on one net");
+    assert!(fed.contains(&node(pin)) && !fed.contains(&node(behind)));
+}

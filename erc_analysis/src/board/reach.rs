@@ -5,7 +5,7 @@ use super::graph::{BoardCopper, Node};
 use super::path::Path;
 use erc_model::layout::PadId;
 use std::cmp::Reverse;
-use std::collections::BinaryHeap;
+use std::collections::{BTreeSet, BinaryHeap};
 
 /// The time a signal takes for a nm on a board whose stackup says too little, ps: a microstrip as wide as it is high
 /// on FR-4 with a permittivity of 4.2 (Hammerstad), 5.8 ps for each mm. A track inside the board is slower.
@@ -63,6 +63,27 @@ impl BoardCopper<'_> {
             }
         }
         None
+    }
+
+    /// What the copper of a pad leads to without going over the pad `barrier`, the pad itself among it, by index in
+    /// [`super::graph::NetCopper::nodes`]. `None` where the board has no copper of one of them, or they are on
+    /// different nets.
+    pub fn reached_without(&self, from: PadId, barrier: PadId) -> Option<BTreeSet<usize>> {
+        let copper = self.net(self.layout.pad(from).net?)?;
+        let start = copper.of_pad(from)?;
+        let barrier = copper.of_pad(barrier)?;
+        let at = copper.by_node();
+        let mut seen = BTreeSet::from([start]);
+        let mut open = vec![start];
+        while let Some(node) = open.pop() {
+            for link in &at[node] {
+                let far = copper.links[*link].far(node);
+                if far != barrier && seen.insert(far) {
+                    open.push(far);
+                }
+            }
+        }
+        Some(seen)
     }
 
     /// How long a signal takes over a path: [`BoardCopper::delay`], and by [`TYPICAL_PS_PER_NM`] where the stackup
