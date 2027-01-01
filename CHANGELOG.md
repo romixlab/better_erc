@@ -16,6 +16,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Capacitors whose common net has no ground are reported (DEC-14).
 - A gas tube or varistor straight beside a TVS that clamps first is reported (RATE-32).
 - The part database has SMBJ diodes, Bourns 2035 and 2038 gas tubes and 14 mm varistors (CFG-5).
+- A chip passive whose value and ratings no catalogue has in its case is reported (PAS-43).
 
 ## [0.37.0] - 2026-12-31
 
