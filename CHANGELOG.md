@@ -22,6 +22,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - DRV-23 finds parallel MOSFETs whose joined gates a fast driver switches without a resistor at each gate.
 - DRV-22 finds parallel LEDs or LED strings behind one resistor or one current output.
 
+### Changed
+
+- DRV-10 compares a negative gate drive with the smaller rating for that direction.
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
